@@ -11,6 +11,7 @@
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
+#include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
@@ -29,6 +30,7 @@ static cl::opt<std::string> Members("members");
 static cl::opt<std::string> Output("out");
 static cl::opt<std::string> Graph("graph");
 static cl::opt<std::string> Manifest("manifest", cl::desc("M3 component manifest (JSON or gzip)"));
+static cl::opt<std::string> Packages("packages", cl::desc("Selected package directories, one per line (diagnostic load plan)"));
 static cl::opt<std::string> Coverage("coverage", cl::desc("Optional per-function census TSV"));
 static cl::opt<std::string> PlanOutput("plan-out", cl::desc("Resolved component plan JSON"));
 static cl::opt<std::string> Component("component", cl::desc("Select members from this manifest component"));
@@ -61,6 +63,79 @@ class ComponentPlan {
   std::map<std::string, std::pair<bool, bool>> cohort;
   json::Object result;
   std::unique_ptr<e2::BtfModel> image;
+  std::vector<std::string> packages;
+
+  static std::string path(StringRef directory, StringRef file) {
+    SmallString<256> result(directory);
+    sys::path::append(result, file);
+    return result.str().str();
+  }
+  static bool tableSymbols(StringRef file, Strings &symbols) {
+    std::ifstream input(file.str());
+    std::string line;
+    if (!input || !std::getline(input, line)) {
+      errs() << "cannot read package table: " << file << '\n'; return false;
+    }
+    SmallVector<StringRef> fields;
+    StringRef(line).rtrim("\r").split(fields, '\t');
+    auto column = llvm::find(fields, "symbol");
+    if (column == fields.end()) { errs() << "package table lacks symbol: " << file << '\n'; return false; }
+    unsigned index = column - fields.begin(), width = fields.size();
+    while (std::getline(input, line)) {
+      fields.clear(); StringRef(line).rtrim("\r").split(fields, '\t');
+      if (fields.size() != width || fields[index].empty() || !symbols.insert(fields[index].str()).second) {
+        errs() << "malformed or duplicate package symbol: " << file << '\n'; return false;
+      }
+    }
+    return true;
+  }
+  bool readPackages() {
+    std::ifstream input(Packages);
+    if (!input) { errs() << "cannot read packages: " << Packages << '\n'; return false; }
+    json::Array entries;
+    std::string directory;
+    Strings exported;
+    while (std::getline(input, directory)) {
+      directory = StringRef(directory).rtrim("\r").str();
+      if (directory.empty()) continue;
+      Strings exports, members;
+      if (!tableSymbols(path(directory, "entries.tsv"), exports)) return false;
+      std::string membersPath = path(directory, "members.tsv");
+      if (sys::fs::exists(membersPath)) {
+        if (!tableSymbols(membersPath, members)) return false;
+      } else members = exports;
+      for (const auto &symbol : exports) {
+        if (!members.count(symbol)) { errs() << "package export is not a member: " << symbol << '\n'; return false; }
+        if (!exported.insert(symbol).second) { errs() << "duplicate selected export: " << symbol << '\n'; return false; }
+      }
+      json::Object component;
+      std::string interfaces = path(directory, "interfaces.json");
+      if (sys::fs::exists(interfaces)) {
+        auto value = e2::readJson(interfaces);
+        if (!value.getAsObject()) { errs() << "malformed package interfaces\n"; return false; }
+        component = std::move(*value.getAsObject());
+      } else {
+        component["exports"] = json::Array(); component["imports"] = json::Array();
+      }
+      std::string contract = path(directory, "component-contract.json");
+      if (sys::fs::exists(contract)) {
+        auto value = e2::readJson(contract);
+        auto *object = value.getAsObject();
+        if (!object) { errs() << "malformed package component contract\n"; return false; }
+        for (StringRef key : {"read_type_versions", "write_type_versions"})
+          if (auto *versions = object->get(key)) component[key] = *versions;
+      }
+      std::string ident = std::to_string(packages.size());
+      component["id"] = ident;
+      component["member_functions"] = array(members);
+      // Copied private members do not become independently bindable exports.
+      for (const auto &symbol : exports) owners[symbol].insert(ident);
+      entries.push_back(std::move(component)); packages.push_back(directory);
+    }
+    if (packages.empty()) { errs() << "empty package selection\n"; return false; }
+    manifest = json::Object{{"components", std::move(entries)}};
+    return true;
+  }
 
   static std::string string(const json::Object &object, StringRef key) {
     auto value = object.getString(key);
@@ -229,21 +304,25 @@ class ComponentPlan {
 public:
   bool read() {
     if (!ImageBtf.empty()) image = std::make_unique<e2::BtfModel>(ImageBtf);
-    gzFile file = gzopen(Manifest.c_str(), "rb");
-    if (!file) { errs() << "cannot read manifest: " << Manifest << '\n'; return false; }
-    std::string text;
-    char buffer[65536];
-    int count;
-    while ((count = gzread(file, buffer, sizeof(buffer))) > 0) text.append(buffer, count);
-    if (count < 0) {
-      int code;
-      errs() << "manifest read: " << gzerror(file, &code) << '\n';
-      gzclose(file); return false;
+    if (!Packages.empty()) {
+      if (!readPackages()) return false;
+    } else {
+      gzFile file = gzopen(Manifest.c_str(), "rb");
+      if (!file) { errs() << "cannot read manifest: " << Manifest << '\n'; return false; }
+      std::string text;
+      char buffer[65536];
+      int count;
+      while ((count = gzread(file, buffer, sizeof(buffer))) > 0) text.append(buffer, count);
+      if (count < 0) {
+        int code;
+        errs() << "manifest read: " << gzerror(file, &code) << '\n';
+        gzclose(file); return false;
+      }
+      if (gzclose(file) != Z_OK) { errs() << "manifest close failed\n"; return false; }
+      auto parsed = json::parse(text);
+      if (!parsed) { errs() << "manifest JSON: " << toString(parsed.takeError()) << '\n'; return false; }
+      manifest = std::move(*parsed);
     }
-    if (gzclose(file) != Z_OK) { errs() << "manifest close failed\n"; return false; }
-    auto parsed = json::parse(text);
-    if (!parsed) { errs() << "manifest JSON: " << toString(parsed.takeError()) << '\n'; return false; }
-    manifest = std::move(*parsed);
     auto *root = manifest.getAsObject();
     auto *entries = root ? root->getArray("components") : nullptr;
     if (!entries) { errs() << "manifest has no components\n"; return false; }
@@ -253,9 +332,11 @@ public:
           !component->getArray("member_functions")) {
         errs() << "malformed manifest component\n"; return false;
       }
-      components[string(*component, "id")] = component;
+      if (!components.emplace(string(*component, "id"), component).second) {
+        errs() << "duplicate component ID: " << string(*component, "id") << '\n'; return false;
+      }
     }
-    for (const auto &[ident, component] : components)
+    if (packages.empty()) for (const auto &[ident, component] : components)
       for (const auto &member : *component->getArray("member_functions")) {
         auto symbol = member.getAsString();
         if (!symbol) { errs() << "malformed component member\n"; return false; }
@@ -306,6 +387,10 @@ public:
         std::string symbol = string(*item, "symbol");
         const auto &candidates = owners[symbol];
         if (candidates.empty()) {
+          if (!packages.empty()) {
+            refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
+              {"reason", "unbound selected component import"}}); continue;
+          }
           native.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
             {"kind", "native_candidate_requires_counted_U_binding"}}); continue;
         }
@@ -314,6 +399,10 @@ public:
             {"reason", "ambiguous_export_owner"}, {"candidates", array(candidates)}}); continue;
         }
         std::string exporter = *candidates.begin(), reason;
+        if (!packages.empty() && ident == exporter) {
+          refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
+            {"reason", "component import is a local member"}}); continue;
+        }
         json::Object record;
         if (!binding(*component, *item, *components.at(exporter), record, reason)) {
           refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
@@ -353,6 +442,151 @@ public:
       result["image_binding_check"] = json::Object{
         {"accepted", result.getArray("bindings")->size()}, {"refused", imageRefused},
         {"scope", "manifest contracts against supplied binary BTF; not loaded-program admission"}};
+    if (!packages.empty()) {
+      json::Array order, paths, inventory;
+      for (const auto &group : *result.getArray("dependency_order"))
+        for (const auto &ident : *group.getAsObject()->getArray("components"))
+          order.push_back(std::stoll(ident.getAsString()->str()));
+      for (unsigned index = 0; index < packages.size(); ++index) {
+        const auto &directory = packages[index];
+        std::string ident = std::to_string(index);
+        Strings entries;
+        for (const auto &[symbol, candidates] : owners)
+          if (candidates.count(ident)) entries.insert(symbol);
+        paths.push_back(directory);
+        inventory.push_back(json::Object{{"id", ident}, {"directory", directory},
+          {"member_functions", *components.at(ident)->get("member_functions")},
+          {"entry_symbols", array(entries)}});
+      }
+      result["load_order"] = std::move(order);
+      result["package_paths"] = std::move(paths);
+      result["package_components"] = std::move(inventory);
+      result["cycle_stubs"] = "stable L1 entry stubs precede publication; load every object before binding export handles";
+      result["replacement"] = "rebind exporter handle; importer programs remain loaded";
+    }
+    return true;
+  }
+  bool acceptedPackages() const {
+    for (const auto &value : *result.getArray("refused_bindings")) {
+      const auto &record = *value.getAsObject();
+      errs() << "package import refused: " << string(record, "symbol") << ": " << string(record, "reason") << '\n';
+    }
+    return result.getArray("refused_bindings")->empty();
+  }
+  bool verifyPackages() {
+    if (!image) return true;
+    auto prototype = [](e2::BtfModel &model, const std::string &symbol) -> const btf_type * {
+      auto found = model.functions.find(symbol);
+      if (found == model.functions.end() || found->second.size() != 1) return nullptr;
+      auto id = found->second.front().getInteger("btf_id");
+      return id ? model.type(model.type(*id)->type) : nullptr;
+    };
+    auto sameType = [](e2::BtfModel &left, uint32_t a, e2::BtfModel &right, uint32_t b) {
+      return left.shape(a, true) == right.shape(b, true);
+    };
+    auto sameFunction = [&](e2::BtfModel &local, const std::string &name,
+                            const std::string &source) {
+      auto *actual = prototype(local, name), *expected = prototype(*image, source);
+      return actual && expected && sameType(local, actual->type, *image, expected->type) &&
+        btf_vlen(actual) == btf_vlen(expected) && [&] {
+          for (unsigned i = 0; i < btf_vlen(actual); ++i)
+            if (!sameType(local, btf_params(actual)[i].type, *image, btf_params(expected)[i].type)) return false;
+          return true;
+        }();
+    };
+    for (unsigned index = 0; index < packages.size(); ++index) {
+      const auto &component = *components.at(std::to_string(index));
+      e2::BtfModel local(path(packages[index], "component.o"));
+      const auto *members = component.getArray("members");
+      if (!members) members = component.getArray("exports");
+      if (!members) { errs() << "package has no member interfaces\n"; return false; }
+      Strings checked;
+      for (const auto &value : *members) {
+        auto *item = value.getAsObject();
+        if (!item || string(*item, "symbol").empty() || !item->getArray("btf")) {
+          errs() << "malformed package member interface\n"; return false;
+        }
+        std::string symbol = string(*item, "symbol"), reason;
+        if (!checked.insert(symbol).second) { errs() << "duplicate package member interface: " << symbol << '\n'; return false; }
+        Versions types, shared;
+        Strings signatures = prototypes(item->getArray("btf"));
+        if (signatures.size() != 1 || !interfaceVersions(*item->getArray("btf"), types, reason) ||
+            !versions(component, shared, reason)) {
+          errs() << "invalid package member contract: " << symbol << ": " << reason << '\n'; return false;
+        }
+        json::Object record{{"symbol", symbol}, {"btf_prototype", *signatures.begin()},
+          {"interface_type_versions", object(types)}, {"shared_type_versions", object(shared)}};
+        if (!imageBinding(record, reason)) {
+          errs() << "package member refused: " << symbol << ": " << reason << '\n'; return false;
+        }
+        auto *lowerings = component.getObject("member_lowerings");
+        auto lowering = lowerings ? lowerings->getString(symbol) : std::nullopt;
+        if (lowerings && lowerings->get(symbol) && !lowering) {
+          errs() << symbol << ": malformed compiler-private member ABI\n"; return false;
+        }
+        if (!lowering) {
+          if (!sameFunction(local, symbol, symbol)) {
+            errs() << symbol << ": actual export/image BTF function type mismatch\n"; return false;
+          }
+          continue;
+        }
+        // Retain the historical indirect-pass private ABI check without raw
+        // BTF text parsing. This is a diagnostic, not an entry ABI adapter.
+        if (*lowering != "indirect-void-status-output") {
+          errs() << symbol << ": unsupported compiler-private member ABI\n"; return false;
+        }
+        auto *actual = prototype(local, symbol), *expected = prototype(*image, symbol);
+        if (!actual || !expected || actual->type || expected->type ||
+            btf_vlen(actual) != btf_vlen(expected) + 1) {
+          errs() << symbol << ": actual lowered member/source BTF function type mismatch\n"; return false;
+        }
+        for (unsigned i = 0; i < btf_vlen(expected); ++i)
+          if (!sameType(local, btf_params(actual)[i].type, *image, btf_params(expected)[i].type)) {
+            errs() << symbol << ": actual lowered member/source argument mismatch\n"; return false;
+          }
+        uint32_t output = local.resolve(btf_params(actual)[btf_vlen(expected)].type);
+        const auto *pointer = local.type(output);
+        uint32_t status = btf_is_ptr(pointer) ? local.resolve(pointer->type) : 0;
+        const auto *structure = local.type(status);
+        if (local.shape(btf_params(actual)[btf_vlen(expected)].type, true) != "ptr(struct ebpfos_indirect_result)" ||
+            !status || !btf_is_struct(structure) || local.name(status) != "ebpfos_indirect_result" ||
+            structure->size != 4 || btf_vlen(structure) != 1 ||
+            btf_member_bit_offset(structure, 0) || btf_member_bitfield_size(structure, 0)) {
+          errs() << symbol << ": compiler status-result layout mismatch\n"; return false;
+        }
+        const auto &layout = local.oneLayout("ebpfos_indirect_result");
+        if (layout.fields.size() != 1 || layout.fields.front().name != "status") {
+          errs() << symbol << ": compiler status-result field mismatch\n"; return false;
+        }
+        const auto *integer = local.type(local.resolve(btf_members(structure)[0].type));
+        if (!btf_is_int(integer) || integer->size != 4 || btf_int_bits(integer) != 32 ||
+            btf_int_offset(integer) || btf_int_encoding(integer) != BTF_INT_SIGNED) {
+          errs() << symbol << ": compiler status-result integer mismatch\n"; return false;
+        }
+      }
+      for (const auto &value : *component.getArray("member_functions"))
+        if (!checked.count(value.getAsString()->str())) {
+          errs() << "package member contract missing: " << *value.getAsString() << '\n'; return false;
+        }
+      if (const auto *imports = component.getArray("imports"))
+        for (const auto &value : *imports) {
+          const auto &item = *value.getAsObject();
+          std::string symbol = string(item, "symbol"), bridge = string(item, "bridge");
+          if (bridge.empty() || !sameFunction(local, bridge, symbol) || !sameFunction(*image, bridge, symbol)) {
+            errs() << symbol << ": actual importer/image BTF function type mismatch\n"; return false;
+          }
+          Versions expected, actual;
+          std::string reason;
+          json::Array native;
+          for (const auto &entry : image->functions.at(bridge)) native.push_back(json::Object(entry));
+          if (!interfaceVersions(*item.getArray("btf"), expected, reason) ||
+              !interfaceVersions(native, actual, reason) || expected != actual) {
+            errs() << symbol << ": actual image interface type version mismatch\n"; return false;
+          }
+        }
+    }
+    result["package_image_check"] = json::Object{{"packages", packages.size()},
+      {"scope", "source contracts and actual ELF/image BTF; not verifier admission or runtime binding"}};
     return true;
   }
   bool members(StringRef ident, std::set<std::string> &names) const {
@@ -490,17 +724,27 @@ static void retainDefinedEntryRecords(Module &module) {
 
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
+  if (!Packages.empty() && (!Manifest.empty() || !Input.empty() || !Component.empty() || !Coverage.empty())) {
+    errs() << "packages replaces manifest and is a selected-package diagnostic, not IR linking\n"; return 1;
+  }
   if (CompiledEntries && (Component.empty() || !Entries.empty() || Scalar || ScalarEntries)) {
     errs() << "compiled-entries requires a manifest component and replaces explicit/scalar entries\n"; return 1;
   }
-  if (Manifest.empty() && (!Coverage.empty() || !PlanOutput.empty() || !Component.empty() || !ImageBtf.empty())) {
+  if (Manifest.empty() && Packages.empty() && (!Coverage.empty() || !PlanOutput.empty() || !Component.empty() || !ImageBtf.empty())) {
     errs() << "manifest required for coverage, plan-out, component or image-btf\n"; return 1;
   }
   ComponentPlan plan;
-  if (!Manifest.empty()) {
+  if (!Manifest.empty() || !Packages.empty()) {
     if (!plan.read()) return 1;
     std::string path = PlanOutput;
     if (Input.empty() && path.empty()) path = Output;
+    if (!Packages.empty()) {
+      if (!plan.acceptedPackages()) {
+        if (!path.empty()) plan.write(path);
+        return 1;
+      }
+      if (!plan.verifyPackages()) return 1;
+    }
     if (!path.empty() && !plan.write(path)) return 1;
     if (Input.empty()) {
       if (path.empty()) { errs() << "plan-out required without input\n"; return 1; }

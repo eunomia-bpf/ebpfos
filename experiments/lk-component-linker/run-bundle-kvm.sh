@@ -47,7 +47,7 @@ image_btf = os.environ.get('LK_IMPORT_BTF')
 if plan['bindings'] and not image_btf:
     raise ValueError('LK_IMPORT_BTF is required to match actual typed component imports')
 if image_btf:
-    planner.verify_image(packages, Path(image_btf), root / '.build/tools/s-bpftool/bpftool')
+    plan = planner.verify_image(packages, Path(image_btf))
 (run / 'bindings.json').write_text(json.dumps(plan, indent=2) + '\n')
 packages = [packages[i] for i in plan['load_order']]
 all_entries, all_members, paths, hashes = [], [], ['object\tentries\ttimings\tmembers\n'], []

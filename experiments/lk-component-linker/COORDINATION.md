@@ -3,6 +3,24 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**Selected-package follow-up (2026-10-05):** the historical package API's deleted
+Python planner dependency is removed. C++ `link --packages FILE --plan-out JSON`
+reads directories/entry/member/interface contracts, binds published exports and
+computes dependency-first SCC/load indexes. Copied private members are not export
+owners. Add `--image-btf VMLINUX` for actual ELF/image signature, interface/shared
+layout and the historical private void/status-output checks via libbpf binary API.
+`package-plan.py` is now subprocess/JSON orchestration only; `LK_LINKER` selects
+the executable. The bundle runner records the checked C++ report.
+
+**M3/U/R/S:** manifest IR extraction remains the product handoff; selected-package
+mode only repairs the historical diagnostics, not native-context entry lowering,
+L1 publication or admission. Binary controls and the retained three-member VMA
+package check pass. Full old collection check stops at deleted package inputs;
+failure retained in `results/lk-cpp-packages-20261005/`. No new KVM/composed gain:
+retained 29 active / 32 cumulative programs, 30 admitted, 28 initially composed,
+3 global / 11 static linked members, duplication 1.071, one scope pair joined /
+zero admitted; old 50–60 / 960–1,170 ns call-plus-helper medians. R gain zero.
+
 **Compiled-entry handoff (2026-10-05):** `link.cpp --manifest ... --component ID
 --compiled-entries --input with-entries.bc --out component.bc --graph calls.tsv
 --entries-out entries.tsv` consumes R's `ebpfos.route.entry` metadata directly.

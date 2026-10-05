@@ -3,6 +3,20 @@
 Rules: [AGENTS.md](../../AGENTS.md). Results and limitations:
 [STATUS.md](STATUS.md).
 
+Current product integration is the [C++ linker](../../tools/componentizer/component_link/README.md).
+The recipes below describe the historical generated-route/ftrace diagnostics;
+their Python code producers are superseded by the compiler split in
+`bf36c005` / `c2f61029` and removed dependencies are not restored for these
+recipes. `package-plan.py` remains solely an orchestration adapter: C++
+`link --packages FILE [--image-btf VMLINUX] --plan-out JSON` now performs its
+selection, binding, load ordering and binary ELF/image checks. Build the linker
+first; `LK_LINKER` can select the executable. No direct-entry execution is
+established by package planning.
+
+`python3 experiments/lk-component-linker/test-imports.py` now orchestrates the
+C++ binary controls instead of importing retired Python producers. It accepts
+`--linker` and `--btf-versions` for separately built tools.
+
 For compiler-generated parameters, pass `--abi-debug-plugin
 .build/i-indirect/abi-debug.so` to `route.py` or `cohort.py`. This runs I's
 `ebpfos-abi-debug` after member linkage is selected and before LLVM codegen.
@@ -43,7 +57,8 @@ reserved aux argument, which the stock verifier supplies. Minimal CONFIG_NET=n
 images lack ordinary syscall test-run and return ENOTSUPP even after admission.
 The diagnostic does not measure BusyBox composition or call cost.
 
-The approved runtime path is L1 package publication. To reproduce the measured
+The historical runtime path below uses L1 publication and generated ftrace
+routes. To reproduce the measured
 two-export BusyBox package, reuse the paired cut plugins under
 `.build/lk-component-linker/cut` (the compressed U archive contains
 `u-closure-20261004/canonical-cut/{p,sections,indirect,abi,u}.so`,
@@ -171,10 +186,10 @@ LK_ADMISSION_ONLY=1 sh experiments/lk-component-linker/run-kvm.sh \
   results/lk-recheck-pinned
 sh experiments/lk-component-linker/run-kvm.sh \
   .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage results/lk-recheck-timing
-python3 tools/componentizer/component_link/plan.py \
+.build/lk-component-linker/link \
   --manifest experiments/m3-components/manifest.json.gz \
   --coverage results/u-closure-20261004/canonical-cut/coverage.tsv \
-  --out results/lk-recheck-plan.json
+  --plan-out results/lk-recheck-plan.json
 ```
 
 The KVM runner uses the existing U syscall-global-data libbpf archive. It

@@ -66,6 +66,33 @@ is also accepted for that plan-only mode. `--coverage` is optional and needs
 facts, never linked admissions. Without it, census selections/counts are empty;
 the full import graph is still resolved.
 
+For selected packages already on disk, the same C++ planner accepts a directory
+list directly:
+
+```sh
+.build/lk-component-linker/link --packages packages.txt --plan-out bindings.json
+.build/lk-component-linker/link --packages packages.txt --image-btf matching-vmlinux \
+  --plan-out checked-bindings.json
+```
+
+This diagnostic mode replaces `--manifest` and does not extract IR. It reads
+`entries.tsv`, optional `members.tsv`, `interfaces.json` and optional
+`component-contract.json` itself. Only published entry symbols can bind an
+import; copied private members in different packages are not competing exports.
+Unbound/local imports, duplicate exports and unequal contracts are refused.
+`load_order` indexes the directory list in dependency-first order; cyclic SCCs
+remain stub-first schedules, and replacement rebinds the exporter handle.
+
+With `--image-btf`, selected packages also check **actual ELF** member and import
+bridge signatures with libbpf's binary API, native interface/shared layout
+versions, and the historical void/status-output private ABI's exact original
+arguments and signed 32-bit status layout. Other private ABI changes are refused.
+`package_image_check` records successful diagnostics; none of these checks loads
+or admits a program. The historical `package-plan.py` API is now subprocess/JSON
+orchestration only, with no dependency on the deleted planner or text BTF parser.
+Its runner still uses the former diagnostic route, not the direct-entry product
+path. Override `LK_LINKER` to use a different built executable.
+
 For input containing R's C++-emitted entries, select them by their structured
 LLVM metadata instead of creating entry-name files or parsing IR text:
 
@@ -192,3 +219,5 @@ then run `python3 tools/componentizer/component_link/test-image.py --linker
 Entry integration controls use the actual C++ plugin:
 `python3 tools/componentizer/component_link/test-entries.py --linker
 .build/lk-component-linker/link --entry-plugin .build/i-indirect/route_entry.so`.
+Selected-package controls: `python3 tools/componentizer/component_link/test-packages.py
+--linker .build/lk-component-linker/link --btf-versions BUILD-DIR/btf-versions`.

@@ -7,6 +7,45 @@ remain historical diagnostics after `bf36c005` / `c2f61029`; they do not
 establish the new L1 direct-entry product path. The full linked cohort remains
 unfinished.
 
+## Selected-package planning and ELF checks in C++ (2026-10-05)
+
+The historical `package-plan.py` still imported deleted `component_link/plan.py`.
+`link.cpp --packages FILE --plan-out JSON` now reads selected package directories,
+entry/member tables, interface contracts and component type versions itself. It
+uses the same C++ symbol/type/version binding and dependency-first SCC planner.
+Only published entries are binding targets; copies of a private member in several
+packages do not create competing exports. Unbound/local imports, duplicate
+exports and contract mismatches stop planning. The report includes each package's
+entry/member inventory and load indexes. Cycles remain stub-first schedules;
+replacement rebinds the exporter rather than reloading importers.
+
+With `--image-btf`, C++ also checks actual member/import-bridge ELF BTF, source
+interface/shared versions against the supplied image, and the observed private
+void/status-output ABI. That diagnostic must preserve every source argument and
+exactly one writable output pointing to the signed 32-bit `status` field at offset
+zero; other/private unknown forms are refused. The Python module now only writes
+the directory list, invokes C++, and reads JSON. It imports neither the deleted
+planner nor the regex-based BTF/member parsers. The historical bundle runner saves
+the checked C++ report. Its generated/ftrace execution path remains historical.
+
+Clang/LLVM **18.1.3** host controls pass for selected exports versus copied members,
+cyclic load order, unbound/local imports, unequal contracts, actual bridge/member
+signatures, bool encoding, missing member contracts and status-layout/argument
+refusals. Prior manifest/image controls pass. The retained three-member/two-entry
+VMA package passes the ELF/image check against frozen #15 vmlinux. Checking the
+old eleven-package list stops at deleted package-0 inputs; that raw failure is
+preserved, with no full-collection check claimed. Raw diagnostics:
+`results/lk-cpp-packages-20261005/`. The old import test also failed on a deleted
+route-generator dependency; its raw failure is retained. `test-imports.py` now
+orchestrates the C++ binary controls instead. No new KVM run, admission or timing.
+
+Retained KVM metrics: **29 active / 32 cumulative component programs**, **30
+admitted sources**, **28 initially composed**; 14 linked members (3 global / 11
+static), duplication **15/14 = 1.071**, one native scope pair joined / zero
+admitted. Historical call-plus-helper medians remain **50–60 ns copied /
+960–1,170 ns L1**. Independent R end-to-end running-count gain: **zero**. The
+compiler's L1 context/status entry lowering and full linked cohort remain open.
+
 ## Preserve the C++ compiler's component entries (2026-10-05)
 
 An actual R entry-plugin fixture reproduced a linker defect: manifest
