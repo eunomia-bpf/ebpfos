@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Host reporting regressions; these fixtures are not KVM execution evidence."""
+
+from pathlib import Path
+import runpy
+import unittest
+
+REPORT = runpy.run_path(str(Path(__file__).with_name("record-unified-round.py")))
+LOG = """smp: Brought up 1 node, 4 CPUs
+UNIFIED_STOCK_LOADED symbol=running
+UNIFIED_PUBLISHED symbol=running
+COMPOSED_ENABLED symbol=running
+COMPOSED_PROVIDER symbol=running compiled_calls=3 fallback=0 native_imports=0 provider=1 epoch=1
+COMPOSED_REJECT symbol=load_failed rc=-13
+COMPOSED_RESULT selected=2 substituted=1 exercised=1 compiled_calls=3 fallbacks=0 native_imports=0 trace_calls=10 first_divergence=-1
+COMPOSED_GUEST_EXIT 0
+"""
+
+
+def row(name, stage="", failure=""):
+    return {"function": name, "first_failure_stage": stage,
+            "first_failure": failure}
+
+
+class UnifiedReportTest(unittest.TestCase):
+    def test_only_installed_working_entries_count(self):
+        log = LOG.replace("COMPOSED_ENABLED", "UNIFIED_STOCK_LOADED symbol=not_installed\nUNIFIED_PUBLISHED symbol=not_installed\nCOMPOSED_ENABLED")
+        rows = [row("running"), row("code_failed", "codegen", "llvm_error"),
+                row("load_failed"), row("not_installed")]
+        outcomes, summary = REPORT["summarize"](rows, [r["function"] for r in rows], log)
+        self.assertEqual(summary["running"], 1)
+        self.assertEqual([r["first_failure_stage"] for r in outcomes],
+                         ["", "codegen", "load", "substitute"])
+        self.assertEqual(sum(c["functions"] for c in summary["clusters"]), 3)
+        self.assertIn("End-to-end running: 1/4", REPORT["render"](summary, "test", "raw"))
+
+    def test_census_table_cannot_become_headline(self):
+        with self.assertRaisesRegex(ValueError, "legacy census"):
+            REPORT["summarize"]([{"function": "running", "verified": "pass"}],
+                                ["running"], LOG)
+        old_log = "\n".join(line for line in LOG.splitlines() if not line.startswith("UNIFIED_"))
+        _, summary = REPORT["summarize"]([row("running")], ["running"], old_log)
+        self.assertEqual(summary["running"], 0)
+
+    def test_fallback_or_output_failure_has_no_credit(self):
+        for log in (LOG.replace("fallback=0", "fallback=1").replace("fallbacks=0", "fallbacks=1"),
+                    LOG.replace("first_divergence=-1", "first_divergence=0")):
+            _, summary = REPORT["summarize"]([row("running")], ["running"], log)
+            self.assertEqual(summary["running"], 0)
+            self.assertEqual(summary["clusters"][0]["stage"], "workload")
+
+    def test_incomplete_cohort_or_guest_not_published(self):
+        with self.assertRaisesRegex(ValueError, "canonical cohort"):
+            REPORT["summarize"]([row("running")], ["running", "missing"], LOG)
+        with self.assertRaisesRegex(ValueError, "no end-to-end"):
+            REPORT["summarize"]([row("running")], ["running"], "smp: Brought up 1 node, 4 CPUs")
+
+    def test_supporting_provider_does_not_inflate_cohort(self):
+        log = LOG.replace("COMPOSED_RESULT", "COMPOSED_ENABLED symbol=dependency\nCOMPOSED_RESULT")
+        log = log.replace("substituted=1", "substituted=2")
+        _, summary = REPORT["summarize"]([row("running")], ["running"], log)
+        self.assertEqual(summary["running"], 1)
+        self.assertEqual(summary["guest_substituted"], 2)
+
+    def test_split_enable_record_and_inconsistent_total(self):
+        log = LOG.replace("COMPOSED_ENABLED symbol=running\n", "")
+        _, summary = REPORT["summarize"]([row("running")], ["running"], log)
+        self.assertEqual(summary["running"], 1)
+        with self.assertRaisesRegex(ValueError, "provider list"):
+            REPORT["summarize"]([row("running")], ["running"],
+                                log.replace("substituted=1", "substituted=2"))
+
+    def test_native_unified_build_table_and_unfinished_phase(self):
+        rows = REPORT["build_outcomes"]([
+            {"function": "running", "stage": "built", "reason": ""},
+            {"function": "signature", "stage": "btf_signature", "reason": "missing BTF FUNC"}])
+        _, summary = REPORT["summarize"](rows, ["running", "signature"], LOG)
+        self.assertEqual(summary["running"], 1)
+        self.assertEqual(summary["clusters"][0]["stage"], "entry")
+        with self.assertRaisesRegex(ValueError, "no final outcome"):
+            REPORT["build_outcomes"]([{"function": "running", "stage": "prepared", "reason": ""}])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Classify inventory forms through the same constraint binder and MC lifter as P.
 #include "asm_lifter.h"
+#include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Support/Base64.h"
 #include "llvm/Support/Error.h"
@@ -72,6 +74,13 @@ static void probe(const std::vector<std::string> &fields) {
   }
   LLVMContext context;
   Module module("mc-form-probe", context);
+  // Typed effect declarations need the same debug compile-unit context as
+  // real linked IR. This probe still uses synthetic operands; P repeats its
+  // operand/provenance checks on the real source before emitting BPF.
+  DIBuilder debug(module);
+  auto *file = debug.createFile("mc-form-probe", "");
+  debug.createCompileUnit(dwarf::DW_LANG_C11, file, "mc-form-probe", false, "", 0);
+  debug.finalize();
   GlobalVariable *gsGlobal = nullptr;
   if (StringRef(body).contains("%gs:")) {
     // Probe the MC opcode with a valid per-CPU memory operand. The real pass

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Print the FUNC names that the matching image can resolve as typed imports.
 #include <bpf/btf.h>
+struct bpf_ebpfos_field_access;
 #include <bpf/libbpf.h>
 #include <linux/btf.h>
 #include <stdio.h>

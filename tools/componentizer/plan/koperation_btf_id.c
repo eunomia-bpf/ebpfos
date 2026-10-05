@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <bpf/btf.h>
+struct bpf_ebpfos_field_access;
 #include <bpf/libbpf.h>
 #include <linux/btf.h>
 #include <stdbool.h>

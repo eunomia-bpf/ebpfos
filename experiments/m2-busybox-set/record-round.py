@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record one complete canonical BusyBox compiler and KVM verifier census."""
+"""Archive a legacy canonical compiler and synthetic-entry verifier census."""
 
 import argparse
 import base64
@@ -10,14 +10,12 @@ import json
 from pathlib import Path
 import re
 import subprocess
-import sys
 
 from canonical import LANE, digest, selection
+from guest_results import enabled_from_log
 
 
 ROOT = LANE.parents[1]
-sys.path.insert(0, str(ROOT / "runtime"))
-from select_verified_routes import enabled_from_log  # noqa: E402
 FORM_KEYS = ("kind", "asm_or_intrinsic_b64", "constraints_b64",
              "signature_b64", "side_effect", "call_kind")
 SECTIONS = ("__jump_table", "__bug_table", ".altinstructions",
@@ -268,10 +266,13 @@ def main():
             f"{native_sites}"
             f"{len(guests)} four-vCPU KVM batches; raw `{run.relative_to(ROOT)}`. "
             "Arena compat isolates; it does not verify.\n")
-    status = LANE / "STATUS.md"
+    # Synthetic-entry admission is no longer the end-to-end headline.
+    status = ROOT / "docs/history/m2-busybox-two-pipeline-20261005.md"
+    line = line.replace("(residue/", "(../../experiments/m2-busybox-set/residue/")
+    line = line.replace("(hubs/", "(../../experiments/m2-busybox-set/hubs/")
     existing = status.read_text()
     if any(row.startswith(f"- `{landing[:12]}`") for row in existing.splitlines()):
-        raise SystemExit("this landing already has a STATUS.md round")
+        raise SystemExit("this landing already has a legacy diagnostic round")
     with status.open("a") as stream:
         stream.write(line)
     print(f"landing={landing[:12]} functions={len(names)} bpf={compiled} "

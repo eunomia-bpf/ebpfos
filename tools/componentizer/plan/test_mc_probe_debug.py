@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Regression for the inventory XADD16 abort without a debug compile unit."""
+
+import base64
+from pathlib import Path
+import shlex
+import subprocess
+import tempfile
+import unittest
+
+
+class ProbeDebugTest(unittest.TestCase):
+    def test_word_effect_and_rejected_constraint(self):
+        source = Path(__file__).with_name("mc_form_probe.cpp")
+        with tempfile.TemporaryDirectory(prefix="mc-probe-debug-") as directory:
+            probe = Path(directory) / "probe"
+            flags = subprocess.check_output([
+                "llvm-config", "--cxxflags", "--ldflags", "--libs",
+                "core", "mc", "mcparser"], text=True)
+            subprocess.run(["clang++", str(source), "-o", str(probe),
+                            *shlex.split(flags), "-Wl,-z,defs"], check=True)
+            encode = lambda text: base64.b64encode(text.encode()).decode()
+            asm = encode("xaddw $0, %gs:$1")
+            signature = encode("i16 (ptr, i16, ptr)")
+            good = "=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}"
+            rows = ["\t".join((ident, asm, encode(constraints), signature, "1", "call"))
+                    for ident, constraints in (("1", good),
+                                                ("2", good.replace("=r", "={made_up}")))]
+            result = subprocess.run([str(probe)], input="\n".join(rows) + "\n",
+                                    text=True, capture_output=True, check=True)
+            verdicts = [line.split("\t") for line in result.stdout.splitlines()]
+            self.assertEqual(verdicts[0][:2], ["1", "yes"])
+            self.assertIn("XADD16", verdicts[0][2])
+            self.assertEqual(verdicts[1][:2], ["2", "no"])
+
+
+if __name__ == "__main__":
+    unittest.main()
