@@ -17,8 +17,9 @@ A JSON configuration supplies:
   passes selected numeric IDs back to that executable.
 - Optional `cut_authority` and required `program_type` (`SYSCALL` or
   `RAW_TRACEPOINT`) make a provisional cut, run U's C++ BTF authority tool,
-  then re-cut with its permitted native imports. Build the tool with
-  `tools/componentizer/imports/build-cut-register.sh`. Optional
+  then re-cut with its permitted native imports. `prepare_unified.py
+  --build-cut-authority --program-type RAW_TRACEPOINT` builds both the
+  splitter and authority tool from one pinned C++ revision. Optional
   `field_ownership` makes the same C++ tool emit per-program field files from
   the final cut; the guest receives their directory as `UNIFIED_FIELD_DECLS`.
   The raw tracepoint hook currently has no generated native kfunc set, so its

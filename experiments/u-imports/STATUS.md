@@ -1,6 +1,5 @@
 # U status (2026-10-05)
-- The section pass drops metadata, selects CPU alternatives and lowers scalar
-  `EX_TYPE_UACCESS` loads. Raw: `results/u-sections-20261003/`.
+- The section pass drops metadata, selects CPU alternatives and lowers scalar `EX_TYPE_UACCESS` loads; raw `results/u-sections-20261003/`.
 - The per-function cut began at 855 compiled / 140 admitted, versus 265 / 95
   for whole closure. See `CLOSURE-CUT.md`.
 - One generated syscall-hook kfunc set accepts BTF-qualified const arguments
@@ -16,8 +15,8 @@
 - Kernel `e07ffd605` adds declared scalar field rights through the standard
   BTF checker. A four-vCPU guest admitted one write and rejected a pointer
   write. See `FIELD-ACCESS-LOAD.md`; raw `results/u-field-access-20261005/`.
-- C++ authority emits BTF registration, import status and M3 field rows.
-  Indirect targets use fallback/provider binding. `CUT-AUTHORITY-CPP.md`.
+- C++ authority emits BTF registration, import status and M3 field rows;
+  indirect targets use fallback/provider binding. See `CUT-AUTHORITY-CPP.md`.
 - Matching-layout BTF IDs grew candidates from 381/153 to 423/160
   rows/programs; a four-vCPU guest loaded a generated file. Raw:
   `results/u-field-handoff-20261005/`.
@@ -32,9 +31,10 @@
 - Indirect declarations now enter C++ import resolution; a three-root image
   check found 51 candidates versus 2, with 1/3 built in both versions. Raw:
   `results/u-indirect-authority-20261005/`.
-- A pinned C++ recipe build emitted 1,507 raw-hook import candidates, zero
-  registrations and the same 423/160 field rows/programs. Raw:
-  `results/u-authority-recipe-20261005/`.
-- Full unified checkpoint is 778 built, with admitted/composed unmeasured;
+- A pinned C++ recipe builds splitter and authority together. Full recorded
+  cut: 1,507 raw-hook imports, zero registrations, 423/160 field rows/programs.
+  A three-root paired build matched 51 candidates and 1/3 objects. Raw:
+  `results/u-authority-paired-20261005/`.
+- Full unified checkpoint is 776 built, with admitted/composed unmeasured;
   historical exact-image cut is 891/224. Next: install generated registration
   in the matching kernel image and measure the full direct-entry KVM round.

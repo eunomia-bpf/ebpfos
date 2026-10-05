@@ -17,6 +17,8 @@ PASSES = {
 def prepare(args):
     build = args.build.resolve()
     build.mkdir(parents=True, exist_ok=True)
+    if not args.build_cut_authority and not args.splitter:
+        raise ValueError('--splitter is required without --build-cut-authority')
     revision = subprocess.check_output(['git', 'rev-parse', args.revision], cwd=ROOT, text=True).strip()
     # Copy whole committed files. Never interpret or edit source/IR text.
     def copy(source, name):
@@ -42,7 +44,7 @@ def prepare(args):
         'input': str(canonical / 'linked-ir.bc'), 'btf': str(canonical / 'vmlinux'),
         'cohort': str(args.cohort.resolve()), 'jobs': args.jobs,
         'entry_plugin': plugin('route_entry'), 'native_abi_plugin': plugin('route_native_abi'),
-        'splitter': str(args.splitter.resolve()),
+        'splitter': str(args.splitter.resolve()) if args.splitter else None,
         'native_addresses': str(canonical / 'native-addresses.tsv'),
         'native_btf_functions': str(args.native_btf_functions.resolve()),
         'kop_ids': str(canonical / 'koperation-ids-complete.tsv'),
@@ -66,9 +68,20 @@ def prepare(args):
             raise ValueError('--build-cut-authority requires --program-type')
         source_root = Path('cut-authority-src/tools')
         for source in ('componentizer/imports/cut_authority.cpp',
-                       'ownership/btf_model.cpp', 'ownership/btf_model.h'):
+                       'ownership/btf_model.cpp', 'ownership/btf_model.h',
+                       'componentizer/whole_kernel/split.cpp'):
             (build / source_root / source).parent.mkdir(parents=True, exist_ok=True)
             copy('tools/' + source, source_root / source)
+        splitter = build / 'cut-splitter'
+        split_flags = subprocess.check_output(
+            ['llvm-config', '--cxxflags', '--ldflags', '--libs',
+             'core', 'irreader', 'bitwriter', 'transformutils', 'ipo'],
+            text=True).split()
+        with (build / 'cut-splitter-build.log').open('w') as log:
+            subprocess.run(['nice', '-n', '10', 'clang++', '-O2',
+                            build / source_root / 'componentizer/whole_kernel/split.cpp',
+                            '-o', splitter, *split_flags, '-Wl,-z,defs'],
+                           stdout=log, stderr=log, check=True)
         authority = build / 'cut-authority'
         flags = subprocess.check_output(
             ['llvm-config', '--cxxflags', '--ldflags', '--libs', 'support'],
@@ -85,7 +98,8 @@ def prepare(args):
                             '-o', authority, *flags, '-std=c++17',
                             '-l:libbpf.so.1', '-lelf', '-lz'],
                            stdout=log, stderr=log, check=True)
-        cfg.update(cut_authority=str(authority), program_type=args.program_type)
+        cfg.update(splitter=str(splitter), cut_authority=str(authority),
+                   program_type=args.program_type)
         if args.field_ownership:
             cfg['field_ownership'] = str(args.field_ownership.resolve())
     elif args.program_type or args.field_ownership:
@@ -99,7 +113,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--splitter', type=Path, required=True)
+    parser.add_argument('--splitter', type=Path)
     parser.add_argument('--native-btf-functions', type=Path, required=True)
     parser.add_argument('--cohort', type=Path, default=ROOT / 'experiments/m2-busybox-set/canonical-executed.tsv')
     parser.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261004-f696333e3'))

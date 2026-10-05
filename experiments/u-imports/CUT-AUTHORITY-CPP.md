@@ -178,3 +178,13 @@ identical to the earlier C++ result. Raw build and tables:
 `.build/u-authority-recipe/`. This builds tables only; the latest complete
 unified compiler checkpoint is now **778/1,031** objects, with stock
 admission and composed execution still unmeasured.
+
+The recipe now builds `split.cpp` from that same committed revision too.
+Previously an external splitter binary could omit indirect inventory imports
+that the pinned C++ authority tool would otherwise classify. On the same
+three-root matching-image cohort, the paired binaries were byte-identical to
+the separately tested ones, the authority and field tables matched byte for
+byte, and the result remained **51 candidates / 1 of 3 objects built**.
+`notifier_call_chain` and `filp_flush` still stop at an unavailable source-less
+target. Raw: `results/u-authority-paired-20261005/`. This is a host compiler
+check; no stock-verifier admission or composed execution was measured.
