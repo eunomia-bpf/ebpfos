@@ -57,9 +57,10 @@ cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 sha256sum "$work/bzImage" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
-for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault context-hold context-next context-fault owned-return owned-omit owned-fault owned-recapture owned-step owned-hold owned-borrowed owned-leak owned-wrong-map owned-wrong-map-fault nullable nonnull nullable-unchecked; do
+for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault context-hold context-next context-fault owned-return owned-omit owned-fault owned-recapture owned-step owned-hold owned-borrowed owned-leak owned-wrong-map owned-wrong-map-fault nullable nonnull nullable-unchecked nullable-caller; do
     case "$mode" in
         nullable) flags=-DS_SLOT_NULLABLE ;;
+        nullable-caller) flags='-DS_SLOT_NULLABLE -DS_SLOT_NULLABLE_CALLER' ;;
         nullable-unchecked) flags='-DS_SLOT_NULLABLE -DS_SLOT_NULLABLE_UNCHECKED' ;;
         nonnull) flags='-DS_SLOT_NULLABLE -DS_SLOT_NONNULL' ;;
         provider) flags= ;;

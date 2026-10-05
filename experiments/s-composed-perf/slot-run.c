@@ -362,6 +362,22 @@ static void nullable_calls(void)
     require(!counted.invocation_entries && !counted.active_invocations, "stale nullable entry never runs");
     negative_load("/nullable-unchecked.o", "invalid mem access", "nullable-unchecked");
     puts("S_SLOT_NULLABLE_PASS nullable=1000 nonnull=1000 null_rejects=1000 scalar_mask_rejects=1000 rollback=ESTALE active=0");
+    struct provider caller = load("/nullable-caller.o", 1);
+    require(!publish_at(&caller, S_SLOT_OBJECT + 7, 2, 3), "nullable caller publish");
+    request.mode = 3;
+    require(!ioctl(device, S_SLOT_NULLABLE_CHECK, &request), "NULL bitmap and full-width caller coexist");
+    request.mode = 4;
+    require(!ioctl(device, S_SLOT_NULLABLE_CHECK, &request), "missing caller first fault without replay");
+    request.mode = 5;
+    require(!ioctl(device, S_SLOT_NULLABLE_CHECK, &request), "caller upper bits preserved");
+    require(publish_at(&nonnull, S_SLOT_OBJECT + 7, 2, 4) == -1 && errno == ESTALE,
+            "stale nonnull replacement preserves nullable caller contract");
+    request.mode = 3;
+    require(!ioctl(device, S_SLOT_NULLABLE_CHECK, &request), "nullable caller contract after rollback");
+    counted = info(&caller);
+    require(counted.invocation_entries == 4000 && !counted.active_invocations,
+            "nullable caller and fault accounting");
+    puts("S_SLOT_NULLABLE_CALLER_PASS native_equal=2000 missing_caller=ENODATA:1000 wrong_upper_bits=EPROTO:1000 rollback=ESTALE entries=4000 active=0 replay=0");
 }
 static void owned_pointer_calls(void)
 {

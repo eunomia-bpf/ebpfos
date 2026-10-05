@@ -17,6 +17,100 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Match the full caller entry service ABI (2026-10-05)
+
+`route_binding.cpp` assigned service integer widths by parameter position:
+positions two and six were 64 bits, all others 32. Consequently it rejected
+the valid **seventh, 64-bit logical caller** of
+`ebpfos_component_typed_enter_caller_args`. Native functions containing LLVM
+`returnaddress` silently kept the legacy blanket NULL guard even when the
+matching kernel exposed the NULL-aware caller API. The new regression fails
+with `legacy-nonnull` before the fix. The compiler now compares every
+binary-BTF parameter against the corresponding **emitted LLVM parameter
+type**, preserving argument count, pointer kind and integer width checks.
+All **nine host binding tests** pass, including a nullable pointer call that
+uses the seven-argument service, passes the bitmap and logical caller, and
+records **two compiled / zero fallback** calls. Host mocks remain compiler
+diagnostics, not KVM execution evidence. No kernel or verifier change is needed.
+
+**R / I handoff:** use the unchanged
+[native binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and rebuild compiler plugins and native bridges. Caller-capturing functions
+should now report `null_contract: "published-export"` with matching new
+runtime BTF. Ordinary six-argument bindings were already selected correctly;
+this fix does not claim to remove `sigaction_compat_abi`'s 17 fallbacks from
+an old, unrecompiled image. The full native signature, separate fault/result,
+epoch, drain and rollback interfaces remain unchanged.
+
+**Stock KVM:** Linux **7.1.8 #73**, LLVM **18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO, four vCPUs / 3 GiB, HPET. All **46 positive fixture loads
+/ six expected verifier rejections** pass. The new native C diagnostic uses
+the real seven-argument L1 API and a stock-checked global export that queries
+the caller. It executes **2,000 native-equal calls** with mixed NULL/non-null
+pointer arguments and a full-width caller value; it checks **1,000 ENODATA
+first faults** without caller metadata and **1,000 EPROTO faults** when only
+the caller's upper bits differ. Stale non-null publication preserves the
+nullable caller contract. Exact **4,000 entries**, zero active leases and no
+fault replay. This KVM fixture calls L1 directly; the compiler-generated
+native caller bridge itself is exercised by the host test, not this guest.
+Prior pointer ownership, retained steps, recursion, statistics, both
+**262,144-call** native backends, drain and rebind checks pass. Referenced
+result drain is **203.810 ms**, closed EAGAIN, stale ESTALE, ownership balanced.
+
+Image SHA-256:
+`21954d3c365469e741daa68f8427d889041afc72d84a168162e25f19d2a135bd`.
+The frozen S L1 runtime and stock verifier/BTF decoder match the preceding
+NULL-aware entry image; only diagnostic fixtures change. This snapshot still
+excludes the later shared effect-authority and linked-export-tag changes.
+No removed Python generator is restored or called; Python only runs tests
+and reports logs. Raw compiler failure/success, KVM logs, sources and timing
+are archived in `results/s-caller-entry-20261005.tar.gz`. One active S kernel
+source/build pair is reused; images and IR remain outside results.
+
+**Timing on the same image**, median paired slopes in ns/call:
+
+| Path or isolated stage | Cost |
+| --- | ---: |
+| Native tiny body | 6.908 |
+| In-program linked tiny body | 5.217 |
+| Legacy global / context lease | 29.115 / 45.643 |
+| NULL-aware global / context lease | **27.922 / 46.652** |
+| Gate / epoch | 9.736 |
+| Invocation accounting | 11.985 |
+| Stock callbacks, direct / indirect | 6.182 / 6.033 |
+| Result / step scope | 6.506 |
+| JIT body | 6.707 |
+
+Eight checked 2,048/4,096-call sub-batches per sample, alternating API order,
+two warmups and 31 retained pairs. HPET stays selected and each backend has
+**3,244,032 exact entries / zero active leases**, zero timing failures,
+fallbacks and entry attach links. Paired NULL-aware minus legacy medians are
+**-1.383 ns global / +1.170 ns context**, with p10–p90 ranges
+**-12.225–9.342 / -10.637–10.715 ns**. No measurable six-argument API regression
+or speedup is established. The compiler matcher fix does not change this
+kernel path; the seven-argument caller variant is not separately timed.
+Accounting remains the largest isolated stage. Stages are not additive
+attribution; compiler bridge counters, pointer bitmap construction, native
+call-site patch/jump and return-only cost are not separately measured. The
+historical **13–14 ns** Linux-callee control is a different workload.
+
+Both guest and archived canonical models remain **976/1,031 (+0)**, with
+28 non-struct pointer results, nine aggregate returns and 18 absent FUNCs.
+Stock `btf_find_kptr` accepts STRUCT pointees only; stock
+`btf_distill_func_proto` rejects struct/union returns. The stock struct_ops
+return rule also requires an unmodified referenced pointer with the exact
+return BTF type. None permits returning scalar addresses as pointers.
+The latest completed R round remains **758 emitted / 17 admitted and bound /
+15 exercised / 14 clean running**, **989 compiled calls / 17 fallbacks**,
+identical BusyBox output on the **1,020-function a306** cohort. All accepted
+objects reload/bind, so accepted-set load/attach failures are **zero**.
+Source/guest: `results/r-unified-a306-20261005.tar.gz`; report:
+[`runtime/NATIVE-COHORT.md`](../../runtime/NATIVE-COHORT.md#latest-completed-round-a306306fe-2026-10-05).
+This compiler correction fixes the observed host entry exclusion; main
+**compiled/admitted/composed/running counts move +0** until a rebuilt round
+exercises it. Per-call timing movement is within noise, with no causal gain
+claimed.
+
 ### Same-image timing of the NULL-aware entry (2026-10-05)
 
 The generalized slot and native lease/fault interface are already pushed;

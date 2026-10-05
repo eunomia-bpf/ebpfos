@@ -37,6 +37,10 @@ __attribute__((noinline)) void effect(long n) { observed = n; }
 void compiled_effect(long n) { observed = n; }
 __attribute__((noinline)) int *pointer(int *p) { return p; }
 int *compiled_pointer(int *p) { return p; }
+__attribute__((noinline)) long logical_caller(int *p) {
+    return (p ? *p : 0) + (__builtin_return_address(0) != 0);
+}
+long compiled_logical_caller(int *p) { return (p ? *p : 0) + 1; }
 __attribute__((noinline)) void four_pointers(void *a, void *b, void *c, void *d) {
     observed = (uintptr_t)a + (uintptr_t)b + (uintptr_t)c + (uintptr_t)d;
 }
@@ -214,6 +218,52 @@ int ebpfos_component_typed_enter_args(void *slot, uint64_t role, uint32_t id,
         value = ctypes.c_int(43)
         self.assertEqual(call(ctypes.byref(value)), ctypes.addressof(value))
         self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 2)
+
+    def test_nullable_caller_service_preserves_seventh_word_argument(self):
+        runtime = self.work / 'caller-runtime.c'
+        runtime.write_text(SOURCE + r'''
+uint64_t observed_null_args, observed_caller;
+int ebpfos_component_typed_enter_caller(void *slot, uint64_t role, uint32_t id,
+    struct ebpfos_component_call *call, void **entry, unsigned long caller) {
+    observed_caller = caller;
+    return ebpfos_component_typed_enter(slot, role, id, call, entry);
+}
+int ebpfos_component_typed_enter_args(void *slot, uint64_t role, uint32_t id,
+    struct ebpfos_component_call *call, void **entry, uint64_t null_args) {
+    observed_null_args = null_args;
+    return ebpfos_component_typed_enter(slot, role, id, call, entry);
+}
+int ebpfos_component_typed_enter_caller_args(void *slot, uint64_t role, uint32_t id,
+    struct ebpfos_component_call *call, void **entry, uint64_t null_args,
+    unsigned long caller) {
+    observed_caller = caller;
+    return ebpfos_component_typed_enter_args(slot, role, id, call, entry, null_args);
+}
+''')
+        run('clang', '-O1', '-g', '-c', runtime, '-o', runtime.with_suffix('.o'))
+        run('pahole', '-J', runtime.with_suffix('.o'))
+        source = self.work / 'source.bc'
+        original, saved = source.read_bytes(), self.env
+        try:
+            run('clang', '-O1', '-g', '-fPIC', '-emit-llvm', '-c', runtime, '-o', source)
+            self.env = {**saved, 'EBPFOS_ROUTE_RUNTIME_BTF': str(runtime.with_suffix('.o'))}
+            lib, info = self.emit('logical_caller')
+        finally:
+            source.write_bytes(original)
+            self.env = saved
+        self.assertEqual(info['null_contract'], 'published-export')
+        self.bind(lib, info, 'compiled_logical_caller')
+        call = getattr(lib, info['native_call'])
+        call.argtypes, call.restype = [ctypes.POINTER(ctypes.c_int)], ctypes.c_long
+        self.assertEqual(call(None), 1)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, 'observed_null_args').value, 1)
+        self.assertNotEqual(ctypes.c_uint64.in_dll(lib, 'observed_caller').value, 0)
+        value = ctypes.c_int(43)
+        self.assertEqual(call(ctypes.byref(value)), 44)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, 'observed_null_args').value, 0)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 2)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 0)
+        self.assertIsNone(ctypes.c_void_p.in_dll(lib, 'active').value)
 
     def test_native_binding_emits_in_normal_clang_pipeline(self):
         (self.work / 'cohort').write_text('wide\n')

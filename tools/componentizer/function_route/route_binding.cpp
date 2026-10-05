@@ -54,17 +54,22 @@ static void nativeTarget(Function &generated,const Function &source) {
   for (auto kind:{Attribute::NoImplicitFloat,Attribute::NoRedZone})
     if (source.hasFnAttribute(kind)) generated.addFnAttr(kind);
 }
-static bool service(ebpfos::BTF &btf,StringRef name,std::initializer_list<unsigned> kinds) {
+static bool service(ebpfos::BTF &btf,StringRef name,std::initializer_list<Type *> parameters) {
   auto ids=btf.find(BTF_KIND_FUNC,name);
   if (ids.size()!=1) return false;
   auto *prototype=btf.type(btf.type(ids.front())->type);
-  if (!prototype || !btf_is_func_proto(prototype) || btf_vlen(prototype)!=kinds.size() ||
+  if (!prototype || !btf_is_func_proto(prototype) || btf_vlen(prototype)!=parameters.size() ||
       btf.scalarSize(prototype->type)!=4) return false;
   unsigned i=0;
-  for (auto kind:kinds) {
+  // Check the emitted C ABI, rather than assigning widths by position.
+  // The NULL-aware caller API has two final word arguments, not one.
+  for (auto *parameter:parameters) {
     auto *type=btf.type(btf.strip(btf_params(prototype)[i++].type));
-    if (!type || btf_kind(type)!=kind) return false;
-    if (kind==BTF_KIND_INT && type->size!=((i==2 || i==6) ? 8u : 4u)) return false;
+    if (!type) return false;
+    if (parameter->isPointerTy()) {
+      if (!btf_is_ptr(type)) return false;
+    } else if (!parameter->isIntegerTy() || !btf_is_int(type) ||
+               type->size*8!=parameter->getIntegerBitWidth()) return false;
   }
   return true;
 }
@@ -82,14 +87,14 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
     const char *runtimePath=std::getenv("EBPFOS_ROUTE_RUNTIME_BTF");
     ebpfos::BTF btf(runtimePath ? runtimePath : path);
     if (!btf.data) report_fatal_error(Twine(btf.error));
+    auto &context=module.getContext();auto *pointer=PointerType::getUnqual(context);
+    auto *word=Type::getInt64Ty(context);auto *status=Type::getInt32Ty(context);
     auto scopes=btf.find(BTF_KIND_STRUCT,"ebpfos_component_call");
     if (scopes.size()!=1 || !btf.type(scopes.front())->size)
       report_fatal_error("typed_binding_l1_call_scope_missing");
-    if (!service(btf,"ebpfos_component_typed_enter",{BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT,BTF_KIND_PTR,BTF_KIND_PTR}) ||
-        !service(btf,"ebpfos_component_typed_exit",{BTF_KIND_PTR}))
+    if (!service(btf,"ebpfos_component_typed_enter",{pointer,word,status,pointer,pointer}) ||
+        !service(btf,"ebpfos_component_typed_exit",{pointer}))
       report_fatal_error("typed_binding_l1_service_signature_missing");
-    auto &context=module.getContext();auto *pointer=PointerType::getUnqual(context);
-    auto *word=Type::getInt64Ty(context);auto *status=Type::getInt32Ty(context);
     auto *storage=ArrayType::get(Type::getInt8Ty(context),btf.type(scopes.front())->size);
     auto enter=module.getOrInsertFunction("ebpfos_component_typed_enter",
       FunctionType::get(status,{pointer,word,status,pointer,pointer},false));
@@ -106,13 +111,13 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
         if (auto *intrinsic = dyn_cast<IntrinsicInst>(&inst))
           needsCaller |= intrinsic->getIntrinsicID() == Intrinsic::returnaddress;
       if (needsCaller && !service(btf,"ebpfos_component_typed_enter_caller",
-          {BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT,BTF_KIND_PTR,BTF_KIND_PTR,BTF_KIND_INT}))
+          {pointer,word,status,pointer,pointer,word}))
         report_fatal_error("typed_binding_l1_source_caller_service_missing");
       bool nullService = service(btf,"ebpfos_component_typed_enter_args",
-          {BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT,BTF_KIND_PTR,BTF_KIND_PTR,BTF_KIND_INT});
+          {pointer,word,status,pointer,pointer,word});
       if (needsCaller)
         nullService &= service(btf,"ebpfos_component_typed_enter_caller_args",
-            {BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT,BTF_KIND_PTR,BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT});
+            {pointer,word,status,pointer,pointer,word,word});
       nativeTarget(*entry,*original);
       auto sourceName=logical->getString().str();auto suffix=ebpfos::digest(sourceName);
       auto *slot=global(module,pointer,"ebpfos_slot_"+suffix,ConstantPointerNull::get(pointer));

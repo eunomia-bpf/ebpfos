@@ -237,6 +237,14 @@ from matching runtime BTF automatically and reports
 `null_contract: "published-export"`; `"legacy-nonnull"` identifies the older
 bridge. Rebuild the native bridges with the new compiler and runtime BTF;
 changing only the runtime cannot remove an old bridge's early NULL guard.
+The service matcher compares each binary-BTF parameter with the emitted LLVM
+type, including both final 64-bit parameters of the caller variant. The old
+position-based width rule misclassified its seventh parameter as 32 bits and
+silently selected `legacy-nonnull` for functions containing a source
+`returnaddress`. Rebuild their bridges with the corrected compiler; the
+kernel API and publication contract are unchanged. S's
+[caller/NULL regression](../experiments/s-composed-perf/README.md#match-the-full-caller-entry-service-abi-2026-10-05)
+records the failing compiler diagnostic and passing stock KVM caller path.
 NULL acceptance is cached in the immutable role and validated under the
 lease's epoch, so a non-null replacement and stale rollback retain their own
 contract. [S's KVM report](../experiments/s-composed-perf/README.md#stock-nullable-pointer-entry-contracts-2026-10-05)

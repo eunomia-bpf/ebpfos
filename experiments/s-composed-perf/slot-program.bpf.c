@@ -3,6 +3,12 @@
 #ifdef S_SLOT_NULLABLE
 struct frame { unsigned long long args[12]; };
 struct s_native_object { unsigned long long value; };
+#ifdef S_SLOT_NULLABLE_CALLER
+struct bpf_prog_aux {};
+extern int bpf_ebpfos_component_caller(unsigned long long *, unsigned,
+    struct bpf_prog_aux *) __attribute__((section(".ksyms")));
+extern void bpf_ebpfos_component_fault(int) __attribute__((section(".ksyms")));
+#endif
 __attribute__((noinline)) unsigned long long ebpfos_function_entry(
     struct s_native_object *object
 #ifdef S_SLOT_NONNULL
@@ -11,6 +17,14 @@ __attribute__((noinline)) unsigned long long ebpfos_function_entry(
     , int tag)
 {
     asm volatile("" : "+r" (tag)); /* Keep the diagnostic admission call. */
+#ifdef S_SLOT_NULLABLE_CALLER
+    unsigned long long caller = 0;
+    if (!bpf_ebpfos_component_caller(&caller, sizeof(caller), (void *)0) ||
+        caller != 0x53534c4f54000001ULL) {
+        bpf_ebpfos_component_fault(-71);
+        return 0;
+    }
+#endif
 #ifdef S_SLOT_NULLABLE_UNCHECKED
     return object->value + (long long)tag;
 #else

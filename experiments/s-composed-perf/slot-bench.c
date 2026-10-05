@@ -236,7 +236,11 @@ static int nullable_check(unsigned mode)
         u64 null_args = mode == 2 ? 2 : input ? 0 : 1;
         void *entry;
 
-        error = ebpfos_component_typed_enter_args(slot, S_SLOT_ROLE, id, call, &entry, null_args);
+        if (mode == 3 || mode == 5)
+            error = ebpfos_component_typed_enter_caller_args(slot, S_SLOT_ROLE, id,
+                call, &entry, null_args, mode == 3 ? S_SLOT_OBJECT : S_SLOT_OBJECT ^ (1ULL << 48));
+        else
+            error = ebpfos_component_typed_enter_args(slot, S_SLOT_ROLE, id, call, &entry, null_args);
         if (mode == 2 || (mode == 1 && !input)) {
             if (error != -EINVAL) {
                 if (!error) ebpfos_component_typed_exit(call);
@@ -248,6 +252,13 @@ static int nullable_check(unsigned mode)
         if (error) break;
         u64 actual = ((u64 (*)(struct s_native_object *, s32))entry)(input, (s32)n - 500);
         error = ebpfos_component_typed_exit(call);
+        if (mode == 4 || mode == 5) {
+            if (error != (mode == 4 ? -ENODATA : -EPROTO)) {
+                error = -EILSEQ; break;
+            }
+            error = 0;
+            continue;
+        }
         if (error || actual != s_slot_nullable_body(input, (s32)n - 500)) {
             error = error ?: -EILSEQ; break;
         }
