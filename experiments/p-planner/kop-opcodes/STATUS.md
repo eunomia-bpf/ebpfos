@@ -1226,3 +1226,57 @@ missing feature, recorded in `invpcid-capability.log`. No new opcode
 descriptor landed. **Measured movement so far: zero additional canonical
 roots unblocked, compiled, admitted, or composed; +1 diagnostic probe
 compilation/admission outside the cohort.**
+
+## Canonical feature-effect census and ABI debug-scope repair (2026-10-05)
+
+The completed paired 1,031-root census uses the pinned
+`/workspaces/canonical/20261004-f696333e3/` image and IR, compiler snapshot
+`0221e44a`, the same P plugin, image-derived KOperation IDs, and the exact
+baseline loader binary. The lowering table is the baseline
+`cut/ready-koperations/lowering-table.tsv` (SHA-256
+`9aed74a311d61fed354286659f2dfcf3009b32668f73eae7e61e7ce45de2f65c`).
+The only initial compiler difference is the boot-feature effect fold in
+`0d1227e5`. Raw inputs, nine four-vCPU KVM batch logs, coverage, and source
+body audits are in `results/q-feature-effect-canonical-20261004/`. An initial
+incomplete attempt using the source table was excluded and is recorded as
+such; it contributes no counts.
+
+The full feature-fold census is **869 compiled / 146 ordinary admissions**,
+against **871 / 145** in the paired baseline. The fold exposed two LLVM
+18.1.3 crashes in `DwarfDebug::endFunctionImpl`: `tlb_flush_mmu` and
+`create_init_stack_vma`. ABI cloning had copied retained-local debug tuples
+whose scopes still belonged to the original subprogram. LLVM then adds that
+foreign abstract scope while iterating its scope vector. The entry-inline
+pass now remaps these copied tuples to their cloned owner, preserving local
+variables, labels, source locations, and BTF types. It does not change
+instructions or verifier semantics. A regression covers both direct and
+lexical-block scopes, retained types, and BTF emission.
+
+Both roots were rebuilt with the same frozen compiler pipeline plus this
+metadata repair and loaded in a separate four-vCPU KVM guest. They compile
+**2/2** and remain unadmitted **0/2**: `tlb_flush_mmu` now reaches the stock
+rejection `calling kernel function flush_tlb_mm_range is not allowed`, and
+`create_init_stack_vma` retains the libbpf bad relocation against
+`__tracepoint_mmap_lock_start_locking`. Emitted executable bytes match a
+metadata-free diagnostic build for both roots; that diagnostic is not a
+loadable result. The textual-IR retry experiment was discarded. Raw repaired
+objects and logs are under `repaired-two/`. The pinned image lacks ioperm;
+the guest's exit helper panics after `F_GUEST_END`. Admission counts use the
+completed per-case logs, not the runner exit status.
+
+The incremental repaired census reuses the other 1,029 results from the
+completed full run and replaces only these two rows: **871 compiled / 146
+ordinary admissions**. It is not a fresh full compilation after the metadata
+repair. The one added admission is `mm_free_global_asid`, a constant-return
+probe. The source-body audit changes from **79 source-bearing / 66 probe-only**
+to **77 / 69**: feature selection removes source ranges from the already
+admitted `fault_in_kernel_space` and `copy_from_kernel_nofault_allowed` probes.
+The baseline's two separate dead-entry retry admissions are excluded from
+this ordinary-pipeline comparison.
+
+**Measured movement: compiled +0, ordinary admissions +1 (probe only),
+source-bearing admissions -2, the assigned system-instruction hubs unblocked
++0, and composed BusyBox functions +0.** No new opcode descriptor or native
+opcode execution is claimed. CR3 address-space authority, unconditional
+CLI/STI initial-IF proof, and STAC/CLAC scope safety remain open; the host also
+cannot execute INVPCID through KVM.
