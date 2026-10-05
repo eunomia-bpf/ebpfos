@@ -225,3 +225,23 @@ checked; these rows are analysis data and do not themselves grant writes.
 and the unchanged canonical census rerun are in
 `results/m3-field-ownership-20261004/`. The latest executed G upgrade remains
 `results/m3-bulk-ownership-20261004/kvm/`.
+
+## Exact pointer forwarding
+
+Pointer store/reload forwarding requires AA must-alias slots; a may-alias
+reload cannot establish an exact field. Straight-line forwarding also stops
+at any possible slot modification, including atomics and memory intrinsics.
+`python3 tools/ownership/test_forward_ir.py <ownership.so>` reproduces the
+previous false positives and checks exact reloads and pointer chains.
+
+The whole canonical IR rerun in `results/m3-exact-forwarding-20261004/`
+removes 17 unsupported exact-access records (five distinct field/function/direction
+relations) and six component read-version entries. Component, table, import
+and BusyBox counts stay unchanged. Field owner candidates move from 5,799 to
+5,800; ambiguity moves from 2,294 to 2,293 when the unproved competing writer is
+removed. These remain static candidates, not write authority. The generated
+record, access and field deltas retain the affected functions without a
+hand-maintained list. All BTF versions are unchanged, so the latest existing
+four-vCPU G migration/rollback evidence still applies to those layouts.
+No new runtime or verifier gain is claimed. The corrected ownership TSV
+replaces its superseded input in `.build/m3-discovery-inputs/ownership/`.

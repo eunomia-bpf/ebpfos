@@ -1,27 +1,30 @@
-# M3 component model status (2026-10-04)
+# M3 component model status (2026-10-05)
 
 - Whole-IR E2/P discovery uses pinned canonical linked IR and matching BTF.
   Manifest, typed interfaces, per-type versions, fields, ops tables and all
   1,031 BusyBox assignments are generated. Ownership remains a candidate,
   not proof of exclusivity, lifetime or synchronization.
-- Census rerun exactly equals the committed manifest: 1,266 candidates,
+- Canonical rerun retains 1,266 candidates,
   816 single-source, 441 shared/unresolved, nine table-only; median three
   members, maximum 1,000. All type versions and assignments are unchanged.
 - 1,004 assigned ops tables, 1,002 BTF-typed; 1,616 unassigned.
   15,064 typed cross-component imports, 193 unresolved.
   9,367/11,406 BTF signatures have object versions. BusyBox: 581/1,031
   assigned, 248 in multiple candidates, 450 unassigned; counts unchanged.
-- New: `field-ownership.tsv` for U's field write declarations. 8,941 rows:
-  5,799 single-source owner candidates, 2,294 ambiguous with no selected
-  owner (2,054 competing sources, 240 unresolved BTF offsets), 848 no writer.
+- `field-ownership.tsv` for U's field write declarations. 8,941 rows:
+  5,800 single-source owner candidates, 2,293 ambiguous with no selected
+  owner (2,053 competing sources, 240 unresolved BTF offsets), 848 no writer.
   It records struct version, field, candidate owner, exact BTF type/offset,
   bitfield width, image-local type IDs, and writer functions/sources.
 - `write_candidates(path, component, type_version)` selects only matching
   candidate rows. Tests keep unknown/shared writers, conflicting fields and
   mismatched/missing versions ambiguous. Anonymous members and typedef-backed
   layouts are resolved without changing hashes. No write permission is granted.
-- Latest raw table summary, tests and identical manifest rerun:
-  `results/m3-field-ownership-20261004/`. `FIELD-OWNERSHIP.md` is generated.
+- Exact forwarding now requires must-alias slots and stops at any possible
+  modification, including atomics/intrinsics. Canonical rerun removes 17 unsupported
+  exact records, five access relations and six component read-version entries.
+  Owner candidates +1, ambiguity -1; regression/old fixtures pass. Latest raw:
+  `results/m3-exact-forwarding-20261004/`; reports/tables are regenerated.
   Whole-IR/P outputs reuse `.build/m3-discovery-inputs/`; guest artifacts
   stay in `.build/m3-g-migrate/`. No kernel/verifier changes this run.
 - Latest real four-vCPU upgrade: `results/m3-bulk-ownership-20261004/kvm/`.

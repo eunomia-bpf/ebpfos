@@ -6,6 +6,10 @@ fields, exact loads/stores, AA may-alias candidates, MemorySSA use/def,
 pointer escapes, helper may-modref, direct call edges, candidate lock/RCU
 scopes, and constant operation-table slots. `scale_report.py` slices those IR
 records for the object catalog in `OBJECTS`; it does not parse C source.
+Pointer store/reload forwarding requires AA must-alias slots and stops at
+possible modifications, including atomics and memory intrinsics. Run
+`python3 tools/ownership/test_forward_ir.py <ownership.so>` to check that
+may-alias reloads and overwritten slots cannot create exact field evidence.
 
 Build the plugin with `sh tools/ownership/build-ir-pass.sh /tmp/ownership.so`.
 The small fixture runs with `python3 tools/ownership/test_ir.py

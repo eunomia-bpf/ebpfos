@@ -11,7 +11,7 @@ analysis, P exact ops-table stores, and the 1,031-function BusyBox trace set.
 - Functions per component: median **3**;
   maximum **1000**. Every component's count is in `components.tsv`.
 - Struct fields with exact recorded accesses: **8701**;
-  **2054** fields have writers in multiple source files.
+  **2053** fields have writers in multiple source files.
   **100** exact IR offsets resolve to a unique named BTF field, including anonymous aggregates;
   `resolved-offsets.tsv` records those matches.
   **240** exact E2 offsets lack a BTF field name and are listed

@@ -365,6 +365,8 @@ public:
             fields.push_back({G, cls, fieldName(types, cls, bits), bits,
                               LocationSize::precise(DL.getTypeStoreSize(G->getResultElementType()))});
           }
+      // A stored field pointer can identify a reload only from the same slot;
+      // may-alias slots cannot establish an exact field access.
       std::map<const Value *, std::vector<const Field *>> forwarded;
       for (BasicBlock &B : F)
         for (Instruction &I : B)
@@ -378,14 +380,15 @@ public:
             auto *store = def ? dyn_cast_or_null<StoreInst>(def->getMemoryInst()) : nullptr;
             if (!store) continue;
             if (AA.alias(L->getPointerOperand(), LocationSize::precise(DL.getPointerSize()),
-                         store->getPointerOperand(), LocationSize::precise(DL.getPointerSize())) ==
-                AliasResult::NoAlias) continue;
+                         store->getPointerOperand(), LocationSize::precise(DL.getPointerSize())) !=
+                AliasResult::MustAlias) continue;
             for (const Field &field : fields)
               if (store->getValueOperand()->stripPointerCasts() == field.pointer)
                 forwarded[L].push_back(&field);
           }
       // MemorySSA can stop at a phi or a non-store clobber. Resolve straight-line
-      // pointer store/reload chains locally, stopping at a possible write.
+      // pointer store/reload chains locally, stopping at any possible write,
+      // including atomic operations and memory intrinsics.
       for (unsigned round = 0; round < 4; ++round)
         for (BasicBlock &B : F)
           for (Instruction &I : B)
@@ -398,15 +401,17 @@ public:
                   if (AA.alias(slot.Ptr, slot.Size, S->getPointerOperand(),
                                LocationSize::precise(DL.getPointerSize())) == AliasResult::NoAlias)
                     continue;
-                  const Value *value = S->getValueOperand()->stripPointerCasts();
-                  for (const Field &field : fields)
-                    if (value == field.pointer) forwarded[L].push_back(&field);
-                  for (const Field *field : forwarded[value])
-                    forwarded[L].push_back(field);
+                  if (AA.alias(slot.Ptr, slot.Size, S->getPointerOperand(),
+                               LocationSize::precise(DL.getPointerSize())) == AliasResult::MustAlias) {
+                    const Value *value = S->getValueOperand()->stripPointerCasts();
+                    for (const Field &field : fields)
+                      if (value == field.pointer) forwarded[L].push_back(&field);
+                    for (const Field *field : forwarded[value])
+                      forwarded[L].push_back(field);
+                  }
                   break;
                 }
-                if (auto *C = dyn_cast<CallBase>(prev))
-                  if (isModSet(AA.getModRefInfo(C, slot))) break;
+                if (isModSet(AA.getModRefInfo(prev, slot))) break;
               }
             }
       // Forward must analysis. Entry starts empty; a merge intersects all

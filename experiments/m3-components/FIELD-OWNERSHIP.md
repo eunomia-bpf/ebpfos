@@ -3,13 +3,13 @@
 Generated from `experiments/m3-components/manifest.json.gz` and matching BTF `/workspaces/canonical/20261004-f696333e3/vmlinux.btf`.
 
 - Observed field/offset rows: **8941**.
-- Single-source owner candidates: **5799**.
-- Ambiguous rows with no selected owner: **2294**.
+- Single-source owner candidates: **5800**.
+- Ambiguous rows with no selected owner: **2293**.
 - Resolved fields without observed writers: **848**.
 
 | Ambiguity | Rows |
 | --- | ---: |
-| `multiple_writer_sources` | 2054 |
+| `multiple_writer_sources` | 2053 |
 | `unresolved_btf_field` | 240 |
 
 `field-ownership.tsv` keys each row by `(object_type, type_version, field)`.

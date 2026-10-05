@@ -701,7 +701,7 @@ struct:acpi_subtable_proc	id		__acpi_probe_device_table,acpi_parse_madt_ioapic_e
 struct:acpi_table_attr	filename		acpi_table_attr_init	drivers/acpi/sysfs.c
 struct:acpi_table_attr	instance	acpi_table_attr_init,acpi_table_show	acpi_table_attr_init	drivers/acpi/sysfs.c
 struct:acpi_table_attr	name		acpi_table_attr_init	drivers/acpi/sysfs.c
-struct:acpi_table_attr	node	acpi_sysfs_init	acpi_sysfs_init,acpi_sysfs_table_handler	drivers/acpi/sysfs.c
+struct:acpi_table_attr	node		acpi_sysfs_init,acpi_sysfs_table_handler	drivers/acpi/sysfs.c
 struct:acpi_table_cdat	checksum	acpi_ut_verify_cdat_checksum	acpi_ut_verify_cdat_checksum	drivers/acpi/acpica/utcksum.c
 struct:acpi_table_desc	address		acpi_tb_install_standard_table,acpi_tb_override_table	drivers/acpi/acpica/tbinstal.c
 struct:acpi_table_desc	flags	acpi_tb_acquire_table,acpi_tb_install_table_with_override,acpi_tb_invalidate_table,acpi_tb_override_table,acpi_tb_uninstall_table,acpi_tb_verify_temp_table	acpi_tb_acquire_temp_table,acpi_tb_init_table_descriptor,acpi_tb_install_standard_table,acpi_tb_override_table,acpi_tb_verify_temp_table	drivers/acpi/acpica/tbdata.c,drivers/acpi/acpica/tbinstal.c
@@ -2235,7 +2235,7 @@ struct:cpu_cacheinfo	cpu_map_populated	detect_cache_attributes	detect_cache_attr
 struct:cpu_cacheinfo	early_ci_levels	detect_cache_attributes	detect_cache_attributes,fetch_cache_info	drivers/base/cacheinfo.c
 struct:cpu_cacheinfo	num_leaves	cacheinfo_cpu_online,cpu_cache_sysfs_exit,cpu_map_shared_cache,detect_cache_attributes,fetch_cache_info,free_cache_attributes,init_cache_level,init_intel_cacheinfo,last_level_cache_is_shared,last_level_cache_is_valid,populate_cache_leaves,update_per_cpu_data_slice_size	detect_cache_attributes,fetch_cache_info,init_amd_cacheinfo,init_hygon_cacheinfo,init_intel_cacheinfo	arch/x86/kernel/cpu/cacheinfo.c,drivers/base/cacheinfo.c
 struct:cpu_cacheinfo	per_cpu_data_slice_size	setup_pcp_cacheinfo	update_per_cpu_data_slice_size	drivers/base/cacheinfo.c
-struct:cpu_entry_area	cpu_debug_store	reserve_ds_buffers	reserve_ds_buffers	arch/x86/events/intel/ds.c
+struct:cpu_entry_area	cpu_debug_store		reserve_ds_buffers	arch/x86/events/intel/ds.c
 struct:cpu_hw_events	active_fixed_ctrl_val	__intel_pmu_enable_all	__intel_pmu_enable_all	arch/x86/events/intel/core.c
 struct:cpu_hw_events	active_mask	__intel_pmu_enable_all,bts_event_add,intel_pmu_disable_all,intel_pmu_disable_event,intel_pmu_drain_pebs_core,intel_pmu_enable_event,intel_pmu_handle_irq,intel_pmu_read_event,intel_tfa_pmu_enable_all,perf_event_print_debug,update_tfa_sched		<none>
 struct:cpu_hw_events	active_pebs_data_cfg	intel_guest_get_msrs,intel_pmu_pebs_enable	intel_pmu_pebs_enable	arch/x86/events/intel/ds.c
@@ -3312,7 +3312,7 @@ struct:hid_device	collection_size	hid_parser_main	hid_close_report,hid_open_repo
 struct:hid_device	debug_list	__hid_input_report,hid_process_event	hid_allocate_device	drivers/hid/hid-core.c
 struct:hid_device	debug_list_lock		hid_allocate_device	drivers/hid/hid-core.c
 struct:hid_device	debug_wait		hid_allocate_device	drivers/hid/hid-core.c
-struct:hid_device	dev	hid_allocate_device,hid_disconnect,hid_parser_local	hid_allocate_device,hidinput_connect	drivers/hid/hid-core.c,drivers/hid/hid-input.c
+struct:hid_device	dev	hid_allocate_device,hid_disconnect,hid_parser_local	hid_allocate_device	drivers/hid/hid-core.c
 struct:hid_device	dev_rsize	hid_set_group	hid_destroy_device,hid_parse_report	drivers/hid/hid-core.c
 struct:hid_device	driver	__hid_input_report,hid_connect,hid_hw_close,hid_hw_open,hid_open_report,hid_process_event,hid_report_raw_event,hidinput_configure_usage,hidinput_connect		<none>
 struct:hid_device	driver_input_lock		hid_allocate_device	drivers/hid/hid-core.c
@@ -6512,7 +6512,7 @@ struct:subsys_private	dev_root	bus_get_dev_root,bus_unregister	subsys_register	d
 struct:subsys_private	devices_kset	bus_add_device,bus_register,bus_remove_device,bus_unregister	bus_register	drivers/base/bus.c
 struct:subsys_private	drivers_autoprobe	bus_add_driver,bus_register,device_initial_probe,drivers_autoprobe_show,drivers_autoprobe_store	bus_register,drivers_autoprobe_store	drivers/base/bus.c
 struct:subsys_private	drivers_kset	bus_add_driver,bus_register,bus_unregister,driver_find	bus_register	drivers/base/bus.c
-struct:subsys_private	glue_dirs	class_register,get_device_parent	class_register	drivers/base/class.c
+struct:subsys_private	glue_dirs	class_register	class_register	drivers/base/class.c
 struct:subsys_private	interfaces	bus_probe_device,bus_remove_device,class_interface_register,device_add,device_del,subsys_interface_register	bus_register,class_interface_register,class_register,subsys_interface_register	drivers/base/bus.c,drivers/base/class.c
 struct:subsys_private	klist_devices	bus_sort_breadthfirst	bus_register,bus_sort_breadthfirst,class_register	drivers/base/bus.c,drivers/base/class.c
 struct:subsys_private	klist_drivers		bus_register	drivers/base/bus.c
@@ -8520,7 +8520,7 @@ struct:workqueue_struct	wq_dev	destroy_workqueue	destroy_workqueue,workqueue_sys
 struct:wq_barrier	done		__flush_work	kernel/workqueue.c
 struct:wq_barrier	task	pr_cont_work	__flush_work	kernel/workqueue.c
 struct:wq_device	dev	workqueue_sysfs_register	workqueue_sysfs_register	kernel/workqueue.c
-struct:wq_drain_dead_softirq_work	done	workqueue_softirq_dead	workqueue_softirq_dead	kernel/workqueue.c
+struct:wq_drain_dead_softirq_work	done		workqueue_softirq_dead	kernel/workqueue.c
 struct:wq_drain_dead_softirq_work	pool	drain_dead_softirq_workfn	workqueue_softirq_dead	kernel/workqueue.c
 struct:wq_drain_dead_softirq_work	work		workqueue_softirq_dead	kernel/workqueue.c
 struct:wq_flusher	done		__flush_workqueue	kernel/workqueue.c
