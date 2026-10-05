@@ -42,9 +42,9 @@ struct:bpf_map_ops	iter_seq_info.9778	typed_initializer	percpu_array_map_ops	str
 struct:bus_type	pnp_bus_dev_pm_ops	typed_initializer	pnp_bus_type	struct.bus_type	19	152	168	bus_type	8c886cfdff16f0b541110b059867278e11a9e2d5ac0e18c769d54806c6b6a67e	pm
 struct:cpu_hw_events	pmu	typed_initializer	cpu_hw_events	struct.cpu_hw_events	59	6728	6736	cpu_hw_events	57f6d4a3cbf92ab19ce5010ba17615ff3a1512e0b7166aa14df89dff6c7c7be1	pmu
 struct:cpuidle_device	cpuidle_state_sysfs_ops	writer_overlap	ktype_state_cpuidle	struct.x86_guest	1	8	48	<unresolved>	<unresolved>	<unresolved>
-struct:cyclecounter	proc_root_operations	writer_overlap	proc_root	union.anon.58	0	0	8	<unresolved>	<unresolved>	<unresolved>
 struct:device	devlink_class	callback_field_registration	devlink_class_intf	struct.acpi_device_properties	1	16	40	<unresolved>	<unresolved>	<unresolved>
 struct:device_driver	alarmtimer_pm_ops	typed_initializer	alarmtimer_driver	struct.device_driver	16	120	152	device_driver	0f29ee9c2c2777199501968b551fee9ebcb31d651390292dfd9eebdb963a1049	pm
+struct:dir_context	proc_root_operations	writer_overlap	proc_root	union.anon.58	0	0	8	<unresolved>	<unresolved>	<unresolved>
 struct:kernel_param	__param_ops_acpica_version	typed_initializer	__param_acpica_version	struct.kernel_param	2	16	40	kernel_param	da86fb2a2d2c68c61cfe5c459705ebd3d7923802e4d4e560ddbdcbf07a9f5eae	ops
 struct:kernel_param	__param_ops_ec_event_clearing	typed_initializer	__param_ec_event_clearing	struct.kernel_param	2	16	40	kernel_param	da86fb2a2d2c68c61cfe5c459705ebd3d7923802e4d4e560ddbdcbf07a9f5eae	ops
 struct:kernel_param	__param_ops_lid_init_state	typed_initializer	__param_lid_init_state	struct.kernel_param	2	16	40	kernel_param	da86fb2a2d2c68c61cfe5c459705ebd3d7923802e4d4e560ddbdcbf07a9f5eae	ops

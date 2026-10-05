@@ -898,7 +898,7 @@ amd_pstate_max_freq	no_exact_writer_overlap	<none>
 amd_pstate_prefcore_ranking	no_exact_writer_overlap	<none>
 amd_pstate_profile_ops	no_observed_binding	<none>
 anon_inode_fs_type	no_observed_binding	<none>
-apd_handler	tied_writer_overlap	acpi_device,x86_init_timers
+apd_handler	tied_writer_overlap	acpi_device,apd_private_data
 apic_noop	no_observed_binding	<none>
 apic_physflat	no_exact_writer_overlap	<none>
 array_map_ops	tied_writer_overlap	bpf_array,bpf_map
@@ -1071,7 +1071,7 @@ clocksource_tsc	no_observed_binding	<none>
 clocksource_tsc_early	no_observed_binding	<none>
 cmos_rtc_handler	no_exact_writer_overlap	<none>
 con_driver_unregister_work	no_observed_binding	<none>
-console_fops	tied_writer_overlap	file,list_head,page_frag,pipe_buffer,tty_file_private,tty_struct
+console_fops	tied_writer_overlap	bio_vec,file,list_head,pipe_buffer,tty_file_private,tty_struct
 console_timer	no_observed_binding	<none>
 console_work	no_observed_binding	<none>
 consoles_op	no_observed_binding	<none>
@@ -1276,10 +1276,10 @@ hid_bus_type	tied_writer_overlap	hid_device,hid_driver
 hid_generic	no_observed_binding	<none>
 hotplug_enabled_attr	no_exact_writer_overlap	<none>
 hrtimer_work	no_observed_binding	<none>
-htab_lru_map_ops	tied_writer_overlap	bucket,list_head
-htab_lru_percpu_map_ops	tied_writer_overlap	bucket,htab_elem,list_head,task_struct
-htab_map_ops	tied_writer_overlap	bucket,list_head
-htab_percpu_map_ops	tied_writer_overlap	bucket,list_head,task_struct
+htab_lru_map_ops	tied_writer_overlap	bucket,hlist_nulls_node
+htab_lru_percpu_map_ops	tied_writer_overlap	bucket,hlist_nulls_node,htab_elem,task_struct
+htab_map_ops	tied_writer_overlap	bucket,hlist_nulls_node
+htab_percpu_map_ops	tied_writer_overlap	bucket,hlist_nulls_node,task_struct
 hw_breakpoint_exceptions_nb	no_observed_binding	<none>
 hwirq_attr	no_exact_writer_overlap	<none>
 hwp_dynamic_boost	no_observed_binding	<none>
@@ -1428,7 +1428,7 @@ proc_pid_smaps_op	no_observed_binding	<none>
 proc_seq_ops	tied_writer_overlap	proc_dir_entry,seq_file
 proc_single_ops	tied_writer_overlap	proc_dir_entry,seq_file
 proc_sys_dentry_operations	no_observed_binding	<none>
-proc_sys_dir_file_operations	tied_writer_overlap	ctl_table_header,inode,list_head,proc_dir_entry
+proc_sys_dir_file_operations	tied_writer_overlap	ctl_table_header,hlist_node,inode,proc_dir_entry
 proc_sys_dir_operations	multiple_typed_field_targets	inode,proc_dir_entry
 processor_container_handler	no_exact_writer_overlap	<none>
 processor_cooling_ops	no_observed_binding	<none>

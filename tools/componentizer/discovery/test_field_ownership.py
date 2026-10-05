@@ -47,6 +47,11 @@ def main():
     assert by_field['shared']['reason'] == 'multiple_writer_sources'
     assert by_field['unknown']['reason'] == 'unknown_writer_source'
     assert by_field['overlap']['reason'] == 'ambiguous_btf_field'
+    fields['private']['ambiguous_type_writers'] = ['a']
+    unresolved = next(r for r in ownership_rows(manifest, layouts) if r['field'] == 'private')
+    assert unresolved['status'] == 'ambiguous' and not unresolved['owning_component']
+    assert unresolved['reason'] == 'ambiguous_source_type'
+    del fields['private']['ambiguous_type_writers']
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / 'ownership.tsv'
         with path.open('w', newline='') as stream:

@@ -2,16 +2,17 @@
 
 Generated from `experiments/m3-components/manifest.json.gz` and matching BTF `/workspaces/canonical/20261004-f696333e3/vmlinux.btf`.
 
-- Observed field/offset rows: **9042**.
-- Single-source owner candidates: **5878**.
-- Ambiguous rows with no selected owner: **2325**.
-- Resolved fields without observed writers: **839**.
+- Observed field/offset rows: **9708**.
+- Single-source owner candidates: **6444**.
+- Ambiguous rows with no selected owner: **2390**.
+- Resolved fields without observed writers: **874**.
 
 | Ambiguity | Rows |
 | --- | ---: |
-| `multiple_writer_sources` | 2085 |
+| `ambiguous_source_type` | 291 |
+| `multiple_writer_sources` | 1862 |
 | `overlapping_btf_members` | 4 |
-| `unresolved_btf_field` | 236 |
+| `unresolved_btf_field` | 233 |
 
 `field-ownership.tsv` keys each row by `(object_type, type_version, field)`.
 It includes the exact BTF field type, bit offset, bitfield width and BTF type
@@ -41,6 +42,8 @@ by other sources, so a candidate field owner does not imply an exclusive
 struct owner. Multiple or unknown writer sources, missing field layouts and
 conflicting field layouts leave `owning_component` empty. Fields absent
 from the table have no observed ownership declaration.
+Writers with conflicting or layout-mismatched source pointer debug types
+remain ambiguous with reason `ambiguous_source_type` and no selected owner.
 
 Lane U can read the TSV directly or use
 `write_candidates(path, component, type_version)` from `field_ownership.py` for its field

@@ -555,6 +555,12 @@ def main():
         state = next(c for c in defined["components"] if c["object_type"] == "state")
         assert "read_state" in state["member_functions"]
         assert "read_state" not in state["external_slot_functions"]
+        with (ownership / "unit.tsv").open("a") as stream:
+            stream.write("E2IR\tidentity_ambiguous\tunit\twrite_state\tstate\t@bit0\n")
+        uncertain = generate(ownership, ops, root / "old.json", bpftool, busybox)
+        state = next(c for c in uncertain["components"] if c["object_type"] == "state")
+        assert state["field_accesses"]["value"]["ambiguous_type_writers"] == ["write_state"]
+        assert state["ownership"] == "shared_or_unresolved"
     print("BTF typedef layout, added-field version, exact writes, and typed table store: OK")
 
 

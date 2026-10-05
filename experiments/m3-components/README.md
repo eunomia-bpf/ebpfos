@@ -442,6 +442,59 @@ composed gains are zero. The latest live upgrade/rollback remains
 `results/m3-bulk-ownership-20261004/kvm/`: four vCPUs, diagnostic accessors;
 arena compat provides isolation, not verification.
 
+## Source pointer type recovery
+
+Whole-IR E2 reads empty-expression, single-location pointer `dbg.value`
+records. Struct source names, including the outer typedef name over an
+anonymous struct, supplement the LLVM GEP layout. Object selectors inherit
+that evidence through identical struct GEPs. A unique source type can replace
+a folded LLVM name only when its allocation size and every LLVM member span
+match the debug layout. An already agreeing source/LLVM name needs matching
+allocation size: native bitfields can share LLVM storage. Expressions,
+fragments, empty locations, pointer-to-pointer and incomplete object types
+supply no type recovery. No IR or bytecode is rewritten.
+
+Multiple compatible source views or a source layout mismatch leave the
+nominal access explicit and mark its writer type ambiguous. Manifest schema
+10 carries `ambiguous_type_writers`; `type-ambiguities.tsv` is generated.
+A field with any such writer selects no owner in the publication consumed by
+U, and a component with such fields remains shared/unresolved. TBAA's explicit
+access type remains the stronger evidence when present. Source types remain
+additional compiler evidence; aliases, object lifetime and synchronization
+are unproved. P's typed table-binding sites still use their existing analysis.
+
+The regression reproduces the folded-name error, conflicting views, layout
+mismatches and empty debug locations; all eight E2 and four discovery tests
+pass. The first whole-IR run exposed a null debug location and crashed;
+its partial inventory was discarded, a guard/regression added, and the
+complete pass rerun. The successful raw run is
+`results/m3-source-types-20261005/`, including the original failure log.
+The compression-table writes formerly grouped under `acpi_subtable_header`
+now use the source `HUF_DEltX1` type. All data and deltas are generated.
+
+Components move 1,290 to 1,605: 1,113 single-source, 482 shared/unresolved,
+ten table-only. 322 candidates appear and seven disappear; 840 component
+records change. Median/max members move three/984 to two/769. Typed imports
+move 16,213 to 17,083; unresolved imports 204 to 213. Table assignment counts
+remain 1,001 (999 BTF-typed), with one owner reassigned. BusyBox coverage
+remains 584/1,031; 61 assignments change and multiple assignments move
+254 to 256. All BTF layout hashes are unchanged. Exact IR records have
+6,006 additions and 6,022 removals, with 104,201 unchanged; bulk records
+move 12,388 to 12,396 across 1,625 functions.
+
+The field table moves 9,042 to 9,708 rows: 6,444 owner candidates (+566),
+2,390 ambiguous (+65), 874 without writers (+35). All 300 fields with source
+ambiguity publish no selected owner; 291 name that reason, while nine retain
+unresolved-field reasons. Existing statuses include 121 candidate-to-ambiguous
+and 97 ambiguous-to-candidate changes after source identities are separated.
+U scalar inputs move 3,377 to 3,816 (+439), with 541 added and 102 removed
+rows. These are declaration inputs, not admission or execution counts.
+The corrected reusable E2 TSV replaces its predecessor; duplicate extracts
+and the extra TSV are deleted. Compiled, verifier and composed gains are zero.
+The latest live upgrade/rollback remains
+`results/m3-bulk-ownership-20261004/kvm/`: four vCPUs, diagnostic accessors;
+arena compat provides isolation, not verification.
+
 ## Fixed-array field recovery
 
 The BTF join resolves an exact IR offset at an element boundary of a

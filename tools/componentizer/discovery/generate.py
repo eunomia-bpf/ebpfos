@@ -255,6 +255,7 @@ def generate(ownership, ops, btf, bpftool, busybox, elf=None):
     out_of_bounds = defaultdict(lambda: {"readers": set(), "writers": set()})
     resolved_offsets = defaultdict(lambda: {"readers": set(), "writers": set()})
     calls = defaultdict(set)
+    ambiguous_identities = defaultdict(set)
     bulk_accesses = []
     for row in records(ownership, "E2IR"):
         kind = row[0]
@@ -296,6 +297,14 @@ def generate(ownership, ops, btf, bpftool, busybox, elf=None):
                 fields[struct][field]["writers"].add(fn)
         elif kind == "call" and len(row) == 4:
             calls[row[2]].add(row[3])
+        elif kind == "identity_ambiguous" and len(row) == 5:
+            _, _, fn, struct, field = row
+            if re.fullmatch(r"@bit\d+", field):
+                matches = offset_members[struct][int(field[4:])]
+                if len(matches) == 1:
+                    name, _, width = next(iter(matches))
+                    if name not in {"", "(anon)"} and not width: field = name
+            ambiguous_identities[(struct, field)].add(fn)
     sources = {}
     tables = defaultdict(lambda: {"type": "", "slots": set(),
                                   "slot_sites": set(),
@@ -593,13 +602,18 @@ def generate(ownership, ops, btf, bpftool, busybox, elf=None):
             field: {"readers": sorted(access["readers"]),
                     "writers": sorted(access["writers"]),
                     "writer_sources": sorted({sources.get(fn, "<unknown>")
-                                              for fn in access["writers"]})}
+                                              for fn in access["writers"]}),
+                    **({"ambiguous_type_writers": sorted(ambiguous_identities[(struct, field)] &
+                                                         access["writers"])}
+                       if ambiguous_identities[(struct, field)] & access["writers"] else {})}
             for field, access in sorted(fields[struct].items())}
         component = {
             "id": f"struct:{struct}", "object_type": struct,
             "ownership": ("table_only_candidate" if not writer_set else
                           "single_source_candidate" if len(writer_sources) == 1 and
-                          writer_sources[0] != "<unknown>" else "shared_or_unresolved"),
+                          writer_sources[0] != "<unknown>" and not any(
+                              a.get("ambiguous_type_writers") for a in accesses.values())
+                          else "shared_or_unresolved"),
             "writer_sources": source_counts, "owned_type_version": version,
             "writer_functions": sorted(writer_set), "member_functions": sorted(member_set),
             "external_slot_functions": sorted(external_slots),
@@ -707,6 +721,9 @@ def generate(ownership, ops, btf, bpftool, busybox, elf=None):
                      for (struct, offset, field), access in sorted(resolved_offsets.items())]
     summary = {
         "component_candidates": len(components),
+        "fields_with_ambiguous_source_type": sum(
+            bool(access.get("ambiguous_type_writers")) for c in components
+            for access in {**c["field_accesses"], **c["offset_accesses"]}.values()),
         "single_source_candidates": sum(c["ownership"] == "single_source_candidate"
                                         for c in components),
         "table_only_candidates": sum(c["ownership"] == "table_only_candidate"
@@ -780,7 +797,7 @@ def generate(ownership, ops, btf, bpftool, busybox, elf=None):
         "busybox_in_multiple_components": sum(len(row["components"]) > 1
                                               for row in busybox_rows),
     }
-    return {"schema": "ebpfos-component-discovery-9", "source": "pinned linked IR and BTF",
+    return {"schema": "ebpfos-component-discovery-10", "source": "pinned linked IR and BTF",
             "limitations": "Exact IR writes identify candidate ownership; alias, lifetime and synchronization remain unproved. Linked LLVM struct names may be folded across source types; a nominal BTF name is not proof of semantic object identity.",
             "type_versions": dict(sorted(versions.items())), "components": components,
             "callback_registrations": callback_registrations,

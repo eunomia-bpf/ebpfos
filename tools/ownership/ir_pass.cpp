@@ -83,6 +83,42 @@ std::string className(StringRef name) {
   return {};
 }
 
+std::pair<std::string, DICompositeType *> pointerObject(DIType *type) {
+  while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
+    type = derived->getBaseType();
+    if (derived->getTag() == dwarf::DW_TAG_pointer_type) {
+      std::string alias;
+      while (auto *inner = dyn_cast_or_null<DIDerivedType>(type)) {
+        if (inner->getTag() == dwarf::DW_TAG_typedef && alias.empty())
+          alias = inner->getName().str();
+        if (inner->getTag() == dwarf::DW_TAG_pointer_type) return {};
+        type = inner->getBaseType();
+      }
+      auto *object = dyn_cast_or_null<DICompositeType>(type);
+      if (!object || object->getTag() != dwarf::DW_TAG_structure_type ||
+          !object->getSizeInBits()) return {};
+      return {object->getName().empty() ? alias : object->getName().str(), object};
+    }
+  }
+  return {};
+}
+
+bool sameMembers(StructType *structure, DICompositeType *object, const DataLayout &DL) {
+  if (structure->isOpaque() || DL.getTypeAllocSize(structure).getFixedValue() * 8 !=
+                               object->getSizeInBits()) return false;
+  const StructLayout *layout = DL.getStructLayout(structure);
+  std::set<std::pair<uint64_t, uint64_t>> members;
+  for (DINode *node : object->getElements())
+    if (auto *member = dyn_cast<DIDerivedType>(node))
+      if (member->getTag() == dwarf::DW_TAG_member)
+        members.insert({member->getOffsetInBits(), member->getSizeInBits()});
+  for (unsigned i = 0; i < structure->getNumElements(); ++i)
+    if (!members.count({layout->getElementOffset(i) * 8,
+                       DL.getTypeStoreSize(structure->getElementType(i)).getFixedValue() * 8}))
+      return false;
+  return true;
+}
+
 std::string fieldName(const std::map<std::string, DICompositeType *> &types,
                       StringRef cls, uint64_t bits) {
   auto it = types.find(cls.str());
@@ -224,6 +260,7 @@ struct Field {
   std::string cls, name;
   uint64_t offset;
   LocationSize size;
+  bool ambiguousType = false;
 };
 
 // Match constant ranges against LLVM struct member spans. A GEP establishes
@@ -267,6 +304,9 @@ void bulkFields(const MemIntrinsic &I, const Value *pointer, StringRef mode,
       std::string name = fieldName(types, field.cls, relative * 8);
       if (begin >= offset + int64_t(width) || offset >= begin + int64_t(bytes) ||
           !emitted.insert({field.cls, name}).second) continue;
+      if (field.ambiguousType && mode.contains('W'))
+        out << "E2IR\tidentity_ambiguous\t" << clean(module) << '\t' << clean(function)
+            << '\t' << field.cls << '\t' << name << '\n';
       out << "E2IR\tbulk_access\t" << clean(module) << '\t' << clean(function)
           << '\t' << field.cls << '\t' << name << '\t' << mode
           << "\texact\t" << location(I) << '\t'
@@ -380,10 +420,49 @@ public:
             if (!kind.empty()) (acquire ? acquires : releases).push_back({C, kind});
           }
       std::vector<Field> fields;
+      std::map<const Value *, std::map<std::string, DICompositeType *>> sourceTypes;
+      if (whole)
+        for (BasicBlock &B : F)
+          for (Instruction &I : B)
+            if (auto *debug = dyn_cast<DbgValueInst>(&I)) {
+              if (debug->getNumVariableLocationOps() != 1 ||
+                  debug->getExpression()->getNumElements()) continue;
+              const Value *value = debug->getVariableLocationOp(0);
+              if (!value || !value->getType()->isPointerTy()) continue;
+              auto [name, object] = pointerObject(debug->getVariable()->getType());
+              if (!name.empty()) {
+                sourceTypes[fieldPointer(value)][name] = object;
+                types[name] = object;
+              }
+            }
+      auto sourceClass = [&](const GEPOperator *gep, bool &ambiguous) {
+        std::string nominal = className(gep->getSourceElementType());
+        auto *structure = dyn_cast<StructType>(gep->getSourceElementType());
+        const Value *base = fieldPointer(gep->getPointerOperand());
+        while (!sourceTypes.count(base)) {
+          auto *parent = dyn_cast<GEPOperator>(base);
+          if (!parent || parent->getNumIndices() != 1 ||
+              parent->getSourceElementType() != structure) break;
+          base = fieldPointer(parent->getPointerOperand());
+        }
+        auto found = sourceTypes.find(base);
+        if (!structure || found == sourceTypes.end()) return nominal;
+        std::set<std::string> compatible;
+        // Debug bitfields can share LLVM storage. An agreeing source name
+        // and allocation size retain that native identity without renaming it.
+        for (auto [name, object] : found->second)
+          if (sameMembers(structure, object, DL) ||
+              (name == nominal && !structure->isOpaque() &&
+               object->getSizeInBits() == DL.getTypeAllocSize(structure).getFixedValue() * 8))
+            compatible.insert(name);
+        ambiguous = compatible.size() != 1;
+        return ambiguous ? nominal : *compatible.begin();
+      };
       for (BasicBlock &B : F)
         for (Instruction &I : B)
           if (auto *G = dyn_cast<GetElementPtrInst>(&I)) {
-            std::string cls = className(G->getSourceElementType());
+            bool ambiguousType = false;
+            std::string cls = sourceClass(cast<GEPOperator>(G), ambiguousType);
             APInt offset(DL.getIndexTypeSizeInBits(G->getType()), 0);
             if (cls.empty()) {
               // As in P's ops-table stores: a typed struct-array address and
@@ -399,7 +478,7 @@ public:
                   base->getNumIndices() != 1) continue;
               auto *structure = dyn_cast<StructType>(base->getSourceElementType());
               if (!structure || structure->isOpaque()) continue;
-              cls = className(structure);
+              cls = sourceClass(base, ambiguousType);
               if (cls.empty()) continue;
               uint64_t displacement = byte->getZExtValue();
               if (!G->accumulateConstantOffset(DL, offset) ||
@@ -423,7 +502,8 @@ public:
             } else if (!G->accumulateConstantOffset(DL, offset)) continue;
             uint64_t bits = offset.getZExtValue() * 8;
             fields.push_back({G, cls, fieldName(types, cls, bits), bits,
-                              LocationSize::precise(DL.getTypeStoreSize(G->getResultElementType()))});
+                              LocationSize::precise(DL.getTypeStoreSize(G->getResultElementType())),
+                              ambiguousType});
           }
       // A stored field pointer can identify a reload only from the same slot;
       // may-alias slots cannot establish an exact field access.
@@ -564,6 +644,17 @@ public:
               }
             }
             for (const auto &[key, exact] : matches) {
+              if (exact && tbaaClass.empty() && direction.contains('W'))
+                for (const Field &field : fields)
+                  if (field.ambiguousType && field.cls == key.first && field.name == key.second &&
+                      (fieldPointer(ptr) == field.pointer ||
+                       std::find(forwarded[fieldPointer(ptr)].begin(),
+                                 forwarded[fieldPointer(ptr)].end(), &field) !=
+                           forwarded[fieldPointer(ptr)].end())) {
+                    out << "E2IR\tidentity_ambiguous\t" << clean(M.getSourceFileName()) << '\t'
+                        << clean(F.getName()) << '\t' << key.first << '\t' << key.second << '\n';
+                    break;
+                  }
               // AA matches remain candidates, never asserted as exact fields.
               out << "E2IR\taccess\t" << clean(M.getSourceFileName()) << '\t'
                      << clean(F.getName()) << '\t' << key.first << '\t' << key.second

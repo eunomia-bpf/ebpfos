@@ -54,6 +54,8 @@ def ownership_rows(manifest, layouts):
                 reason = 'ambiguous_btf_field'
             elif aliases:
                 reason = 'overlapping_btf_members'
+            elif access.get('ambiguous_type_writers'):
+                reason = 'ambiguous_source_type'
             elif not access['writers']:
                 status, reason = 'no_writer', 'no_observed_writer'
             elif not access['writer_sources'] or '<unknown>' in access['writer_sources']:
@@ -145,6 +147,8 @@ by other sources, so a candidate field owner does not imply an exclusive
 struct owner. Multiple or unknown writer sources, missing field layouts and
 conflicting field layouts leave `owning_component` empty. Fields absent
 from the table have no observed ownership declaration.
+Writers with conflicting or layout-mismatched source pointer debug types
+remain ambiguous with reason `ambiguous_source_type` and no selected owner.
 
 Lane U can read the TSV directly or use
 `write_candidates(path, component, type_version)` from `field_ownership.py` for its field

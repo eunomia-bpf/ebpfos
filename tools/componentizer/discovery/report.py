@@ -42,6 +42,11 @@ def render(manifest, out):
             ",".join(access["writers"]),
             ",".join(access["writer_sources"]) or "<none>")
            for c in components for field, access in c["field_accesses"].items()))
+    table(out / "type-ambiguities.tsv", ("component", "field", "ambiguous_writers"),
+          ((c["id"], field, ",".join(access["ambiguous_type_writers"]))
+           for c in components
+           for field, access in {**c["field_accesses"], **c["offset_accesses"]}.items()
+           if access.get("ambiguous_type_writers")))
     table(out / "offset-accesses.tsv",
           ("component", "bit_offset", "readers", "writers", "writer_sources"),
           ((c["id"], offset, ",".join(access["readers"]),
@@ -151,6 +156,9 @@ def render(manifest, out):
         f"  maximum **{max(sizes)}**. Every component's count is in `components.tsv`.",
         f"- Struct fields with exact recorded accesses: **{exact_fields}**;",
         f"  **{multisource_fields}** fields have writers in multiple source files.",
+        f"  **{summary.get('fields_with_ambiguous_source_type', 0)}** fields have writers with",
+        "  conflicting or layout-mismatched source pointer types (`type-ambiguities.tsv`);",
+        "  their field ownership publication selects no owner.",
         f"  **{summary['resolved_named_offset_accesses']}** exact IR offsets resolve to a unique named BTF field,",
         "  including anonymous aggregates and fixed-array element boundaries;",
         "  `resolved-offsets.tsv` records those matches.",
