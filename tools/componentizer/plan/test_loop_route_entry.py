@@ -41,6 +41,11 @@ extern void ebpfos_function_entry(void *, void *, uint64_t);
 void ordinary(void *a, void *b, uint64_t seed) { ebpfos_function_entry(a, b, seed); }
 #endif
 '''
+WRAPPER_CALLER = r'''
+#include <stdint.h>
+extern int ebpfos_program(const uint64_t *);
+int ordinary_program(const uint64_t *context) { return ebpfos_program(context); }
+'''
 
 
 def run(*args, **kwargs):
@@ -65,6 +70,12 @@ def main():
                 ROOT / 'tools/componentizer/function_route/route_entry.cpp',
                 '-L' + str(library), '-lbpf', '-Wl,-rpath,' + str(library),
                 '-Wl,-z,defs', '-o', plugin)
+        library = args.libbpf_build.resolve()
+        run('clang++', '-fPIC', '-shared', *flags, '-std=c++17',
+            '-I' + str(ROOT / 'kernel/tools/lib'),
+            ROOT / 'tools/componentizer/function_route/route_publish.cpp',
+            '-L' + str(library), '-lbpf', '-Wl,-rpath,' + str(library),
+            '-Wl,-z,defs', '-o', work / 'publish.so')
         run('clang++', '-fPIC', '-shared', ROOT / 'tools/componentizer/plan/loop_steps.cpp',
             '-o', work / 'loops.so', *flags, '-Wl,-z,defs')
         signed = MULTIBLOCK.replace('uint64_t retry(', 'int8_t retry(')
@@ -106,6 +117,62 @@ def main():
                 '-o', folder / 'inlined.bc')
             run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', folder / 'inlined.bc',
                 '-o', folder / 'bpf.o')
+            # Exercise the same producer order as the unified typed-export
+            # pipeline: publishing precedes the loop split.
+            run('opt', '-load-pass-plugin=' + str(work / 'publish.so'),
+                '-passes=ebpfos-route-publish-entry,verify', folder / 'entry.bc',
+                '-o', folder / 'published.bc', env=env)
+            run('opt', '-load-pass-plugin=' + str(work / 'loops.so'),
+                '-passes=p-loop-steps,verify', folder / 'published.bc',
+                '-o', folder / 'published-stepped.bc', env=env)
+            published = subprocess.check_output(
+                ['llvm-dis', folder / 'published-stepped.bc', '-o', '-'], text=True)
+            if 'step.return:' not in published or published.count('!ebpfos.component.entry-only') != 1:
+                raise RuntimeError('published continuation markers missing: ' + name)
+            run('clang', '-O2', '-c', folder / 'published-stepped.bc',
+                '-o', folder / 'published-stepped.o')
+            run('clang', '-O2', *defines, '-DPUBLISHED_ENTRY',
+                ROOT / 'experiments/p-planner/loop-steps/direct-entry-native.c',
+                folder / 'baseline.o', folder / 'published-stepped.o', '-o', folder / 'published-compare')
+            run(folder / 'published-compare')
+            run('opt', '-passes=always-inline,verify', folder / 'published-stepped.bc',
+                '-o', folder / 'published-inlined.bc')
+            run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', folder / 'published-inlined.bc',
+                '-o', folder / 'published-bpf.o')
+            # A store after the typed call would replay a completion effect.
+            # Metadata alone must not authorize that wrapper as a boundary.
+            original = subprocess.check_output(
+                ['llvm-dis', folder / 'published.bc', '-o', '-'], text=True)
+            if original.count('ret i32 0') != 1:
+                raise RuntimeError('unexpected producer fixture return')
+            (folder / 'effect.ll').write_text(original.replace(
+                'ret i32 0', 'store volatile i32 1, ptr @post_effect\n  ret i32 0') +
+                '\n@post_effect = global i32 0\n')
+            run('opt', '-load-pass-plugin=' + str(work / 'loops.so'),
+                '-passes=p-loop-steps,verify', folder / 'effect.ll',
+                '-o', folder / 'effect-out.bc', env=env)
+            effect = subprocess.check_output(['llvm-dis', folder / 'effect-out.bc', '-o', '-'], text=True)
+            if 'step.yield:' in effect:
+                raise RuntimeError('effectful published wrapper was checkpointed')
+            (folder / 'volatile.ll').write_text(original.replace(' load ptr,', ' load volatile ptr,'))
+            run('opt', '-load-pass-plugin=' + str(work / 'loops.so'),
+                '-passes=p-loop-steps,verify', folder / 'volatile.ll',
+                '-o', folder / 'volatile-out.bc', env=env)
+            volatile = subprocess.check_output(['llvm-dis', folder / 'volatile-out.bc', '-o', '-'], text=True)
+            if 'step.yield:' in volatile:
+                raise RuntimeError('volatile context decoder was checkpointed')
+            (folder / 'wrapper-caller.c').write_text(WRAPPER_CALLER)
+            run('clang', '-O1', '-emit-llvm', '-c', folder / 'wrapper-caller.c',
+                '-o', folder / 'wrapper-caller.bc')
+            run('llvm-link', folder / 'published.bc', folder / 'wrapper-caller.bc',
+                '-o', folder / 'wrapper-nested.bc')
+            run('opt', '-load-pass-plugin=' + str(work / 'loops.so'),
+                '-passes=p-loop-steps,verify', folder / 'wrapper-nested.bc',
+                '-o', folder / 'wrapper-nested-out.bc', env=env)
+            nested_program = subprocess.check_output(
+                ['llvm-dis', folder / 'wrapper-nested-out.bc', '-o', '-'], text=True)
+            if 'step.yield:' in nested_program:
+                raise RuntimeError('published wrapper with an ordinary caller was checkpointed')
             # An ordinary compiled caller cannot consume a yielded result.
             # Linking it must leave this typed entry/root pair unchanged.
             (folder / 'caller.c').write_text(CALLER)
@@ -131,7 +198,7 @@ def main():
         ir = subprocess.check_output(['llvm-dis', work / 'byval-out.bc', '-o', '-'], text=True)
         if 'byval(' not in ir or 'step.yield:' in ir:
             raise RuntimeError('ABI-owned byval storage was treated as persistent memory')
-        print('PASS: C++ typed entries, 3000 native cases; ordinary callers/byval unchanged')
+        print('PASS: C++ typed/published entries, 6000 native cases; effectful/ordinary callers/byval unchanged')
 
 
 if __name__ == '__main__': main()

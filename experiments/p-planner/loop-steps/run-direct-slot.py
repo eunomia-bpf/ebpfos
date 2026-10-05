@@ -15,6 +15,57 @@ def run(*args, **kwargs):
     subprocess.run([str(arg) for arg in args], check=True, **kwargs)
 
 
+def boot_guest(work, out, build, marker):
+    stage = work / "root"
+    shutil.copy("/usr/bin/busybox", stage / "bin/busybox")
+    for line in subprocess.check_output(["ldd", stage / "bin/runner"], text=True).splitlines():
+        libraries = [part for part in line.split() if part.startswith("/")]
+        if libraries:
+            library = Path(libraries[0])
+            destination = stage / library.relative_to("/")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(library, destination)
+    (stage / "init").write_text(
+        "#!/bin/busybox sh\n/bin/busybox mount -t devtmpfs devtmpfs /dev\n"
+        "/bin/busybox mount -t sysfs sysfs /sys\n/bin/busybox mount -t proc proc /proc\n"
+        "/bin/runner\necho P_DIRECT_STEP_GUEST_EXIT status=$?\n/bin/busybox poweroff -f\n")
+    (stage / "init").chmod(0o755)
+    with (work / "initramfs.cpio").open("wb") as archive:
+        names = subprocess.check_output(["find", ".", "-print0"], cwd=stage)
+        subprocess.run(["cpio", "--null", "-o", "--format=newc", "--quiet"],
+                       input=names, cwd=stage, stdout=archive, check=True)
+    image = build / "arch/x86/boot/bzImage"
+    shutil.copy(build / ".config", out / "kernel.config")
+    (out / "image.sha256").write_text(subprocess.check_output(["sha256sum", image], text=True))
+    (out / "compiler.txt").write_text(subprocess.check_output(["clang", "--version"], text=True))
+    (out / "kernel-head.txt").write_text(subprocess.check_output(
+        ["git", "-C", ROOT / "kernel", "rev-parse", "HEAD"], text=True))
+    (out / "kernel-working.diff").write_bytes(subprocess.check_output(
+        ["git", "-C", ROOT / "kernel", "diff"]))
+    with (out / "console.log").open("w") as log:
+        guest = subprocess.Popen([
+            "qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-smp", "4", "-m", "2048M",
+            "-kernel", str(image), "-initrd", str(work / "initramfs.cpio"),
+            "-append", "console=ttyS0 panic=-1 kunit.enable=0", "-nographic", "-no-reboot"],
+            stdout=log, stderr=subprocess.STDOUT)
+        deadline = time.monotonic() + 120
+        try:
+            while guest.poll() is None and time.monotonic() < deadline:
+                text = (out / "console.log").read_text(errors="replace")
+                if "P_DIRECT_STEP_GUEST_EXIT" in text:
+                    break
+                time.sleep(1)
+        finally:
+            if guest.poll() is None:
+                guest.terminate()
+            guest.wait(timeout=10)
+        (out / "qemu-exit.txt").write_text(str(guest.returncode) + "\n")
+    text = (out / "console.log").read_text(errors="replace")
+    if marker not in text or "P_DIRECT_STEP_GUEST_EXIT status=0" not in text:
+        raise RuntimeError(f"direct-slot KVM failed: {out}/console.log")
+    print(next(line for line in text.splitlines() if line.startswith(marker)))
+
+
 def main():
     build, out = (Path(arg).resolve() for arg in sys.argv[1:3])
     reuse_image = "--reuse-image" in sys.argv[3:]
@@ -102,54 +153,7 @@ def main():
         f"-I{ROOT}/kernel/tools/lib", f"-I{ROOT}/kernel/include/uapi",
         *options, HERE / "direct-slot-runner.c", "-o", stage / "bin/runner",
         "/workspaces/canonical/20261004-f696333e3/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd")
-    shutil.copy("/usr/bin/busybox", stage / "bin/busybox")
-    for line in subprocess.check_output(["ldd", stage / "bin/runner"], text=True).splitlines():
-        libraries = [part for part in line.split() if part.startswith("/")]
-        if libraries:
-            library = Path(libraries[0])
-            destination = stage / library.relative_to("/")
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(library, destination)
-    (stage / "init").write_text(
-        "#!/bin/busybox sh\n/bin/busybox mount -t devtmpfs devtmpfs /dev\n"
-        "/bin/busybox mount -t sysfs sysfs /sys\n/bin/busybox mount -t proc proc /proc\n"
-        "/bin/runner\necho P_DIRECT_STEP_GUEST_EXIT status=$?\n/bin/busybox poweroff -f\n")
-    (stage / "init").chmod(0o755)
-    with (work / "initramfs.cpio").open("wb") as archive:
-        names = subprocess.check_output(["find", ".", "-print0"], cwd=stage)
-        subprocess.run(["cpio", "--null", "-o", "--format=newc", "--quiet"],
-                       input=names, cwd=stage, stdout=archive, check=True)
-    image = build / "arch/x86/boot/bzImage"
-    shutil.copy(build / ".config", out / "kernel.config")
-    (out / "image.sha256").write_text(subprocess.check_output(["sha256sum", image], text=True))
-    (out / "compiler.txt").write_text(subprocess.check_output(["clang", "--version"], text=True))
-    (out / "kernel-head.txt").write_text(subprocess.check_output(
-        ["git", "-C", ROOT / "kernel", "rev-parse", "HEAD"], text=True))
-    (out / "kernel-working.diff").write_bytes(subprocess.check_output(
-        ["git", "-C", ROOT / "kernel", "diff"]))
-    with (out / "console.log").open("w") as log:
-        guest = subprocess.Popen([
-            "qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-smp", "4", "-m", "2048M",
-            "-kernel", str(image), "-initrd", str(work / "initramfs.cpio"),
-            "-append", "console=ttyS0 panic=-1 kunit.enable=0", "-nographic", "-no-reboot"],
-            stdout=log, stderr=subprocess.STDOUT)
-        deadline = time.monotonic() + 120
-        try:
-            while guest.poll() is None and time.monotonic() < deadline:
-                text = (out / "console.log").read_text(errors="replace")
-                if "P_DIRECT_STEP_GUEST_EXIT" in text:
-                    break
-                time.sleep(1)
-        finally:
-            if guest.poll() is None:
-                guest.terminate()
-            guest.wait(timeout=10)
-        (out / "qemu-exit.txt").write_text(str(guest.returncode) + "\n")
-    text = (out / "console.log").read_text(errors="replace")
-    marker = "P_LOOP_ITERATORS_PASS" if iterators else "P_DIRECT_STEP_PASS"
-    if marker not in text or "P_DIRECT_STEP_GUEST_EXIT status=0" not in text:
-        raise RuntimeError(f"direct-slot KVM failed: {out}/console.log")
-    print(next(line for line in text.splitlines() if line.startswith(marker)))
+    boot_guest(work, out, build, "P_LOOP_ITERATORS_PASS" if iterators else "P_DIRECT_STEP_PASS")
 
 
 if __name__ == "__main__":

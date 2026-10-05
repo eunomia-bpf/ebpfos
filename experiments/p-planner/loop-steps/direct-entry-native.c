@@ -20,6 +20,9 @@ extern void ebpfos_function_entry(volatile uint64_t *, volatile uint64_t *,
                                   uint64_t);
 #endif
 extern uint64_t prelude, baseline_prelude;
+#ifdef PUBLISHED_ENTRY
+extern int ebpfos_program(const uint64_t *);
+#endif
 static unsigned char frame[64];
 static unsigned frame_size, valid, pending, saves;
 
@@ -62,7 +65,13 @@ int main(void)
 #endif
                 do {
                         pending = 0;
-#ifdef RESULT_ENTRY
+#ifdef PUBLISHED_ENTRY
+                        const uint64_t context[] = {(uintptr_t)b, (uintptr_t)y, seed, stop};
+                        if (ebpfos_program(context)) {
+                                fputs("published context status is not zero\n", stderr);
+                                return 1;
+                        }
+#elif defined(RESULT_ENTRY)
                         result = ebpfos_function_entry(b, y, seed, stop);
                         if (pending && result) {
                                 fputs("yield exposed a source result\n", stderr);
@@ -77,7 +86,7 @@ int main(void)
                 if (memcmp(a, b, sizeof(a)) || memcmp(x, y, sizeof(x)) ||
                     a[0] != 77 || x[0] != 99 || prelude != 1 ||
                     baseline_prelude != 1 || saves != expected_saves
-#ifdef RESULT_ENTRY
+#if defined(RESULT_ENTRY) && !defined(PUBLISHED_ENTRY)
                     || result != expected
 #endif
                 ) {
@@ -86,7 +95,9 @@ int main(void)
                         return 1;
                 }
         }
-#ifdef RESULT_ENTRY
+#ifdef PUBLISHED_ENTRY
+        puts("LOOP_PUBLISHED_PASS cases=1000 context=unchanged prelude=once");
+#elif defined(RESULT_ENTRY)
 #ifdef RESULT_SIGNED
         puts("LOOP_DIRECT_SIGNED_PASS cases=1000 result=final-only");
 #else

@@ -40,7 +40,8 @@ static void reject_original(void)
 	printf("P_DIRECT_STEP_CONTROL_BEGIN trace_bytes=%zu showing_final_bytes=8192\n%s\nP_DIRECT_STEP_CONTROL_END\n",
 		length, log_buffer + (length > 8192 ? length - 8192 : 0));
 	require(error && (strstr(log_buffer, "infinite loop") ||
-		strstr(log_buffer, "BPF program is too large")), "original loop rejection");
+		strstr(log_buffer, "BPF program is too large") ||
+		strstr(log_buffer, "jumps is too complex")), "original loop rejection");
 	bpf_object__close(object);
 }
 static struct provider load(const char *path)

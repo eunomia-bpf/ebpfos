@@ -129,6 +129,57 @@ bool typedEntryFor(Function &entry, Function &source) {
                     entry.getFunctionType() == source.getFunctionType());
 }
 
+bool admissionCaller(CallInst &call, Function &entry, Function &source) {
+  Function &wrapper = *call.getFunction();
+  MDNode *record = wrapper.getMetadata("ebpfos.route.admission");
+  if (!typedEntryFor(entry, source) || !record ||
+      record->getNumOperands() != 9 || call.getCalledFunction() != &entry ||
+      !call.use_empty() || wrapper.size() != 1 || wrapper.arg_size() != 1 ||
+      !wrapper.getArg(0)->getType()->isPointerTy() ||
+      !wrapper.getReturnType()->isIntegerTy(32) ||
+      !wrapper.getSection().starts_with("fentry/") ||
+      any_of(wrapper.users(), [](User *user) { return isa<CallBase>(user); }))
+    return false;
+  auto *name = dyn_cast_or_null<MDString>(record->getOperand(1));
+  auto *root = dyn_cast_or_null<MDString>(record->getOperand(8));
+  if (!name || !root || name->getString() != entry.getName() ||
+      root->getString() != source.getName()) return false;
+  // The published root only decodes the unchanged tracing context and
+  // discards the typed return. Repeating a store, a volatile read or any
+  // completion effect here would require its own continuation state.
+  bool called = false;
+  for (Instruction &inst : wrapper.getEntryBlock()) {
+    if (isa<DbgInfoIntrinsic>(inst)) continue;
+    if (&inst == &call) { called = true; continue; }
+    if (auto *ret = dyn_cast<ReturnInst>(&inst)) {
+      auto *value = dyn_cast_or_null<ConstantInt>(ret->getReturnValue());
+      if (!called || !value || !value->isZero()) return false;
+      continue;
+    }
+    if (called) return false;
+    if (auto *load = dyn_cast<LoadInst>(&inst)) {
+      if (load->isVolatile() || load->isAtomic()) return false;
+      Value *address = load->getPointerOperand()->stripPointerCasts();
+      while (auto *gep = dyn_cast<GetElementPtrInst>(address)) {
+        if (!gep->hasAllConstantIndices()) return false;
+        address = gep->getPointerOperand()->stripPointerCasts();
+      }
+      if (address != wrapper.getArg(0)) return false;
+    } else if (!isa<GetElementPtrInst>(inst) && !isa<CastInst>(inst) &&
+               !isa<InsertValueInst>(inst)) return false;
+  }
+  return called;
+}
+
+void markAdmissionWrappers(Function &entry) {
+  for (User *user : entry.users())
+    if (auto *call = dyn_cast<CallInst>(user)) {
+      Function &wrapper = *call->getFunction();
+      dropSourcePromises(wrapper);
+      wrapper.addFnAttr("ebpfos.resumable");
+    }
+}
+
 bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
   // Resume at the one loop header. Each completed traversal retains its
   // source exits; only the unique backedge can yield.
@@ -479,9 +530,12 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
                     call->getFunction()->getReturnType()->isIntegerTy(32)) ||
                    typedEntryFor(*call->getFunction(), function));
         if (call)
-          direct &= none_of(call->getFunction()->users(), [](User *user) {
-            return isa<CallBase>(user);
-          }); // Ordinary entry callers need continuation propagation too.
+          for (User *entryUser : call->getFunction()->users())
+            if (auto *caller = dyn_cast<CallBase>(entryUser)) {
+              auto *admission = dyn_cast<CallInst>(caller);
+              direct &= admission && admissionCaller(*admission,
+                  *call->getFunction(), function);
+            } // Ordinary entry callers still need continuation propagation.
         if (call) entryCall = call;
         if (call)
           direct &= functions.getResult<LoopAnalysis>(*call->getFunction()).empty();
@@ -493,6 +547,7 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
         Function *entry = entryCall->getFunction();
         functions.clear(function, function.getName());
         guardEntryReturn(function, *entryCall);
+        markAdmissionWrappers(*entry);
         functions.invalidate(*entry, PreservedAnalyses::none());
         return PreservedAnalyses::none();
       }
@@ -515,6 +570,7 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
           Function *entry = entryCall->getFunction();
           functions.clear(function, function.getName());
           guardEntryReturn(function, *entryCall);
+          markAdmissionWrappers(*entry);
           functions.invalidate(*entry, PreservedAnalyses::none());
         }
       }
