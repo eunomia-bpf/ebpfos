@@ -108,6 +108,25 @@ class UnifiedReportTest(unittest.TestCase):
             self.assertEqual(outcomes[1]["first_failure_stage"], "substitute")
             self.assertEqual(outcomes[1]["first_failure"], reason)
 
+    def test_compiler_checkpoint_keeps_missing_and_built_roots_pending(self):
+        outcomes, summary = REPORT["checkpoint"](
+            [row("candidate"), row("failure", "entry", "native_argument_count")],
+            ["candidate", "failure", "missing"])
+        self.assertIsNone(summary["running"])
+        self.assertEqual([r["pending_stage"] for r in outcomes], ["load", "", "build"])
+        self.assertEqual((summary["pending_build"], summary["pending_guest"]), (1, 1))
+        self.assertEqual(summary["clusters"], [
+            {"stage": "entry", "failure": "native_argument_count", "functions": 1}])
+        text = REPORT["render"](summary, "fixture", "raw")
+        self.assertIn("End-to-end running: not yet measured", text)
+        self.assertIn("No completed KVM BusyBox oracle", text)
+        self.assertNotIn("Substituted", text)
+
+    def test_checkpoint_rejects_duplicate_or_other_cohort_names(self):
+        for rows in ([row("candidate"), row("candidate")], [row("other")]):
+            with self.assertRaisesRegex(ValueError, "duplicate or noncanonical"):
+                REPORT["checkpoint"](rows, ["candidate"])
+
 
 if __name__ == "__main__":
     unittest.main()

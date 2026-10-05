@@ -42,3 +42,9 @@ The newer native-ABI host inspection at
 failures are missing BTF 18, argument count 16, parameter type 4 and return
 type 2. It still records built/accepted/loaded/running as null. S's separate
 slot benchmark has no canonical BusyBox cohort result and is not promoted.
+
+Follow-up through `8fec71d7`: whole-kernel Python now invokes the C++ cut
+authority for matching BTF imports. New migration, image-link, discovery and
+KOperation scripts invoke C++/LLVM tools and write test fixtures or reports.
+R's whole-source preparation launches LLVM passes; native declarations are
+emitted by the C++ pass and compiled by Clang. No product generator reappeared.

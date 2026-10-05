@@ -1,0 +1,17 @@
+# Unified BusyBox rounds and compiler checkpoints
+
+## 03e2677bdb19
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| link | LLVM ERROR: indirect fault entry must return integer status (220) | 220 |
+| codegen | LLVM ERROR: Not supported instr: <MCInst 26> (162); error: couldn't allocate output register for constraint '{cx}' at line 5089044 (8); error: couldn't allocate output register for constraint '{@cce}' at line 2148234315 (2); … | 201 |
+| entry | native_btf_function_count_0 (11); native_argument_count (8); native_parameter_type (1); … | 22 |
+| Pending build | No compiler outcome yet | 588 |
+
+Compiler checkpoint `03e2677bdb19`; raw `results/m2-unified-checkpoint-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+Full classes and per-function outcomes: `results/m2-unified-checkpoint-20261005/report/summary.json`, `results/m2-unified-checkpoint-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+

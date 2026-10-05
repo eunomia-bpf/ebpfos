@@ -32,6 +32,41 @@ def build_outcomes(rows):
     return result
 
 
+def failure_clusters(outcomes):
+    clusters = Counter((r["first_failure_stage"], r["first_failure"])
+                       for r in outcomes if r["first_failure_stage"])
+    return [{"stage": stage, "failure": reason, "functions": count}
+            for (stage, reason), count in sorted(
+                clusters.items(), key=lambda item: (
+                    -item[1], STAGES.index(item[0][0]), item[0][1]))]
+
+
+def checkpoint(rows, names):
+    """Report known compiler failures without assigning execution counts."""
+    by_name = {row["function"]: row for row in rows}
+    if len(by_name) != len(rows) or by_name.keys() - set(names):
+        raise ValueError("checkpoint has duplicate or noncanonical functions")
+    outcomes = []
+    for name in names:
+        source = by_name.get(name, {})
+        row = {"function": name,
+               "first_failure_stage": source.get("first_failure_stage", ""),
+               "first_failure": source.get("first_failure", ""),
+               "detail": source.get("detail", "")}
+        stage = row["first_failure_stage"]
+        if stage and stage not in STAGES:
+            raise ValueError(f"unknown first stage: {stage}")
+        if bool(stage) != bool(row["first_failure"]):
+            raise ValueError(f"{name}: first failure needs both stage and class")
+        row["pending_stage"] = ("build" if name not in by_name else
+                                "load" if not stage else "")
+        outcomes.append(row)
+    return outcomes, {"running": None, "cohort_size": len(names),
+                      "pending_build": len(names) - len(rows),
+                      "pending_guest": sum(r["pending_stage"] == "load" for r in outcomes),
+                      "clusters": failure_clusters(outcomes)}
+
+
 def summarize(rows, names, log):
     required = {"function", "first_failure_stage", "first_failure"}
     if not rows or not required.issubset(rows[0]):
@@ -85,8 +120,6 @@ def summarize(rows, names, log):
                 stage, reason = "workload", "output_or_guest_failure"
         outcomes.append({"function": name, "first_failure_stage": stage,
                          "first_failure": reason, "detail": row.get("detail", "")})
-    clusters = Counter((r["first_failure_stage"], r["first_failure"])
-                       for r in outcomes if r["first_failure_stage"])
     return outcomes, {
         "running": sum(not r["first_failure_stage"] for r in outcomes),
         "cohort_size": len(names), "substituted": len(enabled),
@@ -97,16 +130,15 @@ def summarize(rows, names, log):
         "native_imports": int(result["native_imports"]),
         "first_divergence": int(result["first_divergence"]),
         "workload_ok": workload_ok,
-        "clusters": [{"stage": stage, "failure": reason, "functions": count}
-                     for (stage, reason), count in sorted(
-                         clusters.items(), key=lambda item: (-item[1], STAGES.index(item[0][0]), item[0][1]))],
+        "clusters": failure_clusters(outcomes),
     }
 
 
 def render(summary, revision, raw):
-    share = (f" ({100 * summary['compiled_calls'] / summary['trace_calls']:.4f}%)"
-             if summary["trace_calls"] else "")
-    lines = [f"**End-to-end running: {summary['running']}/{summary['cohort_size']}**",
+    headline = ("**End-to-end running: not yet measured.** Compiler checkpoint only."
+                if summary["running"] is None else
+                f"**End-to-end running: {summary['running']}/{summary['cohort_size']}**")
+    lines = [headline,
              "", "| First end-to-end stage | Leading failure classes | Functions |",
              "| --- | --- | ---: |"]
     by_stage = {}
@@ -120,14 +152,25 @@ def render(summary, revision, raw):
             reason += "; …"
         reason = reason.replace("|", "\\|").replace("\n", " ")
         lines.append(f"| {stage} | {reason} | {sum(c['functions'] for c in group)} |")
-    if not summary["clusters"]:
+    if not summary["clusters"] and summary["running"] is not None:
         lines.append("| — | No failures | 0 |")
-    lines += ["", f"Round `{revision}`; raw `{raw}`. "
-              f"Substituted {summary['substituted']}, exercised {summary['exercised']}, "
-              f"compiled calls {summary['compiled_calls']}/{summary['trace_calls']}{share}; "
-              f"first divergence {summary['first_divergence']}. "
-              f"Workload oracle {'passed' if summary['workload_ok'] else 'failed'}.",
-              f"Full classes and per-function outcomes: `{raw}/summary.json`, `{raw}/end-to-end.tsv`.",
+    if summary["running"] is None:
+        for key, label, reason in (
+                ("pending_build", "Pending build", "No compiler outcome yet"),
+                ("pending_guest", "Pending guest", "Compiler candidate; no guest outcome")):
+            if summary[key]:
+                lines.append(f"| {label} | {reason} | {summary[key]} |")
+        lines += ["", f"Compiler checkpoint `{revision}`; raw `{raw}`. "
+                  "No completed KVM BusyBox oracle; admission and execution are unmeasured."]
+    else:
+        share = (f" ({100 * summary['compiled_calls'] / summary['trace_calls']:.4f}%)"
+                 if summary["trace_calls"] else "")
+        lines += ["", f"Round `{revision}`; raw `{raw}`. "
+                  f"Substituted {summary['substituted']}, exercised {summary['exercised']}, "
+                  f"compiled calls {summary['compiled_calls']}/{summary['trace_calls']}{share}; "
+                  f"first divergence {summary['first_divergence']}. "
+                  f"Workload oracle {'passed' if summary['workload_ok'] else 'failed'}."]
+    lines += [f"Full classes and per-function outcomes: `{raw}/summary.json`, `{raw}/end-to-end.tsv`.",
               "Arena compat provides isolation, not verification."]
     return "\n".join(lines) + "\n"
 
@@ -138,7 +181,10 @@ def main():
     tables.add_argument("--outcomes", type=Path)
     tables.add_argument("--build", type=Path,
                         help="final compiler build.tsv (function, stage, reason)")
-    parser.add_argument("--guest-log", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--guest-log", type=Path)
+    mode.add_argument("--checkpoint", action="store_true",
+                      help="report compiler progress with execution unmeasured")
     parser.add_argument("--revision", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--publish", action="store_true")
@@ -148,10 +194,14 @@ def main():
         rows = list(csv.DictReader(stream, delimiter="\t"))
     if args.build:
         rows = build_outcomes(rows)
-    outcomes, summary = summarize(rows, names, args.guest_log.read_text(errors="replace"))
+    if args.checkpoint:
+        outcomes, summary = checkpoint(rows, names)
+    else:
+        outcomes, summary = summarize(rows, names, args.guest_log.read_text(errors="replace"))
     revision = subprocess.check_output([
         "git", "rev-parse", args.revision + "^{commit}"], cwd=ROOT, text=True).strip()
-    summary.update(revision=revision, guest_log=str(args.guest_log.resolve()))
+    summary.update(revision=revision,
+                   guest_log=str(args.guest_log.resolve()) if args.guest_log else None)
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out / "end-to-end.tsv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=outcomes[0], delimiter="\t", lineterminator="\n")
@@ -169,7 +219,7 @@ def main():
                           "<!-- UNIFIED_ROUND_END -->" + after)
         history = ROOT / "docs/history/m2-busybox-unified-rounds.md"
         if not history.exists():
-            history.write_text("# Unified BusyBox end-to-end rounds\n\n")
+            history.write_text("# Unified BusyBox rounds and compiler checkpoints\n\n")
         with history.open("a") as stream:
             stream.write(f"## {revision[:12]}\n\n" + text + "\n")
     print(text, end="")

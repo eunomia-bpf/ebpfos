@@ -61,6 +61,19 @@ Large images and linked IR remain on the persistent canonical PVC path in
 [canonical.json](canonical.json). Each round cites its actual guest image,
 compiler and source inputs through the execution pipeline's raw artifacts.
 
+While the unified compiler is still running, `--checkpoint` replaces
+`--guest-log`. It accepts a snapshot of a partial build table, fills pending
+canonical roots, and reports known first failures. The running headline is
+unmeasured; compiler candidates remain pending guest load. No synthetic entry
+or second compilation is introduced. Its revision names the reporting
+snapshot; the compiler recipe and identities remain in the producer's logs.
+
+```sh
+python3 experiments/m2-busybox-set/record-unified-round.py \
+  --build results/m2-unified-ROUND/build-checkpoint.tsv --checkpoint \
+  --revision COMMIT --out results/m2-unified-ROUND/checkpoint --publish
+```
+
 No unified round has completed at this transition. The old census and route
 counts remain in [history](../../docs/history/m2-busybox-two-pipeline-20261005.md);
 [retired recipes](../../docs/history/m2-busybox-two-pipeline-recipes.md) retain
