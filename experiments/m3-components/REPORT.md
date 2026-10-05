@@ -1,7 +1,7 @@
 # Generated component discovery
 
 Source: pinned canonical linked IR, matching BTF, E2 field-access
-analysis, P exact ops-table stores, and the 1,020-function BusyBox trace set.
+analysis, P exact ops-table stores, and the 997-function BusyBox trace set.
 
 - Versioned candidate components: **1608**; single-source
   writer candidates: **1114**; shared or
@@ -58,7 +58,7 @@ analysis, P exact ops-table stores, and the 1,020-function BusyBox trace set.
   they are imports, not local members or exports (`external-slots.tsv`).
   **11** tables have multiple typed field targets and no single assignment.
   **1** tables have a typed field target conflicting with writer overlap.
-- BTF-typed cross-component import edges: **17099**;
+- BTF-typed cross-component import edges: **17100**;
   unresolved type edges: **213**.
   **9421** of
   **11492** distinct BTF function signatures carry named object
@@ -67,9 +67,9 @@ analysis, P exact ops-table stores, and the 1,020-function BusyBox trace set.
   across **91** distinct registrar/API/argument/callback tuples;
   BTF-typed: **62**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **580/1020**;
-  assigned to multiple: **254**;
-  unassigned: **440**.
+- BusyBox functions assigned to at least one candidate: **567/997**;
+  assigned to multiple: **243**;
+  unassigned: **430**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 

@@ -467,3 +467,43 @@ This test-only change leaves product tools and the latest a306 census
 unchanged: **1,608 components**, **580/1,020 assigned BusyBox functions**,
 **9,738 field rows**, including **2,400 ambiguous** without a selected owner.
 No new admission or KVM running result is measured.
+
+## Publishing current import and ownership contracts: 4bce (2026-10-05)
+
+Before rebuilding, M3 removed 438,252 KiB (428 MiB) of obsolete build
+outputs, including completed migration guest images and earlier diagnostic
+variants. Only `.build/m3-cpp-port` and `.build/m3-discovery-inputs` remain
+for the active census. The remaining completed M3 result directory was
+compressed to `.tar.gz`; recorded migration evidence remains available.
+Cleanup details: `results/m3-disk-cleanup-20261005.json`.
+
+The canonical pin moved to `20261005-4bce8dbbb`, with 997 measured functions.
+The C++/LLVM/libbpf builds and complete ownership, ops-table, discovery and
+field publication pipeline passed against matching IR/BTF/ELF. This step
+publishes updated generated component imports and field writer facts for
+U/LK, including the step-scope component's new typed import of
+`bpf_ebpfos_component_fault`. Compiler source and all BTF layout versions
+are unchanged. Whole-link local symbol suffixes changed in the new image;
+those member references are regenerated rather than copied across images.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-4bce-20261005
+```
+
+Compared with a306, components remain **1,608**, typed imports move
+**17,099→17,100** and unresolved imports remain **213**. BusyBox assignments
+move **580/1,020→567/997** (-13 across image cohorts), with **243** functions
+in multiple components and **430** unassigned. Field counts remain
+**9,738 rows**, **6,463 owner candidates**, **2,400 ambiguous** and
+**875 without writers**. The audit matches all 997 measured names to the
+manifest, confirms zero ambiguous rows with owners, and checks that the
+complete BTF type-version records match the previous pin.
+
+Raw logs, captured pin/list and audit are archived in
+`results/m3-census-4bce-20261005.tar.gz`. Full analysis facts and JSON remain
+in reused build directories; no canonical image or IR copy is added.
+No compiler admission or composed running gain is credited to this
+image/cohort refresh. Four-vCPU migration evidence remains historical;
+arena compatibility provides isolation, not verification. No retired
+Python generator was restored or invoked.

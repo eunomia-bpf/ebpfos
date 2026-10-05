@@ -4818,6 +4818,7 @@ struct:ebpfos_restricted_irq_event_request	struct:rcu_node	synchronize_rcu	"[""f
 struct:ebpfos_restricted_irq_event_request	struct:task_struct	__mutex_unlock_slowpath	"[""fn"",""void"",[""ptr(struct mutex)"",""[\""INT\"",\""unsigned long\"",8,\""(none)\"",0,64]""]]"
 struct:ebpfos_restricted_irq_event_request	struct:wake_q_head	__mutex_unlock_slowpath	"[""fn"",""void"",[""ptr(struct mutex)"",""[\""INT\"",\""unsigned long\"",8,\""(none)\"",0,64]""]]"
 struct:ebpfos_step_scope	struct:bpf_tramp_run_ctx	__bpf_prog_enter_recur	"[""fn"",""typedef u64(typedef __u64([\""INT\"",\""unsigned long long\"",8,\""(none)\"",0,64]))"",[""ptr(struct bpf_prog)"",""ptr(struct bpf_tramp_run_ctx)""]]"
+struct:ebpfos_step_scope	struct:ebpfos_component_call	bpf_ebpfos_component_fault	"[""fn"",""void"",[""typedef s32(typedef __s32([\""INT\"",\""int\"",4,\""SIGNED\"",0,32]))""]]"
 struct:ebpfos_step_scope	struct:task_struct	__bpf_prog_enter_recur	"[""fn"",""typedef u64(typedef __u64([\""INT\"",\""unsigned long long\"",8,\""(none)\"",0,64]))"",[""ptr(struct bpf_prog)"",""ptr(struct bpf_tramp_run_ctx)""]]"
 struct:ebpfos_step_scope	struct:task_struct	__bpf_prog_exit_recur	"[""fn"",""void"",[""ptr(struct bpf_prog)"",""typedef u64(typedef __u64([\""INT\"",\""unsigned long long\"",8,\""(none)\"",0,64]))"",""ptr(struct bpf_tramp_run_ctx)""]]"
 struct:elf32_note	struct:acpi_device	acpi_device_add	"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct acpi_device)""]]"
