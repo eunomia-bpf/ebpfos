@@ -227,3 +227,10 @@ and the original input-stage totals, and leaves absent roots pending. Existing
 objects and their source identities are unchanged; a projection does not
 establish a fresh build of the current image. Explicit stock/open verdict
 tables keep their existing exact-cohort interface.
+
+`--canonical-manifest FILE` selects the compiler round's frozen matching-image
+cohort, resolving its table relative to that manifest. Reports retain the
+actual `canonical_cohort`; a concurrent publication cannot change the selected
+denominator. The default remains the published canonical set. Keep a copy of
+the table beside the frozen manifest, rather than pointing at a build directory
+that will be reused for another round.

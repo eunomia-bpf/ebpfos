@@ -4,7 +4,9 @@
 from pathlib import Path
 import base64
 import gzip
+import json
 import runpy
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -26,6 +28,25 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_frozen_manifest_keeps_the_source_cohort_when_another_pin_is_published(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("old", "new"):
+                (root / (name + ".tsv")).write_text(
+                    "function\tevents\tjoin\n" + name + "_root\t3\texact\n")
+                (root / (name + ".json")).write_text(json.dumps({
+                    "cohort": name, "functions": name + ".tsv",
+                    "count": 1, "trace_events": 3}))
+            old, old_names = REPORT["selection"](root / "old.json")
+            _, new_names = REPORT["selection"](root / "new.json")
+            self.assertEqual(old_names, ["old_root"])
+            self.assertEqual(new_names, ["new_root"])
+            outcomes, summary = REPORT["checkpoint"]([row("old_root")], old_names)
+            self.assertEqual(summary["pending_build"], 0)
+            self.assertEqual(outcomes[0]["pending_stage"], "load")
+            self.assertEqual(old["cohort"], "old")
+            self.assertIsNone(summary["running"])
+
     def test_guest_open_failure_is_a_terminal_open_stage_not_pending_load(self):
         build = [{"function": "missing_btf", "id": "1", "stage": "built", "reason": ""}]
         log = ("smp: Brought up 1 node, 4 CPUs\nF_CASE_BEGIN 1__unit__closure\n"

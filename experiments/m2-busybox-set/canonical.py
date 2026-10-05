@@ -41,9 +41,10 @@ def retain_input(path, expected, cached):
     return cached
 
 
-def selection():
-    manifest = json.loads((LANE / "canonical.json").read_text())
-    with (LANE / manifest["functions"]).open(newline="") as stream:
+def selection(manifest_path=None):
+    manifest_path = Path(manifest_path) if manifest_path else LANE / "canonical.json"
+    manifest = json.loads(manifest_path.read_text())
+    with (manifest_path.parent / manifest["functions"]).open(newline="") as stream:
         records = list(csv.DictReader(stream, delimiter="\t"))
     names = [row["function"] for row in records]
     if len(names) != manifest["count"] or len(set(names)) != len(names):

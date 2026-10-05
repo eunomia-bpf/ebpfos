@@ -15,6 +15,44 @@ authority table is embedded, and no extra import permission is claimed.
 The prior 990-function 6506 cohort is archived under `cohorts/990-6506dee40/`;
 new trace denominators are not compared as a compiler/admission gain.
 
+## Fresh full matching-source compiler and stock load
+
+The published d93 cohort now has a complete matching-IR round at C++ source
+bf607796 (LLVM 18.1.3), not only prior-image compatibility projections:
+**1,028 roots / 147 emitted / 12 stock admissions / 49 BTF-resolution /
+86 verifier rejections**. No open failure or pending compiler/load rows.
+The 844 unavailable-import roots remain in the denominator; write_ibpb
+blocks 840, asm_load_gs_index two and blake2s_compress_avx512 two.
+
+Raw: `results/m2-fresh-d93-bf607-20261005/`. The frozen cohort/manifest and
+actual orchestration source are copied there. Effective compiler recipe is
+`compiler/compiler-config.json`; exact objects, native ABI, C++ plugins and
+cut tables are in `.build/m2-unified/current-canonical/`. R can reuse those
+objects and their `ID-program-entry.json` records for the native binding run.
+The shared preparation integration adds the committed result-types header
+and map-finalization pass; all C++ production sources come from bf607796.
+
+On the 998 previously measured canonical roots, compiler emission remains
+146 and stock admissions move ten to twelve, with no compiler loss. The
+previously unknown i8042_wait_write emits but rejects; the other 29 pending
+roots stop at extraction. 21 known first-stage classes change. Old source
+was c58, new source is d93; multiple compiler updates are included, so no
+isolated-rule gain is inferred. All nine former missing-object-BTF opens
+now reach resolve/load. Added admissions are __x64_sys_rseq (configured
+-ENOSYS) and sigaction_compat_abi (empty); no recovered field accesses.
+
+Twelve admitted names: __accumulate_pelt_segments, __x64_sys_rseq,
+arch_cpu_idle_exit, can_vma_merge_left, can_vma_merge_right,
+fault_in_kernel_space, irq_fpu_usable, is_mergeable_anon_vma,
+rcu_is_cpu_rrupt_from_idle, sigaction_compat_abi, special_mapping_close,
+vruntime_eligible. Load success establishes neither bindings nor source
+execution. Running, compiled-call share and their deltas stay unmeasured;
+R's prior failed native-image boot remains scoped separately in the report.
+Kernel 5ed9fab6 landed during this frozen round and is outside this pin.
+The next serialized refresh will retain that new image and matching inputs.
+
+## Prior compatibility loads (retained comparison)
+
 Two complete four-vCPU stock loads on this minimal pin:
 
 | Retained batch | Producer roots | Emitted | Admitted | BTF resolution | Verifier | Open | Link |

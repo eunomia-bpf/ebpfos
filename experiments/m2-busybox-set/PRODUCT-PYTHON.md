@@ -289,3 +289,14 @@ without altering compiler or provider bytes. The inspected runtime preparation,
 load launch and component-linker helpers remain C++ compiler orchestration;
 the planner diff changes a report description. No product Python producer
 was observed, and no removed generator was restored/copied/invoked.
+
+The first fresh d93 matching-source full round finds **0/82** deleted paths
+present (`results/m2-fresh-d93-bf607-20261005/{python,python-final}/`).
+All C++ production sources come from bf607796. The copied orchestration
+integration adds a complete committed header and a C++ pass to the recipe;
+Python neither parses nor rewrites source/IR/ELF. The new frozen-manifest
+report option selects a retained TSV cohort and records its label without
+inventing a binding or execution count. Existing R orchestration drives one
+real-entry compilation per root and M2 loads those exact objects in KVM.
+No removed generator is restored/copied/called or new product Python
+producer observed in the inspected preparation/measurement changes.

@@ -552,6 +552,8 @@ def main():
     mode.add_argument("--checkpoint", action="store_true",
                       help="report compiler progress with execution unmeasured")
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--canonical-manifest", type=Path,
+                        help="frozen matching-image cohort manifest; defaults to the published set")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--previous", type=Path,
                         help="previous report directory for canonical outcome movement")
@@ -582,7 +584,7 @@ def main():
     if args.project_build and (not args.build or not args.checkpoint or
                                args.stock_loads or args.host_opens):
         parser.error("--project-build requires --build --checkpoint; stock verdicts come from --stock-log")
-    _, names = selection()
+    canonical, names = selection(args.canonical_manifest)
     with (args.outcomes or args.build).open(newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     projection = None
@@ -613,7 +615,8 @@ def main():
     revision = subprocess.check_output([
         "git", "rev-parse", args.revision + "^{commit}"], cwd=ROOT, text=True).strip()
     summary.update(revision=revision,
-                   guest_log=str(args.guest_log.resolve()) if args.guest_log else None)
+                   guest_log=str(args.guest_log.resolve()) if args.guest_log else None,
+                   canonical_cohort=canonical["cohort"])
     if projection is not None:
         summary["build_projection"] = projection
     if args.pipeline_failure:

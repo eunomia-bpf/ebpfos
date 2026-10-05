@@ -1167,3 +1167,54 @@ replay retains identical clusters/counts. Composed/running and delta remain
 unmeasured due R's separate native boot blocker; minimal d93 boots successfully.
 0/82 removed generators present, none restored/copied/invoked. Completed own
 large guest outputs removed; matching canonical inputs and shared objects retained.
+
+## bf607796 fresh matching d93 full cohort
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (844) | 844 |
+| load | typed_container_offset (35); other_verifier_or_interleaved (19); scalar_for_pointer_argument (9); … | 86 |
+| resolve | missing_extern_variable_btf (49) | 49 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (5); register_constraint_output:{rsp} (3); call_argument_limit (2); … | 21 |
+| entry | native_btf_function_count_0 (7); native_argument_count (5); LLVM ERROR: publish_entry_nonstruct_pointer_result (1); … | 15 |
+| lower | LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations (1) | 1 |
+| Pending substitution | Stock loaded; not yet substituted | 12 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 840 | unavailable_native_import |
+| clocksource_read_inlined | 3 | missing_extern_variable_btf |
+| contig_page_data | 3 | missing_extern_variable_btf |
+| pcpu_chunk_lists | 3 | missing_extern_variable_btf |
+| __per_cpu_offset | 2 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-fresh-d93-bf607-20261005/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 4 load cases.
+
+Pipeline blocker in `prior de109 1015-function composed native image`: `guest_boot/exit_before_guest_begin`; raw `/workspaces/repository/results/m2-repin-d93-20261005/pipeline-failure.json`. No function cause or composed execution count is inferred from this failure.
+
+Stock-load checkpoint `bf607796c4e7`; raw `results/m2-fresh-d93-bf607-20261005/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Compared with `results/m2-repin-d93-20261005/r-c58/report`: compiler candidates incomplete; running not comparable; execution unmeasured in at least one report. Changed known first outcomes 21; roots pending comparison 30; raw `results/m2-fresh-d93-bf607-20261005/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-fresh-d93-bf607-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-fresh-d93-bf607-20261005/report/summary.json`, `results/m2-fresh-d93-bf607-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+First fresh matching-IR d93 round: 1028 roots / 147 emitted / twelve stock
+admissions / 49 resolve / 86 verifier, zero open and no pending build/load.
+844 roots remain unavailable_import failures, write_ibpb blocks 840. Compared
+with the prior c58-source projection, 998 shared measured roots keep 146
+emissions; admissions ten to twelve, with no compiler loss. 30 unknown roots
+are now measured, i8042_wait_write alone emits/rejects. 21 known first-stage
+changes. Different source/compiler recipes mean no isolated-rule gain. Nine
+old object-BTF open failures now reach resolve/load; configured -ENOSYS rseq
+and empty sigaction bodies newly admit, no field access or composed claim.
+Raw results/m2-fresh-d93-bf607-20261005/; actual objects/native ABI/recipe are
+retained in .build/m2-unified/current-canonical/ for R's composition. Reporter
+--canonical-manifest selects the frozen matching-image table, independent of
+later publications; 43 tests pass, no removed generator invoked/restored.
+Kernel 5ed9fab6 landed during the frozen round and remains outside this pin.
