@@ -136,7 +136,7 @@ class BTFRecipeTest(unittest.TestCase):
                 next(i for i, t in types.items() if t is export)]
         self.assertEqual([(t['name'], struct.unpack('<i', t['payload'])[0]) for t in tags],
                          [('arg:untrusted', 0)])
-        self.assertEqual(json.loads((self.out / '0-0.stdout').read_text())['call_parameters'], 1)
+        self.assertEqual(json.loads((self.out / '0-0.stdout').read_text())['call_parameters'], 2)
         self.assertEqual(json.loads((self.out / '0-1.stdout').read_text())['call_parameters'], 0)
         self.assertIn('fentry/increment', candidate)
         self.assertEqual(candidate['license'][1], b'GPL\0')
@@ -232,7 +232,7 @@ class BTFRecipeTest(unittest.TestCase):
                 pipeline.build(self.cfg, self.work, self.out)
                 row = pipeline.table(self.out / 'build.tsv')[0]
                 self.assertEqual(row['stage'], 'built', row['reason'])
-                self.assertEqual(json.loads((self.out / '0-0.stdout').read_text())['call_parameters'], expected)
+                self.assertEqual(json.loads((self.out / '0-0.stdout').read_text())['call_parameters'], 2 * expected)
                 self.assertEqual(json.loads((self.out / '0-1.stdout').read_text())['call_parameters'], 0)
                 types = btf_types(Path(row['object']))
                 export_id = next(i for i, t in types.items() if t['kind'] == 12 and
@@ -245,6 +245,29 @@ class BTFRecipeTest(unittest.TestCase):
                     # remains a forward declaration in emitted object BTF.
                     self.assertTrue(any(t['kind'] == 7 and t['name'] == 'leaf'
                                         for t in types.values()))
+
+    @unittest.skipUnless(PUBLISH_PLUGIN.exists(), 'build the C++ tracing admission pass first')
+    def test_original_global_definition_has_its_own_native_contract(self):
+        step = self.fixture()
+        self.publish_recipe()
+        self.cfg['pre_entry_steps'] = [step]
+        # Retain the original definition's global linkage to exercise the
+        # independently verified global body as well as its generated export.
+        self.cfg['steps'] = [step, step]
+        pipeline.build(self.cfg, self.work, self.out)
+        row = pipeline.table(self.out / 'build.tsv')[0]
+        self.assertEqual(row['stage'], 'built', row['reason'])
+        types = btf_types(Path(row['object']))
+        for name in ('increment', 'ebpfos_function_entry'):
+            ident, function = next((i, t) for i, t in types.items()
+                                   if t['kind'] == 12 and t['name'] == name)
+            self.assertEqual(function['count'], 1)  # BTF_FUNC_GLOBAL
+            tags = [t for t in types.values() if t['kind'] == 17 and t['target'] == ident]
+            self.assertEqual([(t['name'], struct.unpack('<i', t['payload'])[0]) for t in tags],
+                             [('arg:untrusted', 0)])
+        self.assertEqual(json.loads((self.out / '0-before-entry-0.stdout').read_text())['call_parameters'], 0)
+        self.assertEqual(json.loads((self.out / '0-0.stdout').read_text())['call_parameters'], 2)
+        self.assertEqual(json.loads((self.out / '0-1.stdout').read_text())['call_parameters'], 0)
 
 
 if __name__ == '__main__':

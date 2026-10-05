@@ -75,8 +75,12 @@ allocation bounds, ownership, pointer trust or access authority. Their IDs
 belong to the supplied native BTF, not LLVM's newly emitted object BTF.
 Current consumers of recovered prototypes are the LLVM BTF emitter and
 defined-call frame compiler. Generated native-ABI exports with a matching
-stock fentry admission root also carry named native struct-pointer parameters
-through global BPF calls using the stock `arg:untrusted` declaration tag.
+stock fentry admission root, and original global definitions in that module,
+also carry named native struct-pointer parameters through global BPF calls
+using the stock `arg:untrusted` declaration tag. Original definitions match
+their actual LLVM symbol and source debug name to a unique native FUNC; their
+native record names must also be unique. Compiler adapters with an inherited
+debug name are skipped. Source-only modules receive no call contract.
 Without this contract the stock checker treats the pointer as a generic
 memory span and can reject a whole-record access before reaching the body.
 The actual LLVM ABI and available source/native parameter graph must match.
@@ -93,6 +97,8 @@ permission, and the stock checker validates callers and field accesses.
 This runs automatically in `ebpfos-btf-types`; the separate
 `ebpfos-btf-call-types` pass applies only the call descriptions.
 See the [global-call measurement](../../experiments/v-verifier/BTF-CALL-TYPES.md).
+The [original-global measurement](../../experiments/v-verifier/BTF-SOURCE-GLOBALS.md)
+records the definition-side recovery and its full canonical stock load.
 
 The additional value/access metadata is an analysis interface; no
 stock-verifier refinement consumes it yet. The pass does not change executable

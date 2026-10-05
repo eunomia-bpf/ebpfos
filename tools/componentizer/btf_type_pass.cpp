@@ -754,23 +754,46 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
 // PTR_TO_MEM and checks a whole-record access at the caller. Use the stock
 // untrusted struct-pointer contract: it preserves native type identity, gives
 // no trust or write permission, and the verifier still checks every caller.
-// This applies only to generated native-ABI exports, not arbitrary pointers
-// described by the value analysis above.
+// Apply this to native-ABI exports and matching original global definitions
+// in their admission module, not arbitrary pointers from value analysis.
 static unsigned callParameters(Module &module, ImageTypes &types) {
     auto &context=module.getContext();unsigned tagged=0;
+    bool admissionModule=false;
+    for (Function &root:module)
+      if (auto *contract=root.getMetadata("ebpfos.route.admission"))
+        admissionModule |= contract->getNumOperands()>=9 &&
+            root.getSection().starts_with("fentry/");
+    if (!admissionModule)return 0;
+    auto uniqueRecord=[&](unsigned id) {
+      std::string name=types.image.name(id);
+      auto essential=[](StringRef name) {return name.split("___").first;};
+      unsigned candidates=0;
+      for (unsigned next=1;next<btf__type_cnt(types.image.data);++next)
+        if (btf_is_struct(types.image.type(next)) &&
+            essential(types.image.name(next))==essential(name))++candidates;
+      return candidates==1;
+    };
     for (Function &function:module) {
       auto *contract=function.getMetadata("ebpfos.route.entry");
       auto *scope=function.getSubprogram();
       if (function.isDeclaration() || function.hasLocalLinkage() || !scope ||
-          !scope->getType() || !contract || contract->getNumOperands()<9)continue;
-      bool admission=false;
-      for (Function &root:module)
-        admission |= root.getMetadata("ebpfos.route.admission")==contract &&
-            root.getSection().starts_with("fentry/");
-      if (!admission)continue;
-      auto *name=dyn_cast<MDString>(contract->getOperand(8));
-      if (!name)continue;
-      auto ids=types.image.find(BTF_KIND_FUNC,name->getString());
+          !scope->getType())continue;
+      StringRef name=function.getName();
+      if (contract) {
+        if (contract->getNumOperands()<9)continue;
+        bool admission=false;
+        for (Function &root:module)
+          admission |= root.getMetadata("ebpfos.route.admission")==contract &&
+              root.getSection().starts_with("fentry/");
+        auto *source=dyn_cast<MDString>(contract->getOperand(8));
+        if (!admission || !source)continue;
+        name=source->getString();
+      } else if (scope->getName()!=name) {
+        // Compiler adapters are not the native function named by their
+        // inherited debug scope. Original definitions match their ELF name.
+        continue;
+      }
+      auto ids=types.image.find(BTF_KIND_FUNC,name);
       if (ids.size()!=1 || types.declarationTags.count(ids.front()))continue;
       auto *proto=types.image.type(types.image.type(ids.front())->type);
       if (!proto || !btf_is_func_proto(proto) || !matches(types,function,proto))continue;
@@ -791,7 +814,8 @@ static unsigned callParameters(Module &module, ImageTypes &types) {
             types.image.type(types.image.strip(pointer->type)) : nullptr;
         if (!record || !btf_is_struct(record) || !record->size ||
             types.image.name(types.image.strip(pointer->type)).empty() ||
-            variable->getType()!=source) {
+            variable->getType()!=source ||
+            (!contract && !uniqueRecord(types.image.strip(pointer->type)))) {
           retained.push_back(node);continue;
         }
         if (!types.describes(id,source)) {
@@ -801,13 +825,8 @@ static unsigned callParameters(Module &module, ImageTypes &types) {
           auto *description=dyn_cast_or_null<DICompositeType>(outer);
           // A missing outer layout or ambiguous native record name is not a
           // recoverable call contract. Do not change existing exact matches.
-          std::string nativeName=types.image.name(types.image.strip(pointer->type));
-          auto essential=[](StringRef name) {return name.split("___").first;};
-          unsigned candidates=0;
-          for (unsigned next=1;next<btf__type_cnt(types.image.data);++next)
-            if (btf_is_struct(types.image.type(next)) &&
-                essential(types.image.name(next))==essential(nativeName))++candidates;
-          if (!description || description->isForwardDecl() || candidates!=1 ||
+          if (!description || description->isForwardDecl() ||
+              !uniqueRecord(types.image.strip(pointer->type)) ||
               !types.describesParameter(id,source)) {
             retained.push_back(node);continue;
           }

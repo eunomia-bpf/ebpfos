@@ -1,5 +1,36 @@
 # Verifier rejection lane, 2026-10-05
 
+## Native pointer identity in original global definitions (2026-10-05)
+
+The C++ BTF pass now carries the stock untrusted struct-pointer contract into
+matching original global definitions in the published admission module.
+Actual LLVM/source names, unique native FUNC/record names, LLVM ABI and the
+existing source/native graph checks must agree. Source prototypes, argument
+contracts and executable IR are preserved; adapters and source-only modules
+are skipped. The stock checker and limits are unchanged.
+
+A byte-identical 73-object control and focused KVM reload add two admissions.
+The full 1,031-root build and 784 stock KVM loads confirm **784/9**, versus
+recorded **784/7**, with no losses or compiler-stage changes. The gains are
+configured native bodies: `__x64_sys_rseq` returns `-ENOSYS`, and
+`sigaction_compat_abi` is empty. These gains demonstrate call-contract recovery;
+they demonstrate no recovered field accesses or composed execution.
+
+Seven host pipeline tests and the existing BTF/import/eight source-record
+cases pass. The 784-object / 2,893-function audit has zero invalid forms.
+756 objects are byte-identical, 23 change only metadata and five have variable
+code layout; old-rule replays also vary in all five, and their loader failures
+remain unchanged. All 857 loads in 22 guests have complete case evidence.
+See [report](BTF-SOURCE-GLOBALS.md) and
+[full table](btf-source-globals-20261005.tsv).
+
+Raw: `results/v-btf-source-globals-20261005.tar.xz`, reusing unchanged inputs
+and full control objects in `results/v-btf-parameter-20261005.tar.xz`.
+**End counts: full canonical native cut 784 compiled / 9 accepted;
+(a)/(b)/(c) 24/17/734, including 711 BTF-resolution failures in (c).
+Verifier-resolved rejections 24/17/23. Composed execution unmeasured;
+V composed gain 0.**
+
 ## Native parameter identity with partial source graphs (2026-10-05)
 
 The generic C++ BTF rule retains source prototypes while recovering the
