@@ -11,6 +11,16 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def native_metadata_environment(cfg):
+    """Use the round's frozen metadata tools, overriding shared-shell defaults."""
+    env = dict(os.environ)
+    if cfg.get('native_var_plugin'):
+        env['EBPFOS_NATIVE_VAR_DEBUG_PLUGIN'] = cfg['native_var_plugin']
+    if cfg.get('native_pahole'):
+        env['PAHOLE_BINARY'] = cfg['native_pahole']
+    return env
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
@@ -55,7 +65,8 @@ def main():
     plugins = [cfg['entry_plugin'], str(Path(cfg['entry_plugin']).parent / 'route_binding.so'),
                str(args.registry_plugin.resolve())]
     flags = ' '.join('-fpass-plugin=' + plugin for plugin in plugins)
-    env = {**os.environ, 'EBPFOS_ROUTE_EMIT': '1', 'EBPFOS_ROUTE_TYPED_NATIVE': '1',
+    env = {**native_metadata_environment(cfg),
+           'EBPFOS_ROUTE_EMIT': '1', 'EBPFOS_ROUTE_TYPED_NATIVE': '1',
            'EBPFOS_ROUTE_COHORT': str(cohort), 'EBPFOS_ROUTE_BTF': cfg['btf'],
            'EBPFOS_ROUTE_RUNTIME_BTF': cfg['btf'],
            'EBPFOS_ROUTE_NATIVE_ABI': cfg['native_abi']}

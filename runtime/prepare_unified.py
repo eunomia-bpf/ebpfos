@@ -29,15 +29,22 @@ def canonical_inputs(args, build):
     canonical = args.canonical.resolve() if args.canonical else Path(manifest['image']).parent
     def pinned(key, filename):
         return str(canonical / filename) if args.canonical else manifest[key]
-    cohort = args.cohort or args.canonical_manifest.parent / manifest['functions']
+    published_cohort = canonical / manifest['functions']
+    cohort = args.cohort or (published_cohort if published_cohort.is_file() else
+                            args.canonical_manifest.parent / manifest['functions'])
     snapshot = build / 'cohort.tsv'
     shutil.copy2(cohort, snapshot)
+    native_functions = build / 'native-btf-functions.txt'
+    shutil.copy2(args.native_btf_functions or
+                 Path(pinned('vmlinux', 'vmlinux')).parent / 'native-btf-functions.txt',
+                 native_functions)
     manifest['functions'] = str(snapshot)
     frozen_manifest = build / 'canonical.json'
     frozen_manifest.write_text(json.dumps(manifest, indent=2) + '\n')
     return {
         'input': pinned('ir', 'linked-ir.bc'), 'btf': pinned('vmlinux', 'vmlinux'),
         'cohort': str(snapshot),
+        'native_btf_functions': str(native_functions),
         'native_addresses': pinned('native_addresses', 'native-addresses.tsv'),
         'kop_ids': pinned('koperation_ids', 'koperation-ids.tsv'),
         'features': pinned('feature_bits', 'feature-bits.tsv'),
@@ -61,6 +68,9 @@ def prepare(args):
         program_type = 'TRACING'
     build = args.build.resolve()
     build.mkdir(parents=True, exist_ok=True)
+    # A repin can land while these plugins compile. Snapshot all published
+    # inputs together before that work, not after several minutes of builds.
+    inputs = canonical_inputs(args, build)
     build_tools = args.build_cut_authority or args.build_btf_tools
     if not build_tools and not args.splitter:
         raise ValueError('--splitter is required without --build-btf-tools or --build-cut-authority')
@@ -97,10 +107,10 @@ def prepare(args):
     # advances during the component plugin builds in this shared checkout.
     args.native_var_revision = native_revision
     copy_storage_header(native_revision, 'native_storage_debug.h')
+    flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
+                                     'core', 'passes', 'mc', 'mcparser', '--system-libs'], text=True).split()
     for name, source in PASSES.items():
         copy('tools/componentizer/' + source, name + '.cpp')
-        flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
-                                         'core', 'passes', 'mc', 'mcparser', '--system-libs'], text=True).split()
         extra = []
         if name.startswith('route_') or name == 'btf_types':
             library = args.libbpf.resolve()
@@ -110,6 +120,16 @@ def prepare(args):
             subprocess.run(['nice', '-n', '10', 'clang++', '-O2', '-shared', '-fPIC',
                             build / (name + '.cpp'), '-o', build / (name + '.so'),
                             *flags, *extra, '-Wl,-z,defs'], stdout=log, stderr=log, check=True)
+    # M2 observed the shared metadata plugin changing between native links.
+    # Build a private committed copy, like the other production passes.
+    (build / 'native_var_debug.cpp').write_bytes(subprocess.check_output(
+        ['git', 'show', native_revision + ':tools/componentizer/whole_kernel/native_var_debug.cpp'],
+        cwd=ROOT))
+    with (build / 'native-var-build.log').open('w') as log:
+        subprocess.run(['nice', '-n', '10', 'clang++', '-O2', '-shared', '-fPIC',
+                        build / 'native_var_debug.cpp', '-o', build / 'native_var_debug.so',
+                        *flags, '-Wl,-z,defs'], stdout=log, stderr=log, check=True)
+    (build / 'native-var-revision.txt').write_text(native_revision + '\n')
     plugin = lambda name: str(build / (name + '.so'))
     copy('tools/componentizer/indirect/native_identity.cpp', 'native_identity.cpp')
     identity_flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags',
@@ -118,7 +138,6 @@ def prepare(args):
         subprocess.run(['nice', '-n', '10', 'clang++', '-O2', build / 'native_identity.cpp',
                         '-o', build / 'native-identity', *identity_flags],
                        stdout=log, stderr=log, check=True)
-    inputs = canonical_inputs(args, build)
     copy('runtime/native_symbols.cpp', 'native_symbols.cpp')
     with (build / 'native-symbols-build.log').open('w') as log:
         subprocess.run(['nice', '-n', '10', 'clang++', '-std=c++17', '-O2',
@@ -129,6 +148,7 @@ def prepare(args):
         subprocess.run([build / 'native-symbols', inputs['system_map'],
                         inputs['native_addresses']], stdout=log, stderr=log, check=True)
     cfg = {
+        'native_var_plugin': plugin('native_var_debug'),
         'native_identity_tool': str(build / 'native-identity'),
         'entry_mode': args.entry_mode,
         'canonical_manifest': inputs['canonical_manifest'],
@@ -137,7 +157,7 @@ def prepare(args):
         'entry_plugin': plugin('route_entry'), 'native_abi_plugin': plugin('route_native_abi'),
         'splitter': str(args.splitter.resolve()) if args.splitter else None,
         'native_addresses': inputs['native_addresses'],
-        'native_btf_functions': str(args.native_btf_functions.resolve()),
+        'native_btf_functions': inputs['native_btf_functions'],
         'kop_ids': inputs['kop_ids'],
         'env': {'P_X86_TABLE': inputs['p_table'],
                 'U_SECTION_FEATURES': inputs['features'],
@@ -163,6 +183,8 @@ def prepare(args):
              'args': ['-internalize-public-api-list=ebpfos_function_entry,i_native_calls']},
         ],
     }
+    if args.pahole:
+        cfg['native_pahole'] = str(args.pahole.resolve())
     if args.entry_mode == 'slot':
         cfg['program_type'] = 'RAW_TRACEPOINT'
         cfg['entry_steps'] = [{'plugins': [plugin('route_slot')],
@@ -213,6 +235,7 @@ def prepare(args):
                             '-l:libbpf.so.1', '-lelf', '-lz'],
                            stdout=log, stderr=log, check=True)
         cfg['splitter'] = str(splitter)
+        cfg['btf_tool'] = str(authority)
     if args.build_cut_authority:
         cfg.update(cut_authority=str(authority), program_type=program_type)
         if args.keep_native_cut:
@@ -243,7 +266,8 @@ if __name__ == '__main__':
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--splitter', type=Path)
-    parser.add_argument('--native-btf-functions', type=Path, required=True)
+    parser.add_argument('--native-btf-functions', type=Path,
+                        help='diagnostic override; default is the published pin\'s BTF inventory')
     parser.add_argument('--cohort', type=Path)
     parser.add_argument('--canonical', type=Path, help='explicit diagnostic input directory')
     parser.add_argument('--canonical-manifest', type=Path,
@@ -251,6 +275,10 @@ if __name__ == '__main__':
     parser.add_argument('--p-table', type=Path, help='compiler rule table (contains no image BTF IDs)')
     parser.add_argument('--libbpf', type=Path, default=ROOT / '.build/libbpf-syscall-probe/build')
     parser.add_argument('--revision', default='HEAD')
+    parser.add_argument('--native-var-revision',
+                        help='committed native metadata pass revision (default: --revision)')
+    parser.add_argument('--pahole', type=Path,
+                        help='reuse this native BTF encoder for every image link')
     parser.add_argument('--entry-mode', choices=('slot', 'native', 'typed-export'), default='typed-export',
                         help='typed export with tracing load entry (default), native ABI diagnostic, or narrow scalar slot')
     parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))

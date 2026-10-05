@@ -46,7 +46,8 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--btf-tool', type=Path, required=True)
+    parser.add_argument('--btf-tool', type=Path,
+                        help='diagnostic override; default is the recipe\'s C++ BTF tool')
     parser.add_argument('--report-only', action='store_true',
                         help='replay completed guest evidence without rebuilding or booting')
     parser.add_argument('--reuse-native-build', action='store_true',
@@ -63,6 +64,9 @@ def main():
     config = (out / 'compiler-config.json' if args.report_only else
               source_config if args.reuse_native_build else args.config)
     cfg = json.loads(config.read_text())
+    btf_tool = args.btf_tool or cfg.get('btf_tool') or cfg.get('cut_authority')
+    if not args.report_only and not btf_tool:
+        parser.error('the recipe needs btf_tool or --btf-tool')
     require_guest(cfg, 'load_command')
     if not args.report_only and not args.reuse_native_build:
         cfg = prepare_abi(cfg, units, out)
@@ -103,7 +107,7 @@ def main():
         runtime_config = work / 'runtime-config.json'
         for attempt in range(3 if include else 1):
             run('runtime/prepare_native_runtime.py',
-                ['--config', source_config, '--native-build', native, '--btf-tool', args.btf_tool,
+                ['--config', source_config, '--native-build', native, '--btf-tool', btf_tool,
                  '--metadata', work / 'runtime-inputs', '--output', runtime_config],
                 'runtime-inputs-driver.log')
             run('runtime/unified_cohort.py',

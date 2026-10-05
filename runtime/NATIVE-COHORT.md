@@ -1,7 +1,7 @@
 # Generic native cohort owner
 
-Latest measurement: [6dff round](#latest-completed-round-6dffecb30-2026-10-05),
-**16 clean running / 19 bound / 17 exercised**, with 17 counted fallbacks.
+Latest measurement: [dd9ff round](#latest-completed-round-dd9ff6c42-2026-10-05),
+**16 clean running / 18 bound / 17 exercised**, with 17 counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -625,3 +625,131 @@ change. Sixteen name-aligned prior codegen failures now emit objects, with
 This is the combined pipeline observation, not a paired gain attributed to
 the default-entry or log-compression changes. Main result remains
 **16 clean composed functions**.
+
+
+## Latest completed round: dd9ff6c42, 2026-10-05
+
+Frozen source pin `/workspaces/canonical/20261005-dd9ff6c42/`: **1,009
+functions / 107,020 source trace events**, Linux 7.1.8, kernel
+`dd9ff6c42c11a39e22ef626fdb3e7bfc72da8f8c`, LLVM 18.1.3. C++ passes
+come from committed snapshot `eb54398001665773fc184d7db5cc36780cd11a65`;
+the native metadata pass is separately frozen at `0cb378f0`. Later compiler
+landings and uncommitted compiler changes are excluded. Normal `nice -j4`
+Kbuild compiles the BTF-generated native bindings and generic owner into the
+pinned source archive; the kernel submodule is unchanged.
+
+Actual image `.build/r-dd9-route/native/kernel-build/arch/x86/boot/bzImage`,
+SHA-256 `5fada650ffdca2a0f11a007312e7f18c3365212126284178140e33560daca2c8`.
+Actual-image BTF/addresses/operation IDs supply compilation and loading.
+Bootstrap and final native authority match byte for byte: **27 typed imports**,
+one native build. Full cuts are kept; no second probe/route object, deleted
+Python generator or post-codegen object rewriting is used.
+
+| Measurement | Functions / calls |
+|---|---:|
+| Source cohort | 1,009 |
+| Built once / stock load attempts | 761 / 761 |
+| Stock admitted / exact-object reloaded / bound together | 18 / 18 / 18 |
+| Exercised / clean running | 17 / **16** |
+| Compiled calls / native fallbacks | 2,099 / 17 |
+| BusyBox stdout identical / first divergence | yes / -1 |
+
+Both real KVM guests use **four vCPUs / 3 GiB**, the same image hash, QEMU
+exit zero and `F_GUEST_END`. Composed guest exit zero confirms successful
+clear/quiesce/resume for every binding before comparing captured stdout.
+The workload remains `echo EBPFOS | busybox cat; busybox cat /hello`.
+Counters include background/control activity; they are not exclusively
+BusyBox-origin calls. Native-import counts and composed trace share remain
+unmeasured. Output equality is one workload check, not general correctness
+or safe replay after partially completed effects.
+
+| Function | Compiled calls | Native fallbacks |
+|---|---:|---:|
+| __accumulate_pelt_segments | 8 | 0 |
+| __x64_sys_rseq | 4 | 0 |
+| arch_cpu_idle_exit | 42 | 0 |
+| choose_idle_cpu | 16 | 0 |
+| d_op_flags | 4 | 0 |
+| fault_in_kernel_space | 229 | 0 |
+| inode_just_drop | 4 | 0 |
+| io_serial_in | 181 | 0 |
+| io_serial_out | 1002 | 0 |
+| irq_fpu_usable | 1 | 0 |
+| is_mergeable_anon_vma | 5 | 0 |
+| kernfs_active | 32 | 0 |
+| mm_free_global_asid | 7 | 0 |
+| rcu_is_cpu_rrupt_from_idle | 415 | 0 |
+| sigaction_compat_abi | 2 | 17 |
+| special_mapping_close | 18 | 0 |
+| tracefs_d_revalidate | 0 | 0 |
+| vruntime_eligible | 129 | 0 |
+| **Total** | **2,099** | **17** |
+
+`sigaction_compat_abi` receives two compiled calls and all 17 native fallbacks;
+`tracefs_d_revalidate` is uncalled. Both are excluded from the clean count.
+`kernfs_active` now receives 32 compiled calls with no fallback. The prior
+clean `arch_scale_freq_tick` is no longer admitted: stock verifier reports
+`R6 invalid mem access 'mem_or_null'`. This new nullable-access failure is
+retained; no fallback shim or weaker verifier check replaces the rejected
+object. The clean count stays 16, with these two function names exchanged.
+
+First stages: **736 load / 164 codegen / 70 entry / 16 running / 11 extract /
+seven resolve / three lower / two workload**, totaling 1,009. No open, link,
+pending, accepted-set reload or binding failures. Largest first cluster:
+**249 denied native kfuncs**, with first denied hubs `_raw_spin_lock` 24,
+`kmem_cache_alloc_noprof` ten and `_raw_spin_lock_irqsave` eight. Other leading
+stock classes: typed-container offset 124, instruction at verifier-log end
+116, scalar dereference 74, call ABI 28, incomplete BTF argument 26 and
+scalar for pointer argument 26. A terminal instruction is an incomplete
+diagnostic, not a proven semantic classification; raw logs remain available.
+Twenty-one recursive BPF calls also reject. Compiler exclusions include 53
+residual assembly errors, 38 call argument limits, 22 stack limits and 26
+nonstruct pointer results. Seven missing-VAR cases remain; three lowering
+failures report invalid `no_cfi` bitcode records. They remain real failures.
+
+### Pin and metadata orchestration repairs
+
+M2 recorded a shared native metadata plugin changing between image and IR
+links. Preparation now compiles a private committed plugin and selects it
+for every Kbuild invocation, overriding inherited defaults. An explicit
+native metadata revision and BTF encoder can match the source pin. This
+round's actual native link reports `scalar_declarations=10`.
+
+The first preparation observed M2's repin during tool compilation and paired
+the newer manifest with an earlier explicit BTF-function inventory. It was
+interrupted before a native build or KVM load. Preparation now snapshots
+immutable published inputs before compiling tools, prefers the cohort copy
+beside the image, and copies that pin's BTF-function inventory by default.
+A separate older inventory utility had an incompatible CLI after the native
+build; metadata extraction resumed with the prepared C++ authority tool,
+without rebuilding the image. The prepared recipe now supplies that tool by
+default; its CLI override remains available for diagnostics. Both host
+preparation retries are recorded. No KVM oracle failure occurred.
+
+Nine host tests pass: six guest/orchestration, two completed-log retention,
+and the frozen-metadata selection test. Two pin/path tests additionally
+verify immutable cohort selection and inventory retention across a repin.
+These host tests make no execution or verifier claim.
+
+Forty completed compiler logs compress **655,200,081 -> 12,886,487 bytes**,
+retaining exact diagnostic bytes. Completed older R objects compress
+**888,727,664 -> 346,993,830 bytes**, each object's SHA checked before removal;
+shared P cut inputs are retained. After authority convergence, native source
+and intermediates are pruned to 110 MB with image/BTF/map/config unchanged.
+Large IR and images remain in `.build`; completed guest roots are removed.
+Both guest console-recovery lists are empty; no missing stock verdicts.
+
+Raw **`results/r-unified-dd9ff-20261005.tar.gz`** contains all build/stock/
+end-to-end tables, both raw and decoded guests, commands/image hashes, frozen
+source/effective recipes, native build logs, per-provider counters, compressed
+compiler diagnostics, preparation retries, comparison/cleanup records and
+host test results. Deleted-generator snapshot: **0/82 present**.
+
+**Successive movement vs R 6dff: built 751 -> 761 (+10), admitted/bound
+19 -> 18 (-1), exercised 17 -> 17, clean composed 16 -> 16 (+0).**
+The source cohort changes 994 -> 1,009: 980 common names, 14 excluded and 29
+new. Common-name emission gains two roots and loses seven; 23 new roots emit
+and eight excluded roots previously emitted. Image/compiler/reporting also
+change, so this is a combined round observation, not a paired causal gain.
+Largest next barrier remains native-import admission, with the nullable
+`arch_scale_freq_tick` regression also exposed for the S/V interface work.

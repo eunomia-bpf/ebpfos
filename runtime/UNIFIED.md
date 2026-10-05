@@ -119,6 +119,21 @@ stock tracing admission root. Choose `--entry-mode native` explicitly for a
 compiler ABI diagnostic without an executable L1 root, or `slot` for the narrow
 context interface. Native diagnostics carry no execution claim.
 
+Preparation also builds a private native metadata LLVM plugin from the selected
+committed revision. `--native-var-revision` selects a different committed
+metadata revision when matching a canonical pin; `--pahole` selects its BTF
+encoder. The recipe records `native_var_plugin` and optional `native_pahole`;
+every native Kbuild invocation uses those selections, overriding inherited
+shared-tool defaults. M2 observed the shared plugin changing between image and
+IR links, so a round must keep its plugin fixed across authority convergence.
+Preparation snapshots the pin before compiling tools and prefers its immutable
+cohort copy beside the image. The default native BTF-function inventory comes
+from that same directory and is copied into the recipe. A repin during tool
+compilation therefore cannot pair a new image with an earlier inventory.
+The prepared `btf_tool` supplies actual-image inventory to the native round;
+`--btf-tool` is an optional diagnostic override. This avoids selecting a stale
+utility with a different command-line interface when resuming a round.
+
 Build the entry plugin with the retained C++ compiler build script. Build U's
 splitter and BTF function inventory tool from their retained C++/C sources.
 Reuse one work directory; compiler IR stays there, not under `results/`.
