@@ -254,6 +254,13 @@ the build, trace length, output dir and seeds. Exit status 0 =
 `DIFTTEST_PACKAGES_PASS` (every row regenerated to its committed mask and ran
 with zero divergences).
 
+The generic ops generator is mid-port to C++ (`bf36c005` removed the Python
+`tools/componentizer/package/build.py` and `arch/ebpf/compile-source.py`
+that `experiments/modules/batch/run.py` still invokes); until `run.py` is
+repointed at the ported generator, regeneration needs the pre-port generator
+restored.  The cited run used that last-good generator (byte-identical to the
+evidence committed before the removal).
+
 ## Evidence
 
 - `results/d-difftest-20261001/host-check.log` — all kinds: linux vs linux
@@ -265,11 +272,11 @@ with zero divergences).
 - `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
   kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
   `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
-- `results/omp-package-differentials-db0079b-20261005/{char,dummy,veth}-s{7,99,1234}/`
+- `results/omp-package-differentials-7ac60695-20261005/{char,dummy,veth}-s{7,99,1234}/`
   — the current generator's packages (char mask `0xce`, dummy `0x7e`, veth
   `0x92`) vs a live component in real KVM at seeds 7/300, 99/500 and
   1234/800, 0 divergences, produced by `run-package-differentials.sh` against
-  a coherent build (`7.1.8-00298-gdb0079b984a8`, kernel `db0079b98`)
+  a coherent build (`7.1.8-00299-g7ac606953d5b`, kernel `7ac606953`)
   whose bzImage and modules share one vermagic.  `packages.tsv` carries these
   dirs as documentary `evidence`; `check-coverage.sh` does not bind the dirs'
   contents (which a gitlink move invalidates), only that each row's driver
