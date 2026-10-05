@@ -51,6 +51,13 @@ A JSON configuration supplies:
   after `lowering`. Lane-owned C++ passes handle native
   imports, machine operations, types, authority and ABI lowering. `env` supplies
   their documented compiler inputs; Python does not analyze signatures.
+- `entry_steps`: LLVM invocations immediately after native entry emission,
+  before machine/loop lowering, with `plugins`, `passes`, optional `args` and
+  per-invocation `env`. With `report: true`, the invocation's C++ JSON output
+  supplies the executable entry name and binding metadata. The last such
+  report is recorded as `<id>-program-entry.json` only after final C++ ABI
+  validation and object emission succeed. Failed rebuilds remove stale reports.
+  Python records compiler output; it does not derive signatures or contracts.
 - Optional `opt`, `llc`, `llc_args`, `jobs` (at most four), compiler/extraction
   timeouts. Empty `steps` is useful for host fixtures, not a complete kernel
   lowering recipe.
@@ -99,7 +106,8 @@ Its `entry_ready` count is never a compiled, admitted or execution count.
 
 `--phase round` sequences extract, build and run; it requires the guest
 command before starting extraction. `--phase run` invokes the configured `guest_command` argument list, without a
-shell. It receives `UNIFIED_OBJECTS`, `UNIFIED_BUILD_TABLE`, `UNIFIED_COHORT`, `UNIFIED_BTF` and
+shell. It receives `UNIFIED_OBJECTS`, `UNIFIED_BUILD_TABLE`, `UNIFIED_COHORT`, `UNIFIED_BTF`,
+`UNIFIED_ENTRY_REPORTS` and
 `UNIFIED_OUT` and `UNIFIED_OUTCOMES`. S's runner must consume those exact objects, use the direct L1
 entry, load every built candidate in the matching four-vCPU KVM guest and
 compose all accepted candidates together. No guest command is configured for
@@ -108,6 +116,10 @@ unmeasured instead of reusing redirection counts. Configurations marked
 `entry_mode: native` cannot enter the context guest: those objects preserve
 the compiler ABI but are not callable L1 context programs. A round rejects
 this mismatch before extraction.
+The loader joins each built row's `id` to its C++ `<id>-program-entry.json`
+under `UNIFIED_ENTRY_REPORTS`; native entry diagnostics remain separately
+available as `<id>-entry.json`. Binding/argument/result decisions come from
+the compiler reports and matching BTF, never a Python signature classifier.
 
 An optional `report_command` receives the same environment after the
 guest driver, including a failed or timed-out driver, and writes the measured
@@ -334,6 +346,10 @@ Nine host orchestration tests and four narrow-slot regressions pass against
 the freshly prepared plugins; raw preparation/configuration and test results
 are in `results/r-unified-native-handoff-20261005/`. This preparation is not
 a new cohort build or a KVM measurement.
+The entry-report handoff also passes these tests plus three host guest-command
+tests; raw `results/r-unified-entry-reports-20261005/`. The scalar fixture
+checks the actual C++ role/context/result report and stale-report removal.
+This does not extend the committed pass's interface or change cohort counts.
 
 Snapshot `35d8dc9d`, LLVM 18.1.3, same 1,031 pinned cut units:
 

@@ -196,30 +196,54 @@ def build_one(row, cfg, work, out):
     folder = work / 'functions' / row['id'] if row['id'] else work / 'missing' / row['function']
     folder.mkdir(parents=True, exist_ok=True)
     log = out / ((row['id'] or row['function']) + '.log')
+    program_report = None
+    program_metadata = out / (row['id'] + '-program-entry.json')
     try:
         if not row['unit'] or not Path(row['unit']).exists():
             result['reason'] = ('unavailable_native_import' if
                                 int(row.get('unavailable_native_imports', '0')) else
                                 'source unit missing from C++ cut')
             return result
+        source = Path(row['unit'])
+        env = entry_environment(cfg, row['function'])
+        for index, step in enumerate(cfg.get('pre_entry_steps', [])):
+            result['stage'] = step.get('stage', 'lower')
+            target = folder / ('before-entry-' + str(index) + '.bc')
+            log = out / (row['id'] + '-before-entry-' + str(index) + '.log')
+            execute([cfg.get('opt', 'opt'),
+                     *['-load-pass-plugin=' + plugin for plugin in step.get('plugins', [])],
+                     '-passes=' + step['passes'], *step.get('args', []), source, '-o', target],
+                    log, {**env, **step.get('env', {})}, cfg.get('compile_timeout', 180))
+            if index:
+                source.unlink()
+            source = target
         result['stage'] = 'entry'
-        source = folder / 'entry.bc'
-        report = json.loads(execute(entry_command(cfg, row['unit'], source), log,
-                                    entry_environment(cfg, row['function'])))
+        log = out / ((row['id'] or row['function']) + '.log')
+        target = folder / 'entry.bc'
+        report = json.loads(execute(entry_command(cfg, source, target), log, env))
+        if source != Path(row['unit']):
+            source.unlink()
+        source = target
         (out / (row['id'] + '-entry.json')).write_text(json.dumps(report, indent=2) + '\n')
         record = report[row['function']]
         if 'error' in record:
             result['reason'] = record['error']
             return result
         result['entry'] = record['entry']
-        env = entry_environment(cfg, row['function'])
         for index, step in enumerate(cfg.get('entry_steps', [])):
             target = folder / ('entry-' + str(index) + '.bc')
             log = out / (row['id'] + '-entry-' + str(index) + '.log')
-            execute([cfg.get('opt', 'opt'),
+            output = execute([cfg.get('opt', 'opt'),
                      *['-load-pass-plugin=' + plugin for plugin in step['plugins']],
-                     '-passes=' + step['passes'], source, '-o', target],
-                    log, env, cfg.get('compile_timeout', 180))
+                     '-passes=' + step['passes'], *step.get('args', []), source, '-o', target],
+                    log, {**env, **step.get('env', {})}, cfg.get('compile_timeout', 180))
+            if step.get('report'):
+                program_report = json.loads(output)
+                record = program_report[row['function']]
+                if 'error' in record:
+                    result['reason'] = record['error']
+                    return result
+                result['entry'] = record['entry']
             source.unlink()
             source = target
         # These are LLVM pass invocations, supplied by their owning lanes. No
@@ -251,12 +275,16 @@ def build_one(row, cfg, work, out):
         execute([cfg.get('llc', 'llc'), '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
                  *cfg.get('llc_args', []), source, '-o', obj], log, env,
                 cfg.get('compile_timeout', 180))
+        if program_report is not None:
+            program_metadata.write_text(json.dumps(program_report, indent=2) + '\n')
         result.update(stage='built', object=str(obj))
     except (subprocess.SubprocessError, ValueError, KeyError, OSError) as error:
         result['reason'] = diagnostic(log, error)
     finally:
         if result['stage'] != 'built':
             (work / 'objects' / (row['id'] + '.o')).unlink(missing_ok=True)
+        if result['stage'] != 'built' or program_report is None:
+            program_metadata.unlink(missing_ok=True)
         for path in folder.glob('*.bc'):
             path.unlink()
     return result
@@ -304,7 +332,7 @@ def run_guest(cfg, work, out):
     env = {**os.environ, **cfg.get('env', {}), 'UNIFIED_OBJECTS': str(work / 'objects'),
            'UNIFIED_BUILD_TABLE': str(out / 'build.tsv'), 'UNIFIED_OUT': str(out),
            'UNIFIED_COHORT': cfg['cohort'], 'UNIFIED_OUTCOMES': str(out / 'outcomes.tsv'),
-           'UNIFIED_BTF': cfg['btf']}
+           'UNIFIED_BTF': cfg['btf'], 'UNIFIED_ENTRY_REPORTS': str(out)}
     if (out / 'field-load').exists():
         env['UNIFIED_FIELD_DECLS'] = str(out / 'field-load')
     guest_error = None

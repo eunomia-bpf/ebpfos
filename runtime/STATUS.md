@@ -13,6 +13,10 @@
 - Guest reporting now runs after driver failure/timeout too, preserving the
   original error and both logs. Three host command tests pass; raw
   **results/r-unified-failed-guest-report-20261005/host-tests.log**.
+- Entry passes can report their executable binding JSON; successful objects
+  retain it for the guest via UNIFIED_ENTRY_REPORTS. Failed rebuilds remove
+  stale reports. No Python signature analysis; 16 host tests pass, raw
+  **results/r-unified-entry-reports-20261005/**.
 - Latest complete native compiler baseline remains **778 built / 209 codegen /
   42 entry / 2 lower / 0 link / 0 entry_abi**, snapshot 20556063, 1,031 units.
   Raw **results/r-unified-preserved-20261005/**. No new cohort build this step.

@@ -13,6 +13,7 @@ PASSES = {
     'abi': 'arena_abi_pass.cpp', 'route_entry': 'function_route/route_entry.cpp',
     'route_native_abi': 'function_route/route_native_abi.cpp',
     'route_slot': 'function_route/route_slot.cpp',
+    'btf_types': 'btf_type_pass.cpp',
 }
 
 
@@ -29,16 +30,18 @@ def prepare(args):
     revision = subprocess.check_output(['git', 'rev-parse', args.revision], cwd=ROOT, text=True).strip()
     # Copy whole committed files. Never interpret or edit source/IR text.
     def copy(source, name):
+        (build / name).parent.mkdir(parents=True, exist_ok=True)
         (build / name).write_bytes(subprocess.check_output(['git', 'show', revision + ':' + source], cwd=ROOT))
     for source in ('plan/asm_lifter.h', 'plan/koperation_data.h',
                    'plan/loop_iterators.h', 'function_route/route_btf.h'):
         copy('tools/componentizer/' + source, Path(source).name)
+    copy('tools/componentizer/function_route/route_btf.h', 'function_route/route_btf.h')
     for name, source in PASSES.items():
         copy('tools/componentizer/' + source, name + '.cpp')
         flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
                                          'core', 'passes', 'mc', 'mcparser', '--system-libs'], text=True).split()
         extra = []
-        if name.startswith('route_'):
+        if name.startswith('route_') or name == 'btf_types':
             library = args.libbpf.resolve()
             extra = ['-I', str(ROOT / 'kernel/tools/lib'), '-L', str(library), '-lbpf',
                      '-Wl,-rpath,' + str(library)]
@@ -59,14 +62,19 @@ def prepare(args):
         'kop_ids': str(canonical / 'koperation-ids-complete.tsv'),
         'env': {'P_X86_TABLE': str(canonical / 'p-source-table.tsv'),
                 'U_SECTION_FEATURES': str(canonical / 'feature-bits.tsv'),
-                'EBPFOS_NATIVE_ADDRESSES': str(canonical / 'native-addresses.tsv')},
+                'EBPFOS_NATIVE_ADDRESSES': str(canonical / 'native-addresses.tsv'),
+                'EBPFOS_TYPE_BTF': str(canonical / 'vmlinux')},
         'lowering': {name: plugin(name) for name in ('sections', 'machine', 'lifter')},
         'whole_steps': [{'plugins': [plugin('indirect')], 'passes': 'ebpfos-indirect-candidates,verify'}],
+        'pre_entry_steps': [{'stage': 'lower', 'plugins': [plugin('btf_types')],
+                             'passes': 'ebpfos-btf-types,verify'}],
         'steps': [
             {'stage': 'lower', 'plugins': [plugin('loops')],
              'passes': 'p-loop-iterators,p-loop-steps,verify'},
             {'stage': 'link', 'plugins': [plugin('indirect')],
              'passes': 'ebpfos-indirect-dispatch,verify', 'args': ['-mtriple=bpf']},
+            {'stage': 'lower', 'plugins': [plugin('btf_types')],
+             'passes': 'ebpfos-btf-types,verify'},
             {'stage': 'lower', 'plugins': [plugin('abi')],
              'passes': 'ebpfos-pack-defined-return,ebpfos-pack-defined-abi,'
                        'ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,'
@@ -77,7 +85,7 @@ def prepare(args):
     if args.entry_mode == 'slot':
         cfg['program_type'] = 'RAW_TRACEPOINT'
         cfg['entry_steps'] = [{'plugins': [plugin('route_slot')],
-                               'passes': 'ebpfos-route-slot-program,verify'}]
+                               'passes': 'ebpfos-route-slot-program,verify', 'report': True}]
         cfg['entry_validation'] = {'plugin': plugin('route_slot'),
                                    'passes': 'ebpfos-route-validate-slot,verify'}
     if args.build_cut_authority:

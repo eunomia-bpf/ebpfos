@@ -25,7 +25,7 @@ class SlotRecipeTest(unittest.TestCase):
                             '-o', self.work / output], check=True)
         subprocess.run(['pahole', '-J', self.work / 'source.o'], check=True)
         self.cfg['entry_steps'] = [{'plugins': [str(PLUGINS / 'route_slot.so')],
-                                   'passes': 'ebpfos-route-slot-program,verify'}]
+                                   'passes': 'ebpfos-route-slot-program,verify', 'report': True}]
         self.cfg['entry_validation'] = {'plugin': str(PLUGINS / 'route_slot.so'),
                                        'passes': 'ebpfos-route-validate-slot,verify'}
 
@@ -42,6 +42,11 @@ class SlotRecipeTest(unittest.TestCase):
         self.assertEqual(row['stage'], 'built', row['reason'])
         sections = subprocess.check_output(['llvm-readelf', '-S', row['object']], text=True)
         self.assertIn('raw_tracepoint', sections)
+        report = json.loads((self.out / '0-program-entry.json').read_text())['increment']
+        self.assertEqual(report['entry'], row['entry'])
+        self.assertEqual(report['context_bytes'], 96)
+        self.assertEqual(report['result_bits'], 32)
+        self.assertGreater(report['role'], 0)
         self.assertFalse(list((self.work / 'functions').rglob('*.bc')))
 
     def test_context_entry_keeps_resumable_calls(self):
@@ -67,10 +72,13 @@ class SlotRecipeTest(unittest.TestCase):
         self.assertFalse((self.out / '0-codegen.log').exists())
 
     def test_wide_result_is_an_explicit_entry_failure(self):
+        metadata = self.out / '0-program-entry.json'
+        metadata.write_text('{"obsolete": true}')
         self.source('unsigned long increment(unsigned long x) { return x + 1; }')
         row = self.row()
         self.assertEqual(row['stage'], 'entry', row['reason'])
         self.assertIn('slot_result_not_u32_or_void', row['reason'])
+        self.assertFalse(metadata.exists())
 
 
 if __name__ == '__main__':
