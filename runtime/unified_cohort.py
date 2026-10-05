@@ -307,10 +307,23 @@ def run_guest(cfg, work, out):
            'UNIFIED_BTF': cfg['btf']}
     if (out / 'field-load').exists():
         env['UNIFIED_FIELD_DECLS'] = str(out / 'field-load')
-    output = execute(cfg['guest_command'], out / 'guest-driver.log', env,
-                     cfg.get('guest_timeout', 600))
+    guest_error = None
+    output = ''
+    try:
+        output = execute(cfg['guest_command'], out / 'guest-driver.log', env,
+                         cfg.get('guest_timeout', 600))
+    except (subprocess.SubprocessError, OSError) as error:
+        guest_error = error
     if cfg.get('report_command'):
-        print(execute(cfg['report_command'], out / 'report.log', env), end='')
+        try:
+            print(execute(cfg['report_command'], out / 'report.log', env), end='')
+        except (subprocess.SubprocessError, OSError):
+            # Both diagnostics remain in their logs. Missing/incomplete guest
+            # evidence may also reject reporting; retain the guest's first error.
+            if guest_error is None:
+                raise
+    if guest_error is not None:
+        raise guest_error
     return output
 
 

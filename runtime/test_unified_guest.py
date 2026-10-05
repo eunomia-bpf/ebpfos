@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Guest-command orchestration diagnostics; no KVM or execution claims."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import unified_cohort as pipeline
+
+
+class GuestReportingTest(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix='r-guest-report-')
+        self.work = Path(self.temp.name)
+        self.out = self.work / 'results'
+        self.out.mkdir()
+        self.cfg = {
+            'btf': str(self.work / 'matching-vmlinux'),
+            'cohort': str(self.work / 'cohort.tsv'),
+            'guest_command': [sys.executable, '-c',
+                              'import sys; print("driver diagnostic", file=sys.stderr); sys.exit(7)'],
+            'report_command': [sys.executable, '-c',
+                'import json, os; from pathlib import Path; '
+                'out = Path(os.environ["UNIFIED_OUT"]); '
+                'assert "driver diagnostic" in (out / "guest-driver.log").read_text(); '
+                '(out / "diagnostic-report.json").write_text(json.dumps({'
+                '"btf": os.environ["UNIFIED_BTF"], "running": None}))'],
+        }
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_failed_guest_is_reported_with_matching_btf(self):
+        with self.assertRaises(subprocess.CalledProcessError) as caught:
+            pipeline.run_guest(self.cfg, self.work, self.out)
+        self.assertEqual(caught.exception.returncode, 7)
+        report = json.loads((self.out / 'diagnostic-report.json').read_text())
+        self.assertEqual(report, {'btf': self.cfg['btf'], 'running': None})
+
+    def test_report_failure_keeps_original_guest_failure(self):
+        self.cfg['report_command'] = [sys.executable, '-c',
+            'import sys; print("incomplete evidence", file=sys.stderr); sys.exit(9)']
+        with self.assertRaises(subprocess.CalledProcessError) as caught:
+            pipeline.run_guest(self.cfg, self.work, self.out)
+        self.assertEqual(caught.exception.returncode, 7)
+        self.assertIn('incomplete evidence', (self.out / 'report.log').read_text())
+        self.assertIn('driver diagnostic', (self.out / 'guest-driver.log').read_text())
+
+    def test_successful_driver_does_not_hide_report_failure(self):
+        self.cfg['guest_command'] = [sys.executable, '-c', 'print("host diagnostic")']
+        self.cfg['report_command'] = [sys.executable, '-c', 'import sys; sys.exit(9)']
+        with self.assertRaises(subprocess.CalledProcessError) as caught:
+            pipeline.run_guest(self.cfg, self.work, self.out)
+        self.assertEqual(caught.exception.returncode, 9)
+
+
+if __name__ == '__main__':
+    unittest.main()

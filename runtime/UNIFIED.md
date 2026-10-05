@@ -109,12 +109,19 @@ unmeasured instead of reusing redirection counts. Configurations marked
 the compiler ABI but are not callable L1 context programs. A round rejects
 this mismatch before extraction.
 
-An optional `report_command` receives the same environment after a successful
-guest driver and writes the measured round report. M2's `record-unified-round.py --outcomes ... --guest-log ...` consumes the final
+An optional `report_command` receives the same environment after the
+guest driver, including a failed or timed-out driver, and writes the measured
+round report. The original guest error remains the round's error if reporting
+also rejects incomplete evidence; both diagnostics stay in their logs.
+M2's `record-unified-round.py --outcomes ... --guest-log ...` consumes the final
 compiler outcomes plus the real guest log. S's runner must report stock load,
 publication, installed entries, per-function compiled/fallback counters,
 BusyBox output equality, and guest exit. Use its real console log as evidence;
-the driver log is not a KVM execution result.
+the driver log is not a KVM execution result. Three host command tests in
+`test_unified_guest.py` cover failed-driver reporting, preserving the guest's
+first error and propagating a report failure after a successful driver. They
+make no KVM or admission claim; raw results are in
+`results/r-unified-failed-guest-report-20261005/host-tests.log`.
 
 Host tests: `python3 runtime/test_unified.py`. They exercise the actual C++
 entry pass and LLVM object emission, missing-source classification, absence of

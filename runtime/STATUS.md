@@ -10,6 +10,9 @@
 - Prepared nine plugins from committed snapshot **8accc2a8**, LLVM 18.1.3.
   Nine host orchestration tests and four scalar-slot tests pass with these
   plugins. Regression covers rejecting a native/context mismatch before run.
+- Guest reporting now runs after driver failure/timeout too, preserving the
+  original error and both logs. Three host command tests pass; raw
+  **results/r-unified-failed-guest-report-20261005/host-tests.log**.
 - Latest complete native compiler baseline remains **778 built / 209 codegen /
   42 entry / 2 lower / 0 link / 0 entry_abi**, snapshot 20556063, 1,031 units.
   Raw **results/r-unified-preserved-20261005/**. No new cohort build this step.
@@ -17,10 +20,9 @@
   snapshot 35d8dc9d, **results/r-unified-slot-20261005/**. It is not the new
   baseline; 669 pointer/non-scalar arguments and 224 wide/pointer/aggregate
   results are its main exclusions. No admission gain claimed.
-- Current committed C++ route_slot still has those narrow scalar exclusions.
-  S's generalized BTF native marshaller needs matching I context entries,
-  native call-site bindings and component_fault integration before a guest.
-  S's in-progress runtime/README.md and kernel changes were left to S.
+- Committed route_slot still excludes pointer/wide interfaces. S's generalized
+  marshaller needs matching I entries, native bindings and fault integration.
+  S's in-progress README/kernel changes were left to S.
 - Raw preparation/configuration/tests: **results/r-unified-native-handoff-20261005/**.
   Accepted/loaded/running/exercised/calls/fallbacks/output equality unmeasured
   for the unified pipeline. No direct-entry cohort KVM execution this step.
