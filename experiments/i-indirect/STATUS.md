@@ -1609,3 +1609,36 @@ The full details and reproduction are in [typed-entry/README.md](typed-entry/REA
 Product-path Python/regex removed or restored: **0 / 0**; no deleted
 generator was invoked. Measured movement against R's completed c58 composed
 baseline: **compiled +23, admitted +0, end-to-end running +0**.
+
+## Step 31 — global variable BTF at the image build
+
+`3be0319b` selects upstream pahole v1.31's `global_var` feature in canonical,
+whole-kernel and native typed-binding image builds. The generic encoder fix
+matches each DWARF allocation to actual ELF storage and deduplicates repeated
+LTO DATASEC placements. It changes no native body, BPF instruction or verifier
+rule. Original a306 BTF has **236 VARs**; unpatched global-variable encoding
+produces **9,392 VARs / six overlaps** and stock KVM rejects its BTF with
+`-EINVAL`. Patched encoding produces **8,815 VARs / zero overlaps** and passes
+stock BTF_LOAD in real four-vCPU KVM. M2 `561a0c96` publishes the **12cafedb2**
+matching-image pin: **1,004 executed functions / 110,667 calls / 8,815 VARs**.
+
+All **730 unchanged 5ed objects** are attempted in a separate four-vCPU KVM
+load diagnostic on a306's global-VAR runtime: first missing-variable failures
+fall **297 -> 43**, clearing **254** rows. Raw admissions remain **12 -> 12**;
+there is no attachment or execution. Their old embedded KOperation IDs are
+stale for the new image, so no semantic admission or composed gain is claimed.
+M2 independently observes the same 43 remaining variable failures on 12cafe.
+The matching-source R a306 round is building with the new encoder and all
+native callback addresses resolved (**5,232 resolved / 69 aliases / zero
+unavailable**). Its complete counts remain pending.
+
+Raw `results/i-global-var-btf-20261005/` contains full stock BTF rejection and
+acceptance logs, binary-BTF name inventories, the 730-object load census and
+per-row comparison. Two focused orchestration tests and shell syntax checks
+pass. See [GLOBAL-VAR-BTF.md](GLOBAL-VAR-BTF.md) for reproduction and the
+19 remaining variable names. No removed product generator was restored or
+invoked; product-path Python/regex added: **0 / 0**.
+
+Measured end-to-end movement at this step: **compiled +0 / admitted +0 /
+running +0**; the latest completed 5ed result remains **730 / 12 / 11**.
+The resolve-barrier decrease is a diagnostic, not an execution gain.

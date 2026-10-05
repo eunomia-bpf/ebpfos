@@ -31,12 +31,31 @@ snapshots and is a coverage diagnostic, not 284 verifier admissions or a
 running delta. R's active a306 native build already records the wrapper in
 `results/r-unified-a306-20261005/native/native-build-command.json`.
 
-M2: the currently running 4bce refresh started before this change. Reuse the
-private canonical build with the new wrapper, capture a fresh matching-image
-trace and publish a distinct metadata pin. Native addresses, VAR/FUNC IDs,
-feature bits and KOperation descriptor IDs must come from that image.
-R: the next instrumented-native build uses the wrapper automatically; retain
-the complete load and composed verdicts to measure the resolve cluster.
+M2 published the matching-image **12cafedb2** pin in `561a0c96`: **1,004
+BusyBox-executed functions / 110,667 calls**, **8,815 VARs**. Image, IR, maps,
+BTF, actual feature bits and KOperation IDs are under
+`/workspaces/canonical/20261005-12cafedb2/`; the trace is retained there.
+R's active matching-source a306 native round has **8,820 VARs** and records
+the wrapper in its build command. Its compiler and runtime metadata were
+frozen together; use its complete load and composed verdicts for the new
+end-to-end measurement.
+
+A separate four-vCPU KVM diagnostic loads **all 730 unchanged 5ed objects**
+on the a306 global-VAR runtime. First missing-variable failures fall
+**297 -> 43**, clearing **254** rows past that barrier. Raw admissions stay
+**12 -> 12**; no program is attached or executed. Old embedded KOperation
+IDs belong to another image, so these admissions cannot establish semantic
+coverage or authorize composition. Most cleared rows next encounter native
+call permission, loader or verifier barriers. Raw evidence and the full
+per-row comparison:
+`results/i-global-var-btf-20261005/{compatibility-load,compatibility-summary.json,cleared-variable-rows.tsv,remaining-var-names.json}`.
+
+The remaining 43 first variable failures span 19 names, including `jiffies`
+(15), `phys_base` (7), `init_mm` (5), linker symbols and function-local static
+storage. A missing or optimized-away DWARF allocation is not given a guessed
+type or address. M2 independently measured the same **43** missing-variable
+rows in the refreshed 12cafe unchanged-object control; that runtime has two
+additional raw admissions and is also not a composed measurement.
 
 Pending callback-naming experiments were reverted on the task switch. Their
 completed host diagnostics and interrupted native build remain archived in
