@@ -507,3 +507,40 @@ No compiler admission or composed running gain is credited to this
 image/cohort refresh. Four-vCPU migration evidence remains historical;
 arena compatibility provides isolation, not verification. No retired
 Python generator was restored or invoked.
+
+## Publishing current type bindings and unresolved tables: 12ca (2026-10-05)
+
+The canonical pin moved to `20261005-12cafedb2`, with 1,004 measured functions.
+All C++ tool builds and the full LLVM ownership/ops-table census passed.
+This step publishes generated component imports, exports and image-local
+BTF IDs used by U/LK. All per-type layout hash sets remain unchanged;
+field bindings still require this image's BTF IDs. Compiler source is
+unchanged, and no retired Python generator was restored or invoked.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-12ca-20261005
+```
+
+Compared with 4bce, components remain **1,608** (1,114 single-source,
+484 shared/unresolved, ten table-only). BusyBox assignments move
+**567/997→571/1,004** (+4 across image cohorts), with **245** multi-component
+and **433** unassigned functions. Typed/unresolved imports move
+**17,100/213→17,121/190** (+21/-23). Binding-evidenced tables move
+**1,005→994**, of which BTF-typed tables move **1,003→990**. Unassigned/tied
+tables move **1,622→1,633**: the eleven newly unassigned tables carry
+`no_exact_writer_overlap`, listed automatically in the audit and generated
+manifest. Their prior assignments are not retained without current evidence.
+Two other bound tables lose a resolved BTF table type.
+
+Field publication remains **9,738 rows**, **6,463 owner candidates**,
+**2,400 ambiguous** and **875 without writers**. The audit matches all 1,004
+measured names to the manifest, finds zero ambiguous rows with selected owners,
+and compares layout hash sets independently of image-local BTF IDs.
+Raw builds, pass output, retained pin/list and audit are archived in
+`results/m3-census-12ca-20261005.tar.gz`. The two active build directories
+are reused; obsolete M3 outputs were already removed and completed results
+archived before this build. No IR or image is copied into results.
+No admission or composed running gain is credited to this image/cohort
+refresh. Four-vCPU migration evidence remains historical; arena compatibility
+provides isolation, not verification.

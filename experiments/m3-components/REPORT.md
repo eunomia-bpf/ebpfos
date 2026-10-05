@@ -1,7 +1,7 @@
 # Generated component discovery
 
 Source: pinned canonical linked IR, matching BTF, E2 field-access
-analysis, P exact ops-table stores, and the 997-function BusyBox trace set.
+analysis, P exact ops-table stores, and the 1,004-function BusyBox trace set.
 
 - Versioned candidate components: **1608**; single-source
   writer candidates: **1114**; shared or
@@ -31,15 +31,15 @@ analysis, P exact ops-table stores, and the 997-function BusyBox trace set.
   memcpy/memmove/memset ranges with exactly matching pointer bases.
   `bulk-accesses.tsv` records range and field offsets; partial overlaps count
   as field accesses. Unknown lengths and unrelated bases do not establish them.
-- Binding-evidenced ops-table candidates: **1005**; unassigned or tied tables:
-  **1622**.
+- Binding-evidenced ops-table candidates: **994**; unassigned or tied tables:
+  **1633**.
   Of the bound candidates, **144** have a direct
   store, **533** have an exact typed initializer field,
-  and **862** occur in a global initializer;
+  and **851** occur in a global initializer;
   **785** table definitions have no observed binding.
   Of those, **266** have only
   compiler-retention references, not runtime registration evidence.
-  **1003** assigned tables have a unique BTF type
+  **990** assigned tables have a unique BTF type
   corroborated by callback slots, nominal IR type, or BTF binding fields;
   callback matching resolves C typedef aliases while retaining qualifiers
   and underlying types; object layout versions retain the original BTF names.
@@ -50,7 +50,7 @@ analysis, P exact ops-table stores, and the 997-function BusyBox trace set.
   IR store into a matching BTF field; **528**
   follow a typed initializer field; **11**
   use matching BTF table fields, direct registrar writes and callback object types.
-  **231** are self-typed static descriptors
+  **220** are self-typed static descriptors
   with a real initializer binding and no competing typed owner.
   Remaining links use writer overlap.
   **1** callback symbols are IR declarations
@@ -58,18 +58,18 @@ analysis, P exact ops-table stores, and the 997-function BusyBox trace set.
   they are imports, not local members or exports (`external-slots.tsv`).
   **11** tables have multiple typed field targets and no single assignment.
   **1** tables have a typed field target conflicting with writer overlap.
-- BTF-typed cross-component import edges: **17100**;
-  unresolved type edges: **213**.
-  **9421** of
-  **11492** distinct BTF function signatures carry named object
+- BTF-typed cross-component import edges: **17121**;
+  unresolved type edges: **190**.
+  **9389** of
+  **11453** distinct BTF function signatures carry named object
   type versions at their interfaces.
 - Direct callback registration sites: **103**
   across **91** distinct registrar/API/argument/callback tuples;
-  BTF-typed: **62**;
+  BTF-typed: **61**;
   typed sites crossing component candidates: **7**.
-- BusyBox functions assigned to at least one candidate: **567/997**;
-  assigned to multiple: **243**;
-  unassigned: **430**.
+- BusyBox functions assigned to at least one candidate: **571/1004**;
+  assigned to multiple: **245**;
+  unassigned: **433**.
 - IR writer type names without a unique matching BTF layout: **27**;
   excluded from component candidates.
 
@@ -83,7 +83,7 @@ analysis, P exact ops-table stores, and the 997-function BusyBox trace set.
 | `inode` | 265 | 43 | shared_or_unresolved |
 | `pt_regs` | 258 | 0 | shared_or_unresolved |
 | `trace_event` | 238 | 221 | single_source_candidate |
-| `device_attribute` | 219 | 187 | shared_or_unresolved |
+| `device_attribute` | 207 | 176 | shared_or_unresolved |
 | `perf_event` | 154 | 0 | shared_or_unresolved |
 | `seq_file` | 130 | 0 | shared_or_unresolved |
 | `rq` | 124 | 2 | shared_or_unresolved |

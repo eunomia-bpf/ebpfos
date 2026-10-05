@@ -15,7 +15,7 @@ __initstub__kmod_topology__339_262_register_cpu_capacity_sysctl4	__cpuhp_setup_s
 __initstub__kmod_topology__339_262_register_cpu_capacity_sysctl4	__cpuhp_setup_state_cpuslocked	4	cpu_capacity_sysctl_remove	1	typed	"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"	<unassigned>	<unassigned>
 acpi_processor_driver_init	__cpuhp_setup_state_cpuslocked	3	acpi_soft_cpu_online	1	typed	"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"	<unassigned>	struct:acpi_processor
 acpi_processor_driver_init	__cpuhp_setup_state_cpuslocked	4	acpi_soft_cpu_dead	1	typed	"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"	<unassigned>	struct:acpi_processor
-acpi_sleep_init	register_sys_off_handler	2	acpi_power_off	1	typed	"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct sys_off_data)""]]"	<unassigned>	<unassigned>
+acpi_sleep_init	register_sys_off_handler	2	acpi_power_off	1	missing_callback_btf	<unresolved>	<unassigned>	<unassigned>
 acpi_sleep_init	register_sys_off_handler	2	acpi_power_off_prepare	2	typed	"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(struct sys_off_data)""]]"	<unassigned>	<unassigned>
 alarm_init	hrtimer_setup	1	alarmtimer_fired	1	typed	"[""fn"",""[\""ENUM\"",\""hrtimer_restart\"",4,\""UNSIGNED\"",[[\""HRTIMER_NORESTART\"",0],[\""HRTIMER_RESTART\"",1]]]"",[""ptr(struct hrtimer)""]]"	struct:alarm	<unassigned>
 amd_ibs_init	__cpuhp_setup_state_cpuslocked	3	x86_pmu_amd_ibs_starting_cpu	1	typed	"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"	<unassigned>	<unassigned>
