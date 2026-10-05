@@ -29,6 +29,20 @@ def parse_btf(text):
     return types
 
 
+def singleton_member(types, ident):
+    """Resolve a struct member's aliases and one-element array wrappers."""
+    seen = set()
+    while ident and ident not in seen:
+        seen.add(ident)
+        kind, _, attrs, _ = types[ident]
+        if kind in ('TYPEDEF', 'CONST', 'VOLATILE', 'RESTRICT') or (
+                kind == 'ARRAY' and int(re.search(r'nr_elems=(\d+)', attrs)[1]) == 1):
+            ident = int(re.search(r'type_id=(\d+)', attrs)[1])
+        else:
+            break
+    return ident
+
+
 def type_name(types, ident, declarations, pointer=False):
     seen = set()
     while ident not in seen:
@@ -49,9 +63,11 @@ def type_name(types, ident, declarations, pointer=False):
             continue
         if kind == 'PTR':
             pointee = int(re.search(r'type_id=(\d+)', attrs)[1])
-            if pointee and types[pointee][0] == 'FUNC_PROTO':
-                return 'void *'
             return type_name(types, pointee, declarations, True) + ' *'
+        if kind == 'FUNC_PROTO' and pointer:
+            # A callback is an opaque address even through typedefs and
+            # qualifiers, never a trusted kernel data object.
+            return 'void'
         if kind == 'FWD' and pointer:
             return 'void'
         if kind in ('STRUCT', 'UNION') and pointer:
@@ -76,7 +92,8 @@ def type_name(types, ident, declarations, pointer=False):
             size = int(re.search(r'size=(\d+)', attrs)[1])
             members = types[ident][3]
             if size in (1, 2, 4, 8) and len(members) == 1 and members[0][2] == 0:
-                field = type_name(types, members[0][1], declarations)
+                field = type_name(types, singleton_member(types, members[0][1]),
+                                  declarations)
                 if field in (f'u{size * 8}', f's{size * 8}'):
                     return field
                 if size == 8 and '*' in field:

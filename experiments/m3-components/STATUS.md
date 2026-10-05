@@ -33,4 +33,8 @@
 - Diagnostic accessors use G's exported graph; original pipe methods remain
   native. Lock/wait/wake/lifetime imports and external-reference migration
   remain open. Arena compat provides isolation, not verification.
-  Compiled/verifier/composed gain: zero. Next: source types at P binding sites.
+- R unified type failures: 1,012->1,016 BTF signatures; four new real entries
+  prepare, one emits BPF; three fail later. Three wrapper/25 entry tests pass.
+  `UNIFIED-BTF.md`, raw `results/m3-unified-btf-20261005/`; large copies deleted.
+  Manifest counts/versions unchanged. Unified running is not yet measured;
+  no execution gain claimed. Next: R's complete build-once four-vCPU round.
