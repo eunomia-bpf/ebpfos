@@ -1,4 +1,5 @@
 /* Host ELF/BTF diagnostic only. Never loads or rewrites a BPF object. */
+struct bpf_ebpfos_field_access;
 #include <bpf/libbpf.h>
 #include <errno.h>
 #include <stdarg.h>
@@ -22,22 +23,28 @@ int main(void)
 {
 	char path[8192];
 	libbpf_set_print(diagnostic);
-	puts("object\topen_error\tload_entries\tfirst_diagnostic");
+	fprintf(stderr, "Host open audit: libbpf %s; no program load\n", libbpf_version_string());
+	puts("object\topen_error\tload_entries\tprogram_type\texpected_attach_type\tfirst_diagnostic");
 	while (fgets(path, sizeof(path), stdin)) {
 		struct bpf_object *object;
 		struct bpf_program *program;
 		unsigned entries = 0;
+		unsigned type = 0, attach = 0;
 		long error;
 		path[strcspn(path, "\n\r")] = 0;
 		first[0] = 0;
 		object = bpf_object__open_file(path, NULL);
 		error = libbpf_get_error(object);
 		if (!error) {
-			bpf_object__for_each_program(program, object)
+			bpf_object__for_each_program(program, object) {
 				entries++;
+				type = bpf_program__type(program);
+				attach = bpf_program__expected_attach_type(program);
+			}
 			bpf_object__close(object);
 		}
-		printf("%s\t%ld\t%u\t%s\n", path, error, entries, first);
+		printf("%s\t%ld\t%u\t%u\t%u\t%s\n", path, error, entries,
+		       type, attach, first);
 	}
 	return ferror(stdin) ? 1 : 0;
 }

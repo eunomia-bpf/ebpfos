@@ -1477,3 +1477,48 @@ composed and exercised** from complete admission/publication. The full unified
 cohort running total remains unmeasured; the actual compiler-native path's
 running count is **1**, and arbitrary pointer/wider-result invocation and the
 separate dispatch fault service remain explicit L1 integration work.
+
+### 2026-10-05: all typed-export objects open through libbpf
+
+Coordinator priority: R's 784 compiled typed-export objects all stopped at
+host open (681 typed-export section, 68 native-global section relocation,
+35 missing extern BTF declarations). The previous unfinished native-lease
+prototype was reverted without changing S's work. No deleted Python
+generator was restored or called.
+
+`fbf1d53a` puts the native typed export in standard `.text`, with the existing
+stock `fentry/<source>` admission root. Its signature remains the function's
+real LLVM native ABI. `d02a7f66` adds `ebpfos-native-globals`: matching-image
+native globals are emitted as typed `.ksyms` imports of live storage, not
+component snapshots of Linux initializers. Source debug types are preserved,
+stale definition records are removed, and missing assembler/linker storage
+descriptions are emitted from LLVM. Binary BTF is read through libbpf and
+available native VAR storage sizes are checked. No integer native addresses
+are emitted by this pass. Compiler-owned storage is retained. This also keeps
+static-call keys live. The compiler/loader handoff is committed in
+`typed-entry/README.md` (`5f2d1a85`).
+
+A complete rebuild uses R's pinned 1,031-function cut inventory and frozen
+784-object compiler recipe, replacing the publisher and adding the globals
+pass before ABI/constant-table lowering. **784 -> 784 compiled**, **205
+codegen / 40 entry / 2 lowering failures**, and **zero per-function stage
+changes**. All **784/784** actual emitted objects open with libbpf **v1.8**;
+each has exactly one root, tracing program type **26**, fentry attach type
+**24**. First host-open barriers **681 / 68 / 35 -> 0 / 0 / 0**; open successes
+**0 -> 784**. C++ publisher/global tests, indirect/static-call host tests,
+native-cut callback differentials and native entry tests pass. LLVM/Clang
+remain **18.1.3**. No verifier code, limit, Linux body or ELF output was patched.
+
+Raw `results/i-loader-20261005/{build.tsv,summary.json,comparison.json,
+compiler-config.json,host-open.tsv,host-open.log,host-open-summary.json}`;
+large completed compiler logs are individually compressed. The same audited
+objects remain in `.build/i-indirect/entry-preserved-cohort/objects/` for R's
+load-and-substitute round. One build directory was reused; the interrupted
+older build's unused logs and the unfinished owned kernel prototype build
+were removed. Shared disk remains below 80%.
+
+Measured movement: **compiled +0**, **host-open +784**. **Admitted / composed /
+exercised remain null for this run**, since host opening loads no program and
+executes no kernel code. No end-to-end running gain is claimed; R owns the KVM
+round on these exact objects. Product-path Python/regex added or restored:
+**0 / 0**.
