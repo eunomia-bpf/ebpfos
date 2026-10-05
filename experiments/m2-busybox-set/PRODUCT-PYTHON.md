@@ -314,3 +314,12 @@ functions while keeping the new canonical cohort distinct. The denominator
 and composed permission-count fixes consume logs/outcome classes only;
 44 host reporting tests pass. No code generation or source/IR/ELF rewriting
 is added; the real KVM provider bytes remain those R already executed.
+
+The 6566 minimal pin, lossless matching trace, exact 147-object reload and
+independent I composed-round report find **0/82** removed paths present
+(raw results/m2-repin-6566-20261005/). Python consumes console/BTF-inventory
+tables only; it does not produce or rewrite C/IR/ELF. The inspected new R
+run_native_round.py invokes C++/C tools, native Kbuild and guest orchestration.
+No removed generator was restored/copied/called or product Python producer
+observed. Concurrent optional-counter reporter edits were not staged by M2; their
+reporting scope also consumes execution records only. 45 reporting tests pass.

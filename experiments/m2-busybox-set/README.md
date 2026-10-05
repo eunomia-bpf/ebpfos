@@ -195,9 +195,9 @@ no source, IR transformation or provider object. For the current refresh:
 
 ```sh
 python3 experiments/m2-busybox-set/refresh-pin.py \
-  --work .build/m2-canonical-de109 --commit 5ed9fab6c --jobs 2 \
-  --pin /workspaces/canonical/20261005-5ed9fab6c \
-  --out results/m2-repin-5ed-20261005
+  --work .build/m2-canonical-de109 --commit 6566d5b6e --jobs 2 \
+  --pin /workspaces/canonical/20261005-6566d5b6e \
+  --out results/m2-repin-6566-20261005
 ```
 
 Then capture the matching four-vCPU trace/features, use the C++ symbol/IR
@@ -243,3 +243,10 @@ unmeasured, rather than displaying an undefined ratio. The composed first-stage
 table also retains native kfunc permission rejection counts. Older c58 counters
 span controls/background calls; their native_imports=0 is an unmeasured
 placeholder, not a measured native dependency count.
+
+[KOperation ID drift](KOPERATION-ID-DRIFT.md) records an observed unchanged
+INVLPG object admitted against compiler_barrier after an image refresh. A
+cross-image load is compatibility evidence only; compile with the actual
+runtime descriptor inventory before composition. Numeric stock admission
+alone does not establish the intended effect. The original object is retained
+unchanged, with both raw guest outcomes.

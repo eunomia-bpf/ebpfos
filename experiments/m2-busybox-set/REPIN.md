@@ -1,4 +1,65 @@
-# Current canonical input handoff: 5ed9fab6c
+# Current canonical input handoff: 6566d5b6e
+
+R, I, S, P, U, Q, V and LK: canonical.json selects
+`/workspaces/canonical/20261005-6566d5b6e/`, kernel
+`6566d5b6e6c6e59c861f56486ecf44ffb3708fca`, LLVM 18.1.3.
+Lossless four-vCPU KVM trace exact-joins **1,020 functions / 106,873 calls**
+to 20,953 matching IR definitions. Image, linked IR, full linker map, BTF,
+config, actual features, native symbols, native BTF functions, KOperation IDs
+and cc0b libbpf remain on the PVC. All existing fault/lease/context/reference
+services are present; raw services.tsv. This pin includes S's single atomic
+typed-invocation release. No generated tracing-import table is embedded.
+Previous 993-function 5ed cohort is archived under cohorts/993-5ed9fab6c/;
+new trace denominators are not compiler gains/losses. R's pending 5ed native
+round retains its frozen source/runtime cohort; this publication does not
+change that round's inputs or assign it a completed result.
+
+## Same-object stock reload: observed descriptor-ID drift
+
+All **147 unchanged d93 objects** completed stock KVM loading: **13 admitted,
+49 BTF-resolution failures (extern variables), 85 verifier rejections**, zero
+open failures or pending cases. Versus 5ed's same objects: compiler +0,
+raw admission +1, three first-class shifts. The newly accepted
+flush_tlb_one_user embeds INVLPG ID 29797 from d93; the 6566 image instead
+registers compiler_barrier at 29797 and INVLPG at 29800. It is **not a semantic
+admission gain**, and these bytes must not be composed as the intended TLB
+operation. Neither this load nor the ID comparison executes any provider.
+Q and R: use the actual runtime's retained descriptor IDs during compilation;
+see [KOPERATION-ID-DRIFT.md](KOPERATION-ID-DRIFT.md) and raw current/ case logs.
+hrtimer_active and mnt_get_write_access shift to KOperation-ID rejection.
+Four native permission rejects and zero missing fault-service failures remain.
+
+Current canonical projection: 1,008 of 1,028 producer rows / 146 emitted /
+13 raw admissions; 20 producer roots outside, 12 missing current roots:
+__bad_area_nosemaphore, __d_free, bad_area_nosemaphore, delayed_put_pid, delayed_put_task_struct, fixup_exception, i_callback, kernelmode_fixup_or_oops, pidfs_free_pid, proc_free_inode, search_exception_tables, wakeup_preempt_fair.
+First stages: extract 825, load 85, resolve 48, codegen 21, entry 15, lower one.
+write_ibpb blocks 821 current roots. This is prior-source compatibility,
+not a fresh matching-source build; main running/call share remain unmeasured.
+Raw pin, trace, services, exact guest reload, classes, hubs and every original
+failure: `results/m2-repin-6566-20261005/`. Complete matching inputs stay on
+PVC; one private incremental Kbuild variant reused with two jobs. Shared
+uncommitted kernel files were not copied. Completed own rootfs/link outputs
+are removed. No Python producer is restored/copied/called; 0/82 present.
+
+## I landing measured on the completed prior c58 native cohort
+
+M2 independently reads 893822ab/edf8f346's complete 1,016-root source/native
+runtime round. **766 emitted / ten admitted / ten substituted and exercised**;
+637 compiled calls, zero native fallbacks, matching stdout, first divergence
+-1. Compared with R's same c58 baseline: emission 743→766 (+23; no losses),
+admission/running ten→ten (+0/+0), 44 first-outcome changes; no new object
+admits. The same ten existing objects run, with counters over control and
+background boundaries. Total executed-call share/native-import count remain
+unmeasured. Native runtime image/BTF/IDs are those of that instrumented c58
+build, not this minimal pin. Full report: raw i-composed/report/; I source
+logs: results/i-native-identity-20261005/{cohort-load,composed}/.
+First stages: load 371, resolve 296, codegen 172, open 88, entry 65, extract 11,
+lower two, link one; 181 native permission rejects. Biggest extraction hubs
+remain __static_call_return five, asm_load_gs_index three and
+copy_mc_enhanced_fast_string two. The current 1,020-root cohort still needs
+its own matching-source native oracle; no paired cross-cohort gain is inferred.
+
+# Previous canonical input handoff: 5ed9fab6c
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-5ed9fab6c/`, kernel
