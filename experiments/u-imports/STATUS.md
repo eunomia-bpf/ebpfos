@@ -32,8 +32,8 @@
   `FIELD-ACCESS-LOAD.md`; raw `results/u-field-access-20261005/`.
 - Latest separate composition: 26 substituted / 23 exercised.
 - Generator repaired; no BTF-only eligible denied import. See `IMPORT-WALL-20261005.md`.
-- Source-provider selection now excludes four probe-only bindings; 115
-  retained-body exports remain. See `SOURCE-PROVIDER-SELECTION.md`.
+- Source filter removes four probe-only bindings; all 75 compiled retries
+  failed KVM load. See `SOURCE-PROVIDER-SELECTION.md`.
 - Next: source-backed native effect contracts, then compiled-export binding;
   pointer field stores need typed lifetime handling.
 - Synthetic-entry admission is not live execution. Arena compatibility

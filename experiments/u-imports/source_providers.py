@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Select callable providers with a retained body and same-image admission."""
+"""Select source-bearing providers for static composition and reverification."""
 
 import argparse
 import csv
@@ -46,7 +46,7 @@ def main():
     providers, bound = select(coverage, load, audit, targets)
     write(args.coverage_out, fields, providers)
     write(args.targets_out, target_fields, bound)
-    print(f"source_exports={len(providers)} targets={len(bound)} "
+    print(f"source_providers={len(providers)} targets={len(bound)} "
           f"probe_or_unadmitted_targets={len(targets) - len(bound)}")
 
 
