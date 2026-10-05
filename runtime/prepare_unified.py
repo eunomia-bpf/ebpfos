@@ -9,17 +9,19 @@ ROOT = Path(__file__).resolve().parents[1]
 PASSES = {
     'sections': 'sections/pass.cpp', 'machine': 'imports/machine.cpp',
     'lifter': 'plan/x86_ir_pass.cpp', 'indirect': 'indirect/pass.cpp',
+    'loops': 'plan/loop_steps.cpp',
     'abi': 'arena_abi_pass.cpp', 'route_entry': 'function_route/route_entry.cpp',
     'route_native_abi': 'function_route/route_native_abi.cpp',
+    'route_slot': 'function_route/route_slot.cpp',
 }
 
 
 def prepare(args):
-    # The generated kfunc set is registered for one BPF hook. A slot entry
-    # is a raw tracepoint program even when its native ABI donor is a syscall.
-    if (args.build_cut_authority and getattr(args, 'entry_mode', 'native') == 'slot'
-            and args.program_type != 'RAW_TRACEPOINT'):
-        raise ValueError('slot entry requires RAW_TRACEPOINT import authority')
+    program_type = args.program_type
+    if args.entry_mode == 'slot':
+        if program_type not in (None, 'RAW_TRACEPOINT'):
+            raise ValueError('slot entry requires RAW_TRACEPOINT import authority')
+        program_type = 'RAW_TRACEPOINT'
     build = args.build.resolve()
     build.mkdir(parents=True, exist_ok=True)
     if not args.build_cut_authority and not args.splitter:
@@ -28,7 +30,8 @@ def prepare(args):
     # Copy whole committed files. Never interpret or edit source/IR text.
     def copy(source, name):
         (build / name).write_bytes(subprocess.check_output(['git', 'show', revision + ':' + source], cwd=ROOT))
-    for source in ('plan/asm_lifter.h', 'plan/koperation_data.h', 'function_route/route_btf.h'):
+    for source in ('plan/asm_lifter.h', 'plan/koperation_data.h',
+                   'plan/loop_iterators.h', 'function_route/route_btf.h'):
         copy('tools/componentizer/' + source, Path(source).name)
     for name, source in PASSES.items():
         copy('tools/componentizer/' + source, name + '.cpp')
@@ -59,6 +62,8 @@ def prepare(args):
         'lowering': {name: plugin(name) for name in ('sections', 'machine', 'lifter')},
         'whole_steps': [{'plugins': [plugin('indirect')], 'passes': 'ebpfos-indirect-candidates,verify'}],
         'steps': [
+            {'stage': 'lower', 'plugins': [plugin('loops')],
+             'passes': 'p-loop-iterators,p-loop-steps,verify'},
             {'stage': 'link', 'plugins': [plugin('indirect')],
              'passes': 'ebpfos-indirect-dispatch,verify', 'args': ['-mtriple=bpf']},
             {'stage': 'lower', 'plugins': [plugin('abi')],
@@ -68,8 +73,14 @@ def prepare(args):
              'args': ['-internalize-public-api-list=ebpfos_function_entry,i_native_calls']},
         ],
     }
+    if args.entry_mode == 'slot':
+        cfg['program_type'] = 'RAW_TRACEPOINT'
+        cfg['entry_steps'] = [{'plugins': [plugin('route_slot')],
+                               'passes': 'ebpfos-route-slot-program,verify'}]
+        cfg['entry_validation'] = {'plugin': plugin('route_slot'),
+                                   'passes': 'ebpfos-route-validate-slot,verify'}
     if args.build_cut_authority:
-        if not args.program_type:
+        if not program_type:
             raise ValueError('--build-cut-authority requires --program-type')
         source_root = Path('cut-authority-src/tools')
         for source in ('componentizer/imports/cut_authority.cpp',
@@ -104,7 +115,7 @@ def prepare(args):
                             '-l:libbpf.so.1', '-lelf', '-lz'],
                            stdout=log, stderr=log, check=True)
         cfg.update(splitter=str(splitter), cut_authority=str(authority),
-                   program_type=args.program_type)
+                   program_type=program_type)
         if args.field_ownership:
             cfg['field_ownership'] = str(args.field_ownership.resolve())
     elif args.program_type or args.field_ownership:
@@ -124,6 +135,8 @@ if __name__ == '__main__':
     parser.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261004-f696333e3'))
     parser.add_argument('--libbpf', type=Path, default=ROOT / '.build/libbpf-syscall-probe/build')
     parser.add_argument('--revision', default='HEAD')
+    parser.add_argument('--entry-mode', choices=('slot', 'native'), default='slot',
+                        help='actual L1 scalar slot program, or native ABI diagnostic')
     parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))
     parser.add_argument('--build-cut-authority', action='store_true')
     parser.add_argument('--program-type', choices=('SYSCALL', 'RAW_TRACEPOINT'))

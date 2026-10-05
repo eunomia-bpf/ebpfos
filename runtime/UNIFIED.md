@@ -197,6 +197,7 @@ splitter and native BTF inventory are supplied from their C++/C tools.
 nice -n 10 python3 runtime/prepare_unified.py \
   --build .build/r-f696-route/unified-current \
   --output .build/r-f696-route/unified/config-preserved.json \
+  --entry-mode native \
   --splitter .build/r-f696-route/unified-tools/split \
   --native-btf-functions .build/r-f696-route/unified/native-btf-functions.txt
 ```
@@ -299,3 +300,53 @@ Latest completed cohort result remains **778 built / 209 codegen / 42 entry /
 two lower**, with admission and execution unmeasured. The next compiler round
 must use the slot form; native call-site installation still requires the
 matching image compiled with I's native bridge and S's guest control path.
+
+## Actual slot-form cohort, 2026-10-05
+
+`prepare_unified.py` now defaults to `--entry-mode slot`. It builds I's C++
+slot pass and P's iterator/step pass from one committed snapshot. Slot
+conversion precedes section/MC lowering; loop lowering follows the lifter,
+then linking and private ABI packing, final C++ slot validation and one BPF
+codegen. `--entry-mode native` retains the native ABI diagnostic. Import
+authority uses the actual `RAW_TRACEPOINT` hook; selecting syscall authority
+for a slot entry is rejected before compiler preparation.
+
+Snapshot `35d8dc9d`, LLVM 18.1.3, same 1,031 pinned cut units:
+
+| First outcome | Functions |
+|---|---:|
+| Actual slot objects built | **60** |
+| Non-scalar/pointer arguments | **669** |
+| Wide/pointer/aggregate result | **224** |
+| Other slot shape (two ABI arity; one BTF aggregate result) | 3 |
+| Original native entry/IR failures | 42 |
+| Codegen failure | 32 |
+| Lowering failure | 1 |
+
+The current slot interface supports 93 of these cut units; 60 emit objects,
+32 fail codegen and `fpu_flush_thread` retains the invalid PHI failure.
+Codegen classes: 23 asm/constraint, five native import argument counts,
+one branch range, one opcode, one stack size and one other. One cohort root
+uses the derived-bound iterator; no resumable-root increase is measured in
+this cohort. The host regression separately verifies resumable service
+retention in context form.
+
+All 60 objects were emitted in the prior native ABI round. Its other 718
+objects now stop at unsupported slot shapes: **778 native diagnostic objects
+-> 60 actual slot objects (-718)** is an interface-format change, not a
+paired optimizer regression or an admission count. Pointer/non-scalar
+arguments are the largest actual-entry exclusion. No previous admission
+list is used to select these attempts.
+
+Raw `results/r-unified-slot-20261005/`: complete summary/build/outcomes,
+shape comparison, compiler configuration/revision, eight orchestration and
+four slot tests (the prepared plugins also pass all four), and compressed
+compiler logs. It occupies 18 MiB. Only the 60 current objects remain under
+`.build/r-f696-route/unified/objects/`; IR stays under `.build`.
+
+**Accepted, loaded, running, exercised, compiled calls, fallbacks and BusyBox
+output equality remain unmeasured for this direct-entry cohort.** The
+matching image still needs the native Kbuild bridges and guest publication
+control; ordinary dispatch faults also need the L1 fault service. The last
+completed diagnostic KVM result remains **31 composed / 29 exercised /
+792 compiled calls / zero fallbacks / identical output**, **31 -> 31**.
