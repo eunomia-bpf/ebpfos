@@ -12,7 +12,9 @@
 # lift (xchg, div64, GS memory, ...).  A new lift lands with its own test and
 # is added here, so lifting an opcode without a differential is a visible miss
 # rather than a silent gap in the aggregate.  whole_kernel/test_cut.py and
-# test_native_globals.py cover U's direct-call cut and native-section imports.
+# test_native_globals.py cover U's direct-call cut and native-section imports;
+# plan/test_loop_steps.py and plan/test_dead_stackframes.py cover P's
+# resumable scalar-loop cut and stack restore.
 set -eu
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 # plan/test.py does `from plan import ...`, which needs the componentizer dir
@@ -40,6 +42,7 @@ plan/test_asm_xchg.py
 sections/test.py
 sections/test_alternative.py
 plan/test_dead_stackframes.py
+plan/test_loop_steps.py
 test_abi_static_alloca.py
 plan/test.py
 imports/test_machine_lower.py
