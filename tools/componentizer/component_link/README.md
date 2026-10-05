@@ -162,6 +162,12 @@ is also accepted for that plan-only mode. `--coverage` is optional and needs
 `first_failure_stage`, `first_failure` and optional `pending_stage` columns.
 Pending load is not admitted; publication/substitution/workload outcomes follow
 stock admission. Completed unified rows have no failure or pending stage.
+When unified rows contain `compiler_emitted`, only `1` counts as emitted BPF;
+`0` and unmeasured/empty fields do not. A compiler-side link failure and a
+libbpf relocation failure can share the `link` stage, so stage inference would
+count pre-codegen failures. Older tables without the explicit column retain
+the legacy stage inference. This changes census accounting, not admission,
+member selection or contract resolution.
 Its pass counts remain census facts, never linked admissions. Without it, census selections/counts are empty;
 the full import graph is still resolved.
 

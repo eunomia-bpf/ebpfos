@@ -667,6 +667,13 @@ public:
         bool completed = unified && failure.empty() && pending.empty();
         bool codegen = unified ? completed || beyondBuild(failure) || beyondBuild(pending)
                                : fields[columns.at("bpf_codegen")] == "pass";
+        // Unified reports distinguish compiler-side link failures from actual
+        // ELF relocation failures. The stage alone cannot say whether an
+        // object exists: R's c58 round has 44 pre-codegen link failures.
+        if (unified && columns.count("compiler_emitted")) {
+          auto emitted = fields[columns.at("compiler_emitted")];
+          codegen = emitted == "1"; // Empty is unmeasured, not an emitted object.
+        }
         bool verified = unified ? completed || failure == "publish" || failure == "substitute" ||
             failure == "workload" || pending == "publish" || pending == "substitute" || pending == "workload"
             : fields[columns.at("verified")] == "pass";

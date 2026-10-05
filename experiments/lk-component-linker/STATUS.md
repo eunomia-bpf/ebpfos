@@ -6,6 +6,35 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Consume unified compiler emission facts (2026-10-05)
+
+R's completed c58 table distinguishes compiler-side link failure from emitted
+ELF relocation failure using `compiler_emitted`. The C++ planner previously
+inferred emission from `link`, inflating the recorded **743** emitted objects
+to **787** by counting 44 pre-codegen failures. It now uses the explicit
+column when available: only `1` counts; pending/empty is unmeasured. Legacy
+tables retain their existing inference. Import contracts, member selection,
+admission facts and dependency/SCC order are unchanged.
+
+Recorded-table controls now report **743 emitted / 10 admitted** for R c58,
+**766 / 10** for I's later c58 round, and **146 / 13 raw admissions** for M2's
+current **1,020 / 6566** compatibility projection, excluding its 12 pending
+builds from emissions. That projection is not matching-source compilation;
+its stale INVLPG descriptor admission remains semantically invalid as recorded
+in M2's `KOPERATION-ID-DRIFT.md`, and is not a composed gain. The census-only
+controls use an empty manifest to isolate parsing/counts, not to invent a
+component or establish ownership. C++ manifest/refusal/SCC and actual cut-unit
+regressions pass, including explicit pre-codegen versus emitted link failures.
+
+Raw `results/lk-cpp-unified-tsv-20261005/` retains the old inflated plan and
+new counts, plus the initial empty-emission-field refusal corrected before
+delivery. No kernel/codegen change or new KVM run was required for this report
+consumer fix. No removed producer was restored/called; no source/IR parser.
+**New programs loaded 0 / new admitted functions 0 / per-call costs unmeasured /
+linked BusyBox composed 0**. R/I's recorded **10/1,016** composed result is
+unchanged; current 1,020-root running remains unmeasured. Full linked-cohort
+publication and general L1 component-import emission remain open.
+
 ## Private storage for multiple pointer entries (2026-10-05)
 
 The C++ planner remains the owner of members, symbol/type/version resolution

@@ -73,6 +73,26 @@ def main():
             {'importer': 'a', 'symbol': 'outside',
              'kind': 'native_candidate_requires_counted_U_binding'}]
         assert not actual['refused_bindings']
+        # Unified compiler/link and libbpf relocation failures share a stage.
+        # An emitted object is an explicit producer fact, not a stage guess.
+        legacy_coverage = coverage.read_text()
+        coverage.write_text('function\tfirst_failure_stage\tfirst_failure\tcompiler_emitted\n'
+                            'root\t\t\t1\nfoo\tlink\tmissing_native_address\t0\n'
+                            'duplicate\tlink\tlibbpf_call_relocation\t1\n'
+                            'absent\tload\targument_type\t1\n')
+        explicit = resolve(manifest)
+        assert explicit['summary']['per_function_compiled'] == 3
+        assert explicit['summary']['per_function_admitted'] == 1
+        assert next(c for c in explicit['components'] if c['id'] == 'b')['per_function_compiled'] == 0
+        assert explicit['bindings'] == actual['bindings']
+        assert explicit['dependency_order'] == actual['dependency_order']
+        coverage.write_text('function\tfirst_failure_stage\tfirst_failure\tcompiler_emitted\tpending_stage\n'
+                            'root\t\t\t1\tsubstitute\nfoo\t\t\t\tbuild\n')
+        pending = resolve(manifest)
+        assert pending['summary']['cohort'] == 2
+        assert pending['summary']['per_function_compiled'] == 1
+        assert pending['summary']['per_function_admitted'] == 1
+        coverage.write_text(legacy_coverage)
         assert actual['components'][0]['all_members'] == ['root', 'member_only']
         assert actual['components'][0]['selected_cohort_members'] == ['root']
         assert actual['bindings'][0] == {

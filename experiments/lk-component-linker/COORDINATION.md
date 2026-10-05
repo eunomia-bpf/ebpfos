@@ -3,6 +3,21 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/M2 unified census handoff (2026-10-05):** C++ consumes `compiler_emitted`
+when present. This corrects R's recorded c58 compiler count **787 -> 743**;
+44 compiler-side `link` failures had been counted as emitted objects. Actual
+ELF relocation failures with `compiler_emitted=1` remain counted. Empty fields
+for pending builds stay unmeasured. Legacy tables still use stage inference;
+contract bindings, membership, admission facts and SCC order are unchanged.
+Recorded-table controls match R **743/10**, I c58 **766/10**, and current
+1,020-root compatibility projection **146/13 raw**, with 12 pending builds.
+The last includes the already reported invalid stale INVLPG descriptor case;
+it is not valid source execution or a gain. Raw
+`results/lk-cpp-unified-tsv-20261005/`. **New loads/admissions 0/0 / costs
+unmeasured / linked BusyBox composed 0**; R/I c58 recorded composed remains
+10/1,016 and current canonical running remains unmeasured. No deleted producer
+restored/called. General L1 import emission/full linked publication remain open.
+
 **I/R/M3 private pointer-storage handoff (2026-10-05):** the C++ publisher
 marks its result map and BTF type-ID declaration `ebpfos.entry.private` with
 the source symbol. LK namespaces only that marked entry-private storage
