@@ -91,23 +91,21 @@ def snapshot_splitter(revision, output, log):
 
 
 def matching_btf_functions(image, out):
-    """Read importable FUNC names from this run's actual guest image."""
+    """Use the C++ cut pass to inventory FUNC names in the actual image."""
     elf = out / "btf-vmlinux"
     names = out / "native-btf-functions.txt"
-    helper = out / "btf-functions"
+    helper = out / "cut-authority"
     with elf.open("wb") as output, (out / "extract-vmlinux.log").open("w") as log:
         subprocess.run(["sh", str(ROOT / "kernel/scripts/extract-vmlinux"),
                         str(image)], stdout=output, stderr=log, check=True)
     try:
-        if command(["cc", "-O2", "-Wall", "-Wextra", "-Werror",
-                    "-I" + str(ROOT / "kernel/tools/lib"),
-                    ROOT / "tools/componentizer/whole_kernel/btf_functions.c",
-                    "-l:libbpf.so.1", "-lelf", "-lz", "-o", helper],
+        if command([ROOT / "tools/componentizer/imports/build-cut-register.sh",
+                    helper],
                    out / "btf-functions-build.log"):
-            raise RuntimeError("cannot build matching-image BTF reader")
-        with names.open("w") as output, (out / "btf-functions.log").open("w") as log:
-            subprocess.run([str(helper), str(elf)], stdout=output,
-                           stderr=log, check=True)
+            raise RuntimeError("cannot build matching-image C++ cut authority")
+        if command([helper, "--btf-functions", elf, names],
+                   out / "btf-functions.log"):
+            raise RuntimeError("cannot read matching-image BTF functions")
     finally:
         elf.unlink(missing_ok=True)
     return names

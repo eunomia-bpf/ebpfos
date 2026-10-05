@@ -39,6 +39,9 @@ reads an earlier matching-image cut result and links bodies of admitted
 callees as compiled providers; the combined unit must pass the stock verifier
 again. This is static provider composition, not a call between independently
 loaded BPF programs. `bindings.tsv` records each choice per root.
+The C++ cut authority tool emits the exact-image BTF FUNC inventory with
+`cut-authority --btf-functions vmlinux names.txt`. The Python runner only
+orchestrates that tool; it does not inspect BTF or source text itself.
 The cut driver runs whole-LTO callback candidate discovery before streaming
 the units. This keeps source signatures and targets established by stores
 outside a root's closure available to the existing typed dispatcher, instead

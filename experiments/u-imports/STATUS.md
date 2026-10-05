@@ -32,8 +32,8 @@
 - No BTF-only eligible denied import; see `IMPORT-WALL-20261005.md`.
 - Source filter removes four probe-only bindings; all 75 compiled retries
   failed KVM load. See `SOURCE-PROVIDER-SELECTION.md`.
-- C++ cut authority emits matching kfunc IDs, 3,205 source-backed fallback
-  edges and 307 scalar field candidates; see `CUT-AUTHORITY-CPP.md`.
+- C++ cut authority emits 20,536 BTF names, matching kfunc IDs, 3,205
+  source-backed fallbacks and 307 field candidates; see `CUT-AUTHORITY-CPP.md`.
 - Raw tracepoint field declarations pass a focused 4-vCPU KVM load, control
   denied and exact BTF scalar grant admitted; see `RAW-TRACEPOINT-FIELDS.md`.
 - Next: feed C++ authority into the unified build and measure live composition.

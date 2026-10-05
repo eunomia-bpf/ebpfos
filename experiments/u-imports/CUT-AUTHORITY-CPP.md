@@ -9,6 +9,15 @@ The fallback table is consumed by `split.cpp --denied-native-targets`; the
 field table has the loader's existing per-program column format. No source or
 IR text is parsed.
 
+The same C++ tool now emits the splitter's BTF FUNC inventory directly from
+the matching image (`--btf-functions`). The retained Python census runner
+invokes that mode, replacing its separate C BTF-name helper. On the pinned
+image it emitted 20,536 FUNC records, byte-identical to the previous helper's
+output. Re-running the C++ authority step reproduced all 18 kfunc entries,
+3,205 fallback edges and 307 field rows byte for byte. A re-split of cohort
+root 1316 again produced a `get_random_u16` definition and marked it
+`compiled_denied_kfunc`. Raw output: `results/u-cpp-import-cut-20261005/`.
+
 On the pinned `f696333e3` image and the 1,031 selected cut units, the C++
 generator found 1,363 distinct native import candidates. With the same
 18-entry syscall-hook budget, its generated kfunc include and status table

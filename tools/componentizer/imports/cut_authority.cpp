@@ -353,8 +353,25 @@ static std::set<std::string> source_bodies(const char *functions_path)
 	return bodies;
 }
 
+static int emit_btf_functions(const char *image, const char *path)
+{
+	struct btf *btf = btf__parse_elf(image, NULL);
+	if (libbpf_get_error(btf)) return 1;
+	std::ofstream output(path);
+	if (!output) return 1;
+	for (unsigned id = 1; id < btf__type_cnt(btf); ++id) {
+		const struct btf_type *type = btf__type_by_id(btf, id);
+		if (type && btf_is_func(type))
+			output << btf__name_by_offset(btf, type->name_off) << '\n';
+	}
+	btf__free(btf);
+	return output ? 0 : 1;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc == 4 && !strcmp(argv[1], "--btf-functions"))
+		return emit_btf_functions(argv[2], argv[3]);
 	struct import *imports = NULL;
 	size_t count = 0, capacity = 0, admitted = 0;
 	bool pointer_tags_present = false;
