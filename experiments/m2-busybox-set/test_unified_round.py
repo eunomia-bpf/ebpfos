@@ -121,8 +121,10 @@ class UnifiedReportTest(unittest.TestCase):
             {"stage": "entry_abi", "failure": "native_parameter_type", "functions": 1}])
         self.assertIn("| entry_abi |", REPORT["render"](summary, "fixture", "raw"))
         before, old_summary = REPORT["checkpoint"]([row(name) for name in names], names)
-        _, movement = REPORT["compare_rounds"](outcomes, summary, before, old_summary)
+        changes, movement = REPORT["compare_rounds"](outcomes, summary, before, old_summary)
         self.assertEqual(movement["compiler_lost"], ["changed_entry"])
+        self.assertEqual(changes[0]["before_stage"], "pending_load")
+        self.assertEqual(changes[0]["after_stage"], "entry_abi")
         self.assertIsNone(movement["running_delta"])
 
     def test_compiler_checkpoint_keeps_missing_and_built_roots_pending(self):

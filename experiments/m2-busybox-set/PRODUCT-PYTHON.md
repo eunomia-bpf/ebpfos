@@ -125,3 +125,10 @@ The completed I combined round and its initial follow-up snapshot at
 `results/m2-unified-loop-followup-20261005/{python-start,i-combined/report/python}/`.
 The measurement compares frozen canonical result tables only. No deleted
 generator is restored or invoked for this replication.
+
+The loop-enabled P compiler round and its initial snapshot at `252916c6`
+find **0/82** removed paths present; the completed-round snapshot is at
+`249018ed`. Raw `results/m2-unified-numeric-loops-20261005/{python-start,p-loops/report/python}/`.
+The updated saved-preflight script (`6998fb20`) consumes recorded TSV
+classifier metadata rather than calling the removed KOperation classifiers.
+No deleted generator is restored, copied or called for this comparison.

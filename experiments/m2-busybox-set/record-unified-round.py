@@ -89,7 +89,8 @@ def compare_rounds(outcomes, summary, previous, previous_summary):
         raise ValueError("round comparison requires the same canonical cohort")
     def position(item):
         stage = item["first_failure_stage"]
-        return (stage or item.get("pending_stage", "") or "running",
+        pending = item.get("pending_stage", "")
+        return (stage or ("pending_" + pending if pending else "running"),
                 failure_class(stage, item["first_failure"]))
     changes = []
     compared = 0

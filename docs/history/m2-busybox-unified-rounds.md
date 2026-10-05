@@ -226,3 +226,42 @@ compiler outcomes; there are zero candidate gains/losses and zero changed
 normalized first outcomes. No guest runner was configured. Comparison
 assertions: `results/m2-unified-loop-followup-20261005/comparison.log`.
 
+## 249018edc513
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| codegen | <inline asm>:1:2: error: invalid register/token name (38); call_argument_limit (30); native_entry_stack_arguments (23); … | 209 |
+| entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (4) | 4 |
+| Pending guest | Compiler candidate; no guest outcome | 776 |
+
+Compiler checkpoint `249018edc513`; raw `results/m2-unified-numeric-loops-20261005/p-loops/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-loop-followup-20261005/i-combined/report`: compiler candidates 778 → 776 (gained 0, lost 2); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 3; roots pending comparison 0; raw `results/m2-unified-numeric-loops-20261005/p-loops/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-numeric-loops-20261005/p-loops/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-numeric-loops-20261005/p-loops/report/summary.json`, `results/m2-unified-numeric-loops-20261005/p-loops/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+Paired P arm: the R combined compiler inputs are frozen and numeric loop
+passes run after MC lowering, before indirect dispatch. No later fixes or
+slot-bridge/import/MC landings are included. Large IR/objects stay in the
+reused producer work directory; small recipe files are frozen at
+`results/m2-unified-numeric-loops-20261005/p-loops/`.
+
+Lost compiler candidates: `folio_batch_move_lru` and `folios_put_refs`.
+Their loop lowering diagnostics report PHI nodes without an entry for each
+predecessor after the iterator rewrite. The raw failures remain in
+`results/p-unified-loops-20261005/11113-4.log` and `11107-4.log`.
+The third changed outcome is `vfs_parse_fs_param`: codegen stack limit to
+call argument limit, with no emitted object in either arm.
+
+Comparison rows now label the pre-guest candidate phase `pending_load`
+rather than `load`; this separates unknown guest outcomes from actual stock
+load failures. It changes no candidate or running count.
+19 host reporting tests pass, with the pending/failed distinction covered:
+`results/m2-unified-numeric-loops-20261005/report-tests.log`.
+Full-table assertions: `results/m2-unified-numeric-loops-20261005/comparison.log`.
+
