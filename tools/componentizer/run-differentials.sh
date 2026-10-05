@@ -211,6 +211,10 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host plan/test_koperation_frontier.py --plugin "$host_cpp/x86_ir.so"
 	run_host plan/test_koperation_btf.py
 	run_host discovery/test_discover.py "$host_cpp/discover" "$host_cpp/ownership.so" "$host_cpp/inventory.so" "$host_cpp/field-ownership"
+	# plan/test_loop_large_iterators.py drives the same p-loop-iterators pass
+	# over two-level stock iterators at full-span boundaries; the plugin is the
+	# loops.so built above.
+	P_LARGE_LOOP_PLUGIN="$host_cpp/loops.so" run_host plan/test_loop_large_iterators.py
 	if ROUTE_ENTRY_PLUGIN="$host_cpp/route/route_entry.so" \
 	   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/function_route/test_route_entry.py"; then
 		:
