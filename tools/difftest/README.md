@@ -47,6 +47,7 @@ Pipe is the phase-1 kind, kept on the same byte-stream comparator.
 | `check.sh` | comparator self-test (linux-vs-linux passes, buggy fails) |
 | `kvm-run.sh` | same diff across host and a real KVM guest |
 | `run-package-differentials.sh` | regenerate + differential every `packages.tsv` row (current generator, real KVM) |
+| `run-composed-differentials.sh` | differential every `composed-shapes.tsv` selection in real KVM (composed BusyBox output vs native) |
 
 ## Trace format
 
@@ -254,12 +255,36 @@ the build, trace length, output dir and seeds. Exit status 0 =
 `DIFTTEST_PACKAGES_PASS` (every row regenerated to its committed mask and ran
 with zero divergences).
 
-The generic ops generator is mid-port to C++ (`bf36c005` removed the Python
-`tools/componentizer/package/build.py` and `arch/ebpf/compile-source.py`
-that `experiments/modules/batch/run.py` still invokes); until `run.py` is
-repointed at the ported generator, regeneration needs the pre-port generator
-restored.  The cited run used that last-good generator (byte-identical to the
-evidence committed before the removal).
+`run-composed-differentials.sh` runs the composed-BusyBox differential for
+every selection shape in one repeatable step, reading `composed-shapes.tsv`
+(the single source of truth). Each row names a peer-produced result tarball
+and the admitted-object-set subdirectory holding the selected provider
+objects; the script maps those onto the shared real-provider directory by
+basename, boots the composed image in real 4-vCPU KVM, and requires
+`first_divergence=-1`, `fallbacks=0` and `COMPOSED_GUEST_EXIT 0` — BusyBox
+output identical to native. Adding a passing selection shape means adding a
+manifest row, not editing the script. Runs sequentially (each shape boots the
+same composed image).
+
+```sh
+tools/difftest/run-composed-differentials.sh           # differential all shapes
+COMPOSED_IMAGE=.build/lk-component-linker/bundle/image.bzImage \
+  tools/difftest/run-composed-differentials.sh         # pin the composed image
+```
+
+`DIFFTEST_BUILD`, `COMPOSED_IMAGE`, `COMPOSED_PROVIDERS` and `DIFFTEST_RUN`
+override the build, composed image, provider dir and output dir. Exit status 0
+= `DIFTTEST_COMPOSED_PASS` (every shape composed with identical output).
+
+The generic ops generator is mid-port to C++: `bf36c005` removed the Python
+`tools/componentizer/package/build.py` and `arch/ebpf/compile-source.py` that
+`experiments/modules/batch/run.py` still invokes, so today
+`run-package-differentials.sh` reports `package <fixture>: unsupported`
+(regeneration is host-only and fails before any KVM run).  The Python
+generators are gone by design and MUST NOT be restored; package differentials
+resume when the C++ pipeline emits packages.  The cited run used the
+last-good pre-removal generator (byte-identical to the evidence committed
+before `bf36c005`).
 
 ## Evidence
 
