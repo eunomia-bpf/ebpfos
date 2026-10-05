@@ -220,6 +220,9 @@ if [ "$host_ok" -eq 1 ]; then
 	# over two-level stock iterators at full-span boundaries; the plugin is the
 	# loops.so built above.
 	P_LARGE_LOOP_PLUGIN="$host_cpp/loops.so" run_host plan/test_loop_large_iterators.py
+	# plan/test_memcpy_loops.py drives the p-x86-lower pass (x86_ir.so) over
+	# native memcpy loop expansion and compares guard bytes on the host.
+	P_MEMCPY_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memcpy_loops.py
 	if ROUTE_ENTRY_PLUGIN="$host_cpp/route/route_entry.so" \
 	   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/function_route/test_route_entry.py"; then
 		:
@@ -245,6 +248,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-cut-components.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/cut-components"
 	run_host component_link/test-linked-btf.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/linked-btf"
 	run_host component_link/test-collection.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/collection"
+	run_host component_link/test-retained-members.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --work "$host_cpp/out/retained-members-work" --out "$host_cpp/out/retained-members"
 	run_host component_link/test-pointer-units.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/pointer-units"
 	run_host component_link/test-private-subprograms.py --plugin "$host_cpp/subprograms.so" --lifter "$host_cpp/x86_ir.so" --btf-versions "$host_cpp/btf-versions" --build "$host_cpp/out/private-subprograms-work" --out "$host_cpp/out/private-subprograms"
 	run_host component_link/test-map-exports.py --linker "$host_cpp/link" --work "$host_cpp/out/map-exports-work" --out "$host_cpp/out/map-exports"
