@@ -28,9 +28,44 @@ __attribute__((section("raw_tracepoint/sys_enter"), used)) int s_slot_linked(voi
 }
 #else
 struct frame { unsigned long long args[12]; };
+#ifdef S_SLOT_STEP_SUBPROGRAM
+struct {
+    int (*type)[6]; /* BPF_MAP_TYPE_PERCPU_ARRAY */
+    int (*max_entries)[1];
+    unsigned *key;
+    unsigned long long *value;
+} slot_step_entries __attribute__((section(".maps"), used));
+static void *(*lookup)(void *, const void *) = (void *)1;
+/* Only the type name is used: stock verification supplies the implicit owner.
+ * A STRUCT definition matches the kernel BTF; a FWD is not libbpf-compatible.
+ */
+struct bpf_prog_aux {};
+extern int bpf_s_slot_step_read(void *, unsigned, struct bpf_prog_aux *) __attribute__((section(".ksyms")));
+extern void bpf_s_slot_step_save(const void *, unsigned, struct bpf_prog_aux *) __attribute__((section(".ksyms")));
+/* Keep the service calls out of the entry function. First entry checkpoints;
+ * second entry must restore that exact seed and finish through the same scope.
+ */
+__attribute__((noinline)) static unsigned s_slot_checkpoint(unsigned long long seed)
+{
+    unsigned long long saved = 0;
+    if (!bpf_s_slot_step_read(&saved, sizeof(saved), (void *)0)) {
+        saved = seed;
+        bpf_s_slot_step_save(&saved, sizeof(saved), (void *)0);
+        return 0;
+    }
+    return s_slot_mix(saved);
+}
+#endif
 __attribute__((section("raw_tracepoint"), used)) int s_slot_program(struct frame *ctx)
 {
-#if defined(S_SLOT_PARENT) || defined(S_SLOT_RECURSION)
+#ifdef S_SLOT_STEP_SUBPROGRAM
+    unsigned key = 0;
+    unsigned long long *entries = lookup(&slot_step_entries, &key);
+    if (!entries)
+        return 0;
+    ++*entries;
+    return s_slot_checkpoint(ctx->args[0]);
+#elif defined(S_SLOT_PARENT) || defined(S_SLOT_RECURSION)
     extern unsigned long long bpf_s_slot_import(unsigned long long seed) __attribute__((section(".ksyms")));
 #ifdef S_SLOT_RECURSION
     return bpf_s_slot_import(ctx->args[0]) >> 32;

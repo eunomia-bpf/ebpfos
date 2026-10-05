@@ -95,6 +95,12 @@ static int publish(struct provider *p, uint64_t expected, uint64_t target)
 {
     return publish_at(p, S_SLOT_OBJECT, expected, target);
 }
+static unsigned scope_info(uint64_t object)
+{
+    struct s_slot_scope_info info = {.object = object};
+    require(!ioctl(device, S_SLOT_SCOPE_INFO, &info), "scope info");
+    return info.needs_steps;
+}
 static struct s_slot_sample call(unsigned mode, unsigned calls, unsigned cmd)
 {
     struct s_slot_sample s = {.mode = mode, .calls = calls, .seed = UINT64_C(0xfedcba9812345678)};
@@ -300,6 +306,7 @@ static void stepped_calls(void)
      */
     struct provider stepped = load("/steps.o", 1);
     require(!publish(&stepped, 7, 8), "stepped publish");
+    require(scope_info(S_SLOT_OBJECT) == 1, "continuation retains scope");
     for (unsigned mode = 2; mode <= 4; mode++) {
         struct s_slot_sample sample = {.mode = mode, .calls = mode == 4 ? 1 : 3, .seed = 129};
         require(!ioctl(device, S_SLOT_SAMPLE, &sample), "stepped sample");
@@ -327,6 +334,7 @@ static void stepped_calls(void)
     require(!counts.active_invocations && counts.invocation_entries == 38,
             "stepped invocation lease");
     printf("S_SLOT_STEPS_PASS logical_calls=38 jit_entries=114 active=0 errors=0 nested_child_calls=32\n");
+    puts("S_SLOT_SCOPE_PASS ordinary=0 importer=1 stepped=1");
 }
 static void recursion(void)
 {
@@ -346,6 +354,29 @@ static void recursion(void)
             "rejected recursion has no binding invocation");
     printf("S_SLOT_RECURSION_PASS logical_calls=7 rejected=7 counted_misses=7 active=0 errors=0\n");
 }
+static void subprogram_steps(void)
+{
+    struct provider p = load("/step-subprogram.o", 1);
+    require(!publish(&p, 8, 9), "subprogram step publish");
+    require(scope_info(S_SLOT_OBJECT) == 1, "subprogram retains scope");
+    for (unsigned mode = 2; mode <= 4; mode++) {
+        struct s_slot_sample sample = call(mode, mode == 4 ? 1 : 3, S_SLOT_SAMPLE);
+        uint32_t wanted = s_slot_mix(sample.seed) * (mode == 4 ? 32 : 1);
+        require(!sample.error && sample.result == wanted &&
+                sample.checksum == (uint64_t)wanted * sample.calls,
+                "subprogram continuation value");
+    }
+    struct bpf_map *map = bpf_object__find_map_by_name(p.object, "slot_step_entries");
+    uint64_t entries[4] = {};
+    unsigned key = 0;
+    require(map && !bpf_map_lookup_elem(bpf_map__fd(map), &key, entries), "subprogram entries");
+    for (unsigned cpu = 0; cpu < 4; cpu++)
+        require(entries[cpu] == (cpu == 1 ? 76 : 0), "subprogram exact JIT entries");
+    struct ebpfos_ioc_admission_runtime_info counts = info(&p);
+    require(!counts.active_invocations && counts.invocation_entries == 38,
+            "subprogram logical invocation count");
+    puts("S_SLOT_SUBPROGRAM_STEPS_PASS logical_calls=38 jit_entries=76 active=0 errors=0 nested_child_calls=32 native_wrapper=1");
+}
 int main(void)
 {
     setbuf(stdout, NULL);
@@ -360,6 +391,8 @@ int main(void)
     require(!publish(&p, 0, 1), "initial publish");
     struct provider parent = load("/parent.o", 1);
     require(!publish_at(&parent, S_SLOT_OBJECT + 1, 0, 1), "parent publish");
+    require(!scope_info(S_SLOT_OBJECT) && scope_info(S_SLOT_OBJECT + 1),
+            "native imports conservatively retain scope");
     samples(); linked_samples(&linked);
     struct ebpfos_ioc_admission_runtime_info counted = info(&p);
     require(!counted.active_invocations && counted.invocation_entries == 33 * 1024 * 4,
@@ -380,6 +413,7 @@ int main(void)
     struct provider old_component = load("/hold.o", 1), next_component = load("/next.o", 1);
     component_rebind(&old_component, &next_component);
     stepped_calls();
+    subprogram_steps();
     puts("S_SLOT_PASS");
     return 0;
 }

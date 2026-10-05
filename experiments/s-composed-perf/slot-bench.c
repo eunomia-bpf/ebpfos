@@ -5,7 +5,7 @@
 #include <linux/btf_ids.h>
 #include <linux/filter.h>
 #include <linux/ebpfos_entry.h>
-/* Frozen 48cdc9785 implementation, renamed by the normal C compiler. */
+/* Frozen 71f4446a9 implementation, renamed by the normal C compiler. */
 int s_slot_original_call(struct ebpfos_executor_root_slot *, u64,
                          const void *, u32 *);
 #include <linux/fs.h>
@@ -24,7 +24,19 @@ static atomic_t hold_state = ATOMIC_INIT(0);
 static struct ebpfos_executor_root_slot *import_slot;
 static atomic64_t import_errors = ATOMIC64_INIT(0);
 
+int bpf_ebpfos_function_step_read(void *dst, u32 dst__sz, struct bpf_prog_aux *aux);
+void bpf_ebpfos_function_step_save(const void *src, u32 src__sz, struct bpf_prog_aux *aux);
+
 __bpf_kfunc_start_defs();
+/* Opaque native wrappers exercise transitive use of the step service. */
+__bpf_kfunc int bpf_s_slot_step_read(void *dst, u32 dst__sz, struct bpf_prog_aux *aux)
+{
+    return bpf_ebpfos_function_step_read(dst, dst__sz, aux);
+}
+__bpf_kfunc void bpf_s_slot_step_save(const void *src, u32 src__sz, struct bpf_prog_aux *aux)
+{
+    bpf_ebpfos_function_step_save(src, src__sz, aux);
+}
 __bpf_kfunc void bpf_s_slot_hold(void)
 {
     u64 end = ktime_get_ns() + 200000000;
@@ -54,6 +66,8 @@ __bpf_kfunc_end_defs();
 BTF_KFUNCS_START(slot_hold_ids)
 BTF_ID_FLAGS(func, bpf_s_slot_hold)
 BTF_ID_FLAGS(func, bpf_s_slot_import)
+BTF_ID_FLAGS(func, bpf_s_slot_step_read)
+BTF_ID_FLAGS(func, bpf_s_slot_step_save)
 BTF_KFUNCS_END(slot_hold_ids)
 static const struct btf_kfunc_id_set slot_hold_set = {
     .owner = THIS_MODULE, .set = &slot_hold_ids,
@@ -151,6 +165,28 @@ out:
     return 0;
 }
 
+static int slot_scope_info(unsigned long arg)
+{
+    struct s_slot_scope_info info;
+    struct ebpfos_executor_root_slot *slot;
+    struct ebpfos_executor_root_bundle *bundle;
+    int error = 0;
+
+    if (copy_from_user(&info, (void __user *)arg, sizeof(info)))
+        return -EFAULT;
+    slot = ebpfos_executor_root_lookup(info.object);
+    if (!slot)
+        return -ENOENT;
+    rcu_read_lock();
+    bundle = rcu_dereference(slot->active);
+    if (!bundle || bundle->role_count != 1)
+        error = -ENOENT;
+    else
+        info.needs_steps = bundle->roles[0].needs_steps;
+    rcu_read_unlock();
+    return error ?: (copy_to_user((void __user *)arg, &info, sizeof(info)) ? -EFAULT : 0);
+}
+
 static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
     struct ebpfos_executor_root_slot *slot;
@@ -161,6 +197,8 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     unsigned i;
     int error = 0;
 
+    if (cmd == S_SLOT_SCOPE_INFO)
+        return slot_scope_info(arg);
     if (cmd == S_SLOT_HOLD_STATE) {
         result = atomic_read_acquire(&hold_state);
         return copy_to_user((void __user *)arg, &result, sizeof(result)) ? -EFAULT : 0;

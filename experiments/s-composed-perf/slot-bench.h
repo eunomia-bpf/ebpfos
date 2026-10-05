@@ -19,6 +19,11 @@ struct s_slot_sample {
 #define S_SLOT_HOLD_STATE _IOR('S', 14, __u32)
 /* Isolated stage diagnostics; not alternate production entry paths. */
 #define S_SLOT_STAGE _IOWR('S', 15, struct s_slot_sample)
+struct s_slot_scope_info {
+    __u64 object;
+    __u32 needs_steps;
+};
+#define S_SLOT_SCOPE_INFO _IOWR('S', 16, struct s_slot_scope_info)
 #define S_SLOT_STAGE_GATE 0U
 #define S_SLOT_STAGE_CALLBACKS 1U
 #define S_SLOT_STAGE_ACCOUNTING 2U

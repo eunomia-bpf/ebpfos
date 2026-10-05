@@ -31,7 +31,7 @@ cmp -s "$root/experiments/s-composed-perf/slot-bench.c" "$work/slot-bench.c" ||
     cp "$root/experiments/s-composed-perf/slot-bench.c" "$work/"
 # Same-image control: compile the actual prior generic runtime unchanged,
 # with a compiler symbol rename. No parsing or rewriting of source/IR.
-git -C "$root/kernel" show 48cdc9785:kernel/ebpfos/component_entry.c > "$work/slot-original.c.tmp"
+git -C "$root/kernel" show 71f4446a9:kernel/ebpfos/component_entry.c > "$work/slot-original.c.tmp"
 if ! cmp -s "$work/slot-original.c.tmp" "$work/slot-original.c"; then
     cp "$work/slot-original.c.tmp" "$work/slot-original.c"
 fi
@@ -47,7 +47,7 @@ cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 sha256sum "$work/bzImage" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
-for mode in provider linked hold next parent recursive; do
+for mode in provider linked hold next parent recursive step-subprogram; do
     case "$mode" in
         provider) flags= ;;
         linked) flags=-DS_SLOT_LINKED ;;
@@ -55,6 +55,7 @@ for mode in provider linked hold next parent recursive; do
         next) flags=-DS_SLOT_REPLACEMENT ;;
         parent) flags=-DS_SLOT_PARENT ;;
         recursive) flags=-DS_SLOT_RECURSION ;;
+        step-subprogram) flags=-DS_SLOT_STEP_SUBPROGRAM ;;
     esac
     clang -target bpf -mcpu=v3 -O2 -g $flags \
         -c "$root/experiments/s-composed-perf/slot-program.bpf.c" -o "$work/root/$mode.o"

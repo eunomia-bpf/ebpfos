@@ -17,6 +17,120 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Select continuation support at publication (2026-10-05)
+
+Kernel **`10b4ce6ca` + `7ac5293e5`** selects a role's continuation support before
+publishing its immutable bundle. L1 inspects the loaded BPF instructions and
+JITed subprograms. Programs without native calls skip checkpoint setup and the
+pending loop. **Opaque helpers/kfuncs, tail calls and unavailable subprogram
+bodies retain the scope:** a native import can itself wrap a checkpoint service.
+There is no compiler-supplied exclusion hint, native-body inspection or code
+rewriting. The selection and entry remain in the same atomically rebound bundle.
+Gate checks, stock callbacks, exact invocation accounting, drain and rollback
+are unchanged; no verifier or JIT behavior changes.
+
+**Complete four-vCPU/3-GiB KVM:**
+`results/s-select-step-scope-20261005/{final-b/,final-d/}`. Linux **7.1.8 #43**,
+Clang/LLVM **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO. The source/output pair is
+still `.build/s-entry-src` / `.build/kernel-s-entry`. This is the existing
+f696/61d native variant with P's step service and S's final runtime files;
+the verifier/header remain canonical f696 plus the stock callback declarations.
+It does not include the live tree's newer field-access API or generated native
+import authority. Source hashes, full runtime diff, configuration, build logs,
+object disassemblies and entry disassembly are retained with the run.
+Image SHA-256
+`9326bffde436e8dbe13652083b94e1cbad21a2f5f8a2339f890fa4a19e6ccaf7`
+is outside results at `.build/tools/s-direct-slot/bzImage`.
+The same image contains **unchanged 71f4446a9 C entry**, renamed by compiler
+flags, as its control. Both ends of both runs select TSC with the watchdog
+enabled. `final-d/` replays the unchanged image/initramfs; build evidence is in
+`final-b/`.
+
+| Same-image path, 31 samples after two warmups | First median ns | Repeat median ns | First p10 | First p90 |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 2.764 | 2.773 | 2.744 | 2.803 |
+| Unchanged entry, always installs a scope | 20.146 | 20.117 | 19.581 | 26.377 |
+| **New owned entry** | **18.058** | **18.047** | 18.027 | 18.517 |
+| New caller-held entry | 17.734 | 17.491 | 17.441 | 17.861 |
+| Compiled parent → typed bridge → bound child | 31.124 | 31.407 | 31.065 | 33.761 |
+| Matching in-program BPF call | 3.438 | 3.125 | 3.438 | 3.750 |
+
+Owned entry improves **2.089 ns / 10.37%** against the unchanged same-image
+control; the repeat improves **2.070 ns / 10.29%**. The historical **13–14 ns**
+Linux-function measurement uses another body; this result still exceeds that
+reference and does not establish a matching comparison to it. The caller-held/
+linked gap is **14.296 ns**, repeat **14.366 ns**.
+The component row includes the fixed scalar import bridge and context creation.
+Arguments for the C timer are prepared outside the timed batch; this experiment
+does not measure native text patching or a compiler-generated Linux ABI bridge.
+
+| Isolated paired stage, median ns | First | Repeat |
+| --- | ---: | ---: |
+| Gate/role lease lookup and release | 8.545 | 8.545 |
+| Indirect stock callbacks | 6.465 | 6.465 |
+| Direct calls to those stock callbacks | 6.406 | 6.416 |
+| Exact invocation acquisition/release | 10.576 | 10.576 |
+| Continuation scope setup/test/release | 4.287 | 4.288 |
+| Bound JIT body and return | 4.902 | 4.932 |
+
+These are **non-additive diagnostics**, including loop, dispatch and clock
+overhead, not timestamp differences between successive production instructions.
+The continuation pair is still measured independently; the ordinary production
+path now omits that pair, retaining its selection branch. Accounting remains
+the largest pair. There are no argument accessors or staged native returns in
+this L1 path. Path/stage order reverses on alternate rounds.
+
+All **12 fixture objects** load with the stock verifier/JIT and their actual
+used-map leases: **zero load/attach failures and zero ordinary errors/fallbacks**.
+The guest passes 135,168 ordinary child calls, 1,056 parent calls / 33,792 child
+imports, **262,144 four-CPU calls**, closed-gate fallback equality, held-call
+drain, exact retirement observations, stale rollback and seven-for-seven stock
+statistics. A running importer observes one old / 31 new child calls at epoch 7.
+The stock recursion guard still rejects seven deliberate self-imports and counts
+seven misses, separately from the ordinary-path result.
+
+P's actual C++-lowered loop completes **38 logical calls / 114 JIT entries**.
+The new regression puts checkpoint calls in a BPF subprogram **behind native
+wrappers**, so their addresses are not the two direct service addresses. It
+completes **38 logical calls / 76 JIT entries**, including 32 child imports,
+with the full 64-bit seed restored, all entries on CPU 1 and zero active leases.
+The ordinary provider omits its scope; the opaque importer and both continuation
+providers retain theirs. The implicit owner argument is still supplied by the
+stock verifier, never selected by the BPF caller.
+
+Raw unsuccessful/preliminary runs remain: `run-a/` missed the new regression
+object in the initramfs; `run-b/` had its incomplete kfunc declaration; `run-c/`
+used a libbpf-incompatible FWD instead of STRUCT BTF for the implicit owner.
+Neither incomplete guest supplies accepted timing evidence. `run-d/`, `run-e/`
+and `final-a/` exercised earlier selection variants. `final-c/` passes execution
+but uses HPET; its timing is excluded. The earlier accounting retry candidate
+was **reverted**: its TSC-valid same-image entry changed 20.147 to 20.177 ns
+(+0.15%), with no accounting-pair gain. Its raw diagnostics are
+`results/s-trycmpxchg-20261005/`; no part of that candidate is in the product.
+
+**R/LK handoff and main metric:** L1 still takes the verifier-checked C context
+and `u32` program result; native signatures are adapted by R/I's C++ compiler
+passes, not kernel per-shape stubs. Ftrace is diagnostic only. The unified
+cohort has not run in this guest. Latest BusyBox evidence remains **31 composed /
+29 exercised / 792 compiled calls / zero ordinary fallbacks or native imports /
+identical stdout**, `results/r-native-object-route-20261005.tar.gz`
+(`final/console.log`): **31 → 31**, no new cohort execution claim.
+The current runner never restores or calls the removed Python generators;
+historical reproduction commands below belong to retired experiments.
+Obsolete S entry build outputs were removed; the active build pair and small
+raw logs remain, with images/IR outside results.
+
+Reproduce this variant from the repository root using the retained whole-file
+runtime, header and C++ pass snapshots:
+
+```sh
+S_SLOT_RUNTIME_DIR=.build/tools/s-direct-slot/runtime-candidate \
+S_SLOT_PLANNER_DIR=.build/tools/s-direct-slot/planner-snapshot \
+S_SLOT_BPF_HEADER=.build/tools/s-direct-slot/bpf-variant.h \
+sh experiments/s-composed-perf/run-slot-kvm.sh \
+  .build/s-entry-src .build/kernel-s-entry results/s-slot-new
+```
+
 ### Direct calls to the selected stock callbacks (2026-10-05)
 
 Kernel **`71f4446a9`** makes the existing non-sleepable recursion-aware stock
