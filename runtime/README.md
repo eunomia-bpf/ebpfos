@@ -1,5 +1,9 @@
 # L1 component runtime
 
+The unified cohort driver is documented in [UNIFIED.md](UNIFIED.md). It runs
+C++ compiler passes and records outcomes; it generates no product code in
+Python. Its new direct-entry execution result is currently unmeasured.
+
 `include/ebpfos_runtime.h` is a userspace control API. Register each stable
 object handle with a contract and schema, then replace its 1..N-program package
 with `ebpfos_runtime_replace`. The registry mirrors the published epoch for
@@ -80,11 +84,10 @@ one admission. For a provider with one map, `map_count = 0` retains the
 existing `map_fd` form. A provider with no maps uses `map_fd = -1`.
 The inactive map FD form and seal request flags are ignored.
 There is no policy activation step: root seals and publishes directly.
-`package_descriptor.py` emits the minimal typed call-provider descriptor for
-test and generated packages. Package scripts derive their effect ID list from
-the provider ELF's undefined L1 effect symbols and the target kernel BTF;
-`effect-names.h` gives the guest loader the same ordering. The descriptor
-does not carry package identity or digest fields.
+The call-provider descriptor supplies the typed invocation ABI. Compiler
+tooling produces package metadata and import bindings; the guest loader uses
+the matching kernel BTF. The descriptor carries no package identity or digest
+fields.
 The 1024-byte descriptor still has reserved wire space at the old metadata
 offsets so existing ioctl records keep their layout; admission reads only the
 ABI ID, ABI version, context size and program type fields.

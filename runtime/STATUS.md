@@ -1,33 +1,31 @@
 # Lane R status
 
-- New task: one pipeline builds each pinned cohort function through its real
-  BTF entry, verifies/loads that object and composes all accepted providers.
-  Retire synthetic-census acceptance plus a separate route rebuild.
-- Last split-pipeline step is verified: generic live aggregate global bindings
-  preserve object identity and original typed field reads; no snapshots/casts.
-  Native accessor generation and host/extraction regressions pass.
-- Final four-vCPU, 3-GiB KVM: **31 composed / 29 exercised / 792 compiled
-  calls**, zero native fallbacks/imports, identical output, no trace loss,
-  guest exit 0. New `vma_wants_writenotify`: **22 compiled calls**.
-- All-183 diagnostic: **31 enabled / 29 exercised / 1,963 calls**, no fallback
-  or imports, identical output; exit 1 for 152 unavailable/rejected objects.
-- Latest retained M2 cut snapshot: **892/1,031 built / 222 admitted**,
-  115 source-bearing / 107 probe-only. Cited, not rerun. Its diagnostic-entry
-  acceptance does not prove execution with native arguments.
-- This step: **892 -> 892 built / 222 -> 222 admitted / 30 -> 31 composed**.
-  The unified pipeline will report built, accepted, loaded, running and calls.
-- Raw `results/r-native-object-route-20261005/{matching-all,final}/`;
-  counts `final/calls.tsv`; API and identities `composed-native-objects.md`.
-- Reused route image SHA-256
-  `2b4f7a8cada6150b3eccea33ad8a100fa5c1d572ff66089d4c6a534e4c83c8f9`;
-  differs from the census image. Matching callbacks rebuilt after relink.
-  No kernel submodule edit, verifier change or budget increase.
-- U `73a6a693` supplies syscall-program scalar field declarations. Current
-  RAW_TRACEPOINT route and retained image lack that write callback; direct
-  stores also need undo on invocation faults before native fallback.
-  Candidate rights do not prove ownership. Staged outputs remain transitional.
-- `make kvm-test` last passed 10/10 four-vCPU guests:
-  `results/kvm-test-20261003T232442Z/` (not rerun this step).
-- Next: build the whole 1,031-function cohort once in real-entry form and
-  cluster its first end-to-end failures. S owns attach/direct entries, V types.
-  Arena compatibility isolates; it does not verify.
+- Latest task: one native-cut/real-entry/compiler pipeline on the pinned 1,031
+  cohort; compose every accepted object through S's direct entry in one KVM run.
+- `bf36c005`/`c2f61029`: product code production is LLVM C++/libbpf tooling.
+  Replaced unfinished Python generators with orchestration; removed type
+  sharing/native relocation drafts and reverted R's unfinished legacy runner
+  changes. M2's include-order edit remains intact.
+- `unified_cohort.py`: C++ cut + C++ typed entry + ordered LLVM passes + one
+  BPF codegen; stage tables and guest handoff. No IR/source/ELF text rewriting.
+- Four host tests pass: actual LLVM entry/object emission, missing source,
+  codegen rejection cleanup, and unmeasured execution without a guest runner.
+- Whole pinned IR entry diagnostic: **1,013 emitted / 18 missing BTF FUNCs**,
+  LLVM 18.1.3. Not native ABI compatibility, BPF emission or admission.
+  Raw: `results/r-unified-direct-20261005/{entries.json,entry-failures.tsv,
+  orchestration-tests.log,summary.json}`; API and result: `UNIFIED.md`.
+- No complete C++ direct-entry cohort KVM round yet. Built/accepted/loaded/
+  running/calls/fallbacks remain unmeasured; S's bound slot and loader are in
+  integration. New driver does not reuse synthetic probe acceptance.
+- Last completed diagnostic redirection KVM: **31 composed / 29 exercised /
+  792 compiled calls / 0 native fallbacks/imports**, identical output, exit 0.
+  Raw `results/r-native-object-route-20261005/final/`; this round **31 -> 31**
+  measured composed, with no fresh execution claim.
+- Old M2 split census: 892 built / 222 admitted (115 source-bearing), cited
+  history only; those admissions do not establish real-argument execution.
+- Deleted about 4 GiB of obsolete R cuts/prepared IR; disk now below 80%.
+  Old draft is marked incomplete in `results/r-unified-cohort-20261005/`.
+- `make kvm-test`: last 10/10 four-vCPU guests at
+  `results/kvm-test-20261003T232442Z/`; not rerun this orchestration step.
+- Next: consume the new direct-entry guest interface, run every newly built
+  cohort object together and report first end-to-end failures and call counts.
