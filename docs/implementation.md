@@ -120,7 +120,7 @@ pass order:
 |---|---|---|---|
 | P | assistant | Instruction-level inline-asm lifter, ranked by roots unblocked (hub callees first) | Roots unblocked per landing; unlifted-opcode table |
 | U | assistant | Closure cut: a callee with a native instance becomes an import (compiled export or counted native call); then the remaining exception-table classes | Per-function compiled/verified under the cut; native calls per root |
-| Q | assistant | Per-opcode KOperation generator; first the `switch_mm_irqs_off` and TLB-flush hubs | Each batch executes in KVM; roots unblocked |
+| Q | assistant | C++ MCInst KOperation data port complete (`ec641617`, through `7717aac9`); CR3/CR4, IRQ and tagged-memory source proofs remain open ([handoff](../tools/componentizer/plan/koperation-data.md#port-handoff-2026-10-05)) | Recorded: eleven headers preserved, 24 host tests, 64 four-vCPU fixture executions on the test-enabled image; roots/composed gain +0 |
 | I | assistant (assistant model) | Indirect calls lowered to typed dispatch over whole-program candidate targets | Set rerun; candidate-set sizes |
 | V | assistant | Verifier admission by static proof: split rejections into lost type information (fixed by carrying or recovering BTF types) and code the verifier cannot prove (recorded) | Admitted count and the two class counts per round |
 | M2 | assistant | Measurement: one canonical set through the unified real-entry pipeline; rerun after compiler/runtime landings; flag product-path Python reappearance | End-to-end running count and first end-to-end failure clusters in STATUS.md; raw per-function outcomes |
