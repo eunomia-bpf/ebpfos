@@ -1,4 +1,78 @@
-# Current canonical input handoff: 6dffecb30
+# Current canonical input handoff: 6dffecb30 with I scalar VAR metadata
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-6dffecb30-5f847271/`.
+Kernel `6dffecb3079054ffbb5fdc1e00c6edbb8cd602f0`, stock Linux7.1.8,
+LLVM18.1.3, native toolchain frozen at `c442667a`. Image, optimized linked IR,
+full matching linker map, vmlinux, BTF, config, System.map, raw trace, actual
+features, native symbols, KOperation IDs, services and libbpf stay on PVC.
+Real four-vCPU BusyBox retrace: **994 exact roots /107,116 events**, zero loss,
+20,959 IR definitions. Previous same-kernel994/106,494 cohort archived at
+cohorts/994-6dffecb30/. Equal sizes do not imply equal sets. Every runner must
+select the published manifest or name its frozen previous cohort explicitly.
+
+Includes fault/lease/context/reference services, S's binding-acquisition fix,
+and I `5f847271` scalar-VAR metadata/dedup through the committed C++ LLVM
+native link pass and private paholev1.31. BTF **9,451 VARs /ten DATASECs**,
+five more than the preceding6d pin. Applied encoder patch/native commands raw.
+Actual fault32960; typed enter/exit38707/38712; context export/free38691/38692;
+pointer result32961. Read services.tsv/koperation-ids.tsv from this image.
+Kernel39fdd90f aggregate marshaling landed after freeze and is excluded.
+Vcb8b6a7c/Pc26d7795 object-generation changes are not evaluated by retained
+producer e89cec60. This minimal pin has no generated native tracing-import
+authority table; the native composition variant supplies its own.
+
+## Unchanged real-entry reload
+
+All **747 R c775/e89cec60 objects** finished a four-vCPU/3GiB stock guest:
+**19 admitted /41 BTF-resolution /686 verifier-load /one libbpf relocation**,
+zero ELF-open/pending; QEMU0/complete guest end. No binding/execution here.
+Same objects versus R's matching native image: compiled747→747,
+admitted19→19 (identical names), resolve67→41, load660→686; missing fault0.
+Missing VAR38→10, type mismatch29→30, missing FUNC0→1. Twenty-seven former
+missing-VAR roots reach verifier failures; one reaches BTF type mismatch.
+Full diagnostics/transitions: resolution-movement.json/current/report/changes.tsv.
+Leading load classes: native permission320, other/interleaved174,
+typed container offset47, KOperation permission45, unsupported call ABI24.
+Literal operation IDs differ between the retained objects and this image;
+input drift is not an operation/effect proof improvement. Hubs _raw_spin_lock31,
+_raw_spin_lock_irqsave11 (permission), init_mm5 (missing VAR).
+
+Canonical994 projection:992/1009 prior rows, **736 emitted /19 raw admissions**,
+17 old roots excluded/two missing (init_once.15495,thread_stack_free_rcu).
+First stages:load676/codegen174/entry69/resolve40/extract11/lower2/link1,
+pending build2/substitution19. Native permission314. This is a retained-table
+projection, not a matching-source rebuild. Rebuild using this manifest and its
+actual IDs before the new-pin composed oracle; new-pin running unmeasured.
+
+## Latest completed composed result: frozen c775
+
+Sole headline **16 clean running /1,009 roots**, R `cabdff8f`, C++e89cec60:
+747 emitted,19 stock admitted/reloaded/bound,17 exercised,3,881 compiled calls,
+17 sigaction_compat_abi fallbacks excluded; kernfs_active/tracefs_d_revalidate
+uncalled and excluded. Native/composed BusyBox stdout identical, divergence-1,
+guest/QEMU0. Share/import counts unknown; separate trace windows cannot supply
+the denominator. Arena compat isolates, not verifies; no general equivalence proof.
+First stages:load660/codegen178/entry71/resolve67/extract11/lower2/link1/
+workload3/running16. Largest classes:permission322,other/interleaved182,
+invalid assembly registers53,container offset49,call argument limit39,
+missing VAR38/type mismatch29. Hubs _raw_spin_lock31,jiffies18,
+_raw_spin_lock_irqsave14,phys_base10. M2 independently redecodes R's actual
+stock/composed logs in producer/report/; original R raw is
+results/r-unified-c775-20261005.tar.gz.
+Versus prior260:143→747 emitted,22→19 admitted,18→16 running. Source/compiler/
+cut policy/cohort/runtime changed; not a paired causal gain.
+
+Reporter repair preserves load/resolve import hubs after completed composition
+replaces the checkpoint.52 tests and the completed guest validate counts
+**+0 compiled /+0 admitted /+0 running**. Paired pin control **+0/+0**;
+composed delta unmeasured. Removed Python paths present0/82; none restored/called.
+One owned incremental kernel build reused with two jobs, shared kernel/gitlink
+untouched, stock verifier unchanged. Guest copies/retained hardlinks retired;
+completed results compressed; large IR/images on PVC only.
+Raw: results/m2-repin-global-vars-20261005.tar.gz.
+
+# Previous canonical input handoff: 6dffecb30
 
 R, I, S, P, U, Q, V and LK: use canonical.json selecting
 `/workspaces/canonical/20261005-6dffecb30/`, committed kernel

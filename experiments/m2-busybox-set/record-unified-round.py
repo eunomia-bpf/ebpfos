@@ -434,6 +434,7 @@ def summarize(rows, names, log):
         "first_divergence": int(result["first_divergence"]),
         "workload_ok": workload_ok,
         "clusters": clusters,
+        "import_hubs": load_import_hubs(outcomes),
         "import_rejections": sum(c["functions"] for c in clusters
                                  if c["stage"] == "load" and
                                  c["failure"] == "native_kfunc_permission"),

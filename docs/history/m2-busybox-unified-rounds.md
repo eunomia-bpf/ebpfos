@@ -1931,3 +1931,184 @@ actual encoder patch/native commands and51 passing reporter tests retained.
 Completed raw results are compressed; successful guest copies and retained
 object hardlinks retired; one active M2 native build. No shared kernel or
 gitlink changed by M2;0/82 removed generators present,none restored/called.
+
+## 2026-10-05: e89 composed round and 6d/I scalar-VAR pin
+
+# Current canonical input handoff: 6dffecb30 with I scalar VAR metadata
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-6dffecb30-5f847271/`.
+Kernel `6dffecb3079054ffbb5fdc1e00c6edbb8cd602f0`, stock Linux7.1.8,
+LLVM18.1.3, native toolchain frozen at `c442667a`. Image, optimized linked IR,
+full matching linker map, vmlinux, BTF, config, System.map, raw trace, actual
+features, native symbols, KOperation IDs, services and libbpf stay on PVC.
+Real four-vCPU BusyBox retrace: **994 exact roots /107,116 events**, zero loss,
+20,959 IR definitions. Previous same-kernel994/106,494 cohort archived at
+cohorts/994-6dffecb30/. Equal sizes do not imply equal sets. Every runner must
+select the published manifest or name its frozen previous cohort explicitly.
+
+Includes fault/lease/context/reference services, S's binding-acquisition fix,
+and I `5f847271` scalar-VAR metadata/dedup through the committed C++ LLVM
+native link pass and private paholev1.31. BTF **9,451 VARs /ten DATASECs**,
+five more than the preceding6d pin. Applied encoder patch/native commands raw.
+Actual fault32960; typed enter/exit38707/38712; context export/free38691/38692;
+pointer result32961. Read services.tsv/koperation-ids.tsv from this image.
+Kernel39fdd90f aggregate marshaling landed after freeze and is excluded.
+Vcb8b6a7c/Pc26d7795 object-generation changes are not evaluated by retained
+producer e89cec60. This minimal pin has no generated native tracing-import
+authority table; the native composition variant supplies its own.
+
+## Unchanged real-entry reload
+
+All **747 R c775/e89cec60 objects** finished a four-vCPU/3GiB stock guest:
+**19 admitted /41 BTF-resolution /686 verifier-load /one libbpf relocation**,
+zero ELF-open/pending; QEMU0/complete guest end. No binding/execution here.
+Same objects versus R's matching native image: compiled747→747,
+admitted19→19 (identical names), resolve67→41, load660→686; missing fault0.
+Missing VAR38→10, type mismatch29→30, missing FUNC0→1. Twenty-seven former
+missing-VAR roots reach verifier failures; one reaches BTF type mismatch.
+Full diagnostics/transitions: resolution-movement.json/current/report/changes.tsv.
+Leading load classes: native permission320, other/interleaved174,
+typed container offset47, KOperation permission45, unsupported call ABI24.
+Literal operation IDs differ between the retained objects and this image;
+input drift is not an operation/effect proof improvement. Hubs _raw_spin_lock31,
+_raw_spin_lock_irqsave11 (permission), init_mm5 (missing VAR).
+
+Canonical994 projection:992/1009 prior rows, **736 emitted /19 raw admissions**,
+17 old roots excluded/two missing (init_once.15495,thread_stack_free_rcu).
+First stages:load676/codegen174/entry69/resolve40/extract11/lower2/link1,
+pending build2/substitution19. Native permission314. This is a retained-table
+projection, not a matching-source rebuild. Rebuild using this manifest and its
+actual IDs before the new-pin composed oracle; new-pin running unmeasured.
+
+## Latest completed composed result: frozen c775
+
+Sole headline **16 clean running /1,009 roots**, R `cabdff8f`, C++e89cec60:
+747 emitted,19 stock admitted/reloaded/bound,17 exercised,3,881 compiled calls,
+17 sigaction_compat_abi fallbacks excluded; kernfs_active/tracefs_d_revalidate
+uncalled and excluded. Native/composed BusyBox stdout identical, divergence-1,
+guest/QEMU0. Share/import counts unknown; separate trace windows cannot supply
+the denominator. Arena compat isolates, not verifies; no general equivalence proof.
+First stages:load660/codegen178/entry71/resolve67/extract11/lower2/link1/
+workload3/running16. Largest classes:permission322,other/interleaved182,
+invalid assembly registers53,container offset49,call argument limit39,
+missing VAR38/type mismatch29. Hubs _raw_spin_lock31,jiffies18,
+_raw_spin_lock_irqsave14,phys_base10. M2 independently redecodes R's actual
+stock/composed logs in producer/report/; original R raw is
+results/r-unified-c775-20261005.tar.gz.
+Versus prior260:143→747 emitted,22→19 admitted,18→16 running. Source/compiler/
+cut policy/cohort/runtime changed; not a paired causal gain.
+
+Reporter repair preserves load/resolve import hubs after completed composition
+replaces the checkpoint.52 tests and the completed guest validate counts
+**+0 compiled /+0 admitted /+0 running**. Paired pin control **+0/+0**;
+composed delta unmeasured. Removed Python paths present0/82; none restored/called.
+One owned incremental kernel build reused with two jobs, shared kernel/gitlink
+untouched, stock verifier unchanged. Guest copies/retained hardlinks retired;
+completed results compressed; large IR/images on PVC only.
+Raw: results/m2-repin-global-vars-20261005.tar.gz.
+
+
+### producer measured report
+
+**End-to-end running: 16/1009**
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (322); other_verifier_or_interleaved (182); typed_container_offset (49); … | 660 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (53); call_argument_limit (39); bpf_stack_limit (21); … | 178 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (17); … | 71 |
+| resolve | missing_extern_variable_btf (38); extern_btf_type_mismatch (29) | 67 |
+| extract | unavailable_native_import (11) | 11 |
+| workload | not_exercised (2); native_fallback (1) | 3 |
+| lower | opt: /workspaces/repository/.build/r-c775-route/unified/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1); opt: /workspaces/repository/.build/r-c775-route/unified/units/units/11184.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 2 |
+| link | libbpf_call_relocation (1) | 1 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| _raw_spin_lock | 31 | native_kfunc_permission |
+| jiffies | 18 | missing_extern_variable_btf |
+| _raw_spin_lock_irqsave | 14 | native_kfunc_permission |
+| phys_base | 10 | missing_extern_variable_btf |
+| __static_call_return | 5 | unavailable_native_import |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-global-vars-20261005/producer/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 322 load cases.
+
+Round `e89cec600f66`; raw `results/m2-repin-global-vars-20261005/producer/report`. Substituted 19, exercised 17, compiled calls 3881; executed-call share unmeasured (no trace denominator); first divergence -1. Workload oracle passed.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-global-vars-20261005/producer/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-global-vars-20261005/producer/report/summary.json`, `results/m2-repin-global-vars-20261005/producer/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+### current measured report
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (320); other_verifier_or_interleaved (174); typed_container_offset (47); … | 686 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (53); call_argument_limit (39); bpf_stack_limit (21); … | 178 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (17); … | 71 |
+| resolve | extern_btf_type_mismatch (30); missing_extern_variable_btf (10); missing_extern_function_btf (1) | 41 |
+| extract | unavailable_native_import (11) | 11 |
+| lower | opt: /workspaces/repository/.build/r-c775-route/unified/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1); opt: /workspaces/repository/.build/r-c775-route/unified/units/units/11184.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 2 |
+| link | libbpf_call_relocation (1) | 1 |
+| Pending substitution | Stock loaded; not yet substituted | 19 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| _raw_spin_lock | 31 | native_kfunc_permission |
+| _raw_spin_lock_irqsave | 11 | native_kfunc_permission |
+| __static_call_return | 5 | unavailable_native_import |
+| do_getname | 5 | native_kfunc_permission |
+| init_mm | 5 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-global-vars-20261005.tar.gz/current/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 320 load cases.
+
+Stock-load checkpoint `e89cec600f66`; raw `results/m2-repin-global-vars-20261005.tar.gz/current/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Compared with `results/m2-repin-global-vars-20261005.tar.gz/producer/report`: compiler candidates 747 → 747 (gained 0, lost 0); stock loads 19 → 19 (+0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 93; roots pending comparison 0; raw `results/m2-repin-global-vars-20261005.tar.gz/current/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-global-vars-20261005.tar.gz/current/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-global-vars-20261005.tar.gz/current/report/summary.json`, `results/m2-repin-global-vars-20261005.tar.gz/current/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+### projection measured report
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (314); other_verifier_or_interleaved (173); typed_container_offset (47); … | 676 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (51); call_argument_limit (38); bpf_stack_limit (21); … | 174 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (15); … | 69 |
+| resolve | extern_btf_type_mismatch (30); missing_extern_variable_btf (9); missing_extern_function_btf (1) | 40 |
+| extract | unavailable_native_import (11) | 11 |
+| lower | opt: /workspaces/repository/.build/r-c775-route/unified/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1); opt: /workspaces/repository/.build/r-c775-route/unified/units/units/11184.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 2 |
+| link | libbpf_call_relocation (1) | 1 |
+| Pending build | No compiler outcome yet | 2 |
+| Pending substitution | Stock loaded; not yet substituted | 19 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| _raw_spin_lock | 31 | native_kfunc_permission |
+| _raw_spin_lock_irqsave | 10 | native_kfunc_permission |
+| __static_call_return | 5 | unavailable_native_import |
+| do_getname | 5 | native_kfunc_permission |
+| init_mm | 5 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-global-vars-20261005.tar.gz/projection/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 314 load cases.
+
+Retained compiler table: 992 of 1009 rows join this cohort; 17 outside it, 2 missing. This projection does not establish a fresh matching-image build.
+
+Stock-load checkpoint `e89cec600f66`; raw `results/m2-repin-global-vars-20261005.tar.gz/projection/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-global-vars-20261005.tar.gz/projection/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-global-vars-20261005.tar.gz/projection/report/summary.json`, `results/m2-repin-global-vars-20261005.tar.gz/projection/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.

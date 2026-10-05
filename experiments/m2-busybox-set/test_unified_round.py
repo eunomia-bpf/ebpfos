@@ -28,6 +28,19 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_completed_composition_keeps_stock_import_failure_hubs(self):
+        rows = [row('running'),
+                {**row('load_failed', 'load', 'native_kfunc_permission'),
+                 'detail': 'calling kernel function _raw_spin_lock is not allowed'},
+                {**row('unresolved', 'resolve', 'missing_extern_variable_btf'),
+                 'detail': "libbpf: extern (var ksym) 'jiffies': not found in kernel or module BTFs"}]
+        outcomes, summary = REPORT['summarize'](rows, [r['function'] for r in rows], LOG)
+        self.assertEqual(summary['running'], 1)
+        self.assertEqual(summary['import_hubs'], [
+            {'callee': '_raw_spin_lock', 'functions': 1, 'failure': 'native_kfunc_permission'},
+            {'callee': 'jiffies', 'functions': 1, 'failure': 'missing_extern_variable_btf'}])
+        self.assertEqual(outcomes[1]['detail'], rows[1]['detail'])
+
     def test_published_checkpoint_preserves_completed_execution_headline(self):
         _, summary = REPORT["checkpoint"]([], ["new_root"])
         summary.update(canonical_cohort="new-pin", first_stage_counts={"pending_build": 1})
