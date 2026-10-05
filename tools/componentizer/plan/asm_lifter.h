@@ -59,11 +59,21 @@ static void describeAtomic16Effect(Module &module, FunctionCallee callee) {
 
 struct RecordingStreamer final : MCStreamer {
   SmallVector<MCInst> instructions;
+  unsigned sectionSwitches = 0;
+  bool emittedData = false;
   std::function<void(const MCInst &, const MCSubtargetInfo &)> inspect;
   explicit RecordingStreamer(MCContext &context) : MCStreamer(context) {}
   bool emitSymbolAttribute(MCSymbol *, MCSymbolAttr) override { return true; }
   void emitCommonSymbol(MCSymbol *, uint64_t, Align) override {}
   void emitZerofill(MCSection *, MCSymbol *, uint64_t, Align, SMLoc) override {}
+  void emitBytes(StringRef) override { emittedData = true; }
+  void emitValueImpl(const MCExpr *, unsigned, SMLoc = SMLoc()) override {
+    emittedData = true;
+  }
+  void switchSection(MCSection *section, const MCExpr *subsection = nullptr) override {
+    ++sectionSwitches;
+    MCStreamer::switchSection(section, subsection);
+  }
   void emitInstruction(const MCInst &instruction,
                        const MCSubtargetInfo &subtarget) override {
     instructions.push_back(instruction);
@@ -222,7 +232,7 @@ using ParsedInstructionObserver = std::function<void(
 static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
                   std::unique_ptr<MCRegisterInfo> &registerInfo,
                   std::unique_ptr<MCInstrInfo> &instructionInfo,
-                  ParsedInstructionObserver inspect = {}) {
+                  ParsedInstructionObserver inspect = {}, bool instructionsOnly = false) {
   static const bool initialized = [] {
     InitializeAllTargetInfos();
     InitializeAllTargetMCs();
@@ -263,7 +273,9 @@ static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
       target->createMCAsmParser(*subtarget, *parser, *instructionInfo, options));
   if (!targetParser) return false;
   parser->setTargetParser(*targetParser);
-  if (parser->Run(false) || streamer.instructions.empty()) return false;
+  if (parser->Run(false) || streamer.instructions.empty() ||
+      (instructionsOnly &&
+       (streamer.sectionSwitches > 1 || streamer.emittedData))) return false;
   instructions.append(streamer.instructions.begin(), streamer.instructions.end());
   return true;
 }
@@ -1592,6 +1604,113 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+static bool liftMemoryBitTest(CallBase *call, InlineAsm *assembly,
+                              std::string *liftedOpcode = nullptr) {
+  if (!isa<CallInst>(call) || !call->getType()->isIntegerTy(8) ||
+      call->arg_size() != 2) return false;
+  std::vector<BoundOperand> operands;
+  Value *memory = nullptr, *index = nullptr;
+  bool output = false, memoryClobber = false;
+  unsigned argument = 0;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.isMultipleAlternative || constraint.Codes.empty()) return false;
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{memory}" &&
+           constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}" &&
+           constraint.Codes.front() != "{cc}")) return false;
+      memoryClobber |= constraint.Codes.front() == "{memory}";
+      continue;
+    }
+    BoundOperand bound;
+    if (constraint.Type == InlineAsm::isOutput && !constraint.isIndirect &&
+        !output && constraint.Codes.size() == 1 &&
+        constraint.Codes.front() == "{@ccc}") {
+      output = true;
+    } else if (constraint.Type == InlineAsm::isInput && constraint.isIndirect &&
+               !memory && constraint.Codes.size() == 1 &&
+               constraint.Codes.front() == "m" && argument < call->arg_size()) {
+      memory = call->getArgOperand(argument++);
+      if (!memory->getType()->isPointerTy()) return false;
+      bound.text = "(%r11)";
+    } else if (constraint.Type == InlineAsm::isInput && !constraint.isIndirect &&
+               !index && argument < call->arg_size()) {
+      index = call->getArgOperand(argument++);
+      if (!index->getType()->isIntegerTy(32) &&
+          !index->getType()->isIntegerTy(64)) return false;
+      bool registerAllowed = false, immediateAllowed = false;
+      auto *constant = dyn_cast<ConstantInt>(index);
+      for (const std::string &code : constraint.Codes) {
+        if (code == "r") registerAllowed = true;
+        else if (code == "I")
+          immediateAllowed |= constant && constant->getValue().ule(31);
+        else if (code == "i") immediateAllowed |= constant != nullptr;
+        else return false;
+      }
+      if (immediateAllowed) bound.text = "$" + std::to_string(constant->getSExtValue());
+      else if (registerAllowed) {
+        bound.reg = "R12";
+        bound.text = registerText(12, index->getType()->getIntegerBitWidth());
+      } else return false;
+    } else return false;
+    operands.push_back(std::move(bound));
+  }
+  if (!output || !memory || !index || argument != call->arg_size()) return false;
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registerInfo;
+  std::unique_ptr<MCInstrInfo> instructionInfo;
+  if (!parse(expanded, instructions, registerInfo, instructionInfo, {}, true) ||
+      instructions.size() != 1) return false;
+  const MCInst &instruction = instructions.front();
+  StringRef opcode = instructionInfo->getName(instruction.getOpcode());
+  unsigned bits = opcode == "BT64mr" || opcode == "BT64mi8" ? 64 :
+                  opcode == "BT32mr" || opcode == "BT32mi8" ? 32 : 0;
+  if (!bits || instruction.getFlags() || instruction.getNumOperands() != 6 ||
+      !instruction.getOperand(0).isReg() ||
+      StringRef(registerInfo->getName(instruction.getOperand(0).getReg())) != "R11" ||
+      !instruction.getOperand(1).isImm() || instruction.getOperand(1).getImm() != 1 ||
+      !instruction.getOperand(2).isReg() || instruction.getOperand(2).getReg() ||
+      !instruction.getOperand(3).isImm() || instruction.getOperand(3).getImm() ||
+      !instruction.getOperand(4).isReg() || instruction.getOperand(4).getReg())
+    return false;
+  const MCOperand &encoded = instruction.getOperand(5);
+  if (encoded.isReg()) {
+    if (StringRef(registerInfo->getName(encoded.getReg())) !=
+        (bits == 64 ? "R12" : "R12D")) return false;
+  } else if (!encoded.isImm()) return false;
+  IRBuilder<> builder(call);
+  Type *integer = builder.getIntNTy(bits);
+  Value *bit;
+  if (encoded.isImm()) {
+    // Immediate BT uses only the low index bits within this word. Register
+    // BT addresses a signed bit-string offset, which can span several words.
+    bit = ConstantInt::get(integer, encoded.getImm() & (bits - 1));
+  } else {
+    bit = builder.CreateZExtOrTrunc(index, integer);
+    Value *offset = builder.CreateAShr(bit, ConstantInt::get(integer, bits == 64 ? 6 : 5));
+    memory = builder.CreateGEP(integer, memory, builder.CreateSExt(offset, builder.getInt64Ty()));
+    bit = builder.CreateAnd(bit, ConstantInt::get(integer, bits - 1));
+  }
+  auto barrier = [&] {
+    if (memoryClobber)
+      builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
+                                       "", "~{memory}", true));
+  };
+  barrier();
+  auto *word = builder.CreateAlignedLoad(integer, memory, Align(1));
+  word->setVolatile(assembly->hasSideEffects());
+  Value *flag = builder.CreateTrunc(builder.CreateLShr(word, bit), builder.getInt1Ty());
+  barrier();
+  call->replaceAllUsesWith(builder.CreateZExt(flag, call->getType()));
+  if (liftedOpcode) *liftedOpcode = opcode.str();
+  call->eraseFromParent();
+  return true;
+}
+
 static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftUserRead(call, assembly)) return true;
   if (liftDeadLea(call, assembly)) return true;
@@ -1603,6 +1722,7 @@ static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftMemoryRmw(call, assembly)) return true;
   if (liftMemoryMove(call, assembly)) return true;
   if (liftMemoryLoad(call, assembly)) return true;
+  if (liftMemoryBitTest(call, assembly)) return true;
   std::vector<BoundOperand> operands;
   std::map<std::string, Value *> registers;
   if (!bindOperands(*assembly, *call, operands, registers, true)) return false;

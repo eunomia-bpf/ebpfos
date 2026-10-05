@@ -1880,7 +1880,7 @@ struct Lower : PassInfoMixin<Lower> {
                 address, alignment);
             next->setVolatile(true);
             call->eraseFromParent(); ++changed; continue;
-          } else if ((rule == "atomic_bit_update" || rule == "bit_test") &&
+          } else if (rule == "atomic_bit_update" &&
                      isa<CallInst>(call) && call->arg_size() >= 2 &&
                      call->getArgOperand(1)->getType()->isIntegerTy(64) &&
                      (call->arg_size() == 2 ||
@@ -1892,15 +1892,11 @@ struct Lower : PassInfoMixin<Lower> {
             Value *mask = builder.CreateShl(builder.getInt64(1),
                                              builder.CreateAnd(bit, builder.getInt64(63)));
             Value *old;
-            if (rule == "bit_test") {
-              old = builder.CreateAlignedLoad(builder.getInt64Ty(), word, Align(8));
-            } else {
-              bool clear = StringRef(assembly->getAsmString()).contains("btrq");
-              old = builder.CreateAtomicRMW(
-                  clear ? AtomicRMWInst::And : AtomicRMWInst::Or, word,
-                  clear ? builder.CreateNot(mask) : mask, MaybeAlign(8),
-                  AtomicOrdering::SequentiallyConsistent);
-            }
+            bool clear = StringRef(assembly->getAsmString()).contains("btrq");
+            old = builder.CreateAtomicRMW(
+                clear ? AtomicRMWInst::And : AtomicRMWInst::Or, word,
+                clear ? builder.CreateNot(mask) : mask, MaybeAlign(8),
+                AtomicOrdering::SequentiallyConsistent);
             if (call->getType()->isVoidTy()) {
               call->eraseFromParent(); ++changed; continue;
             }
