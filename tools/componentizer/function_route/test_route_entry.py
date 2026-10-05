@@ -131,6 +131,61 @@ class EntryTest(unittest.TestCase):
         self.assertTrue(all('entry' in row for row in report.values()))
         run('opt', '-passes=verify', '-disable-output', self.work / 'automatic.bc')
 
+    @unittest.skipUnless(os.environ.get('ROUTE_ABI_PLUGIN'), 'set ROUTE_ABI_PLUGIN for ABI integration')
+    def test_internal_packing_preserves_native_entries(self):
+        env = {**self.env}
+        run('opt', '-load-pass-plugin=' + str(self.plugin),
+            '-passes=ebpfos-route-validate-entry,verify', '-disable-output', self.work / 'entry.bc', env=env)
+        run('opt', '-load-pass-plugin=' + os.environ['ROUTE_ABI_PLUGIN'],
+            '-passes=ebpfos-pack-defined-return,ebpfos-pack-defined-abi,verify',
+            self.work / 'entry.bc', '-o', self.work / 'packed.bc')
+        run('opt', '-load-pass-plugin=' + str(self.plugin),
+            '-passes=ebpfos-route-validate-entry,verify', '-disable-output', self.work / 'packed.bc', env=env)
+        run('clang', '-shared', '-fPIC', self.work / 'packed.bc', '-o', self.work / 'packed.so')
+        lib = ctypes.CDLL(str(self.work / 'packed.so'))
+        pair = getattr(lib, self.report['pair_result']['entry'])
+        pair.restype, pair.argtypes = Pair, [ctypes.c_uint64, ctypes.c_uint64]
+        result = pair(11, 22)
+        self.assertEqual((result.lo, result.hi), (12, 24))
+        wide = getattr(lib, self.report['wide']['entry'])
+        wide.restype, wide.argtypes = ctypes.c_long, [ctypes.c_long] * 7
+        self.assertEqual(wide(*range(1, 8)), 28)
+
+    @unittest.skipUnless(os.environ.get('ROUTE_ABI_CONTROL_PLUGIN'), 'set ROUTE_ABI_CONTROL_PLUGIN for old packing regression')
+    def test_changed_entry_abi_is_rejected(self):
+        run('opt', '-load-pass-plugin=' + os.environ['ROUTE_ABI_CONTROL_PLUGIN'],
+            '-passes=ebpfos-pack-defined-return,verify', self.work / 'entry.bc', '-o', self.work / 'bad-packed.bc')
+        proc = subprocess.run(['opt', '-load-pass-plugin=' + str(self.plugin),
+            '-passes=ebpfos-route-validate-entry,verify', '-disable-output', str(self.work / 'bad-packed.bc')],
+            env=self.env, capture_output=True, text=True)
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn('native entry ABI changed during lowering: pair_result', proc.stderr)
+
+    @unittest.skipUnless(os.environ.get('ROUTE_ABI_PLUGIN'), 'set ROUTE_ABI_PLUGIN for ABI integration')
+    def test_allocator_argument_indexes_survive_private_packing(self):
+        source = self.work / 'allocator.c'
+        source.write_text('''
+#include <stdlib.h>
+__attribute__((noinline, alloc_size(1)))
+void *allocate(unsigned long n, long a, long b, long c, long d, long e) {
+    return malloc(n + 0 * (a + b + c + d + e));
+}
+void *allocation_root(unsigned long n) { return allocate(n, 1, 2, 3, 4, 5); }
+''')
+        run('clang', '-O1', '-g', '-emit-llvm', '-c', source, '-o', self.work / 'allocator.bc')
+        run('opt', '-load-pass-plugin=' + os.environ['ROUTE_ABI_PLUGIN'],
+            '-passes=ebpfos-pack-defined-abi,verify', self.work / 'allocator.bc',
+            '-o', self.work / 'allocator-packed.bc')
+        run('clang', '-shared', '-fPIC', self.work / 'allocator-packed.bc', '-o', self.work / 'allocator.so')
+        lib = ctypes.CDLL(str(self.work / 'allocator.so'))
+        lib.allocation_root.argtypes, lib.allocation_root.restype = [ctypes.c_ulong], ctypes.c_void_p
+        memory = lib.allocation_root(32)
+        self.assertTrue(memory)
+        ctypes.memset(memory, 0xa5, 32)
+        libc = ctypes.CDLL(None)
+        libc.free.argtypes = [ctypes.c_void_p]
+        libc.free(memory)
+
     @unittest.skipUnless(os.environ.get('ROUTE_DISPATCH_PLUGIN'), 'set ROUTE_DISPATCH_PLUGIN for dispatch integration')
     def test_typed_pointer_and_void_fault_boundaries(self):
         source = self.work / 'callbacks.c'

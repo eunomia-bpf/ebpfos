@@ -43,3 +43,23 @@ successful placeholder path and no verifier exception. Host diagnostics mock
 that one L1 service solely to test fault propagation, pointer and void ABIs,
 and skipped source continuation effects. Earlier source effects are not
 rolled back by the compiler.
+
+## Preserve the entry through lowering (I / R / S)
+
+`ebpfos-pack-defined-return` and `ebpfos-pack-defined-abi` now preserve functions
+marked `ebpfos.route.entry`. Those signatures are the native-facing contract,
+not a private BPF calling convention. Private callees still pack normally.
+Load `route_entry.so` alongside the ABI plugin and append
+`ebpfos-route-validate-entry` after lowering, before codegen, using the same
+`EBPFOS_ROUTE_NATIVE_ABI` dictionary. It validates the surviving named exports,
+actual LLVM types, aggregate passing, native calling convention and extension
+attributes. An unsupported native ABI fails explicitly instead of producing
+an entry with a different interface.
+
+S's current `ebpfos_component_call_slot(slot, role, context, u32 *result)` is a
+stock context-program call API. It does not yet invoke these arbitrary native
+LLVM signatures or carry their full typed results. The compiler output must
+not be bound through that API by casting the function address or arguments.
+The separate dispatch fault service described above also remains required.
+The full host diagnostic retains all 991 emitted native entries after private
+packing; that is not evidence of guest admission or typed slot execution.

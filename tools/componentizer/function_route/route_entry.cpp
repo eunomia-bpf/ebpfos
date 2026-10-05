@@ -179,6 +179,37 @@ struct RouteEntry : PassInfoMixin<RouteEntry> {
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
+struct ValidateEntry : PassInfoMixin<ValidateEntry> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    auto *entries=module.getNamedMetadata("ebpfos.route.entries");
+    if(!entries || entries->getNumOperands()==0)return PreservedAnalyses::all();
+    const char *path=std::getenv("EBPFOS_ROUTE_NATIVE_ABI");
+    if(!path)report_fatal_error("entry ABI validation needs native ABI dictionary");
+    SMDiagnostic diagnostic;auto native=parseIRFile(path,diagnostic,module.getContext());
+    if(!native) {diagnostic.print("route-entry",errs());report_fatal_error("cannot read native ABI dictionary");}
+    for(auto *record:entries->operands()) {
+      if(record->getNumOperands()<3)report_fatal_error("invalid typed entry metadata");
+      auto *exportName=dyn_cast<MDString>(record->getOperand(1));
+      auto *name=dyn_cast<MDString>(record->getOperand(2));
+      if(!name || !exportName)report_fatal_error("typed entry lacks native source or export name");
+      auto *entry=module.getFunction(exportName->getString());
+      if(!entry || entry->isDeclaration())report_fatal_error("native entry definition lost during lowering: "+exportName->getString());
+      auto &function=*entry;
+      auto *prototype=native->getFunction(name->getString());
+      std::string mismatch=nativeMismatch(function,prototype);
+      if(mismatch.empty() && function.getCallingConv()!=CallingConv::C)mismatch="native_calling_convention";
+      if(mismatch.empty())for(unsigned index=0;index<=function.arg_size();index++) {
+        auto actual=index ? function.getAttributes().getParamAttrs(index-1) : function.getAttributes().getRetAttrs();
+        auto expected=index ? prototype->getAttributes().getParamAttrs(index-1) : prototype->getAttributes().getRetAttrs();
+        for(auto kind:{Attribute::SExt,Attribute::ZExt,Attribute::InReg})
+          if(actual.hasAttribute(kind)!=expected.hasAttribute(kind))mismatch="native_extension_attributes";
+      }
+      if(!mismatch.empty())report_fatal_error("native entry ABI changed during lowering: "+name->getString()+": "+mismatch);
+    }
+    return PreservedAnalyses::all();
+  }
+};
+
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-route-entry",LLVM_VERSION_STRING,
@@ -189,6 +220,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       });
       builder.registerPipelineParsingCallback(
       [](StringRef name,ModulePassManager &pm,ArrayRef<PassBuilder::PipelineElement>){
-        if(name!="ebpfos-route-entry")return false;pm.addPass(RouteEntry{});return true;
+        if(name=="ebpfos-route-entry")pm.addPass(RouteEntry{});
+        else if(name=="ebpfos-route-validate-entry")pm.addPass(ValidateEntry{});
+        else return false;
+        return true;
       });}};
 }

@@ -1265,3 +1265,41 @@ validates all 1,031 completed R source units; only the dispatch plugin differs
 from R's baseline. Candidate discovery and selection are unchanged. The
 complete measured stage counts will follow. **No new admitted or composed
 count is claimed at this host-verified step; running-count gain remains +0.**
+
+
+## Step 22 — preserve native entries during private ABI packing (2026-10-05)
+
+The generic argument/return packers previously changed exported typed entries
+into frame-taking or void-result private ABIs. They now preserve compiler-marked
+entries while packing their private callees. `ebpfos-route-validate-entry`
+checks surviving named exports against the native frontend's actual types,
+aggregate passing, calling convention and extension attributes after lowering.
+This catches an observed calling-convention bug, not a provenance gate.
+Unsupported native signatures remain explicit backend failures.
+
+The full pinned 1,031-function entry report is byte-for-byte equivalent as JSON
+to Step 20: **991 emitted / 40 explicit entry failures**. All 991 survive private
+argument/return packing with their native ABI intact. The whole-module test
+also exposed stale `allocsize` parameter indexes on a packed private allocator;
+packing now drops that optimizer fact because its scalar parameter is a frame
+load. The original Linux body and allocation effects are unchanged. The same
+bug is visible in two cut rows (`__vmalloc_node_noprof` and
+`__vmalloc_node_range_noprof`).
+
+**11 host tests pass**, including native pair and seven-argument entry calls
+after private packing, rejection of the old ABI-changing packer, and a real
+host allocation through the packed private ABI. Existing frame tests pass
+100,000 differential inputs per variant and preserve pointer BTF offsets;
+dispatch/static-call tests also pass. These are host diagnostics.
+Raw: `results/i-route-compiler-20261005/{preserved-cohort.json,
+preserved-cohort.log,entry-preservation-tests.log,entry-abi-frame-tests.log,
+entry-dispatch-packing-tests.log}`. The separate full cut compile is running in
+`unified-entry-preserved/`; measured stage counts will follow.
+
+The deleted six-module product path had **1,700 Python lines / 119 regex call
+sites**. The coordinator removed those files in bf36c005; this continuation
+removes no additional Python. Replacement compiler product code has **0 Python
+lines / 0 regex uses**. S's current slot API still takes one verified context
+and a u32 result; arbitrary native argument/result entry invocation and the
+separate fault service are not available through that API yet. **No new
+admitted or composed count is claimed; attributable running gain remains +0.**

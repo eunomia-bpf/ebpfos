@@ -252,7 +252,8 @@ public:
     SmallVector<Function *, 16> candidates;
     for (Function &function : module) {
       if (function.isDeclaration() || function.isVarArg() ||
-          function.arg_size() <= 5 || function.hasAddressTaken())
+          function.arg_size() <= 5 || function.hasAddressTaken() ||
+          function.getMetadata("ebpfos.route.entry"))
         continue;
       bool plainArgs = true;
       unsigned parameter = 0;
@@ -309,6 +310,9 @@ public:
       SmallVector<ReturnInst *, 8> returns;
       CloneFunctionInto(packed, old, values,
                         CloneFunctionChangeType::LocalChangesOnly, returns);
+      // allocsize indexes the old scalar arguments. They are now loads from
+      // a frame, so the indexed optimizer fact has no expression in this ABI.
+      packed->removeFnAttr(Attribute::AllocSize);
       // Adding the argument prologue must not turn the original entry's
       // fixed allocations into dynamic frames. They already execute once
       // per invocation, and their constant sizes need no decoded arguments.
@@ -370,7 +374,7 @@ public:
     for (Function &function : module) {
       if (function.isDeclaration() || function.isVarArg() ||
           !function.getReturnType()->isAggregateType() ||
-          function.hasAddressTaken())
+          function.hasAddressTaken() || function.getMetadata("ebpfos.route.entry"))
         continue;
       bool directOnly = true;
       for (User *user : function.users()) {

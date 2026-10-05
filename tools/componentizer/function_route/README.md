@@ -43,7 +43,14 @@ ABI. `!ebpfos.route.entries` and the function's `!ebpfos.route.entry` record
 version 1, entry/source symbols, native BTF FUNC/FUNC_PROTO IDs, source calling
 convention, actual LLVM result/argument types and the source BTF name. The
 entry's debug prototype and named parameters preserve its typed BTF contract.
-Normal LLVM BPF lowering can still reject unsupported arguments or results.
+Normal LLVM BPF lowering can still reject unsupported arguments or results. Private-call ABI packing preserves compiler-marked
+native entries; it only changes private callee signatures. Run
+`ebpfos-route-validate-entry` with this plugin after ABI lowering and before
+codegen to check the surviving exports against the same native declaration
+dictionary. This catches the observed aggregate-return and wide-argument
+entry rewriting, including transformations that drop function metadata.
+An unsupported native entry stays an explicit compiler/backend failure.
+
 
 `route_contracts.cpp` is a **comparison diagnostic** for the deleted contract
 recognizers. It reads LLVM use-def edges, instructions, attributes and CFG
