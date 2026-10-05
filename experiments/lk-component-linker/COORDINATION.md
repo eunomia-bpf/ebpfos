@@ -3,6 +3,32 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/M3/U/S matching-source handoff (2026-10-05):** C++ consumes the refreshed
+990/6506 manifest: 324 unique, 242 ambiguous, 424 unassigned; 5,223 resolved
+contracts, 5,694 refused, 19,180 counted-native requirements, 12 cyclic SCCs.
+Six of the seven old per-function admissions are unassigned and become six
+singleton diagnostics. No ambiguous owner is selected; the assigned VMA
+candidate containing `special_mapping_close` is not built here.
+
+Five freshly cut **matching 6506 IR/BTF** objects pass C++ actual-export checks
+and four-vCPU KVM: **5 loaded / 5 admitted**, global 5/static 0, duplication 1.0,
+scope joins 0, verifier 895 us total. `vruntime_eligible` still refuses the
+emitted `cfs_rq` layout before loading. Raw `results/lk-cpp-current-20261005/`;
+R can use `.build/lk-component-linker/current/components.tsv` and the linked
+objects/pairs it references. Native entry selection must consume those distinct
+C++ source/root/helper pairs. No publication, source invocation or composed run
+is claimed. **Costs unmeasured / BusyBox composed 0**; M2's old de109 seven
+admissions are not a paired matching-source baseline. M2 has since repinned
+to **1,028/d93**; these retained 6506 objects require fresh compilation for that
+cohort and are not promoted to its running count.
+
+LK native import availability now comes directly from its libbpf image BTF;
+`--native-btf-functions` is optional when `--image-btf` is supplied. The linked
+driver no longer needs that separate inventory. Actual named-call controls emit
+identical bitcode to the legacy-list path, and I retains counted native dispatch
+while resolved component calls remain pending L1 emission. Collection/image
+controls pass. No removed producer, source/IR regex or ELF rewriting used.
+
 **R/P/I/V C++ subprogram handoff (2026-10-05):** R/M2's single linker failure,
 `cputime_adjust`, calls P's anonymous LLVM-private MC division helper. Run
 `ebpfos-component-subprograms,verify` with LK's `subprograms.so` **after all

@@ -6,6 +6,53 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Matching-image C++ planner and admission subset (2026-10-05)
+
+The refreshed **990-function / 6506** M3 manifest gives **324 unique / 242
+ambiguous / 424 unassigned** members and 107 selected candidates. C++ resolves
+**5,223** symbol/type/version contracts, refuses **5,694** (4,108 ambiguous
+export owners), and leaves **19,180** native candidates requiring counted U
+binding. Its dependency schedule has **12 cyclic SCCs**. These are discovery
+plans, not admitted owners, installed stubs or measured transitions.
+
+Of M2's seven prior per-function admissions, six are unassigned and C++ derives
+six singleton call-graph diagnostics. `special_mapping_close` belongs to the
+large `struct:vm_area_struct` candidate; this run does not build that component
+or claim a partial owner. Unlike the prior compatibility reloads, the six
+diagnostics are cut and rebuilt from **matching 6506 IR/BTF**. Five pass actual
+export/image layout checks; `vruntime_eligible` still refuses the emitted
+`cfs_rq` layout and its rejected object is removed. The frozen P/U/I/V compiler
+snapshot is `6928c24a` with LLVM **18.1.3**, plus the current LK linker/finalizer.
+
+C++ now obtains native-function availability directly from its libbpf image
+BTF model; `build-component.py` no longer supplies a separate name inventory
+to the linker. The legacy explicit list remains supported. Real Clang
+named-call controls produce **identical bitcode** with the two inputs; I still
+lowers only the native outside call through its counted path. Pending component
+calls remain pending, and stock libbpf refuses the unresolved export. Binary
+image-contract and compiled-collection controls pass. No code or ELF is
+generated/repaired by Python.
+
+Four-vCPU / 3-GiB KVM, stock Linux **7.1.8 #6**, guest libbpf **1.8**, component
+flag **1024**: **5 programs active / 5 source functions admitted**, **5 global /
+0 static**, duplication **5/5 = 1.0**, split scope pairs joined **0**. Members:
+`__accumulate_pelt_segments`, `arch_cpu_idle_exit`, `fault_in_kernel_space`,
+`irq_fpu_usable`, `rcu_is_cpu_rrupt_from_idle`. Verification is
+**303/67/131/228/166 us**, total **895 us**; total object-load wall **17.314 ms**.
+Image SHA-256 `5dbc1c3624d2c09bf4b593c9ae39b7d622b3b18faf440ec5522d2537a4987b3d`.
+
+Raw `results/lk-cpp-current-20261005/` contains the C++ plans, matching-source
+cut, builds, exact input/compiler hashes and KVM output; large logs/JSON are
+compressed losslessly. Reused final objects and C++ pair tables are under
+`.build/lk-component-linker/current/`. M2's seven admissions use old de109
+objects, so this subset establishes no paired census gain. No source invocation,
+publication or BusyBox run occurred. No shared member appears here to support a
+measured placement choice. **Programs loaded 5 / admitted functions 5 /
+intra- and cross-component costs unmeasured / linked BusyBox composed 0**.
+M2 repinned during this run to **1,028 / d93**. The results above remain the
+matching **6506** subset and are not credited to that new cohort. Its end-to-end
+running stays unmeasured; no removed generator used.
+
 ## Compiler-private subprogram finalization (2026-10-05)
 
 R/M2's sole recorded linker-stage failure is `cputime_adjust`: libbpf reports

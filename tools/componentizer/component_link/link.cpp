@@ -1079,6 +1079,11 @@ public:
     for (const auto &value : *found->second->getArray("member_functions")) names.insert(value.getAsString()->str());
     return true;
   }
+  bool nativeFunctions(std::set<std::string> &names) const {
+    if (!image) return false;
+    for (const auto &[symbol, signatures] : image->functions) names.insert(symbol);
+    return true;
+  }
   bool exports(StringRef ident, std::set<std::string> &names) const {
     auto found = components.find(ident.str());
     if (found == components.end()) { errs() << "unknown component: " << ident << '\n'; return false; }
@@ -1862,10 +1867,14 @@ int main(int argc, char **argv) {
     function->setMetadata("ebpfos.import.stub", MDNode::get(context, MDString::get(context, symbol)));
   }
   if (!NativeAddresses.empty()) {
-    std::ifstream btf(NativeBtf);
-    if (!btf) { errs() << "native binding files missing\n"; return 1; }
     std::set<std::string> typed;
-    while (btf >> name) typed.insert(name);
+    if (!NativeBtf.empty()) {
+      std::ifstream btf(NativeBtf);
+      if (!btf) { errs() << "native binding files missing\n"; return 1; }
+      while (btf >> name) typed.insert(name);
+    } else if (!plan.nativeFunctions(typed)) {
+      errs() << "native binding requires image-btf or native-btf-functions\n"; return 1;
+    }
     for (const auto &[name, address] : nativeAddresses) {
       Function *function = module->getFunction(name);
       if (!function || !function->isDeclaration() || !typed.count(name) ||

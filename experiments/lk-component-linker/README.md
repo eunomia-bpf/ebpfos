@@ -50,6 +50,13 @@ component-admission flag when supported by the supplied image.
 Current linked-form build (Python orchestration only; C++ owns membership,
 imports, linkage and load-order planning):
 
+The linker uses the configuration's matching image BTF directly for native
+function availability; it needs no separately generated native function list.
+The native cut may still use its C++-emitted inventory. The fresh 6506 admission
+subset is retained in `.build/lk-component-linker/current/components.tsv` and
+`results/lk-cpp-current-20261005/`; its five admissions establish no source
+execution or full-cohort result.
+
 ```sh
 python3 experiments/lk-component-linker/build-component.py \
   --config results/i-loader-20261005/compiler-config.json \

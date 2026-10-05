@@ -424,8 +424,8 @@ to counted U lowering. No cross-component callee body is copied or substitute
 return value emitted. L1 entry emission/publication is not implemented here.
 
 For U's already-cut units, run component extraction **before** I's typed
-dispatch and private ABI packing, supplying `--native-addresses` and
-`--native-btf-functions`. The cut represents direct calls as constant native
+dispatch and private ABI packing, supplying `--native-addresses` and image BTF
+(or the legacy `--native-btf-functions` list). The cut represents direct calls as constant native
 addresses with `ebpfos.indirect.targets` symbol/signature records. C++ resolution
 now consumes those call sites even when their source declaration has no uses:
 resolved single-target `direct-native` calls become typed pending component
@@ -460,8 +460,10 @@ not a fallback implementation; bind all placeholders before publishing an
 entry. Stub generation supports initial target loading, but cannot make stock
 freplace accept extension-to-extension calls or implement dynamic cycles.
 
-When `--native-addresses` and `--native-btf-functions` are supplied, exact
-outside calls get U/I's one-target native-import metadata. The existing dispatch
+With `--native-addresses`, C++ reads native function availability directly from
+`--image-btf` using its libbpf model. A supplied `--native-btf-functions` list
+still takes precedence for legacy callers. This is availability, not native
+kfunc authority: exact outside calls get U/I's one-target native-import metadata. The existing dispatch
 pass must lower these to counted native transitions. Missing native BTF remains
 an unresolved import; no replacement value or uncounted boundary is generated.
 

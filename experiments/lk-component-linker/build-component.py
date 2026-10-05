@@ -32,8 +32,7 @@ def build(args):
     linker = str(args.linker.resolve())
     common = [linker, '--manifest', args.manifest.resolve(), '--component', args.component,
               '--image-btf', cfg['btf'],
-              '--native-addresses', cfg['native_addresses'],
-              '--native-btf-functions', cfg['native_btf_functions']]
+              '--native-addresses', cfg['native_addresses']]
     binding = ['--unit-pass-plugin', str(args.state_plugin.resolve()),
                '--unit-passes', 'ebpfos-native-globals,verify']
     source = work / 'linked.bc'

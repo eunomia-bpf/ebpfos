@@ -71,6 +71,25 @@ def main():
                    '--out', work / 'linked.bc', '--graph', work / 'calls.tsv',
                    '--native-addresses', addresses, '--native-btf-functions', native,
                    '--image-btf', image]
+        # The linker derives the native function catalogue directly from image
+        # BTF. Compare with the legacy list on whole-source named calls, which
+        # exercise its native binding rather than the cut's existing metadata.
+        named = list(command)
+        named[named.index('--input') + 1] = source
+        run(linker, *named)
+        legacy = (work / 'linked.bc').read_bytes()
+        image_only = list(named)
+        index = image_only.index('--native-btf-functions')
+        del image_only[index:index + 2]
+        run(linker, *image_only)
+        assert (work / 'linked.bc').read_bytes() == legacy
+        native_ir = run('llvm-dis', work / 'linked.bc', '-o', '-').stdout
+        assert 'inttoptr (i64 8192 to ptr)' in native_ir
+        assert 'root\tfoo\tcomponent_entry_pending' in (work / 'calls.tsv').read_text()
+        if args.out:
+            args.out.mkdir(parents=True, exist_ok=True)
+            (args.out / 'image-native.ll').write_text(native_ir)
+            (args.out / 'image-native-calls.tsv').write_text((work / 'calls.tsv').read_text())
         if args.baseline_linker:
             run(args.baseline_linker.resolve(), *command)
             baseline = run('llvm-dis', work / 'linked.bc', '-o', '-').stdout
