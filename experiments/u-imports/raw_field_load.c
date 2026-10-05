@@ -34,8 +34,8 @@ static int task_flags(const struct btf *btf, unsigned *type_id,
 	return -1;
 }
 
-static int attempt(unsigned offset, const struct bpf_ebpfos_field_access *field,
-		   int grant)
+static int attempt(unsigned offset, const struct bpf_ebpfos_field_access *fields,
+		   unsigned count, int grant)
 {
 	struct bpf_insn insns[] = {
 		{ .code = BPF_JMP | BPF_CALL, .imm = BPF_FUNC_get_current_task_btf },
@@ -53,8 +53,8 @@ static int attempt(unsigned offset, const struct bpf_ebpfos_field_access *field,
 		.log_buf = log_buf,
 		.log_size = sizeof(log_buf),
 		.log_level = 2,
-		.ebpfos_field_accesses = grant ? field : NULL,
-		.ebpfos_field_access_cnt = grant ? 1 : 0,
+		.ebpfos_field_accesses = grant ? fields : NULL,
+		.ebpfos_field_access_cnt = grant ? count : 0,
 	};
 	int fd;
 	memset(log_buf, 0, sizeof(log_buf));
@@ -68,18 +68,65 @@ static int attempt(unsigned offset, const struct bpf_ebpfos_field_access *field,
 	return fd >= 0;
 }
 
-int main(void)
+static int read_declarations(const char *path,
+			     struct bpf_ebpfos_field_access *fields,
+			     unsigned capacity, unsigned *count)
+{
+	FILE *input = fopen(path, "r");
+	struct bpf_ebpfos_field_access field = {};
+	char line[128];
+	char extra;
+	if (!input) return -1;
+	while (fgets(line, sizeof(line), input)) {
+		if (*count == capacity ||
+		    sscanf(line, "%u %u %u %c", &field.btf_id, &field.offset,
+			   &field.size, &extra) != 3 ||
+		    !field.btf_id || !field.size) {
+			fclose(input);
+			return -1;
+		}
+		fields[(*count)++] = field;
+	}
+	int done = feof(input) && *count && !ferror(input);
+	if (fclose(input) || !done) return -1;
+	return 0;
+}
+
+int main(int argc, char **argv)
 {
 	struct btf *btf = btf__parse("/sys/kernel/btf/vmlinux", NULL);
-	struct bpf_ebpfos_field_access field = {};
+	struct bpf_ebpfos_field_access fields[16] = {};
+	struct bpf_ebpfos_field_access expected = {};
+	unsigned count = 0;
+	if (argc > 2) return 2;
 	if (libbpf_get_error(btf) ||
-	    task_flags(btf, &field.btf_id, &field.offset, &field.size)) {
+	    task_flags(btf, &expected.btf_id, &expected.offset, &expected.size)) {
 		puts("BTF_FIELD_MISSING");
 		return 1;
 	}
-	printf("FIELD %u %u %u\n", field.btf_id, field.offset, field.size);
-	int control = attempt(field.offset, &field, 0);
-	int grant = attempt(field.offset, &field, 1);
+	if (argc == 2) {
+		if (read_declarations(argv[1], fields, 16, &count)) {
+			puts("DECLARATION_MISMATCH");
+			btf__free(btf);
+			return 1;
+		}
+		int found = 0;
+		for (unsigned i = 0; i < count; ++i)
+			found |= fields[i].btf_id == expected.btf_id &&
+				 fields[i].offset == expected.offset &&
+				 fields[i].size == expected.size;
+		if (!found) {
+			puts("DECLARATION_MISMATCH");
+			btf__free(btf);
+			return 1;
+		}
+	} else {
+		fields[count++] = expected;
+	}
+	printf("FIELD %u %u %u DECLARATIONS %u\n", expected.btf_id,
+	       expected.offset, expected.size, count);
+	int control = attempt(expected.offset, fields, count, 0);
+	int grant = attempt(expected.offset, fields, count, 1);
 	btf__free(btf);
 	return !control && grant ? 0 : 1;
 }

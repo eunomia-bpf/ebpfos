@@ -322,16 +322,16 @@ static int emit_fields(const struct btf *btf, const char *image_path, const char
 				matches.emplace_back(id, size);
 			}
 		}
-		if (matches.size() != 1) continue;
+		if (matches.empty()) continue;
 		size_t start = 0, end;
 		do {
 			end = row[functions_column].find(',', start);
 			std::string name = row[functions_column].substr(start, end - start);
-			for (unsigned id : writers[{name, row[sources_column]}])
-			{
-				rows.emplace(id, name, program_type, row[owner],
-					matches[0].first, row[version], row[field],
-					bits / 8, matches[0].second);
+			for (unsigned id : writers[{name, row[sources_column]}]) {
+				for (const auto &[btf_id, size] : matches)
+					rows.emplace(id, name, program_type, row[owner],
+						btf_id, row[version], row[field],
+						bits / 8, size);
 				program_owners[id].insert(row[owner]);
 			}
 			start = end == std::string::npos ? end : end + 1;

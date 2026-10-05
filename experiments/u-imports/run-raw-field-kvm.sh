@@ -4,6 +4,7 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 out=$(realpath -m "${1:?result directory required}")
 image=${2:?kernel image required}
 archive=${3:-$root/.build/u-field-libbpf/libbpf.a}
+declaration=${4:-}
 mkdir -p "$out/rootfs/bin" "$out/rootfs/dev" "$out/rootfs/proc" "$out/rootfs/sys"
 gcc -O2 -Wall -Wextra -Werror \
   -I "$root/kernel/tools/include/uapi" -I "$root/kernel/tools/include" \
@@ -11,6 +12,9 @@ gcc -O2 -Wall -Wextra -Werror \
   -o "$out/rootfs/raw-field-load" \
   "$root/experiments/u-imports/raw_field_load.c" "$archive" -lelf -lz -lzstd
 cp /usr/bin/busybox "$out/rootfs/bin/busybox"
+if [ -n "$declaration" ]; then
+  cp "$declaration" "$out/rootfs/field-declaration.tsv"
+fi
 ln -sf busybox "$out/rootfs/bin/sh"
 for program in "$out/rootfs/raw-field-load" "$out/rootfs/bin/busybox"; do
   ldd "$program" 2>/dev/null | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
@@ -26,7 +30,11 @@ export PATH=/bin:/usr/bin
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
 echo U_RAW_FIELD_BEGIN
-/raw-field-load
+if [ -f /field-declaration.tsv ]; then
+  /raw-field-load /field-declaration.tsv
+else
+  /raw-field-load
+fi
 echo U_RAW_FIELD_RC "$?"
 echo U_RAW_FIELD_END
 /bin/busybox reboot -f

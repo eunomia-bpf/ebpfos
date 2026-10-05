@@ -29,12 +29,12 @@
   frozen objects have stale numeric kfunc IDs on that rebuilt image, so the
   exact-image **891 / 224** remains the canonical metric. See
   `FIELD-ACCESS-LOAD.md`; raw `results/u-field-access-20261005/`.
-- No BTF-only eligible denied import; see `IMPORT-WALL-20261005.md`.
 - C++ authority emits 20,536 BTF names, 18 kfunc IDs, 307 field rows and
   142 loader files. Re-split root 1316 moved 72/1 to 73/0 defs/native.
   Indirect targets use fallback/provider binding. `CUT-AUTHORITY-CPP.md`;
   raw `results/u-field-decls-cpp-20261005/`.
-- Raw tracepoint field declarations pass a focused 4-vCPU KVM load, control
-  denied and exact BTF scalar grant admitted; see `RAW-TRACEPOINT-FIELDS.md`.
-- Raw hook defers 63 BTF-eligible names; unified KVM is pending. Synthetic
-  admission is not live execution; arena isolation is not verification.
+- Matching-layout duplicate BTF IDs now produce per-program candidates:
+  381/153 to 423/160 rows/programs on the same cut inputs. Generated file
+  passed a four-vCPU load probe; `CUT-AUTHORITY-CPP.md`, raw
+  `results/u-field-handoff-20261005/`. Admission/composition were not rerun;
+  arena isolation is not verification.

@@ -95,3 +95,19 @@ or image changed in this step, so the last exact-image cut remains
 unified end-to-end pipeline has no completed KVM round yet; running-count
 change is unmeasured, and no composed gain is claimed. Arena compatibility
 provides isolation, not verification.
+
+The field build now emits every BTF struct ID with the same exact M3 layout
+version and matching scalar member. The prior one-ID condition discarded
+fields when identical BTF records appeared twice. On the same matching-image
+R cut table (1,031 selected units) and M3 ownership file, the before/after
+candidate output is **381 / 153 programs → 423 / 160 programs**: 44 rows
+added, two removed when another component candidate made one program
+multi-owner. This is a candidate table, not an ownership proof or admission.
+The focused four-vCPU guest consumed the C++ generated two-ID numeric file
+for a test-only `task_struct.flags` declaration: undeclared load rejected
+(`fd=-13`), declared load admitted (`fd=3`), and a mismatched file was
+rejected before load. This probe did not attach or execute the program and
+does not assert M3 ownership of `task_struct.flags`. Raw output:
+`results/u-field-handoff-20261005/`. Canonical BPF codegen and admission
+were not rerun; the latest exact-image cut remains **891 / 224** and the
+unified composed count remains unmeasured.
