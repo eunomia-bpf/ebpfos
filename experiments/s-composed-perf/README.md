@@ -17,6 +17,102 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Omit unused result scopes for native global exports (2026-10-05)
+
+Kernel **`d93da09c4`** applies the existing conservative loaded-call scan to
+direct global exports. A publication with no helper, kfunc, tail call or
+unknown BPF subprogram can omit result/checkpoint initialization and cleanup.
+Checked context roots always retain that scope; opaque calls retain it even
+when their bodies appear simple. Native lease enter/exit still hold the CPU
+pin, stock recursion/run context and statistics, fault tracking, exact
+invocation accounting and RCU epoch. No verification, argument conversion,
+return-type rule or budget changes. The selection lives in each immutable
+published role, not a signature or function list.
+
+**R / I:** the enter/native-C-call/exit binding interface is unchanged. Its
+opaque call storage remains **216 bytes** on both measured images; the new
+internal flag consumes existing padding. Continue to derive storage from the
+matching runtime BTF. Pointer/step/fault service users retain the full scope.
+The full-signature marshalling and native lease/fault handoff were already
+pushed in `4a73cdb32` / `de109b8a1`; this step introduces no new compiler API.
+See [runtime binding instructions](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+
+**Correctness:** real four-vCPU/3-GiB KVM
+`results/s-pure-export-scope-20261005/run-a/` passes all **39 positive fixture
+loads**, five stock negative cases, pointer/NULL and reference cleanup, fault
+without replay, resumable subprogram steps, recursion guards, four-CPU
+stress, exact statistics, drain, fresh-admission rebind and stale rollback.
+The new scope assertions pass: pure global **0**, opaque global **1**, checked
+context **1**. Both borrowed and referenced pointer channels remain covered;
+all 6,000 logical referenced-result calls balance their ownership counters.
+Held-reference drain is **204 ms**, with closed gate EAGAIN and stale rollback
+ESTALE. The native-global replacement test runs the old opaque export and the
+new service-free export across drain/rebind. Ordinary fixture load/attach
+failures and native fallbacks remain **zero**; intentional failure cases
+continue to check native fallback.
+
+**HPET ABBA timing:** `old-a/`, `new-a/`, `new-b/`, `old-b/` under that result
+directory. Same diagnostic ELF fixtures, host compiler and four-vCPU KVM
+recipe on both images; stock statistics-only timer logs, unchanged verifier
+budgets. Each backend has 202,752 exact calls per guest and zero active leases
+at exit. Every batch checks HPET before and after sampling. Two warmups and
+31 retained 2,048/4,096 pairs use the reporting method below.
+
+| Diagnostic median slope, ns/call | Old-a | New-a | New-b | Old-b |
+| --- | ---: | ---: | ---: | ---: |
+| Native tiny body | 3.296 | 3.267 | 3.345 | 3.374 |
+| Linked tiny BPF subprogram | 3.086 | 2.334 | 2.983 | 3.130 |
+| Native lease, global export | **30.444** | **24.756** | **24.653** | **29.541** |
+| Native lease, checked context | 50.776 | 45.918 | 47.222 | 51.484 |
+| Isolated gate/epoch lease | 7.642 | 7.905 | 8.140 | 8.027 |
+| Isolated stock callbacks, indirect | 6.670 | 6.885 | 6.548 | 6.729 |
+| Isolated stock callbacks, direct | 7.168 | 7.139 | 7.031 | 7.207 |
+| Isolated invocation accounting | 9.907 | 11.680 | 10.474 | 8.706 |
+| Isolated step scope | 8.955 | 7.896 | 12.144 | 10.513 |
+| JIT root under one stock scope per batch | 15.190 | 13.379 | 9.307 | 13.062 |
+
+The global-export median falls **5.688 ns / 18.68%** in the first comparison,
+and **4.888 ns / 16.55%** in reverse order. It remains far above its own linked
+baseline. Shared-host tails remain wide: new-a global p10/p90
+**21.104/44.932 ns**, new-b **14.316/48.169 ns**. Context roots retain their
+scope, so their differing medians are not evidence of omitted-scope savings.
+Isolated stages are not additive path attribution; patch/jump, marshalling
+and return are not separately timed. Neither a BusyBox command-time speedup
+nor a cross-component compiled caller is measured here. The historical
+13–14 ns Linux-callee baseline has a different body/instrumentation.
+
+New Linux **7.1.8 #60** image SHA-256:
+`83488a3bbe605f29f412032dbf1a16f53865b15858d28d4f80e9fba91edeb712`.
+Old **#59** SHA-256:
+`4f4fa1185cb9e29c67a90b277817a7be9bae076d0011af5d8648003c6a487c52`.
+LLVM **18.1.3**, Os/full LTO and INIT_STACK_ALL_ZERO remain enabled. Both
+images use the frozen canonical f696 verifier, whose source SHA-256 remains
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`.
+`evidence/` retains the source/patch/config/identities and call layouts.
+The variant excludes later live import/field-authority changes; it is not a
+test of the entire current kernel pin. The same source/build pair is reused,
+and images/IR remain outside results. The older image is retained only for
+these recorded comparisons in the existing S cache.
+
+**Count movement:** archived matching model coverage stays **976/1,031
+(+0)**, with 28 non-struct pointer results, nine aggregate returns and 18
+absent FUNCs excluded. This is not 976 admitted or composed functions.
+Current canonical pin is now `6506dee40`, **990 traced functions**. M2's
+**`9a47f9f9`** reports completed compatibility reloads and prior-recipe
+projection **757 emitted / seven admitted**, four roots pending a build;
+see [REPIN.md](../m2-busybox-set/REPIN.md), raw
+`results/m2-repin-6506-20261005/`. The unchanged 779-object R control retains
+seven admissions, 350 BTF resolution failures, 421 verifier failures and one
+link failure (+0/+0 versus c58). P's 780-object snapshot has seven admissions
+and 422 verifier failures. These are prior-image objects, not a new matching
+990-function build. This S step claims no cohort compiled/admitted gain or
+missing-fault failure. R has
+diagnosed its native pre-init fault as lost compiler target attributes and
+landed `6928c24a`; the rebuilt guest verdict is pending. Its last attempted
+unified composed count remains **zero**, with exercised calls/fallbacks
+unmeasured. I's separate PELT oracle remains **one composed / one exercised**,
+60 BusyBox compiled calls, zero workload fallbacks and identical output.
+
 ### Native lease timing on the verified full-signature image (2026-10-05)
 
 The kernel integration R needs is already pushed: native lease/fault API

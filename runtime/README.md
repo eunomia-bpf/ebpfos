@@ -99,16 +99,20 @@ is broader than stock code generation, admission and execution; report each
 stage separately. These are admission/execution limits, never reasons to
 change or conceal the verifier's rules.
 
-The verified `c58c6a6dc` S image now has HPET timing evidence in real
-four-vCPU KVM: native global-export lease **29.5–31.3 ns/call**, checked
-context lease **49.5–55.0 ns/call**, versus **2.5–2.6 ns/call** for that
-diagnostic's tiny linked subprogram. Shared-host variation is wide. These
-are C test-owner enter/call/exit batches, excluding compiler bridge counters,
-and are not comparable as a speedup against the historical 13–14 ns Linux
-callee. [S's report](../experiments/s-composed-perf/README.md#native-lease-timing-on-the-verified-full-signature-image-2026-10-05)
-records stage estimates, raw runs, limits and the passing correctness replay.
-The binding interface below is unchanged; no kernel rebuild is required by
-the new timing harness.
+Kernel `d93da09c4` omits unused result/checkpoint scopes for service-free
+global exports, using the conservative loaded-call scan at publication.
+Checked context roots and opaque calls retain their scopes. CPU pinning,
+fault tracking, stock callbacks, epoch leases and accounting remain intact.
+The opaque call storage still occupies **216 bytes** on the measured images;
+derive it from matching runtime BTF as before. No binding API change is needed.
+Four-vCPU HPET ABBA estimates for the native global-export lease fall
+**30.44 → 24.76 ns/call**, with reverse repeat **29.54 → 24.65**. Checked
+context estimates are **45.9–47.2 ns**, and the tiny linked fixture is
+**2.3–3.0 ns** on the new image. Shared-host tails are wide; these C test-owner
+batches exclude compiler bridge counters and do not establish a speedup
+against the historical 13–14 ns Linux callee. [S's report](../experiments/s-composed-perf/README.md#omit-unused-result-scopes-for-native-global-exports-2026-10-05)
+records stage estimates, limits and the 39-load correctness suite, including
+fault, pointer ownership, steps, drain and rebind.
 
 ### Binding a native typed export to a slot
 

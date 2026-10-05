@@ -644,6 +644,7 @@ static void typed_exports(void)
 {
     struct provider p = load("/export.o", 1);
     require(!publish(&p, 16, 17), "typed export publish");
+    require(!scope_info(S_SLOT_OBJECT), "service-free global export omits result scope");
     struct s_slot_sample s = call(7, 1000, S_SLOT_SAMPLE);
     require(!s.error && s.result == s_slot_mix(s.seed) &&
             s.checksum == (uint64_t)s.result * 1000, "native ABI export result");
@@ -657,6 +658,7 @@ static void typed_exports(void)
     require(s.error == -EPROTOTYPE && !s.checksum, "context slot rejects typed admission root");
     struct provider fault = load("/export-fault.o", 1);
     require(!publish(&fault, 17, 18), "fault export publish");
+    require(scope_info(S_SLOT_OBJECT), "opaque call in global export retains scope");
     s = call(7, 1, S_SLOT_SAMPLE);
     require(s.error == -EIO && s.result == s_slot_mix(s.seed) && !s.checksum,
             "first fault separate from native result");
@@ -667,6 +669,7 @@ static void typed_exports(void)
     puts("S_SLOT_TYPED_EXPORT_PASS native_calls=1000 faults=1 wrong_target=EPROTOTYPE context_root=EPROTOTYPE active=0 replay=0");
     struct provider context = load("/typed-scalar.o", 1);
     require(!publish(&context, 20, 21), "context native entry publish");
+    require(scope_info(S_SLOT_OBJECT), "checked context entry retains result scope");
     s = call(7, 1000, S_SLOT_SAMPLE);
     require(!s.error && s.result == s_slot_mix(s.seed) && s.checksum == (uint64_t)s.result * 1000,
             "native lease marshals the checked context root");
@@ -680,6 +683,7 @@ static void typed_exports(void)
     struct provider context_hold = load("/context-hold.o", 1), context_next = load("/context-next.o", 1);
     lifecycle(&context_hold, &context_next, 7, 22);
     puts("S_SLOT_CONTEXT_LIFECYCLE_PASS native_calls=1000 fault=EIO gate=EAGAIN epoch=24 active=0 replay=0");
+    puts("S_SLOT_TYPED_SCOPE_PASS pure_global=0 opaque_global=1 context=1 active=0");
 }
 enum { TIMING_ROUNDS = 33 };
 static void timing_clock(void)
@@ -752,6 +756,7 @@ static void timing_batches(void)
     }
     struct provider global = load("/export.o", 1);
     require(!publish(&global, 1, 2), "timing typed export publish");
+    printf("S_SLOT_TIMING_SCOPE mode=native-lease-global needed=%d\n", scope_info(S_SLOT_OBJECT));
     for (unsigned round = 0; round < TIMING_ROUNDS; round++)
         for (unsigned pair = 0; pair < 2; pair++)
             timing_sample("native-lease-global", 7, S_SLOT_SAMPLE, round,
@@ -761,6 +766,7 @@ static void timing_batches(void)
             "timing global lease accounting");
     struct provider context = load("/typed-scalar.o", 1);
     require(!publish(&context, 2, 3), "timing context publish");
+    printf("S_SLOT_TIMING_SCOPE mode=native-lease-context needed=%d\n", scope_info(S_SLOT_OBJECT));
     for (unsigned round = 0; round < TIMING_ROUNDS; round++)
         for (unsigned pair = 0; pair < 2; pair++)
             timing_sample("native-lease-context", 7, S_SLOT_SAMPLE, round,
