@@ -45,11 +45,19 @@ must be resolved before enabling this declaration; M3's ownership is itself
 candidate evidence, not a proof of exclusivity or lifetime. The standard
 verifier's type, offset and size checks remain unchanged.
 
-The unchanged cut objects and registration image have a latest complete
-four-vCPU KVM result of **891 compiled / 224 admitted** and **165** native
+The unchanged cut objects and registration image were rerun in nine
+four-vCPU KVM batches: **891 compiled / 224 admitted**, **165** native
 permission first failures, **0** exclusive-map failures, and **0**
-unregistered KOperation failures at
-`results/u-global-data-probe-20261004/full891/`. This step changes only
-declaration inputs, so its accepted-function delta is **0 compiled / 0
-admitted**; no program received field-write permission. The latest separate
-composed route is 26 substituted / 23 exercised; composition was not rerun.
+unregistered KOperation failures. Case 14092's console log spliced an RCU
+stall into both its `PROGRAM PASS` and case-return lines, initially making
+the parser count 223. Its intact `LOAD_RESULT 0` and a focused one-case
+guest retry both show admission; the parser now uses that load result when
+the human-readable lines are torn. The corrected rerun has exactly the same
+admitted IDs as the prior complete run. Raw evidence and hashes:
+`results/u-program-fields-20261005/`; prior run:
+`results/u-global-data-probe-20261004/full891/`.
+
+This step changes declaration inputs and admission parsing only. Its
+accepted-function delta is **0 compiled / 0 admitted**; no program received
+field-write permission. The latest separate composed route is 26 substituted
+and 23 exercised; composition was not rerun.

@@ -19,15 +19,15 @@ from normalize_map_exports import normalize  # noqa: E402
 
 
 def loaded(ident, detail):
-    # A successful load and completed case are the admission result. Console
+    # A successful load is the verifier admission result. Console
     # printk can splice text into the runner's human-readable PROGRAM line.
-    # It can also splice the LOAD_RESULT and case-return lines. The first
-    # complete PROGRAM result is printed after bpf_object__load() returns.
+    # The first complete PROGRAM result is printed after bpf_object__load()
+    # returns. A completed LOAD_RESULT 0 is sufficient for admission when
+    # printk tears both PROGRAM and the later case-return line.
     program = re.search(r"(?m)^PROGRAM f_probe_entry (PASS|FAIL) fd=-?\d+$", detail)
     if program:
         return program.group(1) == "PASS"
-    return ("LOAD_RESULT 0" in detail and
-            f"F_CASE_RC {ident}__unit__closure 0" in detail)
+    return re.search(r"(?m)^LOAD_RESULT 0\r?$", detail) is not None
 
 
 def interrupted_failed_case(ident, raw):

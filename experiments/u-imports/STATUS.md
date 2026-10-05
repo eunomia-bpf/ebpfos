@@ -1,4 +1,4 @@
-# U status (2026-10-04)
+# U status (2026-10-05)
 
 - The pre-P section pass drops metadata, selects CPU alternatives, and lowers
   scalar `EX_TYPE_UACCESS` loads. Raw: `results/u-sections-20261003/`.
@@ -10,16 +10,11 @@
 - Closing libbpf's writable arena preparation mapping before load moved
   869 / 190 to 869 / 205, with exclusive-map first barriers 25 to 0. See
   `MAP-LEASE.md`; raw `results/u-map-lease-20261004/`.
-- Per-root provider targets moved 869 / 205 to 872 / 205. See
-  `PROVIDER-TARGETS.md`; raw `results/u-provider-lease-20261004/`.
 - Per-root source fallback for denied native imports moved the same cut from
   **872 compiled / 205 admitted to 872 / 223** in nine four-vCPU KVM batches.
   Native-permission first barriers fell **105 to 87**; exclusive map and
   KOperation barriers stayed **0**. See `DENIED-TARGETS.md`; raw
   `results/u-denied-targets-20261004/`.
-- Generated registration now requires explicit BTF buffer bounds and handles
-  RCU-tagged const arguments. Six unsized imports leave the bounded set;
-  paired KVM stayed **872 / 223**. See `CUT-BOUNDS.md`.
 - Generic map-export normalization removed 120 static-map linkage failures.
   See `LOADER-MAP-EXPORTS.md`; raw `results/u-loader-map-20261004/full/`.
 - Of 224 admissions, **117 are source-bearing / 106 probe-only**. Four of 11
@@ -34,6 +29,10 @@
   writer/source projection selects 315 rows for 140 compiled single-owner
   programs; 14 multi-owner programs are excluded. No write grant exists yet.
   See `FIELD-DECLARATIONS.md`; raw `results/u-owned-fields-20261004/`.
+- Nine four-vCPU KVM batches reran the cut: **891 compiled / 224 admitted**,
+  native permission **165**, exclusive map **0**, unregistered effect **0**.
+  An RCU-spliced pass was recovered by `LOAD_RESULT 0`; raw
+  `results/u-program-fields-20261005/`.
 - Next: bind exact field rights at load time, then source-backed native effects.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.
