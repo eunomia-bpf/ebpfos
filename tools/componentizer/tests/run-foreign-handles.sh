@@ -18,7 +18,7 @@ grep -q 'foreign-handles: lowered 8 sites' "$out/lower.log"
 for effect in packet_device packet_bytes device_id packet_consume packet_at packet_meta metadata_tag; do
   grep -q "@$effect(" "$out/lowered.ll"
 done
-if rg -q 'getelementptr.*%struct\.(packet|device)' "$out/lowered.ll"; then
+if grep -Eq 'getelementptr.*%struct\.(packet|device)' "$out/lowered.ll"; then
   echo 'native foreign field access remains' >&2
   exit 1
 fi

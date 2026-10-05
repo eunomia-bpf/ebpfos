@@ -94,5 +94,17 @@ else
 	failed=1
 fi
 rm -rf "$cut_cb"
+
+# tests/run-foreign-handles.sh lowers the mapped foreign-field accesses and
+# rejects an unmapped read under opt, emitting a BPF object.  It builds its
+# own plugin from tracked sources into the output directory.
+foreign=$(mktemp -d "${TMPDIR:-/tmp}/p-foreign.XXXXXX")
+if sh "$here/tests/run-foreign-handles.sh" "$foreign" >/dev/null; then
+	:
+else
+	echo "DIFFERENTIAL_FAIL tests/run-foreign-handles.sh"
+	failed=1
+fi
+rm -rf "$foreign"
 [ "$failed" -eq 0 ] && echo "DIFFERENTIALS_PASS"
 exit "$failed"
