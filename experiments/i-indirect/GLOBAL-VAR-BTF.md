@@ -11,8 +11,9 @@ The canonical and native typed-binding builders now use
 to normal Kbuild flags. `scripts/build-pahole-globals.sh` builds dwarves v1.31
 (`1f2805b6eef104df3125143c949b391f6122e5b9`) and the repo's generic ELF-storage
 and duplicate-placement encoder fix. Types come from DWARF; a VAR must match
-an actual ELF object by name, section, address and size. Assembly-only objects,
-optimized stale types and function-local statics remain honest omissions.
+an actual ELF object by section, address and size, with exact names for globals
+and unique storage identities for function-local statics. Assembly-only objects,
+optimized stale types and ambiguous storage remain honest omissions.
 No verifier rule, budget, native body, or BPF object is changed.
 
 On a306's native debug image, unpatched upstream `global_var` emitted
@@ -110,3 +111,17 @@ native-identity resolver. R's fresh build has zero such failures. No additional
 kernel or cohort rebuild was run for this cleanup. Measured movement for the
 cleanup: **compiled +0 / admitted +0 / substituted +0 / clean running +0**;
 the latest completed fresh round remains **758 / 17 / 17 / 14**.
+
+The next encoder step includes function-local static storage under `global_var`:
+**9,446 VARs / zero overlaps / stock BTF_LOAD success in four-vCPU KVM** on
+260's debug ELF. Its unique storage names supply 12 of the 53 previously missing
+first names in a306; 41 prior rows' names remain absent. This is metadata coverage
+across snapshots, not a new load or composed result. The default cached encoder
+is updated and the wrapper rebuilds it when the patch changes. M2/R: the next
+native-image build now includes these objects; capture fresh BTF and operation
+IDs, then rerun the unified producer before composition. Do not substitute the
+detached diagnostic BTF for the running image's BTF. Raw:
+`results/i-static-var-btf-20261005.tar.gz`. Main-metric movement for this step:
+**compiled +0 / admitted +0 / substituted +0 / clean running +0**.
+The new encoder's full-cohort admission and running result remains unmeasured;
+these zero deltas mean no new functions are counted from the metadata diagnostic.

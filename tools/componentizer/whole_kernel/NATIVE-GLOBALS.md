@@ -34,11 +34,14 @@ image initially failed stock BTF validation: optimized DWARF described discarded
 objects, stale pre-LTO storage sizes and duplicate definitions from multiple
 CUs. [pahole-native-vars.patch](pahole-native-vars.patch) applies to dwarves
 v1.31 (`1f2805b6eef104df3125143c949b391f6122e5b9`). It emits a variable only
-when its name, section, address and size match an actual ELF `STT_OBJECT`, and
-emits an identical DATASEC placement once. Rejected metadata is diagnosed.
+when its section, address and size match actual ELF `STT_OBJECT` storage, and
+emits an identical DATASEC placement once. Top-level globals retain exact
+name matching. With `global_var`, function-local static objects can use the
+unique ELF name at their exact DWARF location and allocation size; neither
+function prefixes nor numeric LTO suffixes are guessed. Ambiguous aliases and
+optimized size mismatches remain omitted. Rejected metadata is diagnosed.
 It does not change native instructions, BPF instructions, source types or the
-kernel verifier. Upstream also filters some string-variable names and function-local statics;
-those remain explicit missing-BTF barriers after import lowering.
+kernel verifier. Upstream string-variable filters remain in effect.
 Assembly-only globals without a defining debug type still
 need a real type provider; they are not guessed by this pass.
 
@@ -48,6 +51,10 @@ and adds `global_var` to Kbuild's normal feature set. `PAHOLE_BINARY` can select
 another compatible encoder. Canonical preparation/refresh and the native
 typed-binding build use this wrapper by default. It adds real DWARF-derived
 VARs at native image generation; it generates no BPF stubs or copied globals.
+The default wrapper rebuilds the cached encoder when its applied patch differs
+from the repository patch, so a metadata compiler update cannot silently leave
+the previous binary active. The bootstrap records its applied patch only after
+a successful build and can update that patch in place.
 For a direct Kbuild invocation:
 
 ```sh
@@ -60,6 +67,26 @@ image is a metadata variant, not the original canonical image. Capture fresh
 native addresses, feature bits and KOperation IDs from that image before
 compiling objects. Numeric IDs from another BTF image are not interchangeable.
 The cut census uses unchanged stock verifier semantics and limits.
+
+The scoped-storage extension produces **9,446 VARs versus 8,815** on the frozen
+260 image's debug ELF, with zero DATASEC overlaps and stock BTF_LOAD success in
+four-vCPU KVM. Twelve of the 53 first missing-variable names from R's frozen
+a306 round appear in this metadata. This is a coverage diagnostic across
+snapshots, not twelve admissions or a composed gain. A new native image must
+be built with this encoder and its actual BTF/operation IDs used before loading
+or composing those imports. Metadata tests preserve ordinary globals and two
+independent scoped statics while omitting an ambiguous alias and an optimized
+eight-byte object whose ELF allocation is one byte:
+
+```sh
+python3 experiments/i-indirect/test_static_var_btf.py \
+  --pahole .build/pahole-globals/build/pahole \
+  --probe .build/i-native-btf/global-var-btf
+```
+
+Raw evidence: `results/i-static-var-btf-20261005.tar.gz`. Compiler, admitted,
+substituted and clean-running deltas for this metadata-only validation are
+all zero; the latest complete unified observation remains **758 / 17 / 17 / 14**.
 
 Raw paired cohort arguments, build failures and KVM output are in
 `results/i-native-globals-20261004/`. A host regression links the lowered

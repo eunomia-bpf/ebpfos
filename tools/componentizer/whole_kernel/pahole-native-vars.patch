@@ -1,5 +1,5 @@
 diff --git a/btf_encoder.c b/btf_encoder.c
-index 03bc3c7..926814e 100644
+index 03bc3c7..9a33440 100644
 --- a/btf_encoder.c
 +++ b/btf_encoder.c
 @@ -271 +271 @@ static int btf_var_secinfo_cmp(const void *a, const void *b)
@@ -22,26 +22,52 @@ index 03bc3c7..926814e 100644
 +		}
 +		if (duplicate)
 +			continue;
-@@ -2366,0 +2383,16 @@ bool variable_in_sec(struct btf_encoder *encoder, const char *name, size_t shndx
+@@ -2366,0 +2383,27 @@ bool variable_in_sec(struct btf_encoder *encoder, const char *name, size_t shndx
 +/* Never describe discarded objects or pre-LTO allocation sizes as VARs. */
-+static bool variable_has_storage(struct btf_encoder *encoder, const char *name,
-+                                size_t section, uint64_t offset, size_t size)
++static const char *variable_storage_name(struct btf_encoder *encoder, const char *name,
++                                        size_t section, uint64_t offset, size_t size,
++                                        bool scoped)
 +{
 +	uint32_t index, shndx;
 +	GElf_Sym sym;
++	const char *unique = NULL;
++	bool ambiguous = false;
 +	elf_symtab__for_each_symbol_index(encoder->symtab, index, sym, shndx) {
 +		if (shndx != section || elf_sym__type(&sym) != STT_OBJECT ||
 +		    sym.st_value != encoder->secinfo[section].addr + offset || sym.st_size != size)
 +			continue;
-+		if (!strcmp(elf_sym__name(&sym, encoder->symtab), name))
-+			return true;
++		const char *symbol = elf_sym__name(&sym, encoder->symtab);
++		if (!symbol || !*symbol)
++			continue;
++		if (!strcmp(symbol, name))
++			return symbol;
++		if (unique && strcmp(unique, symbol))
++			ambiguous = true;
++		unique = symbol;
 +	}
-+	return false;
++	/* Function-local statics have a scoped ELF name, but a short DWARF name.
++	 * Accept only one object at the exact DWARF address and allocation size. */
++	return scoped && !ambiguous ? unique : NULL;
 +}
 +
-@@ -2476,0 +2509,5 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
-+		if (!variable_has_storage(encoder, name, shndx, addr, size)) {
+@@ -2388,0 +2432 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
++		bool scoped = !var->top_level;
+@@ -2410 +2454,2 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
+-		if (!var->top_level || var->artificial || var->scope != VSCOPE_GLOBAL)
++		if ((scoped && !(encoder->encode_vars & BTF_VAR_GLOBAL)) ||
++		    var->artificial || var->scope != VSCOPE_GLOBAL)
+@@ -2476,0 +2522,14 @@ static int btf_encoder__encode_cu_variables(struct btf_encoder *encoder)
++		const char *storage_name = variable_storage_name(encoder, name, shndx, addr, size, scoped);
++		if (!storage_name) {
 +			fprintf(stderr, "Ignoring variable '%s': DWARF has no matching ELF storage\n", name);
 +			continue;
++		}
++		name = storage_name;
++		if (!btf_name_valid(name)) {
++			dump_invalid_symbol("Found invalid ELF variable name when encoding btf",
++					    name, encoder->verbose, encoder->force);
++			if (encoder->force)
++				continue;
++			return -1;
 +		}
 +

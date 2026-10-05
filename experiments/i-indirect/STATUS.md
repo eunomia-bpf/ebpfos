@@ -1719,3 +1719,50 @@ Measured movement in this step: **compiled +0 / admitted +0 / substituted +0 /
 clean running +0**; the latest complete fresh observation stays **758 / 17 /
 17 / 14**. The remaining metadata omissions and later verifier failures remain
 explicit; no unsupported type or storage size is invented.
+
+## Step 33 — include typed function-local static storage in native BTF
+
+Upstream `global_var` still skips function-local static variables. The generic
+encoder now includes these only under that feature and when their defining
+DWARF type has actual ELF object storage at the same section, address and size.
+A short scoped DWARF name acquires an ELF name only for one unique matching
+object. Top-level globals keep exact name matching; aliases, discarded storage,
+optimized size mismatches, absent types and string filters remain explicit
+omissions. No source body, BPF object or verifier rule is modified.
+
+On the frozen 260 native debug ELF: **8,815 -> 9,446 VARs (+631)**, zero
+DATASEC overlaps; the full emitted BTF passes stock BTF_LOAD in real four-vCPU
+KVM. Twelve first names from R's 53 missing-variable rows now exist, including
+`d_alloc_pseudo.anon_ops`, `inode_init_always_gfp.empty_iops` and the stored
+warning flags. **41** prior rows' names remain absent. This crosses source
+snapshots and measures metadata coverage, not verifier admissions.
+
+Two fixed C-fixture diagnostics pass on the production encoder: ordinary
+globals and two independent scoped objects have their actual shared type;
+an ambiguous ELF alias and a DWARF eight-byte object optimized into one byte
+remain omitted. The ordinary per-CPU feature does not enable scoped storage.
+The production tool's source is identical to the KVM-tested prototype. Wrapper
+syntax/version checks pass. The cached tool upgrades its recorded applied patch
+in place and the default wrapper rebuilds when that patch changes; the patch
+record is updated only after a successful tool build.
+
+Raw `results/i-static-var-btf-20261005.tar.gz` preserves the full stock KVM
+log, metadata inventory/coverage and both fixture/tool-build logs. The temporary
+prototype build and completed guest outputs are removed; production pahole and
+one small BTF diagnostic directory remain. No removed product generator is
+restored or invoked; added Python is test orchestration, product-path Python
+and regex added: **0 / 0**.
+
+M2/R image-build handoff: rebuild with the updated default encoder, refresh the
+matching-image pin and actual metadata/operation IDs, then measure the complete
+unified producer/load/substitution round. Existing pinned images are not altered
+and the detached diagnostic BTF is not used for program imports. The prior 44
+address-link failures remain cleared in the completed fresh R round; dispatch
+candidate sets are unchanged (217 sites, median 15, max 807).
+
+Measured end-to-end movement in this metadata validation: **compiled +0 /
+admitted +0 / substituted +0 / clean running +0**. Latest complete unified
+observation remains **758 / 17 / 17 / 14**. No program execution or composed gain
+is inferred from BTF metadata admission or the twelve newly available names.
+Compiled/admitted/composed counts for an image built with this new encoder are
+**unmeasured** until the matching-image unified round completes.
