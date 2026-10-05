@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Diagnostic only: load entire linked objects through stock libbpf/verifier.
+// No attachment, publication or invocation of source functions.
+#define _GNU_SOURCE
+#include <bpf/bpf.h>
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <unistd.h>
+
+static void require(int ok, const char *why)
+{
+    if (!ok) { fprintf(stderr, "LK_COMPONENT_HARNESS_FAIL %s\n", why); exit(1); }
+}
+static uint64_t now(void)
+{
+    struct timespec time;
+    require(!clock_gettime(CLOCK_MONOTONIC, &time), "clock");
+    return (uint64_t)time.tv_sec * 1000000000 + time.tv_nsec;
+}
+struct member { char *name; unsigned global, local; };
+static void inspect(struct bpf_program *program, struct member *members, unsigned count)
+{
+    struct bpf_prog_info info = {};
+    unsigned size = sizeof(info);
+    require(!bpf_obj_get_info_by_fd(bpf_program__fd(program), &info, &size), "program info");
+    unsigned n = info.nr_func_info;
+    struct bpf_func_info *functions = calloc(n, sizeof(*functions));
+    require(n && functions, "function info allocation");
+    memset(&info, 0, sizeof(info));
+    info.nr_func_info = n;
+    info.func_info = (uintptr_t)functions;
+    info.func_info_rec_size = sizeof(*functions);
+    require(!bpf_obj_get_info_by_fd(bpf_program__fd(program), &info, &size), "function info");
+    struct btf *btf = btf__load_from_kernel_by_id(info.btf_id);
+    require(btf && !libbpf_get_error(btf), "loaded BTF");
+    for (unsigned i = 0; i < info.nr_func_info; i++) {
+        const struct btf_type *type = btf__type_by_id(btf, functions[i].type_id);
+        require(type && btf_is_func(type), "BTF function");
+        const char *name = btf__name_by_offset(btf, type->name_off);
+        printf("LK_COMPONENT_FUNCTION program=%s symbol=%s linkage=%u\n",
+               bpf_program__name(program), name, btf_vlen(type));
+        for (unsigned j = 0; j < count; j++) if (!strcmp(members[j].name, name)) {
+            require(btf_vlen(type) == BTF_FUNC_GLOBAL || btf_vlen(type) == BTF_FUNC_STATIC,
+                    "source function linkage");
+            if (btf_vlen(type) == BTF_FUNC_GLOBAL) members[j].global++;
+            else members[j].local++;
+        }
+    }
+    btf__free(btf); free(functions);
+}
+static void admit(const char *path, const char *inventory)
+{
+    FILE *file = fopen(inventory, "r");
+    require(file != NULL, "member inventory");
+    struct member *members = NULL;
+    unsigned count = 0;
+    char *line = NULL;
+    size_t capacity = 0;
+    require(getline(&line, &capacity, file) > 0, "inventory header");
+    while (getline(&line, &capacity, file) > 0) {
+        char *end = strpbrk(line, "\t\r\n");
+        if (end) *end = 0;
+        require(*line != 0, "member name");
+        members = realloc(members, (count + 1) * sizeof(*members));
+        require(members != NULL, "member allocation");
+        members[count++] = (struct member){.name = strdup(line)};
+        require(members[count - 1].name != NULL, "member name allocation");
+    }
+    free(line); fclose(file);
+    require(count != 0, "source members");
+    struct bpf_object *obj = bpf_object__open_file(path, NULL);
+    require(obj && !libbpf_get_error(obj), "open object");
+    unsigned programs = 0;
+    struct bpf_program *program;
+    bpf_object__for_each_program(program, obj) programs++;
+    require(programs != 0, "programs");
+    char **logs = calloc(programs, sizeof(*logs));
+    require(logs != NULL, "log array");
+    unsigned index = 0;
+    bpf_object__for_each_program(program, obj) {
+        logs[index] = calloc(1, 1024 * 1024);
+        require(logs[index] != NULL, "verifier log");
+        require(!bpf_program__set_log_level(program, 6) &&
+                !bpf_program__set_log_buf(program, logs[index++], 1024 * 1024), "log setup");
+    }
+    uint64_t start = now();
+    int error = bpf_object__load(obj);
+    uint64_t elapsed = now() - start;
+    index = 0;
+    bpf_object__for_each_program(program, obj) {
+        printf("LK_COMPONENT_VERIFIER_BEGIN object=%s program=%s\n%s\nLK_COMPONENT_VERIFIER_END\n",
+               path, bpf_program__name(program), logs[index]);
+        bpf_program__set_log_buf(program, NULL, 0);
+        free(logs[index++]);
+        if (!error) inspect(program, members, count);
+    }
+    unsigned admitted = 0, global = 0, local = 0, copies = 0;
+    for (unsigned j = 0; j < count; j++) {
+        admitted += members[j].global || members[j].local;
+        global += members[j].global != 0; local += members[j].local != 0;
+        copies += members[j].global + members[j].local;
+        free(members[j].name);
+    }
+    printf("LK_COMPONENT_RESULT object=%s rc=%d object_programs=%u programs_loaded=%u "
+           "admitted_functions=%u global=%u static=%u member_copies=%u "
+           "verification_load_wall_ns=%llu per_call_cost=unmeasured composed_count=0 execution=not_run\n",
+           path, error, programs, error ? 0 : programs, admitted, global, local, copies,
+           (unsigned long long)elapsed);
+    free(members); free(logs); bpf_object__close(obj);
+}
+int main(int argc, char **argv)
+{
+    setbuf(stdout, NULL);
+    require(argc > 1 && argc % 2 == 1, "object/inventory argument pairs");
+    printf("LK_COMPONENT_CPUS %ld\nLK_COMPONENT_LIBBPF %s\n",
+           sysconf(_SC_NPROCESSORS_ONLN), libbpf_version_string());
+    for (int i = 1; i < argc; i += 2) admit(argv[i], argv[i + 1]);
+    puts("LK_COMPONENT_DIAGNOSTIC_DONE");
+    return 0;
+}

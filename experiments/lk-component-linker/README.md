@@ -13,6 +13,38 @@ selection, binding, load ordering and binary ELF/image checks. Build the linker
 first; `LK_LINKER` can select the executable. No direct-entry execution is
 established by package planning.
 
+Current linked-form build (Python orchestration only; C++ owns membership,
+imports, linkage and load-order planning):
+
+```sh
+python3 experiments/lk-component-linker/build-component.py \
+  --config results/i-loader-20261005/compiler-config.json \
+  --native-abi .build/r-f696-route/unified/native-abi.bc \
+  --manifest .build/m3-cpp-port/manifest.json \
+  --units .build/r-f696-route/unified/units/functions.tsv \
+  --linker .build/lk-component-linker/link \
+  --state-plugin .build/i-indirect/loader-frozen/route_globals.so \
+  --component struct:cpu_vfs_cap_data \
+  --work .build/lk-component-linker/cohort/struct:cpu_vfs_cap_data \
+  --out results/lk-linked-build
+sh experiments/lk-component-linker/run-components-kvm.sh \
+  /workspaces/canonical/20261004-f696333e3/image.bzImage \
+  results/lk-linked-load \
+  .build/lk-component-linker/cohort/struct:cpu_vfs_cap_data/linked.o \
+  results/lk-linked-build/inventory.tsv
+```
+
+The loader accepts repeated object/inventory pairs and attempts each whole
+object. It records raw refusal or loaded kernel function BTF, counts unique
+source members separately from copies, and closes objects afterwards. This is
+admission diagnostics only: no attachment/publication, source invocation or
+BusyBox run. A failed object is not a successfully admitted component. Build
+summaries keep admission, running and cost fields null until measured. Temporary
+bitcode/failed objects and the guest rootfs are removed; `--keep-final-ir` retains
+the last diagnostic bitcode when investigating a failure. Use matching images
+and the existing C++ recipe; the pinned image currently lacks the compiler's
+fault service, and general cross-component L1 import emission remains open.
+
 `python3 experiments/lk-component-linker/test-imports.py` now orchestrates the
 C++ binary controls instead of importing retired Python producers. It accepts
 `--linker` and `--btf-versions` for separately built tools.

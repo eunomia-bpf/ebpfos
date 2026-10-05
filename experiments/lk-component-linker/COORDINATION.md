@@ -3,6 +3,32 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/S/I/U/M3 linked-form handoff (2026-10-05):** the orchestration-only
+`build-component.py` runs R/I's real C++ entry, publication and lowering recipe
+around C++ manifest selection/unit assembly. Consume `entries.tsv`, `pairs.tsv`,
+`layout.tsv`, `calls.tsv` and the surviving linked object. Python emits no code
+or component plan. Five complete two-member canonical M3 groups were attempted;
+only `struct:cpu_vfs_cap_data` opens, with two programs. Member placement is
+8 global/0 static across the four groups reaching linking; explicit joins 0
+(unmodelled native effects unresolved). Capability duplication is planned 3/2,
+not a kernel-loaded measurement or a measured copy/L1 choice.
+
+`struct:ptdesc` binds the allocator to `struct:alloc_context` but still needs
+L1 component-call emission. Its extern refusal is correct; do not route it
+back to native. The other groups stop on two x86 constraints and one entry ABI.
+The new C++ declaration-debug fix (`b1343e5b`) preserves extern FUNC source BTF
+through body deletion/cloning; both extraction paths and existing integration
+controls pass. It does not implement pending L1 imports or add admission.
+
+Exact capability ELF, four-vCPU canonical image `77679238...`, Linux 7.1.8 #1,
+libbpf 1.8: **0 programs loaded / 0 functions admitted**, resolving
+`bpf_ebpfos_component_fault` fails before verification (load wall 7.999 ms).
+This matches M2's current 546-root leading hub; R/S/I need one matching fault
+interface. The ten sample sources are also 0 admitted in M2's current
+per-function census; plugin snapshots differ, so no paired delta is claimed.
+Raw `results/lk-cpp-entry-cohort-20261005/`. Per-call costs unmeasured, linked
+BusyBox composed 0, full linked cohort unmeasured. No deleted producer used.
+
 **R/P/I scope-policy handoff (2026-10-05):** member classification previously
 ran only when `--scope-joins` was requested. Without that report, caller-held
 preemption/RCU openers stayed global and the stock verifier lost their effects

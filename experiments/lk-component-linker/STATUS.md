@@ -6,6 +6,68 @@ BusyBox measurements below used the former generated-route/ftrace pipeline and
 remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
 checks the direct-entry toolchain; the full linked cohort remains unfinished.
 
+## Actual linked typed-export pipeline (2026-10-05)
+
+`build-component.py` orchestrates the existing C++ compiler recipe around
+`link.cpp`. C++ selects complete M3 membership, resolves imports, merges units,
+chooses member linkage and supplies admission-root/export tables. Python only
+runs those tools and reports their output; it does not generate source, IR,
+contracts, member sets or bindings. Each selected member receives I's real
+native entry/publication once before component assembly and BPF codegen.
+The driver preserves C++-selected global members/roots through R's normal
+internalization pass and checks the resulting libbpf program names.
+
+Five complete two-member M3 components from the canonical 1,031-function set
+were built with I's frozen `results/i-loader-20261005/compiler-config.json`
+recipe, LLVM **18.1.3**. Four reach member placement: **8 global / 0 static**;
+host object inspection uses libbpf **1.3**, the guest uses **1.8**. The fifth
+fails entry emission first. No explicit scope joins are reported in
+this sample; unmodelled native effects remain unresolved.
+
+| Component | Actual first outcome |
+| --- | --- |
+| `struct:cpu_vfs_cap_data` | One ELF opens with two stock fentry programs and two source members |
+| `struct:ptdesc` | BPF codegen succeeds; libbpf refuses the still-pending allocator component import |
+| `struct:_fpx_sw_bytes` | BPF codegen rejects x86 `{cx}` output constraint |
+| `struct:fpu` | BPF codegen rejects x86 `{ax}` input constraint |
+| `struct:mmu_gather_batch` | Entry emission refuses `native_argument_count` |
+
+The capability member `get_vfs_caps_from_disk` is reachable from both entries:
+planned source copies **3 / 2 unique members = 1.5**. Its body occurs once in
+the ELF; loaded duplication and copy-versus-L1 call cost are **unmeasured**.
+No placement decision is claimed for that shared member. `ptdesc` resolves
+`__alloc_frozen_pages_noprof` to `struct:alloc_context` with its manifest
+contract; L1 import emission is still missing, so it must not become a native
+kfunc silently. Its host-open refusal is expected, not repaired by BTF recovery.
+
+Extraction did expose a separate compiler bug: LLVM body deletion/module
+cloning discard function debug attachments. C++ now preserves outside source
+signatures as declaration records, removing definition-only flags/compile-unit
+ownership. Actual BPF objects from both extraction paths contain extern FUNC
+BTF with the original scalar prototype and open through libbpf. This fix
+changes no executable instructions and claims no canonical admission gain.
+Import, typed-root, state, scope-policy and dependency/SCC controls pass.
+
+The exact capability ELF was attempted in **four-vCPU / 3-GiB KVM** on pinned
+Linux **7.1.8 #1**, image SHA-256
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`, guest libbpf
+**1.8**. Native BTF resolution fails on `bpf_ebpfos_component_fault` before any
+stock-verifier program attempt. **Programs loaded 0 / admitted functions 0**
+for the attempted two-member component. Object-load wall time is **7.999 ms**,
+including failed BTF resolution; it is not verifier time. No source execution,
+publication or timing was attempted. **Per-call costs unmeasured / linked
+BusyBox composed 0; full linked cohort running count unmeasured.**
+
+Raw `results/lk-cpp-entry-cohort-20261005/`: `measured/` holds the five final
+builds, `kvm/` the matching-image load, and `per-function-comparison.json` joins
+all ten source names to M2's current stock-load census. That census admits
+**0/10** of these sources with the per-function recipe; this is context from a
+different frozen plugin snapshot, not a paired gain. Earlier failed metadata
+and host-open attempts remain recorded. M2 now identifies the same fault
+service as the leading resolve hub (546 roots). No removed generator restored,
+copied or called. Failed objects and temporary bitcode are removed; one build
+directory per component is reused.
+
 ## Apply scope member policy without a report flag (2026-10-05)
 
 Caller-held explicit preemption/RCU members previously became static only when
