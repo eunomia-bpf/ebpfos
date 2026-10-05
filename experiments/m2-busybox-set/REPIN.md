@@ -8,7 +8,7 @@ cohort (**106,990 calls**). The previous 1,031-function cohort is archived in
 `cohorts/1031-f696333e3/`; its counts are not comparable to this new denominator.
 
 Retained inputs: image.bzImage, linked-ir.bc, linker.map, vmlinux, vmlinux.btf,
-kernel.config, System.map, inventory/functions.tsv, native-addresses.tsv,
+kernel.config, System.map, inventory/functions.tsv, native-symbols.tsv,
 feature-bits.tsv, koperation-ids.tsv and the unchanged cc0b libbpf archive.
 The fault service and both typed-lease functions are present in BTF. The
 fault kfunc requires a non-sleepable FENTRY component; set the component
@@ -42,3 +42,21 @@ The full classes and original diagnostics are under
 R, I, S, P, U, Q, V and LK: rebuild once against this pin, then bind all
 accepted objects together. Compatibility loading established no substitution
 or compiled BusyBox calls; end-to-end running and its change are unmeasured.
+
+## Symbol input correction
+
+Use the `native_addresses` path in canonical.json: `native-symbols.tsv`.
+This is the matching-image System.map inventory emitted by R's C++
+`runtime/native_symbols.cpp` (`b4dfa949`), with ambiguous targets and absolute
+assembly constants excluded. The original raw `native-addresses.tsv` is retained
+for historical diagnostics; its duplicate `_XFER` values stop direct splitter
+consumers. Do not use it as the current compiler input. The corrected table
+has 33,353 unique symbols and matches R's current build input exactly. The
+splitter now reads all 20,943 IR definitions successfully. No image/IR change,
+new cohort or admission gain comes from this metadata correction.
+
+The fresh matching-image build is underway at
+`results/r-unified-de109-20261005/`; the 177-root snapshot emits 117 objects.
+These are compiler outcomes, with no completed unified admission or BusyBox
+binding run yet. Measurement snapshot:
+`results/m2-measurement-handoff-20261005/fresh-build/`.

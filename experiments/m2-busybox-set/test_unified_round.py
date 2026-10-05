@@ -148,6 +148,27 @@ class UnifiedReportTest(unittest.TestCase):
                          [{'callee': 'live_state', 'functions': 1,
                            'failure': 'missing_extern_variable_btf'}])
 
+    def test_runtime_call_link_failure_does_not_lose_emitted_object_credit(self):
+        build = [{'function': name, 'stage': stage, 'reason': reason}
+                 for name, stage, reason in [('one', 'built', ''), ('two', 'built', ''),
+                                            ('failed', 'link', 'opt: invalid module')]]
+        rows = REPORT['build_outcomes'](build)
+        names = [r['function'] for r in rows]
+        before, old_summary = REPORT['checkpoint'](rows, names)
+        loads = [{'function': 'one', 'accepted': '1', 'failure': ''},
+                 {'function': 'two', 'accepted': '0', 'failure': 'libbpf_load_or_diagnostic',
+                  'detail': "libbpf: prog 'entry': failed to relocate calls: -4005"}]
+        after, summary = REPORT['stock_checkpoint'](rows, names, loads, LOG + 'F_GUEST_END\n')
+        _, movement = REPORT['compare_rounds'](after, summary, before, old_summary)
+        self.assertEqual(summary['compiler_emitted'], 2)
+        self.assertEqual(movement['compiler_candidates_after'], 2)
+        self.assertEqual(movement['compiler_lost'], [])
+        self.assertEqual(after[1]['first_failure_stage'], 'link')
+        legacy = [{k: v for k, v in r.items() if k != 'compiler_emitted'} for r in after]
+        _, movement = REPORT['compare_rounds'](after, summary, legacy, summary)
+        self.assertEqual(movement['compiler_candidates_before'], 2)
+        self.assertIsNone(summary['running'])
+
     def test_verifier_diagnostics_split_the_other_class_without_changing_stage(self):
         messages = {
             "arg#0 reference type('UNKNOWN ') size cannot be determined: -22": "btf_argument_type_incomplete",

@@ -946,3 +946,41 @@ Stock-load checkpoint `c3cbc63f3aec`; raw `results/m2-repin-de109-20261005/repor
 Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-de109-20261005/report/python/restored.tsv`.
 Full classes and per-function outcomes: `results/m2-repin-de109-20261005/report/summary.json`, `results/m2-repin-de109-20261005/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
+
+## Symbol inventory and emission accounting, 2026-10-05
+
+The C++ native-symbol inventory from the new pin's System.map is persisted as
+`native-symbols.tsv`, and canonical.json now selects it. The original raw nm
+list aborts the splitter with `ambiguous native address for _XFER`; the corrected
+inventory excludes ambiguous targets and assembly constants, has 33,353 unique
+symbols, matches R's table byte-for-byte, and parses all 20,943 IR definitions.
+The old raw symbol table remains available; image, IR and 1,015-root trace are
+unchanged. Same-cohort metadata publishing no longer creates a cohort archive.
+
+The reporter carries compiler emission through runtime link failures. Reparse
+of the completed actual KVM reload preserves **784 emitted / 7 admitted /
+362 resolve / 414 verifier / 1 runtime link**; emitted and admitted movement
+**+0 / +0**, running and its delta unmeasured. A libbpf call-relocation failure
+cannot make an emitted object a compiler loss. 38 reporter tests pass; no deleted
+Python path has reappeared (0/82). Code generation remains in C++.
+
+R's new matching-image build has a partial snapshot of **177/1,015** final
+compiler outcomes, with **117 emitted / 48 codegen / 11 entry / 1 lower** and
+838 pending build. There is no new admission or composition result. Raw
+`results/m2-measurement-handoff-20261005/`; partial first-stage table follows.
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| codegen | <inline asm>:1:2: error: invalid register/token name (8); call_argument_limit (7); native_entry_stack_arguments (7); … | 48 |
+| entry | native_btf_function_count_0 (6); native_argument_count (4); native_parameter_type (1) | 11 |
+| lower | opt: /workspaces/repository/.build/r-de109-route/unified/units/units/11160.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 1 |
+| Pending build | No compiler outcome yet | 838 |
+| Pending guest | Compiler candidate; no guest outcome | 117 |
+
+Compiler checkpoint `b4dfa9495a67`; raw `results/m2-measurement-handoff-20261005/fresh-build`. No completed KVM BusyBox oracle. Admission and execution are unmeasured.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-measurement-handoff-20261005/fresh-build/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-measurement-handoff-20261005/fresh-build/summary.json`, `results/m2-measurement-handoff-20261005/fresh-build/end-to-end.tsv`.
+Arena compat provides isolation, not verification.

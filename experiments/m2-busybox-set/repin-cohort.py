@@ -18,6 +18,8 @@ def main():
     parser.add_argument('--trace', type=Path, required=True)
     parser.add_argument('--inventory', type=Path, required=True)
     parser.add_argument('--kernel-commit', required=True)
+    parser.add_argument('--native-addresses', type=Path,
+                        help='C++ matching-image symbol inventory to retain on the PVC')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--publish', action='store_true')
     args = parser.parse_args()
@@ -39,6 +41,8 @@ def main():
     if unjoined:
         raise RuntimeError('executed functions absent from matching IR: ' + str(unjoined))
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.native_addresses:
+        shutil.copyfile(args.native_addresses, pin / 'native-symbols.tsv')
     table = args.out / 'canonical-executed.tsv'
     with table.open('w', newline='') as stream:
         writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
@@ -51,6 +55,8 @@ def main():
               'config': 'kernel.config', 'feature_bits': 'feature-bits.tsv',
               'native_addresses': 'native-addresses.tsv', 'koperation_ids': 'koperation-ids.tsv',
               'libbpf_static': 'libbpf-current-cc0b.a'}
+    if (pin / 'native-symbols.tsv').exists():
+        fields['native_addresses'] = 'native-symbols.tsv'
     manifest = {'cohort': pin.name, 'functions': table.name, 'count': len(counts),
                 'trace_events': sum(counts.values()), 'trace': str(raw / 'trace.txt'),
                 'kernel_gitlink': args.kernel_commit,
@@ -66,10 +72,12 @@ def main():
         'cpu_entries': cpus, 'unmatched': unjoined, 'overruns': 0, 'dropped': 0}, indent=2) + '\n')
     if args.publish:
         previous = json.loads((LANE / 'canonical.json').read_text())
-        archive = LANE / 'cohorts' / f"{previous['count']}-{previous['kernel_gitlink'][:9]}"
-        archive.mkdir(parents=True, exist_ok=True)
+        if previous['cohort'] != manifest['cohort']:
+            archive = LANE / 'cohorts' / f"{previous['count']}-{previous['kernel_gitlink'][:9]}"
+            archive.mkdir(parents=True, exist_ok=True)
+            for filename in ('canonical.json', 'canonical-executed.tsv'):
+                shutil.copyfile(LANE / filename, archive / filename)
         for filename in ('canonical.json', 'canonical-executed.tsv'):
-            shutil.copyfile(LANE / filename, archive / filename)
             shutil.copyfile(args.out / filename, LANE / filename)
     print(f"cohort={len(counts)} calls={sum(counts.values())} pin={pin}")
 

@@ -70,7 +70,8 @@ def build_outcomes(rows):
         result.append({"function": row["function"],
                        "first_failure_stage": stage if stage != "built" else "",
                        "first_failure": row["reason"] if stage != "built" else "",
-                       "detail": row["reason"]})
+                       "detail": row["reason"],
+                       "compiler_emitted": "1" if stage == "built" else "0"})
     return result
 
 
@@ -198,8 +199,12 @@ def compare_rounds(outcomes, summary, previous, previous_summary):
     def candidates(rows):
         if any(row.get("pending_stage") == "build" for row in rows):
             return None
-        return {row["function"] for row in rows if not row["first_failure_stage"] or
-                row["first_failure_stage"] in ("open", "resolve", "load", "substitute", "workload")}
+        return {row["function"] for row in rows if row.get("compiler_emitted") == "1" or
+                (row.get("compiler_emitted", "") == "" and
+                 (not row["first_failure_stage"] or
+                  row["first_failure_stage"] in ("open", "resolve", "load", "substitute", "workload") or
+                  row["first_failure_stage"] == "link" and
+                  row["first_failure"] == "libbpf_call_relocation"))}
     old_candidates, new_candidates = candidates(previous), candidates(outcomes)
     comparable = old_candidates is not None and new_candidates is not None
     movement = {"changed_functions": len(changes),
@@ -239,12 +244,15 @@ def checkpoint(rows, names):
     if len(by_name) != len(rows) or by_name.keys() - set(names):
         raise ValueError("checkpoint has duplicate or noncanonical functions")
     outcomes = []
+    has_emission = any("compiler_emitted" in source for source in rows)
     for name in names:
         source = by_name.get(name, {})
         row = {"function": name,
                "first_failure_stage": source.get("first_failure_stage", ""),
                "first_failure": source.get("first_failure", ""),
                "detail": source.get("detail", "")}
+        if has_emission:
+            row["compiler_emitted"] = source.get("compiler_emitted", "")
         stage = row["first_failure_stage"]
         if stage and stage not in STAGES:
             raise ValueError(f"unknown first stage: {stage}")
@@ -253,10 +261,13 @@ def checkpoint(rows, names):
         row["pending_stage"] = ("build" if name not in by_name else
                                 "load" if not stage else "")
         outcomes.append(row)
-    return outcomes, {"running": None, "cohort_size": len(names),
+    summary = {"running": None, "cohort_size": len(names),
                       "pending_build": len(names) - len(rows),
                       "pending_guest": sum(r["pending_stage"] == "load" for r in outcomes),
                       "clusters": failure_clusters(outcomes)}
+    if has_emission:
+        summary["compiler_emitted"] = sum(r["compiler_emitted"] == "1" for r in outcomes)
+    return outcomes, summary
 
 
 def open_checkpoint(rows, names, opens):
@@ -374,8 +385,11 @@ def summarize(rows, names, log):
                 stage, reason = "workload", "native_fallback"
             elif not workload_ok:
                 stage, reason = "workload", "output_or_guest_failure"
-        outcomes.append({"function": name, "first_failure_stage": stage,
-                         "first_failure": reason, "detail": row.get("detail", "")})
+        outcome = {"function": name, "first_failure_stage": stage,
+                   "first_failure": reason, "detail": row.get("detail", "")}
+        if "compiler_emitted" in row:
+            outcome["compiler_emitted"] = row["compiler_emitted"]
+        outcomes.append(outcome)
     return outcomes, {
         "running": sum(not r["first_failure_stage"] for r in outcomes),
         "cohort_size": len(names), "substituted": len(enabled),

@@ -170,3 +170,15 @@ onto the new canonical table and leave unbuilt roots pending. Rebuild and
 compose the new cohort before reporting end-to-end running. Call-relocation
 failures belong to `link`, before verification. Import hub reports include
 both function and variable BTF names.
+
+The cohort publisher's optional `--native-addresses SYMBOLS_TSV` retains the
+matching C++ symbol inventory as `native-symbols.tsv`. Consumers follow the
+manifest's `native_addresses` field. It excludes ambiguous symbols instead of
+assigning an arbitrary native address. Re-publishing derived metadata for the
+same cohort preserves its table rather than creating a new cohort archive.
+
+`--build` preserves `compiler_emitted` through later loader outcomes. A failed
+libbpf call relocation is a link-stage loss after emission; it cannot erase
+credit for the existing object. Round comparisons still separate compilation,
+admission and running, and leave partial totals unknown. Retained older reports
+without the emission field recognize the recorded libbpf relocation class.
