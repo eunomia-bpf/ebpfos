@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import unified_cohort as pipeline
 
@@ -61,6 +62,31 @@ class GuestReportingTest(unittest.TestCase):
             pipeline.run_guest(self.cfg, self.work, self.out, 'load_command')
         self.assertEqual(caught.exception.returncode, 7)
         self.assertIsNone(json.loads((self.out / 'diagnostic-report.json').read_text())['running'])
+
+
+class AuthorityImageTest(unittest.TestCase):
+    def test_final_authority_and_fields_use_runtime_btf_but_bootstrap_uses_source(self):
+        with tempfile.TemporaryDirectory(prefix='r-authority-image-') as directory:
+            work = Path(directory)
+            units = work / 'units'
+            units.mkdir()
+            (units / 'functions.tsv').write_text('id\tfunction\tunit\n0\texample\t\n')
+            (work / 'cohort.tsv').write_text('function\nexample\n')
+            cfg = dict(input='source.bc', btf='source-vmlinux',
+                       runtime_btf='executed-vmlinux', cohort=work / 'cohort.tsv',
+                       splitter='splitter', native_addresses='addresses.tsv',
+                       native_btf_functions='functions.txt', cut_authority='authority',
+                       program_type='TRACING', field_ownership='ownership.tsv')
+            for expected in ('executed-vmlinux', 'source-vmlinux'):
+                with self.subTest(expected=expected), patch.object(pipeline, 'execute') as execute:
+                    pipeline.extract(cfg, work, work)
+                    authority = [call.args[0] for call in execute.call_args_list
+                                 if call.args[0][0] == 'authority']
+                    self.assertEqual(len(authority), 2)
+                    self.assertEqual(authority[0][1], expected)
+                    self.assertEqual(authority[1][1:3], ['--field-declarations', expected])
+                    self.assertEqual(cfg['btf'], 'source-vmlinux')
+                cfg.pop('runtime_btf', None)
 
 
 if __name__ == '__main__':

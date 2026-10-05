@@ -147,7 +147,7 @@ def extract(cfg, work, out):
         if cfg.get('cut_authority'):
             program_type = cfg['program_type']
             authority = work / 'native-authority.tsv'
-            command = [cfg['cut_authority'], cfg['btf'], units / 'bindings.tsv',
+            command = [cfg['cut_authority'], cfg.get('runtime_btf', cfg['btf']), units / 'bindings.tsv',
                        work / 'native-imports.inc', authority,
                        str(cfg.get('cut_authority_max_entries', 256)),
                        '--program-type', program_type]
@@ -174,7 +174,7 @@ def extract(cfg, work, out):
                     timeout=cfg.get('extract_timeout', 900))
         if cfg.get('cut_authority'):
             if cfg.get('field_ownership'):
-                execute([cfg['cut_authority'], '--field-declarations', cfg['btf'],
+                execute([cfg['cut_authority'], '--field-declarations', cfg.get('runtime_btf', cfg['btf']),
                          units / 'functions.tsv', cfg['field_ownership'],
                          out / 'field-declarations.tsv', out / 'field-load',
                          program_type], out / 'field-declarations.log')

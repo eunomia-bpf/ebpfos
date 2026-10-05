@@ -15,22 +15,30 @@ A JSON configuration supplies:
   executable and its matching-image inputs; optional `split_args` adds its
   documented flags. The driver joins the C++ inventory to cohort names and
   passes selected numeric IDs back to that executable.
-- Optional `cut_authority` and required `program_type` (`SYSCALL` or
+- Optional `cut_authority` and required `program_type` (`SYSCALL`, `TRACING` or
   `RAW_TRACEPOINT`) make a provisional cut, run U's C++ BTF authority tool,
   then re-cut with its permitted native imports. `prepare_unified.py
   --build-cut-authority --program-type RAW_TRACEPOINT` builds both the
   splitter and authority tool from one pinned C++ revision. Optional
   `field_ownership` makes the same C++ tool emit per-program field files from
   the final cut; the guest receives their directory as `UNIFIED_FIELD_DECLS`.
-  The raw tracepoint hook currently has no generated native kfunc set, so its
-  authority report retains source bodies for those calls.
+  `run_native_round.py` passes the C++ generated syscall or tracing import
+  include to normal Kbuild, resolves authority again against the instrumented
+  image and rebuilds if that include changes. Tracing authority also consumes
+  the C++ non-sleeping inventory. Unavailable imports remain counted at
+  extraction; generated registration does not bypass effect/lifetime rules.
+  `runtime_btf`, when present, supplies authority and field declarations;
+  `btf` stays the frozen source ABI. Bootstrap extraction has no runtime BTF
+  and uses the source image. Five host orchestration tests cover this split
+  and failed-guest reporting; they make no verifier or execution claim.
+  The raw tracepoint hook has no generated native kfunc set, so its authority
+  report retains source bodies for those calls.
 - `prepare_unified.py --build-btf-tools` builds that same splitter and BTF
   inventory executable without enabling the provisional authority re-cut.
-  Native-bound rounds use this mode: inventorying the final image must not
-  silently change which per-function units are compiled. The earlier filter
-  retained large native callee closures and reduced one build to 150 objects
-  instead of the full-cut 743. `--build-cut-authority` remains an explicit
-  selection of that separate experiment.
+  The completed a306 round used this inventory-only mode. The authority
+  re-cut is explicit: it can reduce compiler coverage by retaining otherwise
+  unavailable callee bodies. Every selected root stays in the outcome table;
+  report that extraction barrier as well as measured admissions and execution.
 - Optional `provider_coverage` (with `cut_authority`) points to a prior
   matching-image coverage TSV or direct guest verdict table. A guest
   `verified=pass` implies a built object. After the native authority cut,
@@ -134,9 +142,9 @@ shell. It receives `UNIFIED_OBJECTS`, `UNIFIED_BUILD_TABLE`, `UNIFIED_COHORT`, `
 `UNIFIED_ENTRY_REPORTS`, `UNIFIED_COMPILER_CONFIG` and
 `UNIFIED_OUT` and `UNIFIED_OUTCOMES`. S's runner must consume those exact objects, use the direct L1
 entry, load every built candidate in the matching four-vCPU KVM guest and
-compose all accepted candidates together. No guest command is configured for
-the incomplete direct-entry integration; the driver reports execution as
-unmeasured instead of reusing redirection counts. Configurations marked
+compose all accepted candidates together. The native-round driver builds
+the compiler-generated bindings and generic owner into the matching source
+image, then loads and composes the same objects on that image. Configurations marked
 `entry_mode: native` cannot enter the context guest: those objects preserve
 the compiler ABI but are not callable L1 context programs. A round rejects
 this mismatch before extraction.
@@ -224,8 +232,8 @@ emits an object through the corrected sequence. The intermediate order-only
 attempt was stopped after finding the fentry cause and is explicitly marked
 incomplete at `results/r-unified-lowering-order-20261005/INCOMPLETE.md`.
 
-No direct-entry cohort guest has run. Accepted, loaded, running, compiled-call
-and fallback counts remain unmeasured. The last completed diagnostic
+At that compiler-only checkpoint, accepted, loaded, running, compiled-call
+and fallback counts were unmeasured. The preceding diagnostic
 redirection KVM measurement remains **31 composed / 29 exercised / 792 compiled
 calls / zero fallbacks**, identical BusyBox output:
 `results/r-native-object-route-20261005.tar.gz` (`final/console.log`). Those historical
@@ -263,8 +271,8 @@ Entry modes are explicit:
   entry emission. Each object retains the actual `ebpfos_function_entry`
   and a separate `ebpfos_program` in `fentry/<native-function>`. Both exports
   and the license survive private ABI packing and dead-code elimination.
-  Its import authority must use `TRACING`; the current authority tool supports
-  only syscall/raw-tracepoint selectors and cannot yet re-cut for this mode.
+  Its import authority uses `TRACING`; the C++ authority tool and native-round
+  Kbuild integration now support that selector.
 
 For `typed-export`, the tracing program is solely the stock verifier's load
 entry, loaded against its matching native BTF function and never attached.
@@ -274,7 +282,8 @@ Python records those values without interpreting the signature. Preparation
 also builds the C++ native binding pass for the matching kernel build. See
 the [typed-export proposal](README.md#compiler-proposal-for-native-typed-exports)
 and [S's implemented interface](README.md#implemented-btf-marshalling-interface-s).
-The guest command remains unset until that kernel interface lands.
+`run_native_round.py` uses this implemented interface for the completed
+native-bound rounds in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 The end-to-end `running` count requires installation, a positive per-function
 compiled-call counter, zero native fallbacks and equal completed workload
@@ -292,11 +301,29 @@ decoded log; recovered payloads must pass gzip CRC validation. Missing or
 corrupt verdicts still remain pending. The original failed driver log is
 retained. First-stage totals, including pending stages for checkpoints, are
 written automatically as `report/first-stage-counts.json`.
+The native-round driver also includes these totals and `first_divergence`
+in its printed result and `round-summary.json`, covering the entire cohort.
+Admission comes from the stock guest, separately from composition reloads.
+After interrupted final-image extraction, `run_native_round.py
+--reuse-native-build` resumes from the work directory's frozen
+`source-config.json`, retaining the native build and bootstrap table. It
+reruns image resolution and extraction; a changed generated authority include
+still triggers normal Kbuild. `--report-only` remains a completed-evidence
+replay with no build or boot.
 
-The [completed a306 round](NATIVE-COHORT.md#latest-completed-round-a306306fe-2026-10-05)
+The [completed a306 round](NATIVE-COHORT.md#completed-round-a306306fe-2026-10-05)
 is **758 built / 17 admitted and bound / 15 exercised / 14 clean running**,
 989 compiled calls, 17 fallbacks and identical BusyBox stdout in real
 four-vCPU KVM. Its 49 reporting tests include interrupted-console recovery.
+
+The [completed 260 round](NATIVE-COHORT.md#latest-completed-round-26081f95a-2026-10-05)
+uses the generated tracing-import table: **143 built / 22 admitted and bound /
+19 exercised / 18 clean running**, 6,629 compiled calls, 17 fallbacks and
+identical BusyBox stdout in real four-vCPU KVM. All 991 selected roots remain
+accounted for, including 812 unavailable imports at extraction (808 first
+blocked by `write_ibpb`). This is a changed cohort/compiler/cut configuration,
+not a paired gain over a306. Raw results are archived; the authority-image
+selection regression is covered by five host orchestration tests.
 
 The prepared recipe runs `ebpfos-native-globals,globaldce,verify` after
 indirect lowering and before V's BTF recovery and private ABI/constant-table

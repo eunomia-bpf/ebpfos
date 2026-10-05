@@ -12,6 +12,17 @@ from unified_cohort import prepare_abi, require_guest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def summarize_round(admission, composition, report):
+    """Include the complete cohort's stages in the round's printed result."""
+    return {**composition,
+            'accepted': admission['accepted'],
+            'stock_load_attempted': admission['load_attempted'],
+            'first_stage_counts': report['first_stage_counts'],
+            'first_divergence': report['first_divergence'],
+            'trace_calls': report['trace_calls'],
+            'native_imports': report['native_imports']}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
@@ -20,17 +31,20 @@ def main():
     parser.add_argument('--btf-tool', type=Path, required=True)
     parser.add_argument('--report-only', action='store_true',
                         help='replay completed guest evidence without rebuilding or booting')
+    parser.add_argument('--reuse-native-build', action='store_true',
+                        help='resume final-image extraction using this work directory\'s frozen source recipe')
     args = parser.parse_args()
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     units = work / 'unified'
     units.mkdir(exist_ok=True)
-    config = out / 'compiler-config.json' if args.report_only else args.config
+    source_config = work / 'source-config.json'
+    config = (out / 'compiler-config.json' if args.report_only else
+              source_config if args.reuse_native_build else args.config)
     cfg = json.loads(config.read_text())
     require_guest(cfg, 'load_command')
-    source_config = work / 'source-config.json'
-    if not args.report_only:
+    if not args.report_only and not args.reuse_native_build:
         cfg = prepare_abi(cfg, units, out)
         source_config.write_text(json.dumps(cfg, indent=2) + '\n')
     compiler = Path(cfg['entry_plugin']).parent
@@ -44,16 +58,17 @@ def main():
     if not args.report_only:
         include = None
         if cfg.get('cut_authority') and cfg.get('program_type') in ('SYSCALL', 'TRACING'):
-            bootstrap = work / 'authority-bootstrap'
-            bootstrap_out = out / 'authority-bootstrap'
-            run('runtime/unified_cohort.py',
-                ['--config', source_config, '--work', bootstrap,
-                 '--out', bootstrap_out, '--phase', 'extract'], 'authority-bootstrap.log')
             include = work / 'authority-bootstrap.inc'
-            shutil.copyfile(bootstrap / 'native-imports.inc', include)
-            shutil.copyfile(bootstrap / 'native-authority.tsv',
-                            bootstrap_out / 'native-authority.tsv')
-            shutil.rmtree(bootstrap)
+            if not args.reuse_native_build:
+                bootstrap = work / 'authority-bootstrap'
+                bootstrap_out = out / 'authority-bootstrap'
+                run('runtime/unified_cohort.py',
+                    ['--config', source_config, '--work', bootstrap,
+                     '--out', bootstrap_out, '--phase', 'extract'], 'authority-bootstrap.log')
+                shutil.copyfile(bootstrap / 'native-imports.inc', include)
+                shutil.copyfile(bootstrap / 'native-authority.tsv',
+                                bootstrap_out / 'native-authority.tsv')
+                shutil.rmtree(bootstrap)
 
         def build_native():
             run('runtime/build_native_cohort.py',
@@ -61,7 +76,8 @@ def main():
                  '--registry-plugin', compiler / 'route_registry.so',
                  *(['--imports-include', include] if include else [])], 'native-driver.log')
 
-        build_native()
+        if not args.reuse_native_build:
+            build_native()
         native = work / 'native/kernel-build'
         runtime_config = work / 'runtime-config.json'
         for attempt in range(3 if include else 1):
@@ -103,10 +119,10 @@ def main():
          '--canonical-manifest', cfg['canonical_manifest'], '--revision', revision,
          '--out', out / 'report', '--cut-functions', units / 'units/functions.tsv',
          '--cut-bindings', units / 'units/bindings.tsv'], 'report-driver.log')
-    summary = json.loads((composed / 'load-summary.json').read_text())
-    summary['stock_load_attempted'] = json.loads((out / 'load-summary.json').read_text())['load_attempted']
+    admission = json.loads((out / 'load-summary.json').read_text())
+    composition = json.loads((composed / 'load-summary.json').read_text())
     report = json.loads((out / 'report/summary.json').read_text())
-    summary.update(trace_calls=report['trace_calls'], native_imports=report['native_imports'])
+    summary = summarize_round(admission, composition, report)
     (out / 'round-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)
 

@@ -1,7 +1,7 @@
 # Generic native cohort owner
 
-Latest measurement: [a306 round](#latest-completed-round-a306306fe-2026-10-05),
-**14 clean running / 17 bound / 15 exercised**, with 17 counted fallbacks.
+Latest measurement: [260 round](#latest-completed-round-26081f95a-2026-10-05),
+**18 clean running / 22 bound / 19 exercised**, with 17 counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -211,7 +211,7 @@ The restoration snapshot found zero of the 82 removed Python paths present.
 compiled 743 -> 730; admitted 10 -> 12.** Cohort, image and compiler changed
 from c58, so these are successive measurements rather than paired gains.
 
-## Latest completed round: a306306fe, 2026-10-05
+## Completed round: a306306fe, 2026-10-05
 
 Frozen `/workspaces/canonical/20261005-a306306fe/`: **1,020 functions /
 108,363 source trace events**, LLVM 18.1.3, committed C++ snapshot `0a66e466`.
@@ -270,7 +270,7 @@ other/interleaved verifier 174, missing variable BTF 53, typed-container
 offsets 49. Variable-BTF failures fall from 297 to 53; the native import
 permission cluster is now the largest admission barrier.
 
-Raw `results/r-unified-a306-20261005/`: `build.tsv`, `stock-loads.tsv`,
+Raw `results/r-unified-a306-20261005.tar.gz`: `build.tsv`, `stock-loads.tsv`,
 `guest-wire.log`, `guest.log`, `composed/guest.log`, actual commands/hashes,
 `round-summary.json`, `report/first-stage-counts.json`, `report/end-to-end.tsv`.
 The first host decode stopped after the completed stock guest: RCU warnings
@@ -285,3 +285,105 @@ present. No generator was restored or invoked.
 11 -> 14 (+3).** Cohort, image metadata and compiler changed; this is not a
 paired gain. Compiled-call totals 1,241 -> 989 reflect different measured
 windows, not lost-call evidence. Native fallbacks remain 17.
+
+## Latest completed round: 26081f95a, 2026-10-05
+
+Frozen `/workspaces/canonical/20261005-26081f95a/`: **991 functions /
+106,078 source trace events**, kernel
+`26081f95a6968db2e97d83665eb1436755f3baf5`, LLVM 18.1.3 and C++ snapshot
+`17f92ccf`. This round integrates U's generated tracing-import authority
+through normal native Kbuild (`073d922a`). Source ABI and cohort remain frozen;
+the actual instrumented image supplies BTF, native addresses and KOperation IDs.
+Later S/I/U changes and later canonical pins are excluded.
+
+The executed image is
+`.build/r-260-route/native/kernel-build/arch/x86/boot/bzImage`, SHA-256
+`2c04bcab871fb53b8f7239be0351d7d769e3aca05d0d52c0e5628ce6db01cbc9`.
+It contains the generated native bridges, generic owner and 27 eligible
+tracing imports. Its BTF-derived authority include matches the bootstrap
+include byte for byte. It differs from the uninstrumented source-pin image.
+
+| Measurement | Functions / calls |
+|---|---:|
+| Selected cohort | 991 |
+| Available cut units | 179 |
+| Built / stock-load attempts | 143 / 143 |
+| Stock admitted / exact-object reloads / bound | 22 / 22 / 22 |
+| Exercised / clean end-to-end running | 19 / **18** |
+| Compiled calls / native fallbacks | 6,629 / 17 |
+| BusyBox stdout identical / first divergence | yes / -1 |
+
+Both real KVM guests use **four vCPUs and 3 GiB** on the same image. All
+emitted objects reach stock admission; all accepted objects are loaded and
+substituted together without a second route build or ELF rewriting. Both
+QEMU exits are zero. `COMPOSED_GUEST_EXIT 0` and `F_GUEST_END` are present;
+all bindings clear, quiesce/drain and resume before output comparison.
+
+| Function | Compiled calls | Native fallbacks |
+|---|---:|---:|
+| __accumulate_pelt_segments | 12 | 0 |
+| __x64_sys_rseq | 4 | 0 |
+| arch_cpu_idle_exit | 115 | 0 |
+| atime_needs_update | 39 | 0 |
+| can_vma_merge_left | 30 | 0 |
+| can_vma_merge_right | 18 | 0 |
+| check_vma_flags | 12 | 0 |
+| choose_idle_cpu | 44 | 0 |
+| d_op_flags | 4 | 0 |
+| fault_in_kernel_space | 227 | 0 |
+| inode_just_drop | 4 | 0 |
+| io_serial_in | 800 | 0 |
+| io_serial_out | 4,317 | 0 |
+| irq_fpu_usable | 1 | 0 |
+| is_mergeable_anon_vma | 0 | 0 |
+| kernfs_active | 0 | 0 |
+| rcu_is_cpu_rrupt_from_idle | 848 | 0 |
+| sigaction_compat_abi | 2 | **17** |
+| special_mapping_close | 18 | 0 |
+| tracefs_d_revalidate | 0 | 0 |
+| vma_wants_writenotify | 22 | 0 |
+| vruntime_eligible | 112 | 0 |
+| **Total** | **6,629** | **17** |
+
+The three uncalled bindings and `sigaction_compat_abi` are excluded from the
+18 clean running functions. Counters include control boundaries/background
+activity; native-import counts and executed-trace share are unknown. This
+one workload establishes output equality, not general correctness or safe
+replay after partially effectful faults. No fault injection was performed.
+
+First end-to-end stages: **812 extract / 118 verifier-load / 18 codegen /
+17 entry / 3 resolve / 1 lower / 4 workload / 18 running**, totaling 991.
+All 812 extraction failures are unavailable native imports: **808 first
+blocked by `write_ibpb`, two by `asm_load_gs_index`, two by
+`blake2s_compress_avx512`**. `write_ibpb` has a native address in the C++ cut
+but no admitted native import; the generic assembly import/authority path is
+the next large barrier. Leading later classes are other/interleaved verifier
+51, typed-container offsets 21, bounds/loops nine, scalar-for-pointer eight,
+incomplete BTF arguments six. Native kfunc permission remains three; missing
+variable BTF three; no ELF-open failure or pending stock verdict.
+
+The orchestrator previously selected source BTF for final authority checks.
+It now uses `runtime_btf` for native authority and field declarations, keeping
+source BTF for ABI validation. One extraction was interrupted before codegen
+or a guest run; `--reuse-native-build` resumed the frozen source recipe and
+actual image without repeating bootstrap/Kbuild. The corrected authority
+include remained identical, so this repair alone has no measured count gain.
+Five host orchestration regressions pass. The printed round result now
+includes full first-stage totals and output divergence, and distinguishes
+stock admissions from composition reloads.
+
+Raw **`results/r-unified-260-20261005.tar.gz`**: `build.tsv`,
+`stock-loads.tsv`, both raw/decoded guest logs and actual commands/image hashes,
+`round-summary.json`, `report/end-to-end.tsv`, `report/import-hubs.tsv`,
+`report/first-stage-counts.json`, interrupted extraction logs and host tests.
+No removed generator was restored or called; the snapshot finds 0/82 present.
+Completed results are archived. Own obsolete bitcode/output/source snapshots
+were removed; shared cut inputs and exact BPF objects remain available.
+
+**Successive movement vs R a306: built 758 -> 143 (-615), admitted/bound
+17 -> 22 (+5), exercised 15 -> 19 (+4), clean running 14 -> 18 (+4).**
+Compiler coverage falls because the explicit authority cut retains/rejects
+otherwise unavailable imports before codegen; those roots stay counted at
+extraction. Cohort, image, compiler and cut configuration changed, so this is
+not a paired gain. Compiled calls 989 -> 6,629 reflect different windows,
+including serial I/O; native fallbacks remain 17.
