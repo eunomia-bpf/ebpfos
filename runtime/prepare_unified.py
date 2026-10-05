@@ -148,6 +148,10 @@ def prepare(args):
             cfg['field_ownership'] = str(args.field_ownership.resolve())
     elif args.program_type or args.field_ownership:
         raise ValueError('--program-type and --field-ownership require --build-cut-authority')
+    # Other lowering can make a native data import dead.  Delete the dead
+    # instructions first, then its unused IR declaration before BPF codegen.
+    cfg['steps'].append({'stage': 'lower', 'plugins': [plugin('machine')],
+                         'passes': 'function(dce),u-prune-unused-externs,verify'})
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(cfg, indent=2) + '\n')
     (build / 'revision.txt').write_text(revision + '\n')

@@ -1270,6 +1270,22 @@ struct MachineImports : PassInfoMixin<MachineImports> {
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
+
+// An import whose last IR use vanished during lowering is not a native call
+// or data access.  Leaving its declaration in the module still emits a BTF
+// extern relocation, which libbpf tries to resolve at open time.  Run after
+// all lowering so the decision is based on the final executable IR.
+struct PruneUnusedExterns : PassInfoMixin<PruneUnusedExterns> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    SmallVector<GlobalVariable *, 16> unused;
+    for (GlobalVariable &global : module.globals())
+      if (global.isDeclaration() && global.use_empty())
+        unused.push_back(&global);
+    for (GlobalVariable *global : unused)
+      global->eraseFromParent();
+    return unused.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+  }
+};
 } // namespace
 
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
@@ -1278,9 +1294,15 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
             builder.registerPipelineParsingCallback(
                 [](StringRef name, ModulePassManager &passes,
                    ArrayRef<PassBuilder::PipelineElement>) {
-                  if (name != "u-machine-imports") return false;
-                  passes.addPass(MachineImports());
-                  return true;
+                  if (name == "u-machine-imports") {
+                    passes.addPass(MachineImports());
+                    return true;
+                  }
+                  if (name == "u-prune-unused-externs") {
+                    passes.addPass(PruneUnusedExterns());
+                    return true;
+                  }
+                  return false;
                 });
           }};
 }

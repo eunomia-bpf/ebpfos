@@ -1,5 +1,4 @@
 # U status (2026-10-05)
-- Section and cut baseline: `CLOSURE-CUT.md`, `results/u-sections-20261003/`.
 - One generated syscall-hook kfunc set accepts BTF-qualified const arguments
   and RCU-tagged nullable returns. Mutable effects and other pointer returns
   lack BTF ownership contracts. See `CUT-TYPED-REGISTRATION.md`.
@@ -30,11 +29,11 @@
 - Kernel `aa8878771` consumed 80 generated kfunc entries in a full link.
   Four-vCPU guest denied ordinary syscall and admitted component
   `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
-- Callback cut 1,367→807; 839 roots hit assembly `write_ibpb`. C++ found
-  32 viable provider edges; raw `results/u-provider-cpp-20261005/`.
-- Latest typed-export cohort: 784/1,031 compiled, six stock loaded; 711 BTF
-  resolution barriers, 67 verifier rejections, composition unmeasured.
+- Latest full typed-export cohort: 784/1,031 compiled, six stock loaded;
+  composition unmeasured. A paired 24-case dead-extern subset moved 21
+  first barriers, with 24/0/0 compiled/admitted/composed on both sides.
+  See `UNUSED-EXTERNS.md`, raw `results/u-unused-extern-20261005/`.
 - M3 candidates remain review-only; tracing field KVM load passed with a
-  test declaration. See `TRACING-AUTHORITY.md`, kernel `0eb425071`.
-- Tracing atomic set: ordinary call denied, component load admitted in KVM;
-  kernel `9eb477b43`, `TRACING-ATOMIC.md`; next: actual M3 owners and matching-image admission.
+  test declaration (`TRACING-AUTHORITY.md`, kernel `0eb425071`). The tracing
+  atomic set admitted component but denied ordinary call (`TRACING-ATOMIC.md`,
+  kernel `9eb477b43`). Next: real M3 owners and remaining live imports.
