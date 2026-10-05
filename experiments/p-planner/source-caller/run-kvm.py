@@ -22,6 +22,7 @@ def run(*args, **kwargs):
 
 def main():
     build, out = (Path(arg).resolve() for arg in sys.argv[1:3])
+    large = len(sys.argv) > 3 and sys.argv[3] == 'large-iterators'
     work = ROOT / '.build/p-source-caller'
     plugins = work / 'compiler'
     stage = work / 'root'
@@ -36,6 +37,8 @@ def main():
     shutil.copy2(HERE / 'fixture.c', work / 'fixture.c')
     shutil.copy2(HERE / 'source.c', work / 'source.c')
     includes = '-I' + str(HERE)
+    if large:
+        includes += ' -DP_LARGE_ITERATORS'
     (work / 'Makefile').write_text('obj-y := source.o fixture.o\nccflags-y := ' + includes + '\n')
     with (out / 'fixture-reference-build.log').open('w') as log:
         run('make', '-C', ROOT / 'kernel', 'O=' + str(build), 'LLVM=1',
@@ -68,15 +71,16 @@ def main():
     for plugin, passes, name in (
             ('route_publish', 'ebpfos-route-publish-entry', 'published'),
             ('lifter', 'p-x86-lower', 'lifted'),
-            ('loops', 'p-loop-steps', 'stepped')):
+            ('loops', 'p-loop-iterators,p-loop-steps', 'stepped')):
         target = work / (name + '.bc')
         with (out / (name + '.log')).open('w') as log:
             run('opt', '-load-pass-plugin=' + str(plugins / (plugin + '.so')),
                 '-passes=' + passes + ',verify', source, '-o', target,
                 env=env, stdout=log, stderr=subprocess.STDOUT)
         source = target
-    if 'P_LOOP_STEP\tp_caller_pc' not in (out / 'stepped.log').read_text():
-        raise RuntimeError('caller fixture did not become bounded steps')
+    marker = 'P_LOOP_ITERATOR' if large else 'P_LOOP_STEP'
+    if marker + '\tp_caller_pc' not in (out / 'stepped.log').read_text():
+        raise RuntimeError('caller fixture did not use the selected loop lowering')
     run('opt', '-passes=always-inline,internalize,globaldce,verify',
         '-internalize-public-api-list=ebpfos_function_entry,ebpfos_program,ebpfos_entry_license',
         source, '-o', work / 'final.bc')
@@ -107,6 +111,7 @@ def main():
             str(work / 'source.o') + ' ' + str(work / 'fixture.o'),
             'bzImage', stdout=log, stderr=subprocess.STDOUT)
     run('cc', '-O2', '-Wall', '-Wextra', '-Werror', '-D__EXPORTED_HEADERS__',
+        *(['-DP_LARGE_ITERATORS'] if large else []),
         '-I' + str(ROOT / 'kernel/tools/lib'), '-I' + str(ROOT / 'kernel/include/uapi'),
         HERE / 'run.c', '-o', stage / 'bin/runner',
         ROOT / '.build/libbpf-syscall-probe/build/libbpf.a', '-lelf', '-lz', '-lzstd')

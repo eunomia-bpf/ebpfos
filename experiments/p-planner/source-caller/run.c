@@ -33,15 +33,31 @@ int main(int argc, char **argv)
 		cpu_set_t mask;
 		CPU_ZERO(&mask); CPU_SET(cpu, &mask);
 		require(!sched_setaffinity(0, sizeof(mask), &mask), "affinity");
+#ifdef P_LARGE_ITERATORS
+		const uint64_t limits[] = {0, 1, 8388607, 8388608, 8388609,
+					 16777217, 25165837};
+		for (unsigned i = 0; i < sizeof(limits) / sizeof(*limits); i++) {
+			struct i_typed_sample sample = {
+				.words = {limits[i], 1234567 + i, 7654321 - i}};
+			require(!ioctl(device, I_TYPED_SAMPLE, &sample), "large iterator call");
+			require(sample.result == sample.oracle, "large iterator native result");
+			++calls;
+		}
+#else
 		compare(2500);
 		calls += 2500;
+#endif
 	}
 	struct i_typed_sample result = stats();
 	require(result.compiled == calls && !result.fallback, "compiled calls without fallback");
 	struct ebpfos_ioc_admission_runtime_info info = {.admission_fd = admission};
 	require(!ioctl(ctl, EBPFOS_IOC_ADMISSION_RUNTIME_INFO, &info), "binding info");
 	require(info.invocation_entries == calls && !info.active_invocations, "lease per logical call");
-	printf("P_SOURCE_CALLER_KVM_PASS calls=%llu cpus=4 caller=original loops=complete fallbacks=0 leases=once\n",
+	printf("P_SOURCE_CALLER_KVM_PASS calls=%llu cpus=4 caller=original loops=complete fallbacks=0 leases=once"
+#ifdef P_LARGE_ITERATORS
+	       " iterators=large"
+#endif
+	       "\n",
 	       (unsigned long long)calls);
 	return 0;
 }

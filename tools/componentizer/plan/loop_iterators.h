@@ -5,13 +5,14 @@
 
 namespace loop_iterators {
 using namespace llvm;
+static constexpr uint64_t span = 1U << 23;
 
 static const SCEVConstant *iteratorBound(Loop &loop, ScalarEvolution &evolution) {
   auto *bound = dyn_cast<SCEVConstant>(
       evolution.getConstantMaxBackedgeTakenCount(&loop));
-  // The stock constructor rejects larger spans. Never truncate a source bound.
-  if (!bound || bound->getAPInt().getActiveBits() > 24 ||
-      bound->getAPInt().getZExtValue() > (1U << 23)) return nullptr;
+  // Two stock iterators cover large proven bounds without truncating them.
+  if (!bound || bound->getAPInt().getActiveBits() > 47 ||
+      bound->getAPInt().getZExtValue() > span * span) return nullptr;
   return bound;
 }
 
@@ -50,8 +51,9 @@ static void describe(Module &module, FunctionCallee create,
 static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   if (!loop.getSubLoops().empty()) return false;
   BasicBlock *preheader = loop.getLoopPreheader();
+  BasicBlock *predecessor = loop.getLoopPredecessor();
   BasicBlock *latch = loop.getLoopLatch();
-  if (!preheader || !latch) return false;
+  if ((!preheader && !predecessor) || !latch) return false;
   auto *branch = dyn_cast<BranchInst>(latch->getTerminator());
   if (!branch || !branch->isConditional()) return false;
   unsigned backedge = branch->getSuccessor(0) == loop.getHeader() ? 0 : 1;
@@ -65,11 +67,11 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   for (auto [from, to] : exitEdges)
     if (!isa<BranchInst>(from->getTerminator())) return false;
   auto *bound = iteratorBound(loop, evolution);
-  // bpf_iter_num_new rejects spans above BPF_MAX_LOOPS (1 << 23). A larger
-  // source bound must not silently become an empty iterator.
   if (!bound) return false;
   uint64_t backedges = bound->getAPInt().getZExtValue();
   if (!backedges) return false;
+  bool nested = backedges > span;
+  uint64_t chunks = (backedges + span - 1) / span;
   SmallVector<std::pair<PHINode *, ConstantInt *>, 4> induction;
   for (PHINode &phi : loop.getHeader()->phis()) {
     if (!phi.getType()->isIntegerTy()) continue;
@@ -80,12 +82,20 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
     if (step) induction.emplace_back(&phi, step->getValue());
   }
   if (induction.empty()) return false;
+  // A source guard often shares the unique outside predecessor with a
+  // bypass edge. Initialize iterators only on its edge into the loop.
+  if (!preheader) preheader = SplitEdge(predecessor, loop.getHeader());
 
   Module &module = *function.getParent();
   LLVMContext &context = module.getContext();
   IRBuilder<> builder(&*function.getEntryBlock().getFirstInsertionPt());
   auto *state = builder.CreateAlloca(builder.getInt64Ty(), nullptr, "loop.iterator");
   state->setAlignment(Align(8));
+  AllocaInst *outer = nullptr;
+  if (nested) {
+    outer = builder.CreateAlloca(builder.getInt64Ty(), nullptr, "loop.outer");
+    outer->setAlignment(Align(8));
+  }
   auto create = module.getOrInsertFunction("bpf_iter_num_new",
       FunctionType::get(builder.getInt32Ty(),
           {builder.getPtrTy(), builder.getInt32Ty(), builder.getInt32Ty()}, false));
@@ -95,8 +105,10 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
       FunctionType::get(builder.getVoidTy(), {builder.getPtrTy()}, false));
   describe(module, create, next, destroy);
   builder.SetInsertPoint(preheader->getTerminator());
+  if (outer) builder.CreateCall(create, {outer, builder.getInt32(1),
+                                        builder.getInt32(chunks)});
   builder.CreateCall(create, {state, builder.getInt32(0),
-                              builder.getInt32(backedges)});
+                              builder.getInt32(nested ? span : backedges)});
 
   // Preserve the source's first iteration and original exit predicate. The
   // iterator covers only traversals of its backedge. Exhaustion cannot occur
@@ -110,6 +122,7 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
     block->setName("loop.iterator.destroy");
     builder.SetInsertPoint(block->getTerminator());
     builder.CreateCall(destroy, {state});
+    if (outer) builder.CreateCall(destroy, {outer});
     if (edge.first == latch && edge.second == exit) cleanup = block;
   }
   BasicBlock *budget = BasicBlock::Create(context, "loop.iterator.next",
@@ -120,15 +133,45 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   for (PHINode &phi : loop.getHeader()->phis())
     phi.setIncomingBlock(phi.getBasicBlockIndex(latch), resume);
   builder.SetInsertPoint(budget);
+  PHINode *chunk = nullptr;
+  PHINode *currentChunk = nullptr;
+  BasicBlock *advance = nullptr;
+  if (outer) {
+    chunk = PHINode::Create(builder.getInt64Ty(), 2, "loop.chunk",
+                            &*loop.getHeader()->begin());
+    chunk->addIncoming(builder.getInt64(0), preheader);
+    currentChunk = builder.CreatePHI(builder.getInt64Ty(), 2, "loop.current.chunk");
+    currentChunk->addIncoming(chunk, latch);
+    advance = BasicBlock::Create(context, "loop.outer.next", &function, cleanup);
+  }
   Value *item = builder.CreateCall(next, {state});
-  builder.CreateCondBr(builder.CreateIsNotNull(item), resume, cleanup);
+  builder.CreateCondBr(builder.CreateIsNotNull(item), resume, outer ? advance : cleanup);
+  BasicBlock *exhaustion = budget;
+  if (outer) {
+    builder.SetInsertPoint(advance);
+    Value *part = builder.CreateCall(next, {outer});
+    BasicBlock *restart = BasicBlock::Create(context, "loop.inner.restart", &function, cleanup);
+    builder.CreateCondBr(builder.CreateIsNotNull(part), restart, cleanup);
+    exhaustion = advance;
+    builder.SetInsertPoint(restart);
+    Value *base = builder.CreateMul(builder.CreateZExt(
+        builder.CreateLoad(builder.getInt32Ty(), part), builder.getInt64Ty()),
+        builder.getInt64(span));
+    builder.CreateCall(destroy, {state});
+    builder.CreateCall(create, {state, builder.getInt32(0), builder.getInt32(span)});
+    builder.CreateBr(budget);
+    currentChunk->addIncoming(base, restart);
+    chunk->addIncoming(currentChunk, resume);
+  }
   // SplitEdge can create LCSSA PHIs in the cleanup block. Its new
   // exhaustion edge carries the same last-iteration values as the latch.
   for (PHINode &phi : cleanup->phis())
-    phi.addIncoming(phi.getIncomingValueForBlock(latch), budget);
+    phi.addIncoming(phi.getIncomingValueForBlock(latch), exhaustion);
   builder.SetInsertPoint(resume);
   Value *ordinal = builder.CreateAdd(
       builder.CreateLoad(builder.getInt32Ty(), item), builder.getInt32(1));
+  if (outer) ordinal = builder.CreateAdd(currentChunk,
+      builder.CreateZExt(ordinal, builder.getInt64Ty()));
   // An independent incrementing counter prevents iterator-state convergence.
   // Reconstruct affine PHIs from the iterator ordinal instead; the first
   // source iteration remains untouched. Arithmetic keeps the source width.

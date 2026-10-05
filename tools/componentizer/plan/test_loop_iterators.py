@@ -169,7 +169,7 @@ def main():
             run("cc", "-O2", f"-DITERATIONS={count}", *extra, work / "harness.c",
                 work / "baseline.o", work / "lifted.o", "-o", work / "native")
             run(work / "native")
-        for options in (("-DITERATIONS=30000000",),):
+        for options in (("-DITERATIONS=70368744177666ULL",),):
             run("clang", "-O1", "-g", *options, "-emit-llvm", "-c", work / "source.c",
                 "-o", work / "source.bc")
             run("opt", f"-load-pass-plugin={work}/pass.so", "-passes=p-loop-iterators,verify",
