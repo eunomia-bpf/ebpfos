@@ -4,6 +4,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/BinaryFormat/Dwarf.h"
@@ -56,6 +57,54 @@ static uint64_t number(MDNode *node,unsigned index) {
   return mdconst::extract<ConstantInt>(node->getOperand(index))->getZExtValue();
 }
 int main(int argc,char **argv) {
+  if (argc==4 && StringRef(argv[1])=="--add-admission-root") {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
+    if (!module)return 2;
+    auto *source=module->getFunction("forward_parameter");
+    if (!source || source->isVarArg())return 1;
+    auto *root=Function::Create(FunctionType::get(Type::getInt32Ty(context),
+        {PointerType::get(context,0)},false),GlobalValue::ExternalLinkage,
+        "definition_root",*module);
+    root->setSection("fentry/forward_parameter");
+    // Test-only admission metadata enables the normal contract consumer.
+    SmallVector<Metadata *,9> contract(9,MDString::get(context,"fixture"));
+    root->setMetadata("ebpfos.route.admission",MDTuple::get(context,contract));
+    IRBuilder<> body(BasicBlock::Create(context,"entry",root));
+    SmallVector<Value *,4> arguments;
+    for (auto &argument:source->args()) {
+      auto *slot=body.CreateGEP(body.getInt64Ty(),root->getArg(0),body.getInt64(argument.getArgNo()));
+      arguments.push_back(body.CreateLoad(argument.getType(),slot));
+    }
+    body.CreateCall(source,arguments);body.CreateRet(body.getInt32(0));
+    if (verifyModule(*module,&errs()))return 1;
+    std::error_code errorCode;raw_fd_ostream out(argv[3],errorCode,sys::fs::OF_None);
+    if (errorCode)return 2;WriteBitcodeToFile(*module,out);return 0;
+  }
+  if (argc==3 && StringRef(argv[1])=="--check-definition-variables") {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
+    if (!module)return 2;
+    unsigned checked=0;
+    for (auto &function:*module) {
+      auto *scope=function.getSubprogram();
+      if (function.isDeclaration() || !scope || !scope->getType())continue;
+      auto signature=scope->getType()->getTypeArray();
+      auto check=[&](DILocalVariable *variable) {
+        if (!variable || variable->getScope()!=scope || !variable->getArg())return true;
+        ++checked;
+        bool matches=variable->getArg()<signature.size() &&
+            variable->getType()==signature[variable->getArg()];
+        if (!matches)errs()<<function.getName()<<": parameter "<<variable->getArg()
+            <<" debug variable disagrees with recovered prototype\n";
+        return matches;
+      };
+      for (auto *node:scope->getRetainedNodes())
+        if (!check(dyn_cast<DILocalVariable>(node)))return 1;
+      for (auto &instruction:instructions(function))
+        if (auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))
+          if (!check(value->getVariable()))return 1;
+    }
+    return checked ? 0 : 1;
+  }
   if (argc==4 && StringRef(argv[1])=="--check-source-records") {
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
     if (!module)return 2;

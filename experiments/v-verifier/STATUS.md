@@ -1,5 +1,26 @@
 # Verifier rejection lane, 2026-10-05
 
+## Keep recovered definition parameter nodes consistent (2026-10-05)
+
+The C++ type pass now updates retained parameter variables and debug-value
+uses when completing a forward-only definition prototype. Existing annotations
+and source scopes are retained; the global-call contract consumer can use the
+recovered pointer types. The committed pass fails the new regression; the
+repair passes actual emitted pointer/qualifier/annotation checks and repeat
+idempotence. Existing type and eight source-record cases also pass.
+
+Paired full frozen d93 builds and stock KVM loads remain **148 compiled /
+17 accepted**, classes **(a)/(b)/(c) 22/9/100**. All load verdicts and diagnostics
+are unchanged; one object's BTF changes, no executable section does. Two
+guests complete 296 loads and 34 positive admission FDs. All form audits
+are clean. [Report](BTF-DEFINITION-NODES.md).
+
+Raw: `results/v-btf-definition-nodes-20261005.tar.xz`.
+**End counts: frozen d93 148/17, classes 22/9/100. Original last full
+784/9, classes 24/17/734, not rerun with this repair; last original focused
+cut 73/9, classes 7/20/37, not rerun. No newer-cohort result is claimed.
+V composed gain 0.**
+
 ## Exact native argument identity with matching L1 services (2026-10-05)
 
 The generic C++ entry rule now uses checked native-context lowering for

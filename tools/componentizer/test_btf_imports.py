@@ -220,11 +220,16 @@ def main():
         assert typed['.BTF'][1] == twice['.BTF'][1]
         (out / 'definition-native.c').write_text('''
 struct key { long value; struct key *next; };
-int forward_parameter(struct key *p) { return p->value; }
+struct detail { long value; };
+int forward_parameter(struct key *p, const struct detail *q, int n) { return p->value + q->value + n; }
 ''')
         (out / 'definition-source.c').write_text('''
 struct key;
-int forward_parameter(struct key *p) { return p != 0; }
+struct detail { long value; };
+int forward_parameter(struct key *p __attribute__((btf_decl_tag("source_parameter"))),
+    const struct detail *q __attribute__((btf_decl_tag("detail_parameter"))), int n) {
+  return (p != 0) + q->value + n;
+}
 ''')
         run('clang', '-O1', '-g', '-target', 'bpf', '-c',
             out / 'definition-native.c', '-o', out / 'definition-native.o')
@@ -235,6 +240,7 @@ int forward_parameter(struct key *p) { return p != 0; }
             out / 'definition-source.bc', '-o', out / 'definition-typed.bc',
             env=definition_env).stdout)
         assert first['prototypes'] == 1, first
+        run(out / 'inspect', '--check-definition-variables', out / 'definition-typed.bc')
         second = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
             out / 'definition-typed.bc', '-o', out / 'definition-twice.bc',
             env=definition_env).stdout)
@@ -247,6 +253,21 @@ int forward_parameter(struct key *p) { return p != 0; }
         control = sections((out / 'definition-source.o').read_bytes())[1]
         revised = sections((out / 'definition-typed.o').read_bytes())[1]
         assert all(data == revised[name][1] for name, (header, data) in control.items() if header[2] & 4)
+        run(out / 'inspect', '--add-admission-root', out / 'definition-source.bc',
+            out / 'definition-admission.bc')
+        admitted = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+            out / 'definition-admission.bc', '-o', out / 'definition-contract.bc',
+            env=definition_env).stdout)
+        assert admitted['prototypes'] == 1 and admitted['call_parameters'] == 2, admitted
+        run(out / 'inspect', '--check-definition-variables', out / 'definition-contract.bc')
+        repeated = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+            out / 'definition-contract.bc', '-o', out / 'definition-contract-twice.bc',
+            env=definition_env).stdout)
+        assert repeated['prototypes'] == 0 and repeated['call_parameters'] == 0, repeated
+        run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+            out / 'definition-contract.bc', '-o', out / 'definition-contract.o')
+        tags = {t['name'] for t in btf_types(out / 'definition-contract.o').values() if t['kind'] == 17}
+        assert {'source_parameter', 'detail_parameter', 'arg:untrusted'} <= tags, tags
         print(json.dumps(reports))
         print('Erased imports and forward-only definition parameters recovered from matching BTF; repeat is idempotent; executable bytes unchanged')
 

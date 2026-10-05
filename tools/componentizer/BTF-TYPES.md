@@ -20,8 +20,14 @@ results; it does not produce product source, IR or ELF.
 Run recovery before the entry/defined-call ABI passes, while native names and
 signatures still exist. Missing source prototypes become ordinary LLVM debug
 types only when the unique matching BTF function has the actual LLVM ABI.
-Existing definition prototypes are retained. Native import declarations with
-absent prototypes, wrong/erased pointees, lost qualifiers, incomplete records
+Existing complete definition prototypes are retained. An outer forward-only
+definition parameter can be completed from its exact matching native FUNC.
+When its prototype changes, the C++ pass updates both
+retained parameter variables and debug-value uses to the new parameter types.
+It retains their names, scopes, source locations, flags and annotations;
+otherwise the global-call contract consumer can miss the recovered pointer.
+Native import declarations with absent prototypes, wrong/erased pointees,
+lost qualifiers, incomplete records
 or missing pointer type tags recover the
 matching BTF signature after their actual LLVM ABI is checked. Imports match
 their actual ELF symbol; compiler adapters do not inherit a different native

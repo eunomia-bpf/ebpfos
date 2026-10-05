@@ -609,6 +609,36 @@ static bool incompleteDefinitionParameter(ImageTypes &types, unsigned id,
 
 static unsigned callParameters(Module &module, ImageTypes &types);
 
+// Completing a definition prototype must also update its parameter variables.
+// BTF declaration tags are attached to those nodes; leaving their old types
+// disconnects the recovered signature from the global-call contract consumer.
+static void replaceParameterDebugTypes(Function &function,ArrayRef<Metadata *> signature) {
+  auto *scope=function.getSubprogram();
+  DenseMap<DILocalVariable *,DILocalVariable *> replacements;
+  auto replace=[&](DILocalVariable *variable) -> DILocalVariable * {
+    unsigned index=variable->getArg();
+    if (variable->getScope()!=scope || !index || index>=signature.size())return variable;
+    auto *type=dyn_cast_or_null<DIType>(signature[index]);
+    if (!type || variable->getType()==type)return variable;
+    auto found=replacements.find(variable);
+    if (found!=replacements.end())return found->second;
+    auto *replacement=DILocalVariable::get(function.getContext(),scope,
+        variable->getName(),variable->getFile(),variable->getLine(),type,index,
+        variable->getFlags(),variable->getAlignInBits(),
+        cast_or_null<MDTuple>(variable->getRawAnnotations()));
+    replacements[variable]=replacement;return replacement;
+  };
+  SmallVector<Metadata *,8> retained;
+  for (DINode *node:scope->getRetainedNodes()) {
+    auto *variable=dyn_cast<DILocalVariable>(node);
+    retained.push_back(variable ? replace(variable) : node);
+  }
+  for (Instruction &instruction:instructions(function))
+    if (auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))
+      value->setVariable(replace(value->getVariable()));
+  if (!replacements.empty())scope->replaceRetainedNodes(MDTuple::get(function.getContext(),retained));
+}
+
 struct TypeRecovery : PassInfoMixin<TypeRecovery> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
@@ -660,6 +690,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
           auto *signatureType=debug.createSubroutineType(debug.getOrCreateTypeArray(signature));
           if (incomplete) {
             source->replaceType(signatureType);
+            replaceParameterDebugTypes(function,signature);
             ++recovered;
             changed=true;
           } else {
