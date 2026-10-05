@@ -46,6 +46,19 @@ KVM (`results/i-pointer-entry-20261005/native-kvm/`). Reachable pointer-return
 helpers are static in both IR and BTF; only the checked root is entered.
 This is one diagnostic fixture, excluded from the BusyBox running count.
 The new full-cohort substitution result remains unmeasured.
+The compiler now selects the same checked-root backend for native signatures
+with more than five lowered arguments or a native `byval` struct. L1 still
+returns an entry callable with the original C prototype. LLVM decodes the
+actual BTF word layout, folds its forwarding wrapper with the ordinary
+inliner and leaves private callees eligible for BPF argument packing. Native
+`byval` bytes, including padding, are copied to stack storage and the original
+definition is folded with that same inliner. Scalar results use the existing
+result service; the first fault stays in the invocation scope. No private
+packed signature is a native export. A compiler-produced eight-word fixture,
+including a struct on the native stack and a following register argument,
+passes stock admission and 3,000 native comparisons, rebind, `EIO` and fresh
+rollback in four-vCPU KVM (`results/i-wide-entry-20261005/final-native-kvm/`).
+This fixture is excluded from the BusyBox running metric.
 Native bridges emitted during normal Clang compilation use:
 
 ```c

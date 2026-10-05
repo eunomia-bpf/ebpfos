@@ -4,11 +4,13 @@
 #include "route_result_types.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
 #include <cstdlib>
 using namespace llvm;
@@ -115,6 +117,17 @@ static MDNode *privateEntry(Module &module,DIBuilder &debug,Function &entry,MDNo
   module.getNamedMetadata("ebpfos.route.entries")->setOperand(0,replacement);
   return replacement;
 }
+static void privateCallees(Module &module,DIBuilder &debug,Function &entry) {
+  SmallVector<Function *> pending{&entry};SmallPtrSet<Function *,16> seen;
+  while (!pending.empty()) {
+    auto *function=pending.pop_back_val();
+    if (!seen.insert(function).second) continue;
+    for (auto &block:*function) for (auto &instruction:block)
+      if (auto *call=dyn_cast<CallBase>(&instruction))
+        if (auto *callee=call->getCalledFunction();callee && !callee->isDeclaration()) pending.push_back(callee);
+    privateFunction(module,debug,*function);
+  }
+}
 static unsigned words(Type *type, const DataLayout &layout) {
   if (type->isPointerTy()) return 1;
   if (type->isIntegerTy()) return (type->getIntegerBitWidth()+63)/64;
@@ -160,6 +173,17 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     if (!name || !source) report_fatal_error("publish_entry_invalid_contract");
     auto *entry=module.getFunction(name->getString());
     if (!entry || entry->isDeclaration()) report_fatal_error("publish_entry_export_missing");
+    // BPF subprogram calls have five argument registers. A wide native
+    // signature enters through L1's checked root marshaller; private calls
+    // may then use the normal compiler's argument packing.
+    bool checkedContext=entry->arg_size()>5;
+    bool byValue=false;
+    for (auto &argument:entry->args()) byValue|=argument.hasByValAttr();
+    checkedContext|=byValue;
+    if (checkedContext && !entry->getReturnType()->isVoidTy() &&
+        !entry->getReturnType()->isPointerTy() &&
+        (!entry->getReturnType()->isIntegerTy() || entry->getReturnType()->getIntegerBitWidth()>64))
+      report_fatal_error("publish_entry_context_result_abi");
     // libbpf links subprogram calls only from the standard .text section.
     // This changes ELF placement, not the exported function's calling ABI.
     entry->setSection(".text");
@@ -186,10 +210,11 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     unsigned llvmWords=0;
     for (auto &argument:entry->args()) {
       auto attrs=entry->getAttributes().getParamAttrs(argument.getArgNo());
-      if (attrs.hasAttribute(Attribute::StructRet) || attrs.hasAttribute(Attribute::ByVal) ||
+      if (attrs.hasAttribute(Attribute::StructRet) ||
           attrs.hasAttribute(Attribute::ByRef) || attrs.hasAttribute(Attribute::InAlloca))
         report_fatal_error("publish_entry_memory_argument_abi");
-      llvmWords+=words(argument.getType(),module.getDataLayout());
+      auto *type=argument.hasByValAttr() ? argument.getParamByValType() : argument.getType();
+      llvmWords+=words(type,module.getDataLayout());
     }
     if (llvmWords!=nativeWords) report_fatal_error("publish_entry_native_word_layout_mismatch");
     if (nativeWords>12) report_fatal_error("publish_entry_argument_word_limit");
@@ -203,7 +228,8 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     root->getArg(0)->setName("ctx");
     IRBuilder<> builder(BasicBlock::Create(context,"entry",root));
     DIBuilder debug(module,true);
-    if (pointeeId) record=privateEntry(module,debug,*entry,record);
+    if (checkedContext) privateCallees(module,debug,*entry);
+    else if (pointeeId) record=privateEntry(module,debug,*entry,record);
     if (auto *original=entry->getSubprogram()) {
       auto *file=original->getFile();
       auto *integer=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
@@ -252,11 +278,27 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
       capture=service(module,debug,owner,"bpf_ebpfos_component_pointer_result",builder.getVoidTy(),{ptr,ptr},
           {nullptr,debug.createPointerType(emptyRecord(debug,owner->getFile(),"bpf_map"),64),
               debug.createPointerType(emptyRecord(debug,owner->getFile(),"bpf_prog_aux"),64)}, {"map__map","aux"});
+    } else if (checkedContext && !entry->getReturnType()->isVoidTy()) {
+      auto *owner=root->getSubprogram();
+      if (!owner) report_fatal_error("publish_entry_context_result_debug_missing");
+      capture=service(module,debug,owner,"bpf_ebpfos_component_result",builder.getVoidTy(),
+          {builder.getInt64Ty(),builder.getPtrTy()},
+          {nullptr,debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned),
+              debug.createPointerType(emptyRecord(debug,owner->getFile(),"bpf_prog_aux"),64)}, {"value","aux"});
     }
     SmallVector<Value*> args;uint64_t offset=0;
     for (auto &arg:entry->args()) {
-      args.push_back(decode(builder,root->getArg(0),arg.getType(),offset,module.getDataLayout()));
-      offset+=words(arg.getType(),module.getDataLayout())*8;
+      auto *type=arg.hasByValAttr() ? arg.getParamByValType() : arg.getType();
+      if (arg.hasByValAttr()) {
+        auto *storage=builder.CreateAlloca(type);
+        auto alignment=module.getDataLayout().getABITypeAlign(type);
+        storage->setAlignment(alignment);
+        builder.CreateMemCpy(storage,alignment,
+            builder.CreateConstGEP1_64(builder.getInt8Ty(),root->getArg(0),offset),Align(8),
+            module.getDataLayout().getTypeAllocSize(type).getFixedValue());
+        args.push_back(storage);
+      } else args.push_back(decode(builder,root->getArg(0),type,offset,module.getDataLayout()));
+      offset+=words(type,module.getDataLayout())*8;
     }
     auto *call=builder.CreateCall(entry->getFunctionType(),entry,args);
     call->setCallingConv(entry->getCallingConv());
@@ -264,10 +306,44 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     if (pointeeId) {
       builder.CreateStore(call,resultSlot)->setAlignment(Align(8));
       builder.CreateCall(capture,{map,ConstantPointerNull::get(builder.getPtrTy())});
+    } else if (capture) {
+      builder.CreateCall(capture,{builder.CreateZExtOrTrunc(call,builder.getInt64Ty()),
+          ConstantPointerNull::get(builder.getPtrTy())});
     }
     builder.CreateRet(builder.getInt32(0));
     debug.finalize();
-    root->setMetadata("ebpfos.route.admission",record);
+    std::string typedName=entry->getName().str();
+    if (checkedContext) {
+      // The wrapper has no effects beyond forwarding its actual native ABI.
+      // Fold it with LLVM's inliner, leaving the original body eligible for
+      // ordinary private-call packing. No packed helper is a native export.
+      InlineFunctionInfo info;
+      if (!InlineFunction(*call,info).isSuccess()) report_fatal_error("publish_entry_native_wrapper_inline");
+      if (byValue) {
+        // The native byval attribute belongs to the native caller ABI.
+        // Fold the called definition into its checked root rather than
+        // sending a native memory-passing call to the BPF backend.
+        auto *implementation=module.getFunction(cast<MDString>(record->getOperand(2))->getString());
+        SmallVector<CallBase *> calls;
+        for (auto &instruction:instructions(root)) if (auto *sourceCall=dyn_cast<CallBase>(&instruction))
+          if (sourceCall->getCalledFunction()==implementation) calls.push_back(sourceCall);
+        for (auto *sourceCall:calls) {
+          InlineFunctionInfo sourceInfo;
+          if (!InlineFunction(*sourceCall,sourceInfo).isSuccess()) report_fatal_error("publish_entry_byval_body_inline");
+        }
+      }
+      if (!entry->use_empty()) report_fatal_error("publish_entry_native_wrapper_escapes");
+      entry->eraseFromParent();
+      SmallVector<Metadata *> contract;
+      for (auto &operand:record->operands()) contract.push_back(operand.get());
+      contract[1]=MDString::get(context,root->getName());
+      contract.push_back(MDString::get(context,"native-context"));
+      record=MDNode::get(context,contract);
+      root->setMetadata("ebpfos.route.context.entry",record);
+      module.getNamedMetadata("ebpfos.route.entries")->clearOperands();
+      module.getOrInsertNamedMetadata("ebpfos.route.context.entries")->addOperand(record);
+      typedName.clear();
+    } else root->setMetadata("ebpfos.route.admission",record);
     if (!module.getGlobalVariable("ebpfos_entry_license")) {
       auto *license=new GlobalVariable(module,ArrayType::get(builder.getInt8Ty(),4),true,
         GlobalValue::ExternalLinkage,ConstantDataArray::getString(context,"GPL"),"ebpfos_entry_license");
@@ -275,10 +351,11 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     }
     if (verifyModule(module,&errs())) report_fatal_error("publish_entry_invalid_ir");
     outs()<<json::Value(json::Object{{source->getString(),json::Object{
-      {"source",source->getString()},{"entry",root->getName()},{"typed_entry",entry->getName()},
+      {"source",source->getString()},{"entry",root->getName()},{"typed_entry",typedName},
       {"attach_btf_id",ids.front()},{"argument_words",nativeWords},
       {"role",mdconst::extract<ConstantInt>(record->getOperand(3))->getZExtValue()},
-      {"program_type",26},{"expected_attach_type",24},{"entry_mode",pointeeId ? "typed-pointer-context" : "typed-export"}}}})<<'\n';
+      {"program_type",26},{"expected_attach_type",24},
+      {"entry_mode",checkedContext ? "typed-native-context" : pointeeId ? "typed-pointer-context" : "typed-export"}}}})<<'\n';
     return PreservedAnalyses::none();
   }
 };

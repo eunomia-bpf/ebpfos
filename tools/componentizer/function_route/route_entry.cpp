@@ -183,6 +183,26 @@ struct RouteEntry : PassInfoMixin<RouteEntry> {
 };
 struct ValidateEntry : PassInfoMixin<ValidateEntry> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    auto *contexts=module.getNamedMetadata("ebpfos.route.context.entries");
+    if (contexts) for (auto *record:contexts->operands()) {
+      // The shared context table survives component extraction and renaming.
+      // Its native-context discriminator distinguishes the full BTF backend
+      // from the historical scalar/u32 diagnostic slot.
+      if (record->getNumOperands()!=10) continue;
+      auto *mode=dyn_cast<MDString>(record->getOperand(9));
+      if (!mode || mode->getString()!="native-context") continue;
+      auto *name=dyn_cast<MDString>(record->getOperand(1));
+      auto *source=dyn_cast<MDString>(record->getOperand(8));
+      auto *entry=name ? module.getFunction(name->getString()) : nullptr;
+      if (!entry) report_fatal_error("native context entry definition lost during lowering");
+      auto &function=*entry;
+      if (!name || !source || function.getMetadata("ebpfos.route.context.entry")!=record || function.isDeclaration() ||
+          function.isVarArg() || function.getCallingConv()!=CallingConv::C || function.arg_size()!=1 ||
+          !function.getArg(0)->getType()->isPointerTy() ||
+          function.getArg(0)->getType()->getPointerAddressSpace()!=0 || !function.getReturnType()->isIntegerTy(32) ||
+          function.getSection()!=("fentry/"+source->getString()).str())
+        report_fatal_error("native context entry ABI changed during lowering");
+    }
     auto *entries=module.getNamedMetadata("ebpfos.route.entries");
     if(!entries || entries->getNumOperands()==0)return PreservedAnalyses::all();
     const char *path=std::getenv("EBPFOS_ROUTE_NATIVE_ABI");

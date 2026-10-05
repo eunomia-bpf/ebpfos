@@ -202,3 +202,50 @@ tests with one optional control-plugin test skipped. Final pointer/fault
 execution is `results/i-pointer-entry-20261005/final-native-kvm/console.log`.
 No full-cohort bindings were installed in this admission census. The measured
 movement is **compiled -11, admitted +0, end-to-end running +0**.
+
+### Wide native entries and by-value arguments
+
+The publisher now selects S's checked-root native backend when the actual
+LLVM entry has more than five arguments or a `byval` record. The native
+caller keeps its real prototype. LLVM folds the forwarding wrapper and uses
+ordinary private-call argument packing; a native `byval` definition is folded
+with LLVM's inliner after its argument bytes are copied from the BTF context.
+Scalar results use the existing result service and faults use the independent
+invocation status. No packed private helper is advertised as a native export.
+The final validator retains and checks the executable context contract.
+The standard `prepare_unified.py` recipe now appends the map finalizer.
+
+The frozen 1,015-function de109 cohort moves **768 -> 775 compiled,
+7 -> 7 admitted**. The 23 affected entry units were rebuilt using the same
+cut units and frozen other plugins; the prior 768 object files were reused
+unchanged. Stage totals are **775 built / 173 codegen / 65 entry / 2 lower**.
+All 775 exact objects open with host libbpf, and a complete matching-image
+KVM load census has 775 verdicts. Seven newly emitted functions remain
+rejected at later import or verifier barriers. No full-cohort native bindings
+were installed; full-cohort substitution remains unmeasured. The dispatch
+inventory stays **217 sites**, candidate sizes **0..807**, median **15**.
+
+S's untouched Kbuild eight-word ABI oracle, including a struct passed on the
+native stack and a following register argument, is compiled by these passes
+and runs through the native lease in four-vCPU KVM: **1 diagnostic compiled /
+1 stock-admitted / 1 composed**, **3,000** native comparisons, rebind, separate
+first `EIO` fault and fresh-admission rollback, with no active lease after
+return. The synthetic fault body is test code. Both fixtures are excluded
+from the BusyBox metric. Reproduce with:
+
+```sh
+sh experiments/i-indirect/typed-entry/run-wide-kvm.sh IMAGE SLOT_BENCH.bc VMLINUX RESULTS
+```
+
+Raw evidence is `results/i-wide-entry-20261005/`: `measured-summary.json`,
+`cohort/build.tsv`, `cohort/host-open-summary.json`,
+`cohort-load/stock-loads.tsv`, `cohort-load/guest-wire.log`, and
+`final-native-kvm/console.log`. The final contract uses the existing shared
+context metadata table, so component extraction retains and renames it.
+The seven rebuilt objects are byte-for-byte identical to the objects in the
+complete KVM census (`cohort/contract-format-comparison.json`).
+The route suite passes 35 tests (one historical
+control-plugin test skipped); indirect/static and cut-callback differentials
+still pass. No deleted Python generator was restored or called. Product-path
+Python/regex lines removed in this step: **0 / 0**.
+Measured movement: **compiled +7, admitted +0, end-to-end running gain +0**.

@@ -68,13 +68,13 @@ start of the optimizer pipeline, before IPO can discard native parameters.
 Unselected translation units are unchanged. The host test exercises this
 normal Clang path as well as the explicit opt invocation.
 
-`route_slot.cpp` connects scalar native entries to S's current
+The older diagnostic `route_slot.cpp` connects scalar native entries to
 `ebpfos_component_call_slot(slot, role, context, u32_result)` API. It reads the
 argument-frame layout from binary BTF and supports integer arguments up to
 64 bits and integer results up to 32 bits, or void. Pointer arguments and
 wider results are explicit unsupported cases; this API cannot transport their
-authority or full result. The general native entry emitter still preserves
-those interfaces for a future wider L1 entry.
+authority or full result. Product native bindings use `route_binding.cpp`
+and S's full native typed lease described below.
 
 `ebpfos-route-slot-program` consumes the native entry and emits a
 `raw_tracepoint` context entry with the same export name. It decodes scalar
@@ -122,13 +122,13 @@ check the generated context parameter, rather than inspecting IR text.
 export and add a separate stock fentry admission root, `ebpfos_program`.
 The pass reads binary BTF with libbpf, verifies the logical argument word
 layout against the actual LLVM ABI, decodes scalar, pointer and by-value
-arguments, and directly calls the unchanged native export. Memory-passed,
-variadic and unsupported layouts fail explicitly. The load entry returns
-zero and provides no result transport. Preserve `ebpfos_function_entry`,
+arguments, and directly calls the unchanged native export. Unsupported memory
+ABIs and variadic layouts fail explicitly. The direct-global load entry returns
+zero and discards the native result. Preserve `ebpfos_function_entry`,
 `ebpfos_program` and `ebpfos_entry_license` during internalization. JSON
 reports both the load entry and `typed_entry`; the latter is what the native
 slot must call. The integration contract is in
-[the runtime README](../../../runtime/README.md#typed-export-integration-contract).
+[the runtime README](../../../runtime/README.md#native-typed-export-interface-i--s).
 
 The admission root uses standard `fentry/<native symbol>` placement and its
 typed export uses `.text`, where libbpf links BPF subprogram calls. No custom
@@ -136,7 +136,7 @@ section registration or object repair is needed. The export retains its
 actual native argument and result types.
 
 `test_route_publish.py` executes the emitted entries as host diagnostics and
-reads the actual BPF object's binary BTF. Its four tests cover a wide result,
+reads the actual BPF object's binary BTF. Its tests cover a wide result,
 void and pointer results, a by-value pair, native argument extension, and
 retained BTF argument names. Host checks do not claim stock admission or KVM
 execution.
@@ -180,8 +180,8 @@ prototypes come from binary BTF; the final native function ID uses normal
 kernel `.BTF_ids` resolution. An exit requesting a bounded step repeats the
 same typed call with the same lease. The five host tests exercise direct and
 address-taken calls, wide/void/pointer/aggregate results, re-entry, separate
-fault status and ordinary Clang plugin emission. The L1 lease API in the
-runtime README must land before these native bindings can execute in KVM.
+fault status and ordinary Clang plugin emission. The L1 lease API and the
+compiler-produced entries have focused KVM evidence in the runtime README.
 
 For diagnostics only, `EBPFOS_ROUTE_TYPED_ORACLE=1` emits a native oracle alias
 for the untouched original body, including static functions. This is not a
@@ -226,3 +226,23 @@ The unified recipe's final lowering step is:
 {"stage":"lower","plugins":["BUILD/route_publish.so"],
  "passes":"ebpfos-route-finalize-maps,verify"}
 ```
+
+Native interfaces with more than five lowered arguments, or a `byval` record,
+select `typed-native-context`. The native bridge still calls S's returned
+entry with the real C prototype. Inside that lease, L1's stock BTF argument
+marshaller executes the checked FENTRY root. The compiler folds the forwarding
+wrapper with LLVM's inliner; its original body is a private callee eligible
+for ordinary BPF argument packing. For native `byval`, the root copies the
+actual argument bytes, including padding, from the native context into stack
+storage and folds the original definition with the same LLVM inliner. No
+native memory-passing call or packed helper is exported to L1.
+
+Scalar results use `bpf_ebpfos_component_result(u64, NULL)`; pointer results
+retain the checked kptr channel. The root returns zero; native results and
+first-fault status remain separate. JSON uses an empty `typed_entry` in this
+mode because publication selects the checked-root backend, not a private
+helper. The shared `ebpfos.route.context.entries` table retains the original native
+contract; the final validator checks that the executable root survives with
+its context ABI. It does not require private packed calls to retain native
+signatures. The native ABI was checked before emission and stays unchanged
+in the separately compiled native binding.

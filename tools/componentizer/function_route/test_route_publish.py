@@ -26,6 +26,14 @@ struct pair { unsigned long first, second; };
 __attribute__((noinline)) unsigned long aggregate(struct pair p, unsigned long n) {
     observed = p.first - p.second + n; return observed;
 }
+__attribute__((noinline)) unsigned long wide(signed char a, unsigned short b,
+    unsigned long c, unsigned long d, unsigned long e, unsigned long f) {
+    return a - b + c + d * 3 + e * 5 + f * 7;
+}
+__attribute__((noinline)) unsigned long byvalue(unsigned long a,unsigned long b,
+    unsigned long c,unsigned long d,unsigned long e,struct pair p,unsigned long f) {
+    return a+b*3+c*5+d*7+e*11+p.first*13+p.second*17+f*19;
+}
 '''
 CHECK = r'''
 #include <bpf/btf.h>
@@ -164,6 +172,79 @@ class PublishTest(unittest.TestCase):
         lib.ebpfos_function_entry.restype = None
         lib.ebpfos_function_entry(1 << 41)
         self.assertEqual(ctypes.c_long.in_dll(lib, 'observed').value, 1 << 41)
+
+    def test_wide_native_signature_uses_checked_root_and_private_packing(self):
+        output,info=self.emit_bitcode('wide')
+        self.assertEqual(info['entry_mode'],'typed-native-context')
+        self.assertEqual(info['typed_entry'],'')
+        self.assertEqual(info['argument_words'],6)
+        capture=self.work/'capture.c'
+        capture.write_text('unsigned long captured;\n'
+            'void bpf_ebpfos_component_result(unsigned long value, void *aux) { captured=value; }\n')
+        shared=self.work/'wide.so'
+        run('clang','-shared','-fPIC',output,capture,'-o',shared)
+        library=ctypes.CDLL(str(shared))
+        library.ebpfos_program.argtypes=[ctypes.c_void_p]
+        library.ebpfos_program.restype=ctypes.c_int
+        for a,b,c,d,e,f in [(-128,65535,1<<40,7,9,11),(127,0,0,1<<63,3,5)]:
+            frame=(ctypes.c_uint64*6)(a,b,c,d,e,f)
+            self.assertEqual(library.ebpfos_program(frame),0)
+            self.assertEqual(ctypes.c_ulong.in_dll(library,'captured').value,
+                ctypes.c_ulong(a-b+c+d*3+e*5+f*7).value)
+        abi=Path(os.environ.get('ROUTE_ABI_PLUGIN',ROOT/'.build/r-de109-route/compiler/abi.so'))
+        run('opt','-load-pass-plugin='+str(abi),
+            '-passes=ebpfos-pack-defined-abi,internalize,globaldce,verify',
+            '-internalize-public-api-list=ebpfos_program,ebpfos_entry_license',output,'-o',output)
+        env={**self.env,'EBPFOS_ROUTE_SYMBOL':'wide'}
+        run('opt','-load-pass-plugin='+str(self.plugins/'route_entry.so'),
+            '-passes=ebpfos-route-validate-entry,verify','-disable-output',output,env=env)
+        obj=self.work/'wide-program.o'
+        run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',output,'-o',obj)
+        libbpf=ctypes.CDLL(str(ROOT/'.build/libbpf-syscall-probe/build/libbpf.so'))
+        libbpf.bpf_object__open_file.argtypes=[ctypes.c_char_p,ctypes.c_void_p]
+        libbpf.bpf_object__open_file.restype=ctypes.c_void_p
+        libbpf.libbpf_get_error.argtypes=[ctypes.c_void_p]
+        libbpf.libbpf_get_error.restype=ctypes.c_long
+        libbpf.bpf_object__close.argtypes=[ctypes.c_void_p]
+        opened=libbpf.bpf_object__open_file(os.fsencode(obj),None)
+        self.assertEqual(libbpf.libbpf_get_error(opened),0)
+        libbpf.bpf_object__close(opened)
+        symbols=run('llvm-nm',obj).stdout
+        self.assertNotIn('ebpfos_function_entry',symbols)
+
+    def test_wide_checked_root_rejects_changed_entry_abi(self):
+        output,_=self.emit_bitcode('wide')
+        run('opt','-passes=internalize,globaldce,verify','-internalize-public-api-list=ebpfos_entry_license',
+            output,'-o',output)
+        # The retained context contract must not silently validate an entry
+        # eliminated by a later pass.
+        with self.assertRaises(subprocess.CalledProcessError) as failure:
+            run('opt','-load-pass-plugin='+str(self.plugins/'route_entry.so'),
+                '-passes=ebpfos-route-validate-entry,verify','-disable-output',output,env=self.env)
+        self.assertIn('native context entry',failure.exception.stderr)
+
+    def test_stack_byval_struct_preserves_native_word_order(self):
+        output,info=self.emit_bitcode('byvalue')
+        self.assertEqual(info['entry_mode'],'typed-native-context')
+        self.assertEqual(info['argument_words'],8)
+        capture=self.work/'byval-capture.c'
+        capture.write_text('unsigned long captured;\n'
+            'void bpf_ebpfos_component_result(unsigned long value, void *aux) { captured=value; }\n')
+        shared=self.work/'byvalue.so'
+        run('clang','-shared','-fPIC',output,capture,'-o',shared)
+        library=ctypes.CDLL(str(shared))
+        library.ebpfos_program.argtypes=[ctypes.c_void_p]
+        library.ebpfos_program.restype=ctypes.c_int
+        weights=[1,3,5,7,11,13,17,19]
+        for words in [list(range(8)),[(1<<64)-3,1<<63,1<<40,3,4,5,6,7]]:
+            frame=(ctypes.c_uint64*8)(*words)
+            self.assertEqual(library.ebpfos_program(frame),0)
+            self.assertEqual(ctypes.c_ulong.in_dll(library,'captured').value,
+                ctypes.c_ulong(sum(a*b for a,b in zip(words,weights))).value)
+        run('opt','-passes=internalize,globaldce,verify',
+            '-internalize-public-api-list=ebpfos_program,ebpfos_entry_license',output,'-o',output)
+        obj=self.work/'byvalue-program.o'
+        run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',output,'-o',obj)
 
     def test_nonstruct_pointer_result_is_explicitly_unsupported(self):
         with self.assertRaises(subprocess.CalledProcessError) as failure:
