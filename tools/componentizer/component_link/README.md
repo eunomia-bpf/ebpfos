@@ -379,6 +379,16 @@ but do not execute correctly through publication. See the measured handoff in
 [LK status](../../../experiments/lk-component-linker/STATUS.md); object contract
 checks alone do not establish that the runtime selected the typed export.
 
+The linker now emits `ebpfos.component.typed_entry` as a BTF declaration tag
+on each global typed helper, independently of its assembled ELF name. Existing
+debug annotations are preserved; private pointer/context helpers receive no
+marker. Binary object validation requires this marker for namespaced direct
+typed exports. L1 kernel `26081f95a` resolves it from loaded FUNC records and
+retains the existing global-verification/native-prototype/JIT checks, refusing
+ambiguity, parameter/root markers and static candidates. The original producer
+name remains compatible. This closes the measured publication gap on the new
+diagnostic image; older images still need the original-name path.
+
 Both `ebpfos.route.entry` and `ebpfos.route.context.entry` records are consumed;
 their corresponding named inventories are rebuilt from surviving definitions.
 Context entries retain their actual types and sections. Apply R's normal C++

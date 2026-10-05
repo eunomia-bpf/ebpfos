@@ -39,7 +39,7 @@ def main():
             {'id': 'a-caller', 'member_functions': ['root'], 'exports': [interface('root')], 'imports': [interface('foo')]},
             {'id': 'z-callee', 'member_functions': ['foo'], 'exports': [interface('foo')], 'imports': []}]}
         for symbol, body in (('foo', 'return x + 7;'), ('root', 'return foo(x) + 3;')):
-            code = f'extern long foo(long);\n__attribute__((noinline)) long typed_{symbol}(long x) {{ {body} }}\n'
+            code = f'extern long foo(long);\n__attribute__((noinline, btf_decl_tag("ebpfos.component.typed_entry"))) long typed_{symbol}(long x) {{ {body} }}\n'
             code += f'__attribute__((section("fentry/{symbol}"),used)) int admission_{symbol}(unsigned long long *ctx) {{ return typed_{symbol}(ctx[0]); }}\n'
             (work / (symbol + '.c')).write_text(code)
             run('clang', '-target', 'bpf', '-g', '-O1', '-c', work / (symbol + '.c'), '-o', work / (symbol + '.o'))

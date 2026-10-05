@@ -6,6 +6,52 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Typed export publication after unit assembly (2026-10-05)
+
+The previous run's namespaced helper stock-verified but L1 published its
+context root instead of its typed implementation. C++ assembly now marks
+global typed helpers with the BTF declaration tag
+`ebpfos.component.typed_entry`; pointer/context helpers are excluded. The
+binary object checker refuses a namespaced typed export whose marker was
+lost. L1 kernel **26081f95a** resolves the marker from loaded function-info
+and retains all global-verification, native-prototype, JIT and lease checks.
+The original `ebpfos_function_entry` ABI remains supported. Code production
+stays in LLVM C++; publication is the policy-free L1 operation.
+
+Four-vCPU / 3-GiB KVM, Linux **7.1.8+ #17** diagnostic, LLVM **18.1.3**,
+libbpf **1.8**, flags **1024**: the actual namespaced P entry passes 10,000
+native comparisons, then another 10,000 after the refusal controls; the old
+original-name object passes 10,000 too. Each retains original caller PC,
+complete step execution, zero fallbacks and one invocation lease per logical
+call, with no active invocations at the end. Inputs use fewer than 4,096
+iterations; this is bounded fixture evidence, not a source-equivalence proof.
+Source policy is **0 global / 0 static / 1 folded**, duplication **1.0**,
+scope joins **0**. Kernel BTF reports the global root and typed helper.
+
+Five additional control programs stock-verify, then publication refuses
+ambiguous markers, unequal return widths, parameter markers, static helpers
+and marked roots with **EPROTOTYPE**. Successful loads total **8**: three
+source-provider loads and five refusal controls; **1 unique fixture source
+admitted**, no BusyBox admission gain. Source-provider verification is
+**5,849 / 5,330 / 4,345 us**; controls **843 / 283 / 289 / 879 / 273 us**,
+total **18,091 us**, successful object-load wall total **138.951 ms**.
+
+C++ manifest/import/member/SCC controls, compiled-collection dependency
+order/refusals, actual ELF/image contracts, mixed checked-context entries,
+two pointer maps and 224 resumable host comparisons pass. Raw
+`results/lk-typed-export-20261005.tar.gz` includes both successful and failed
+control attempts, the actual objects and diagnostic image. Initial fixture
+license spelling, fentry return and map-ownership failures and the corrected
+BTF enumeration bounds are retained. Image SHA-256:
+`2c04986c810baeeece35fac94276789097998b39653c9e655b4dc1e590ee844d`.
+
+**Per-call costs unmeasured / fixture composed 1 / linked BusyBox composed 0**.
+M2 now records a 997-root / 4bce canonical cohort, still unmeasured end-to-end;
+R's completed 5ed **11/993** clean running result remains separate. General
+L1 component-import emission and full linked-cohort publication remain open.
+No deleted Python generator was restored/called, native body rewritten,
+source/IR text parsed, ELF repaired, or verifier rule/limit changed.
+
 ## Folded source-member placement (2026-10-05)
 
 P's C++ source-caller and resumable producers retain some source bodies only

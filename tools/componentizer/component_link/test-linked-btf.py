@@ -36,9 +36,10 @@ def main():
             return {'components': [{'id': 'selected', 'member_functions': ['foo', 'private'],
                 'exports': [{'symbol': 'foo', 'btf': types['functions']['foo']}], 'imports': []}]}
 
-        def compiled(code, pointer=False):
+        def compiled(code, pointer=False, tagged=True):
             argument = '(struct object *)ctx[0]' if pointer else 'ctx[0]'
-            source = code + '\n__attribute__((section("fentry/foo"), used)) int admission(unsigned long long *ctx) { return typed(' + argument + '); }\n'
+            marker = '__attribute__((btf_decl_tag("ebpfos.component.typed_entry")))' if tagged else ''
+            source = '#define EXPORT_TAG ' + marker + '\n' + code + '\n__attribute__((section("fentry/foo"), used)) int admission(unsigned long long *ctx) { return typed(' + argument + '); }\n'
             (work / 'linked.c').write_text(source)
             run('clang', '-target', 'bpf', '-g', '-O1', '-c', work / 'linked.c', '-o', work / 'linked.o')
 
@@ -60,22 +61,24 @@ def main():
                 assert report['linked_object_check']['component'] == 'selected'
 
         scalar = native('long foo(long x) { return x + 7; }')
-        compiled('__attribute__((noinline)) long typed(long x) { return x + 7; }')
+        compiled('EXPORT_TAG __attribute__((noinline)) long typed(long x) { return x + 7; }')
         check(scalar)
         (args.out / 'scalar-checked.json').write_text((work / 'checked.json').read_text())
         executable = (work / 'linked.o').read_bytes()
         check(scalar)
         assert (work / 'linked.o').read_bytes() == executable
-        compiled('__attribute__((noinline)) int typed(long x) { return x + 7; }')
+        compiled('EXPORT_TAG __attribute__((noinline)) long typed(long x) { return x + 7; }', tagged=False)
+        check(scalar, 'linked typed export lacks publication marker: typed')
+        compiled('EXPORT_TAG __attribute__((noinline)) int typed(long x) { return x + 7; }')
         check(scalar, 'actual linked export BTF function type mismatch: foo')
-        compiled('__attribute__((noinline)) unsigned long typed(long x) { return x + 7; }')
+        compiled('EXPORT_TAG __attribute__((noinline)) unsigned long typed(long x) { return x + 7; }')
         check(scalar, 'actual linked export BTF function type mismatch: foo')
-        compiled('__attribute__((noinline)) static long typed(long x) { return x + 7; }')
+        compiled('EXPORT_TAG __attribute__((noinline)) static long typed(long x) { return x + 7; }')
         check(scalar, 'linked export lacks global function BTF: typed')
         pairs.write_text('symbol\tentry\ttyped_entry\tentry_mode\nfoo\tadmission\ttyped\ttyped-pointer-context\n')
         check(scalar, 'linked pointer context requires struct-pointer result: foo')
         pairs.write_text('symbol\tentry\ttyped_entry\nfoo\tadmission\ttyped\n')
-        compiled('__attribute__((noinline)) long typed(long x) { return x + 7; }')
+        compiled('EXPORT_TAG __attribute__((noinline)) long typed(long x) { return x + 7; }')
         bad = copy.deepcopy(scalar)
         bad['components'][0]['exports'][0]['btf'][0]['prototype'] = 'wrong'
         check(bad, 'loading image BTF function type mismatch')
@@ -88,10 +91,10 @@ def main():
         pairs.write_text('symbol\tentry\ttyped_entry\nfoo\tadmission\ttyped\n')
         shape = 'struct object { long first; long second; };\n'
         pointer = native(shape + 'long foo(struct object *p) { return p->first; }')
-        compiled(shape + '__attribute__((noinline)) long typed(struct object *p) { return p->first; }', pointer=True)
+        compiled(shape + 'EXPORT_TAG __attribute__((noinline)) long typed(struct object *p) { return p->first; }', pointer=True)
         check(pointer)
         changed = 'struct object { long added; long first; long second; };\n'
-        compiled(changed + '__attribute__((noinline)) long typed(struct object *p) { return p->first; }', pointer=True)
+        compiled(changed + 'EXPORT_TAG __attribute__((noinline)) long typed(struct object *p) { return p->first; }', pointer=True)
         check(pointer, 'actual linked export interface type version mismatch: foo')
         (args.out / 'manifest.json').write_text(json.dumps(pointer, indent=2) + '\n')
     print('LK_LINKED_BTF_HOST_PASS actual ELF/image prototypes and layout versions; scalar width/signedness, static/missing export and stale contracts refused; object unchanged; KVM unmeasured')

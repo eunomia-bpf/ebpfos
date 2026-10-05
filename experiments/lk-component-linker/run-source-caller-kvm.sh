@@ -12,6 +12,12 @@ fs=$work/root
 mkdir -p "$fs/bin" "$fs/dev" "$fs/proc" "$fs/sys" "$result"
 cp "$object" "$fs/provider.o"
 cp "$runner" "$fs/runner"
+if [ -n "${LK_TYPED_EXPORT_CONTROLS:-}" ]; then
+    cp "$LK_TYPED_EXPORT_CONTROLS/refusal-run" "$fs/refusal-run"
+    for name in ambiguous width parameter static root; do
+        cp "$LK_TYPED_EXPORT_CONTROLS/$name.o" "$fs/$name.o"
+    done
+fi
 cp /bin/busybox "$fs/bin/busybox"
 ldd "$runner" | awk '{if ($3 ~ /^\//) print $3; else if ($1 ~ /^\//) print $1}' |
 while read -r lib; do
@@ -25,6 +31,9 @@ cat > "$fs/init" <<'INIT'
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox uname -a
 INIT
+if [ -n "${LK_TYPED_EXPORT_CONTROLS:-}" ]; then
+    printf '/refusal-run %s /ambiguous.o /width.o /parameter.o /static.o /root.o || exit 1\n' "$role" >> "$fs/init"
+fi
 printf '/runner /provider.o %s\n' "$role" >> "$fs/init"
 cat >> "$fs/init" <<'INIT'
 status=$?
@@ -43,6 +52,11 @@ timeout 90 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G \
     > "$result/console.log" 2>&1
 rg -q '^P_SOURCE_CALLER_KVM_PASS calls=10000 cpus=4 caller=original loops=complete fallbacks=0 leases=once' "$result/console.log"
 rg -q '^LK_SOURCE_CALLER_GUEST_EXIT status=0' "$result/console.log"
+if [ -n "${LK_TYPED_EXPORT_CONTROLS:-}" ]; then
+    rg -q '^LK_TYPED_EXPORT_REFUSALS_PASS controls=5' "$result/console.log"
+fi
 rm -r "$fs"
 rm "$work/initramfs.gz"
-echo 'LK_SOURCE_CALLER_DONE programs_loaded=1 fixture_sources=1 per_call_cost=unmeasured busybox_composed=0'
+loaded=1
+if [ -n "${LK_TYPED_EXPORT_CONTROLS:-}" ]; then loaded=6; fi
+echo "LK_SOURCE_CALLER_DONE programs_loaded=$loaded fixture_sources=1 per_call_cost=unmeasured busybox_composed=0"

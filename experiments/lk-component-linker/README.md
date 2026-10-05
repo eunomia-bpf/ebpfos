@@ -28,6 +28,18 @@ The retained image supports the original typed-helper name only; per-unit
 namespaced helpers fail publication there, as recorded in STATUS.md. This
 diagnostic measures no BusyBox count or per-call cost.
 
+Kernel `26081f95a` supports the linker's BTF-marked namespaced typed exports.
+For publication refusal controls, compile `typed-export-refusal.bpf.c` with
+Clang `-target bpf -mcpu=v3 -O2 -g` once for each of `LK_BAD_AMBIGUOUS`,
+`LK_BAD_WIDTH`, `LK_BAD_PARAMETER`, `LK_BAD_STATIC`, `LK_BAD_ROOT`, naming
+the objects `ambiguous.o`, `width.o`, `parameter.o`, `static.o`, `root.o`.
+Build `native-context-run.c` with `-DLK_TYPED_EXPORT_REFUSALS` as `refusal-run`
+in that same directory. Set `LK_TYPED_EXPORT_CONTROLS` to the directory when
+running the recipe above; it stock-loads all five and requires EPROTOTYPE
+publication refusals before executing the real P provider. Source-provider
+and refusal-control counts remain distinct. The #17 diagnostic image and
+objects are recorded in `results/lk-typed-export-20261005.tar.gz`.
+
 `build-component.py` also runs the linker's C++ subprogram finalizer after
 lowering. Build with `tools/componentizer/component_link/build.sh LINKER`; its
 sibling `subprograms.so` is the default, or use `--subprograms-plugin PLUGIN`.

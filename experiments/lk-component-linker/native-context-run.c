@@ -63,6 +63,8 @@ static int lk_load(struct bpf_object *object)
 #include "../i-indirect/typed-entry/pointer-run.c"
 #elif defined(LK_SOURCE_CALLER_ENTRY)
 #include "../p-planner/source-caller/run.c"
+#elif defined(LK_TYPED_EXPORT_REFUSALS)
+#include "typed-export-refusal-run.c"
 #else
 #include "../i-indirect/typed-entry/wide-run.c"
 #endif

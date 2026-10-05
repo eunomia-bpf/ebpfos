@@ -1050,6 +1050,19 @@ public:
       if (!knownTypes || actualTypes != expectedTypes) {
         errs() << "actual linked export interface type version mismatch: " << name << ": " << reason << '\n'; return false;
       }
+      if (!pair->second.pointerContext && pair->second.typed != "ebpfos_function_entry") {
+        auto id = *local.functions.at(pair->second.typed).front().getInteger("btf_id");
+        bool marked = false;
+        for (unsigned i = 1; i < local.typeCount(); ++i) {
+          const auto *tag = local.type(i);
+          if (btf_is_decl_tag(tag) && tag->type == id &&
+              btf_decl_tag(tag)->component_idx == -1 &&
+              local.name(i) == "ebpfos.component.typed_entry") marked = true;
+        }
+        if (!marked) {
+          errs() << "linked typed export lacks publication marker: " << pair->second.typed << '\n'; return false;
+        }
+      }
     }
     if (checked.size() != pairs.size()) { errs() << "entry pair outside component exports\n"; return false; }
     result["linked_object_check"] = json::Object{{"component", ident.str()},
@@ -2092,6 +2105,18 @@ int main(int argc, char **argv) {
     function.removeFnAttr(Attribute::AlwaysInline);
     function.addFnAttr(Attribute::NoInline);
     if (auto *old = function.getSubprogram()) {
+      SmallVector<Metadata *> annotations;
+      if (auto *existing = old->getRawAnnotations())
+        for (const MDOperand &annotation : cast<MDTuple>(existing)->operands())
+          annotations.push_back(annotation.get());
+      // Publication must select the checked typed export after unit assembly
+      // gives each helper a distinct name. Pointer/context helpers execute only
+      // through their checked root and must not become direct typed exports.
+      if (typedEntries.count(function.getName().str()) && !local) {
+        auto *marker = MDTuple::get(context, {MDString::get(context, "btf_decl_tag"),
+          MDString::get(context, "ebpfos.component.typed_entry")});
+        if (!llvm::is_contained(annotations, marker)) annotations.push_back(marker);
+      }
       auto *updated = DISubprogram::getDistinct(context, old->getScope(),
         (entries.count(function.getName().str()) || typedEntries.count(function.getName().str()))
           ? function.getName() : old->getName(),
@@ -2099,7 +2124,8 @@ int main(int argc, char **argv) {
         old->getContainingType(), old->getVirtualIndex(), old->getThisAdjustment(),
         old->getFlags(), local ? old->getSPFlags() | DISubprogram::SPFlagLocalToUnit
                               : old->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit,
-        old->getUnit(), old->getTemplateParams(), old->getDeclaration());
+        old->getUnit(), old->getTemplateParams(), old->getDeclaration(),
+        nullptr, old->getThrownTypes(), MDTuple::get(context, annotations), old->getTargetFuncName());
       debugMap.MD()[old].reset(updated);
       debugUpdates.emplace_back(old, updated);
       function.setSubprogram(updated);

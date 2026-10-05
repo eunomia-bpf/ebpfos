@@ -3,6 +3,33 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**S/R/I/M3 typed publication handoff (2026-10-05):** the observed namespaced
+export failure is fixed by C++ `DISubprogram` annotations emitting the BTF
+declaration tag `ebpfos.component.typed_entry` on global typed helpers only.
+L1 kernel **26081f95a** selects a marked candidate from the program's actual
+loaded FUNC records, then applies the existing stock-global/JIT/native-BTF
+checks. Ambiguous, parameter, static and root markers and unequal prototypes
+are refused at publication. The legacy `ebpfos_function_entry` name still
+works; namespaced cached objects without markers must be regenerated through
+C++, and the binary checker now refuses them. Pointer/checked-context entries
+keep their existing root path and receive no typed-helper marker.
+
+The actual namespaced P provider now runs 10,000 comparisons twice in #17
+four-vCPU KVM; legacy publication runs another 10,000. Original caller PC,
+completed steps, zero fallbacks, one lease/logical call and no active calls
+pass. Five stock-admitted negative programs each refuse publication with
+EPROTOTYPE. **8 successful program loads / 1 unique fixture source admission**,
+verification **18,091 us** including controls. Source policy global/static/
+folded **0/0/1**, duplication **1.0**, scope joins **0**. **Costs unmeasured /
+fixture composed 1 / linked BusyBox composed 0**. The C++ planner still owns
+imports, members and dependency/SCC order. Raw
+`results/lk-typed-export-20261005.tar.gz`; no deleted generator used.
+Current M2 997-root / 4bce end-to-end remains unmeasured; R's recorded 5ed
+11/993 clean running result is separate. General L1 import emission remains
+open. The diagnostic image was built before concurrent null-argument API
+work; those working-tree changes were left to their lane and are not part
+of LK's kernel commit or this execution claim.
+
 **P/S/R entry-only handoff (2026-10-05):** LK's C++ layout census now counts
 source-caller and resumable members folded into reachable typed helpers as
 `inlined_entry`, with one copy per reachable program. The resumable two-source

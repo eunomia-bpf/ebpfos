@@ -40,6 +40,7 @@ public:
   BtfModel(const std::string &path, unsigned pointerBytes = 0);
   ~BtfModel();
   BtfModel(const BtfModel &) = delete;
+  uint32_t typeCount() const { return btf__type_cnt(data); }
   const btf_type *type(uint32_t id) const;
   std::string name(uint32_t id) const;
   uint32_t resolve(uint32_t id) const;
