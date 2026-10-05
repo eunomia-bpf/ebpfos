@@ -45,6 +45,24 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertEqual(movement["compiler_candidates_before"], 3)
         self.assertEqual(movement["compiler_candidates_after"], 3)
         self.assertIsNone(movement["running_delta"])
+        self.assertIsNone(movement["stock_loaded_after"])
+        self.assertIsNone(movement["stock_loaded_delta"])
+
+    def test_complete_stock_delta_does_not_become_execution_delta(self):
+        rows = [row("one"), row("two")]
+        names = [r["function"] for r in rows]
+        before = [{"function": "one", "accepted": "1", "failure": ""},
+                  {"function": "two", "accepted": "0", "failure": "readonly_memory"}]
+        after = [dict(r, accepted="1", failure="") for r in before]
+        old, old_summary = REPORT["stock_checkpoint"](rows, names, before, LOG + "F_GUEST_END\n")
+        new, summary = REPORT["stock_checkpoint"](rows, names, after, LOG + "F_GUEST_END\n")
+        _, movement = REPORT["compare_rounds"](new, summary, old, old_summary)
+        self.assertEqual(movement["stock_loaded_delta"], 1)
+        self.assertIsNone(movement["running_delta"])
+        summary.update(movement=movement, previous_report="old")
+        text = REPORT["render"](summary, "test", "raw")
+        self.assertIn("stock loads 1 → 2 (+1)", text)
+        self.assertIn("End-to-end running: not yet measured", text)
 
     def test_stock_checkpoint_rejects_mixed_or_incomplete_evidence(self):
         rows = [row("candidate"), row("failed", "entry", "unsupported")]

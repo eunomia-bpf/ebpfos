@@ -195,3 +195,13 @@ and parses its output. No C, IR or ELF is produced or rewritten by Python.
 V and I comparisons consume frozen completed records; no deleted generator
 is restored or invoked. No product Python reappearance was found in the
 inspected compiler/runtime orchestration updates.
+
+The iterator/timestamp rerun at `9c2be1e3` finds **0/82** deleted paths
+present; raw `results/m2-unified-iterator-timestamp-20261005/{python-start,python-final,report/python}/`.
+The new delta calculation operates on outcome reports only, and the KVM
+harness copies the retained C loader whole, invokes compilers and parses
+execution logs. No source/IR regex producer or ELF rewriting is introduced.
+The kernel/image is not rebuilt by M2, and no deleted generator is restored,
+copied or called. The later typed-export section fix is C++; its Python
+changes are test fixtures. No product Python reappearance was observed in
+these inspected updates.

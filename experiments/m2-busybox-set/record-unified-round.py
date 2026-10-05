@@ -145,6 +145,14 @@ def compare_rounds(outcomes, summary, previous, previous_summary):
     movement["running_delta"] = (summary["running"] - previous_summary["running"]
                                  if summary["running"] is not None and
                                  previous_summary["running"] is not None else None)
+    def complete_stock_count(item):
+        if item.get("pending_build") or item.get("pending_guest"):
+            return None
+        return item.get("stock_loaded")
+    old_stock, new_stock = complete_stock_count(previous_summary), complete_stock_count(summary)
+    movement.update(stock_loaded_before=old_stock, stock_loaded_after=new_stock,
+                    stock_loaded_delta=new_stock - old_stock
+                    if old_stock is not None and new_stock is not None else None)
     return changes, movement
 
 
@@ -330,8 +338,11 @@ def render(summary, revision, raw):
         running = (f"{movement['running_before']} → {movement['running_after']} "
                    f"({movement['running_delta']:+d})" if movement["running_delta"] is not None
                    else "not comparable; execution unmeasured in at least one report")
+        stock = (f"stock loads {movement['stock_loaded_before']} → {movement['stock_loaded_after']} "
+                 f"({movement['stock_loaded_delta']:+d}); "
+                 if movement.get("stock_loaded_delta") is not None else "")
         lines += ["", f"Compared with `{summary['previous_report']}`: compiler candidates {compiler}; "
-                  f"running {running}. Changed known first outcomes {movement['changed_functions']}; "
+                  f"{stock}running {running}. Changed known first outcomes {movement['changed_functions']}; "
                   f"roots pending comparison {movement.get('pending_comparison', 0)}; "
                   f"raw `{raw}/changes.tsv`."]
     snapshot = summary.get("python_restoration")

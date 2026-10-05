@@ -110,6 +110,9 @@ objects remain pending substitution. Untested objects stay pending load.
 The running count stays unmeasured until the composed workload completes.
 This mode requires a completed four-vCPU guest log and rejects duplicate
 verdicts or verdicts for functions that did not compile in that build.
+Comparisons report a stock-load delta only when both compiler and load
+checkpoints are complete. Partial admissions cannot become a complete count
+or an execution delta.
 
 No unified round has completed at this transition. The old census and route
 counts remain in [history](../../docs/history/m2-busybox-two-pipeline-20261005.md);

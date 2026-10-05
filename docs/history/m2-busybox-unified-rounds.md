@@ -745,3 +745,72 @@ those 778 objects. The committed cut authority rejects TRACING with exit 2
 (`tracing-authority-status.json`); the documented L1 lease API is pending.
 The native binding/authority integration must land before an all-accepted
 canonical composition can be measured.
+## 9c2be1e39124
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (843) | 843 |
+| entry | slot_argument_not_scalar (126); slot_result_not_u32_or_void (26); native_btf_function_count_0 (7); … | 168 |
+| codegen | register_constraint_output:{rsp} (4); <inline asm>:1:2: error: invalid register/token name (3) | 7 |
+| load | native_readonly_access (4); native_kfunc_permission (2); missing_extern_btf (1) | 7 |
+| Pending substitution | Stock loaded; not yet substituted | 6 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 839 | unavailable_native_import |
+| asm_load_gs_index | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 2 | unavailable_native_import |
+
+Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv`.
+
+Stock-load checkpoint `9c2be1e39124`; raw `results/m2-unified-iterator-timestamp-20261005/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Compared with `results/m2-unified-typed-measurement-20261005/report`: compiler candidates 13 → 13 (gained 0, lost 0); stock loads 6 → 6 (+0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-iterator-timestamp-20261005/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-iterator-timestamp-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-iterator-timestamp-20261005/report/summary.json`, `results/m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+### Iterator/timestamp round and complete stock-load deltas
+
+This full scalar recipe uses committed compiler and orchestration source
+`9c2be1e3`, including numeric iterator changes `a6bdb3e6` / `232a16cd`
+and timestamp catalog lowering `e5288d4b`. It reuses the same authoritative
+cut from `43b8d608`; provider coverage is disabled, so no provider-cut gain
+is attributed to this arm. All 1,031 compiler outcomes are unchanged:
+13 objects, 843 extract, 168 entry and seven codegen failures.
+
+All 13 emitted objects are checked in a real four-vCPU KVM guest with the
+same persistent canonical image and libbpf as the preceding round, LLVM
+18.1.3 and unchanged stock verifier. The six stock loads and seven load
+failures are unchanged: readonly memory four, native kfunc permission two,
+missing extern BTF one. No component flag, bytecode rewriting or second
+provider build is used. The retained diagnostic classifier is report-only;
+its shared-checkout diff is recorded in `classification.diff`. Wire and
+decoded guest logs, 13 objects, actual image digest, harness status and
+full-table assertions are in `results/m2-unified-iterator-timestamp-20261005/`.
+The rootfs/initramfs directory is reused; no large image or IR is copied to results.
+The guest completes every case and its end marker; the monitor terminates
+only this guest afterwards because pinned poweroff does not exit QEMU.
+Actual harness and QEMU statuses are zero and retained.
+
+The reporter now derives **complete** stock-load movement automatically:
+**13 → 13 compiled, 6 → 6 stock loaded (+0)**. A partial compiler or load
+checkpoint produces an unknown stock delta. An admission gain cannot become
+an execution gain: the new host regression checks this distinction, and all
+24 reporter tests pass. Every normalized first outcome stays equal in the
+actual round; end-to-end running and its delta remain null. Six objects
+remain pending substitution, not counted as running.
+
+During the round, S landed `9f6d7363`: its implemented BTF marshalling path
+and KVM correctness checks are distinct from I's native typed-export lease
+proposal, which is still unfinished. Its 862/1,031 signature-model acceptance
+is not a compiler, stock-admission or composed count. The later typed-export
+section fix (`fbf1d53a`) and raw-hook atomic authority (`fe667406`) are not
+included in this compiler/image snapshot. These are next integration inputs;
+this result does not claim an effect from those landings or use their new
+kernel as though it were the pinned image. Compiler result transport and
+entries must match the implemented marshaller before the full-cohort oracle.

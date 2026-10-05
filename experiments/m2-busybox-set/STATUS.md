@@ -19,17 +19,17 @@
 | asm_load_gs_index | 2 | unavailable_native_import |
 | blake2s_compress_avx512 | 2 | unavailable_native_import |
 
-Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-typed-measurement-20261005/report/import-hubs.tsv`.
+Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv`.
 
-Stock-load checkpoint `17c6aa9a4af1`; raw `results/m2-unified-typed-measurement-20261005/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+Stock-load checkpoint `9c2be1e39124`; raw `results/m2-unified-iterator-timestamp-20261005/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
 
-Compared with `results/m2-unified-typed-measurement-20261005/v-recorded/report`: compiler candidates 13 → 13 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-typed-measurement-20261005/report/changes.tsv`.
+Compared with `results/m2-unified-typed-measurement-20261005/report`: compiler candidates 13 → 13 (gained 0, lost 0); stock loads 6 → 6 (+0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-iterator-timestamp-20261005/report/changes.tsv`.
 
-Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-typed-measurement-20261005/report/python/restored.tsv`.
-Full classes and per-function outcomes: `results/m2-unified-typed-measurement-20261005/report/summary.json`, `results/m2-unified-typed-measurement-20261005/report/end-to-end.tsv`.
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-iterator-timestamp-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-iterator-timestamp-20261005/report/summary.json`, `results/m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 <!-- UNIFIED_ROUND_END -->
 
-Works: full latest scalar build and four-vCPU stock load: 13 → 13 candidates, 6 → 6 stock loads versus V's recorded final round; all first outcomes unchanged. The six remain pending substitution. All-table assertions and 23 report tests pass; raw `results/m2-unified-typed-measurement-20261005/`. No source-body execution is claimed.
+Works: full iterator/timestamp rerun at `9c2be1e3`: 13 → 13 candidates, 6 → 6 stock loads; all first outcomes unchanged. The six await substitution. Complete-load deltas are now automatic; incomplete deltas stay unknown. All-table assertions and 24 report tests pass; raw `results/m2-unified-iterator-timestamp-20261005/`.
 
-Next: integrate generalized tracing authority and the L1 binding/lease, then compose all accepted objects. I's completed host comparison is 778 → 778; its recipe omits cut authority and has no load result (`i-typed-export/SCOPE.md` in this raw round). The committed authority rejects TRACING (exit 2, `tracing-authority-status.json`); composition remains unavailable. [Python findings](PRODUCT-PYTHON.md).
+Next: measure later typed-export/atomic-authority landings with matching inputs, then compose through S's implemented BTF marshaller (`9f6d7363`). I's separate native typed-export lease proposal remains unfinished; compiler entries/result transport must match the implemented interface. No full-cohort composition is available. [Python findings](PRODUCT-PYTHON.md).
