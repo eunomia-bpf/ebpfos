@@ -19,7 +19,12 @@ native recipe. The reviewed catalog is C++; LLVM's MC parser produces MCInsts
 and MCCodeEmitter produces every native byte. Encoding happens while the
 MCContext is alive. Unresolved fixups are rejected. Literal source bytes are
 decoded with MCDisassembler and must represent one instruction; source and
-bound encodings must agree. No subprocess `llvm-mc` output is parsed.
+bound encodings must agree. Fill, padding, alignment, offset and LEB directives,
+and symbolic data expressions, require source lifting and are rejected here.
+MCStreamer's default callbacks can discard their emitted bytes; accepting that
+stream could falsely bind a padded source sequence to a single opcode. Concrete
+integer directives still emit literal bytes and undergo the same exact decode.
+No subprocess `llvm-mc` output is parsed.
 
 P can use `lookupBoundOpcode(EncodedInstruction)` after normalizing operands
 to the recipe ABI. It matches both MC opcode and encoding: CR0/CR2/CR3/CR4

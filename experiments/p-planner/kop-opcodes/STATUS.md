@@ -1435,3 +1435,33 @@ Its 4,615 intrinsic calls are still RSP reads/writes, with zero cache-intrinsic
 sites, so this landing affects **0 canonical roots**. No full canonical
 admission or composed run was repeated. Measured BusyBox movement:
 **roots unblocked +0, admissions +0, composed functions +0**.
+
+## Source directives cannot disappear during binding (2026-10-05)
+
+The retained C++ compiler incorrectly accepted seven source streams with
+extra fill, offset, padding or LEB data as the single `RDTSC` opcode:
+`.zero`, `.space`, `.fill`, `.org`, `.p2align`, `.nops`, and `.uleb128`.
+MCStreamer's default callbacks discarded those bytes before comparison.
+The C++ KOperation encoder now rejects these unresolved directives and
+symbolic data expressions. Exact `.byte`, `.short` and ordinary instruction
+encodings still bind through MCDisassembler/MCCodeEmitter. No deleted Python
+generator was restored or invoked.
+
+Nine compiler tests pass, including the reproduced failures, symbolic values,
+positive literal bindings, intrinsic lowering and all eleven pinned data
+headers. A fresh data-pass run on the canonical matching linked module emits
+byte-identical headers and an identical 4,615-row intrinsic manifest
+(2,344 RSP reads and 2,271 RSP writes) compared with retained C++ results.
+Raw compiler inputs, before/after failures and reports are in
+`results/q-kop-directive-encoding-20261005/`.
+
+The freshly compiled intrinsic fixture passes the stock verifier and executes
+64 times in four-vCPU KVM (16 per CPU), matching all six native sequences.
+The scalar-address cache fixture is rejected before execution with
+`R1 type=scalar expected=fp`, load rc -13. The unchanged Linux 7.1.8+ image
+has SHA-256 `2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`;
+compiler LLVM 18.1.3. Guest output is under the run's `kvm/guest.log`.
+This is a source-binding correctness fix with unchanged descriptor data,
+not a new source-root binding. No full canonical admission or composed run
+was repeated. Measured BusyBox movement: **roots unblocked +0,
+admissions +0, composed functions +0**.

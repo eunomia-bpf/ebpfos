@@ -108,6 +108,33 @@ class DataTest(unittest.TestCase):
             del function
             page.close()
 
+    def test_directives_cannot_disappear_from_source_encoding(self):
+        directives = ['.zero 1', '.space 1', '.fill 1,1,0', '.org 4',
+                      '.nops 1', '.uleb128 1', '.sleb128 1',
+                      '.quad target', '.uleb128 target', '.sleb128 target']
+        forms = [directive + '\nrdtsc' for directive in directives]
+        forms += ['rdtsc\n.p2align 4', 'rdtsc\n.balign 16,0']
+        for form in forms:
+            with self.subTest(source=form):
+                with tempfile.TemporaryDirectory(prefix='kop-directive-') as temp:
+                    out = Path(temp)
+                    candidates = out/'candidates.json'
+                    candidates.write_text(json.dumps([dict(
+                        family='test', source_form=form, bound_assembly='rdtsc')]))
+                    result = generate(PLUGIN, out, candidates)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('unbound KOperation assembly', result.stderr)
+        # Concrete integer/literal emission still decodes to an exact MCInst.
+        for form in ['.byte 0x0f,0x31', '.short 0x310f', 'rdtsc']:
+            with self.subTest(source=form):
+                with tempfile.TemporaryDirectory(prefix='kop-literal-') as temp:
+                    out = Path(temp)
+                    candidates = out/'candidates.json'
+                    candidates.write_text(json.dumps([dict(
+                        family='test', source_form=form, bound_assembly='rdtsc')]))
+                    result = generate(PLUGIN, out, candidates)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_real_intrinsic_sites_use_mc_encodings_without_mutating_ir(self):
         source = '''
 target triple = "x86_64-pc-linux-gnu"

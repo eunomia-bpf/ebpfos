@@ -48,6 +48,33 @@ struct EncodingStreamer final : MCStreamer {
   void emitBytes(StringRef bytes) override {
     for (unsigned char byte : bytes) literalBytes.push_back(byte);
   }
+  // The base streamer silently ignores layout/fill directives and symbolic
+  // values. They contribute bytes to the source stream, so dropping them can
+  // falsely bind a larger sequence to a single opcode. Binding requires a
+  // concrete instruction stream; layout-dependent data needs source lifting.
+  void emitValueImpl(const MCExpr *, unsigned, SMLoc) override {
+    unresolved = true;
+  }
+  void emitFill(const MCExpr &, uint64_t, SMLoc) override {
+    unresolved = true;
+  }
+  void emitFill(const MCExpr &, int64_t, int64_t, SMLoc) override {
+    unresolved = true;
+  }
+  void emitNops(int64_t, int64_t, SMLoc, const MCSubtargetInfo &) override {
+    unresolved = true;
+  }
+  void emitValueToAlignment(Align, int64_t, unsigned, unsigned) override {
+    unresolved = true;
+  }
+  void emitCodeAlignment(Align, const MCSubtargetInfo *, unsigned) override {
+    unresolved = true;
+  }
+  void emitValueToOffset(const MCExpr *, unsigned char, SMLoc) override {
+    unresolved = true;
+  }
+  void emitULEB128Value(const MCExpr *) override { unresolved = true; }
+  void emitSLEB128Value(const MCExpr *) override { unresolved = true; }
   void emitInstruction(const MCInst &instruction,
                        const MCSubtargetInfo &subtarget) override {
     SmallVector<char> bytes;
