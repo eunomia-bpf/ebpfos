@@ -31,6 +31,7 @@ def build(args):
     env = entry_environment(cfg)
     linker = str(args.linker.resolve())
     common = [linker, '--manifest', args.manifest.resolve(), '--component', args.component,
+              '--image-btf', cfg['btf'],
               '--native-addresses', cfg['native_addresses'],
               '--native-btf-functions', cfg['native_btf_functions']]
     binding = ['--unit-pass-plugin', str(args.state_plugin.resolve()),
@@ -142,6 +143,12 @@ def build(args):
         log = out / 'codegen.log'
         execute([cfg.get('llc', 'llc'), '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
                  *cfg.get('llc_args', []), source, '-o', object_path], log, compiler_environment(cfg))
+        stage = 'export_contract'
+        log = out / 'export-contract.log'
+        execute([*common, '--linked-object', object_path, '--entry-pairs', out / 'pairs.tsv',
+                 '--plan-out', out / 'object-plan.json'], log, env)
+        checked = json.loads((out / 'object-plan.json').read_text())
+        summary['checked_typed_exports'] = checked['linked_object_check']['exports']
         stage = 'open'
         lib = ctypes.CDLL('libbpf.so.1')
         lib.libbpf_version_string.restype = ctypes.c_char_p

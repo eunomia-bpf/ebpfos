@@ -34,6 +34,15 @@ sh experiments/lk-component-linker/run-components-kvm.sh \
   results/lk-linked-build/inventory.tsv
 ```
 
+The driver supplies the loading-image BTF to C++ import resolution, then checks
+the emitted ELF's typed exports against manifest/image contracts using
+`link --linked-object ... --entry-pairs ...`. Failures stop at `export_contract`
+and the failed object is removed. `object-plan.json` records the actual C++
+check; `checked_typed_exports` in the build summary remains a host count, not
+admission. A matching nominal prototype alone cannot hide a changed or
+incompletely emitted pointee layout. Source members' private ABI lowering is
+separate from this typed boundary.
+
 The loader accepts repeated object/inventory pairs and attempts each whole
 object. It records raw refusal or loaded kernel function BTF, counts unique
 source members separately from copies, retains all successful objects through

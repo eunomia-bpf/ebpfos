@@ -42,6 +42,8 @@ static cl::opt<std::string> Coverage("coverage", cl::desc("Optional per-function
 static cl::opt<std::string> PlanOutput("plan-out", cl::desc("Resolved component plan JSON"));
 static cl::opt<std::string> Component("component", cl::desc("Select members from this manifest component"));
 static cl::opt<std::string> ImageBtf("image-btf", cl::desc("Check resolved contracts against this loading image's binary BTF"));
+static cl::opt<std::string> LinkedObject("linked-object", cl::desc("Check compiled typed exports in this linked ELF object"));
+static cl::opt<std::string> EntryPairs("entry-pairs", cl::desc("C++-emitted source/admission-root/typed-export TSV for linked-object"));
 static cl::opt<bool> CompiledEntries("compiled-entries", cl::desc("Select compiler-emitted entries for manifest exports"));
 static cl::opt<std::string> EntriesOutput("entries-out", cl::desc("Write selected source symbol / entry / member policy TSV"));
 static cl::opt<std::string> EntryPairsOutput("entry-pairs-out", cl::desc("Write compiler admission-root / typed-export pairs TSV"));
@@ -894,6 +896,94 @@ public:
       {"scope", "source contracts and actual ELF/image BTF; not verifier admission or runtime binding"}};
     return true;
   }
+  bool verifyLinkedObject() {
+    const auto found = components.find(Component);
+    if (found == components.end()) { errs() << "unknown component: " << Component << '\n'; return false; }
+    const auto &component = *found->second;
+    std::ifstream input(EntryPairs);
+    std::string line;
+    if (!input || !std::getline(input, line)) { errs() << "cannot read entry pairs\n"; return false; }
+    SmallVector<StringRef> columns;
+    StringRef(line).rtrim("\r").split(columns, '\t');
+    auto symbol = llvm::find(columns, "symbol"), entry = llvm::find(columns, "entry"),
+         typed = llvm::find(columns, "typed_entry");
+    if (symbol == columns.end() || entry == columns.end() || typed == columns.end()) {
+      errs() << "entry pairs need symbol, entry and typed_entry\n"; return false;
+    }
+    unsigned si = symbol - columns.begin(), ei = entry - columns.begin(),
+             ti = typed - columns.begin(), width = columns.size();
+    std::map<std::string, std::pair<std::string, std::string>> pairs;
+    Strings roots, targets, members;
+    if (!this->members(Component, members)) return false;
+    while (std::getline(input, line)) {
+      SmallVector<StringRef> fields;
+      StringRef(line).rtrim("\r").split(fields, '\t');
+      if (fields.size() != width || !members.count(fields[si].str()) ||
+          fields[ei].empty() || fields[ti].empty() ||
+          !pairs.emplace(fields[si].str(), std::make_pair(fields[ei].str(), fields[ti].str())).second ||
+          !roots.insert(fields[ei].str()).second || !targets.insert(fields[ti].str()).second) {
+        errs() << "invalid or duplicate entry pair\n"; return false;
+      }
+    }
+    e2::BtfModel local(LinkedObject);
+    auto *exports = component.getArray("exports");
+    if (!exports) { errs() << "component has no exports\n"; return false; }
+    Versions shared;
+    std::string reason;
+    if (!versions(component, shared, reason)) { errs() << reason << '\n'; return false; }
+    Strings checked;
+    for (const auto &value : *exports) {
+      auto *item = value.getAsObject();
+      std::string name = item ? string(*item, "symbol") : "";
+      auto pair = pairs.find(name);
+      if (name.empty() || !checked.insert(name).second || pair == pairs.end()) {
+        errs() << "missing or duplicate compiled export pair: " << name << '\n'; return false;
+      }
+      auto *contract = item->getArray("btf");
+      auto signatures = prototypes(contract);
+      Versions expectedTypes;
+      if (!contract || signatures.size() != 1 || !interfaceVersions(*contract, expectedTypes, reason)) {
+        errs() << "invalid linked export contract: " << name << ": " << reason << '\n'; return false;
+      }
+      json::Object record{{"symbol", name}, {"btf_prototype", *signatures.begin()},
+        {"interface_type_versions", object(expectedTypes)}, {"shared_type_versions", object(shared)}};
+      if (!imageBinding(record, reason)) {
+        errs() << "linked export refused: " << name << ": " << reason << '\n'; return false;
+      }
+      for (const auto &function : {pair->second.first, pair->second.second}) {
+        auto actual = local.functions.find(function);
+        auto id = actual != local.functions.end() && actual->second.size() == 1
+          ? actual->second.front().getInteger("btf_id") : std::nullopt;
+        const auto *type = id ? local.type(*id) : nullptr;
+        if (!type || !btf_is_func(type) || btf_vlen(type) != BTF_FUNC_GLOBAL) {
+          errs() << "linked export lacks global function BTF: " << function << '\n'; return false;
+        }
+      }
+      json::Array actual;
+      actual.push_back(json::Object(local.functions.at(pair->second.second).front()));
+      Versions actualTypes;
+      if (prototypes(&actual) != signatures) {
+        errs() << "actual linked export BTF function type mismatch: " << name << '\n'; return false;
+      }
+      bool knownTypes = interfaceVersions(actual, actualTypes, reason);
+      if (knownTypes && actualTypes != expectedTypes) {
+        for (const auto &[type, version] : expectedTypes) {
+          auto found = actualTypes.find(type);
+          if (found == actualTypes.end() || found->second != version) {
+            reason = "changed or missing layout: " + type; break;
+          }
+        }
+        if (reason.empty()) reason = "unexpected interface type";
+      }
+      if (!knownTypes || actualTypes != expectedTypes) {
+        errs() << "actual linked export interface type version mismatch: " << name << ": " << reason << '\n'; return false;
+      }
+    }
+    if (checked.size() != pairs.size()) { errs() << "entry pair outside component exports\n"; return false; }
+    result["linked_object_check"] = json::Object{{"component", Component.getValue()},
+      {"exports", checked.size()}, {"scope", "actual compiled typed-export BTF, manifest and loading image; not verifier admission or execution"}};
+    return true;
+  }
   bool members(StringRef ident, std::set<std::string> &names) const {
     auto found = components.find(ident.str());
     if (found == components.end()) { errs() << "unknown component: " << ident << '\n'; return false; }
@@ -1406,6 +1496,11 @@ static bool restoreMemberCalls(Module &module, const std::set<std::string> &memb
 
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
+  if ((!LinkedObject.empty() || !EntryPairs.empty()) &&
+      (LinkedObject.empty() || EntryPairs.empty() || Component.empty() || Manifest.empty() ||
+       ImageBtf.empty() || !Input.empty() || !Units.empty() || !Packages.empty() || CompiledEntries)) {
+    errs() << "linked-object requires manifest, component, image-btf and entry-pairs; replaces IR linking\n"; return 1;
+  }
   if ((!UnitPlugins.empty() || !UnitPasses.empty()) && Units.empty()) {
     errs() << "unit pass pipeline requires units\n"; return 1;
   }
@@ -1436,6 +1531,7 @@ int main(int argc, char **argv) {
       }
       if (!plan.verifyPackages()) return 1;
     }
+    if (!LinkedObject.empty() && !plan.verifyLinkedObject()) return 1;
     if (!path.empty() && !plan.write(path)) return 1;
     if (!hasInput) {
       if (path.empty()) { errs() << "plan-out required without input\n"; return 1; }

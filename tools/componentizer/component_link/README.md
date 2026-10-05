@@ -115,6 +115,28 @@ stock-load that actual linked form; the discovery census does not admit it.
 `test-cut-components.py` exercises native-cut metadata, binary BTF, unified
 outcomes, complete membership retention and missing-unit refusal.
 
+The actual typed-export object can feed the same C++ planner directly, without
+generating a historical package or Python interface file:
+
+```sh
+.build/lk-component-linker/link --manifest manifest.json --component component_id \
+  --linked-object linked.o --entry-pairs pairs.tsv --image-btf matching-vmlinux \
+  --plan-out object-plan.json
+```
+
+`pairs.tsv` is the linker's `--entry-pairs-out` table. Every declared export
+must have one source/admission-root/typed-export pair; extra pairs are refused.
+Both compiled functions need actual global FUNC BTF. The typed export's
+prototype and interface layout versions must match the manifest and binary
+loading image, including scalar width/signedness and the component's shared
+versions. This checks the emitted boundary, not compiler-private member ABIs.
+Unknown or mismatched versions are refused. `linked_object_check` records this
+host contract result; it is not stock admission, export reachability, publication
+or execution. No ELF bytes are changed. `build-component.py` runs this check
+after BPF codegen and before libbpf opening, with an `export_contract` failure
+stage. `test-linked-btf.py` uses actual Clang ELF/BTF positive and negative
+controls; the existing binary package checks remain available below.
+
 For selected packages already on disk, the same C++ planner accepts a directory
 list directly:
 

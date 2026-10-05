@@ -3,6 +3,35 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/I/V/M3 emitted-export handoff (2026-10-05):** C++ now checks actual
+linked typed exports directly: `--manifest M --component ID --linked-object ELF
+--entry-pairs TSV --image-btf VMLINUX --plan-out JSON`. It uses the C++-emitted
+source/root/export pairs, actual global FUNC records, nominal prototypes and
+interface/shared versions. `build-component.py` supplies image BTF for import
+resolution and invokes this check before opening; failure stage is
+`export_contract`. No historical package/interface producer is needed.
+
+The five admitted old-source diagnostic units pass. `vruntime_eligible` now
+refuses before load: emitted `cfs_rq` version `e072badd...` differs from
+manifest/image `13da8d83...`, despite the agreeing nominal function prototype.
+The actual driver reproduces this failure and removes its object; the prior
+stock `load_weight` argument rejection stays raw. V/M3: compare the emitted
+type graph/layout hashes in `results/lk-linked-btf-20261005/`; this check does
+not repair type recovery or grant field authority.
+
+Real four-vCPU old matching f696 KVM retains **5 loaded / 5 admitted**, global
+5/static 0, duplication 1.0, explicit joins 0; accepted verifier time **1,428 us**.
+Per-call costs **unmeasured**, linked BusyBox composed **0**; no admission/running
+gain. New de109 matching-image cohort running count is still unmeasured.
+Real Clang binary-BTF mismatch controls and existing import/package/SCC tests
+pass. Objects are not rewritten. General L1 cross-component emission and fresh
+R composition remain open; no deleted generator restored or used.
+S/I/R: code inspection also finds that `typed_entry.c` currently selects the
+fixed `ebpfos_function_entry` name, while linked pairs use distinct
+`ebpfos_entry_*` names. These contract checks do not establish runtime export
+selection. Multi-entry objects need a generic export selector; entering their
+tracing load root would discard the native result. No publication was attempted.
+
 **R/S/M3/U/V C++ cut fallback handoff (2026-10-05):** `link.cpp` now consumes
 M2's unified first-failure/pending-stage report directly. With
 `--derive-cut-components --units TSV --image-btf VMLINUX --cut-manifest-out JSON`,

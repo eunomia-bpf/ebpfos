@@ -6,6 +6,46 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Actual linked-export contract check (2026-10-05)
+
+The C++ planner's historical package path checked actual ELF interfaces, but
+the newer linked-object driver previously stopped at manifest resolution and
+libbpf opening. `link --linked-object ELF --entry-pairs TSV` now consumes its own
+compiler-emitted pairs, checks global FUNC BTF for each admission root and typed
+export, and compares the actual export prototype/layout versions with the
+manifest and supplied image. Python only launches that check. The driver also
+supplies image BTF during import resolution. Missing, static, duplicate and
+out-of-component export pairs, changed scalar width/signedness, stale manifest
+prototypes and changed pointee layouts are refused. Real Clang/BPF/BTF controls
+pass; checking leaves the object byte-identical. Existing package, census and
+binding/SCC controls pass. This is a contract check, not verifier admission or
+a proof that an export is reachable from its load program.
+
+All five previously admitted linked diagnostic units pass this check. The
+sixth, `vruntime_eligible`, has an agreeing nominal prototype but its compiled
+`cfs_rq` version is `e072badd...`, versus manifest/image `13da8d83...`. Rebuilding
+it through the actual driver now stops at **export_contract**, retaining the
+raw mismatch and diagnostic bitcode and removing the failed object. Its prior
+stock `load_weight` argument rejection remains recorded; no layout or verifier
+rule is altered to admit it. V/R/M3 can inspect the emitted type graph from
+`results/lk-linked-btf-20261005/vruntime-layout-mismatch.json`.
+
+The positive driver build of `arch_cpu_idle_exit` compiles, checks one typed
+export and opens. Together with the four checked retained objects, the latest
+four-vCPU / 3-GiB KVM run keeps **5 programs active / 5 source functions
+admitted**, **5 global / 0 static**, loaded duplication **5/5 = 1.0**, explicit
+scope joins **0**. Accepted verifier time totals **1,428 us**; object-load wall
+time **19.761 ms** includes libbpf/JIT, not just verification. LLVM **18.1.3**,
+guest libbpf **1.8**, stock Linux **7.1.8 #1**, old matching f696 image SHA-256
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`, flags **0**.
+Raw `results/lk-linked-btf-20261005/` (`host/`, `cohort-checks.json`, both actual
+driver builds and `kvm/`). These are the old-cohort diagnostic groups; no fresh
+1,015-function de109 census or shared-member placement choice is claimed.
+**Programs loaded 5 / admitted functions 5 / per-call costs unmeasured / linked
+BusyBox composed 0.** Admission and running deltas are zero; the new canonical
+end-to-end running count remains unmeasured. General L1 component-call emission
+and R composition remain open. No removed producer was restored or called.
+
 ## C++ cut fallback and preserved per-CPU source facts (2026-10-05)
 
 `link.cpp` consumes M2's unified end-to-end TSV directly, derives complete
