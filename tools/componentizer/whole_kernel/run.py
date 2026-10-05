@@ -1293,10 +1293,12 @@ def main():
                                            f"{source_row['id']}")
                     row = dict(source_row, unit=unit)
                     if not unit:
+                        unavailable = int(row.get("unavailable_native_imports", "0"))
                         append_result(dict(row, bpf_codegen="fail",
                                            guest_load="not_run", verified="not_run",
                                            native_calls="0",
-                                           first_failure="split_invalid_ir",
+                                           first_failure=("unavailable_native_import"
+                                                          if unavailable else "split_invalid_ir"),
                                            koperation_classes="",
                                            evidence=str(out / "split.log")))
                         continue

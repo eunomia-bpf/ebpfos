@@ -111,3 +111,16 @@ does not assert M3 ownership of `task_struct.flags`. Raw output:
 `results/u-field-handoff-20261005/`. Canonical BPF codegen and admission
 were not rerun; the latest exact-image cut remains **891 / 224** and the
 unified composed count remains unmeasured.
+
+The cut now handles an import that has a native address but no source body
+and no permitted kfunc contract without aborting the entire split or leaving
+it as a native call. It records `unavailable_native_import` for that root,
+leaves its unit empty, and continues to emit other selected roots. Both
+orchestrators report that first failure distinctly. The LLVM fixture built
+a denied declaration and a healthy sibling in one pass; the denied root was
+empty, the sibling unit was emitted, and the binding table named the denied
+symbol. On the current 1,031-unit cut inventory, all 3,881 native-candidate
+edges have source bodies, so this branch affects zero current roots. Raw
+count: `results/u-unavailable-import-20261005/`. There was no new cohort
+codegen or guest load; the latest unified checkpoint is 369 built objects,
+with admitted and composed counts unmeasured.

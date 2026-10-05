@@ -126,6 +126,38 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         assert authority_row["native_imports"] == "0"
         assert "define internal i32 @native" in authority_body
         source.write_text('''
+extern int denied(int);
+int root(int x) { return denied(x); }
+int healthy(int x) { return x + 1; }
+''')
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        addresses.write_text("denied ffffffff81001000\n")
+        btf.write_text("denied\n")
+        authority.write_text("symbol\tsites\tbtf_id\tstatus\tflags\tadmitted_roots\tdenied_roots\n"
+                             "denied\t1\t1\tdeferred_capacity\t0\t0\t0\n")
+        unavailable_folder = out / "unavailable"
+        run(split, "--input", ir, "--out", unavailable_folder, "--count=2",
+            "--cut-native-callees", "--native-addresses", addresses,
+            "--native-btf-functions", btf,
+            "--native-authority-report", authority)
+        unavailable_rows = list(csv.DictReader(
+            (unavailable_folder / "functions.tsv").open(), delimiter="\t"))
+        assert unavailable_rows[0]["unit"] == ""
+        assert unavailable_rows[0]["unavailable_native_imports"] == "1"
+        assert unavailable_rows[1]["unit"] and Path(unavailable_rows[1]["unit"]).exists()
+        assert "denied\tunavailable_native_import" in (
+            unavailable_folder / "bindings.tsv").read_text()
+        btf.write_text("")
+        missing_folder = out / "missing-declaration-btf"
+        run(split, "--input", ir, "--out", missing_folder, "--count=2",
+            "--cut-native-callees", "--native-addresses", addresses,
+            "--native-btf-functions", btf)
+        missing_rows = list(csv.DictReader(
+            (missing_folder / "functions.tsv").open(), delimiter="\t"))
+        assert missing_rows[0]["unit"] == ""
+        assert missing_rows[1]["unit"] and Path(missing_rows[1]["unit"]).exists()
+        source.write_text('''
 static __attribute__((noinline)) int blocked(int);
 static __attribute__((noinline)) int deeper(int);
 int root(int x) { return blocked(x); }

@@ -200,6 +200,7 @@ struct Closure {
   DenseSet<const Function *> compiledExports;
   DenseSet<const Function *> deniedFallbacks;
   DenseSet<const Function *> abiFallbacks;
+  DenseSet<const Function *> unavailableImports;
   const std::map<std::string, uint64_t> *nativeAddresses = nullptr;
   const std::set<std::string> *nativeBtfFunctions = nullptr;
   const std::set<std::string> *verifiedProviders = nullptr;
@@ -223,20 +224,27 @@ struct Closure {
   }
 
   void visitFunction(Function *function, bool root = false) {
-    if (functions.contains(function)) return;
+    if (functions.contains(function) || unavailableImports.contains(function)) return;
     if (!root && nativeAddresses &&
         nativeAddresses->count(function->getName().str())) {
       if (!function->isDeclaration() && verifiedProviders &&
           verifiedProviders->count(function->getName().str())) {
         compiledExports.insert(function);
       } else if (deniedNativeImports->count(function->getName().str()) ||
-                 (authorityPermitted && !function->isDeclaration() &&
+                 (authorityPermitted &&
                   nativeBtfFunctions->count(function->getName().str()) &&
                   !authorityPermitted->count(function->getName().str()))) {
-        if (function->isDeclaration())
-          report_fatal_error("denied native import lacks a source body");
+        if (function->isDeclaration()) {
+          unavailableImports.insert(function);
+          return;
+        }
         deniedFallbacks.insert(function);
       } else if (nativeBtfFunctions->count(function->getName().str())) {
+        if (WideAbiFallback && function->isDeclaration() &&
+            function->arg_size() > 5) {
+          unavailableImports.insert(function);
+          return;
+        }
         if (WideAbiFallback && !function->isDeclaration() &&
             function->arg_size() > 5) {
           // The BPF call ABI packs these arguments. A native import would
@@ -248,6 +256,10 @@ struct Closure {
           return;
         }
       } else {
+        if (function->isDeclaration()) {
+          unavailableImports.insert(function);
+          return;
+        }
         missingBtf.insert(function);
       }
     }
@@ -585,7 +597,7 @@ int main(int argc, char **argv) {
   raw_fd_ostream bindings(Out + "/bindings.tsv", ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }
   bindings << "id\tcallee\tbinding\tnative_address\n";
-  manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tnative_imports\tmissing_btf_fallbacks\tcompiled_exports\tconstant_callback_args\tunit\n";
+  manifest << "id\tfunction\tsource\tinternal_calls\tinternal_callees\tdonor_calls\tindirect_calls\tasm_sites\tclosure_defs\tnative_imports\tmissing_btf_fallbacks\tcompiled_exports\tconstant_callback_args\tunavailable_native_imports\tunit\n";
   for (unsigned index = 0; index < functions.size(); ++index) {
     Function *function = functions[index];
     const auto &rootProviders = ProviderTargets.empty() ? verifiedProviders :
@@ -651,19 +663,24 @@ int main(int argc, char **argv) {
       file = debug->getFilename().str();
     std::string unit = "";
     if (selected) {
-      auto unitStart = std::chrono::steady_clock::now();
-      unit = Out + "/units/" + std::to_string(index) + ".bc";
-      auto clone = slice(*source, closure, nativeAddresses);
-      if (!clone || verifyModule(*clone, &errs())) {
-        errs() << "invalid unit " << index << ' ' << function->getName() << '\n';
-        unit.clear();
+      if (closure.unavailableImports.empty()) {
+        auto unitStart = std::chrono::steady_clock::now();
+        unit = Out + "/units/" + std::to_string(index) + ".bc";
+        auto clone = slice(*source, closure, nativeAddresses);
+        if (!clone || verifyModule(*clone, &errs())) {
+          errs() << "invalid unit " << index << ' ' << function->getName() << '\n';
+          unit.clear();
+        } else {
+          raw_fd_ostream output(unit, ec, sys::fs::OF_None);
+          if (ec) { errs() << ec.message() << '\n'; return 1; }
+          WriteBitcodeToFile(*clone, output);
+        }
+        errs() << "unit " << index << " seconds=" << std::chrono::duration<double>(
+            std::chrono::steady_clock::now() - unitStart).count() << '\n';
       } else {
-        raw_fd_ostream output(unit, ec, sys::fs::OF_None);
-        if (ec) { errs() << ec.message() << '\n'; return 1; }
-        WriteBitcodeToFile(*clone, output);
+        errs() << "unavailable native import for unit " << index << ' '
+               << function->getName() << '\n';
       }
-      errs() << "unit " << index << " seconds=" << std::chrono::duration<double>(
-          std::chrono::steady_clock::now() - unitStart).count() << '\n';
       std::vector<std::string> imports;
       for (const Function *callee : closure.nativeImports)
         imports.push_back(callee->getName().str());
@@ -699,6 +716,13 @@ int main(int argc, char **argv) {
       for (const std::string &name : imports)
         bindings << index << '\t' << name << "\tcompiled_abi_fallback\t"
                  << utohexstr(nativeAddresses.at(name)) << '\n';
+      imports.clear();
+      for (const Function *callee : closure.unavailableImports)
+        imports.push_back(callee->getName().str());
+      std::sort(imports.begin(), imports.end());
+      for (const std::string &name : imports)
+        bindings << index << '\t' << name << "\tunavailable_native_import\t"
+                 << utohexstr(nativeAddresses.at(name)) << '\n';
     }
     manifest << index << '\t' << function->getName() << '\t' << file << '\t'
              << internalCalls << '\t' << edges << '\t' << donorCalls << '\t'
@@ -708,6 +732,7 @@ int main(int argc, char **argv) {
              << closure.missingBtf.size() << '\t'
              << closure.compiledExports.size() << '\t'
              << closure.constantCallbackArgs << '\t'
+             << closure.unavailableImports.size() << '\t'
              << unit << '\n';
     if (selected) {
       manifest.flush();

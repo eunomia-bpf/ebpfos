@@ -12,6 +12,7 @@ import unified_cohort as pipeline
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = Path(os.environ.get('ROUTE_ENTRY_PLUGIN', ROOT / '.build/i-indirect/route_entry.so'))
 LOWERING = Path(os.environ.get('UNIFIED_LOWERING_DIR', ROOT / '.build/r-unified/lowering'))
+OLD_ABI = Path(os.environ.get('ROUTE_ABI_CONTROL_PLUGIN', ROOT / '.build/r-f696-route/normal-entry/abi.so'))
 
 
 class PipelineTest(unittest.TestCase):
@@ -103,6 +104,31 @@ class PipelineTest(unittest.TestCase):
     def test_missing_guest_does_not_claim_execution(self):
         with self.assertRaisesRegex(ValueError, 'execution remains unmeasured'):
             pipeline.run_guest(self.cfg, self.work, self.out)
+
+    def test_denied_declaration_is_reported_as_an_import(self):
+        row = {'id': '1', 'function': 'root', 'unit': '',
+               'unavailable_native_imports': '1'}
+        result = pipeline.build_one(row, self.cfg, self.work, self.out)
+        self.assertEqual((result['stage'], result['reason']),
+                         ('extract', 'unavailable_native_import'))
+
+    @unittest.skipUnless(OLD_ABI.exists(), 'old private ABI packer needed for regression')
+    def test_changed_native_entry_is_rejected_before_codegen(self):
+        (self.work / 'fixture.c').write_text('unsigned long increment(unsigned long a, '
+            'unsigned long b, unsigned long c, unsigned long d, unsigned long e, '
+            'unsigned long f, unsigned long g) { return a+b+c+d+e+f+g; }\n')
+        for mode, output in [(['-emit-llvm'], 'source.bc'), ([], 'source.o')]:
+            subprocess.run(['clang', '-O1', '-g', *mode, '-c', str(self.work / 'fixture.c'),
+                            '-o', str(self.work / output)], check=True)
+        subprocess.run(['pahole', '-J', str(self.work / 'source.o')], check=True)
+        cfg = {**self.cfg, 'steps': [{'stage': 'lower', 'plugins': [str(OLD_ABI)],
+                                    'passes': 'ebpfos-pack-defined-abi,verify'}]}
+        pipeline.build(cfg, self.work, self.out)
+        row = pipeline.table(self.out / 'build.tsv')[0]
+        self.assertEqual(row['stage'], 'entry_abi', row['reason'])
+        self.assertIn('native entry ABI changed during lowering', row['reason'])
+        self.assertFalse(list((self.work / 'objects').glob('*.o')))
+        self.assertFalse((self.out / '0-codegen.log').exists())
 
 
 if __name__ == '__main__':

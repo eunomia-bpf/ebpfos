@@ -174,7 +174,9 @@ def build_one(row, cfg, work, out):
     log = out / ((row['id'] or row['function']) + '.log')
     try:
         if not row['unit'] or not Path(row['unit']).exists():
-            result['reason'] = 'source unit missing from C++ cut'
+            result['reason'] = ('unavailable_native_import' if
+                                int(row.get('unavailable_native_imports', '0')) else
+                                'source unit missing from C++ cut')
             return result
         result['stage'] = 'entry'
         source = folder / 'entry.bc'
@@ -200,6 +202,14 @@ def build_one(row, cfg, work, out):
                     log, {**env, **step.get('env', {})}, cfg.get('compile_timeout', 180))
             source.unlink()
             source = target
+        # Private-call packing previously changed the published native ABI.
+        # Validate the actual final export through I's C++ pass, then emit
+        # that same bitcode once. Validation never rewrites the object.
+        result['stage'] = 'entry_abi'
+        log = out / (row['id'] + '-entry-abi.log')
+        execute([cfg.get('opt', 'opt'), '-load-pass-plugin=' + cfg['entry_plugin'],
+                 '-passes=ebpfos-route-validate-entry,verify', '-disable-output', source],
+                log, env, cfg.get('compile_timeout', 180))
         result['stage'] = 'codegen'
         obj = work / 'objects' / (row['id'] + '.o')
         log = out / (row['id'] + '-codegen.log')

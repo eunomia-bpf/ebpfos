@@ -16,12 +16,6 @@
   1,031-function, exact-image cut. Native permission first failures are
   **165**, exclusive map **0**, unregistered effect **0**. Raw:
   `results/u-program-fields-20261005/`.
-- Of 224 admissions, 117 have source bodies and 106 are probes; one lacks a
-  syscall entry. Four of 11 denied edges have source-bearing providers. See
-  `SOURCE-PROVIDER-FRONTIER.md`.
-- M3 generated 3,325 scalar candidate fields; exact writer/source projection
-  gave 315 rows for 140 programs. Image-layout rebasing kept 286 rows for
-  134 programs. These are candidates, not proof of exclusive ownership.
 - Kernel `e07ffd605` adds administrator-declared per-program scalar field
   rights through the standard BTF access callback. A focused four-vCPU guest
   passed one declared scalar write, then rejected a pointer write. Paired
@@ -38,3 +32,8 @@
   passed a four-vCPU load probe; `CUT-AUTHORITY-CPP.md`, raw
   `results/u-field-handoff-20261005/`. Admission/composition were not rerun;
   arena isolation is not verification.
+- The C++ cut now marks denied native declarations without source as
+  unavailable per root and continues the batch. Host fixture passed; the
+  current 1,031-unit cut has 0 such edges among 3,881 native candidates.
+  Raw `results/u-unavailable-import-20261005/`. Next: feed the generated
+  authority report into unified extraction, then measure guest admission.
