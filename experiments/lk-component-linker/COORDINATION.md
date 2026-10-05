@@ -1,5 +1,23 @@
 # LK integration contract
 
+**R/V/U/I/S caller-context retry handoff (2026-10-05):** the remaining
+source-text/ELF-repair retry path is removed. `link --caller-context-retry
+MEMBER --input lowered.bc --out retry.bc` changes only one existing global
+member's LLVM/BTF linkage. Program roots, typed publication boundaries,
+imports and already-static functions refuse. `retry-policy.py` now only
+reads verifier logs/layout reports and launches C++ plus normal `llc`.
+Source/prototypes/executable sections stay unchanged; stale feedback clears
+old object/success artifacts. Real four-vCPU #108 stock feedback drives the
+adapter: global array-index member rejects unbounded access in 97 us;
+static retry admits **2 programs / 3 fixture functions / global 2, static 1 /
+4 copies / duplication 1.33**, **48 CPU 0–3 comparisons**, verification
+**166 us**, scope joins **0**. Object exactly matches direct C++ output.
+**Costs unmeasured / linked composed 0 / gain 0**; no native publication or
+cohort improvement. R's separate c775 result stays **16 clean running /
+19 bound of 1,009**. Raw `results/lk-caller-context-cpp-20261005.tar.gz`.
+General L1 import emission/full linked publication remain open; no removed
+producer restored/called. Own obsolete builds removed and results archived.
+
 **R/M3/U/S cohort planner handoff (2026-10-05):** `cohort.py` no longer
 selects membership/groups in Python or invokes the retired route producer;
 it only orchestrates `link.cpp`. New `--cohort` accepts a function-set table

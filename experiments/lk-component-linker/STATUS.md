@@ -1,6 +1,53 @@
 # LK component linker status (2026-10-05)
 
 
+## Caller-context retry is a C++ linkage operation (2026-10-05)
+
+The remaining `retry-policy.py` inspected LLVM text, regenerated member lists,
+and invoked the deleted ELF normalizer. Its code-producing path is replaced
+by `link --caller-context-retry MEMBER --input lowered.bc --out retry.bc`.
+C++ changes one existing global `.text` member's LLVM and BTF linkage to
+static, preserving the executable bodies, source prototype, data, other
+members and native imports. Program roots, imports, already-static functions
+and marked typed publication boundaries refuse. The adapter only reads stock
+verifier logs and C++ layout reports and invokes C++/LLVM; no source/IR text
+parsing, assembly rewrite, ELF repair or deleted generator dependency remains.
+Original bitcode is preserved. Failed feedback reruns clear prior objects and
+success reports. A requested retry remains unadmitted until stock loading.
+
+The real feedback control uses a source fixture with two entries calling one
+shared array-reading member with known indices. Stock independent global
+verification rejects that member with **`R2 unbounded memory access`** because
+its argument has no caller range. The C++ retry preserves that range through
+static caller-context verification. Native host comparisons, binary BTF and
+ELF checks confirm unchanged prototypes and **byte-identical executable
+sections**. The actual adapter's object exactly matches the direct C++ retry.
+Program-root and typed-boundary retries refuse; measured/trace census,
+contracts, cut/collection ordering and stale-result controls still pass.
+The native host DSO comparison initially needed local constant binding
+(`-Bsymbolic`); its failed diagnostic invocation is retained.
+
+Real **four-vCPU / 3-GiB KVM**, existing Linux **7.1.8-00303-g48cdc9785170 #108**,
+LLVM **18.1.3**, guest libbpf **v1.8**, original syscall program type and
+flags **0**: global object **0 programs loaded / 0 admitted**, verification
+**97 us** at the first rejection. The retry loads **2 programs / 3 unique
+fixture functions / global 2, static 1 / 4 actual copies / duplication 1.33**
+and passes **48 result comparisons on CPUs 0–3**, verification **93+73=166 us**.
+Load wall time **1,211,190 ns** is one diagnostic sample, not a per-call cost.
+Scope joins **0**. There is no L1 publication or native Linux substitution.
+
+**Per-call costs unmeasured / linked BusyBox composed 0 / BusyBox gain 0**.
+R's separate completed c775 run remains **16 clean running / 19 bound of
+1,009**; this fixture is not a matching-image cohort improvement. General L1
+import emission/full linked publication and shared dynamic-entry costs remain
+open. Raw controls, paired objects/small bitcode, actual stock feedback and
+both guest consoles: `results/lk-caller-context-cpp-20261005.tar.gz`. Image SHA
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`.
+Obsolete own artifacts removed before building, one LK variant reused,
+completed outputs removed and results compressed. Kernel/verifier unchanged;
+removed Python producers neither restored nor called.
+
+
 ## Cohort orchestration uses the C++ planner (2026-10-05)
 
 The remaining `cohort.py` computed member ownership and cut groups in Python,

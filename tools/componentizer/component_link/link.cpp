@@ -61,6 +61,7 @@ static cl::opt<bool> ScalarEntries("scalar-entries", cl::init(false));
 static cl::opt<std::string> Layout("layout", cl::init(""));
 static cl::opt<std::string> StubImports("stub-imports", cl::init(""));
 static cl::opt<std::string> StaticMembers("static-members", cl::init(""));
+static cl::opt<std::string> CallerContextRetry("caller-context-retry", cl::desc("Retry one lowered global member with static caller-context linkage; no extraction"));
 static cl::opt<bool> EntryDebug("entry-debug", cl::init(false));
 static cl::opt<std::string> Inventory("inventory", cl::init(""));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
@@ -1856,8 +1857,76 @@ static bool restoreMemberCalls(Module &module, const std::set<std::string> &memb
   return true;
 }
 
+static int retryCallerContext(const char *program) {
+  if (Input.empty() || Output.empty() || !Units.empty() || !Members.empty() ||
+      !Manifest.empty() || !Packages.empty() || !Component.empty() ||
+      !LinkedObject.empty() || !LinkedComponents.empty() || !Entries.empty() ||
+      CompiledEntries || Scalar || ScalarEntries || !StaticMembers.empty()) {
+    errs() << "caller-context-retry requires input and out; replaces component extraction\n";
+    return 1;
+  }
+  LLVMContext context;
+  SMDiagnostic error;
+  auto module = parseIRFile(Input, error, context);
+  if (!module) { error.print(program, errs()); return 1; }
+  auto *member = module->getFunction(CallerContextRetry);
+  // Actual program roots and typed exports must retain their checked global
+  // boundaries. This mode only changes an existing global .text subprogram;
+  // it cannot create a body, grant pointer trust or alter native authority.
+  if (!member || member->isDeclaration() || member->hasLocalLinkage() ||
+      member->getSection() != ".text" || entryRecord(*member) ||
+      member->getMetadata("ebpfos.route.admission")) {
+    errs() << "caller-context retry requires a global member, not an entry or import: "
+           << CallerContextRetry << '\n'; return 1;
+  }
+  auto *old = member->getSubprogram();
+  if (!old || !old->getType()) {
+    errs() << "retry member lacks BTF source signature\n"; return 1;
+  }
+  if (auto *annotations = old->getRawAnnotations())
+    for (const MDOperand &operand : cast<MDTuple>(annotations)->operands())
+      if (auto *tag = dyn_cast_or_null<MDTuple>(operand))
+        for (const MDOperand &field : tag->operands())
+          if (auto *value = dyn_cast_or_null<MDString>(field))
+            if (value->getString() == "ebpfos.component.typed_entry") {
+              errs() << "caller-context retry refuses a published typed boundary\n"; return 1;
+            }
+  auto *updated = DISubprogram::getDistinct(context, old->getScope(), old->getName(),
+    old->getLinkageName(), old->getFile(), old->getLine(), old->getType(), old->getScopeLine(),
+    old->getContainingType(), old->getVirtualIndex(), old->getThisAdjustment(), old->getFlags(),
+    old->getSPFlags() | DISubprogram::SPFlagLocalToUnit, old->getUnit(), old->getTemplateParams(),
+    old->getDeclaration(), nullptr, old->getThrownTypes(), old->getAnnotations(),
+    old->getTargetFuncName());
+  ValueToValueMapTy mapping;
+  mapping.MD()[old].reset(updated);
+  member->setSubprogram(updated);
+  member->setLinkage(GlobalValue::InternalLinkage);
+  // Keep all executable values and every other function's linkage unchanged.
+  // Remap only the debug scope, including retained BTF parameter variables.
+  for (Function &function : *module)
+    for (Instruction &instruction : instructions(function))
+      RemapInstruction(&instruction, mapping,
+                       RF_IgnoreMissingLocals | RF_ReuseAndMutateDistinctMDs);
+  if (old->getRawRetainedNodes())
+    updated->replaceRetainedNodes(cast<MDTuple>(MapMetadata(old->getRawRetainedNodes(),
+                                  mapping, RF_ReuseAndMutateDistinctMDs)));
+  if (verifyModule(*module, &errs())) return 1;
+  std::error_code ec;
+  raw_fd_ostream out(Output, ec);
+  if (ec) { errs() << ec.message() << '\n'; return 1; }
+  WriteBitcodeToFile(*module, out);
+  out.flush();
+  if (out.has_error()) { errs() << "retry bitcode write failed\n"; return 1; }
+  outs() << formatv("{0}\n", json::Value(json::Object{
+    {"caller_context_retry", CallerContextRetry.getValue()},
+    {"policy", "static"}, {"admission", "not_run"},
+    {"scope", "one existing member's LLVM and BTF linkage; unchanged bodies and boundaries"}}));
+  return 0;
+}
+
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
+  if (!CallerContextRetry.empty()) return retryCallerContext(argv[0]);
   if (!Cohort.empty() && !Coverage.empty()) {
     errs() << "cohort replaces coverage; supply measurements with coverage instead\n"; return 1;
   }

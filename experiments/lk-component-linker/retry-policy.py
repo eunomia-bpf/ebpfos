@@ -1,26 +1,22 @@
 #!/usr/bin/env python3
-"""Retry a measured global rejection with caller-context member verification.
+"""Orchestrate a localized caller-context retry through the C++ linker.
 
-This changes linkage only. All source bodies, instructions and BTF signatures
-stay intact; the new object must pass a subsequent stock-verifier KVM load.
+Only stock-verifier logs and compiler policy reports are read by Python.
+C++ changes LLVM/BTF linkage; llc emits the object without ELF post-processing.
+A retry is not admission and requires another stock KVM load.
 """
 import argparse
 import csv
-import fcntl
 import json
 from pathlib import Path
 import re
-import shutil
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools/componentizer/whole_kernel"))
-from run import canonicalize_bpf_assembly  # noqa: E402
 
 
 def rejected_member(text, entries):
-    if "LK_BUNDLE_REJECT" not in text:
+    if "LK_BUNDLE_REJECT" not in text and not re.search(r"LK_COMPONENT_RESULT .*rc=-[0-9]+", text):
         raise ValueError("no failed bundle admission in supplied console")
     selected = {row["symbol"]: row["policy"] for row in entries}
     candidate = None
@@ -39,92 +35,55 @@ def rejected_member(text, entries):
     return candidate
 
 
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--console", type=Path, required=True)
-    parser.add_argument("--entries", type=Path, required=True)
-    parser.add_argument("--members", type=Path,
-                        help="source member policies (defaults to entries' adjacent members.tsv)")
-    parser.add_argument("--input", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--abi-debug-plugin", type=Path)
+    parser.add_argument('--console', type=Path, required=True)
+    parser.add_argument('--layout', type=Path, required=True)
+    parser.add_argument('--input', type=Path, required=True)
+    parser.add_argument('--linker', type=Path, default=ROOT / '.build/lk-component-linker/link')
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
-    work = ROOT / ".build/lk-component-linker/route"
-    work.mkdir(parents=True, exist_ok=True)
-    lock = (work / "build.lock").open("w")
-    fcntl.flock(lock, fcntl.LOCK_EX)
-    with args.entries.open() as table:
-        entries = list(csv.DictReader(table, delimiter="\t"))
-    member_path = args.members or args.entries.parent / 'members.tsv'
-    if member_path.exists():
-        with member_path.open() as table:
-            members = list(csv.DictReader(table, delimiter='\t'))
-    else:
-        members = [{k: row[k] for k in ('symbol', 'policy')} for row in entries]
-    member = rejected_member(args.console.read_text(), members)
+    with args.layout.open() as table:
+        reader = csv.DictReader(table, delimiter='\t')
+        columns = reader.fieldnames
+        layout = list(reader)
+    args.work.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
-    ir = subprocess.check_output(["llvm-dis", args.input, "-o", "-"], text=True)
-    entry_names = {row["entry"] for row in entries}
-    source_names = {row["symbol"] for row in members}
-    definitions = set(re.findall(r"^define .*?@([\w.$]+)\(", ir, re.M))
-    if not source_names | entry_names <= definitions:
-        raise ValueError("prepared module does not contain every selected entry/member")
-    static = (definitions - source_names - entry_names) | {member}
-    static |= {row["symbol"] for row in members if row["policy"] == "static"}
-    (work / "retry-members.txt").write_text("\n".join(sorted(definitions - entry_names)) + "\n")
-    (work / "retry-static.txt").write_text("\n".join(sorted(static)) + "\n")
+    bitcode = args.work.resolve() / 'retry.bc'
+    obj = args.work.resolve() / 'component.o'
+    if bitcode == args.input.resolve():
+        raise ValueError('retry work must preserve the original input')
+    for path in (obj, bitcode, args.out / 'policy-decision.json'):
+        path.unlink(missing_ok=True)
+    member = rejected_member(args.console.read_text(), [
+        {'symbol': row['function'], 'policy': row['policy']} for row in layout])
 
-    def run(name, *argv):
-        with (args.out / (name + ".log")).open("w") as log:
-            subprocess.run(list(map(str, argv)), stdout=log, stderr=subprocess.STDOUT,
-                           cwd=ROOT, check=True)
+    def run(stage, command):
+        completed = subprocess.run(list(map(str, command)), text=True,
+                                   capture_output=True, cwd=ROOT)
+        (args.out / (stage + '.log')).write_text(
+            'COMMAND ' + ' '.join(map(str, command)) + '\n' + completed.stdout + completed.stderr)
+        completed.check_returncode()
+        return completed.stdout
 
-    run("policy", ROOT / ".build/lk-component-linker/link", "--input", args.input.resolve(),
-        "--members", work / "retry-members.txt", "--static-members", work / "retry-static.txt",
-        *[arg for row in entries for arg in ("--entry", row["entry"])],
-        "--out", work / "retry.bc", "--graph", args.out.resolve() / "calls.tsv",
-        "--layout", args.out.resolve() / "layout.tsv")
-    if args.abi_debug_plugin:
-        run("abi-debug", "opt", "-load-pass-plugin=" + str(args.abi_debug_plugin.resolve()),
-            "-passes=ebpfos-abi-debug,verify", work / "retry.bc", "-o", work / "described.bc")
-        (work / "described.bc").replace(work / "retry.bc")
-    try:
-        run("codegen", "llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj", work / "retry.bc",
-            "-o", args.out.resolve() / "component.o")
-    except subprocess.CalledProcessError:
-        if "Not supported instr: <MCInst 26>" not in (args.out / "codegen.log").read_text():
-            raise
-        run("assembly", "llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=asm", work / "retry.bc",
-            "-o", work / "retry.s")
-        canonicalize_bpf_assembly(work / "retry.s")
-        run("assemble", "llvm-mc", "-triple=bpf", "-mcpu=v3", "-filetype=obj", work / "retry.s",
-            "-o", args.out.resolve() / "component.o")
-    run("btf-lines", "python3", ROOT / "tools/componentizer/whole_kernel/normalize_btf_ext.py",
-        args.out.resolve() / "component.o", work / "normalized.o")
-    (work / "normalized.o").replace(args.out / "component.o")
-    for row in entries:
-        row["policy"] = "static" if row["symbol"] in static else "global"
-    with (args.out / "entries.tsv").open("w") as table:
-        writer = csv.DictWriter(table, fieldnames=("symbol", "entry", "policy"), delimiter="\t")
-        writer.writeheader(); writer.writerows(entries)
-    for row in members:
-        row['policy'] = 'static' if row['symbol'] in static else 'global'
-    with (args.out / 'members.tsv').open('w') as table:
-        writer = csv.DictWriter(table, fieldnames=('symbol', 'policy'), delimiter='\t')
-        writer.writeheader(); writer.writerows(members)
-    for name in ('interfaces.json', 'component-contract.json', 'component-imports.json', 'timings.tsv',
-                 'scope-joins.tsv', 'scope-placement.json', 'address-arguments.json'):
-        path = args.entries.parent / name
-        if path.exists() and path.resolve() != (args.out / name).resolve():
-            shutil.copyfile(path, args.out / name)
-    (args.out / "policy-decision.json").write_text(json.dumps({
-        "raw_rejection": str(args.console), "caller_context_retry": member,
-        "admission": "not_run", "entries": entries,
-    }, indent=2) + "\n")
-    (work / "retry.bc").replace(work / "component.bc")
-    (work / "retry.s").unlink(missing_ok=True)
-    print(json.dumps({"caller_context_retry": member, "entries": entries}))
+    decision = json.loads(run('policy', [args.linker.resolve(), '--input', args.input.resolve(),
+        '--caller-context-retry', member, '--out', bitcode]))
+    run('codegen', ['llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', bitcode, '-o', obj])
+    for row in layout:
+        if row['function'] == member:
+            row['policy'] = decision['policy']
+    with (args.out / 'layout.tsv').open('w') as table:
+        writer = csv.DictWriter(table, fieldnames=columns, delimiter='\t', lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(layout)
+    decision.update(raw_rejection=str(args.console.resolve()), object=str(obj),
+                    programs_loaded=0, admitted_functions=0, per_call_cost_ns=None,
+                    composed_count=0)
+    (args.out / 'policy-decision.json').write_text(json.dumps(decision, indent=2) + '\n')
+    print(json.dumps(decision), flush=True)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

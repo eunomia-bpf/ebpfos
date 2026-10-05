@@ -24,6 +24,14 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             retry.rejected_member(log, [{"symbol": "member", "policy": "static"}])
 
+    def test_component_diagnostic_feedback(self):
+        members = [{"symbol": "member", "policy": "global"}]
+        log = ("Validating member() func#1...\nR2 unbounded memory access\n"
+               "LK_COMPONENT_RESULT object=/component.o rc=-13 object_programs=2\n")
+        self.assertEqual(retry.rejected_member(log, members), "member")
+        with self.assertRaises(ValueError):
+            retry.rejected_member(log.replace("rc=-13", "rc=0"), members)
+
 
 if __name__ == "__main__":
     unittest.main()

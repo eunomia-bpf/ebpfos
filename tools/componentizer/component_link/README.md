@@ -18,6 +18,18 @@ The LK `cohort.py` command now only forwards inputs and reports this plan;
 its old Python graph planner and generated-route execution path are removed.
 For measured cut derivation, continue to supply `--coverage` and actual units.
 
+For a measured global-member rejection, `--caller-context-retry SYMBOL --input
+lowered.bc --out retry.bc` changes one existing global `.text` subprogram to
+static LLVM/BTF linkage. It preserves bodies, signatures, data and all other
+linkage; it refuses program roots, typed publication boundaries, declarations
+and already-static functions. This standalone mode does not re-extract or
+optimize the component. Normal `llc` emits the retry; a fresh stock load must
+establish admission. `test-caller-context.py --linker LINKER --btf-versions
+BTF-TOOL --work BUILD --out RESULTS` checks unchanged executable sections,
+binary signatures/linkage and boundary refusals. The LK `retry-policy.py`
+adapter only reads verifier logs and C++ policy reports and invokes those tools;
+its former source-text and ELF repair path is removed.
+
 Typed callback inventories naming local members pass through the linker to
 I's ordinary `ebpfos-indirect-dispatch`. LK checks each selected member's call
 ABI and native-address record, keeps the complete candidate inventory and

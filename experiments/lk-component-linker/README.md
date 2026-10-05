@@ -158,7 +158,8 @@ C++ binary controls instead of importing retired Python producers. It accepts
 For compiler-generated parameters, pass `--abi-debug-plugin
 .build/i-indirect/abi-debug.so` to the historical `route.py` diagnostic. This runs I's
 `ebpfos-abi-debug` after member linkage is selected and before LLVM codegen.
-Pass the same option to a direct `retry-policy.py` invocation. It describes
+The current retry adapter takes lowered bitcode instead of rerunning this
+historical ABI diagnostic. The pass describes
 the actual generated parameters and reconciles BTF linkage with LLVM linkage;
 it changes no executable instruction.
 
@@ -244,8 +245,8 @@ still generates one entry per member.
 actual kernel BTF and JIT copies even when it has no entry. Legacy providers
 are excluded by all selected members, so an internal member does not accidentally
 load again as a per-function provider. Source execution remains the union of
-entry and member hits. `retry-policy.py` consumes adjacent `members.tsv` when
-localizing an internal global rejection; it preserves metadata across retry.
+entry and member hits. Current retries use the C++ layout table and the
+standalone compiler mode described below.
 
 The corrected VMA copy example is:
 
@@ -261,22 +262,30 @@ full native census identifies two outside-called callers and their internal
 shared helper. An object still needs stock KVM admission; an entry-free
 internal function is not independently published.
 
-For a shared-callee admission group, compile `can_vma_merge_left`,
-`can_vma_merge_right`, and `is_mergeable_anon_vma` as members. The global variant
-fails on the measured image. Retry the member named by the raw rejection:
+For an observed global-member rejection, the current retry adapter reads only
+stock-verifier feedback and the C++ `layout.tsv` report:
 
 ```sh
 python3 experiments/lk-component-linker/retry-policy.py \
-  --console results/lk-vma-global-kvm/console.log \
-  --entries results/lk-vma-global/entries.tsv \
-  --input .build/lk-component-linker/route/component.bc \
-  --out results/lk-vma-retry
+  --console results/lk-global-kvm/console.log \
+  --layout results/lk-linked-build/layout.tsv \
+  --input .build/lk-component-linker/current/lowered.bc \
+  --work .build/lk-component-linker/current/retry \
+  --out results/lk-retry
 ```
 
-Each retry is compiled, not admitted until KVM runs again. Pass the latest
-rejection/entry table to the next retry; the prepared module is replaced in
-place. In the measured sequence the left member, shared member, and right
-member each need static linkage. No source instruction is rewritten.
+This invokes `link --caller-context-retry MEMBER --input INPUT --out RETRY`
+and then normal LLVM BPF codegen. C++ changes one existing global `.text`
+member's LLVM/BTF linkage to static, with executable bodies, native imports,
+data and other members unchanged. Program roots, marked typed exports,
+imports and already-static members refuse. There is no IR text parsing,
+assembler rewriting, ELF normalization or generated-route dependency.
+The original input stays intact; `retry.bc` and `component.o` live in `--work`.
+An invalid rerun clears the previous object and success report. Keep the raw
+rejection; a newly emitted object remains unadmitted until stock KVM reloads
+it. Use the latest lowered module and compiler layout for later retries.
+The adapter is diagnostic feedback orchestration, not a rule that the named
+function will verify in caller context.
 
 To load several objects in one guest, write one component result directory per
 line in a package-list file and pass `LK_PACKAGE_LIST=FILE` to the same runner.
