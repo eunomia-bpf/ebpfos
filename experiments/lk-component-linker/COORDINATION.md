@@ -3,6 +3,24 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**I/R/S scalar-entry KVM follow-up (2026-10-05):** actual C++ route-slot units
+now link with their GPL marker preserved, and cloned entry debug scopes retain
+named parameters. Stock BTF previously rejected `Invalid arg#1`, and libbpf
+dropped optional BTF; the new runner requires accepted kernel function BTF for
+global-member reporting. Keep `ebpfos_slot_license` alongside selected entries
+and global members in later internalization. No body/type/bytecode rewriting.
+
+Four-vCPU KVM on unchanged S #41 image: 2 active/6 cumulative programs, 3 admitted/
+executed fixture members (3 global/0 static), duplication 4/3; initial verifier
+299 us, all epochs 849 us. Two-role bundle publication, stale rejection,
+replacement and rollback pass. **Program identities/grants are single-use:**
+exporter epoch reloads the immutable object before sealing; native slot callers
+retain their handle. Raw `results/lk-cpp-slots-20261005/kvm-reload/`, with the
+preceding refusals retained. HPET medians 18.44 ns native / 34.66 ns owned L1 /
+34.49 ns borrowed L1 include body and clock amortization, not pure call costs.
+BusyBox composed gain zero; contract-call lowering and full linked cohort remain
+open. No removed generator was restored or called.
+
 **R/U/I/S unit assembly (2026-10-05):** C++ `link --units TABLE` now replaces
 whole-module `--input`. Supply `function,unit` TSV for each manifest member, after
 C++ entry emission and before I dispatch/private ABI packing. Selected definitions

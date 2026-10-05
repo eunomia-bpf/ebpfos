@@ -928,8 +928,12 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       }
       // Identical constants can be coalesced; writable state must have one
       // binding, not independently renamed copies from each source unit.
+      // A license is load metadata, with no instruction users. Linkonce would
+      // let GlobalDCE discard the compiler-emitted GPL marker after coalescing.
       global.setLinkage(global.hasInitializer() && global.isConstant()
-        ? GlobalValue::LinkOnceODRLinkage : GlobalValue::ExternalLinkage);
+        ? (global.getSection() == "license" ? GlobalValue::WeakODRLinkage
+                                            : GlobalValue::LinkOnceODRLinkage)
+        : GlobalValue::ExternalLinkage);
     }
     if (verifyModule(*unit, &errs())) return nullptr;
     if (!result) result = std::move(unit);
@@ -1323,6 +1327,36 @@ int main(int argc, char **argv) {
     if (old->getRawRetainedNodes())
       updated->replaceRetainedNodes(cast<MDTuple>(MapMetadata(old->getRawRetainedNodes(),
                                 debugMap, RF_ReuseAndMutateDistinctMDs)));
+  // LLVM's BPF emitter reads parameter names from the subprogram's retained
+  // nodes. Finalizing DIBuilder alone left these cloned scopes without them;
+  // explicitly retain parameters, fixing stock BTF's observed Invalid arg#1.
+  DIBuilder entryParameters(*module, true);
+  for (const std::string &name : entries) {
+    Function &function = *module->getFunction(name);
+    if (!entryRecord(function)) continue;
+    auto *scope = function.getSubprogram();
+    if (!scope || !scope->getType()) continue;
+    auto signature = scope->getType()->getTypeArray();
+    if (signature.size() != function.arg_size() + 1) continue;
+    SmallVector<Metadata *> retained;
+    for (DINode *node : scope->getRetainedNodes()) retained.push_back(node);
+    for (Argument &argument : function.args()) {
+      bool described = false;
+      for (Metadata *node : retained)
+        if (auto *variable = dyn_cast<DILocalVariable>(node))
+          if (variable->getScope() == scope && !variable->getName().empty() &&
+              variable->getArg() == argument.getArgNo() + 1) described = true;
+      if (described) continue;
+      auto *type = dyn_cast_or_null<DIType>(signature[argument.getArgNo() + 1]);
+      if (!type) continue;
+      auto *parameter = entryParameters.createParameterVariable(scope,
+        "arg" + std::to_string(argument.getArgNo()), argument.getArgNo() + 1,
+        scope->getFile(), scope->getLine(), type, true);
+      retained.push_back(parameter);
+    }
+    scope->replaceRetainedNodes(MDTuple::get(context, retained));
+  }
+  entryParameters.finalize();
   if (Scalar || ScalarEntries) {
     if (module->getNamedValue("lk_diagnostic")) {
       errs() << "diagnostic entry collision\n"; return 1;

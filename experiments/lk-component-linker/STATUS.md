@@ -2,10 +2,56 @@
 
 Current toolchain: C++ source-IR component extraction, manifest resolution and
 global/static member selection. Stock verifier semantics are unchanged. The
-KVM measurements below used the former generated-route/ftrace pipeline and
-remain historical diagnostics after `bf36c005` / `c2f61029`; they do not
-establish the new L1 direct-entry product path. The full linked cohort remains
-unfinished.
+BusyBox measurements below used the former generated-route/ftrace pipeline and
+remain historical diagnostics after `bf36c005` / `c2f61029`. The new C++/L1 fixture
+checks the direct-entry toolchain; the full linked cohort remains unfinished.
+
+## C++ scalar entries through L1 in KVM (2026-10-05)
+
+I's committed scalar slot emitter exposed two linking bugs. Merging licenses as
+ordinary linkonce constants let GlobalDCE delete the GPL marker. Also, cloned
+entry debug scopes lost retained parameter names: the stock kernel rejected BTF
+with `Invalid arg#1`, then libbpf discarded optional BTF. C++ now keeps license
+load metadata and explicitly retains generated entry parameters with their
+existing types. No signature/body/bytecode/verifier rule is rewritten.
+
+`test-slots.py` only orchestrates the C++ U cut, R entry emitter, I context-slot
+emitter, LK unit merge and ordinary BPF backend. Input uses S's unchanged scalar
+measurement body, not Linux-function substitution. The new C runner requires
+accepted kernel BTF, seals/publishes both entries as one two-role bundle, and
+calls it through S's existing native L1 slot device. It changes no kernel code.
+
+Four-vCPU/3-GiB KVM, **Linux 7.1.8 #41**, Clang/LLVM **18.1.3**, loading libbpf
+**v1.8** (host-open control uses system libbpf 1.3). Image SHA-256
+`9326bffde436e8dbe13652083b94e1cbad21a2f5f8a2339f890fa4a19e6ccaf7`.
+Raw: `results/lk-cpp-slots-20261005/kvm-reload/`, failures under the same run's
+`host-before/`, `kvm/`, `kvm-fixed/`, `kvm-final/` and `kvm-epochs/`.
+
+- **2 active / 6 cumulative programs loaded**, one two-entry object per epoch.
+- **3 fixture members admitted and executed, 3 global / 0 static**. Actual
+  kernel function info reports three functions per entry; the helper appears
+  once in each entry program. **4 member copies / 3 unique members = 1.333**
+  duplication per live object. Entry JIT sizes are **106/109 bytes**.
+- Stock verifier times **163/136 us** initially (**299 us**), **849 us** across
+  all six loads. These are individual fixture observations, not cohort timing.
+- Matching result, no native imports; stale epoch rejection, replacement and
+  explicit rollback pass. Admission grants and sealed program identities are
+  single-use: each exporter epoch reloads the same compiled artifact. The native
+  slot caller keeps its handle; no importer reload is exercised here.
+- HPET remains selected, watchdog enabled. With two warmups discarded, 31
+  alternating samples of 1,024 calls have medians **18.44 ns native helper**,
+  **34.66 ns L1 owned entry**, **34.49 ns caller-held RCU entry**. These include
+  the body and loop/clock amortization, including two in-program calls in the
+  component path. They are not isolated call costs or a comparison to S's TSC
+  measurements. Cross-component and shared-member dynamic-choice costs were
+  not remeasured.
+
+**BusyBox composed gain: zero; fixture composed BusyBox count: zero.** No new
+1,031-function linked admission census, joined scope pair or Linux member-policy
+result. Historical Linux subset remains 29 active/32 cumulative loads, 30 admitted,
+28 initially composed, 3 global/11 static linked members, duplication 1.071 and
+50–60/960–1,170 ns intra/cross call-plus-helper. Product cross-component L1 contract
+lowering/publication remains unfinished; the removed Python generators stay gone.
 
 ## Assemble C++ per-function units (2026-10-05)
 

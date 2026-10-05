@@ -129,9 +129,19 @@ Both `ebpfos.route.entry` and `ebpfos.route.context.entry` records are consumed;
 their corresponding named inventories are rebuilt from surviving definitions.
 Context entries retain their actual types and sections. Apply R's normal C++
 lowering once to the linked module, preserving all emitted entry names and the
-selected global members through internalization. Validate native entries with
+selected global members and `ebpfos_slot_license` through internalization. Validate native entries with
 R's C++ entry-ABI pass. A valid linked module/ELF is a host diagnostic, not stock
 verifier admission or L1 publication.
+
+Unit merging retains compiler-emitted license metadata while coalescing duplicate
+constants; otherwise GlobalDCE removed the unreferenced GPL marker. For compiled
+entries, it also retains parameter names on the cloned debug subprograms without
+changing their signature or executable instructions. The stock kernel rejected
+the previous anonymous BTF arguments, and libbpf silently dropped optional BTF.
+The new KVM control requires actual kernel function BTF before reporting globals.
+It compiles U/R/I output, loads one two-entry object and calls it through S's
+existing L1 slot device; it is a scalar fixture, not BusyBox substitution.
+See [LK results](../../../experiments/lk-component-linker/STATUS.md).
 
 `--compiled-entries` preserves every emitted entry whose source symbol is a
 manifest export, and refuses exports without an entry definition. It replaces
@@ -280,3 +290,9 @@ Unit assembly controls: `python3 tools/componentizer/component_link/test-units.p
 --linker LINKER --splitter U-SPLITTER --entry-plugin R-ENTRY-PLUGIN --out RESULTS`.
 These exercise the actual C++ producers, LLVM/BPF ELF member sharing, global/static
 policy, ABI preservation, context metadata and state/identity/ABI refusals.
+Actual slot-emitter control: `python3 tools/componentizer/component_link/test-slots.py
+--linker LINKER --splitter U-SPLITTER --plugins I-PLUGINS --build BUILD --out RESULTS`.
+KVM: `sh experiments/lk-component-linker/run-slots-kvm.sh S-DIRECT-SLOT-IMAGE RESULTS`.
+The runner never builds or changes that kernel image. Exporter epochs reload the
+same compiler artifact: admission/program identities are single-use. Native slot
+callers retain their handle. Cross-component contract-call emission is still open.
