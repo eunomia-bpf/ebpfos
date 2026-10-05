@@ -98,8 +98,15 @@ failed console is retained as `pelt-native-global-console.log`.
 For this focused probe the movement is **1/0/0 -> 1/1/1** for compiled,
 admitted and composed, with one BusyBox-exercised function on the native typed
 path. This is not a full 1,031-function census or an increment to historical
-redirection counts. The complete frozen-recipe compile is running under
-`results/i-typed-slot-20261005/cohort/`, reusing the same cohort build directory.
+redirection counts. The complete frozen-recipe compile finishes **784 -> 784 compiled**, with
+**205 codegen / 40 entry / 2 lowering failures** and no stage changes across
+all 1,031 functions. All **784/784** emitted objects open with libbpf v1.8,
+with one TRACING/FENTRY root each. Raw comparison, host audit and effective
+compiler configuration are under `results/i-typed-slot-20261005/cohort/`.
+The same rebuilt objects are ready for R in the reused
+`.build/i-indirect/entry-preserved-cohort/objects/` directory; no separate
+execution form is emitted. Full-cohort admitted/composed/running counts stay
+unmeasured here. The native typed-path focused running count is **one**.
 
 Reproduce against an owned kernel snapshot and its reused output directory:
 

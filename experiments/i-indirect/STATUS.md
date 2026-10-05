@@ -1556,8 +1556,20 @@ as passing. Kernel build and actual four-vCPU KVM run complete.
 
 Focused measured movement: **compiled 1 -> 1, admitted 0 -> 1, composed 0 -> 1,
 BusyBox-exercised 0 -> 1** on the native typed-entry variant. Full unified
-counts remain separate. The full 1,031-function frozen-recipe compile is in
-progress, reusing `.build/i-indirect/entry-preserved-cohort/`; results will be
-recorded under `results/i-typed-slot-20261005/cohort/`. Indirect/static dispatch
+counts remain separate. The full 1,031-function frozen-recipe compile completes **784 -> 784**, with
+**205 codegen / 40 entry / 2 lowering failures** and no per-function stage
+changes. All **784/784** rebuilt objects open with libbpf v1.8 and one
+TRACING/FENTRY root. Raw comparison/audit/configuration are under
+`results/i-typed-slot-20261005/cohort/`; the same objects are ready for R in
+the reused `.build/i-indirect/entry-preserved-cohort/objects/` directory.
+Full-cohort admission/running remain unmeasured by this lane; the focused
+native typed-entry running count is **one**. Indirect/static dispatch
 is unchanged; the 218-site candidate inventory remains median 16, max 1,370.
 No product-path Python generators or regex were restored, invoked or added.
+
+Owned obsolete object/IR copies were pruned from five archived host/previous-
+cohort results, retaining raw logs, reports and execution output; unused
+kernel link intermediates were removed. Roughly 1.1 GB was reclaimed. Other
+lanes continue building on the shared volume, which remains above the 80%
+target; no other lane files were removed. Product-path Python and regex
+removed in this step: **0 / 0**, added/restored/invoked: **0 / 0 / 0**.
