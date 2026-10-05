@@ -95,6 +95,19 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertEqual([(c["stage"], c["failure"]) for c in summary["clusters"]],
                          failures)
 
+    def test_rejection_after_stock_load_is_a_substitution_failure(self):
+        for published, reason in ((False, "publication_reject"),
+                                  (True, "installation_reject")):
+            events = "UNIFIED_STOCK_LOADED symbol=load_failed\n"
+            if published:
+                events += "UNIFIED_PUBLISHED symbol=load_failed\n"
+            log = LOG.replace("COMPOSED_REJECT", events + "COMPOSED_REJECT")
+            outcomes, summary = REPORT["summarize"](
+                [row("running"), row("load_failed")], ["running", "load_failed"], log)
+            self.assertEqual(summary["running"], 1)
+            self.assertEqual(outcomes[1]["first_failure_stage"], "substitute")
+            self.assertEqual(outcomes[1]["first_failure"], reason)
+
 
 if __name__ == "__main__":
     unittest.main()

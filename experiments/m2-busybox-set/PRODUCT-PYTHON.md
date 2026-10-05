@@ -30,3 +30,15 @@ update the unified headline. Historical recipes remain archived diagnostics.
 No complete C++ unified direct-entry KVM round exists yet. The old separate
 route runs and synthetic census admissions are not a replacement for that
 result.
+
+Follow-up inspection through `3a0d9cc1`: the new slot-summary Python parses
+execution logs only; the component linker and route-entry additions generate
+test fixtures only. No product generator reappeared. R still documents the
+missing direct-entry guest integration in `runtime/UNIFIED.md`; no new
+canonical end-to-end result can be assigned to these host or benchmark tools.
+
+The newer native-ABI host inspection at
+`results/r-unified-native-abi-20261005/summary.json` reports 991 entries ready;
+failures are missing BTF 18, argument count 16, parameter type 4 and return
+type 2. It still records built/accepted/loaded/running as null. S's separate
+slot benchmark has no canonical BusyBox cohort result and is not promoted.

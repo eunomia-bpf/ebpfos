@@ -68,12 +68,15 @@ def summarize(rows, names, log):
         if stage and name in enabled:
             raise ValueError(f"{name}: guest enabled a failed pipeline object")
         if not stage:
-            if name in rejected:
-                stage, reason = "load", "verifier_or_loader_reject"
-            elif name not in loaded:
-                stage, reason = "load", "no_unified_load_outcome"
+            if name not in loaded:
+                stage = "load"
+                reason = ("verifier_or_loader_reject" if name in rejected
+                          else "no_unified_load_outcome")
             elif name not in published:
-                stage, reason = "substitute", "not_published"
+                stage = "substitute"
+                reason = "publication_reject" if name in rejected else "not_published"
+            elif name in rejected:
+                stage, reason = "substitute", "installation_reject"
             elif name not in enabled:
                 stage, reason = "substitute", "not_installed"
             elif name in faults:

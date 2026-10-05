@@ -37,6 +37,9 @@ conventions when relevant. Per-function reasons stay in the raw outcome table.
 The unified guest records `UNIFIED_STOCK_LOADED` and `UNIFIED_PUBLISHED` at
 the real-entry load and publication stages, followed by `COMPOSED_ENABLED`, `COMPOSED_REJECT`,
 `COMPOSED_PROVIDER`, `COMPOSED_RESULT` and `COMPOSED_GUEST_EXIT` log records.
+A rejection before stock load is a `load` failure. Once stock load succeeds,
+publication or installation rejection is a `substitute` failure. Compiler
+first failures already recorded in the table retain their original stage.
 
 ```sh
 python3 experiments/m2-busybox-set/record-unified-round.py \
