@@ -1,7 +1,5 @@
 # U status (2026-10-05)
-- The section pass drops metadata, selects CPU alternatives and lowers scalar `EX_TYPE_UACCESS` loads; raw `results/u-sections-20261003/`.
-- The per-function cut began at 855 compiled / 140 admitted, versus 265 / 95
-  for whole closure. See `CLOSURE-CUT.md`.
+- Section and cut baseline: `CLOSURE-CUT.md`, `results/u-sections-20261003/`.
 - One generated syscall-hook kfunc set accepts BTF-qualified const arguments
   and RCU-tagged nullable returns. Mutable effects and other pointer returns
   lack BTF ownership contracts. See `CUT-TYPED-REGISTRATION.md`.
@@ -35,6 +33,8 @@
 - Callback cut 1,367→807; 839 roots hit assembly `write_ibpb`. C++ reads
   224 guest admissions; authority-first finds 32 viable edges, seven new.
   Focused recut binds one export but fails entry; 24 earlier units built 0/24.
-  Canonical stays 13/1,031; admission/composition unmeasured. Raw:
-  `results/u-provider-cpp-20261005/`, `results/u-provider-guest-table-20261005/`.
-  Next: typed assembly import effects; `results/u-callback-cut-20261005/`.
+  Raw `results/u-provider-cpp-20261005/`, `results/u-provider-guest-table-20261005/`.
+- Current unified checkpoint: 13/1,031 compiled, six stock loaded, composition
+  unmeasured. Atomic raw-hook registration moved two permission failures to
+  typed-pointer failures; a 4-vCPU guest stayed 13/6. See `ATOMIC-RAW.md`;
+  raw `results/u-atomic-raw-20261005/`. Next: generated owned field access.
