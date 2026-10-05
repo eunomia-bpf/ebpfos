@@ -105,6 +105,16 @@ class PipelineTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'execution remains unmeasured'):
             pipeline.run_guest(self.cfg, self.work, self.out)
 
+    def test_native_baseline_cannot_enter_context_guest(self):
+        marker = self.work / 'called'
+        cfg = {**self.cfg, 'entry_mode': 'native',
+               'guest_command': ['touch', str(marker)]}
+        for phase in (pipeline.run_guest, pipeline.round_run):
+            with self.assertRaisesRegex(ValueError, 'not L1 context programs'):
+                phase(cfg, self.work, self.out)
+        self.assertFalse(marker.exists())
+        self.assertFalse((self.out / 'extract.log').exists())
+
     def test_denied_declaration_is_reported_as_an_import(self):
         row = {'id': '1', 'function': 'root', 'unit': '',
                'unavailable_native_imports': '1'}

@@ -49,6 +49,7 @@ def prepare(args):
     plugin = lambda name: str(build / (name + '.so'))
     canonical = args.canonical.resolve()
     cfg = {
+        'entry_mode': args.entry_mode,
         'input': str(canonical / 'linked-ir.bc'), 'btf': str(canonical / 'vmlinux'),
         'cohort': str(args.cohort.resolve()), 'jobs': args.jobs,
         'entry_plugin': plugin('route_entry'), 'native_abi_plugin': plugin('route_native_abi'),
@@ -135,8 +136,8 @@ if __name__ == '__main__':
     parser.add_argument('--canonical', type=Path, default=Path('/workspaces/canonical/20261004-f696333e3'))
     parser.add_argument('--libbpf', type=Path, default=ROOT / '.build/libbpf-syscall-probe/build')
     parser.add_argument('--revision', default='HEAD')
-    parser.add_argument('--entry-mode', choices=('slot', 'native'), default='slot',
-                        help='actual L1 scalar slot program, or native ABI diagnostic')
+    parser.add_argument('--entry-mode', choices=('slot', 'native'), default='native',
+                        help='native ABI compiler baseline (default), or narrow scalar slot diagnostic')
     parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))
     parser.add_argument('--build-cut-authority', action='store_true')
     parser.add_argument('--program-type', choices=('SYSCALL', 'RAW_TRACEPOINT'))

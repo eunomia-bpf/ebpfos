@@ -99,12 +99,15 @@ Its `entry_ready` count is never a compiled, admitted or execution count.
 
 `--phase round` sequences extract, build and run; it requires the guest
 command before starting extraction. `--phase run` invokes the configured `guest_command` argument list, without a
-shell. It receives `UNIFIED_OBJECTS`, `UNIFIED_BUILD_TABLE`, `UNIFIED_COHORT` and
+shell. It receives `UNIFIED_OBJECTS`, `UNIFIED_BUILD_TABLE`, `UNIFIED_COHORT`, `UNIFIED_BTF` and
 `UNIFIED_OUT` and `UNIFIED_OUTCOMES`. S's runner must consume those exact objects, use the direct L1
 entry, load every built candidate in the matching four-vCPU KVM guest and
 compose all accepted candidates together. No guest command is configured for
 the incomplete direct-entry integration; the driver reports execution as
-unmeasured instead of reusing redirection counts.
+unmeasured instead of reusing redirection counts. Configurations marked
+`entry_mode: native` cannot enter the context guest: those objects preserve
+the compiler ABI but are not callable L1 context programs. A round rejects
+this mismatch before extraction.
 
 An optional `report_command` receives the same environment after a successful
 guest driver and writes the measured round report. M2's `record-unified-round.py --outcomes ... --guest-log ...` consumes the final
@@ -297,19 +300,33 @@ wide-result rejection. Eight existing orchestration tests also pass. Raw:
 The preceding native-entry loop attempt was stopped when this real entry form
 landed; `results/r-unified-loops-20261005/INCOMPLETE.md` marks its build prefix.
 Latest completed cohort result remains **778 built / 209 codegen / 42 entry /
-two lower**, with admission and execution unmeasured. The next compiler round
-must use the slot form; native call-site installation still requires the
+two lower**, with admission and execution unmeasured. The next executable round
+must use the generalized slot form; native call-site installation still requires the
 matching image compiled with I's native bridge and S's guest control path.
 
 ## Actual slot-form cohort, 2026-10-05
 
-`prepare_unified.py` now defaults to `--entry-mode slot`. It builds I's C++
+This diagnostic used `prepare_unified.py --entry-mode slot`. It builds I's C++
 slot pass and P's iterator/step pass from one committed snapshot. Slot
 conversion precedes section/MC lowering; loop lowering follows the lifter,
 then linking and private ABI packing, final C++ slot validation and one BPF
-codegen. `--entry-mode native` retains the native ABI diagnostic. Import
+codegen. `--entry-mode native` retains the native ABI baseline and is now
+the default while S/I generalize the executable interface. Import
 authority uses the actual `RAW_TRACEPOINT` hook; selecting syscall authority
 for a slot entry is rejected before compiler preparation.
+
+The compiler baseline remains the complete **778-object native ABI round**
+in `results/r-unified-preserved-20261005/`; the 60-object context/u32 round
+below is a narrower interface diagnostic. Preparation now records
+`entry_mode` in its configuration, so the runner can reject an incompatible
+native ABI build before dispatch. At C++ snapshot `8accc2a8`, the executable
+pass still excludes pointer arguments and results wider than 32 bits.
+S's generalized BTF marshaller requires the matching C++ context entry,
+native call-site bindings and fault integration before the next cohort guest.
+Nine host orchestration tests and four narrow-slot regressions pass against
+the freshly prepared plugins; raw preparation/configuration and test results
+are in `results/r-unified-native-handoff-20261005/`. This preparation is not
+a new cohort build or a KVM measurement.
 
 Snapshot `35d8dc9d`, LLVM 18.1.3, same 1,031 pinned cut units:
 

@@ -289,16 +289,24 @@ def build(cfg, work, out):
     print(json.dumps(summary), flush=True)
 
 
+def require_guest(cfg):
+    if cfg.get('entry_mode') == 'native':
+        raise ValueError('native ABI objects are a compiler baseline, not L1 context programs; '
+                         'execution remains unmeasured')
+    if not cfg.get('guest_command'):
+        raise ValueError('direct-entry guest runner not configured; execution remains unmeasured')
+
+
 def run_guest(cfg, work, out):
     # S's runner receives exactly these objects; it must not compile a second
     # signature-dependent route or prefilter using the retired census.
+    require_guest(cfg)
     env = {**os.environ, **cfg.get('env', {}), 'UNIFIED_OBJECTS': str(work / 'objects'),
            'UNIFIED_BUILD_TABLE': str(out / 'build.tsv'), 'UNIFIED_OUT': str(out),
-           'UNIFIED_COHORT': cfg['cohort'], 'UNIFIED_OUTCOMES': str(out / 'outcomes.tsv')}
+           'UNIFIED_COHORT': cfg['cohort'], 'UNIFIED_OUTCOMES': str(out / 'outcomes.tsv'),
+           'UNIFIED_BTF': cfg['btf']}
     if (out / 'field-load').exists():
         env['UNIFIED_FIELD_DECLS'] = str(out / 'field-load')
-    if not cfg.get('guest_command'):
-        raise ValueError('direct-entry guest runner not configured; execution remains unmeasured')
     output = execute(cfg['guest_command'], out / 'guest-driver.log', env,
                      cfg.get('guest_timeout', 600))
     if cfg.get('report_command'):
@@ -307,8 +315,7 @@ def run_guest(cfg, work, out):
 
 
 def round_run(cfg, work, out):
-    if not cfg.get('guest_command'):
-        raise ValueError('direct-entry guest runner not configured; execution remains unmeasured')
+    require_guest(cfg)
     extract(cfg, work, out)
     build(cfg, work, out)
     run_guest(cfg, work, out)
