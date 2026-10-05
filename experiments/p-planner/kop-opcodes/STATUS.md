@@ -1350,3 +1350,24 @@ admissions +0, composed BusyBox functions +0**. There is no fresh full-canonical
 result; the earlier Q incremental result remains historical at 871 compiled /
 146 ordinary admissions. RSP continuation, IRQ scope and CR3 authority are
 still source-proof requirements, not provided by data emission.
+
+## Register-intrinsic width binding (2026-10-05)
+
+The C++ module inventory previously assigned a whole-register `MOV64rr`
+encoding to i32 and i128 read/write-register intrinsics. A mixed-width LLVM
+fixture reproduced all four incorrect records. The inventory now reads the
+actual result/value type from LLVM; widths outside the reviewed i64 ABI
+remain visible without an encoding or descriptor, with requirement
+`register_width_requires_binding`. The fixture's IR is unchanged.
+
+All six host tests pass. A fresh data pass over the canonical linked module
+produced all fourteen outputs byte-identically to the previous driver run,
+including eleven C headers and 4,615 intrinsic-site records (all i64, none
+lowered). Raw reproduction, tests, compiler sources and output comparison:
+`results/q-kop-register-width-20261005/`.
+
+This changes an inventory binding, not native data or lowering. No new KVM
+execution or full canonical compilation/admission was run. The preceding
+four-vCPU descriptor regression remains the execution evidence for the
+unchanged data. Measured movement: **roots unblocked +0, admissions +0,
+composed BusyBox functions +0**.

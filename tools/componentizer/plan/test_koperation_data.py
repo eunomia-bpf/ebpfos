@@ -181,6 +181,52 @@ define void @fixture(ptr %p) {
             self.assertTrue(all(not row['encoding_hex'] and
                                 row['source_requirement']=='x86_64_source_required' for row in rows))
 
+    def test_register_intrinsic_width_cannot_borrow_64_bit_encoding(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+declare i32 @llvm.read_register.i32(metadata)
+declare void @llvm.write_register.i32(metadata, i32)
+declare i64 @llvm.read_register.i64(metadata)
+declare void @llvm.write_register.i64(metadata, i64)
+declare i128 @llvm.read_register.i128(metadata)
+declare void @llvm.write_register.i128(metadata, i128)
+define void @fixture() {
+  %narrow = call i32 @llvm.read_register.i32(metadata !0)
+  call void @llvm.write_register.i32(metadata !0, i32 %narrow)
+  %whole = call i64 @llvm.read_register.i64(metadata !0)
+  call void @llvm.write_register.i64(metadata !0, i64 %whole)
+  %wide = call i128 @llvm.read_register.i128(metadata !0)
+  call void @llvm.write_register.i128(metadata !0, i128 %wide)
+  ret void
+}
+!0 = !{!"rsp"}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-register-width-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            module.write_text(source)
+            before, after = out/'before.ll', out/'after.ll'
+            subprocess.run(['opt', '-passes=verify', '-S', str(module), '-o', str(before)], check=True)
+            result = generate(PLUGIN, out, module=module, output=after)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(before.read_bytes(), after.read_bytes())
+            with (out/'intrinsic-opcodes.tsv').open() as stream:
+                rows = list(csv.DictReader(stream, delimiter='\t'))
+            self.assertEqual(len(rows), 6)
+            for row in rows:
+                with self.subTest(intrinsic=row['intrinsic']):
+                    if row['intrinsic'].endswith('.i64'):
+                        self.assertEqual(row['mc_opcode'], 'MOV64rr')
+                        self.assertEqual(row['source_requirement'],
+                                         'stack_ownership_and_continuation_proof')
+                    else:
+                        self.assertEqual(row['mc_opcode'], '')
+                        self.assertEqual(row['encoding_hex'], '')
+                        self.assertEqual(row['recipe_id'], '')
+                        self.assertEqual(row['source_requirement'],
+                                         'register_width_requires_binding')
+                    self.assertEqual(row['lowering_status'], 'not_lowered')
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

@@ -269,10 +269,16 @@ inline void emitIntrinsicSites(Module &module, StringRef directory) {
       bool reg = id == Intrinsic::read_register || id == Intrinsic::write_register;
       if (!reg && !callee->getName().starts_with("llvm.x86.")) continue;
       StringRef physical = reg ? intrinsicRegister(*call) : StringRef();
+      // Named-register intrinsics are overloaded on integer width. The
+      // reviewed register ABI uses whole 64-bit GPRs; narrower/wider values
+      // need their own binding rather than borrowing this MC encoding.
+      bool registerWidthBound = !reg ||
+          (id == Intrinsic::read_register ? call->getType() :
+                                           call->getArgOperand(1)->getType())->isIntegerTy(64);
       StringRef assembly = intrinsicAssembly(id);
       const EncodedInstruction *encoded = nullptr;
       if (x86 && ((!reg && !assembly.empty()) ||
-                  (reg && physicalRegister(physical)))) {
+                  (reg && registerWidthBound && physicalRegister(physical)))) {
         auto key = std::make_pair(id, physical.str());
         auto found = encodings.find(key);
         if (found == encodings.end())
@@ -281,7 +287,8 @@ inline void emitIntrinsicSites(Module &module, StringRef directory) {
         encoded = &found->second;
       }
       const OpcodeRecipe *recipe = encoded ? lookupBoundOpcode(*encoded) : nullptr;
-      StringRef requirement = !x86 ? "x86_64_source_required" : reg ?
+      StringRef requirement = !x86 ? "x86_64_source_required" : !registerWidthBound ?
+          "register_width_requires_binding" : reg ?
           (physical == "rsp" ? "stack_ownership_and_continuation_proof" :
                                "physical_register_value_and_continuation_proof") : recipe ?
           "bind_intrinsic_arguments_results_and_feature_guard" :

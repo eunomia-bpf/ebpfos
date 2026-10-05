@@ -32,8 +32,10 @@ and [pointer-pair contract](../../../experiments/p-planner/kop-pointer-tags/inte
 remain the integration boundaries.
 
 `registerIntrinsic(Intrinsic::ID, register)` binds LLVM read/write-register
-intrinsics to MC encodings using the same register ABI. A match without a
-reviewed recipe stays unready; in particular, RSP reads/writes still require
+intrinsics to MC encodings using the whole 64-bit GPR ABI. The module walk
+checks the read's result type or the write's value type through LLVM objects;
+other integer widths remain unbound with `register_width_requires_binding`.
+A match without a reviewed recipe stays unready; in particular, RSP reads/writes still require
 a stack ownership and continuation proof.
 
 The pass also walks its input module and emits `intrinsic-opcodes.tsv` for
