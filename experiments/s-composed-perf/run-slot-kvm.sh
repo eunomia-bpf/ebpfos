@@ -10,23 +10,29 @@ work=$root/.build/tools/s-direct-slot
 runtime=${S_SLOT_RUNTIME_DIR:-$root/kernel/kernel/ebpfos}
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/proc" "$work/root/sys"
 # Copy complete files; no source/IR text instrumentation or product generator.
-for file in executor_root.c executor_root.h component_entry.c; do
+for file in executor_root.c executor_root.h component_entry.c admission.c step_scope.c step_scope.h function_route.c; do
     cmp -s "$runtime/$file" "$source/kernel/ebpfos/$file" ||
         cp "$runtime/$file" "$source/kernel/ebpfos/$file"
 done
+# The snapshot uses this variant's existing generic Kbuild file. Step scope
+# now participates in the direct entry; copy the complete committed file.
+kbuild=${S_SLOT_KBUILD_FILE:-$runtime/Makefile}
+cmp -s "$kbuild" "$source/kernel/ebpfos/Makefile" ||
+    cp "$kbuild" "$source/kernel/ebpfos/Makefile"
 cmp -s "$root/kernel/include/linux/ebpfos_entry.h" "$source/include/linux/ebpfos_entry.h" ||
     cp "$root/kernel/include/linux/ebpfos_entry.h" "$source/include/linux/"
 cmp -s "$root/experiments/s-composed-perf/slot-bench.c" "$work/slot-bench.c" ||
     cp "$root/experiments/s-composed-perf/slot-bench.c" "$work/"
 # Same-image control: compile the actual prior generic runtime unchanged,
 # with a compiler symbol rename. No parsing or rewriting of source/IR.
-git -C "$root/kernel" show f41fba479:kernel/ebpfos/component_entry.c > "$work/slot-original.c.tmp"
+git -C "$root/kernel" show e31e4a38a:kernel/ebpfos/component_entry.c > "$work/slot-original.c.tmp"
 if ! cmp -s "$work/slot-original.c.tmp" "$work/slot-original.c"; then
     cp "$work/slot-original.c.tmp" "$work/slot-original.c"
 fi
 printf '%s\n' 'obj-y := slot-bench.o slot-original.o' \
     "ccflags-y := -I$root/experiments/s-composed-perf -I$source/kernel/ebpfos" \
-    'CFLAGS_slot-original.o := -Debpfos_component_call_slot=s_slot_original_call' > "$work/Makefile"
+    'CFLAGS_slot-original.o := -Debpfos_component_call_slot=s_slot_original_call -Debpfos_component_call_slot_rcu=s_slot_original_call_rcu' > "$work/Makefile.tmp"
+cmp -s "$work/Makefile.tmp" "$work/Makefile" || cp "$work/Makefile.tmp" "$work/Makefile"
 make -C "$source" O="$output" LLVM=1 M="$work" slot-bench.o slot-original.o > "$result/fixture-build.log" 2>&1
 make -C "$source" O="$output" LLVM=1 -j4 \
     KBUILD_VMLINUX_OBJS="built-in.a lib/lib.a arch/x86/lib/lib.a $work/slot-bench.o $work/slot-original.o" \
@@ -47,6 +53,21 @@ for mode in provider linked hold next parent; do
         -c "$root/experiments/s-composed-perf/slot-program.bpf.c" -o "$work/root/$mode.o"
     llvm-objdump -dr "$work/root/$mode.o" > "$result/$mode.disassembly.txt"
 done
+# Fixed continuation regression through the existing C++ loop pass. Code is
+# emitted by LLVM; no Python generator or source/IR text rewriting is used.
+clang++ -fPIC -shared "$root/tools/componentizer/plan/loop_steps.cpp" \
+    -o "$work/loops.so" $(llvm-config --cxxflags --ldflags --libs core passes analysis) \
+    -Wl,-z,defs > "$result/steps-build.log" 2>&1
+clang -target bpf -I/usr/include/x86_64-linux-gnu -O1 -g -emit-llvm -c \
+    -DP_STEP_CHILD_BODY "$root/experiments/p-planner/loop-steps/direct-slot.bpf.c" \
+    -o "$work/steps.bc"
+P_LOOP_ROOT=retry opt -load-pass-plugin="$work/loops.so" -passes=p-loop-steps,verify \
+    "$work/steps.bc" -o "$work/steps-stepped.bc" >> "$result/steps-build.log" 2>&1
+opt -passes=always-inline,internalize,globaldce,verify \
+    -internalize-public-api-list=step_entry,step_license,counts \
+    "$work/steps-stepped.bc" -o "$work/steps-final.bc"
+llc -mtriple=bpf -mcpu=v3 -filetype=obj "$work/steps-final.bc" -o "$work/root/steps.o"
+llvm-objdump -dr "$work/root/steps.o" > "$result/steps.disassembly.txt"
 libbpf=${COMPOSED_LIBBPF_STATIC:-$root/.build/libbpf-syscall-probe/build/libbpf.a}
 test -f "$libbpf"
 gcc -O2 -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \

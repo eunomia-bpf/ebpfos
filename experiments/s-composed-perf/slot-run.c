@@ -19,6 +19,7 @@
 #include "slot-bench.h"
 #include "slot-body.h"
 #include "slot-linked.h"
+#include "../p-planner/loop-steps/direct-slot.h"
 
 static char log_buffer[4 * 1024 * 1024];
 static int ctl, device;
@@ -71,7 +72,15 @@ static struct provider load(const char *path, int component)
     seal.descriptor.abi_version = 1;
     seal.descriptor.context_size = 96;
     seal.descriptor.prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT;
+    struct bpf_map *map;
+    bpf_object__for_each_map(map, p.object) seal.map_count++;
+    int *map_fds = calloc(seal.map_count ? seal.map_count : 1, sizeof(*map_fds));
+    require(map_fds != NULL, "map lease array");
+    unsigned map_index = 0;
+    bpf_object__for_each_map(map, p.object) map_fds[map_index++] = bpf_map__fd(map);
+    seal.map_fds = (uintptr_t)map_fds;
     require(!ioctl(ctl, EBPFOS_IOC_ADMISSION_SEAL, &seal), "seal");
+    free(map_fds);
     p.grant = seal.admission_fd;
     return p;
 }
@@ -187,6 +196,32 @@ static void parallel(struct provider *p)
             "exact parallel count");
     printf("S_SLOT_PARALLEL_PASS workers=4 calls=262144 active=0 errors=0\n");
 }
+static void stages(struct provider *p)
+{
+    static const char *const names[] = {
+        "gate-lookup", "callbacks", "accounting", "step-scope", "jit-return"
+    };
+    struct ebpfos_ioc_admission_runtime_info before = info(p);
+    for (unsigned round = 0; round < 33; round++)
+        for (unsigned j = 0; j < 5; j++) {
+            unsigned mode = round % 2 ? 4 - j : j;
+            struct s_slot_sample sample = call(mode, 1024, S_SLOT_STAGE);
+            require(!sample.error && sample.result &&
+                    sample.checksum == (uint64_t)sample.result * sample.calls,
+                    "stage result");
+            if (mode == S_SLOT_STAGE_JIT)
+                require(sample.result == s_slot_mix(sample.seed), "stage JIT value");
+            else if (mode != S_SLOT_STAGE_GATE)
+                require(sample.result == 1, "stage pair value");
+            printf("S_SLOT_STAGE mode=%s sample=%u calls=%u ns=%llu checksum=%llu\n",
+                   names[mode], round, sample.calls,
+                   (unsigned long long)sample.ns, (unsigned long long)sample.checksum);
+        }
+    struct ebpfos_ioc_admission_runtime_info after = info(p);
+    require(!after.active_invocations && after.invocation_entries - before.invocation_entries == 33 * 1024,
+            "stage exact accounting");
+    printf("S_SLOT_STAGE_PASS acquisitions=33792 active=0 errors=0\n");
+}
 static void lifecycle(struct provider *p, struct provider *next, unsigned mode, uint64_t base)
 {
     hold_mode = mode;
@@ -258,6 +293,41 @@ static void component_rebind(struct provider *old, struct provider *next)
             "component exact counts after rebind");
     printf("S_SLOT_COMPONENT_REBIND_PASS old_calls=1 new_calls=31 old_active=0 new_active=0 epoch=7 importer_reloads=0 errors=0\n");
 }
+static void stepped_calls(void)
+{
+    /* Reuse P's fixed child fixture, compiled by its actual C++ loop pass.
+     * 129 iterations need three bounded JIT entries per logical invocation.
+     */
+    struct provider stepped = load("/steps.o", 1);
+    require(!publish(&stepped, 7, 8), "stepped publish");
+    for (unsigned mode = 2; mode <= 4; mode++) {
+        struct s_slot_sample sample = {.mode = mode, .calls = mode == 4 ? 1 : 3, .seed = 129};
+        require(!ioctl(device, S_SLOT_SAMPLE, &sample), "stepped sample");
+        uint32_t wanted = 129 * 130 / 2;
+        if (mode == 4) wanted *= 32;
+        require(!sample.error && sample.result == wanted &&
+                sample.checksum == (uint64_t)wanted * sample.calls,
+                "stepped final return");
+    }
+    struct bpf_map *map = bpf_object__find_map_by_name(stepped.object, "counts");
+    struct p_step_counts states[4] = {};
+    unsigned key = 0;
+    require(map && !bpf_map_lookup_elem(bpf_map__fd(map), &key, states), "stepped counts");
+    for (unsigned cpu = 0; cpu < 4; cpu++) {
+        struct p_step_counts *state = &states[cpu];
+        if (cpu == 1)
+            require(state->entries == 114 && state->starts == 38 && state->completed == 38 &&
+                    state->value == 8385 && !state->cpu_errors && !state->child_errors,
+                    "stepped logical accounting");
+        else
+            require(!state->entries && !state->starts && !state->completed,
+                    "stepped CPU pinning");
+    }
+    struct ebpfos_ioc_admission_runtime_info counts = info(&stepped);
+    require(!counts.active_invocations && counts.invocation_entries == 38,
+            "stepped invocation lease");
+    printf("S_SLOT_STEPS_PASS logical_calls=38 jit_entries=114 active=0 errors=0 nested_child_calls=32\n");
+}
 int main(void)
 {
     setbuf(stdout, NULL);
@@ -283,12 +353,14 @@ int main(void)
     printf("S_SLOT_COMPONENT_PASS parent_calls=%llu child_calls=%u errors=0\n",
            (unsigned long long)parents.invocation_entries, 33 * 32 * 32);
     parallel(&p);
+    stages(&p);
     struct provider hold = load("/hold.o", 1), next = load("/next.o", 1);
     lifecycle(&hold, &next, 2, 1);
     struct provider held_borrowed = load("/hold.o", 1), next_borrowed = load("/next.o", 1);
     lifecycle(&held_borrowed, &next_borrowed, 3, 3);
     struct provider old_component = load("/hold.o", 1), next_component = load("/next.o", 1);
     component_rebind(&old_component, &next_component);
+    stepped_calls();
     puts("S_SLOT_PASS");
     return 0;
 }

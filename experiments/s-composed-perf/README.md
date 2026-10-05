@@ -17,6 +17,125 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Avoid unused checkpoint clearing; stage measurements (2026-10-05)
+
+Kernel **`48cdc9785`** keeps P's resumable-step scope but removes redundant
+automatic clearing of its unused checkpoint storage at every direct entry.
+The scope is 88 bytes. `ebpfos_step_enter` initializes all metadata before
+publishing its per-CPU pointer. The read service requires the same owner, a
+valid checkpoint and exactly the saved length; only `step_save` sets validity,
+after copying that many initialized bytes. Thus neither an ordinary call nor
+a resumed call exposes the unused bytes. The private scope uses
+`__uninitialized`; the BPF run context and other locals keep their usual
+initialization. No global hardening setting, verifier rule or JIT is changed.
+Disassembly retains both ordered invocation operations and the stock callbacks;
+the 22-word `REP STOSL` remains only in the unchanged control.
+
+The earlier candidate inlined invocation acquisition without changing its CAS.
+On valid TSC `run-c/`, its isolated accounting pair improved 10.703 to 10.420 ns,
+but the full entry regressed **32.013 to 32.228 ns (+0.67%)**. That compiler
+layout change and its shared helper were reverted; neither is in this commit.
+
+**Accepted four-vCPU/3-GiB KVM:**
+`results/s-inline-acquire-20261005/final-b/`, image/build logs in `final-a/`.
+Linux **7.1.8 #38**, Clang/LLVM **18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO and the same f696/61d native variant as the previous S
+step, now including P's `e31e4a38a` step service and diagnostic extraction.
+Image SHA-256
+`30989621caa5cbf3ce9782dbc232d4df8811025c0a614d6870a233c6efb2ea2b`
+is kept in `.build/tools/s-direct-slot/bzImage`, outside results. The control
+is **unchanged e31e4a38a C entry**, renamed by ordinary compiler flags and
+linked into this same image. Each path retains 31 samples after two warmups,
+alternating path order. Both ends select TSC; the watchdog is enabled.
+
+| Same-image path | Median ns/call | p10 | p90 |
+| --- | ---: | ---: | ---: |
+| Native | 2.764 | 2.744 | 2.783 |
+| Unchanged step-enabled entry | 31.827 | 31.769 | 32.061 |
+| New owned entry | **20.449** | 19.845 | 20.518 |
+| New caller-held entry | **20.138** | 20.128 | 20.166 |
+| Actual compiled parent → bridge → bound child | 33.242 | 33.204 | 37.823 |
+| Matching in-program BPF call | 3.125 | 3.125 | 3.438 |
+
+Owned entry improves **11.378 ns / 35.75%** against its unchanged same-image
+control. Caller-held entry improves **11.689 ns / 36.73%** against that control.
+The historical **13–14 ns** Linux-body reference uses another body and is not
+a matching baseline. The caller-held path remains **17.013 ns** above its own
+linked baseline. The preceding S image omitted P's scopes; its 18.058 ns is
+not the baseline for this change. The real component row includes the fixed
+scalar measurement bridge and context construction, as in the preceding step;
+it is not a measured linked Linux package or native-call-site takeover.
+
+| Isolated paired stage, same accepted image | Median ns | p10 | p90 |
+| --- | ---: | ---: | ---: |
+| Gate/role lease lookup and release | 7.949 | 7.900 | 8.682 |
+| Stock program enter/exit callbacks | 6.768 | 6.729 | 6.797 |
+| Exact invocation acquisition/release | **10.557** | 10.537 | 10.605 |
+| Step metadata scope enter/exit and pending test | 4.307 | 4.287 | 5.078 |
+| Bound JIT body and return | 5.488 | 5.469 | 6.378 |
+
+These are batches of 1,024 operations, with shared RCU held outside the timed
+region and 31 retained samples per row. They include loop, dispatch and clock
+overhead and **must not be added** to reconstruct a complete call. Lease lookup
+also copies its public snapshot and calls lease-end; the production entry does
+not do that copy. JIT-only keeps the stock callbacks around its whole batch.
+The step pair initializes its metadata; its stack storage is outside the
+operation loop, so it does not measure the removed per-call automatic clearing.
+That clearing's cost is established by the full same-image entry comparison.
+Exact invocation accounting is the largest remaining measured pair; its
+retirement linearization and overflow protection are retained. No patching or
+argument-accessor cost is claimed: this native timer calls the C context/status
+API directly; the typed component bridge constructs its context explicitly.
+
+All **ten** fixture objects load with the stock verifier/JIT and their used-map
+leases, with **zero load/attach failures**, zero ordinary errors/fallbacks and
+correct output. The guest repeats 135,168 ordinary child calls, 1,056 parent
+calls / 33,792 child imports, and **262,144 calls across four pinned CPUs** with
+exact counts. Both entry forms pass held-call drain, closed-gate fallback,
+stale rollback, replacement and seven-for-seven stock statistics. A running
+importer again completes one old / 31 new calls at epoch 7 without reload.
+
+The C++ `p-loop-steps` pass compiles P's fixed child fixture for an additional
+checkpoint regression. **38 logical calls / 114 JIT entries** complete with
+the exact 129-iteration sum, one prelude/postlude per logical call, zero active
+leases and correct CPU pinning. These cover owned entry, caller-held entry,
+and **32 child calls from an actual compiled parent**. This is an executed
+checkpoint check, not a new compiler rule or BusyBox function substitution.
+
+`run-a/` retains the duplicate step-symbol build failure from the old diagnostic
+snapshot. `run-b/` passes functionally but the watchdog switches to HPET, so
+its timings are rejected. `run-c/` retains the rejected inlining candidate.
+`final-a/` builds the accepted image, but its first guest omitted the step
+fixture's map lease and fails admission seal with `EXDEV`; the loader now lists
+all used maps without weakening admission. `final-b/` reruns that unchanged
+image with the corrected driver/initramfs and passes completely. The report
+parser now rejects a guest that has timing rows but never completes its checks.
+
+**R/LK/P handoff:** this keeps the publication-bound C context/status entry,
+stock callbacks and P's complete step loop. Arbitrary native prototype lowering
+and verifier-checked pointer/aggregate transport remain C++ compiler work;
+native call-site and unified-cohort integration are still unmeasured. The
+measurement script copies the extracted step service and diagnostic route as
+whole files. For a native variant snapshot, `S_SLOT_KBUILD_FILE` can select its
+whole Kbuild file; the tested runtime directory is
+`.build/tools/s-direct-slot/runtime-candidate/`, including that variant's
+Makefile. Reproduce with:
+
+```sh
+S_SLOT_RUNTIME_DIR=/workspaces/repository/.build/tools/s-direct-slot/runtime-candidate \
+  sh experiments/s-composed-perf/run-slot-kvm.sh \
+  .build/s-entry-src .build/kernel-s-entry results/s-checkpoint-entry-rerun
+```
+
+One source snapshot and one kernel output directory are reused; IR and images
+stay under `.build/`.
+
+Latest completed BusyBox diagnostic remains **31 composed / 29 exercised /
+792 compiled calls / zero ordinary native fallbacks or imports / identical
+stdout**, raw `results/r-native-object-route-20261005/final/`. This change moves
+the measured composed count **31 → 31**. No direct-entry unified cohort has
+completed; accepted/loaded/running counts for that pipeline remain unmeasured.
+
 ### Paired release and a real nested component call (2026-10-05)
 
 Kernel **`23612aaa5`** adds `ebpfos_component_call_slot_rcu()` for a caller

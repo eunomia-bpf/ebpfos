@@ -5,7 +5,7 @@
 #include <linux/btf_ids.h>
 #include <linux/filter.h>
 #include <linux/ebpfos_entry.h>
-/* Frozen f41fba479 implementation, renamed by the normal C compiler. */
+/* Frozen e31e4a38a implementation, renamed by the normal C compiler. */
 int s_slot_original_call(struct ebpfos_executor_root_slot *, u64,
                          const void *, u32 *);
 #include <linux/fs.h>
@@ -17,6 +17,8 @@ int s_slot_original_call(struct ebpfos_executor_root_slot *, u64,
 #include <linux/uaccess.h>
 #include "slot-bench.h"
 #include "slot-body.h"
+#include "executor_root.h"
+#include "step_scope.h"
 
 static atomic_t hold_state = ATOMIC_INIT(0);
 static struct ebpfos_executor_root_slot *import_slot;
@@ -57,6 +59,91 @@ static const struct btf_kfunc_id_set slot_hold_set = {
     .owner = THIS_MODULE, .set = &slot_hold_ids,
 };
 
+/* Measure whole pairs in batches: do not put clock reads in each stage of a
+ * production call. RCU and a publication-stable binding cover this diagnostic
+ * batch; the JIT-only row also keeps the normal stock callbacks around it.
+ */
+static int slot_stage(struct ebpfos_executor_root_slot *slot,
+                      struct s_slot_sample *sample)
+{
+    struct ebpfos_executor_root_bundle *bundle;
+    struct ebpfos_executor_root_role *target;
+    struct ebpfos_binding *binding;
+    struct ebpfos_executor_root_lease lease = {};
+    struct ebpfos_executor_root_role_snapshot snapshot = {};
+    struct bpf_tramp_run_ctx run_ctx = {};
+    struct ebpfos_step_scope step;
+    struct ebpfos_component_irq_frame frame = {};
+    u64 start, entered = 0;
+    u32 result = 0;
+    int error = 0;
+
+    if (!slot || sample->mode > S_SLOT_STAGE_JIT)
+        return -EINVAL;
+    frame.args[0] = sample->seed;
+    sample->checksum = 0;
+    preempt_disable();
+    rcu_read_lock();
+    bundle = rcu_dereference(slot->active);
+    if (!bundle || bundle->role_count != 1 || !bundle->roles[0].entry) {
+        error = -ENOENT;
+        goto out;
+    }
+    target = &bundle->roles[0];
+    binding = target->binding;
+    if (sample->mode == S_SLOT_STAGE_JIT) {
+        entered = binding->prog_enter(binding->prog, &run_ctx);
+        if (!entered) {
+            binding->prog_exit(binding->prog, 0, &run_ctx);
+            error = -EBUSY;
+            goto out;
+        }
+    }
+    start = ktime_get_ns();
+    for (unsigned i = 0; i < sample->calls; i++) {
+        switch (sample->mode) {
+        case S_SLOT_STAGE_GATE:
+            error = ebpfos_executor_root_lease_try_begin_slot_rcu(
+                slot, S_SLOT_ROLE, &lease, &snapshot);
+            if (!error) ebpfos_executor_root_lease_end(&lease);
+            result = snapshot.prog_id;
+            break;
+        case S_SLOT_STAGE_CALLBACKS: {
+            u64 token = binding->prog_enter(binding->prog, &run_ctx);
+            binding->prog_exit(binding->prog, token, &run_ctx);
+            if (!token) error = -EBUSY;
+            result = !!token;
+            break;
+        }
+        case S_SLOT_STAGE_ACCOUNTING:
+            error = ebpfos_binding_invocation_enter(binding);
+            if (!error) atomic64_dec_return(&binding->invocation_state);
+            result = !error;
+            break;
+        case S_SLOT_STAGE_STEPS:
+            ebpfos_step_enter(&step, binding->prog->aux);
+            /* Preserve a compiler-visible pending test as in the real entry. */
+            barrier();
+            result = !READ_ONCE(step.pending);
+            ebpfos_step_exit(&step);
+            break;
+        case S_SLOT_STAGE_JIT:
+            result = target->entry(&frame, binding->prog->insnsi);
+            break;
+        }
+        if (error) break;
+        sample->checksum += result;
+    }
+    sample->ns = ktime_get_ns() - start;
+    if (entered) binding->prog_exit(binding->prog, entered, &run_ctx);
+out:
+    rcu_read_unlock();
+    preempt_enable();
+    sample->result = result;
+    sample->error = error;
+    return 0;
+}
+
 static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
     struct ebpfos_executor_root_slot *slot;
@@ -80,12 +167,18 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
         ebpfos_executor_root_resume(S_SLOT_OBJECT);
         return 0;
     }
-    if (cmd != S_SLOT_SAMPLE && cmd != S_SLOT_HOLD)
+    if (cmd != S_SLOT_SAMPLE && cmd != S_SLOT_HOLD && cmd != S_SLOT_STAGE)
         return -ENOTTY;
     if (copy_from_user(&sample, (void __user *)arg, sizeof(sample)))
         return -EFAULT;
-    if (!sample.calls || sample.calls > 4096 || sample.mode > 4)
+    if (!sample.calls || sample.calls > 4096 ||
+        (cmd != S_SLOT_STAGE && sample.mode > 4))
         return -EINVAL;
+    if (cmd == S_SLOT_STAGE) {
+        error = slot_stage(ebpfos_executor_root_lookup(S_SLOT_OBJECT), &sample);
+        if (error) return error;
+        return copy_to_user((void __user *)arg, &sample, sizeof(sample)) ? -EFAULT : 0;
+    }
     if (cmd == S_SLOT_HOLD)
         atomic_set(&hold_state, 0);
     slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT);

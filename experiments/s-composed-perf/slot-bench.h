@@ -17,4 +17,11 @@ struct s_slot_sample {
 /* Hold a complete direct call, inside its verified body. */
 #define S_SLOT_HOLD _IOWR('S', 13, struct s_slot_sample)
 #define S_SLOT_HOLD_STATE _IOR('S', 14, __u32)
+/* Isolated stage diagnostics; not alternate production entry paths. */
+#define S_SLOT_STAGE _IOWR('S', 15, struct s_slot_sample)
+#define S_SLOT_STAGE_GATE 0U
+#define S_SLOT_STAGE_CALLBACKS 1U
+#define S_SLOT_STAGE_ACCOUNTING 2U
+#define S_SLOT_STAGE_STEPS 3U
+#define S_SLOT_STAGE_JIT 4U
 #endif
