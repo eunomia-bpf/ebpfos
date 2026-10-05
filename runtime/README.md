@@ -28,13 +28,8 @@ native execution interface.
 
 Publication finds the global `ebpfos_function_entry` in verified `func_info`,
 checks its prototype against the native target with stock BTF matching, and
-selects its stock JIT subprogram. If the object instead exposes a checked
-FENTRY context root, publication creates a native C entry using that target's
-stock BTF function model and architecture argument marshaller. That entry
-calls the actual checked root under the same lease; it never invokes a static
-subprogram outside the caller facts that verification checked. No
-caller-supplied code address, custom JIT, interpreter or verifier is used.
-The old context slot rejects direct typed exports and retains context roots.
+selects its stock JIT subprogram. No caller-supplied code address, custom JIT,
+interpreter or verifier is used. The old context slot rejects typed exports.
 Native bridges emitted during normal Clang compilation use:
 
 ```c
@@ -55,10 +50,7 @@ epoch, incrementing its invocation count and entering the stock BPF execution
 scope. The actual final native FUNC ID must match the program's admission
 target. Failure runs no BPF instruction and releases acquired resources. The
 compiler calls `typed_entry` using the actual LLVM function type and native
-ABI attributes, with no caller-generated argument/result context or tuple.
-For a context root, the returned entry marshals its native arguments and
-captures its checked result channel under the already-held lease; gate lookup,
-epoch acquisition and invocation accounting are not repeated. Native NULL pointer
+ABI attributes, with no argument/result context or tuple. Native NULL pointer
 arguments take counted fallback before entry because unannotated global BPF
 pointer arguments require non-null inputs.
 
@@ -73,14 +65,10 @@ never successful native results. Replay after earlier effects can duplicate
 them; this interface does not establish safe replay of partially effectful
 functions.
 
-Direct-global-export publication supports the stock x86 subprogram C ABI
+Current direct-export publication supports the stock x86 subprogram C ABI
 with scalar/void results. Stock global BPF returns prohibit pointer results;
 a matching pointer declaration alone cannot authorize scalar bits as a native
-pointer. Pointer and aggregate returns remain exclusions for that direct-global
-form. Checked context roots support borrowed struct-pointer results through
-the stock typed kptr channel below. This does not implement struct_ops-style
-reference transfer: the stock struct_ops return rule requires a matching,
-unmodified **referenced** kptr, not an ordinary borrowed native pointer. Tail-call
+pointer. Pointer and aggregate returns remain explicit exclusions. Tail-call
 hidden registers, arena main-entry setup, exception frames and CFI require
 other entry support and are also excluded here. Compiler type preservation
 is broader than stock code generation, admission and execution; report each
@@ -103,14 +91,8 @@ Publish the admission FD with `EBPFOS_IOC_ROOT_PUBLISH`: select the object ID,
 expected and target epochs, and the source `role` from the compiler report as
 the role type. Publication resolves `ebpfos_function_entry` from verified
 global `func_info`, checks its BTF prototype and caches its stock JIT
-subprogram in that immutable bundle. For a context root without a direct
-typed export, it checks the root's native BTF argument model and result map,
-then caches a native marshalling entry instead. The compiler may keep
-pointer-returning/internal helpers static in this context form; only the
-checked root is callable, and its pointer result must use the exact checked
-channel below. A malformed direct typed export is rejected, not silently
-reinterpreted as a context root. A rejected publication leaves the old epoch
-live. The ordinary context slot rejects a direct-global bundle: its
+subprogram in that immutable bundle. A rejected export leaves the old epoch
+live. The ordinary context slot deliberately rejects this bundle: its
 admission root discards the native result and is not the callable export.
 
 The native binding report names the emitted `ebpfos_slot_<digest>` storage.
@@ -125,10 +107,6 @@ with the original native prototype, then always call typed exit. Exit status
 one repeats that same typed entry under the retained lease; zero completes;
 a negative status is a separate fault, even if the C return value is nonzero.
 Do not publish a caller-supplied JIT address or call it outside this lease.
-Publication-owned marshalling entries retire with their bundles after the
-RCU grace period; a native caller still in an old thunk retains that bundle
-through typed exit. The entry's native IP metadata names the actual admitted
-target, independently of its pre-entry fallback placeholder.
 
 Before clearing/removing native bindings or migrating native-owned state,
 close the native owner's gate and drain its callers as well as the root.
@@ -221,8 +199,8 @@ scalar and raw-context providers. No scalar bits become pointer authority.
 Only borrowed/unreferenced struct pointers are supported here. Their lifetime
 remains the native caller/contract's responsibility; refcounted ownership
 transfer, non-struct pointers and aggregate results remain explicit exclusions.
-This is diagnostic marshalling support callable through the native lease API;
-it is not a direct-global pointer export or completed C++ cohort generation.
+This is executed diagnostic marshalling support, not a pointer-return
+implementation for native typed exports or completed C++ cohort generation.
 
 The KVM model census accepts **976/1,031** signatures, up from 862; its remaining
 exclusions are 28 non-struct pointer results, nine aggregate results and 18
