@@ -51,9 +51,14 @@ def build(args):
                  '--graph', out / 'inventory-calls.tsv'], log, env)
         selected = table(out / 'inventory.tsv')
         summary['members'] = len(selected)
+        unit_roots = [row for row in selected if row['unit_root'] == '1']
+        summary['unit_roots'] = len(unit_roots)
+        summary['component_entries'] = sum(row['component_entry'] == '1' for row in selected)
         inputs = {row['function']: row for row in table(args.units)}
         prepared = []
-        for index, member in enumerate(selected):
+        # C++ retained local bodies have no independent entry/unit requirement.
+        # Prepare only the authoritative roots selected by the compiler.
+        for index, member in enumerate(unit_roots):
             name = member['function']
             path = Path(inputs[name]['unit'])
             if not path.is_absolute():
@@ -71,6 +76,9 @@ def build(args):
                          '-passes=' + step['passes'], *step.get('args', []), source_unit, '-o', target],
                         log, {**member_env, **step.get('env', {})})
                 source_unit = target
+            if member['component_entry'] == '0':
+                prepared.append((name, source_unit))
+                continue
             stage = 'entry'
             target = work / (str(index) + '-entry.bc')
             temporary.append(target)

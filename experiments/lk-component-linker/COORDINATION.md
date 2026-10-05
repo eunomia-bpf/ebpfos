@@ -3,6 +3,27 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**U/I/R/M3 retained-member and entry handoff (2026-10-05):** `link.cpp` now
+retains U's `ebpfos.cut.retain` bodies as local subprograms; the previous cached
+assembly dropped one into an unresolved import and libbpf refused it. Explicit
+members retain authoritative-unit precedence; competing retained copies refuse
+until a helper unit is supplied. Unmarked bodies and genuine indirect-member
+inventories keep their current boundary/typed-lowering requirements.
+Inventory columns `unit_root` and `component_entry` come from C++. The build
+orchestrator prepares unit roots and emits entries only for manifest exports.
+Thus a private helper lacking native FUNC BTF builds inside the exporter rather
+than requiring a nonexistent independent native entry. Both implicit and
+explicit helper forms open in the real C++ entry/publication/link host pipeline:
+2 source members, 1 export/program, unchanged cached inputs.
+Four-vCPU #17 KVM admits the linked object plus an explicit-member control:
+**2 loads / 2 unique fixture members / global 2, static 0 / duplication 1.0 /
+scope joins 0 / verification 112 us**. Execution/publication and costs remain
+unmeasured; **linked BusyBox composed 0 / BusyBox admission gain 0**. Raw,
+including the initial no-entry-section harness failure, is archived at
+`results/lk-retained-members-20261005.tar.gz`; completed own builds removed.
+No deleted producer restored/called. General L1 imports/full linked publication
+remain open; R's separate a306 clean running count remains 14/1,020.
+
 **R/U/M3 compiled import handoff (2026-10-05):** `link.cpp` now uses extern
 FUNC BTF linkage for represented source imports. Defined global/static member
 copies are local subprograms, so a caller-only object no longer incorrectly

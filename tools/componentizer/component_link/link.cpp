@@ -1529,7 +1529,8 @@ static bool identifyEntryStorage(Module &module, StringRef source) {
 
 static std::unique_ptr<Module> readUnits(LLVMContext &context,
                                        const std::set<std::string> &members,
-                                       std::set<std::string> &entryOnly) {
+                                       std::set<std::string> &entryOnly,
+                                       std::set<std::string> &retainedMembers) {
   std::ifstream input(Units);
   if (!input) { errs() << "cannot read units table\n"; return nullptr; }
   std::string line;
@@ -1603,7 +1604,16 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     // closure in a caller unit. Preserve its compiled entries, without wrappers.
     std::map<std::string, std::string> renamedEntries;
     for (Function &function : *unit) {
-      bool selected = &function == root || entrySource(function) == symbol || admissionSource(function) == symbol;
+      // U keeps image-addressed bodies without native FUNC BTF until typed
+      // dispatch can call them locally. They are part of this compiled unit,
+      // not unresolved native imports. Explicit members still use their own
+      // authoritative unit instead of a caller's retained copy.
+      bool retained = !function.isDeclaration() && function.getMetadata("ebpfos.cut.retain") &&
+                      !entryRecord(function) && !function.getMetadata("ebpfos.route.admission") &&
+                      !members.count(function.getName().str());
+      if (retained) retainedMembers.insert(function.getName().str());
+      bool selected = &function == root || retained ||
+                      entrySource(function) == symbol || admissionSource(function) == symbol;
       if (!selected && !function.isDeclaration()) {
         auto *debug = function.getSubprogram();
         function.deleteBody();
@@ -1613,7 +1623,7 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
         function.setMetadata("ebpfos.route.entry", nullptr);
         function.setMetadata("ebpfos.route.context.entry", nullptr);
         function.setMetadata("ebpfos.route.admission", nullptr);
-      } else if (&function != root) {
+      } else if (&function != root && !retained) {
         SHA256 hash; hash.update(symbol);
         bool admission = function.getMetadata("ebpfos.route.admission") != nullptr;
         std::string name = (admission ? "ebpfos_program_" : "ebpfos_entry_") +
@@ -1820,17 +1830,26 @@ int main(int argc, char **argv) {
     while (list >> name) names.insert(name);
   }
   if (names.empty()) { errs() << "empty component\n"; return 1; }
+  const auto unitRoots = names;
   SMDiagnostic error;
-  std::set<std::string> entryOnly;
-  auto source = Units.empty() ? parseIRFile(Input, error, context) : readUnits(context, names, entryOnly);
+  std::set<std::string> entryOnly, retainedMembers;
+  auto source = Units.empty() ? parseIRFile(Input, error, context) : readUnits(context, names, entryOnly, retainedMembers);
   if (!source) { if (Units.empty()) error.print(argv[0], errs()); return 1; }
+  if (Units.empty())
+    for (const Function &function : *source)
+      if (!function.isDeclaration() && function.getMetadata("ebpfos.cut.retain") &&
+          !entryRecord(function) && !function.getMetadata("ebpfos.route.admission"))
+        retainedMembers.insert(function.getName().str());
+  names.insert(retainedMembers.begin(), retainedMembers.end());
   if (Units.empty() && !prepareEntryImplementations(*source, names, entryOnly)) return 1;
   if (!restoreMemberCalls(*source, names, nativeAddresses)) return 1;
   if (!Inventory.empty()) {
+    std::set<std::string> plannedEntries(Entries.begin(), Entries.end());
+    if (!Component.empty() && !plan.exports(Component, plannedEntries)) return 1;
     std::error_code ec;
     raw_fd_ostream inventory(Inventory, ec);
     if (ec) { errs() << ec.message() << '\n'; return 1; }
-    inventory << "function\tscalar_diagnostic\tcallees\tasm_sites\texternal_linkage\taddress_taken\toutside_callers\tinside_callers\n";
+    inventory << "function\tscalar_diagnostic\tcallees\tasm_sites\texternal_linkage\taddress_taken\toutside_callers\tinside_callers\tunit_root\tcomponent_entry\n";
     for (const std::string &member : names) {
       Function *function = source->getFunction(member);
       if (!function || function->isDeclaration()) {
@@ -1869,7 +1888,7 @@ int main(int argc, char **argv) {
           first = false;
         }
       }
-      inventory << '\n';
+      inventory << '\t' << unitRoots.count(member) << '\t' << plannedEntries.count(member) << '\n';
     }
     return 0;
   }

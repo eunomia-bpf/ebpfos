@@ -325,6 +325,28 @@ binding path. Identical constant data can merge; duplicate writable definitions
 are refused until state binding is supplied. This stage does not rebind native
 state or produce a second entry wrapper.
 
+U's `ebpfos.cut.retain` additionally identifies required local bodies whose
+image addresses lack native FUNC BTF. Extraction/assembly retains these bodies
+instead of making them unresolved imports. An explicitly selected member still
+comes from its authoritative unit. Multiple retained definitions with the same
+symbol refuse through LLVM's ordinary linker; supply the helper's own member
+unit to share it. Unmarked outside bodies retain the existing import behavior,
+and genuine indirect-member inventories still require typed lowering.
+
+The C++ inventory reports `unit_root` and `component_entry`. A retained local
+body needs no separate unit or native entry; a private member with its own unit
+needs no entry either. `build-component.py` prepares only unit roots and asks
+the entry compiler to emit only component exports selected by C++. This permits
+a member without native FUNC BTF to stay a verifier-visible subprogram in its
+exporter's program. Inventory/layout counts include these helpers separately
+from the export/program count; they are not independent cohort admissions.
+`test-retained-members.py --linker LINKER --splitter SPLITTER --work BUILD
+--out RESULTS [--before OLD-LINKER]` checks the actual C++ cut, intact helper
+body, module/cache paths and authoritative shared copies. Add `--entry-plugins
+DIRECTORY --state-plugin GLOBALS-PLUGIN --btf-versions BTF-TOOL` to run the real
+entry/publication/compiler orchestration against an image without helper FUNC
+BTF. These host controls make no publication/execution claim.
+
 State binding can run inside unit assembly before duplicate-definition checks:
 
 ```sh

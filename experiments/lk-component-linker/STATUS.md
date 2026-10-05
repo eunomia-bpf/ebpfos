@@ -6,6 +6,58 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Required local bodies and export-only entries (2026-10-05)
+
+U's C++ cut marks required image-addressed bodies without native FUNC BTF as
+`ebpfos.cut.retain`. LK previously deleted such a helper when its symbol was
+outside explicit component membership. The actual cut fixture becomes an
+`import_boundary`; its old linked object refuses libbpf opening with
+`unrecognized extern section '.text'`. Native fallback cannot replace a body
+the compiler retained precisely because it lacks a callable native contract.
+
+`link.cpp` now preserves marked local bodies in module and cached-unit paths.
+They remain ordinary verifier-visible subprograms, with unchanged instructions
+and source signatures. Explicit members still use their authoritative units.
+Two competing retained copies refuse via LLVM's ordinary multiply-definition
+diagnostic; giving the helper its own unit produces one shared ELF body used
+by two entries (two per-program helper copies). Unmarked outside bodies and
+unsupported genuine indirect-member inventories keep their existing behavior.
+No arbitrary closure or component ownership is inferred.
+
+The compiler inventory now distinguishes `unit_root` from `component_entry`.
+Python orchestration prepares the former and emits native entries only for the
+latter, selected from C++ manifest exports. In the real entry/publication/link
+pipeline, both an implicit retained helper and an explicit private helper build
+as **2 source members / 1 program / 1 export**. Actual native ELF BTF has no
+helper FUNC (fixture DWARF disabled without changing its body); a direct helper
+entry request still reports `native_btf_function_count_0`. The component build
+does not request that entry. Cached inputs are unchanged; 12 host comparisons,
+authoritative sharing, ABI/state refusals and manifest controls pass.
+
+Real **four-vCPU / 3-GiB KVM**, Linux **7.1.8+ #17**, LLVM **18.1.3**, guest
+libbpf **v1.8**: one explicit-member control and one automatically linked object
+both stock-admit. **2 successful program loads / 2 unique fixture source
+functions**, **2 global / 0 static**, one helper copy per entry, duplication
+**1.0**, scope joins **0**. Verification is **63 + 49 = 112 us** (linked object
+49 us); load wall times are recorded separately, without a performance claim.
+The final compiler emits byte-identical objects to these successful guest inputs.
+No fixture invocation or native publication is claimed for this admission run;
+the full entry pipeline objects were checked on the host only.
+
+Raw compiler, old opening failure, pipeline and stock logs are compressed at
+`results/lk-retained-members-20261005.tar.gz`. The initial diagnostic wrongly
+passed a raw cut unit with no admission section; its guest reports zero programs
+and failure. The corrected control uses the existing C++ entry selection, and
+that raw failure remains in the archive. A fixture license/section name collision
+in the host image control was also corrected. Completed own builds/staging were
+removed; the one active runtime image/BTF is retained. No deleted generator was
+restored/called and no kernel, verifier or ELF rewrite was introduced.
+
+**Programs loaded 2 / admitted fixture functions 2 (BusyBox gain 0) / per-call
+costs unmeasured / linked BusyBox composed 0**. General L1 import emission and
+unified linked publication remain open. R's completed a306 count stays **14
+clean running of 1,020**; the canonical 983 cohort has no linked running result.
+
 ## Local members versus represented imports (2026-10-05)
 
 The C++ planner previously treated a defined member's FUNC record as a
