@@ -33,8 +33,8 @@
 - Diagnostic accessors use G's exported graph; original pipe methods remain
   native. Lock/wait/wake/lifetime imports and external-reference migration
   remain open. Arena compat provides isolation, not verification.
-- R unified type failures: 1,012->1,016 BTF signatures; four new real entries
-  prepare, one emits BPF; three fail later. Three wrapper/25 entry tests pass.
-  `UNIFIED-BTF.md`, raw `results/m3-unified-btf-20261005/`; large copies deleted.
-  Manifest counts/versions unchanged. Unified running is not yet measured;
-  no execution gain claimed. Next: R's complete build-once four-vCPU round.
+- R generic BTF rules: 1,012->1,017 signatures (+5). Array wrappers and
+  callback aliases prepare four entries; one emits BPF. New bitfield spans
+  prepare/compile `choose_new_asid`; 31 route tests/two discovery scripts pass.
+  Raw `results/m3-bitfield-abi-20261005/`; manifest/field counts and hashes
+  unchanged. Unified running unmeasured; next: R's complete four-vCPU round.

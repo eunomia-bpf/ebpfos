@@ -11,11 +11,17 @@ from pathlib import Path
 
 TYPE = re.compile(r"^\[(\d+)\] (\w+) '([^']*)' (.*)$")
 PARAM = re.compile(r"^\s+'([^']*)' type_id=(\d+)$")
-MEMBER = re.compile(r"^\s+'([^']*)' type_id=(\d+) bits_offset=(\d+)")
+MEMBER = re.compile(r"^\s+'([^']*)' type_id=(\d+) bits_offset=(\d+)(?: bitfield_size=(\d+))?")
+
+
+class BTFTypes(dict):
+    def __init__(self):
+        super().__init__()
+        self.bitfields = {}
 
 
 def parse_btf(text):
-    types = {}
+    types = BTFTypes()
     for line in text.splitlines():
         match = TYPE.match(line)
         if match:
@@ -25,6 +31,8 @@ def parse_btf(text):
             types[int(ident)][3].append((match[1], int(match[2])))
         elif types and types[int(ident)][0] in ('STRUCT', 'UNION') and (
                 match := MEMBER.match(line)):
+            if match[4] is not None:
+                types.bitfields[int(ident), len(types[int(ident)][3])] = int(match[4])
             types[int(ident)][3].append((match[1], int(match[2]), int(match[3])))
     return types
 
@@ -41,6 +49,48 @@ def singleton_member(types, ident):
         else:
             break
     return ident
+
+
+def integer_record(types, ident):
+    """One x86-64 INTEGER register, with BTF bitfield spans kept intact."""
+    _, _, attrs, members = types[ident]
+    size = int(re.search(r'size=(\d+)', attrs)[1])
+    if size not in (1, 2, 4, 8) or not members:
+        return None
+    spans = []
+    storage_end = 0
+    for index, (_, member, offset) in enumerate(members):
+        seen = set()
+        while member and member not in seen:
+            seen.add(member)
+            kind, _, field_attrs, _ = types[member]
+            if kind not in ('TYPEDEF', 'CONST', 'VOLATILE', 'RESTRICT'):
+                break
+            member = int(re.search(r'type_id=(\d+)', field_attrs)[1])
+        if not member or kind not in ('INT', 'ENUM', 'ENUM64'):
+            return None
+        width = int(re.search(r'size=(\d+)', field_attrs)[1]) * 8
+        if width not in (8, 16, 32, 64):
+            return None
+        # Old BTF encodes bitfields in INT attributes. Without a complete
+        # member span, refuse that form instead of treating it as a full INT.
+        if kind == 'INT' and (int(re.search(r'bits_offset=(\d+)', field_attrs)[1]) or
+                             int(re.search(r'nr_bits=(\d+)', field_attrs)[1]) != width):
+            return None
+        bits = getattr(types, 'bitfields', {}).get((ident, index))
+        if bits is None:
+            if offset % width:  # Unaligned ordinary fields use the MEMORY ABI.
+                return None
+            bits = width
+        if not 0 < bits <= width or offset + bits > size * 8:
+            return None
+        if any(offset < end and start < offset + bits for start, end in spans):
+            return None
+        spans.append((offset, offset + bits))
+        storage_end = max(storage_end, ((offset + bits + width - 1) // width) * width)
+    if storage_end != size * 8:
+        return None
+    return f'u{size * 8}'
 
 
 def type_name(types, ident, declarations, pointer=False):
@@ -102,6 +152,9 @@ def type_name(types, ident, declarations, pointer=False):
                 fields = [type_name(types, m[1], declarations) for m in members]
                 if all(field in ('u64', 's64') for field in fields):
                     return 'struct ebpfos_route_pair64'
+            scalar = integer_record(types, ident)
+            if scalar:
+                return scalar
         if kind in ('STRUCT', 'UNION'):
             raise ValueError(f'BTF type {ident} is a by-value {kind}')
         if kind not in ('INT', 'ENUM', 'ENUM64'):
