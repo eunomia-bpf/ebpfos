@@ -106,5 +106,16 @@ else
 	failed=1
 fi
 rm -rf "$foreign"
+
+# component_link/test-link.sh builds the component linker from tracked sources
+# and drives it over real bitcode: rejects an untyped member and an invalid
+# component import, links scalar/static/component/entry graphs and emits BPF
+# objects.  It writes into its own .build scratch directory.
+if sh "$here/component_link/test-link.sh" >/dev/null; then
+	:
+else
+	echo "DIFFERENTIAL_FAIL component_link/test-link.sh"
+	failed=1
+fi
 [ "$failed" -eq 0 ] && echo "DIFFERENTIALS_PASS"
 exit "$failed"

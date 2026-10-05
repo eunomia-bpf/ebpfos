@@ -34,7 +34,7 @@ if "$build/link" --input "$build/untyped.bc" --members "$build/members.txt" \
   echo 'untyped members unexpectedly accepted' >&2
   exit 1
 fi
-rg -q 'member lacks BTF source signature:' "$build/untyped.log"
+grep -q 'member lacks BTF source signature:' "$build/untyped.log"
 "$build/link" --input "$build/input.bc" --members "$build/members.txt" \
   --scalar-diagnostic --out "$build/linked.bc" --graph "$build/calls.tsv"
 llc -mtriple=bpf -mcpu=v3 -filetype=obj "$build/linked.bc" -o "$build/linked.o"
@@ -63,7 +63,7 @@ if "$build/link" --input "$build/input.bc" --members "$build/members.txt" \
   echo 'component member unexpectedly accepted as an import' >&2
   exit 1
 fi
-rg -q 'invalid component import: shared' "$build/invalid-import.log"
+grep -q 'invalid component import: shared' "$build/invalid-import.log"
 "$build/link" --input "$build/input.bc" --members "$build/members.txt" \
   --entry entry_first --entry entry_second --out "$build/entries.bc" \
   --graph "$build/entries.tsv" --layout "$build/layout.tsv"
