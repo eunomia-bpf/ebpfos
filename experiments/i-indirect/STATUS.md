@@ -1573,3 +1573,39 @@ kernel link intermediates were removed. Roughly 1.1 GB was reclaimed. Other
 lanes continue building on the shared volume, which remains above the 80%
 target; no other lane files were removed. Product-path Python and regex
 removed in this step: **0 / 0**, added/restored/invoked: **0 / 0 / 0**.
+
+## Step 30 — resolve callback identities in the instrumented runtime
+
+`edf8f346` resolves local callback addresses using LLVM source/debug identity
+and the live native ELF/DWARF. It preserves distinct header definitions by
+compilation unit and supplies no address for an ambiguous origin. Numeric
+LTO suffixes are never guessed. The C++ executable is frozen and invoked by
+the standard compiler orchestration before extraction/build.
+
+On R's frozen **1,016-function c58** source/runtime pair, all **5,232**
+address-taken local definitions resolve, adding **69** source-name address
+aliases. Rebuilding the 44 dispatch-link failures moves **743 -> 766 compiled**:
+all 44 clear link, 23 build and 21 fail later code generation. Stage failures
+are **172 codegen / 65 entry / 11 extract / 2 lower**. The prior 743 objects
+are retained exactly; this is separate from the current canonical pin.
+The old frozen publisher still leaves **88 host-open failures**, so only
+**678/766** open on the host. No ELF is repaired.
+
+A complete matching-image four-vCPU KVM census loads all 766 objects:
+**10 admitted**, unchanged. All ten substitute together and execute BusyBox:
+**10 composed / 10 exercised**, **637 compiled calls / zero fallbacks**,
+matching workload output. None of the 23 new objects is admitted; they stop
+at 20 import/load and three open barriers. Several expose stale native-local
+import names after their address identity is fixed. Dispatch discovery stays
+**217 sites**, candidate range **0..807**, median **15**.
+
+Raw `results/i-native-identity-20261005/` contains `measured-summary.json`,
+build/configuration/audit tables, full stock verdicts and both guest logs.
+Completed large compiler/host logs are gzip-compressed without losing bytes,
+reclaiming **558 MB**; guest logs remain plain. Identity, native/static
+dispatch and focused orchestration tests pass. The broader suite retains
+five failures and one error concerning frozen plugins and a BTF diagnostic.
+The full details and reproduction are in [typed-entry/README.md](typed-entry/README.md).
+Product-path Python/regex removed or restored: **0 / 0**; no deleted
+generator was invoked. Measured movement against R's completed c58 composed
+baseline: **compiled +23, admitted +0, end-to-end running +0**.
