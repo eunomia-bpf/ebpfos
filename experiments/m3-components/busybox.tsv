@@ -135,7 +135,7 @@ __x64_sys_prctl	2	struct:signal_struct,struct:task_struct
 __x64_sys_prlimit64	2	struct:task_struct,struct:timespec64
 __x64_sys_rseq	0	<unassigned>
 __x64_sys_rt_sigaction	0	<unassigned>
-__x64_sys_rt_sigreturn	2	struct:sigcontext_64,struct:task_struct
+__x64_sys_rt_sigreturn	3	struct:pt_regs,struct:sigcontext_64,struct:task_struct
 __x64_sys_sendfile64	0	<unassigned>
 __x64_sys_symlink	0	<unassigned>
 __x64_sys_wait4	0	<unassigned>
@@ -178,7 +178,7 @@ alloc_vfsmnt	1	struct:mount
 alloc_vmap_area	3	struct:list_head,struct:vm_struct,struct:vmap_area
 anon_pipe_buf_release	1	struct:pipe_buffer
 anon_pipe_put_page	0	<unassigned>
-anon_pipe_read	2	struct:pipe_inode_info,struct:wait_queue_entry
+anon_pipe_read	3	struct:pipe_buffer,struct:pipe_inode_info,struct:wait_queue_entry
 anon_pipe_write	4	struct:page,struct:pipe_buffer,struct:pipe_inode_info,struct:wait_queue_entry
 anon_vma_clone	4	struct:anon_vma,struct:anon_vma_chain,struct:list_head,struct:vm_area_struct
 anon_vma_fork	4	struct:anon_vma,struct:anon_vma_chain,struct:list_head,struct:vm_area_struct
@@ -249,7 +249,7 @@ copy_sighand	3	struct:sigaction,struct:sighand_struct,struct:task_struct
 copy_signal	2	struct:signal_struct,struct:task_struct
 copy_string_kernel	1	struct:linux_binprm
 copy_strings	1	struct:linux_binprm
-copy_thread	1	struct:task_struct
+copy_thread	2	struct:pt_regs,struct:task_struct
 count	0	<unassigned>
 count_mounts	1	struct:mnt_namespace
 cp_new_stat	1	struct:stat
@@ -418,7 +418,7 @@ flush_tlb_one_user	0	<unassigned>
 folio_activate	0	<unassigned>
 folio_add_file_rmap_ptes	0	<unassigned>
 folio_add_lru_vma	0	<unassigned>
-folio_add_new_anon_rmap	1	struct:folio
+folio_add_new_anon_rmap	2	struct:folio,struct:page
 folio_batch_move_lru	0	<unassigned>
 folio_mark_accessed	0	<unassigned>
 folio_remove_rmap_ptes	0	<unassigned>
@@ -442,7 +442,7 @@ free_percpu	2	struct:list_head,struct:pcpu_chunk
 free_pgd_range	1	struct:mmu_gather
 free_pgtables	1	struct:mmu_gather
 free_pid	1	struct:pid_namespace
-free_pipe_info	0	<unassigned>
+free_pipe_info	1	struct:pipe_buffer
 free_slab	0	<unassigned>
 free_tail_page_prepare	1	struct:page
 free_to_partial_list	3	struct:kmem_cache_node,struct:list_head,struct:slab
@@ -526,7 +526,7 @@ irq_exit_rcu	0	<unassigned>
 irq_fpu_usable	0	<unassigned>
 is_mergeable_anon_vma	0	<unassigned>
 is_valid_gup_args	0	<unassigned>
-iter_file_splice_write	6	struct:file,struct:inode,struct:kernfs_open_file,struct:memdev,struct:pipe_inode_info,struct:splice_desc
+iter_file_splice_write	8	struct:file,struct:inode,struct:kernfs_open_file,struct:memdev,struct:page_frag,struct:pipe_buffer,struct:pipe_inode_info,struct:splice_desc
 kernel_clone	2	struct:completion,struct:task_struct
 kernel_fpu_begin_mask	0	<unassigned>
 kernel_fpu_end	0	<unassigned>
@@ -570,7 +570,7 @@ lapic_next_deadline	0	<unassigned>
 ldsem_down_read	4	struct:blacklist_entry,struct:ld_semaphore,struct:list_head,struct:task_struct
 legitimize_links	1	struct:nameidata
 legitimize_root	1	struct:nameidata
-link_path_walk	2	struct:list_head,struct:nameidata
+link_path_walk	3	struct:list_head,struct:nameidata,struct:saved
 list_lru_add	2	struct:list_head,struct:list_lru_one
 list_lru_del	2	struct:list_head,struct:list_lru_one
 load_elf_binary	1	struct:task_struct
@@ -661,18 +661,18 @@ path_parentat	0	<unassigned>
 path_put	0	<unassigned>
 pcpu_alloc_area	1	struct:pcpu_chunk
 pcpu_alloc_noprof	2	struct:list_head,struct:pcpu_chunk
-pcpu_block_refresh_hint	0	<unassigned>
+pcpu_block_refresh_hint	1	struct:real_mode_header
 pcpu_block_update	1	struct:real_mode_header
-pcpu_block_update_hint_alloc	1	struct:pcpu_chunk
+pcpu_block_update_hint_alloc	2	struct:pcpu_chunk,struct:real_mode_header
 pcpu_chunk_refresh_hint	1	struct:pcpu_chunk
 pcpu_chunk_relocate	1	struct:list_head
 pcpu_find_block_fit	0	<unassigned>
-pcpu_free_area	1	struct:pcpu_chunk
+pcpu_free_area	2	struct:pcpu_chunk,struct:real_mode_header
 pcpu_next_fit_region	0	<unassigned>
 pcpu_next_md_free_region	0	<unassigned>
 perf_adjust_freq_unthr_context	1	struct:perf_cpu_pmu_context
 perf_event_comm	0	<unassigned>
-perf_event_exec	2	struct:perf_event,struct:perf_event_context
+perf_event_exec	3	struct:perf_event,struct:perf_event_context,struct:timespec64
 perf_event_exit_task	1	struct:list_head
 perf_event_exit_task_context	3	struct:perf_event_context,struct:task_struct,struct:wait_bit_queue_entry
 perf_event_fork	1	struct:perf_ctx_data
@@ -684,8 +684,8 @@ perf_event_task_tick	0	<unassigned>
 perf_lock_task_context	1	struct:perf_event_context
 perf_pin_task_context	1	struct:perf_event_context
 pgd_alloc	2	struct:list_head,struct:page
-pgd_free	1	struct:list_head
-pick_link	1	struct:nameidata
+pgd_free	2	struct:list_head,struct:page
+pick_link	2	struct:nameidata,struct:saved
 pick_next_entity	0	<unassigned>
 pick_next_task_fair	4	struct:rq,struct:rq_flags,struct:sched_domain,struct:task_struct
 pick_task_fair	1	struct:rq
@@ -703,7 +703,7 @@ pipe_unlock	0	<unassigned>
 place_entity	2	struct:cfs_rq,struct:sched_entity
 pmd_install	0	<unassigned>
 post_init_entity_util_avg	1	struct:task_struct
-prep_compound_page	1	struct:folio
+prep_compound_page	2	struct:folio,struct:page
 prep_new_page	1	struct:page
 prepare_creds	2	struct:cred,struct:ucounts
 prepare_to_swait_event	3	struct:list_head,struct:swait_queue,struct:swait_queue_head
@@ -830,7 +830,7 @@ set_mm_exe_file	0	<unassigned>
 set_next_task_fair	3	struct:list_head,struct:rq,struct:task_struct
 set_next_task_idle	2	struct:rq,struct:task_struct
 set_normalized_timespec64	1	struct:timespec64
-set_personality_64bit	2	struct:task_struct,struct:thread_info
+set_personality_64bit	3	struct:pt_regs,struct:task_struct,struct:thread_info
 set_pte_range	0	<unassigned>
 set_root.14189	1	struct:nameidata
 set_task_cpu	2	struct:task_struct,struct:thread_info
@@ -874,10 +874,10 @@ slab_alloc_node	0	<unassigned>
 slab_free	0	<unassigned>
 special_mapping_close	1	struct:vm_area_struct
 special_mapping_fault	2	struct:vm_area_struct,struct:vm_fault
-splice_direct_to_actor	3	struct:pipe_inode_info,struct:splice_desc,struct:task_struct
+splice_direct_to_actor	4	struct:pipe_buffer,struct:pipe_inode_info,struct:splice_desc,struct:task_struct
 splice_file_to_pipe	0	<unassigned>
 splice_folio_into_pipe	2	struct:pipe_buffer,struct:pipe_inode_info
-splice_from_pipe_next	1	struct:splice_desc
+splice_from_pipe_next	2	struct:pipe_buffer,struct:splice_desc
 start_dl_timer	0	<unassigned>
 start_thread	1	struct:pt_regs
 step_into_slowpath	2	struct:list_head,struct:nameidata
@@ -970,7 +970,7 @@ uprobe_free_utask	1	struct:task_struct
 uprobe_mmap	2	struct:list_head,struct:uprobe
 uprobe_munmap	0	<unassigned>
 uprobe_start_dup_mmap	0	<unassigned>
-user_disable_single_step	0	<unassigned>
+user_disable_single_step	1	struct:pt_regs
 user_path_at	0	<unassigned>
 va_alloc	3	struct:list_head,struct:rb_node,struct:vmap_area
 vdso_fault	1	struct:vm_fault

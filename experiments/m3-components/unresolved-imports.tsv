@@ -14,11 +14,14 @@ struct:bpf_htab	struct:bpf_lru	bpf_lru_init	missing_btf_type
 struct:bpf_htab	struct:bpf_lru_list	bpf_lru_init	missing_btf_type
 struct:bpf_htab	struct:bpf_lru_locallist	bpf_lru_init	missing_btf_type
 struct:bpf_htab	struct:list_head	bpf_lru_init	missing_btf_type
+struct:bpf_insn_access_aux	struct:bpf_reg_state	check_map_kptr_access	missing_btf_type
 struct:bpf_insn_access_aux	struct:bpf_verifier_env	check_map_kptr_access	missing_btf_type
 struct:bpf_reference_state	struct:vc_data	vgacon_do_font_op	missing_btf_type
+struct:bpf_uprobe	struct:task_struct	put_task_struct.8487	missing_btf_type
 struct:bpf_uprobe_multi_link	struct:task_struct	put_task_struct.8487	missing_btf_type
 struct:btf	struct:list_head	btf_parse_struct_metas	missing_btf_type
 struct:btf_verifier_env	struct:list_head	btf_parse_struct_metas	missing_btf_type
+struct:bucket	struct:task_struct	bpf_enable_instrumentation.9756	missing_btf_type
 struct:buffer_page	struct:buffer_data_page	alloc_cpu_data	missing_btf_type
 struct:buffer_page	struct:page	alloc_cpu_data	missing_btf_type
 struct:cont_desc	struct:list_head	_load_microcode_amd	missing_btf_type
@@ -88,6 +91,7 @@ struct:mutex	struct:srcu_usage	init_srcu_struct_fields	missing_btf_type
 struct:mutex	struct:task_struct	__ww_mutex_die	missing_btf_type
 struct:page	struct:vm_area_struct	vma_end_read.13217	missing_btf_type
 struct:page_frag	struct:ftrace_ops	ftrace_run_modify_code	missing_btf_type
+struct:pcpu_chunk	struct:real_mode_header	pcpu_block_refresh_hint	missing_btf_type
 struct:perf_event	struct:perf_event_context	perf_event_read	missing_btf_type
 struct:perf_event	struct:perf_event_header	perf_event_exit_event	missing_btf_type
 struct:perf_event	struct:perf_output_handle	perf_event_exit_event	missing_btf_type
@@ -116,7 +120,7 @@ struct:pipe_inode_info	struct:page	shmem_get_folio_gfp	missing_btf_type
 struct:pipe_inode_info	struct:shmem_sb_info	shmem_get_folio_gfp	missing_btf_type
 struct:poll_list	struct:task_struct	poll_schedule_timeout	missing_btf_type
 struct:poll_wqueues	struct:task_struct	poll_schedule_timeout	missing_btf_type
-struct:pt_address_range	struct:memblock_type	memblock_insert_region	missing_btf_type
+struct:pt_regs_offset	struct:bpf_reg_state	check_map_kptr_access	missing_btf_type
 struct:pt_regs_offset	struct:bpf_verifier_env	check_map_kptr_access	missing_btf_type
 struct:pt_regs_offset	struct:task_struct	poll_schedule_timeout	missing_btf_type
 struct:rb_root_cached	struct:bucket_table	bucket_table_alloc	missing_btf_type
@@ -160,6 +164,8 @@ struct:task_struct	struct:perf_event_context	inherit_event	missing_btf_type
 struct:task_struct	struct:perf_event_header	perf_event_exit_event	missing_btf_type
 struct:task_struct	struct:perf_output_handle	perf_event_exit_event	missing_btf_type
 struct:task_struct	struct:perf_read_event	perf_event_exit_event	missing_btf_type
+struct:task_struct	struct:pt_regs	__x64_sys_uprobe	missing_btf_type
+struct:task_struct	struct:pt_regs	__x64_sys_uretprobe	missing_btf_type
 struct:task_struct	struct:rq	set_preempt_buddy	missing_btf_type
 struct:task_struct	struct:rq_flags	task_rq_unlock.4934	missing_btf_type
 struct:task_struct	struct:sched_entity	update_protect_slice	missing_btf_type
@@ -168,6 +174,9 @@ struct:task_struct	struct:syscore	do_move_mount	missing_btf_type
 struct:task_struct	struct:vm_area_struct	vma_end_read.13217	missing_btf_type
 struct:timecounter	struct:page	shmem_get_folio_gfp	missing_btf_type
 struct:timecounter	struct:shmem_sb_info	shmem_get_folio_gfp	missing_btf_type
+struct:timespec64	struct:perf_event_header	perf_event_exit_event	missing_btf_type
+struct:timespec64	struct:perf_output_handle	perf_event_exit_event	missing_btf_type
+struct:timespec64	struct:perf_read_event	perf_event_exit_event	missing_btf_type
 struct:trace_probe	struct:fetch_insn	parse_probe_arg	missing_btf_type
 struct:trace_probe	struct:traceprobe_parse_context	parse_probe_arg	missing_btf_type
 struct:upid	struct:buffer_data_page	alloc_cpu_data	missing_btf_type
@@ -189,6 +198,7 @@ struct:wait_bit_queue_entry	struct:perf_output_handle	perf_event_exit_event	miss
 struct:wait_bit_queue_entry	struct:perf_read_event	perf_event_exit_event	missing_btf_type
 struct:wait_queue_head	struct:page	shmem_get_folio_gfp	missing_btf_type
 struct:wait_queue_head	struct:shmem_sb_info	shmem_get_folio_gfp	missing_btf_type
+struct:wait_queue_head	struct:task_struct	__sched_fork	missing_btf_type
 struct:writer	struct:rc	process_bit0	missing_btf_type
 struct:ww_acquire_ctx	struct:task_struct	__ww_mutex_die	missing_btf_type
 struct:ww_mutex	struct:task_struct	__ww_mutex_die	missing_btf_type

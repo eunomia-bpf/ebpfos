@@ -1042,7 +1042,7 @@ bpf_token_fops	no_observed_binding	<none>
 bpf_trace_printk_proto	no_observed_binding	<none>
 bpf_trace_vprintk_proto	no_observed_binding	<none>
 bpf_tracing_link_lops	tied_writer_overlap	bpf_attach_target_info,bpf_fsession_link,bpf_link,bpf_prog_aux,bpf_tracing_link,bpf_tramp_link
-bpf_uprobe_multi_link_lops	tied_writer_overlap	bpf_uprobe_multi_link,list_head
+bpf_uprobe_multi_link_lops	tied_writer_overlap	bpf_uprobe,bpf_uprobe_multi_link,list_head
 bpf_user_ringbuf_drain_proto	no_observed_binding	<none>
 bpffs_map_fops	no_observed_binding	<none>
 bpffs_map_seq_ops	no_observed_binding	<none>
@@ -1071,7 +1071,7 @@ clocksource_tsc	no_observed_binding	<none>
 clocksource_tsc_early	no_observed_binding	<none>
 cmos_rtc_handler	no_exact_writer_overlap	<none>
 con_driver_unregister_work	no_observed_binding	<none>
-console_fops	tied_writer_overlap	file,list_head,tty_file_private,tty_struct
+console_fops	tied_writer_overlap	file,list_head,page_frag,pipe_buffer,tty_file_private,tty_struct
 console_timer	no_observed_binding	<none>
 console_work	no_observed_binding	<none>
 consoles_op	no_observed_binding	<none>
@@ -1276,8 +1276,10 @@ hid_bus_type	tied_writer_overlap	hid_device,hid_driver
 hid_generic	no_observed_binding	<none>
 hotplug_enabled_attr	no_exact_writer_overlap	<none>
 hrtimer_work	no_observed_binding	<none>
-htab_lru_percpu_map_ops	tied_writer_overlap	htab_elem,list_head,task_struct
-htab_percpu_map_ops	tied_writer_overlap	list_head,task_struct
+htab_lru_map_ops	tied_writer_overlap	bucket,list_head
+htab_lru_percpu_map_ops	tied_writer_overlap	bucket,htab_elem,list_head,task_struct
+htab_map_ops	tied_writer_overlap	bucket,list_head
+htab_percpu_map_ops	tied_writer_overlap	bucket,list_head,task_struct
 hw_breakpoint_exceptions_nb	no_observed_binding	<none>
 hwirq_attr	no_exact_writer_overlap	<none>
 hwp_dynamic_boost	no_observed_binding	<none>
@@ -1388,12 +1390,13 @@ param_ops_ushort	compiler_retention_only	<none>
 pcc_mbox_driver	no_observed_binding	<none>
 pcpu_balance_work	no_observed_binding	<none>
 per_cpu_count_attr	no_exact_writer_overlap	<none>
-percpu_array_map_ops	tied_writer_overlap	bpf_array,bpf_map,btf_show,seq_file
+percpu_array_map_ops	tied_writer_overlap	bpf_array,bpf_insn,bpf_map,btf_show,seq_file
 perf_breakpoint	no_observed_binding	<none>
 perf_cpu_clock	no_observed_binding	<none>
 perf_duration_work	no_observed_binding	<none>
 perf_event_array_map_ops	tied_writer_overlap	bpf_array,bpf_event_entry,bpf_map
 perf_event_ibs_init.perf_ibs_nmi_handler_na	no_exact_writer_overlap	<none>
+perf_event_verifier_ops	tied_writer_overlap	bpf_insn,bpf_insn_access_aux
 perf_fops	no_observed_binding	<none>
 perf_ibs_fetch	no_observed_binding	<none>
 perf_ibs_op	no_observed_binding	<none>
@@ -1477,6 +1480,7 @@ serio_bus	tied_writer_overlap	serio,serio_driver
 serio_event_work	no_observed_binding	<none>
 serport_ldisc	no_observed_binding	<none>
 set_printk_work	no_observed_binding	<none>
+set_root	tied_writer_overlap	ctl_table,user_namespace
 set_tracer_fops	no_observed_binding	<none>
 shmem_anon_vm_ops	multiple_typed_field_targets	vm_area_desc,vm_area_struct
 shmem_file_operations	tied_writer_overlap	file,inode

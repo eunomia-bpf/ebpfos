@@ -2,16 +2,16 @@
 
 Generated from `experiments/m3-components/manifest.json.gz` and matching BTF `/workspaces/canonical/20261004-f696333e3/vmlinux.btf`.
 
-- Observed field/offset rows: **8922**.
-- Single-source owner candidates: **5789**.
-- Ambiguous rows with no selected owner: **2287**.
-- Resolved fields without observed writers: **846**.
+- Observed field/offset rows: **9037**.
+- Single-source owner candidates: **5873**.
+- Ambiguous rows with no selected owner: **2325**.
+- Resolved fields without observed writers: **839**.
 
 | Ambiguity | Rows |
 | --- | ---: |
-| `multiple_writer_sources` | 2052 |
+| `multiple_writer_sources` | 2085 |
 | `overlapping_btf_members` | 4 |
-| `unresolved_btf_field` | 231 |
+| `unresolved_btf_field` | 236 |
 
 `field-ownership.tsv` keys each row by `(object_type, type_version, field)`.
 It includes the exact BTF field type, bit offset, bitfield width and BTF type

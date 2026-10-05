@@ -184,7 +184,6 @@ struct:tty_port	vc_port_ops	typed_store	vc_allocate	struct.tty_port	3	152	360	tt
 struct:uart_port	serial8250_pops	callback_field_registration	serial8250_init_port	struct.uart_port	41	304	528	uart_port	42cb2b2a5d0dbb8124a229e8b029c37835b178253fe751b982e6f9254674cb4c	ops
 struct:uart_port	serial8250_pops	callback_field_registration	serial8250_setup_port	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:uart_port	serial8250_pops	callback_field_registration	serial8250_unregister_port	struct.uart_port	41	304	528	uart_port	42cb2b2a5d0dbb8124a229e8b029c37835b178253fe751b982e6f9254674cb4c	ops
-struct:user_namespace	set_root	writer_overlap	setup_userns_sysctls	struct.user_namespace	-1	-1	832	<unresolved>	<unresolved>	<unresolved>
 struct:vc_data	dummy_con	writer_overlap	con_init	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:vc_data	dummy_con	writer_overlap	vgacon_startup	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>
 struct:vc_data	vga_con	writer_overlap	setup_arch	<unknown>	-1	-1	-1	<unresolved>	<unresolved>	<unresolved>

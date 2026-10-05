@@ -2,6 +2,7 @@
 #include "llvm/Analysis/MemorySSA.h"
 #include "llvm/Analysis/PostDominators.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/ADT/SmallVector.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/DebugInfo.h"
@@ -11,6 +12,7 @@
 #include "llvm/IR/CFG.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/Operator.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -371,7 +373,16 @@ public:
             std::string cls = className(G->getSourceElementType());
             if (cls.empty()) continue;
             APInt offset(DL.getIndexTypeSizeInBits(G->getType()), 0);
-            if (!G->accumulateConstantOffset(DL, offset)) continue;
+            if (G->getNumIndices() > 1) {
+              // The first index selects an object, not a field within it.
+              // Compute only the member displacement. Inner dynamic indices
+              // still fail; this does not establish object bounds or lifetime.
+              SmallVector<const Value *, 8> indices;
+              for (const Use &index : G->indices()) indices.push_back(index.get());
+              indices[0] = ConstantInt::get(indices[0]->getType(), 0);
+              if (!GEPOperator::accumulateConstantOffset(
+                      G->getSourceElementType(), indices, DL, offset)) continue;
+            } else if (!G->accumulateConstantOffset(DL, offset)) continue;
             uint64_t bits = offset.getZExtValue() * 8;
             fields.push_back({G, cls, fieldName(types, cls, bits), bits,
                               LocationSize::precise(DL.getTypeStoreSize(G->getResultElementType()))});

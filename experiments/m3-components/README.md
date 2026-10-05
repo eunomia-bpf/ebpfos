@@ -347,6 +347,38 @@ the temporary duplicate is removed. This changes static candidate evidence,
 with no compiled, verifier or composed gain. Latest four-vCPU G evidence
 remains `results/m3-bulk-ownership-20261004/kvm/`.
 
+## Object-array member recovery
+
+For a struct GEP with a member path, E2 computes the displacement within the
+selected object using LLVM's DataLayout and offset routine. The first index
+selects the object; constant, negative and dynamic selectors do not change
+its field layout. Every inner index must still be constant, including an
+inner index that reuses the object-selector variable. A GEP selecting only
+an object address is not normalized into a member. This is analysis of field
+identity, not a proof of object bounds or lifetime. The source IR is unchanged.
+`test_object_array_ir.py` reproduces the old misnaming and missed dynamic
+selectors; all five E2 and four discovery tests pass.
+
+The canonical rerun in `results/m3-object-array-20261005/` adds 2,853 exact
+access records net (1,025 removed, 3,878 added), retaining 119,738 unchanged.
+Candidates move 1,264 to 1,289 (827 single-source, 453 shared, nine table-only);
+typed imports move 15,033 to 16,201. BusyBox assignments move 581 to 584/1,031,
+and multiple assignments 246 to 254. All assignments and per-component
+function counts are generated; median three members, maximum 984.
+Four table owners become tied and remain unassigned; six table assignments
+change. Assigned tables move 1,005 to 1,001, of which 999 are BTF-typed.
+Nominal excluded offsets fall 335 to 91. All BTF hashes remain unchanged.
+
+The generated ownership table now has 9,037 rows: 5,873 owner candidates
+(+84), 2,325 ambiguous (+38), 839 without writers (-7). U's scalar declaration
+inputs move 3,325 to 3,373 (+48); these are inputs, not installed authority.
+Generated record, field, table, component, declaration and BusyBox deltas
+retain each change. The corrected reusable ownership input replaces the
+previous TSV; the temporary duplicate is removed. No compiled, verifier or
+composed gain is claimed. Latest live upgrade/rollback evidence remains
+`results/m3-bulk-ownership-20261004/kvm/` (four vCPUs, diagnostic accessors;
+arena compat provides isolation, not verification).
+
 ## Fixed-array field recovery
 
 The BTF join resolves an exact IR offset at an element boundary of a
