@@ -1,5 +1,27 @@
 # Verifier rejection lane, 2026-10-05
 
+## Exact native argument identity with matching L1 services (2026-10-05)
+
+The generic C++ entry rule now uses checked native-context lowering for
+ambiguous native struct-pointer names. On the frozen matching d93 cohort,
+both arms emit 148 objects and paired stock KVM loads admit **12 → 17**, with
+no losses. Gains: `choose_idle_cpu`, `d_op_flags`, `inode_just_drop`,
+`kernfs_active`, `tracefs_d_revalidate`. Four have field-reading source bodies;
+`inode_just_drop` is empty in this configuration. Classes move **38/8/90 →
+22/9/100**. Actual exports, native identity and result channels are preserved;
+the upstream checker is unchanged. Eleven entry tests pass, the merged
+emitter's nine sampled objects replay identically, and all form audits are
+clean. Four guests provide 369 checked loads and 38 positive admission FDs.
+See [report](BTF-D93-CONTEXT.md) and
+[complete table](btf-d93-context-20261005.tsv).
+
+Raw: `results/v-btf-d93-context-20261005.tar.xz`.
+**End counts: frozen 1,028-root d93 cohort 148 compiled / 17 accepted,
+(a)/(b)/(c) 22/9/100. Fresh original focused cut 73/9, classes 7/20/37;
+last complete original 1,031-root census 784/9, classes 24/17/734, not rerun
+with this rule. M2 repinned during the run; no newer-cohort result is claimed.
+Composed execution unmeasured; V composed gain 0.**
+
 ## Exact native pointer identity at the entry (2026-10-05)
 
 A C++ trial extends checked native-context lowering to arguments whose

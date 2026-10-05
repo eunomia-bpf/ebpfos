@@ -100,6 +100,19 @@ See the [global-call measurement](../../experiments/v-verifier/BTF-CALL-TYPES.md
 The [original-global measurement](../../experiments/v-verifier/BTF-SOURCE-GLOBALS.md)
 records the definition-side recovery and its full canonical stock load.
 
+When native BTF has multiple struct records with the same essential name
+for a struct-pointer parameter (including CO-RE flavors), the C++ entry
+emitter uses the existing checked native-context ABI. Its source FUNC and
+parameter index identify the exact native BTF type. The context root is the
+actual export; the forwarding
+wrapper is inlined and its callees become real private functions, checked
+from their caller context. This avoids an unrepresentable global BPF
+reference-type contract without changing the type pass's uniqueness guards.
+Scalar and pointer results keep their L1 result channels. A matching image
+with those services and the normal component load flag is required.
+No pointer trust, write permission or enclosing-allocation extent is inferred.
+See the [paired d93 measurement](../../experiments/v-verifier/BTF-D93-CONTEXT.md).
+
 The additional value/access metadata is an analysis interface; no
 stock-verifier refinement consumes it yet. The pass does not change executable
 instructions. The prepared unified recipe runs

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Stock tracing admission root. The component export keeps its native ABI.
+// Stock tracing admission root and checked native-context component entry.
 #include "route_btf.h"
 #include "route_result_types.h"
 #include "llvm/IR/DIBuilder.h"
@@ -180,10 +180,6 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     bool byValue=false;
     for (auto &argument:entry->args()) byValue|=argument.hasByValAttr();
     checkedContext|=byValue;
-    if (checkedContext && !entry->getReturnType()->isVoidTy() &&
-        !entry->getReturnType()->isPointerTy() &&
-        (!entry->getReturnType()->isIntegerTy() || entry->getReturnType()->getIntegerBitWidth()>64))
-      report_fatal_error("publish_entry_context_result_abi");
     // libbpf links subprogram calls only from the standard .text section.
     // This changes ELF placement, not the exported function's calling ABI.
     entry->setSection(".text");
@@ -191,6 +187,30 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     if (ids.size()!=1) report_fatal_error("publish_entry_btf_function_missing");
     auto *prototype=btf.type(btf.type(ids.front())->type);
     if (!prototype || !btf_is_func_proto(prototype)) report_fatal_error("publish_entry_btf_prototype_missing");
+    // A global BPF struct-pointer contract resolves its record by name.
+    // Native BTF can have multiple complete records with that spelling;
+    // even equivalent layouts cannot identify one native reference type.
+    // Enter through the checked native context instead, whose source FUNC
+    // and argument index retain the exact BTF ID. This makes the root the
+    // actual exported entry; its callees are private and checked from their
+    // real caller context. No public native-ABI helper remains unverified.
+    for (unsigned i=0;i<btf_vlen(prototype);++i) {
+      auto *pointer=btf.type(btf.strip(btf_params(prototype)[i].type));
+      if (!pointer || !btf_is_ptr(pointer)) continue;
+      auto id=btf.strip(pointer->type);
+      auto *recordType=btf.type(id);
+      if (!recordType || !btf_is_struct(recordType)) continue;
+      auto essential=[](StringRef name) {return name.split("___").first;};
+      unsigned names=0;
+      for (unsigned next=1;next<btf__type_cnt(btf.data);++next)
+        if (btf_is_struct(btf.type(next)) &&
+            essential(btf.name(next))==essential(btf.name(id))) ++names;
+      checkedContext|=names>1;
+    }
+    if (checkedContext && !entry->getReturnType()->isVoidTy() &&
+        !entry->getReturnType()->isPointerTy() &&
+        (!entry->getReturnType()->isIntegerTy() || entry->getReturnType()->getIntegerBitWidth()>64))
+      report_fatal_error("publish_entry_context_result_abi");
     unsigned pointeeId=0;
     if (entry->getReturnType()->isPointerTy()) {
       auto *result=btf.type(btf.strip(prototype->type));

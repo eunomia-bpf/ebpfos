@@ -17,6 +17,7 @@ __attribute__((noinline)) long scalar(signed char a, unsigned short b, unsigned 
 __attribute__((noinline)) void effect(long n) { observed = n; }
 __attribute__((noinline)) int *pointer(int *p) { observed = *p; return p; }
 struct node { unsigned long value; struct node *next; };
+__attribute__((noinline)) unsigned long node_value(struct node *p) { return p->value; }
 __attribute__((noinline)) struct node *borrowed(struct node *p, int choose) {
     typedef struct node *local_pointer;
     local_pointer result = choose ? p : (void *)0;
@@ -222,6 +223,44 @@ class PublishTest(unittest.TestCase):
             run('opt','-load-pass-plugin='+str(self.plugins/'route_entry.so'),
                 '-passes=ebpfos-route-validate-entry,verify','-disable-output',output,env=self.env)
         self.assertIn('native context entry',failure.exception.stderr)
+
+    def test_duplicate_native_record_names_keep_exact_context_identity(self):
+        helper=self.work/'native-record-names'
+        lib=ROOT/'.build/libbpf-syscall-probe/build'
+        run('clang++',ROOT/'tools/componentizer/function_route/test_native_record_names.cpp',
+            '-I',ROOT/'kernel/tools/lib','-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',helper)
+        self.assertEqual(self.emit_bitcode('node_value')[1]['entry_mode'],'typed-export')
+        capture=self.work/'node-capture.c'
+        capture.write_text('unsigned long captured;\n'
+            'void bpf_ebpfos_component_result(unsigned long value, void *aux) { captured=value; }\n')
+        for variant in ('same','conflict'):
+            with self.subTest(variant=variant):
+                dictionary=self.work/(variant+'.btf')
+                run(helper,self.work/'source.o',dictionary,variant)
+                output,info=self.emit_bitcode('node_value',btf=dictionary)
+                self.assertEqual(info['entry_mode'],'typed-native-context')
+                self.assertEqual(info['typed_entry'],'')
+                self.assertEqual(info['argument_words'],1)
+                shared=self.work/(variant+'.so')
+                run('clang','-shared','-fPIC',output,capture,'-o',shared)
+                library=ctypes.CDLL(str(shared))
+                library.ebpfos_program.argtypes=[ctypes.c_void_p]
+                library.ebpfos_program.restype=ctypes.c_int
+                for value in (17,1<<42,(1<<64)-1):
+                    node=(ctypes.c_uint64*2)(value,0)
+                    frame=(ctypes.c_uint64*1)(ctypes.addressof(node))
+                    self.assertEqual(library.ebpfos_program(frame),0)
+                    self.assertEqual(ctypes.c_ulong.in_dll(library,'captured').value,value)
+                env={**self.env,'EBPFOS_ROUTE_SYMBOL':'node_value','EBPFOS_ROUTE_BTF':str(dictionary)}
+                run('opt','-load-pass-plugin='+str(self.plugins/'route_entry.so'),
+                    '-passes=ebpfos-route-validate-entry,verify','-disable-output',output,env=env)
+                run('opt','-passes=internalize,globaldce,verify',
+                    '-internalize-public-api-list=ebpfos_program,ebpfos_entry_license',output,'-o',output)
+                obj=self.work/(variant+'.o')
+                run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',output,'-o',obj)
+                symbols=run('llvm-nm',obj).stdout
+                self.assertNotIn('ebpfos_function_entry',symbols)
+                self.assertIn(' t node_value',symbols)
 
     def test_stack_byval_struct_preserves_native_word_order(self):
         output,info=self.emit_bitcode('byvalue')

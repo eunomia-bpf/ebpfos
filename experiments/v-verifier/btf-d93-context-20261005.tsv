@@ -1,0 +1,1029 @@
+id	function	before_stage	after_stage	before_accepted	before_class	before_message	after_accepted	after_class	after_message	entry_mode
+12883	____fput	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13319	___d_drop	codegen	codegen	-	-	error: invalid operand in inline asm: 'shrl $$12,${0:k}	-	-	error: invalid operand in inline asm: 'shrl $$12,${0:k}	-
+12454	___free_pages	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12634	___slab_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4303	___task_rq_lock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4610	__accumulate_pelt_segments	built	built	1	admitted		1	admitted		typed-export
+12426	__alloc_frozen_pages_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11832	__anon_vma_interval_tree_augment_rotate	built	built	0	a	access beyond struct rb_node at off 24 size 8	0	a	access beyond struct rb_node at off 24 size 8	typed-export
+12212	__anon_vma_prepare	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2741	__cleanup_sighand	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+927	__common_interrupt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13362	__d_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13345	__d_instantiate	built	built	0	a	access beyond the end of member d_flags (mend:4) in struct dentry with off 0 size 192	0	c	56: (6b) *(u16 *)(r1 +2) = r2	typed-native-context
+13371	__d_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13380	__d_lookup_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13352	__d_lookup_unhash	built	built	0	c	libbpf: extern (var ksym) 'in_lookup_hashtable': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'in_lookup_hashtable': not found in kernel BTF	typed-native-context
+13353	__d_rehash	codegen	codegen	-	-	error: invalid operand in inline asm: 'shrl $$12,${0:k}	-	-	error: invalid operand in inline asm: 'shrl $$12,${0:k}	-
+2086	__default_send_IPI_dest_field	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13317	__dentry_kill	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4487	__dequeue_entity	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3194	__dequeue_signal	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11985	__do_fault	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13093	__do_pipe_flags	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2939	__do_wait	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4488	__enqueue_entity	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13576	__file_ref_put	built	built	0	c	R1 invalid mem access 'mem_or_null'	0	c	12: (db) r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r2)	typed-native-context
+13117	__filename_parentat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6735	__flush_smp_call_function_queue	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11168	__folio_batch_add_and_move	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13134	__follow_mount_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12885	__fput	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12881	__fput_deferred	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12458	__free_frozen_pages	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12629	__free_slab	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14301	__fs_parse	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13567	__get_file_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12441	__get_pfnblock_flags_mask	entry	entry	-	-	native_btf_function_count_0	-	-	native_btf_function_count_0	-
+12075	__get_unmapped_area	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11872	__get_user_pages	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12273	__get_vm_area_node	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5357	__handle_irq_event_percpu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6347	__hrtimer_get_next_event	built	built	0	a	R4 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x100; 0x40)	0	a	R4 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x100; 0x40)	typed-export
+6374	__hrtimer_run_queues	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6361	__hrtimer_setup	built	built	0	c	arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22	0	c	arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22	typed-export
+19201	__i8042_command	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12842	__kernel_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12660	__kmalloc_cache_node_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12659	__kmalloc_cache_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12657	__kmalloc_node_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12637	__kmalloc_node_track_caller_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12656	__kmalloc_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12651	__kmem_cache_free_bulk	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12619	__kvmalloc_node_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13674	__legitimize_mnt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13127	__legitimize_path	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2992	__local_bh_enable_ip	codegen	codegen	-	-	error: couldn't allocate output register for constraint '{rsp}' at line 2158858041	-	-	error: couldn't allocate output register for constraint '{rsp}' at line 2158858041	-
+13622	__lookup_mnt	built	built	0	c	libbpf: extern (var ksym) 'm_hash_mask': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'm_hash_mask': not found in kernel BTF	typed-native-context
+13143	__lookup_slow	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14099	__mark_inode_dirty	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12406	__mmap_complete	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2711	__mmdrop	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11514	__mod_zone_page_state	built	built	0	c	libbpf: extern (var ksym) 'vm_zone_stat': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'vm_zone_stat': not found in kernel BTF	typed-export
+5825	__note_gp_changes	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3933	__ns_ref_active_get	built	built	0	c	libbpf: extern (var ksym) 'init_user_ns': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'init_user_ns': not found in kernel BTF	typed-native-context
+3932	__ns_ref_active_put	built	built	0	c	libbpf: extern (var ksym) 'init_user_ns': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'init_user_ns': not found in kernel BTF	typed-native-context
+11164	__page_cache_release	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11957	__pmd_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19240	__ps2_command	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11953	__pte_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12178	__pte_offset_map	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3127	__ptrace_may_access	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11956	__pud_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12213	__put_anon_vma	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3987	__put_cred	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13558	__put_unused_fd	built	built	0	b	R0 cannot write into rdonly_untrusted_mem	0	b	R0 cannot write into rdonly_untrusted_mem	typed-export
+3425	__queue_work	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6344	__remove_hrtimer	built	built	0	c	15: (73) *(u8 *)(r7 +56) = r3	0	c	15: (73) *(u8 *)(r7 +56) = r3	typed-export
+12374	__remove_shared_vm_struct	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4316	__resched_curr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4503	__sched_balance_update_blocked_averages	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4393	__sched_fork	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3171	__send_signal_locked	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3160	__set_current_blocked	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3161	__set_task_blocked	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13041	__set_task_comm	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3178	__sigqueue_free	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6732	__smp_call_single_queue	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12382	__split_vma	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13177	__start_dirop	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2017	__sysvec_apic_timer_interrupt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1905	__sysvec_call_function_single	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3552	__task_pid_nr_ns	built	built	0	a	access beyond struct thread_info at off 0 size 2368	0	a	R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)	typed-native-context
+6452	__timekeeping_advance	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12123	__tlb_gather_mmu	entry	entry	-	-	native_argument_count	-	-	native_argument_count	-
+12112	__tlb_remove_folio_pages_size	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13136	__traverse_mounts	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6302	__try_to_del_timer_sync	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18127	__uart_start	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13704	__unlock_mount	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4626	__update_load_avg_blocked_se	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4629	__update_load_avg_cfs_rq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4628	__update_load_avg_se	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13819	__vfs_getxattr	codegen	codegen	-	-	error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5de67c7a6430: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments	-	-	error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x63c27924bb70: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments	-
+11495	__vm_enough_memory	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12412	__vm_munmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12375	__vma_link_file	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11918	__vma_start_exclude_readers	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11917	__vma_start_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12271	__vmalloc_node_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12272	__vmalloc_node_range_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12275	__vmap_pages_range_noflush	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11982	__vmf_anon_prepare	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12298	__vunmap_range_noflush	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4762	__wake_up_bit	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4764	__wake_up_common	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4763	__wake_up_common_lock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1319	__x64_sys_arch_prctl	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12072	__x64_sys_brk	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2765	__x64_sys_clone	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12820	__x64_sys_close	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13598	__x64_sys_dup2	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13056	__x64_sys_execve	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2936	__x64_sys_exit_group	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13274	__x64_sys_fcntl	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3298	__x64_sys_getppid	entry	entry	-	-	native_btf_function_count_0	-	-	native_btf_function_count_0	-
+18417	__x64_sys_getrandom	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1070	__x64_sys_mmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13727	__x64_sys_mount	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13013	__x64_sys_newfstatat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3311	__x64_sys_newuname	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12817	__x64_sys_openat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3332	__x64_sys_prctl	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3321	__x64_sys_prlimit64	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3900	__x64_sys_rseq	built	built	1	admitted		1	admitted		typed-export
+3266	__x64_sys_rt_sigaction	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+758	__x64_sys_rt_sigreturn	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12877	__x64_sys_sendfile64	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13252	__x64_sys_symlink	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2949	__x64_sys_wait4	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11946	__zap_vma_range	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12432	__zone_watermark_ok	built	built	0	b	math between ptr_ pointer and register with unbounded min value is not allowed	0	b	math between ptr_ pointer and register with unbounded min value is not allowed	typed-native-context
+18395	_get_random_bytes	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12105	_install_special_mapping	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5057	_raw_read_lock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5052	_raw_read_unlock	built	built	0	c	7: (c3) lock *(u32 *)(r1 +0) += r2	0	c	7: (c3) lock *(u32 *)(r1 +0) += r2	typed-export
+5048	_raw_spin_lock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5046	_raw_spin_lock_irq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5045	_raw_spin_lock_irqsave	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5044	_raw_spin_trylock	built	built	0	c	12: (c3) r0 = atomic_cmpxchg((u32 *)(r6 +0), r0, r1)	0	c	12: (c3) r0 = atomic_cmpxchg((u32 *)(r6 +0), r0, r1)	typed-export
+5042	_raw_spin_unlock	built	built	0	c	7: (73) *(u8 *)(r1 +0) = r2	0	c	7: (73) *(u8 *)(r1 +0) = r2	typed-export
+5040	_raw_spin_unlock_irq	codegen	codegen	-	-	<inline asm>:1:2: error: invalid register/token name	-	-	<inline asm>:1:2: error: invalid register/token name	-
+5039	_raw_spin_unlock_irqrestore	codegen	codegen	-	-	<inline asm>:1:2: error: invalid register/token name	-	-	<inline asm>:1:2: error: invalid register/token name	-
+5036	_raw_write_lock_irq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5030	_raw_write_unlock_irq	codegen	codegen	-	-	<inline asm>:1:2: error: invalid register/token name	-	-	<inline asm>:1:2: error: invalid register/token name	-
+4686	account_process_tick	built	built	0	a	access beyond struct thread_info at off 0 size 2368	0	c	9: (7b) *(u64 *)(r6 +1320) = r1	typed-native-context
+4682	account_system_time	built	built	0	a	access beyond struct thread_info at off 0 size 2368	0	c	47: (7b) *(u64 *)(r1 +1320) = r2	typed-native-context
+13030	acct_arg_size	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4310	activate_task	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18406	add_device_randomness	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18401	add_interrupt_randomness	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4827	add_wait_queue	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13049	alloc_bprm	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12896	alloc_empty_file	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13555	alloc_fd	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12895	alloc_file	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12901	alloc_file_clone	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12894	alloc_file_pseudo	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12633	alloc_from_pcs	entry	entry	-	-	native_argument_count	-	-	native_argument_count	-
+14281	alloc_fs_context	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13445	alloc_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12142	alloc_new_pud	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3563	alloc_pid	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13077	alloc_pipe_info	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13618	alloc_vfsmnt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12301	alloc_vmap_area	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13090	anon_pipe_buf_release	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13089	anon_pipe_put_page	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13081	anon_pipe_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13082	anon_pipe_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12214	anon_vma_clone	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12215	anon_vma_fork	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11831	anon_vma_interval_tree_insert	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11833	anon_vma_interval_tree_remove	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2139	apic_ack_edge	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2147	apic_ack_irq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1316	arch_align_stack	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4557	arch_cpu_idle_exit	built	built	1	admitted		1	admitted		typed-export
+754	arch_do_signal_or_restart	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1072	arch_get_unmapped_area_topdown	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2470	arch_pick_mmap_layout	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1653	arch_scale_freq_tick	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1298	arch_setup_new_exec	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2297	arch_uprobe_clear_state	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3415	assign_work	built	built	0	c	R3 type=scalar expected=fp	0	c	R3 type=scalar expected=fp	typed-export
+13433	atime_needs_update	built	built	0	c	libbpf: extern (var ksym) 'invalid_mnt_idmap': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'invalid_mnt_idmap': not found in kernel BTF	typed-native-context
+4491	attach_entity_load_avg	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13709	attach_recursive_mnt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4805	autoremove_wake_function	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4449	avg_vruntime	built	built	0	c	57: (7b) *(u64 *)(r1 +32) = r2	0	c	57: (7b) *(u64 *)(r1 +32) = r2	typed-export
+13036	begin_new_exec	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+15435	blake2s_compress	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+15434	blake2s_update	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13053	bprm_execve	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13051	bprm_stack_limits	built	built	0	c	26: (7b) *(u64 *)(r1 +16) = r3	0	c	26: (7b) *(u64 *)(r1 +16) = r3	typed-export
+4884	calc_global_load	built	built	0	c	libbpf: extern (var ksym) 'avenrun': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'avenrun': not found in kernel BTF	typed-export
+4885	calc_global_load_tick	built	built	0	c	libbpf: extern (var ksym) 'calc_load_tasks': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'calc_load_tasks': not found in kernel BTF	typed-export
+6310	calc_wheel_index	built	built	0	c	R3 type=scalar expected=fp	0	c	R3 type=scalar expected=fp	typed-export
+3197	calculate_sigpending	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4384	call_function_single_prep_ipi	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14562	call_proc_get_link	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5818	call_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6337	call_timer_fn	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12368	can_vma_merge_left	built	built	1	admitted		1	admitted		typed-export
+12369	can_vma_merge_right	built	built	1	admitted		1	admitted		typed-export
+15069	cap_bprm_creds_from_file	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+15057	cap_capable	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+15079	cap_mmap_addr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+15077	cap_task_prctl	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+15441	chacha_block_generic	built	built	0	c	R2 type=scalar expected=fp	0	c	R2 type=scalar expected=fp	typed-export
+15440	chacha_permute	built	built	0	c	335: (63) *(u32 *)(r1 +48) = r6	0	c	335: (63) *(u32 *)(r1 +48) = r6	typed-export
+12128	change_protection	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12073	check_brk_limits	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11874	check_vma_flags	built	built	0	c	libbpf: extern (var ksym) 'noop_backing_dev_info': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'noop_backing_dev_info': not found in kernel BTF	typed-native-context
+2946	child_wait_callback	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4500	choose_idle_cpu	built	built	0	a	access beyond struct thread_info at off 0 size 2368	1	admitted		typed-native-context
+2507	choose_new_asid	built	built	0	c	The function choose_new_asid return type STRUCT is unsupported.	0	c	The function choose_new_asid return type STRUCT is unsupported.	typed-native-context
+12988	chrdev_open	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13460	clear_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6579	clockevents_program_event	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3992	commit_creds	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12371	commit_merge	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13122	complete_walk	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3996	copy_creds	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2746	copy_files	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1375	copy_fpstate_to_sigframe	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11039	copy_from_kernel_nofault	built	built	0	c	libbpf: extern (var ksym) 'boot_cpu_data': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'boot_cpu_data': not found in kernel BTF	typed-export
+2541	copy_from_kernel_nofault_allowed	built	built	0	c	libbpf: extern (var ksym) 'boot_cpu_data': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'boot_cpu_data': not found in kernel BTF	typed-export
+2747	copy_fs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14221	copy_fs_struct	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2750	copy_mm	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3903	copy_namespaces	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2753	copy_oom_score_adj	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12010	copy_page_range	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2744	copy_process	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2748	copy_sighand	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2749	copy_signal	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13034	copy_string_kernel	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13059	copy_strings	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1293	copy_thread	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13058	count	entry	entry	-	-	native_argument_count	-	-	native_argument_count	-
+13697	count_mounts	built	built	0	c	libbpf: extern (var ksym) 'sysctl_mount_max': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'sysctl_mount_max': not found in kernel BTF	typed-export
+13011	cp_new_stat	codegen	codegen	-	-	error: couldn't allocate output register for constraint '{cx}' at line 5089020	-	-	error: couldn't allocate output register for constraint '{cx}' at line 5089020	-
+4502	cpu_util	entry	entry	-	-	native_btf_function_count_0	-	-	native_btf_function_count_0	-
+4537	cputime_adjust	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14440	create_elf_tables	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12416	create_init_stack_vma	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13079	create_pipe_files	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18394	crng_make_state	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+734	current_save_fsgs	codegen	codegen	-	-	<inline asm>:1:2: error: invalid register/token name	-	-	<inline asm>:1:2: error: invalid register/token name	-
+13436	current_time	codegen	entry	-	-	error: kernel-src/fs/inode.c:2371:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported	-	-	LLVM ERROR: publish_entry_context_result_abi	-
+13388	d_add	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13383	d_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13379	d_alloc_parallel	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13361	d_find_any_alias	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13346	d_flags_for_inode	built	built	0	a	access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504	0	c	22: (6b) *(u16 *)(r1 +2) = r2	typed-native-context
+13344	d_instantiate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13372	d_invalidate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13370	d_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13340	d_lru_add	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13318	d_lru_del	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13368	d_make_persistent	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13333	d_op_flags	built	built	0	a	cannot access ptr member d_revalidate with moff 0 in struct dentry_operations with off 0 size 128	1	admitted		typed-native-context
+14210	d_path	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13354	d_same_name	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13397	d_set_mounted	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13348	d_splice_alias_ops	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13329	d_walk	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12947	deactivate_super	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2087	default_send_IPI_single_phys	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10748	delayed_uprobe_remove	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12361	delayed_vfree_work	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13316	dentry_free	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13454	dentry_needs_remove_privs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13320	dentry_unlink_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4497	dequeue_entities	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3193	dequeue_signal	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4459	dequeue_task_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13462	destroy_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6304	detach_if_pending	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10431	detach_task_ctx_data	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19125	devtmpfs_get_tree	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19129	devtmpfs_init_fs_context	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14154	direct_file_splice_eof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14160	direct_splice_actor	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17815	disassociate_ctty	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4694	dl_server_start	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4692	dl_server_update_idle	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13707	do_add_mount	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+748	do_arch_prctl_64	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12407	do_brk_flags	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13585	do_close_on_exec	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4095	do_dec_rlimit_put_ucounts	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12770	do_dentry_open	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13594	do_dup2	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13057	do_execveat_common	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2918	do_exit	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13233	do_file_open	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13160	do_getname	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2935	do_group_exit	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4553	do_idle	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13716	do_lock_mount	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12077	do_mmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13725	do_mount	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12135	do_mprotect_pkey	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13719	do_new_mount	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3222	do_notify_parent	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13032	do_open_execat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17671	do_output_char	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13095	do_pipe2	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3319	do_prlimit	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13016	do_readlinkat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12876	do_sendfile	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3259	do_sigaction	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3261	do_sigaltstack	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14153	do_splice_direct_actor	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14148	do_splice_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12814	do_sys_open	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12815	do_sys_openat2	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4415	do_task_dead	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12763	do_truncate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12378	do_vmi_align_munmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12383	do_vmi_munmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2944	do_wait	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5014	down_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5011	down_read_killable	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5010	down_read_trylock	built	built	0	a	access beyond struct (anon) at off 0 size 32	0	a	access beyond struct (anon) at off 0 size 32	typed-export
+5009	down_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5004	down_write_killable	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5002	downgrade_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13337	dput	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13393	dput_to_list	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13578	dup_fd	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2725	dup_mm_exe_file	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12108	dup_mmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2745	dup_task_struct	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4377	dup_user_cpus_ptr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14438	elf_load	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13212	end_creating_path	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13155	end_dirop	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4458	enqueue_task_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6311	enqueue_timer	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4486	entity_lag	entry	entry	-	-	native_btf_function_count_0	-	-	native_btf_function_count_0	-
+13459	evict	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12976	exact_lock	built	built	0	c	arg#1 reference type('UNKNOWN ') size cannot be determined: -22	0	c	arg#1 reference type('UNKNOWN ') size cannot be determined: -22	typed-export
+12975	exact_match	built	built	0	c	invalid kptr access, R0 type=scalar expected=ptr_kobject or untrusted_ptr_kobject	0	c	invalid kptr access, R0 type=scalar expected=ptr_kobject or untrusted_ptr_kobject	typed-pointer-context
+13038	exec_mmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3911	exec_task_namespaces	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13581	exit_files	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14226	exit_fs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12094	exit_mmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6657	exit_robust_list	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3235	exit_signals	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5736	exit_tasks_rcu_finish	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5735	exit_tasks_rcu_start	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12410	expand_downwards	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13560	expand_files	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13601	f_dupfd	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18402	fast_mix	built	built	0	c	R1 type=scalar expected=fp	0	c	R1 type=scalar expected=fp	typed-export
+2422	fault_in_kernel_space	built	built	1	admitted		1	admitted		typed-export
+13616	fc_mount	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13556	fd_install	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13573	fdget	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13589	fdget_pos	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13587	fdget_raw	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13584	file_close_fd	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13575	file_close_fd_locked	built	built	0	b	R3 cannot write into rdonly_untrusted_mem	0	b	R3 cannot write into rdonly_untrusted_mem	typed-pointer-context
+13271	file_f_owner_release	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12892	file_init_path	built	built	0	a	access beyond struct spinlock at off 0 size 168	0	c	7: (7b) *(u64 *)(r1 +72) = r4	typed-native-context
+17593	file_tty_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10866	filemap_get_entry	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10890	filemap_map_pages	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13183	filename_create	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13148	filename_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13250	filename_symlinkat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12778	filp_flush	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13033	finalize_exec	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12086	find_extend_vma_locked	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13604	find_filesystem	entry	entry	-	-	LLVM ERROR: publish_entry_nonstruct_pointer_result	-	-	LLVM ERROR: publish_entry_nonstruct_pointer_result	-
+12398	find_mergeable_anon_vma	built	built	0	a	R4 invalid mem access 'scalar'	0	a	R4 invalid mem access 'scalar'	typed-native-context
+13373	find_submount	built	built	0	c	arg#0 reference type('UNKNOWN ') size cannot be determined: -22	0	c	14: (63) *(u32 *)(r2 +132) = r3	typed-native-context
+3571	find_task_by_pid_ns	built	built	0	b	infinite loop detected at insn 64	0	b	infinite loop detected at insn 64	typed-pointer-context
+12297	find_unlink_vmap_area	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12311	find_vmap_area	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13339	finish_dput	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11986	finish_fault	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5717	finish_rcuwait	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4811	finish_swait	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4336	finish_task_switch	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4796	finish_wait	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3192	flush_sigqueue	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3172	flush_sigqueue_mask	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6750	flush_smp_call_function_queue	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1294	flush_thread	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12223	flush_tlb_batched_pending	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2519	flush_tlb_func	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2522	flush_tlb_mm_range	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2521	flush_tlb_one_user	built	built	0	c	kfunc btf_id 29797 is not registered as a KOperation	0	c	kfunc btf_id 29797 is not registered as a KOperation	typed-export
+11166	folio_activate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12234	folio_add_file_rmap_ptes	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11185	folio_add_lru_vma	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12233	folio_add_new_anon_rmap	built	built	0	c	libbpf: extern (var ksym) 'contig_page_data': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'contig_page_data': not found in kernel BTF	typed-native-context
+11169	folio_batch_move_lru	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11165	folio_mark_accessed	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12237	folio_remove_rmap_ptes	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11163	folios_put_refs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1363	fpregs_mark_activate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1354	fpstate_reset	built	built	0	c	libbpf: extern (var ksym) 'fpu_kernel_cfg': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'fpu_kernel_cfg': not found in kernel BTF	typed-export
+1362	fpu__clear_user_states	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1359	fpu__drop	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1377	fpu__restore_sig	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1355	fpu_clone	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1364	fpu_flush_thread	codegen	codegen	-	-	error: couldn't allocate output register for constraint '{rsp}' at line 2158858041	-	-	error: couldn't allocate output register for constraint '{rsp}' at line 2158858041	-
+12880	fput	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12903	fput_close	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12902	fput_close_sync	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13054	free_bprm	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12463	free_frozen_page_commit	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14222	free_fs_struct	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13495	free_inode_nonrcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12468	free_pages	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11699	free_percpu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12007	free_pgd_range	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12008	free_pgtables	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3560	free_pid	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13078	free_pipe_info	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12627	free_slab	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12461	free_tail_page_prepare	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12626	free_to_partial_list	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12625	free_to_pcs	entry	entry	-	-	native_argument_count	-	-	native_argument_count	-
+3140	free_uid	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12501	free_unref_folios	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12293	free_vmap_area_noflush	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12290	free_vmap_area_rb_augment_cb_rotate	built	built	0	a	access beyond struct rb_node at off 40 size 8	0	a	access beyond struct rb_node at off 40 size 8	typed-export
+6656	futex_cleanup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6655	futex_cleanup_begin	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6654	futex_exec_release	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6660	futex_exit_release	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6662	futex_hash_free	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12990	generic_fillattr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13109	generic_permission	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13434	generic_update_time	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19458	genius_detect	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13028	get_arg_page	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12425	get_free_pages_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13605	get_fs_type	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2726	get_mm_exe_file	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13705	get_mountpoint	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13494	get_next_ino	built	built	0	c	libbpf: extern (var ksym) 'get_next_ino.shared_last_ino': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'get_next_ino.shared_last_ino': not found in kernel BTF	typed-export
+12141	get_old_pud	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12427	get_page_from_freelist	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3547	get_pid_task	built	built	0	a	R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)	0	a	R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)	typed-native-context
+18418	get_random_bytes_user	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18399	get_random_u16	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18398	get_random_u32	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18397	get_random_u64	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+752	get_sigframe	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3228	get_signal	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2736	get_task_exe_file	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3546	get_task_pid	built	built	0	c	43: (c3) r1 = atomic_fetch_add((u32 *)(r6 +0), r1)	0	c	41: (c3) r1 = atomic_fetch_add((u32 *)(r6 +0), r1)	typed-native-context
+11889	get_user_pages_remote	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+15068	get_vfs_caps_from_disk	codegen	codegen	-	-	error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5db116673fe0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments	-	-	error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5ae2ece64590: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments	-
+3405	get_work_pool	built	built	0	c	libbpf: extern (var ksym) 'worker_pool_idr': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'worker_pool_idr': not found in kernel BTF	typed-pointer-context
+13708	graft_tree	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11875	gup_vma_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13130	handle_dots	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5481	handle_edge_irq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5362	handle_irq_event	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5361	handle_irq_event_percpu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11981	handle_mm_fault	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2995	handle_softirqs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14532	has_pid_permissions	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6342	hrtimer_active	built	built	0	b	infinite loop detected at insn 7	0	b	infinite loop detected at insn 7	typed-export
+6356	hrtimer_reprogram	entry	entry	-	-	native_argument_count	-	-	native_argument_count	-
+6373	hrtimer_run_queues	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6364	hrtimer_setup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6350	hrtimer_start_range_ns	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6341	hrtimer_try_to_cancel	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6346	hrtimer_update_next_event	built	built	0	a	R4 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x0; 0x40)	0	a	R4 is ptr_hrtimer_cpu_base invalid variable offset: off=120, var_off=(0x0; 0x40)	typed-export
+19215	i8042_aux_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19198	i8042_command	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19214	i8042_handle_data	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19210	i8042_interrupt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19202	i8042_wait_write	built	built	0	c	libbpf: extern (var ksym) 'boot_params': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'boot_params': not found in kernel BTF	typed-export
+13490	igrab	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4105	in_group_p	built	built	0	c	Arg#0 type STRUCT in ebpfos_function_entry() is not supported yet.	0	c	Arg#0 type STRUCT in ebpfos_function_entry() is not supported yet.	typed-export
+4096	inc_rlimit_get_ucounts	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4706	init_dl_entity	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12893	init_file	entry	entry	-	-	native_return_type	-	-	native_return_type	-
+14491	init_once.15488	entry	entry	-	-	native_btf_function_count_0	-	-	native_btf_function_count_0	-
+13446	inode_init_always_gfp	built	built	0	c	libbpf: extern (var ksym) 'empty_aops': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'empty_aops': not found in kernel BTF	typed-native-context
+13476	inode_init_owner	built	built	0	c	libbpf: extern (var ksym) 'invalid_mnt_idmap': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'invalid_mnt_idmap': not found in kernel BTF	typed-native-context
+14111	inode_io_list_del	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13475	inode_just_drop	built	built	0	a	access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504	1	admitted		typed-native-context
+13525	inode_newsize_ok	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13107	inode_permission	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13437	inode_set_ctime_current	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13439	inode_set_ctime_to_ts	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13435	inode_update_time	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14086	inode_wait_for_writeback	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19268	input_set_capability	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12413	insert_vm_struct	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12294	insert_vmap_area	built	built	0	a	R1 is ptr_rb_node invalid negative access: off=-16	0	a	R1 is ptr_rb_node invalid negative access: off=-16	typed-export
+12307	insert_vmap_area_augment	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6312	internal_add_timer	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5820	invoke_rcu_core	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18286	io_serial_in	built	built	0	c	calling kernel function bpf_ebpfos_effect_io_port_read8 is not allowed	0	c	calling kernel function bpf_ebpfos_effect_io_port_read8 is not allowed	typed-export
+18293	io_serial_out	built	built	0	c	calling kernel function bpf_ebpfos_effect_io_port_write8 is not allowed	0	c	calling kernel function bpf_ebpfos_effect_io_port_write8 is not allowed	typed-export
+13457	iput	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5480	irq_can_handle_pm	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5478	irq_chip_ack_parent	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3004	irq_enter_rcu	built	built	0	b	R0 cannot write into rdonly_mem	0	b	R0 cannot write into rdonly_mem	typed-export
+3006	irq_exit_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1347	irq_fpu_usable	built	built	1	admitted		1	admitted		typed-export
+12376	is_mergeable_anon_vma	built	built	1	admitted		1	admitted		typed-export
+11880	is_valid_gup_args	built	built	0	c	R1 type=scalar expected=fp	0	c	R1 type=scalar expected=fp	typed-export
+14156	iter_file_splice_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2758	kernel_clone	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1345	kernel_fpu_begin_mask	codegen	codegen	-	-	<inline asm>:1:2: error: invalid register/token name	-	-	<inline asm>:1:2: error: invalid register/token name	-
+1344	kernel_fpu_end	codegen	codegen	-	-	error: couldn't allocate output register for constraint '{rsp}' at line 2158858041	-	-	error: couldn't allocate output register for constraint '{rsp}' at line 2158858041	-
+12450	kernel_init_pages	built	built	0	c	libbpf: extern (var ksym) 'page_offset_base': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'page_offset_base': not found in kernel BTF	typed-native-context
+12841	kernel_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2947	kernel_wait4	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14839	kernfs_active	built	built	0	a	access beyond struct (anon) at off 0 size 136	1	admitted		typed-native-context
+14857	kernfs_dop_revalidate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14807	kernfs_iop_permission	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14805	kernfs_refresh_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12621	kfree	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13926	kfree_link	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3391	kick_pool	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4346	kick_process	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13261	kill_fasync	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2922	kill_orphaned_pgrp	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12675	kmem_cache_alloc_from_sheaf_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12649	kmem_cache_alloc_lru_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12648	kmem_cache_alloc_node_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12646	kmem_cache_alloc_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12643	kmem_cache_free	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12641	kmem_cache_free_bulk	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12668	kmem_cache_prefill_sheaf	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12672	kmem_cache_return_sheaf	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18851	kobj_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11469	kstrdup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13597	ksys_dup3	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12078	ksys_mmap_pgoff	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12854	ksys_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12856	ksys_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6440	ktime_expiry_to_cycles	built	built	0	c	libbpf: extern (var ksym) 'timekeeper_data': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'timekeeper_data': not found in kernel BTF	typed-export
+6423	ktime_get	built	built	0	c	libbpf: extern (var ksym) 'clocksource_read_inlined': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'clocksource_read_inlined': not found in kernel BTF	typed-export
+6453	ktime_get_coarse_real_ts64_mg	built	built	0	c	calling kernel function bpf_ebpfos_effect_time_real_ts64 is not allowed	0	c	calling kernel function bpf_ebpfos_effect_time_real_ts64 is not allowed	typed-export
+6456	ktime_get_update_offsets_now	built	built	0	c	libbpf: extern (var ksym) 'clocksource_read_inlined': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'clocksource_read_inlined': not found in kernel BTF	typed-export
+6403	ktime_get_with_offset	built	built	0	c	libbpf: extern (var ksym) 'clocksource_read_inlined': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'clocksource_read_inlined': not found in kernel BTF	typed-export
+12639	kvfree	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11801	kvfree_call_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12680	kvfree_rcu_cb	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2010	lapic_next_deadline	codegen	codegen	-	-	error: couldn't allocate input reg for constraint '{cx}' at line 3823699	-	-	error: couldn't allocate input reg for constraint '{cx}' at line 3823699	-
+17794	ldsem_down_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13126	legitimize_links	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13128	legitimize_root	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13121	link_path_walk	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11847	list_lru_add	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11843	list_lru_del	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14434	load_elf_binary	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14435	load_elf_phdrs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14431	load_script	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13315	lock_for_kill	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6343	lock_hrtimer_base	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11931	lock_mm_and_find_vma	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6303	lock_timer_base	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11926	lock_vma_under_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14288	lookup_constant	built	built	0	c	R2 type=scalar expected=fp	0	c	R2 type=scalar expected=fp	typed-export
+13172	lookup_dcache	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13131	lookup_fast	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13675	lookup_mnt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13171	lookup_one_qstr_excl	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13237	lookup_open	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13132	lookup_slow	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11167	lru_activate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11170	lru_add	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11176	lru_add_drain	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11177	lru_add_drain_cpu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13679	make_visible	built	built	0	c	libbpf: extern (var ksym) 'm_hash_mask': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'm_hash_mask': not found in kernel BTF	typed-export
+11993	map_anon_folio_pte_nopf	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11984	map_anon_folio_pte_pf	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+127	map_vdso	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13111	may_create_dentry	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12097	may_expand_vm	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13204	may_open	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13528	may_setattr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13634	maybe_free_mountpoint	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12274	memalloc_apply_gfp_scope	built	built	0	c	14: (63) *(u32 *)(r1 +44) = r2	0	c	14: (63) *(u32 *)(r1 +44) = r2	typed-export
+11459	memdup_user	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12752	memfd_check_seals_mmap	built	built	0	c	libbpf: extern (var ksym) 'shmem_aops': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'shmem_aops': not found in kernel BTF	typed-native-context
+18381	memory_open	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4468	migrate_task_rq_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12031	mlock_drain_local	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12076	mlock_future_ok	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2732	mm_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2512	mm_free_global_asid	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12065	mm_get_unmapped_area_vmflags	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2733	mm_init	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2739	mm_release	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11463	mmap_action_complete	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11462	mmap_action_prepare	built	built	0	a	cannot access ptr member mm with moff 0 in struct vm_area_desc with off 0 size 144	0	c	85: (7b) *(u64 *)(r1 +48) = r3	typed-native-context
+12107	mmap_read_lock_maybe_expand	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12405	mmap_region	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13626	mnt_add_to_ns	built	built	0	c	8: (7b) *(u64 *)(r2 +232) = r4	0	c	8: (7b) *(u64 *)(r2 +232) = r4	typed-export
+13656	mnt_drop_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13651	mnt_get_write_access	built	built	0	a	cannot access ptr member mnt_root with moff 0 in struct vfsmount with off 0 size 32	0	a	access beyond struct vfsmount at off 56 size 8	typed-native-context
+13654	mnt_put_write_access	built	built	0	a	cannot access ptr member mnt_root with moff 0 in struct vfsmount with off 0 size 32	0	a	access beyond struct vfsmount at off 56 size 8	typed-native-context
+13652	mnt_want_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13715	mnt_warn_timestamp_expiry	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13625	mntput_no_expire	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11509	mod_node_page_state	built	built	0	c	libbpf: extern (var ksym) 'vm_node_stat': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'vm_node_stat': not found in kernel BTF	typed-export
+12949	mount_capable	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13720	mount_too_revealing	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3419	move_linked_works	built	built	0	c	R3 type=scalar expected=fp	0	c	R3 type=scalar expected=fp	typed-export
+12139	move_page_tables	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12130	mprotect_fixup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12129	mprotect_folio_pte_batch	built	built	0	c	libbpf: extern (var ksym) 'vmemmap_base': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'vmemmap_base': not found in kernel BTF	typed-native-context
+4958	mutex_trylock	built	built	0	a	access beyond struct (anon) at off 0 size 24	0	a	access beyond struct (anon) at off 0 size 24	typed-export
+17660	n_tty_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14708	name_to_int	built	built	0	c	The sequence of 8193 jumps is too complex.	0	c	The sequence of 8193 jumps is too complex.	typed-export
+13629	namespace_unlock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2081	native_send_call_func_single_ipi	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2080	native_smp_send_reschedule	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13226	nd_jump_link	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13140	nd_jump_root	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13444	new_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12635	new_slab	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10892	next_uptodate_folio	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5821	note_gp_changes	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5435	note_interrupt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3954	notifier_call_chain	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13527	notify_change	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3312	override_release	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14180	page_cache_pipe_buf_confirm	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14175	page_cache_pipe_buf_release	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13142	path_get	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13120	path_init	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13150	path_lookupat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13712	path_mount	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13234	path_openat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13118	path_parentat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13139	path_put	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11674	pcpu_alloc_area	built	built	0	c	libbpf: extern (var ksym) 'pcpu_chunk_lists': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'pcpu_chunk_lists': not found in kernel BTF	typed-export
+11672	pcpu_alloc_noprof	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11697	pcpu_block_refresh_hint	entry	entry	-	-	native_btf_function_count_0	-	-	native_btf_function_count_0	-
+11682	pcpu_block_update	built	built	0	c	11: (63) *(u32 *)(r1 +24) = r4	0	c	11: (63) *(u32 *)(r1 +24) = r4	typed-export
+11696	pcpu_block_update_hint_alloc	built	built	0	c	libbpf: extern (var ksym) 'pcpu_nr_empty_pop_pages': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'pcpu_nr_empty_pop_pages': not found in kernel BTF	typed-export
+11683	pcpu_chunk_refresh_hint	built	built	0	c	17: (63) *(u32 *)(r6 +28) = r1	0	c	17: (63) *(u32 *)(r6 +28) = r1	typed-export
+11675	pcpu_chunk_relocate	built	built	0	c	libbpf: extern (var ksym) 'pcpu_chunk_lists': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'pcpu_chunk_lists': not found in kernel BTF	typed-export
+11673	pcpu_find_block_fit	built	built	0	b	math between untrusted_ptr_ pointer and register with unbounded min value is not allowed	0	b	math between untrusted_ptr_ pointer and register with unbounded min value is not allowed	typed-export
+11679	pcpu_free_area	built	built	0	c	libbpf: extern (var ksym) 'pcpu_chunk_lists': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'pcpu_chunk_lists': not found in kernel BTF	typed-export
+11698	pcpu_next_fit_region	built	built	0	c	R4 type=scalar expected=fp	0	c	R4 type=scalar expected=fp	typed-export
+11684	pcpu_next_md_free_region	built	built	0	c	R2 type=scalar expected=fp	0	c	R2 type=scalar expected=fp	typed-export
+10568	perf_adjust_freq_unthr_context	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10589	perf_event_comm	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10582	perf_event_exec	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10644	perf_event_exit_task	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10645	perf_event_exit_task_context	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10584	perf_event_fork	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10651	perf_event_init_task	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10591	perf_event_mmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10586	perf_event_namespaces	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10585	perf_event_task	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10567	perf_event_task_tick	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10525	perf_lock_task_context	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10583	perf_pin_task_context	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2482	pgd_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2483	pgd_free	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13137	pick_link	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4512	pick_next_entity	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4464	pick_next_task_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4463	pick_task_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2937	pid_child_should_wake	built	built	0	a	access beyond struct thread_info at off 0 size 2368	0	a	R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)	typed-native-context
+14534	pid_delete_dentry	built	built	0	a	access beyond the end of member d_flags (mend:4) in struct dentry with off 0 size 192	0	a	R1 is ptr_inode invalid negative access: off=-72	typed-native-context
+14540	pid_revalidate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3543	pid_vnr	built	built	0	a	access beyond struct refcount_struct at off 0 size 128	0	a	R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)	typed-native-context
+14353	pidfs_add_pid	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14365	pidfs_exit	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14355	pidfs_remove_pid	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13062	pipe_lock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13086	pipe_release	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13061	pipe_unlock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4517	place_entity	built	built	0	c	libbpf: extern (var ksym) 'sysctl_sched_base_slice': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'sysctl_sched_base_slice': not found in kernel BTF	typed-export
+11954	pmd_install	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4457	post_init_entity_util_avg	built	built	0	c	libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF	0	c	libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF	typed-native-context
+12451	prep_compound_page	built	built	0	a	access beyond struct (anon) at off 0 size 64	0	c	24: (7b) *(u64 *)(r6 +0) = r1	typed-native-context
+12449	prep_new_page	built	built	0	c	libbpf: extern (var ksym) 'init_on_alloc': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'init_on_alloc': not found in kernel BTF	typed-native-context
+3989	prepare_creds	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4793	prepare_to_swait_event	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4790	prepare_to_wait_event	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14209	prepend	codegen	codegen	-	-	error: kernel-src/fs/d_path.c:51:3: in function prepend i1 (ptr, ptr, i32): A call to built-in function 'memset' is not supported.	-	-	error: kernel-src/fs/d_path.c:51:3: in function prepend i1 (ptr, ptr, i32): A call to built-in function 'memset' is not supported.	-
+14208	prepend_name	codegen	codegen	-	-	error: kernel-src/fs/d_path.c:51:3: in function prepend i1 (ptr, ptr, i32): A call to built-in function 'memset' is not supported.	-	-	error: kernel-src/fs/d_path.c:51:3: in function prepend i1 (ptr, ptr, i32): A call to built-in function 'memset' is not supported.	-
+14211	prepend_path	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14506	proc_alloc_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14508	proc_evict_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14546	proc_exe_link	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14492	proc_invalidate_siblings_dcache	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14529	proc_pid_evict_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14560	proc_pid_get_link	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14602	proc_pid_instantiate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14601	proc_pid_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14592	proc_pid_make_base_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14530	proc_pid_make_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14598	proc_pid_permission	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14561	proc_pid_readlink	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14539	proc_pident_instantiate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14596	proc_pident_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14522	proc_root_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14719	proc_self_get_link	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14603	proc_tgid_base_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17669	process_echoes	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3416	process_scheduled_works	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6389	process_timeout	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19242	ps2_adjust_timeout	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19250	ps2_command	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19241	ps2_do_sendbyte	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19246	ps2_handle_response	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19245	ps2_interrupt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19591	ps2pp_detect	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19462	psmouse_apply_defaults	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19474	psmouse_pre_receive_byte	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19464	psmouse_try_protocol	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2476	pte_alloc_one	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12181	pte_offset_map_lock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12180	pte_offset_map_rw_nolock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12177	ptep_clear_flush	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3126	ptrace_may_access	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13029	put_arg_page	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3988	put_cred_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13580	put_files_struct	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14277	put_fs_context	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3542	put_pid	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13080	put_pipe_info	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4465	put_prev_task_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4748	put_prev_task_idle	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2722	put_task_stack	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2924	put_task_struct_rcu_user	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4089	put_ucounts	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13149	putname	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3390	pwq_activate_first_inactive	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3406	pwq_dec_nr_in_flight	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3393	pwq_tryinc_nr_active	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3424	queue_work_on	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5060	queued_spin_lock_slowpath	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3010	raise_softirq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11492	randomize_page	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11491	randomize_stack_top	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6145	raw_irqentry_exit_cond_resched	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5824	rcu_accelerate_cbs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5826	rcu_advance_cbs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5882	rcu_core	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5920	rcu_core_si	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12628	rcu_free_slab	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5885	rcu_gp_cleanup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5884	rcu_gp_fqs_loop	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5883	rcu_gp_init	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5817	rcu_gp_kthread_wake	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5886	rcu_gp_slow	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5827	rcu_gpnum_ovf	built	built	0	c	libbpf: extern (var ksym) 'seq_gpwrap_lag': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'seq_gpwrap_lag': not found in kernel BTF	typed-export
+5813	rcu_is_cpu_rrupt_from_idle	built	built	1	admitted		1	admitted		typed-export
+5841	rcu_note_context_switch	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5843	rcu_qs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5839	rcu_report_qs_rdp	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5840	rcu_report_qs_rnp	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5894	rcu_sched_clock_irq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5951	rcu_segcblist_accelerate	built	built	0	c	59: (7b) *(u64 *)(r9 +0) = r4	0	c	59: (7b) *(u64 *)(r9 +0) = r4	typed-export
+5950	rcu_segcblist_advance	built	built	0	c	34: (7b) *(u64 *)(r6 +8) = r8	0	c	34: (7b) *(u64 *)(r6 +8) = r8	typed-export
+5945	rcu_segcblist_extract_done_cbs	built	built	0	c	14: (7b) *(u64 *)(r2 +16) = r1	0	c	14: (7b) *(u64 *)(r2 +16) = r1	typed-export
+5895	rcu_stall_kick_kthreads	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5816	rcu_start_this_gp	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3163	recalc_sigpending	built	built	0	a	kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported	0	a	kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported	typed-export
+3164	recalc_sigpending_tsk	built	built	0	a	access beyond struct thread_info at off 0 size 2368	0	a	kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported	typed-native-context
+17573	redirected_tty_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11162	release_pages	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2921	release_task	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12415	relocate_vma_down	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4498	remove_entity_load_avg	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12280	remove_vm_area	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12365	remove_vma	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3262	restore_altstack	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1348	restore_fpregs_from_fpstate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13119	restore_nameidata	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1291	ret_from_fork	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12399	reusable_anon_vma	built	built	0	b	invalid unbounded variable-offset read from stack R2	0	b	invalid unbounded variable-offset read from stack R2	typed-native-context
+6336	run_timer_softirq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12825	rw_verify_area	built	built	0	a	access beyond struct spinlock at off 0 size 168	0	a	R3 invalid mem access 'scalar'	typed-native-context
+13579	sane_fdtable_size	entry	entry	-	-	native_btf_function_count_0	-	-	native_btf_function_count_0	-
+1346	save_fpregs_to_fpstate	codegen	codegen	-	-	error: couldn't allocate input reg for constraint '{ax}' at line 2158923941	-	-	error: couldn't allocate input reg for constraint '{ax}' at line 2158923941	-
+4504	sched_balance_rq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4532	sched_balance_softirq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4528	sched_balance_trigger	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4394	sched_cgroup_fork	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4412	sched_exec	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4392	sched_fork	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4414	sched_tick	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4383	sched_ttwu_pending	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4506	sched_use_asym_prio	entry	entry	-	-	native_parameter_type	-	-	native_parameter_type	-
+4329	schedule	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4406	schedule_tail	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6388	schedule_timeout	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13328	select_collect	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4467	select_task_rq_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18299	serial8250_default_handle_irq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18300	serial8250_handle_irq	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18301	serial8250_handle_irq_locked	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18247	serial8250_interrupt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18303	serial8250_modem_status	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18311	serial8250_start_tx	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18276	serial8250_tx_chars	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19170	serio_interrupt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3997	set_cred_ucounts	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13040	set_dumpable	built	built	0	a	access beyond struct (anon) at off 0 size 1216	0	c	29: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1136), r0, r1)	typed-native-context
+2734	set_mm_exe_file	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4466	set_next_task_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4749	set_next_task_idle	built	built	0	c	libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF	0	c	libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF	typed-native-context
+6199	set_normalized_timespec64	built	built	0	c	19: (7b) *(u64 *)(r1 +8) = r3	0	c	19: (7b) *(u64 *)(r1 +8) = r3	typed-export
+747	set_personality_64bit	built	built	0	a	kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported	0	a	kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported	typed-export
+11992	set_pte_range	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13141	set_root.14217	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4308	set_task_cpu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4492	set_task_max_allowed_capacity	built	built	0	c	libbpf: extern (var ksym) 'asym_cap_list': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'asym_cap_list': not found in kernel BTF	typed-native-context
+15007	set_tracefs_inode_owner	built	built	0	a	access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504	0	a	access beyond struct inode at off 528 size 8	typed-native-context
+13526	setattr_copy	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13524	setattr_prepare	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13523	setattr_should_drop_sgid	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13522	setattr_should_drop_suidgid	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13025	setup_arg_pages	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13619	setup_mnt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13024	setup_new_exec	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11435	shmem_alloc_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11392	shmem_fault	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11386	shmem_file_open	built	built	0	a	access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504	0	c	10: (63) *(u32 *)(r2 +4) = r3	typed-native-context
+11384	shmem_file_read_iter	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11388	shmem_file_splice_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11428	shmem_free_fc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11371	shmem_get_folio_gfp	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11382	shmem_get_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11387	shmem_get_unmapped_area	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11408	shmem_getattr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11427	shmem_init_fs_context	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11447	shmem_init_inode	built	built	0	c	arg#0 reference type('UNKNOWN ') size cannot be determined: -22	0	c	arg#0 reference type('UNKNOWN ') size cannot be determined: -22	typed-export
+11391	shmem_mmap_prepare	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11430	shmem_parse_monolithic	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11429	shmem_parse_one	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11398	shmem_reserve_inode	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11403	shmem_symlink	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13326	shrink_dcache_tree	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13314	shrink_dentry_list	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3258	sigaction_compat_abi	built	built	1	admitted		1	admitted		typed-export
+2771	sighand_ctor	built	built	0	c	arg#0 reference type('UNKNOWN ') size cannot be determined: -22	0	c	arg#0 reference type('UNKNOWN ') size cannot be determined: -22	typed-export
+3234	signal_setup_done	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3165	signal_wake_up_state	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13900	simple_lookup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13942	simple_offset_add	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13881	simple_read_from_buffer	codegen	codegen	-	-	error: couldn't allocate output register for constraint '{cx}' at line 5089020	-	-	error: couldn't allocate output register for constraint '{cx}' at line 5089020	-
+13886	simple_setattr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12632	slab_alloc_node	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12624	slab_free	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12100	special_mapping_close	built	built	1	admitted		1	admitted		typed-native-context
+12103	special_mapping_fault	built	built	0	c	calling kernel function vdso_fault is not allowed	0	c	calling kernel function vdso_fault is not allowed	typed-native-context
+14155	splice_direct_to_actor	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14166	splice_file_to_pipe	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10916	splice_folio_into_pipe	built	built	0	c	libbpf: extern (var ksym) 'page_cache_pipe_buf_ops': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'page_cache_pipe_buf_ops': not found in kernel BTF	typed-native-context
+14157	splice_from_pipe_next	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4659	start_dl_timer	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+730	start_thread	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13133	step_into_slowpath	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11458	strndup_user	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4782	swake_up_locked	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4781	swake_up_one	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1365	switch_fpu_return	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2506	switch_mm_irqs_off	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3906	switch_task_namespaces	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14094	sync_lazytime	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3173	task_clear_jobctl_pending	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4474	task_dead_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14528	task_dump_owner	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4473	task_fork_fair	built	built	0	c	libbpf: extern (var ksym) 'asym_cap_list': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'asym_cap_list': not found in kernel BTF	typed-native-context
+4472	task_tick_fair	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4751	task_tick_idle	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3580	task_work_add	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3587	task_work_run	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12095	tear_down_vmas	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13123	terminate_walk	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4685	thread_group_cputime	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2724	thread_stack_free_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6591	tick_handle_periodic	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6592	tick_periodic	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6431	timekeeping_update_from_shadow	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13438	timestamp_truncate	codegen	entry	-	-	error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported	-	-	LLVM ERROR: publish_entry_context_result_abi	-
+12126	tlb_finish_mmu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12121	tlb_flush_mmu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12117	tlb_remove_table	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12120	tlb_remove_table_rcu	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12119	tlb_table_flush	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13331	to_shrink_list	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13432	touch_atime	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+15014	tracefs_d_revalidate	built	built	0	a	access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504	1	admitted		typed-native-context
+15004	tracefs_permission	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+15005	tracefs_setattr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+19599	trackpoint_detect	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11204	truncate_inode_pages_final	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11199	truncate_inode_pages_range	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11198	truncate_pagecache	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11196	truncate_setsize	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11876	try_grab_folio	built	built	0	c	libbpf: extern (var ksym) 'contig_page_data': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'contig_page_data': not found in kernel BTF	typed-native-context
+2723	try_release_thread_stack_to_cache	built	built	0	a	access beyond struct (anon) at off 0 size 72	0	b	R1 cannot write into rdonly_mem	typed-native-context
+13125	try_to_unlazy	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4300	try_to_wake_up	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1949	tsc_verify_tsc_adjust	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4309	ttwu_do_activate	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4306	ttwu_queue_wakelist	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17576	tty_kref_put	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17722	tty_ldisc_ref_wait	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17776	tty_port_default_wakeup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17761	tty_port_tty_get	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17595	tty_update_time	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17569	tty_wakeup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+17594	tty_write_lock	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18139	uart_flush_chars	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18147	uart_start	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18137	uart_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+18140	uart_write_room	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12216	unlink_anon_vmas	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12392	unlink_file_vma_batch_add	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12393	unlink_file_vma_batch_process	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11105	unlock_page	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11977	unmap_mapping_pages	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12366	unmap_region	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12012	unmap_vmas	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12409	unmapped_area_topdown	lower	lower	-	-	LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations	-	-	LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations	-
+2773	unshare_fd	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+2775	unshare_files	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13039	unshare_sighand	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6180	unwind_deferred_task_exit	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+5001	up_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4998	up_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4482	update_curr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4656	update_curr_dl_se	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4484	update_deadline	built	built	0	c	libbpf: extern (var ksym) 'sysctl_sched_base_slice': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'sysctl_sched_base_slice': not found in kernel BTF	typed-export
+4631	update_dl_rq_load_avg	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4505	update_group_capacity	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4633	update_other_load_avgs	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6331	update_process_times	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4304	update_rq_clock	built	built	0	c	libbpf: extern (var ksym) '__gtod_offset': not found in kernel BTF	0	c	libbpf: extern (var ksym) '__gtod_offset': not found in kernel BTF	typed-export
+4608	update_rt_rq_load_avg	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4483	update_se	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+6625	update_vsyscall	built	built	0	c	libbpf: extern (var ksym) 'vdso_k_time_data': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'vdso_k_time_data': not found in kernel BTF	typed-export
+6451	update_wall_time	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10769	uprobe_clear_state	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10780	uprobe_copy_process	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10789	uprobe_deny_signal	built	built	0	c	16: (73) *(u8 *)(r8 +112) = r6	0	c	16: (73) *(u8 *)(r8 +112) = r6	typed-export
+10771	uprobe_end_dup_mmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10776	uprobe_free_utask	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10765	uprobe_mmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10766	uprobe_munmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+10770	uprobe_start_dup_mmap	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+1443	user_disable_single_step	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13159	user_path_at	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12303	va_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+129	vdso_fault	built	built	0	c	libbpf: extern (var ksym) 'page_offset_base': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'page_offset_base': not found in kernel BTF	typed-native-context
+12278	vfree	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12279	vfree_atomic	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13617	vfs_create_mount	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13003	vfs_fstatat	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12906	vfs_get_tree	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12989	vfs_getattr_nosec	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14273	vfs_parse_fs_param	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14275	vfs_parse_fs_param_source	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14272	vfs_parse_fs_qstr	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14271	vfs_parse_monolithic_sep	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12852	vfs_read	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13115	vfs_readlink	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13004	vfs_statx	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13005	vfs_statx_path	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12853	vfs_write	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11938	vm_area_alloc	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11939	vm_area_dup	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11940	vm_area_free	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12093	vm_brk_flags	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11455	vm_mmap_pgoff	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11947	vm_normal_page	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12098	vm_stat_account	built	built	0	a	access beyond struct (anon) at off 0 size 1216	0	c	8: (7b) *(u64 *)(r1 +296) = r4	typed-native-context
+12080	vm_unmapped_area	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12373	vma_complete	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12370	vma_expand	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11825	vma_interval_tree_augment_rotate	built	built	0	a	access beyond struct rb_node at off 24 size 8	0	a	access beyond struct rb_node at off 24 size 8	typed-export
+11824	vma_interval_tree_insert	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11830	vma_interval_tree_insert_after	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11826	vma_interval_tree_remove	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12396	vma_link	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12397	vma_link_file	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12367	vma_merge_new_range	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12386	vma_modify	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12385	vma_modify_flags	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12372	vma_prepare	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12071	vma_set_page_prot	built	built	0	c	libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF	0	c	libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF	typed-native-context
+12377	vma_shrink	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12402	vma_wants_writenotify	built	built	0	c	libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF	0	c	libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF	typed-native-context
+12380	vms_complete_munmap_vmas	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+12379	vms_gather_munmap_vmas	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4451	vruntime_eligible	built	built	1	admitted		1	admitted		typed-export
+2940	wait_consider_task	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+14167	wait_for_space	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4398	wake_up_new_task	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4305	wakeup_preempt	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4746	wakeup_preempt_idle	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+4760	woken_wake_function	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3414	worker_enter_idle	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+11860	workingset_activation	built	built	0	c	libbpf: extern (var ksym) 'contig_page_data': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'contig_page_data': not found in kernel BTF	typed-native-context
+13022	would_dump	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+3503	wq_worker_running	built	built	0	a	access beyond struct thread_info at off 0 size 2368	0	a	R6 invalid mem access 'scalar'	typed-native-context
+3504	wq_worker_sleeping	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+757	x64_setup_rt_frame	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
+13812	xattr_resolve_name	built	built	0	c	libbpf: extern (var ksym) 'bad_inode_ops': not found in kernel BTF	0	c	libbpf: extern (var ksym) 'bad_inode_ops': not found in kernel BTF	typed-native-context
+3205	zap_other_threads	extract	extract	-	-	unavailable_native_import	-	-	unavailable_native_import	-
