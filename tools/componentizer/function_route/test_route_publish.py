@@ -18,7 +18,9 @@ __attribute__((noinline)) void effect(long n) { observed = n; }
 __attribute__((noinline)) int *pointer(int *p) { observed = *p; return p; }
 struct node { unsigned long value; struct node *next; };
 __attribute__((noinline)) struct node *borrowed(struct node *p, int choose) {
-    return choose ? p : (void *)0;
+    typedef struct node *local_pointer;
+    local_pointer result = choose ? p : (void *)0;
+    return result;
 }
 struct pair { unsigned long first, second; };
 __attribute__((noinline)) unsigned long aggregate(struct pair p, unsigned long n) {
@@ -123,11 +125,12 @@ class PublishTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def emit_bitcode(self, name):
+    def emit_bitcode(self, name, source=None, btf=None):
         env = {**self.env, 'EBPFOS_ROUTE_SYMBOL': name}
+        if btf: env['EBPFOS_ROUTE_BTF'] = str(btf)
         output = self.work / (name + '.bc')
         run('opt', '-load-pass-plugin=' + str(self.plugins / 'route_entry.so'),
-            '-passes=ebpfos-route-entry,verify', self.work / 'source.bc', '-o', output, env=env)
+            '-passes=ebpfos-route-entry,verify', source or self.work / 'source.bc', '-o', output, env=env)
         result = run('opt', '-load-pass-plugin=' + str(self.plugins / 'route_publish.so'),
                      '-passes=ebpfos-route-publish-entry,verify', output, '-o', output, env=env)
         run('opt', '-load-pass-plugin=' + str(self.plugins / 'route_entry.so'),
@@ -173,10 +176,37 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(info['typed_entry'],'ebpfos_typed_body')
         run('opt','-passes=internalize,globaldce,verify',
             '-internalize-public-api-list=ebpfos_program,ebpfos_entry_license', output,'-o',output)
+        run('opt','-load-pass-plugin='+str(self.plugins/'route_publish.so'),
+            '-passes=ebpfos-route-finalize-maps,verify',output,'-o',output)
         obj=self.work/'pointer-program.o'
         run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',output,'-o',obj)
         (self.work/'pointer-check.c').write_text(POINTER_CHECK)
         run('clang','-I', ROOT/'kernel/tools/lib',self.work/'pointer-check.c',
+            '-L',ROOT/'.build/libbpf-syscall-probe/build','-lbpf',
+            '-Wl,-rpath,'+str(ROOT/'.build/libbpf-syscall-probe/build'),'-o',self.work/'pointer-check')
+        run(self.work/'pointer-check',obj)
+
+    def test_later_maps_share_the_retained_map_section_and_keep_valid_btf(self):
+        source=self.work/'with-map.c'
+        source.write_text(SOURCE+r'''
+struct { int (*type)[2]; int (*max_entries)[1]; unsigned *key; unsigned long *value; }
+    other_map __attribute__((section(".maps"),used));
+''')
+        bc,obj=source.with_suffix('.bc'),source.with_suffix('.o')
+        run('clang','-O1','-g','-emit-llvm','-c',source,'-o',bc)
+        run('clang','-O1','-g','-c',source,'-o',obj)
+        run('pahole','-J',obj)
+        output,_=self.emit_bitcode('borrowed',bc,obj)
+        symbols=self.work/'empty-symbols.tsv'
+        symbols.write_text('')
+        env={**self.env,'EBPFOS_ROUTE_BTF':str(obj),'EBPFOS_NATIVE_ADDRESSES':str(symbols)}
+        run('opt','-load-pass-plugin='+str(self.plugins/'route_globals.so'),
+            '-load-pass-plugin='+str(self.plugins/'route_publish.so'),
+            '-passes=ebpfos-native-globals,internalize,globaldce,ebpfos-route-finalize-maps,verify',
+            '-internalize-public-api-list=ebpfos_program,ebpfos_entry_license',output,'-o',output,env=env)
+        run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',output,'-o',obj)
+        (self.work/'pointer-check.c').write_text(POINTER_CHECK)
+        run('clang','-I',ROOT/'kernel/tools/lib',self.work/'pointer-check.c',
             '-L',ROOT/'.build/libbpf-syscall-probe/build','-lbpf',
             '-Wl,-rpath,'+str(ROOT/'.build/libbpf-syscall-probe/build'),'-o',self.work/'pointer-check')
         run(self.work/'pointer-check',obj)

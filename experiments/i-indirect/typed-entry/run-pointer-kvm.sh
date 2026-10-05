@@ -30,6 +30,8 @@ opt -load-pass-plugin="$compiler/route_publish.so" -passes=ebpfos-route-publish-
 opt -passes=always-inline,internalize,globaldce,verify \
     -internalize-public-api-list=ebpfos_program,ebpfos_entry_license \
     "$work/provider.bc" -o "$work/provider.bc"
+opt -load-pass-plugin="$compiler/route_publish.so" -passes=ebpfos-route-finalize-maps,verify \
+    "$work/provider.bc" -o "$work/provider.bc"
 opt -load-pass-plugin="$compiler/route_entry.so" -passes=ebpfos-route-validate-entry,verify \
     -disable-output "$work/provider.bc" > "$result/abi-validation.log"
 llc -mtriple=bpf -mcpu=v3 -filetype=obj "$work/provider.bc" -o "$work/root/provider.o"
@@ -42,6 +44,8 @@ opt -load-pass-plugin="$compiler/route_entry.so" -passes=ebpfos-route-entry,veri
 opt -load-pass-plugin="$compiler/route_publish.so" -passes=ebpfos-route-publish-entry,verify \
     "$work/fault.bc" -o "$work/fault.bc" > "$result/fault-program.json"
 opt -passes=internalize,globaldce,verify -internalize-public-api-list=ebpfos_program,ebpfos_entry_license \
+    "$work/fault.bc" -o "$work/fault.bc"
+opt -load-pass-plugin="$compiler/route_publish.so" -passes=ebpfos-route-finalize-maps,verify \
     "$work/fault.bc" -o "$work/fault.bc"
 llc -mtriple=bpf -mcpu=v3 -filetype=obj "$work/fault.bc" -o "$work/root/fault.o"
 cp "$work/root/fault.o" "$result/fault.o"

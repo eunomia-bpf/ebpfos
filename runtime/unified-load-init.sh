@@ -38,4 +38,7 @@ busybox cmp /tmp/native.out /tmp/after.out
 equal_status=$?
 echo "UNIFIED_NATIVE_CONTROL before=$native_status after=$after_status equality=$equal_status bound=0"
 echo F_GUEST_END
+# A forced reboot can interrupt the UART before the final compressed case
+# reaches the host. Drain serial output before reboot, as in the entry tests.
+busybox sleep 2
 busybox reboot -f

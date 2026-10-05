@@ -66,9 +66,7 @@ static GlobalVariable *pointerMap(Module &module,DIBuilder &debug,DISubprogram *
   map->setSection(".maps");map->setAlignment(Align(8));
   map->addDebugInfo(debug.createGlobalVariableExpression(owner->getUnit(),map->getName(),map->getName(),
       file,0,definition,false,true));
-  // libbpf's BTF map definitions must retain global linkage even when the
-  // rest of the component is internalized.
-  appendToUsed(module,{map});return map;
+  appendToCompilerUsed(module,{map});return map;
 }
 static void privateFunction(Module &module,DIBuilder &debug,Function &entry) {
   auto *old=entry.getSubprogram();
@@ -79,6 +77,10 @@ static void privateFunction(Module &module,DIBuilder &debug,Function &entry) {
       DISubprogram::SPFlagDefinition|DISubprogram::SPFlagOptimized|DISubprogram::SPFlagLocalToUnit);
   sp->replaceUnit(old->getUnit());entry.setSubprogram(sp);
   ValueToValueMapTy mapping;mapping.MD()[old]=TrackingMDRef(sp);
+  // Compile units are module roots. Cloning one through a function-local
+  // type scope leaves an unlisted CU, and LLVM drops all BTF on input.
+  if (auto *units=module.getNamedMetadata("llvm.dbg.cu"))
+    for (auto *unit:units->operands()) mapping.MD()[unit]=TrackingMDRef(unit);
   for (auto &argument:entry.args()) mapping[&argument]=&argument;
   for (auto &block:entry) {
     mapping[&block]=&block;
@@ -280,12 +282,41 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     return PreservedAnalyses::none();
   }
 };
+struct FinalizeMaps : PassInfoMixin<FinalizeMaps> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    SmallVector<GlobalValue *> maps,used,otherUsed;
+    for (auto &global:module.globals()) if (global.hasInitializer() && global.getSection()==".maps") {
+      // Map definitions are ELF exports consumed by libbpf, including maps
+      // introduced by lowering after entry emission. Internalize the code,
+      // then restore this data interface before ordinary LLVM BPF codegen.
+      global.setLinkage(GlobalValue::ExternalLinkage);
+      global.setVisibility(GlobalValue::DefaultVisibility);
+      global.setComdat(nullptr);maps.push_back(&global);
+    }
+    if (maps.empty()) return PreservedAnalyses::all();
+    if (auto *list=collectUsedGlobalVariables(module,used,false)) {
+      bool changed=false;
+      for (auto *value:used) {
+        auto *global=dyn_cast<GlobalVariable>(value);
+        if (global && global->getSection()==".maps") changed=true;
+        else otherUsed.push_back(value);
+      }
+      // llvm.used forces a unique GNU-retained ELF section per global,
+      // even when flags match. libbpf expects one .maps data section.
+      if (changed) {list->eraseFromParent();appendToUsed(module,otherUsed);}
+    }
+    appendToCompilerUsed(module,maps);
+    return PreservedAnalyses::none();
+  }
+};
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-route-publish",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &pm,ArrayRef<PassBuilder::PipelineElement>) {
-      if (name!="ebpfos-route-publish-entry") return false;
-      pm.addPass(PublishEntry());return true;
+      if (name=="ebpfos-route-publish-entry") pm.addPass(PublishEntry());
+      else if (name=="ebpfos-route-finalize-maps") pm.addPass(FinalizeMaps());
+      else return false;
+      return true;
     });
   }};
 }

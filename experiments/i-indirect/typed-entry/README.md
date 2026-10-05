@@ -166,3 +166,39 @@ caller's responsibility. No verifier rule/budget or Linux body is changed.
 Product Python and regex added/restored/removed: **0 / 0 / 0**. The focused
 diagnostic movement is **1/0/0 -> 1/1/1** (compiled/admitted/composed); the
 canonical BusyBox running gain from this fixture is **zero**.
+
+### Paired de109 cohort census and compiler handoff
+
+The frozen 1,015-function de109 recipe moves **779 -> 768 compiled,
+7 -> 7 stock-admitted, 0 -> 0 end-to-end running**. Twenty-six non-struct
+pointer results stop explicitly at entry; 15 already failed codegen and 11
+previously emitted unadmitted objects. All 768 final objects open with libbpf
+and have one TRACING/FENTRY root. No admission changes occur among retained
+objects, and no formerly admitted object is lost. This is separate from M2's
+later 992-function 4a73 matching-image cohort and the archived 1,031 set.
+
+The full rebuild caught two generic emission regressions: remapping a local
+type could clone an unlisted compile unit (83 missing-BTF objects), and
+`llvm.used` created unique GNU-retained `.maps` sections (six bad relocations).
+The emitter now preserves module CU roots. **R must append
+`ebpfos-route-finalize-maps,verify` from `route_publish.so` after its final
+internalization and before codegen.** That C++ pass exports map definitions
+and uses compiler retention without unique GNU-retained sections. No ELF
+or bytecode is edited. The corrected pointer entries (135) were rebuilt
+through the same recipe; other outputs are byte-for-byte retained.
+
+Raw `measured-summary.json`, `build.tsv`, `stock-loads.tsv`, host audit,
+effective config and plugin hashes are in
+`results/i-pointer-entry-20261005/cohort/`; the reused object directory is
+`.build/i-indirect/entry-preserved-cohort/objects/`. Stock KVM output is in
+`cohort-load/`, with exact-object transport retries in `cohort-load-retry/`
+and `cohort-load-final-retry/`. The init script now waits two seconds before
+reboot so the final compressed case reaches the host. Failed logs remain.
+
+Unchanged indirect/static dispatch: **217** canonical sites, candidate sizes
+**0..807**, median **15**, from R's whole-program inventory. The indirect,
+static-key and cut-callback differentials pass; the route suite passes 32
+tests with one optional control-plugin test skipped. Final pointer/fault
+execution is `results/i-pointer-entry-20261005/final-native-kvm/console.log`.
+No full-cohort bindings were installed in this admission census. The measured
+movement is **compiled -11, admitted +0, end-to-end running +0**.

@@ -209,7 +209,20 @@ Non-struct pointer results remain an explicit publisher exclusion.
 `route_result_types.h` reads binary BTF through libbpf to emit recursive type
 graphs and annotations. The standard LLVM BPF local type-ID operand retains
 the complete result STRUCT; ordinary pointer debug references can emit only
-a FWD. The map stays globally visible through internalization, as required
-by libbpf. The binary-BTF regression checks recursive identity, the type tag,
+a FWD. Run `ebpfos-route-finalize-maps,verify` after the last internalization
+and before BPF codegen. It exports initialized `.maps` definitions and moves
+their retention from `llvm.used` to `llvm.compiler.used`: GNU-retained globals
+otherwise receive separate same-name ELF sections that libbpf cannot relocate.
+This is LLVM IR emission; no ELF or bytecode is repaired. Keep the module's
+compile units when remapping local pointer helpers; cloning a CU through a
+function-local typedef leaves it unlisted and LLVM drops the BTF.
+The binary-BTF regression checks recursive identity, the type tag,
 private helper linkage and extern service types, and opens the actual object
 with libbpf. This host check is not verifier admission or execution evidence.
+
+The unified recipe's final lowering step is:
+
+```json
+{"stage":"lower","plugins":["BUILD/route_publish.so"],
+ "passes":"ebpfos-route-finalize-maps,verify"}
+```
