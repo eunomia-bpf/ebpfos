@@ -75,8 +75,8 @@ status=$?
 set -e
 printf '%s\n' "$status" > "$result/qemu-exit.txt"
 test "$status" -eq 0
-rg -q '^S_SLOT_GUEST_EXIT status=0' "$result/console.log"
-rg -q '^S_SLOT_PASS' "$result/console.log"
+grep -q '^S_SLOT_GUEST_EXIT status=0' "$result/console.log"
+grep -q '^S_SLOT_PASS' "$result/console.log"
 python3 "$root/experiments/s-composed-perf/summarize-slot.py" "$result/console.log" \
     > "$result/summary.txt"
 cat "$result/summary.txt"
