@@ -98,12 +98,15 @@ def compare_rounds(outcomes, summary, previous, previous_summary):
     def candidates(rows):
         if any(row.get("pending_stage") == "build" for row in rows):
             return None
-        return sum(not row["first_failure_stage"] or
-                   row["first_failure_stage"] in ("load", "substitute", "workload")
-                   for row in rows)
+        return {row["function"] for row in rows if not row["first_failure_stage"] or
+                row["first_failure_stage"] in ("load", "substitute", "workload")}
+    old_candidates, new_candidates = candidates(previous), candidates(outcomes)
+    comparable = old_candidates is not None and new_candidates is not None
     movement = {"changed_functions": len(changes),
-                "compiler_candidates_before": candidates(previous),
-                "compiler_candidates_after": candidates(outcomes),
+                "compiler_candidates_before": len(old_candidates) if old_candidates is not None else None,
+                "compiler_candidates_after": len(new_candidates) if new_candidates is not None else None,
+                "compiler_gained": sorted(new_candidates - old_candidates) if comparable else None,
+                "compiler_lost": sorted(old_candidates - new_candidates) if comparable else None,
                 "running_before": previous_summary["running"],
                 "running_after": summary["running"]}
     movement["running_delta"] = (summary["running"] - previous_summary["running"]
@@ -243,7 +246,8 @@ def render(summary, revision, raw):
                   f"Workload oracle {'passed' if summary['workload_ok'] else 'failed'}."]
     movement = summary.get("movement")
     if movement is not None:
-        compiler = (f"{movement['compiler_candidates_before']} → {movement['compiler_candidates_after']}"
+        compiler = (f"{movement['compiler_candidates_before']} → {movement['compiler_candidates_after']} "
+                    f"(gained {len(movement['compiler_gained'])}, lost {len(movement['compiler_lost'])})"
                     if movement["compiler_candidates_before"] is not None and
                     movement["compiler_candidates_after"] is not None else "incomplete")
         running = (f"{movement['running_before']} → {movement['running_after']} "

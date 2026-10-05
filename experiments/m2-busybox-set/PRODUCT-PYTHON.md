@@ -95,3 +95,11 @@ The 82-path restoration snapshot remains retained; no restored helper was
 imported by M2's reports. I's completed compiler rerun has one candidate,
 986 codegen failures, 42 entry failures and two lowering failures, with
 admission and end-to-end running still unmeasured.
+
+The next initial snapshot at `ac0362f6` again found 0/82 paths present, but
+both completed compiler-arm reports captured another **82/82** restoration
+at `6310802d`. Raw snapshots:
+`results/m2-unified-round-next-20261005/{python,r-fentry/report/python,i-entry-preserved/report/python}/`.
+This changing filesystem state is retained as snapshots; no currently active
+product invocation is inferred. The unified driver continues to invoke C++
+passes and the native compiler through standard-library orchestration.

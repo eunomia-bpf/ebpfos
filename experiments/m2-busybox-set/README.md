@@ -29,6 +29,8 @@ roots and writes `changes.tsv`. It reports compiler-candidate movement only
 when both compiler tables are complete, and running movement only when both
 reports have a measured execution result. A moved compiler failure is not an
 execution gain.
+Compiler gains and losses are retained separately by function, so a net
+increase cannot hide a lost compiler candidate.
 The table has one row for every name in [canonical-executed.tsv](canonical-executed.tsv):
 
 | Column | Meaning |

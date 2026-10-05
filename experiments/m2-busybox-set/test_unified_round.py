@@ -185,6 +185,20 @@ class UnifiedReportTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "same canonical cohort"):
             REPORT["compare_rounds"](after, summary, [row("previous_image_root")], old_summary)
 
+    def test_equal_candidate_totals_do_not_hide_a_lost_function(self):
+        names = ["__hrtimer_setup", "uprobe_munmap"]
+        before, old_summary = REPORT["checkpoint"]([
+            row(names[0]), row(names[1], "codegen", "call_argument_limit")], names)
+        after, summary = REPORT["checkpoint"]([
+            row(names[0], "codegen", "LLVM ERROR: Not supported instr: <MCInst 26>"),
+            row(names[1])], names)
+        _, movement = REPORT["compare_rounds"](after, summary, before, old_summary)
+        self.assertEqual(movement["compiler_candidates_before"], 1)
+        self.assertEqual(movement["compiler_candidates_after"], 1)
+        self.assertEqual(movement["compiler_gained"], [names[1]])
+        self.assertEqual(movement["compiler_lost"], [names[0]])
+        self.assertIsNone(movement["running_delta"])
+
 
 if __name__ == "__main__":
     unittest.main()
