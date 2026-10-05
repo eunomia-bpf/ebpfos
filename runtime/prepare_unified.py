@@ -190,6 +190,9 @@ def prepare(args):
     # instructions first, then its unused IR declaration before BPF codegen.
     cfg['steps'].append({'stage': 'lower', 'plugins': [plugin('machine')],
                          'passes': 'function(instcombine,dce),u-prune-unused-externs,verify'})
+    if args.entry_mode == 'typed-export':
+        cfg['steps'].append({'stage': 'lower', 'plugins': [plugin('route_publish')],
+                             'passes': 'ebpfos-route-finalize-maps,verify'})
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(cfg, indent=2) + '\n')
     (build / 'revision.txt').write_text(revision + '\n')
