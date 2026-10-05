@@ -235,6 +235,48 @@ class DataTest(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn('unbound KOperation assembly', result.stderr)
 
+    def test_candidate_report_preserves_multiline_fields(self):
+        with tempfile.TemporaryDirectory(prefix='kop-report-') as temp:
+            out = Path(temp)
+            family = 'test\t"family"\nwith separators'
+            source = '.text\n\trdtsc # "quoted comment"'
+            assembly = '\trdtsc'
+            candidates = out/'candidates.json'
+            candidates.write_text(json.dumps([dict(
+                family=family, source_form=source, bound_assembly=assembly)]))
+            result = generate(PLUGIN, out, candidates)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with (out/'candidate-opcodes.tsv').open(newline='') as stream:
+                rows = list(csv.DictReader(stream, delimiter='\t'))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]['family'], family)
+            self.assertEqual(rows[0]['source_name'], source)
+            self.assertEqual(rows[0]['bound_assembly'], assembly)
+            self.assertEqual(rows[0]['mc_opcode'], 'RDTSC')
+            self.assertEqual(rows[0]['encoding_hex'], '0f31')
+            self.assertEqual(rows[0]['descriptor_status'], 'ready')
+
+    def test_intrinsic_report_preserves_quoted_function_names(self):
+        with tempfile.TemporaryDirectory(prefix='kop-report-ir-') as temp:
+            out = Path(temp)
+            module = out/'source.ll'
+            module.write_text(r'''
+target triple = "x86_64-pc-linux-gnu"
+declare i64 @llvm.x86.rdtsc()
+define i64 @"function\09\22\0Aname"() {
+  %value = call i64 @llvm.x86.rdtsc()
+  ret i64 %value
+}
+''')
+            result = generate(PLUGIN, out, module=module)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with (out/'intrinsic-opcodes.tsv').open(newline='') as stream:
+                rows = list(csv.DictReader(stream, delimiter='\t'))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]['function'], 'function\t"\nname')
+            self.assertEqual(rows[0]['mc_opcode'], 'RDTSC')
+            self.assertEqual(rows[0]['encoding_hex'], '0f31')
+
     def test_real_intrinsic_sites_use_mc_encodings_without_mutating_ir(self):
         source = '''
 target triple = "x86_64-pc-linux-gnu"

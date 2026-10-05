@@ -16,7 +16,9 @@ python3 tools/componentizer/plan/test_koperation_data.py --plugin results/p.so
 
 `P_X86_KOP_CANDIDATES` is optional diagnostic input. It supplies no proof or
 native recipe. An absent or empty value removes `candidate-opcodes.tsv`
-from a reused output directory; other files are retained. The reviewed
+from a reused output directory; other files are retained. Candidate and intrinsic
+report fields use TSV quoting for embedded tabs, newlines and quotes, preserving
+the source spelling and LLVM symbol names as single fields. The reviewed
 catalog is C++; LLVM's MC parser produces MCInsts
 and MCCodeEmitter produces every native byte. Encoding happens while the
 MCContext is alive. Unresolved fixups and explicit `.reloc` directives are

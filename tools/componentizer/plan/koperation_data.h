@@ -196,6 +196,22 @@ inline void write(StringRef directory, StringRef name, StringRef text) {
   if (out.has_error()) report_fatal_error("KOperation output write failed");
 }
 
+// Keep source spelling intact while preserving TSV column/row boundaries.
+inline void writeTsvRow(raw_ostream &out, ArrayRef<StringRef> fields) {
+  for (unsigned i = 0; i < fields.size(); ++i) {
+    if (i) out << '\t';
+    StringRef field = fields[i];
+    bool quote = field.find_first_of("\t\r\n\"") != StringRef::npos;
+    if (quote) out << '"';
+    for (char character : field) {
+      if (quote && character == '"') out << '"';
+      out << character;
+    }
+    if (quote) out << '"';
+  }
+  out << '\n';
+}
+
 struct OpcodeRecipe {
   StringRef id, opcode, instruction, native, semantic, kfunc, abi;
   StringRef guard = "true", requirement = "bind_recipe_abi";
@@ -430,11 +446,10 @@ inline void emitIntrinsicSites(Module &module, StringRef directory) {
                                "physical_register_value_and_continuation_proof") : recipe ?
           "bind_intrinsic_arguments_results_and_feature_guard" :
           "semantic_proof_needed";
-      out << function.getName() << '\t' << callee->getName() << '\t' << physical << '\t'
-          << (encoded ? StringRef(encoded->opcode) : StringRef()) << '\t'
-          << (encoded ? hex(encoded->bytes) : std::string()) << '\t'
-          << (recipe ? recipe->id : StringRef()) << '\t' << requirement
-          << "\tnot_lowered\n";
+      writeTsvRow(out, {function.getName(), callee->getName(), physical,
+          encoded ? StringRef(encoded->opcode) : StringRef(),
+          encoded ? hex(encoded->bytes) : std::string(),
+          recipe ? recipe->id : StringRef(), requirement, "not_lowered"});
     }
   write(directory, "intrinsic-opcodes.tsv", text);
 }
@@ -482,10 +497,10 @@ inline void emitCandidates(StringRef directory, StringRef input) {
     const auto *recipe = lookupBoundOpcode(instruction);
     StringRef requirement = recipe ? recipe->requirement : intrinsic ? "stack_ownership_and_continuation_proof" : "semantic_proof_needed";
     StringRef status = !recipe ? "semantic_proof_needed" : requirement == "bind_recipe_abi" ? "ready" : "source_proof_required";
-    out << *family << '\t' << (intrinsic ? "intrinsic" : "asm") << '\t'
-        << (intrinsic ? *intrinsic : source ? *source : *assembly) << '\t'
-        << (intrinsic ? *reg : StringRef()) << '\t' << *assembly << '\t'
-        << instruction.opcode << '\t' << hex(instruction.bytes) << '\t' << status << '\t' << requirement << '\n';
+    writeTsvRow(out, {*family, intrinsic ? "intrinsic" : "asm",
+        intrinsic ? *intrinsic : source ? *source : *assembly,
+        intrinsic ? *reg : StringRef(), *assembly, instruction.opcode,
+        hex(instruction.bytes), status, requirement});
   }
   write(directory, "candidate-opcodes.tsv", text);
 }

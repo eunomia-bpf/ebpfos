@@ -2250,3 +2250,24 @@ canonical data and both guest logs are in
 filesystems and initramfs files were removed after execution. No full
 codegen/admission/composed census was repeated. **Measured movement: roots
 unblocked +0; no new admission or composed-function gain established.**
+
+## Preserve source fields in C++ data reports (2026-10-05)
+
+A valid multiline candidate was emitted as three malformed TSV rows; tabs and
+quotes in an LLVM function name likewise corrupted its intrinsic report.
+The C++ emitter now quotes fields containing separators or quotes, preserving
+their full spelling for ordinary TSV readers. It adds no source/IR matching
+rule. Both regression cases fail with the preceding recorded C++ plugin and
+pass after the fix; all twenty-four host tests pass.
+
+Fresh data emission against the matching `20261005-c58c6a6dc` IR (1,016 roots)
+matches all sixteen preceding recorded files, including eleven runtime headers
+and 4,659 intrinsic rows. No descriptor, proof or native byte changed. This
+report-only change reran no KVM batch or full census; execution evidence remains
+the preceding canonical admission/test-run -524 and the test-enabled image's
+64 successful four-vCPU executions in
+`results/q-kop-explicit-reloc-20261005/`.
+
+Raw before/after reports, red/green tests and matching canonical output are in
+`results/q-kop-report-fields-20261005/`. **Measured movement: roots unblocked
++0; no new admission or composed-function gain established.**
