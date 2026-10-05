@@ -8,8 +8,8 @@ static void *(*bpf_map_lookup_elem)(const void *, const void *) =
     (void *)BPF_FUNC_map_lookup_elem;
 
 struct intrinsic_result {
-  __u64 first, serial, last;
-  __u32 aux, completed;
+  __u64 first, serial, last, seed;
+  __u32 aux, completed, seed_valid;
 };
 
 struct {
@@ -30,6 +30,9 @@ int intrinsic_fixture(void *context)
   out->serial = __builtin_ia32_rdtscp(&aux);
   out->aux = aux;
   out->last = __builtin_ia32_rdtsc();
+  unsigned long long seed;
+  out->seed_valid = __builtin_ia32_rdseed64_step(&seed);
+  out->seed = seed;
   __builtin_ia32_clflush(out);
   __builtin_ia32_clflushopt(out);
   __builtin_ia32_clwb(out);

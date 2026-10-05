@@ -43,7 +43,7 @@ other integer widths remain unbound with `register_width_requires_binding`.
 A match without a reviewed recipe stays unready; in particular, RSP reads/writes still require
 a stack ownership and continuation proof.
 
-`bindIntrinsic(CallBase)` connects RDTSC, RDTSCP, PAUSE, CLFLUSH, CLFLUSHOPT
+`bindIntrinsic(CallBase)` connects RDTSC, RDTSCP, RDSEED64, PAUSE, CLFLUSH, CLFLUSHOPT
 and CLWB to these same
 MC-derived recipes. P's ordinary `p-x86-lower` invokes it on x86-64 source
 modules; `p-x86-inventory` uses the same binding for its per-site ready record.
@@ -51,7 +51,12 @@ The matching image supplies `P_X86_KOP_RDTSC_BTF_ID`,
 `P_X86_KOP_RDTSCP_BTF_ID` and `P_X86_KOP_COMPILER_BARRIER_BTF_ID`. An absent
 ID leaves the original intrinsic in place. RDTSCP's `{i64, i32}` result is
 rebuilt from the native timestamp and a checked four-byte AUX slot; PAUSE
-uses the existing compiler-barrier descriptor's hint variant. Cache bindings
+uses the existing compiler-barrier descriptor's hint variant. RDSEED64 uses
+`P_X86_KOP_RDSEED64_BTF_ID`: its `{i64, i32}` result combines the native value
+and a checked one-byte success slot, zero-extended to the source flag type.
+Both slots are initialized before the call. The existing L1 descriptor
+retains the RDSEED CPU feature requirement. RDSEED16/32 still need their own
+per-opcode recipes. Cache bindings
 use `P_X86_KOP_{CLFLUSH,CLFLUSHOPT,CLWB}_BTF_ID` and pass the source's
 address-space-zero pointer unchanged to the checked byte-pointer ABI. The
 stock verifier checks that memory argument; an integer-derived pointer
@@ -70,7 +75,8 @@ sh experiments/p-planner/kop-opcodes/run-intrinsic-kvm.sh \
 This test obtains IDs from the matching image's BTF through libbpf's C API,
 compiles actual x86 intrinsic calls, invokes P and `llc`, and loads the
 resulting object normally. It checks the stock verifier, generated native
-bytes in the JIT, preserved data, timestamp ordering and AUX on four guest
+bytes in the JIT, preserved data, timestamp ordering, AUX and RDSEED success
+flag values on four guest
 CPUs, plus rejection of a cache call with a scalar address. Native byte
 matches consume the longest complete recipe, so CLFLUSHOPT's CLFLUSH suffix
 is not counted twice. It neither

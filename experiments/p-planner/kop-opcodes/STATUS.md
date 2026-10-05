@@ -1489,3 +1489,38 @@ No compiler data, verifier behavior or executable code changed, so no fresh
 KVM or canonical admission/composed run was performed for this reporting
 repair. Measured BusyBox movement: **roots unblocked +0, admissions +0,
 composed functions +0**.
+
+## RDSEED64 intrinsic binding through the C++ catalog (2026-10-05)
+
+LLVM's nullary RDSEED64 intrinsic now binds through its intrinsic ID and
+MC-derived encoding to the existing `RDSEED64r` recipe. Its `{i64, i32}`
+result preserves the seed value and success flag separately. The aggregate
+lowering shared with RDTSCP uses the descriptor's one-byte output slot for
+RDSEED, initialized before the call and zero-extended to the original `i32`
+flag type. Matching-image BTF IDs come from libbpf's C API. Missing IDs and
+non-x86 source retain the original intrinsic; RDSEED16/32 remain unbound.
+Existing descriptor data and CPU feature requirements are unchanged.
+
+Ten compiler tests pass. The new regression fails with the retained previous
+C++ compiler, whose preflight still marks this intrinsic unready. That
+compiler also fails BPF selection for the expanded compiled C fixture
+(`Do not know how to promote this operator!`). The new compiler reports
+`changed=9 unmapped=0`; the fixture passes the stock verifier and executes
+64 times, 16 per CPU, in four-vCPU KVM. JIT bytes match seven generated
+native sequences, including one RDSEED64 site. All 64 calls return success
+in this bounded run; this is not an entropy-quality test. The scalar-address
+cache fixture still fails before execution (`R1 type=scalar expected=fp`,
+load rc -13). The first source build used a misspelled Clang builtin and
+failed before guest execution; its log is retained with the passing run.
+
+Raw compiler inputs, builds, failures, tests, canonical data and guest log:
+`results/q-kop-rdseed-intrinsic-20261005/`. Unchanged Linux 7.1.8+ image SHA-256:
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`;
+compiler LLVM 18.1.3. These are compiled fixture executions, not composed
+BusyBox source roots.
+
+Fresh emission over the canonical matching linked module produces identical
+headers and an identical 4,615-row intrinsic manifest (RSP reads/writes only).
+It has zero RDSEED64 sites, so this binding affects **0 canonical roots**.
+No full canonical admission or composed run was repeated. Measured BusyBox
+movement: **roots unblocked +0, admissions +0, composed functions +0**.

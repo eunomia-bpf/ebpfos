@@ -421,14 +421,16 @@ static bool lowerKoperationIntrinsic(CallBase *call) {
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
   Value *replacement = nullptr;
-  if (binding.recipe->id == "RDTSCP") {
+  if (binding.outputBits) {
     IRBuilder<> slots(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
-    Value *aux = slots.CreateAlloca(builder.getInt32Ty(), nullptr, "tsc.aux");
-    builder.CreateStore(builder.getInt32(0), aux);
-    Value *tsc = emitKoperation(builder, binding.btfId, binding.payload, {aux}, 64);
-    replacement = builder.CreateInsertValue(PoisonValue::get(call->getType()), tsc, 0);
+    auto *outputType = builder.getIntNTy(binding.outputBits);
+    Value *output = slots.CreateAlloca(outputType, nullptr, "kop.output");
+    builder.CreateStore(ConstantInt::get(outputType, 0), output);
+    Value *result = emitKoperation(builder, binding.btfId, binding.payload, {output}, 64);
+    replacement = builder.CreateInsertValue(PoisonValue::get(call->getType()), result, 0);
+    Value *auxiliary = builder.CreateLoad(outputType, output);
     replacement = builder.CreateInsertValue(replacement,
-        builder.CreateLoad(builder.getInt32Ty(), aux), 1);
+        builder.CreateZExtOrTrunc(auxiliary, builder.getInt32Ty()), 1);
   } else {
     SmallVector<Value *> arguments;
     for (Value *argument : call->args()) arguments.push_back(argument);

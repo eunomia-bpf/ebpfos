@@ -366,6 +366,58 @@ define ptr @fixture(ptr %p) {
             self.assertNotIn('inttoptr', lowered)
             self.assertIn('ret ptr %p', lowered)
 
+    def test_rdseed64_intrinsic_preserves_value_and_success(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+declare { i64, i32 } @llvm.x86.rdseed.64()
+declare { i32, i32 } @llvm.x86.rdseed.32()
+declare { i16, i32 } @llvm.x86.rdseed.16()
+define { i64, i32 } @fixture() {
+  %result = call { i64, i32 } @llvm.x86.rdseed.64()
+  %narrow = call { i32, i32 } @llvm.x86.rdseed.32()
+  %short = call { i16, i32 } @llvm.x86.rdseed.16()
+  ret { i64, i32 } %result
+}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-rdseed-intrinsic-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            module.write_text(source)
+            table = out/'table.tsv'
+            table.write_text('')
+            env = {key:value for key,value in os.environ.items()
+                   if not key.startswith('P_X86_KOP_')}
+            env.update(P_X86_TABLE=str(table), P_X86_RECORD=str(out/'forms.tsv'),
+                       P_X86_READY_RECORD=str(out/'ready.tsv'))
+            def run(passes, name):
+                output = out/name
+                result = subprocess.run(['opt', '-load-pass-plugin='+str(PLUGIN),
+                                         '-passes='+passes+',verify', '-S', str(module),
+                                         '-o', str(output)], env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return output.read_text()
+            self.assertIn('call { i64, i32 } @llvm.x86.rdseed.64()',
+                          run('p-x86-lower', 'unbound.ll'))
+            env['P_X86_KOP_RDSEED64_BTF_ID'] = '126'
+            run('p-x86-inventory', 'inventory.ll')
+            self.assertEqual([row.split('\t',1)[0] for row in
+                              (out/'ready.tsv').read_text().splitlines()], ['0'])
+            lowered = run('p-x86-lower', 'lowered.ll')
+            self.assertNotIn('call { i64, i32 } @llvm.x86.rdseed.64()', lowered)
+            self.assertIn('alloca i8', lowered)
+            self.assertIn('store i8 0', lowered)
+            self.assertIn('load i8', lowered)
+            self.assertIn('zext i8', lowered)
+            self.assertIn('to i32', lowered)
+            self.assertIn('insertvalue { i64, i32 }', lowered)
+            for bits in [16,32]:
+                self.assertIn('call { i'+str(bits)+', i32 } @llvm.x86.rdseed.'+str(bits)+'()', lowered)
+            module.write_text(source.replace('x86_64-pc-linux-gnu','aarch64-pc-linux-gnu'))
+            run('p-x86-inventory', 'non-x86-inventory.ll')
+            self.assertEqual((out/'ready.tsv').read_text(), '')
+            self.assertIn('call { i64, i32 } @llvm.x86.rdseed.64()',
+                          run('p-x86-lower', 'non-x86.ll'))
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

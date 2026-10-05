@@ -287,6 +287,7 @@ struct IntrinsicBinding {
   const OpcodeRecipe *recipe = nullptr;
   unsigned btfId = 0;
   uint64_t payload = 0;
+  unsigned outputBits = 0;
   explicit operator bool() const { return recipe && btfId; }
 };
 
@@ -296,15 +297,18 @@ inline IntrinsicBinding bindIntrinsic(const CallBase &call) {
   const Function *callee = call.getCalledFunction();
   if (!isa<CallInst>(call) || !callee || !callee->isIntrinsic()) return {};
   auto id = callee->getIntrinsicID();
+  unsigned outputBits = 0;
   switch (id) {
   case Intrinsic::x86_rdtsc:
     if (!call.arg_empty() || !call.getType()->isIntegerTy(64)) return {};
     break;
-  case Intrinsic::x86_rdtscp: {
+  case Intrinsic::x86_rdtscp:
+  case Intrinsic::x86_rdseed_64: {
     auto *type = dyn_cast<StructType>(call.getType());
     if (!call.arg_empty() || !type || type->getNumElements() != 2 ||
         !type->getElementType(0)->isIntegerTy(64) ||
         !type->getElementType(1)->isIntegerTy(32)) return {};
+    outputBits = id == Intrinsic::x86_rdtscp ? 32 : 8;
     break;
   }
   case Intrinsic::x86_sse2_pause:
@@ -326,7 +330,7 @@ inline IntrinsicBinding bindIntrinsic(const CallBase &call) {
   unsigned btfId = value ? std::strtoul(value, nullptr, 10) : 0;
   uint64_t payload = id == Intrinsic::x86_sse2_pause ?
       (uint64_t(btfId) << 8) | 2 : btfId;
-  return {recipe, btfId, payload};
+  return {recipe, btfId, payload, outputBits};
 }
 
 inline void emitIntrinsicSites(Module &module, StringRef directory) {
