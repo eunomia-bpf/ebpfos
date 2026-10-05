@@ -50,6 +50,10 @@ static unsigned lower(Module &module) {
   for (User *user : source->users()) {
     auto *call = dyn_cast<CallInst>(user);
     MDNode *record = call ? call->getFunction()->getMetadata("ebpfos.route.entry") : nullptr;
+    // Publishing can fold the ABI forwarder into the checked native-context
+    // entry. That entry still owns this source's original caller scope.
+    if (!record && call)
+      record = call->getFunction()->getMetadata("ebpfos.route.context.entry");
     auto *root = record && record->getNumOperands() >= 3 ?
         dyn_cast<MDString>(record->getOperand(2)) : nullptr;
     if (!root || root->getString() != source->getName() ||

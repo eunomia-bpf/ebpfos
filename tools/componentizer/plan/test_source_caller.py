@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -102,7 +103,7 @@ def run(*args, **kwargs):
     return result
 
 
-def main():
+def main(context_entry=False):
     plugins = Path(os.environ.get('P_CALLER_PLUGINS', ROOT / '.build/p-source-caller/compiler'))
     with tempfile.TemporaryDirectory(prefix='p-source-caller-') as directory:
         work = Path(directory)
@@ -120,6 +121,19 @@ def main():
                     '-passes=ebpfos-route-native-binding,verify', work / 'entry.bc',
                     '-o', work / 'native.bc', env=env)
         info = json.loads(bound.stdout)['caller_pc']
+        if context_entry:
+            flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags',
+                '--system-libs', '--libs', 'core', 'irreader', 'bitwriter'], text=True).split()
+            fixture = ROOT / 'tools/componentizer/plan/test_source_caller_context.cpp'
+            run('clang++', fixture, '-o', work / 'context-fixture', *flags)
+            for mode in ('wrong', 'ordinary'):
+                run(work / 'context-fixture', work / 'entry.bc', work / 'negative.bc', mode)
+                negative = run('opt', '-load-pass-plugin=' + str(plugins / 'lifter.so'),
+                    '-passes=p-x86-lower,verify', work / 'negative.bc',
+                    '-o', work / 'negative-out.bc', env=env)
+                assert 'P_SOURCE_CALLER' not in negative.stderr
+            run(work / 'context-fixture', work / 'entry.bc', work / 'context.bc', 'matching')
+            (work / 'context.bc').replace(work / 'entry.bc')
         lowered = run('opt', '-load-pass-plugin=' + str(plugins / 'lifter.so'),
                       '-passes=p-x86-lower,verify', work / 'entry.bc',
                       '-o', work / 'lifted.bc', env=env)
@@ -188,8 +202,14 @@ def main():
         assert 'call ptr @llvm.returnaddress(i32 1)' in text
         assert 'call ptr @llvm.returnaddress(i32 0)' in text
         assert 'bpf_ebpfos_component_caller' not in text
-        print('SOURCE_CALLER_NATIVE_PASS cases=100000 caller=original reentry=3 nested=restored unbound=100 missing=before-effects')
+        print('SOURCE_CALLER_NATIVE_PASS entry=' + ('context' if context_entry else 'typed') +
+              ' cases=100000 caller=original reentry=3 nested=restored unbound=100 missing=before-effects')
 
 
 if __name__ == '__main__':
-    main()
+    context_entry = '--context-entry' in sys.argv
+    main(context_entry=context_entry)
+    if not context_entry:
+        # Each fixture exports global mock services; isolate dynamic-loader
+        # symbol resolution between the two native differentials.
+        subprocess.run([sys.executable, __file__, '--context-entry'], check=True)
