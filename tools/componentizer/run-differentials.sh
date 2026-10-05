@@ -119,5 +119,58 @@ else
 	echo "DIFFERENTIAL_FAIL component_link/test-link.sh"
 	failed=1
 fi
+# component_link, function_route, migrate, discovery, plan and entry_inline host
+# differentials: build the C++ component linker, the route-entry/native-ABI
+# plugins, the version pass, the E2/P ownership+inventory passes, the discovery
+# binary and the x86 koperation pass, then drive each tracked test over real
+# Clang IR/bitcode/BTF (and a couple that ctypes-execute emitted entries).
+# These are the declared host diagnostics of component_link/README.md and
+# function_route/README.md; without them those tracked tests are never run by
+# the aggregate.  Host/userspace only, no KVM.
+host_cpp=$(mktemp -d "${TMPDIR:-/tmp}/p-host-cpp.XXXXXX")
+host_ok=1
+sh "$here/component_link/build.sh" "$host_cpp/link" >/dev/null 2>&1 || host_ok=0
+sh "$here/../ownership/build-btf-tools.sh" "$host_cpp" >/dev/null 2>&1 || host_ok=0
+sh "$here/migrate/build-version-pass.sh" "$host_cpp/versions" >/dev/null 2>&1 || host_ok=0
+sh "$here/../ownership/build-ir-pass.sh" "$host_cpp/ownership.so" >/dev/null 2>&1 || host_ok=0
+sh "$here/plan/build.sh" "$host_cpp/inventory.so" >/dev/null 2>&1 || host_ok=0
+sh "$here/discovery/build.sh" "$host_cpp/discover" >/dev/null 2>&1 || host_ok=0
+clang++ -std=c++17 -fPIC -shared "$here/plan/x86_ir_pass.cpp" -o "$host_cpp/x86_ir.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) >/dev/null 2>&1 || host_ok=0
+# build-compiler.sh may still fail on its incomplete route_slot.cpp; the two
+# plugins the tests need are emitted before it, so only their presence matters.
+bash "$here/function_route/build-compiler.sh" "$host_cpp/route" >/dev/null 2>&1 || :
+{ [ -f "$host_cpp/route/route_entry.so" ] && [ -f "$host_cpp/route/route_native_abi.so" ]; } || host_ok=0
+if [ "$host_ok" -eq 1 ]; then
+	run_host() {
+		host_test=$1; shift
+		if PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/$host_test" "$@"; then
+			:
+		else
+			echo "DIFFERENTIAL_FAIL $host_test"
+			failed=1
+		fi
+	}
+	run_host component_link/test-plan.py --linker "$host_cpp/link"
+	run_host component_link/test-image.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions"
+	run_host component_link/test-packages.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions"
+	run_host component_link/test-entries.py --linker "$host_cpp/link" --entry-plugin "$host_cpp/route/route_entry.so"
+	run_host migrate/test_version_pass.py "$host_cpp/versions"
+	run_host plan/entry_inline/test_retained_scopes.py
+	run_host plan/test_koperation_data.py --plugin "$host_cpp/x86_ir.so"
+	run_host discovery/test_discover.py "$host_cpp/discover" "$host_cpp/ownership.so" "$host_cpp/inventory.so" "$host_cpp/field-ownership"
+	if ROUTE_ENTRY_PLUGIN="$host_cpp/route/route_entry.so" \
+	   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/function_route/test_route_entry.py"; then
+		:
+	else
+		echo "DIFFERENTIAL_FAIL function_route/test_route_entry.py"
+		failed=1
+	fi
+else
+	echo "DIFFERENTIAL_FAIL host C++ builds"
+	failed=1
+fi
+rm -rf "$host_cpp"
+
 [ "$failed" -eq 0 ] && echo "DIFFERENTIALS_PASS"
 exit "$failed"
