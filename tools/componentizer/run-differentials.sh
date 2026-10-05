@@ -149,6 +149,11 @@ clang++ -fPIC -shared "$here/indirect/pass.cpp" -o "$host_cpp/indirect.so" \
 # slot test folds into the slot entries.
 clang++ -fPIC -shared "$here/plan/loop_steps.cpp" -o "$host_cpp/loops.so" \
 	$(llvm-config --cxxflags --ldflags --libs core passes analysis) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+# component_link/scope_inventory.cpp is the scope-inventory binary that
+# test-scope-effects.py drives to inventory paired preemption scope sites.
+clang++ "$here/component_link/scope_inventory.cpp" -o "$host_cpp/scope-inventory" \
+	$(llvm-config --cxxflags --ldflags --libs core irreader) -Wall -Wextra -Werror \
+	-Wno-unused-parameter -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 # imports/entry_context.cpp, imports/machine.cpp and plan/entry_root/pass.cpp
 # are the caller-context, per-CPU-counter and diagnostic pointer-root passes
 # the corresponding host fixtures load by plugin path.
@@ -231,8 +236,10 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-admission-units.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --plugins "$host_cpp/route" --out "$host_cpp/out/admission-units"
 	run_host component_link/test-import-effects.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --out "$host_cpp/out/import-effects"
 	run_host component_link/test-unit-constants.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --out "$host_cpp/out/unit-constants"
+	run_host component_link/test-unit-pointees.py --linker "$host_cpp/link" --out "$host_cpp/out/unit-pointees"
 	run_host component_link/test-unit-passes.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --globals-plugin "$host_cpp/route/route_globals.so" --out "$host_cpp/out/unit-passes"
 	run_host component_link/test-scope-policy.py --linker "$host_cpp/link" --build "$host_cpp/scope-build" --plugins "$host_cpp/route" --out "$host_cpp/out/scope-policy"
+	run_host component_link/test-scope-effects.py --inventory "$host_cpp/scope-inventory" --out "$host_cpp/out/scope-effects"
 	run_host component_link/test-import-debug.py --linker "$host_cpp/link" --out "$host_cpp/out/import-debug"
 	run_host component_link/test-percpu-binding.py --globals-plugin "$host_cpp/route/route_globals.so" --machine-plugin "$host_cpp/machine.so" --out "$host_cpp/out/percpu-binding"
 	run_host component_link/test-cut-components.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/cut-components"
