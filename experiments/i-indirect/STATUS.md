@@ -1024,3 +1024,70 @@ a compact index with decision tables, arguments, exact existing generated L1
 registration inputs and all 161 admitted objects per variant. Referenced guest
 and build-log paths are inside the archive; rejected objects and disposable
 outputs are no longer duplicated on disk.
+
+
+## Step 18: preserve available callback bodies through the native cut
+
+The native cut now follows whole-LTO indirect-target metadata and static-call
+adapter inventories. An available candidate with no native BTF contract is
+retained using the existing source-body closure rule. With `--wide-abi-fallback`,
+an available candidate wider than five arguments is retained too, so both ends
+of its actual compiled call undergo ABI packing together. This also enables the
+existing wide fallback for ordinary direct callees in the measured variant.
+Declarations without bodies still require real native providers. Candidate
+names, kernel address comparisons, bound-export selection, native-call counting
+and missed-target faults remain intact; no candidate is dropped to make the
+program pass. No Linux C body, verifier rule or budget changed.
+
+`test_cut_callbacks.py` checks direct, indirect, static-key and narrow no-BTF
+calls over 2,001 signed inputs per entry, both installed candidate targets and
+unmatched pointers. The previous frozen splitter fails this diagnostic on
+synthetic packed native imports; the patched frozen and current splitters pass.
+The four-vCPU KVM fixture retains the original callback bodies through the cut:
+all six cases load and execute, compiled callbacks return 24/21, the actual
+native TSC operation counts one call, and null, foreign and real-static-key
+misses fault without a target call. This is the separate test-run-capable fixture
+image, not a composed BusyBox workload.
+
+The paired baseline is Step 17's **821 compiled / 161 admitted** on the same
+1,031 root names and matching-source image
+`2b51c42eb9ffe0d32454196a5f6b2fbf32b6560d4a78ff4f4f3606baf0875e5c`.
+This is the f696 metadata/18-scalar-registration image variant, not the original
+canonical image and not V's earlier mixed-object 867/173 table. Both use LLVM
+18.1.3, b691 passes, the a73 driver, 846a3c8d ABI correction, bf5 dispatch/map
+emitter and cc0b1e61 frozen libbpf. Every root is recompiled with full generic
+whole-LTO dispatch; the current variant adds retained callback bodies and enables
+wide source-body fallback. The image and its stock verifier are unchanged.
+
+The complete cut compiles **824/1,031** and admits **162/824** in eleven
+completed four-vCPU KVM batches. Seven functions newly compile and four lose
+compilation when retained bodies expose real LLVM/backend limitations; the raw
+`codegen-changes.json` lists all eleven. Admissions gain `__hrtimer_run_queues`
+and `simple_offset_add`, and lose `__kvmalloc_node_noprof` at compilation.
+No compile or verifier limit is raised to recover that loss.
+
+Assigned first barriers remain **static-map linkage 0 → 0; bad native-data
+relocation 0 → 0**. Missing extern BTF at **open moves 25 → 13** as invalid
+synthetic wide native imports are replaced by available original bodies or
+expose genuine compiler failures. Missing extern BTF at **load remains 16**;
+these are separate first-diagnostic categories. Of the 13 open-time rows,
+remaining native globals or body-less native calls still require real metadata
+or a valid provider. No unavailable type is guessed.
+
+The original source-owner inventory remains **218 sites in 142 root owners,
+64,658 candidate edges, median 16 and maximum 1,370**. It includes failed
+compilations; unknown field writes retain the matching-type universe. Audit of
+all **824 emitted objects** finds **zero callx and zero undefined __SCT__**.
+
+The completed baseline archive was compacted during this active run, removing
+some live input paths. The exact inputs were recovered from that archive and
+copied into the active run. **221 missing-input attempts** are preserved as
+excluded diagnostics and retried with identical inputs/options; they are not
+compiler regressions. A concurrently changed shared loader required a frozen
+3ef05292 loader source to match the original library. Its failed build attempt
+is separate from all measured KVM loads. Raw evidence and recovery details are
+under `results/i-import-abi-20261004/`.
+
+Measured movement against the paired Step 17 baseline: **+3 compiled /
++1 admitted / +0 composed**. No new composed BusyBox run or workload D_L
+result is claimed. Arena compatibility provides isolation, not verification.

@@ -226,6 +226,20 @@ struct Closure {
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
         if (Function *callee = call->getCalledFunction())
           visitFunction(callee);
+        if (nativeAddresses) {
+          // Whole-LTO dispatch records names rather than IR operands. Retain
+          // an available body when its native import has no BTF contract or
+          // cannot use the BPF call ABI. The dispatcher will then call the
+          // compiled subprogram, with both sides packed together.
+          visitDispatchTargets(function->getParent(),
+                               call->getMetadata("ebpfos.indirect.targets"));
+          if (MDNode *adapters = call->getMetadata("ebpfos.static.inventory"))
+            for (const MDOperand &operand : adapters->operands()) {
+              auto *adapter = cast<MDNode>(operand);
+              visitDispatchTargets(function->getParent(),
+                                   cast<MDNode>(adapter->getOperand(2)));
+            }
+        }
         // A constant callback passed to a copied helper belongs to this
         // unit too: specializing the helper can turn its indirect call into
         // a direct call without admitting native function pointers to BPF.
@@ -238,6 +252,20 @@ struct Closure {
             }
       }
       for (Value *operand : instruction.operands()) visitData(operand);
+    }
+  }
+
+  void visitDispatchTargets(Module *module, MDNode *inventory) {
+    if (!inventory) return;
+    for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
+      auto *record = cast<MDNode>(inventory->getOperand(i));
+      StringRef name = cast<MDString>(record->getOperand(0))->getString();
+      Function *target = module->getFunction(name);
+      if (!target || target->isDeclaration() ||
+          !nativeAddresses->count(name.str())) continue;
+      if (!nativeBtfFunctions->count(name.str()) ||
+          (WideAbiFallback && target->arg_size() > 5))
+        visitFunction(target);
     }
   }
 };
