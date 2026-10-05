@@ -357,6 +357,9 @@ class UnifiedReportTest(unittest.TestCase):
 
     def test_verifier_diagnostics_split_the_other_class_without_changing_stage(self):
         messages = {
+            "kernel btf_id 33754 is not a function": "kernel_btf_id_not_function",
+            "recursive call from () to ()": "recursive_bpf_call",
+            "too many different kernel function calls": "kernel_call_limit",
             "arg#0 reference type('UNKNOWN ') size cannot be determined: -22": "btf_argument_type_incomplete",
             "Global function entry() return value not void or scalar. Only those are supported.": "global_result_type_unsupported",
             "Arg#0 type STRUCT in entry() is not supported yet.": "global_argument_type_unsupported",

@@ -2529,3 +2529,34 @@ Current inputs, STATUS and R/I/S/P/U/Q/V/LK handoff published. Removed Python
 paths present 0/82, none restored/copied/called; only orchestration/reporting
 Python used. One active owned kernel build reused, two jobs; completed raw
 compressed and own guest/object copies retired. Raw `results/m2-repin-narrow-20261005.tar.gz`.
+
+## M2 names observed verifier diagnostics (2026-10-05)
+
+The owned generic report adapter now splits literal stock-verifier errors
+for a non-function kernel BTF ID, recursive BPF call and the kernel-call
+limit. It changes diagnostic labels only, preserves raw detail, leaves
+extern BTF resolution separate and infers no stale-ID or permission cause.
+All counts/stages are rechecked by replaying actual four-vCPU KVM logs.
+
+Latest narrow-pin unchanged-object control remains 751 compiled / 19
+admitted / five BTF-resolution / 726 verifier-load / one relocation. Within
+load: native permission 307; BTF ID not a function 39; recursive calls 19;
+kernel-call limit five; other/interleaved 206→143. 63 labels change, no
+first stage or admission names change. Canonical1027 projection remains
+750 emitted / 19 admitted, three excluded / 36 missing; other 205→142.
+No matching-source build or composed execution on that pin is inferred.
+
+Completed6d/cabd replay remains 16/994 clean running, 751 compiled / 19
+admitted and bound / 17 exercised / 3,818 compiled calls; 17 fallbacks and
+two uncalled bindings excluded; stdout identical / divergence -1. Its
+21 recursion and five call-limit failures now have explicit classes;
+other 180→154, all stage counts and admission names unchanged. Reporting
+movement compiled/admitted/clean running 0/0/0;53 host reporting tests pass.
+No new guest claimed. Arena compat isolates,not verifies. Canonical pin
+`/workspaces/canonical/20261005-dd9ff6c42-0865d17a/` remains current; R's
+new frozen round is still preparing. Removed Python paths present0/82,
+none restored/copied/called; no product code generation in Python.
+
+Raw `results/m2-verifier-clusters-20261005.tar.gz contains source logs, frozen
+build/cohort/cut inputs and paired before/after reports. One active private
+M2 kernel build retained; no rebuild needed, completed evidence compressed.

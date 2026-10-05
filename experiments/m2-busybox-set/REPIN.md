@@ -41,8 +41,10 @@ variadic ABI. Four remaining missing VARs: __end_rodata, __per_cpu_start,
 __start___ex_table, init_top_pgt. One missing FUNC: pcpu_block_refresh_hint.
 Missing-fault first failures zero; BTF type-mismatch zero.
 
-Leading verifier classes: native permission 307, other/interleaved 206,
-scalar dereference 76, typed-container offset 44, unsupported call ABI 26.
+Leading verifier classes after diagnostic replay: native permission 307,
+other/interleaved 143, scalar dereference 76, typed-container offset 44,
+kernel BTF ID not a function 39, unsupported call ABI 26, recursive BPF call
+19, kernel-call limit five. Diagnostics and first stages are unchanged.
 Hubs: _raw_spin_lock 27, _raw_spin_lock_irqsave 10, kmem_cache_alloc_noprof 10.
 29 first outcomes change: two resolve→load; 27 shift load classes. Numeric
 KOperation IDs also differ; this compatibility control cannot isolate their
@@ -67,6 +69,25 @@ inputs, stock wire and decoded outcomes, paired changes and canonical
 projection. Removed Python paths present: 0/82; none restored/copied/called.
 One private Kbuild reused with two jobs; completed guest copies and object
 hardlinks retired, completed raw compressed. Large image/IR only on PVC.
+
+## Measurement classifier replay
+
+record-unified-round.py now names three literal stock-verifier diagnostics:
+kernel BTF ID not a function, recursive BPF call and kernel-call limit.
+These previously fell under other/interleaved; full source-control counts
+are 39 / 19 / five and other 206→143 (projection other 205→142).
+Invalid IDs remain a load-stage failure; they are distinct from five
+libbpf extern-resolution failures. No stale-ID cause or permission gain is
+inferred solely from the error. Actual diagnostic strings stay in every row.
+
+The completed 6d/cabd oracle also replays unchanged at 751 / 19 / 17 / 16,
+3,818 calls and divergence -1; its 21 recursion and five call-limit cases
+now have named classes, other 180→154. Its stage counts and admission names
+are identical. This is report replay of existing real KVM logs, not a new
+execution. Reporting-only movement: compiled/admitted/clean running 0/0/0.
+53 reporting tests pass. Raw results/m2-verifier-clusters-20261005.tar.gz retains original
+wire logs, frozen inputs and reports before/after. Latest canonical pin and
+all live metadata artifacts remain unchanged. Removed Python paths: 0/82.
 
 # Previous canonical input handoff: dd9ff6c42
 

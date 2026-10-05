@@ -162,6 +162,12 @@ def load_failure(failure, detail):
     if "failed to relocate calls:" in detail:
         return "link", "libbpf_call_relocation"
     if failure == "other_verifier_or_interleaved":
+        if re.fullmatch(r"kernel btf_id \d+ is not a function", detail):
+            return "load", "kernel_btf_id_not_function"
+        if re.fullmatch(r"recursive call from .* to .*", detail):
+            return "load", "recursive_bpf_call"
+        if detail == "too many different kernel function calls":
+            return "load", "kernel_call_limit"
         if re.match(r"arg#\d+ reference type\(", detail) and "size cannot be determined" in detail:
             return "load", "btf_argument_type_incomplete"
         if detail.startswith("Global function ") and "return value not void or scalar" in detail:
