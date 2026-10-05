@@ -1,5 +1,13 @@
 # U status (2026-10-05)
 
+- Provider-bound unified driver landed for the matching dd9ff image. C++
+  resolver found 56 admitted-provider edges; two `can_vma_merge_*` roots now
+  bind `is_mergeable_anon_vma` as compiled code. Full 1,009-root four-vCPU
+  KVM: **761 compiled / 18→20 stock admitted / 16→17 clean running**;
+  native-permission first failures 249→247, container offsets 124→124.
+  Image SHA `5fada650ffdca2a0f11a007312e7f18c3365212126284178140e33560daca2c8`;
+  raw `results/u-provider-full-dd9-20261005.tar.gz` and
+  `PROVIDER-BOUND-DD9.md`. The newer 1,062-root set remains unmeasured here.
 - C++ cut resolves direct/indirect native imports, source fallbacks and
   admitted compiled exports. C++ BTF authority emits the per-hook kfunc and
   M3 field tables consumed by the kernel's standard registration path.
@@ -23,5 +31,5 @@
 - TSC effect c775e673d: paired four-vCPU load ordinary denied both,
   component denied→admitted. Raw: `results/u-tsc-20261005.tar.gz`.
 - Next: typed effect/lifetime contracts for remaining native imports;
-  enclosing-allocation proof for embedded-container accesses. Do not register
-  from BTF spelling alone or weaken stock verifier bounds.
+  enclosing-allocation proof for embedded-container accesses. Re-run the
+  1,062-root matching set after its unified recipe is frozen.
