@@ -217,14 +217,33 @@ inline ArrayRef<OpcodeRecipe> opcodeRecipes() {
   return rows;
 }
 
+// MC identities for the immutable reviewed ABI catalog. Keep only encoded
+// values, never MCInst/MCExpr objects belonging to a destroyed MCContext.
+// Data emission and source lookup consume the same identities.
+inline ArrayRef<EncodedInstruction> opcodeEncodings() {
+  static const std::vector<EncodedInstruction> instructions = [] {
+    std::vector<EncodedInstruction> result;
+    for (const auto &row : opcodeRecipes()) {
+      auto encoded = encode(row.instruction);
+      if (encoded.size() != 1 || encoded[0].opcode != row.opcode)
+        report_fatal_error(Twine("KOperation opcode/ABI mismatch: ") + row.id);
+      result.push_back(std::move(encoded[0]));
+    }
+    return result;
+  }();
+  return instructions;
+}
+
 // P calls this only after normalizing the source to the reviewed native ABI.
 // The returned requirement still needs a source proof; a matching encoding
 // alone cannot authorize CR3 writes, IRQ transitions, or stack operations.
 inline const OpcodeRecipe *lookupBoundOpcode(const EncodedInstruction &instruction) {
-  for (const auto &row : opcodeRecipes()) {
+  auto recipes = opcodeRecipes();
+  auto encodings = opcodeEncodings();
+  for (unsigned i = 0; i < recipes.size(); ++i) {
+    const auto &row = recipes[i];
     if (row.opcode != instruction.opcode) continue;
-    auto bound = encode(row.instruction);
-    if (bound[0].bytes == instruction.bytes) return &row;
+    if (encodings[i].bytes == instruction.bytes) return &row;
   }
   return nullptr;
 }
@@ -468,10 +487,9 @@ inline void emitOpcodes(StringRef directory) {
       << "struct ebpfos_kop_opcode_spec {\n\tconst char *opcode;\n\tu8 native_len;\n\tu8 native[48];\n\tu8 semantic_sha256[SHA256_DIGEST_SIZE];\n\tu8 proof_kind;\n\tu8 proof_len;\n\tstruct bpf_insn proof[8];\n};\n"
       << "static const struct ebpfos_kop_opcode_spec ebpfos_kop_opcode_specs[] = {\n";
   report << "recipe_id\tmc_opcode\tabi_asm\tinstruction_hex\tnative_hex\tproof\tsemantic_sha256\tkfunc_name\tkfunc_abi\tsource_requirement\thost_guard\n";
-  for (const auto &row : opcodeRecipes()) {
-    auto instruction = encode(row.instruction);
-    if (instruction.size() != 1 || instruction[0].opcode != row.opcode)
-      report_fatal_error(Twine("KOperation opcode/ABI mismatch: ") + row.id);
+  for (unsigned i = 0; i < opcodeRecipes().size(); ++i) {
+    const auto &row = opcodeRecipes()[i];
+    const auto &instruction = opcodeEncodings()[i];
     auto native = nativeBytes(row.native);
     if (native.size() > 48) report_fatal_error("KOperation native exceeds descriptor");
     bool pause = row.id == "PAUSE";
@@ -481,7 +499,7 @@ inline void emitOpcodes(StringRef directory) {
         << ",\n\t\t.proof_len = 1,\n\t\t.proof = { "
         << (pause ? "BPF_MOV64_IMM(BPF_REG_0, 0)" : "BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, BPF_PSEUDO_KFUNC_CALL, 0, 0)")
         << " },\n\t},\n";
-    report << row.id << '\t' << row.opcode << '\t' << row.instruction << '\t' << hex(instruction[0].bytes)
+    report << row.id << '\t' << row.opcode << '\t' << row.instruction << '\t' << hex(instruction.bytes)
            << '\t' << hex(native) << '\t' << (pause ? "return_zero" : "typed_effect") << '\t' << hex(digest(row.semantic))
            << "\tbpf_ebpfos_kop_" << row.kfunc << '\t' << row.abi << '\t' << row.requirement << '\t' << row.guard << '\n';
   }
@@ -519,18 +537,17 @@ inline void emitCoreBtfBindings(StringRef directory) {
 inline void emitBtfBindings(StringRef directory) {
   std::string text; raw_string_ostream out(text);
   out << "recipe_id\tmc_opcode\tencoding_hex\toperation\tdescriptor\tservice\tabi\n";
-  for (const auto &row : opcodeRecipes()) {
+  for (unsigned i = 0; i < opcodeRecipes().size(); ++i) {
+    const auto &row = opcodeRecipes()[i];
     // PAUSE uses the compiler-barrier descriptor's hint payload, rather
     // than a separately registered typed-effect descriptor.
     if (row.id == "PAUSE") continue;
-    auto instruction = encode(row.instruction);
-    if (instruction.size() != 1 || instruction[0].opcode != row.opcode)
-      report_fatal_error(Twine("KOperation opcode/ABI mismatch: ") + row.id);
+    const auto &instruction = opcodeEncodings()[i];
     std::string service = "bpf_ebpfos_x86_" + row.kfunc.str();
     if (row.id == "CLI") service = "bpf_local_irq_save";
     if (row.id == "POPF64" || row.id == "STI") service = "bpf_local_irq_restore";
-    out << row.id << '\t' << instruction[0].opcode << '\t'
-        << hex(instruction[0].bytes) << '\t' << row.kfunc << '\t'
+    out << row.id << '\t' << instruction.opcode << '\t'
+        << hex(instruction.bytes) << '\t' << row.kfunc << '\t'
         << "bpf_ebpfos_kop_" << row.kfunc << '\t' << service << '\t'
         << row.abi << '\n';
   }

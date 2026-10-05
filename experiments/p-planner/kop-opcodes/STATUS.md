@@ -2126,3 +2126,40 @@ Raw compiler/test output, emitted metadata, discovery comparisons, canonical
 reports and guest output: `results/q-kop-core-catalog-20261005/`.
 Temporary image, VM filesystem and initramfs were removed after execution;
 paired raw TSVs compressed.
+
+## Share MC catalog encodings between lookup and emission (2026-10-05)
+
+The C++ binder reparsed a reviewed ABI exemplar on every lookup with the
+same opcode. `opcodeEncodings()` now encodes the twenty fixed exemplars once
+per compiler process, retaining only names and bytes after their MC contexts
+die. The opcode header/manifest and BTF manifest consume those same encoded
+identities. Source instructions still go through the live MCCodeEmitter;
+opcode/operand discrimination, unresolved-fixup rejection, native sequences,
+proofs and source authority requirements are unchanged. This is compiler
+catalog data, not a runtime instruction interpreter or execution cache.
+
+A host diagnostic of 5,000 identical RDTSC lookups, including catalog
+initialization, took 403.061 ms before and 1.92263 ms after. This is one
+bounded host measurement, not an end-to-end compilation speed claim.
+All nineteen existing generator/binding tests pass. All sixteen outputs
+from the current matching canonical IR are byte-identical to recorded output,
+including the eleven headers, both BTF manifests and intrinsic-site report.
+
+The compiled intrinsic fixture passes the stock verifier in a real four-vCPU
+KVM guest, runs sixteen rounds on each CPU (64 executions), and reports the
+expected native matches for fifteen recipe kinds. The cache call with a
+scalar address is still rejected (`CACHE_SCALAR_LOAD_RC=-13`). Linux is
+7.1.8+, LLVM is 18.1.3, and the reused development image SHA-256 is
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+This is bounded primitive execution, not BusyBox source substitution.
+
+Fresh inventory of the matching `20261005-de109b8a1` cohort reproduces the
+recorded forms/readiness byte-for-byte. All 1,015 root form counts are
+unchanged: 879 blocked and 136 clear, using the same recorded lowering table
+and 29 matching-image IDs. No full codegen/admission/composed census was
+repeated. **Measured movement: roots unblocked +0; no new admission or
+composed-function gain established.**
+
+Raw source snapshots, benchmark, tests, emitted data, canonical comparison
+and guest output: `results/q-kop-catalog-encoding-20261005/`. Temporary image,
+VM filesystem and initramfs were removed; raw form/readiness TSVs compressed.

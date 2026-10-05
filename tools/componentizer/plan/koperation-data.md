@@ -62,6 +62,14 @@ that contract. `pointerTagRecipes()` is also the data emitter's catalog, so
 the binder and emitted data use the same recipes. This API establishes no
 typed pointer from a scalar or raw tagged word.
 
+`opcodeEncodings()` encodes the immutable reviewed opcode ABI catalog once
+per compiler process. Both `lookupBoundOpcode` and the opcode/BTF manifest
+emitters consume that catalog, avoiding another MC parse for every source
+lookup. It retains only opcode names and encoded bytes after the MCContext
+dies. Source instructions are still encoded in their live context and matched
+by opcode and bytes; source requirements and unresolved-fixup errors are
+unchanged.
+
 P's control-register-read and INVLPG binders use this API through `asm_lifter::parse`'s
 optional `ParsedInstructionObserver`. The observer runs in the streamer's
 instruction callback with the live context, target, register/instruction
