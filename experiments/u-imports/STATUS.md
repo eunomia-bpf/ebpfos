@@ -36,5 +36,5 @@
 - Kernel c775e673d moves the scalar TSC effect to the non-sleeping component
   set. Paired four-vCPU KVM load: component denied→admitted, ordinary denied
   on both images. Raw: `results/u-tsc-20261005.tar.gz`.
-- Next: measure the current generated-registration unified round, feed stock
-  admissions back as compiled providers, then address typed container offsets.
+- Direct stock feedback: a306 17 providers, 50 edges, 0/5 limit roots.
+  Raw: `results/u-provider-stock-20261005.tar.gz`. Next: unified KVM and offsets.

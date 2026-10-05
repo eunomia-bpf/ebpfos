@@ -431,7 +431,15 @@ static int emit_provider_targets(const char *coverage_path,
 		return 1;
 	auto header = cells(line);
 	auto name = column(header, "function");
-	auto verified = column(header, "verified");
+	auto verified_column = std::find(header.begin(), header.end(), "verified");
+	auto accepted_column = std::find(header.begin(), header.end(), "accepted");
+	if (verified_column == header.end() && accepted_column == header.end()) {
+		fprintf(stderr, "provider coverage lacks guest verdict\n");
+		return 1;
+	}
+	size_t verdict = (verified_column != header.end() ? verified_column :
+			  accepted_column) - header.begin();
+	bool accepted = verified_column == header.end();
 	auto compiled_column = std::find(header.begin(), header.end(), "bpf_codegen");
 	size_t compiled = compiled_column - header.begin();
 	std::set<std::string> providers;
@@ -439,7 +447,7 @@ static int emit_provider_targets(const char *coverage_path,
 		auto row = cells(line);
 		if (row.size() != header.size()) return 1;
 		/* A successful guest load already proves an object was built. */
-		if (row[verified] == "pass" &&
+		if (row[verdict] == (accepted ? "1" : "pass") &&
 		    (compiled == header.size() || row[compiled] == "pass"))
 			providers.insert(row[name]);
 	}

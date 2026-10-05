@@ -255,6 +255,16 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                                            provider_coverage=guest_coverage,
                                            provider_targets=targets)
         assert guest_targeted["compiled_exports"] == "1" and "define internal i32 @native" in body
+        stock_loads = out / "stock-loads.tsv"
+        stock_loads.write_text("function\taccepted\tfailure\n"
+                               "native\t1\t\nlocal\t0\tverifier\n")
+        run(authority, "--provider-targets", stock_loads, prior_bindings,
+            prior_functions, targets)
+        assert targets.read_text() == "id\tcallee\n0\tnative\n"
+        stock_targeted, body, _ = extract("stock-targeted-provider", True,
+                                           provider_coverage=stock_loads,
+                                           provider_targets=targets)
+        assert stock_targeted["compiled_exports"] == "1" and "define internal i32 @native" in body
 
         source.write_text("int root(int x) { return x ? root(x - 1) : 0; }\n")
         run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",

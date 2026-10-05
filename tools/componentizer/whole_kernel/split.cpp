@@ -183,7 +183,13 @@ static std::set<std::string> readVerifiedProviders() {
     return unsigned(found - header.begin());
   };
   unsigned function = column("function");
-  unsigned verified = column("verified");
+  auto verifiedColumn = std::find(header.begin(), header.end(), "verified");
+  auto acceptedColumn = std::find(header.begin(), header.end(), "accepted");
+  if (verifiedColumn == header.end() && acceptedColumn == header.end())
+    report_fatal_error("provider coverage lacks guest verdict");
+  unsigned verdict = (verifiedColumn != header.end() ? verifiedColumn :
+                      acceptedColumn) - header.begin();
+  bool accepted = verifiedColumn == header.end();
   auto compiledColumn = std::find(header.begin(), header.end(), "bpf_codegen");
   unsigned compiled = compiledColumn - header.begin();
   unsigned columns = header.size();
@@ -194,7 +200,7 @@ static std::set<std::string> readVerifiedProviders() {
     if (cells.size() != columns)
       report_fatal_error("malformed provider coverage row");
     // A successful stock-verifier guest load already implies codegen passed.
-    if (cells[verified] == "pass" &&
+    if (cells[verdict] == (accepted ? "1" : "pass") &&
         (compiled == columns || cells[compiled] == "pass"))
       names.insert(cells[function].str());
   }

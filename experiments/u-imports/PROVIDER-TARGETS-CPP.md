@@ -64,3 +64,17 @@ failure in the recorded baseline. These are host decisions only: the current
 canonical compiler count remains 13/1,031, and unified admission/composed
 execution remain unmeasured. Raw tables and focused run:
 `results/u-provider-guest-table-20261005/`.
+
+## Direct stock-load feedback
+
+The C++ splitter and authority tool now also read the loader's direct
+`function/accepted` TSV. `accepted=1` is a real stock-verifier guest verdict;
+it needs no Python coverage conversion. The LLVM cut fixture exercises both
+readers. On the matching-image a306 load table, 17 accepted providers produce
+50 exact target edges. None of the five roots whose first diagnostic is
+`too many different kernel function calls` has an accepted-provider edge, so
+those five programs remain above the unchanged verifier limit after this
+provider set is bound. This is a static edge comparison, not a fresh guest
+admission count. The next full round must measure any newly affected roots.
+Raw stock verdict, target and limit-root tables:
+`results/u-provider-stock-20261005.tar.gz`.
