@@ -779,3 +779,38 @@ copy added. No retired Python generator was restored or invoked. This
 static refresh measures no compiler admission or unified running gain.
 Four-vCPU migration evidence remains historical; arena compatibility provides
 isolation, not verification.
+
+## Publishing changed native interface: dd9f (2026-10-05)
+
+The canonical pin moved to `20261005-dd9ff6c42`, with 1,009 measured
+functions. C++ builds and complete whole-IR ownership, ops inventory,
+discovery and field publication passed against matching IR/BTF/ELF.
+All layout hash sets and image-local type bindings are unchanged. Two
+component import records (`btf` and `ebpfos_native_entry`) change because
+`arch_prepare_bpf_call` gains a Boolean argument in both its BTF prototype
+and LLVM signature. The generated component delta retains old/new contracts.
+This publishes the updated product manifest for U/LK; compiler source is
+unchanged.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-dd9f-20261005
+```
+
+Components remain **1,608** (1,114 single-source candidates, 484 shared or
+unresolved, 10 table-only), median/max members **2/769**. Typed/unresolved
+cross-component imports remain **17,130/190**; bound tables **994**
+(**990** typed), unassigned/tied **1,633**. BusyBox assignments move
+**566/992→578/1,009** (+12 across measured image cohorts), with **254**
+multi-component and **431** unassigned functions. Field publication remains
+**9,740 rows**, **6,460 owner candidates**, **2,406 ambiguous**, and
+**874 without writers**. The audit matches all 1,009 measured names and
+verifies zero ambiguous rows with selected owners.
+
+Raw logs, captured pin/list, audit and component delta are archived in
+`results/m3-census-dd9f-20261005.tar.gz`. Only the two retained M3 build
+directories are reused, with completed results compressed and no IR/image
+copy added. No retired Python generator was restored or invoked. This
+static refresh measures no compiler admission or unified running gain.
+Four-vCPU migration evidence remains historical; arena compatibility provides
+isolation, not verification.
