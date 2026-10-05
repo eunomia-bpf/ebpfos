@@ -17,6 +17,106 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Paired release and a real nested component call (2026-10-05)
+
+Kernel **`23612aaa5`** adds `ebpfos_component_call_slot_rcu()` for a caller
+whose component epoch already holds RCU through the import's return. Both entry
+forms retain the gate check, current-bundle lookup, retirement retry and stock
+program callbacks. Removing only the nested RCU hold did **not** improve total
+cost: the first valid image measured 19.249 ns owned / 19.541 ns borrowed.
+
+The private entry now releases its successful invocation with
+`atomic64_dec_return`, a **fully ordered** RMW, instead of the public exit's
+CAS retry loop. This call owns one low-word active count until that release;
+other correctly paired exits cannot consume it, and retirement only sets bit
+63. Subtraction therefore leaves the entry sequence and retirement flag
+unchanged. All error paths before successful acquisition leave without a
+release. The public exit and its defensive zero-count check remain unchanged.
+Disassembly confirms stock **LOCK XADD** at the two new releases versus
+**LOCK CMPXCHG** in the control. No verifier or JIT rule is changed.
+
+**R/LK/P split:** use the caller-held form inside a running component's typed
+native import bridge. This remains the C context/status ABI documented below;
+native prototype lowering, authority and pointer/aggregate transport remain
+compiler work. P was concurrently adding resumable scopes to the same source
+file. S tested and staged only its own runtime changes from a frozen copy;
+P's source/loop additions were preserved, excluded from this commit and not
+measured here. P's complete step loop must precede this single owned release.
+The parent gitlink also contains P's subsequent pushed `e31e4a38a`; the timings
+below apply to the isolated S source, not that combined follow-up.
+
+Same-image four-vCPU/3-GiB KVM, Linux **7.1.8 #36**, Clang/LLVM **18.1.3**,
+the reused f696/61d native variant plus S's current source/header and the fixed
+measurement fixture. Image SHA-256
+`5bcde98d859e1406b24c547ccd54ef3154ca104e8512128c5888d9eaf5eb0a56`
+is outside results at `.build/tools/s-direct-slot/bzImage`.
+Raw: **`results/s-borrowed-component-entry-20261005/fast-b/`**.
+
+The control compiles the **unchanged f41fba479 entry** on this same image,
+renamed by the normal C compiler. No source/IR text instrumentation is used.
+Each round reverses path order. The seed now exercises nonzero high 64-bit
+input bits; all paths use the same xorshift body. There are 31 retained samples
+per path after two warmups. Times include loops and clock-read overhead.
+
+| Same-image path | Median ns/call | p10 | p90 |
+| --- | ---: | ---: | ---: |
+| Native | 2.754 | 2.744 | 2.783 |
+| Unchanged publication-bound C entry | 19.258 | 19.210 | 19.532 |
+| New owned entry | **18.633** | 18.380 | 18.682 |
+| New caller-held entry | **18.058** | 18.028 | 18.165 |
+| Actual component → typed bridge → bound child | **32.003** | 31.935 | 35.410 |
+| In-program BPF call | 3.438 | 3.438 | 3.750 |
+
+Owned entry improves **0.625 ns / 3.25%** against the unchanged same-image
+control. Caller-held entry improves **1.200 ns / 6.23%** against that control.
+The historical Linux-body **13–14 ns** target remains unmatched: this smaller
+fixture's linked cost is **3.438 ns**, leaving a **14.620 ns** caller-held
+boundary gap. The component-path cost includes its scalar measurement bridge,
+context construction, import call and parent loop/entry amortized over 32 child
+calls. It is an actual verified BPF caller using a typed standard kfunc bridge
+into another published program, rather than a native carrier imitation. The
+bridge is fixed experiment code, **not** a production per-signature generator.
+Its 32.003 ns is not a new measurement of a linked Linux component package.
+
+Execution checks all pass, with **zero object-load/attach failures** and zero
+ordinary call errors/fallbacks:
+
+- **135,168** ordinary child invocations have correct results and exact entry
+  counts. This includes **1,056** parent invocations / **33,792** child imports.
+- **262,144** further calls from four pinned vCPUs, alternating owned and
+  caller-held entry, leave exactly that entry delta and zero active calls.
+- Owned and caller-held calls held by the private delay kfunc both drain:
+  holds **200.004 / 200.005 ms**, quiesce waits **196.165 / 192.103 ms**.
+  Gate closure returns `EAGAIN`; the native fallback equals the compiled result.
+- Both forms preserve stale-publication rollback, finish the old held call
+  after replacement, record exactly one active / two entered at publication,
+  and count **seven** stock statistics entries for **seven** calls.
+- A running compiled parent survives a child rebind at epoch **7** with
+  **one old call / 31 new calls**, correct combined output, zero active calls
+  after return, zero errors and **zero importer reloads**. It caches the stable
+  slot, never the old JIT address. Each import observes the current binding.
+
+Raw `run-a/` retains a watchdog switch to HPET and invalid timing; `run-b/`
+retains unfinished `tsc-early` calibration. The script now waits for normal
+calibration before sampling; it does not disable the watchdog. `run-c/` is the
+valid borrowed-only experiment with the regression stated above. `fast-a/`
+retains the build failure caused by P's concurrent missing snapshot dependency;
+`fast-b/` tests S's isolated source. Both ends select TSC in the accepted run.
+
+For an owned snapshot while other lanes edit runtime files, set
+`S_SLOT_RUNTIME_DIR` to a directory containing the whole `executor_root.c`,
+`executor_root.h` and `component_entry.c` files to test, then use the existing
+`run-slot-kvm.sh` command. The tested isolated source is
+`.build/tools/s-direct-slot/runtime-candidate/`. The build continues to reuse
+one kernel output directory; large images and IR remain outside results.
+
+**BusyBox composed result:** latest completed R diagnostic remains **31
+composed / 29 exercised / 792 compiled calls / zero ordinary native fallbacks
+or native imports / identical stdout**, raw
+`results/r-native-object-route-20261005/final/`. This change moves that measured
+count **31 → 31**. The unified compiler-to-native-call-site cohort is still
+unmeasured; this fixture does not add BusyBox-executed source functions.
+
 ### Publication-bound C entry, without redirection (2026-10-05)
 
 Kernel **`f41fba479`** adds `ebpfos_component_call_slot(slot, role, context,
