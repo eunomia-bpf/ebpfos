@@ -98,7 +98,20 @@ outer source record and a unique native record name, including CO-RE flavors;
 it retains the source prototype instead of importing the entire native graph.
 Standalone value descriptions still require the complete graph comparison.
 Existing argument contracts are retained; anonymous, erased and incompatible
-pointees are skipped. The tag grants no pointer trust, ownership or write
+types are skipped. A function-level, non-value `bpf_kfunc` declaration marker
+from upstream `resolve_btfids` does not change its parameter types and does
+not block this checked call-type recovery. Parameter markers, value tags and
+other native declaration annotations remain unsupported. The marker stays
+on the native function; recovery does not register compiled BPF functions as
+kfuncs or change native call authority. Source annotations remain intact.
+The registration-marker regression reads actual emitted BTF:
+
+```sh
+python3 tools/componentizer/test_btf_kfunc_marker.py \
+  --plugin .build/v-btf-types/btf-types.so
+```
+
+The `arg:untrusted` contract grants no pointer trust, ownership or write
 permission, and the stock checker validates callers and field accesses.
 Unused pointer parameters keep their complete native BTF signature but receive
 no generated non-null `arg:untrusted` contract. The C++ pass follows direct

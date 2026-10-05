@@ -31,6 +31,7 @@ public:
   const DataLayout &layout;
   DenseMap<DIType *, unsigned> debugIds;
   std::set<unsigned> declarationTags;
+  std::set<unsigned> functionSignatureTags;
   std::map<std::pair<unsigned,unsigned>,std::vector<unsigned>> wrappers;
   std::vector<unsigned> pointers;
   ImageTypes(const char *path, const DataLayout &dl) : image(path), layout(dl) {
@@ -39,7 +40,16 @@ public:
       report_fatal_error("BTF and LLVM pointer storage sizes differ");
     for (unsigned id=1; id<btf__type_cnt(image.data); ++id) {
       auto *type=image.type(id);
-      if (btf_is_decl_tag(type)) declarationTags.insert(type->type);
+      if (btf_is_decl_tag(type)) {
+        declarationTags.insert(type->type);
+        // resolve_btfids adds this function-level registration marker. It
+        // does not change a C parameter type or grant a pointer contract.
+        // Parameter tags, value tags and other annotations remain unsupported.
+        bool registration = !btf_kflag(type) &&
+            btf_decl_tag(type)->component_idx == -1 &&
+            image.name(id) == "bpf_kfunc";
+        if (!registration) functionSignatureTags.insert(type->type);
+      }
       if (btf_is_ptr(type)) pointers.push_back(id);
       if (btf_is_ptr(type) || btf_is_const(type) || btf_is_volatile(type) ||
           btf_is_restrict(type)) wrappers[{btf_kind(type),type->type}].push_back(id);
@@ -1041,7 +1051,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         continue;
       }
       auto ids=types.image.find(BTF_KIND_FUNC,name);
-      if (ids.size()!=1 || types.declarationTags.count(ids.front()))continue;
+      if (ids.size()!=1 || types.functionSignatureTags.count(ids.front()))continue;
       auto *proto=types.image.type(types.image.type(ids.front())->type);
       if (!proto || !btf_is_func_proto(proto) || !matches(types,function,proto))continue;
       auto signature=scope->getType()->getTypeArray();
