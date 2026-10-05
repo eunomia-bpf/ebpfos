@@ -199,32 +199,6 @@ static int alternativeMoveFeature(const InlineAsm &assembly, const CallBase &cal
   return static_cast<int>(w * 32 + b);
 }
 
-static int alternativeBranchFeature(const InlineAsm &assembly,
-                                    const CallBase &call) {
-  if (!assembly.hasSideEffects() || !isa<CallBrInst>(call) ||
-      call.arg_size() != 3 || !call.getType()->isVoidTy() ||
-      !call.getArgOperand(0)->getType()->isIntegerTy(16) ||
-      !call.getArgOperand(1)->getType()->isIntegerTy(32) ||
-      !call.getArgOperand(2)->getType()->isPointerTy() ||
-      cast<CallBrInst>(call).getNumIndirectDests() != 2 ||
-      assembly.getConstraintString() !=
-          "i,i,i,!i,!i,~{dirflag},~{fpsr},~{flags}")
-    return -1;
-  StringRef text = assembly.getAsmString();
-  if (!text.starts_with("# ALT: oldinstr\n771:\n\t# ALT: oldinstr\n771:\n\tjmp 6f\n") ||
-      !text.contains(".4byte ( 3*32+21)") ||
-      !text.contains(".4byte ${0:c}") ||
-      !text.contains("# ALT: replacement\n774:\n\tjmp ${4:l}\n") ||
-      !text.contains("testb $1, ${2:a}\n jnz ${3:l}\n jmp ${4:l}"))
-    return -1;
-  auto *feature = dyn_cast<ConstantInt>(call.getArgOperand(0));
-  auto *mask = dyn_cast<ConstantInt>(call.getArgOperand(1));
-  if (!feature || !mask || feature->getZExtValue() >= 8192 ||
-      mask->getZExtValue() != (1U << (feature->getZExtValue() & 7)))
-    return -1;
-  return static_cast<int>(feature->getZExtValue());
-}
-
 static bool percpuRead64(const InlineAsm &assembly, const CallBase &call) {
   return isa<CallInst>(call) &&
          call.arg_size() == 1 && call.getType()->isIntegerTy(64) &&
@@ -1199,21 +1173,6 @@ struct MachineImports : PassInfoMixin<MachineImports> {
           unsigned noFaultWidth = kernelNoFaultReadWidth(*assembly, *call);
           if (noFaultWidth) {
             lowerKernelNoFaultRead(cast<CallBrInst>(call), noFaultWidth);
-            changed = true;
-            continue;
-          }
-          int branchFeature = alternativeBranchFeature(*assembly, *call);
-          if (branchFeature >= 0) {
-            auto *branch = cast<CallBrInst>(call);
-            IRBuilder<> builder(branch);
-            FunctionCallee effect = module.getOrInsertFunction(
-                "bpf_ebpfos_effect_cpu_feature",
-                FunctionType::get(builder.getInt32Ty(), {builder.getInt32Ty()}, false));
-            cast<Function>(effect.getCallee())->setSection(".ksyms");
-            Value *enabled = builder.CreateCall(effect, {builder.getInt32(branchFeature)});
-            builder.CreateCondBr(builder.CreateICmpNE(enabled, builder.getInt32(0)),
-                                 branch->getIndirectDest(0), branch->getIndirectDest(1));
-            branch->eraseFromParent();
             changed = true;
             continue;
           }

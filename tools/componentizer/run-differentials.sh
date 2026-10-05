@@ -39,6 +39,7 @@ plan/test_asm_user_read.py
 plan/test_asm_xadd.py
 plan/test_asm_xadd16.py
 plan/test_asm_xchg.py
+plan/test_section_machine_order.py
 sections/test.py
 sections/test_alternative.py
 plan/test_dead_stackframes.py
