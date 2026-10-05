@@ -250,6 +250,26 @@ static __attribute__((noinline)) int native(int x) { return x + 7; }
                          env={**os.environ, "EBPFOS_NATIVE_ADDRESSES": str(addresses)})
         assert "indirect_target\troot\tnative\tnative_import" in dispatched.stderr
         assert "call i32 %" not in dispatched.stdout
+        authority.write_text("symbol\tsites\tbtf_id\tstatus\tflags\tadmitted_roots\tdenied_roots\n"
+                             "native\t1\t1\tdeferred_capacity\t0\t0\t0\n")
+        callback_fallback, callback_body, callback_folder = extract(
+            "callback-authority", True, authority_report=authority)
+        assert callback_fallback["native_imports"] == "0"
+        assert "define internal i32 @native" in callback_body
+        assert "native\tcompiled_denied_kfunc" in (
+            callback_folder / "bindings.tsv").read_text()
+        lowered_fallback = run("opt", "-load-pass-plugin=" + str(indirect),
+                               "-passes=ebpfos-indirect-dispatch,verify", "-S",
+                               callback_folder / "units/0.bc", "-o", "-",
+                               env={**os.environ, "EBPFOS_NATIVE_ADDRESSES": str(addresses)})
+        assert "indirect_target\troot\tnative\tnative_import" not in lowered_fallback.stderr
+        assert "@__ebpfos_indirect_native_calls" not in lowered_fallback.stdout
+        callback_provider, provider_body, provider_folder = extract(
+            "callback-provider", True, provider_coverage=coverage)
+        assert callback_provider["compiled_exports"] == "1"
+        assert "define internal i32 @native" in provider_body
+        assert "native\tcompiled_export" in (
+            provider_folder / "bindings.tsv").read_text()
         print("closure, native cut, denied/BTF fallback, targeted export dispatch, recursion: pass")
 
 

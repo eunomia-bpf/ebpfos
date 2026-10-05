@@ -47,6 +47,15 @@ Raw split: `results/u-authority-closure-20261005/`. This is a host cut result;
 codegen, verifier admission and composed execution were not rerun. The latest
 exact-image cut remains 891 compiled / 224 admitted, with no measured change.
 
+The same source fallback and compiled-provider choice now applies to targets
+in whole-LTO indirect-call inventories. The cut previously inspected those
+targets only for missing BTF and wide ABI, so a BTF-visible target absent from
+the generated kfunc set could still dispatch natively. The LLVM fixture now
+checks that a denied callback target is compiled in and does not increment
+the native-call counter, while an admitted provider is recorded as a compiled
+export. No pinned-cohort codegen or guest load was run for this correction;
+compiled, admitted and composed deltas are unmeasured.
+
 On the pinned `f696333e3` image and the 1,031 selected cut units, the C++
 generator found 1,363 distinct native import candidates. With the same
 18-entry syscall-hook budget, its generated kfunc include and status table

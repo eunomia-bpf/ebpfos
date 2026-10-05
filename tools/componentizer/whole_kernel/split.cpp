@@ -296,7 +296,10 @@ struct Closure {
       if (!target || target->isDeclaration() ||
           !nativeAddresses->count(name.str())) continue;
       if (!nativeBtfFunctions->count(name.str()) ||
-          (WideAbiFallback && target->arg_size() > 5))
+          (WideAbiFallback && target->arg_size() > 5) ||
+          verifiedProviders->count(name.str()) ||
+          deniedNativeImports->count(name.str()) ||
+          (authorityPermitted && !authorityPermitted->count(name.str())))
         visitFunction(target);
     }
   }
