@@ -16,6 +16,15 @@ candidate remains at BTF ID 36527, offset 24, size 8. The generated rows
 are declaration **inputs**, not a grant: M3 labels single-source matches as
 candidates and cannot prove exclusive ownership, aliasing or lifetime.
 
+`program_fields.py` now projects those rows onto compiled cut functions by
+an exact writer-function and source match. It excludes a function if its
+candidate fields name more than one component. On the committed M3 snapshot
+and frozen cut cohort, it emits **315 field rows for 140 compiled programs**;
+**14** multi-component programs are excluded, and **26** of the 140 programs
+already pass the stock verifier for unrelated reasons. The `hrtimer_reprogram`
+row maps to program 6355 and the same `expires_next` BTF layout. Raw inputs
+and output: `results/u-owned-fields-20261004/`.
+
 The selected 1,031-function cut still has **891 compiled / 224 admitted**
 synthetic entries on the matching image. Its latest first-failure table has
 26 read-only cases: 16 say `only read is supported` at a BTF pointer and ten

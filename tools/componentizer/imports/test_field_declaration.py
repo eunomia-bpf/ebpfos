@@ -27,7 +27,8 @@ class FieldDeclarationTest(unittest.TestCase):
                "candidate_component": "struct:state",
                "status": "single_source_candidate", "field": "count",
                "bits_offset": "0", "bitfield_size": "0",
-               "btf_type_ids": "2", "writer_sources": "drivers/example/state.c"}
+               "btf_type_ids": "2", "writer_sources": "drivers/example/state.c",
+               "writer_functions": "write_state"}
         candidates = [row, {**row, "field": "next", "bits_offset": "64",
                             "btf_type_ids": "3"},
                       {**row, "field": "bit", "bits_offset": "128",
@@ -38,7 +39,7 @@ class FieldDeclarationTest(unittest.TestCase):
                       {**row, "owning_component": "struct:other"}]
         self.assertEqual(list(declarations(manifest, candidates, types)),
                          [("SYSCALL", "struct:state", 1, "v1", "count", 0, 8,
-                           "drivers/example/state.c")])
+                           "drivers/example/state.c", "write_state")])
 
 
 if __name__ == "__main__":

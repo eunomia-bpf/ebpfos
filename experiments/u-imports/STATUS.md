@@ -30,11 +30,10 @@
   first barriers fell **133 to 0**; native permission rose to 165 as later
   failures surfaced. See `GLOBAL-DATA-PROBE.md`; raw
   `results/u-global-data-probe-20261004/`.
-- M3's field ownership table plus exact-image BTF yields 3,325 scalar field
-  declaration candidates (884 added, 49 removed versus whole-struct filter);
-  none is granted without per-component load-time identity. Of 26 read-only
-  first failures, one matches a single-source scalar field. See
-  `FIELD-DECLARATIONS.md`; raw `results/u-owned-fields-20261004/`.
+- M3 plus exact-image BTF yields 3,325 scalar field candidates. Exact
+  writer/source projection selects 315 rows for 140 compiled single-owner
+  programs; 14 multi-owner programs are excluded. No write grant exists yet.
+  See `FIELD-DECLARATIONS.md`; raw `results/u-owned-fields-20261004/`.
 - Next: bind exact field rights at load time, then source-backed native effects.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.

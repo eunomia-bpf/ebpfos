@@ -15,7 +15,7 @@ import subprocess
 MODIFIERS = {"TYPEDEF", "CONST", "VOLATILE", "RESTRICT", "TYPE_TAG"}
 SCALARS = {"INT", "ENUM", "ENUM64"}
 FIELDS = ("program_type", "component", "type_btf_id", "type_version",
-          "field", "offset", "size", "writer_source")
+          "field", "offset", "size", "writer_source", "writer_functions")
 
 
 def scalar_size(types, ident):
@@ -58,7 +58,7 @@ def declarations(manifest, ownership, types):
             continue
         yield ("SYSCALL", row["owning_component"], version["btf_id"],
                version["version"], row["field"], bit_offset // 8, size,
-               row["writer_sources"])
+               row["writer_sources"], row["writer_functions"])
 
 
 def main():
