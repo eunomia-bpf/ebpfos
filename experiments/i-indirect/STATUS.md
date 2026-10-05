@@ -1403,3 +1403,52 @@ remains 218 sites, median 16, maximum 1,370, 64,658 candidate edges. The retired
 six-module Python path was 1,700 lines / 119 regex calls, removed in bf36c005;
 this continuation removes no additional Python. Replacement product Python
 and regex count remain **0 / 0**.
+
+## Step 24 — actual compiler-native entry execution (2026-10-05)
+
+The ordinary Clang Kbuild plugins generate the native logical symbol, slot,
+counters and fixed tuple probe/oracle for the canonical
+`__accumulate_pelt_segments`. Native direct callers reach that bridge without
+ftrace redirection, a source hook or a handwritten Linux body. The exact BPF
+object from the scalar-slot cohort is stock-verified, sealed and published
+through S's existing direct entry. In real four-vCPU KVM: **1 compiled /
+1 admitted / 1 composed / 1 exercised**, **12,000** original-body comparisons,
+**0 mismatches**. The BusyBox DD/checksum window records **44 ordinary compiled
+kernel calls / 0 native fallbacks**; its output is identical after clearing the
+binding. Draining the published slot gives counted native fallback with the
+same result. Final counters: 10,044 compiled / 2,288 native fallback calls,
+including boot and both unbound/closed diagnostic phases.
+
+Raw: `results/i-entry-bridge-20261005/slot-kvm/{console.log,summary.json,
+identities.sha256,source-identities.json,kernel.config,provider.o,bzImage}`.
+Kernel Linux 7.1.8 #45, Clang/LLVM 18.1.3; image SHA
+`06fdb42e36949068727ffacd05427982b879a6450234d8770c07148db9c95713`.
+Stock verification processes 3,289 instructions (limit 1,000,000). The verifier
+source is byte-identical to S's snapshot and PELT source is byte-identical to
+the pinned kernel. No verifier rule/limit or Linux body was edited. The
+generic L1 runtime is the existing S implementation; compiler code produces
+the native bridge and both argument/result adapters.
+
+The guest exposed two real barriers. Missing retained debug parameters made
+the compiler's context entry BTF fail with `Invalid arg#1`; explicitly
+finalizing emitted subprograms fixes both native and context entries. The
+new host regression reads the actual BPF ELF's binary BTF via libbpf. **6 slot
+tests and 11 native-entry tests pass**, as do indirect/static-call host tests.
+The complete 1,031-function native contract JSON is unchanged: **991 emitted /
+40 explicit failures**. Sealing initially returned EXDEV because libbpf's
+unused constant-data map was included in the lease list. The loader now uses
+the program's actual kernel-reported map IDs; ownership and exact-map admission
+checks remain unchanged. Snapshot/header/include setup failures, the invalid
+BTF and failed seals are retained separately; none counts as running evidence.
+
+Movement for the focused execution: the compiler-native direct path goes
+**0 → 1 compiled, admitted and running canonical function**. This is not an
+increment to the retired redirection path's prior 31 (which already included
+PELT), and **the full-cohort admitted/composed counts remain null**. The general
+native compiler run remains 778 built; the restricted scalar slot profile's
+first complete run is 60 built / 896 unsupported slot / 42 entry / 32 codegen /
+1 lowering. A final frozen-plugin rerun after the BTF fix is still in progress.
+The metadata-only intermediate rerun is excluded from paired evidence because
+its plugins changed while running. The deleted six-module product path remains
+**1,700 Python lines / 119 regex uses**, removed by bf36c005; this continuation
+removes no additional Python, and replacement product Python/regex remain 0/0.
