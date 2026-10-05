@@ -510,3 +510,61 @@ No removed generator is restored, copied or called, including comparisons.
 M2 keeps one compiler/work directory, and no image or linked IR in results.
 The next canonical execution round still needs matching native Kbuild
 bridges and all accepted providers loaded/published together in one KVM guest.
+## b41c913a1cb7
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (843) | 843 |
+| entry | slot_argument_not_scalar (126); slot_result_not_u32_or_void (26); native_btf_function_count_0 (7); … | 168 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (3); register_constraint_output:{rsp} (3) | 6 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (1) | 1 |
+| Pending guest | Compiler candidate; no guest outcome | 13 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| arch_bpf_timed_may_goto | 808 | unavailable_native_import |
+| write_ibpb | 31 | unavailable_native_import |
+| asm_load_gs_index | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 2 | unavailable_native_import |
+
+Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-mc-round-20261005/report/import-hubs.tsv`.
+
+Compiler checkpoint `b41c913a1cb7`; raw `results/m2-unified-mc-round-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-post-authority-20261005/report`: compiler candidates 13 → 13 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-mc-round-20261005/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-mc-round-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-mc-round-20261005/report/summary.json`, `results/m2-unified-mc-round-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+Full canonical rerun at C++ source `b41c913a`: **13 → 13 objects, zero gained /
+zero lost / zero changed first outcomes**. Stage totals and all four hub
+counts are unchanged. Balanced RFLAGS (`d4f47877`) and RDSEED (`fd02ba17`)
+are in this source snapshot but move no first failure in the authoritative
+scalar-slot recipe. The remaining backend stops are three `{rsp}` constraints
+and three invalid register/token forms; the same invalid-PHI lowering remains.
+
+The runtime preparation default changed to a native ABI compiler diagnostic.
+This measurement explicitly requests scalar slot form and RAW_TRACEPOINT
+import authority. Native diagnostic objects are not promoted to L1 context
+programs, admission or the running headline. V's type-recovery pass is still
+optional and absent from this recipe, so its effect is not claimed here.
+The later section selection, callback, CR3, source-BTF and runtime handoff
+landings are outside this snapshot; `f2e5abd4` now provides pre-entry steps
+and program-entry reports for the next integration round.
+
+U's active callback extraction referenced `.build/m2-unified/compiler`.
+M2 left those plugins unchanged and used `compiler-mc` for this snapshot,
+while reusing its single IR/object work directory. This avoids changing an
+active comparison's compiler inputs. No image or large IR enters results.
+
+Initial and final restoration snapshots find **0/82** deleted paths present.
+No deleted generator is restored, copied or invoked. The current scripts
+launch C++/LLVM and consume their reports; the inspected program-report
+handoff adds JSON metadata, not Python code production. Raw recipe, compiler
+versions, complete tables and assertions: `results/m2-unified-mc-round-20261005/`.
+Stock admission, canonical composed count and execution delta remain null;
+matching all-function native bridges and the guest command are not configured.

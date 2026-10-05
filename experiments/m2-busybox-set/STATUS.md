@@ -20,17 +20,17 @@
 | asm_load_gs_index | 2 | unavailable_native_import |
 | blake2s_compress_avx512 | 2 | unavailable_native_import |
 
-Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-post-authority-20261005/report/import-hubs.tsv`.
+Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-mc-round-20261005/report/import-hubs.tsv`.
 
-Compiler checkpoint `1b27a3d00433`; raw `results/m2-unified-post-authority-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+Compiler checkpoint `b41c913a1cb7`; raw `results/m2-unified-mc-round-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
 
-Compared with `results/m2-unified-validated-slot-20261005/current-slot/report`: compiler candidates 13 → 13 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-post-authority-20261005/report/changes.tsv`.
+Compared with `results/m2-unified-post-authority-20261005/report`: compiler candidates 13 → 13 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-mc-round-20261005/report/changes.tsv`.
 
-Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-post-authority-20261005/report/python/restored.tsv`.
-Full classes and per-function outcomes: `results/m2-unified-post-authority-20261005/report/summary.json`, `results/m2-unified-post-authority-20261005/report/end-to-end.tsv`.
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-mc-round-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-mc-round-20261005/report/summary.json`, `results/m2-unified-mc-round-20261005/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 <!-- UNIFIED_ROUND_END -->
 
-Works: all 1,031 canonical outcomes are unchanged: 13 → 13 objects, zero gains/losses; the automated hub table is identical. 21 host reporting tests and full-table assertions pass. Raw `results/m2-unified-post-authority-20261005/{report-tests.log,comparison.log}`.
+Works: all 1,031 canonical outcomes retain their previous stages: 13 → 13 objects, zero gains/losses; hub and import-authority counts are unchanged. Full-table assertions pass; raw `results/m2-unified-mc-round-20261005/comparison.log`.
 
-Next: rerun V `aa84791d`/P `d4f47877` with their actual pipeline integration, then measure matching native bridges plus all accepted functions in one KVM BusyBox oracle. I's separately selected PELT guest reports one running function and 44 ordinary compiled calls; the full canonical running count is still unknown. [Python findings](PRODUCT-PYTHON.md).
+Next: measure newer section/callback/CR3 and optional BTF recovery changes through R's pre-entry/report handoff (`f2e5abd4`), then compose all accepted slot objects in the matching KVM image. The native diagnostic default is explicitly overridden here; no canonical guest is configured. [Python findings](PRODUCT-PYTHON.md).

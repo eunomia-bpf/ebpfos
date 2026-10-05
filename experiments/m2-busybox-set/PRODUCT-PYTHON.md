@@ -166,3 +166,11 @@ copies complete source files; it does not parse or rewrite source/IR.
 The inspected slot-summary addition consumes benchmark logs; plan's change
 updates a report description. No new product generator was observed or
 invoked in this full canonical compiler rerun or its recorded comparisons.
+
+The MC round at compiler source `b41c913a` finds **0/82** restored paths in
+both snapshots; raw `results/m2-unified-mc-round-20261005/{python-start,report/python}/`.
+The native/slot mode selection, guest-error reporting and compiler-entry
+report handoff in the inspected runtime updates remain orchestration:
+C++ emits the program contracts; Python records JSON and passes paths to the
+loader. No source/IR regular-expression generator reappeared in those updates,
+and no removed generator was restored, copied or called for this measurement.
