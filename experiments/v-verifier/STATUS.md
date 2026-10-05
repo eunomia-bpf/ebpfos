@@ -1,5 +1,29 @@
 # Verifier rejection lane, 2026-10-05
 
+## C++ source-type propagation after the toolchain split (2026-10-05)
+
+`02cf78d1` retains surviving source pointer/member types in generated argument
+frames and corrects aggregate-result signatures. `08be9d61` and `21d8a954`
+repair ABI debug scopes without cloning source types/CUs or dropping SSA
+values, including locations embedded in loop metadata. Their tests no longer
+depend on deleted generators or edit IR text. The frame trials on all 101
+class (a) roots compile **100 / admit 0**, with **21/37/42 (a)/(b)/(c)** and
+one codegen failure. The final scope pass verifies all 182 captured modules;
+direct opt/llc emission compiles **163 / admits 0**, with **21/40/102** and
+19 unsupported MCInst 26 backend failures. The expanded form retry compiles
+**82/88 / admits 0**, with **3/9/70** and six codegen failures; its 547
+function audits find zero callx, R11 or invalid final forms. Complete terminal
+results were recovered after log-only transport retries. The removed
+assembly/ELF Python paths were not restored.
+
+A fresh full pinned KVM reload remains **892 compiled / 222 admitted;
+(a)/(b)/(c) 101/57/512**. V adds **0 source-bearing admissions / 0 composed
+functions**. Type provenance and authority remain unresolved at the remaining
+kernel boundaries. See [the report](ABI-TYPE-PROPAGATION.md),
+[frame comparison](abi-type-propagation-20261005.tsv), and
+[fresh census](cut-decision-table-abi-types-20261005.tsv).
+Raw evidence: `results/v-form-origin-20261005.tar.gz`.
+
 ## BTF field recovery and current pinned census (2026-10-05)
 
 A controlled generic LLVM field-recovery trial on all **101 class (a)** roots

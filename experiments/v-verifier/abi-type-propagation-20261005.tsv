@@ -1,0 +1,102 @@
+id	function	initial_cluster	compiled	admitted	decision	cluster	control_terminal	candidate_terminal
+747	set_personality_64bit	unknown_effect_pointer	pass	fail	c	native_kfunc_permission	calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed	calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+1298	arch_setup_new_exec	unknown_effect_pointer	pass	fail	c	native_kfunc_permission	calling kernel function enable_cpuid is not allowed	calling kernel function enable_cpuid is not allowed
+2139	apic_ack_edge	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function __vector_schedule_cleanup is not allowed	calling kernel function __vector_schedule_cleanup is not allowed
+2297	arch_uprobe_clear_state	scalar_dereference	pass	fail	b	native_readonly_access	R1 cannot write into rdonly_untrusted_mem	R1 cannot write into rdonly_untrusted_mem
+2733	set_mm_exe_file	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+2921	kill_orphaned_pgrp	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function will_become_orphaned_pgrp is not allowed	calling kernel function will_become_orphaned_pgrp is not allowed
+2939	wait_consider_task	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+3162	recalc_sigpending	unknown_effect_pointer	pass	fail	c	native_kfunc_permission	calling kernel function recalc_sigpending_tsk is not allowed	calling kernel function recalc_sigpending_tsk is not allowed
+3163	recalc_sigpending_tsk	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function bpf_ebpfos_effect_atomic_or8 is not allowed	calling kernel function bpf_ebpfos_effect_atomic_or8 is not allowed
+3171	flush_sigqueue_mask	scalar_dereference	pass	fail	c	missing_entry_btf	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'flush_sigqueue_mask': -ESRCH	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'flush_sigqueue_mask': -ESRCH
+3172	task_clear_jobctl_pending	map_pointer_arithmetic	pass	fail	c	native_kfunc_permission	calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed	calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+3191	flush_sigqueue	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+3193	__dequeue_signal	scalar_dereference	pass	fail	b	pointer_integer_operation	R2 bitwise operator ^= on pointer prohibited	R2 bitwise operator ^= on pointer prohibited
+3204	zap_other_threads	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+3297	__x64_sys_getppid	typed_container_offset	pass	fail	c	missing_entry_btf	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of '__x64_sys_getppid': -ESRCH	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of '__x64_sys_getppid': -ESRCH
+3404	get_work_pool	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function __radix_tree_lookup is not allowed	calling kernel function __radix_tree_lookup is not allowed
+3418	move_linked_works	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+3503	wq_worker_sleeping	scalar_dereference	pass	fail	a	scalar_dereference	R7 invalid mem access 'scalar'	R7 invalid mem access 'scalar'
+3545	get_task_pid	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+3551	__task_pid_nr_ns	scalar_dereference	pass	fail	a	typed_container_offset	R6 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)	R6 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)
+3579	task_work_add	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+3991	commit_creds	scalar_dereference	pass	fail	c	koperation_permission	kfunc btf_id 29723 is not registered as a KOperation	kfunc btf_id 29723 is not registered as a KOperation
+4487	__enqueue_entity	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+4491	set_task_max_allowed_capacity	scalar_dereference	pass	fail	a	scalar_dereference	R2 invalid mem access 'scalar'	R2 invalid mem access 'scalar'
+4501	cpu_util	scalar_dereference	pass	fail	c	missing_entry_btf	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'cpu_util': -ESRCH	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'cpu_util': -ESRCH
+4747	put_prev_task_idle	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+4748	set_next_task_idle	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function __update_idle_core is not allowed	calling kernel function __update_idle_core is not allowed
+4750	task_tick_idle	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+5735	exit_tasks_rcu_finish	map_pointer_arithmetic	pass	fail	a	map_pointer_arithmetic	math between map_value pointer and register with unbounded min value is not allowed	math between map_value pointer and register with unbounded min value is not allowed
+5823	rcu_accelerate_cbs	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function bpf_ebpfos_effect_mb is not allowed	calling kernel function bpf_ebpfos_effect_mb is not allowed
+5824	__note_gp_changes	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function rcu_advance_cbs is not allowed	calling kernel function rcu_advance_cbs is not allowed
+5825	rcu_advance_cbs	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function rcu_segcblist_advance is not allowed	calling kernel function rcu_segcblist_advance is not allowed
+5885	rcu_gp_slow	scalar_dereference	pass	fail	a	scalar_dereference	R3 invalid mem access 'scalar'	R3 invalid mem access 'scalar'
+5894	rcu_stall_kick_kthreads	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function ring_buffer_record_off is not allowed	calling kernel function ring_buffer_record_off is not allowed
+6430	timekeeping_update_from_shadow	scalar_dereference	pass	fail	c	missing_entry_btf	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'timekeeping_update_from_shadow': -ESRCH	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'timekeeping_update_from_shadow': -ESRCH
+6624	update_vsyscall	scalar_dereference	pass	fail	a	scalar_dereference	R1 invalid mem access 'scalar'	R1 invalid mem access 'scalar'
+10588	perf_event_exit_task	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+10714	uprobe_start_dup_mmap	percpu_pointer_provenance	pass	fail	a	percpu_pointer_provenance	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_
+10715	uprobe_end_dup_mmap	percpu_pointer_provenance	pass	fail	a	percpu_pointer_provenance	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_
+10860	splice_folio_into_pipe	scalar_dereference	pass	fail	a	typed_container_offset	R9 is ptr_pipe_buffer invalid variable offset: off=32, var_off=(0x0; 0x3ffffffff8)	R9 is ptr_pipe_buffer invalid variable offset: off=32, var_off=(0x0; 0x3ffffffff8)
+11108	__page_cache_release	scalar_dereference	pass	fail	a	scalar_dereference	R8 invalid mem access 'scalar'	R8 invalid mem access 'scalar'
+11336	shmem_fault	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function shmem_falloc_wait is not allowed	calling kernel function shmem_falloc_wait is not allowed
+11458	__mod_zone_page_state	percpu_pointer_provenance	pass	fail	c	koperation_permission	kfunc btf_id 29723 is not registered as a KOperation	kfunc btf_id 29723 is not registered as a KOperation
+11617	pcpu_find_block_fit	map_pointer_arithmetic	pass	fail	c	native_kfunc_permission	calling kernel function pcpu_next_fit_region is not allowed	calling kernel function pcpu_next_fit_region is not allowed
+11618	pcpu_alloc_area	map_pointer_arithmetic	pass	fail	c	native_kfunc_permission	calling kernel function _find_next_zero_bit is not allowed	calling kernel function _find_next_zero_bit is not allowed
+11619	pcpu_chunk_relocate	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+11627	pcpu_chunk_refresh_hint	map_pointer_arithmetic	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+11628	pcpu_next_md_free_region	map_pointer_arithmetic	pass	fail	a	scalar_dereference	R1 invalid mem access 'scalar'	R1 invalid mem access 'scalar'
+11641	pcpu_block_refresh_hint	scalar_dereference	pass	fail	c	missing_entry_btf	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'pcpu_block_refresh_hint': -ESRCH	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'pcpu_block_refresh_hint': -ESRCH
+11642	pcpu_next_fit_region	map_pointer_arithmetic	pass	fail	a	scalar_dereference	R1 invalid mem access 'scalar'	R1 invalid mem access 'scalar'
+11770	vma_interval_tree_remove	scalar_dereference	pass	fail	b	bounds_or_loop	infinite loop detected at insn 11	infinite loop detected at insn 11
+11777	anon_vma_interval_tree_remove	scalar_dereference	pass	fail	b	bounds_or_loop	infinite loop detected at insn 11	infinite loop detected at insn 11
+11870	lock_vma_under_rcu	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function mas_walk is not allowed	calling kernel function mas_walk is not allowed
+12064	tlb_remove_table_rcu	scalar_dereference	pass	fail	a	typed_container_offset	access beyond struct callback_head at off 16 size 4	access beyond struct callback_head at off 16 size 4
+12067	__tlb_gather_mmu	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+12070	tlb_finish_mmu	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+12178	folio_add_file_rmap_ptes	scalar_dereference	pass	fail	c	koperation_permission	kfunc btf_id 29722 is not registered as a KOperation	kfunc btf_id 29722 is not registered as a KOperation
+12181	folio_remove_rmap_ptes	scalar_dereference	pass	fail	c	koperation_permission	kfunc btf_id 29722 is not registered as a KOperation	kfunc btf_id 29722 is not registered as a KOperation
+12238	insert_vmap_area	scalar_dereference	pass	fail	a	typed_container_offset	R2 is ptr_rb_node invalid negative access: off=-16	R2 is ptr_rb_node invalid negative access: off=-16
+12251	insert_vmap_area_augment	scalar_dereference	pass	fail	a	typed_container_offset	R1 is ptr_rb_node invalid negative access: off=-16	R1 is ptr_rb_node invalid negative access: off=-16
+12305	delayed_vfree_work	scalar_dereference	pass	fail	a	typed_container_offset	R1 is ptr_work_struct invalid negative access: off=-8	R1 is ptr_work_struct invalid negative access: off=-8
+12315	commit_merge	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+12317	vma_complete	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function vma_interval_tree_insert is not allowed	calling kernel function vma_interval_tree_insert is not allowed
+12318	__remove_shared_vm_struct	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+12319	__vma_link_file	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+12336	unlink_file_vma_batch_add	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function unlink_file_vma_batch_process is not allowed	calling kernel function unlink_file_vma_batch_process is not allowed
+12337	unlink_file_vma_batch_process	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function down_write is not allowed	calling kernel function down_write is not allowed
+12340	vma_link	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function mas_preallocate is not allowed	calling kernel function mas_preallocate is not allowed
+12342	find_mergeable_anon_vma	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function mas_walk is not allowed	calling kernel function mas_walk is not allowed
+12385	__get_pfnblock_flags_mask	scalar_dereference	pass	fail	c	missing_entry_btf	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of '__get_pfnblock_flags_mask': -ESRCH	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of '__get_pfnblock_flags_mask': -ESRCH
+12569	free_to_pcs	map_pointer_arithmetic	pass	fail	b	bounds_or_loop	math between percpu_ptr_ pointer and register with unbounded min value is not allowed	math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+12577	alloc_from_pcs	map_pointer_arithmetic	pass	fail	b	bounds_or_loop	math between percpu_ptr_ pointer and register with unbounded min value is not allowed	math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+12624	kvfree_rcu_cb	scalar_dereference	pass	fail	c	missing_extern_btf	libbpf: failed to find BTF for extern 'phys_base': -2	libbpf: failed to find BTF for extern 'phys_base': -2
+12973	put_arg_page	scalar_dereference	pass	fail	b	pointer_integer_operation	R2 bitwise operator &= on pointer prohibited	R2 bitwise operator &= on pointer prohibited
+12978	copy_string_kernel	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function strnlen is not allowed	calling kernel function strnlen is not allowed
+13033	anon_pipe_put_page	scalar_dereference	pass	fail	b	pointer_integer_operation	R4 bitwise operator &= on pointer prohibited	R4 bitwise operator &= on pointer prohibited
+13086	path_get	percpu_pointer_provenance	pass	fail	a	typed_container_offset	access beyond struct vfsmount at off 56 size 8	access beyond struct vfsmount at off 56 size 8
+13390	inode_init_always_gfp	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+13502	__put_unused_fd	scalar_dereference	pass	fail	b	native_readonly_access	R5 cannot write into rdonly_untrusted_mem	R5 cannot write into rdonly_untrusted_mem
+13519	file_close_fd_locked	scalar_dereference	pass	fail	b	native_readonly_access	R1 cannot write into rdonly_untrusted_mem	R1 cannot write into rdonly_untrusted_mem
+13524	put_files_struct	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+13538	do_dup2	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+13548	find_filesystem	scalar_dereference	pass	fail	a	scalar_dereference	R9 invalid mem access 'scalar'	R9 invalid mem access 'scalar'
+13566	__lookup_mnt	scalar_dereference	pass	fail	b	pointer_integer_operation	R3 pointer arithmetic with >>= operator prohibited	R3 pointer arithmetic with >>= operator prohibited
+13569	mntput_no_expire	percpu_pointer_provenance	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+13570	mnt_add_to_ns	scalar_dereference	pass	fail	b	native_readonly_access	only read is supported	only read is supported
+13573	namespace_unlock	scalar_dereference	pass	fail	a	scalar_dereference	R1 invalid mem access 'scalar'	R1 invalid mem access 'scalar'
+13595	mnt_get_write_access	percpu_pointer_provenance	pass	fail	c	koperation_permission	kfunc btf_id 29730 is not registered as a KOperation	kfunc btf_id 29730 is not registered as a KOperation
+13596	mnt_want_write	percpu_pointer_provenance	pass	fail	b	native_readonly_access	R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_
+13598	mnt_put_write_access	percpu_pointer_provenance	pass	fail	a	typed_container_offset	access beyond struct vfsmount at off 56 size 8	access beyond struct vfsmount at off 56 size 8
+14119	page_cache_pipe_buf_release	scalar_dereference	pass	fail	b	pointer_integer_operation	R2 bitwise operator &= on pointer prohibited	R2 bitwise operator &= on pointer prohibited
+14124	page_cache_pipe_buf_confirm	scalar_dereference	pass	fail	b	pointer_integer_operation	R2 bitwise operator &= on pointer prohibited	R2 bitwise operator &= on pointer prohibited
+14152	prepend_name	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function prepend is not allowed	calling kernel function prepend is not allowed
+14232	lookup_constant	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function strcmp is not allowed	calling kernel function strcmp is not allowed
+14476	has_pid_permissions	typed_container_offset	pass	fail	c	native_kfunc_permission	calling kernel function in_group_p is not allowed	calling kernel function in_group_p is not allowed
+14663	proc_self_get_link	scalar_dereference	fail	not_run	codegen	codegen	builtin_memcpy	builtin_memcpy
+14801	kernfs_dop_revalidate	scalar_dereference	pass	fail	c	native_kfunc_permission	calling kernel function down_read is not allowed	calling kernel function down_read is not allowed
+18081	uart_write	scalar_dereference	pass	fail	c	koperation_permission	kfunc btf_id 29730 is not registered as a KOperation	kfunc btf_id 29730 is not registered as a KOperation
+18084	uart_write_room	scalar_dereference	pass	fail	c	koperation_permission	kfunc btf_id 29730 is not registered as a KOperation	kfunc btf_id 29730 is not registered as a KOperation
+18091	uart_start	scalar_dereference	pass	fail	c	koperation_permission	kfunc btf_id 29730 is not registered as a KOperation	kfunc btf_id 29730 is not registered as a KOperation
+19069	devtmpfs_get_tree	scalar_dereference	pass	fail	a	scalar_dereference	R1 invalid mem access 'scalar'	R1 invalid mem access 'scalar'
