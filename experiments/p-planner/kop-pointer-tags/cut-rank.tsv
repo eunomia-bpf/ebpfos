@@ -1,0 +1,15 @@
+mask	op	candidate_roots	baseline_source_bearing	baseline_admitted	first_pointer_bitwise_failure	after_typed_entry	known_aligned_ssa	first_failure_roots
+1	set	9	3	4	1	0	0	downgrade_write
+1	extract	25	1	2	2	3	0	folio_add_new_anon_rmap,next_uptodate_folio
+3	clear	17	1	2	0	0	0	-
+4095	clear	6	1	1	0	0	0	-
+1	clear	8	0	1	0	0	0	-
+3	extract	3	0	0	2	0	0	mutex_trylock,next_uptodate_folio
+7	clear	1	0	0	1	0	0	mutex_trylock
+7	extract	1	0	0	1	0	0	mutex_trylock
+63	extract	1	0	0	1	0	0	next_uptodate_folio
+255	extract	1	0	0	1	0	0	folio_add_new_anon_rmap
+15	clear	1	0	0	0	0	0	-
+63	clear	1	0	0	0	0	0	-
+255	clear	3	0	0	0	0	0	-
+4095	extract	2	0	0	0	0	0	-

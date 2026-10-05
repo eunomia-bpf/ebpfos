@@ -329,3 +329,12 @@ without source preflight, its selected body compiles and calls the scalar
 INVLPG descriptor. Preflight on the unspecialized source reports a false
 `unmapped_x86_operation` stop. The one-root stock-verifier admission and
 the separate native-execution fixture are recorded in `STATUS.md`.
+
+## Pointer/tag pair interface
+
+The separate-pair `AND64ri8` generator is
+`tools/componentizer/plan/pointer_tag_koperation.py`. Its [contract](../kop-pointer-tags/interface.md)
+requires an existing typed pointer and separate scalar flag half; it never
+recovers pointer authority from a scalar word. P must establish the pair
+representation before emitting it. The [rank and evidence](../kop-pointer-tags/STATUS.md)
+keep candidate mask counts separate from newly accepted source functions.
