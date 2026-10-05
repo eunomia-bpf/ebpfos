@@ -576,3 +576,46 @@ copy is added. No retired Python generators were restored or invoked.
 No compiler admission or composed running gain is credited to this refresh.
 Four-vCPU migration evidence remains historical; arena compatibility provides
 isolation, not verification.
+
+## Publishing executor layout changes and writer ambiguity: 9833 (2026-10-05)
+
+The canonical pin moved to `20261005-983303c45`, with 1,013 measured
+functions. All C++ tool builds and whole-IR ownership, ops inventory,
+discovery and field publication passed against matching IR/BTF/ELF.
+The native image adds `ebpfos_executor_root_role.null_args`, shifting later
+members. Its BTF layout version changes from
+`203bdf599d24a7474c1e287315d07e51bf6696d29204b5c849adeb3ef9323ddf` to
+`01d483d6a78b10d415a66bab5a39578e09d80cf5ba8f9986b6a8b7b28dfdacf6`.
+The containing bundle's inline role-array version changes automatically from
+`48d45a0bd12354bf634458690b8a55c5395426ac8d5a853070ce68f4c2ae0e2d` to
+`016ee0c85d6ab1727e791ddc3bd8ac1dad3db2b8572498edc249e41abe5eb728`.
+U/LK must use these new versions and image-local BTF IDs. Compiler source is
+unchanged; all membership, field and version records are generated.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-9833-20261005
+```
+
+Compared with 2608, components remain **1,608**, bound tables **994**
+(**990** typed), and unassigned/tied tables **1,633**. Typed imports move
+**17,121→17,130**; unresolved imports remain **190**. BusyBox assignments
+move **565/991→579/1,013** (+14 across image cohorts), with **254**
+multi-component and **434** unassigned functions.
+
+Field publication moves **9,738→9,740 rows**, candidates **6,463→6,460**,
+ambiguous **2,400→2,406**, and no-writer **875→874**. Newly observed
+`bpf_subprog_info.args` and `name` fields add the two rows. Six previously
+single-source fields gain writers from multiple sources and become ambiguous;
+`postorder_start` gains a writer. All ambiguous rows publish no selected
+owner. Bulk records move **12,407→12,418** across **1,632→1,633** functions.
+The generated field delta and audit record those changes, match all 1,013
+measured names, and identify the two changed layout hash sets.
+
+Raw logs, captured pin/list, audit and field delta are archived in
+`results/m3-census-9833-20261005.tar.gz`. The two active M3 build directories
+are reused; completed results are compressed and no IR/image copy is added.
+No retired Python generator was restored or invoked. No compiler admission or
+composed running gain is credited to this image/cohort refresh. Four-vCPU
+migration evidence remains historical; arena compatibility provides isolation,
+not verification.
