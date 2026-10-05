@@ -1587,3 +1587,38 @@ A fresh paired canonical inventory has identical form and ready records;
 this landing changes no source eligibility. No full canonical admission or
 composed run was repeated. Measured BusyBox movement: **roots unblocked +0,
 admissions +0, composed functions +0**.
+
+## INVLPG consumes the shared MC catalog (2026-10-05)
+
+The address-only INVLPG binder now selects its descriptor through the shared
+C++ MC catalog while the parser context is live. It retains its original
+scalar-address, constraint and addressing checks. Only the validated scratch
+base register is normalized to the RDI native ABI in an MCInst copy; the
+source scalar address is passed unchanged. A shared register-ABI helper also
+serves the existing CR-read binder. Descriptor data and kernel code are
+unchanged; no deleted Python generator was restored or called.
+
+Fourteen host tests pass: twelve data/intrinsic tests, including a new INVLPG
+regression, plus CR-read and adjacent-CR3-reload regressions. The INVLPG test
+checks the exact original SSA address at the emitted call, agreement with
+preflight, missing IDs, and retention of offset, indexed, segment, relocated,
+extra-instruction and pointer-input forms. The last scalar-argument assertion
+was strengthened after the full suite and passed separately; both test
+versions and outputs are retained.
+
+The expanded actual C fixture lowers fourteen sites with `changed=14
+unmapped=0`, passes stock verification and executes 64 times (16 per CPU)
+in four-vCPU KVM. JIT bytes match all twelve native sequences, including the
+scalar-zero-address INVLPG. Existing timestamp, AUX, RDSEED flag and CR-state
+observations pass. This bounded INVLPG execution does not prove correctness
+for arbitrary address-space transitions. The scalar-address cache fixture
+remains rejected before execution (`R1 type=scalar expected=fp`, load rc -13).
+
+Raw compiler inputs, tests, compressed paired canonical form/ready records,
+compiled object and guest output: `results/q-kop-invlpg-catalog-20261005/`.
+Compiler LLVM 18.1.3; unchanged Linux 7.1.8+ image SHA-256:
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+Fresh paired canonical form and ready records are identical; this landing
+changes no source eligibility. No full canonical admission or composed run
+was repeated. Measured BusyBox movement: **roots unblocked +0,
+admissions +0, composed functions +0**.

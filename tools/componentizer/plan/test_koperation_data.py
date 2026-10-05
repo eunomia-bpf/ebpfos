@@ -433,6 +433,55 @@ define { i64, i32 } @fixture() {
             self.assertIn('call { i64, i32 } @llvm.x86.rdseed.64()',
                           run('p-x86-lower', 'non-x86.ll'))
 
+    def test_invlpg_catalog_binding_preserves_the_scalar_address(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+define void @fixture(i64 %address, ptr %pointer) {
+  call void asm sideeffect "invlpg ($0)", "r,~{memory}"(i64 %address)
+  call void asm sideeffect "invlpg 8($0)", "r,~{memory}"(i64 %address)
+  call void asm sideeffect "invlpg ($0,$0,2)", "r,~{memory}"(i64 %address)
+  call void asm sideeffect "invlpg %gs:($0)", "r,~{memory}"(i64 %address)
+  call void asm sideeffect "invlpg ($0); nop", "r,~{memory}"(i64 %address)
+  call void asm sideeffect "invlpg target(%rip)", "r,~{memory}"(i64 %address)
+  call void asm sideeffect "invlpg ($0)", "r,~{memory}"(ptr %pointer)
+  ret void
+}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-invlpg-catalog-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            module.write_text(source)
+            table = out/'table.tsv'
+            table.write_text('')
+            env = {key:value for key,value in os.environ.items()
+                   if not key.startswith('P_X86_KOP_')}
+            env.update(P_X86_TABLE=str(table), P_X86_RECORD=str(out/'forms.tsv'),
+                       P_X86_READY_RECORD=str(out/'ready.tsv'))
+            def run(passes, name):
+                output = out/name
+                result = subprocess.run(['opt', '-load-pass-plugin='+str(PLUGIN),
+                                         '-passes='+passes+',verify', '-S', str(module),
+                                         '-o', str(output)], env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return output.read_text()
+            self.assertIn('"invlpg ($0)", "r,~{memory}"(i64 %address)',
+                          run('p-x86-lower', 'unbound.ll'))
+            env['P_X86_KOP_INVLPG_BTF_ID'] = '127'
+            run('p-x86-inventory', 'inventory.ll')
+            self.assertEqual([row.split('\t',1)[0] for row in
+                              (out/'ready.tsv').read_text().splitlines()], ['0'])
+            lowered = run('p-x86-lower', 'lowered.ll')
+            self.assertNotIn('"invlpg ($0)", "r,~{memory}"(i64 %address)', lowered)
+            markers = [line for line in lowered.splitlines() if '.byte 0x85,0x40' in line]
+            self.assertEqual(len(markers), 1)
+            self.assertTrue(markers[0].rstrip().endswith('(i64 %address)'), markers[0])
+            self.assertNotIn('inttoptr', lowered)
+            self.assertNotIn('ptrtoint', lowered)
+            for form in ['invlpg 8($0)', 'invlpg ($0,$0,2)', 'invlpg %gs:($0)',
+                         'invlpg ($0); nop', 'invlpg target(%rip)']:
+                self.assertIn('"'+form+'"', lowered)
+            self.assertIn('"invlpg ($0)", "r,~{memory}"(ptr %pointer)', lowered)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

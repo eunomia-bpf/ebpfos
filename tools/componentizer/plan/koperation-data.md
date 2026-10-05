@@ -49,13 +49,15 @@ RDTSC and CR0/2/3/4/8 reads, CR3/4 writes and a symbolic CALL through MC objects
 it checks operand discrimination, the CR3 reload requirement and relocation
 rejection.
 
-P's control-register-read binder uses this API through `asm_lifter::parse`'s
+P's control-register-read and INVLPG binders use this API through `asm_lifter::parse`'s
 optional `ParsedInstructionObserver`. The observer runs in the streamer's
 instruction callback with the live context, target, register/instruction
 tables and subtarget. The binder retains its source shape and constraint
-checks, normalizes its scratch output register to the recipe's RAX ABI in a
-copy of the MCInst, then selects the descriptor by the encoded operands.
-CR8 stays unbound. Observers must copy results needed after parsing, rather
+checks, normalizes its constraint-bound scratch register to the recipe's RAX
+or RDI ABI in a copy of the MCInst, then selects the descriptor by the encoded
+operands. INVLPG keeps its source scalar address unchanged; offsets, indexes,
+segments, extra instructions and pointer inputs remain unbound by this
+address-only binder. CR8 stays unbound. Observers must copy results needed after parsing, rather
 than retain context or expression pointers.
 
 `registerIntrinsic(Intrinsic::ID, register)` binds LLVM read/write-register
@@ -98,7 +100,7 @@ This test obtains IDs from the matching image's BTF through libbpf's C API,
 compiles actual x86 intrinsic calls, invokes P and `llc`, and loads the
 resulting object normally. It checks the stock verifier, generated native
 bytes in the JIT, preserved data, timestamp ordering, AUX, RDSEED success
-flags and CR0/2/3/4 reads on four guest
+flags, CR0/2/3/4 reads and a scalar-address INVLPG on four guest
 CPUs, plus rejection of a cache call with a scalar address. Native byte
 matches consume the longest complete recipe, so CLFLUSHOPT's CLFLUSH suffix
 is not counted twice. It neither

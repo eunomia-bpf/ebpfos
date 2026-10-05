@@ -441,6 +441,24 @@ static bool lowerKoperationIntrinsic(CallBase *call) {
   return true;
 }
 
+// The source binder has checked the operand's role and scratch register.
+// Normalize that register in an MCInst copy while the parser context is live.
+static const koperation_data::OpcodeRecipe *bindKoperationRegisterAbi(
+    const MCInst &instruction, unsigned operand, StringRef abiRegister,
+    const MCInstrInfo &info, const MCRegisterInfo &registerInfo,
+    MCContext &context, const MCSubtargetInfo &subtarget, const Target &target) {
+  MCInst normalized = instruction;
+  for (unsigned reg = 1; reg < registerInfo.getNumRegs(); ++reg)
+    if (StringRef(registerInfo.getName(reg)) == abiRegister) {
+      normalized.getOperand(operand).setReg(reg);
+      break;
+    }
+  auto emitter = std::unique_ptr<MCCodeEmitter>(target.createMCCodeEmitter(info, context));
+  auto binding = koperation_data::bindMCInstruction(normalized, info, *emitter, subtarget);
+  if (!binding) { consumeError(binding.takeError()); return nullptr; }
+  return *binding;
+}
+
 // A balanced PUSHF64/POP64r pair returns RFLAGS without changing the source
 // stack. Bind the decoded pair, not its assembly spelling, to the nullary
 // RFLAGS-read KOperation. A standalone push still needs a stack model.
@@ -539,24 +557,24 @@ static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly) {
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> opcodes;
-  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
-      instructions.size() != 1 ||
-      opcodes->getName(instructions[0].getOpcode()) != "INVLPG")
-    return false;
-  const MCInst &instruction = instructions[0];
-  if (instruction.getFlags() || instruction.getNumOperands() != 5 ||
-      !instruction.getOperand(0).isReg() ||
-      StringRef(registers->getName(instruction.getOperand(0).getReg())) != "R11" ||
-      !instruction.getOperand(1).isImm() ||
-      instruction.getOperand(1).getImm() != 1 ||
-      !instruction.getOperand(2).isReg() ||
-      instruction.getOperand(2).getReg() != 0 ||
-      !instruction.getOperand(3).isImm() ||
-      instruction.getOperand(3).getImm() != 0 ||
-      !instruction.getOperand(4).isReg() ||
-      instruction.getOperand(4).getReg() != 0)
-    return false;
-  return true;
+  const koperation_data::OpcodeRecipe *recipe = nullptr;
+  auto bind = [&](const MCInst &instruction, const MCInstrInfo &info,
+                  const MCRegisterInfo &registerInfo, MCContext &context,
+                  const MCSubtargetInfo &subtarget, const Target &target) {
+    if (info.getName(instruction.getOpcode()) != "INVLPG" ||
+        instruction.getFlags() || instruction.getNumOperands() != 5 ||
+        !instruction.getOperand(0).isReg() ||
+        StringRef(registerInfo.getName(instruction.getOperand(0).getReg())) != "R11" ||
+        !instruction.getOperand(1).isImm() || instruction.getOperand(1).getImm() != 1 ||
+        !instruction.getOperand(2).isReg() || instruction.getOperand(2).getReg() != 0 ||
+        !instruction.getOperand(3).isImm() || instruction.getOperand(3).getImm() != 0 ||
+        !instruction.getOperand(4).isReg() || instruction.getOperand(4).getReg() != 0)
+      return;
+    recipe = bindKoperationRegisterAbi(instruction, 0, "RDI", info, registerInfo,
+                                       context, subtarget, target);
+  };
+  return asm_lifter::parse(expanded, instructions, registers, opcodes, bind) &&
+         instructions.size() == 1 && recipe && recipe->id == "INVLPG";
 }
 
 static bool liftInvlpgKoperation(CallBase *call, InlineAsm *assembly,
@@ -619,18 +637,8 @@ static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly) {
         !instruction.getOperand(1).isReg() ||
         StringRef(registerInfo.getName(instruction.getOperand(0).getReg())) != "R10")
       return;
-    // The source output was bound to scratch R10. Normalize only that output
-    // to the descriptor's RAX ABI; keep the actual control-register operand.
-    MCInst normalized = instruction;
-    for (unsigned reg = 1; reg < registerInfo.getNumRegs(); ++reg)
-      if (StringRef(registerInfo.getName(reg)) == "RAX") {
-        normalized.getOperand(0).setReg(reg);
-        break;
-      }
-    auto emitter = std::unique_ptr<MCCodeEmitter>(target.createMCCodeEmitter(info, context));
-    auto binding = koperation_data::bindMCInstruction(normalized, info, *emitter, subtarget);
-    if (!binding) { consumeError(binding.takeError()); return; }
-    recipe = *binding;
+    recipe = bindKoperationRegisterAbi(instruction, 0, "RAX", info, registerInfo,
+                                       context, subtarget, target);
   };
   if (!asm_lifter::parse(expanded, instructions, registers, opcodes, bind) ||
       instructions.size() != 1 || !recipe)

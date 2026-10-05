@@ -37,6 +37,7 @@ int intrinsic_fixture(void *context)
   __asm__ __volatile__("mov %%cr2,%0" : "=r"(out->cr2));
   __asm__ __volatile__("mov %%cr3,%0" : "=r"(out->cr3));
   __asm__ __volatile__("mov %%cr4,%0" : "=r"(out->cr4));
+  __asm__ __volatile__("invlpg (%0)" :: "r"(0ULL) : "memory");
   __builtin_ia32_clflush(out);
   __builtin_ia32_clflushopt(out);
   __builtin_ia32_clwb(out);
