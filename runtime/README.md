@@ -358,6 +358,14 @@ separately from whole-function fallbacks. A one-register by-value wrapper or
 union whose alternatives are pointers uses the same native pointer register
 and an opaque BPF accessor; forward-declared pointees remain opaque.
 
+Extract those route units with `runtime/extract_route_units.py`, which runs
+whole-LTO callback discovery before the native cut. Use the same matching
+image's address table for extraction and `entry.py`; callback comparisons
+must use the image being executed. See [the callback route result and
+handoff](composed-callback-route.md): 30 composed functions, 27 exercised,
+1,128 compiled calls, zero fallbacks/imports, identical output in four-vCPU
+KVM. The route image remains a labelled variant of the native census image.
+
 For a completed cut census, run `runtime/select_verified_routes.py
 --coverage <selected/coverage.tsv> --vmlinux <matching-vmlinux>
 --bpftool <bpftool> --objects <flat-route-object-dir> --out <selection>`.
