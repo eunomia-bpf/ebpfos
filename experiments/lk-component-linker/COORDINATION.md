@@ -3,6 +3,26 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**Compiled-entry handoff (2026-10-05):** `link.cpp --manifest ... --component ID
+--compiled-entries --input with-entries.bc --out component.bc --graph calls.tsv
+--entries-out entries.tsv` consumes R's `ebpfos.route.entry` metadata directly.
+The manifest export set selects existing compiled entries; an absent export
+entry is refused. Internal members need no standalone entry. Bodies and native
+entry ABI/sections are retained, and stale named entry metadata is removed.
+The C++ entry table replaces Python IR/name extraction. Actual R-plugin host
+controls and BPF ELF body/linkage checks pass; raw `results/lk-cpp-entries-20261005/`.
+
+**M3:** all 1,605 current component export sets equal their member sets.
+Distinguish public entries from internal members in the manifest to obtain
+selective entry/program counts; the linker honors the advertised exports.
+**R/S:** this preserves native typed entry IR; it does not perform its lowering
+to S's verifier-checked C context/`u32` status ABI or publish it. S's #34 tiny
+fixture costs (19.336 ns direct / 3.125 ns linked) are separate from LK's
+historical Linux subset costs. No new KVM run or independent running gain;
+retained LK metrics: 29 active / 32 cumulative component programs, 30 admitted,
+28 initially exercised, duplication 1.071, 50–60 / 960–1,170 ns old-path
+call-plus-helper medians.
+
 **Current C++ handoff (2026-10-05, after `bf36c005` / `c2f61029`):**
 [link interface](../../tools/componentizer/component_link/README.md), raw
 `results/lk-cpp-plan-20261005/`. `link.cpp --manifest ... --coverage ...

@@ -66,6 +66,35 @@ is also accepted for that plan-only mode. `--coverage` is optional and needs
 facts, never linked admissions. Without it, census selections/counts are empty;
 the full import graph is still resolved.
 
+For input containing R's C++-emitted entries, select them by their structured
+LLVM metadata instead of creating entry-name files or parsing IR text:
+
+```sh
+.build/lk-component-linker/link --manifest manifest.json.gz --component component_id \
+  --compiled-entries --input with-entries.bc --out component.bc \
+  --graph calls.tsv --entries-out entries.tsv
+```
+
+`--compiled-entries` preserves every emitted entry whose source symbol is a
+manifest export, and refuses exports without an entry definition. It replaces
+explicit `--entry` and scalar fixture selection. Internal members need no
+independent entry; their unused generated entries are excluded. Entry bodies,
+types, calling conventions and sections are preserved; this stage does not
+generate a second wrapper or lower the native ABI. Extraction also removes
+`ebpfos.route.entries` records for definitions it discarded, including in
+library mode, fixing the observed stale entry advertisements. `--entries-out`
+writes `symbol,entry,policy` TSV; policy describes the source member's
+global/static choice, while the entry itself stays global.
+
+The current M3 inventory marks every member as an export in all 1,605
+components. The linker honors that inventory and therefore does not claim
+selective entry/program-count reduction on it. A refined entry/export set is
+needed to keep shared internal members entry-free. S's L1 C context/status
+entry and the compiler's native-signature lowering remain distinct: preserving
+native typed entry IR does not establish a loadable program or a checked
+context/return transport. These native signatures still need R's lowering to
+the verifier-checked program ABI before publication.
+
 Resolution refuses ambiguous owners, missing/ambiguous BTF prototypes and
 unequal or unknown interface/shared read-write type versions. M3 supplies
 the BTF-derived signatures and versions; this stage compares their records,
@@ -160,3 +189,6 @@ Host diagnostics: `sh tools/componentizer/component_link/test-link.sh` and
 For binary-BTF controls, build `tools/ownership/build-btf-tools.sh BUILD-DIR`,
 then run `python3 tools/componentizer/component_link/test-image.py --linker
 .build/lk-component-linker/link --btf-versions BUILD-DIR/btf-versions`.
+Entry integration controls use the actual C++ plugin:
+`python3 tools/componentizer/component_link/test-entries.py --linker
+.build/lk-component-linker/link --entry-plugin .build/i-indirect/route_entry.so`.

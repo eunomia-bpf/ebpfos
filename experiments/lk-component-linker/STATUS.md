@@ -7,6 +7,47 @@ remain historical diagnostics after `bf36c005` / `c2f61029`; they do not
 establish the new L1 direct-entry product path. The full linked cohort remains
 unfinished.
 
+## Preserve the C++ compiler's component entries (2026-10-05)
+
+An actual R entry-plugin fixture reproduced a linker defect: manifest
+extraction discarded the generated entry bodies while retaining named LLVM
+metadata advertising them. `link.cpp --compiled-entries` now resolves source
+symbols from `ebpfos.route.entry`, selects the manifest's exports, keeps those
+existing entry definitions, and refuses missing exports. Extraction prunes
+stale `ebpfos.route.entries` records even in library mode. `--entries-out`
+emits the source-symbol/entry/member-policy table directly in C++. Internal
+members need no standalone entry. No IR/source regex, second wrapper,
+Linux-body rewrite, ABI adaptation or verifier change is involved.
+
+Host controls use R's real `route_entry.so`, binary native BTF and Clang/LLVM
+**18.1.3**. Two selected exports retain their native C entry ABI; a helper
+shared by both entries has **one LLVM / one BPF ELF body**, including two
+call sites in one caller. Actual BPF ELF symbols retain global entries/static
+helper. The direct-call layout reports the helper reaching two entries;
+this is not a loaded JIT duplication measurement. Native host invocation
+returns the expected values. Entry-free internal-member and missing-export
+controls pass, as do the prior manifest, image-BTF and linkage/layout tests.
+Raw baseline defect and checks: `results/lk-cpp-entries-20261005/`.
+
+**M3 manifest limitation:** all **1,605** current components have identical
+member and export sets. The new entry selection honors that data; it does
+not reduce the cohort's program count by silently dropping advertised
+exports. The refinement needed is the component's actual entry/export set.
+The pinned 1,031-row diagnostic plan remains 328 uniquely assigned / 256
+ambiguous / 447 unassigned, with census counts 855 compiled / 140 admitted.
+
+**S/R ABI boundary:** S's committed `02127388` L1 slot entry takes a
+verifier-checked C context and `u32` status; R's compiler-emitted native entry
+IR still needs native-signature lowering to that contract. Keeping the
+metadata and bodies does not establish that transport, admission or live
+publication. No new KVM run/composed gain. Retained LK diagnostic subset:
+**29 active / 32 cumulative component programs**, 18 observers, **30 admitted
+(14 linked: 3 global / 11 static)**, **28 initially exercised**, duplication
+**1.071**; **50–60 / 960–1,170 ns** historical call-plus-helper medians.
+S's separate #34 tiny-body fixture measures **19.336 ns direct slot / 3.125 ns
+linked**, not this Linux subset's cross-component calls. Native scope pairs
+remain one joined / zero admitted. Independent R running-count gain: **zero**.
+
 ## Manifest planning moved into the C++ linker (2026-10-05)
 
 Follow-up: `--image-btf` restores the old package planner's loading-image

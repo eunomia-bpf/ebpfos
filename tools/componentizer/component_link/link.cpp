@@ -33,6 +33,8 @@ static cl::opt<std::string> Coverage("coverage", cl::desc("Optional per-function
 static cl::opt<std::string> PlanOutput("plan-out", cl::desc("Resolved component plan JSON"));
 static cl::opt<std::string> Component("component", cl::desc("Select members from this manifest component"));
 static cl::opt<std::string> ImageBtf("image-btf", cl::desc("Check resolved contracts against this loading image's binary BTF"));
+static cl::opt<bool> CompiledEntries("compiled-entries", cl::desc("Select compiler-emitted entries for manifest exports"));
+static cl::opt<std::string> EntriesOutput("entries-out", cl::desc("Write selected source symbol / entry / member policy TSV"));
 static cl::list<std::string> Entries("entry", cl::ZeroOrMore);
 static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
 static cl::opt<bool> ScalarEntries("scalar-entries", cl::init(false));
@@ -359,6 +361,20 @@ public:
     for (const auto &value : *found->second->getArray("member_functions")) names.insert(value.getAsString()->str());
     return true;
   }
+  bool exports(StringRef ident, std::set<std::string> &names) const {
+    auto found = components.find(ident.str());
+    if (found == components.end()) { errs() << "unknown component: " << ident << '\n'; return false; }
+    auto *exports = found->second->getArray("exports");
+    if (!exports) { errs() << "component has no exports: " << ident << '\n'; return false; }
+    for (const auto &value : *exports) {
+      auto *entry = value.getAsObject();
+      if (!entry || string(*entry, "symbol").empty()) {
+        errs() << "malformed component export\n"; return false;
+      }
+      names.insert(string(*entry, "symbol"));
+    }
+    return true;
+  }
   bool write(StringRef path) const {
     std::error_code ec;
     raw_fd_ostream out(path, ec);
@@ -428,8 +444,55 @@ static bool scalarSignature(const Function &function) {
   return true;
 }
 
+static StringRef entrySource(const Function &function) {
+  auto *record = function.getMetadata("ebpfos.route.entry");
+  if (!record || record->getNumOperands() < 3) return {};
+  auto *source = dyn_cast_or_null<MDString>(record->getOperand(2));
+  return source ? source->getString() : StringRef();
+}
+
+static bool compiledEntries(Module &source, const std::set<std::string> &members,
+                            const std::set<std::string> &exports,
+                            std::set<std::string> &entries) {
+  std::set<std::string> found;
+  for (Function &function : source) {
+    std::string symbol = entrySource(function).str();
+    if (!members.count(symbol) || !exports.count(symbol)) continue;
+    auto *record = function.getMetadata("ebpfos.route.entry");
+    auto *name = dyn_cast_or_null<MDString>(record->getOperand(1));
+    if (function.isDeclaration() || !name || name->getString() != function.getName()) {
+      errs() << "compiled entry definition mismatch: " << function.getName() << '\n'; return false;
+    }
+    entries.insert(function.getName().str()); found.insert(symbol);
+  }
+  for (const auto &symbol : exports) {
+    if (!members.count(symbol)) {
+      errs() << "component export outside members: " << symbol << '\n'; return false;
+    }
+    if (!found.count(symbol)) {
+      errs() << "compiled entry missing for export: " << symbol << '\n'; return false;
+    }
+  }
+  return true;
+}
+
+static void retainDefinedEntryRecords(Module &module) {
+  // CloneModule copies string-only named metadata even when the corresponding
+  // body is discarded. Never advertise entries removed by component extraction.
+  if (auto *records = module.getNamedMetadata("ebpfos.route.entries")) {
+    records->clearOperands();
+    for (Function &function : module)
+      if (!function.isDeclaration())
+        if (auto *entry = function.getMetadata("ebpfos.route.entry")) records->addOperand(entry);
+    if (!records->getNumOperands()) records->eraseFromParent();
+  }
+}
+
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
+  if (CompiledEntries && (Component.empty() || !Entries.empty() || Scalar || ScalarEntries)) {
+    errs() << "compiled-entries requires a manifest component and replaces explicit/scalar entries\n"; return 1;
+  }
   if (Manifest.empty() && (!Coverage.empty() || !PlanOutput.empty() || !Component.empty() || !ImageBtf.empty())) {
     errs() << "manifest required for coverage, plan-out, component or image-btf\n"; return 1;
   }
@@ -516,6 +579,10 @@ int main(int argc, char **argv) {
     errs() << "choose existing entries, a scalar selector, or scalar entries\n"; return 1;
   }
   std::set<std::string> entries(Entries.begin(), Entries.end());
+  if (CompiledEntries) {
+    std::set<std::string> exports;
+    if (!plan.exports(Component, exports) || !compiledEntries(*source, names, exports, entries)) return 1;
+  }
   names.insert(entries.begin(), entries.end());
   std::set<std::string> statics;
   if (!StaticMembers.empty()) {
@@ -834,6 +901,7 @@ int main(int argc, char **argv) {
   builder.registerModuleAnalyses(analysis);
   GlobalDCEPass().run(*module, analysis);
   StripDeadDebugInfoPass().run(*module, analysis);
+  retainDefinedEntryRecords(*module);
   if (verifyModule(*module, &errs())) return 1;
   std::error_code ec;
   raw_fd_ostream graph(Graph, ec);
@@ -876,6 +944,20 @@ int main(int argc, char **argv) {
       }
       layout << '\t' << (statics.count(member) ? "static" : "global") << '\n';
     }
+  }
+  if (!EntriesOutput.empty()) {
+    raw_fd_ostream table(EntriesOutput, ec);
+    if (ec) { errs() << ec.message() << '\n'; return 1; }
+    table << "symbol\tentry\tpolicy\n";
+    for (const auto &name : entries) {
+      Function *function = module->getFunction(name);
+      StringRef symbol = entrySource(*function);
+      if (symbol.empty()) symbol = function->getName();
+      table << symbol << '\t' << name << '\t'
+            << (statics.count(symbol.str()) ? "static" : "global") << '\n';
+    }
+    table.flush();
+    if (table.has_error()) { errs() << "entry table write failed\n"; return 1; }
   }
   raw_fd_ostream output(Output, ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }
