@@ -24,6 +24,13 @@ A JSON configuration supplies:
   the final cut; the guest receives their directory as `UNIFIED_FIELD_DECLS`.
   The raw tracepoint hook currently has no generated native kfunc set, so its
   authority report retains source bodies for those calls.
+- `prepare_unified.py --build-btf-tools` builds that same splitter and BTF
+  inventory executable without enabling the provisional authority re-cut.
+  Native-bound rounds use this mode: inventorying the final image must not
+  silently change which per-function units are compiled. The earlier filter
+  retained large native callee closures and reduced one build to 150 objects
+  instead of the full-cut 743. `--build-cut-authority` remains an explicit
+  selection of that separate experiment.
 - Optional `provider_coverage` (with `cut_authority`) points to a prior
   matching-image coverage TSV or direct guest verdict table. A guest
   `verified=pass` implies a built object. After the native authority cut,

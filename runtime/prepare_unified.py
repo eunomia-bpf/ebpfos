@@ -60,8 +60,11 @@ def prepare(args):
         program_type = 'TRACING'
     build = args.build.resolve()
     build.mkdir(parents=True, exist_ok=True)
-    if not args.build_cut_authority and not args.splitter:
-        raise ValueError('--splitter is required without --build-cut-authority')
+    build_tools = args.build_cut_authority or args.build_btf_tools
+    if not build_tools and not args.splitter:
+        raise ValueError('--splitter is required without --build-btf-tools or --build-cut-authority')
+    if args.build_cut_authority and not program_type:
+        raise ValueError('--build-cut-authority requires --program-type')
     revision = subprocess.check_output(['git', 'rev-parse', args.revision], cwd=ROOT, text=True).strip()
     # Copy whole committed files. Never interpret or edit source/IR text.
     def copy(source, name):
@@ -154,9 +157,7 @@ def prepare(args):
                                '--image', inputs['image'], '--component',
                                '--libbpf', inputs['libbpf_static'],
                                '--work', str(build / 'load-guest')]
-    if args.build_cut_authority:
-        if not program_type:
-            raise ValueError('--build-cut-authority requires --program-type')
+    if build_tools:
         source_root = Path('cut-authority-src/tools')
         for source in ('componentizer/imports/cut_authority.cpp',
                        'ownership/btf_model.cpp', 'ownership/btf_model.h',
@@ -189,12 +190,13 @@ def prepare(args):
                             '-o', authority, *flags, '-std=c++17',
                             '-l:libbpf.so.1', '-lelf', '-lz'],
                            stdout=log, stderr=log, check=True)
-        cfg.update(splitter=str(splitter), cut_authority=str(authority),
-                   program_type=program_type)
+        cfg['splitter'] = str(splitter)
+    if args.build_cut_authority:
+        cfg.update(cut_authority=str(authority), program_type=program_type)
         if args.field_ownership:
             cfg['field_ownership'] = str(args.field_ownership.resolve())
-    elif args.program_type or args.field_ownership:
-        raise ValueError('--program-type and --field-ownership require --build-cut-authority')
+    elif args.field_ownership:
+        raise ValueError('--field-ownership requires --build-cut-authority')
     # Other lowering can make a native data import dead.  Delete the dead
     # instructions first, then its unused IR declaration before BPF codegen.
     cfg['steps'].append({'stage': 'lower', 'plugins': [plugin('machine')],
@@ -224,6 +226,8 @@ if __name__ == '__main__':
                         help='native ABI baseline (default), narrow scalar slot, or typed export with tracing load entry')
     parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))
     parser.add_argument('--build-cut-authority', action='store_true')
+    parser.add_argument('--build-btf-tools', action='store_true',
+                        help='build splitter and BTF inventory tools without authority filtering')
     parser.add_argument('--program-type', choices=('SYSCALL', 'RAW_TRACEPOINT', 'TRACING'))
     parser.add_argument('--field-ownership', type=Path)
     prepare(parser.parse_args())
