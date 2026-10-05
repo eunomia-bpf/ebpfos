@@ -377,6 +377,18 @@ static void owned_pointer_calls(void)
     require(counted.invocation_entries == 2 && !counted.active_invocations, "owned old bundle drained");
     printf("S_SLOT_OWNED_LIFECYCLE_PASS epoch=7 old_entries=2 active_at_publication=1 drain_ns=%llu closed=EAGAIN rollback=ESTALE refcount_balanced=1 active=0\n",
            (unsigned long long)drain_ns);
+    for (unsigned mode = 7; mode <= 8; mode++) {
+        struct provider wrong = load(mode == 7 ? "/owned-wrong-map.o" : "/owned-wrong-map-fault.o", 1);
+        require(!publish_at(&wrong, S_SLOT_OBJECT + 5, mode, mode + 1), "wrong-result channel publish");
+        request.mode = mode;
+        require(!ioctl(device, S_SLOT_OWNED_POINTER_CHECK, &request),
+                "wrong-result channel faults, preserves first fault and balances references");
+        counted = info(&wrong);
+        require(counted.invocation_entries == 1000 && !counted.active_invocations,
+                "wrong-result channel invocation accounting");
+        printf("S_SLOT_OWNED_CHANNEL_FAULT_PASS mode=%u calls=1000 fault=%s refcount_balanced=1 active=0 fallbacks=0\n",
+               mode, mode == 7 ? "EPROTO" : "EIO");
+    }
     negative_load("/owned-borrowed.o", "referenced", "owned-borrowed");
     negative_load("/owned-leak.o", "Unreleased reference", "owned-leak");
 }

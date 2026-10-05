@@ -52,7 +52,7 @@ cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 sha256sum "$work/bzImage" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
-for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault context-hold context-next context-fault owned-return owned-omit owned-fault owned-recapture owned-step owned-hold owned-borrowed owned-leak; do
+for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault context-hold context-next context-fault owned-return owned-omit owned-fault owned-recapture owned-step owned-hold owned-borrowed owned-leak owned-wrong-map owned-wrong-map-fault; do
     case "$mode" in
         provider) flags= ;;
         linked) flags=-DS_SLOT_LINKED ;;
@@ -86,6 +86,8 @@ for mode in provider linked hold next parent recursive step-subprogram aggregate
         owned-hold) flags='-DS_SLOT_OWNED_RETURN -DS_SLOT_OWNED_HOLD' ;;
         owned-borrowed) flags='-DS_SLOT_OWNED_RETURN -DS_SLOT_OWNED_BORROWED' ;;
         owned-leak) flags='-DS_SLOT_OWNED_RETURN -DS_SLOT_OWNED_LEAK' ;;
+        owned-wrong-map) flags='-DS_SLOT_OWNED_RETURN -DS_SLOT_OWNED_WRONG_MAP' ;;
+        owned-wrong-map-fault) flags='-DS_SLOT_OWNED_RETURN -DS_SLOT_OWNED_WRONG_MAP -DS_SLOT_OWNED_FAULT' ;;
     esac
     clang -target bpf -mcpu=v3 -O2 -g $flags \
         -c "$root/experiments/s-composed-perf/slot-program.bpf.c" -o "$work/root/$mode.o"

@@ -17,6 +17,94 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Pointer-result channel publication and faults (2026-10-05)
+
+Kernel **`4bce8dbbb`** skips error-valued stock map field records when selecting the native
+pointer-result channel. A scalar map with an eight-byte value can legitimately
+have `ERR_PTR(-EINVAL)` as its record. The previous scan checked only NULL;
+adding an unrelated scalar map to a stock-admitted pointer entry crashed
+publication. After that fix, the same fixture published but a call to the
+pointer-result service with that scalar map silently returned a successful
+native NULL placeholder. The service now records **EPROTO** through the
+existing active-run-context, first-fault recorder. Typed exit releases the
+unconsumed selected-channel reference. An earlier EIO remains EIO; no faulting
+body is replayed by the oracle. Stock pointer-store and reference verification,
+entry ABI, epochs, gate, drain and rollback are unchanged.
+
+**R / I:** continue using the [published typed export binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+No entry-format change is needed. The pointer service must receive the exact
+publication-selected channel, including for NULL results. Extra scalar maps
+are allowed and ignored by channel selection. The LLVM emitter still owns
+code generation; no deleted generator is restored or called.
+
+Raw four-vCPU KVM results are under
+`results/s-result-channel-fault-20261005/`: `before/` records the publication
+crash, and `publication-only/` records the false success
+`expected=-71 error=0 actual=NULL`. The final `after/` run and `evidence/`
+record the corrected runtime, compiler, image and stock verifier identity.
+**Correctness:** Linux **7.1.8 #69**, LLVM **18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO, four-vCPU / 3 GiB KVM, HPET. All **42 positive fixture
+loads** and five expected stock rejections pass. The two new wrong-channel
+providers pass **1,000 calls each**, including NULL/non-NULL results, balanced
+`usage` and `rcu_users`, first-fault preservation, exact entry counts and zero
+active leases. Both native typed backends pass **262,144 concurrent calls**
+each; prior pointer, aggregate/scalar argument, checkpoint, recursion, fault,
+statistics and lifecycle checks still pass. Referenced-result drain is
+**203.886 ms**, closed gate EAGAIN, stale publication ESTALE. No ordinary
+fixture load/attach failure or native fallback occurs. Opaque call storage is
+still **224 bytes**, derived from matching runtime BTF.
+
+Image SHA-256:
+`c19235851430776b8b72cfd9f9e91b3c68ce1f06ed40d2e596e208fbb79bed09`.
+The stock verifier source SHA-256 is unchanged:
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`.
+Images/IR stay under `.build`, reusing one source/build pair. Completed raw
+results may be compressed in place as `s-result-channel-fault-20261005.tar.gz`.
+
+**Per-call timing on this image:** `timing/`, HPET confirmed before and after
+each group, paired 16,384/32,768 calls in eight independently checked
+2,048/4,096-call sub-batches, two warmups and 31 retained pairs. Median slopes
+are shown below. Isolated stages are **not additive path attribution**.
+
+| Path / isolated stage | Median ns/call | p10–p90 |
+| --- | ---: | ---: |
+| Native diagnostic body | 7.221 | 5.111–10.239 |
+| Linked compiled diagnostic body | 5.635 | 1.140–7.321 |
+| Native lease, checked global export | 29.565 | 20.212–41.129 |
+| Native lease, checked context root | 45.715 | 38.781–56.665 |
+| Gate / epoch lease | 9.858 | 4.443–13.602 |
+| Stock callbacks, indirect | 4.927 | -3.563–7.966 |
+| Stock callbacks, direct | 4.890 | 0.906–9.915 |
+| Invocation accounting | 10.657 | 4.565–15.092 |
+| Step scope | 5.907 | 3.243–9.064 |
+| Stock JIT entry | 4.235 | 0.535–11.760 |
+
+Scheduling noise can make individual paired slopes negative. The tiny linked
+body differs from the historical Linux-callee **13–14 ns** control; this is
+not an equal-work replacement of that measurement. Call-site patch/jump,
+argument staging and return are included in full-path timings, not separately
+isolated here. This correctness change moves an observed publication crash
+and exit-zero protocol failure to successful publication and explicit
+EPROTO; it claims **no performance improvement**. The previous averaged
+context medians were 43.195 and 42.374 ns on another image/run; this unpaired
+45.715 ns sample does not establish a regression or gain.
+
+Archived **976/1,031** signature models remain accepted (**+0**); 28 non-struct
+pointer results, nine aggregate returns and 18 missing BTF FUNC records remain
+excluded. Model acceptance is not verification or composed execution. The
+latest completed matching-image R round is **730 emitted / 12 admitted /
+12 substituted / 12 BusyBox-exercised**, 1,241 compiled calls, 17 native
+fallbacks in `sigaction_compat_abi`, byte-identical output and first divergence
+-1. Its main running metric excludes that fallback function: **11/993**.
+The raw completed-round report is in
+`results/m2-repin-a306-20261005.tar.gz`, member
+`m2-repin-a306-20261005/r-5ed-composed/report/summary.json`, and the guest in
+`results/r-unified-5ed-20261005.tar.gz`. All twelve accepted providers loaded
+and bound; accepted-set load/attach failures are zero. This L1 correction adds
+**+0** running BusyBox functions. The current **1,020-function a306** cohort
+has no completed full composed round. Its 12 d93 cross-image reload admissions
+include known KOperation-ID drift and are not a safe running count.
+
 ### Skip empty pointer cleanup in scalar scopes (2026-10-05)
 
 Kernel **`a306306fe`** removes empty pointer cleanup/transfer calls from

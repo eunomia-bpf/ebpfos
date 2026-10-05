@@ -12,6 +12,15 @@ struct {
     unsigned *key;
     struct owned_result *value;
 } ebpfos_result __attribute__((section(".maps"), used));
+#ifdef S_SLOT_OWNED_WRONG_MAP
+/* A valid service argument, but not the published typed-result channel. */
+struct {
+    int (*type)[6];
+    int (*max_entries)[1];
+    unsigned *key;
+    unsigned long long *value;
+} wrong_result __attribute__((section(".maps"), used));
+#endif
 static void *(*lookup)(void *, const void *) = (void *)1;
 static void *(*kptr_xchg)(void *, void *) = (void *)194;
 static struct task_struct *(*current_task)(void) = (void *)158;
@@ -56,7 +65,14 @@ __attribute__((section("fentry/s_slot_owned_return_body"), used)) int s_slot_pro
         }
 #endif
 #ifndef S_SLOT_OWNED_OMIT
+#ifdef S_SLOT_OWNED_WRONG_MAP
+#ifdef S_SLOT_OWNED_FAULT
+        bpf_ebpfos_component_fault(-5);
+#endif
+        bpf_ebpfos_component_pointer_result((void *)&wrong_result, (void *)0);
+#else
         bpf_ebpfos_component_pointer_result((void *)&ebpfos_result, (void *)0);
+#endif
 #endif
     }
 #ifdef S_SLOT_OWNED_FAULT

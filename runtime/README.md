@@ -307,6 +307,16 @@ every entry, including step re-entry. The scalar result service is excluded
 for pointer-return prototypes, and this pointer service is excluded for
 scalar and raw-context providers. No scalar bits become pointer authority.
 
+A pointer-result call must name the publication-selected map, even when
+returning NULL. A different valid map records `-EPROTO` on the active native
+lease; an earlier fault takes precedence. Typed exit then releases any
+reference left in the selected channel and the caller discards the placeholder
+return without replay. Channel selection skips NULL and error-valued stock
+BTF field records: unrelated scalar maps are not result channels.
+The binding recipe and matching-BTF call storage are unchanged. The focused
+four-vCPU KVM reproduction and corrected ownership oracle are in
+[S's report](../experiments/s-composed-perf/README.md#pointer-result-channel-publication-and-faults-2026-10-05).
+
 Borrowed pointer lifetime remains the native caller/contract's responsibility.
 For a **stock-referenced** result, use the same map shape with `kptr` instead
 of `kptr_untrusted`. The field must resolve to the native return's exact

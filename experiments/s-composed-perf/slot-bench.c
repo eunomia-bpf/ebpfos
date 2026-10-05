@@ -242,8 +242,15 @@ static int owned_pointer_check(unsigned mode)
         /* Negative exit owns and releases the result; never dereference,
          * release or replay that abandoned native return value.
          */
-        if (mode == 2) {
-            if (error != -EIO) { error = -EILSEQ; break; }
+        if (mode == 2 || mode == 7 || mode == 8) {
+            int expected_error = mode == 7 ? -EPROTO : -EIO;
+            if (error != expected_error) {
+                pr_err("S_SLOT_OWNED_FAULT_FAIL mode=%u call=%u expected=%d error=%d actual=%px usage_balanced=%u rcu_balanced=%u\n",
+                    mode, n, expected_error, error, actual,
+                    refcount_read(&current->usage) == before,
+                    refcount_read(&current->rcu_users) == rcu_before);
+                error = -EILSEQ; break;
+            }
             error = 0;
         } else {
             if (error) break;
