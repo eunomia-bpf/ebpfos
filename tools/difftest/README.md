@@ -276,6 +276,15 @@ COMPOSED_IMAGE=.build/lk-component-linker/bundle/image.bzImage \
 override the build, composed image, provider dir and output dir. Exit status 0
 = `DIFTTEST_COMPOSED_PASS` (every shape composed with identical output).
 
+The providers and the image are a matched pair, not interchangeable: the
+`edca11712467dd8e` route image (built with the repo-local
+`kernel/ebpfos/function_route.c` and its uninstrumented generated typed stubs)
+selects all 30 providers, while an L1 canonical image selects only the one
+provider whose namespaced extern it happens to export. A peer rebuild that
+replaces or deletes `bundle/image.bzImage` invalidates the run until the route
+image is rebuilt; the failure is a missing `bpf_ebpfos_function_arg_shared_*`
+extern in the guest BTF, not a differential mismatch.
+
 The generic ops generator is mid-port to C++: `bf36c005` removed the Python
 `tools/componentizer/package/build.py` and `arch/ebpf/compile-source.py` that
 `experiments/modules/batch/run.py` still invokes, so today
