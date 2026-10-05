@@ -30,9 +30,9 @@
 - BTF classification of 1,507 imports separates 590 mutable-pointer and
   113 effect-unknown void returns from 728 ambiguous rows. The 80 syscall
   entries are unchanged; raw hook has zero. Raw `results/u-void-authority-20261005/`.
-- Kernel `aa8878771` consumes a generated kfunc include at build time.
-  C++ emitted 80 syscall-hook entries; default and generated object builds
-  passed. Raw: `results/u-kernel-authority-20261005/`.
+- Kernel `aa8878771` consumed 80 generated kfunc entries in a full link.
+  Four-vCPU guest denied ordinary syscall and admitted component
+  `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
 - Slot-form unified checkpoint is 60/1,031 compiler candidates; admitted
   and composed remain unmeasured. A recipe check rejects syscall kfunc
   authority for raw-tracepoint slot entries before building. Raw:

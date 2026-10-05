@@ -224,3 +224,19 @@ Raw reports: `results/u-void-authority-20261005/`. The latest full validated
 slot-form cohort remains **60/1,031 compiler candidates**, with admitted and
 composed counts unmeasured; compiled/admitted/composed movement from this
 classifier change is **0 / unmeasured / unmeasured**.
+
+The generated 80-entry syscall include was also linked into the reused U
+kernel build and booted in a four-vCPU KVM guest. A load-only BPF object
+calls `get_random_u64`, a name present in the C++ generated include. The
+stock verifier rejected the ordinary sleepable syscall program with
+`calling kernel function get_random_u64 is not allowed` (`-EACCES`) and
+admitted the identical object with `BPF_F_EBPFOS_COMPONENT` (load result
+zero). The guest rebooted cleanly. This confirms that the generated BTF ID
+registration reached the running kernel and remained scoped to component
+programs; it does not show execution of the kfunc, a BusyBox component, or
+composition. Raw link and boot logs:
+`results/u-void-authority-20261005/{kernel-link.log,bzimage-build.log}`;
+raw guest and image hash: `results/u-generated-kfunc-final-20261005/`.
+The latest unified cohort still has **60/1,031 compiler candidates**;
+compiled/admitted/composed movement for that cohort is **0 / unmeasured /
+unmeasured**.
