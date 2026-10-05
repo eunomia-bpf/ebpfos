@@ -108,6 +108,44 @@ the canonical BusyBox set; arguments after `--` go to the existing driver.
 In cut mode the adapter supplies its dispatcher to the cut driver, which lowers
 discovered callbacks and one-target native imports together before ABI packing.
 It avoids inserting a second dispatch pass into that stage.
+The cut follows discovered callback and static-adapter target metadata when
+an available target body has no native BTF contract. With the driver's
+`--wide-abi-fallback`, it also retains available targets wider than five
+arguments, including ordinary direct calls. Dispatch calls the retained body
+as a compiled subprogram; the normal ABI passes pack its callers and callee
+together. A declaration without a body still needs its real native provider.
+These fallbacks retain the matching-type candidate universe and native address
+comparisons. They do not remove unsupported candidates.
+
+`--abi-debug-plugin PATH` runs `ebpfos-abi-debug` after packing and internalization. It names missing
+defined-function parameters using their existing debug prototype and retains
+those descriptions for LLVM's BTF emitter. This includes generated result
+pointers. It preserves existing parameter names and never supplies a missing
+type. Without valid names, the kernel rejects the function's BTF; libbpf can
+discard that optional BTF even when the program itself loads.
+It also makes defined-function BTF visibility agree with actual LLVM linkage:
+internalized helpers are private and public entries remain global. Their bodies
+and calls remain visible to the stock verifier.
+
+```sh
+clang++ -fPIC -shared tools/componentizer/abi_debug_pass.cpp \
+  -o .build/i-indirect/abi-debug.so \
+  $(llvm-config --cxxflags --ldflags --libs core passes transformutils) -Wl,-z,defs
+python3 tools/componentizer/test_abi_debug.py \
+  --plugin .build/i-indirect/abi-debug.so --abi-plugin .build/i-indirect/abi-fixed.so
+python3 tools/componentizer/indirect/test_cut_callbacks.py \
+  --splitter .build/i-indirect/split-current-next \
+  --plugin .build/i-indirect/indirect-next.so --abi-plugin .build/i-indirect/abi-fixed.so
+```
+
+The diagnostic [`normalize-btf-parameters.py`](../../../experiments/i-indirect/normalize-btf-parameters.py)
+retrofits missing definition parameter names into frozen objects so a
+metadata-only correction can be measured without recompiling their code.
+Its `--linkage` option also uses actual ELF function visibility for BTF linkage.
+It is experiment orchestration, not the product LLVM pass. It preserves all
+other ELF sections, existing type IDs and string offsets. Emission through
+LLVM can reorder type IDs; the execution fixture compares function type graphs
+and verifies both forms against the stock kernel.
 The adapter is experimental orchestration, not a new verifier or interpreter.
 `experiments/i-indirect/rerun.py` instead reuses a completed canonical control's
 frozen compiler plugins, splitter and preflight exclusions. This avoids keeping

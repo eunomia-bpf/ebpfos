@@ -1091,3 +1091,81 @@ under `results/i-import-abi-20261004/`.
 Measured movement against the paired Step 17 baseline: **+3 compiled /
 +1 admitted / +0 composed**. No new composed BusyBox run or workload D_L
 result is claimed. Arena compatibility provides isolation, not verification.
+
+
+## Step 19: emit valid ABI parameter descriptions and actual function visibility
+
+The generic `ebpfos-abi-debug` LLVM pass names missing defined-function
+parameters using their existing debug prototype, including generated result
+pointers. It retains those descriptions for LLVM's BTF emitter without inventing
+missing types or pointer authority. It also synchronizes BTF function visibility
+with actual LLVM linkage after internalization: private helpers stay private,
+public entries stay global. Their full bodies and calls remain available to the
+stock verifier, with private members checked in caller context as specified in
+`docs/design.md`. The indirect census adapter enables it through
+`--abi-debug-plugin` after packing and internalization.
+
+Without the generated parameter names, the stock kernel rejects some function
+BTF and libbpf can discard that optional metadata while still loading the code.
+Names alone expose a second emission bug: internalized ELF LOCAL helpers still
+have BTF GLOBAL linkage from their source-level debug scope. The names-only
+control loses two admissions; actual visibility restores both. Neither rule
+changes instructions, prototypes, source types or verifier semantics.
+
+The host emission diagnostic checks a real generated result pointer, static
+helper and public entry, idempotence and unchanged executable bytes. The actual
+compiler-adapter emission of cohort entry `shmem_parse_monolithic` matches the
+frozen correction's function type graphs and executable bytes, and passes the
+stock verifier in four-vCPU KVM. The six-case execution fixture also passes with
+valid object BTF (`fd=3`) for both product LLVM emission and the frozen correction;
+the control loaded with rejected optional object BTF (`fd=-22`). The fixture's
+function type graphs and executable bytes match between corrected forms.
+
+The full-cohort metadata measurement uses diagnostic
+`normalize-btf-parameters.py` on the same frozen objects. Its optional `--linkage`
+uses actual ELF symbol visibility; it preserves all other ELF section payloads,
+existing type IDs, source types and string offsets. This is experiment
+orchestration for measuring the emission rule, not the production compiler pass.
+
+All three variants load all **824 compiled objects** from the same 1,031-root
+cut in eleven completed four-vCPU KVM batches each:
+
+| Variant | Compiled | Admitted | Static-map linkage | Bad map relocation | Missing extern BTF at open / load |
+|---|---:|---:|---:|---:|---:|
+| Step 18 control | 824 | 162 | 0 | 0 | 13 / 16 |
+| Parameter names only (diagnostic) | 824 | 160 | 0 | 0 | 13 / 16 |
+| Parameter names and actual linkage | 824 | 163 | 0 | 0 | 13 / 16 |
+
+The complete correction gains `proc_pident_lookup`: the control rejects its
+call to `get_pid_task` with "Caller passes invalid args" while describing that
+private ELF helper as BTF GLOBAL. Correct BTF STATIC linkage checks its unchanged
+body in the caller's actual context and admits the program. No control admission
+is lost. The names-only losses `shmem_parse_monolithic` and `vfree` are restored.
+Their first failures and the full raw verifier logs remain in the decision tables;
+valid metadata can change a first diagnostic while later barriers still reject
+other functions. Native-kfunc permission first failures move **342 → 346**;
+unsupported-call-ABI first failures move **32 → 26**. These are first barriers,
+not exclusive causes or evidence that native effects executed.
+
+The image, LLVM/native compiler and frozen loader identities are those in Step 18.
+The actual guest identifies Linux **7.1.8 #3 SMP PREEMPT**, built Oct 4
+14:27:41 UTC 2026; it uses the stock verifier and the unchanged 1,000,000
+instruction limit. The boot image hash above identifies the measured kernel.
+The source candidate inventory remains **218 sites / median 16 / maximum 1,370**;
+metadata does not alter candidate discovery or emitted calls. The diagnostic
+checks every non-BTF ELF section for byte identity, so the **zero callx / zero
+undefined __SCT__** audit applies to all three variants. Names-only and complete
+corrections and their changed parameters/linkages are recorded separately.
+
+Raw evidence is under `results/i-import-abi-20261004/`, including
+`full-paired-summary.json`, all three decision tables, `candidate-summary.json`,
+`instruction-audit.json`, the real compiler-adapter entry diagnostic, and fixture
+KVM output. Disposable IR, assembly, rootfs and initramfs outputs are removed;
+completed raw logs and emitted objects are archived in
+`results/i-import-abi-20261004.tar.gz` after the run.
+
+Measured movement for this metadata rule: **+0 compiled / +1 admitted /
++0 composed** against Step 18. Across both steps versus the matched Step 17
+baseline: **+3 compiled / +2 admitted / +0 composed**, ending at
+**824 compiled / 163 admitted**. There is no new composed BusyBox run or D_L
+measurement. Arena compatibility provides isolation, not verification.

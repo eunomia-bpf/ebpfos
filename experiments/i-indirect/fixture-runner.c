@@ -99,6 +99,7 @@ int main(void) {
       bpf_program__set_log_level(program, 1);
     }
     error = bpf_object__load(object);
+    printf("INDIRECT_BTF fd=%d\n", bpf_object__btf_fd(object));
     printf("INDIRECT_LOAD case=%u status=%d\nVERIFIER_LOG_BEGIN\n%s\nVERIFIER_LOG_END\n",
         i, error, verifier_log);
     if (error) return 1;

@@ -23,6 +23,8 @@ def main():
     parser.add_argument('--component-exports', type=Path)
     parser.add_argument('--native-globals-plugin', type=Path,
                         help='bind native linker-section globals before dispatch and ABI lowering')
+    parser.add_argument('--abi-debug-plugin', type=Path,
+                        help='describe generated ABI parameters before LLVM BTF emission')
     parser.add_argument('--driver-revision', required=True)
     parser.add_argument('--canonical', action='store_true')
     parser.add_argument('driver_args', nargs=argparse.REMAINDER)
@@ -31,6 +33,8 @@ def main():
     args = parser.parse_args()
     if args.native_globals_plugin and args.dispatch_stage != 'pre-abi':
         parser.error('native global binding must run before ABI lowering and optimization')
+    if args.abi_debug_plugin and args.dispatch_stage != 'pre-abi':
+        parser.error('ABI debug descriptions require the pre-ABI pipeline')
     driver_args = args.driver_args
     if driver_args and driver_args[0] == '--':
         driver_args = driver_args[1:]
@@ -55,6 +59,14 @@ def main():
     exec(compile(source, module.__file__, 'exec'), module.__dict__)
     driver_command = module.command
     def command(argv, log, env=None, timeout=120):
+        argv = list(argv)
+        if args.abi_debug_plugin and str(argv[0]) == 'opt':
+            passes = next((i for i, option in enumerate(argv)
+                           if str(option).startswith('-passes=') and
+                           'internalize' in str(option)), None)
+            if passes is not None:
+                argv[passes] = str(argv[passes]) + ',ebpfos-abi-debug,verify'
+                argv.insert(1, '-load-pass-plugin=' + str(args.abi_debug_plugin.resolve()))
         rc = driver_command(argv, log, env, timeout)
         # LLVM's assembly fallback can leave hundreds of MB per broad
         # dispatch. Once MC finishes, keep its diagnostics and object instead.
@@ -126,6 +138,11 @@ def main():
                           if str(option).startswith('-passes='))
             argv[passes] = '-passes=ebpfos-native-globals,' + str(argv[passes])[8:]
             argv.insert(1, '-load-pass-plugin=' + str(args.native_globals_plugin.resolve()))
+        if args.abi_debug_plugin:
+            passes = next(i for i, option in enumerate(argv)
+                          if str(option).startswith('-passes='))
+            argv[passes] = str(argv[passes]) + ',ebpfos-abi-debug,verify'
+            argv.insert(1, '-load-pass-plugin=' + str(args.abi_debug_plugin.resolve()))
         lowering_env = dict(env or os.environ,
                             EBPFOS_NATIVE_ADDRESSES=str(args.native_addresses.resolve()),
                             U_BOUND_PAIRS=value('--bound-pairs'))
@@ -144,6 +161,8 @@ def main():
             'driver_revision': args.driver_revision, 'dispatch_stage': args.dispatch_stage,
             'native_globals_plugin': (str(args.native_globals_plugin.resolve())
                                       if args.native_globals_plugin else None),
+            'abi_debug_plugin': (str(args.abi_debug_plugin.resolve())
+                                 if args.abi_debug_plugin else None),
         }, indent=2) + '\n')
         annotated.unlink(missing_ok=True)
 
