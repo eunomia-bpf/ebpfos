@@ -1070,9 +1070,9 @@ Assigned first barriers remain **static-map linkage 0 → 0; bad native-data
 relocation 0 → 0**. Missing extern BTF at **open moves 25 → 13** as invalid
 synthetic wide native imports are replaced by available original bodies or
 expose genuine compiler failures. Missing extern BTF at **load remains 16**;
-these are separate first-diagnostic categories. Of the 13 open-time rows,
-remaining native globals or body-less native calls still require real metadata
-or a valid provider. No unavailable type is guessed.
+these are separate first-diagnostic categories. All 13 remaining open-time rows name three native globals: `phys_base`,
+`init_top_pgt` and `__per_cpu_start`. They still require real metadata or a
+valid provider. No unavailable type is guessed.
 
 The original source-owner inventory remains **218 sites in 142 root owners,
 64,658 candidate edges, median 16 and maximum 1,370**. It includes failed
@@ -1169,3 +1169,10 @@ Measured movement for this metadata rule: **+0 compiled / +1 admitted /
 baseline: **+3 compiled / +2 admitted / +0 composed**, ending at
 **824 compiled / 163 admitted**. There is no new composed BusyBox run or D_L
 measurement. Arena compatibility provides isolation, not verification.
+
+
+Storage follow-up: the completed archive was read back and checked for all
+824 objects and eleven KVM guest logs per variant, plus the exact paired
+summary, before redundant directory copies were removed. The live directory
+is now a compact index with summaries, tables, exact inputs and the small
+execution fixture. Per-case logs and emitted objects are in the archive.
