@@ -11,6 +11,7 @@ __anon_vma_prepare	4	struct:anon_vma,struct:anon_vma_chain,struct:list_head,stru
 __cleanup_sighand	1	struct:sighand_struct
 __common_interrupt	0	<unassigned>
 __d_alloc	1	struct:dentry
+__d_free	0	<unassigned>
 __d_instantiate	3	struct:dentry,struct:hlist_node,struct:inode
 __d_lookup	0	<unassigned>
 __d_lookup_rcu	0	<unassigned>
@@ -205,6 +206,7 @@ calculate_sigpending	0	<unassigned>
 call_function_single_prep_ipi	0	<unassigned>
 call_proc_get_link	1	struct:task_struct
 call_rcu	3	struct:callback_head,struct:rcu_data,struct:rcu_node
+call_timer_fn	0	<unassigned>
 can_vma_merge_left	0	<unassigned>
 can_vma_merge_right	0	<unassigned>
 cap_bprm_creds_from_file	4	struct:cpu_vfs_cap_data,struct:cred,struct:linux_binprm,struct:task_struct
@@ -250,6 +252,7 @@ cputime_adjust	1	struct:prev_cputime
 create_elf_tables	1	struct:linux_binprm
 create_init_stack_vma	2	struct:timespec64,struct:vm_area_struct
 create_pipe_files	3	struct:file,struct:inode,struct:pipe_inode_info
+crng_fast_key_erasure	0	<unassigned>
 crng_make_state	1	struct:crng
 current_save_fsgs	1	struct:task_struct
 current_time	1	struct:timespec64
@@ -272,6 +275,8 @@ d_splice_alias_ops	0	<unassigned>
 d_walk	0	<unassigned>
 deactivate_super	0	<unassigned>
 default_send_IPI_single_phys	0	<unassigned>
+delayed_put_pid	0	<unassigned>
+delayed_put_task_struct	0	<unassigned>
 delayed_uprobe_remove	1	struct:list_head
 dentry_free	0	<unassigned>
 dentry_needs_remove_privs	0	<unassigned>
@@ -476,12 +481,13 @@ hrtimer_setup	0	<unassigned>
 hrtimer_start_range_ns	4	struct:hrtimer,struct:hrtimer_clock_base,struct:hrtimer_cpu_base,struct:timerqueue_linked_node
 hrtimer_try_to_cancel	0	<unassigned>
 hrtimer_update_next_event	1	struct:hrtimer_cpu_base
+i_callback	0	<unassigned>
 igrab	0	<unassigned>
 in_group_p	0	<unassigned>
 inc_rlimit_get_ucounts	1	struct:ucounts
 init_dl_entity	1	struct:sched_dl_entity
 init_file	2	struct:cred,struct:file
-init_once.15495	1	struct:proc_inode
+init_once.15496	1	struct:proc_inode
 inode_init_always_gfp	1	struct:inode
 inode_init_owner	1	struct:inode
 inode_io_list_del	2	struct:inode,struct:list_head
@@ -669,6 +675,7 @@ pid_revalidate	0	<unassigned>
 pid_vnr	0	<unassigned>
 pidfs_add_pid	2	struct:pcpu_gen_cookie,struct:pid
 pidfs_exit	2	struct:pid,struct:pidfs_attr
+pidfs_free_pid	0	<unassigned>
 pidfs_remove_pid	0	<unassigned>
 pipe_lock	0	<unassigned>
 pipe_release	2	struct:inode,struct:pipe_inode_info
@@ -687,6 +694,7 @@ prepend_path	1	struct:prepend_buffer
 proc_alloc_inode	2	struct:proc_inode,struct:super_block
 proc_evict_inode	1	struct:super_block
 proc_exe_link	0	<unassigned>
+proc_free_inode	1	struct:super_block
 proc_invalidate_siblings_dcache	1	struct:hlist_node
 proc_pid_evict_inode	2	struct:hlist_node,struct:proc_inode
 proc_pid_get_link	0	<unassigned>
@@ -702,12 +710,14 @@ proc_root_lookup	1	struct:proc_dir_entry
 proc_self_get_link	2	struct:delayed_call,struct:inode
 proc_tgid_base_lookup	1	struct:inode
 process_echoes	1	struct:n_tty_data
+process_timeout	0	<unassigned>
 pte_alloc_one	2	struct:page,struct:ptdesc
 pte_offset_map_lock	0	<unassigned>
 pte_offset_map_rw_nolock	0	<unassigned>
 ptep_clear_flush	0	<unassigned>
 ptrace_may_access	0	<unassigned>
 put_arg_page	0	<unassigned>
+put_cred_rcu	0	<unassigned>
 put_files_struct	0	<unassigned>
 put_fs_context	1	struct:fs_context
 put_pid	0	<unassigned>
@@ -727,6 +737,7 @@ rcu_accelerate_cbs	0	<unassigned>
 rcu_advance_cbs	0	<unassigned>
 rcu_core	4	struct:callback_head,struct:rcu_cblist,struct:rcu_data,struct:task_struct
 rcu_core_si	0	<unassigned>
+rcu_free_slab	0	<unassigned>
 rcu_gp_cleanup	2	struct:rcu_node,struct:task_struct
 rcu_gp_fqs_loop	3	struct:rcu_data,struct:swait_queue,struct:task_struct
 rcu_gp_init	2	struct:rcu_node,struct:task_struct
@@ -790,7 +801,7 @@ set_next_task_idle	2	struct:rq,struct:task_struct
 set_normalized_timespec64	1	struct:timespec64
 set_personality_64bit	3	struct:pt_regs,struct:task_struct,struct:thread_info
 set_pte_range	0	<unassigned>
-set_root.14224	1	struct:nameidata
+set_root.14225	1	struct:nameidata
 set_task_max_allowed_capacity	1	struct:task_struct
 set_tracefs_inode_owner	1	struct:inode
 setattr_copy	1	struct:inode
