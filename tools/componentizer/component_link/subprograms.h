@@ -5,6 +5,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
+#include "parameter_debug.h"
 
 namespace component_link {
 // LLVM private symbols may be omitted from ELF. Libbpf needs a FUNC symbol at
@@ -21,6 +22,7 @@ inline bool finalizeSubprograms(llvm::Module &module) {
       changed = true;
     }
     if (auto *scope = function.getSubprogram()) {
+      changed |= normalizePrivateParameters(function);
       // ABI lowering can add a parameter to an existing debug signature. The
       // kernel requires every defined FUNC parameter to have a name, including
       // static functions. Preserve the producer's type and existing variables.

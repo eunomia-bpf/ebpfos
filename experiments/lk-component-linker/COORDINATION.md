@@ -1,5 +1,26 @@
 # LK integration contract
 
+**R/U/I/M3/S optimized-BTF handoff (2026-10-05):** C++ return packing
+records its generated result pointer against its SSA value. The shared C++
+private-parameter correction runs before packing if DAE already ran and in
+the late component finalizer afterward. Exact producer types survive;
+missing/fragment/conflicting descriptions and public contracts remain
+unresolved/unchanged. Executable sections and non-debug LLVM are identical
+across old/current; either partial fix leaves the wrong two-argument BTF.
+The real full-O2 scope fixture now retains its actual one-pointer helpers.
+Regression, intrinsic/record, repeated-object, import-BTF and ABI controls
+pass, including 200,000 wide-frame host comparisons. The new test is in the
+host aggregate; no full aggregate rerun is claimed. Canonical 09ec/#1 KVM:
+**2 loaded / 6 admitted fixtures / global entries 2, static members 4 /
+verification 370+311 us**. Old optional BTF is discarded, two programs still
+load, inventory then aborts: no measured admission gain. Unchanged #108 KVM:
+**2/6 / 48 comparisons / exactly 96 counted native transitions / 840+331 us**.
+Duplication **1.0**, scope pairs **2** in both positive runs. **Costs unmeasured /
+linked BusyBox composed 0 / gain 0**. General non-sleepable L1 import emission
+and full linked publication remain open. Raw
+`results/lk-parameter-debug-20261005.tar.gz` retains initial failures; own
+completed scratch is removed after archiving. No removed generator called.
+
 **R/U/I/M3/S scope-placement handoff (2026-10-05):** LK's C++ planner and
 `scope-inventory --native-addresses` now recover explicit stock preempt/RCU
 effects from constant `direct-native` inventories with matching symbol

@@ -17,6 +17,7 @@
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/Local.h"
+#include "component_link/parameter_debug.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -390,6 +391,9 @@ public:
 
     for (Function *old : candidates) {
       Type *resultType = old->getReturnType();
+      // DAE may already have removed source inputs before this ABI pass.
+      // Renumber proven private formals before adding the output parameter.
+      component_link::normalizePrivateParameters(*old);
       SmallVector<Type *, 8> parameters;
       for (Argument &argument : old->args())
         parameters.push_back(argument.getType());
@@ -434,6 +438,20 @@ public:
         signature.push_back(pointer);
         source->replaceType(DISubroutineType::get(
             context, DINode::FlagZero, 0, MDTuple::get(context, signature)));
+        // Keep the generated result parameter tied to its actual SSA argument.
+        // Later dead-argument elimination may remove preceding source inputs;
+        // retained parameter numbers alone then describe the old signature.
+        DIBuilder debug(module, true);
+        auto *parameter = debug.createParameterVariable(source, "ebpfos_result",
+            index + 1, source->getFile(), source->getLine(), pointer, false);
+        SmallVector<Metadata *, 8> retained(source->getRetainedNodes().begin(),
+                                           source->getRetainedNodes().end());
+        retained.push_back(parameter);
+        source->replaceRetainedNodes(MDTuple::get(context, retained));
+        debug.insertDbgValueIntrinsic(packed->getArg(index), parameter,
+            debug.createExpression(), DILocation::get(context, 0, 0, source),
+            &*packed->getEntryBlock().getFirstInsertionPt());
+        debug.finalize();
       }
 
       SmallVector<CallInst *, 16> calls;

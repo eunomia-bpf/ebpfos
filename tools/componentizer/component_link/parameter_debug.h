@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "llvm/ADT/DenseMap.h"
+#include "llvm/IR/DebugProgramInstruction.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/Module.h"
+
+namespace component_link {
+// DAE changes a private callable's arguments without renumbering source
+// parameter descriptions. Use whole-value SSA descriptions to retain the
+// producer's types; ambiguous or incomplete descriptions stay unresolved.
+inline bool normalizePrivateParameters(llvm::Function &function) {
+  using namespace llvm;
+  auto *scope = function.getSubprogram();
+  if (!function.hasLocalLinkage() || !scope || !scope->getType() ||
+      function.isVarArg() || function.getMetadata("ebpfos.route.entry") ||
+      function.getMetadata("ebpfos.route.context.entry")) return false;
+  auto signature = scope->getType()->getTypeArray();
+  if (!signature.size() || signature.size() == function.arg_size() + 1) return false;
+  SmallVector<DILocalVariable *> parameters(function.arg_size(), nullptr);
+  DenseMap<DILocalVariable *, Argument *> identities;
+  bool conflict = false;
+  auto observe = [&](DILocalVariable *variable, DIExpression *expression, Value *value) {
+    auto *argument = dyn_cast_or_null<Argument>(value);
+    if (!argument || argument->getParent() != &function || !variable->getArg() ||
+        variable->getScope() != scope || expression->getNumElements()) return;
+    auto [found, inserted] = identities.try_emplace(variable, argument);
+    if (!inserted && found->second != argument) conflict = true;
+    auto *&previous = parameters[argument->getArgNo()];
+    if (previous && previous->getType() != variable->getType()) conflict = true;
+    if (!previous) previous = variable;
+  };
+  for (Instruction &instruction : instructions(function)) {
+    if (auto *value = dyn_cast<DbgValueInst>(&instruction))
+      if (value->getNumVariableLocationOps() == 1)
+        observe(value->getVariable(), value->getExpression(), value->getValue());
+    for (DPValue &value : instruction.getDbgValueRange())
+      if (value.isDbgValue() && value.getNumVariableLocationOps() == 1)
+        observe(value.getVariable(), value.getExpression(), value.getVariableLocationOp(0));
+  }
+  if (conflict) return false;
+  auto matches = [&](DIType *type, Type *valueType) {
+    auto *physical = type;
+    while (auto *derived = dyn_cast_or_null<DIDerivedType>(physical)) {
+      unsigned tag = derived->getTag();
+      if (tag != dwarf::DW_TAG_typedef && tag != dwarf::DW_TAG_const_type &&
+          tag != dwarf::DW_TAG_volatile_type && tag != dwarf::DW_TAG_restrict_type) break;
+      physical = derived->getBaseType();
+    }
+    return physical && (valueType->isIntegerTy() || valueType->isPointerTy()) &&
+        physical->getSizeInBits() == function.getParent()->getDataLayout().getTypeSizeInBits(valueType) &&
+        (valueType->isPointerTy() == (physical->getTag() == dwarf::DW_TAG_pointer_type));
+  };
+  DIType *result = function.getReturnType()->isVoidTy() ? nullptr : signature[0];
+  // Return packing also uses this before replacing an aggregate result with
+  // storage. Retain its existing record description when its physical size
+  // still agrees; never construct a new native record from the LLVM shape.
+  auto *record = dyn_cast_or_null<DICompositeType>(result);
+  bool aggregateResult = function.getReturnType()->isStructTy() && record &&
+      (record->getTag() == dwarf::DW_TAG_structure_type ||
+       record->getTag() == dwarf::DW_TAG_class_type) &&
+      record->getSizeInBits() == function.getParent()->getDataLayout().getTypeSizeInBits(function.getReturnType());
+  if (!function.getReturnType()->isVoidTy() &&
+      !matches(result, function.getReturnType()) && !aggregateResult) return false;
+  SmallVector<Metadata *> types{result};
+  for (Argument &argument : function.args()) {
+    auto *variable = parameters[argument.getArgNo()];
+    auto *type = variable ? variable->getType() : nullptr;
+    if (!matches(type, argument.getType())) return false;
+    types.push_back(type);
+  }
+  DenseMap<DILocalVariable *, DILocalVariable *> variables;
+  auto remap = [&](DILocalVariable *variable) {
+    if (!variable || variable->getScope() != scope || !variable->getArg()) return variable;
+    if (auto found = variables.find(variable); found != variables.end()) return found->second;
+    unsigned index = 0;
+    for (unsigned i = 0; i < parameters.size(); ++i)
+      if (parameters[i] == variable) index = i + 1;
+    // A removed input is still a source variable, but no longer an ABI formal.
+    auto *updated = DILocalVariable::get(function.getContext(), scope,
+        variable->getName(), variable->getFile(), variable->getLine(), variable->getType(),
+        index, variable->getFlags(), variable->getAlignInBits(), variable->getAnnotations());
+    variables[variable] = updated;
+    return updated;
+  };
+  SmallVector<Metadata *> retained;
+  for (DINode *node : scope->getRetainedNodes())
+    retained.push_back(isa<DILocalVariable>(node) ? remap(cast<DILocalVariable>(node)) : node);
+  for (Instruction &instruction : instructions(function)) {
+    if (auto *value = dyn_cast<DbgVariableIntrinsic>(&instruction))
+      value->setVariable(remap(value->getVariable()));
+    for (DPValue &value : instruction.getDbgValueRange())
+      value.setVariable(remap(value.getVariable()));
+  }
+  scope->replaceRetainedNodes(MDTuple::get(function.getContext(), retained));
+  scope->replaceType(DISubroutineType::get(function.getContext(),
+      scope->getType()->getFlags(), scope->getType()->getCC(),
+      MDTuple::get(function.getContext(), types)));
+  return true;
+}
+} // namespace component_link

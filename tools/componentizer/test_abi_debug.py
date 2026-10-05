@@ -104,7 +104,9 @@ __attribute__((section("syscall"))) long entry(long x) {
         for name in ("control", "named", "twice"):
             run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj", out / (name + ".bc"),
                 "-o", out / (name + ".o"))
-        assert ("pair_result", 2) in missing_parameters(out / "control.o")
+        # Return packing now names and tracks its result parameter at origin.
+        # The late ABI pass still repairs private/global callable visibility.
+        assert not missing_parameters(out / "control.o")
         assert not missing_parameters(out / "named.o")
         assert function_linkages(out / "control.o")["original_global"] == 1
         assert function_linkages(out / "named.o")["original_global"] == 0
@@ -115,7 +117,7 @@ __attribute__((section("syscall"))) long entry(long x) {
         assert named[".BTF"][1] == twice[".BTF"][1]
         for name, (header, data) in control.items():
             if header[2] & 4: assert data == named[name][1]
-        print("result argument named; private/global BTF matches callable visibility; idempotent; executable bytes unchanged")
+        print("producer result argument named; private/global BTF matches callable visibility; idempotent; executable bytes unchanged")
 
 
 if __name__ == "__main__":

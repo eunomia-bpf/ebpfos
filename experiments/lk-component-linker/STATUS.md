@@ -1,6 +1,56 @@
 # LK component linker status (2026-10-05)
 
 
+## Keep optimized private signatures accurate in emitted BTF (2026-10-05)
+
+The C++ return-ABI pass now ties its generated result pointer to the actual
+SSA argument, retaining its exact producer DI type and name. The linker’s
+late finalizer renumbers private parameters after LLVM dead-argument
+elimination from whole-value descriptions. It also applies before return
+packing when elimination already ran; the existing wide-frame test exposed
+and now covers a conflicting formal number in that ordering. Missing,
+fragmented or contradictory descriptions remain unresolved, and externally
+linked contracts are untouched. This changes debug metadata only: the four
+paired variants have identical executable section bytes, and the full
+non-debug LLVM modules match. No native authority or verifier change.
+
+The regression exercises real I native cutting, return packing, full O2,
+existing ABI debug visibility and component finalization. Actual binary BTF
+now describes `lk_scope_use` and `lk_rcu_use` with their one surviving result
+pointer; the old producer/finalizer leave two arguments, one unnamed. Either
+partial fix is insufficient. Negative controls, both LLVM debug
+representations, repeated ELF equality and unchanged cached source pass.
+Current-only replay passes. Existing import-BTF and ABI-debug controls pass;
+wide typed frames pass **200,000 host native differential inputs**. The host
+aggregate invokes the new regression; a full aggregate rerun is not claimed.
+Initial build, invalid negative-control and wide-frame failures are retained.
+
+Four-vCPU canonical Linux **7.1.8 #1**, image
+`ff8b34365e7fd70d80f91bef107bd89c498350fdb9c80420bdbb3e9aae776439`,
+LLVM **18.1.3**, libbpf **v1.8**, flags **0**: **2 loaded programs / 6 admitted
+fixture functions**, verification **370 + 311 us**, load wall **7,001,196 ns**.
+Actual function info retains **2 global entries / 4 static ordinary members**,
+6 copies, **duplication 1.0**, **2 joined pairs**. Admission only on this image
+(`CONFIG_NET=n`). The old optimized object also loads two programs after
+libbpf discards invalid optional BTF (`-EINVAL`), then the inventory harness
+fails because function info is absent. Its six source functions are not
+credited as a measured BTF inventory; this establishes no admission gain.
+
+Unchanged four-vCPU Linux **7.1.8-00303-g48cdc9785170 #108**, image
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`:
+**2 loaded / 6 admitted fixtures / 48 CPU 0–3 comparisons / 96 counted native
+transitions** from the actual shared array (type 2). Verification **840 + 331
+us**, load wall **7,832,980 ns**. These are test-run fixtures, not native
+BusyBox substitutions or performance measurements.
+
+**Programs loaded 2 per positive run / admitted fixture functions 6 /
+intra- and cross-component costs unmeasured / linked BusyBox composed 0 /
+BusyBox gain 0.** C++ membership/import/SCC planning remains implemented;
+general non-sleepable L1 import emission and full linked publication remain
+open. No new unified BusyBox count is claimed. Raw
+`results/lk-parameter-debug-20261005.tar.gz`; own completed scratch archived
+and removed. No retired Python producer restored or called.
+
 ## Retain paired-scope placement through native address binding (2026-10-05)
 
 C++ scope placement now reads an exact `direct-native` inventory when the

@@ -568,6 +568,18 @@ keep an effectful import call but substitute its argument for its result.
 The subprogram finalizer reuses named parameters from producer debug intrinsics
 and records before synthesizing missing names; duplicate parameter metadata
 previously crashed normal DWARF code generation. Full BTF types remain intact.
+Return packing also records its generated result pointer with a whole-value
+SSA debug description. After dead-argument elimination, the finalizer uses
+those descriptions to renumber private parameters and retain their producer
+types. Return packing applies the same correction before adding a parameter
+when elimination already ran. Missing, fragmented or conflicting descriptions
+remain unresolved; public entry contracts are not inferred or changed.
+`test-parameter-debug.py --linker LINKER --indirect-plugin I-PLUGIN
+--abi-plugin ABI-PLUGIN --abi-debug-plugin DEBUG-PLUGIN --work BUILD --out
+RESULTS` runs actual packing/O2/finalization and checks binary BTF through
+libbpf, intrinsic/record equivalence, unchanged executable bytes and negative
+controls. Optional paired `--before-abi` and `--before-finalizer` reproduce the
+old invalid BTF and demonstrate why both producer and late correction matter.
 `test-import-returned.py --linker LINKER --splitter U-SPLITTER --btf-versions
 BTF-TOOL --work BUILD --out RESULTS [--before OLD-LINKER]` checks actual host
 replacement results, native-only and native-cut controls, unchanged caches,
