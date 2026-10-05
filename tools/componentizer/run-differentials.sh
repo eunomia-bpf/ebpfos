@@ -161,6 +161,12 @@ clang++ -std=c++17 -fPIC -shared "$here/imports/entry_context.cpp" -o "$host_cpp
 	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 clang++ -std=c++17 -fPIC -shared "$here/imports/machine.cpp" -o "$host_cpp/machine.so" \
 	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+# 5742948e added native_section.h so u-machine-imports sees the preemption
+# storage section; test-preempt-binding.py uses the pre-5742948e machine.cpp as
+# a control that fails to compile bound IR only when the producer binds early.
+git -C "$here/../.." show 5742948e^:tools/componentizer/imports/machine.cpp > "$host_cpp/before-machine.cpp" 2>/dev/null || host_ok=0
+clang++ -std=c++17 -fPIC -shared "$host_cpp/before-machine.cpp" -o "$host_cpp/before-machine.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 clang++ -std=c++17 -fPIC -shared "$here/plan/entry_root/pass.cpp" "$here/plan/entry_root/pointer_graph.cpp" -o "$host_cpp/entry_root.so" \
 	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
 # component_link/subprograms.cpp is the ebpfos-component-subprograms pass that
@@ -250,6 +256,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-scope-effects.py --inventory "$host_cpp/scope-inventory" --out "$host_cpp/out/scope-effects"
 	run_host component_link/test-import-debug.py --linker "$host_cpp/link" --out "$host_cpp/out/import-debug"
 	run_host component_link/test-percpu-binding.py --globals-plugin "$host_cpp/route/route_globals.so" --machine-plugin "$host_cpp/machine.so" --out "$host_cpp/out/percpu-binding"
+	run_host component_link/test-preempt-binding.py --linker "$host_cpp/link" --scope-inventory "$host_cpp/scope-inventory" --globals-plugin "$host_cpp/route/route_globals.so" --machine-plugin "$host_cpp/machine.so" --before-machine "$host_cpp/before-machine.so" --work "$host_cpp/out/preempt-binding-work" --out "$host_cpp/out/preempt-binding"
 	run_host component_link/test-cut-components.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/cut-components"
 	run_host component_link/test-linked-btf.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/linked-btf"
 	run_host component_link/test-collection.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/collection"
