@@ -187,23 +187,27 @@ void *allocation_root(unsigned long n) { return allocate(n, 1, 2, 3, 4, 5); }
         libc.free(memory)
 
     @unittest.skipUnless(os.environ.get('ROUTE_DISPATCH_PLUGIN'), 'set ROUTE_DISPATCH_PLUGIN for dispatch integration')
-    def test_typed_pointer_and_void_fault_boundaries(self):
+    def test_typed_result_and_fault_boundaries(self):
         source = self.work / 'callbacks.c'
         source.write_text("""
 struct item { int count; long payload; };
 struct item *cb_ptr(struct item *p) { return p; }
 void cb_void(struct item *p) { p->count++; }
-void *candidates[] = {(void *)cb_ptr, (void *)cb_void};
+int cb_integer(struct item *p) { return -14; }
+void *candidates[] = {(void *)cb_ptr, (void *)cb_void, (void *)cb_integer};
 int after;
 struct item *pointer_root(struct item *(*callback)(struct item *), struct item *p) {
     struct item *value = callback(p); after++; return value;
 }
 void void_root(void (*callback)(struct item *), struct item *p) { callback(p); after++; }
+int integer_root(int (*callback)(struct item *), struct item *p) {
+    int value = callback(p); after++; return value;
+}
 """)
         run('clang', '-O1', '-g', '-fPIC', '-emit-llvm', '-c', source, '-o', self.work / 'callbacks.bc')
         run('clang', '-O1', '-g', '-c', source, '-o', self.work / 'callbacks.o')
         run('pahole', '-J', self.work / 'callbacks.o')
-        (self.work / 'callback-names').write_text('pointer_root\nvoid_root\n')
+        (self.work / 'callback-names').write_text('pointer_root\nvoid_root\ninteger_root\n')
         env = {**os.environ, 'EBPFOS_ROUTE_BTF': str(self.work / 'callbacks.o'),
                'EBPFOS_ROUTE_COHORT': str(self.work / 'callback-names'),
                'EBPFOS_ROUTE_NATIVE_DECLARATIONS': str(self.work / 'callback-native.c')}
@@ -213,7 +217,7 @@ void void_root(void (*callback)(struct item *), struct item *p) { callback(p); a
         env['EBPFOS_ROUTE_NATIVE_ABI'] = str(self.work / 'callback-native.bc')
         entries = json.loads(run('opt', '-load-pass-plugin=' + str(self.plugin),
             '-passes=ebpfos-route-entry,verify', self.work / 'callbacks.bc', '-o', self.work / 'callbacks-entry.bc', env=env).stdout)
-        (self.work / 'addresses').write_text('cb_ptr 1000\ncb_void 2000\n')
+        (self.work / 'addresses').write_text('cb_ptr 1000\ncb_void 2000\ncb_integer 3000\n')
         env['EBPFOS_NATIVE_ADDRESSES'] = str(self.work / 'addresses')
         run('opt', '-load-pass-plugin=' + os.environ['ROUTE_DISPATCH_PLUGIN'],
             '-passes=ebpfos-indirect-candidates,ebpfos-indirect-dispatch,verify',
@@ -225,17 +229,22 @@ void void_root(void (*callback)(struct item *), struct item *p) { callback(p); a
         pointer.argtypes, pointer.restype = [ctypes.c_void_p, ctypes.POINTER(Item)], ctypes.POINTER(Item)
         void = getattr(lib, entries['void_root']['entry'])
         void.argtypes, void.restype = [ctypes.c_void_p, ctypes.POINTER(Item)], None
+        integer = getattr(lib, entries['integer_root']['entry'])
+        integer.argtypes, integer.restype = [ctypes.c_void_p, ctypes.POINTER(Item)], ctypes.c_int
         item = Item(9, 12)
         result = pointer(0x1000, ctypes.pointer(item))
         self.assertEqual(ctypes.addressof(result.contents), ctypes.addressof(item))
         void(0x2000, ctypes.pointer(item))
         self.assertEqual(item.count, 10)
-        self.assertEqual(ctypes.c_int.in_dll(lib, 'after').value, 2)
+        self.assertEqual(integer(0x3000, ctypes.pointer(item)), -14)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'faults').value, 0)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'after').value, 3)
         self.assertFalse(pointer(0xbad, ctypes.pointer(item)))
         void(0xbad, ctypes.pointer(item))
+        self.assertEqual(integer(0xbad, ctypes.pointer(item)), 0)
         self.assertEqual(item.count, 10)
-        self.assertEqual(ctypes.c_int.in_dll(lib, 'after').value, 2)
-        self.assertEqual(ctypes.c_int.in_dll(lib, 'faults').value, 2)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'after').value, 3)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'faults').value, 3)
         self.assertEqual(ctypes.c_int.in_dll(lib, 'fault_error').value, -14)
 
     def test_repeated_emission_rejects_namespace_collision(self):

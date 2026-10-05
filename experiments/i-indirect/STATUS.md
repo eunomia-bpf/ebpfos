@@ -1259,12 +1259,34 @@ fault service before these objects can be admitted; there is no verifier
 exception or successful placeholder path. The API handoff is committed in
 COMPILER-PORT.md.
 
-The paired full-cohort compile is running in
+The completed paired full-cohort compile is in
 `results/i-route-compiler-20261005/unified-typed-fault/`. Its frozen inventory
 validates all 1,031 completed R source units; only the dispatch plugin differs
-from R's baseline. Candidate discovery and selection are unchanged. The
-complete measured stage counts will follow. **No new admitted or composed
-count is claimed at this host-verified step; running-count gain remains +0.**
+from R's baseline, and recorded compiler/input/plugin hashes are unchanged
+through the run. Candidate discovery is unchanged: **218 sites / minimum 0 /
+median 16 / maximum 1,370**, 64,658 total candidate edges.
+
+| First stage | R native-ABI baseline | Typed dispatch |
+|---|---:|---:|
+| Built | 1 | 1 |
+| Entry failure | 42 | 42 |
+| Link failure | 524 | 0 |
+| Lowering failure | 0 | 2 |
+| Codegen failure | 464 | 986 |
+
+All **524** integer-status link failures disappear: **522** now stop at codegen
+and **2** expose the stale allocator attribute described in Step 22. The sole
+built function remains `ktime_get_coarse_real_ts64_mg`. This is a complete
+host compile using R's stock LLVM options; no post-codegen repair or verifier
+change is used. Raw tables, per-function logs, candidate inventory, exact config,
+identities and paired transitions are retained. Earlier partial-inventory
+attempts under `empty-input-table-attempt/` and `codegen/` are setup failures
+and are excluded from this paired measurement.
+
+Measured movement: **+0 compiled**, ending at **1 / 1,031 built**. **Admission
+and composed execution remain unmeasured (null)** because there is no configured
+typed-entry guest runner; no running-count gain is claimed. The fault service
+and typed argument/result slot interface remain explicit L1 integration work.
 
 
 ## Step 22 — preserve native entries during private ABI packing (2026-10-05)
