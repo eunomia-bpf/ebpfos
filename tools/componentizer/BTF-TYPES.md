@@ -1,0 +1,52 @@
+# Matching-image BTF recovery
+
+Build and run the optional C++ LLVM pass with the matching native BTF:
+
+```sh
+tools/componentizer/build-btf-types.sh .build/v-btf-types
+EBPFOS_TYPE_BTF=/path/to/matching/vmlinux.btf opt \
+  -load-pass-plugin=.build/v-btf-types/btf-types.so \
+  -passes=ebpfos-btf-types,verify source.bc -o typed.bc
+python3 tools/componentizer/test_btf_types.py \
+  --plugin .build/v-btf-types/btf-types.so
+```
+
+LLVM 18 and libbpf development headers/library are required. The default
+libbpf build is `.build/libbpf-syscall-probe/build`; the build script accepts
+another library directory as its second argument. Tests also use Clang and
+pahole to make native fixture BTF. Python invokes the compilers and reads
+results; it does not produce product source, IR or ELF.
+
+Run recovery before the entry/defined-call ABI passes, while native names and
+signatures still exist. Missing source prototypes become ordinary LLVM debug
+types only when the unique matching BTF function has the actual LLVM ABI.
+Existing source prototypes are retained. Recovered recursive records,
+qualifiers, pointer type tags and bitfields reach LLVM's normal BTF emitter
+and the existing argument-frame compiler. Unsupported declaration tags cause
+prototype recovery to be skipped, rather than silently losing annotations.
+Aggregate ABI coercions, variadics and ambiguous names are skipped.
+
+For native arguments, source debug values, constant address arithmetic,
+pointer field loads and homogeneous joins, the pass records:
+
+| IR location | Description |
+| --- | --- |
+| Argument `ebpfos.btf.pointee` attribute | Matching-image pointee type ID |
+| Instruction `ebpfos.btf.pointee` metadata | Pointee ID and signed byte offset |
+| Load/store `ebpfos.btf.access` metadata | Root object ID, byte offset and exact field type ID |
+| `ebpfos.btf.container` metadata | `enclosing-allocation-required` |
+
+Full pointer-width integer conversions retain descriptions. Truncations,
+unknown integer addresses, conflicting debug descriptions, mixed joins and
+ambiguous union fields do not establish a type. A negative container offset
+can describe its enclosing type only when the source destination and the
+matching BTF member layout agree. Descriptions are recomputed on each run.
+
+These annotations describe C layout; they supply no verifier provenance,
+allocation bounds, ownership, pointer trust or access authority. Their IDs
+belong to the supplied native BTF, not LLVM's newly emitted object BTF.
+Current consumers of recovered prototypes are the LLVM BTF emitter and
+defined-call frame compiler. The additional value/access metadata is an
+analysis interface; no stock-verifier refinement consumes it yet. The pass
+does not change executable instructions and is not enabled by default in the
+cohort pipeline. See the [measured trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).

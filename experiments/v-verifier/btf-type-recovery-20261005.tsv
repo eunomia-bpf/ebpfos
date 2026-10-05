@@ -1,0 +1,102 @@
+id	function	control	candidate	codegen	executable_equal	prototypes	pointer_values	integer_pointer_values	field_accesses	container_relations	control_accepted	control_decision_class	control_terminal_kind	control_message	candidate_accepted	candidate_decision_class	candidate_terminal_kind	candidate_message
+747	set_personality_64bit	codegen_failed	codegen_failed	-	not_compiled	0	0	0	0	0	-	codegen	-	-	-	codegen	-	-
+1298	arch_setup_new_exec	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function enable_cpuid is not allowed	0	c	verifier	calling kernel function enable_cpuid is not allowed
+2139	apic_ack_edge	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function __vector_schedule_cleanup is not allowed	0	c	verifier	calling kernel function __vector_schedule_cleanup is not allowed
+2297	arch_uprobe_clear_state	pass	pass	-	True	0	7	0	5	0	0	b	verifier	R1 cannot write into rdonly_untrusted_mem	0	b	verifier	R1 cannot write into rdonly_untrusted_mem
+2733	set_mm_exe_file	pass	pass	-	True	0	0	0	0	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+2921	kill_orphaned_pgrp	pass	pass	-	True	0	7	0	1	0	0	c	verifier	calling kernel function will_become_orphaned_pgrp is not allowed	0	c	verifier	calling kernel function will_become_orphaned_pgrp is not allowed
+2939	wait_consider_task	pass	pass	-	True	0	22	0	16	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+3162	recalc_sigpending	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function recalc_sigpending_tsk is not allowed	0	c	verifier	calling kernel function recalc_sigpending_tsk is not allowed
+3163	recalc_sigpending_tsk	codegen_failed	codegen_failed	-	not_compiled	0	6	0	5	0	-	codegen	-	-	-	codegen	-	-
+3171	flush_sigqueue_mask	pass	pass	-	True	0	1	0	1	0	0	c	libbpf_load	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'flush_sigqueue_mask': -ESRCH	0	c	libbpf_load	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'flush_sigqueue_mask': -ESRCH
+3172	task_clear_jobctl_pending	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed	0	c	verifier	calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+3191	flush_sigqueue	pass	pass	-	True	0	3	0	2	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+3193	__dequeue_signal	pass	pass	-	True	0	3	0	2	0	0	b	verifier	R2 bitwise operator ^= on pointer prohibited	0	b	verifier	R2 bitwise operator ^= on pointer prohibited
+3204	zap_other_threads	pass	pass	-	True	0	3	0	2	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+3297	__x64_sys_getppid	pass	pass	-	True	0	0	0	0	0	0	c	libbpf_load	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of '__x64_sys_getppid': -ESRCH	0	c	libbpf_load	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of '__x64_sys_getppid': -ESRCH
+3404	get_work_pool	pass	pass	-	True	0	1	0	0	0	0	c	verifier	calling kernel function __radix_tree_lookup is not allowed	0	c	verifier	calling kernel function __radix_tree_lookup is not allowed
+3418	move_linked_works	codegen_failed	codegen_failed	-	not_compiled	0	10	0	9	0	-	codegen	-	-	-	codegen	-	-
+3503	wq_worker_sleeping	pass	pass	-	True	0	9	0	10	0	0	a	verifier	R7 invalid mem access 'scalar'	0	a	verifier	R7 invalid mem access 'scalar'
+3545	get_task_pid	codegen_failed	codegen_failed	-	not_compiled	0	3	0	1	0	-	codegen	-	-	-	codegen	-	-
+3551	__task_pid_nr_ns	codegen_failed	codegen_failed	-	not_compiled	0	7	1	2	0	-	codegen	-	-	-	codegen	-	-
+3579	task_work_add	pass	pass	-	True	0	1	0	0	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+3991	commit_creds	pass	pass	-	True	0	0	0	0	0	0	c	verifier	kfunc btf_id 29723 is not registered as a KOperation	0	c	verifier	kfunc btf_id 29723 is not registered as a KOperation
+4487	__enqueue_entity	pass	pass	-	True	0	8	0	0	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+4491	set_task_max_allowed_capacity	codegen_failed	codegen_failed	-	not_compiled	0	9	0	5	0	-	codegen	-	-	-	codegen	-	-
+4501	cpu_util	codegen_failed	codegen_failed	-	not_compiled	0	0	0	0	0	-	codegen	-	-	-	codegen	-	-
+4747	put_prev_task_idle	pass	pass	-	True	0	0	0	0	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+4748	set_next_task_idle	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function __update_idle_core is not allowed	0	c	verifier	calling kernel function __update_idle_core is not allowed
+4750	task_tick_idle	pass	pass	-	True	0	0	0	0	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+5735	exit_tasks_rcu_finish	pass	pass	-	True	0	3	0	2	0	0	a	verifier	math between map_value pointer and register with unbounded min value is not allowed	0	a	verifier	math between map_value pointer and register with unbounded min value is not allowed
+5823	rcu_accelerate_cbs	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function bpf_ebpfos_effect_mb is not allowed	0	c	verifier	calling kernel function bpf_ebpfos_effect_mb is not allowed
+5824	__note_gp_changes	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function rcu_advance_cbs is not allowed	0	c	verifier	calling kernel function rcu_advance_cbs is not allowed
+5825	rcu_advance_cbs	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function rcu_segcblist_advance is not allowed	0	c	verifier	calling kernel function rcu_segcblist_advance is not allowed
+5885	rcu_gp_slow	pass	pass	-	True	0	0	0	0	0	0	a	verifier	R3 invalid mem access 'scalar'	0	a	verifier	R3 invalid mem access 'scalar'
+5894	rcu_stall_kick_kthreads	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function ring_buffer_record_off is not allowed	0	c	verifier	calling kernel function ring_buffer_record_off is not allowed
+6430	timekeeping_update_from_shadow	pass	pass	-	True	0	0	0	0	0	0	c	libbpf_load	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'timekeeping_update_from_shadow': -ESRCH	0	c	libbpf_load	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'timekeeping_update_from_shadow': -ESRCH
+6624	update_vsyscall	codegen_failed	codegen_failed	-	not_compiled	0	25	0	38	0	-	codegen	-	-	-	codegen	-	-
+10588	perf_event_exit_task	pass	pass	-	True	0	1	0	1	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+10714	uprobe_start_dup_mmap	pass	pass	-	True	0	0	0	0	0	0	a	verifier	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	0	a	verifier	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_
+10715	uprobe_end_dup_mmap	pass	pass	-	True	0	0	0	0	0	0	a	verifier	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	0	a	verifier	R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_
+10860	splice_folio_into_pipe	codegen_failed	codegen_failed	-	not_compiled	0	9	0	11	0	-	codegen	-	-	-	codegen	-	-
+11108	__page_cache_release	pass	pass	-	True	0	3	0	2	0	0	a	verifier	R8 invalid mem access 'scalar'	0	a	verifier	R8 invalid mem access 'scalar'
+11336	shmem_fault	codegen_failed	codegen_failed	-	not_compiled	0	15	1	12	0	-	codegen	-	-	-	codegen	-	-
+11458	__mod_zone_page_state	codegen_failed	codegen_failed	-	not_compiled	0	2	0	1	0	-	codegen	-	-	-	codegen	-	-
+11617	pcpu_find_block_fit	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function pcpu_next_fit_region is not allowed	0	c	verifier	calling kernel function pcpu_next_fit_region is not allowed
+11618	pcpu_alloc_area	pass	pass	-	True	0	4	0	0	0	0	c	verifier	calling kernel function _find_next_zero_bit is not allowed	0	c	verifier	calling kernel function _find_next_zero_bit is not allowed
+11619	pcpu_chunk_relocate	codegen_failed	codegen_failed	-	not_compiled	0	13	0	9	0	-	codegen	-	-	-	codegen	-	-
+11627	pcpu_chunk_refresh_hint	pass	pass	-	True	0	0	0	0	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+11628	pcpu_next_md_free_region	codegen_failed	codegen_failed	-	not_compiled	0	3	0	11	0	-	codegen	-	-	-	codegen	-	-
+11641	pcpu_block_refresh_hint	pass	pass	-	True	0	0	0	0	0	0	c	libbpf_load	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'pcpu_block_refresh_hint': -ESRCH	0	c	libbpf_load	libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'pcpu_block_refresh_hint': -ESRCH
+11642	pcpu_next_fit_region	codegen_failed	codegen_failed	-	not_compiled	0	3	0	14	0	-	codegen	-	-	-	codegen	-	-
+11770	vma_interval_tree_remove	pass	pass	-	True	0	27	5	16	0	0	b	verifier	infinite loop detected at insn 11	0	b	verifier	infinite loop detected at insn 11
+11777	anon_vma_interval_tree_remove	pass	pass	-	True	0	27	5	16	0	0	b	verifier	infinite loop detected at insn 11	0	b	verifier	infinite loop detected at insn 11
+11870	lock_vma_under_rcu	pass	pass	-	True	0	12	0	11	0	0	c	verifier	calling kernel function mas_walk is not allowed	0	c	verifier	calling kernel function mas_walk is not allowed
+12064	tlb_remove_table_rcu	pass	pass	-	True	0	0	0	0	0	0	a	verifier	access beyond struct callback_head at off 16 size 4	0	a	verifier	access beyond struct callback_head at off 16 size 4
+12067	__tlb_gather_mmu	codegen_failed	codegen_failed	-	not_compiled	0	10	0	10	0	-	codegen	-	-	-	codegen	-	-
+12070	tlb_finish_mmu	pass	pass	-	True	0	4	1	1	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+12178	folio_add_file_rmap_ptes	pass	pass	-	True	0	1	0	10	0	0	c	verifier	kfunc btf_id 29722 is not registered as a KOperation	0	c	verifier	kfunc btf_id 29722 is not registered as a KOperation
+12181	folio_remove_rmap_ptes	pass	pass	-	True	0	0	0	0	0	0	c	verifier	kfunc btf_id 29722 is not registered as a KOperation	0	c	verifier	kfunc btf_id 29722 is not registered as a KOperation
+12238	insert_vmap_area	pass	pass	-	True	0	3	0	1	0	0	a	verifier	R2 is ptr_rb_node invalid negative access: off=-16	0	a	verifier	R2 is ptr_rb_node invalid negative access: off=-16
+12251	insert_vmap_area_augment	pass	pass	-	True	0	5	1	1	0	0	a	verifier	R1 is ptr_rb_node invalid negative access: off=-16	0	a	verifier	R1 is ptr_rb_node invalid negative access: off=-16
+12305	delayed_vfree_work	pass	pass	-	True	0	1	0	0	0	0	a	verifier	R1 is ptr_work_struct invalid negative access: off=-8	0	a	verifier	R1 is ptr_work_struct invalid negative access: off=-8
+12315	commit_merge	pass	pass	-	True	0	9	0	8	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+12317	vma_complete	pass	pass	-	True	0	13	0	3	2	0	c	verifier	calling kernel function vma_interval_tree_insert is not allowed	0	c	verifier	calling kernel function vma_interval_tree_insert is not allowed
+12318	__remove_shared_vm_struct	pass	pass	-	True	0	1	0	5	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+12319	__vma_link_file	pass	pass	-	True	0	1	0	5	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+12336	unlink_file_vma_batch_add	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function unlink_file_vma_batch_process is not allowed	0	c	verifier	calling kernel function unlink_file_vma_batch_process is not allowed
+12337	unlink_file_vma_batch_process	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function down_write is not allowed	0	c	verifier	calling kernel function down_write is not allowed
+12340	vma_link	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function mas_preallocate is not allowed	0	c	verifier	calling kernel function mas_preallocate is not allowed
+12342	find_mergeable_anon_vma	pass	pass	-	True	0	9	0	3	0	0	c	verifier	calling kernel function mas_walk is not allowed	0	c	verifier	calling kernel function mas_walk is not allowed
+12385	__get_pfnblock_flags_mask	codegen_failed	codegen_failed	-	not_compiled	0	0	0	0	0	-	codegen	-	-	-	codegen	-	-
+12569	free_to_pcs	codegen_failed	codegen_failed	-	not_compiled	0	7	3	4	0	-	codegen	-	-	-	codegen	-	-
+12577	alloc_from_pcs	codegen_failed	codegen_failed	-	not_compiled	0	9	3	3	0	-	codegen	-	-	-	codegen	-	-
+12624	kvfree_rcu_cb	pass	pass	-	True	0	0	0	0	0	0	c	libbpf_open	libbpf: failed to find BTF for extern 'phys_base': -2	0	c	libbpf_open	libbpf: failed to find BTF for extern 'phys_base': -2
+12973	put_arg_page	pass	pass	-	True	0	0	0	0	0	0	b	verifier	R2 bitwise operator &= on pointer prohibited	0	b	verifier	R2 bitwise operator &= on pointer prohibited
+12978	copy_string_kernel	pass	pass	-	True	0	2	1	0	0	0	c	verifier	calling kernel function strnlen is not allowed	0	c	verifier	calling kernel function strnlen is not allowed
+13033	anon_pipe_put_page	pass	pass	-	True	0	0	0	0	0	0	b	verifier	R4 bitwise operator &= on pointer prohibited	0	b	verifier	R4 bitwise operator &= on pointer prohibited
+13086	path_get	pass	pass	-	True	0	0	0	0	0	0	a	verifier	access beyond struct vfsmount at off 56 size 8	0	a	verifier	access beyond struct vfsmount at off 56 size 8
+13390	inode_init_always_gfp	codegen_failed	codegen_failed	-	not_compiled	0	52	0	49	0	-	codegen	-	-	-	codegen	-	-
+13502	__put_unused_fd	codegen_failed	codegen_failed	-	not_compiled	0	12	0	7	0	-	codegen	-	-	-	codegen	-	-
+13519	file_close_fd_locked	pass	pass	-	True	0	3	0	2	0	0	b	verifier	R1 cannot write into rdonly_untrusted_mem	0	b	verifier	R1 cannot write into rdonly_untrusted_mem
+13524	put_files_struct	pass	pass	-	True	0	5	0	4	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+13538	do_dup2	pass	pass	-	True	0	5	0	0	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+13548	find_filesystem	pass	pass	-	True	0	0	0	0	0	0	a	verifier	R9 invalid mem access 'scalar'	0	a	verifier	R9 invalid mem access 'scalar'
+13566	__lookup_mnt	codegen_failed	codegen_failed	-	not_compiled	0	19	2	6	0	-	codegen	-	-	-	codegen	-	-
+13569	mntput_no_expire	pass	pass	-	True	0	0	0	0	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+13570	mnt_add_to_ns	pass	pass	-	True	0	0	0	0	0	0	b	verifier	only read is supported	0	b	verifier	only read is supported
+13573	namespace_unlock	pass	pass	-	True	0	16	0	12	0	0	a	verifier	R1 invalid mem access 'scalar'	0	a	verifier	R1 invalid mem access 'scalar'
+13595	mnt_get_write_access	codegen_failed	codegen_failed	-	not_compiled	0	16	4	5	0	-	codegen	-	-	-	codegen	-	-
+13596	mnt_want_write	pass	pass	-	True	0	0	0	0	0	0	b	verifier	R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_	0	b	verifier	R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_
+13598	mnt_put_write_access	codegen_failed	codegen_failed	-	not_compiled	0	1	0	0	0	-	codegen	-	-	-	codegen	-	-
+14119	page_cache_pipe_buf_release	pass	pass	-	True	0	0	0	0	0	0	b	verifier	R2 bitwise operator &= on pointer prohibited	0	b	verifier	R2 bitwise operator &= on pointer prohibited
+14124	page_cache_pipe_buf_confirm	pass	pass	-	True	0	0	0	0	0	0	b	verifier	R2 bitwise operator &= on pointer prohibited	0	b	verifier	R2 bitwise operator &= on pointer prohibited
+14152	prepend_name	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function prepend is not allowed	0	c	verifier	calling kernel function prepend is not allowed
+14232	lookup_constant	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function strcmp is not allowed	0	c	verifier	calling kernel function strcmp is not allowed
+14476	has_pid_permissions	pass	pass	-	True	0	0	0	0	0	0	c	verifier	calling kernel function in_group_p is not allowed	0	c	verifier	calling kernel function in_group_p is not allowed
+14663	proc_self_get_link	-	-	input_missing	-	-	-	-	-	-	-	codegen	-	-	-	codegen	-	-
+14801	kernfs_dop_revalidate	pass	pass	-	True	0	3	0	0	0	0	c	verifier	calling kernel function down_read is not allowed	0	c	verifier	calling kernel function down_read is not allowed
+18081	uart_write	pass	pass	-	True	0	58	0	36	0	0	c	verifier	kfunc btf_id 29730 is not registered as a KOperation	0	c	verifier	kfunc btf_id 29730 is not registered as a KOperation
+18084	uart_write_room	pass	pass	-	True	0	29	0	17	0	0	c	verifier	kfunc btf_id 29730 is not registered as a KOperation	0	c	verifier	kfunc btf_id 29730 is not registered as a KOperation
+18091	uart_start	pass	pass	-	True	0	31	0	19	0	0	c	verifier	kfunc btf_id 29730 is not registered as a KOperation	0	c	verifier	kfunc btf_id 29730 is not registered as a KOperation
+19069	devtmpfs_get_tree	pass	pass	-	True	0	0	0	0	0	0	a	verifier	R1 invalid mem access 'scalar'	0	a	verifier	R1 invalid mem access 'scalar'

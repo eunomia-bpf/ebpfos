@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "function_route/route_btf.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/Module.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/SourceMgr.h"
+using namespace llvm;
+static bool sameType(ebpfos::BTF &a,unsigned x,ebpfos::BTF &b,unsigned y,
+                     std::set<std::pair<unsigned,unsigned>> &seen) {
+  if (!x || !y)return x==y;
+  if (!seen.insert({x,y}).second)return true;
+  auto *s=a.type(x),*t=b.type(y);
+  if (!s || !t || btf_kind(s)!=btf_kind(t) || a.name(x)!=b.name(y) ||
+      btf_vlen(s)!=btf_vlen(t) || btf_kflag(s)!=btf_kflag(t))return false;
+  unsigned kind=btf_kind(s);
+  if (kind==BTF_KIND_INT)return s->size==t->size && btf_int_encoding(s)==btf_int_encoding(t);
+  if (kind==BTF_KIND_STRUCT || kind==BTF_KIND_UNION) {
+    if (s->size!=t->size)return false;
+    for (unsigned i=0;i<btf_vlen(s);++i) {
+      auto p=btf_members(s)[i],q=btf_members(t)[i];
+      if (StringRef(btf__name_by_offset(a.data,p.name_off))!=btf__name_by_offset(b.data,q.name_off) ||
+          btf_member_bit_offset(s,i)!=btf_member_bit_offset(t,i) ||
+          btf_member_bitfield_size(s,i)!=btf_member_bitfield_size(t,i) ||
+          !sameType(a,p.type,b,q.type,seen))return false;
+    }
+    return true;
+  }
+  if (kind==BTF_KIND_FUNC_PROTO) {
+    if (!sameType(a,s->type,b,t->type,seen))return false;
+    for (unsigned i=0;i<btf_vlen(s);++i)
+      if (!sameType(a,btf_params(s)[i].type,b,btf_params(t)[i].type,seen))return false;
+    return true;
+  }
+  return sameType(a,s->type,b,t->type,seen);
+}
+static uint64_t number(MDNode *node,unsigned index) {
+  return mdconst::extract<ConstantInt>(node->getOperand(index))->getZExtValue();
+}
+int main(int argc,char **argv) {
+  if (argc!=3 && argc!=4)return 2;
+  ebpfos::BTF image(argv[1]);LLVMContext context;SMDiagnostic error;
+  auto module=parseIRFile(argv[2],error,context);
+  if (!image.data || !module)return 2;
+  if (argc==4) {
+    ebpfos::BTF emitted(argv[3]);if (!emitted.data)return 2;
+    for (auto &function:*module) {
+      if (function.isDeclaration())continue;
+      if (function.getName().starts_with("refused_")) {
+        if (function.getSubprogram())return 1;
+        continue;
+      }
+      auto source=image.find(BTF_KIND_FUNC,function.getName());
+      auto target=emitted.find(BTF_KIND_FUNC,function.getName());
+      std::set<std::pair<unsigned,unsigned>> seen;
+      if (source.size()!=1 || target.size()!=1 ||
+          !sameType(image,image.type(source[0])->type,emitted,emitted.type(target[0])->type,seen))return 1;
+    }
+  }
+  auto name=[&](unsigned id){return image.name(image.strip(id));};
+  for (const char *symbol:{"refused_parameter","refused_member"})
+    if (!module->getFunction(symbol) || module->getFunction(symbol)->getSubprogram())return 1;
+  for (const char *symbol:{"follow","read_value","container","bad_container","bits","narrow","restore","same","mixed","union_read","flag_read"}) {
+    auto *function=module->getFunction(symbol);
+    if (!function || !function->getSubprogram())return 1;
+    unsigned fields=0,containers=0,integerPointers=0;
+    for (Instruction &instruction:instructions(function)) {
+      if (auto *access=instruction.getMetadata("ebpfos.btf.access")) {
+        ++fields;auto *field=image.type(image.strip(number(access,2)));
+        if (StringRef(symbol)=="follow" && (!btf_is_ptr(field) || name(field->type)!="child"))return 1;
+      }
+      if (instruction.getMetadata("ebpfos.btf.container")) {
+        ++containers;auto *fact=instruction.getMetadata("ebpfos.btf.pointee");
+        if (!fact || name(number(fact,0))!="parent" || number(fact,1))return 1;
+      }
+      if (instruction.getType()->isIntegerTy() && instruction.getMetadata("ebpfos.btf.pointee"))++integerPointers;
+      if ((StringRef(symbol)=="narrow" || StringRef(symbol)=="restore") && isa<IntToPtrInst>(instruction) &&
+          instruction.getMetadata("ebpfos.btf.pointee"))return 1;
+      if (StringRef(symbol)=="mixed" && isa<SelectInst>(instruction) && instruction.getMetadata("ebpfos.btf.pointee"))return 1;
+    }
+    if (StringRef(symbol)=="follow" && !fields)return 1;
+    if (StringRef(symbol)=="bits" && !integerPointers)return 1;
+    if (StringRef(symbol)=="container" && containers!=1)return 1;
+    if (StringRef(symbol)=="bad_container" && containers)return 1;
+    if (StringRef(symbol)=="union_read" && fields)return 1;
+  }
+  return 0;
+}

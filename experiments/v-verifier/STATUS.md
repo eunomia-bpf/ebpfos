@@ -1,5 +1,31 @@
 # Verifier rejection lane, 2026-10-05
 
+## Matching-image BTF as a C++ LLVM pass (2026-10-05)
+
+The optional `ebpfos-btf-types` pass reads libbpf BTF, restores missing LLVM
+debug prototypes, and carries descriptive types through full-width integers,
+field accesses and source/BTF-consistent container relations. Structural
+tests check real emitted BTF and pointer-typed ABI frames, including recursive
+records, qualifiers, type tags and bitfields; unsupported declaration tags,
+truncated pointers and ambiguous joins are skipped. No product Python
+generator, IR text edit or post-codegen rewrite is used.
+
+On the 100 captured class (a) modules it records 572 pointer descriptions,
+27 integer-carried descriptions, 416 field accesses and two container
+relations. Control and candidate both compile **77 / admit 0** in four KVM
+batches, with **(a)/(b)/(c) 14/28/35**; all executable bytes and decision
+classes agree. Both have 23 `MCInst 26` failures, identified through LLVM's
+instruction table as `FENTRY_CALL` from native instrumentation attributes.
+The planner lane's uncommitted origin fix is excluded from this trial.
+
+Additional type descriptions do not provide verifier pointer provenance or
+authority, and the value/access metadata has no refinement consumer yet.
+This pass is optional and is not counted as an admission fix. See the
+[report](BTF-LLVM-PASS.md) and [comparison](btf-type-recovery-20261005.tsv).
+Raw evidence: `results/v-btf-pass-20261005.tar.gz`.
+**End counts: accumulated selection 892 compiled / 222 admitted;
+(a)/(b)/(c) 101/57/512. V source-bearing and composed gains: 0.**
+
 ## C++ source-type propagation after the toolchain split (2026-10-05)
 
 `02cf78d1` retains surviving source pointer/member types in generated argument
