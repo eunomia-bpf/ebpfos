@@ -3,6 +3,22 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/U/M3 compiled import handoff (2026-10-05):** `link.cpp` now uses extern
+FUNC BTF linkage for represented source imports. Defined global/static member
+copies are local subprograms, so a caller-only object no longer incorrectly
+requires another component exporting the same symbol. Absent refused manifest
+imports stay full-manifest diagnostics without blocking the compiled subset.
+Represented refused imports fail both collection and standalone object checks;
+the old standalone checker returned success for that actual invalid binding.
+Actual stale width/layout, missing dependencies, export and cyclic schedule
+controls pass. Native counted-U requirements and future emitted L1 binding
+records remain separate. No runtime installation or KVM execution claimed.
+Raw `results/lk-extern-imports-20261005.tar.gz`; completed own outputs removed.
+**New loads/admissions 0/0 / costs unmeasured / linked BusyBox composed 0**.
+R a306 remains 14/1,020 clean running; latest canonical 1,013-root / 983 has
+no matching-source composed measurement. General L1 import emission and linked
+publication remain open; no deleted generator restored/called.
+
 **R/P/U/M3 scope-placement handoff (2026-10-05):** the LLVM resolver now
 retains alternative scope sites across equal-depth branches. Previously a
 conditional opener stayed global, zero joins were reported, and its linked

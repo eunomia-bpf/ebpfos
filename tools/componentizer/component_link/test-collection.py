@@ -14,6 +14,7 @@ def main():
     for name in ('linker', 'btf-versions', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--before', type=Path, help='previous linker for the unused-import refusal reproducer')
+    parser.add_argument('--before-extern', type=Path, help='previous linker for absent/refused and local-member import reproducers')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     logs = []
@@ -40,8 +41,9 @@ def main():
         manifest = {'components': [
             {'id': 'a-caller', 'member_functions': ['root'], 'exports': [interface('root')], 'imports': [interface('foo')]},
             {'id': 'z-callee', 'member_functions': ['foo'], 'exports': [interface('foo')], 'imports': []}]}
-        def compiled(symbol, body, argument='long', shape='', parameter='long x', entry_argument='ctx[0]', capture=None):
-            code = shape + f'extern long foo({argument});\n__attribute__((noinline, btf_decl_tag("ebpfos.component.typed_entry"))) long typed_{symbol}({parameter}) {{ {body} }}\n'
+        def compiled(symbol, body, argument='long', shape='', parameter='long x', entry_argument='ctx[0]', capture=None, definition=''):
+            declaration = '' if definition else f'extern long foo({argument});\n'
+            code = shape + declaration + definition + f'\n__attribute__((noinline, btf_decl_tag("ebpfos.component.typed_entry"))) long typed_{symbol}({parameter}) {{ {body} }}\n'
             code += f'__attribute__((section("fentry/{symbol}"),used)) int admission_{symbol}(unsigned long long *ctx) {{ return typed_{symbol}({entry_argument}); }}\n'
             (work / (symbol + '.c')).write_text(code)
             run('clang', '-target', 'bpf', '-g', '-O1', '-c', work / (symbol + '.c'), '-o', work / (symbol + '.o'))
@@ -71,6 +73,8 @@ def main():
             return json.loads(output.read_text())
 
         plan = resolve()
+        (args.out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+        shutil.copy2(work / 'image.o', args.out / 'image.o')
         collection = plan['linked_collection']
         assert collection['dependency_order'] == [
             {'components': ['z-callee'], 'stubs_first': False},
@@ -92,6 +96,42 @@ def main():
         subset_plan = resolve(subset)
         assert subset_plan['linked_collection'] == collection
         (args.out / 'subset-plan.json').write_text(json.dumps(subset_plan, indent=2) + '\n')
+        # A refused contract outside this compiled subset remains a manifest
+        # diagnostic. It must not prevent loading a caller that has no such edge.
+        refused_subset = copy.deepcopy(subset)
+        refused_subset['components'][0]['imports'][-1]['btf'][0]['prototype'] = 'wrong'
+        if args.before_extern:
+            source.write_text(json.dumps(refused_subset))
+            old = run(args.before_extern.resolve(), *command[1:], ok=False)
+            assert old.returncode and 'linked collection import refused: unused:' in old.stderr, old.stderr
+        refused_subset_plan = resolve(refused_subset)
+        assert refused_subset_plan['linked_collection'] == collection
+        assert any(row['symbol'] == 'unused' for row in refused_subset_plan['refused_bindings'])
+        (args.out / 'refused-subset-plan.json').write_text(json.dumps(refused_subset_plan, indent=2) + '\n')
+        (args.out / 'refused-subset-manifest.json').write_text(json.dumps(refused_subset, indent=2) + '\n')
+        # A copied local member is a subprogram, not another component import.
+        # Use a real non-inlined body so its defined FUNC BTF is retained.
+        private = copy.deepcopy(manifest)
+        private['components'][0]['member_functions'].append('foo')
+        compiled('root', 'return foo(x) + 3;', definition='__attribute__((noinline)) long foo(long x) { return x + 7; }',
+                 capture='local-member-caller')
+        entries.write_text(header + caller)
+        if args.before_extern:
+            source.write_text(json.dumps(private))
+            old = run(args.before_extern.resolve(), *command[1:], ok=False)
+            assert old.returncode and 'linked collection missing component dependency: a-caller -> z-callee' in old.stderr, old.stderr
+        private_plan = resolve(private)
+        assert private_plan['linked_collection']['components'][0]['export_check']['component_import_symbols'] == []
+        assert private_plan['linked_collection']['dependency_order'] == [{'components': ['a-caller'], 'stubs_first': False}]
+        (args.out / 'local-member-plan.json').write_text(json.dumps(private_plan, indent=2) + '\n')
+        (args.out / 'local-member-manifest.json').write_text(json.dumps(private, indent=2) + '\n')
+        compiled('root', 'return foo(x) + 3;', definition='__attribute__((noinline)) static long foo(long x) { return x + 7; }',
+                 capture='static-member-caller')
+        assert resolve(private)['linked_collection'] == private_plan['linked_collection']
+        private['components'][0]['imports'][0]['btf'][0]['prototype'] = 'wrong'
+        assert resolve(private)['linked_collection'] == private_plan['linked_collection']
+        compiled('root', 'return foo(x) + 3;')
+        entries.write_text(header + caller + callee)
         assert collection['components'][0]['export_check']['component_import_symbols'] == ['foo']
         assert collection['components'][1]['export_check']['component_import_symbols'] == []
         # The manifest still advertises foo(long), but a stale actual caller
@@ -108,7 +148,22 @@ def main():
         entries.write_text(header + caller + callee)
         stale = copy.deepcopy(manifest)
         stale['components'][0]['imports'][0]['btf'][0]['prototype'] = 'wrong'
-        resolve(stale, 'linked collection import refused: foo:')
+        resolve(stale, 'actual linked import refused: foo:')
+        # Standalone object checking used to return success despite a refused
+        # represented import, since the early refusal was collection-only.
+        single = [args.linker.resolve(), '--manifest', source, '--component', 'a-caller',
+                  '--linked-object', work / 'root.o', '--entry-pairs', work / 'root-pairs.tsv',
+                  '--image-btf', work / 'image.o', '--plan-out', output]
+        if args.before_extern:
+            old = run(args.before_extern.resolve(), *single[1:])
+            old_plan = json.loads(output.read_text())
+            assert any(row['symbol'] == 'foo' for row in old_plan['refused_bindings'])
+            (args.out / 'before-stale-single-plan.json').write_text(json.dumps(old_plan, indent=2) + '\n')
+        failure = run(*single, ok=False)
+        assert failure.returncode and 'actual linked import refused: foo:' in failure.stderr, failure.stderr
+        source.write_text(json.dumps(refused_subset))
+        run(*single)
+        assert json.loads(output.read_text())['linked_object_check']['component_import_symbols'] == ['foo']
         (work / 'foo-pairs.tsv').write_text('symbol\tentry\ttyped_entry\nfoo\tadmission_foo\tmissing\n')
         resolve(reason='linked export lacks global function BTF: missing')
         (work / 'foo-pairs.tsv').write_text('symbol\tentry\ttyped_entry\nfoo\tadmission_foo\ttyped_foo\n')
@@ -150,7 +205,7 @@ def main():
                  capture='stale-layout')
         resolve(layout, 'actual linked import interface type version mismatch: foo')
         (args.out / 'plan.json').write_text(json.dumps(plan, indent=2) + '\n')
-    print('LK_COLLECTION_HOST_PASS actual compiled export/import BTF, stale caller width/layout refused, represented-import dependency order, unused manifest edges omitted, actual SCC stub-first schedule, missing dependency and contract refusals; no runtime binding/execution')
+    print('LK_COLLECTION_HOST_PASS actual extern import BTF, absent refused imports and local members omitted, stale caller width/layout refused, represented-import dependency order, actual SCC stub-first schedule, missing dependency and contract refusals; no runtime binding/execution')
 
 
 if __name__ == '__main__':

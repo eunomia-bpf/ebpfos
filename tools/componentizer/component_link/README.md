@@ -75,7 +75,12 @@ row order has no effect. Each `export_check.component_import_symbols` records
 the actual checked imports used for this order; unused manifest imports do not
 require another object or create a cycle. The top-level `dependency_order`
 still describes the full manifest. Future lowered L1 thunks require emitted
-binding records rather than source-import BTF. Native candidates retain the counted-U requirement;
+binding records rather than source-import BTF. Represented source imports must
+have extern FUNC linkage; a defined global/static member is a local subprogram,
+even when another component exports that source symbol. A refused manifest
+binding absent from the object stays a full-manifest diagnostic. A represented
+refused import fails both standalone object and collection checking.
+Native candidates retain the counted-U requirement;
 planning does not bind them. Cyclic groups retain `stubs_first`, and replacement
 rebinds the exporter handle without reloading importers. These are compiler
 plans, not runtime binding, stub installation or epoch-publication evidence.
@@ -87,6 +92,9 @@ or membership policy. It does not publish or execute the admitted components.
 exercises actual Clang ELF/BTF, dependency closure, contract refusals, reversed
 input order, unused manifest edges and actual cyclic schedules on the host.
 `--before OLD-LINKER` records the former unused-dependency refusal.
+`--before-extern OLD-LINKER` records the previous absent-contract refusal,
+false dependency on a copied member, and standalone acceptance of a refused
+actual import. All controls use actual Clang ELF/BTF without object changes.
 
 Early native-global binding retains its original source section in
 `ebpfos.native.section` LLVM metadata. U's machine pass consumes that fact for

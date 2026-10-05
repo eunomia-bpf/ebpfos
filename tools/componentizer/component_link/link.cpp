@@ -916,6 +916,15 @@ public:
       {"scope", "source contracts and actual ELF/image BTF; not verifier admission or runtime binding"}};
     return true;
   }
+  static bool representedImport(const e2::BtfModel &model, StringRef symbol) {
+    auto found = model.functions.find(symbol.str());
+    if (found == model.functions.end()) return false;
+    for (const auto &entry : found->second) {
+      const auto *type = model.type(*entry.getInteger("btf_id"));
+      if (btf_is_func(type) && btf_vlen(type) == BTF_FUNC_EXTERN) return true;
+    }
+    return false;
+  }
   bool verifyLinkedObject(StringRef ident, StringRef objectFile, StringRef pairsFile) {
     const auto found = components.find(ident.str());
     if (found == components.end()) { errs() << "unknown component: " << ident << '\n'; return false; }
@@ -1066,15 +1075,23 @@ public:
       }
     }
     Strings checkedImports;
+    for (const auto &value : *result.getArray("refused_bindings")) {
+      const auto &binding = *value.getAsObject();
+      auto name = string(binding, "symbol");
+      if (string(binding, "importer") != ident || !representedImport(local, name)) continue;
+      errs() << "actual linked import refused: " << name << ": " << string(binding, "reason") << '\n';
+      return false;
+    }
     for (const auto &value : *result.getArray("bindings")) {
       const auto &binding = *value.getAsObject();
       if (string(binding, "importer") != ident || string(binding, "exporter") == ident) continue;
       auto name = string(binding, "symbol");
-      auto imported = local.functions.find(name);
       // A manifest can cover entries/members outside this compiled subset.
-      // Check source imports actually represented in this object's BTF;
+      // Defined global/static members are local calls, not component imports.
+      // Check source imports represented by extern FUNCs in this object's BTF;
       // future lowered L1 thunks require their own emitted binding records.
-      if (imported == local.functions.end()) continue;
+      if (!representedImport(local, name)) continue;
+      auto imported = local.functions.find(name);
       json::Array actual;
       for (const auto &signature : imported->second) actual.push_back(json::Object(signature));
       auto signatures = prototypes(&actual);
@@ -1131,13 +1148,6 @@ public:
         {"entry_pairs", file(indices[2])}, {"inventory", file(indices[3])}});
     }
     if (selected.empty()) { errs() << "empty linked component collection\n"; return false; }
-    for (const auto &value : *result.getArray("refused_bindings")) {
-      const auto &record = *value.getAsObject();
-      if (selected.count(string(record, "importer"))) {
-        errs() << "linked collection import refused: " << string(record, "symbol")
-               << ": " << string(record, "reason") << '\n'; return false;
-      }
-    }
     // Manifest imports cover all component members. Only imports represented
     // in these compiled objects constrain this collection's load order.
     // Keep the full manifest graph separately in result.dependency_order.

@@ -6,6 +6,43 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Local members versus represented imports (2026-10-05)
+
+The C++ planner previously treated a defined member's FUNC record as a
+cross-component import whenever its source symbol appeared in a manifest
+binding. A real non-inlined `foo` body in the caller object consequently
+required a second exporter object. It also rejected unused, refused manifest
+contracts before inspecting the selected objects. Conversely, standalone
+object checking returned success for a represented import whose manifest
+binding was refused, since only collections had that early refusal.
+
+`link.cpp` now identifies represented source imports by **extern FUNC BTF
+linkage**. Defined global/static members stay local. Their caller-only
+collection now has zero cross-component imports and needs no exporter;
+both global and static body controls pass. An absent invalid contract remains
+in the full manifest's refusal diagnostics but does not block the compiled
+subset. A represented refused import now fails both standalone and collection
+checking. Actual stale width/pointee contracts, missing actual dependencies,
+export checks and real cyclic stub-first schedules retain their refusals/order.
+Native candidates still require counted U binding. Future L1 thunks require
+their own binding records; extern-source planning does not install them.
+
+Actual Clang/BTF collection, standalone export/import and full manifest
+controls pass with LLVM **18.1.3**, host libbpf **v1.3**. Old false refusal,
+false dependency and standalone false acceptance are reproduced with the
+previous **294a7898** C++ executable. Raw plans, small objects and logs are
+archived at `results/lk-extern-imports-20261005.tar.gz`. Completed own host
+outputs were removed; one active runtime image/BTF remains. No deleted
+generator was restored/called, and no kernel, verifier or object rewrite was
+introduced.
+
+**New programs loaded 0 / new admitted functions 0 / per-call costs unmeasured /
+linked BusyBox composed 0**. This is a host compiler-plan correction; no new
+KVM execution is claimed. R's completed a306 count stays **14 clean running
+of 1,020**, separately. The latest canonical **1,013-root / 983303c45** cohort
+has no matching-source composed measurement. General L1 import emission and
+unified linked publication remain open.
+
 ## Alternative scope sites in linked members (2026-10-05)
 
 The C++ resolver's scope analysis lost caller-held effects when a helper opened
