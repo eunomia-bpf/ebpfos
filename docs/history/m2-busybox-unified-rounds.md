@@ -1690,3 +1690,60 @@ R test; that lane fixed it before final validation. Final 49 tests pass.
 M2 did not edit/stage R's reporter/test work. Snapshot: 0/82 deleted generators
 present; none restored/copied/called. Python only orchestrates/reports/tests;
 code production is C++/C/Kbuild. No new composed execution is claimed.
+
+## 2026-10-05: 983 pin and completed a306 running result
+
+Persistent `/workspaces/canonical/20261005-983303c45/`, committed kernel
+983303c45a757f0092d86ffeca2f884251e661e0, LLVM 18.1.3, stock Linux 7.1.8.
+One existing private build refreshed with two jobs. Image, optimized IR,
+matching linker map, BTF and config retained, plus native metadata and raw
+trace. Four-vCPU KVM BusyBox: 1,013 exact functions / 106,635 calls, zero
+loss/unjoined roots, 20,959 IR definitions. CPU entries25133/7604/16034/57864.
+Fault/typed lease/context/reference services present. 8,815 global VARs /
+ten DATASECs through I3be0319b/pahole v1.31; no generated native tracing-import
+registration. Prior 991-root 260 cohort archived; no shared kernel edits staged.
+
+M2 independently decoded R's complete a306/0a66e466 native round, frozen
+1,020 roots / 108,363 source events: 758 emitted, 17 admitted and bound,
+15 exercised, 14 clean running. 989 compiled calls; 17 sigaction_compat_abi
+fallbacks exclude that provider, two uncalled bindings also excluded.
+BusyBox stdout identical, first divergence-1, exit0; every binding drained.
+Trace share/native imports remain unknown. First stages: load658/resolve82/
+codegen179/entry70/link1/extract11/lower2/workload3/running14, total1,020.
+Native permission332 leads. Both interrupted gzip frames recover with CRC
+validation and RCU warnings retained; all758 original cases accounted for.
+Versus the completed 5ed observation: emitted+28/admitted+5/running+3, changed
+source/runtime/compiler. This is not a paired compiler gain or general proof.
+
+Same758 exact objects reload against the new minimal pin: admitted19,
+resolve83, verifier/load655, libbpf call relocation1 (cputime_adjust),
+zero open/pending, QEMU0 and complete guest end. Versus actual a306 runtime:
+compiled+0/admitted+2/resolve+1/load-3. Gains io_serial_in/out; no admission
+losses. Resolution53 missing variables/29 type mismatch/1missing function
+(pcpu_block_refresh_hint). Native permission307, broad verifier183,
+container offsets46, operation permission26. Missing fault service0.
+Descriptor IDs differ; no source binding/execution or effect proof here.
+
+New canonical projection: 1,008 old rows /752 emitted /19 admissions,
+12 excluded roots, five missing roots (init_once.15495, lapic_next_deadline,
+migrate_task_rq_fair, set_root.14224, set_task_cpu). First stages load651,
+resolve81, codegen175, entry68, link1, extract11, lower2, pendingbuild5,
+pendingsubstitution19. Native permission305. Frozen-load hubs _raw_spin_lock29
+permission/jiffies18missingVAR/_raw_spin_lock_irqsave10permission/phys_base10
+missingVAR; projected counts instead jiffies17 and irqsave9.
+
+Exact current object filenames are supported by reload-pinned.sh after R
+compresses its emitted directory; all758 stock cases verify this fix. Auto
+cleanup removes successful trace/features/load rootfs+initrd. Owned extracted
+object copies retired; R's compressed758-object archive remains intact.
+Only one active M2 build; obsolete directories removed and previous completed
+results compressed before building. Images/IR remain on PVC. Raw complete
+retention/commands/table/cases/reports/changes/hubs/cleanup/testlog:
+results/m2-repin-983-20261005.tar.gz. 49 report tests pass,0/82 deleted
+generators present, none restored/copied/called; Python only orchestrates/reports.
+Main headline14onR's completed a306, newcanonical composition unmeasured.
+
+U kernel c775e673d (TSC registration), I dc2288d2 (scoped static VAR BTF)
+and S0b8743a6 (caller service widths) landed while this round was running;
+they are outside the frozen 983 image and 0a66e466 compiler objects. Next
+round must measure their own matching-image/producer inputs.

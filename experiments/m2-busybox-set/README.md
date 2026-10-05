@@ -138,7 +138,7 @@ open delta separately from compilation; partial audits keep that delta
 unknown. Host open never supplies admission, substitution or running counts.
 Use the stock-load checkpoint when those objects subsequently reach KVM.
 
-R has completed native unified rounds on c58 (ten running) and 5ed (eleven running;
+R has completed native unified rounds on c58 (ten running), 5ed (eleven) and a306 (fourteen;
 see runtime/STATUS.md and the separately labelled STATUS.md result). The new
 canonical cohort still needs its matching-source native round. The old census and route
 counts remain in [history](../../docs/history/m2-busybox-two-pipeline-20261005.md);
@@ -195,15 +195,15 @@ no source, IR transformation or provider object. For the current refresh:
 
 ```sh
 python3 experiments/m2-busybox-set/refresh-pin.py \
-  --work .build/m2-canonical-de109 --commit 26081f95a --jobs 2 \
-  --pin /workspaces/canonical/20261005-26081f95a \
-  --out results/m2-repin-260-20261005
+  --work .build/m2-canonical-de109 --commit 983303c45 --jobs 2 \
+  --pin /workspaces/canonical/20261005-983303c45 \
+  --out results/m2-repin-983-20261005
 ```
 
 Then capture the matching four-vCPU trace/features, use the C++ symbol/IR
 inventories and C BTF reader, and publish with `repin-cohort.py`. Existing-object
-reloads accept the unified table's exact `object` path as well as the frozen
-`ID__unit__closure.o` directory convention. Loading does not imply substitution.
+reloads accept retained object basenames, the unified table's exact `object` path
+and the frozen `ID__unit__closure.o` directory convention. Loading does not imply substitution.
 
 The stock-load reporter also retains `UNIFIED_NATIVE_CONTROL` records from
 R's guest. `before` and `after` are command exit statuses, and `equality` is

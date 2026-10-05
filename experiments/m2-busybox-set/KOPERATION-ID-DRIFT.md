@@ -59,3 +59,18 @@ for __default_send_IPI_dest_field (other->permission) and flush_tlb_one_user
 (permission->other). Both remain rejected, and no body executes. Raw
 results/m2-repin-260-20261005.tar.gz retains original failures and changes;
 use the executed image's IDs when compiling fresh, without ELF rewriting.
+
+## 983 refresh: unchanged a306 objects
+
+The 758-object `0a66e466` control uses numeric operation IDs from R's actual
+instrumented a306 runtime (INVLPG 33675, compiler_barrier 33672, current_task
+33674). The new minimal 983 image has 32946 / 32943 / 32945 respectively.
+Its stock control reports 26 operation-permission first failures versus two
+on the original runtime. No provider is bound or executed in this control.
+The two new admissions are io_serial_in/out, previously rejected for L1
+port-read/write8 permissions; no new operation-effect proof is claimed.
+
+Raw exact bytes, every old/new first failure and actual ID inventories:
+`results/m2-repin-983-20261005.tar.gz`. Rebuild with the final instrumented
+image's actual descriptor identities before the composed oracle. Admission
+alone does not demonstrate the intended native instruction or source behavior.

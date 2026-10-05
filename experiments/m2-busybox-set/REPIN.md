@@ -1,4 +1,79 @@
-# Current canonical input handoff: 26081f95a
+# Current canonical input handoff: 983303c45
+
+R, I, S, P, U, Q, V and LK: use canonical.json selecting
+`/workspaces/canonical/20261005-983303c45/`, kernel
+`983303c45a757f0092d86ffeca2f884251e661e0`, LLVM 18.1.3, stock Linux 7.1.8.
+New four-vCPU KVM trace: **1,013 functions / 106,635 calls**, exact and lossless
+against 20,959 IR definitions. Image, optimized linked IR, full matching map,
+BTF, config, System.map, raw trace, features, symbols, native BTF function list,
+KOperation IDs and cc0b libbpf remain on PVC. Native-variable BTF includes
+8,815 VARs / ten DATASECs, I 3be0319b / pahole v1.31. No generated native
+tracing-import authority table is embedded in the minimal pin.
+
+Actual L1 IDs: fault 32871, typed enter 38554, typed exit 38559,
+context export/free 38538/38539, pointer result 32872. Read services.tsv;
+KOperation IDs are image-specific. The frozen 983 L1 includes fault/typed
+lease services. The previous 991-root 260 cohort is archived at
+cohorts/991-26081f95a/. No shared kernel edits or gitlink staged by M2.
+
+Latest completed unified main metric is **14/1,020 on R's frozen a306 native
+image**, C++ 0a66e466. Its 758 objects produce 17 stock admissions/bindings,
+15 exercised functions, 14 clean running, 989 compiled calls and 17 native
+fallbacks from sigaction_compat_abi. That fallback provider and the two uncalled
+bindings (kernfs_active, tracefs_d_revalidate) are excluded from running.
+BusyBox stdout is identical; first divergence -1, guest exit zero. Share and
+native import counts are unmeasured. Arena compat isolates, not verifies.
+Compared with 5ed: emitted +28, admitted +5, running +3, with changed
+source/runtime/compiler. This is an observed successive result, not a paired gain.
+M2 independently decodes all 758 load outcomes from the original completed
+stock console, retaining two RCU interruptions and validated gzip recovery.
+First stages: load 658, resolve 82, codegen 179, entry 70, link one, extract 11,
+lower two, workload three, running 14. Largest native permission cluster 332.
+
+All **758 unchanged a306/0a66e466 objects** reach stock outcomes on the new
+pin: **19 admitted, 83 BTF-resolution, 655 verifier/load rejections, one
+libbpf call relocation** (cputime_adjust); zero ELF opens/pending, QEMU zero,
+complete guest end. Resolution: 53 missing variables, 29 type mismatches,
+one missing function (pcpu_block_refresh_hint). Native permission 307;
+operation permission 26. Missing fault service zero. Versus the same objects
+on their instrumented a306 runtime: compiled +0/admissions +2/resolve +1/load -3.
+Only admission gains: io_serial_in and io_serial_out, previously denied the
+L1 port-read/write8 services. No lost admissions. This load never binds or
+executes providers; runtime/BTF/operation identities changed, so no effect or
+source-proof gain is inferred. Full classes and per-root changes are retained.
+
+New 1,013-root projection: 1,008 prior producer rows / 752 emitted / 19 raw
+admissions, twelve excluded old roots and five missing roots (init_once.15495,
+lapic_next_deadline, migrate_task_rq_fair, set_root.14224, set_task_cpu).
+Stages: load 651, resolve 81, codegen 175, entry 68, link one, extract 11,
+lower two; 305 native permission cases. Hubs: _raw_spin_lock 29 permission,
+jiffies 17 missing VAR, phys_base ten missing VAR, _raw_spin_lock_irqsave nine
+permission. Full frozen-control hubs instead count jiffies 18 / irqsave ten.
+This is a projection of retained objects, not a new source build.
+
+Per-object hashes preserve the exact archived R bytes. The reload harness now
+finds those retained object basenames as well as legacy closure filenames;
+all 758 real KVM cases verify the change. Raw source inventory/table selection,
+services, feature capture, loader logs, admissions, changes and composition
+counters stay in results/m2-repin-983-20261005.tar.gz. Images and IR stay on PVC.
+Successful trace/load/features rootfs and initrds are removed; current extracted
+object copies are retired after loading (R's objects.tar.gz is retained).
+Before building, only one active M2 build remained; earlier results were
+compressed. Final reporter tests: 49 pass; deleted generators present 0/82,
+none restored/copied/called. Python orchestrates and reports only.
+
+Raw current retention, trace, load, independent R composed report and projected
+cohort: results/m2-repin-983-20261005.tar.gz. R owns the matching-source/native
+unified build and composed workload. Use this pin for the next recipe, retaining
+its source cohort and the final instrumented image's actual runtime identities.
+No image refresh alone establishes source equivalence or replacement safety.
+
+U kernel c775e673d (non-sleeping TSC registration), I dc2288d2 (scoped static
+variable BTF), and S 0b8743a6 (caller service widths) landed during this frozen
+round. They are not in the 983 image or old 0a66e466 objects; measure them in
+the next matching-image/compiler round rather than relabeling this evidence.
+
+# Previous canonical input handoff: 26081f95a
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-26081f95a/`, kernel

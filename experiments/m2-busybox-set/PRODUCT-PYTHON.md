@@ -354,3 +354,13 @@ metadata/reporting snapshots and every case are archived as
 results/m2-repin-260-20261005.tar.gz. Forty-nine reporting tests pass after
 another lane corrected a transient NameError in its new test; those edits
 are not staged by M2. No new composed execution is claimed.
+
+983 refresh / current 758-object reload / independently decoded completed
+a306 oracle: **0/82** deleted generators present, none restored/copied/called.
+Python orchestration invokes upstream Kbuild, C++ inventories and C/libbpf;
+reports consume structured tables and guest logs. Concurrent native-driver
+changes invoke C++ authority generation and copy complete outputs, with no
+Python source/IR/ELF production observed. Reload basename resolution is file
+orchestration, verified by all 758 real KVM cases. Raw snapshots and 49 passing
+reporter tests: results/m2-repin-983-20261005.tar.gz. RCU warnings in the prior
+completed round remain retained; new stock console needs no recovery.

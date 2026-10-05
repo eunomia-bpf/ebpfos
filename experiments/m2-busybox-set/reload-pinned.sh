@@ -38,6 +38,8 @@ with build.open() as source, (root / 'cases').open('w') as cases:
         # Current unified tables name their exact emitted object explicitly.
         # Older frozen tables use the retained ID__unit__closure convention.
         source = objects / (key + '.o')
+        if not source.is_file() and row.get('object'):
+            source = objects / Path(row['object']).name
         if not source.is_file():
             source = Path(row['object'])
         target = root / 'objects' / (key + '.o')
