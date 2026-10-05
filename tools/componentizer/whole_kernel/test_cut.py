@@ -227,7 +227,15 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                                    provider_coverage=coverage,
                                    provider_targets=targets)
         assert unbound["native_imports"] == "1" and "@native" in body
-        targets.write_text("id\tcallee\n0\tnative\n")
+        prior_bindings = out / "prior-bindings.tsv"
+        prior_bindings.write_text("id\tcallee\tbinding\tnative_address\n"
+                                  "0\tnative\tnative_candidate\tffffffff81001000\n"
+                                  "0\tnative\tnative_candidate\tffffffff81001000\n"
+                                  "1\tnative\tunavailable_native_import\tffffffff81001000\n")
+        authority = out / "cut-authority"
+        run("sh", ROOT / "tools/componentizer/imports/build-cut-register.sh", authority)
+        run(authority, "--provider-targets", coverage, prior_bindings, targets)
+        assert targets.read_text() == "id\tcallee\n0\tnative\n"
         targeted, body, _ = extract("targeted-provider", True,
                                     provider_coverage=coverage,
                                     provider_targets=targets)

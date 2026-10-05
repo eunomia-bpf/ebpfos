@@ -17,9 +17,8 @@
   write. See `FIELD-ACCESS-LOAD.md`; raw `results/u-field-access-20261005/`.
 - C++ authority emits BTF registration, import status and M3 field rows;
   indirect targets use fallback/provider binding. See `CUT-AUTHORITY-CPP.md`.
-- Matching-layout BTF IDs grew candidates from 381/153 to 423/160
-  rows/programs; a four-vCPU guest loaded a generated file. Raw:
-  `results/u-field-handoff-20261005/`.
+- Matching-layout BTF IDs grew field candidates 381/153→423/160
+  rows/programs; four-vCPU guest load: `results/u-field-handoff-20261005/`.
 - The C++ cut now marks denied native declarations without source as
   unavailable per root and continues the batch. Host fixture passed; the
   current 1,031-unit cut has 0 such edges among 3,881 native candidates.
@@ -33,8 +32,9 @@
 - Kernel `aa8878771` consumed 80 generated kfunc entries in a full link.
   Four-vCPU guest denied ordinary syscall and admitted component
   `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
-- The C++ candidate pass excludes integer-only, `.discard.*` and
-  `llvm.compiler.used` addresses from callback sets (1,367→807 largest set).
-  Canonical cut remains 13/1,031 built; 839 roots first stop at genuine
-  source-less `write_ibpb`. Admission/composition unmeasured. Raw:
-  `results/u-callback-cut-20261005/`. Next: typed assembly import effects.
+- Callback cut narrowed the largest set 1,367→807; 839 roots hit assembly
+  `write_ibpb`. C++ provider cut found 823 targets from 222 prior admissions;
+  337 edges bound, 24 surviving affected units built 0/24 before and after.
+  Canonical stays 13/1,031; admission/composition unmeasured. Raw:
+  `results/u-provider-cpp-20261005/`.
+  Next: typed assembly import effects; `results/u-callback-cut-20261005/`.

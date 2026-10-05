@@ -24,8 +24,9 @@ A JSON configuration supplies:
   the final cut; the guest receives their directory as `UNIFIED_FIELD_DECLS`.
   The raw tracepoint hook currently has no generated native kfunc set, so its
   authority report retains source bodies for those calls.
-- Optional `provider_coverage` points to a prior matching-image coverage TSV
-  with stock-verifier results. After the provisional cut, the C++ authority
+- Optional `provider_coverage` (with `cut_authority`) points to a prior
+  matching-image coverage TSV with stock-verifier results. After the
+  provisional cut, the C++ authority
   tool emits exact-name provider targets from its binding table; the splitter
   recuts those edges as compiled exports before the native authority pass.
   The resulting units still require BPF codegen and a fresh verifier load.

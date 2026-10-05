@@ -398,6 +398,50 @@ static std::set<std::string> source_bodies(const char *functions_path)
 	return bodies;
 }
 
+static int emit_provider_targets(const char *coverage_path,
+				 const char *bindings_path, const char *output_path)
+{
+	std::ifstream coverage(coverage_path), bindings(bindings_path);
+	std::ofstream output(output_path);
+	std::string line;
+	if (!coverage || !bindings || !output || !std::getline(coverage, line))
+		return 1;
+	auto header = cells(line);
+	auto name = column(header, "function");
+	auto compiled = column(header, "bpf_codegen");
+	auto verified = column(header, "verified");
+	std::set<std::string> providers;
+	while (std::getline(coverage, line)) {
+		auto row = cells(line);
+		if (row.size() != header.size()) return 1;
+		if (row[compiled] == "pass" && row[verified] == "pass")
+			providers.insert(row[name]);
+	}
+	if (!std::getline(bindings, line)) return 1;
+	header = cells(line);
+	auto id = column(header, "id");
+	auto callee = column(header, "callee");
+	auto binding = column(header, "binding");
+	std::set<std::pair<unsigned, std::string>> targets;
+	while (std::getline(bindings, line)) {
+		auto row = cells(line);
+		unsigned root;
+		if (row.size() != header.size() || !number(row[id], &root)) return 1;
+		if (!providers.count(row[callee])) continue;
+		if (row[binding] == "native_candidate" ||
+		    row[binding] == "compiled_missing_btf" ||
+		    row[binding] == "compiled_denied_kfunc" ||
+		    row[binding] == "compiled_abi_fallback")
+			targets.emplace(root, row[callee]);
+	}
+	output << "id\tcallee\n";
+	for (const auto &[root, callee_name] : targets)
+		output << root << '\t' << callee_name << '\n';
+	fprintf(stderr, "verified_providers=%zu provider_target_edges=%zu\n",
+		providers.size(), targets.size());
+	return !coverage.bad() && !bindings.bad() && output ? 0 : 1;
+}
+
 static int emit_btf_functions(const char *image, const char *path)
 {
 	struct btf *btf = btf__parse_elf(image, NULL);
@@ -417,6 +461,8 @@ int main(int argc, char **argv)
 {
 	if (argc == 4 && !strcmp(argv[1], "--btf-functions"))
 		return emit_btf_functions(argv[2], argv[3]);
+	if (argc == 5 && !strcmp(argv[1], "--provider-targets"))
+		return emit_provider_targets(argv[2], argv[3], argv[4]);
 	if (argc == 8 && !strcmp(argv[1], "--field-declarations")) {
 		if (strcmp(argv[7], "SYSCALL") &&
 		    strcmp(argv[7], "RAW_TRACEPOINT")) return 2;

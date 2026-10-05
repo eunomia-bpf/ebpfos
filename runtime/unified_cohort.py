@@ -105,6 +105,20 @@ def extract(cfg, work, out):
                '--native-btf-functions', cfg['native_btf_functions'],
                *cfg.get('split_args', [])]
         execute(cut, out / 'extract.log', timeout=cfg.get('extract_timeout', 900))
+        if cfg.get('provider_coverage'):
+            if not cfg.get('cut_authority'):
+                raise ValueError('provider_coverage requires cut_authority')
+            targets = work / 'provider-targets.tsv'
+            execute([cfg['cut_authority'], '--provider-targets',
+                     cfg['provider_coverage'], units / 'bindings.tsv', targets],
+                    out / 'provider-targets.log')
+            for row in table(units / 'functions.tsv'):
+                if row['unit']:
+                    Path(row['unit']).unlink(missing_ok=True)
+            cut.extend(['--provider-coverage', cfg['provider_coverage'],
+                        '--provider-targets', targets])
+            execute(cut, out / 'extract-provider.log',
+                    timeout=cfg.get('extract_timeout', 900))
         if cfg.get('cut_authority'):
             program_type = cfg['program_type']
             authority = work / 'native-authority.tsv'
