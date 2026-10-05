@@ -2,6 +2,8 @@
 """Host reporting regressions; these fixtures are not KVM execution evidence."""
 
 from pathlib import Path
+import base64
+import gzip
 import runpy
 import unittest
 from unittest.mock import patch
@@ -24,6 +26,66 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_interrupted_console_frame_preserves_both_case_verdicts(self):
+        def compressed(text):
+            return base64.b64encode(gzip.compress(text.encode())).decode() + "\n"
+        first = "OBJECT /objects/1__unit__closure.o\nPROGRAM entry PASS fd=3\nLOAD_RESULT 0\n"
+        second = ("OBJECT /objects/2__unit__closure.o\n"
+                  "libbpf: extern (func ksym) 'component_fault': not found in kernel or module BTFs\n"
+                  "PROGRAM entry FAIL fd=-2\nLOAD_RESULT -22\n")
+        wire = ("smp: Brought up 1 node, 4 CPUs\nF_CASE_BEGIN 1__unit__closure\n"
+                "F_LOG_GZIP_BEGIN\n" + compressed(first) +
+                "F_CASE_END 1__unit__closure\nF_CASE_BEGIN 2__unit__closure\nF_LOG_GZIP_BEGIN\n" +
+                compressed(second) + "F_LOG_GZIP_END\nF_CASE_END 2__unit__closure\nF_GUEST_END\n")
+        log, recovery = REPORT["decode_console"](wire)
+        self.assertIn(first, log)
+        self.assertIn(second, log)
+        self.assertEqual(len(recovery), 1)
+        self.assertTrue(recovery[0]["crc_checked"])
+        build = [{"id": str(i), "function": name, "stage": "built", "reason": ""}
+                 for i, name in ((1, "loaded"), (2, "failed"))]
+        loads, pending = REPORT["stock_verdicts"](build, log)
+        self.assertEqual(pending, [])
+        outcomes, summary = REPORT["stock_checkpoint"](
+            REPORT["build_outcomes"](build), ["loaded", "failed"], loads, log)
+        self.assertEqual(summary["stock_loaded"], 1)
+        self.assertEqual(outcomes[1]["first_failure_stage"], "resolve")
+        self.assertEqual(outcomes[1]["detail"], second.splitlines()[1])
+        self.assertIsNone(summary["running"])
+
+    def test_corrupt_console_payload_does_not_create_a_load_verdict(self):
+        wire = ("smp: Brought up 1 node, 4 CPUs\nF_CASE_BEGIN 1__unit__closure\n"
+                "F_LOG_GZIP_BEGIN\nAAAA\nF_LOG_GZIP_END\n"
+                "F_CASE_END 1__unit__closure\nF_GUEST_END\n")
+        log, recovery = REPORT["decode_console"](wire)
+        self.assertFalse(recovery[0]["crc_checked"])
+        build = [{"id": "1", "function": "unknown", "stage": "built", "reason": ""}]
+        loads, pending = REPORT["stock_verdicts"](build, log)
+        self.assertEqual(loads, [])
+        self.assertEqual(pending[0]["function"], "unknown")
+        _, summary = REPORT["stock_checkpoint"](
+            REPORT["build_outcomes"](build), ["unknown"], loads, log)
+        self.assertEqual(summary["pending_guest"], 1)
+        self.assertEqual(summary["clusters"], [])
+
+    def test_stock_parser_keeps_missing_program_and_duplicate_results_pending(self):
+        for result in ("LOAD_RESULT 0\n", "PROGRAM entry PASS fd=3\nLOAD_RESULT 0\nLOAD_RESULT 0\n"):
+            log = "F_CASE_BEGIN 1__unit__closure\n" + result + "F_CASE_END 1__unit__closure\n"
+            loads, pending = REPORT["stock_verdicts"](
+                [{"id": "1", "function": "unknown", "stage": "built"}], log)
+            self.assertEqual(loads, [])
+            self.assertEqual(len(pending), 1)
+
+    def test_stock_parser_preserves_early_open_failure(self):
+        log = ("F_CASE_BEGIN 1__unit__closure\nlibbpf: failed to find BTF for extern 'global': -2\n"
+               "OPEN_FAIL -2\nLOAD_RESULT 1\nF_CASE_END 1__unit__closure\n")
+        build = [{"id": "1", "function": "failed", "stage": "built", "reason": ""}]
+        loads, pending = REPORT["stock_verdicts"](build, log)
+        self.assertEqual(pending, [])
+        outcomes, _ = REPORT["stock_checkpoint"](
+            REPORT["build_outcomes"](build), ["failed"], loads, LOG + "F_GUEST_END\n")
+        self.assertEqual(outcomes[0]["first_failure_stage"], "open")
+
     def test_kernel_btf_resolution_and_permission_are_separate_stages(self):
         rows = [row(name) for name in ("a", "b", "var", "mismatch", "denied", "loaded")]
         rows.append(row("compiler_failed", "entry", "unsupported"))

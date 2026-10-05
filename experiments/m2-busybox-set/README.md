@@ -103,7 +103,11 @@ python3 experiments/m2-busybox-set/record-unified-round.py \
 ```
 
 For completed stock loads of those same compiler objects, add
-`--stock-loads verdicts.tsv --stock-log guest.log` to `--checkpoint`.
+`--stock-log guest-wire.log` to `--build ... --checkpoint`. The reporter
+decodes the retained gzip console frames, checks their CRCs and joins case IDs
+to compiler roots. Broken frames or incomplete verdicts stay pending. An
+existing verdict table can instead be supplied with
+`--stock-loads verdicts.tsv --stock-log guest.log`.
 The verdict table has `function`, `accepted` (`0` or `1`), `failure` and
 `detail` columns. Load rejections join the first-stage clusters; accepted
 objects remain pending substitution. Untested objects stay pending load.

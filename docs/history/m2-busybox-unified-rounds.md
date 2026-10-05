@@ -881,3 +881,13 @@ Compared with `results/m2-unified-export-open-20261005/r-current/report`: compil
 Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-typed-load-20261005/report/python/restored.tsv`.
 Full classes and per-function outcomes: `results/m2-unified-typed-load-20261005/report/summary.json`, `results/m2-unified-typed-load-20261005/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
+
+## Console decoder, 2026-10-05
+
+The retained four-vCPU log was reparsed directly with the report-only decoder.
+Two concatenated gzip frames with a missing separator were recovered by their
+separate payloads and CRCs; all 784 verdicts matched the previous report.
+Compiled 784 → 784, stock loads 6 → 6, running remains unmeasured.
+No new execution or compiler gain is claimed. 35 reporter tests pass.
+Raw `results/m2-unified-console-20261005/report/`; input
+`results/m2-unified-typed-load-20261005/guest-wire.log`.

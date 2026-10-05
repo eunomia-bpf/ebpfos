@@ -7,16 +7,43 @@ import csv
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 
 from canonical import LANE, selection
-from guest_results import enabled_from_log
+from guest_results import decode_console, enabled_from_log
 
 ROOT = LANE.parents[1]
 
 STAGES = ("extract", "entry", "slot", "lower", "entry_abi", "codegen", "link", "open", "resolve", "load",
           "substitute", "workload")
+
+
+def stock_verdicts(build, log):
+    """Join stock C loader identities to emitted roots; missing evidence stays pending."""
+    decision = runpy.run_path(str(ROOT / "experiments/v-verifier/cut_decision_table.py"))
+    loads, pending = [], []
+    for row in build:
+        if row["stage"] != "built":
+            continue
+        case = decision["case_text"](log, row["id"])
+        codes = re.findall(r"(?m)^LOAD_RESULT (-?\d+)$", case)
+        if len(codes) != 1:
+            pending.append({"function": row["function"], "id": row["id"],
+                            "reason": "missing_or_multiple_load_results"})
+            continue
+        accepted = codes[0] == "0"
+        if accepted and not re.search(r"(?m)^PROGRAM \S+ PASS fd=\d+$", case):
+            pending.append({"function": row["function"], "id": row["id"],
+                            "reason": "missing_loaded_program"})
+            continue
+        kind, detail = decision["terminal"](case)
+        loads.append({"function": row["function"], "accepted": "1" if accepted else "0",
+                      "failure": "" if accepted else decision["classify"](kind, detail, "")[1],
+                      "diagnostic_kind": kind,
+                      "detail": "" if accepted else detail})
+    return loads, pending
 
 
 def python_snapshot(out):
@@ -276,6 +303,8 @@ def stock_checkpoint(rows, names, loads, log):
         elif load["accepted"] == "0" and load["failure"]:
             detail = load.get("detail", "")
             stage, failure = load_failure(load["failure"], detail)
+            if load.get("diagnostic_kind") == "libbpf_open":
+                stage = "open"
             row.update(first_failure_stage=stage, first_failure=failure,
                        detail=detail, pending_stage="")
         else:
@@ -471,31 +500,39 @@ def main():
     parser.add_argument("--stock-loads", type=Path,
                         help="checkpoint TSV: function, accepted (0/1), failure, detail")
     parser.add_argument("--stock-log", type=Path,
-                        help="completed four-vCPU stock-load guest log")
+                        help="completed four-vCPU stock-load guest log; raw gzip console supported")
     parser.add_argument("--host-opens", type=Path,
                         help="host diagnostic TSV: function, opened (0/1), failure, detail")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     if bool(args.cut_functions) != bool(args.cut_bindings):
         parser.error("--cut-functions and --cut-bindings are used together")
-    if bool(args.stock_loads) != bool(args.stock_log) or (args.stock_loads and not args.checkpoint):
-        parser.error("--stock-loads and --stock-log require --checkpoint and each other")
-    if args.host_opens and (not args.checkpoint or args.stock_loads):
-        parser.error("--host-opens requires --checkpoint without --stock-loads")
+    if args.stock_loads and not args.stock_log:
+        parser.error("--stock-loads requires --stock-log")
+    if args.stock_log and (not args.checkpoint or (not args.stock_loads and not args.build)):
+        parser.error("--stock-log requires --checkpoint and --stock-loads or --build")
+    if args.host_opens and (not args.checkpoint or args.stock_log):
+        parser.error("--host-opens requires --checkpoint without --stock-log")
     _, names = selection()
     with (args.outcomes or args.build).open(newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
+    build = rows
     if args.build:
         rows = build_outcomes(rows)
     if args.host_opens:
         with args.host_opens.open(newline="") as stream:
             outcomes, summary = open_checkpoint(rows, names, csv.DictReader(stream, delimiter="\t"))
         summary["host_open_table"] = str(args.host_opens.resolve())
-    elif args.stock_loads:
-        with args.stock_loads.open(newline="") as stream:
-            outcomes, summary = stock_checkpoint(
-                rows, names, csv.DictReader(stream, delimiter="\t"),
-                args.stock_log.read_text(errors="replace"))
+    elif args.stock_log:
+        log, recovery = decode_console(args.stock_log.read_text(errors="replace"))
+        if args.stock_loads:
+            with args.stock_loads.open(newline="") as stream:
+                loads = list(csv.DictReader(stream, delimiter="\t"))
+            pending = []
+        else:
+            loads, pending = stock_verdicts(build, log)
+        outcomes, summary = stock_checkpoint(rows, names, loads, log)
+        summary.update(console_recovery=recovery, unparsed_stock_cases=pending)
         summary["stock_guest_log"] = str(args.stock_log.resolve())
     elif args.checkpoint:
         outcomes, summary = checkpoint(rows, names)

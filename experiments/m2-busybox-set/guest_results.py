@@ -1,6 +1,48 @@
 """Read installed providers from execution logs; no compiler dependencies."""
 
+import base64
+import gzip
 import re
+import zlib
+
+
+def decode_console(log):
+    """Decode gzip console frames, retaining case markers interrupted by transport."""
+    recovery = []
+
+    def frame(match):
+        output, encoded, noise, errors = [], [], [], []
+
+        def flush():
+            if not encoded:
+                return
+            try:
+                data = base64.b64decode("".join(encoded), validate=True)
+                output.append(gzip.decompress(data).decode(errors="replace"))
+            except (ValueError, OSError, EOFError, zlib.error) as error:
+                errors.append(str(error))
+                output.append("CONSOLE_DECODE_FAIL " + str(error) + "\n")
+            encoded.clear()
+
+        for line in match[1].splitlines():
+            if re.fullmatch(r"[A-Za-z0-9+/=]+", line):
+                encoded.append(line)
+            elif line:
+                flush()
+                noise.append(line)
+                if line != "F_LOG_GZIP_BEGIN":
+                    output.append(line + "\n")
+        flush()
+        decoded = "".join(output)
+        if noise or errors:
+            recovery.append({"console_lines": noise, "errors": errors,
+                             "objects": re.findall(r"(?m)^OBJECT (.+)$", decoded),
+                             "crc_checked": not errors})
+        return decoded
+
+    decoded = re.sub(r"F_LOG_GZIP_BEGIN\n(.*?)F_LOG_GZIP_END", frame,
+                     log.replace("\r\n", "\n"), flags=re.S)
+    return decoded, recovery
 
 
 def enabled_from_log(log, candidates=None):
