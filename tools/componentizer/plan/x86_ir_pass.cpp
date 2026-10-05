@@ -792,8 +792,11 @@ struct Lower : PassInfoMixin<Lower> {
       F.removeFnAttr(Attribute::StackProtect);
       F.removeFnAttr(Attribute::StackProtectStrong);
       F.removeFnAttr(Attribute::StackProtectReq);
+      // Native ftrace instrumentation is a backend entry convention, not part
+      // of the function's implementation. BPF has no FENTRY_CALL encoding.
       for (StringRef name : {"target-cpu", "target-features", "tune-cpu",
-                             "patchable-function-entry", "patchable-function-prefix"})
+                             "fentry-call", "patchable-function-entry",
+                             "patchable-function-prefix"})
         F.removeFnAttr(name);
     }
     unsigned changed = 0, unmapped = 0;
