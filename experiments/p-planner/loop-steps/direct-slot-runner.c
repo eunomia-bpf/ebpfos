@@ -55,7 +55,10 @@ static struct provider load(const char *path)
 	bpf_program__set_flags(program, 1U << 10);
 	log_buffer[0] = 0;
 	int error = bpf_object__load(p.object);
-	printf("P_DIRECT_STEP_VERIFIER_BEGIN path=%s\n%s\nP_DIRECT_STEP_VERIFIER_END\n", path, log_buffer);
+	size_t length = strlen(log_buffer);
+	const char *trace = log_buffer + (error && length > 8192 ? length - 8192 : 0);
+	printf("P_DIRECT_STEP_VERIFIER_BEGIN path=%s trace_bytes=%zu\n%s\nP_DIRECT_STEP_VERIFIER_END\n",
+		path, length, trace);
 	require(!error, "stock admission");
 	p.prog = bpf_program__fd(program);
 	struct bpf_prog_info info = {};
@@ -115,26 +118,38 @@ int main(void)
 	publish(&child, P_STEP_CHILD); publish(&parent, P_STEP_OBJECT);
 	int stats = bpf_enable_stats(BPF_STATS_RUN_TIME);
 	require(stats >= 0, "stock statistics");
+#ifdef P_BOUNDED_ITERATOR
+	const uint64_t edges[] = {P_ITERATIONS};
+	const unsigned cases = 1;
+#else
 	const uint64_t edges[] = {1, 63, 64, 65, 128, 129, 257};
+	const unsigned cases = 70;
+#endif
 	uint64_t entries = 0, calls = 0, seed = 7;
 	for (unsigned cpu = 0; cpu < 4; ++cpu) {
 		cpu_set_t mask;
 		CPU_ZERO(&mask); CPU_SET(cpu, &mask);
 		require(!sched_setaffinity(0, sizeof(mask), &mask), "affinity");
 		uint64_t cpu_entries = 0;
-		for (unsigned i = 0; i < 70; ++i) {
+		for (unsigned i = 0; i < cases; ++i) {
 			seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17;
-			struct p_step_call call = {.iterations = edges[i % 7], .seed = seed};
+			struct p_step_call call = {.iterations = edges[i % (sizeof(edges) / sizeof(*edges))], .seed = seed};
 			require(!ioctl(device, P_STEP_CALL, &call), "direct call");
 			uint64_t n = call.iterations, wanted = seed + n * (n + 1) / 2;
 			require(!call.error && call.result == (uint32_t)wanted, "exact final return");
 			struct p_step_counts a[4], b[4];
 			counts(&parent, a); counts(&child, b);
+#ifdef P_BOUNDED_ITERATOR
+			++cpu_entries;
+			const unsigned child_steps = 1;
+#else
 			cpu_entries += (n + 63) / 64;
+			const unsigned child_steps = 2;
+#endif
 			require(a[cpu].entries == cpu_entries && a[cpu].starts == i + 1 &&
 				a[cpu].completed == i + 1 && a[cpu].value == wanted &&
 				!a[cpu].cpu_errors && !a[cpu].child_errors, "parent state/postlude/CPU");
-			require(b[cpu].entries == 2 * cpu_entries && b[cpu].starts == cpu_entries &&
+			require(b[cpu].entries == child_steps * cpu_entries && b[cpu].starts == cpu_entries &&
 				b[cpu].completed == cpu_entries && !b[cpu].cpu_errors, "nested checkpoint isolation");
 			++calls;
 		}
@@ -146,8 +161,14 @@ int main(void)
 	require(!bpf_obj_get_info_by_fd(parent.prog, &info, &size) && info.run_cnt == calls,
 		"stock statistics count logical invocation");
 	close(stats);
+#ifdef P_BOUNDED_ITERATOR
+	printf("P_LOOP_ITERATORS_PASS iterations=%llu parent_calls=%llu parent_entries=%llu child_calls=%llu child_entries=%llu cpus=4\n",
+		(unsigned long long)P_ITERATIONS, (unsigned long long)calls,
+		(unsigned long long)entries, (unsigned long long)entries, (unsigned long long)entries);
+#else
 	printf("P_DIRECT_STEP_PASS calls=%llu parent_entries=%llu child_calls=%llu child_entries=%llu cpus=4 starts=once completions=once leases=once stats=once\n",
 		(unsigned long long)calls, (unsigned long long)entries,
 		(unsigned long long)entries, (unsigned long long)(2 * entries));
+#endif
 	return 0;
 }

@@ -6,6 +6,7 @@
 #define P_STEP_OBJECT 0x5053544550000001ULL
 #define P_STEP_CHILD (P_STEP_OBJECT + 1)
 #define P_STEP_ROLE 1ULL
+#define P_ITERATIONS 1000000ULL
 struct p_step_call {
 	__u64 iterations, seed;
 	__u32 result;

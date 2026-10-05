@@ -13,6 +13,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/SSAUpdater.h"
 #include <cstdlib>
+#include "loop_iterators.h"
 
 using namespace llvm;
 
@@ -373,6 +374,8 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
     Function *selected = module.getFunction(root);
     if (!selected || selected->isDeclaration()) return PreservedAnalyses::all();
     Function &function = *selected;
+    if (function.hasFnAttribute("ebpfos.bounded-iterator"))
+      return PreservedAnalyses::all(); // The iterator scope cannot span a yield.
     // Re-entry requires the same in-place arguments. ABI-owned copies or
     // call-local argument allocations would be recreated on each step.
     for (unsigned i = 0; i < function.arg_size(); ++i)
@@ -438,8 +441,10 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
     builder.registerPipelineParsingCallback(
         [](StringRef name, ModulePassManager &manager,
            ArrayRef<PassBuilder::PipelineElement>) {
-      if (name != "p-loop-steps") return false;
-      manager.addPass(LoopSteps());
+      if (name == "p-loop-steps") manager.addPass(LoopSteps());
+      else if (name == "p-loop-iterators")
+        manager.addPass(loop_iterators::LoopIterators());
+      else return false;
       return true;
     });
   }};

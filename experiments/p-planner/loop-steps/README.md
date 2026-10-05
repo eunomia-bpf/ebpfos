@@ -21,8 +21,9 @@ recomputed, including values used by post-loop processing. Loops whose state
 lives entirely in memory use a one-byte continuation marker, with no saved
 source values. Exit merges retain
 the original values on paths that bypass the loop. Pointers and pre-loop
-memory snapshots are not serialized. ScalarEvolution-derived bounds are left
-for iterator lowering, which this pass does not implement.
+memory snapshots are not serialized. The companion `p-loop-iterators` pass
+handles constant ScalarEvolution bounds with the stock numeric iterator;
+see [its paired KVM result and limitations](ITERATORS.md).
 
 The opt-in root must have one direct call in an acyclic entry with no ordinary
 callers: either the diagnostic raw-tracepoint wrapper, or the C++ producer's
@@ -35,7 +36,7 @@ the entry guard. Invoke after section conventions and instruction lifting:
 clang++ -fPIC -shared tools/componentizer/plan/loop_steps.cpp -o loop-steps.so \
   $(llvm-config --cxxflags --ldflags --libs core passes analysis)
 P_LOOP_ROOT=set_dumpable opt -load-pass-plugin=./loop-steps.so \
-  -passes=p-loop-steps,verify lowered.bc -o stepped.bc
+  -passes=p-loop-iterators,p-loop-steps,verify lowered.bc -o stepped.bc
 ```
 
 The entry must bind the same in-place arguments on each step. A private
@@ -107,4 +108,4 @@ selection, and the pinned image lacks the step services: **no pinned-cohort
 compiled, admitted, or composed gain is claimed**. P's last full paired census
 remains 888/159 (`results/p-asm-xadd16-20261004/canonical-paired/`).
 Next: apply the pass after C++ real-entry emission in R's unified pipeline,
-rank its first failures, then extend nested-loop state and bounded iterators.
+rank its first failures, then extend nested-loop state and iterator bound forms.

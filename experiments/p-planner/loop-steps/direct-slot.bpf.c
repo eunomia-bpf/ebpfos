@@ -17,7 +17,12 @@ __attribute__((noinline)) __u64 retry(struct p_step_counts *state, __u64 seed)
 	__u64 i = 0, value = seed;
 	do {
 		value += ++i;
+#ifdef P_BOUNDED_ITERATOR
+		*(volatile __u64 *)&state->value = value;
+	} while (i < P_ITERATIONS);
+#else
 	} while (i < state->limit);
+#endif
 	state->value = value;
 	return value;
 }
@@ -33,7 +38,13 @@ SEC("raw_tracepoint") int step_entry(__u64 *args)
 #ifndef P_STEP_CHILD_BODY
 	extern __u64 bpf_p_step_child(__u64) SEC(".ksyms");
 	__u64 child = bpf_p_step_child(args[1]);
-	if ((child >> 32) || (__u32)child != (__u32)(args[1] + 65 * 66 / 2))
+#ifdef P_BOUNDED_ITERATOR
+	__u64 child_iterations = P_ITERATIONS;
+#else
+	__u64 child_iterations = 65;
+#endif
+	if ((child >> 32) || (__u32)child !=
+	    (__u32)(args[1] + child_iterations * (child_iterations + 1) / 2))
 		++state->child_errors;
 #endif
 	__u64 value = retry(state, args[1]);

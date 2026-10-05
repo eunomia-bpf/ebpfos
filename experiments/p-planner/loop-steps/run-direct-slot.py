@@ -18,6 +18,8 @@ def run(*args, **kwargs):
 def main():
     build, out = (Path(arg).resolve() for arg in sys.argv[1:3])
     reuse_image = "--reuse-image" in sys.argv[3:]
+    iterators = "--iterators" in sys.argv[3:]
+    options = ["-DP_BOUNDED_ITERATOR"] if iterators else []
     out.mkdir(parents=True, exist_ok=True)
     work = ROOT / ".build/p-loop-direct-slot"
     stage = work / "root"
@@ -42,7 +44,7 @@ def main():
         "-o", work / "loops.so", *flags, "-Wl,-z,defs")
     for name, extra in (("parent", []), ("child", ["-DP_STEP_CHILD_BODY"])):
         run("clang", "-target", "bpf", "-I/usr/include/x86_64-linux-gnu",
-            "-O1", "-g", "-emit-llvm", "-c", *extra,
+            "-O1", "-g", "-emit-llvm", "-c", *extra, *options,
             HERE / "direct-slot.bpf.c", "-o", work / f"{name}.bc")
         if name == "child":
             run("opt", "-passes=forceattrs,always-inline,internalize,globaldce,verify",
@@ -51,10 +53,12 @@ def main():
                 work / f"{name}.bc", "-o", work / "original.bc")
             run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
                 work / "original.bc", "-o", stage / "original.o")
-        run("opt", f"-load-pass-plugin={work}/loops.so", "-passes=p-loop-steps,verify",
+        run("opt", f"-load-pass-plugin={work}/loops.so",
+            "-passes=p-loop-iterators,p-loop-steps,verify" if iterators else "-passes=p-loop-steps,verify",
             work / f"{name}.bc", "-o", work / f"{name}-stepped.bc",
             env=dict(os.environ, P_LOOP_ROOT="retry"))
-        run("opt", "-passes=always-inline,internalize,globaldce,verify",
+        run("opt", "-passes=forceattrs,always-inline,internalize,globaldce,verify",
+            "-force-remove-attribute=retry:noinline", "-force-attribute=retry:alwaysinline",
             "-internalize-public-api-list=step_entry,step_license,counts",
             work / f"{name}-stepped.bc", "-o", work / f"{name}-final.bc")
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
@@ -69,7 +73,7 @@ def main():
         shutil.copy(stage / f"{name}.o", out / f"{name}.o")
     run("cc", "-O2", "-Wall", "-Wextra", "-Werror", "-D__EXPORTED_HEADERS__",
         f"-I{ROOT}/kernel/tools/lib", f"-I{ROOT}/kernel/include/uapi",
-        HERE / "direct-slot-runner.c", "-o", stage / "bin/runner",
+        *options, HERE / "direct-slot-runner.c", "-o", stage / "bin/runner",
         "/workspaces/canonical/20261004-f696333e3/libbpf-current-cc0b.a", "-lelf", "-lz", "-lzstd")
     shutil.copy("/usr/bin/busybox", stage / "bin/busybox")
     for line in subprocess.check_output(["ldd", stage / "bin/runner"], text=True).splitlines():
@@ -115,9 +119,10 @@ def main():
             guest.wait(timeout=10)
         (out / "qemu-exit.txt").write_text(str(guest.returncode) + "\n")
     text = (out / "console.log").read_text(errors="replace")
-    if "P_DIRECT_STEP_PASS" not in text or "P_DIRECT_STEP_GUEST_EXIT status=0" not in text:
+    marker = "P_LOOP_ITERATORS_PASS" if iterators else "P_DIRECT_STEP_PASS"
+    if marker not in text or "P_DIRECT_STEP_GUEST_EXIT status=0" not in text:
         raise RuntimeError(f"direct-slot KVM failed: {out}/console.log")
-    print(next(line for line in text.splitlines() if line.startswith("P_DIRECT_STEP_PASS")))
+    print(next(line for line in text.splitlines() if line.startswith(marker)))
 
 
 if __name__ == "__main__":

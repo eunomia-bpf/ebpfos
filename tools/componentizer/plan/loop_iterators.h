@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Give statically bounded loops the stock numeric-iterator proof boundary.
+#include "llvm/Analysis/ScalarEvolutionExpressions.h"
+#include "llvm/Transforms/Utils/BasicBlockUtils.h"
+
+namespace loop_iterators {
+using namespace llvm;
+
+static void describe(Module &module, FunctionCallee create,
+                     FunctionCallee next, FunctionCallee destroy) {
+  DIBuilder debug(module, true);
+  auto *units = module.getNamedMetadata("llvm.dbg.cu");
+  auto *unit = units && units->getNumOperands() ?
+      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+  auto *file = unit ? unit->getFile() : debug.createFile("loop_iterators.c", ".");
+  auto *word = debug.createBasicType("unsigned long long", 64,
+                                     dwarf::DW_ATE_unsigned);
+  auto *integer = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
+  auto *storage = debug.createArrayType(64, 64, word,
+      debug.getOrCreateArray({debug.getOrCreateSubrange(0, 1)}));
+  auto *field = debug.createMemberType(file, "__opaque", file, 0, 64, 64,
+                                       0, DINode::FlagZero, storage);
+  auto *state = debug.createStructType(file, "bpf_iter_num", file, 0, 64, 64,
+      DINode::FlagZero, nullptr, debug.getOrCreateArray({field}));
+  auto *pointer = debug.createPointerType(state, 64);
+  auto prototype = [&](FunctionCallee callee, ArrayRef<Metadata *> types) {
+    auto *function = cast<Function>(callee.getCallee());
+    function->setSection(".ksyms");
+    if (function->getSubprogram()) return;
+    function->setSubprogram(debug.createFunction(file, function->getName(),
+        function->getName(), file, 0,
+        debug.createSubroutineType(debug.getOrCreateTypeArray(types)), 0,
+        DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
+  };
+  prototype(create, {integer, pointer, integer, integer});
+  prototype(next, {debug.createPointerType(integer, 64), pointer});
+  prototype(destroy, {nullptr, pointer});
+  debug.finalize();
+}
+
+static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
+  if (!loop.getSubLoops().empty()) return false;
+  BasicBlock *preheader = loop.getLoopPreheader();
+  BasicBlock *latch = loop.getLoopLatch();
+  BasicBlock *exit = loop.getExitBlock();
+  if (!preheader || !latch || !exit || loop.getExitingBlock() != latch)
+    return false;
+  auto *branch = dyn_cast<BranchInst>(latch->getTerminator());
+  if (!branch || !branch->isConditional()) return false;
+  unsigned backedge = branch->getSuccessor(0) == loop.getHeader() ? 0 : 1;
+  if (branch->getSuccessor(backedge) != loop.getHeader() ||
+      branch->getSuccessor(1 - backedge) != exit)
+    return false;
+  auto *bound = dyn_cast<SCEVConstant>(
+      evolution.getConstantMaxBackedgeTakenCount(&loop));
+  // bpf_iter_num_new rejects spans above BPF_MAX_LOOPS (1 << 23). A larger
+  // source bound must not silently become an empty iterator.
+  if (!bound || bound->getAPInt().getActiveBits() > 24) return false;
+  uint64_t backedges = bound->getAPInt().getZExtValue();
+  if (!backedges || backedges > (1U << 23)) return false;
+  SmallVector<std::pair<PHINode *, ConstantInt *>, 4> induction;
+  for (PHINode &phi : loop.getHeader()->phis()) {
+    if (!phi.getType()->isIntegerTy()) continue;
+    auto *recurrence = dyn_cast<SCEVAddRecExpr>(evolution.getSCEV(&phi));
+    if (!recurrence || recurrence->getLoop() != &loop ||
+        !recurrence->isAffine()) continue;
+    auto *step = dyn_cast<SCEVConstant>(recurrence->getStepRecurrence(evolution));
+    if (step) induction.emplace_back(&phi, step->getValue());
+  }
+  if (induction.empty()) return false;
+
+  Module &module = *function.getParent();
+  LLVMContext &context = module.getContext();
+  IRBuilder<> builder(&*function.getEntryBlock().getFirstInsertionPt());
+  auto *state = builder.CreateAlloca(builder.getInt64Ty(), nullptr, "loop.iterator");
+  state->setAlignment(Align(8));
+  auto create = module.getOrInsertFunction("bpf_iter_num_new",
+      FunctionType::get(builder.getInt32Ty(),
+          {builder.getPtrTy(), builder.getInt32Ty(), builder.getInt32Ty()}, false));
+  auto next = module.getOrInsertFunction("bpf_iter_num_next",
+      FunctionType::get(builder.getPtrTy(), {builder.getPtrTy()}, false));
+  auto destroy = module.getOrInsertFunction("bpf_iter_num_destroy",
+      FunctionType::get(builder.getVoidTy(), {builder.getPtrTy()}, false));
+  describe(module, create, next, destroy);
+  builder.SetInsertPoint(preheader->getTerminator());
+  builder.CreateCall(create, {state, builder.getInt32(0),
+                              builder.getInt32(backedges)});
+
+  // Preserve the source's first iteration and original exit predicate. The
+  // iterator covers only traversals of its backedge. Exhaustion cannot occur
+  // before the proven source bound, but remains visible to the verifier.
+  BasicBlock *cleanup = SplitEdge(latch, exit);
+  cleanup->setName("loop.iterator.destroy");
+  builder.SetInsertPoint(cleanup->getTerminator());
+  builder.CreateCall(destroy, {state});
+  BasicBlock *budget = BasicBlock::Create(context, "loop.iterator.next",
+                                         &function, cleanup);
+  BasicBlock *resume = BasicBlock::Create(context, "loop.iterator.resume",
+                                         &function, cleanup);
+  branch->setSuccessor(backedge, budget);
+  for (PHINode &phi : loop.getHeader()->phis())
+    phi.setIncomingBlock(phi.getBasicBlockIndex(latch), resume);
+  builder.SetInsertPoint(budget);
+  Value *item = builder.CreateCall(next, {state});
+  builder.CreateCondBr(builder.CreateIsNotNull(item), resume, cleanup);
+  builder.SetInsertPoint(resume);
+  Value *ordinal = builder.CreateAdd(
+      builder.CreateLoad(builder.getInt32Ty(), item), builder.getInt32(1));
+  // An independent incrementing counter prevents iterator-state convergence.
+  // Reconstruct affine PHIs from the iterator ordinal instead; the first
+  // source iteration remains untouched. Arithmetic keeps the source width.
+  for (auto entry : induction) {
+    PHINode *phi = entry.first;
+    Value *index = builder.CreateZExtOrTrunc(ordinal, phi->getType());
+    Value *value = builder.CreateAdd(phi->getIncomingValueForBlock(preheader),
+                                    builder.CreateMul(index, entry.second));
+    phi->setIncomingValue(phi->getBasicBlockIndex(resume), value);
+  }
+  builder.CreateBr(loop.getHeader());
+  function.removeFnAttr(Attribute::Memory);
+  function.addFnAttr("ebpfos.bounded-iterator");
+  errs() << "P_LOOP_ITERATOR\t" << function.getName() << '\t'
+         << backedges << '\n';
+  return true;
+}
+
+struct LoopIterators : PassInfoMixin<LoopIterators> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &manager) {
+    const char *root = std::getenv("P_LOOP_ROOT");
+    if (!root) root = std::getenv("EBPFOS_ROUTE_SYMBOL");
+    if (!root) return PreservedAnalyses::all();
+    Function *function = module.getFunction(root);
+    if (!function || function->isDeclaration() ||
+        function->hasFnAttribute("ebpfos.bounded-iterator") ||
+        function->hasFnAttribute("ebpfos.resumable"))
+      return PreservedAnalyses::all();
+    auto &functions = manager.getResult<FunctionAnalysisManagerModuleProxy>(
+        module).getManager();
+    auto &loops = functions.getResult<LoopAnalysis>(*function);
+    if (std::distance(loops.begin(), loops.end()) != 1) return PreservedAnalyses::all();
+    auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(*function);
+    if (!lower(*function, **loops.begin(), evolution)) return PreservedAnalyses::all();
+    functions.invalidate(*function, PreservedAnalyses::none());
+    return PreservedAnalyses::none();
+  }
+};
+} // namespace loop_iterators

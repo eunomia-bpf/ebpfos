@@ -44,6 +44,7 @@ sections/test_alternative.py
 plan/test_dead_stackframes.py
 plan/test_loop_steps.py
 plan/test_loop_route_entry.py
+plan/test_loop_iterators.py
 test_abi_static_alloca.py
 test_abi_frame_types.py
 plan/test.py
