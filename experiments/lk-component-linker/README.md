@@ -13,6 +13,24 @@ selection, binding, load ordering and binary ELF/image checks. Build the linker
 first; `LK_LINKER` can select the executable. No direct-entry execution is
 established by package planning.
 
+For compiled objects, let C++ check the collection and determine admission
+order instead of supplying ordered object pairs manually:
+
+```sh
+python3 experiments/lk-component-linker/run-planned-components-kvm.py \
+  --manifest manifest.json --components components.tsv \
+  --image-btf matching-vmlinux --image matching-image.bzImage \
+  --linker .build/lk-component-linker/link --out results/lk-planned-load
+```
+
+`components.tsv` has `component`, `object`, `entry_pairs` and `inventory`
+columns; paths are relative to the table. `load-plan.json` contains C++'s actual
+export checks and selected dependency/SCC schedule. The runner forwards that
+order to `run-components-kvm.sh`, retaining raw output in `kvm/`. It performs
+admission only: cyclic stub binding, publication, epochs and source execution
+are not implemented by this orchestration. `LK_USE_L1=1` selects the existing
+component-admission flag when supported by the supplied image.
+
 Current linked-form build (Python orchestration only; C++ owns membership,
 imports, linkage and load-order planning):
 

@@ -3,6 +3,28 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**R/S/M3/U compiled-collection handoff (2026-10-05):** C++ now owns the
+selected load collection as well as the manifest graph. Use `--manifest M
+--linked-components TSV --image-btf VMLINUX --plan-out JSON`; TSV columns are
+`component,object,entry_pairs,inventory`, with table-relative paths. It checks
+actual compiled typed exports, refuses selected contract failures and missing
+component dependencies, and writes `linked_collection.components` and its
+dependency-first SCC order. Native candidates still require counted U binding.
+`run-planned-components-kvm.py` forwards this order to stock admission; Python
+selects no members and computes no dependency or replacement policy.
+
+Actual Clang/BTF host controls cover reversed input, closure, mismatches and
+cyclic `stubs_first` plans; existing planner/package/export controls pass.
+Four-vCPU old matching f696 KVM loads the five retained singleton units in
+C++ order: **5 active programs / 5 admitted functions**, **5 global / 0 static**,
+duplication **1.0**, explicit scope joins **0**, verifier **1,197 us** total.
+Raw `results/lk-cpp-load-order-20261005/`. **Per-call costs unmeasured / linked
+BusyBox composed 0**, admission/running gain zero. New 1,015/de109 matching
+running count remains unmeasured. The SCC plan is not cyclic runtime execution:
+stub binding, publication and source invocation were not attempted. General
+L1 cross-component emission and R composition remain open. No removed producer
+restored or called.
+
 **R/I/V/M3 emitted-export handoff (2026-10-05):** C++ now checks actual
 linked typed exports directly: `--manifest M --component ID --linked-object ELF
 --entry-pairs TSV --image-btf VMLINUX --plan-out JSON`. It uses the C++-emitted

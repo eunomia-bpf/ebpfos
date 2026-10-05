@@ -6,6 +6,41 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## C++ compiled-collection load plan (2026-10-05)
+
+The admission runner previously accepted caller-ordered object pairs even
+though C++ already resolved the component graph. `link --linked-components
+components.tsv --manifest M --image-btf VMLINUX` now checks the selected actual
+ELF exports and import contracts, requires selected component dependencies,
+and emits the collection's dependency-first SCC schedule. Python passes that
+schedule to the existing stock load runner; it computes no binding or graph
+policy. Host controls with real Clang/BTF files cover reversed input order,
+cycles, missing dependencies, stale contracts and missing compiled exports.
+Existing linked-export, manifest and package controls pass. Native candidates
+remain counted-U requirements. Stub installation, L1 import emission,
+publication and replacement epochs are not established by this plan.
+
+The retained five old **1,031-function / f696** diagnostic units, supplied in
+reverse order, pass C++ checks and load in its emitted order in **four-vCPU /
+3-GiB KVM**. Stock Linux **7.1.8 #1**, LLVM **18.1.3**, guest libbpf **1.8**,
+flags **0**, image SHA-256
+`7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`.
+**5 programs remain active / 5 functions admitted**, **5 global / 0 static**,
+duplication **5/5 = 1.0**, explicit scope pairs joined **0**. Verifier times
+are **129/208/378/172/310 us**, total **1,197 us**; object-load wall time totals
+**15.435 ms**, including libbpf and JIT. These are singleton components, so
+nontrivial dependency and cycle ordering is host evidence only. No shared
+member occurs here to support a measured copy-versus-L1 choice.
+
+Raw `results/lk-cpp-load-order-20261005/` holds host controls, compiler plan,
+ordered input hashes, KVM output and `summary.json`. Admission/running delta
+is zero; the refused sixth old member retains its recorded type-layout
+mismatch. This is not a fresh **1,015-function / de109** round. **Programs
+loaded 5 / admitted functions 5 / intra- and cross-component costs unmeasured /
+linked BusyBox composed 0**. Fresh canonical running count remains unmeasured;
+R composition and general L1 component-import emission remain open. No deleted
+producer was restored or called.
+
 ## Actual linked-export contract check (2026-10-05)
 
 The C++ planner's historical package path checked actual ELF interfaces, but

@@ -44,6 +44,7 @@ static cl::opt<std::string> Component("component", cl::desc("Select members from
 static cl::opt<std::string> ImageBtf("image-btf", cl::desc("Check resolved contracts against this loading image's binary BTF"));
 static cl::opt<std::string> LinkedObject("linked-object", cl::desc("Check compiled typed exports in this linked ELF object"));
 static cl::opt<std::string> EntryPairs("entry-pairs", cl::desc("C++-emitted source/admission-root/typed-export TSV for linked-object"));
+static cl::opt<std::string> LinkedComponents("linked-components", cl::desc("Compiled component collection TSV (component, object, entry_pairs, inventory)"));
 static cl::opt<bool> CompiledEntries("compiled-entries", cl::desc("Select compiler-emitted entries for manifest exports"));
 static cl::opt<std::string> EntriesOutput("entries-out", cl::desc("Write selected source symbol / entry / member policy TSV"));
 static cl::opt<std::string> EntryPairsOutput("entry-pairs-out", cl::desc("Write compiler admission-root / typed-export pairs TSV"));
@@ -896,11 +897,11 @@ public:
       {"scope", "source contracts and actual ELF/image BTF; not verifier admission or runtime binding"}};
     return true;
   }
-  bool verifyLinkedObject() {
-    const auto found = components.find(Component);
-    if (found == components.end()) { errs() << "unknown component: " << Component << '\n'; return false; }
+  bool verifyLinkedObject(StringRef ident, StringRef objectFile, StringRef pairsFile) {
+    const auto found = components.find(ident.str());
+    if (found == components.end()) { errs() << "unknown component: " << ident << '\n'; return false; }
     const auto &component = *found->second;
-    std::ifstream input(EntryPairs);
+    std::ifstream input(pairsFile.str());
     std::string line;
     if (!input || !std::getline(input, line)) { errs() << "cannot read entry pairs\n"; return false; }
     SmallVector<StringRef> columns;
@@ -914,7 +915,7 @@ public:
              ti = typed - columns.begin(), width = columns.size();
     std::map<std::string, std::pair<std::string, std::string>> pairs;
     Strings roots, targets, members;
-    if (!this->members(Component, members)) return false;
+    if (!this->members(ident, members)) return false;
     while (std::getline(input, line)) {
       SmallVector<StringRef> fields;
       StringRef(line).rtrim("\r").split(fields, '\t');
@@ -925,7 +926,7 @@ public:
         errs() << "invalid or duplicate entry pair\n"; return false;
       }
     }
-    e2::BtfModel local(LinkedObject);
+    e2::BtfModel local(objectFile.str());
     auto *exports = component.getArray("exports");
     if (!exports) { errs() << "component has no exports\n"; return false; }
     Versions shared;
@@ -980,8 +981,73 @@ public:
       }
     }
     if (checked.size() != pairs.size()) { errs() << "entry pair outside component exports\n"; return false; }
-    result["linked_object_check"] = json::Object{{"component", Component.getValue()},
+    result["linked_object_check"] = json::Object{{"component", ident.str()},
       {"exports", checked.size()}, {"scope", "actual compiled typed-export BTF, manifest and loading image; not verifier admission or execution"}};
+    return true;
+  }
+  bool linkedCollection() {
+    std::ifstream input(LinkedComponents);
+    std::string line;
+    if (!input || !std::getline(input, line)) { errs() << "cannot read linked components\n"; return false; }
+    SmallVector<StringRef> columns;
+    StringRef(line).rtrim("\r").split(columns, '\t');
+    SmallVector<unsigned> indices;
+    for (StringRef name : {"component", "object", "entry_pairs", "inventory"}) {
+      auto found = llvm::find(columns, name);
+      if (found == columns.end()) { errs() << "linked components lack " << name << '\n'; return false; }
+      indices.push_back(found - columns.begin());
+    }
+    std::map<std::string, json::Object> selected;
+    while (std::getline(input, line)) {
+      SmallVector<StringRef> fields;
+      StringRef(line).rtrim("\r").split(fields, '\t');
+      if (fields.size() != columns.size()) { errs() << "malformed linked component row\n"; return false; }
+      for (unsigned i : indices) if (fields[i].empty()) { errs() << "empty linked component field\n"; return false; }
+      std::string ident = fields[indices[0]].str();
+      if (!components.count(ident) || selected.count(ident)) {
+        errs() << "unknown or duplicate linked component: " << ident << '\n'; return false;
+      }
+      auto file = [&](unsigned index) {
+        SmallString<256> path(fields[index]);
+        if (!sys::path::is_absolute(path)) {
+          path = sys::path::parent_path(LinkedComponents); sys::path::append(path, fields[index]);
+        }
+        return path.str().str();
+      };
+      selected.emplace(ident, json::Object{{"id", ident}, {"object", file(indices[1])},
+        {"entry_pairs", file(indices[2])}, {"inventory", file(indices[3])}});
+    }
+    if (selected.empty()) { errs() << "empty linked component collection\n"; return false; }
+    for (const auto &value : *result.getArray("refused_bindings")) {
+      const auto &record = *value.getAsObject();
+      if (selected.count(string(record, "importer"))) {
+        errs() << "linked collection import refused: " << string(record, "symbol")
+               << ": " << string(record, "reason") << '\n'; return false;
+      }
+    }
+    Dependencies dependencies;
+    for (const auto &[ident, record] : selected) dependencies[ident];
+    for (const auto &value : *result.getArray("bindings")) {
+      const auto &record = *value.getAsObject();
+      std::string importer = string(record, "importer"), exporter = string(record, "exporter");
+      if (!selected.count(importer)) continue;
+      if (!selected.count(exporter)) {
+        errs() << "linked collection missing component dependency: " << importer << " -> " << exporter << '\n';
+        return false;
+      }
+      if (importer != exporter) dependencies[importer].insert(exporter);
+    }
+    json::Array inventory;
+    for (auto &[ident, record] : selected) {
+      if (!verifyLinkedObject(ident, string(record, "object"), string(record, "entry_pairs"))) return false;
+      record["export_check"] = *result.get("linked_object_check");
+      inventory.push_back(std::move(record));
+    }
+    result.erase("linked_object_check");
+    result["linked_collection"] = json::Object{{"components", std::move(inventory)},
+      {"dependency_order", loadOrder(dependencies)},
+      {"replacement", "rebind exporter handle; importer programs remain loaded"},
+      {"scope", "checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"}};
     return true;
   }
   bool members(StringRef ident, std::set<std::string> &names) const {
@@ -1496,6 +1562,11 @@ static bool restoreMemberCalls(Module &module, const std::set<std::string> &memb
 
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
+  if (!LinkedComponents.empty() && (Manifest.empty() || ImageBtf.empty() ||
+      !Input.empty() || !Units.empty() || !Component.empty() || !Packages.empty() ||
+      !LinkedObject.empty() || !EntryPairs.empty() || CompiledEntries)) {
+    errs() << "linked-components requires manifest and image-btf; replaces IR/object/package selection\n"; return 1;
+  }
   if ((!LinkedObject.empty() || !EntryPairs.empty()) &&
       (LinkedObject.empty() || EntryPairs.empty() || Component.empty() || Manifest.empty() ||
        ImageBtf.empty() || !Input.empty() || !Units.empty() || !Packages.empty() || CompiledEntries)) {
@@ -1531,7 +1602,8 @@ int main(int argc, char **argv) {
       }
       if (!plan.verifyPackages()) return 1;
     }
-    if (!LinkedObject.empty() && !plan.verifyLinkedObject()) return 1;
+    if (!LinkedObject.empty() && !plan.verifyLinkedObject(Component, LinkedObject, EntryPairs)) return 1;
+    if (!LinkedComponents.empty() && !plan.linkedCollection()) return 1;
     if (!path.empty() && !plan.write(path)) return 1;
     if (!hasInput) {
       if (path.empty()) { errs() << "plan-out required without input\n"; return 1; }

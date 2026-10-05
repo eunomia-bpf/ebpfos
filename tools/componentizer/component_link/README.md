@@ -10,6 +10,31 @@ The interrupted Python-dependent prepared-unit prototype was reverted; its
 completed KVM run is retained as historical evidence in LK's report. Current
 unit assembly consumes the C++ cut and C++-emitted entries directly.
 
+Compiled collections also use that C++ resolver:
+
+```sh
+.build/lk-component-linker/link --manifest manifest.json \
+  --linked-components components.tsv --image-btf matching-vmlinux \
+  --plan-out load-plan.json
+```
+
+The TSV has `component`, `object`, `entry_pairs` and `inventory` columns. File
+paths resolve relative to its directory. C++ checks each object's actual typed
+exports against the manifest and image, refuses selected importers with
+incompatible contracts or missing component dependencies, and writes
+`linked_collection.components` plus its dependency-first SCC order. The input
+row order has no effect. Native candidates retain the counted-U requirement;
+planning does not bind them. Cyclic groups retain `stubs_first`, and replacement
+rebinds the exporter handle without reloading importers. These are compiler
+plans, not runtime binding, stub installation or epoch-publication evidence.
+
+`experiments/lk-component-linker/run-planned-components-kvm.py` passes this
+ordered list to the stock admission runner; Python computes no graph, contract
+or membership policy. It does not publish or execute the admitted components.
+`test-collection.py --linker LINKER --btf-versions BTF-TOOL --out RESULTS`
+exercises actual Clang ELF/BTF, dependency closure, contract refusals, reversed
+input order and cyclic schedules on the host.
+
 Early native-global binding retains its original source section in
 `ebpfos.native.section` LLVM metadata. U's machine pass consumes that fact for
 per-CPU storage even after the ELF section becomes `.ksyms`. Otherwise linked
