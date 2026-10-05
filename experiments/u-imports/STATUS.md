@@ -21,8 +21,14 @@
   incompatible FUNC BTF to the stock verifier's distinct-kfunc limit. Raw:
   `results/u-proto-compat-paired-before-20261005/` and
   `results/u-proto-compat-abi-debug-20261005/`; `PROTOTYPE-RECOVERY.md`.
-- Latest canonical cohort is 993 functions on `5ed9fab6c`; published
-  projection is 142 emitted / 12 admitted, composed running unmeasured.
-  No full-cohort delta is measured by this selected de109 step; see M2 status.
-- Next: resolve the cut's `write_ibpb` unavailable import and narrow the
-  indirect native candidate set without changing stock verifier limits.
+- C++ definition record recovery replaces compatible forward-only pointer
+  parameters with complete matching-image BTF, preserving body debug scopes.
+  Paired c58 nine-root KVM: compiled 8→8, admitted 0→0, composed 0→0;
+  `shmem_getattr` moves from FWD argument-size failure to typed container
+  offset rejection. Raw: `results/u-c58-btf-{before,after,outer}-20261005/`;
+  see `DEFINITION-RECORDS.md`.
+- Current canonical a306 cohort is 1,020 functions, with no completed matching
+  round. Latest completed 5ed round: 730 compiled, 12 admitted, 11 running;
+  this selected c58 step does not measure a full-cohort change.
+- Next: resolve missing native VAR BTF generically, then the cut's unavailable
+  imports without changing stock verifier limits.

@@ -113,6 +113,7 @@ int main(int argc,char **argv) {
     for (auto &function:*module) {
       if (function.isIntrinsic() || (argc==4 && function.isDeclaration()))continue;
       if (argc==5 && StringRef(argv[4])=="imports-only" && !function.isDeclaration())continue;
+      if (argc==5 && StringRef(argv[4])=="definitions-only" && function.isDeclaration())continue;
       if (function.getName().starts_with("refused_")) {
         if (function.getSubprogram())return 1;
         continue;

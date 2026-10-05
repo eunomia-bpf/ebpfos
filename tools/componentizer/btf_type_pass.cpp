@@ -582,6 +582,31 @@ static bool erasedImportPointer(ImageTypes &types, Function &function,
   return false;
 }
 
+// A source translation unit may only have a forward declaration for an
+// argument record. The matching native FUNC identifies the complete outer
+// record; leaving the forward type on a compiled definition makes the stock
+// verifier unable to validate calls to that definition.
+static bool incompleteDefinitionParameter(ImageTypes &types, unsigned id,
+                                          DIType *source) {
+  auto *pointer=types.image.type(types.image.strip(id));
+  if (!pointer || !btf_is_ptr(pointer) ||
+      !types.describesParameter(id,source))return false;
+  auto *native=types.image.type(types.image.strip(pointer->type));
+  if (!native || !(btf_is_struct(native) || btf_is_union(native)))return false;
+  auto *derived=dyn_cast_or_null<DIDerivedType>(source);
+  if (!derived || derived->getTag()!=dwarf::DW_TAG_pointer_type)return false;
+  source=derived->getBaseType();
+  while (auto *wrapper=dyn_cast_or_null<DIDerivedType>(source)) {
+    unsigned tag=wrapper->getTag();
+    if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+        tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+    source=wrapper->getBaseType();
+  }
+  auto *record=dyn_cast_or_null<DICompositeType>(source);
+  return record && record->isForwardDecl() &&
+      record->getName()==types.image.name(types.image.strip(pointer->type));
+}
+
 static unsigned callParameters(Module &module, ImageTypes &types);
 
 struct TypeRecovery : PassInfoMixin<TypeRecovery> {
@@ -599,9 +624,20 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
       if (function.isIntrinsic())continue;
       auto *proto=prototype(types,function);
       bool exact=matches(types,function,proto);
-      // A native declaration's erased fallback can be repaired from its
-      // matching source BTF. Definitions retain existing source prototypes.
+      auto *source=function.getSubprogram();
+      bool incomplete=false;
+      if (exact && source && !function.isDeclaration() && source->getType()) {
+        auto description=source->getType()->getTypeArray();
+        if (description.size()==function.arg_size()+1)
+          for (Argument &arg:function.args())
+            incomplete |= incompleteDefinitionParameter(types,
+                btf_params(proto)[arg.getArgNo()].type,
+                dyn_cast_or_null<DIType>(description[arg.getArgNo()+1]));
+      }
+      // Repair erased native declarations and incomplete outer records of
+      // definitions from the matching FUNC, keeping body debug scopes intact.
       if (exact && (!function.getSubprogram() ||
+          incomplete ||
           (function.isDeclaration() && erasedImportPointer(types,function,proto)))) {
         imported.supported=true;
         SmallVector<Metadata *,8> signature{imported.get(proto->type)};
@@ -610,7 +646,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         // Retain complete native types whenever they import cleanly. Only a
         // declaration whose unrelated nested graph cannot be represented
         // needs incomplete types behind its record members' pointers.
-        if (function.isDeclaration() && !imported.supported) {
+        if ((function.isDeclaration() || incomplete) && !imported.supported) {
           target=&declarations;
           target->supported=true;
           signature.clear();
@@ -621,25 +657,32 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         auto functionIds=types.image.find(BTF_KIND_FUNC,function.getName());
         bool declTags=functionIds.size()==1 && types.declarationTags.count(functionIds[0]);
         if (target->supported && !declTags) {
-          if (!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS matching BTF",true,"",0);
-          auto flags=DISubprogram::SPFlagOptimized;
-          if (!function.isDeclaration())flags |= DISubprogram::SPFlagDefinition;
-          if (function.hasLocalLinkage())flags |= DISubprogram::SPFlagLocalToUnit;
-          auto *scope=debug.createFunction(file,function.getName(),function.getName(),file,0,
-              debug.createSubroutineType(debug.getOrCreateTypeArray(signature)),0,DINode::FlagPrototyped,flags);
-          if (!function.isDeclaration())scope->replaceUnit(unit);
-          function.setSubprogram(scope);
-          if (!function.isDeclaration())for (Argument &arg:function.args()) {
-            StringRef name=btf__name_by_offset(types.image.data,btf_params(proto)[arg.getArgNo()].name_off);
-            auto *variable=debug.createParameterVariable(scope,name.empty() ? "arg"+std::to_string(arg.getArgNo()) : name.str(),arg.getArgNo()+1,
-                file,0,cast<DIType>(signature[arg.getArgNo()+1]),true);
-            debug.insertDbgValueIntrinsic(&arg,variable,debug.createExpression(),DILocation::get(context,0,0,scope),
-                &*function.getEntryBlock().getFirstInsertionPt());
+          auto *signatureType=debug.createSubroutineType(debug.getOrCreateTypeArray(signature));
+          if (incomplete) {
+            source->replaceType(signatureType);
+            ++recovered;
+            changed=true;
+          } else {
+            if (!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS matching BTF",true,"",0);
+            auto flags=DISubprogram::SPFlagOptimized;
+            if (!function.isDeclaration())flags |= DISubprogram::SPFlagDefinition;
+            if (function.hasLocalLinkage())flags |= DISubprogram::SPFlagLocalToUnit;
+            auto *scope=debug.createFunction(file,function.getName(),function.getName(),file,0,
+                signatureType,0,DINode::FlagPrototyped,flags);
+            if (!function.isDeclaration())scope->replaceUnit(unit);
+            function.setSubprogram(scope);
+            if (!function.isDeclaration())for (Argument &arg:function.args()) {
+              StringRef name=btf__name_by_offset(types.image.data,btf_params(proto)[arg.getArgNo()].name_off);
+              auto *variable=debug.createParameterVariable(scope,name.empty() ? "arg"+std::to_string(arg.getArgNo()) : name.str(),arg.getArgNo()+1,
+                  file,0,cast<DIType>(signature[arg.getArgNo()+1]),true);
+              debug.insertDbgValueIntrinsic(&arg,variable,debug.createExpression(),DILocation::get(context,0,0,scope),
+                  &*function.getEntryBlock().getFirstInsertionPt());
+            }
+            for (Instruction &instruction:instructions(function))
+              if (!instruction.getDebugLoc())instruction.setDebugLoc(DebugLoc(DILocation::get(context,0,0,scope)));
+            if (function.isDeclaration())++imports;else ++recovered;
+            changed=true;
           }
-          for (Instruction &instruction:instructions(function))
-            if (!instruction.getDebugLoc())instruction.setDebugLoc(DebugLoc(DILocation::get(context,0,0,scope)));
-          if (function.isDeclaration())++imports;else ++recovered;
-          changed=true;
         }
       }
       if (function.isDeclaration())continue;

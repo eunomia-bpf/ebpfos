@@ -218,8 +218,37 @@ def main():
         typed = sections((out / 'duplicates-typed.o').read_bytes())[1]
         twice = sections((out / 'duplicates-twice.o').read_bytes())[1]
         assert typed['.BTF'][1] == twice['.BTF'][1]
+        (out / 'definition-native.c').write_text('''
+struct key { long value; struct key *next; };
+int forward_parameter(struct key *p) { return p->value; }
+''')
+        (out / 'definition-source.c').write_text('''
+struct key;
+int forward_parameter(struct key *p) { return p != 0; }
+''')
+        run('clang', '-O1', '-g', '-target', 'bpf', '-c',
+            out / 'definition-native.c', '-o', out / 'definition-native.o')
+        run('clang', '-O1', '-g', '-emit-llvm', '-c',
+            out / 'definition-source.c', '-o', out / 'definition-source.bc')
+        definition_env = {**env, 'EBPFOS_TYPE_BTF': str(out / 'definition-native.o')}
+        first = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+            out / 'definition-source.bc', '-o', out / 'definition-typed.bc',
+            env=definition_env).stdout)
+        assert first['prototypes'] == 1, first
+        second = json.loads(run('opt', plugin, '-passes=ebpfos-btf-types,verify',
+            out / 'definition-typed.bc', '-o', out / 'definition-twice.bc',
+            env=definition_env).stdout)
+        assert second['prototypes'] == 0, second
+        for variant in ('definition-source', 'definition-typed', 'definition-twice'):
+            run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                out / (variant + '.bc'), '-o', out / (variant + '.o'))
+        run(out / 'inspect', out / 'definition-native.o', out / 'definition-typed.bc',
+            out / 'definition-typed.o', 'definitions-only')
+        control = sections((out / 'definition-source.o').read_bytes())[1]
+        revised = sections((out / 'definition-typed.o').read_bytes())[1]
+        assert all(data == revised[name][1] for name, (header, data) in control.items() if header[2] & 4)
         print(json.dumps(reports))
-        print('Erased native import pointers, qualifiers and tags recovered in emitted BTF; mismatched ABI skipped; repeat is idempotent; executable bytes unchanged')
+        print('Erased imports and forward-only definition parameters recovered from matching BTF; repeat is idempotent; executable bytes unchanged')
 
 
 if __name__ == '__main__':
