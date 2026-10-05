@@ -1,0 +1,2 @@
+idiom	candidate_roots	baseline_admitted	baseline_source_bearing	functions
+current_task_low_bit_or	5	0	0	mutex_trylock,downgrade_write,down_read_trylock,down_read_killable,down_read

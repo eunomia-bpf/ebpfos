@@ -319,6 +319,32 @@ bool stackRegister(CallInst *call) {
   return label && label->getString() == "rsp";
 }
 
+// Linux exposes current's numeric address through the ordinary scalar helper.
+// Retain the typed value for pointer uses, including ordinary pointer offsets.
+// Bit operations and numeric hashes need the scalar address. ptrtoint alone
+// does not change the verifier's pointer type.
+static Value *lowerCurrentTaskAddressUses(CallBase *source, IRBuilder<> &builder) {
+  if (!source->getType()->isIntegerTy(64)) return nullptr;
+  SmallVector<Use *> uses;
+  for (Use &use : source->uses())
+    if (auto *operation = dyn_cast<BinaryOperator>(use.getUser()))
+      if (operation->getType()->isIntegerTy(64))
+        switch (operation->getOpcode()) {
+        case Instruction::And: case Instruction::Or: case Instruction::Xor:
+        case Instruction::Shl: case Instruction::LShr: case Instruction::AShr:
+        case Instruction::Mul: case Instruction::UDiv: case Instruction::SDiv:
+        case Instruction::URem: case Instruction::SRem:
+          uses.push_back(&use); break;
+        default: break;
+        }
+  if (uses.empty()) return nullptr;
+  FunctionType *type = FunctionType::get(builder.getInt64Ty(), false);
+  Value *helper = ConstantExpr::getIntToPtr(builder.getInt64(35), builder.getPtrTy());
+  Value *address = builder.CreateCall(type, helper, {}, "current.address");
+  for (Use *use : uses) use->set(address);
+  return address;
+}
+
 static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payload,
                              ArrayRef<Value *> arguments, unsigned bits) {
   unsigned char bytes[] = {
@@ -1144,9 +1170,12 @@ struct Lower : PassInfoMixin<Lower> {
                      call->getType()->isIntegerTy(64)) {
             auto *symbol = dyn_cast<GlobalVariable>(
                 call->getArgOperand(0)->stripPointerCasts());
-            if (symbol && symbol->getName() == "current_task")
-              replacement = emitKoperation(builder, currentTaskBtfId,
-                  currentTaskBtfId, {}, 64);
+            if (symbol && symbol->getName() == "current_task") {
+              Value *address = lowerCurrentTaskAddressUses(call, builder);
+              replacement = address && call->use_empty() ? address :
+                  emitKoperation(builder, currentTaskBtfId,
+                      currentTaskBtfId, {}, 64);
+            }
           } else if ((rule == "kop_compare_mask32" ||
                       rule == "kop_compare_mask64") && isa<CallInst>(call) &&
                      call->arg_size() == 2 &&
@@ -1590,11 +1619,15 @@ struct Lower : PassInfoMixin<Lower> {
           } else if (rule == "current_task" && isa<CallInst>(call) && call->arg_size() == 1) {
             auto *G = dyn_cast<GlobalValue>(call->getArgOperand(0)->stripPointerCasts());
             if (G && G->getName() == "current_task") {
-              FunctionType *helper = FunctionType::get(builder.getPtrTy(), false);
-              Value *number = ConstantExpr::getIntToPtr(
-                  ConstantInt::get(builder.getInt64Ty(), 158), builder.getPtrTy());
-              replacement = builder.CreatePtrToInt(builder.CreateCall(helper, number),
-                                                    builder.getInt64Ty());
+              Value *address = lowerCurrentTaskAddressUses(call, builder);
+              if (address && call->use_empty()) replacement = address;
+              else {
+                FunctionType *helper = FunctionType::get(builder.getPtrTy(), false);
+                Value *number = ConstantExpr::getIntToPtr(
+                    ConstantInt::get(builder.getInt64Ty(), 158), builder.getPtrTy());
+                replacement = builder.CreatePtrToInt(builder.CreateCall(helper, number),
+                                                      builder.getInt64Ty());
+              }
             }
           } else if (rule == "static_key_import" && isa<CallBrInst>(call) &&
                      call->arg_size() == 2) {

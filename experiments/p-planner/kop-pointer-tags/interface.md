@@ -29,3 +29,26 @@ this primitive alone does not lower mutex/rwsem owner words or xarray entries.
 
 The measured rank and execution evidence are recorded in `STATUS.md`; candidate
 mask counts are not admissions or proof of a tagged representation.
+
+## Current-task address uses
+
+P's `current_task` and `kop_current_task` lowerings now keep two representations
+when the source has both pointer and numeric uses. The typed current-task
+helper or KOperation serves pointer uses. Direct 64-bit bitwise operations,
+shifts, multiplication, division and remainder use stock
+`bpf_get_current_task` (helper 35), which returns the same address as a scalar.
+Ordinary ADD/SUB offsets retain the typed value. If only numeric uses remain,
+the typed read is omitted.
+
+This rule applies after P has identified a current-task read with the
+`current_task` global operand. Other globals are unchanged. It preserves a
+typed pointer alongside source tag calculations without converting a scalar
+back into a trusted pointer. A later dereference of a calculated scalar still
+needs its own static pointer proof. This does not recover a pointer from a
+tagged word loaded from memory, or establish a writer/lifetime contract.
+
+The source change and four-vCPU fixture are described in
+[task-address/README.md](task-address/README.md). The fixture checks both the
+helper fallback and bound MC-generated current-task read, including a typed
+PID access alongside numeric OR uses. It measures bounded executions; it does
+not establish source admission or composed BusyBox execution.

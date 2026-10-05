@@ -34,7 +34,7 @@ The inventory fixture checks this distinction and excludes a pointer hash;
 the generator's three tests check MC bytes, native ABI behavior and generated
 header/manifest consistency. These are host diagnostics.
 
-No source lowering has landed. Kernel-memory tagged words require a storage
+This pair batch added no source lowering. Kernel-memory tagged words require a storage
 contract covering their writers and lifetime before their pointer half can
 be recovered. This pair primitive alone does not unblock mutex, rwsem, folio
 or xarray source bodies. No scalar-to-pointer cast, runtime-check substitute,
@@ -99,3 +99,67 @@ neither. The raw `assigned-hub-verdicts.json` still records unmapped machine
 operations for `switch_mm_irqs_off`, `flush_tlb_mm_range` and `handle_mm_fault`
 in this Q corpus. No arena result is included; arena compat provides isolation, not
 verification.
+
+## Current-task numeric uses (2026-10-05)
+
+The compiler now retains the typed current-task value for pointer uses and
+ordinary ADD/SUB offsets, while direct 64-bit bitwise, shift, multiply, divide
+and remainder uses read its scalar address through stock helper 35. This
+applies to both P's helper fallback and bound MC-generated current-task
+KOperation. The two representations come from the same current task; there
+is no scalar-to-pointer recovery or new kernel/verifier operation. See
+[interface.md](interface.md) and [task-address/README.md](task-address/README.md).
+
+The original matching-image IR has five root bodies with direct current-task
+OR uses. [task-address/cut-rank.tsv](task-address/cut-rank.tsv) joins them to
+the same retained 891-object cut admission/source-presence tables used above:
+**zero existing admissions and zero source-bearing admissions**. This is a
+confirmed current-address idiom; the broader mask inventory above remains a
+candidate rank. This source rule preserves the already typed current pointer;
+it does not resolve tagged memory words lacking storage/lifetime contracts.
+
+The final current P plugin and the frozen Q plugin plus only this rule passed
+the IR regression. A real four-vCPU KVM fixture using the reused image above
+admitted both variants and passed **384 executions** (two variants, four CPUs,
+three masks, sixteen rounds). The helper fallback had no bound GS load; the
+bound variant had one. Both numeric addresses matched, OR results matched,
+and the typed pointer read the caller's PID correctly. Raw final output is
+`results/q-task-address-20261005/fixture-kvm-final/`. This is bounded fixture
+execution, not composed source-body execution.
+
+The five roots were recompiled with the exact frozen Q compiler/plugins and
+the repaired entry-inline pass, using the old P plugin as control and that
+plugin plus this rule as trial. Both variants compiled all five and admitted
+**zero of five** in four-vCPU KVM. Their raw first verifier errors are:
+
+| Root | Control | Trial |
+|---|---|---|
+| `mutex_trylock` | pointer OR prohibited | infinite loop at instruction 21 |
+| `downgrade_write` | pointer OR prohibited | `_raw_spin_lock_irqsave` not allowed |
+| `down_read_trylock` | infinite loop at instruction 24 | same |
+| `down_read_killable` | `rwsem_down_read_slowpath` not allowed | same |
+| `down_read` | `rwsem_down_read_slowpath` not allowed | same |
+
+The frozen driver's broad `verifier_pointer_type` classification also matches
+pointer state text preceding these later errors. It is not the actual error
+for the trial rows; the raw verifier logs in `frozen-{control,trial}/guests/0/`
+under `results/q-task-address-20261005/` retain the failures shown here. A
+separate current-P seven-root paired diagnostic admitted one root in each
+variant and also gained no admissions.
+
+Nine four-vCPU KVM batches replayed the matching-image 1,031-root Q census,
+substituting those five freshly compiled trial objects and reusing 866 cached
+objects: **871 compiled / 146 ordinary admissions**, with no admission verdict
+changes. This is an incremental object replay, not a fresh full compilation.
+The unchanged admission set retains the prior source-presence audit of
+**77 source-bearing / 69 probes**; the audit was not rerun on the rejected
+trial bodies. Raw results are in
+`results/q-task-address-20261005/canonical-replay/`. The image and private
+loader are the same pinned census image and loader identified above.
+
+Measured movement: **compiled +0, ordinary admissions +0, source-bearing +0,
+assigned system hubs unblocked +0, composed BusyBox functions +0**. Clearing
+two pointer-OR failures is not credited as unblocking a root. The removed
+Python KOperation generators were used only through frozen experiment inputs
+for this completed diagnostic; this source rule and its fixture depend on
+the C++ P plugin, not those generators.
