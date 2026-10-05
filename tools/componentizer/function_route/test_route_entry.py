@@ -131,6 +131,58 @@ class EntryTest(unittest.TestCase):
         self.assertTrue(all('entry' in row for row in report.values()))
         run('opt', '-passes=verify', '-disable-output', self.work / 'automatic.bc')
 
+    @unittest.skipUnless(os.environ.get('ROUTE_DISPATCH_PLUGIN'), 'set ROUTE_DISPATCH_PLUGIN for dispatch integration')
+    def test_typed_pointer_and_void_fault_boundaries(self):
+        source = self.work / 'callbacks.c'
+        source.write_text("""
+struct item { int count; long payload; };
+struct item *cb_ptr(struct item *p) { return p; }
+void cb_void(struct item *p) { p->count++; }
+void *candidates[] = {(void *)cb_ptr, (void *)cb_void};
+int after;
+struct item *pointer_root(struct item *(*callback)(struct item *), struct item *p) {
+    struct item *value = callback(p); after++; return value;
+}
+void void_root(void (*callback)(struct item *), struct item *p) { callback(p); after++; }
+""")
+        run('clang', '-O1', '-g', '-fPIC', '-emit-llvm', '-c', source, '-o', self.work / 'callbacks.bc')
+        run('clang', '-O1', '-g', '-c', source, '-o', self.work / 'callbacks.o')
+        run('pahole', '-J', self.work / 'callbacks.o')
+        (self.work / 'callback-names').write_text('pointer_root\nvoid_root\n')
+        env = {**os.environ, 'EBPFOS_ROUTE_BTF': str(self.work / 'callbacks.o'),
+               'EBPFOS_ROUTE_COHORT': str(self.work / 'callback-names'),
+               'EBPFOS_ROUTE_NATIVE_DECLARATIONS': str(self.work / 'callback-native.c')}
+        run('opt', '-load-pass-plugin=' + str(self.plugin.with_name('route_native_abi.so')),
+            '-passes=ebpfos-route-native-abi', '-disable-output', self.work / 'callbacks.bc', env=env)
+        run('clang', '-O2', '-emit-llvm', '-c', self.work / 'callback-native.c', '-o', self.work / 'callback-native.bc')
+        env['EBPFOS_ROUTE_NATIVE_ABI'] = str(self.work / 'callback-native.bc')
+        entries = json.loads(run('opt', '-load-pass-plugin=' + str(self.plugin),
+            '-passes=ebpfos-route-entry,verify', self.work / 'callbacks.bc', '-o', self.work / 'callbacks-entry.bc', env=env).stdout)
+        (self.work / 'addresses').write_text('cb_ptr 1000\ncb_void 2000\n')
+        env['EBPFOS_NATIVE_ADDRESSES'] = str(self.work / 'addresses')
+        run('opt', '-load-pass-plugin=' + os.environ['ROUTE_DISPATCH_PLUGIN'],
+            '-passes=ebpfos-indirect-candidates,ebpfos-indirect-dispatch,verify',
+            self.work / 'callbacks-entry.bc', '-o', self.work / 'callbacks-dispatch.bc', env=env)
+        (self.work / 'fault.c').write_text('int faults, fault_error; void bpf_ebpfos_component_fault(int error) { faults++; fault_error=error; }')
+        run('clang', '-shared', '-fPIC', self.work / 'callbacks-dispatch.bc', self.work / 'fault.c', '-o', self.work / 'callbacks.so')
+        lib = ctypes.CDLL(str(self.work / 'callbacks.so'))
+        pointer = getattr(lib, entries['pointer_root']['entry'])
+        pointer.argtypes, pointer.restype = [ctypes.c_void_p, ctypes.POINTER(Item)], ctypes.POINTER(Item)
+        void = getattr(lib, entries['void_root']['entry'])
+        void.argtypes, void.restype = [ctypes.c_void_p, ctypes.POINTER(Item)], None
+        item = Item(9, 12)
+        result = pointer(0x1000, ctypes.pointer(item))
+        self.assertEqual(ctypes.addressof(result.contents), ctypes.addressof(item))
+        void(0x2000, ctypes.pointer(item))
+        self.assertEqual(item.count, 10)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'after').value, 2)
+        self.assertFalse(pointer(0xbad, ctypes.pointer(item)))
+        void(0xbad, ctypes.pointer(item))
+        self.assertEqual(item.count, 10)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'after').value, 2)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'faults').value, 2)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'fault_error').value, -14)
+
     def test_repeated_emission_rejects_namespace_collision(self):
         proc = subprocess.run(['opt', '-load-pass-plugin=' + str(self.plugin),
             '-passes=ebpfos-route-entry,verify', str(self.work / 'entry.bc'), '-disable-output'],

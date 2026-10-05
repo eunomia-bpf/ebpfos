@@ -395,9 +395,36 @@ static DISubroutineType *abiPrototype(Module &module, FunctionType *type) {
   return result;
 }
 
+static bool typedEntry(const Function &function) {
+  return function.getMetadata("ebpfos.route.entry") != nullptr;
+}
 static bool entryProgram(const Function &function) {
-  return function.hasSection() && function.getSection() != ".text" &&
-      function.getSection() != ".ksyms";
+  return typedEntry(function) || (function.hasSection() &&
+      !function.getSection().starts_with("."));
+}
+
+// A native result is not a status channel. L1 records the fault in the current
+// invocation, so the bound slot can take its fault fallback. Keep the native
+// entry's signature intact, and stop before any source continuation effects.
+static ReturnInst *entryFault(IRBuilder<> &builder, Function &owner, Value *error) {
+  if (!typedEntry(owner)) {
+    if (!owner.getReturnType()->isIntegerTy())
+      report_fatal_error("indirect fault entry must return integer status");
+    return builder.CreateRet(builder.CreateIntCast(error, owner.getReturnType(), true));
+  }
+  Module &module = *owner.getParent();
+  FunctionType *type = FunctionType::get(builder.getVoidTy(), {builder.getInt32Ty()}, false);
+  FunctionCallee callee = module.getOrInsertFunction("bpf_ebpfos_component_fault", type);
+  Function *function = dyn_cast<Function>(callee.getCallee());
+  if (!function || function->getFunctionType() != type)
+    report_fatal_error("component fault service ABI mismatch");
+  if (function->isDeclaration()) {
+    function->setSection(".ksyms");
+    if (!function->getSubprogram()) declarationDebug(module, function, abiPrototype(module, type));
+  }
+  builder.CreateCall(callee, {builder.CreateIntCast(error, builder.getInt32Ty(), true)});
+  if (owner.getReturnType()->isVoidTy()) return builder.CreateRetVoid();
+  return builder.CreateRet(Constant::getNullValue(owner.getReturnType()));
 }
 
 // Propagate faults through compiled calls in ordinary IR. Each affected private
@@ -460,6 +487,7 @@ static void propagateFaults(Module &module) {
     SmallVector<ReturnInst *> returns;
     CloneFunctionInto(copy, old, values, CloneFunctionChangeType::LocalChangesOnly, returns);
     copy->setAttributes(attrs(old->getAttributes(), old->arg_size()));
+    copy->setDSOLocal(true);
     for (ReturnInst *ret : returns) {
       IRBuilder<> at(ret);
       Value *result = Constant::getNullValue(shapes[copy]);
@@ -521,8 +549,7 @@ static void propagateFaults(Module &module) {
     IRBuilder<> branch(block); branch.CreateCondBr(branch.CreateICmpEQ(error, ConstantInt::get(status, 0)), continued, failed);
     IRBuilder<> failure(failed);
     if (entryProgram(*owner)) {
-      if (!owner->getReturnType()->isIntegerTy()) report_fatal_error("indirect fault entry must return integer status");
-      failure.CreateRet(failure.CreateIntCast(error, owner->getReturnType(), true));
+      entryFault(failure, *owner, error);
     } else {
       StructType *shape = shapes.lookup(owner);
       if (!shape) report_fatal_error("indirect fault propagation missed a compiled caller");
@@ -536,8 +563,10 @@ static void propagateFaults(Module &module) {
       for (BasicBlock &block : function)
         if (auto *ret = dyn_cast<ReturnInst>(block.getTerminator()))
           if (ret->getMetadata("ebpfos.indirect.fault")) {
-            if (!function.getReturnType()->isIntegerTy()) report_fatal_error("indirect fault entry must return integer status");
-            ret->setOperand(0, ConstantInt::getSigned(function.getReturnType(), -14));
+            IRBuilder<> failure(ret);
+            failure.SetCurrentDebugLocation(ret->getDebugLoc());
+            entryFault(failure, function, failure.getInt32(-14));
+            ret->eraseFromParent();
           }
   for (auto [old, copy] : replacements) {
     // Remaining direct references belong only to discarded original bodies.

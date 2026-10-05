@@ -1235,3 +1235,33 @@ entry and R's single composed KVM round. Last published diagnostic route run
 remains **31 substituted / 29 exercised**, with 792 compiled calls; it used
 the retired route and is not a measurement of these entries. End-to-end gain
 attributable to this compiler step so far: **+0 running functions**.
+
+
+## Step 21 — typed dispatch fault boundary (2026-10-05)
+
+R's native-ABI unified baseline stopped **524 / 1,031** rows at dispatch with
+`indirect fault entry must return integer status`: **1 built / 524 link /
+464 codegen / 42 entry**. Dispatch now recognizes compiler-emitted typed
+entries through their LLVM metadata and keeps their native return ABI intact.
+Faults propagate separately through private compiled callers and reach the
+ordinary L1 service `void bpf_ebpfos_component_fault(s32 error)` at the entry.
+ELF code sections beginning with `.` remain private functions; they do not
+become integer-status BPF entries. A cloned private PIC function is correctly
+marked dso_local after cloning, fixing an invalid-IR case exposed by the test.
+
+The existing dispatch tests pass 2,001 host inputs, static live-key changes,
+bound exports, native counts and wide callback lowering. The new integration
+test executes real compiler-emitted pointer and void entries: matching targets
+preserve the result and effects; misses report -EFAULT and skip subsequent
+caller effects. Its L1 service is a host mock, not execution evidence. Source
+effects before a miss are not rolled back. S must implement and register this
+fault service before these objects can be admitted; there is no verifier
+exception or successful placeholder path. The API handoff is committed in
+COMPILER-PORT.md.
+
+The paired full-cohort compile is running in
+`results/i-route-compiler-20261005/unified-typed-fault/`. Its frozen inventory
+validates all 1,031 completed R source units; only the dispatch plugin differs
+from R's baseline. Candidate discovery and selection are unchanged. The
+complete measured stage counts will follow. **No new admitted or composed
+count is claimed at this host-verified step; running-count gain remains +0.**

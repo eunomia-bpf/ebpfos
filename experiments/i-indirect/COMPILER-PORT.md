@@ -27,3 +27,19 @@ C++. `ebpfos-route-contracts` provides an IR/BTF comparison diagnostic only.
 I is removing the unfinished staged-store transformation. Python may launch
 compiler tools and report their JSON, but must not generate source, stubs or
 IR. Raw comparison and runtime evidence: results/i-route-compiler-20261005/.
+
+## Typed fault boundary for S
+
+The typed entry cannot use a native integer/pointer/void result as a fault
+status. Dispatch now keeps that entry's ABI intact and calls the ordinary L1
+kfunc `void bpf_ebpfos_component_fault(s32 error)` before returning a zero
+placeholder (or void). Private compiled callers still propagate a separate
+internal status and stop before subsequent effects. S's bound-slot invocation
+must record this fault in its current invocation and take the existing fault
+fallback; a placeholder must never be treated as a successful native result.
+The service must be registered as a standard kfunc. Until that API exists,
+these objects explicitly fail native BTF/import admission; there is no silent
+successful placeholder path and no verifier exception. Host diagnostics mock
+that one L1 service solely to test fault propagation, pointer and void ABIs,
+and skipped source continuation effects. Earlier source effects are not
+rolled back by the compiler.

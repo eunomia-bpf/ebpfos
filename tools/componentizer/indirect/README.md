@@ -56,11 +56,18 @@ through existing BTF imports otherwise. `U_BOUND_PAIRS` selects existing
 component-export and native-import edges; native-import edges remain donor
 calls. No callback body is copied merely because its address appears in a table.
 
-A miss propagates `-EFAULT` to the integer-status program entry. An affected
+A miss propagates `-EFAULT` separately from the source result. An affected
 private function returns `{source result, status}`; every compiled caller checks
 status before using the result or executing later effects. Existing ABI packing
-lowers these returns to caller frames. No made-up callback result reaches the
-source continuation. Native references, including copied initializer pointers
+lowers these private returns to caller frames. A compiler-marked native typed
+entry preserves its original result type and calls the ordinary L1 kfunc
+`void bpf_ebpfos_component_fault(s32 error)` before returning a zero placeholder
+or void. L1 must record that invocation as failed and take the fault fallback;
+the placeholder is never a successful result. Until S registers that service,
+these objects fail BTF/import admission explicitly. Legacy integer-status BPF
+entries still return the fault status directly. No made-up callback result
+reaches the source continuation. ELF code sections such as `.init.text` are
+private callees, not program entries. Native references, including copied initializer pointers
 and address comparisons, preserve Linux pointer identity; direct call operands
 retain the BPF function definition. Earlier effects are not rolled back.
 
