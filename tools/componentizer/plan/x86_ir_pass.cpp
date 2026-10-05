@@ -241,8 +241,14 @@ struct Inventory : PassInfoMixin<Inventory> {
             StringRef name = callee->getName();
             if (name.starts_with("llvm.x86.") || name.starts_with("llvm.read_register") ||
                 name.starts_with("llvm.write_register") || name.starts_with("llvm.thread.pointer")) {
-              out << "intrinsic\t" << encodeBase64(name) << "\t\t"
-                  << encodeBase64(sig.str()) << '\t' << F.getName() << "\t0\tcall\n";
+              std::string record;
+              raw_string_ostream entry(record);
+              entry << "intrinsic\t" << encodeBase64(name) << "\t\t"
+                    << encodeBase64(sig.str()) << '\t' << F.getName() << "\t0\tcall\n";
+              out << entry.str();
+              if (ready && Triple(M.getTargetTriple()).getArch() == Triple::x86_64 &&
+                  koperation_data::bindIntrinsic(*call))
+                *ready << rowIndex << '\t' << entry.str();
               ++rowIndex;
             }
           }
@@ -407,6 +413,28 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   InlineAsm *operation = InlineAsm::get(type, body, constraints, true);
   Value *call = builder.CreateCall(operation, arguments);
   return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
+}
+
+static bool lowerKoperationIntrinsic(CallBase *call) {
+  auto binding = koperation_data::bindIntrinsic(*call);
+  if (!binding) return false;
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  Value *replacement = nullptr;
+  if (binding.recipe->id == "RDTSCP") {
+    IRBuilder<> slots(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+    Value *aux = slots.CreateAlloca(builder.getInt32Ty(), nullptr, "tsc.aux");
+    builder.CreateStore(builder.getInt32(0), aux);
+    Value *tsc = emitKoperation(builder, binding.btfId, binding.payload, {aux}, 64);
+    replacement = builder.CreateInsertValue(PoisonValue::get(call->getType()), tsc, 0);
+    replacement = builder.CreateInsertValue(replacement,
+        builder.CreateLoad(builder.getInt32Ty(), aux), 1);
+  } else {
+    replacement = emitKoperation(builder, binding.btfId, binding.payload, {}, 64);
+  }
+  if (!call->getType()->isVoidTy()) call->replaceAllUsesWith(replacement);
+  call->eraseFromParent();
+  return true;
 }
 
 // A balanced PUSHF64/POP64r pair returns RFLAGS without changing the source
@@ -786,6 +814,7 @@ struct Lower : PassInfoMixin<Lower> {
           report_fatal_error(Twine("layout mismatch ") + type->getName() + " field " + Twine(i));
         }
     }
+    const bool x86Source = Triple(M.getTargetTriple()).getArch() == Triple::x86_64;
     M.setDataLayout(bpf);
     M.setTargetTriple("bpf");
     for (Function &F : M) {
@@ -847,6 +876,9 @@ struct Lower : PassInfoMixin<Lower> {
           }
           auto *call = dyn_cast<CallBase>(&I);
           if (!call) continue;
+          if (x86Source && lowerKoperationIntrinsic(call)) {
+            ++changed; continue;
+          }
           // The probe entry must still invoke the selected source body.
           if (auto *callee = call->getCalledFunction();
               callee && call->getFunction()->getName() != "f_probe_entry" &&

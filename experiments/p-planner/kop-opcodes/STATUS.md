@@ -1371,3 +1371,34 @@ execution or full canonical compilation/admission was run. The preceding
 four-vCPU descriptor regression remains the execution evidence for the
 unchanged data. Measured movement: **roots unblocked +0, admissions +0,
 composed BusyBox functions +0**.
+
+## LLVM intrinsic bindings through the C++ catalog (2026-10-05)
+
+P now lowers actual RDTSC, RDTSCP and PAUSE intrinsic calls through the
+MC-derived catalog. LLVM intrinsic IDs and real call types establish these
+three source ABIs. The matching image supplies the BTF IDs. RDTSCP returns
+both its timestamp and AUX through a checked four-byte stack slot. The
+inventory's per-site ready record calls the same binder. Missing IDs,
+non-x86 source, RSP, cache/xstate and other unbound intrinsic calls remain
+visible. The eleven descriptor data headers are unchanged.
+
+Seven host tests pass, including agreement between preflight and lowering.
+The previous compiler fails BPF instruction selection for a C fixture with
+these intrinsic calls (`LLVM ERROR: Do not know how to promote this operator!`).
+The new compiler lowers its four sites with `changed=4 unmapped=0`, and
+the resulting object passes the stock verifier. A real four-vCPU KVM run
+executes it 64 times (16 per CPU); timestamps are ordered between native
+before/after reads, AUX matches the pinned CPU's native RDTSCP, and JIT bytes
+match the generated PAUSE, RDTSC (two sites), and RDTSCP sequences. This is
+compiled fixture execution, not a BusyBox source root or composed workload.
+The unchanged Linux 7.1.8+ image has SHA-256
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`;
+compiler LLVM 18.1.3. Raw builds, failures, data, tests and guest output:
+`results/q-kop-intrinsic-binding-20261005/`.
+
+A fresh paired inventory over the canonical matching linked module has
+identical form and ready records. Its only 4,615 intrinsic sites are still
+RSP reads/writes; it contains none of the three newly bound intrinsics.
+Thus this landing affects **0 canonical roots**. No fresh full canonical
+compilation/admission or composed BusyBox run was performed; measured BusyBox
+gain remains **roots unblocked +0, admissions +0, composed functions +0**.

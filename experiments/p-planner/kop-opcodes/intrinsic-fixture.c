@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Test source: compile x86 intrinsic calls, then lift the same LLVM module.
+#include <linux/bpf.h>
+#define SEC(name) __attribute__((section(name), used))
+#define __uint(name, value) int (*name)[value]
+#define __type(name, type) type *name
+static void *(*bpf_map_lookup_elem)(const void *, const void *) =
+    (void *)BPF_FUNC_map_lookup_elem;
+
+struct intrinsic_result {
+  __u64 first, serial, last;
+  __u32 aux, completed;
+};
+
+struct {
+  __uint(type, BPF_MAP_TYPE_ARRAY);
+  __uint(max_entries, 1);
+  __type(key, __u32);
+  __type(value, struct intrinsic_result);
+} observations SEC(".maps");
+
+SEC("syscall")
+int intrinsic_fixture(void *context)
+{
+  __u32 key = 0, aux = 0;
+  struct intrinsic_result *out = bpf_map_lookup_elem(&observations, &key);
+  if (!out) return 1;
+  __builtin_ia32_pause();
+  out->first = __builtin_ia32_rdtsc();
+  out->serial = __builtin_ia32_rdtscp(&aux);
+  out->aux = aux;
+  out->last = __builtin_ia32_rdtsc();
+  out->completed = 1;
+  return 0;
+}
+
+char fixture_license[] SEC("license") = "GPL";

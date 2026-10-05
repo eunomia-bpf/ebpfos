@@ -18,6 +18,7 @@
 #include "llvm/Support/FormatVariadic.h"
 #include <vector>
 #include <map>
+#include <cstdlib>
 
 namespace koperation_data {
 using namespace llvm;
@@ -253,6 +254,46 @@ inline StringRef intrinsicRegister(const CallBase &call) {
   auto *label = node && node->getNumOperands() == 1 ?
       dyn_cast<MDString>(node->getOperand(0)) : nullptr;
   return label ? label->getString() : StringRef();
+}
+
+struct IntrinsicBinding {
+  const OpcodeRecipe *recipe = nullptr;
+  unsigned btfId = 0;
+  uint64_t payload = 0;
+  explicit operator bool() const { return recipe && btfId; }
+};
+
+// These three source ABIs are completely specified by the LLVM intrinsic.
+// Other matches in the inventory still need argument/ownership bindings.
+inline IntrinsicBinding bindIntrinsic(const CallBase &call) {
+  const Function *callee = call.getCalledFunction();
+  if (!isa<CallInst>(call) || !callee || !callee->isIntrinsic() ||
+      !call.arg_empty()) return {};
+  auto id = callee->getIntrinsicID();
+  switch (id) {
+  case Intrinsic::x86_rdtsc:
+    if (!call.getType()->isIntegerTy(64)) return {};
+    break;
+  case Intrinsic::x86_rdtscp: {
+    auto *type = dyn_cast<StructType>(call.getType());
+    if (!type || type->getNumElements() != 2 ||
+        !type->getElementType(0)->isIntegerTy(64) ||
+        !type->getElementType(1)->isIntegerTy(32)) return {};
+    break;
+  }
+  case Intrinsic::x86_sse2_pause:
+    if (!call.getType()->isVoidTy()) return {};
+    break;
+  default: return {};
+  }
+  const auto *recipe = lookupBoundOpcode(encode(intrinsicAssembly(id)).front());
+  if (!recipe) return {};
+  std::string key = "P_X86_KOP_" + recipe->kfunc.upper() + "_BTF_ID";
+  const char *value = std::getenv(key.c_str());
+  unsigned btfId = value ? std::strtoul(value, nullptr, 10) : 0;
+  uint64_t payload = id == Intrinsic::x86_sse2_pause ?
+      (uint64_t(btfId) << 8) | 2 : btfId;
+  return {recipe, btfId, payload};
 }
 
 inline void emitIntrinsicSites(Module &module, StringRef directory) {
