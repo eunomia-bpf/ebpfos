@@ -1727,3 +1727,40 @@ Fresh paired canonical form and ready records are identical; this landing
 changes no source eligibility. No full canonical admission or composed run
 was repeated. Measured BusyBox movement: **roots unblocked +0,
 admissions +0, composed functions +0**.
+
+## Saved frontier and launcher consume C++ results (2026-10-05)
+
+The data/caller audit found two remaining legacy measurement paths using the
+deleted classifier: the BusyBox frontier reporter imported it unconditionally,
+and the standard launcher retrieved it from git before generating a lowering
+table. The reporter now reads a required saved strict table, optional saved
+classification metadata and the C++ inventory's per-site readiness record.
+It emits diagnostics only; absent metadata is `not_recorded`. The launcher
+passes its recorded source table unchanged to the pinned whole-kernel driver,
+whose C++ lifter emits KOperation data. Its old Python effect-rule and
+generator stages are removed. No deleted generator was restored or invoked.
+
+Two host regressions pass: saved metadata/readiness (including repeated
+identical sites with only one bound occurrence), and a diagnostic launcher
+handoff using orchestration doubles. The latter proves the table/argument
+handoff, not compilation, stock verification or execution. Shell syntax also
+passes. Compiler code, descriptor data and kernel code are unchanged in this
+step, so no KVM execution was repeated.
+
+The saved canonical linked-IR inventory joins all 1,031 traced functions.
+Table-only and C++-readiness reports both have 893 closure-blocked roots;
+readiness removes five already-bound forms from the diagnostic ranking
+(126 to 121 forms), without clearing another root. These closure diagnostics
+are not the per-function cut admission census. Raw commands, reports and tests:
+`results/q-kop-frontier-records-20261005/`.
+
+The audit also found legacy deleted-generator references in
+`experiments/m2-busybox-set/rerun.py` and `experiments/i-indirect/rerun.py`.
+The former has another lane's in-progress edits; neither wrapper was invoked
+in this step. They must consume the current C++ pipeline or saved reports
+when migrated. The eleven replacement headers already come from the C++ data
+pass, with the stock-verifier/four-vCPU execution batches recorded above.
+
+No fresh codegen, admission or composed census was run. Measured BusyBox
+movement from this reporting/orchestration repair: **roots unblocked +0,
+admissions +0, composed functions +0**.

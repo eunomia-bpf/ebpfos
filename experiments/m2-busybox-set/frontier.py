@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rank exact x86 forms blocking the traced BusyBox functions in LTO IR."""
+"""Rank saved x86 forms using a recorded table and C++ readiness output."""
 
 import argparse
 import base64
@@ -7,25 +7,17 @@ from collections import Counter, defaultdict
 import csv
 import hashlib
 from pathlib import Path
-import runpy
-import subprocess
 import sys
 
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/componentizer/plan"))
-from x86_ir_round import family, lowering  # noqa: E402
+from global_preflight import recorded_operations, table_rules  # noqa: E402
 
 
 def rows(path):
     with path.open() as stream:
         return list(csv.DictReader(stream, delimiter="\t"))
-
-
-def key(row):
-    return tuple(row[name] for name in ("kind", "asm_or_intrinsic_b64",
-                                        "constraints_b64", "signature_b64",
-                                        "side_effect", "call_kind"))
 
 
 def reachable_forms(start, callees, direct):
@@ -42,92 +34,47 @@ def reachable_forms(start, callees, direct):
     return forms
 
 
-def full_catalog(base_table, forms, output):
-    base = rows(base_table)
-    columns = tuple(base[0])
-    known = {key(row) for row in base}
-    added = {}
-    with forms.open() as stream:
-        for kind, asm, constraints, signature, _, effect, call in csv.reader(
-                stream, delimiter="\t"):
-            if kind == "module_asm":
-                continue
-            form = kind, asm, constraints, signature, effect, call
-            if form in known:
-                continue
-            if form in added:
-                added[form]["sites"] += 1
-                continue
-            decoded = [base64.b64decode(value).decode(errors="replace")
-                       for value in (asm, constraints, signature)]
-            added[form] = dict(zip(columns, (
-                str(len(base) + len(added) + 1), kind, family(kind, decoded[0]),
-                asm, constraints, signature, effect, call, 1, 0, 0,
-                lowering(kind, *decoded, call))))
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns, delimiter="\t",
-                                lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(base)
-        writer.writerows(added.values())
-    return len(added)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executed", required=True, type=Path)
     parser.add_argument("--census", required=True, type=Path,
                         help="saved vmlinux whole-kernel census directory")
-    parser.add_argument("--base-table", type=Path,
-                        help="measured x86 form table, extended with exact LTO forms")
-    parser.add_argument("--strict-table", type=Path,
-                        help="use this exact committed lowering table without extension")
+    parser.add_argument("--strict-table", type=Path, required=True,
+                        help="saved lowering table; this reporter produces no compiler rules")
     parser.add_argument("--same-image", action="store_true")
-    parser.add_argument("--generator", type=Path, default=ROOT /
-                        "tools/componentizer/plan/koperation_generate.py",
-                        help="KOperation generator from the selected pass revision")
-    parser.add_argument("--mc-lifter-probe", type=Path,
-                        help="MC form probe from the selected pass revision")
+    parser.add_argument("--recorded-koperations", type=Path,
+                        help="saved candidates.tsv metadata; form IDs refer to --strict-table")
+    parser.add_argument("--ready-record", type=Path,
+                        help="saved P_X86_READY_RECORD from the same C++ inventory")
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path,
                         help="raw per-function and per-form TSV directory")
     args = parser.parse_args()
-    if not args.base_table and not args.strict_table:
-        parser.error("provide --base-table or --strict-table")
     args.out.mkdir(parents=True, exist_ok=True)
-    operation = runpy.run_path(str(args.generator))["operation"]
     functions = rows(args.census / "inventory/functions.tsv")
     traced = rows(args.executed)
-    if args.strict_table:
-        table_path = args.strict_table.resolve()
-        added = 0
-    else:
-        added = full_catalog(args.base_table, args.census / "whole-forms.tsv",
-                             args.out / "whole-form-catalog.tsv")
-        subprocess.run([sys.executable, str(args.generator),
-                        "--table", str(args.out / "whole-form-catalog.tsv"),
-                        "--out", str(args.out / "generator"),
-                        *(["--mc-lifter-probe", str(args.mc_lifter_probe)]
-                          if args.mc_lifter_probe else [])], check=True)
-        table_path = args.out / "generator/lowering-table.tsv"
-    table = rows(table_path)
-    rules = {key(row): row["lowering"] for row in table}
+    table_path = args.strict_table.resolve()
+    rules = table_rules(table_path)
+    operations = recorded_operations(args.recorded_koperations, rules)
+    ready = set()
+    if args.ready_record:
+        with args.ready_record.open() as stream:
+            ready = {(int(row[0]), tuple(row[1:]))
+                     for row in csv.reader(stream, delimiter="\t")}
     by_name = {row["function"]: int(row["id"]) for row in functions}
     callees = [tuple(int(x) for x in row["internal_callees"].split(",") if x)
                for row in functions]
     direct = defaultdict(set)
-    form_info = {}
     with (args.census / "whole-forms.tsv").open() as stream:
-        for kind, asm, constraints, signature, name, effect, call in csv.reader(
-                stream, delimiter="\t"):
+        for index, row in enumerate(csv.reader(stream, delimiter="\t")):
+            kind, asm, constraints, signature, name, effect, call = row
             form = (kind, asm, constraints, signature, effect, call)
-            if kind == "module_asm" or (kind == "asm" and not asm) or \
+            if (index, tuple(row)) in ready or kind == "module_asm" or \
+                    (kind == "asm" and not asm) or \
                     name not in by_name or \
-                    rules.get(form, "unmapped") != "unmapped":
+                    rules.get(form, {}).get("lowering", "unmapped") != "unmapped":
                 continue
             direct[by_name[name]].add(form)
-            form_info[form] = (kind, asm, constraints, signature, effect, call)
 
     affected = Counter()
     events = Counter()
@@ -179,11 +126,10 @@ def main():
         for form in ranked:
             kind, asm_b64, constraints, signature, effect, call = form
             asm = base64.b64decode(asm_b64).decode(errors="replace")
-            category = family(kind, asm)
-            semantic, status = operation({
-                "kind": kind, "asm_or_intrinsic_b64": asm_b64,
-                "constraints_b64": constraints, "signature_b64": signature,
-                "family": category, "lowering": "unmapped"})
+            recorded = operations.get(form, rules.get(form, {}))
+            category = rules.get(form, {}).get("family", "not_recorded")
+            semantic = recorded.get("semantic_class", "not_recorded")
+            status = recorded.get("status", "not_recorded")
             digest = hashlib.sha256("\t".join(form).encode()).hexdigest()[:16]
             record = (digest, category, semantic, status, affected[form],
                       sole[form], events[form], direct_hits[form],
@@ -227,11 +173,10 @@ def main():
               "would clear their x86 preflight only. Trace events are workload "
               "frequency, not a verifier or performance forecast. Direct calls "
               "outside this LTO link unit and indirect calls are excluded.", "",
-              ("The exact committed lowering table was used without form "
-               "extension. " if args.strict_table else
-               f"The measured base table was extended with **{added:,}** "
-               "additional exact forms from the LTO IR before KOperation "
-               "generation. ") +
+              "The saved lowering table was used without form extension or "
+              "source classification. Missing metadata is `not_recorded`. " +
+              ("The C++ inventory's per-site readiness record was applied. "
+               if args.ready_record else "No readiness record was supplied. ") +
               f"Lowering table SHA-256: `{table_hash}`. Source: "
               "the linked vmlinux inventory and the real 4-vCPU "
               "BusyBox KVM trace. " +

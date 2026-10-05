@@ -58,11 +58,8 @@ PY
 else
   source_revision=${M2_PASS_REVISION:-$(git -C "$root" rev-parse HEAD)}
 fi
-for source in asm_lifter.h mc_form_probe.cpp koperation_generate.py; do
-  if [ ! -e "$raw/$source" ]; then
-    git -C "$root" show "$source_revision:tools/componentizer/plan/$source" > "$raw/$source"
-  fi
-done
+# The pinned whole-kernel driver snapshots the C++ lifter and emits its
+# KOperation data. The supplied table is recorded input, not regenerated here.
 printf '%s\n' "$source_revision" > "$raw/compiler-source-revision.txt"
 if [ -n "${M2_KOP_IDS:-}" ]; then
   if [ ! -e "$raw/koperation-ids.tsv" ]; then
@@ -86,17 +83,6 @@ python3 "$root/experiments/m2-busybox-set/canonical.py" \
   --functions-out "$raw/functions.txt"
 ir=$cache_dir/linked-ir.bc
 image=$cache_dir/image.bzImage
-python3 "$root/experiments/m2-busybox-set/apply-lowerings.py" \
-  --table "$table" \
-  --rules "$root/experiments/m2-busybox-set/effect-lowerings.json" \
-  --output "$raw/p-table.tsv"
-clang++ "$raw/mc_form_probe.cpp" \
-  -o "$raw/mc-form-probe" \
-  $(llvm-config --cxxflags --ldflags --libs core mc mcparser) -Wl,-z,defs
-python3 "$raw/koperation_generate.py" \
-  --table "$raw/p-table.tsv" --out "$raw/ready-koperations" \
-  --mc-lifter-probe "$raw/mc-form-probe"
-table="$raw/ready-koperations/lowering-table.tsv"
 if [ -f "$raw/coverage.tsv" ]; then
   driver_revision=$(cat "$raw/driver-revision.txt")
   revision=$(python3 - "$raw/inputs.json" <<'PY'

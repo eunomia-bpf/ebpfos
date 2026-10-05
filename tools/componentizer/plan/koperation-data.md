@@ -188,3 +188,14 @@ reads family names from the strict table and can join an existing
 that table's IDs. Missing semantic/status metadata is reported as
 `not_recorded`. The reporter never restores or runs a source classifier from
 git history. Empty asm is skipped consistently with preflight.
+
+`experiments/m2-busybox-set/frontier.py` likewise reads `--strict-table`
+without extending it or inferring rules from assembly text. Optional
+`--recorded-koperations` supplies saved metadata; `--ready-record` consumes
+the C++ inventory's exact per-site readiness rows. A repeated unbound site
+still blocks its function even when another occurrence of that form is ready.
+This report emits diagnostics only. The standard `run-current.sh` launcher
+passes its recorded source table unchanged to the pinned whole-kernel driver,
+which snapshots the C++ lifter and emits KOperation data itself. It no longer
+retrieves the deleted generator, applies Python effect rules or builds a
+Python-generated lowering table.
