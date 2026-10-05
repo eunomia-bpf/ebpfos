@@ -231,10 +231,14 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         prior_bindings.write_text("id\tcallee\tbinding\tnative_address\n"
                                   "0\tnative\tnative_candidate\tffffffff81001000\n"
                                   "0\tnative\tnative_candidate\tffffffff81001000\n"
-                                  "1\tnative\tunavailable_native_import\tffffffff81001000\n")
+                                  "1\tnative\tunavailable_native_import\tffffffff81001000\n"
+                                  "2\tnative\tcompiled_denied_kfunc\tffffffff81001000\n")
+        prior_functions = out / "prior-functions.tsv"
+        prior_functions.write_text("id\tunit\n0\troot.bc\n1\t\n2\t\n")
         authority = out / "cut-authority"
         run("sh", ROOT / "tools/componentizer/imports/build-cut-register.sh", authority)
-        run(authority, "--provider-targets", coverage, prior_bindings, targets)
+        run(authority, "--provider-targets", coverage, prior_bindings,
+            prior_functions, targets)
         assert targets.read_text() == "id\tcallee\n0\tnative\n"
         targeted, body, _ = extract("targeted-provider", True,
                                     provider_coverage=coverage,
@@ -244,7 +248,8 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         guest_coverage.write_text("id\tfunction\tverified\n"
                                   "7\tnative\tpass\n"
                                   "8\tlocal\tfail\n")
-        run(authority, "--provider-targets", guest_coverage, prior_bindings, targets)
+        run(authority, "--provider-targets", guest_coverage, prior_bindings,
+            prior_functions, targets)
         assert targets.read_text() == "id\tcallee\n0\tnative\n"
         guest_targeted, body, _ = extract("guest-targeted-provider", True,
                                            provider_coverage=guest_coverage,

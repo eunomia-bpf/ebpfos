@@ -26,10 +26,9 @@ A JSON configuration supplies:
   authority report retains source bodies for those calls.
 - Optional `provider_coverage` (with `cut_authority`) points to a prior
   matching-image coverage TSV or direct guest verdict table. A guest
-  `verified=pass` implies a built object. After the
-  provisional cut, the C++ authority
-  tool emits exact-name provider targets from its binding table; the splitter
-  recuts those edges as compiled exports before the native authority pass.
+  `verified=pass` implies a built object. After the native authority cut,
+  the C++ tool emits exact-name provider targets for roots with emitted
+  units; the splitter recuts those edges as compiled exports.
   The resulting units still require BPF codegen and a fresh verifier load.
 - `whole_steps`: optional LLVM plugin/pipeline invocations before the cut.
   The canonical recipe runs I's `ebpfos-indirect-candidates` on whole LTO so

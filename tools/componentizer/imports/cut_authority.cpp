@@ -399,7 +399,8 @@ static std::set<std::string> source_bodies(const char *functions_path)
 }
 
 static int emit_provider_targets(const char *coverage_path,
-				 const char *bindings_path, const char *output_path)
+				 const char *bindings_path, const char *functions_path,
+				 const char *output_path)
 {
 	std::ifstream coverage(coverage_path), bindings(bindings_path);
 	std::ofstream output(output_path);
@@ -420,6 +421,21 @@ static int emit_provider_targets(const char *coverage_path,
 		    (compiled == header.size() || row[compiled] == "pass"))
 			providers.insert(row[name]);
 	}
+	std::set<unsigned> viable_roots;
+	if (functions_path) {
+		std::ifstream functions(functions_path);
+		if (!functions || !std::getline(functions, line)) return 1;
+		header = cells(line);
+		auto id = column(header, "id"), unit = column(header, "unit");
+		while (std::getline(functions, line)) {
+			auto row = cells(line);
+			unsigned root;
+			if (row.size() != header.size() || !number(row[id], &root))
+				return 1;
+			if (!row[unit].empty()) viable_roots.insert(root);
+		}
+		if (functions.bad()) return 1;
+	}
 	if (!std::getline(bindings, line)) return 1;
 	header = cells(line);
 	auto id = column(header, "id");
@@ -430,7 +446,8 @@ static int emit_provider_targets(const char *coverage_path,
 		auto row = cells(line);
 		unsigned root;
 		if (row.size() != header.size() || !number(row[id], &root)) return 1;
-		if (!providers.count(row[callee])) continue;
+		if (!providers.count(row[callee]) ||
+		    (functions_path && !viable_roots.count(root))) continue;
 		if (row[binding] == "native_candidate" ||
 		    row[binding] == "compiled_missing_btf" ||
 		    row[binding] == "compiled_denied_kfunc" ||
@@ -464,8 +481,10 @@ int main(int argc, char **argv)
 {
 	if (argc == 4 && !strcmp(argv[1], "--btf-functions"))
 		return emit_btf_functions(argv[2], argv[3]);
-	if (argc == 5 && !strcmp(argv[1], "--provider-targets"))
-		return emit_provider_targets(argv[2], argv[3], argv[4]);
+	if ((argc == 5 || argc == 6) && !strcmp(argv[1], "--provider-targets"))
+		return emit_provider_targets(argv[2], argv[3],
+					     argc == 6 ? argv[4] : NULL,
+					     argv[argc - 1]);
 	if (argc == 8 && !strcmp(argv[1], "--field-declarations")) {
 		if (strcmp(argv[7], "SYSCALL") &&
 		    strcmp(argv[7], "RAW_TRACEPOINT")) return 2;

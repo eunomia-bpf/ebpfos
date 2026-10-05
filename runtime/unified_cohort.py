@@ -105,20 +105,10 @@ def extract(cfg, work, out):
                '--native-btf-functions', cfg['native_btf_functions'],
                *cfg.get('split_args', [])]
         execute(cut, out / 'extract.log', timeout=cfg.get('extract_timeout', 900))
-        if cfg.get('provider_coverage'):
-            if not cfg.get('cut_authority'):
-                raise ValueError('provider_coverage requires cut_authority')
-            targets = work / 'provider-targets.tsv'
-            execute([cfg['cut_authority'], '--provider-targets',
-                     cfg['provider_coverage'], units / 'bindings.tsv', targets],
-                    out / 'provider-targets.log')
+        def clear_units():
             for row in table(units / 'functions.tsv'):
                 if row['unit']:
                     Path(row['unit']).unlink(missing_ok=True)
-            cut.extend(['--provider-coverage', cfg['provider_coverage'],
-                        '--provider-targets', targets])
-            execute(cut, out / 'extract-provider.log',
-                    timeout=cfg.get('extract_timeout', 900))
         if cfg.get('cut_authority'):
             program_type = cfg['program_type']
             authority = work / 'native-authority.tsv'
@@ -126,14 +116,25 @@ def extract(cfg, work, out):
                      work / 'native-imports.inc', authority,
                      str(cfg.get('cut_authority_max_entries', 256)),
                      '--program-type', program_type], out / 'cut-authority.log')
-            # The provisional cut supplied import sites only. Reuse its unit
-            # directory for the authoritative cut without retaining stale IR.
-            for row in table(units / 'functions.tsv'):
-                if row['unit']:
-                    Path(row['unit']).unlink(missing_ok=True)
-            execute([*cut, '--native-authority-report', authority],
+            clear_units()
+            cut.extend(['--native-authority-report', authority])
+            execute(cut,
                     out / 'extract-authorized.log',
                     timeout=cfg.get('extract_timeout', 900))
+        if cfg.get('provider_coverage'):
+            if not cfg.get('cut_authority'):
+                raise ValueError('provider_coverage requires cut_authority')
+            targets = work / 'provider-targets.tsv'
+            execute([cfg['cut_authority'], '--provider-targets',
+                     cfg['provider_coverage'], units / 'bindings.tsv',
+                     units / 'functions.tsv', targets],
+                    out / 'provider-targets.log')
+            clear_units()
+            cut.extend(['--provider-coverage', cfg['provider_coverage'],
+                        '--provider-targets', targets])
+            execute(cut, out / 'extract-provider.log',
+                    timeout=cfg.get('extract_timeout', 900))
+        if cfg.get('cut_authority'):
             if cfg.get('field_ownership'):
                 execute([cfg['cut_authority'], '--field-declarations', cfg['btf'],
                          units / 'functions.tsv', cfg['field_ownership'],

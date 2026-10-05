@@ -7,9 +7,10 @@ the root has an import or source fallback to that provider. The C++ splitter
 consumes this table through its existing provider-target option. No removed
 Python generator participates.
 
-The unified orchestrator now performs a provisional native cut, asks the C++
-tool for targets from that cut and prior admission coverage, then recuts with
-those targets. Its final authority pass sees the provider-bound import table.
+The unified orchestrator performs a provisional native cut, applies C++
+native authority, then asks the C++ tool for provider targets from the
+authoritative binding table and prior admission coverage. It considers only
+roots whose authoritative cut emitted a unit, then recuts with those targets.
 This binds an admitted provider's source body into the importer for a fresh
 compiler and verifier decision; the prior admission alone does not admit the
 combined program.
@@ -52,8 +53,14 @@ providers** and emits **111 edges** on the partial feedback bindings, versus
 222 providers and the same 111 edges from the older combined coverage. The
 two additional admissions are `arch_align_stack` and
 `randomize_stack_top`; neither has an edge in that partial table. On the
-full authoritative cut binding table, it emits 4,986 candidate edges,
-including source fallbacks unavailable to the provisional frontier. These
-are host decisions only: the current canonical compiler count remains
-13/1,031, and unified admission/composed execution remain unmeasured. Raw
-tables: `results/u-provider-guest-table-20261005/`.
+full authoritative cut binding table, it sees 4,986 candidate edges,
+including source fallbacks unavailable to the provisional frontier. Restricting
+to its emitted units gives **32 edges**, seven more than the earlier
+provider-first cut found in surviving units. A focused recut of
+`atime_needs_update` binds newly exposed `timestamp_truncate` as
+`compiled_export`; its BPF build still fails at the unchanged scalar slot
+entry. The six roots containing the seven new edges all had that entry-shape
+failure in the recorded baseline. These are host decisions only: the current
+canonical compiler count remains 13/1,031, and unified admission/composed
+execution remain unmeasured. Raw tables and focused run:
+`results/u-provider-guest-table-20261005/`.

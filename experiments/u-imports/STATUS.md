@@ -32,9 +32,9 @@
 - Kernel `aa8878771` consumed 80 generated kfunc entries in a full link.
   Four-vCPU guest denied ordinary syscall and admitted component
   `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
-- Callback cut narrowed the largest set 1,367→807; 839 roots hit assembly
-  `write_ibpb`. Provider cut bound 337 edges; 24 surviving units built 0/24
-  before and after. Direct guest coverage now reads 224 admissions in C++.
+- Callback cut 1,367→807; 839 roots hit assembly `write_ibpb`. C++ reads
+  224 guest admissions; authority-first finds 32 viable edges, seven new.
+  Focused recut binds one export but fails entry; 24 earlier units built 0/24.
   Canonical stays 13/1,031; admission/composition unmeasured. Raw:
   `results/u-provider-cpp-20261005/`, `results/u-provider-guest-table-20261005/`.
   Next: typed assembly import effects; `results/u-callback-cut-20261005/`.
