@@ -72,5 +72,27 @@ else
 	failed=1
 fi
 rm -rf "$abi_pack"
+
+# indirect/test_cut_callbacks.py drives the whole-LTO splitter (whole_kernel/
+# split.cpp, the frozen/upstream splitter) and the indirect and ABI pass
+# plugins; build all three from tracked sources, then run the four callback
+# entries.  The splitter needs --cut-native-callees/--native-btf-functions/
+# --wide-abi-fallback, all present in the tracked split.cpp.
+cut_cb=$(mktemp -d "${TMPDIR:-/tmp}/p-cut-cb.XXXXXX")
+if clang++ -g -rdynamic "$here/whole_kernel/split.cpp" -o "$cut_cb/split" \
+	$(llvm-config --cxxflags --ldflags --libs core irreader bitwriter transformutils ipo) -Wl,-z,defs \
+	&& clang++ -fPIC -shared "$here/indirect/pass.cpp" -o "$cut_cb/indirect.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs \
+	&& clang++ -fPIC -shared "$here/arena_abi_pass.cpp" -o "$cut_cb/abi.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes) -Wl,-z,defs \
+	&& python3 "$here/indirect/test_cut_callbacks.py" \
+	--splitter "$cut_cb/split" --plugin "$cut_cb/indirect.so" \
+	--abi-plugin "$cut_cb/abi.so"; then
+	:
+else
+	echo "DIFFERENTIAL_FAIL indirect/test_cut_callbacks.py"
+	failed=1
+fi
+rm -rf "$cut_cb"
 [ "$failed" -eq 0 ] && echo "DIFFERENTIALS_PASS"
 exit "$failed"
