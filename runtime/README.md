@@ -59,6 +59,18 @@ including a struct on the native stack and a following register argument,
 passes stock admission and 3,000 native comparisons, rebind, `EIO` and fresh
 rollback in four-vCPU KVM (`results/i-wide-entry-20261005/final-native-kvm/`).
 This fixture is excluded from the BusyBox running metric.
+Packed by-value arguments require both kernel **`39fdd90f8`** and the C++
+publisher's full-word context copy. L1 classifies unaligned integer/pointer
+members from BTF, marking the argument for native stack passing even when
+registers are free. The x86 marshaller preserves following register scalars.
+The publisher reads eight-byte context slots before decoding packed bytes
+on its local stack; byte reads at unaligned context offsets fail the stock
+verifier. A nine-byte packed record between scalars passes stock admission
+and 4,000 exact native comparisons, drain/resume, stale rollback and rebind
+in four-vCPU KVM. Complete packed bridge cost is **53.021 ns/call**, scalar
+bridge **29.987 ns/call**. These diagnostic fixtures are excluded from the
+BusyBox count. [S's result](../experiments/s-composed-perf/README.md#packed-by-value-native-arguments-2026-10-05)
+records both preceding failures, cost distributions and source identities.
 Native bridges emitted during normal Clang compilation use:
 
 ```c
@@ -413,10 +425,14 @@ The KVM model census accepts **976/1,031** signatures, up from 862; its remainin
 exclusions are 28 non-struct pointer results, nine aggregate results and 18
 missing FUNC records. Model coverage is not admission or composed execution.
 The stock model currently limits arguments to twelve flattened words,
-by-value structs to 16 bytes, and scalar results to eight bytes. Variadics,
-unions, larger aggregates and aggregate returns are stock-model failures.
+by-value structs/unions to 16 bytes, and scalar results to eight bytes.
+Variadics, larger aggregates and aggregate returns are stock-model failures.
 Native i128 arguments also remain excluded: size alone does not describe their
 stack alignment/class, which the stock function model does not encode.
+Native aggregate classification supports integer/pointer members, not
+SSE/x87 or wide integer members; nesting at depth 32 is rejected with E2BIG
+to bound kernel stack use. Model coverage remains **976/1,031** after the
+packed-argument repair, confirmed against both complete BTF censuses in KVM.
 There is no per-signature list or generated kernel stub. The signature census
 must distinguish model acceptance from compiler success and stock admission.
 Existing 778 **native-ABI** objects are not executable through this interface

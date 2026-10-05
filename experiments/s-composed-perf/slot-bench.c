@@ -31,6 +31,12 @@ static struct ebpfos_native_entry *pointer_entry;
 static struct ebpfos_native_entry *pointer_return_entry;
 static unsigned (*native_call)(u64);
 struct s_native_pair { u64 a, b; };
+struct s_native_packed { u8 tag; u64 value; } __packed;
+u64 s_slot_packed_body(u64 prefix, struct s_native_packed payload, u64 suffix);
+noinline __used u64 s_slot_packed_body(u64 prefix, struct s_native_packed payload, u64 suffix)
+{
+    return prefix + payload.value * 3 + payload.tag * 7 + suffix * 11;
+}
 static u64 (*aggregate_call)(u64, u64, u64, u64, u64, struct s_native_pair, u64);
 struct s_native_object { u64 value; };
 static u64 (*pointer_call)(struct s_native_object *, s32);

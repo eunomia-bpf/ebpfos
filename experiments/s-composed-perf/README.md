@@ -17,6 +17,91 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Packed by-value native arguments (2026-10-05)
+
+Kernel **`39fdd90f8`** and the C++ `route_publish.cpp` change repair two
+observed failures in the full-signature entry. A diagnostic native function
+takes a scalar, a packed nine-byte record containing a byte and an unaligned
+u64, then another scalar. Its body and retained oracle are ordinary Clang
+output; LLVM emits both its actual native bridge and checked program root.
+No product signature case or handwritten replacement is added.
+
+The first four-vCPU KVM run failed stock admission: LLVM's aggregate memcpy
+became byte loads at context offsets 9–15, which the tracing verifier rejects
+as nonmultiples of eight. The compiler now reads complete volatile context
+words into aligned local storage before decoding by-value bytes. LLVM can
+optimize the local copy without narrowing the context access. With that
+compiler change alone, stock admission succeeded, but **1,000/1,000 compiled
+calls returned incorrect results**. The x86 marshaller inferred registers
+from aggregate size; SysV instead passes this packed record on the stack,
+leaving the following scalar in a register.
+
+L1 now walks the argument's binary BTF member layout, through records,
+unions, arrays and modifiers. An unaligned native integer/pointer member
+marks the argument MEMORY. The existing architecture save/restore code honors
+that flag without consuming argument registers. Stack padding cleanup uses
+the actual stack argument's size. SSE/x87 and wide integer aggregate members
+remain unsupported. The walk rejects nesting at depth 32 to protect kernel
+stack: a guest check shows that stock BTF validation accepts both 31- and
+32-record chains, while L1 accepts the former and rejects the latter with
+E2BIG. No verifier code, analysis, budget, pointer authority or native lease
+layout changes. There is no ftrace or attach link on the entry path.
+
+**Final real KVM:** Linux **7.1.8 #82**, LLVM/LLD **18.1.3**, Os/full LTO,
+INIT_STACK_ALL_ZERO, four vCPUs / 3 GiB, HPET. All **134 program loads** pass
+stock verification. **Three diagnostic fixtures compose and execute**, with
+**12,000 ordinary compiled comparisons, zero ordinary native fallbacks or
+mismatches**, and **7,000 intentional** unbound/closed/NULL-contract fallbacks.
+The packed fixture contributes **4,000** correct bound comparisons, including
+drain/resume, stale rollback and atomic rebind. The scalar two-caller stress
+performs 128 fresh publications and **45,566,000 compiled calls**, with exact
+entries, zero fallbacks, zero mismatches and zero active leases. Timing adds
+**1,622,016 exact entries per scalar/packed provider**.
+
+The existing full L1 suite passes on the **same image**: **46 positive stock
+loads / six expected verifier rejections**, fault and step channels, pointer
+results with balanced ownership, rollback/drain and three **262,144-call**
+parallel checks. Referenced-result drain is **204.065 ms**. Both complete
+guest and canonical BTF censuses remain **976/1,031**, with **28 non-struct
+pointer returns / nine aggregate returns / 18 absent FUNC records**. This is
+signature transport coverage, not a claim that 976 functions run composed.
+
+| Complete path | HPET paired median, ns/call | p10–p90 | Full 32,768-call median |
+| --- | ---: | ---: | ---: |
+| Scalar native oracle | 4.454 | 0.753–8.859 | 8.879 |
+| Scalar compiler bridge | 29.987 | 23.491–38.938 | 36.981 |
+| Packed native oracle | 13.851 | 8.051–18.998 | 19.301 |
+| Packed compiler bridge | 53.021 | 48.203–60.383 | 60.395 |
+
+Paired bridge-minus-oracle medians are **26.399 ns scalar / 40.612 ns packed**.
+Eight checksum-checked sub-batches, alternating paths and sizes, two warmups,
+31 retained pairs; HPET remains selected. Compiler counters are included.
+The previous scalar bridge measured **32.142 ns**; its distribution overlaps
+this run, so no speedup is established. The historical **13–14 ns** in-program
+call uses a different fixture and is not an additive stage measurement.
+The observed movement is **stock rejection, then 1,000 wrong results →
+stock admission and 4,000 correct packed calls**. An intermediate passing
+image measured **31.390 / 51.805 ns scalar/packed**; its logs are retained too.
+
+**Latest composed BusyBox remains R's completed `26081f95a` round:** **143
+emitted / 22 admitted, loaded and bound / 19 exercised / 18 clean running**,
+**6,629 compiled calls / 17 native fallbacks**, identical stdout, **zero
+accepted-set reload/bind failures**. Those old-image NULL-guard fallbacks
+require R's matching rebuild; this diagnostic claims **+0** main-count gain.
+R/I should pair the kernel fix with the compiler's full-word byval copy;
+the existing [native binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and epoch/fault API are unchanged.
+
+Image SHA-256:
+`0bfef06cfecd64a8dc47d86dde80301f082aff0bdf3c6e36508f54f56bb0759d`.
+This frozen S variant excludes later shared authority/export-tag changes;
+the marshaller and component-model source match the committed kernel files.
+Stock verifier/BTF decoder hashes remain the recorded prior identities.
+Raw failures, passing guests, source snapshots, hashes, census rows and host
+tests: **`results/s-packed-entry-20261005.tar.gz`**. All 12 publisher host
+regressions pass. Images/IR stay in `.build`; one active S source/build pair
+is reused, completed results are compressed, disk **78–80%** during this run.
+
 ### Native entry across concurrent publication (2026-10-05)
 
 Kernel **`6dffecb30`** fixes an observed native-entry fallback during rebind.

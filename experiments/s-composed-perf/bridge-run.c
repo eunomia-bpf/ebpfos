@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #define _GNU_SOURCE
 #include <bpf/bpf.h>
+#include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <linux/ebpfos.h>
 #include <linux/ebpfos_root.h>
@@ -16,6 +17,7 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 #include "bridge-fixture.h"
+#include "slot-bench.h"
 
 static int ctl, device;
 static char log_buffer[4*1024*1024];
@@ -80,10 +82,39 @@ static void check(unsigned kind, unsigned compiled, unsigned fallback)
 {
     struct s_bridge_sample before={.kind=kind}, sample={.kind=kind, .calls=1000};
     require(!ioctl(device, S_BRIDGE_STATS, &before), "bridge stats");
-    require(!ioctl(device, S_BRIDGE_CHECK, &sample) && !sample.mismatches, "native differential");
+    require(!ioctl(device, S_BRIDGE_CHECK, &sample), "native differential ioctl");
+    if (sample.mismatches) printf("S_BRIDGE_MISMATCH kind=%u calls=1000 mismatches=%llu\n",
+                                kind, (unsigned long long)sample.mismatches);
+    require(!sample.mismatches, "native differential");
     require(sample.compiled-before.compiled==compiled && sample.fallback-before.fallback==fallback,
             "compiled and fallback counters");
     printf("S_BRIDGE_COMPARE kind=%u calls=1000 compiled=%u fallback=%u mismatches=0\n", kind, compiled, fallback);
+}
+static void model_depth(void)
+{
+    int model_device=open("/dev/s-direct-slot",O_RDWR);
+    require(model_device>=0,"model device");
+    for (unsigned depth=31;depth<=32;depth++) {
+        struct btf *btf=btf__new_empty();
+        require(!libbpf_get_error(btf),"depth BTF");
+        int integer=btf__add_int(btf,"unsigned long",8,0),type=integer;
+        require(integer>0,"depth integer");
+        for (unsigned i=0;i<depth;i++) {
+            int nested=btf__add_struct(btf,NULL,8);
+            require(nested>0 && !btf__add_field(btf,"child",type,0,0),"depth record");
+            type=nested;
+        }
+        int prototype=btf__add_func_proto(btf,integer);
+        require(prototype>0 && !btf__add_func_param(btf,"arg",type) &&
+                btf__add_func(btf,"s_model_depth",BTF_FUNC_GLOBAL,prototype)>0,"depth prototype");
+        require(!btf__load_into_kernel(btf),"stock deep BTF validation");
+        struct s_slot_model model={.name="s_model_depth",.btf_fd=btf__fd(btf)};
+        require(!ioctl(model_device,S_SLOT_MODEL_FROM_BTF,&model),"depth model");
+        require(model.error==(depth==31 ? 0 : -E2BIG),"bounded native type walk");
+        printf("S_BRIDGE_MODEL_DEPTH depth=%u stock_btf=accepted model_error=%d\n",depth,model.error);
+        btf__free(btf);
+    }
+    close(model_device);
 }
 static void clock_check(void)
 {
@@ -92,7 +123,7 @@ static void clock_check(void)
     require(file && fscanf(file, "%31s", source)==1 && !strcmp(source, "hpet"), "HPET timing");
     fclose(file);
 }
-static void timing(int admission)
+static void timing(int admission, unsigned base_kind)
 {
     struct ebpfos_ioc_admission_runtime_info before=info(admission);
     for (unsigned round=0; round<33; round++) for (unsigned pair=0; pair<2; pair++) {
@@ -102,21 +133,28 @@ static void timing(int admission)
             uint64_t ns=0;
             clock_check();
             for (unsigned repeat=0; repeat<8; repeat++) {
-                struct s_bridge_sample sample={.kind=kind, .calls=count};
+                struct s_bridge_sample sample={.kind=base_kind+kind, .calls=count};
                 require(!ioctl(device, S_BRIDGE_TIME, &sample), "timing sample");
                 uint64_t expected=(UINT64_C(0xfedcba9812345678)-100)*count+(uint64_t)count*(count-1)/2;
+                if (base_kind) {
+                    expected=0;
+                    for (unsigned i=0;i<count;i++)
+                        expected+=i+(UINT64_C(0xfedcba9812345678)+i)*3+(i&255)*7+(uint64_t)i*17*11;
+                }
                 require(sample.checksum==expected, "full-width timing checksum");
                 ns+=sample.ns;
             }
             clock_check();
             printf("S_BRIDGE_BATCH mode=%s sample=%u calls=%u ns=%llu\n",
-                   kind ? "compiled-bridge" : "native-oracle", round, count*8, (unsigned long long)ns);
+                   base_kind ? (kind ? "compiled-packed" : "native-packed") :
+                               (kind ? "compiled-bridge" : "native-oracle"),
+                   round, count*8, (unsigned long long)ns);
         }
     }
     struct ebpfos_ioc_admission_runtime_info after=info(admission);
     require(after.invocation_entries-before.invocation_entries==33*6144*8 && !after.active_invocations,
             "timing exact entries");
-    puts("S_BRIDGE_TIMING_PASS compiled_entries=1622016 active=0 failures=0");
+    printf("S_BRIDGE_TIMING_PASS kind=%u compiled_entries=1622016 active=0 failures=0\n",base_kind);
 }
 static void *rebind_caller(void *argument)
 {
@@ -172,34 +210,36 @@ static void concurrent_rebind(int initial, uint64_t role)
 }
 int main(int argc, char **argv)
 {
-    setbuf(stdout, NULL); require(argc==3, "usage SCALAR_ROLE POINTER_ROLE");
+    setbuf(stdout, NULL); require(argc==4, "usage SCALAR_ROLE POINTER_ROLE PACKED_ROLE");
     require(sysconf(_SC_NPROCESSORS_ONLN)==4, "four vCPUs");
     cpu_set_t cpus; CPU_ZERO(&cpus); CPU_SET(1, &cpus);
     require(!sched_setaffinity(0, sizeof(cpus), &cpus), "CPU pin");
     ctl=open("/dev/ebpfos", O_RDWR); device=open("/dev/s-compiled-bridge", O_RDWR);
     require(ctl>=0 && device>=0, "devices");
-    uint64_t roles[]={strtoull(argv[1], NULL, 10), strtoull(argv[2], NULL, 10)};
-    const char *paths[]={"/bridge-scalar.o", "/bridge-pointer.o"};
-    int first[2], next[2];
-    for (unsigned kind=0; kind<2; kind++) {
-        check(kind, 0, 1000);
+    model_depth();
+    uint64_t roles[]={strtoull(argv[1], NULL, 10), strtoull(argv[2], NULL, 10), strtoull(argv[3], NULL, 10)};
+    const char *paths[]={"/bridge-scalar.o", "/bridge-pointer.o", "/bridge-packed.o"};
+    int first[3], next[3];
+    for (unsigned kind=0; kind<3; kind++) {
+        unsigned shape=kind==2 ? 3 : kind;
+        check(shape, 0, 1000);
         first[kind]=load(paths[kind]);
         require(!publish(first[kind], kind, roles[kind], 0, 1), "initial publish");
-        struct s_bridge_sample select={.kind=kind};
+        struct s_bridge_sample select={.kind=shape};
         require(!ioctl(device, S_BRIDGE_BIND, &select), "bind generated storage");
-        check(kind, 1000, 0);
+        check(shape, 1000, 0);
         struct ebpfos_ioc_admission_runtime_info counted=info(first[kind]);
         require(counted.invocation_entries==1000 && !counted.active_invocations, "initial accounting");
         struct ebpfos_ioc_root_quiesce quiesce={.object_id=S_BRIDGE_OBJECT+kind, .expected_epoch=1};
         require(!ioctl(ctl, EBPFOS_IOC_ROOT_QUIESCE, &quiesce), "drain generated bridge");
-        check(kind, 0, 1000);
+        check(shape, 0, 1000);
         require(!ioctl(ctl, EBPFOS_IOC_ROOT_RESUME), "resume generated bridge");
-        check(kind, 1000, 0);
+        check(shape, 1000, 0);
         next[kind]=load(paths[kind]);
         require(publish(next[kind], kind, roles[kind], 0, 2)==-1 && errno==ESTALE, "stale rollback");
-        check(kind, 1000, 0);
+        check(shape, 1000, 0);
         require(!publish(next[kind], kind, roles[kind], 1, 2), "atomic rebind");
-        check(kind, 1000, 0);
+        check(shape, 1000, 0);
         counted=info(first[kind]);
         require(counted.invocation_entries==3000 && !counted.active_invocations && counted.retired_epoch==2,
                 "old epoch accounting");
@@ -211,8 +251,9 @@ int main(int argc, char **argv)
      */
     check(2, 0, 1000);
     require(info(next[1]).invocation_entries==1000, "NULL pre-entry miss accounting");
-    puts("S_BRIDGE_PASS fixtures=2 composed=2 exercised=2 ordinary_compiled=8000 ordinary_fallbacks=0 intentional_fallbacks=5000 mismatches=0 drain=1 rebind=1 rollback=ESTALE active=0 attach_links=0 cohort_gain=0");
-    timing(next[0]);
+    puts("S_BRIDGE_PASS fixtures=3 composed=3 exercised=3 ordinary_compiled=12000 ordinary_fallbacks=0 intentional_fallbacks=7000 mismatches=0 drain=1 rebind=1 rollback=ESTALE active=0 attach_links=0 cohort_gain=0");
+    timing(next[0],0);
+    timing(next[2],2);
     concurrent_rebind(next[0], roles[0]);
     return 0;
 }

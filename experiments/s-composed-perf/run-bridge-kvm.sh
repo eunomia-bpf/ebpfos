@@ -12,7 +12,7 @@ compiler=$work/compiler
 if [ "${S_BRIDGE_GUEST_ONLY:-0}" = 0 ]; then
 printf '%s\n' 'Rebuilt native bridges and providers with LLVM.' > "$result/build-mode.txt"
 export EBPFOS_ROUTE_COHORT=$work/bridge-cohort.txt
-printf '%s\n' s_slot_nullable_body s_slot_pointer_return_body > "$EBPFOS_ROUTE_COHORT"
+printf '%s\n' s_slot_nullable_body s_slot_pointer_return_body s_slot_packed_body > "$EBPFOS_ROUTE_COHORT"
 # Recompile the unchanged diagnostic definitions without instrumentation.
 # Reuse the current image's bootstrap ABI, rather than another kernel build.
 unset EBPFOS_ROUTE_EMIT EBPFOS_ROUTE_TYPED_NATIVE EBPFOS_ROUTE_TYPED_ORACLE
@@ -22,6 +22,11 @@ printf '%s\n' 'obj-y := slot-bench.o slot-original.o' \
     'CFLAGS_slot-original.o := -Debpfos_component_call_slot=s_slot_original_call -Debpfos_component_call_slot_rcu=s_slot_original_call_rcu' > "$work/Makefile"
 make -C "$source" O="$output" LLVM=1 M="$work" slot-bench.o > "$result/bootstrap-build.log" 2>&1
 cp "$work/slot-bench.o" "$work/bridge-native.bc"
+# The bootstrap must contain every diagnostic definition, including newly
+# added aggregate types. Reuse this output directory and replace the image.
+make -C "$source" O="$output" LLVM=1 -j4 \
+    KBUILD_VMLINUX_OBJS="built-in.a lib/lib.a arch/x86/lib/lib.a $work/slot-bench.o $work/slot-original.o" \
+    bzImage > "$result/bootstrap-image-build.log" 2>&1
 objcopy --dump-section ".BTF=$work/bridge-bootstrap.btf" "$output/vmlinux" "$work/bridge-bootstrap-elf.tmp"
 rm "$work/bridge-bootstrap-elf.tmp"
 export EBPFOS_ROUTE_BTF=$work/bridge-bootstrap.btf
@@ -38,7 +43,7 @@ python3 - "$result/bindings.json" "$work/bridge-flags" "$work/root/bridge-roles"
 import json, sys
 rows = json.load(open(sys.argv[1]))
 flags, roles = [], []
-for prefix, name in [('SCALAR', 's_slot_nullable_body'), ('POINTER', 's_slot_pointer_return_body')]:
+for prefix, name in [('SCALAR', 's_slot_nullable_body'), ('POINTER', 's_slot_pointer_return_body'), ('PACKED', 's_slot_packed_body')]:
     row = rows[name]
     for macro, key in [('CALL','native_call'), ('ORACLE','native_oracle'), ('SLOT','slot'),
                        ('COMPILED','compiled'), ('FALLBACK','fallback')]:
@@ -61,7 +66,7 @@ make -C "$source" O="$output" LLVM=1 -j4 \
 cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 unset EBPFOS_ROUTE_COHORT EBPFOS_ROUTE_EMIT EBPFOS_ROUTE_TYPED_NATIVE
-for spec in scalar:s_slot_nullable_body pointer:s_slot_pointer_return_body; do
+for spec in scalar:s_slot_nullable_body pointer:s_slot_pointer_return_body packed:s_slot_packed_body; do
     kind=${spec%%:*}
     export EBPFOS_ROUTE_SYMBOL=${spec#*:}
     llvm-extract --recursive --func="$EBPFOS_ROUTE_SYMBOL" "$work/bridge-native.bc" -o "$work/bridge-$kind.bc"
@@ -125,6 +130,6 @@ test "$status" -eq 0
 rg -q '^S_BRIDGE_GUEST_EXIT status=0' "$result/console.log"
 rg -q '^S_BRIDGE_TIMING_PASS ' "$result/console.log"
 rg -q '^S_BRIDGE_REBIND_PASS' "$result/console.log"
-rg '^S_BRIDGE_(COMPARE|PASS|TIMING_PASS|REBIND|GUEST_EXIT)' "$result/console.log"
+rg '^S_BRIDGE_(MODEL_DEPTH|COMPARE|PASS|TIMING_PASS|REBIND|GUEST_EXIT)' "$result/console.log"
 python3 "$root/experiments/s-composed-perf/summarize-bridge.py" "$result/console.log" > "$result/timing.txt"
 cat "$result/timing.txt"

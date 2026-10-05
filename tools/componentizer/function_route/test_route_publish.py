@@ -35,6 +35,10 @@ __attribute__((noinline)) unsigned long byvalue(unsigned long a,unsigned long b,
     unsigned long c,unsigned long d,unsigned long e,struct pair p,unsigned long f) {
     return a+b*3+c*5+d*7+e*11+p.first*13+p.second*17+f*19;
 }
+struct __attribute__((packed)) packed_record { unsigned char tag; unsigned long value; };
+__attribute__((noinline)) unsigned long packed_value(unsigned long a,struct packed_record p,unsigned long b) {
+    return a+p.tag*7+p.value*3+b*11;
+}
 '''
 CHECK = r'''
 #include <bpf/btf.h>
@@ -284,6 +288,30 @@ class PublishTest(unittest.TestCase):
             '-internalize-public-api-list=ebpfos_program,ebpfos_entry_license',output,'-o',output)
         obj=self.work/'byvalue-program.o'
         run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',output,'-o',obj)
+
+    def test_packed_byval_decodes_full_context_slots(self):
+        output,info=self.emit_bitcode('packed_value')
+        self.assertEqual(info['entry_mode'],'typed-native-context')
+        self.assertEqual(info['argument_words'],4)
+        capture=self.work/'packed-capture.c'
+        capture.write_text('unsigned long captured;\n'
+            'void bpf_ebpfos_component_result(unsigned long value, void *aux) { captured=value; }\n')
+        shared=self.work/'packed-value.so'
+        run('clang','-shared','-fPIC',output,capture,'-o',shared)
+        library=ctypes.CDLL(str(shared))
+        library.ebpfos_program.argtypes=[ctypes.c_void_p]
+        library.ebpfos_program.restype=ctypes.c_int
+        for tag,value in [(0,0),(255,(1<<64)-1),(31,0xfedcba9812345678)]:
+            payload=tag.to_bytes(1,'little')+value.to_bytes(8,'little')+b'\0'*7
+            frame=(ctypes.c_uint64*4)(13,int.from_bytes(payload[:8],'little'),
+                                     int.from_bytes(payload[8:],'little'),17)
+            self.assertEqual(library.ebpfos_program(frame),0)
+            self.assertEqual(ctypes.c_ulong.in_dll(library,'captured').value,
+                             ctypes.c_ulong(13+tag*7+value*3+17*11).value)
+        run('opt','-passes=internalize,globaldce,verify',
+            '-internalize-public-api-list=ebpfos_program,ebpfos_entry_license',output,'-o',output)
+        run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',output,
+            '-o',self.work/'packed-value-program.o')
 
     def test_nonstruct_pointer_result_is_explicitly_unsupported(self):
         with self.assertRaises(subprocess.CalledProcessError) as failure:

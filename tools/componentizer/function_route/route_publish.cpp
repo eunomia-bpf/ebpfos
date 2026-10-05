@@ -316,12 +316,22 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     for (auto &arg:entry->args()) {
       auto *type=arg.hasByValAttr() ? arg.getParamByValType() : arg.getType();
       if (arg.hasByValAttr()) {
-        auto *storage=builder.CreateAlloca(type);
-        auto alignment=module.getDataLayout().getABITypeAlign(type);
-        storage->setAlignment(alignment);
-        builder.CreateMemCpy(storage,alignment,
-            builder.CreateConstGEP1_64(builder.getInt8Ty(),root->getArg(0),offset),Align(8),
-            module.getDataLayout().getTypeAllocSize(type).getFixedValue());
+        // The stock typed context exposes aggregate arguments in complete
+        // eight-byte slots. A memcpy of a packed record becomes byte loads
+        // at unaligned context offsets, which that contract rejects. Read
+        // each slot intact before decoding the aggregate on our own stack.
+        // Volatile prevents later scalarization from narrowing these loads.
+        auto count=words(type,module.getDataLayout());
+        auto *slots=ArrayType::get(builder.getInt64Ty(),count);
+        auto *storage=builder.CreateAlloca(slots);
+        storage->setAlignment(std::max(Align(8),module.getDataLayout().getABITypeAlign(type)));
+        for (uint64_t slot=0;slot<count;slot++) {
+          auto *word=builder.CreateAlignedLoad(builder.getInt64Ty(),
+              builder.CreateConstGEP1_64(builder.getInt8Ty(),root->getArg(0),offset+slot*8),Align(8));
+          word->setVolatile(true);
+          builder.CreateAlignedStore(word,
+              builder.CreateConstGEP2_64(slots,storage,0,slot),Align(8));
+        }
         args.push_back(storage);
       } else args.push_back(decode(builder,root->getArg(0),type,offset,module.getDataLayout()));
       offset+=words(type,module.getDataLayout())*8;

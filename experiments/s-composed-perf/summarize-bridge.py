@@ -8,7 +8,6 @@ from pathlib import Path
 lines = Path(sys.argv[1]).read_text().splitlines()
 assert "S_BRIDGE_GUEST_EXIT status=0" in lines
 assert "S_BRIDGE_CLOCK hpet" in lines and "S_BRIDGE_CLOCK_END hpet" in lines
-assert "S_BRIDGE_TIMING_PASS compiled_entries=1622016 active=0 failures=0" in lines
 assert not any("S_BRIDGE_FAIL " in line for line in lines)
 rows = defaultdict(dict)
 for line in lines:
@@ -19,11 +18,17 @@ for line in lines:
     assert count not in rows[key]
     rows[key][count] = int(row["ns"])
 names = ("native-oracle", "compiled-bridge")
+if any(name == "compiled-packed" for name, sample in rows):
+    names += ("native-packed", "compiled-packed")
+    for kind in (0,2):
+        assert f"S_BRIDGE_TIMING_PASS kind={kind} compiled_entries=1622016 active=0 failures=0" in lines
+else:
+    assert "S_BRIDGE_TIMING_PASS compiled_entries=1622016 active=0 failures=0" in lines
 assert set(rows) == {(name, sample) for name in names for sample in range(33)}
 assert all(set(pair) == {16384, 32768} for pair in rows.values())
 print("HPET, 4 vCPUs; eight checked sub-batches per sample, paired 16384/32768 calls,")
 print("alternating path and batch order; two warmups and 31 retained pairs.")
-print("Complete scalar native bridge includes its compiler-emitted compiled counter.")
+print("Complete native bridges include their compiler-emitted compiled counters.")
 slopes = {}
 for name in names:
     pairs = [rows[name, sample] for sample in range(2, 33)]
@@ -33,7 +38,7 @@ for name in names:
     print(f"{name}: paired_slope={statistics.median(ordered):.3f} ns/call "
           f"p10={ordered[3]:.3f} p90={ordered[27]:.3f} "
           f"32768_batch_median={statistics.median(costs):.3f} ns/call")
-deltas = sorted(compiled - native for compiled, native in
-                zip(slopes["compiled-bridge"], slopes["native-oracle"]))
-print(f"paired_bridge_overhead={statistics.median(deltas):.3f} ns/call "
-      f"p10={deltas[3]:.3f} p90={deltas[27]:.3f}")
+for native, compiled in zip(names[::2],names[1::2]):
+    deltas = sorted(c - n for c, n in zip(slopes[compiled],slopes[native]))
+    print(f"paired_overhead mode={compiled} median={statistics.median(deltas):.3f} ns/call "
+          f"p10={deltas[3]:.3f} p90={deltas[27]:.3f}")
