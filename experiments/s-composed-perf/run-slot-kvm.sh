@@ -10,10 +10,15 @@ work=$root/.build/tools/s-direct-slot
 runtime=${S_SLOT_RUNTIME_DIR:-$root/kernel/kernel/ebpfos}
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/proc" "$work/root/sys"
 # Copy complete files; no source/IR text instrumentation or product generator.
-for file in executor_root.c executor_root.h component_entry.c admission.c step_scope.c step_scope.h function_route.c typed_entry.c; do
+for file in executor_root.c executor_root.h component_entry.c admission.c step_scope.c step_scope.h function_route.c typed_entry.c typed_args.c; do
+    test -f "$runtime/$file" || continue
     cmp -s "$runtime/$file" "$source/kernel/ebpfos/$file" ||
         cp "$runtime/$file" "$source/kernel/ebpfos/$file"
 done
+# Reuse the stock BTF decoder implementation, not a verifier variant.
+btf_source=${S_SLOT_BTF_FILE:-$root/kernel/kernel/bpf/btf.c}
+cmp -s "$btf_source" "$source/kernel/bpf/btf.c" ||
+    cp "$btf_source" "$source/kernel/bpf/btf.c"
 # The snapshot uses this variant's existing generic Kbuild file. Step scope
 # now participates in the direct entry; copy the complete committed file.
 kbuild=${S_SLOT_KBUILD_FILE:-$runtime/Makefile}
@@ -52,8 +57,11 @@ cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
 cp "$output/.config" "$result/kernel.config"
 sha256sum "$work/bzImage" > "$result/image.sha256"
 clang --version > "$result/compiler.txt"
-for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault context-hold context-next context-fault owned-return owned-omit owned-fault owned-recapture owned-step owned-hold owned-borrowed owned-leak owned-wrong-map owned-wrong-map-fault; do
+for mode in provider linked hold next parent recursive step-subprogram aggregate typed-aggregate typed-pointer typed-scalar pointer-result-negative pointer-return pointer-return-stack pointer-return-forged pointer-return-wrong pointer-return-stale export export-hold export-next export-fault context-hold context-next context-fault owned-return owned-omit owned-fault owned-recapture owned-step owned-hold owned-borrowed owned-leak owned-wrong-map owned-wrong-map-fault nullable nonnull nullable-unchecked; do
     case "$mode" in
+        nullable) flags=-DS_SLOT_NULLABLE ;;
+        nullable-unchecked) flags='-DS_SLOT_NULLABLE -DS_SLOT_NULLABLE_UNCHECKED' ;;
+        nonnull) flags='-DS_SLOT_NULLABLE -DS_SLOT_NONNULL' ;;
         provider) flags= ;;
         linked) flags=-DS_SLOT_LINKED ;;
         hold) flags=-DS_SLOT_HOLD_BODY ;;

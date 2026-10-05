@@ -52,4 +52,5 @@ struct s_slot_model {
 #define S_SLOT_OWNED_POINTER_CHECK _IOWR('S', 29, struct s_slot_sample)
 #define S_SLOT_ENTRY_REJECTION _IOWR('S', 30, struct s_slot_sample)
 #define S_SLOT_CONTEXT_OBJECT (S_SLOT_OBJECT + 6)
+#define S_SLOT_NULLABLE_CHECK _IOWR('S', 31, struct s_slot_sample)
 #endif

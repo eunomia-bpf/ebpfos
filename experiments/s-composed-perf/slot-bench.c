@@ -212,6 +212,50 @@ static int lease_shape_check(unsigned cmd)
     return error;
 }
 
+u64 s_slot_nullable_body(struct s_native_object *object, s32 tag);
+noinline u64 s_slot_nullable_body(struct s_native_object *object, s32 tag)
+{
+    return (object ? object->value : 100) + (s64)tag;
+}
+
+static int nullable_check(unsigned mode)
+{
+    struct btf *btf = bpf_get_btf_vmlinux();
+    struct ebpfos_executor_root_slot *slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT + 7);
+    int id = btf_find_by_name_kind(btf, "s_slot_nullable_body", BTF_KIND_FUNC);
+    int storage = btf_find_by_name_kind(btf, "ebpfos_component_call", BTF_KIND_STRUCT);
+    struct ebpfos_component_call *call;
+    int error = 0;
+
+    if (id < 0 || storage < 0) return -ENOENT;
+    call = kzalloc(btf_type_by_id(btf, storage)->size, GFP_KERNEL);
+    if (!call) return -ENOMEM;
+    for (unsigned n = 0; n < 1000; n++) {
+        struct s_native_object object = {.value = 0xfedcba9812345678ULL + n};
+        struct s_native_object *input = n % 2 ? &object : NULL;
+        u64 null_args = mode == 2 ? 2 : input ? 0 : 1;
+        void *entry;
+
+        error = ebpfos_component_typed_enter_args(slot, S_SLOT_ROLE, id, call, &entry, null_args);
+        if (mode == 2 || (mode == 1 && !input)) {
+            if (error != -EINVAL) {
+                if (!error) ebpfos_component_typed_exit(call);
+                error = -EILSEQ; break;
+            }
+            error = 0;
+            continue;
+        }
+        if (error) break;
+        u64 actual = ((u64 (*)(struct s_native_object *, s32))entry)(input, (s32)n - 500);
+        error = ebpfos_component_typed_exit(call);
+        if (error || actual != s_slot_nullable_body(input, (s32)n - 500)) {
+            error = error ?: -EILSEQ; break;
+        }
+    }
+    kfree(call);
+    return error;
+}
+
 static int owned_pointer_check(unsigned mode)
 {
     struct btf *btf = bpf_get_btf_vmlinux();
@@ -455,6 +499,10 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     int native_id = 0;
 
     if (cmd == S_SLOT_ENTRY_REJECTION) return entry_rejection(arg);
+    if (cmd == S_SLOT_NULLABLE_CHECK) {
+        if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;
+        return nullable_check(sample.mode);
+    }
 
     if (cmd == S_SLOT_OWNED_POINTER_CHECK) {
         if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;

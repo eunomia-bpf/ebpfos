@@ -329,6 +329,39 @@ static pthread_t owned_hold_start(void)
     } while (state != 1);
     return thread;
 }
+static void nullable_calls(void)
+{
+    struct provider nullable = load("/nullable.o", 1);
+    require(!publish_at(&nullable, S_SLOT_OBJECT + 7, 0, 1), "nullable global publish");
+    struct s_slot_sample request = {.mode = 0};
+    require(!ioctl(device, S_SLOT_NULLABLE_CHECK, &request), "stock nullable global accepts NULL");
+    struct ebpfos_ioc_admission_runtime_info counted = info(&nullable);
+    require(counted.invocation_entries == 1000 && !counted.active_invocations,
+            "nullable invocation accounting");
+    request.mode = 2;
+    require(!ioctl(device, S_SLOT_NULLABLE_CHECK, &request), "scalar argument cannot claim NULL contract");
+    counted = info(&nullable);
+    require(counted.invocation_entries == 1000 && !counted.active_invocations,
+            "invalid NULL mask enters no program");
+    struct provider nonnull = load("/nonnull.o", 1);
+    require(!publish_at(&nonnull, S_SLOT_OBJECT + 7, 1, 2), "nonnull global publish");
+    request.mode = 1;
+    require(!ioctl(device, S_SLOT_NULLABLE_CHECK, &request), "nonnull replacement rejects NULL before entry");
+    counted = info(&nonnull);
+    require(counted.invocation_entries == 500 && !counted.active_invocations,
+            "only non-null replacement invocations counted");
+    struct provider stale = load("/nullable.o", 1);
+    require(publish_at(&stale, S_SLOT_OBJECT + 7, 1, 3) == -1 && errno == ESTALE,
+            "stale nullable replacement preserves nonnull contract");
+    require(!ioctl(device, S_SLOT_NULLABLE_CHECK, &request), "nonnull contract retained after stale publish");
+    counted = info(&nonnull);
+    require(counted.invocation_entries == 1000 && !counted.active_invocations,
+            "rollback nonnull invocation accounting");
+    counted = info(&stale);
+    require(!counted.invocation_entries && !counted.active_invocations, "stale nullable entry never runs");
+    negative_load("/nullable-unchecked.o", "invalid mem access", "nullable-unchecked");
+    puts("S_SLOT_NULLABLE_PASS nullable=1000 nonnull=1000 null_rejects=1000 scalar_mask_rejects=1000 rollback=ESTALE active=0");
+}
 static void owned_pointer_calls(void)
 {
     const char *paths[] = {"/owned-return.o", "/owned-omit.o", "/owned-fault.o",
@@ -878,6 +911,7 @@ int main(int argc, char **argv)
     pointer_channel_calls();
     pointer_result_negative();
     owned_pointer_calls();
+    nullable_calls();
     struct provider native_hold = load("/hold.o", 1), native_next = load("/next.o", 1);
     lifecycle(&native_hold, &native_next, 6, 14);
     typed_exports();

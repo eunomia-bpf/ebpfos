@@ -171,6 +171,50 @@ class BindingTest(unittest.TestCase):
         result = call(Pair(1 << 40, 99))
         self.assertEqual((result.first, result.second), ((1 << 40) + 1, 98))
 
+    def test_nullable_contract_comes_from_live_export_not_native_prototype(self):
+        # A mock exercises emitted branch/bitmap behavior; KVM separately
+        # checks stock global BTF, nullable/non-null rebind and entry counts.
+        runtime = self.work / 'nullable-runtime.c'
+        runtime.write_text(SOURCE + r"""
+int null_allowed = 1;
+int ebpfos_component_typed_enter_args(void *slot, uint64_t role, uint32_t id,
+    struct ebpfos_component_call *call, void **entry, uint64_t null_args) {
+    if (null_args && !null_allowed) return -22;
+    return ebpfos_component_typed_enter(slot, role, id, call, entry);
+}
+""")
+        run('clang', '-O1', '-g', '-c', runtime, '-o', runtime.with_suffix('.o'))
+        run('pahole', '-J', runtime.with_suffix('.o'))
+        # The module must also supply the API body for the host diagnostic.
+        run('clang', '-O1', '-g', '-fPIC', '-emit-llvm', '-c', runtime,
+            '-o', self.work / 'nullable-source.bc')
+        saved = self.env.copy()
+        source = self.work / 'source.bc'
+        original = source.read_bytes()
+        try:
+            source.write_bytes((self.work / 'nullable-source.bc').read_bytes())
+            self.env = {**self.env, 'EBPFOS_ROUTE_RUNTIME_BTF': str(runtime.with_suffix('.o'))}
+            lib, info = self.emit('pointer')
+        finally:
+            source.write_bytes(original)
+            self.env = saved
+        self.assertEqual(info['null_contract'], 'published-export')
+        self.bind(lib, info, 'compiled_pointer')
+        call = getattr(lib, info['native_call'])
+        call.argtypes, call.restype = [ctypes.POINTER(ctypes.c_int)], ctypes.c_void_p
+        self.assertEqual(call(None), None)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 1)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 0)
+        # The same native prototype must not authorize NULL after a rebind
+        # to an export whose checked argument contract requires non-null.
+        ctypes.c_int.in_dll(lib, 'null_allowed').value = 0
+        self.assertEqual(call(None), None)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 1)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 1)
+        value = ctypes.c_int(43)
+        self.assertEqual(call(ctypes.byref(value)), ctypes.addressof(value))
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 2)
+
     def test_native_binding_emits_in_normal_clang_pipeline(self):
         (self.work / 'cohort').write_text('wide\n')
         env = {**self.env, 'EBPFOS_ROUTE_COHORT': str(self.work / 'cohort'),

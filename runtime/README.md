@@ -83,8 +83,17 @@ ABI attributes, with no caller-generated argument/result context or tuple.
 For a context root, the returned entry marshals its native arguments and
 captures its checked result channel under the already-held lease; gate lookup,
 epoch acquisition and invocation accounting are not repeated. Native NULL pointer
-arguments take counted fallback before entry because unannotated global BPF
-pointer arguments require non-null inputs.
+arguments use the checked export's argument contract. The new compiler bridge
+calls `ebpfos_component_typed_enter_args(..., u64 null_args)`, where bit i
+marks a NULL pointer in LLVM argument i. L1 accepts that bit only when the
+stock BTF argument decoder reports `PTR_MAYBE_NULL` for the actual checked
+global export selected by this epoch. Ordinary unannotated global memory
+pointers are nullable; non-null, trusted/context and other contracts can
+differ. Invalid bits return `-EINVAL` before executing or counting BPF. Checked
+context roots conservatively retain zero nullable bits. A matching prototype
+alone never lets a replacement inherit another export's NULL permission.
+Older runtime BTF without this service retains the compiler's legacy non-null
+guard and counted pre-entry fallback.
 
 Exit returns zero for success, a negative fault after releasing all scopes,
 or one to retain the same epoch and repeat the same typed call for a bounded
@@ -218,6 +227,22 @@ Publication-owned marshalling entries retire with their bundles after the
 RCU grace period; a native caller still in an old thunk retains that bundle
 through typed exit. The entry's native IP metadata names the actual admitted
 target, independently of its pre-entry fallback placeholder.
+
+For NULL-aware native binding, use the same five arguments plus a sixth
+`u64 null_args` with `ebpfos_component_typed_enter_args`. The variant
+`ebpfos_component_typed_enter_caller_args` adds the logical caller as argument
+seven. The actual C call, exit protocol, 224-byte matching-BTF storage and
+publication recipe are unchanged. `route_binding.cpp` selects these services
+from matching runtime BTF automatically and reports
+`null_contract: "published-export"`; `"legacy-nonnull"` identifies the older
+bridge. Rebuild the native bridges with the new compiler and runtime BTF;
+changing only the runtime cannot remove an old bridge's early NULL guard.
+NULL acceptance is cached in the immutable role and validated under the
+lease's epoch, so a non-null replacement and stale rollback retain their own
+contract. [S's KVM report](../experiments/s-composed-perf/README.md#stock-nullable-pointer-entry-contracts-2026-10-05)
+records the stock nullable/non-null and invalid-mask checks. This targets the
+observed `sigaction_compat_abi` fallback; a full rebuilt BusyBox round is still
+required to claim its removal from the main metric.
 
 Before clearing/removing native bindings or migrating native-owned state,
 close the native owner's gate and drain its callers as well as the root.

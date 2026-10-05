@@ -108,6 +108,11 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       if (needsCaller && !service(btf,"ebpfos_component_typed_enter_caller",
           {BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT,BTF_KIND_PTR,BTF_KIND_PTR,BTF_KIND_INT}))
         report_fatal_error("typed_binding_l1_source_caller_service_missing");
+      bool nullService = service(btf,"ebpfos_component_typed_enter_args",
+          {BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT,BTF_KIND_PTR,BTF_KIND_PTR,BTF_KIND_INT});
+      if (needsCaller)
+        nullService &= service(btf,"ebpfos_component_typed_enter_caller_args",
+            {BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT,BTF_KIND_PTR,BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT});
       nativeTarget(*entry,*original);
       auto sourceName=logical->getString().str();auto suffix=ebpfos::digest(sourceName);
       auto *slot=global(module,pointer,"ebpfos_slot_"+suffix,ConstantPointerNull::get(pointer));
@@ -139,25 +144,45 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       IRBuilder<> builder(begin);
       auto *scope=builder.CreateAlloca(storage,nullptr,"l1.call");scope->setAlignment(Align(8));
       auto *target=builder.CreateAlloca(pointer,nullptr,"typed.entry");
-      // A native caller can supply NULL; the stock global-function proof
-      // for an unannotated struct pointer requires a non-null argument.
-      // Preserve such calls on the original body, before running any BPF.
+      // The live checked export, rather than native BTF alone, decides NULL
+      // admissibility. Stock unannotated global memory pointers are nullable;
+      // tagged nonnull/trusted/context contracts and checked roots can differ.
+      Value *nullArgs=builder.getInt64(0);
       Value *nonnull=builder.getTrue();
-      for (auto &arg:bridge->args()) if (arg.getType()->isPointerTy())
-        nonnull=builder.CreateAnd(nonnull,builder.CreateICmpNE(&arg,ConstantPointerNull::get(pointer)));
+      unsigned argumentIndex=0;
+      for (auto &arg:bridge->args()) {
+        if (arg.getType()->isPointerTy()) {
+          if (argumentIndex >= 64) report_fatal_error("typed_binding_null_mask_argument_count");
+          auto *isNull=builder.CreateICmpEQ(&arg,ConstantPointerNull::get(pointer));
+          nullArgs=builder.CreateOr(nullArgs,builder.CreateSelect(isNull,
+              builder.getInt64(UINT64_C(1)<<argumentIndex),builder.getInt64(0)));
+          nonnull=builder.CreateAnd(nonnull,builder.CreateNot(isNull));
+        }
+        ++argumentIndex;
+      }
       auto *acquire=BasicBlock::Create(context,"acquire",bridge);
-      builder.CreateCondBr(nonnull,acquire,failed);builder.SetInsertPoint(acquire);
+      if (nullService) builder.CreateBr(acquire);
+      else builder.CreateCondBr(nonnull,acquire,failed);
+      builder.SetInsertPoint(acquire);
       auto *bound=builder.CreateLoad(pointer,slot);bound->setAtomic(AtomicOrdering::Acquire);bound->setAlignment(Align(8));
       auto *id=builder.CreateLoad(status,nativeId);id->setVolatile(true);
       auto *role=mdconst::extract<ConstantInt>(record->getOperand(3));
       SmallVector<Value *> enterArgs{bound,ConstantInt::get(word,role->getZExtValue()),id,scope,target};
       FunctionCallee acquireService = enter;
+      if (nullService) {
+        enterArgs.push_back(nullArgs);
+        acquireService = module.getOrInsertFunction("ebpfos_component_typed_enter_args",
+            FunctionType::get(status,{pointer,word,status,pointer,pointer,word},false));
+      }
       if (needsCaller) {
         auto *intrinsic = Intrinsic::getDeclaration(&module, Intrinsic::returnaddress);
         Value *caller = builder.CreateCall(intrinsic, {builder.getInt32(0)});
         enterArgs.push_back(builder.CreatePtrToInt(caller, word));
-        acquireService = module.getOrInsertFunction("ebpfos_component_typed_enter_caller",
-            FunctionType::get(status,{pointer,word,status,pointer,pointer,word},false));
+        acquireService = nullService ?
+            module.getOrInsertFunction("ebpfos_component_typed_enter_caller_args",
+                FunctionType::get(status,{pointer,word,status,pointer,pointer,word,word},false)) :
+            module.getOrInsertFunction("ebpfos_component_typed_enter_caller",
+                FunctionType::get(status,{pointer,word,status,pointer,pointer,word},false));
       }
       auto *error=builder.CreateCall(acquireService,enterArgs);
       builder.CreateCondBr(builder.CreateICmpEQ(error,builder.getInt32(0)),run,failed);
@@ -209,6 +234,7 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
         {"fallback","ebpfos_fallback_"+suffix},{"native_btf_id","ebpfos_native_btf_id_"+suffix},
         {"native_body",original->getName()},
         {"scope_bytes",storage->getNumElements()},
+        {"null_contract",nullService ? "published-export" : "legacy-nonnull"},
         {"role",role->getZExtValue()}};
       if (std::getenv("EBPFOS_ROUTE_TYPED_ORACLE"))
         binding["native_oracle"]="ebpfos_native_oracle_"+suffix;

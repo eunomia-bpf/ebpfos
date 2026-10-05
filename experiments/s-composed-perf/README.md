@@ -17,6 +17,115 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Stock nullable pointer entry contracts (2026-10-05)
+
+The native LLVM bridge previously rejected every NULL pointer before entering
+L1. R's latest completed round shows **17 native fallbacks** in
+`sigaction_compat_abi`; its extracted LLVM body is empty. The original guard's
+claim that unannotated global pointers require non-null inputs is incorrect:
+stock `btf_prepare_func_args` models ordinary global memory pointers as
+`PTR_MAYBE_NULL`. Blindly removing the guard would let a later non-null export
+receive invalid arguments, so NULL admissibility must come from the bound
+program, under the same epoch as its call.
+
+Kernel **`983303c45`** caches nullable argument bits at publication using the **same stock
+BTF argument decoder** used during global verification. The decoder's logic
+and verifier caller are preserved; only its argument-model routine is shared,
+with no verifier analysis rerun at publication. New native services are:
+
+```c
+int ebpfos_component_typed_enter_args(slot, role, native_func_id,
+                                    call, typed_entry, u64 null_args);
+int ebpfos_component_typed_enter_caller_args(slot, role, native_func_id,
+                                    call, typed_entry, u64 null_args,
+                                    unsigned long caller);
+```
+
+Bit i denotes a NULL pointer in the actual native LLVM argument i. L1 rejects
+bits outside the checked global export's nullable mask with EINVAL **before
+program entry or accounting**. Its root/entry, mask and authority remain in
+one immutable epoch bundle. Context roots retain a conservative zero mask;
+this does not extend stock native-context pointer facts. The old APIs remain
+available. LLVM detects the new services in matching runtime BTF, passes the
+bitmap and lets L1 validate it; absent services keep the previous native guard.
+No handwritten product entry, signature-shape list, pointer-to-scalar result,
+ftrace path or deleted Python generator is introduced.
+
+**R / I handoff:** rebuild the native bridges with this compiler and matching
+runtime BTF. The [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+now describes the six-argument service and seven-argument caller variant.
+The publisher, ordinary C entry call, separate exit/fault status and opaque
+matching-BTF storage are unchanged. The compiler report names
+`null_contract: "published-export"` for the new path. Replacing only a kernel
+image leaves an old native bridge's blanket guard intact.
+
+**Correctness:** `results/s-nullable-entry-20261005/after/`, Linux **7.1.8
+#71**, LLVM **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO, four-vCPU / 3 GiB
+KVM, HPET. All **45 positive fixture loads** and **six expected stock
+rejections** pass. The NULL-aware entry executes 1,000 nullable calls; the
+non-null replacement executes 1,000 non-null calls and rejects 1,000 NULL
+calls before entry. It rejects 1,000 scalar-bit masks, preserves the non-null
+contract after stale publication, and leaves exact entry counts and zero
+active leases. The stock verifier rejects an unannotated nullable global that
+dereferences its pointer without a NULL check. Prior first-fault, pointer
+ownership, retained-step, recursion, statistics, both **262,144-call** parallel
+backends and held-epoch drain/rebind/rollback tests pass. Referenced-result
+drain is **203.757 ms**, closed gate EAGAIN, stale publication ESTALE. Opaque
+call storage remains **224 bytes**. Ordinary fixture load/attach failures and
+workload fallbacks are zero; intentional pre-entry misses are counted apart.
+
+Image SHA-256:
+`52b03e654886c0c9af15f45945e8a35e8666fdd0600e8f6418cf0a414ea537ac`.
+Stock verifier source SHA-256 remains
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`.
+The shared BTF decoder source changes by the extraction above; its measured
+SHA-256 is `66f175e2b5149d6e1aa4c2c3c7ebd6110091f9358003fed7e585126225c22d6a`.
+`evidence/` retains the tested runtime, stock sources and layout. This frozen
+S variant is the prior measured runtime plus this entry/decoder change; it
+excludes later unrelated live effect-authority and linked-export tag changes.
+
+All **eight host compiler-binding tests** pass, including legacy runtime
+compatibility and NULL acceptance/rejection as the mock export changes.
+These are compiler diagnostics, not KVM proof of the rebuilt cohort bridge.
+`host/binding.log` retains the result. Two fixture setup failures are retained
+in `failed.tar.gz`: an optimized-away admission call correctly fell back to a
+zero-nullability context contract; the next run passed NULL/non-null checks
+but lacked the newly added negative object. The final run includes that
+object and passes the whole suite. No failed experiment is claimed as success.
+
+**Timing:** correctness and publication are the critical path, so the new
+six-argument entry is not separately timed in this run. The latest completed
+HPET measurement (`results/s-result-channel-fault-20261005.tar.gz`, `timing/`)
+is **29.565 ns global / 45.715 ns context**, versus **5.635 ns** for its tiny
+linked diagnostic body. The historical Linux-callee linked control is
+**13–14 ns**, a different workload. No per-call gain or regression is claimed
+for the new argument check. Isolated prior stages remain gate/epoch **9.858**,
+accounting **10.657**, callbacks **4.890–4.927**, scope **5.907** and JIT **4.235
+ns**; these are not additive attribution.
+
+**Disk:** only S's active `.build/s-entry-src` and `.build/kernel-s-entry`
+source/build pair is retained. Two unused diagnostic build directories and
+five inactive cached control images were removed before rerunning. Completed
+S results are compressed in place; large images and IR remain outside
+`results/`. The active source/build pair is reused, with no new kernel variant.
+Completed raw data is archived as `results/s-nullable-entry-20261005.tar.gz`.
+
+The archived signature-model census remains **976/1,031 (+0)**, with 28
+non-struct pointer results, nine aggregate returns and 18 missing FUNC records
+excluded. Stock kptr fields accept only struct pointers. The stock struct_ops
+R0 rule requires an unmodified referenced pointer matching the return BTF
+exactly; neither mechanism authorizes scalar addresses or arbitrary C pointer
+returns. This round moves **no compiled/admitted/running BusyBox count** yet.
+The latest completed matching-image R result is **730 emitted / 12 admitted /
+12 substituted / 12 exercised / 11 running without fallback**, 1,241 compiled
+calls, 17 fallbacks, identical stdout and first divergence -1, on its 993-root
+5ed cohort. Accepted-set load/attach failures are zero. Raw source/guest:
+`results/r-unified-5ed-20261005.tar.gz`; normalized end-to-end report:
+`results/m2-repin-a306-20261005.tar.gz`. The current 1,020-root a306 cohort has
+no completed full composed round. Removing the observed blanket guard is
+expected to address that one workload exclusion, but **+0** is the measured
+main-metric delta until R completes the rebuilt native round.
+
 ### Pointer-result channel publication and faults (2026-10-05)
 
 Kernel **`4bce8dbbb`** skips error-valued stock map field records when selecting the native

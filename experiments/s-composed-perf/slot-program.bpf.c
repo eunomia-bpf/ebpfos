@@ -1,6 +1,28 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "slot-body.h"
-#ifdef S_SLOT_OWNED_RETURN
+#ifdef S_SLOT_NULLABLE
+struct frame { unsigned long long args[12]; };
+struct s_native_object { unsigned long long value; };
+__attribute__((noinline)) unsigned long long ebpfos_function_entry(
+    struct s_native_object *object
+#ifdef S_SLOT_NONNULL
+        __attribute__((btf_decl_tag("arg:nonnull")))
+#endif
+    , int tag)
+{
+    asm volatile("" : "+r" (tag)); /* Keep the diagnostic admission call. */
+#ifdef S_SLOT_NULLABLE_UNCHECKED
+    return object->value + (long long)tag;
+#else
+    return (object ? object->value : 100) + (long long)tag;
+#endif
+}
+__attribute__((section("fentry/s_slot_nullable_body"), used)) int ebpfos_program(struct frame *ctx)
+{
+    ebpfos_function_entry((void *)ctx->args[0], (int)ctx->args[1]);
+    return 0;
+}
+#elif defined(S_SLOT_OWNED_RETURN)
 struct frame { unsigned long long args[12]; };
 struct task_struct {} __attribute__((preserve_access_index));
 struct bpf_map {};
