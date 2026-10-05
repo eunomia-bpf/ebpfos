@@ -50,7 +50,7 @@ class KoperationTest(unittest.TestCase):
                 current = header.read_text().splitlines()
                 pinned = (ROOT / 'kernel/kernel/ebpfos' / header.name).read_text().splitlines()
                 self.assertEqual(current[:1] + current[2:], pinned[:1] + pinned[2:])
-        self.assertEqual(len(pipeline.table(data / 'btf-bindings.tsv')), 19)
+        self.assertEqual(len(pipeline.table(data / 'btf-bindings.tsv')), 20)
         self.assertFalse((data / 'candidate-opcodes.tsv').exists())
         summary = json.loads((self.out / 'summary.json').read_text())
         self.assertEqual(summary['built'], 1)

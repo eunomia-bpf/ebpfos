@@ -8,6 +8,15 @@ data=${3:?C++ p-x86-koperation-data output directory required}
 mkdir -p "$out/rootfs/bin" "$out/rootfs/dev" "$out/rootfs/proc" "$out/rootfs/sys"
 out=$(CDPATH='' cd -- "$out" && pwd)
 cp "$data/pointer_tag.generated.h" "$out/pointer_tag.generated.h"
+sh "$root/tools/componentizer/plan/koperation_image_ids.sh" "$image" \
+  "$data/btf-bindings.tsv" > "$out/koperation-ids.tsv" 2> "$out/koperation-ids.log"
+tab=$(printf '\t')
+ptr_tag_id=
+while IFS="$tab" read -r operation id; do
+  if [ "$operation" = ptr_tag_parts ]; then ptr_tag_id=$id; fi
+done < "$out/koperation-ids.tsv"
+test -n "$ptr_tag_id"
+printf '%s\n' "$ptr_tag_id" > "$out/rootfs/ptr-tag-id"
 cc -std=c11 -O2 -Wall -Wextra -Werror -I "$out" \
   -I "$root/kernel/tools/include" -I "$root/kernel/tools/include/uapi" -I "$root/kernel/tools/lib" \
   "$root/experiments/p-planner/kop-pointer-tags/probe.c" \
@@ -25,7 +34,8 @@ cat > "$out/rootfs/init" <<'INIT'
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 echo PTR_TAG_GUEST_BEGIN
-/bin/probe
+read ptr_tag_id < /ptr-tag-id
+/bin/probe "$ptr_tag_id"
 echo PTR_TAG_PROBE_RC=$?
 echo PTR_TAG_GUEST_END
 /bin/busybox reboot -f

@@ -502,6 +502,7 @@ inline void emitOpcodes(StringRef directory) {
 }
 
 struct AtomicRecipe { StringRef name, meaning, assembly; };
+inline void emitPointerTagBtfBinding(raw_ostream &out);
 // Compiler-emitted descriptor/service bindings. The source binder still
 // establishes the recipe's requirement; a BTF match alone grants no scope.
 inline void emitBtfBindings(StringRef directory) {
@@ -522,6 +523,7 @@ inline void emitBtfBindings(StringRef directory) {
         << "bpf_ebpfos_kop_" << row.kfunc << '\t' << service << '\t'
         << row.abi << '\n';
   }
+  emitPointerTagBtfBinding(out);
   write(directory, "btf-bindings.tsv", text);
 }
 
@@ -649,6 +651,19 @@ inline const PointerTagRecipe *lookupPointerTagOpcode(
     if (instruction.bytes == bound.bytes) return &row;
   }
   return nullptr;
+}
+
+inline void emitPointerTagBtfBinding(raw_ostream &out) {
+  // One descriptor accepts the three mask payloads. It expands directly to
+  // vanilla BPF, so there is no separate simulation-service kfunc.
+  out << "PTR_TAG_PARTS\tAND64ri8\t";
+  bool first = true;
+  for (const auto &row : pointerTagRecipes()) {
+    if (!first) out << ',';
+    first = false;
+    out << hex(row.instructions[2].bytes);
+  }
+  out << "\tptr_tag_parts\tbpf_ebpfos_kop_ptr_tag_parts\t-\tvoid*(void*,u64,u64*)\n";
 }
 
 // Call while the MCContext is alive, after binding the scalar half to RCX

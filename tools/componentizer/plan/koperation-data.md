@@ -157,7 +157,7 @@ Outputs replace the C-data generation from the three deleted Python tools:
 | `pointer_tag.generated.h`, `pointer-tag-manifest.json` | Separate typed pointer/scalar flags, masks 1/3/7 and four vanilla proof instructions |
 | `candidate-opcodes.tsv` (optional) | Bound MC identities and source readiness report |
 | `intrinsic-opcodes.tsv` | Actual module call sites, MC encoding, descriptor identity and remaining source requirement |
-| `btf-bindings.tsv` | 19 typed opcode descriptors, their MC identities/encodings, simulation services and ABIs for image-ID discovery |
+| `btf-bindings.tsv` | 19 typed opcode descriptors and the pointer/tag descriptor, their MC encodings, proof services and ABIs for image-ID discovery |
 
 Existing semantic digests and descriptor layouts are retained for L1 ABI
 compatibility. KOperation expansion, stock verification and native JIT
@@ -288,6 +288,16 @@ parameter widths, return type and arity against the actual descriptor and
 service BTF. Missing or incompatible pairs are omitted. Legacy ABI command
 aliases remain supported. This discovers callable IDs; it does not establish
 source ownership, opcode readiness or a feature guard.
+
+The pointer/tag row names `ptr_tag_parts` and its exact
+`void*(void*,u64,u64*)` descriptor ABI. Its `encoding_hex` field lists the
+three MC-encoded scalar AND variants, separated by commas, for mask payloads
+1/3/7. It expands directly to vanilla BPF proof instructions and has no
+simulation kfunc; `service` is `-` for this case. The discovery script still
+checks the descriptor's actual BTF ABI. The C reader distinguishes a void
+pointer from integer/typed pointers, including typedefs and qualified void.
+An image lacking the descriptor omits the optional ID. Frozen ID tables
+remain authoritative inputs and are not expanded implicitly.
 
 The compiled fixture uses this manifest and discovery script directly,
 replacing its duplicated descriptor list. The normal driver can now validate

@@ -51,6 +51,14 @@ class BtfTest(unittest.TestCase):
                 ('timestamp', 'u64()extra', False),
                 ('timestamp', 'unrecognized', False),
                 ('absent', 'u64()', False),
+                ('tagged_parts', 'void*(void*,u64,u64*)', True),
+                ('tagged_parts', 'u64(void*,u64,u64*)', False),
+                ('tagged_parts', 'void*(void*,u32,u64*)', False),
+                ('tagged_parts', 'void*(void*,u64,u32*)', False),
+                ('tagged_parts', 'void*(void*,u64)', False),
+                ('tagged_parts', 'void(void*,u64,u64*)', False),
+                ('typed_tagged_parts', 'void*(void*,u64,u64*)', False),
+                ('scalar_tagged_result', 'void*(void*,u64,u64*)', False),
             ]
             for name, abi, matches in cases:
                 with self.subTest(name=name, abi=abi):

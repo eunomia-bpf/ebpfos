@@ -102,8 +102,9 @@ static int native_hits(int program, const uint8_t *native, size_t length)
 	return hits;
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
+	if (argc > 2) return 2;
 	struct btf *btf = btf__load_vmlinux_btf();
 	const struct btf_type *type;
 	const struct btf_member *member;
@@ -112,7 +113,8 @@ int main(void)
 	int id, map, task_id, pid_offset = -1;
 
 	if (libbpf_get_error(btf) || !log) return 1;
-	id = btf__find_by_name_kind(btf,"bpf_ebpfos_kop_ptr_tag_parts",BTF_KIND_FUNC);
+	id = argc == 2 ? strtol(argv[1], NULL, 10) :
+		btf__find_by_name_kind(btf,"bpf_ebpfos_kop_ptr_tag_parts",BTF_KIND_FUNC);
 	task_id = btf__find_by_name_kind(btf,"task_struct",BTF_KIND_STRUCT);
 	if (id <= 0 || task_id <= 0) return 1;
 	type = btf__type_by_id(btf,task_id);

@@ -73,8 +73,18 @@ class DataTest(unittest.TestCase):
     def test_btf_bindings_come_from_the_mc_recipe_catalog(self):
         with (self.out/'btf-bindings.tsv').open() as stream:
             rows = {row['recipe_id']: row for row in csv.DictReader(stream, delimiter='\t')}
-        self.assertEqual(set(rows), set(self.opcodes)-{'PAUSE'})
+        self.assertEqual(set(rows), (set(self.opcodes)-{'PAUSE'}) | {'PTR_TAG_PARTS'})
         for ident, row in rows.items():
+            if ident == 'PTR_TAG_PARTS':
+                pointer_rows = json.loads((self.out/'pointer-tag-manifest.json').read_text())
+                self.assertEqual(row['mc_opcode'], 'AND64ri8')
+                self.assertEqual(row['encoding_hex'], ','.join(
+                    recipe['instructions'][2]['encoding'] for recipe in pointer_rows))
+                self.assertEqual(row['descriptor'], 'bpf_ebpfos_kop_ptr_tag_parts')
+                self.assertEqual(row['operation'], 'ptr_tag_parts')
+                self.assertEqual(row['service'], '-')
+                self.assertEqual(row['abi'], 'void*(void*,u64,u64*)')
+                continue
             recipe = self.opcodes[ident]
             self.assertEqual(row['mc_opcode'], recipe['mc_opcode'])
             self.assertEqual(row['encoding_hex'], recipe['instruction_hex'])

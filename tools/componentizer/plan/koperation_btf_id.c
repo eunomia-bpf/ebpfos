@@ -15,6 +15,18 @@ static unsigned integer_size(const char *name)
 	return 0;
 }
 
+static bool is_void_type(struct btf *btf, unsigned id)
+{
+	/* libbpf's resolve_type rejects type zero, including qualified void.
+	 * Follow only modifiers/typedefs here; a pointer or integer is not void. */
+	for (unsigned left = btf__type_cnt(btf); id && left; left--) {
+		const struct btf_type *type = btf__type_by_id(btf, id);
+		if (!type || (!btf_is_mod(type) && !btf_is_typedef(type))) return false;
+		id = type->type;
+	}
+	return id == 0;
+}
+
 static bool matches_type(struct btf *btf, int id, char *name)
 {
 	const struct btf_type *type;
@@ -24,11 +36,13 @@ static bool matches_type(struct btf *btf, int id, char *name)
 
 	if (pointer) name[--length] = '\0';
 	size = integer_size(name);
-	if (!size) return !pointer && !strcmp(name, "void") && id == 0;
+	if (!size && strcmp(name, "void")) return false;
+	if (!pointer && !size) return id == 0;
 	id = btf__resolve_type(btf, id);
 	type = id > 0 ? btf__type_by_id(btf, id) : NULL;
 	if (pointer) {
 		if (!type || btf_kind(type) != BTF_KIND_PTR) return false;
+		if (!size) return is_void_type(btf, type->type);
 		id = btf__resolve_type(btf, type->type);
 		type = id > 0 ? btf__type_by_id(btf, id) : NULL;
 	}

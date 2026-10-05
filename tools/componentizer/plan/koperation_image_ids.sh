@@ -25,13 +25,14 @@ for operation in xadd64 atomic64 atomic32 bit64 compiler_barrier tzcnt64 \
   id=$("$scratch/btf-id" "$scratch/vmlinux" "bpf_ebpfos_kop_$operation")
   printf '%s\t%s\n' "$operation" "$id"
 done
-# The C++ catalog supplies opcode descriptors and their simulation ABIs.
+# The C++ catalog supplies opcode descriptors and their proof ABIs.
 # Missing symbols or incompatible ABIs leave those optional operations absent.
 tab=$(printf '\t')
 while IFS="$tab" read -r recipe opcode encoding operation descriptor service abi; do
   [ "$recipe" != recipe_id ] || continue
   if id=$("$scratch/btf-id" "$scratch/vmlinux" "$descriptor" "$abi") &&
-     "$scratch/btf-id" "$scratch/vmlinux" "$service" "$abi" >/dev/null; then
+     { [ "$service" = - ] ||
+       "$scratch/btf-id" "$scratch/vmlinux" "$service" "$abi" >/dev/null; }; then
     printf '%s\t%s\n' "$operation" "$id"
   fi
 done < "$bindings"

@@ -28,8 +28,14 @@ int main(int argc, char **argv)
   int half_ptr = btf__add_ptr(btf, half);
   int byte_ptr = btf__add_ptr(btf, byte);
   int alias_ptr = btf__add_typedef(btf, "word_output", word_ptr);
+  int void_ptr = btf__add_ptr(btf, 0);
+  int const_void = btf__add_const(btf, 0);
+  int qualified_ptr = btf__add_ptr(btf, const_void);
+  int pointer_alias = btf__add_typedef(btf, "pointer_alias", qualified_ptr);
   int cpuid[] = {half, half, alias_ptr};
   int wrong_width[] = {word, half, word_ptr};
+  int tagged[] = {pointer_alias, word, alias_ptr};
+  int wrong_tagged[] = {word_ptr, word, alias_ptr};
   if (alias_ptr <= 0 ||
       function(btf, "cpuid", word, cpuid, 3) <= 0 ||
       function(btf, "wrong_leaf", word, wrong_width, 3) <= 0 ||
@@ -38,7 +44,10 @@ int main(int argc, char **argv)
       function(btf, "success", word, &byte_ptr, 1) <= 0 ||
       function(btf, "irq", 0, &word_ptr, 1) <= 0 ||
       function(btf, "address", word, &word, 1) <= 0 ||
-      function(btf, "short_return", half, NULL, 0) <= 0) return 1;
+      function(btf, "short_return", half, NULL, 0) <= 0 ||
+      function(btf, "tagged_parts", void_ptr, tagged, 3) <= 0 ||
+      function(btf, "typed_tagged_parts", void_ptr, wrong_tagged, 3) <= 0 ||
+      function(btf, "scalar_tagged_result", word, tagged, 3) <= 0) return 1;
   __u32 size;
   const void *data = btf__raw_data(btf, &size);
   FILE *file = fopen(argv[1], "wb");

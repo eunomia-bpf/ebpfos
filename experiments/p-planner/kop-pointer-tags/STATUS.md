@@ -267,3 +267,55 @@ Raw compiler/data output, direct-MC test source, host tests, canonical reports
 and guest output: `results/q-kop-pointer-mc-20261005/`. Temporary image,
 VM filesystem and initramfs were removed; paired TSVs compressed. No removed
 Python generator was restored, copied or invoked.
+
+## Matching-image discovery includes the pointer/tag descriptor (2026-10-05)
+
+The live-MC pointer/tag API exposed a preparation gap: `btf-bindings.tsv` and
+image-ID discovery omitted its descriptor. The C++ emitter now includes one
+`PTR_TAG_PARTS` row, naming the three MC-encoded AND mask variants, the
+`ptr_tag_parts` ID key and exact `void*(void*,u64,u64*)` ABI. Its service is
+`-`: the descriptor expands directly to four vanilla BPF instructions, with
+no separate simulation kfunc. The shell orchestrator checks that descriptor's
+ABI through the libbpf C reader. The reader now handles void pointers,
+including typedefs and qualified void, while rejecting integer/typed pointers
+and wrong results, widths or arity. Native/proof data is unchanged.
+
+All nineteen generator/binding tests and all 34 BTF ABI cases pass. The first
+void-pointer test exposed that libbpf's `btf__resolve_type` rejects type zero;
+its failed output is retained. The final reader follows only modifiers and
+typedefs to void for this ABI. The real whole-kernel preparation and unified
+build regressions also pass; both now expect twenty binding rows. All eleven
+headers remain byte-identical to recorded C++ output.
+
+Recorded development-image discovery has 28 IDs and omits the pointer/tag
+operation. New pass-based and bootstrap discovery both return 29, adding only
+`ptr_tag_parts=34890`. The KVM fixture now receives that discovered ID from
+the preparation script. Six programs pass the stock verifier and contain the
+expected native sequences; all 384 executions across four vCPUs pass, while
+four negative cases remain rejected (errno 13/13/13/22). Image SHA-256:
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`,
+Linux 7.1.8+, LLVM 18.1.3. This is bounded primitive execution, not source
+substitution or a general pointer-tag proof.
+
+M2 repinned the canonical cohort during this run (`c3cbc63f`), from 1,031 to
+1,015 matching-image roots. The initial old-IR report attempt failed because
+it used the new cohort; that diagnostic remains in the raw output and is not
+credited. Measurement then used the new `20261005-de109b8a1` IR, image,
+inventory and recorded matching BusyBox names, with the same recorded
+lowering table in both variants. Its frozen ID table has 28 entries; explicit
+discovery adds only `ptr_tag_parts=29800`. The frozen table itself was not
+modified. Both inventories have identical form/readiness records: 879 roots
+retain an unmapped form in their same-IR closure, 136 have none. These new
+absolute counts reflect a different cohort; they are not gains from this fix.
+The earlier 1,031-root image still omits the descriptor and retains its 24 IDs.
+
+Measured movement: **roots unblocked +0; no admission or composed-function
+gain established**. This adds descriptor availability, not source lowering;
+no full codegen/admission/composed census was repeated. Source pointer/storage
+requirements remain mandatory. No kernel or verifier code changed and no
+removed Python generator was restored, copied or invoked.
+
+Raw code/data, BTF tests, discovery comparisons, fresh matching-cohort
+inventories and guest output: `results/q-kop-pointer-ids-20261005/`.
+The temporary image, VM filesystem and initramfs were removed after the run;
+paired raw TSVs compressed.

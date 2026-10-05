@@ -61,7 +61,7 @@ define i64 @fixture() {
             for header in data.glob("*.h"):
                 self.assertEqual(header.read_bytes(), (RECORDED / header.name).read_bytes())
             with (data / "btf-bindings.tsv").open() as stream:
-                self.assertEqual(len(list(csv.DictReader(stream, delimiter="\t"))), 19)
+                self.assertEqual(len(list(csv.DictReader(stream, delimiter="\t"))), 20)
             self.assertFalse((data / "candidate-opcodes.tsv").exists())
 
 
