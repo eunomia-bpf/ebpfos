@@ -1361,3 +1361,45 @@ or stage shared untracked work. The raw observation is
 The 1,700-line / 119-call-site removal count refers to bf36c005's committed
 cleanup and the C++ replacement, not a claim that every working-tree path
 currently remains absent.
+
+## Step 23 — compiler slot bridge and combined compiler run (2026-10-05)
+
+The new `function_route/route_slot.cpp` emits both sides of S's existing
+context/u32 direct slot API from LLVM types and binary BTF. Native bridges keep
+the logical function symbol, direct/address-taken callers and original Linux
+fallback body. They carry successful result bits separately from L1 status and
+count compiled calls and native fallbacks. The program pass emits the actual
+stock raw-tracepoint context entry with the same export name; no Python code
+generator, source/IR regex, bytecode repair or handwritten Linux replacement
+is used. Normal Clang pipeline emission and optional compiler-generated native
+probe/oracle adapters are tested. Publication still owns slot binding and
+epochs; arbitrary pointers and wider results need a wider L1 entry.
+
+On the pinned 1,031-function cohort, the general native entry report remains
+**991 emitted / 40 explicit ABI failures**. Of those 991, **94** fit S's current
+scalar slot profile. The other 897 report 670 non-scalar/pointer argument,
+224 wider/non-scalar result, 2 lowered argument-count and 1 BTF result errors.
+This is an explicit subset of the current L1 interface, not a claim that the
+other general native entry types have changed. Raw profile:
+`results/i-entry-bridge-20261005/{slot-cohort.jsonl,slot-profile.json}`.
+Five new host slot tests pass, including 216 direct/caller/address-taken calls,
+72 compiled calls and 144 counted fallbacks; these are diagnostics only.
+
+The complete combined run uses R's committed fentry attribute fix (92b0aae1),
+I's typed dispatch and preserved native entries. It completes at **778 built /
+42 entry / 0 link / 2 lowering / 209 codegen failures**. Paired against R's
+fentry-only run (369 built / 523 link / 95 codegen / 42 entry / 2 lowering),
+416 former link failures build, 107 reach codegen failure, and 7 former builds
+fail codegen: **net +409 built**. All prior 95 codegen failures remain. This run
+does not yet use the new scalar slot bridge. Raw configs, identities, paired
+transitions and tables are in `results/i-entry-bridge-20261005/combined/`;
+complete logs and objects are archived in
+`results/i-entry-bridge-20261005-combined.tar.gz` to reclaim shared disk.
+
+Measured movement for this combined compiler run: **369 → 778 built (+409)**;
+**admitted and composed remain unmeasured (null)**. No running-count gain is
+claimed. LLVM is 18.1.3; no verifier rule or budget changed. Candidate discovery
+remains 218 sites, median 16, maximum 1,370, 64,658 candidate edges. The retired
+six-module Python path was 1,700 lines / 119 regex calls, removed in bf36c005;
+this continuation removes no additional Python. Replacement product Python
+and regex count remain **0 / 0**.

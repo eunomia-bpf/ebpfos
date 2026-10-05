@@ -396,7 +396,8 @@ static DISubroutineType *abiPrototype(Module &module, FunctionType *type) {
 }
 
 static bool typedEntry(const Function &function) {
-  return function.getMetadata("ebpfos.route.entry") != nullptr;
+  return function.getMetadata("ebpfos.route.entry") != nullptr ||
+      function.getMetadata("ebpfos.route.context.entry") != nullptr;
 }
 static bool entryProgram(const Function &function) {
   return typedEntry(function) || (function.hasSection() &&

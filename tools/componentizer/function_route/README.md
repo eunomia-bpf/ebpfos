@@ -67,3 +67,46 @@ add `-fpass-plugin=/absolute/path/route_entry.so` to Clang. The pass runs at the
 start of the optimizer pipeline, before IPO can discard native parameters.
 Unselected translation units are unchanged. The host test exercises this
 normal Clang path as well as the explicit opt invocation.
+
+`route_slot.cpp` connects scalar native entries to S's current
+`ebpfos_component_call_slot(slot, role, context, u32_result)` API. It reads the
+argument-frame layout from binary BTF and supports integer arguments up to
+64 bits and integer results up to 32 bits, or void. Pointer arguments and
+wider results are explicit unsupported cases; this API cannot transport their
+authority or full result. The general native entry emitter still preserves
+those interfaces for a future wider L1 entry.
+
+`ebpfos-route-slot-program` consumes the native entry and emits a
+`raw_tracepoint` context entry with the same export name. It decodes scalar
+arguments, calls the unchanged source definition with its original calling
+convention and returns its result bits. This is the actual published program
+entry, rather than an attach-only probe. Keep `ebpfos_slot_license` in the
+internalization public API list. Context-entry metadata retains the original
+native contract; indirect dispatch recognizes it and reports faults separately
+from successful negative function results. The separate fault service still
+requires L1 integration for programs containing a possible dispatch miss.
+
+`ebpfos-route-slot-native` emits the corresponding native bridge. It keeps the
+logical function symbol at the bridge, rewrites direct and address-taken uses,
+and retains the original Linux body as its fallback. The bridge loads its
+stable slot, calls L1, returns the scalar result on success, or increments a
+fallback counter and calls the original body on error. Publication and epoch
+lifetime remain L1 responsibilities. Its JSON report names the binding and
+compiled/fallback counters and supplies the role and context size. Nothing
+caches a JIT address. Normal Kbuild emission uses both plugins, in this order:
+
+```sh
+export EBPFOS_ROUTE_EMIT=1 EBPFOS_ROUTE_SLOT_NATIVE=1
+# Supply the same matching BTF, native ABI dictionary and selected cohort.
+clang -fpass-plugin=/absolute/path/route_entry.so \
+      -fpass-plugin=/absolute/path/route_slot.so ...
+```
+
+For differential tests only, `EBPFOS_ROUTE_SLOT_ORACLE=1` additionally emits
+fixed `u32(const void *words)` probe/oracle functions from the actual LLVM
+signature. The probe calls the native bridge and the oracle calls the original
+body. These test adapters are compiler output, not handwritten per-shape
+kernel stubs. `test_route_slot.py` exercises direct calls, address-taken calls,
+normal Clang emission, scalar extension, fallback counting and dispatch faults
+on the host; these diagnostics do not establish verifier admission or KVM
+execution.
