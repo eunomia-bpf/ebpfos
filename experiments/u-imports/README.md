@@ -36,7 +36,7 @@ to admitted sleepable component programs. Other typed candidates still need
 ownership and effect contracts. Arena compat components provide isolation,
 not verification.
 
-For the per-function BusyBox cut, build `cut_register.c` with
+For the per-function BusyBox cut, build the C++ `cut_authority.cpp` with
 `tools/componentizer/imports/build-cut-register.sh` and pass the exact-image
 `vmlinux`, `stream/bindings.tsv`, output include, report TSV, and measured
 set capacity. It emits exact-BTF IDs for scalar imports and for pointers
@@ -45,11 +45,14 @@ struct arguments, explicitly sized or string-annotated const buffers, RCU
 tagged const arguments, and RCU-protected nullable struct results. Mutable
 arguments, unowned results, unsized buffers, and images without pointer type
 tags remain deferred. The generated IDs share the one syscall-hook set with the
-`fget`/`fput` reference pair. An optional priority TSV from
-`cut_priority.py` ranks registrations by marginal guest admissions and then
-first denied imports without changing the kernel's capacity. Results are in
+`fget`/`fput` reference pair. An optional priority TSV ranks registrations by
+marginal guest admissions and then first denied imports without changing the
+kernel's capacity. With `--functions`, `--fallback-targets` emits per-root
+source-backed imports for the C++ splitter's `--denied-native-targets` option.
+With `--ownership` and `--fields-out`, it also emits exact-image M3 scalar
+field candidates for per-program load declarations. Results are in
 `CUT-KFUNC-REGISTRATION.md`, `CUT-TYPED-REGISTRATION.md`, and
-`CUT-BOUNDS.md`.
+`CUT-BOUNDS.md`; the C++ port is in `CUT-AUTHORITY-CPP.md`.
 
 For component arena maps, the libbpf loader releases its writable
 initialization mapping before program load so the kernel can grant an

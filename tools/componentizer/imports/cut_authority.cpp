@@ -1,0 +1,511 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Generate the cut's native-call and field-write authority from exact-image BTF. */
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <linux/btf.h>
+#include <ctype.h>
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <algorithm>
+#include <fstream>
+#include <map>
+#include <set>
+#include <string>
+#include <tuple>
+#include <vector>
+
+struct import {
+	char *name;
+	unsigned sites;
+	unsigned btf_id;
+	unsigned btf_matches;
+	unsigned admitted_roots;
+	unsigned denied_roots;
+	const char *status;
+	unsigned flags;
+};
+
+enum {
+	RETURN_RCU = 1,
+	ARGUMENT_RCU = 2,
+};
+
+static int by_name(const void *left, const void *right)
+{
+	return strcmp(((const struct import *)left)->name,
+		      ((const struct import *)right)->name);
+}
+
+static const struct btf_type *qualified(const struct btf *btf, unsigned id,
+					bool *is_const, bool *is_rcu,
+					bool *is_foreign)
+{
+	const struct btf_type *type = btf__type_by_id(btf, id);
+	while (type && (btf_is_typedef(type) || btf_is_const(type) ||
+		       btf_is_volatile(type) || btf_is_restrict(type) ||
+		       btf_is_type_tag(type))) {
+		if (btf_is_const(type)) *is_const = true;
+		if (btf_is_type_tag(type)) {
+			const char *tag = btf__name_by_offset(btf, type->name_off);
+			if (!strcmp(tag, "rcu")) *is_rcu = true;
+			else *is_foreign = true;
+		}
+		type = btf__type_by_id(btf, type->type);
+	}
+	return type;
+}
+
+static bool suffix(const char *name, const char *ending)
+{
+	size_t length = strlen(name), tail = strlen(ending);
+	return length >= tail && !strcmp(name + length - tail, ending);
+}
+
+static bool sized_argument(const struct btf *btf,
+			   const struct btf_type *proto, unsigned index)
+{
+	const struct btf_param *args = btf_params(proto);
+	const struct btf_type *size;
+	bool is_const = false, is_rcu = false, is_foreign = false;
+	const char *name;
+	int width;
+	if (index + 1 >= btf_vlen(proto)) return false;
+	name = btf__name_by_offset(btf, args[index + 1].name_off);
+	if (!name || (!suffix(name, "__sz") && !suffix(name, "__szk")))
+		return false;
+	size = qualified(btf, args[index + 1].type, &is_const, &is_rcu,
+			 &is_foreign);
+	width = btf__resolve_size(btf, args[index + 1].type);
+	return size && !is_foreign && !is_rcu &&
+		(btf_is_int(size) || btf_is_enum(size) || btf_is_enum64(size)) &&
+		width >= 1 && width <= 8;
+}
+
+static bool bounded_buffer(const struct btf *btf,
+			   const struct btf_type *proto, unsigned index,
+			   const struct btf_type *pointer,
+			   const struct btf_type *pointee)
+{
+	const struct btf_param *args = btf_params(proto);
+	const char *name = btf__name_by_offset(btf, args[index].name_off);
+	if (!(btf_is_int(pointee) || btf_is_enum(pointee) ||
+	      btf_is_void(pointee))) return false;
+	/* One scalar pointee does not bound an array or string read. */
+	if (sized_argument(btf, proto, index)) return true;
+	return name && suffix(name, "__str") && btf_is_int(pointee) &&
+		btf__resolve_size(btf, pointer->type) == 1;
+}
+
+static const char *classify(const struct btf *btf, const struct btf_type *proto,
+			    bool pointer_tags_present, unsigned *flags)
+{
+	const struct btf_type *result;
+	bool is_const = false, is_rcu = false, is_foreign = false;
+	int width;
+	if (!proto || !btf_is_func_proto(proto)) return "invalid_proto";
+	if (btf_vlen(proto) > 5) return "wide_abi";
+	result = qualified(btf, proto->type, &is_const, &is_rcu, &is_foreign);
+	if (!result || is_foreign) return "foreign_pointer";
+	if (btf_is_ptr(result)) {
+		if (!pointer_tags_present) return "missing_pointer_tags";
+		const struct btf_type *pointee = qualified(btf, result->type,
+					&is_const, &is_rcu, &is_foreign);
+		if (!pointee || is_foreign) return "foreign_pointer";
+		if (!is_rcu || !btf_is_struct(pointee))
+			return "pointer_return_needs_lifetime";
+		*flags |= RETURN_RCU; /* Emit KF_RET_NULL | KF_RCU_PROTECTED. */
+	} else if (!proto->type || !(btf_is_int(result) ||
+				      btf_is_enum(result) ||
+				      btf_is_enum64(result)))
+		return "unsupported_return";
+	if (proto->type && !btf_is_ptr(result)) {
+		width = btf__resolve_size(btf, proto->type);
+		if (width < 1 || width > 8) return "unsupported_return";
+	}
+	const struct btf_param *args = btf_params(proto);
+	for (unsigned i = 0; i < btf_vlen(proto); i++) {
+		const struct btf_type *arg;
+		is_const = is_rcu = is_foreign = false;
+		arg = qualified(btf, args[i].type, &is_const, &is_rcu,
+				&is_foreign);
+		if (!arg || is_foreign) return "foreign_pointer";
+		if (btf_is_ptr(arg)) {
+			bool pointer_rcu = is_rcu;
+			if (!pointer_tags_present) return "missing_pointer_tags";
+			is_const = is_rcu = false;
+			const struct btf_type *pointee = qualified(btf, arg->type,
+						&is_const, &is_rcu, &is_foreign);
+			pointer_rcu |= is_rcu;
+			if (!pointee || is_foreign ||
+			    (pointer_rcu && !btf_is_struct(pointee)))
+				return "foreign_pointer";
+			/* A mutable pointer can transfer a ref or lock state, which
+			 * a prototype alone cannot describe to the verifier. */
+			if (!is_const) return "mutable_pointer_needs_effect";
+			if (btf_is_struct(pointee)) {
+				if (pointer_rcu) *flags |= ARGUMENT_RCU;
+			} else if (!bounded_buffer(btf, proto, i, arg, pointee)) {
+				return "pointer_needs_size_or_type";
+			}
+		} else {
+			if (is_rcu) return "foreign_pointer";
+			width = btf__resolve_size(btf, args[i].type);
+			if (!(btf_is_int(arg) || btf_is_enum(arg) ||
+			      btf_is_enum64(arg)) || width < 1 || width > 8)
+				return "unsupported_argument";
+		}
+	}
+	return "eligible";
+}
+
+static int by_priority(const void *left, const void *right)
+{
+	const struct import *a = static_cast<const struct import *>(left);
+	const struct import *b = static_cast<const struct import *>(right);
+	if (a->admitted_roots != b->admitted_roots)
+		return a->admitted_roots < b->admitted_roots ? 1 : -1;
+	if (a->denied_roots != b->denied_roots)
+		return a->denied_roots < b->denied_roots ? 1 : -1;
+	if (a->sites != b->sites) return a->sites < b->sites ? 1 : -1;
+	return strcmp(a->name, b->name);
+}
+
+static int identifier(const char *name)
+{
+	if (!name[0] || !(isalpha((unsigned char)name[0]) || name[0] == '_'))
+		return 0;
+	for (const unsigned char *p = (const unsigned char *)name + 1; *p; p++)
+		if (!(isalnum(*p) || *p == '_')) return 0;
+	return 1;
+}
+
+static std::vector<std::string> cells(const std::string &line)
+{
+	std::vector<std::string> result;
+	size_t start = 0, end;
+	do {
+		end = line.find('\t', start);
+		result.push_back(line.substr(start, end - start));
+		start = end == std::string::npos ? end : end + 1;
+	} while (end != std::string::npos);
+	return result;
+}
+
+static size_t column(const std::vector<std::string> &header, const char *name)
+{
+	auto found = std::find(header.begin(), header.end(), name);
+	if (found == header.end()) {
+		fprintf(stderr, "missing table column %s\n", name);
+		exit(1);
+	}
+	return found - header.begin();
+}
+
+static bool number(const std::string &value, unsigned *result)
+{
+	char *end;
+	unsigned long parsed = strtoul(value.c_str(), &end, 10);
+	if (value.empty() || *end || parsed > UINT_MAX) return false;
+	*result = parsed;
+	return true;
+}
+
+static bool contains_id(const std::string &list, unsigned id)
+{
+	std::string target = std::to_string(id);
+	size_t start = 0, end;
+	do {
+		end = list.find(',', start);
+		if (list.substr(start, end - start) == target) return true;
+		start = end == std::string::npos ? end : end + 1;
+	} while (end != std::string::npos);
+	return false;
+}
+
+static int emit_fields(const struct btf *btf, const char *functions_path,
+		       const char *ownership_path, const char *output_path,
+		       const char *program_type)
+{
+	std::ifstream functions(functions_path), ownership(ownership_path);
+	std::ofstream output(output_path);
+	std::string line;
+	if (!functions || !ownership || !output ||
+	    !std::getline(functions, line)) return 1;
+	auto header = cells(line);
+	size_t fid = column(header, "id"), fname = column(header, "function");
+	size_t source = column(header, "source"), unit = column(header, "unit");
+	std::map<std::pair<std::string, std::string>, std::vector<unsigned>> writers;
+	while (std::getline(functions, line)) {
+		auto row = cells(line);
+		unsigned id;
+		if (row.size() != header.size() || !number(row[fid], &id)) return 1;
+		if (row[unit].empty()) continue;
+		std::string path = row[source];
+		if (path.compare(0, 11, "kernel-src/") == 0) path.erase(0, 11);
+		writers[{row[fname], path}].push_back(id);
+	}
+	std::map<std::string, std::vector<unsigned>> structures;
+	for (unsigned id = 1; id < btf__type_cnt(btf); ++id) {
+		const struct btf_type *type = btf__type_by_id(btf, id);
+		if (type && btf_is_struct(type))
+			structures[btf__name_by_offset(btf, type->name_off)].push_back(id);
+	}
+	if (!std::getline(ownership, line)) return 1;
+	header = cells(line);
+	auto object_type = column(header, "object_type");
+	auto version = column(header, "type_version");
+	auto field = column(header, "field");
+	auto owner = column(header, "owning_component");
+	auto status = column(header, "status");
+	auto candidate = column(header, "candidate_component");
+	auto bit_offset = column(header, "bits_offset");
+	auto bitfield_size = column(header, "bitfield_size");
+	auto type_ids = column(header, "btf_type_ids");
+	auto functions_column = column(header, "writer_functions");
+	auto sources_column = column(header, "writer_sources");
+	using Field = std::tuple<unsigned, std::string, std::string, std::string,
+				 unsigned, std::string, std::string, unsigned, unsigned>;
+	std::set<Field> rows;
+	std::map<unsigned, std::set<std::string>> program_owners;
+	while (std::getline(ownership, line)) {
+		auto row = cells(line);
+		unsigned bits;
+		if (row.size() != header.size()) return 1;
+		if (row[status] != "single_source_candidate" || row[owner].empty() ||
+		    row[owner] != row[candidate] ||
+		    row[owner] != "struct:" + row[object_type] ||
+		    row[sources_column].find(',') != std::string::npos ||
+		    row[bitfield_size] != "0" ||
+		    !number(row[bit_offset], &bits) || bits % 8) continue;
+		std::vector<std::pair<unsigned, unsigned>> matches;
+		for (unsigned id : structures[row[object_type]]) {
+			const struct btf_type *type = btf__type_by_id(btf, id);
+			for (unsigned i = 0; i < btf_vlen(type); ++i) {
+				const struct btf_member &member = btf_members(type)[i];
+				if (row[field] != btf__name_by_offset(btf, member.name_off) ||
+				    btf_member_bit_offset(type, i) != bits ||
+				    btf_member_bitfield_size(type, i) ||
+				    !contains_id(row[type_ids], member.type)) continue;
+				bool is_const = false, is_rcu = false, is_foreign = false;
+				const struct btf_type *member_type = qualified(
+					btf, member.type, &is_const, &is_rcu, &is_foreign);
+				int size = btf__resolve_size(btf, member.type);
+				if (!member_type || is_foreign ||
+				    !(btf_is_int(member_type) || btf_is_enum(member_type) ||
+				      btf_is_enum64(member_type)) ||
+				    (size != 1 && size != 2 && size != 4 && size != 8) ||
+				    bits / 8 + size > type->size) continue;
+				matches.emplace_back(id, size);
+			}
+		}
+		if (matches.size() != 1) continue;
+		size_t start = 0, end;
+		do {
+			end = row[functions_column].find(',', start);
+			std::string name = row[functions_column].substr(start, end - start);
+			for (unsigned id : writers[{name, row[sources_column]}])
+			{
+				rows.emplace(id, name, program_type, row[owner],
+					matches[0].first, row[version], row[field],
+					bits / 8, matches[0].second);
+				program_owners[id].insert(row[owner]);
+			}
+			start = end == std::string::npos ? end : end + 1;
+		} while (end != std::string::npos);
+	}
+	output << "id\tfunction\tprogram_type\tcomponent\ttype_btf_id\t"
+		  "type_version\tfield\toffset\tsize\n";
+	size_t emitted = 0;
+	for (const auto &[id, name, type, component, btf_id, hash, member, off, size] : rows) {
+		if (program_owners[id].size() != 1) continue;
+		output << id << '\t' << name << '\t' << type << '\t' << component
+		       << '\t' << btf_id << '\t' << hash << '\t' << member << '\t'
+		       << off << '\t' << size << '\n';
+		++emitted;
+	}
+	fprintf(stderr, "field_candidates=%zu multiple_owner_programs=%zu\n",
+		emitted, std::count_if(program_owners.begin(), program_owners.end(),
+			[](const auto &entry) { return entry.second.size() != 1; }));
+	return output ? 0 : 1;
+}
+
+static std::set<std::string> source_bodies(const char *functions_path)
+{
+	std::ifstream functions(functions_path);
+	std::string line;
+	if (!functions || !std::getline(functions, line)) {
+		fprintf(stderr, "cannot read split function table\n");
+		exit(1);
+	}
+	auto header = cells(line);
+	size_t name = column(header, "function");
+	std::set<std::string> bodies;
+	while (std::getline(functions, line)) {
+		auto row = cells(line);
+		if (row.size() != header.size()) {
+			fprintf(stderr, "malformed split function table\n");
+			exit(1);
+		}
+		bodies.insert(row[name]);
+	}
+	return bodies;
+}
+
+int main(int argc, char **argv)
+{
+	struct import *imports = NULL;
+	size_t count = 0, capacity = 0, admitted = 0;
+	bool pointer_tags_present = false;
+	struct btf *btf;
+	FILE *manifest, *output, *report;
+	char *line = NULL;
+	size_t line_size = 0;
+	char *end;
+	unsigned long max_entries;
+	const char *priority_path = NULL, *functions_path = NULL;
+	const char *ownership_path = NULL, *fields_path = NULL;
+	const char *fallback_path = NULL;
+	const char *program_type = "SYSCALL";
+	if (argc < 6) {
+		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv] [--functions functions.tsv --ownership field-ownership.tsv --fields-out fields.tsv --fallback-targets targets.tsv --program-type SYSCALL|RAW_TRACEPOINT]\n", argv[0]);
+		return 2;
+	}
+	int option = 6;
+	if (option < argc && strncmp(argv[option], "--", 2))
+		priority_path = argv[option++];
+	for (; option < argc; option += 2) {
+		if (option + 1 == argc) return 2;
+		if (!strcmp(argv[option], "--functions")) functions_path = argv[option + 1];
+		else if (!strcmp(argv[option], "--ownership")) ownership_path = argv[option + 1];
+		else if (!strcmp(argv[option], "--fields-out")) fields_path = argv[option + 1];
+		else if (!strcmp(argv[option], "--fallback-targets")) fallback_path = argv[option + 1];
+		else if (!strcmp(argv[option], "--program-type")) program_type = argv[option + 1];
+		else return 2;
+	}
+	if ((!!ownership_path != !!fields_path) ||
+	    ((ownership_path || fallback_path) && !functions_path) ||
+	    (strcmp(program_type, "SYSCALL") &&
+	     strcmp(program_type, "RAW_TRACEPOINT"))) return 2;
+	max_entries = strtoul(argv[5], &end, 10);
+	if (!*argv[5] || *end || !max_entries || max_entries > 256) return 2;
+	btf = btf__parse_elf(argv[1], NULL);
+	if (libbpf_get_error(btf)) return 1;
+	manifest = fopen(argv[2], "r");
+	output = fopen(argv[3], "w");
+	report = fopen(argv[4], "w");
+	if (!manifest || !output || !report || getline(&line, &line_size, manifest) < 0)
+		return 1;
+	std::vector<std::pair<unsigned, std::string>> binding_sites;
+	while (getline(&line, &line_size, manifest) >= 0) {
+		char *save = NULL, *name, *binding;
+		char *unit = strtok_r(line, "\t", &save);
+		name = strtok_r(NULL, "\t", &save);
+		binding = strtok_r(NULL, "\t\r\n", &save);
+		if (!name || !binding || strcmp(binding, "native_candidate") ||
+		    !identifier(name)) continue;
+		unsigned id;
+		if (!unit || !number(unit, &id)) return 1;
+		binding_sites.emplace_back(id, name);
+		if (count == capacity) {
+			capacity = capacity ? capacity * 2 : 128;
+			imports = static_cast<struct import *>(realloc(imports, capacity * sizeof(*imports)));
+			if (!imports) return 1;
+		}
+		imports[count++] = { .name = strdup(name), .sites = 1,
+				     .btf_id = 0, .btf_matches = 0,
+				     .admitted_roots = 0, .denied_roots = 0,
+				     .status = NULL, .flags = 0 };
+	}
+	qsort(imports, count, sizeof(*imports), by_name);
+	size_t unique = 0;
+	for (size_t i = 0; i < count; i++) {
+		if (unique && !strcmp(imports[unique - 1].name, imports[i].name)) {
+			imports[unique - 1].sites++;
+			free(imports[i].name);
+		} else {
+			imports[unique++] = imports[i];
+		}
+	}
+	if (priority_path) {
+		FILE *priority = fopen(priority_path, "r");
+		if (!priority || getline(&line, &line_size, priority) < 0)
+			return 1;
+		while (getline(&line, &line_size, priority) >= 0) {
+			char *save = NULL, *name = strtok_r(line, "\t", &save);
+			char *admitted = strtok_r(NULL, "\t", &save);
+			char *denied = strtok_r(NULL, "\t\r\n", &save);
+			struct import key, *match;
+			if (!name || !admitted || !denied) return 1;
+			key.name = name;
+			match = static_cast<struct import *>(bsearch(&key, imports, unique,
+								 sizeof(*imports), by_name));
+			if (!match) continue;
+			match->admitted_roots = strtoul(admitted, NULL, 10);
+			match->denied_roots = strtoul(denied, NULL, 10);
+		}
+		fclose(priority);
+	}
+	for (unsigned id = 1; id < btf__type_cnt(btf); id++) {
+		const struct btf_type *type = btf__type_by_id(btf, id);
+		struct import key, *match;
+		if (type && btf_is_type_tag(type)) pointer_tags_present = true;
+		if (!type || !btf_is_func(type)) continue;
+		key.name = (char *)btf__name_by_offset(btf, type->name_off);
+		match = static_cast<struct import *>(bsearch(&key, imports, unique,
+							 sizeof(*imports), by_name));
+		if (match) { match->btf_id = id; match->btf_matches++; }
+	}
+	/* Select by observed cut sites within the kernel's existing per-hook
+	 * capacity; a single set does not increase that capacity. */
+	std::map<std::string, bool> registered;
+	for (size_t i = 0; i < unique; i++) {
+		const struct btf_type *function = btf__type_by_id(btf, imports[i].btf_id);
+		const struct btf_type *proto = function ? btf__type_by_id(btf, function->type) : NULL;
+		imports[i].status = imports[i].btf_matches == 1 ?
+			classify(btf, proto, pointer_tags_present,
+				 &imports[i].flags) : "ambiguous_or_missing_btf";
+	}
+	qsort(imports, unique, sizeof(*imports), by_priority);
+	fprintf(report, "symbol\tsites\tbtf_id\tstatus\tflags\tadmitted_roots\tdenied_roots\n");
+	fprintf(output, "/* Generated from exact-image cut bindings and BTF. */\n");
+	for (size_t i = 0; i < unique; i++) {
+		const char *status = imports[i].status;
+		if (!strcmp(status, "eligible") && admitted == max_entries)
+			status = "deferred_capacity";
+		fprintf(report, "%s\t%u\t%u\t%s\t%u\t%u\t%u\n", imports[i].name,
+			imports[i].sites, imports[i].btf_id, status, imports[i].flags,
+			imports[i].admitted_roots, imports[i].denied_roots);
+		if (strcmp(status, "eligible")) continue;
+		registered[imports[i].name] = true;
+		fprintf(output, "BTF_ID_FLAGS(func, %s, KF_SLEEPABLE%s%s)\n",
+			imports[i].name, imports[i].flags & RETURN_RCU ?
+			" | KF_RET_NULL | KF_RCU_PROTECTED" : "",
+			imports[i].flags & ARGUMENT_RCU ? " | KF_RCU" : "");
+		admitted++;
+	}
+	fprintf(stderr, "imports=%zu registered_typed=%zu\n",
+		unique, admitted);
+	if (fallback_path) {
+		std::ofstream fallback(fallback_path);
+		if (!fallback) return 1;
+		auto bodies = source_bodies(functions_path);
+		std::set<std::pair<unsigned, std::string>> targets;
+		for (const auto &[id, name] : binding_sites)
+			if (bodies.count(name) &&
+			    (strcmp(program_type, "SYSCALL") || !registered.count(name)))
+				targets.emplace(id, name);
+		fallback << "id\tcallee\n";
+		for (const auto &[id, name] : targets)
+			fallback << id << '\t' << name << '\n';
+		if (!fallback) return 1;
+		fprintf(stderr, "source_fallback_edges=%zu\n", targets.size());
+	}
+	for (size_t i = 0; i < unique; i++) free(imports[i].name);
+	if (ownership_path && emit_fields(btf, functions_path, ownership_path,
+					fields_path, program_type)) return 1;
+	free(imports); free(line); btf__free(btf);
+	fclose(manifest); fclose(output); fclose(report);
+	return 0;
+}

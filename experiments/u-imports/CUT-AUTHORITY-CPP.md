@@ -1,0 +1,37 @@
+# C++ cut authority build (2026-10-05)
+
+`cut_authority.cpp` replaces the C registration generator and the removed
+Python field and source-fallback projections. It reads the cut splitter's
+binding/function tables, M3's ownership TSV, and the matching image's BTF.
+It emits a kernel `BTF_ID_FLAGS` include, a status table, a per-root C++
+splitter fallback table, and per-program scalar field declaration candidates.
+The fallback table is consumed by `split.cpp --denied-native-targets`; the
+field table has the loader's existing per-program column format. No source or
+IR text is parsed.
+
+On the pinned `f696333e3` image and the 1,031 selected cut units, the C++
+generator found 1,363 distinct native import candidates. With the same
+18-entry syscall-hook budget, its generated kfunc include and status table
+were byte-identical to the prior C generator. The C++ source fallback table
+has 3,205 root/callee edges whose BTF contract is not registered and whose
+source body exists in the linked unit. A real split of root 1316 consumed that
+table: `get_random_u16` changed from `native_candidate` to
+`compiled_denied_kfunc` and appears as a definition in the output bitcode.
+This is a host compiler result, not a verifier admission.
+
+The field output has 307 rows for 142 selected programs, after excluding 16
+programs with candidates from more than one component. Each row matches a
+unique exact-image BTF struct member by name, byte offset, member type ID,
+scalar size and non-bitfield status. For example, `hrtimer_reprogram` retains
+`hrtimer_cpu_base.expires_next` at BTF ID 36527, offset 24, size 8. These
+are M3 ownership **candidates**, not proof of exclusive ownership or a grant
+until a component's loader supplies its own rows to the kernel. Pointer
+fields remain excluded; the stock BTF access checker still runs.
+
+Raw build output and comparison: `results/u-audit-20261005/`. No BPF object
+or image changed in this step, so the last exact-image cut remains
+**891 compiled / 224 admitted**, with **165** native-permission,
+**0** exclusive-map and **0** unregistered-effect first failures. The new
+unified end-to-end pipeline has no completed KVM round yet; running-count
+change is unmeasured, and no composed gain is claimed. Arena compatibility
+provides isolation, not verification.

@@ -1,5 +1,4 @@
 # U status (2026-10-05)
-
 - The pre-P section pass drops metadata, selects CPU alternatives and lowers
   scalar `EX_TYPE_UACCESS` loads. Raw: `results/u-sections-20261003/`.
 - The per-function cut began at 855 compiled / 140 admitted, versus 265 / 95
@@ -34,7 +33,8 @@
 - Generator repaired; no BTF-only eligible denied import. See `IMPORT-WALL-20261005.md`.
 - Source filter removes four probe-only bindings; all 75 compiled retries
   failed KVM load. See `SOURCE-PROVIDER-SELECTION.md`.
-- Next: source-backed native effect contracts, then compiled-export binding;
-  pointer field stores need typed lifetime handling.
+- C++ cut authority emits matching kfunc IDs, 3,205 source-backed fallback
+  edges and 307 scalar field candidates; see `CUT-AUTHORITY-CPP.md`.
+- Next: feed C++ authority into the unified build and measure live composition.
 - Synthetic-entry admission is not live execution. Arena compatibility
   provides isolation, not verification.
