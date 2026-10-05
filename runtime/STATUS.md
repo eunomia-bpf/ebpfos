@@ -1,31 +1,31 @@
 # Lane R status
 
-- Latest task: one native-cut/real-entry/compiler pipeline on the pinned 1,031
-  cohort; compose every accepted object through S's direct entry in one KVM run.
-- `bf36c005`/`c2f61029`: product code production is LLVM C++/libbpf tooling.
-  Replaced unfinished Python generators with orchestration; removed type
-  sharing/native relocation drafts and reverted R's unfinished legacy runner
-  changes. M2's include-order edit remains intact.
-- `unified_cohort.py`: C++ cut + C++ typed entry + ordered LLVM passes + one
-  BPF codegen; stage tables and guest handoff. No IR/source/ELF text rewriting.
-- Four host tests pass: actual LLVM entry/object emission, missing source,
-  codegen rejection cleanup, and unmeasured execution without a guest runner.
-- Whole pinned IR entry diagnostic: **1,013 emitted / 18 missing BTF FUNCs**,
-  LLVM 18.1.3. Not native ABI compatibility, BPF emission or admission.
-  Raw: `results/r-unified-direct-20261005/{entries.json,entry-failures.tsv,
-  orchestration-tests.log,summary.json}`; API and result: `UNIFIED.md`.
-- No complete C++ direct-entry cohort KVM round yet. Built/accepted/loaded/
-  running/calls/fallbacks remain unmeasured; S's bound slot and loader are in
-  integration. New driver does not reuse synthetic probe acceptance.
-- Last completed diagnostic redirection KVM: **31 composed / 29 exercised /
-  792 compiled calls / 0 native fallbacks/imports**, identical output, exit 0.
-  Raw `results/r-native-object-route-20261005/final/`; this round **31 -> 31**
-  measured composed, with no fresh execution claim.
-- Old M2 split census: 892 built / 222 admitted (115 source-bearing), cited
-  history only; those admissions do not establish real-argument execution.
-- Deleted about 4 GiB of obsolete R cuts/prepared IR; disk now below 80%.
-  Old draft is marked incomplete in `results/r-unified-cohort-20261005/`.
-- `make kvm-test`: last 10/10 four-vCPU guests at
-  `results/kvm-test-20261003T232442Z/`; not rerun this orchestration step.
-- Next: consume the new direct-entry guest interface, run every newly built
-  cohort object together and report first end-to-end failures and call counts.
+- Main task: one pinned-cohort cut/real-entry/C++ compiler pipeline; compose
+  every accepted object through the direct L1 entry in one four-vCPU KVM run.
+- C++ native BTF declarations + native Clang ABI dictionary now run before
+  entries; whole-LTO callback inventory runs before the per-function cut.
+  All 1,031 cohort units extracted; 991 whole-source ABI-compatible entries.
+- Baseline: **1 built / 524 link / 464 codegen / 42 entry failures**.
+  Raw `results/r-unified-native-abi-20261005/`; LLVM 18.1.3.
+- Restored early exception sections -> machine imports -> full sections ->
+  MC instruction/KOperation lifting; loads matching-image KOperation IDs.
+- `MCInst 26` is LLVM FENTRY_CALL: C++ retargeting now removes the native
+  fentry-call attribute. Real rw_verify_area emits an object after the fix.
+- Six host tests pass, including actual fentry failure and corrected codegen.
+  Raw `results/r-unified-fentry-20261005/orchestration-tests.log`.
+- Full rerun: **369 built / 523 link / 95 codegen / 42 entry / 2 lower**.
+  **+368 objects; MCInst 26: 386 -> 0**, with no baseline object lost.
+  Raw `results/r-unified-fentry-20261005/`; work reused at
+  `.build/r-f696-route/unified/`. No assembly/ELF rewriting or probe retry.
+- 20 x86 constraint failures remain; machine imports produce invalid PHIs
+  in fpu_clone/fpu_flush_thread. I 516db4ad is excluded from this paired
+  comparison (old plugin); the 523 link failures precede its typed-fault fix.
+- No direct-entry cohort KVM round yet: accepted/loaded/running/calls/
+  fallbacks remain unmeasured; compiler object emission is not admission.
+- Last diagnostic redirection KVM: **31 composed / 29 exercised / 792 calls /
+  0 fallbacks**, BusyBox output equal; no new execution claim, **31 -> 31**.
+  Raw `results/r-native-object-route-20261005/final/console.log`.
+- Removed about 295 MiB of obsolete R compilation outputs; IR/images stay
+  under .build. Interrupted order-only diagnostic is marked incomplete.
+- Next: integrate I's typed fault channel into the next full round; consume
+  S's direct guest runner to measure admission and composed execution.

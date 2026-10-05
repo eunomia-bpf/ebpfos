@@ -11,6 +11,7 @@ import unified_cohort as pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = Path(os.environ.get('ROUTE_ENTRY_PLUGIN', ROOT / '.build/i-indirect/route_entry.so'))
+LOWERING = Path(os.environ.get('UNIFIED_LOWERING_DIR', ROOT / '.build/r-unified/lowering'))
 
 
 class PipelineTest(unittest.TestCase):
@@ -28,7 +29,8 @@ class PipelineTest(unittest.TestCase):
         (self.work / 'cohort.tsv').write_text('function\nincrement\nabsent\n')
         (self.work / 'units/functions.tsv').write_text('id\tfunction\tunit\n0\tincrement\t' + str(self.work / 'source.bc') + '\n')
         self.cfg = {'cohort': str(self.work / 'cohort.tsv'), 'input': str(self.work / 'source.bc'),
-                    'btf': str(self.work / 'source.o'), 'entry_plugin': str(PLUGIN)}
+                    'btf': str(self.work / 'source.o'), 'entry_plugin': str(PLUGIN),
+                    'native_abi_plugin': str(PLUGIN.with_name('route_native_abi.so'))}
 
     def tearDown(self):
         self.temp.cleanup()
@@ -68,6 +70,35 @@ class PipelineTest(unittest.TestCase):
         self.assertIn('error:', rows[0]['reason'])
         self.assertFalse((self.work / 'objects/0.o').exists())
         self.assertEqual(pipeline.table(self.out / 'outcomes.tsv')[0]['first_failure_stage'], 'codegen')
+
+    def test_native_ipo_mismatch_is_an_entry_failure(self):
+        (self.work / 'fixture.c').write_text('unsigned long increment(void) { return 42; }\n')
+        subprocess.run(['clang', '-O1', '-g', '-emit-llvm', '-c', str(self.work / 'fixture.c'),
+                        '-o', str(self.work / 'source.bc')], check=True)
+        pipeline.build(self.cfg, self.work, self.out)
+        rows = pipeline.table(self.out / 'build.tsv')
+        self.assertEqual(rows[0]['stage'], 'entry')
+        self.assertEqual(rows[0]['reason'], 'native_argument_count')
+        self.assertFalse(list((self.work / 'objects').glob('*.o')))
+
+    @unittest.skipUnless((LOWERING / 'lifter.so').exists(), 'build C++ lowering plugins first')
+    def test_native_fentry_is_removed_before_bpf_codegen(self):
+        subprocess.run(['clang', '-O1', '-g', '-pg', '-mfentry', '-emit-llvm', '-c',
+                        str(self.work / 'fixture.c'), '-o', str(self.work / 'source.bc')], check=True)
+        # This native instrumentation reaches LLVM's BPF object writer unless
+        # the compiler removes its target attribute. Check the real rejection.
+        pipeline.build(self.cfg, self.work, self.out)
+        self.assertIn('MCInst 26', pipeline.table(self.out / 'build.tsv')[0]['reason'])
+        forms = self.work / 'forms.tsv'
+        forms.write_text('id\tkind\tunused\tasm_or_intrinsic_b64\tconstraints_b64\t'
+                         'signature_b64\tside_effect\tcall_kind\tu8\tu9\tu10\tlowering\n')
+        cfg = {**self.cfg, 'env': {'P_X86_TABLE': str(forms)},
+               'lowering': {name: str(LOWERING / (name + '.so'))
+                            for name in ('sections', 'machine', 'lifter')}}
+        pipeline.build(cfg, self.work, self.out)
+        row = pipeline.table(self.out / 'build.tsv')[0]
+        self.assertEqual(row['stage'], 'built', row['reason'])
+        self.assertTrue(Path(row['object']).exists())
 
     def test_missing_guest_does_not_claim_execution(self):
         with self.assertRaisesRegex(ValueError, 'execution remains unmeasured'):

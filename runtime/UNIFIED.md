@@ -15,17 +15,54 @@ A JSON configuration supplies:
   executable and its matching-image inputs; optional `split_args` adds its
   documented flags. The driver joins the C++ inventory to cohort names and
   passes selected numeric IDs back to that executable.
+- `whole_steps`: optional LLVM plugin/pipeline invocations before the cut.
+  The canonical recipe runs I's `ebpfos-indirect-candidates` on whole LTO so
+  U's cut retains complete callback inventories. Temporary whole modules
+  are deleted after extraction.
+- `native_abi_plugin`: I's C++ `ebpfos-route-native-abi` pass. It emits native
+  declarations from binary BTF; Clang lowers them into one ABI dictionary
+  for the whole cohort. Optional `native_abi` supplies an existing dictionary
+  instead, and `native_cflags` supplies matching native frontend options.
+  `--phase abi` invokes only this compiler step.
 - `entry_plugin`: I's C++ `ebpfos-route-entry` LLVM plugin. It receives
-  `EBPFOS_ROUTE_BTF` and `EBPFOS_ROUTE_SYMBOL`; its JSON supplies the real entry
-  name and concrete entry failures. It emits the intact source ABI, including
+  `EBPFOS_ROUTE_BTF`, `EBPFOS_ROUTE_NATIVE_ABI` and
+  `EBPFOS_ROUTE_SYMBOL`; its JSON supplies the real entry
+  name and concrete entry failures. It rejects source/native ABI mismatches
+  instead of guessing conversions. It emits the intact source ABI, including
   pointers, integer widths and aggregate ABI attributes.
+- `lowering`: paths named `sections`, `machine`, and `lifter`. The driver
+  runs U's early exception-table section pass, machine imports, full section
+  selection, then P's MC instruction lifter and aggregate import lowering.
+  This is the retained census sequence; early handling sets `U_SECTION_EARLY`
+  only for that invocation. `kop_ids` supplies the matching image's two-column
+  KOperation name/BTF-ID table to the C++ lifter. Build these plugins with
+  `sh runtime/build_unified_lowering.sh .build/r-unified/lowering`.
 - `steps`: ordered LLVM invocations, each with `stage` (`lower` or `link`),
-  `plugins`, `passes`, and optional `args`. Lane-owned C++ passes handle native
+  `plugins`, `passes`, and optional `args` and per-invocation `env`. These run
+  after `lowering`. Lane-owned C++ passes handle native
   imports, machine operations, types, authority and ABI lowering. `env` supplies
   their documented compiler inputs; Python does not analyze signatures.
 - Optional `opt`, `llc`, `llc_args`, `jobs` (at most four), compiler/extraction
   timeouts. Empty `steps` is useful for host fixtures, not a complete kernel
   lowering recipe.
+
+A matching-image lowering configuration uses these compiler inputs (paths
+are examples; the remaining `steps` supply I's linking and ABI passes):
+
+```json
+{
+  "lowering": {
+    "sections": ".build/r-unified/lowering/sections.so",
+    "machine": ".build/r-unified/lowering/machine.so",
+    "lifter": ".build/r-unified/lowering/lifter.so"
+  },
+  "kop_ids": "/workspaces/canonical/20261004-f696333e3/koperation-ids-complete.tsv",
+  "env": {
+    "U_SECTION_FEATURES": "/workspaces/canonical/20261004-f696333e3/feature-bits.tsv",
+    "P_X86_TABLE": "/workspaces/canonical/20261004-f696333e3/p-source-table.tsv"
+  }
+}
+```
 
 Build the entry plugin with the retained C++ compiler build script. Build U's
 splitter and BTF function inventory tool from their retained C++/C sources.
@@ -69,30 +106,72 @@ the driver log is not a KVM execution result.
 
 Host tests: `python3 runtime/test_unified.py`. They exercise the actual C++
 entry pass and LLVM object emission, missing-source classification, absence of
-admission/execution claims and temporary IR cleanup.
+admission/execution claims and temporary IR cleanup. Set
+`UNIFIED_LOWERING_DIR` to the built plugin directory to reproduce the native
+fentry rejection and verify its removal through actual BPF object emission.
 
-## 2026-10-05 integration step
+## 2026-10-05 compiler integration
 
-Replaced the unfinished Python entry/helper/contract generators after
-`bf36c005`/`c2f61029`; removed the unfinished type-sharing generator and native
-relocation draft, and reverted R's unfinished legacy runner changes. Retained
-M2's separate include-order fix. Deleted approximately 4 GiB of obsolete cut
-and prepared IR from R's work directory.
+I's native declarations pass plus the native Clang frontend now produce one
+ABI dictionary before the cohort is built. The whole-LTO callback inventory
+runs before U's per-function native cut. All 1,031 units were extracted;
+whole-source typed entry diagnostics report 991 compatible entries, 18 missing
+BTF functions, 16 IPO argument-count changes, four parameter-type changes and
+two result-type changes. The per-unit build adds two invalid source-bitcode
+records to the entry failures. Raw baseline:
+`results/r-unified-native-abi-20261005/`.
 
-On `/workspaces/canonical/20261004-f696333e3/`, LLVM 18.1.3 and I's current
-C++ entry pass emitted **1,013 entries / 18 missing native BTF function
-records** across the 1,031 names. This is LLVM entry emission only, not native
-ABI compatibility, BPF object emission, verifier admission or execution.
-Raw JSON, failure names and four passing host orchestration tests:
-`results/r-unified-direct-20261005/`. The old preparation attempt is marked
-incomplete in `results/r-unified-cohort-20261005/INCOMPLETE.md`.
+The baseline emitted **one BPF object**, with 524 link, 464 codegen and 42 entry
+failures. Of the codegen failures, 386 reported `MCInst 26`. This is LLVM 18's
+`FENTRY_CALL`, not an x86 instruction left inside the source body. Linux's
+`fentry-call=true` attribute survived retargeting; the C++ lifter now removes
+it alongside native CPU/patchable-entry attributes. This removes native
+backend instrumentation, not function behavior. A matched `rw_verify_area`
+diagnostic has no inline assembly in its final IR, fails direct BPF object
+emission before that attribute removal, and succeeds afterwards. No assembly
+or ELF repair is used.
 
-S's new direct bound-slot entry and matching guest loader are still being
-integrated. No complete direct-entry cohort KVM round has run. Built,
-accepted, loaded, running, compiled-call and fallback counts for that pipeline
-remain unmeasured. The last completed diagnostic redirection measurement is
-unchanged: **31 composed / 29 exercised / 792 compiled calls / zero native
-fallbacks**, identical BusyBox output;
-`results/r-native-object-route-20261005/final/console.log`. The cited old
-892-built / 222-admitted probe census is historical, not a unified acceptance
-result. This orchestration step changes no measured execution count.
+The unified recipe also restores the census's early exception-table pass and
+matching-image KOperation IDs. The census sequence is early sections, machine
+imports, full sections, MC lifting/aggregate imports, then linking and BPF ABI
+lowering. The retained old driver contains assembly repair; this driver never
+invokes it. All code production remains in the C++ passes and native compiler.
+
+The complete paired rerun emitted **369 BPF objects (+368)**:
+
+| First outcome | Before | After |
+|---|---:|---:|
+| Built | 1 | 369 |
+| Entry failure | 42 | 42 |
+| Lowering failure | 0 | 2 |
+| Link failure | 524 | 523 |
+| Codegen failure | 464 | 95 |
+
+`MCInst 26` failures fell **386 -> 0**: 362 of those functions now emit objects,
+23 fail at another codegen diagnostic and one fails earlier in lowering.
+There are no lost baseline objects. The two earlier machine-import failures
+are invalid PHI predecessor lists in `fpu_clone` and `fpu_flush_thread` (one
+previously stopped at link, the other at codegen). The 95 codegen failures
+include 20 x86 register-constraint errors; the lifter still leaves unsupported
+assembly forms. The native fentry fix does not resolve those forms.
+
+I's indirect typed-fault change (`516db4ad`) is excluded from this paired run:
+both arms use the same older indirect plugin. Its 523 remaining link failures
+are the integer-status assumption, not a measurement of the current I pass.
+The next combined round must use I's new pass. Accepted, loaded and execution
+counts are still null; **369 emitted objects are not verifier admissions**.
+
+Raw: `results/r-unified-fentry-20261005/` (large completed diagnostic logs
+are compressed individually as `.log.gz`); reused IR/object work:
+`.build/r-f696-route/unified/`. Six host orchestration tests pass, including a
+native `-pg -mfentry` fixture that reproduces `MCInst 26` before lowering and
+emits an object through the corrected sequence. The intermediate order-only
+attempt was stopped after finding the fentry cause and is explicitly marked
+incomplete at `results/r-unified-lowering-order-20261005/INCOMPLETE.md`.
+
+No direct-entry cohort guest has run. Accepted, loaded, running, compiled-call
+and fallback counts remain unmeasured. The last completed diagnostic
+redirection KVM measurement remains **31 composed / 29 exercised / 792 compiled
+calls / zero fallbacks**, identical BusyBox output:
+`results/r-native-object-route-20261005/final/console.log`. Those historical
+counts and the retired probe census are not unified acceptance results.

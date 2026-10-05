@@ -44,6 +44,29 @@ def diagnostic(log, error):
                 next((line.strip()[:500] for line in reversed(lines) if line.strip()), str(error)))
 
 
+def compiler_environment(cfg):
+    env = {**os.environ, **cfg.get('env', {})}
+    if cfg.get('kop_ids'):
+        with Path(cfg['kop_ids']).open(newline='') as stream:
+            for name, value in csv.reader(stream, delimiter='\t'):
+                env['P_X86_KOP_' + name.upper() + '_BTF_ID'] = value
+    return env
+
+
+def lowering_steps(cfg):
+    """Run the retained census's C++ lowering sequence, before link/codegen."""
+    if not cfg.get('lowering'):
+        return cfg.get('steps', [])
+    plugins = cfg['lowering']
+    def step(plugin, passes, **extra):
+        return dict(stage='lower', plugins=[plugins[plugin]], passes=passes, **extra)
+    return [step('sections', 'u-section-conventions,verify', env={'U_SECTION_EARLY': '1'}),
+            step('machine', 'u-machine-imports,verify'),
+            step('sections', 'u-section-conventions,verify'),
+            step('lifter', 'p-x86-lower,p-x86-aggregate-imports,globaldce,verify'),
+            *cfg.get('steps', [])]
+
+
 def cohort_rows(cfg, units):
     names = [row['function'] for row in table(cfg['cohort'])]
     if len(set(names)) != len(names):
@@ -55,16 +78,57 @@ def cohort_rows(cfg, units):
 def extract(cfg, work, out):
     units = work / 'units'
     units.mkdir(exist_ok=True)
-    common = [cfg['splitter'], '--input', cfg['input'], '--out', units]
-    execute(common, out / 'inventory.log', timeout=cfg.get('extract_timeout', 900))
-    rows = cohort_rows(cfg, units)
-    selection = work / 'selection.txt'
-    selection.write_text(''.join(row['id'] + '\n' for row in rows if row['id']))
-    execute([*common, '--selection-file', selection, '--cut-native-callees',
-             '--native-addresses', cfg['native_addresses'],
-             '--native-btf-functions', cfg['native_btf_functions'],
-             *cfg.get('split_args', [])], out / 'extract.log',
-            timeout=cfg.get('extract_timeout', 900))
+    temporary = []
+    try:
+        source = Path(cfg['input'])
+        env = compiler_environment(cfg)
+        for index, step in enumerate(cfg.get('whole_steps', [])):
+            target = work / ('whole-' + str(index) + '.bc')
+            temporary.append(target)
+            execute([cfg.get('opt', 'opt'),
+                     *['-load-pass-plugin=' + plugin for plugin in step.get('plugins', [])],
+                     '-passes=' + step['passes'], *step.get('args', []), source, '-o', target],
+                    out / ('whole-' + str(index) + '.log'), {**env, **step.get('env', {})},
+                    cfg.get('extract_timeout', 900))
+            source = target
+        common = [cfg['splitter'], '--input', source, '--out', units]
+        execute(common, out / 'inventory.log', timeout=cfg.get('extract_timeout', 900))
+        rows = cohort_rows(cfg, units)
+        selection = work / 'selection.txt'
+        selection.write_text(''.join(row['id'] + '\n' for row in rows if row['id']))
+        execute([*common, '--selection-file', selection, '--cut-native-callees',
+                 '--native-addresses', cfg['native_addresses'],
+                 '--native-btf-functions', cfg['native_btf_functions'],
+                 *cfg.get('split_args', [])], out / 'extract.log',
+                timeout=cfg.get('extract_timeout', 900))
+    finally:
+        for path in temporary:
+            path.unlink(missing_ok=True)
+
+
+def prepare_abi(cfg, work, out):
+    """Let libbpf and the native C frontend produce the ABI dictionary."""
+    if cfg.get('native_abi'):
+        return cfg
+    names = work / 'names.txt'
+    names.write_text('\n'.join(row['function'] for row in table(cfg['cohort'])) + '\n')
+    declarations = work / 'native-abi.c'
+    native = work / 'native-abi.bc'
+    env = {**compiler_environment(cfg), 'EBPFOS_ROUTE_BTF': cfg['btf'],
+           'EBPFOS_ROUTE_COHORT': str(names),
+           'EBPFOS_ROUTE_NATIVE_DECLARATIONS': str(declarations)}
+    report = execute([cfg.get('opt', 'opt'),
+                      '-load-pass-plugin=' + cfg['native_abi_plugin'],
+                      '-passes=ebpfos-route-native-abi', '-disable-output', cfg['input']],
+                     out / 'native-declarations.log', env,
+                     cfg.get('extract_timeout', 900))
+    (out / 'native-declarations.json').write_text(json.dumps(json.loads(report), indent=2) + '\n')
+    execute([cfg.get('clang', 'clang'), '-O2', '-g', '-mno-sse', '-mno-sse2',
+             '-mno-mmx', '-mno-red-zone', '-fno-pic', '-fno-pie', '-mcmodel=kernel',
+             '-ffreestanding', '-fno-builtin', *cfg.get('native_cflags', []),
+             '-emit-llvm', '-c', declarations, '-o', native],
+            out / 'native-abi.log', timeout=cfg.get('compile_timeout', 180))
+    return {**cfg, 'native_abi': str(native)}
 
 
 def entry_command(cfg, source, output=None):
@@ -74,7 +138,8 @@ def entry_command(cfg, source, output=None):
 
 
 def entry_environment(cfg, name=None):
-    env = {**os.environ, **cfg.get('env', {}), 'EBPFOS_ROUTE_BTF': cfg['btf']}
+    env = {**compiler_environment(cfg), 'EBPFOS_ROUTE_BTF': cfg['btf'],
+           'EBPFOS_ROUTE_NATIVE_ABI': cfg['native_abi']}
     env.pop('EBPFOS_ROUTE_SYMBOL', None)
     env.pop('EBPFOS_ROUTE_COHORT', None)
     if name:
@@ -84,6 +149,7 @@ def entry_environment(cfg, name=None):
 
 def inspect(cfg, work, out):
     """Whole-source entry coverage diagnostic; no object or execution count."""
+    cfg = prepare_abi(cfg, work, out)
     names = [row['function'] for row in table(cfg['cohort'])]
     selection = work / 'names.txt'
     selection.write_text('\n'.join(names) + '\n')
@@ -123,7 +189,7 @@ def build_one(row, cfg, work, out):
         env = entry_environment(cfg, row['function'])
         # These are LLVM pass invocations, supplied by their owning lanes. No
         # synthetic probe entry, signature-dependent adapter or bytecode repair.
-        for index, step in enumerate(cfg.get('steps', [])):
+        for index, step in enumerate(lowering_steps(cfg)):
             result['stage'] = step['stage']
             target = folder / (str(index) + '.bc')
             step_log = out / (row['id'] + '-' + str(index) + '.log')
@@ -131,7 +197,7 @@ def build_one(row, cfg, work, out):
             execute([cfg.get('opt', 'opt'),
                      *['-load-pass-plugin=' + plugin for plugin in step.get('plugins', [])],
                      '-passes=' + step['passes'], *step.get('args', []), source, '-o', target],
-                    log, env, cfg.get('compile_timeout', 180))
+                    log, {**env, **step.get('env', {})}, cfg.get('compile_timeout', 180))
             source.unlink()
             source = target
         result['stage'] = 'codegen'
@@ -152,6 +218,7 @@ def build_one(row, cfg, work, out):
 
 
 def build(cfg, work, out):
+    cfg = prepare_abi(cfg, work, out)
     (work / 'objects').mkdir(exist_ok=True)
     rows = cohort_rows(cfg, work / 'units')
     results = []
@@ -205,14 +272,14 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--phase', choices=('extract', 'inspect', 'build', 'run', 'round'), required=True)
+    parser.add_argument('--phase', choices=('extract', 'abi', 'inspect', 'build', 'run', 'round'), required=True)
     args = parser.parse_args()
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     cfg = json.loads(args.config.read_text())
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
-    {'extract': extract, 'inspect': inspect, 'build': build, 'run': run_guest, 'round': round_run}[args.phase](cfg, work, out)
+    {'extract': extract, 'abi': prepare_abi, 'inspect': inspect, 'build': build, 'run': run_guest, 'round': round_run}[args.phase](cfg, work, out)
 
 
 if __name__ == '__main__':
