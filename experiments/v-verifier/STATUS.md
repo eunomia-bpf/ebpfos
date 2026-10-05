@@ -1,5 +1,26 @@
 # Verifier rejection lane, 2026-10-05
 
+## Equivalent native BTF record trial (2026-10-05)
+
+A generic C++ call-contract guard accepts duplicate native record names only
+when their complete graphs agree. The focused trial admits **9/73**, unchanged
+from the recorded control; the candidate and its fixtures are reverted.
+Twenty class (a) failures become stock BTF-declaration errors for ambiguous
+native record names. Classes move **24/17/23 to 4/17/43**, with no admission
+gain or loss. Eight candidate pipeline tests pass. All 73 control objects
+match the recorded bytes; 25 candidate BTF sections change and no executable
+section changes. Two real KVM guests provide all 73 load results and nine
+positive admission FDs. The 218-function form audit finds zero invalid forms.
+The retained C++ plugin is rebuilt, and the upstream checker is unchanged.
+See [report](BTF-NATIVE-ALIASES.md) and
+[comparison](btf-native-aliases-20261005.tsv).
+
+Raw: `results/v-btf-linkage-20261005.tar.xz`.
+**End counts: fresh reverted trial 73 compiled / 9 accepted, (a)/(b)/(c)
+4/17/43. Retained full canonical cut 784 compiled / 9 accepted, classes
+24/17/734, including 711 BTF-resolution failures in (c); not reloaded here.
+Composed execution unmeasured; V composed gain 0.**
+
 ## Native pointer identity in original global definitions (2026-10-05)
 
 The C++ BTF pass now carries the stock untrusted struct-pointer contract into
