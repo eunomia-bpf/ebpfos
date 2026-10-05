@@ -23,6 +23,7 @@ from entry import build_entry, build_arg_helper  # noqa: E402
 from field_contract import contract, stage_store  # noqa: E402
 from generate import parse_btf, tagged_pointer_args  # noqa: E402
 from timing import collectors  # noqa: E402
+from member_abi import lowered_members  # noqa: E402
 import importlib.util
 discovery_spec = importlib.util.spec_from_file_location(
     "lk_discovery", ROOT / "tools/componentizer/discovery/generate.py")
@@ -65,6 +66,8 @@ def main():
                         help="shared argument accessor bindings for the loading image")
     parser.add_argument("--abi-plugin", type=Path,
                         help="ABI lowering plugin (default: cut's abi.so)")
+    parser.add_argument("--abi-debug-plugin", type=Path,
+                        help="describe generated ABI parameters and actual linkage before codegen")
     parser.add_argument("--section-plugin", type=Path,
                         help="boot-alternative selector (default: cut's sections.so)")
     parser.add_argument("--section-features", type=Path,
@@ -294,6 +297,13 @@ def main():
         *[arg for entry in entries for arg in ("--entry", entry)], "--entry-debug",
         "--out", work / "component.bc", "--graph", args.out.resolve() / "calls.tsv",
         "--layout", args.out.resolve() / "layout.tsv")
+    if args.abi_debug_plugin:
+        run("abi-debug", "opt", "-load-pass-plugin=" + str(args.abi_debug_plugin.resolve()),
+            "-passes=ebpfos-abi-debug,verify", work / "component.bc", "-o", work / "described.bc")
+        (work / "described.bc").replace(work / "component.bc")
+    lowered_ir = subprocess.check_output(["llvm-dis", work / "component.bc", "-o", "-"], text=True)
+    abi_contract["member_lowerings"] = lowered_members(lowered_ir, members, signatures)
+    (args.out / "interfaces.json").write_text(json.dumps(abi_contract, indent=2) + "\n")
     if args.join_scopes:
         with (args.out / 'layout.tsv').open() as layout:
             layout_rows = list(csv.DictReader(layout, delimiter='\t'))

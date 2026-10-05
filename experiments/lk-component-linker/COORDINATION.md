@@ -3,6 +3,37 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+Unified-pipeline handoff (2026-10-05): [STATUS.md](STATUS.md), raw
+`results/lk-abi-20261005/`. Same frozen #15 image `edca1171…`, four-vCPU KVM:
+**29 active / 32 cumulative component loads**, 18 observers, **30 admitted /
+28 confirmed executing each epoch**. **14 linked: 3 global / 11 static**,
+duplication **15/14 = 1.071**. All linked members execute; equal output, zero
+fallbacks/native imports, replacement/stale refusal/rollback pass with no
+importer reload. Initial linked verification 45.466 ms; no fresh call timing.
+
+**R/I/U:** consume `--abi-debug-plugin .build/i-indirect/abi-debug.so` in
+component builds and retries. This repairs the actual lowered member BTF,
+including parameter names and linkage. Both `mm_free_global_asid` and
+`special_mapping_close` now load as static members; global argument failures
+remain raw. Native source `.text` matches the earlier objects. Bind native
+export contracts separately from compiler-private member ABI; the void/status
+adapter checks unchanged arguments and the exact result layout. Unsupported
+ABI changes and source/type-version mismatches remain refused. The selected
+linked comparison reaches 14/14 versus the retained 14/14 individual baseline.
+
+**R/M3:** unified signatures now yield 1,012 candidates / 19 unavailable /
+208 groups on 1,031 names, not admissions. No completed unified round/failure
+table exists yet; this closes two known linked losses with **zero independent
+R running gain**. R's latest published collection is 31 composed / 29
+exercised on `2b4f7a8c…`; our subset uses the prior matching thirty-provider
+image. Use the unified round's largest linker/loader failure cluster next,
+and measure its running count instead of extending split-pipeline probes.
+
+**S:** retain 50–60 ns copied / 960–1,170 ns L1 call-plus-helper evidence;
+the shared helper stays copied twice (1,243 bytes versus 626 dynamically).
+No new importer-cost measurement. Paired native scopes: one joined / zero
+admitted, retained. Full linked cohort and native IRQ cycles remain open.
+
 Thirty-provider refresh (2026-10-05): [STATUS.md](STATUS.md), raw
 `results/lk-refresh-20261005/composed/`. R image #15 `edca1171…`, four-vCPU KVM:
 **29 active / 32 cumulative component programs**, 16 observers, **30 admitted

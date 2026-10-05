@@ -5,6 +5,63 @@ real-argument multi-entry compilation, typed BPF imports through generated L1
 routes, and atomic package publication with stateless replacement and rollback.
 Stock verifier semantics are unchanged. The full linked cohort remains unfinished.
 
+## Compiler-private member ABI, unified-pipeline handoff (2026-10-05)
+
+`route.py`, `cohort.py` and localized retries accept `--abi-debug-plugin`.
+I's committed `dedac4ba` metadata pass runs after linkage selection, before
+codegen. Native source/export interfaces retain their original BTF signatures
+and M3 type versions. An internal member may carry a compiler-generated
+status-output pointer: its executable LLVM prototype records that lowering,
+and binding checks the actual ELF's original argument types and full output
+layout. The implemented adapter handles void results with one signed 32-bit
+status field. Other altered ABIs remain refused. Host negative controls cover
+changed arguments, extra arguments, layout, signedness and missing adapters.
+
+Both previously lost members, `mm_free_global_asid` and
+`special_mapping_close`, now admit with valid kernel BTF. Their global forms
+retain stock argument-bound failures (struct sizes 1,216 / 192); localized
+static retries pass. Their source `.text` bytes match the earlier failed-BTF
+objects. This is **2/2 complete linked admissions**, bringing the selected
+comparison to **14/14 linked**, against the previous same-image **14/14
+ordinary per-function loads**. The ordinary baseline is retained, not rerun.
+
+Four-vCPU/3-GiB KVM, Linux **7.1.8 #15**, Clang/LLVM **18.1.3**, frozen image
+`edca11712467dd8e910454b6f3c04a1e45f0b6ab7e0435c9821d39cb45aa8194`:
+
+- **11 linked objects / 13 entry programs**, beside 16 unchanged R providers;
+  **29 active / 32 cumulative component loads**, plus **18 observer loads**.
+- **30 admitted functions**, **14 linked: three global / eleven static**.
+  **15 copies / duplication 1.071**, **4,331 source JIT bytes**. Shared VMA
+  helper placement remains two copies, 626 + 617 = **1,243 bytes**.
+- **28 distinct functions confirmed executing in each epoch**, including the
+  internal helper once; all fourteen linked members run. Entry calls are
+  **1,385 / 1,335 / 1,427 / 1,390**. The new linked providers receive six /
+  eighteen calls each epoch, respectively.
+- Equal 32-byte native/compiled BusyBox output, zero fallbacks/native imports;
+  stateless replacement, stale refusal and rollback pass with **zero importer
+  reloads**. Initial linked verification **45.466 ms**, all linked epoch
+  loads **50.053 ms**, single observations without a speedup claim.
+
+Raw: `results/lk-abi-20261005/`, including rejected global loads, accepted
+static loads, compiler logs, executable-text comparison, `composed/console.log`
+and summaries. This matching thirty-provider collection closes two linker
+losses; **independent gain in R's running count is zero**. R's latest separate
+published result is 31 composed / 29 exercised on image `2b4f7a8c…`.
+
+R's unified pipeline is migrating; no completed full-cohort round or first-stage
+failure table was available during this step. Its generated signature inventory
+has **1,012 candidates / 19 unavailable**; the updated LK placement plan has
+**208 groups** on all 1,031 pinned names (`unified-plan.json`). These are
+signature candidates, not admissions. The next priority comes from that
+pipeline's first linker/loader failure cluster and its end-to-end running count.
+The old census-plus-route subset comparison is diagnostic.
+
+No fresh call timing. Retain separate-image call-plus-helper medians **50–60 ns
+copied / 960–1,170 ns L1**, and S's different-path **13.4–14.1 ns in-program /
+141–149 ns native boundary** references. Native scope evidence remains **one
+pair physically joined / zero admitted**, not rerun. Full linked-cohort
+composition, native IRQ cycles and updated typed-import timing remain open.
+
 ## Refreshed thirty-provider collection (2026-10-05)
 
 `route.py` and the census accept `--source-ir` and `--indirect-plugin`, so

@@ -47,6 +47,7 @@ def main():
                         help="source member policies (defaults to entries' adjacent members.tsv)")
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--abi-debug-plugin", type=Path)
     args = parser.parse_args()
     work = ROOT / ".build/lk-component-linker/route"
     work.mkdir(parents=True, exist_ok=True)
@@ -83,6 +84,10 @@ def main():
         *[arg for row in entries for arg in ("--entry", row["entry"])],
         "--out", work / "retry.bc", "--graph", args.out.resolve() / "calls.tsv",
         "--layout", args.out.resolve() / "layout.tsv")
+    if args.abi_debug_plugin:
+        run("abi-debug", "opt", "-load-pass-plugin=" + str(args.abi_debug_plugin.resolve()),
+            "-passes=ebpfos-abi-debug,verify", work / "retry.bc", "-o", work / "described.bc")
+        (work / "described.bc").replace(work / "retry.bc")
     try:
         run("codegen", "llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj", work / "retry.bc",
             "-o", args.out.resolve() / "component.o")

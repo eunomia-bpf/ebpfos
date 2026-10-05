@@ -5,6 +5,10 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from member_abi import verify_member
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("lk_plan", ROOT / "tools/componentizer/component_link/plan.py")
@@ -77,8 +81,8 @@ def verify_image(paths, image_btf, bpftool):
         local = raw(path / 'component.o')
         for exported in interfaces.get('members', interfaces['exports']):
             symbol = exported['symbol']
-            if bridges.function_type(local, symbol) != bridges.function_type(native, symbol):
-                raise ValueError(f'{symbol}: actual export/image BTF function type mismatch')
+            verify_member(bridges, local, native, symbol,
+                          interfaces.get('member_lowerings', {}).get(symbol))
             if (planner.interface_versions(image_functions[symbol]) !=
                     planner.interface_versions(exported['btf'])):
                 raise ValueError(f'{symbol}: actual export/image interface type version mismatch')

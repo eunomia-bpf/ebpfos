@@ -136,7 +136,7 @@ def measure(group, out, args):
                '--signatures', args.signatures,
                '--derive-exports', '--native-addresses', args.native_addresses,
                '--kop-ids', args.kop_ids, '--out', build]
-    for option in ('shared_args', 'abi_plugin', 'section_plugin', 'section_features', 'x86_plugin',
+    for option in ('shared_args', 'abi_plugin', 'abi_debug_plugin', 'section_plugin', 'section_features', 'x86_plugin',
                    'address_plugin', 'indirect_plugin', 'source_ir'):
         value = getattr(args, option)
         if value: command += ['--' + option.replace('_', '-'), value]
@@ -160,9 +160,12 @@ def measure(group, out, args):
             policies = list(csv.DictReader((build / 'members.tsv').open(), delimiter='\t'))
             try: member = retry.rejected_member((folder / 'console.log').read_text(), policies)
             except ValueError: break
-            if invoke(out / ('retry-' + member + '.log'), ['python3', HERE / 'retry-policy.py',
+            retry_command = ['python3', HERE / 'retry-policy.py',
                       '--console', folder / 'console.log', '--entries', build / 'entries.tsv',
-                      '--input', ROOT / '.build/lk-component-linker/route/component.bc', '--out', build]):
+                      '--input', ROOT / '.build/lk-component-linker/route/component.bc', '--out', build]
+            if args.abi_debug_plugin:
+                retry_command += ['--abi-debug-plugin', args.abi_debug_plugin]
+            if invoke(out / ('retry-' + member + '.log'), retry_command):
                 break
     result = {**group, 'baseline': baseline, 'build_rc': rc, 'admission_rounds': rounds,
               'linked_admitted': rounds[-1]['members'] if rounds and rounds[-1]['pass'] else 0,
@@ -187,6 +190,7 @@ def main():
     parser.add_argument('--signatures', type=Path, default=ROOT / '.build/r-f696-route/cut-signatures-129.json')
     parser.add_argument('--shared-args', type=Path)
     parser.add_argument('--abi-plugin', type=Path)
+    parser.add_argument('--abi-debug-plugin', type=Path)
     parser.add_argument('--section-plugin', type=Path)
     parser.add_argument('--section-features', type=Path)
     parser.add_argument('--x86-plugin', type=Path)

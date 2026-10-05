@@ -3,6 +3,22 @@
 Rules: [AGENTS.md](../../AGENTS.md). Results and limitations:
 [STATUS.md](STATUS.md).
 
+For compiler-generated parameters, pass `--abi-debug-plugin
+.build/i-indirect/abi-debug.so` to `route.py` or `cohort.py`. This runs I's
+`ebpfos-abi-debug` after member linkage is selected and before LLVM codegen.
+Pass the same option to a direct `retry-policy.py` invocation. It describes
+the actual generated parameters and reconciles BTF linkage with LLVM linkage;
+it changes no executable instruction.
+
+Public exports/imports retain their native BTF prototype and M3 type versions.
+`interfaces.json` separately records a compiler-private member lowering when
+the executable LLVM definition carries an extra status-result pointer. The
+loader checks the original argument types plus the complete generated result
+layout against actual ELF BTF. Currently this adapter supports void results
+with one signed 32-bit status field; other changed member ABIs are refused.
+Valid metadata does not establish global admission: retain the stock rejection
+and use a localized static retry when caller-context verification is required.
+
 To reproduce the finite cyclic-dependency diagnostic, use an existing
 L1-enabled **CONFIG_NET=y** image and its matching BTF-bearing vmlinux:
 
