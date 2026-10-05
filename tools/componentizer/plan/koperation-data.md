@@ -73,3 +73,11 @@ The whole-kernel harness snapshots `koperation_data.h` alongside
 When reusing a build directory for a revision before this header existed, it
 removes the newer header. This keeps isolated census builds usable without
 reading C++ dependencies from the changing shared checkout.
+
+For a built-in snapshot with this header, `whole_kernel/run.py` now runs
+`p-x86-koperation-data,verify` on the input module automatically, placing the
+headers and manifests under the run's `koperation-data/`. Historical snapshots
+before the C++ pass and explicit `--p-plugin` overrides skip that invocation;
+the latter provide a lowering interface only. The driver no longer retrieves
+or executes the deleted Python classifier. This changes data production and
+reports, not source selection or verifier admission.

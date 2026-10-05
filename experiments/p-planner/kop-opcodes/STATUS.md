@@ -1316,3 +1316,37 @@ Raw data, compiler/tests, source inventory and guest output:
 Measured movement: **roots unblocked +0, admissions +0, composed BusyBox
 functions +0**. No new canonical compilation/load was run; the last Q
 incremental census remains 871 compiled / 146 ordinary admissions.
+
+## C++ data in the whole-kernel driver (2026-10-05)
+
+The whole-kernel driver now invokes `p-x86-koperation-data,verify` on its
+input module after building the pinned P snapshot. The C++ pass emits the
+eleven data headers and manifests into the run's `koperation-data/`; Python
+only invokes the tool. Older snapshots without this pass and explicit
+lowering-plugin overrides skip the invocation. The driver no longer retrieves
+or executes `koperation_generate.py`. Its now-unused source-text family
+classifier, table copy and classifier arguments were deleted as well.
+
+A one-root diagnostic using the canonical linked IR and compiler `769d45b4`
+emitted all headers through this driver path. All five host data tests pass;
+the input module's intrinsic manifest retains the 4,615 RSP sites above.
+The selected `_raw_spin_trylock` body remains uncompiled: P reports one
+unmapped asm operation, and the BPF backend rejects its `{rsp}` constraint
+and named-register intrinsic. The final compiler API after classifier removal
+reproduces that failure. No guest source load was attempted. This used the
+canonical source table, not the prior frozen generated-lowering table; it
+does not replace or compare against the earlier full census.
+
+The data emitted by the driver passed a separate four-vCPU KVM regression
+on the unchanged pointer/tag image (SHA-256
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`):
+six stock-verifier admissions, 384 executions with JIT/native byte agreement,
+and four rejected negative cases. This is descriptor execution, not execution
+of the rejected root. Raw builds, data, source failures, tests and guest output
+are in `results/q-kop-driver-data-20261005/`.
+
+Measured change attributable to this data integration: **roots unblocked +0,
+admissions +0, composed BusyBox functions +0**. There is no fresh full-canonical
+result; the earlier Q incremental result remains historical at 871 compiled /
+146 ordinary admissions. RSP continuation, IRQ scope and CR3 authority are
+still source-proof requirements, not provided by data emission.

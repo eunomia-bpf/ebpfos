@@ -76,12 +76,22 @@ function and every direct caller whose unit includes it. Those rows count as
 BPF compilation failures, without emitting an object or attempting a guest
 load. The module build cross-check found no false stops among 299 module
 functions, including 222 that compiled to BPF without this shortcut.
-`run.py` uses F's synthetic entry, P's x86 lowering and KOperation class
-inventory, U's bound-import pass, and the generic arena ABI pass before
+`run.py` uses F's synthetic entry, P's x86 lowering and C++ KOperation data,
+U's bound-import pass, and the generic arena ABI pass before
 LLVM BPF codegen. Successful BPF objects are loaded in batches by F's loader
 inside a real four-vCPU KVM guest. Codegen, loader admission and verifier
 acceptance are separate columns. No function executes as a live component in
 this census. Arena compat isolation is not verification.
+
+Built-in P snapshots with the C++ KOperation data pass emit all headers and
+manifests into `koperation-data/` before per-function compilation. The driver
+invokes `p-x86-koperation-data,verify` on the pinned input module; Python does
+not produce those data bytes. Historical compiler snapshots before this
+interface and explicit `--p-plugin` overrides skip it. The deleted Python
+classifier and its source-text family detection are no longer executed.
+Raw source/compiler failures and preflight decisions are retained; empty
+legacy class labels do not imply supported semantics. Actual intrinsic
+identities and remaining requirements are in the C++ manifest.
 Every backend attempt now runs the static-stack snapshot rule, including
 unoptimized, assembly, trailing-zero and memset retries. A no-op transform
 uses the original IR; dynamic allocations and escaped snapshots remain

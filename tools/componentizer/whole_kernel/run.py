@@ -7,12 +7,10 @@ admission, not live Linux-object execution.
 """
 
 import argparse
-import base64
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import json
-import runpy
 import os
 from pathlib import Path
 import re
@@ -86,6 +84,16 @@ def snapshot_mc_probe(revision, output, log):
     if command(["clang++", source, "-o", output, *flags, "-Wl,-z,defs"],
                log, timeout=180):
         raise RuntimeError(f"cannot build MC form probe: {log}")
+
+
+def emit_koperation_data(plugin, module, out):
+    """Run the pinned lifter's C++ data pass; Python emits no compiler data."""
+    if command(["opt", "-load-pass-plugin=" + str(plugin),
+                "-passes=p-x86-koperation-data,verify", "-disable-output", module],
+               out / "koperation-data.log",
+               {**os.environ, "P_X86_KOP_DATA_OUT": str(out / "koperation-data")},
+               timeout=900):
+        raise RuntimeError("C++ KOperation data emission failed")
 
 
 def snapshot_splitter(revision, output, log):
@@ -198,36 +206,8 @@ def retry_lowered_codegen(source, obj, plugins, passes, label, folder,
     return rc
 
 
-def koperation_classes(entry, folder, plugin, table, classify):
-    if not entry.exists() or not classify:
-        return ""
-    forms = folder / "forms.tsv"
-    rc = command(["opt", "-load-pass-plugin=" + str(plugin),
-                  "-passes=p-x86-inventory", "-disable-output", entry],
-                 folder / "inventory.log",
-                 {**os.environ, "P_X86_RECORD": str(forms)})
-    if rc or not forms.exists():
-        return ""
-    names = set()
-    for kind, form, constraints, signature, _, effect, call in csv.reader(
-            forms.open(), delimiter="\t"):
-        key = (kind, form, constraints, signature, effect, call)
-        asm = base64.b64decode(form).decode(errors="replace").lower()
-        family = ("percpu" if "%gs" in asm or "%fs" in asm else
-                  "barriers" if any(word in asm for word in
-                                    ("mfence", "sfence", "lfence")) else "others")
-        semantic, status = classify({
-            "kind": kind, "asm_or_intrinsic_b64": form,
-            "constraints_b64": constraints,
-            "signature_b64": signature, "family": family,
-            "lowering": table.get(key, "unmapped")})
-        if semantic != "outside":
-            names.add(semantic + ":" + status)
-    return ",".join(sorted(names))
-
-
 def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
-                 form_rules, classify, kop_env, normalize_btf_lines=False,
+                 kop_env, normalize_btf_lines=False,
                  prune_dead_data=False, pack_defined_abi=False,
                  pack_defined_return=False, lower_wide_mul_compare=False,
                  machine_imports=False, irq_pairs=False, checked_output_root=0,
@@ -547,9 +527,6 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
                     (folder / "undefined.txt").write_text(nm.stdout + nm.stderr)
         else:
             result["first_failure"] = "missing_bpf_elf"
-    if result["first_failure"]:
-        result["koperation_classes"] = koperation_classes(
-            folder / "entry.bc", folder, plugins["p"], form_rules, classify)
     # Keep raw diagnostics and emitted object; regenerated IR is disposable.
     for path in folder.glob("*.bc"):
         path.unlink()
@@ -563,8 +540,8 @@ def compile_unit(row, base, plugins, bound_pairs, p_table, runtime,
             if path.is_file():
                 path.replace(attempt / path.name)
         retried = compile_unit(
-            row, base, plugins, bound_pairs, p_table, runtime, form_rules,
-            classify, kop_env, normalize_btf_lines=normalize_btf_lines,
+            row, base, plugins, bound_pairs, p_table, runtime,
+            kop_env, normalize_btf_lines=normalize_btf_lines,
             prune_dead_data=prune_dead_data, pack_defined_abi=pack_defined_abi,
             pack_defined_return=pack_defined_return,
             lower_wide_mul_compare=lower_wide_mul_compare,
@@ -1094,6 +1071,10 @@ def main():
         snapshot_plugin(f_revision if key == "f" else
                         abi_revision if key == "abi" else revision,
                         source, plugins[key], out / (key + "-build.log"))
+    # Older compiler snapshots predate this pass. An explicit plugin override
+    # supplies lowering only and may not implement the data-emission interface.
+    if not args.p_plugin and (out / "koperation_data.h").exists():
+        emit_koperation_data(plugins["p"], args.ir.resolve(), out)
     if args.cut_native_callees:
         plugins["indirect"] = (args.indirect_plugin.resolve() if args.indirect_plugin
                                 else out / "indirect.so")
@@ -1153,14 +1134,6 @@ def main():
                         "tools/componentizer/whole_kernel/lower_memset.cpp",
                         plugins["memset"], out / "memset-build.log",
                         ("transformutils",))
-    classifier = out / "koperation_generate.py"
-    saved = subprocess.run(["git", "show", revision + ":" +
-                            "tools/componentizer/plan/koperation_generate.py"],
-                           cwd=ROOT, capture_output=True)
-    classify = None
-    if saved.returncode == 0:
-        classifier.write_bytes(saved.stdout)
-        classify = runpy.run_path(str(classifier))["operation"]
     table_path = args.p_table.resolve()
     if args.machine_imports:
         script = out / "machine_table.py"
@@ -1173,12 +1146,6 @@ def main():
                     *(["--irq-pairs"] if args.irq_pairs else [])],
                    out / "machine-table.log"):
             raise RuntimeError("machine import table failed")
-    form_rules = {}
-    with table_path.open() as stream:
-        for row in csv.DictReader(stream, delimiter="\t"):
-            form_rules[(row["kind"], row["asm_or_intrinsic_b64"],
-                        row["constraints_b64"], row["signature_b64"],
-                        row["side_effect"], row["call_kind"])] = row["lowering"]
     kop_env = {}
     if args.kop_ids:
         with args.kop_ids.open() as stream:
@@ -1213,7 +1180,7 @@ def main():
         with (forms.open() as form_stream, table_path.open() as table_stream,
               ready_forms.open() as ready_stream):
             blocked, direct = blocked_functions(
-                all_rows, form_stream, table_stream, classify, ready_stream)
+                all_rows, form_stream, table_stream, ready_forms=ready_stream)
         with (out / "preflight.tsv").open("w") as stream:
             stream.write("id\treason_id\treason_function\tkoperation_class\n")
             for ident, (reason, operation) in sorted(blocked.items()):
@@ -1336,7 +1303,7 @@ def main():
                     future = pool.submit(
                         compile_unit, row, out, plugins,
                         args.bound_pairs.resolve(), table_path,
-                        runtime, form_rules, classify, kop_env,
+                        runtime, kop_env,
                         args.normalize_btf_lines, args.prune_dead_data,
                         args.pack_defined_abi, args.pack_defined_return,
                         args.lower_wide_mul_compare, args.machine_imports,
