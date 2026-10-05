@@ -1737,20 +1737,34 @@ static bool restoreMemberCalls(Module &module, const std::set<std::string> &memb
         auto *name = target && target->getNumOperands() ? dyn_cast_or_null<MDString>(target->getOperand(0)) : nullptr;
         if (!name || !members.count(name->getString().str())) continue;
         auto *kind = dyn_cast_or_null<MDString>(inventory->getOperand(0));
-        if (!isa<CallInst>(call) || !kind || kind->getString() != "direct-native" || inventory->getNumOperands() != 2) {
+        if (!isa<CallInst>(call) || !kind || kind->getString().empty() ||
+            (kind->getString() == "direct-native" && inventory->getNumOperands() != 2)) {
           errs() << "component member needs typed indirect lowering: " << name->getString() << '\n'; return false;
         }
         auto found = addresses.find(name->getString().str());
+        auto *member = module.getFunction(name->getString());
+        if (!member || member->isDeclaration() || !sameABI(call->getFunctionType(),
+            call->getCallingConv(), call->getAttributes(), *member)) {
+          errs() << "component member call ABI mismatch: " << name->getString() << '\n'; return false;
+        }
+        if (kind->getString() != "direct-native") {
+          // A callback's runtime pointer still selects among the complete
+          // typed inventory. I's dispatch emits those comparisons and calls
+          // the local definitions; never specialize it to one member here.
+          if (found == addresses.end()) {
+            errs() << "component member address identity unavailable: " << name->getString() << '\n'; return false;
+          }
+          // Metadata-only candidate edges cannot keep a static member alive
+          // through globaldce. Dispatch releases this ordinary cut marker once
+          // real direct edges exist, including for explicitly selected members.
+          member->setMetadata("ebpfos.cut.retain", MDNode::get(module.getContext(), {}));
+          continue;
+        }
         auto *pointer = dyn_cast<ConstantExpr>(call->getCalledOperand()->stripPointerCasts());
         auto *integer = pointer && pointer->getOpcode() == Instruction::IntToPtr
           ? dyn_cast<ConstantInt>(pointer->getOperand(0)) : nullptr;
         if (!integer || integer->getBitWidth() > 64 || found == addresses.end() || integer->getZExtValue() != found->second) {
           errs() << "component member address identity mismatch or unavailable: " << name->getString() << '\n'; return false;
-        }
-        auto *member = module.getFunction(name->getString());
-        if (!member || member->isDeclaration() || !sameABI(call->getFunctionType(),
-            call->getCallingConv(), call->getAttributes(), *member)) {
-          errs() << "component member call ABI mismatch: " << name->getString() << '\n'; return false;
         }
         call->setCalledFunction(member);
         call->setMetadata("ebpfos.indirect.targets", nullptr);
@@ -2110,15 +2124,20 @@ int main(int argc, char **argv) {
   // GNU-retained .maps section per map, which libbpf cannot open. Their ELF
   // linkage is a data interface, carried in the C++ public API below rather
   // than relying on llvm.used to block downstream internalization.
-  SmallVector<GlobalValue *> maps;
+  SmallVector<GlobalValue *> retained;
+  // Dispatch inventories are metadata-only edges. Keep their local bodies
+  // until I emits real calls and releases the cut retention records.
+  for (Function &function : *module)
+    if (!function.isDeclaration() && function.getMetadata("ebpfos.cut.retain"))
+      retained.push_back(&function);
   for (GlobalVariable &global : module->globals())
     if (global.hasInitializer() && global.getSection() == ".maps") {
       global.setLinkage(GlobalValue::ExternalLinkage);
       global.setVisibility(GlobalValue::DefaultVisibility);
       global.setComdat(nullptr);
-      maps.push_back(&global);
+      retained.push_back(&global);
     }
-  if (!maps.empty()) appendToCompilerUsed(*module, maps);
+  if (!retained.empty()) appendToCompilerUsed(*module, retained);
   if (EntryDebug) {
     DIBuilder debug(*module);
     auto *file = debug.createFile("component-entry", ".");
@@ -2338,12 +2357,23 @@ int main(int argc, char **argv) {
                 ? "component_entry_pending" : callee->isDeclaration()
                 ? "import_boundary" : stubs.count(callee->getName().str())
                 ? "compiled_import_stub" : "compiled_direct") << '\n';
+        if (!callee)
+          if (auto *inventory = call->getMetadata("ebpfos.indirect.targets"))
+            for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
+              auto *target = dyn_cast_or_null<MDNode>(inventory->getOperand(i));
+              auto *name = target && target->getNumOperands()
+                ? dyn_cast_or_null<MDString>(target->getOperand(0)) : nullptr;
+              if (name && names.count(name->getString().str()))
+                graph << caller.getName() << '\t' << name->getString()
+                      << "\tcompiled_indirect_candidate\n";
+            }
       }
   if (!Layout.empty()) {
     raw_fd_ostream layout(Layout, ec);
     if (ec) { errs() << ec.message() << '\n'; return 1; }
     std::map<std::string, std::set<std::string>> users;
     std::set<std::string> inlinedEntries;
+    bool pendingDispatch = false;
     for (const std::string &root : entries) {
       std::set<std::string> visited;
       auto walk = [&](auto &&self, Function *function) -> void {
@@ -2362,12 +2392,23 @@ int main(int argc, char **argv) {
           }
         }
         for (Instruction &instruction : instructions(function))
-          if (auto *call = dyn_cast<CallBase>(&instruction))
+          if (auto *call = dyn_cast<CallBase>(&instruction)) {
             self(self, dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()));
+            if (auto *inventory = call->getMetadata("ebpfos.indirect.targets"))
+              for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
+                auto *target = dyn_cast_or_null<MDNode>(inventory->getOperand(i));
+                auto *name = target && target->getNumOperands()
+                  ? dyn_cast_or_null<MDString>(target->getOperand(0)) : nullptr;
+                if (name && names.count(name->getString().str())) {
+                  pendingDispatch = true;
+                  self(self, module->getFunction(name->getString()));
+                }
+              }
+          }
       };
       walk(walk, module->getFunction(root));
     }
-    layout << "function\tentry_programs\tentry_users\tpolicy\n";
+    layout << "function\tentry_programs\tentry_users\tpolicy\treachability\n";
     for (const auto &[member, roots] : users) {
       layout << member << '\t' << roots.size() << '\t';
       bool first = true;
@@ -2376,7 +2417,8 @@ int main(int argc, char **argv) {
         layout << root; first = false;
       }
       layout << '\t' << (inlinedEntries.count(member) ? "inlined_entry" :
-                        statics.count(member) ? "static" : "global") << '\n';
+                        statics.count(member) ? "static" : "global") << '\t'
+             << (pendingDispatch ? "candidate_upper_bound" : "direct") << '\n';
     }
   }
   if (!EntriesOutput.empty()) {

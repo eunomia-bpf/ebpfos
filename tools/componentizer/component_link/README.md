@@ -10,6 +10,30 @@ The interrupted Python-dependent prepared-unit prototype was reverted; its
 completed KVM run is retained as historical evidence in LK's report. Current
 unit assembly consumes the C++ cut and C++-emitted entries directly.
 
+Typed callback inventories naming local members pass through the linker to
+I's ordinary `ebpfos-indirect-dispatch`. LK checks each selected member's call
+ABI and native-address record, keeps the complete candidate inventory and
+runtime pointer, and retains metadata-only member bodies through `globaldce`.
+This includes static members from explicit authoritative units. Dispatch
+releases the `ebpfos.cut.retain` roots after emitting real direct calls;
+native candidates keep I's counted transition. LK only restores a
+`direct-native` single-target edge after checking its constant address.
+Cross-component indirect imports still require L1 entry lowering and refuse.
+
+The graph labels pending local edges `compiled_indirect_candidate`. Layout
+adds `reachability`: `candidate_upper_bound` when a reachable inventory still
+requires dispatch, otherwise `direct`. These candidate copy counts include
+potential targets and are not measurements of emitted or executed bodies;
+the build report carries `planned_reachability`. Actual loaded FUNC records
+and stock verification remain the admission evidence. `test-indirect-members.py`
+uses real C++ candidate discovery, native cutting and dispatch, global/static
+and explicit-member controls, unchanged caches, missing-address/stale-ABI
+refusals and counted mixed native dispatch. Arguments: `--linker LINKER
+--splitter SPLITTER --plugin INDIRECT --work BUILD --out RESULTS [--before OLD]`.
+The LK `run-indirect-members-kvm.sh IMAGE RESULTS` runs its three context-free
+objects as raw-tracepoint diagnostics on four CPUs; it does not publish native
+component entries or substitute BusyBox functions.
+
 Use `--public-api-out public-api.tsv` with IR extraction to retain its data
 interfaces through downstream LLVM internalization. C++ lists defined global
 functions, `.maps` definitions and license data (`symbol`, `kind`); the build

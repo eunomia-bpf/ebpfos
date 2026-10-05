@@ -3,6 +3,31 @@
 Rules: [AGENTS.md](../../AGENTS.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
+**U/I/R/M3/S typed member-dispatch handoff (2026-10-05):** LK no longer
+refuses genuine callback inventories solely because they name local members.
+Member ABIs/address records are checked; runtime pointer and full candidate set
+stay intact for I's existing typed dispatch. Static/explicit member bodies stay
+alive via cut retention until actual direct edges replace metadata-only edges.
+Native branches remain counted; cross-component indirect imports still require
+L1 lowering and refuse. Graph `compiled_indirect_candidate` and layout
+`reachability=candidate_upper_bound` distinguish pending placement from emitted
+bodies; the build summary carries `planned_reachability`. No ownership inferred.
+Real C++ producer controls pass 72 host comparisons, including six exactly
+counted native callbacks, stale-ABI/address refusals and unchanged caches.
+Four-vCPU KVM on existing stock #108: **3 simultaneous program loads / 3 unique
+fixture functions / 216 comparisons / duplication 1.0 / scope joins 0 /
+verification 720 us**. Preferred globals **3/0**, static controls **1/2** each.
+Raw-tracepoint type selection is diagnostic, with context-free entries and no
+native publication. Earlier retained #17 admits one but returns ENOTSUPP at
+test-run; raw failure retained, cumulative successful loads **4**.
+**Costs unmeasured / linked BusyBox composed 0 / BusyBox gain 0**.
+R's separate latest is **143/22/18 clean running of 991**; write_ibpb's 808
+unavailable-import roots remain U's assembly authority/compiler handoff.
+Recorded eight indirect cut units are no longer present, so no paired R
+comparison claimed. Raw `results/lk-indirect-members-20261005.tar.gz`; completed
+own outputs removed. General L1 import emission/full linked publication remain
+open. No removed producer used or kernel/verifier change.
+
 **U/I/R/M3 retained-member and entry handoff (2026-10-05):** `link.cpp` now
 retains U's `ebpfos.cut.retain` bodies as local subprograms; the previous cached
 assembly dropped one into an unresolved import and libbpf refused it. Explicit

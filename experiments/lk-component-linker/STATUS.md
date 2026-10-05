@@ -6,6 +6,68 @@ older generated-route/ftrace measurements remain historical diagnostics after
 `bf36c005` / `c2f61029`. Current C++ builds and L1 admission diagnostics follow;
 the full linked cohort remains unfinished.
 
+## Retained callback members reach typed dispatch (2026-10-05)
+
+The real C++ candidate-discovery/native-cut pipeline produces a two-target
+callback whose required bodies are local members. The previous linker refused
+that inventory with `component member needs typed indirect lowering`, before
+I's existing typed dispatch could call the retained definitions. LK now checks
+each member ABI and address record, preserves the runtime pointer and complete
+candidate set, and retains metadata-only bodies until dispatch emits direct
+calls. Static members from explicit authoritative units receive the same
+temporary cut retention; dispatch releases it. Single-target direct-native
+restoration still requires exact constant address identity. Cross-component
+indirect imports still refuse pending L1 lowering; no target is silently
+reclassified as native or specialized to one callback.
+
+Graph rows distinguish `compiled_indirect_candidate`; layout reachability is
+`candidate_upper_bound` until dispatch, with planned copy counts carried as
+such in the build report. Direct-only layouts retain `direct`. Candidate
+placement is not emitted-body or execution evidence and does not infer component
+ownership. Source/cache bodies and signatures remain unchanged. Global/static
+and explicit-member host controls pass **72 comparisons**, including misses
+and a mixed native callback whose transition counter increments exactly six
+times. Missing-address and stale-ABI controls refuse. Actual U/R entry assembly,
+manifest/collection/import contracts and scope-policy controls pass.
+
+Real **four-vCPU / 3-GiB KVM**, existing Linux
+**7.1.8-00303-g48cdc9785170 #108**, host LLVM **18.1.3**, guest libbpf **v1.8**:
+**3 programs loaded together / 3 unique fixture source members**, **216 result
+and dispatch-miss comparisons**, **one actual copy/member/program, duplication
+1.0 per variant object**, **scope joins 0**. The three alternate fixtures
+contain nine FUNC copies together; this is not a multi-entry sharing benchmark.
+Loaded BTF confirms **global 3 / static 0** in the
+preferred independently verified form; two caller-context controls each have
+**global 1 / static 2**. Verification times **194 / 294 / 232 us**, total
+**720 us**. All programs use stock raw-tracepoint admission, flags **0**; the
+diagnostic loader explicitly selects that type for a context-free compiler
+entry. Native entry publication, replacement and BusyBox substitution are not
+tested. There are no native target branches in these three objects; the mixed
+native counting control is host-only.
+
+The first guest on retained Linux **7.1.8+ #17** stock-admitted one global
+program (**176 us**) but test-run returned **ENOTSUPP**: that small kernel lacks
+networking/test-run support. Its raw failure is retained. The completed guest
+uses the existing shared image, SHA-256
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`;
+no kernel/configuration/verifier change or rebuild. **Total successful loads
+including that failed invocation attempt: 4**, with the same three unique
+fixture members. Initial fixture setup failures are also retained.
+
+**Per-call costs unmeasured / linked BusyBox composed 0 / BusyBox gain 0**.
+R's latest separate frozen-260 round is **143 built / 22 admitted and bound /
+18 clean running of 991**. Its largest cluster is unavailable `write_ibpb`
+imports (**808 roots**), requiring U's assembly import/authority path. The
+recorded cut inventory has eight available indirect roots, but their unit paths
+no longer exist, so this step performs no paired R cut/admission comparison.
+Do not promote host comparisons or fixture execution to a cohort gain.
+General L1 import emission and full linked BusyBox publication remain open.
+
+Raw: `results/lk-indirect-members-20261005.tar.gz`, including both guest
+consoles/identities, exact small objects, compiler output and controls. Completed
+own host/guest builds are removed; the existing active image is reused. No
+deleted Python producer restored/called and no source/IR regex introduced.
+
 ## Required local bodies and export-only entries (2026-10-05)
 
 U's C++ cut marks required image-addressed bodies without native FUNC BTF as

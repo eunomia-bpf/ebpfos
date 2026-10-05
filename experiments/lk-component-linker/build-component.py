@@ -122,6 +122,8 @@ def build(args):
         summary['inlined_entry_members'] = sum(row['policy'] == 'inlined_entry' for row in member_layout)
         summary['planned_member_copies'] = sum(int(row['entry_programs']) for row in member_layout)
         summary['planned_duplication'] = summary['planned_member_copies'] / len(selected)
+        summary['planned_reachability'] = ('candidate_upper_bound' if any(
+            row.get('reachability') == 'candidate_upper_bound' for row in member_layout) else 'direct')
         summary['planned_scope_joins'] = len(table(out / 'scope-joins.tsv'))
         summary['pending_component_imports'] = sorted({row['callee'] for row in table(out / 'calls.tsv')
                                                        if row['kind'] == 'component_entry_pending'})
