@@ -36,6 +36,19 @@ recipe. The [source contracts](../../../experiments/p-planner/kop-opcodes/interf
 and [pointer-pair contract](../../../experiments/p-planner/kop-pointer-tags/interface.md)
 remain the integration boundaries.
 
+P can also pass an existing parsed `MCInst` directly to
+`bindMCInstruction(instruction, info, emitter, subtarget)`. Call it while the
+instruction's `MCContext` and any expression operands are alive, for example
+inside the streamer's instruction callback, after normalizing operands to
+the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+unresolved fixups, null for an unreviewed opcode/operand encoding, or the
+reviewed recipe with its source requirement intact. `encodeInstruction` is
+the shared encoder behind this API and the data pass's streamer. Neither API
+parses assembly text supplied by the caller. A direct-MC regression constructs
+RDTSC and CR0/2/3/4/8 reads, CR3/4 writes and a symbolic CALL through MC objects;
+it checks operand discrimination, the CR3 reload requirement and relocation
+rejection.
+
 `registerIntrinsic(Intrinsic::ID, register)` binds LLVM read/write-register
 intrinsics to MC encodings using the whole 64-bit GPR ABI. The module walk
 checks the read's result type or the write's value type through LLVM objects;

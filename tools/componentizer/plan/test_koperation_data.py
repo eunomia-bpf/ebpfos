@@ -53,6 +53,21 @@ class DataTest(unittest.TestCase):
                 actual = header.read_text().splitlines()
                 self.assertEqual(actual[:1]+actual[2:], expected[:1]+expected[2:])
 
+    def test_direct_mc_instruction_binding(self):
+        with tempfile.TemporaryDirectory(prefix='kop-mc-api-') as temp:
+            probe = Path(temp)/'mc-probe'
+            flags = subprocess.check_output([
+                'llvm-config', '--cxxflags', '--ldflags', '--libs',
+                'core', 'passes', 'mc', 'mcparser', 'x86'], text=True).split()
+            build = subprocess.run([
+                'clang++', '-O2', str(ROOT/'tools/componentizer/plan/test_koperation_mc.cpp'),
+                '-o', str(probe), *flags, '-Wl,-z,defs'], capture_output=True, text=True)
+            self.assertEqual(build.returncode, 0, build.stderr)
+            result = subprocess.run([str(probe)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('MCINST_BINDING_PASS reviewed=6 unreviewed=2 relocation_rejected=1',
+                          result.stdout)
+
     def test_encoding_binds_control_register_and_scope(self):
         self.assertEqual(len(self.opcodes), 20)
         expected = {'MOV64rc': '0f20d8', 'READ_CR0': '0f20c0',

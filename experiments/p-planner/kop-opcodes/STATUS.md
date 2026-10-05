@@ -1524,3 +1524,34 @@ headers and an identical 4,615-row intrinsic manifest (RSP reads/writes only).
 It has zero RDSEED64 sites, so this binding affects **0 canonical roots**.
 No full canonical admission or composed run was repeated. Measured BusyBox
 movement: **roots unblocked +0, admissions +0, composed functions +0**.
+
+## Direct MCInst interface for P (2026-10-05)
+
+The C++ catalog now exposes `bindMCInstruction(MCInst, MCInstrInfo,
+MCCodeEmitter, MCSubtargetInfo)`. P can bind its existing parsed instruction
+while the MC context and expressions are alive, after normalizing operands
+to the reviewed ABI. The result distinguishes an unresolved relocation error,
+an unreviewed opcode/operand encoding (null), and a catalog recipe with its
+source requirement intact. It uses the same `encodeInstruction` function as
+the data generator's streamer; caller assembly text is not parsed. The API
+and source-proof requirements are documented next to the generator.
+
+The new C++ regression constructs MC instructions directly, without source
+assembly or the MC parser. It checks six reviewed matches, distinguishes
+CR0/2/3/4 operand encodings from CR8, rejects CR4 writes, retains the adjacent
+unchanged-CR3-reload requirement, and rejects a symbolic CALL relocation.
+All eleven compiler tests pass, including pinned data compatibility and
+intrinsic lowering. The compiled intrinsic fixture passes stock verification
+and executes 64 times across four KVM CPUs with all seven expected native
+sequences; the scalar-address cache fixture remains rejected before execution
+(`R1 type=scalar expected=fp`, load rc -13).
+
+Raw C++ inputs, build logs, probe output, tests, canonical data and guest log:
+`results/q-kop-mc-api-20261005/`. Compiler LLVM 18.1.3; unchanged Linux 7.1.8+
+image SHA-256 `2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+These are bounded compiled-fixture executions, not composed BusyBox roots.
+Fresh canonical data emission produces byte-identical headers and the same
+4,615-row intrinsic manifest as retained C++ results. This interface adds no
+source binding; no full canonical admission/composed run was repeated.
+Measured BusyBox movement: **roots unblocked +0, admissions +0,
+composed functions +0**.

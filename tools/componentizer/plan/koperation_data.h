@@ -28,6 +28,22 @@ struct EncodedInstruction {
   SmallVector<uint8_t> bytes;
 };
 
+// Called while MCContext and expression operands are alive. P can pass the
+// already-parsed instruction directly, after normalizing its operand ABI.
+inline Expected<EncodedInstruction> encodeInstruction(
+    const MCInst &instruction, const MCInstrInfo &info, MCCodeEmitter &emitter,
+    const MCSubtargetInfo &subtarget) {
+  SmallVector<char> bytes;
+  SmallVector<MCFixup> fixups;
+  emitter.encodeInstruction(instruction, bytes, fixups, subtarget);
+  if (!fixups.empty())
+    return createStringError(inconvertibleErrorCode(),
+                             "KOperation instruction has unresolved fixups");
+  EncodedInstruction result{info.getName(instruction.getOpcode()).str(), {}};
+  for (unsigned char byte : bytes) result.bytes.push_back(byte);
+  return result;
+}
+
 // Encode while the parser's MCContext (and any MCExpr operands) is alive.
 // Relocations are not native instructions bound to a concrete ABI.
 struct EncodingStreamer final : MCStreamer {
@@ -77,13 +93,13 @@ struct EncodingStreamer final : MCStreamer {
   void emitSLEB128Value(const MCExpr *) override { unresolved = true; }
   void emitInstruction(const MCInst &instruction,
                        const MCSubtargetInfo &subtarget) override {
-    SmallVector<char> bytes;
-    SmallVector<MCFixup> fixups;
-    emitter->encodeInstruction(instruction, bytes, fixups, subtarget);
-    if (!fixups.empty()) unresolved = true;
-    EncodedInstruction result{info.getName(instruction.getOpcode()).str(), {}};
-    for (unsigned char byte : bytes) result.bytes.push_back(byte);
-    instructions.push_back(std::move(result));
+    auto encoded = encodeInstruction(instruction, info, *emitter, subtarget);
+    if (!encoded) {
+      consumeError(encoded.takeError());
+      unresolved = true;
+      return;
+    }
+    instructions.push_back(std::move(*encoded));
   }
 };
 
@@ -211,6 +227,16 @@ inline const OpcodeRecipe *lookupBoundOpcode(const EncodedInstruction &instructi
     if (bound[0].bytes == instruction.bytes) return &row;
   }
   return nullptr;
+}
+
+// A null result is an unreviewed opcode/operand encoding; an Error is an
+// unresolved native instruction. Neither result grants a source binding.
+inline Expected<const OpcodeRecipe *> bindMCInstruction(
+    const MCInst &instruction, const MCInstrInfo &info, MCCodeEmitter &emitter,
+    const MCSubtargetInfo &subtarget) {
+  auto encoded = encodeInstruction(instruction, info, emitter, subtarget);
+  if (!encoded) return encoded.takeError();
+  return lookupBoundOpcode(*encoded);
 }
 
 inline bool physicalRegister(StringRef reg) {
