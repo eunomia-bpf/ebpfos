@@ -18,6 +18,14 @@ output. Re-running the C++ authority step reproduced all 18 kfunc entries,
 root 1316 again produced a `get_random_u16` definition and marked it
 `compiled_denied_kfunc`. Raw output: `results/u-cpp-import-cut-20261005/`.
 
+The generated registration is currently installed only for the sleepable
+syscall hook. For `--program-type RAW_TRACEPOINT`, the C++ cut now marks 63
+BTF-eligible names `program_type_not_registered` instead of emitting a
+misleading syscall include; the raw-hook include has zero entries and the
+source fallback table has 3,252 edges. It still emits 307 raw-tracepoint
+field candidates, which the L1 field callback can check per loaded program.
+The syscall output remains byte-identical to the previous 18-entry set.
+
 On the pinned `f696333e3` image and the 1,031 selected cut units, the C++
 generator found 1,363 distinct native import candidates. With the same
 18-entry syscall-hook budget, its generated kfunc include and status table

@@ -489,7 +489,10 @@ int main(int argc, char **argv)
 	fprintf(output, "/* Generated from exact-image cut bindings and BTF. */\n");
 	for (size_t i = 0; i < unique; i++) {
 		const char *status = imports[i].status;
-		if (!strcmp(status, "eligible") && admitted == max_entries)
+		if (!strcmp(status, "eligible") &&
+		    strcmp(program_type, "SYSCALL"))
+			status = "program_type_not_registered";
+		else if (!strcmp(status, "eligible") && admitted == max_entries)
 			status = "deferred_capacity";
 		fprintf(report, "%s\t%u\t%u\t%s\t%u\t%u\t%u\n", imports[i].name,
 			imports[i].sites, imports[i].btf_id, status, imports[i].flags,

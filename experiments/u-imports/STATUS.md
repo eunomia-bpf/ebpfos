@@ -36,5 +36,5 @@
   source-backed fallbacks and 307 field candidates; see `CUT-AUTHORITY-CPP.md`.
 - Raw tracepoint field declarations pass a focused 4-vCPU KVM load, control
   denied and exact BTF scalar grant admitted; see `RAW-TRACEPOINT-FIELDS.md`.
-- Next: feed C++ authority into the unified build and measure live composition.
+- Raw hook defers 63 BTF-eligible names; next: typed registration and unified KVM.
 - Synthetic admission is not live execution; arena isolation is not verification.
