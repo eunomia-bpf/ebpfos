@@ -1,39 +1,37 @@
 # Lane R status
 
-- C++ code production only; no removed Python generators or verifier changes.
-- Frozen c3cbc63f/de109b8a1 cohort: 1,015 functions, 106,990 trace events;
-  cohort snapshot equals the committed published table byte for byte.
-- LLVM 18.1.3 / C++ 2461a94b: 779 built, 195 codegen, 39 entry,
-  two lowering failures. All 779 loaded in real four-vCPU / 3 GiB KVM.
-- Stock admissions: seven. First failures: 350 resolve (322 missing variable
-  BTF, 17 missing function BTF, 11 type mismatch), 421 verifier, one call-link.
-  Largest verifier groups: 219 denied native kfuncs, 64 container offsets.
-- Admitted: __accumulate_pelt_segments, arch_cpu_idle_exit,
-  fault_in_kernel_space, irq_fpu_usable, rcu_is_cpu_rrupt_from_idle,
-  special_mapping_close, vruntime_eligible.
-- Raw: results/r-unified-de109-20261005/guest.log, stock-loads.tsv,
-  admission-clusters.json, load-summary.json. Equal native controls;
-  admission run installs zero bindings and measures zero compiled calls.
-- Generic C++ native binding registry + C test owner implemented; preserves
-  weak linkage, typed arguments/results, stable slots and root drain.
-  Native image builds/links; host record/weak override/64-bit-pointer check
-  and six orchestration/pin tests pass. No native execution claim.
-- Native oracle stopped after three distinct blockers:
-  1. Missing generated headers in owner compilation; normal Kbuild prepare
-     fixes it. Raw .../native-before-prepare/.
-  2. Duplicate weak/strong binding symbols; preserve weak linkage and merge
-     identical registry metadata. Raw .../native-before-weak-linkage/.
-  3. Linked four-vCPU guest exits QEMU zero before /init/F_GUEST_BEGIN.
-     Resume diagnostic: SSE in generated pointer checks; native target
-     attributes were lost. Raw results/r-native-boot-20261005/guest-wire.log.
-- Resume: native binding pass now preserves source target CPU/features and
-  no-red-zone/no-implicit-float. Six host binding tests pass, including
-  four-pointer machine code without SIMD. Native rebuild pending.
-- Details/API: runtime/NATIVE-COHORT.md. Exact objects archived under
-  .build/r-de109-route/unified/objects.tar.gz; shared units/ELFs retained for
-  P/M2. Finished large logs compressed; redundant native source removed.
-- Movement: old 784/1,031 -> 779/1,015 compiled, six -> seven admitted;
-  changed cohort/image/compiler, not an isolated gain. Unified composed 0.
-- Failed composition has unmeasured exercised/call/fallback/output verdicts.
-- M2 published newer pins during this round. Next: diagnose generic native
-  bridge transparency before init, then rebuild on the newest frozen pin.
+- Unified code production uses C++ LLVM/libbpf tools only; Python orchestrates.
+  No removed generator, kernel source rewrite or verifier change.
+- Completed frozen 20261005-c58c6a6dc round: 1,016 canonical functions,
+  113,133 trace events; LLVM 18.1.3 / C++ snapshot 6928c24a.
+- Built 743; attempted all 743 in real four-vCPU / 3 GiB KVM:
+  stock-admitted 10. Reloaded the exact ten objects on the same native
+  binding image: loaded/bound/running/exercised 10/10/10/10.
+- Compiled calls 977, native fallbacks zero; BusyBox stdout identical to
+  native. Counters include control boundaries and background kernel calls.
+  All bindings cleared and roots drained/resumed before output comparison.
+- First end-to-end stages: running 10, verifier 371, resolve 276, open 85,
+  codegen 151, entry 65, link 45, extract 11, lower two.
+- Largest classes: missing extern variable BTF 268, denied native kfunc 181,
+  missing object BTF 79, other/interleaved verifier 72, container offsets 57.
+- Source pin /workspaces/canonical/20261005-c58c6a6dc/; executed image is the
+  same kernel revision with LLVM native bindings and generic test owner:
+  .build/r-c58-route/native/kernel-build/arch/x86/boot/bzImage.
+- Runtime BTF, symbols and KOperation IDs come from that executed image;
+  source ABI/cohort remain frozen. prepare_native_runtime.py invokes C++/C
+  tools for this handoff. No source/IR text analysis or ELF modification.
+- Fixed map-info output reuse (EFAULT), real loaded-program markers and
+  per-root quiesce release. Third resumed composition attempt completed.
+  Earlier native boot SIMD fault fixed by source target attributes (6928c24a).
+- Raw results/r-unified-c58-20261005/: guest.log, stock-loads.tsv, composed/
+  guest.log, composed-outcomes.tsv, report/summary.json, first-stage-counts.json.
+- API, per-function counters and limitations: runtime/NATIVE-COHORT.md.
+  Four guest-command tests and strict C driver build pass; native binding
+  tests and actual fixed-image boot are recorded with this round.
+- Movement: latest unified composed 0 -> 10; supporting built 779 -> 743,
+  admitted seven -> ten. Changed cohort/image/compiler, not a paired gain.
+  Historic redirection count 31 is a different route.
+- Next: freeze M2's newest published pin, rerun all entries, and address the
+  largest first-stage cluster through the C++ compiler/authority pipeline.
+  Current objects/shared cut inputs and one native build variant retained;
+  redundant source snapshot and finished large logs removed/compressed.

@@ -606,3 +606,32 @@ compiler-installed native bindings.
 Movement: compiled **784 -> 784**, stock admission previously unknown ->
 **six**, no increase against M2's six. Unified composed count **0**; historical
 redirection diagnostic count **31** is unchanged and is a different route.
+
+## Instrumented native image handoff
+
+After `build_native_cohort.py` finishes, refresh compiler inputs from its
+actual executable image before extracting/building the cohort:
+
+```sh
+nice -n 10 python3 runtime/prepare_native_runtime.py \
+  --config .build/r-ROUND/config.json \
+  --native-build .build/r-ROUND/native/kernel-build \
+  --btf-tool .build/r-ROUND/compiler/cut-authority \
+  --metadata .build/r-ROUND/runtime-inputs \
+  --output .build/r-ROUND/runtime-config.json
+```
+
+Use the resulting configuration for `unified_cohort.py`. This helper invokes
+C++ native-symbol/BTF tools and the retained C/libbpf KOperation inventory.
+It preserves the frozen source ABI and source role, while replacing runtime
+BTF, addresses and KOperation IDs with those from the native binding image.
+Using the uninstrumented source image's numeric IDs for that image produced
+wrong operation bindings; this refresh fixes an observed mismatch.
+
+The completed c58 round uses all 743 emitted objects for stock admission,
+then reloads and binds every one of the ten admissions without rebuilding its
+ELF. Its four-vCPU KVM result is **10 running / 10 exercised / 977 compiled
+calls / zero fallbacks / identical BusyBox stdout**. Per-function counters,
+first-stage clusters and the exact executed image are documented in
+[NATIVE-COHORT.md](NATIVE-COHORT.md). Earlier sections describe historical
+rounds and do not replace this measurement.

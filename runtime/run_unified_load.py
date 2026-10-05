@@ -104,7 +104,8 @@ def main():
     command = ['qemu-system-x86_64', '-enable-kvm', '-machine', 'q35', '-cpu', 'host',
                '-smp', '4', '-m', '3072',
                '-kernel', str(image), '-initrd', str(initramfs),
-               '-append', 'console=ttyS0 init=/init panic=-1 quiet loglevel=0 nokaslr',
+               '-append', 'console=ttyS0 earlycon=uart,io,0x3f8,115200 '
+                          'init=/init panic=-1 loglevel=4 nokaslr',
                '-nographic', '-no-reboot']
     (out / 'guest-command.json').write_text(json.dumps(command, indent=2) + '\n')
     with (out / 'guest-wire.log').open('w') as log:
@@ -140,7 +141,6 @@ def main():
                'component': args.component,
                'note': 'Stock FENTRY load without attach. No native bindings installed; '
                        'zero bound calls/fallbacks and native control equality are not composed execution.'}
-    (out / 'load-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     if args.admitted:
         from guest_results import enabled_from_log
         enabled = enabled_from_log(decoded)
@@ -157,11 +157,13 @@ def main():
         summary.update(bound=len(enabled), running=measured['running'],
                        exercised=measured['exercised'], compiled_calls=measured['compiled_calls'],
                        workload_ok=measured['workload_ok'],
+                       clusters=measured['clusters'],
                        note='Exact admitted objects, native bindings emitted by LLVM.')
         # The reporter checks that this total equals its per-provider counters.
         import re
         summary['fallbacks'] = int(re.findall(r'(?m)^COMPOSED_RESULT .*?\bfallbacks=(\d+)', decoded)[-1])
         (out / 'composition-load-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    (out / 'load-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)
     # Completed large transient images belong in the reused build directory.
     shutil.rmtree(root)

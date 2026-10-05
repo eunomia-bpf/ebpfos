@@ -68,7 +68,8 @@ def prepare(args):
         (build / name).parent.mkdir(parents=True, exist_ok=True)
         (build / name).write_bytes(subprocess.check_output(['git', 'show', revision + ':' + source], cwd=ROOT))
     for source in ('plan/asm_lifter.h', 'plan/koperation_data.h',
-                   'plan/loop_iterators.h', 'function_route/route_btf.h'):
+                   'plan/loop_iterators.h', 'function_route/route_btf.h',
+                   'function_route/route_result_types.h'):
         copy('tools/componentizer/' + source, Path(source).name)
     copy('tools/componentizer/function_route/route_btf.h', 'function_route/route_btf.h')
     for name, source in PASSES.items():

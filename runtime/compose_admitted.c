@@ -35,7 +35,10 @@ static int seal_program(int control, int program)
     ids = calloc(info.nr_map_ids + 1, sizeof(*ids));
     fds = calloc(info.nr_map_ids + 1, sizeof(*fds));
     if (!ids || !fds) goto done;
-    info.map_ids = (uintptr_t)ids;
+    /* Returned JIT/BTF lengths are output, not requests for a second copy. */
+    info = (struct bpf_prog_info){.nr_map_ids = info.nr_map_ids,
+                                 .map_ids = (uintptr_t)ids};
+    length = sizeof(info);
     if (bpf_obj_get_info_by_fd(program, &info, &length)) goto done;
     for (; opened < info.nr_map_ids; opened++) {
         fds[opened] = bpf_map_get_fd_by_id(ids[opened]);
@@ -52,7 +55,7 @@ static int seal_program(int control, int program)
     seal.descriptor.context_size = 96;
     seal.descriptor.prog_type = BPF_PROG_TYPE_TRACING;
     seal.map_count = opened;
-    seal.map_fds = (uintptr_t)fds;
+    seal.map_fds = opened ? (uintptr_t)fds : 0;
     if (!ioctl(control, EBPFOS_IOC_ADMISSION_SEAL, &seal)) result = seal.admission_fd;
 done:
     while (opened) close(fds[--opened]);
@@ -82,11 +85,13 @@ static int install(int control, int owner, struct provider *provider,
         }
         error = bpf_object__load(provider->object);
     } else provider->object = NULL;
+    program = error ? NULL : bpf_object__find_program_by_name(provider->object, "ebpfos_program");
+    if (!error && !program) error = -ENOENT;
+    if (!error) printf("PROGRAM ebpfos_program PASS fd=%d\n", bpf_program__fd(program));
     printf("VERIFIER_LOG_BEGIN\n%s\nVERIFIER_LOG_END\nLOAD_RESULT %d\n", verifier, error);
     printf("F_CASE_RC %u__unit__closure %d\nF_CASE_END %u__unit__closure\n", id, !!error, id);
     if (error) { printf("COMPOSED_REJECT symbol=%s stage=load error=%d\n", function, error); return -1; }
     printf("UNIFIED_STOCK_LOADED symbol=%s\n", function);
-    program = bpf_object__find_program_by_name(provider->object, "ebpfos_program");
     provider->admission = program ? seal_program(control, bpf_program__fd(program)) : -1;
     if (provider->admission < 0) {
         printf("COMPOSED_REJECT symbol=%s stage=seal errno=%d\n", function, errno); return -1;
@@ -136,22 +141,26 @@ int main(int argc, char **argv)
      * interval and its two control boundaries, not the earlier admission IO.
      */
     for (unsigned i = 0; i < count; i++)
-        if (providers[i].bound && ioctl(owner, EBPFOS_COHORT_STATS, &providers[i].before)) return 1;
+        if (providers[i].bound && ioctl(owner, EBPFOS_COHORT_STATS, &providers[i].before)) {
+            perror("baseline stats"); return 1;
+        }
     snprintf(command, sizeof(command), "%s > /tmp/composed.out", workload);
     int workload_status = system(command);
     for (unsigned i = 0; i < count; i++) {
         struct provider *p = &providers[i];
         if (!p->bound) continue;
         struct ebpfos_cohort_binding after = p->before;
-        if (ioctl(owner, EBPFOS_COHORT_STATS, &after)) return 1;
+        if (ioctl(owner, EBPFOS_COHORT_STATS, &after)) { perror("final stats"); return 1; }
         uint64_t compiled = after.compiled - p->before.compiled;
         uint64_t fallback = after.fallback - p->before.fallback;
         calls += compiled; fallbacks += fallback; exercised += compiled != 0;
         printf("COMPOSED_PROVIDER symbol=%s provider=1 compiled=%llu fallback=%llu\n",
                p->before.function, (unsigned long long)compiled, (unsigned long long)fallback);
-        if (ioctl(owner, EBPFOS_COHORT_CLEAR, &after)) return 1;
+        if (ioctl(owner, EBPFOS_COHORT_CLEAR, &after)) { perror("clear binding"); return 1; }
         struct ebpfos_ioc_root_quiesce drain = {.object_id = p->before.object_id, .expected_epoch = 1};
-        if (ioctl(control, EBPFOS_IOC_ROOT_QUIESCE, &drain)) return 1;
+        if (ioctl(control, EBPFOS_IOC_ROOT_QUIESCE, &drain)) { perror("quiesce root"); return 1; }
+        /* A control session holds one quiesced object until resume/close. */
+        if (ioctl(control, EBPFOS_IOC_ROOT_RESUME)) { perror("release quiesce"); return 1; }
     }
     int equal = !system("/bin/busybox cmp /tmp/native.out /tmp/composed.out");
     printf("COMPOSED_RESULT substituted=%u exercised=%u compiled_calls=%llu fallbacks=%llu "
