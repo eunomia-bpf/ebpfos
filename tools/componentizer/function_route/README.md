@@ -170,7 +170,15 @@ fallback, and calls a published typed export between L1 enter/exit services.
 It carries no argument or result tuple. The opaque call size and service
 prototypes come from binary BTF; the final native function ID uses normal
 kernel `.BTF_ids` resolution. An exit requesting a bounded step repeats the
-same typed call with the same lease. The four host tests exercise direct and
+same typed call with the same lease. The five host tests exercise direct and
 address-taken calls, wide/void/pointer/aggregate results, re-entry, separate
 fault status and ordinary Clang plugin emission. The L1 lease API in the
 runtime README must land before these native bindings can execute in KVM.
+
+`EBPFOS_ROUTE_RUNTIME_BTF` optionally selects the bootstrap runtime image for
+the opaque lease layout and service prototypes. `EBPFOS_ROUTE_BTF` continues
+to supply source contracts; the published JSON `role` stays the source's BTF
+FUNC identity in both native binding and admission compilation. The final
+live native FUNC ID is resolved separately in `.BTF_ids`. Native NULL pointer
+arguments take counted fallback before acquiring a lease, because stock
+global-function verification assumes non-null unannotated pointer arguments.

@@ -132,6 +132,10 @@ class BindingTest(unittest.TestCase):
         call.argtypes, call.restype = [ctypes.POINTER(ctypes.c_int)], ctypes.c_void_p
         value = ctypes.c_int(43)
         self.assertEqual(call(ctypes.byref(value)), ctypes.addressof(value))
+        before = ctypes.c_int.in_dll(lib, 'enter_count').value
+        self.assertEqual(call(None), None)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'enter_count').value, before)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 1)
         class Pair(ctypes.Structure):
             _fields_ = [('first', ctypes.c_ulong), ('second', ctypes.c_ulong)]
         lib, info = self.emit('aggregate')
@@ -155,6 +159,23 @@ class BindingTest(unittest.TestCase):
         lib = ctypes.CDLL(str(self.work / 'automatic.so'))
         lib.caller.argtypes, lib.caller.restype = [ctypes.c_long], ctypes.c_long
         self.assertEqual(lib.caller(1 << 40), (1 << 40) - 20)
+
+    def test_runtime_layout_uses_separate_btf_without_changing_source_role(self):
+        # A bootstrap runtime has additional types and different source IDs.
+        # Its BTF supplies only the lease storage and service prototypes.
+        runtime = self.work / 'runtime.c'
+        runtime.write_text('struct extra { long words[37]; }; struct extra keep;\n' + SOURCE)
+        run('clang', '-O1', '-g', '-c', runtime, '-o', runtime.with_suffix('.o'))
+        run('pahole', '-J', runtime.with_suffix('.o'))
+        _, original = self.emit('wide')
+        saved = self.env.copy()
+        try:
+            self.env['EBPFOS_ROUTE_RUNTIME_BTF'] = str(runtime.with_suffix('.o'))
+            _, bootstrap = self.emit('wide')
+        finally:
+            self.env = saved
+        self.assertEqual(bootstrap['role'], original['role'])
+        self.assertEqual(bootstrap['scope_bytes'], original['scope_bytes'])
 
 
 if __name__ == '__main__':

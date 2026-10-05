@@ -15,6 +15,7 @@ PASSES = {
     'route_slot': 'function_route/route_slot.cpp',
     'route_publish': 'function_route/route_publish.cpp',
     'route_binding': 'function_route/route_binding.cpp',
+    'route_globals': 'function_route/route_globals.cpp',
     'btf_types': 'btf_type_pass.cpp',
 }
 
@@ -79,6 +80,8 @@ def prepare(args):
              'passes': 'p-loop-iterators,p-loop-steps,verify'},
             {'stage': 'link', 'plugins': [plugin('indirect')],
              'passes': 'ebpfos-indirect-dispatch,verify', 'args': ['-mtriple=bpf']},
+            {'stage': 'lower', 'plugins': [plugin('route_globals')],
+             'passes': 'ebpfos-native-globals,globaldce,verify'},
             {'stage': 'lower', 'plugins': [plugin('btf_types')],
              'passes': 'ebpfos-btf-types,verify'},
             {'stage': 'lower', 'plugins': [plugin('abi')],

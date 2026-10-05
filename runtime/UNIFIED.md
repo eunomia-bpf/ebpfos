@@ -249,8 +249,18 @@ Runtime invocation must select the verified typed export under S's native
 lease API. The compiler's JSON supplies both names and the load parameters;
 Python records those values without interpreting the signature. Preparation
 also builds the C++ native binding pass for the matching kernel build. See
-the [S/I integration contract](README.md#typed-export-integration-contract).
+the [typed-export proposal](README.md#compiler-proposal-for-native-typed-exports)
+and [S's implemented interface](README.md#implemented-btf-marshalling-interface-s).
 The guest command remains unset until that kernel interface lands.
+
+The prepared recipe runs `ebpfos-native-globals,globaldce,verify` after
+indirect lowering and before V's BTF recovery and private ABI/constant-table
+lowering. Its matching-image symbol table and binary BTF come from the
+existing compiler environment. The C++ pass imports live native storage
+through `.ksyms`, retaining its source types; it does not replace mutable
+kernel state with BPF initializer copies. Compiler-owned maps/counters and
+licenses remain component storage. This step repairs ELF/BTF emission;
+kernel symbol resolution and verifier authority are measured later.
 
 ```sh
 nice -n 10 python3 runtime/prepare_unified.py \
@@ -486,3 +496,50 @@ landed. **Accepted, loaded, running, exercised, compiled calls, fallbacks and
 output equality remain unmeasured for the unified cohort.** Native compiler
 baseline **778 -> 784 (+6)** in the typed load form; historical diagnostic
 composed count **31 -> 31**, with no new KVM execution claim.
+
+## Standard subprogram text and live global imports, 2026-10-05
+
+The next prepared snapshot is `46662a6d` (13 C++ plugins, LLVM 18.1.3).
+It includes I's `.text` export placement (`fbf1d53a`), live native-global
+import pass (`d02a7f66`) and V's committed pointer-kind preservation.
+The driver reuses the same 1,031 cut units and emits each object's native
+export and tracing load root together. No source/IR text recognition or
+post-codegen repair is used.
+
+Compiler outcomes are exactly unchanged: **784 built / 205 codegen / 40 entry /
+two lower / zero link / zero final ABI failures**. The complete paired table
+has no first-stage changes. Host libbpf opening changes **0 -> 784**, all with
+exactly one load entry. The former 681 export-section, 68 native-global
+relocation and 35 missing-extern-BTF first failures are absent. I's C audit
+opens these actual objects without loading, rewriting or executing them.
+
+Two R integration fixtures check the full compiler sequence: the 64-bit
+result object now opens with libbpf, and a native-global fixture changes from
+the observed `-4005` relocation failure to an extern `.ksyms` import that
+opens. Its cut bitcode remains byte-identical. These are host format tests,
+not stock-verifier admission or KVM execution.
+
+Raw `results/r-unified-export-text-20261005/` contains complete compiler
+outcomes, paired comparison, effective recipe/revision, program-entry JSON,
+host-open table/summary and original diagnostics. Finished large logs are
+`.log.gz`. Shared cut inputs stay in place because another lane reads them.
+The 784 exact ELF outputs are retained as a 217 MiB build archive; `tar -d`
+compared it with the loose outputs before they were removed for disk space.
+Restore them before any subsequent object audit or guest launch:
+
+```sh
+tar -xzf .build/r-f696-route/unified/objects.tar.gz -C .build/r-f696-route/unified
+```
+
+S's BTF marshalling interface has landed, but it is distinct from I's native
+typed-export lease proposal. The corresponding `typed_enter`/`typed_exit`,
+export selection and fault integration still do not exist in the pinned
+kernel; I's context emitter remains the narrow scalar form. Calling this
+tracing load root through S's context entry would discard its native result.
+No compatible unified guest command is configured.
+
+**Accepted, loaded, running, exercised, compiled calls, fallbacks and output
+equality remain unmeasured.** This round moves object opening **0 -> 784** and
+compiled count **784 -> 784**. The native ABI reference remains 778, and the
+historical diagnostic composed count remains **31 -> 31**, with no new KVM
+claim.

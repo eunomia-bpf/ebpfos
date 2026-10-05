@@ -64,7 +64,12 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
     if (!records || !records->getNumOperands()) return PreservedAnalyses::all();
     const char *path=std::getenv("EBPFOS_ROUTE_BTF");
     if (!path) report_fatal_error("typed_binding_requires_matching_btf");
-    ebpfos::BTF btf(path);if (!btf.data) report_fatal_error(Twine(btf.error));
+    // Entry/source types use the canonical image. Runtime layout can come
+    // from the bootstrap image that first adds L1, before native bindings
+    // are emitted. Role identity must not change between those two builds.
+    const char *runtimePath=std::getenv("EBPFOS_ROUTE_RUNTIME_BTF");
+    ebpfos::BTF btf(runtimePath ? runtimePath : path);
+    if (!btf.data) report_fatal_error(Twine(btf.error));
     auto scopes=btf.find(BTF_KIND_STRUCT,"ebpfos_component_call");
     if (scopes.size()!=1 || !btf.type(scopes.front())->size)
       report_fatal_error("typed_binding_l1_call_scope_missing");
@@ -107,6 +112,14 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       IRBuilder<> builder(begin);
       auto *scope=builder.CreateAlloca(storage,nullptr,"l1.call");scope->setAlignment(Align(8));
       auto *target=builder.CreateAlloca(pointer,nullptr,"typed.entry");
+      // A native caller can supply NULL; the stock global-function proof
+      // for an unannotated struct pointer requires a non-null argument.
+      // Preserve such calls on the original body, before running any BPF.
+      Value *nonnull=builder.getTrue();
+      for (auto &arg:bridge->args()) if (arg.getType()->isPointerTy())
+        nonnull=builder.CreateAnd(nonnull,builder.CreateICmpNE(&arg,ConstantPointerNull::get(pointer)));
+      auto *acquire=BasicBlock::Create(context,"acquire",bridge);
+      builder.CreateCondBr(nonnull,acquire,failed);builder.SetInsertPoint(acquire);
       auto *bound=builder.CreateLoad(pointer,slot);bound->setAtomic(AtomicOrdering::Acquire);bound->setAlignment(Align(8));
       auto *id=builder.CreateLoad(status,nativeId);id->setVolatile(true);
       auto *role=mdconst::extract<ConstantInt>(record->getOperand(3));
@@ -142,7 +155,8 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       report[sourceName]=json::Object{{"native_call","ebpfos_native_call_"+suffix},
         {"slot","ebpfos_slot_"+suffix},{"compiled","ebpfos_compiled_"+suffix},
         {"fallback","ebpfos_fallback_"+suffix},{"native_btf_id","ebpfos_native_btf_id_"+suffix},
-        {"native_body",original->getName()},{"scope_bytes",storage->getNumElements()}};
+        {"native_body",original->getName()},{"scope_bytes",storage->getNumElements()},
+        {"role",role->getZExtValue()}};
     }
     if (verifyModule(module,&errs())) report_fatal_error("typed_binding_invalid_ir");
     if (!automatic) outs()<<json::Value(std::move(report))<<'\n';

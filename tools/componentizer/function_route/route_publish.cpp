@@ -125,6 +125,7 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     outs()<<json::Value(json::Object{{source->getString(),json::Object{
       {"source",source->getString()},{"entry",root->getName()},{"typed_entry",name->getString()},
       {"attach_btf_id",ids.front()},{"argument_words",nativeWords},
+      {"role",mdconst::extract<ConstantInt>(record->getOperand(3))->getZExtValue()},
       {"program_type",26},{"expected_attach_type",24},{"entry_mode","typed-export"}}}})<<'\n';
     return PreservedAnalyses::none();
   }
