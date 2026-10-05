@@ -223,3 +223,20 @@ restoration snapshot also finds **0/82** paths; raw
 `results/m2-unified-export-open-20261005/r-current/report/python/`.
 The same committed C opener was used without regeneration of provider code.
 Admission/publication/BusyBox execution remain unmeasured for both rounds.
+
+The full typed-export KVM stock-load checkpoint (`46662a6d`) finds **0/82**
+deleted paths present; raw
+`results/m2-unified-typed-load-20261005/{python-start,python-final,report/python}/`.
+Python selects the completed compiler objects, copies rootfs inputs, launches
+KVM, decodes console gzip and joins actual stock verdicts. New reporting
+regexes inspect libbpf/verifier diagnostics only; no source, IR or ELF is
+produced or rewritten. The unchanged C loader calls stock libbpf, not a
+removed generator. The temporary console-frame recovery is recorded with
+its original wire log and gzip CRC checks; no verdict is invented.
+
+A new untracked `experiments/lk-component-linker/build-component.py` appeared
+in the shared checkout. Read-only inspection found compiler orchestration:
+C++ emits membership/entries, Python passes their tables to LLVM and invokes
+libbpf through its C API for a host open check. No source/IR regex producer
+or product Python generator was found in that inspected helper. M2 neither
+invoked nor modified it. No deleted generator was restored, copied or called.

@@ -24,6 +24,66 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_kernel_btf_resolution_and_permission_are_separate_stages(self):
+        rows = [row(name) for name in ("a", "b", "var", "mismatch", "denied", "loaded")]
+        rows.append(row("compiler_failed", "entry", "unsupported"))
+        diagnostics = {
+            "a": "libbpf: extern (func ksym) 'component_fault': not found in kernel or module BTFs",
+            "b": "libbpf: extern (func ksym) 'component_fault': not found in kernel or module BTFs",
+            "var": "libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF",
+            "mismatch": "libbpf: extern (var ksym) 'live_state': incompatible types",
+            "denied": "calling kernel function effect_atomic is not allowed"}
+        loads = [{"function": name, "accepted": "0", "failure": "loader_failure",
+                  "detail": detail} for name, detail in diagnostics.items()]
+        loads.append({"function": "loaded", "accepted": "1", "failure": ""})
+        names = [r["function"] for r in rows]
+        outcomes, summary = REPORT["stock_checkpoint"](rows, names, loads, LOG + "F_GUEST_END\n")
+        self.assertEqual([r["first_failure_stage"] for r in outcomes],
+                         ["resolve", "resolve", "resolve", "resolve", "load", "", "entry"])
+        self.assertEqual(outcomes[0]["first_failure"], "missing_extern_function_btf")
+        self.assertEqual(outcomes[2]["first_failure"], "missing_extern_variable_btf")
+        self.assertEqual(outcomes[3]["first_failure"], "extern_btf_type_mismatch")
+        self.assertEqual(outcomes[0]["detail"], diagnostics["a"])
+        self.assertEqual(summary["import_hubs"][0],
+                         {"callee": "component_fault", "functions": 2,
+                          "failure": "missing_extern_function_btf"})
+        self.assertEqual(summary["import_rejections"], 1)
+        self.assertEqual(summary["stock_loaded"], 1)
+        self.assertIsNone(summary["running"])
+        previous, old_summary = REPORT["checkpoint"](rows, names)
+        _, movement = REPORT["compare_rounds"](outcomes, summary, previous, old_summary)
+        self.assertEqual(movement["compiler_candidates_after"], 6)
+        self.assertEqual(movement["compiler_gained"], [])
+        self.assertEqual(movement["compiler_lost"], [])
+        self.assertIn("Native kfunc permission rejections: 1", REPORT["render"](summary, "test", "raw"))
+
+    def test_missing_entry_btf_is_not_a_verifier_rejection(self):
+        message = "libbpf: prog 'entry': failed to find kernel BTF type ID of target function"
+        self.assertEqual(REPORT["load_failure"]("loader_failure", message),
+                         ("resolve", "missing_entry_btf"))
+        self.assertEqual(REPORT["load_failure"]("pointer_type", "R1 type=scalar expected=fp"),
+                         ("load", "pointer_type"))
+
+    def test_verifier_diagnostics_split_the_other_class_without_changing_stage(self):
+        messages = {
+            "arg#0 reference type('UNKNOWN ') size cannot be determined: -22": "btf_argument_type_incomplete",
+            "Global function entry() return value not void or scalar. Only those are supported.": "global_result_type_unsupported",
+            "Arg#0 type STRUCT in entry() is not supported yet.": "global_argument_type_unsupported",
+            "R3 type=scalar expected=fp": "scalar_for_pointer_argument",
+            "R6 invalid mem access 'mem_or_null'": "nullable_pointer_access"}
+        rows = [row(str(i)) for i in range(len(messages))]
+        loads = [{"function": str(i), "accepted": "0", "failure": "other_verifier_or_interleaved",
+                  "detail": message} for i, message in enumerate(messages)]
+        outcomes, summary = REPORT["stock_checkpoint"](
+            rows, [r["function"] for r in rows], loads, LOG + "F_GUEST_END\n")
+        self.assertEqual([r["first_failure"] for r in outcomes], list(messages.values()))
+        self.assertEqual([r["detail"] for r in outcomes], list(messages))
+        self.assertEqual({r["first_failure_stage"] for r in outcomes}, {"load"})
+        self.assertEqual(summary["stock_loaded"], 0)
+        self.assertIsNone(summary["running"])
+        self.assertEqual(REPORT["load_failure"]("other_verifier_or_interleaved", "unknown diagnostic"),
+                         ("load", "other_verifier_or_interleaved"))
+
     def test_host_open_stops_before_stock_load(self):
         rows = [row("opened"), row("rejected"), row("not_tested"),
                 row("compiler_failed", "codegen", "bad_register")]

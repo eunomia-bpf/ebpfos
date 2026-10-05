@@ -15,7 +15,7 @@ from guest_results import enabled_from_log
 
 ROOT = LANE.parents[1]
 
-STAGES = ("extract", "entry", "slot", "lower", "entry_abi", "codegen", "link", "open", "load",
+STAGES = ("extract", "entry", "slot", "lower", "entry_abi", "codegen", "link", "open", "resolve", "load",
           "substitute", "workload")
 
 
@@ -103,6 +103,45 @@ def import_hubs(outcomes, inventory, bindings):
                                         key=lambda item: (-len(item[1]), item[0]))]
 
 
+def load_failure(failure, detail):
+    """Split kernel-BTF resolution from verifier failures using loader diagnostics."""
+    missing = re.search(r"libbpf: extern \((func|var) ksym\) '[^']+': not found", detail)
+    if missing:
+        return "resolve", "missing_extern_" + ("function" if missing[1] == "func" else "variable") + "_btf"
+    if detail.startswith("libbpf: extern ") and "incompatible" in detail:
+        return "resolve", "extern_btf_type_mismatch"
+    if "failed to find kernel BTF type ID" in detail:
+        return "resolve", "missing_entry_btf"
+    if failure == "other_verifier_or_interleaved":
+        if re.match(r"arg#\d+ reference type\(", detail) and "size cannot be determined" in detail:
+            return "load", "btf_argument_type_incomplete"
+        if detail.startswith("Global function ") and "return value not void or scalar" in detail:
+            return "load", "global_result_type_unsupported"
+        if re.match(r"Arg#\d+ type \w+ in ", detail) and "not supported yet" in detail:
+            return "load", "global_argument_type_unsupported"
+        if re.match(r"R\d+ type=scalar expected=fp", detail):
+            return "load", "scalar_for_pointer_argument"
+        if re.match(r"R\d+ invalid mem access 'mem_or_null'", detail):
+            return "load", "nullable_pointer_access"
+    return "load", failure
+
+
+def load_import_hubs(outcomes):
+    """Rank failed import targets from actual kernel-BTF/permission diagnostics."""
+    roots = {}
+    for row in outcomes:
+        if row["first_failure_stage"] not in ("resolve", "load"):
+            continue
+        target = re.search(r"libbpf: extern \(func ksym\) '([^']+)': not found|"
+                           r"calling kernel function (\w+) is not allowed", row["detail"])
+        if target:
+            key = (target[1] or target[2], row["first_failure"])
+            roots.setdefault(key, set()).add(row["function"])
+    return [{"callee": callee, "functions": len(names), "failure": failure}
+            for (callee, failure), names in sorted(roots.items(),
+                                                   key=lambda item: (-len(item[1]), item[0]))]
+
+
 def compare_rounds(outcomes, summary, previous, previous_summary):
     """Compare the same roots; unknown build or execution counts stay unknown."""
     before = {row["function"]: row for row in previous}
@@ -130,7 +169,7 @@ def compare_rounds(outcomes, summary, previous, previous_summary):
         if any(row.get("pending_stage") == "build" for row in rows):
             return None
         return {row["function"] for row in rows if not row["first_failure_stage"] or
-                row["first_failure_stage"] in ("open", "load", "substitute", "workload")}
+                row["first_failure_stage"] in ("open", "resolve", "load", "substitute", "workload")}
     old_candidates, new_candidates = candidates(previous), candidates(outcomes)
     comparable = old_candidates is not None and new_candidates is not None
     movement = {"changed_functions": len(changes),
@@ -235,13 +274,19 @@ def stock_checkpoint(rows, names, loads, log):
         if load["accepted"] == "1":
             row["pending_stage"] = "substitute"
         elif load["accepted"] == "0" and load["failure"]:
-            row.update(first_failure_stage="load", first_failure=load["failure"],
-                       detail=load.get("detail", ""), pending_stage="")
+            detail = load.get("detail", "")
+            stage, failure = load_failure(load["failure"], detail)
+            row.update(first_failure_stage=stage, first_failure=failure,
+                       detail=detail, pending_stage="")
         else:
             raise ValueError("stock load needs a verdict and rejection class: " + name)
     summary.update(stock_loaded=sum(r["pending_stage"] == "substitute" for r in outcomes),
                    pending_guest=sum(r["pending_stage"] == "load" for r in outcomes),
                    pending_substitution=sum(r["pending_stage"] == "substitute" for r in outcomes),
+                   import_rejections=sum("calling kernel function " in r["detail"] and
+                                         "is not allowed" in r["detail"] for r in outcomes
+                                         if r["first_failure_stage"] == "load"),
+                   import_hubs=load_import_hubs(outcomes),
                    clusters=failure_clusters(outcomes))
     return outcomes, summary
 
@@ -350,8 +395,10 @@ def render(summary, revision, raw):
                   "| --- | ---: | --- |"]
         for hub in hubs[:5]:
             lines.append(f"| {hub['callee']} | {hub['functions']} | {hub['failure']} |")
-        lines += ["", "Unavailable-import hubs can overlap and lie in transitive closures; "
+        lines += ["", "Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; "
                   f"full table `{raw}/import-hubs.tsv`."]
+    if "import_rejections" in summary:
+        lines += ["", f"Native kfunc permission rejections: {summary['import_rejections']} load cases."]
     if summary["running"] is None:
         evidence = ("Stock loads measured; substitution and execution are unmeasured."
                     if "stock_loaded" in summary else
@@ -463,8 +510,10 @@ def main():
         with args.cut_functions.open(newline="") as stream:
             inventory = list(csv.DictReader(stream, delimiter="\t"))
         with args.cut_bindings.open(newline="") as stream:
-            summary["import_hubs"] = import_hubs(
-                outcomes, inventory, csv.DictReader(stream, delimiter="\t"))
+            summary["import_hubs"] = sorted(summary.get("import_hubs", []) + import_hubs(
+                outcomes, inventory, csv.DictReader(stream, delimiter="\t")),
+                key=lambda item: (-item["functions"], item["callee"]))
+    if "import_hubs" in summary:
         with (args.out / "import-hubs.tsv").open("w", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=("callee", "functions", "failure"),
                                     delimiter="\t", lineterminator="\n")

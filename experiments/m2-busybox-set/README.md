@@ -44,7 +44,7 @@ The table has one row for every name in [canonical-executed.tsv](canonical-execu
 | `first_failure` | Stable failure class, or empty when the stage is empty |
 | `detail` (optional) | Concrete diagnostic retained per function |
 
-Stages are `extract`, `entry`, `slot`, `lower`, `link`, `entry_abi`, `codegen`, `open`, `load`, `substitute`
+Stages are `extract`, `entry`, `slot`, `lower`, `link`, `entry_abi`, `codegen`, `open`, `resolve`, `load`, `substitute`
 and `workload`. Entry/signature failures stay in the denominator. The producer
 classifies failures from their real diagnostics, including opcode or section
 conventions when relevant. Per-function reasons stay in the raw outcome table.
@@ -113,6 +113,15 @@ verdicts or verdicts for functions that did not compile in that build.
 Comparisons report a stock-load delta only when both compiler and load
 checkpoints are complete. Partial admissions cannot become a complete count
 or an execution delta.
+`resolve` records missing kernel BTF imports, incompatible extern types or a
+missing typed-entry target. These occur before instruction verification and
+stay separate from `load` rejections. The reporter derives that stage from
+the retained libbpf diagnostic, groups function/variable imports separately,
+and ranks missing function and forbidden-kfunc targets by failed roots.
+Known global-call, argument-type and nullable-access verifier diagnostics
+split the broad `other_verifier_or_interleaved` class; unknown messages retain
+that class and every original diagnostic remains in `detail`. Stock reports
+also record the number of native kfunc permission rejections.
 
 For a C libbpf host-open audit, add `--host-opens opens.tsv` to
 `--checkpoint`. Its columns are `function`, `opened` (`0` or `1`),
