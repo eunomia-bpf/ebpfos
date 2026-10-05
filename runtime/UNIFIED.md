@@ -635,3 +635,27 @@ calls / zero fallbacks / identical BusyBox stdout**. Per-function counters,
 first-stage clusters and the exact executed image are documented in
 [NATIVE-COHORT.md](NATIVE-COHORT.md). Earlier sections describe historical
 rounds and do not replace this measurement.
+
+## One native-bound round command
+
+A prepared typed-export configuration can now drive the complete round:
+
+```sh
+nice -n 10 python3 runtime/run_native_round.py \
+  --config .build/r-ROUND/config.json --work .build/r-ROUND \
+  --out results/r-unified-ROUND --btf-tool .build/r-ROUND/compiler/cut-authority
+```
+
+The command invokes native ABI emission, normal native Kbuild with the C++
+entry/binding/registry passes, runtime metadata refresh, full cohort cut and
+BPF build, all-object stock admission, then exact-object composition and
+reporting. Native source configuration and runtime configuration are retained
+separately under the reused work directory. `round-summary.json` records the
+all-object load-attempt count as well as the admitted-object reload and
+composition counts. The report retains every root's first end-to-end stage.
+Python invokes compiler and loader commands; it derives no signature or code.
+
+The composed C driver reports the compiled and fallback counters it actually
+reads. It omits the executed-call denominator and native-import count because
+this runner does not collect them; the reporter preserves absent counters as
+unknown instead of inventing zero.

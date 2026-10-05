@@ -164,7 +164,7 @@ int main(int argc, char **argv)
     }
     int equal = !system("/bin/busybox cmp /tmp/native.out /tmp/composed.out");
     printf("COMPOSED_RESULT substituted=%u exercised=%u compiled_calls=%llu fallbacks=%llu "
-           "first_divergence=%d trace_calls=0 native_imports=0\n", substituted, exercised,
+           "first_divergence=%d\n", substituted, exercised,
            (unsigned long long)calls, (unsigned long long)fallbacks, equal ? -1 : 0);
     for (unsigned i = 0; i < count; i++) {
         if (providers[i].admission >= 0) close(providers[i].admission);

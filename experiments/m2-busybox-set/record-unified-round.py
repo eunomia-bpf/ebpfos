@@ -424,8 +424,8 @@ def summarize(rows, names, log):
         "guest_substituted": len(installed),
         "exercised": int(result["exercised"]),
         "compiled_calls": int(result["compiled_calls"]),
-        "trace_calls": int(result["trace_calls"]),
-        "native_imports": int(result["native_imports"]),
+        "trace_calls": int(result["trace_calls"]) if "trace_calls" in result else None,
+        "native_imports": int(result["native_imports"]) if "native_imports" in result else None,
         "first_divergence": int(result["first_divergence"]),
         "workload_ok": workload_ok,
         "clusters": clusters,
@@ -584,8 +584,9 @@ def main():
         parser.error("--cut-functions and --cut-bindings are used together")
     if args.stock_loads and not args.stock_log:
         parser.error("--stock-loads requires --stock-log")
-    if args.stock_log and (not args.checkpoint or (not args.stock_loads and not args.build)):
-        parser.error("--stock-log requires --checkpoint and --stock-loads or --build")
+    if args.stock_log and (not (args.checkpoint or args.guest_log) or
+                           (not args.stock_loads and not args.build)):
+        parser.error("--stock-log requires --checkpoint or --guest-log and --stock-loads or --build")
     if args.host_opens and (not args.checkpoint or args.stock_log):
         parser.error("--host-opens requires --checkpoint without --stock-log")
     if args.project_build and (not args.build or not args.checkpoint or
@@ -613,6 +614,10 @@ def main():
         else:
             loads, pending = stock_verdicts(build, log)
         outcomes, summary = stock_checkpoint(rows, names, loads, log)
+        if args.guest_log:
+            stock_loaded = summary["stock_loaded"]
+            outcomes, summary = summarize(outcomes, names, args.guest_log.read_text(errors="replace"))
+            summary["stock_loaded"] = stock_loaded
         summary.update(console_recovery=recovery, unparsed_stock_cases=pending)
         summary["stock_guest_log"] = str(args.stock_log.resolve())
     elif args.checkpoint:

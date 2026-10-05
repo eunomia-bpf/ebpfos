@@ -28,6 +28,29 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_stock_then_composed_join_preserves_observed_fallback(self):
+        rows = [row("running"), row("load_failed")]
+        names = ["running", "load_failed"]
+        loads = [{"function": name, "accepted": "1", "failure": "", "detail": ""}
+                 for name in names]
+        checkpoint, _ = REPORT["stock_checkpoint"](rows, names, loads,
+            "smp: Brought up 1 node, 4 CPUs\nF_GUEST_END\n")
+        log = LOG.replace("fallback=0", "fallback=2").replace("fallbacks=0", "fallbacks=2")
+        outcomes, summary = REPORT["summarize"](checkpoint, names, log)
+        self.assertEqual(summary["running"], 0)
+        self.assertEqual(outcomes[0]["first_failure_stage"], "workload")
+        self.assertEqual(outcomes[0]["first_failure"], "native_fallback")
+
+    def test_missing_optional_counters_are_unknown_not_zero(self):
+        log = LOG.replace(" native_imports=0 trace_calls=10", "")
+        _, summary = REPORT["summarize"]([row("running"), row("load_failed")],
+                                        ["running", "load_failed"], log)
+        self.assertIsNone(summary["trace_calls"])
+        self.assertIsNone(summary["native_imports"])
+        self.assertEqual(summary["compiled_calls"], 3)
+        self.assertIn("executed-call share unmeasured",
+                      REPORT["render"](summary, "fixture", "raw"))
+
     def test_composed_round_keeps_missing_call_denominator_unknown(self):
         names = ["running", "denied"]
         _, summary = REPORT["summarize"](

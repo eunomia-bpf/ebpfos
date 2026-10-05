@@ -1,5 +1,8 @@
 # Generic native cohort owner
 
+Latest measurement: [5ed round](#latest-completed-round-5ed9fab6c-2026-10-05),
+**11 clean running / 12 bound / 12 exercised**, with 17 counted fallbacks.
+
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
 resolved native BTF ID and source role. Weak/strong records share a COMDAT;
@@ -130,3 +133,80 @@ This resumed composition encountered map-info `EFAULT`, then a held quiesce
 session (`EBUSY` on the next root), before the third attempt completed.
 The retained driver fixes both generic control operations; preceding failed
 logs remain in `composed-before-info-reset/` and `composed-before-resume/`.
+
+## Latest completed round: 5ed9fab6c, 2026-10-05
+
+`run_native_round.py` drives the whole round from one prepared recipe: native
+ABI, native Kbuild, actual-image metadata, full cut, one BPF build, stock
+admission of every object, composition of every admission and reporting.
+Frozen source pin `/workspaces/canonical/20261005-5ed9fab6c/` contains **993
+functions / 106,551 trace events**; LLVM 18.1.3 / C++ snapshot `82dea67e`.
+I's identity resolver landed after extraction started and is not included in
+this frozen recipe. Newer pins and compiler changes require another round.
+
+Actual executed image:
+`.build/r-5ed-route/native/kernel-build/arch/x86/boot/bzImage`, SHA-256
+`9a64073c50455026d8368705c0f8bd7652c2c3b62d93c3ca803075d427bcd876`.
+Its source kernel revision is `5ed9fab6cc7b45326e5c9968207a7a4ec5173f55`;
+it includes the LLVM native bindings and generic owner. Source pin image
+`26adb9bd…` is an input, not this executed instrumented image. Runtime
+metadata comes from the latter; source ABI and cohort remain frozen.
+
+| Measurement | Functions / calls |
+|---|---:|
+| Cohort | 993 |
+| Built / stock load attempts | 730 / 730 |
+| Stock admitted / exact-object reload | 12 / 12 |
+| Bound / exercised | 12 / 12 |
+| Clean end-to-end running (no native fallback) | **11** |
+| Compiled calls across all bound providers | 1,241 |
+| Native fallbacks | 17 |
+| BusyBox stdout identical to native | yes |
+
+Both completed guests used real **four-vCPU / 3 GiB KVM** and the same actual
+image. The workload is the shell/cat command above; captured outputs compare
+identically (`first_divergence=-1`, `COMPOSED_GUEST_EXIT 0`, `F_GUEST_END`).
+All bindings were cleared and roots drained/resumed. Every admitted object
+was bound; none was excluded to obtain output equality.
+
+| Function | Compiled calls | Native fallbacks |
+|---|---:|---:|
+| __accumulate_pelt_segments | 10 | 0 |
+| __x64_sys_rseq | 4 | 0 |
+| arch_cpu_idle_exit | 103 | 0 |
+| arch_scale_freq_tick | 160 | 0 |
+| fault_in_kernel_space | 228 | 0 |
+| irq_fpu_usable | 2 | 0 |
+| is_mergeable_anon_vma | 5 | 0 |
+| mm_free_global_asid | 6 | 0 |
+| rcu_is_cpu_rrupt_from_idle | 622 | 0 |
+| sigaction_compat_abi | 2 | **17** |
+| special_mapping_close | 18 | 0 |
+| vruntime_eligible | 81 | 0 |
+
+`sigaction_compat_abi` remains a workload-stage `native_fallback` failure,
+excluded from the clean running count despite two compiled calls. The raw
+run establishes fallback and output equality, not the cause of its faults.
+Counter windows include background/control calls. This runner measures no
+trace denominator or native-import count: those fields are now absent from
+the C protocol and unknown in the report. This is no general correctness or
+fault-injection proof.
+
+First end-to-end stages: **11 running / 409 verifier / 308 resolve / 141
+codegen / 65 entry / 45 link / 11 extract / 2 lower / 1 workload**, totaling
+993. No object fails ELF opening. Leading classes: missing extern variable
+BTF 297, native kfunc permission 216, other/interleaved verifier 85,
+typed-container offsets 46. All diagnostics are retained.
+
+Raw `results/r-unified-5ed-20261005/`: complete `build.tsv`, `stock-loads.tsv`,
+`guest.log`, `composed/guest.log`, actual guest commands/image hashes,
+`round-summary.json`, `first-stage-counts.json` and `report/summary.json`.
+The final report was replayed from completed logs after fixing a double
+workload join: stock admission now advances to composition once, retaining
+observed fallback failures. No VM retry or verdict change. Forty-six reporting
+regressions pass; the exact full round exercised the orchestration command.
+The restoration snapshot found zero of the 82 removed Python paths present.
+
+**Measured movement: clean unified running 10 -> 11; bound 10 -> 12;
+compiled 743 -> 730; admitted 10 -> 12.** Cohort, image and compiler changed
+from c58, so these are successive measurements rather than paired gains.
