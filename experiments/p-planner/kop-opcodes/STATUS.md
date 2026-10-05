@@ -1690,3 +1690,40 @@ Fresh paired canonical form and ready records are identical; this landing
 changes no source eligibility. No full canonical admission or composed run
 was repeated. Measured BusyBox movement: **roots unblocked +0,
 admissions +0, composed functions +0**.
+
+## Adjacent CR3 reload consumes the shared MC catalog (2026-10-05)
+
+The CR3 reload binder's write side now selects RELOAD_CR3 through the shared
+C++ `bindMCInstruction` catalog, using the live parser context. Only the
+validated scratch source register is normalized to RAX; the destination's
+encoding selects the reviewed descriptor. The immediately preceding CR3
+read, same-block adjacency and sole-use requirements remain. The `cr3`
+assembly-text prefilter is removed. No descriptor or kernel data changed;
+no deleted Python generator was restored or called.
+
+Sixteen host tests pass: fifteen data/intrinsic tests and the existing
+adjacent-reload regression. The new test checks readiness/lowering agreement
+and retains scalar-selected CR3 writes, CR4 writes, wrong scratch registers,
+extra instructions and shared read values as unbound source operations.
+Missing reload IDs leave the pair intact.
+
+The actual C fixture now includes an adjacent current-CR3 read/write and a
+subsequent CR3 read. It lowers with `changed=18 unmapped=0`, passes stock
+verification and executes 64 times (16 per CPU) in four-vCPU KVM. JIT bytes
+match all fourteen native sequences, including one complete reload recipe
+and two separate CR3 reads; the longest-match counter consumes the read
+inside the reload recipe. The observed CR3 afterward equals its value before
+the pair in every execution. This is bounded evidence for the current-value
+reload, not a proof or authorization for arbitrary MMU transitions. Existing
+timestamp, AUX, RDSEED, RFLAGS and CR-state observations pass. The
+scalar-address cache fixture remains rejected before execution
+(`R1 type=scalar expected=fp`, load rc -13).
+
+Raw compiler inputs, tests, compressed paired canonical form/ready records,
+compiled object and guest output: `results/q-kop-reload-cr3-catalog-20261005/`.
+Compiler LLVM 18.1.3; unchanged Linux 7.1.8+ image SHA-256:
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+Fresh paired canonical form and ready records are identical; this landing
+changes no source eligibility. No full canonical admission or composed run
+was repeated. Measured BusyBox movement: **roots unblocked +0,
+admissions +0, composed functions +0**.

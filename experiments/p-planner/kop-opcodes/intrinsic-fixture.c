@@ -8,7 +8,7 @@ static void *(*bpf_map_lookup_elem)(const void *, const void *) =
     (void *)BPF_FUNC_map_lookup_elem;
 
 struct intrinsic_result {
-  __u64 first, serial, last, seed, cr0, cr2, cr3, cr4, flags, asm_seed;
+  __u64 first, serial, last, seed, cr0, cr2, cr3, cr4, flags, asm_seed, cr3_after_reload;
   __u32 aux, completed, seed_valid, asm_seed_valid;
 };
 
@@ -41,6 +41,10 @@ int intrinsic_fixture(void *context)
   __asm__ __volatile__("mov %%cr2,%0" : "=r"(out->cr2));
   __asm__ __volatile__("mov %%cr3,%0" : "=r"(out->cr3));
   __asm__ __volatile__("mov %%cr4,%0" : "=r"(out->cr4));
+  unsigned long current_cr3;
+  __asm__ __volatile__("mov %%cr3,%0" : "=r"(current_cr3));
+  __asm__ __volatile__("mov %0,%%cr3" :: "r"(current_cr3) : "memory");
+  __asm__ __volatile__("mov %%cr3,%0" : "=r"(out->cr3_after_reload));
   __asm__ __volatile__("invlpg (%0)" :: "r"(0ULL) : "memory");
   __builtin_ia32_clflush(out);
   __builtin_ia32_clflushopt(out);

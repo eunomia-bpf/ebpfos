@@ -433,6 +433,71 @@ define { i64, i32 } @fixture() {
             self.assertIn('call { i64, i32 } @llvm.x86.rdseed.64()',
                           run('p-x86-lower', 'non-x86.ll'))
 
+    def test_reload_cr3_catalog_requires_the_adjacent_unshared_read(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+define void @direct() {
+  %cr = call i64 asm sideeffect "mov %cr3,$0", "=r"()
+  call void asm sideeffect "mov $0,%cr3", "r,~{memory}"(i64 %cr)
+  ret void
+}
+define void @cr4_write() {
+  %cr = call i64 asm sideeffect "mov %cr3,$0", "=r"()
+  call void asm sideeffect "mov $0,%cr4", "r,~{memory}"(i64 %cr)
+  ret void
+}
+define void @wrong_register() {
+  %cr = call i64 asm sideeffect "mov %cr3,$0", "=r"()
+  call void asm sideeffect "mov %rax,%cr3", "r,~{memory}"(i64 %cr)
+  ret void
+}
+define void @extra_write() {
+  %cr = call i64 asm sideeffect "mov %cr3,$0", "=r"()
+  call void asm sideeffect "mov $0,%cr3; nop", "r,~{memory}"(i64 %cr)
+  ret void
+}
+define i64 @shared_read() {
+  %cr = call i64 asm sideeffect "mov %cr3,$0", "=r"()
+  call void asm sideeffect "mov $0,%cr3", "r,~{memory}"(i64 %cr)
+  ret i64 %cr
+}
+define void @scalar_write(i64 %input) {
+  call void asm sideeffect "mov $0,%cr3", "r,~{memory}"(i64 %input)
+  ret void
+}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-reload-cr3-catalog-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            module.write_text(source)
+            table = out/'table.tsv'
+            table.write_text('')
+            env = {key:value for key,value in os.environ.items()
+                   if not key.startswith('P_X86_KOP_')}
+            env.update(P_X86_TABLE=str(table), P_X86_RECORD=str(out/'forms.tsv'),
+                       P_X86_READY_RECORD=str(out/'ready.tsv'))
+            def run(passes, name):
+                output = out/name
+                result = subprocess.run(['opt', '-load-pass-plugin='+str(PLUGIN),
+                                         '-passes='+passes+',verify', '-S', str(module),
+                                         '-o', str(output)], env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return output.read_text()
+            self.assertNotIn('.byte 0x85,0x40', run('p-x86-lower', 'unbound.ll'))
+            env['P_X86_KOP_RELOAD_CR3_BTF_ID'] = '130'
+            run('p-x86-inventory', 'inventory.ll')
+            self.assertEqual([row.split('\t',1)[0] for row in
+                              (out/'ready.tsv').read_text().splitlines()], ['0','1'])
+            lowered = run('p-x86-lower', 'lowered.ll')
+            self.assertEqual(lowered.count('.byte 0x85,0x40'), 1)
+            direct = lowered.split('@direct()',1)[1].split('\n}',1)[0]
+            self.assertNotIn('mov %cr3', direct)
+            self.assertNotIn('mov $0,%cr3', direct)
+            for name in ['cr4_write','wrong_register','extra_write','shared_read','scalar_write']:
+                body = lowered.split('@'+name+'(',1)[1].split('\n}',1)[0]
+                self.assertNotIn('.byte 0x85,0x40', body)
+                self.assertIn('asm sideeffect "mov ', body)
+
     def test_rdseed_asm_catalog_preserves_value_and_carry_contract(self):
         source = '''
 target triple = "x86_64-pc-linux-gnu"

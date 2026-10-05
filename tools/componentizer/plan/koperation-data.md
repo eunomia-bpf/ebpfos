@@ -107,7 +107,9 @@ reserved bit 1; the fixture makes no assumption about the interrupt flag.
 Both the RDSEED intrinsic and assembly value/carry form execute through the
 same recipe, with separate reported success counts. Native byte
 matches consume the longest complete recipe, so CLFLUSHOPT's CLFLUSH suffix
-is not counted twice. It neither
+and the CR3 read inside the reload recipe are not counted twice. The fixture
+also performs an adjacent current-CR3 read/write and checks the observed CR3
+afterward. It neither
 rewrites the ELF nor substitutes hand-built BPF for the compiled fixture.
 
 The pass also walks its input module and emits `intrinsic-opcodes.tsv` for
@@ -163,6 +165,14 @@ selects the shared RDSEED64 recipe. Narrow operands/results, RDRAND, wrong
 flag outputs or destination registers, unexpected inputs and extra
 instructions remain unbound. The initialized byte output slot, aggregate
 reconstruction and existing L1 RDSEED feature guard are unchanged.
+
+The adjacent CR3 reload binder uses the shared register-ABI helper on its
+write instruction. Only the validated scratch source register is normalized
+to RAX in an MCInst copy; the encoded control-register destination selects
+RELOAD_CR3. The source contract still requires an immediately preceding CR3
+read whose value has no other use. A scalar-selected page table, CR4 write,
+wrong scratch source, shared read or extra instruction cannot bind this
+recipe. The binder no longer uses a `cr3` assembly-text prefilter.
 
 For a built-in snapshot with this header, `whole_kernel/run.py` now runs
 `p-x86-koperation-data,verify` on the input module automatically, placing the

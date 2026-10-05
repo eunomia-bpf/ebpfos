@@ -15,7 +15,7 @@ typedef uint8_t u8;
 #include "koperation_opcode.generated.h"
 
 struct intrinsic_result {
-  uint64_t first, serial, last, seed, cr0, cr2, cr3, cr4, flags, asm_seed;
+  uint64_t first, serial, last, seed, cr0, cr2, cr3, cr4, flags, asm_seed, cr3_after_reload;
   uint32_t aux, completed, seed_valid, asm_seed_valid;
 };
 
@@ -38,14 +38,14 @@ static int emit_ids(const char *path)
   struct btf *btf = btf__parse(path, NULL);
   const char *keys[] = {"RDTSC", "RDTSCP", "COMPILER_BARRIER",
                          "CLFLUSH", "CLFLUSHOPT", "CLWB", "RDSEED64",
-                         "READ_CR0", "READ_CR2", "READ_CR3", "READ_CR4", "INVLPG", "PUSHF64"};
+                         "READ_CR0", "READ_CR2", "READ_CR3", "READ_CR4", "INVLPG", "PUSHF64", "RELOAD_CR3"};
   const char *names[] = {"bpf_ebpfos_kop_rdtsc", "bpf_ebpfos_kop_rdtscp",
                          "bpf_ebpfos_kop_compiler_barrier", "bpf_ebpfos_kop_clflush",
                          "bpf_ebpfos_kop_clflushopt", "bpf_ebpfos_kop_clwb",
                          "bpf_ebpfos_kop_rdseed64", "bpf_ebpfos_kop_read_cr0",
                          "bpf_ebpfos_kop_read_cr2", "bpf_ebpfos_kop_read_cr3",
                          "bpf_ebpfos_kop_read_cr4", "bpf_ebpfos_kop_invlpg",
-                         "bpf_ebpfos_kop_pushf64"};
+                         "bpf_ebpfos_kop_pushf64", "bpf_ebpfos_kop_reload_cr3"};
   if (!btf || libbpf_get_error(btf)) return 1;
   for (unsigned i = 0; i < sizeof(keys)/sizeof(keys[0]); ++i) {
     int id = btf__find_by_name_kind(btf, names[i], BTF_KIND_FUNC);
@@ -74,9 +74,9 @@ static int check_jit(int fd)
                          EBPFOS_KOP_OPCODE_RDSEED64, EBPFOS_KOP_OPCODE_READ_CR0,
                          EBPFOS_KOP_OPCODE_READ_CR2, EBPFOS_KOP_OPCODE_MOV64rc,
                          EBPFOS_KOP_OPCODE_READ_CR4, EBPFOS_KOP_OPCODE_INVLPG,
-                         EBPFOS_KOP_OPCODE_PUSHF64};
+                         EBPFOS_KOP_OPCODE_PUSHF64, EBPFOS_KOP_OPCODE_RELOAD_CR3};
   const char *labels[] = {"PAUSE", "RDTSC", "RDTSCP", "CLFLUSH", "CLFLUSHOPT",
-                          "CLWB", "RDSEED64", "READ_CR0", "READ_CR2", "READ_CR3", "READ_CR4", "INVLPG", "PUSHF64"};
+                          "CLWB", "RDSEED64", "READ_CR0", "READ_CR2", "READ_CR3", "READ_CR4", "INVLPG", "PUSHF64", "RELOAD_CR3"};
   unsigned count = sizeof(indices)/sizeof(indices[0]);
   unsigned hits[sizeof(indices)/sizeof(indices[0])] = {};
   // Prefer the complete longer recipe and consume its bytes. CLFLUSHOPT's
@@ -97,7 +97,8 @@ static int check_jit(int fd)
   for (unsigned n = 0; n < count; ++n) {
     printf("INTRINSIC_JIT_%s_HITS=%u\n", labels[n], hits[n]);
     unsigned expected = indices[n] == EBPFOS_KOP_OPCODE_RDTSC ||
-                        indices[n] == EBPFOS_KOP_OPCODE_RDSEED64 ? 2 : 1;
+                        indices[n] == EBPFOS_KOP_OPCODE_RDSEED64 ||
+                        indices[n] == EBPFOS_KOP_OPCODE_MOV64rc ? 2 : 1;
     if (hits[n] != expected) failed = 1;
   }
   free(code);
@@ -166,6 +167,7 @@ int main(int argc, char **argv)
           !(observed.flags & (1ULL << 1)) ||
           (observed.cr0 & 0x80000001ULL) != 0x80000001ULL ||
           !observed.cr3 || !(observed.cr4 & (1ULL << 5)) ||
+          observed.cr3_after_reload != observed.cr3 ||
           observed.first < before || observed.first > observed.serial ||
           observed.serial > observed.last || observed.last > after) {
         printf("INTRINSIC_FAIL cpu=%u round=%u rc=%d retval=%u before=%llu "

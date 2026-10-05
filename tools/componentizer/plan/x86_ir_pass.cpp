@@ -682,8 +682,7 @@ static CallBase *matchReloadCr3Koperation(CallBase *read, InlineAsm *assembly) {
       write->arg_size() != 1 || write->getArgOperand(0) != read)
     return nullptr;
   auto *writeAsm = dyn_cast<InlineAsm>(write->getCalledOperand());
-  if (!writeAsm || !writeAsm->hasSideEffects() ||
-      !StringRef(writeAsm->getAsmString()).contains_insensitive("cr3"))
+  if (!writeAsm || !writeAsm->hasSideEffects())
     return nullptr;
   bool input = false;
   for (const auto &constraint : writeAsm->ParseConstraints()) {
@@ -715,16 +714,23 @@ static CallBase *matchReloadCr3Koperation(CallBase *read, InlineAsm *assembly) {
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> opcodes;
-  if (!asm_lifter::parse(expanded, instructions, registers, opcodes) ||
-      instructions.size() != 1 ||
-      opcodes->getName(instructions[0].getOpcode()) != "MOV64cr" ||
-      instructions[0].getFlags() || instructions[0].getNumOperands() != 2 ||
-      !instructions[0].getOperand(0).isReg() ||
-      !instructions[0].getOperand(1).isReg())
+  const koperation_data::OpcodeRecipe *recipe = nullptr;
+  auto bind = [&](const MCInst &instruction, const MCInstrInfo &info,
+                  const MCRegisterInfo &registerInfo, MCContext &context,
+                  const MCSubtargetInfo &subtarget, const Target &target) {
+    if (info.getName(instruction.getOpcode()) != "MOV64cr" ||
+        instruction.getFlags() || instruction.getNumOperands() != 2 ||
+        !instruction.getOperand(0).isReg() ||
+        !instruction.getOperand(1).isReg() ||
+        StringRef(registerInfo.getName(instruction.getOperand(1).getReg())) != "R10")
+      return;
+    recipe = bindKoperationRegisterAbi(instruction, 1, "RAX", info, registerInfo,
+                                       context, subtarget, target);
+  };
+  if (!asm_lifter::parse(expanded, instructions, registers, opcodes, bind) ||
+      instructions.size() != 1 || !recipe || StringRef(recipe->id) != "RELOAD_CR3")
     return nullptr;
-  StringRef destination(registers->getName(instructions[0].getOperand(0).getReg()));
-  StringRef source(registers->getName(instructions[0].getOperand(1).getReg()));
-  return destination == "CR3" && source == "R10" ? write : nullptr;
+  return write;
 }
 
 static bool liftReloadCr3Koperation(CallBase *read, InlineAsm *assembly,
