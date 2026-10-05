@@ -19,7 +19,7 @@ source snapshot. Images and IR remain outside `results/`.
 
 ### BTF-native slot: correctness landing (2026-10-05)
 
-Kernel **`96a4d35fd`** generalizes the slot's native entry using the actual
+Kernel **`96a4d35fd` + `f69c1b897`** generalizes the slot's native entry using the actual
 BTF FUNC prototype and stock `btf_distill_func_proto` / `btf_func_model`.
 The x86 entry reuses stock trampoline argument save/restore, accounting for
 an ordinary call's stack frame. It calls the stable bound slot directly;
@@ -75,6 +75,10 @@ fallback bodies. Stateful substitution still requires the native owner's gate.
 
 Image SHA-256 is
 `a171d13ed60fdb40cc69362cb8475fb7775941435bd23ed81204dbf0d61044af`.
+`f69c1b897` removes an unfinished typed-lease include/guard that entered the
+shared-file staging of `96a4d35fd`. The corrected `component_entry.c` exactly
+matches the passing guest source, SHA-256
+`554ab451a5e5429736b751eae6ad400a31b8e178dd593171c3b1f536830cbbea`.
 Raw source/image/fixture identities and the kernel patch are in `evidence/`.
 The reused build pair remains `.build/s-entry-src` / `.build/kernel-s-entry`;
 image and IR stay outside results. This owned variant uses the canonical
