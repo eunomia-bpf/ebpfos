@@ -161,7 +161,9 @@ class BindingTest(unittest.TestCase):
         lib.caller.argtypes, lib.caller.restype = [ctypes.c_long], ctypes.c_long
         self.assertEqual(lib.caller(1 << 40), (1 << 40) - 20)
         _, info = self.emit('wide')
-        oracle = getattr(lib, info['native_oracle'])
+        self.assertNotIn('native_oracle', info)
+        # Only the diagnostic build above requested an oracle alias.
+        oracle = getattr(lib, info['native_call'].replace('native_call', 'native_oracle'))
         oracle.argtypes, oracle.restype = [ctypes.c_long], ctypes.c_long
         self.assertEqual(oracle(1 << 40), (1 << 40) - 20)
 

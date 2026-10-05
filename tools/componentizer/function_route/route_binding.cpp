@@ -157,12 +157,15 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       if (std::getenv("EBPFOS_ROUTE_TYPED_ORACLE"))
         GlobalAlias::create(original->getFunctionType(),0,GlobalValue::ExternalLinkage,
                             "ebpfos_native_oracle_"+suffix,original,&module);
-      report[sourceName]=json::Object{{"native_call","ebpfos_native_call_"+suffix},
+      json::Object binding{{"native_call","ebpfos_native_call_"+suffix},
         {"slot","ebpfos_slot_"+suffix},{"compiled","ebpfos_compiled_"+suffix},
         {"fallback","ebpfos_fallback_"+suffix},{"native_btf_id","ebpfos_native_btf_id_"+suffix},
-        {"native_body",original->getName()},{"native_oracle","ebpfos_native_oracle_"+suffix},
+        {"native_body",original->getName()},
         {"scope_bytes",storage->getNumElements()},
         {"role",role->getZExtValue()}};
+      if (std::getenv("EBPFOS_ROUTE_TYPED_ORACLE"))
+        binding["native_oracle"]="ebpfos_native_oracle_"+suffix;
+      report[sourceName]=std::move(binding);
     }
     if (verifyModule(module,&errs())) report_fatal_error("typed_binding_invalid_ir");
     if (!automatic) outs()<<json::Value(std::move(report))<<'\n';
