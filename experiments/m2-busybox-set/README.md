@@ -40,10 +40,13 @@ The table has one row for every name in [canonical-executed.tsv](canonical-execu
 | `first_failure` | Stable failure class, or empty when the stage is empty |
 | `detail` (optional) | Concrete diagnostic retained per function |
 
-Stages are `extract`, `entry`, `lower`, `codegen`, `link`, `load`, `substitute`
+Stages are `extract`, `entry`, `lower`, `link`, `entry_abi`, `codegen`, `load`, `substitute`
 and `workload`. Entry/signature failures stay in the denominator. The producer
 classifies failures from their real diagnostics, including opcode or section
 conventions when relevant. Per-function reasons stay in the raw outcome table.
+`entry_abi` is the final C++ validation of the surviving native export after
+lowering and linking, before object emission. It stays separate from the
+initial `entry` check and backend `codegen` failures.
 The unified guest records `UNIFIED_STOCK_LOADED` and `UNIFIED_PUBLISHED` at
 the real-entry load and publication stages, followed by `COMPOSED_ENABLED`, `COMPOSED_REJECT`,
 `COMPOSED_PROVIDER`, `COMPOSED_RESULT` and `COMPOSED_GUEST_EXIT` log records.
@@ -77,6 +80,8 @@ canonical roots, and reports known first failures. The running headline is
 unmeasured; compiler candidates remain pending guest load. No synthetic entry
 or second compilation is introduced. Its revision names the reporting
 snapshot; the compiler recipe and identities remain in the producer's logs.
+Round comparisons skip roots pending build in either table and report their
+number separately; unknown outcomes are not compiler gains or changed failures.
 
 ```sh
 python3 experiments/m2-busybox-set/record-unified-round.py \

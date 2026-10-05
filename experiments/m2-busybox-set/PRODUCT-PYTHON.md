@@ -103,3 +103,11 @@ at `6310802d`. Raw snapshots:
 This changing filesystem state is retained as snapshots; no currently active
 product invocation is inferred. The unified driver continues to invoke C++
 passes and the native compiler through standard-library orchestration.
+
+The next initial snapshot at `f1c39c38` finds 0/82 paths present; the
+combined partial report at `20556063` then captures 82/82 again. Raw
+`results/m2-unified-combined-20261005/{python-start,combined-partial/report/python}/`.
+The frozen producer orchestration invokes C++ plugins and compiler tools;
+its writes remain selections, tables, metadata and logs. The later draft
+`entry_abi` addition invokes a C++ validator and does not produce code in
+Python. No restored generator invocation is established by either snapshot.

@@ -15,7 +15,7 @@ from guest_results import enabled_from_log
 
 ROOT = LANE.parents[1]
 
-STAGES = ("extract", "entry", "lower", "codegen", "link", "load",
+STAGES = ("extract", "entry", "lower", "entry_abi", "codegen", "link", "load",
           "substitute", "workload")
 
 
@@ -88,8 +88,12 @@ def compare_rounds(outcomes, summary, previous, previous_summary):
         return (stage or item.get("pending_stage", "") or "running",
                 failure_class(stage, item["first_failure"]))
     changes = []
+    compared = 0
     for row in outcomes:
         old = before[row["function"]]
+        if row.get("pending_stage") == "build" or old.get("pending_stage") == "build":
+            continue
+        compared += 1
         old_position, new_position = position(old), position(row)
         if old_position != new_position:
             changes.append({"function": row["function"],
@@ -103,6 +107,8 @@ def compare_rounds(outcomes, summary, previous, previous_summary):
     old_candidates, new_candidates = candidates(previous), candidates(outcomes)
     comparable = old_candidates is not None and new_candidates is not None
     movement = {"changed_functions": len(changes),
+                "compared_functions": compared,
+                "pending_comparison": len(outcomes) - compared,
                 "compiler_candidates_before": len(old_candidates) if old_candidates is not None else None,
                 "compiler_candidates_after": len(new_candidates) if new_candidates is not None else None,
                 "compiler_gained": sorted(new_candidates - old_candidates) if comparable else None,
@@ -254,7 +260,8 @@ def render(summary, revision, raw):
                    f"({movement['running_delta']:+d})" if movement["running_delta"] is not None
                    else "not comparable; execution unmeasured in at least one report")
         lines += ["", f"Compared with `{summary['previous_report']}`: compiler candidates {compiler}; "
-                  f"running {running}. Changed first outcomes {movement['changed_functions']}; "
+                  f"running {running}. Changed known first outcomes {movement['changed_functions']}; "
+                  f"roots pending comparison {movement.get('pending_comparison', 0)}; "
                   f"raw `{raw}/changes.tsv`."]
     snapshot = summary.get("python_restoration")
     if snapshot is not None:

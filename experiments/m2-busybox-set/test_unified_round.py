@@ -109,6 +109,22 @@ class UnifiedReportTest(unittest.TestCase):
             self.assertEqual(outcomes[1]["first_failure_stage"], "substitute")
             self.assertEqual(outcomes[1]["first_failure"], reason)
 
+    def test_final_native_abi_rejection_is_not_an_emitted_candidate(self):
+        rows = REPORT["build_outcomes"]([
+            {"function": "candidate", "stage": "built", "reason": ""},
+            {"function": "changed_entry", "stage": "entry_abi",
+             "reason": "native_parameter_type"}])
+        names = [r["function"] for r in rows]
+        outcomes, summary = REPORT["checkpoint"](rows, names)
+        self.assertEqual(summary["pending_guest"], 1)
+        self.assertEqual(summary["clusters"], [
+            {"stage": "entry_abi", "failure": "native_parameter_type", "functions": 1}])
+        self.assertIn("| entry_abi |", REPORT["render"](summary, "fixture", "raw"))
+        before, old_summary = REPORT["checkpoint"]([row(name) for name in names], names)
+        _, movement = REPORT["compare_rounds"](outcomes, summary, before, old_summary)
+        self.assertEqual(movement["compiler_lost"], ["changed_entry"])
+        self.assertIsNone(movement["running_delta"])
+
     def test_compiler_checkpoint_keeps_missing_and_built_roots_pending(self):
         outcomes, summary = REPORT["checkpoint"](
             [row("candidate"), row("failure", "entry", "native_argument_count")],
@@ -182,8 +198,25 @@ class UnifiedReportTest(unittest.TestCase):
         _, movement = REPORT["compare_rounds"](after, summary, before, old_summary)
         self.assertIsNone(movement["compiler_candidates_before"])
         self.assertEqual(movement["compiler_candidates_after"], 1)
+        self.assertEqual(movement["changed_functions"], 0)
+        self.assertEqual(movement["compared_functions"], 0)
+        self.assertEqual(movement["pending_comparison"], 1)
         with self.assertRaisesRegex(ValueError, "same canonical cohort"):
             REPORT["compare_rounds"](after, summary, [row("previous_image_root")], old_summary)
+
+    def test_pending_roots_do_not_inflate_first_failure_movement(self):
+        names = ["known", "pending"]
+        before, old_summary = REPORT["checkpoint"]([
+            row("known", "link", "typed_fault"),
+            row("pending", "codegen", "call_argument_limit")], names)
+        after, summary = REPORT["checkpoint"]([row("known")], names)
+        changes, movement = REPORT["compare_rounds"](after, summary, before, old_summary)
+        self.assertEqual([r["function"] for r in changes], ["known"])
+        self.assertEqual(movement["changed_functions"], 1)
+        self.assertEqual(movement["compared_functions"], 1)
+        self.assertEqual(movement["pending_comparison"], 1)
+        self.assertIsNone(movement["compiler_gained"])
+        self.assertIsNone(movement["running_delta"])
 
     def test_equal_candidate_totals_do_not_hide_a_lost_function(self):
         names = ["__hrtimer_setup", "uprobe_munmap"]

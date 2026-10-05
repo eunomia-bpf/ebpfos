@@ -123,3 +123,34 @@ Compared with `results/m2-unified-next-20261005/report`: compiler candidates 1 �
 Full classes and per-function outcomes: `results/m2-unified-round-next-20261005/r-fentry/report/summary.json`, `results/m2-unified-round-next-20261005/r-fentry/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 
+## 20556063ed76 — incomplete combined checkpoint
+
+The producer was still running when this snapshot was frozen. It is not
+a complete full-set result and does not replace the completed 369-object
+comparison in STATUS.md. The launched orchestration snapshot predates the
+new final `entry_abi` stage; reporting now accepts that stage.
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| codegen | unsupported_builtin:memset (5); error: invalid operand in inline asm: 'shrl $$12,${0:k} (4); LLVM ERROR: unimplemented opcode: 22 (3); … | 27 |
+| entry | native_btf_function_count_0 (4); native_argument_count (3); native_parameter_type (1); … | 9 |
+| Pending build | No compiler outcome yet | 930 |
+| Pending guest | Compiler candidate; no guest outcome | 65 |
+
+Compiler checkpoint `20556063ed76`; raw `results/m2-unified-combined-20261005/combined-partial/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-round-next-20261005/r-fentry/report`: compiler candidates incomplete; running not comparable; execution unmeasured in at least one report. Changed known first outcomes 60; roots pending comparison 930; raw `results/m2-unified-combined-20261005/combined-partial/report/changes.tsv`.
+
+**Python restoration flag:** 82/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-combined-20261005/combined-partial/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-combined-20261005/combined-partial/report/summary.json`, `results/m2-unified-combined-20261005/combined-partial/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+Reporting correction: pending build roots in either arm are excluded from
+first-outcome movement. The frozen comparison therefore reports 60 known
+changes across 101 completed roots, rather than 990 changes including the
+930 unknown roots. All 1,031 canonical rows remain in end-to-end.tsv; both
+compiler totals and running deltas stay unknown for this partial comparison.
+18 host reporting tests pass; raw `results/m2-unified-combined-20261005/report-tests.log`.
+
