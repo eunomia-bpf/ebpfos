@@ -29,7 +29,7 @@ void *mixed(int choice, struct child *a, struct parent *b) { return choice ? (vo
 struct child *union_read(union overlap *p) { return p->child; }
 struct child *flag_read(struct flags *p) { return p->pointer; }
 const struct child *const_follow(const struct child *p) { return p->next; }
-struct child *tagged_follow(struct child *__attribute__((btf_type_tag("borrowed"))) p) { return p->next; }
+struct child *tagged_follow(struct child __attribute__((btf_type_tag("borrowed"))) *p) { return p->next; }
 int refused_parameter(struct child *p __attribute__((btf_decl_tag("guarded")))) { return p->value; }
 struct marked { struct child *p __attribute__((btf_decl_tag("guarded"))); };
 struct child *refused_member(struct marked *p) { return p->p; }
@@ -61,6 +61,7 @@ def main():
         (out / 'source.c').write_text(SOURCE)
         run('clang', '-O1', '-g', '-emit-llvm', '-c', out / 'source.c', '-o', out / 'source.bc')
         run('clang', '-O1', '-g', '-target', 'bpf', '-c', out / 'source.c', '-o', out / 'source.o')
+        assert any(t['kind'] == 18 and t['name'] == 'borrowed' for t in btf_types(out / 'source.o').values())
         run('opt', '-strip-debug', out / 'source.bc', '-o', out / 'stripped.bc')
         env = {**os.environ, 'EBPFOS_TYPE_BTF': str(out / 'source.o')}
         report = json.loads(run('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
@@ -71,7 +72,7 @@ def main():
         second = json.loads(run('opt', '-load-pass-plugin=' + str(args.plugin.resolve()),
             '-passes=ebpfos-btf-types,verify', out / 'typed.bc', '-o', out / 'twice.bc', env=env).stdout)
         assert second['prototypes'] == 0 and second['container_relations'] == 1, second
-        flags = run('llvm-config', '--cxxflags', '--ldflags', '--libs', 'core', 'irreader').stdout.split()
+        flags = run('llvm-config', '--cxxflags', '--ldflags', '--libs', 'core', 'irreader', 'bitwriter').stdout.split()
         lib = ROOT / '.build/libbpf-syscall-probe/build'
         run('clang++', ROOT / 'tools/componentizer/test_btf_type_ir.cpp', '-I', ROOT / 'kernel/tools/lib',
             '-L', lib, '-lbpf', '-Wl,-rpath,' + str(lib), '-o', out / 'inspect', *flags)

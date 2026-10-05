@@ -3,6 +3,11 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/Support/FileSystem.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
 using namespace llvm;
@@ -38,14 +43,34 @@ static uint64_t number(MDNode *node,unsigned index) {
   return mdconst::extract<ConstantInt>(node->getOperand(index))->getZExtValue();
 }
 int main(int argc,char **argv) {
-  if (argc!=3 && argc!=4)return 2;
+  if (argc==4 && StringRef(argv[1])=="--erase-imports") {
+    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
+    if (!module)return 2;
+    DIBuilder debug(*module,true);auto *file=debug.createFile("erased-import-fixture",".");
+    auto scalar=[&](Type *type)->DIType* {
+      if (type->isVoidTy())return nullptr;
+      if (type->isPointerTy())return debug.createPointerType(nullptr,64);
+      return debug.createBasicType("u"+std::to_string(type->getIntegerBitWidth()),type->getIntegerBitWidth(),dwarf::DW_ATE_unsigned);
+    };
+    for (auto &function:*module)if (function.isDeclaration() && !function.isIntrinsic()) {
+      SmallVector<Metadata *,8> signature{scalar(function.getReturnType())};
+      for (auto &arg:function.args())signature.push_back(scalar(arg.getType()));
+      function.setSubprogram(debug.createFunction(file,function.getName(),function.getName(),file,0,
+          debug.createSubroutineType(debug.getOrCreateTypeArray(signature)),0,DINode::FlagPrototyped,
+          DISubprogram::SPFlagOptimized));
+    }
+    debug.finalize();if (verifyModule(*module,&errs()))return 1;
+    std::error_code errorCode;raw_fd_ostream out(argv[3],errorCode,sys::fs::OF_None);
+    if (errorCode)return 2;WriteBitcodeToFile(*module,out);return 0;
+  }
+  if (argc!=3 && argc!=4 && argc!=5)return 2;
   ebpfos::BTF image(argv[1]);LLVMContext context;SMDiagnostic error;
   auto module=parseIRFile(argv[2],error,context);
   if (!image.data || !module)return 2;
-  if (argc==4) {
+  if (argc>=4) {
     ebpfos::BTF emitted(argv[3]);if (!emitted.data)return 2;
     for (auto &function:*module) {
-      if (function.isDeclaration())continue;
+      if (function.isIntrinsic() || (argc==4 && function.isDeclaration()))continue;
       if (function.getName().starts_with("refused_")) {
         if (function.getSubprogram())return 1;
         continue;
@@ -57,6 +82,7 @@ int main(int argc,char **argv) {
           !sameType(image,image.type(source[0])->type,emitted,emitted.type(target[0])->type,seen))return 1;
     }
   }
+  if (argc==5)return 0;
   auto name=[&](unsigned id){return image.name(image.strip(id));};
   for (const char *symbol:{"refused_parameter","refused_member"})
     if (!module->getFunction(symbol) || module->getFunction(symbol)->getSubprogram())return 1;

@@ -1,5 +1,29 @@
 # Verifier rejection lane, 2026-10-05
 
+## Native import prototypes and retargeted cut retry (2026-10-05)
+
+The C++ BTF pass now recovers missing/erased native import pointees and omitted
+pointer tags after checking their actual symbol and complete LLVM ABI. The
+regression verifies actual emitted BTF, skipped ABI mismatches and repeated
+pass idempotence. The pointer-tag fixture's attribute placement is corrected
+and now asserts that a real BTF tag exists. No removed producer or IR text
+rewrite is used.
+
+On the same 100 captured class (a) modules, the committed planner retargeting
+fix `dfb3b868` removes the 23 `FENTRY_CALL` backend failures. Control and
+candidate both compile **100 / admit 0** in six KVM batches, with
+**(a)/(b)/(c) 21/37/42**. All executable bytes and terminal classes agree;
+the new import rule changes no cohort prototype. A final-source replay checks
+all candidate object sections identically. The 124-function binary form audit
+finds zero callx, R11 or invalid terminal forms. An ineffective caller-context
+trial was removed before committing. See [report](BTF-IMPORT-PROTOTYPES.md)
+and [comparison](btf-import-prototypes-20261005.tsv).
+
+Raw evidence: `results/v-btf-imports-20261005.tar.gz`.
+**End counts: historical frozen cut selection 892 compiled / 222 admitted;
+(a)/(b)/(c) 101/57/512. V composed gain: 0. The new unified end-to-end result
+remains unmeasured.**
+
 ## Matching-image BTF as a C++ LLVM pass (2026-10-05)
 
 The optional `ebpfos-btf-types` pass reads libbpf BTF, restores missing LLVM

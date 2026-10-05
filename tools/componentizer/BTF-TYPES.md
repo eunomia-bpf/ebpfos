@@ -20,7 +20,12 @@ results; it does not produce product source, IR or ELF.
 Run recovery before the entry/defined-call ABI passes, while native names and
 signatures still exist. Missing source prototypes become ordinary LLVM debug
 types only when the unique matching BTF function has the actual LLVM ABI.
-Existing source prototypes are retained. Recovered recursive records,
+Existing definition prototypes are retained. Native import declarations with
+absent prototypes, erased pointees or missing pointer type tags recover the
+matching BTF signature after their actual LLVM ABI is checked. Imports match
+their actual ELF symbol; compiler adapters do not inherit a different native
+function's prototype through its debug name. Precise import declarations are
+retained. Recovered recursive records,
 qualifiers, pointer type tags and bitfields reach LLVM's normal BTF emitter
 and the existing argument-frame compiler. Unsupported declaration tags cause
 prototype recovery to be skipped, rather than silently losing annotations.
@@ -50,3 +55,13 @@ defined-call frame compiler. The additional value/access metadata is an
 analysis interface; no stock-verifier refinement consumes it yet. The pass
 does not change executable instructions and is not enabled by default in the
 cohort pipeline. See the [measured trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
+
+The import regression verifies actual emitted native pointer types, qualifiers
+and tags, a skipped ABI mismatch, and repeated-pass idempotence:
+
+```sh
+python3 tools/componentizer/test_btf_imports.py \
+  --plugin .build/v-btf-types/btf-types.so
+```
+
+See the [import and retargeting measurement](../../experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md).

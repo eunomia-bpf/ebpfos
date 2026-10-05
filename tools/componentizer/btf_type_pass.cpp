@@ -231,7 +231,10 @@ public:
 };
 
 static const btf_type *prototype(ImageTypes &types, Function &function) {
-  auto *scope=function.getSubprogram();StringRef name=scope ? scope->getName() : function.getName();
+  auto *scope=function.getSubprogram();
+  // Imports resolve by their actual ELF symbol, including compiler-generated
+  // adapters whose debug scope can still name the original source function.
+  StringRef name=scope && !function.isDeclaration() ? scope->getName() : function.getName();
   auto ids=types.image.find(BTF_KIND_FUNC,name);
   if (ids.size()!=1) return nullptr;
   auto *result=types.image.type(types.image.type(ids[0])->type);
@@ -253,6 +256,55 @@ static bool matches(ImageTypes &types, Function &function, const btf_type *proto
     if (!matches(types,arg.getType(),btf_params(proto)[arg.getArgNo()].type))return false;
   return true;
 }
+// Import declarations name the native function directly. If their generic IR
+// fallback describes a native typed pointer as void*, recover the authoritative
+// source prototype rather than emitting the erased pointee into object BTF.
+// Definitions retain their source debug types, even after a source-level cast.
+static bool erasedImportPointer(ImageTypes &types, Function &function,
+                                const btf_type *proto) {
+  auto *scope=function.getSubprogram();
+  if (!scope || !scope->getType())return true;
+  auto description=scope->getType()->getTypeArray();
+  if (description.size()!=function.arg_size()+1)return true;
+  auto erased=[&](unsigned id,DIType *source) {
+    auto *native=types.image.type(types.image.strip(id));
+    if (!native || !btf_is_ptr(native) || !types.image.strip(native->type))return false;
+    std::set<DIType *> seen;
+    while (source && seen.insert(source).second) {
+      auto *derived=dyn_cast<DIDerivedType>(source);
+      if (!derived)return true;
+      if (source->getTag()==dwarf::DW_TAG_pointer_type) {
+        if (!derived->getBaseType())return true;
+        std::vector<std::string> nativeTags,sourceTags;
+        std::set<unsigned> visited;
+        for (unsigned next=native->type;next && visited.insert(next).second;) {
+          auto *type=types.image.type(next);
+          if (btf_is_type_tag(type))nativeTags.push_back(types.image.name(next));
+          else if (!btf_is_const(type) && !btf_is_volatile(type) && !btf_is_restrict(type))break;
+          next=type->type;
+        }
+        if (auto *annotations=dyn_cast_or_null<MDNode>(derived->getRawAnnotations()))
+        for (const MDOperand &annotation:annotations->operands()) {
+          auto *node=dyn_cast_or_null<MDNode>(annotation.get());
+          if (!node || node->getNumOperands()!=2)continue;
+          auto *kind=dyn_cast<MDString>(node->getOperand(0));
+          auto *value=dyn_cast<MDString>(node->getOperand(1));
+          if (kind && value && kind->getString()=="btf_type_tag")sourceTags.push_back(value->getString().str());
+        }
+        return nativeTags!=sourceTags;
+      }
+      if (source->getTag()!=dwarf::DW_TAG_typedef && source->getTag()!=dwarf::DW_TAG_const_type &&
+          source->getTag()!=dwarf::DW_TAG_volatile_type && source->getTag()!=dwarf::DW_TAG_restrict_type)return true;
+      source=derived->getBaseType();
+    }
+    return true;
+  };
+  if (erased(proto->type,dyn_cast_or_null<DIType>(description[0])))return true;
+  for (Argument &arg:function.args())
+    if (erased(btf_params(proto)[arg.getArgNo()].type,
+               dyn_cast_or_null<DIType>(description[arg.getArgNo()+1])))return true;
+  return false;
+}
 
 struct TypeRecovery : PassInfoMixin<TypeRecovery> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
@@ -261,16 +313,17 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     ImageTypes types(path,module.getDataLayout());
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");DebugTypes imported(types,debug,file);
-    DICompileUnit *unit=nullptr;unsigned recovered=0,values=0,fields=0,containers=0,integerPointers=0;
+    DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,values=0,fields=0,containers=0,integerPointers=0;
     bool changed=false;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     for (Function &function:module) {
-      if (function.isDeclaration())continue;
+      if (function.isIntrinsic())continue;
       auto *proto=prototype(types,function);
       bool exact=matches(types,function,proto);
-      // Recover only absent prototypes. Existing source debug information is
-      // not overwritten merely because an opaque pointer has the same ABI.
-      if (exact && !function.getSubprogram()) {
+      // A native declaration's erased fallback can be repaired from its
+      // matching source BTF. Definitions retain existing source prototypes.
+      if (exact && (!function.getSubprogram() ||
+          (function.isDeclaration() && erasedImportPointer(types,function,proto)))) {
         imported.supported=true;
         SmallVector<Metadata *,8> signature{imported.get(proto->type)};
         for (Argument &arg:function.args())signature.push_back(imported.get(btf_params(proto)[arg.getArgNo()].type));
@@ -278,12 +331,14 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         bool declTags=functionIds.size()==1 && types.declarationTags.count(functionIds[0]);
         if (imported.supported && !declTags) {
           if (!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS matching BTF",true,"",0);
-          auto flags=DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized;
+          auto flags=DISubprogram::SPFlagOptimized;
+          if (!function.isDeclaration())flags |= DISubprogram::SPFlagDefinition;
           if (function.hasLocalLinkage())flags |= DISubprogram::SPFlagLocalToUnit;
           auto *scope=debug.createFunction(file,function.getName(),function.getName(),file,0,
               debug.createSubroutineType(debug.getOrCreateTypeArray(signature)),0,DINode::FlagPrototyped,flags);
-          scope->replaceUnit(unit);function.setSubprogram(scope);
-          for (Argument &arg:function.args()) {
+          if (!function.isDeclaration())scope->replaceUnit(unit);
+          function.setSubprogram(scope);
+          if (!function.isDeclaration())for (Argument &arg:function.args()) {
             StringRef name=btf__name_by_offset(types.image.data,btf_params(proto)[arg.getArgNo()].name_off);
             auto *variable=debug.createParameterVariable(scope,name.empty() ? "arg"+std::to_string(arg.getArgNo()) : name.str(),arg.getArgNo()+1,
                 file,0,cast<DIType>(signature[arg.getArgNo()+1]),true);
@@ -292,9 +347,11 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
           }
           for (Instruction &instruction:instructions(function))
             if (!instruction.getDebugLoc())instruction.setDebugLoc(DebugLoc(DILocation::get(context,0,0,scope)));
-          ++recovered;changed=true;
+          if (function.isDeclaration())++imports;else ++recovered;
+          changed=true;
         }
       }
+      if (function.isDeclaration())continue;
       DenseMap<Value *,Address> facts;DenseMap<Value *,Address> expected;
       DenseMap<Value *,Address> descriptions;
       SmallPtrSet<Value *,16> ambiguous;
@@ -436,14 +493,16 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
       }
     }
     debug.finalize();
-    if (recovered && !module.getModuleFlag("Debug Info Version"))
+    if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
-    outs()<<json::Value(json::Object{{"prototypes",recovered},{"pointer_values",values},
+    outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"pointer_values",values},
         {"integer_pointer_values",integerPointers},{"field_accesses",fields},{"container_relations",containers}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
+
+
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-btf-types",LLVM_VERSION_STRING,
