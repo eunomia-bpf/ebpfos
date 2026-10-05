@@ -86,6 +86,23 @@ def failure_clusters(outcomes):
                     -item[1], STAGES.index(item[0][0]), item[0][1]))]
 
 
+def import_hubs(outcomes, inventory, bindings):
+    """Join unavailable cut imports to failed canonical roots, not call sites."""
+    failed = {row["function"] for row in outcomes
+              if row["first_failure_stage"] == "extract" and
+              row["first_failure"] == "unavailable_native_import"}
+    roots = {row["id"]: row["function"] for row in inventory
+             if row["function"] in failed}
+    callees = {}
+    for row in bindings:
+        if row["binding"] == "unavailable_native_import" and row["id"] in roots:
+            callees.setdefault(row["callee"], set()).add(roots[row["id"]])
+    return [{"callee": callee, "functions": len(names),
+             "failure": "unavailable_native_import"}
+            for callee, names in sorted(callees.items(),
+                                        key=lambda item: (-len(item[1]), item[0]))]
+
+
 def compare_rounds(outcomes, summary, previous, previous_summary):
     """Compare the same roots; unknown build or execution counts stay unknown."""
     before = {row["function"]: row for row in previous}
@@ -250,6 +267,15 @@ def render(summary, revision, raw):
                 ("pending_guest", "Pending guest", "Compiler candidate; no guest outcome")):
             if summary[key]:
                 lines.append(f"| {label} | {reason} | {summary[key]} |")
+    hubs = summary.get("import_hubs", [])
+    if hubs:
+        lines += ["", "| Blocking callee | Roots affected | Form class |",
+                  "| --- | ---: | --- |"]
+        for hub in hubs[:5]:
+            lines.append(f"| {hub['callee']} | {hub['functions']} | {hub['failure']} |")
+        lines += ["", "Unavailable-import hubs can overlap and lie in transitive closures; "
+                  f"full table `{raw}/import-hubs.tsv`."]
+    if summary["running"] is None:
         lines += ["", f"Compiler checkpoint `{revision}`; raw `{raw}`. "
                   "No completed KVM BusyBox oracle; admission and execution are unmeasured."]
     else:
@@ -301,8 +327,14 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--previous", type=Path,
                         help="previous report directory for canonical outcome movement")
+    parser.add_argument("--cut-functions", type=Path,
+                        help="C++ cut inventory functions.tsv for unavailable-import hubs")
+    parser.add_argument("--cut-bindings", type=Path,
+                        help="C++ cut bindings.tsv for unavailable-import hubs")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
+    if bool(args.cut_functions) != bool(args.cut_bindings):
+        parser.error("--cut-functions and --cut-bindings are used together")
     _, names = selection()
     with (args.outcomes or args.build).open(newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
@@ -317,6 +349,17 @@ def main():
     summary.update(revision=revision,
                    guest_log=str(args.guest_log.resolve()) if args.guest_log else None)
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.cut_functions:
+        with args.cut_functions.open(newline="") as stream:
+            inventory = list(csv.DictReader(stream, delimiter="\t"))
+        with args.cut_bindings.open(newline="") as stream:
+            summary["import_hubs"] = import_hubs(
+                outcomes, inventory, csv.DictReader(stream, delimiter="\t"))
+        with (args.out / "import-hubs.tsv").open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=("callee", "functions", "failure"),
+                                    delimiter="\t", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(summary["import_hubs"])
     if args.previous:
         with (args.previous / "end-to-end.tsv").open(newline="") as stream:
             previous = list(csv.DictReader(stream, delimiter="\t"))

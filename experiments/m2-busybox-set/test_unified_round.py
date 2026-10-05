@@ -146,6 +146,31 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertEqual(changes[0]["after_stage"], "entry_abi")
         self.assertIsNone(movement["running_delta"])
 
+    def test_import_hubs_count_failed_canonical_roots_not_edges(self):
+        outcomes, summary = REPORT["checkpoint"]([
+            row("a", "extract", "unavailable_native_import"),
+            row("b", "extract", "unavailable_native_import"), row("candidate")],
+            ["a", "b", "candidate"])
+        inventory = [{"id": str(i), "function": name} for i, name in
+                     enumerate(["a", "b", "candidate", "other_cohort"])]
+        bindings = [{"id": i, "callee": callee, "binding": binding}
+                    for i, callee, binding in [
+                        ("0", "hub", "unavailable_native_import"),
+                        ("0", "hub", "unavailable_native_import"),
+                        ("1", "hub", "unavailable_native_import"),
+                        ("0", "second", "unavailable_native_import"),
+                        ("1", "ignored", "compiled_denied_kfunc"),
+                        ("2", "ignored", "unavailable_native_import"),
+                        ("3", "ignored", "unavailable_native_import")]]
+        summary["import_hubs"] = REPORT["import_hubs"](outcomes, inventory, bindings)
+        self.assertEqual(summary["import_hubs"], [
+            {"callee": "hub", "functions": 2, "failure": "unavailable_native_import"},
+            {"callee": "second", "functions": 1, "failure": "unavailable_native_import"}])
+        text = REPORT["render"](summary, "fixture", "raw")
+        self.assertIn("| hub | 2 | unavailable_native_import |", text)
+        self.assertIn("can overlap and lie in transitive closures", text)
+        self.assertIsNone(summary["running"])
+
     def test_compiler_checkpoint_keeps_missing_and_built_roots_pending(self):
         outcomes, summary = REPORT["checkpoint"](
             [row("candidate"), row("failure", "entry", "native_argument_count")],

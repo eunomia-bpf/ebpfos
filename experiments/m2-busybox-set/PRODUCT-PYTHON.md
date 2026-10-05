@@ -156,3 +156,13 @@ The compiler source is `fc320532`; shared orchestration integration is
 recorded separately. Its 13 pending objects are not admission or execution.
 Neither removed generators nor product-path Python code production were
 used for this full-cohort measurement.
+
+The round at compiler source `1b27a3d0` finds **0/82** restored paths in both
+initial and final snapshots; raw
+`results/m2-unified-post-authority-20261005/{python-start,report/python}/`.
+The new measurement hub join consumes C++ TSV reports only and emits TSV,
+JSON and Markdown reports. Shared slot preparation launches C++/LLVM and
+copies complete source files; it does not parse or rewrite source/IR.
+The inspected slot-summary addition consumes benchmark logs; plan's change
+updates a report description. No new product generator was observed or
+invoked in this full canonical compiler rerun or its recorded comparisons.

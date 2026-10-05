@@ -54,6 +54,12 @@ initial `entry` check and backend `codegen` failures.
 `slot` records conversion to the runtime slot entry form. Reports group the
 C++ pass's `slot_*` diagnostic codes while retaining each original message.
 Recipes that perform that conversion within `entry` retain that stage.
+`--cut-functions INVENTORY --cut-bindings BINDINGS` joins the C++ cut's
+unavailable imports to canonical roots stopped at extraction. The report
+writes `import-hubs.tsv` and shows the largest hubs alongside the stage table.
+Counts are distinct affected roots per callee, not call sites; they can
+overlap and include callees reached through a transitive closure. Other
+cohorts, compiler candidates and retained denied definitions are excluded.
 The unified guest records `UNIFIED_STOCK_LOADED` and `UNIFIED_PUBLISHED` at
 the real-entry load and publication stages, followed by `COMPOSED_ENABLED`, `COMPOSED_REJECT`,
 `COMPOSED_PROVIDER`, `COMPOSED_RESULT` and `COMPOSED_GUEST_EXIT` log records.

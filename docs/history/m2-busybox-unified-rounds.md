@@ -434,3 +434,79 @@ All four round filesystem snapshots find **0/82** removed Python paths.
 No removed generator was restored, copied or invoked, including comparisons.
 No matching native bridge image or canonical four-vCPU KVM BusyBox command
 is configured; the 13 emitted objects do not establish acceptance or running.
+## 1b27a3d00433
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (843) | 843 |
+| entry | slot_argument_not_scalar (126); slot_result_not_u32_or_void (26); native_btf_function_count_0 (7); … | 168 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (3); register_constraint_output:{rsp} (3) | 6 |
+| lower | LLVM ERROR: Broken module found, compilation aborted! (1) | 1 |
+| Pending guest | Compiler candidate; no guest outcome | 13 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| arch_bpf_timed_may_goto | 808 | unavailable_native_import |
+| write_ibpb | 31 | unavailable_native_import |
+| asm_load_gs_index | 2 | unavailable_native_import |
+| blake2s_compress_avx512 | 2 | unavailable_native_import |
+
+Unavailable-import hubs can overlap and lie in transitive closures; full table `results/m2-unified-post-authority-20261005/report/import-hubs.tsv`.
+
+Compiler checkpoint `1b27a3d00433`; raw `results/m2-unified-post-authority-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+Compared with `results/m2-unified-validated-slot-20261005/current-slot/report`: compiler candidates 13 → 13 (gained 0, lost 0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-unified-post-authority-20261005/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-post-authority-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-post-authority-20261005/report/summary.json`, `results/m2-unified-post-authority-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+All 1,031 canonical roots were rebuilt at C++ source revision `1b27a3d0`,
+including U void-import classification, I emitted BTF parameter names and
+P INVLPG/loop integration. The current slot recipe's orchestration-only
+working difference is retained separately. Later `aa84791d`, `15cd3010` and
+`d4f47877` landings are outside this compiler-source snapshot.
+
+**13 → 13 compiler objects, zero gains / zero losses / zero changed first
+outcomes.** The full-stage split is 843 extraction, 168 entry, six backend,
+one lowering and 13 pending guest. Admission, canonical running, compiled
+call share and their changes remain unmeasured, not zero.
+Raw recipe, compiler versions, outcomes and assertions are under
+`results/m2-unified-post-authority-20261005/`.
+
+The reporter now joins C++ `functions.tsv` and `bindings.tsv` itself and
+writes `import-hubs.tsv`. It filters to canonical roots whose first failure
+is unavailable-native-import extraction, counts distinct roots rather than
+sites, and permits overlapping transitive closures. The 21 host reporting
+tests include duplicated sites, overlapping hubs, other cohorts and retained
+denied definitions. It reproduces the previous 808/31/2/2 hub table exactly;
+these hub counts and the first failure classes are unchanged in this rerun.
+Raw tests/control: `report-tests.log` and `hub-control.log` in the round path.
+
+The authority classification changes among the same 5,612 import symbols:
+`unsupported_return` 2,096 → 13, `mutable_pointer_needs_effect` 2,621 → 4,550,
+and new `void_return_needs_effect` 131. These are import-symbol statuses,
+not first-failure root counts. The raw hook still has zero typed
+registrations; diagnosis improved without an availability or execution gain.
+Full statuses: `authority-classes.json` and `native-authority.tsv`.
+
+I's separately scoped compiler-native PELT KVM result (`6006faf0`) has one
+admitted, composed and exercised function, 12,000 bounded comparisons with
+zero mismatches, 44 ordinary compiled calls and zero fallbacks in its
+BusyBox DD/checksum window, and equal output after clearing the binding.
+Its source is the actual frozen-cohort provider. This is neither a rebuilt
+M2 provider nor the canonical all-accepted-functions workload round.
+The producer explicitly leaves `cohort_running` null. Its 44-call window
+cannot use the canonical 109,968-call trace as a denominator. The summary
+and scope are retained at `supporting-i-slot/`; the full raw guest remains
+`results/i-entry-bridge-20261005/slot-kvm/console.log`. No canonical headline
+or call-share gain is inferred from that separately selected workload.
+
+Both current filesystem snapshots find 0/82 removed Python paths present.
+No removed generator is restored, copied or called, including comparisons.
+M2 keeps one compiler/work directory, and no image or linked IR in results.
+The next canonical execution round still needs matching native Kbuild
+bridges and all accepted providers loaded/published together in one KVM guest.
