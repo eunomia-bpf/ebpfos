@@ -1,0 +1,22 @@
+# Composed-BusyBox differential shapes for tools/difftest.
+#
+# Each row is a real selected-composition shape: a peer-produced tarball under
+# results/ (untracked, per results/ convention) whose <selection> holds the
+# admitted provider objects, and the matching real provider objects built into
+# .build/tools/s-composed-call/rootfs/providers (a 30-object superset covering
+# every committed selection).  run-composed-differentials.sh extracts the named
+# selection, maps its objects onto the providers by basename, boots the composed
+# image in real KVM and requires identical BusyBox output (first_divergence=-1,
+# fallbacks=0, COMPOSED_GUEST_EXIT 0).
+#
+# name	tarball	selection	objects
+callback-route	r-callback-route-20261005.tar.gz	matching-selection/admitted-objects	30
+address-entry	r-address-entry-20261005.tar.gz	selection/admitted-objects	28
+wide-arithmetic	r-wide-arithmetic-route-20261004.tar.gz	final-selection/admitted-objects	26
+section-entry	r-section-entry-20261004.tar.gz	current-selection/admitted-objects	27
+selected891	r-selected891-route-20261004.tar.gz	selection/admitted-objects	25
+selected890	r-selected890-route-20261004.tar.gz	selection/admitted-objects	25
+selected222	r-selected222-route-20261004.tar.gz	selection/admitted-objects	25
+composed892	m2-composed-selected892-20261004.tar.gz	enabled/admitted-objects	26
+audited221	m2-composed-audited221-20261004.tar.gz	enabled/admitted-objects	26
+composed221	m2-composed-selected221-20261004.tar.gz	enabled/admitted-objects	25
