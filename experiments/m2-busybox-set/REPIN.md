@@ -1,4 +1,56 @@
-# Current canonical input handoff: dc7d3232d
+# Current canonical input handoff: dd9ff6c42
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-dd9ff6c42/`, committed kernel
+`dd9ff6c42c11a39e22ef626fdb3e7bfc72da8f8c`, stock Linux7.1.8, LLVM18.1.3.
+Four-vCPU KVM BusyBox: **1,009 exact roots /107,020 events**, zero loss.
+Image, optimized linked IR, full matching linker map, vmlinux/BTF, config,
+System.map, trace, actual features, native symbols, services and operation IDs
+stay on PVC. Previous992 cohort:cohorts/992-20261005-dc7d3232d/.
+Every fresh runner should use this manifest; frozen cohorts stay explicitly named.
+
+Includes current-at-start L1 fault/lease/context/reference services and dd9's
+BTF-word-sized checked native contexts. One private committed0cb378f0 LLVM
+metadata plugin and patched paholev1.31 were reused for image and IR links.
+Later I0865 scalar narrowing is excluded. Use actual services.tsv and
+koperation-ids.tsv; rebuild entries against this pin before composition.
+This minimal pin has no generated native tracing-import authority include.
+## Current same-object stock control
+
+All751 frozen cabdff8f real-entry objects were stock-loaded unchanged in real
+four-vCPU/3GiB KVM: **19 admitted /seven BTF-resolution /724 verifier-load /
+one libbpf relocation**, zero ELF-open/pending; complete guest end, QEMU0.
+Compared with previousdc7,751→751 compiled,19→19 admitted, identical admitted
+names and zero changed first-failure outcomes. Six missing extern VARs:
+__end_rodata,__per_cpu_start,__start___ex_table,init_top_pgt,vmap_zone_size,
+warn_setuid_and_fcaps_mixed.warned. One missing extern FUNC:pcpu_block_refresh_hint.
+Missing-fault first failures0; BTF type-mismatch0.
+Leading verifier classes:native kfunc permission306,other/interleaved185,
+scalar dereference76,typed-container offset44,KOperation permission33.
+Hubs:_raw_spin_lock26,_raw_spin_lock_irqsave10,kmem_cache_alloc_noprof10.
+This minimal image has no generated native-import authority table. Cross-image
+loads are compatibility evidence; rebuild with actual IDs before binding.
+
+New1009 cohort projection:980/994 producer rows, **743 emitted /19 admitted**;
+14 source roots excluded,29 canonical roots missing. First stages:load717/
+codegen157/entry67/resolve6/extract11/lower2/link1,pending build29/substitution19.
+Native permission301. Missing/excluded names are explicit in summary.json.
+This is not a matching-source rebuild or composed execution.
+
+The latest completed composed result remains **16/994** on R's frozen6d/cabd
+image:751 compiled/19 admitted and bound/17 exercised/16 clean running,
+3,818 compiled calls,17 sigaction fallback calls excluded, two uncalled bindings
+excluded. BusyBox stdout identical, first divergence-1; call share unknown.
+Arena compat provides isolation,not verification. No new-pin binding/execution.
+Control compiled/admitted delta0/0; new-pin running delta unmeasured.
+
+Raw results/m2-repin-dd9ff-20261005.tar.gz:native commands/logs, frozen producer inputs,
+stock wire/decoded outcomes, canonical projection and paired first-failure
+comparison. 0/82 deleted Python paths present; none restored/copied/called.
+Completed guest copies/object hardlinks retired; one owned active kernel build.
+Image, IR and all matching native artifacts remain only on PVC.
+
+# Previous canonical input handoff: dc7d3232d
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-dc7d3232d/`, kernel

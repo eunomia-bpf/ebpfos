@@ -2458,3 +2458,36 @@ Stock-load checkpoint `cabdff8f5a6e`; raw `results/m2-repin-dc7d-20261005.tar.gz
 Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-dc7d-20261005.tar.gz.tar.gz/projection/report/python/restored.tsv`.
 Full classes and per-function outcomes: `results/m2-repin-dc7d-20261005.tar.gz.tar.gz/projection/report/summary.json`, `results/m2-repin-dc7d-20261005.tar.gz.tar.gz/projection/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
+
+## M2 current-kernel re-pin dd9ff6c42 (2026-10-05)
+
+Canonical inputs now select `/workspaces/canonical/20261005-dd9ff6c42/`:
+1,009 exact executed functions /107,020 events, zero overruns/drops/unjoined,
+20,960 matching IR definitions; four-vCPU KVM stock Linux7.1.8 /LLVM18.1.3.
+Current kerneldd9ff6c42 includes BTF-word-sized checked contexts and L1
+fault/lease/context/reference services. The same private committed0cb378f0
+LLVM plugin and patched paholev1.31 produced image and retained optimized IR;
+both native metadata links report scalar_declarations10. Later I0865 scalar
+narrowing excluded. BTF9,454 VARs/ten DATASECs. Actual service/operation IDs,
+image/map/IR/BTF/config/features/symbols/trace retained on PVC; prior992 archived.
+
+Same751 cabd objects, frozen source994, stock KVM:19 admitted/seven resolve/
+724 verifier-load/one libbpf relocation. Versus previousdc7:compiled0/admitted0,
+identical names, zero changed first-failure outcomes. Resolve six missingVARs
+and pcpu_block_refresh_hint FUNC; missing fault0. Leading load classes:native
+permission306,other/interleaved185,scalar dereference76,container44,KOp33.
+Hubs spin_lock26/irqsave10/kmem_cache_alloc10. No generated native-import
+authority in minimal pin; this is compatibility,not intended-effect execution.
+
+Canonical1009 projection:980/994 source rows,743 emitted/19 admitted,
+14 excluded/29 missing; load717/codegen157/entry67/resolve6/extract11/lower2/
+link1,pending build29/substitution19. Native permission301. No matching-source
+rebuild. Latest completed running stays16/994,751 compiled/19 admitted,
+17 exercised,3,818 calls,17 fallbacks excluded,stdout identical/divergence-1;
+new-pin running/delta unmeasured. Arena compat isolates,not verifies.
+
+Operational canonical manifest/table and R/I/S/P/U/Q/V/LK handoff updated;
+0/82 removed Python paths present, none restored/copied/called. Completed raw
+compressed, temporary guest copies and owned object hardlinks removed; one
+active private kernel build, two jobs. Raw `results/m2-repin-dd9ff-20261005.tar.gz` contains complete
+native build/trace/feature/load/report logs and frozen comparison inputs.
