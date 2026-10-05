@@ -15,9 +15,14 @@
   BTF names. In a paired de109 17-root KVM set, 13/13 old missing FUNC BTF
   first failures moved; compiled 13→13, admitted 0→0, composed 0→0. Raw:
   `results/u-function-identity-20261005/`; see `FUNCTION-IDENTITY.md`.
-- Current canonical cohort is 1,028 functions on `d93da09c4`; R's prior
-  1,016-root cut has 150 compiled / ten admitted. Current composed running
-  count is unmeasured. This selected de109 step has no measured full-cohort
-  delta. See `experiments/m2-busybox-set/STATUS.md`.
-- Next: resolve the current d93 cut's 815 unavailable-import roots, then
-  rerun matching-image admission and composed BusyBox execution.
+- C++ native prototype fallback preserves outer BTF record layout when a
+  deep unrelated pointer graph cannot import. Paired de109 KVM root:
+  compiled 1→1, admitted 0→0, composed 0→0; first failure moved from
+  incompatible FUNC BTF to the stock verifier's distinct-kfunc limit. Raw:
+  `results/u-proto-compat-paired-before-20261005/` and
+  `results/u-proto-compat-abi-debug-20261005/`; `PROTOTYPE-RECOVERY.md`.
+- Latest canonical cohort is 993 functions on `5ed9fab6c`; published
+  projection is 142 emitted / 12 admitted, composed running unmeasured.
+  No full-cohort delta is measured by this selected de109 step; see M2 status.
+- Next: resolve the cut's `write_ibpb` unavailable import and narrow the
+  indirect native candidate set without changing stock verifier limits.

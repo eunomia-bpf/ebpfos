@@ -375,8 +375,11 @@ class DebugTypes {
   DIBuilder &debug;
   DIFile *file;
   std::map<unsigned,TrackingMDRef> imported;
+  std::map<unsigned,TrackingMDRef> nestedPointers;
   std::set<unsigned> visiting;
   std::set<unsigned> invalid;
+  bool declaration=false;
+  unsigned recordDepth=0;
   void fail() {supported=false;invalid.insert(visiting.begin(),visiting.end());}
   bool invalidGraph(unsigned id,std::set<unsigned> &seen) const {
     if (!id || !seen.insert(id).second)return false;
@@ -406,21 +409,46 @@ class DebugTypes {
           btf_is_volatile(type) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
       return debug.createQualifiedType(tag,pointee(type->type,tags));
     }
+    // A declaration passes the outer record by pointer. Pointers stored in
+    // that record need their names and qualifiers, but their pointees need
+    // no layout until a component actually dereferences them. Keep the
+    // outer record's image offsets and sizes, and stop only at this second
+    // pointer boundary rather than importing unrelated kernel object graphs.
+    if (declaration && recordDepth) {
+      if (btf_is_typedef(type))
+        return debug.createTypedef(pointee(type->type,tags),types.image.name(id),file,0,file);
+      if (btf_is_struct(type) || btf_is_union(type)) {
+        // BTF forbids an unnamed FWD. Import an anonymous record's fields
+        // with their exact layout so its enclosing typedef stays valid.
+        if (types.image.name(id).empty()) return get(id);
+        return debug.createForwardDecl(btf_is_struct(type) ? dwarf::DW_TAG_structure_type :
+            dwarf::DW_TAG_union_type,types.image.name(id),file,file,0);
+      }
+    }
     return get(id);
   }
 public:
   bool supported=true;
-  DebugTypes(ImageTypes &t, DIBuilder &d, DIFile *f) : types(t),debug(d),file(f) {}
+  DebugTypes(ImageTypes &t, DIBuilder &d, DIFile *f, bool forDeclaration=false) :
+      types(t),debug(d),file(f),declaration(forDeclaration) {}
   DIType *get(unsigned id) {
     if (!id) return nullptr;
-    auto found=imported.find(id);
-    if (found!=imported.end()) {
+    auto *type=types.image.type(id);
+    bool nested=declaration && recordDepth && btf_is_ptr(type);
+    auto &cache=nested ? nestedPointers : imported;
+    auto found=cache.find(id);
+    if (found!=cache.end()) {
       std::set<unsigned> seen;
-      if (!invalid.empty() && invalidGraph(id,seen))supported=false;
+      if (!nested && !invalid.empty() && invalidGraph(id,seen))supported=false;
       return cast_or_null<DIType>(found->second.get());
     }
+    // An outer argument may point back to its own record. Reuse that
+    // in-progress pointer instead of treating the recursive edge as a new
+    // nested pointer with the same image ID.
+    if (nested && visiting.count(id) && imported.count(id))
+      return cast_or_null<DIType>(imported[id].get());
     if (!visiting.insert(id).second) {fail();return nullptr;}
-    auto *type=types.image.type(id);DIType *result=nullptr;
+    DIType *result=nullptr;
     // Declaration tags may apply to records, members, typedefs or function
     // parameters. Do not silently erase them from an imported prototype.
     if (types.declarationTags.count(id)) fail();
@@ -433,7 +461,7 @@ public:
           btf_int_encoding(type)&BTF_INT_SIGNED ? dwarf::DW_ATE_signed : dwarf::DW_ATE_unsigned);
     else if (kind==BTF_KIND_PTR) {
       auto temporary=debug.createPointerType(nullptr,types.layout.getPointerSizeInBits(0))->clone();
-      imported[id]=TrackingMDRef(temporary.get());
+      cache[id]=TrackingMDRef(temporary.get());
       SmallVector<Metadata *,4> tags;
       result=debug.createPointerType(pointee(type->type,tags),types.layout.getPointerSizeInBits(0),
           0,std::nullopt,"",debug.getOrCreateArray(tags));
@@ -442,11 +470,11 @@ public:
       unsigned tag=kind==BTF_KIND_CONST ? dwarf::DW_TAG_const_type :
           kind==BTF_KIND_VOLATILE ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
       auto temporary=debug.createQualifiedType(tag,nullptr)->clone();
-      imported[id]=TrackingMDRef(temporary.get());
+      cache[id]=TrackingMDRef(temporary.get());
       result=debug.replaceTemporary(std::move(temporary),debug.createQualifiedType(tag,get(type->type)));
     } else if (kind==BTF_KIND_TYPEDEF) {
       auto temporary=debug.createTypedef(nullptr,name,file,0,file)->clone();
-      imported[id]=TrackingMDRef(temporary.get());
+      cache[id]=TrackingMDRef(temporary.get());
       result=debug.replaceTemporary(std::move(temporary),debug.createTypedef(get(type->type),name,file,0,file));
     }
     else if (kind==BTF_KIND_STRUCT || kind==BTF_KIND_UNION) {
@@ -457,8 +485,9 @@ public:
       // members. Empty, uniqued DI records would merge before members are
       // filled, redirecting recursive edges into the other native record.
       record=MDNode::replaceWithDistinct(record->clone());
-      imported[id]=TrackingMDRef(record);
+      cache[id]=TrackingMDRef(record);
       SmallVector<Metadata *,16> members;
+      ++recordDepth;
       for (unsigned index=0; index<btf_vlen(type); ++index) {
         auto member=btf_members(type)[index];DIType *value=get(member.type);
         unsigned offset=btf_member_bit_offset(type,index),bits=btf_member_bitfield_size(type,index);
@@ -469,6 +498,7 @@ public:
             size ? offset/(size*8)*(size*8) : offset,DINode::FlagZero,value) :
             debug.createMemberType(record,spelling,file,0,size*8,0,offset,DINode::FlagZero,value));
       }
+      --recordDepth;
       debug.replaceArrays(record,debug.getOrCreateArray(members));result=record;
     } else if (kind==BTF_KIND_ARRAY) {
       auto *array=btf_array(type);int64_t size=btf__resolve_size(types.image.data,id);
@@ -479,7 +509,7 @@ public:
           name,file,file,0);
     else if (kind==BTF_KIND_FUNC_PROTO) {
       auto temporary=debug.createSubroutineType(debug.getOrCreateTypeArray({}))->clone();
-      imported[id]=TrackingMDRef(temporary.get());
+      cache[id]=TrackingMDRef(temporary.get());
       SmallVector<Metadata *,8> signature{get(type->type)};
       for (unsigned i=0;i<btf_vlen(type);++i)signature.push_back(get(btf_params(type)[i].type));
       result=debug.createSubroutineType(debug.getOrCreateTypeArray(signature));
@@ -496,7 +526,7 @@ public:
       auto *underlying=debug.createBasicType("",type->size*8,btf_kflag(type) ? dwarf::DW_ATE_signed : dwarf::DW_ATE_unsigned);
       result=debug.createEnumerationType(file,name,file,0,type->size*8,0,debug.getOrCreateArray(values),underlying);
     } else fail();
-    visiting.erase(id);imported[id]=TrackingMDRef(result);return result;
+    visiting.erase(id);cache[id]=TrackingMDRef(result);return result;
   }
 };
 
@@ -533,6 +563,10 @@ static bool matches(ImageTypes &types, Function &function, const btf_type *proto
 static bool erasedImportPointer(ImageTypes &types, Function &function,
                                 const btf_type *proto) {
   auto *scope=function.getSubprogram();
+  // This pass has already attached a matching-image declaration. Its nested
+  // incomplete pointer types are intentional and need no second import.
+  if (scope && scope->getFile() &&
+      scope->getFile()->getFilename()=="matching-image-btf")return false;
   if (!scope || !scope->getType())return true;
   auto description=scope->getType()->getTypeArray();
   if (description.size()!=function.arg_size()+1)return true;
@@ -556,7 +590,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     if (!path)report_fatal_error("ebpfos-btf-types requires EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
     auto &context=module.getContext();DIBuilder debug(module,true);
-    auto *file=debug.createFile("matching-image-btf",".");DebugTypes imported(types,debug,file);
+    auto *file=debug.createFile("matching-image-btf",".");
+    DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
     DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,values=0,fields=0,containers=0,integerPointers=0;
     bool changed=false;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
@@ -571,9 +606,21 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         imported.supported=true;
         SmallVector<Metadata *,8> signature{imported.get(proto->type)};
         for (Argument &arg:function.args())signature.push_back(imported.get(btf_params(proto)[arg.getArgNo()].type));
+        DebugTypes *target=&imported;
+        // Retain complete native types whenever they import cleanly. Only a
+        // declaration whose unrelated nested graph cannot be represented
+        // needs incomplete types behind its record members' pointers.
+        if (function.isDeclaration() && !imported.supported) {
+          target=&declarations;
+          target->supported=true;
+          signature.clear();
+          signature.push_back(target->get(proto->type));
+          for (Argument &arg:function.args())
+            signature.push_back(target->get(btf_params(proto)[arg.getArgNo()].type));
+        }
         auto functionIds=types.image.find(BTF_KIND_FUNC,function.getName());
         bool declTags=functionIds.size()==1 && types.declarationTags.count(functionIds[0]);
-        if (imported.supported && !declTags) {
+        if (target->supported && !declTags) {
           if (!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS matching BTF",true,"",0);
           auto flags=DISubprogram::SPFlagOptimized;
           if (!function.isDeclaration())flags |= DISubprogram::SPFlagDefinition;
