@@ -154,14 +154,18 @@ def load_btf(bpftool, path, include_field_layouts=False):
                                member.get("bitfield_size", 0), member["type_id"]))
         return result
 
+    @lru_cache(maxsize=None)
     def sized_type(type_id):
         item = types[type_id]
         while item["kind"] in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "TYPEDEF"}:
             item = types[item["type_id"]]
         if item["kind"] == "ARRAY":
-            return item["nr_elems"] * sized_type(item["type_id"])
+            if not item["nr_elems"]:
+                return 0
+            size = sized_type(item["type_id"])
+            return item["nr_elems"] * size if size is not None else None
         # BTF does not encode pointer width; do not guess the target ABI.
-        return item.get("size", 0)
+        return item.get("size")
 
     offset_members = defaultdict(FieldOffsets)
     for name, layouts in versions.items():
@@ -174,7 +178,7 @@ def load_btf(bpftool, path, include_field_layouts=False):
                 while item["kind"] in {"CONST", "VOLATILE", "RESTRICT", "TYPE_TAG", "TYPEDEF"}:
                     item = types[item["type_id"]]
                 if item["kind"] == "ARRAY" and not bitfield_size:
-                    stride = sized_type(item["type_id"]) * 8
+                    stride = (sized_type(item["type_id"]) or 0) * 8
                     end = offset + stride * item["nr_elems"]
                     if stride and end <= layout["size"] * 8:
                         offset_members[name].arrays.append(
@@ -182,7 +186,9 @@ def load_btf(bpftool, path, include_field_layouts=False):
             if include_field_layouts:
                 layout["named_fields"] = [
                     {"field": field, "bits_offset": offset, "btf_type": field_type,
-                     "bitfield_size": bitfield_size, "btf_type_id": ident}
+                     "bitfield_size": bitfield_size, "btf_type_id": ident,
+                     "bits_size": bitfield_size or
+                     (size * 8 if (size := sized_type(ident)) is not None else None)}
                     for offset, field, field_type, bitfield_size, ident in members]
 
     def interface_types(type_id, visiting=frozenset()):

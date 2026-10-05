@@ -12,19 +12,19 @@
   9,367/11,406 BTF signatures have object versions. BusyBox: 581/1,031
   assigned, 248 in multiple candidates, 450 unassigned; counts unchanged.
 - `field-ownership.tsv` for U's field write declarations. 8,921 rows:
-  5,798 single-source owner candidates, 2,275 ambiguous with no selected
-  owner (2,054 competing sources, 221 unresolved BTF offsets), 848 no writer.
+  5,796 single-source owner candidates, 2,277 ambiguous with no selected
+  owner (2,052 competing sources, four overlaps, 221 unresolved offsets), 848 no writer.
   It records struct version, field, candidate owner, exact BTF type/offset,
   bitfield width, image-local type IDs, and writer functions/sources.
 - `write_candidates(path, component, type_version)` selects only matching
   candidate rows. Tests keep unknown/shared writers, conflicting fields and
   mismatched/missing versions ambiguous. Anonymous members and typedef-backed
   layouts are resolved without changing hashes. No write permission is granted.
-- Fixed-array element boundaries recover 21 offset matches; six scalar/array
-  union aliases return to ambiguity. Resolved offsets 100 -> 115; unresolved
-  240 -> 221. Merged field rows -20, owner candidates -2, ambiguity -18.
-  Bounded extents, unknown strides, overlaps and ownership join tests pass.
-  Latest raw: `results/m3-array-field-20261005/`; generated views updated.
+- New: named BTF storage overlaps remain ambiguous, including unobserved aliases.
+  Four fields gain overlap reasons; two candidates lose their owner. Empty
+  structs are distinguished from unknown-size pointers; adjacent fields stay.
+  U scalar inputs remain 3,325. Tests pass; complete canonical manifest unchanged.
+  Latest raw: `results/m3-union-ownership-20261005/`; generated table updated.
   Whole-IR/P outputs reuse `.build/m3-discovery-inputs/`; guest artifacts
   stay in `.build/m3-g-migrate/`. No kernel/verifier changes this run.
 - Latest real four-vCPU upgrade: `results/m3-bulk-ownership-20261004/kvm/`.

@@ -16,7 +16,7 @@ def access(writers, sources):
 
 def member(name, offset=0, ident=1):
     return {'field': name, 'bits_offset': offset, 'bitfield_size': 0,
-            'btf_type': 'int', 'btf_type_id': ident}
+            'btf_type': 'int', 'btf_type_id': ident, 'bits_size': 32}
 
 
 def main():
@@ -57,6 +57,42 @@ def main():
         assert [row['field'] for row in selected] == ['private']
         assert not list(write_candidates(path, 'struct:other', 'version'))
         assert not list(write_candidates(path, 'struct:state', 'wrong-version'))
+        # Distinct union member names can refer to the same bytes, including
+        # a scalar strictly inside an array. Neither is a private field.
+        union_manifest = {'components': [{'id': 'struct:union_state',
+                         'object_type': 'union_state', 'owned_type_version': 'union-version',
+                         'field_accesses': {'words': access(['a'], ['owner.c']),
+                                            'tail': access(['b'], ['other.c']),
+                                            'next': access(['c'], ['owner.c'])},
+                         'offset_accesses': {}}]}
+        union_layout = {'union_state': [{'version': 'union-version', 'named_fields':
+                       [{**member('words'), 'bits_size': 64}, member('tail', 32),
+                        member('next', 64)]}]}
+        union_rows = ownership_rows(union_manifest, union_layout)
+        assert {r['field'] for r in union_rows if r['status'] == 'ambiguous'} == {'words', 'tail'}
+        assert all(r['reason'] == 'overlapping_btf_members' and not r['owning_component']
+                   for r in union_rows if r['field'] != 'next')
+        assert next(r for r in union_rows if r['field'] == 'tail')['overlapping_fields'] == 'words'
+        union_path = Path(directory) / 'union.tsv'
+        with union_path.open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=COLUMNS, delimiter='\t')
+            writer.writeheader()
+            writer.writerows(union_rows)
+        assert [r['field'] for r in write_candidates(union_path, 'struct:union_state',
+                                                     'union-version')] == ['next']
+        # Union aliases need not have an observed writer to make a field ambiguous.
+        del union_manifest['components'][0]['field_accesses']['words']
+        assert next(r for r in ownership_rows(union_manifest, union_layout)
+                    if r['field'] == 'tail')['status'] == 'ambiguous'
+        union_manifest['components'][0]['field_accesses']['words'] = access(['a'], ['owner.c'])
+        # Same-start pointer aliases stay ambiguous without guessed pointer width.
+        union_layout['union_state'][0]['named_fields'][0]['bits_size'] = None
+        union_layout['union_state'][0]['named_fields'][1]['bits_offset'] = 0
+        assert {r['field'] for r in ownership_rows(union_manifest, union_layout)
+                if r['status'] == 'ambiguous'} == {'words', 'tail'}
+        union_layout['union_state'][0]['named_fields'][0]['bits_size'] = 0
+        assert not any(r['status'] == 'ambiguous'
+                       for r in ownership_rows(union_manifest, union_layout))
         bpftool = Path(directory) / 'bpftool'
         bpftool.write_text('#!/bin/sh\ncat "$5"\n')
         bpftool.chmod(0o755)
@@ -68,12 +104,20 @@ def main():
             {'id': 3, 'kind': 'STRUCT', 'name': 'state', 'size': 8,
              'members': [{'name': '', 'type_id': 2, 'bits_offset': 32}]},
             {'id': 4, 'kind': 'TYPEDEF', 'name': 'alias_state', 'type_id': 2},
+            {'id': 5, 'kind': 'STRUCT', 'name': 'empty', 'size': 0, 'members': []},
+            {'id': 6, 'kind': 'PTR', 'type_id': 1},
+            {'id': 7, 'kind': 'STRUCT', 'name': 'carrier', 'size': 16,
+             'members': [{'name': 'pointer', 'type_id': 6, 'bits_offset': 0},
+                         {'name': 'empty', 'type_id': 5, 'bits_offset': 64}]},
         ]}))
         original, _, _ = load_btf(bpftool, btf)
         detailed, _, _ = load_btf(bpftool, btf, include_field_layouts=True)
         assert detailed['state'][0]['named_fields'][0]['field'] == 'hidden'
         assert detailed['state'][0]['named_fields'][0]['bits_offset'] == 32
+        assert detailed['state'][0]['named_fields'][0]['bits_size'] == 32
         assert detailed['alias_state'][0]['named_fields'][0]['bits_offset'] == 0
+        sizes = {m['field']: m['bits_size'] for m in detailed['carrier'][0]['named_fields']}
+        assert sizes == {'pointer': None, 'empty': 0}
         for name, entries in detailed.items():
             assert [{k: v for k, v in entry.items() if k != 'named_fields'}
                     for entry in entries] == original[name]

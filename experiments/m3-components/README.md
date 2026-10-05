@@ -204,7 +204,8 @@ assignments are static candidates, not compiled or composed kernel functions.
 `field-ownership.tsv` is generated from the manifest and the pinned BTF,
 keyed by `(object_type, type_version, field)`. It includes `owning_component`,
 `status`, `reason`, exact BTF type/bit offset/bitfield width, image-local BTF
-type IDs and the observed writer functions/sources. The observed field and
+type IDs, observed writer functions/sources and `overlapping_fields`.
+The observed field and
 unresolved offset inventory is complete; fields absent from it have no
 observed ownership declaration. Excluded out-of-bounds accesses retain their
 separate generated view.
@@ -213,7 +214,7 @@ A field's exact writers in one known source identify a
 `single_source_candidate` for its discovered object component. This is a
 field-level result: other fields of the same struct may remain ambiguous.
 Multiple or unknown writer sources, mismatched type versions and missing or
-conflicting BTF field layouts leave `owning_component` empty. Resolved fields
+conflicting or overlapping BTF field layouts leave `owning_component` empty. Resolved fields
 without observed writers are `no_writer`. Candidate ownership does not prove
 exclusive ownership, aliasing, lifetime or synchronization.
 
@@ -226,6 +227,29 @@ checked; these rows are analysis data and do not themselves grant writes.
 and the unchanged canonical census rerun are in
 `results/m3-field-ownership-20261004/`. The latest executed G upgrade remains
 `results/m3-bulk-ownership-20261004/kvm/`.
+
+## Named union field ownership
+
+Field owner publication also checks every named BTF member's storage range,
+including members without observed writes. Anonymous union aliases remain
+ambiguous even if each name separately has one writer source.
+`overlapping_fields` retains the other member names as generated evidence.
+The check uses BTF sizes and bitfield widths; equal starts detect pointer
+aliases without guessing pointer width. Empty structs and zero-length arrays
+occupy no bytes and do not create aliases. Unknown-size interiors remain
+unproved. Regression tests distinguish empty members from missing size
+information, retain adjacent fields and exclude aliases through the U reader.
+
+`results/m3-union-ownership-20261005/` contains the canonical rerun and
+generated field delta. Four fields acquire an explicit overlap reason;
+two previous candidates lose their selected owner. The 8,921 rows now contain
+5,796 candidates (-2), 2,277 ambiguous (+2) and 848 without writers (unchanged).
+U's current generator still emits 3,325 scalar declaration inputs: the two
+removed candidates were aggregate fields, which U already excludes.
+The complete manifest is unchanged: 1,266 components, 15,064 typed imports,
+581/1,031 BusyBox assignments and the same BTF hashes. This step adds no
+compiled or composed functions; latest real four-vCPU G upgrade/rollback
+evidence remains `results/m3-bulk-ownership-20261004/kvm/`.
 
 ## Exact pointer forwarding
 

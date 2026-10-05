@@ -16,7 +16,18 @@ from generate import load_btf
 
 COLUMNS = ('object_type', 'type_version', 'field', 'owning_component', 'status',
            'reason', 'bits_offset', 'bitfield_size', 'btf_type', 'btf_type_ids',
-           'candidate_component', 'writer_functions', 'writer_sources')
+           'candidate_component', 'writer_functions', 'writer_sources', 'overlapping_fields')
+
+
+def overlaps(left, right):
+    left_size, right_size = left.get('bits_size'), right.get('bits_size')
+    if left_size == 0 or right_size == 0:
+        return False  # Empty structs and zero-length arrays occupy no bytes.
+    if left['bits_offset'] == right['bits_offset']:
+        return True
+    return (left_size is not None and right_size is not None and
+            left['bits_offset'] < right['bits_offset'] + right_size and
+            right['bits_offset'] < left['bits_offset'] + left_size)
 
 
 def ownership_rows(manifest, layouts):
@@ -30,6 +41,10 @@ def ownership_rows(manifest, layouts):
             matching = [member for entry in available if entry['version'] == version
                         for member in entry['named_fields'] if member['field'] == field]
             shapes = {(m['bits_offset'], m['bitfield_size'], m['btf_type']) for m in matching}
+            aliases = {other['field']
+                       for entry in available if entry['version'] == version
+                       for other in entry['named_fields'] if other['field'] != field
+                       for member in matching if overlaps(other, member)}
             status, reason, owner = 'ambiguous', '', ''
             if not version_matches:
                 reason = 'type_version_mismatch'
@@ -37,6 +52,8 @@ def ownership_rows(manifest, layouts):
                 reason = 'unresolved_btf_field'
             elif len(shapes) != 1:
                 reason = 'ambiguous_btf_field'
+            elif aliases:
+                reason = 'overlapping_btf_members'
             elif not access['writers']:
                 status, reason = 'no_writer', 'no_observed_writer'
             elif not access['writer_sources'] or '<unknown>' in access['writer_sources']:
@@ -51,7 +68,7 @@ def ownership_rows(manifest, layouts):
                 name, version, field, owner, status, reason, offset, width, btf_type,
                 ','.join(map(str, sorted({m['btf_type_id'] for m in matching}))),
                 component['id'], ','.join(access['writers']),
-                ','.join(access['writer_sources'])))))
+                ','.join(access['writer_sources']), ','.join(sorted(aliases)) or '<none>'))))
     return sorted(rows, key=lambda row: (row['object_type'], row['type_version'], row['field']))
 
 
@@ -104,6 +121,15 @@ Fixed-array element boundaries map to the named array field only when no
 other BTF member matches that offset. Overlapping union members remain
 ambiguous; flexible arrays and unknown element sizes cannot establish a
 fixed-array match. Repeated element accesses merge into one field row.
+Named members with overlapping BTF ranges also remain ambiguous, even when
+each name separately has one writer source. Equal starts detect aliases
+even when BTF omits a pointer's size; other overlaps use BTF sizes and
+bitfield widths. Unknown-size interiors are not established by this analysis.
+Empty structs and zero-length arrays occupy no bytes and do not create aliases.
+`overlapping_fields` lists those other BTF member names, including members
+without an observed writer. Their bytes cannot be attributed to one name
+without further alias or active-union analysis.
+Rows without a detected overlap use `<none>` in that column.
 
 A field with exact writers from one known source names its discovered object
 component as a **candidate** owner. A struct may still have fields written

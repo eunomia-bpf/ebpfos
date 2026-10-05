@@ -3,13 +3,14 @@
 Generated from `experiments/m3-components/manifest.json.gz` and matching BTF `/workspaces/canonical/20261004-f696333e3/vmlinux.btf`.
 
 - Observed field/offset rows: **8921**.
-- Single-source owner candidates: **5798**.
-- Ambiguous rows with no selected owner: **2275**.
+- Single-source owner candidates: **5796**.
+- Ambiguous rows with no selected owner: **2277**.
 - Resolved fields without observed writers: **848**.
 
 | Ambiguity | Rows |
 | --- | ---: |
-| `multiple_writer_sources` | 2054 |
+| `multiple_writer_sources` | 2052 |
+| `overlapping_btf_members` | 4 |
 | `unresolved_btf_field` | 221 |
 
 `field-ownership.tsv` keys each row by `(object_type, type_version, field)`.
@@ -21,6 +22,15 @@ Fixed-array element boundaries map to the named array field only when no
 other BTF member matches that offset. Overlapping union members remain
 ambiguous; flexible arrays and unknown element sizes cannot establish a
 fixed-array match. Repeated element accesses merge into one field row.
+Named members with overlapping BTF ranges also remain ambiguous, even when
+each name separately has one writer source. Equal starts detect aliases
+even when BTF omits a pointer's size; other overlaps use BTF sizes and
+bitfield widths. Unknown-size interiors are not established by this analysis.
+Empty structs and zero-length arrays occupy no bytes and do not create aliases.
+`overlapping_fields` lists those other BTF member names, including members
+without an observed writer. Their bytes cannot be attributed to one name
+without further alias or active-union analysis.
+Rows without a detected overlap use `<none>` in that column.
 
 A field with exact writers from one known source names its discovered object
 component as a **candidate** owner. A struct may still have fields written
