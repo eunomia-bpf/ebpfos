@@ -321,6 +321,14 @@ unready without a stack ownership and continuation proof.
 
 Execution evidence and the ranked BusyBox residue are in `STATUS.md`.
 
+CPUID now binds directly in P through the live MC observer and shared
+`bindMCInstruction` API. Its source ABI is two `i32` inputs tied to EAX/ECX
+and a four-`i32` EAX/EBX/ECX/EDX result. `P_X86_KOP_CPUID_BTF_ID` selects
+the matching image's reviewed descriptor; absent IDs retain the original
+call. The C++ lifter reconstructs the four words from the descriptor's
+packed return and initialized eight-byte output slot. Wrong register/tie
+contracts, widths or additional instructions do not bind.
+
 The `flush_tlb_one_user` development-image trial exposes a pass-order
 requirement for P's opcode inventory: classify the IR **after** section
 conventions choose the guest CPU's active alternative. The raw source has an

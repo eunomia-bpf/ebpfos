@@ -1795,3 +1795,41 @@ IR input: `/workspaces/canonical/20261004-f696333e3/linked-ir.bc`.
 No fresh codegen, admission or composed census was run. Measured BusyBox
 movement from this caller repair: **roots unblocked +0, admissions +0,
 composed functions +0**.
+
+## CPUID source binding through the C++ MC catalog (2026-10-05)
+
+The existing CPUID recipe now has a C++ source binder. It validates the
+implicit register contract (two i32 leaf/subleaf inputs tied to outputs
+EAX/ECX, four i32 EAX/EBX/ECX/EDX outputs) before the live MC observer selects
+the single encoded CPUID instruction. Lowering uses the existing typed
+simulation proof and native descriptor, then reconstructs all four words
+from its packed return and initialized eight-byte output. Inventory uses
+the same binder. Missing IDs, wrong ties/registers/widths, different opcodes
+and extra instructions retain the original source. No Python generator,
+source/IR regular expression, descriptor change or kernel edit is involved.
+
+All 16 host tests pass, including the new source-contract regression and
+eleven generated headers matching pinned data. The actual compiled C fixture
+lowers 22 operations with zero unmapped forms, compiles normally with llc,
+and passes the stock verifier in the unchanged four-vCPU development KVM
+image. It runs 64 times (16 per CPU); 256 CPUID queries across leaf/subleaf
+0/0, 1/0, 7/0 and 7/1 match all 1,024 native output words. The JIT contains
+four complete CPUID recipes and the other fourteen expected native recipe
+patterns. Existing timestamp, AUX, random carry, RFLAGS and CR observations
+pass. The scalar cache-pointer negative remains rejected with load rc -13
+before execution. This is bounded execution evidence, not a general proof.
+
+Compiler: LLVM 18.1.3. Guest: Linux 7.1.8+, development image SHA-256
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`.
+Raw source snapshots, tests, C++ data, compiled object, verifier/guest log,
+libbpf C BTF query and paired canonical reports:
+`results/q-kop-cpuid-20261005/`.
+
+Fresh paired inventory on `/workspaces/canonical/20261004-f696333e3/linked-ir.bc`
+uses the canonical image's CPUID BTF ID 29731. It adds 120 ready sites in 61
+functions, removes none, and changes no blocker count for any of the 1,031
+recorded BusyBox roots. Both closure reports retain 893 blocked roots and
+121 blocking forms. This inventory/report comparison is not a fresh full
+codegen/admission/composed census; no such census was repeated.
+Measured BusyBox movement: **roots unblocked +0, admissions +0,
+composed functions +0**.

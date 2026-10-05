@@ -151,6 +151,7 @@ static void describeAtomic8Effect(Module &M, FunctionCallee callee,
 static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchRdseed64Koperation(CallBase *call, InlineAsm *assembly);
+static bool matchCpuidKoperation(CallBase *call, InlineAsm *assembly);
 static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly);
 static CallBase *matchReloadCr3Koperation(CallBase *read, InlineAsm *assembly);
 
@@ -177,6 +178,9 @@ struct Inventory : PassInfoMixin<Inventory> {
     unsigned rdseed64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_RDSEED64_BTF_ID"))
       rdseed64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned cpuidBtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_CPUID_BTF_ID"))
+      cpuidBtfId = std::strtoul(id, nullptr, 10);
     unsigned readCrBtfIds[5] = {};
     for (unsigned number : {0, 2, 3, 4}) {
       std::string name = "P_X86_KOP_READ_CR" + std::to_string(number) + "_BTF_ID";
@@ -234,7 +238,9 @@ struct Inventory : PassInfoMixin<Inventory> {
                           (invlpgBtfId &&
                            matchInvlpgKoperation(call, assembly)) ||
                           (rdseed64BtfId &&
-                           matchRdseed64Koperation(call, assembly))))
+                           matchRdseed64Koperation(call, assembly)) ||
+                          (cpuidBtfId &&
+                           matchCpuidKoperation(call, assembly))))
               *ready << rowIndex << '\t' << entry.str();
             ++rowIndex;
           } else if (Function *callee = call->getCalledFunction()) {
@@ -830,6 +836,80 @@ static bool liftRdseed64Koperation(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+// CPUID has implicit EAX/ECX inputs and EAX/EBX/ECX/EDX outputs. Validate
+// those fixed-register constraints before binding the operand-free MCInst.
+static bool matchCpuidKoperation(CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
+      call->arg_size() != 2 ||
+      !call->getArgOperand(0)->getType()->isIntegerTy(32) ||
+      !call->getArgOperand(1)->getType()->isIntegerTy(32))
+    return false;
+  auto *result = dyn_cast<StructType>(call->getType());
+  if (!result || result->getNumElements() != 4)
+    return false;
+  for (Type *element : result->elements())
+    if (!element->isIntegerTy(32)) return false;
+  unsigned operand = 0;
+  const StringRef codes[] = {"{ax}", "{bx}", "{cx}", "{dx}", "0", "2"};
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type == InlineAsm::isClobber) {
+      if (constraint.Codes.size() != 1 ||
+          (constraint.Codes.front() != "{dirflag}" &&
+           constraint.Codes.front() != "{fpsr}" &&
+           constraint.Codes.front() != "{flags}" &&
+           constraint.Codes.front() != "{memory}"))
+        return false;
+      continue;
+    }
+    if (operand >= 6 || constraint.isIndirect || constraint.isCommutative ||
+        constraint.isMultipleAlternative || constraint.Codes.size() != 1 ||
+        constraint.Type != (operand < 4 ? InlineAsm::isOutput : InlineAsm::isInput) ||
+        constraint.Codes.front() != codes[operand])
+      return false;
+    ++operand;
+  }
+  if (operand != 6) return false;
+  std::string expanded;
+  if (!asm_lifter::expand(assembly->getAsmString(), {}, expanded))
+    return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  const koperation_data::OpcodeRecipe *recipe = nullptr;
+  auto inspect = [&](const MCInst &instruction, const MCInstrInfo &info,
+                     const MCRegisterInfo &, MCContext &context,
+                     const MCSubtargetInfo &subtarget, const Target &target) {
+    if (instruction.getFlags() || instruction.getNumOperands()) return;
+    auto emitter = std::unique_ptr<MCCodeEmitter>(target.createMCCodeEmitter(info, context));
+    auto binding = koperation_data::bindMCInstruction(instruction, info, *emitter, subtarget);
+    if (!binding) { consumeError(binding.takeError()); return; }
+    recipe = *binding;
+  };
+  return asm_lifter::parse(expanded, instructions, registers, opcodes, inspect) &&
+         instructions.size() == 1 && recipe && StringRef(recipe->id) == "CPUID";
+}
+
+static bool liftCpuidKoperation(CallBase *call, InlineAsm *assembly,
+                               unsigned btfId) {
+  if (!btfId || !matchCpuidKoperation(call, assembly)) return false;
+  IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
+  Value *output = entry.CreateAlloca(entry.getInt64Ty(), nullptr, "kop.cpuid.cd");
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  builder.CreateStore(builder.getInt64(0), output);
+  Value *ab = emitKoperation(builder, btfId, btfId,
+                            {call->getArgOperand(0), call->getArgOperand(1), output}, 64);
+  Value *cd = builder.CreateLoad(builder.getInt64Ty(), output);
+  Value *words[] = {ab, builder.CreateLShr(ab, 32), cd, builder.CreateLShr(cd, 32)};
+  Value *result = PoisonValue::get(call->getType());
+  for (unsigned i = 0; i < 4; ++i)
+    result = builder.CreateInsertValue(result,
+        builder.CreateTrunc(words[i], builder.getInt32Ty()), i);
+  call->replaceAllUsesWith(result);
+  call->eraseFromParent();
+  return true;
+}
+
 struct Lower : PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
     const char *path = std::getenv("P_X86_TABLE");
@@ -911,6 +991,9 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned rdseed64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_RDSEED64_BTF_ID"))
       rdseed64BtfId = std::strtoul(id, nullptr, 10);
+    unsigned cpuidBtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_CPUID_BTF_ID"))
+      cpuidBtfId = std::strtoul(id, nullptr, 10);
     unsigned readCrBtfIds[5] = {};
     for (unsigned number : {0, 2, 3, 4}) {
       std::string name = "P_X86_KOP_READ_CR" + std::to_string(number) + "_BTF_ID";
@@ -1006,6 +1089,9 @@ struct Lower : PassInfoMixin<Lower> {
             ++changed; continue;
           }
           if (liftRdseed64Koperation(call, assembly, rdseed64BtfId)) {
+            ++changed; continue;
+          }
+          if (liftCpuidKoperation(call, assembly, cpuidBtfId)) {
             ++changed; continue;
           }
           if (asm_lifter::lift(call, assembly)) { ++changed; continue; }

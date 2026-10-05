@@ -111,6 +111,8 @@ and the CR3 read inside the reload recipe are not counted twice. The fixture
 also performs an adjacent current-CR3 read/write and checks the observed CR3
 afterward. It neither
 rewrites the ELF nor substitutes hand-built BPF for the compiled fixture.
+Four CPUID queries (leaf/subleaf 0/0, 1/0, 7/0 and 7/1) compare all four
+output words with native CPUID on each guest CPU.
 
 The pass also walks its input module and emits `intrinsic-opcodes.tsv` for
 actual x86 and register-intrinsic call sites. `intrinsicAssembly` uses LLVM
@@ -173,6 +175,18 @@ RELOAD_CR3. The source contract still requires an immediately preceding CR3
 read whose value has no other use. A scalar-selected page table, CR4 write,
 wrong scratch source, shared read or extra instruction cannot bind this
 recipe. The binder no longer uses a `cr3` assembly-text prefilter.
+
+The CPUID source binder validates a side-effecting call with two `i32`
+inputs, four `i32` outputs constrained to AX/BX/CX/DX, and input ties to
+outputs 0 and 2. Its live observer binds the single operand-free MCInst
+through `bindMCInstruction`; the `0fa2` encoding selects CPUID. With the
+matching image's `P_X86_KOP_CPUID_BTF_ID`, lowering passes the unchanged
+leaf/subleaf plus an initialized eight-byte output slot to the reviewed
+`u64(u32,u32,u64*)` recipe. It rebuilds EAX/EBX from the return value and
+ECX/EDX from the slot. Inventory uses the same source binder. Missing IDs,
+wrong input ties/register outputs/widths and extra instructions stay unbound.
+The existing vanilla BPF proof checks the typed output memory and calls the
+registered CPUID simulation service; descriptor data and L1 are unchanged.
 
 For a built-in snapshot with this header, `whole_kernel/run.py` now runs
 `p-x86-koperation-data,verify` on the input module automatically, placing the

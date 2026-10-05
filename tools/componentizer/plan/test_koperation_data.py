@@ -547,6 +547,60 @@ define { i8, i64 } @fixture(i64 %input) {
             self.assertIn('"={@ccc},=r,r,~{flags}"(i64 %input)', lowered)
             self.assertIn('call { i8, i32 } asm sideeffect "rdseed $1"', lowered)
 
+    def test_cpuid_catalog_preserves_implicit_register_inputs_and_outputs(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+define { i32, i32, i32, i32 } @fixture(i32 %leaf, i32 %subleaf) {
+  %good = call { i32, i32, i32, i32 } asm sideeffect " cpuid ", "={ax},={bx},={cx},={dx},0,2,~{flags}"(i32 %leaf, i32 %subleaf)
+  %extra = call { i32, i32, i32, i32 } asm sideeffect "cpuid; nop", "={ax},={bx},={cx},={dx},0,2"(i32 %leaf, i32 %subleaf)
+  %opcode = call { i32, i32, i32, i32 } asm sideeffect "rdtsc", "={ax},={bx},={cx},={dx},0,2"(i32 %leaf, i32 %subleaf)
+  %input = call { i32, i32, i32, i32 } asm sideeffect "cpuid", "={ax},={bx},={cx},={dx},0,1"(i32 %leaf, i32 %subleaf)
+  %output = call { i32, i32, i32, i32 } asm sideeffect "cpuid", "={ax},={cx},={bx},={dx},0,2"(i32 %leaf, i32 %subleaf)
+  %wide = call { i64, i64, i64, i64 } asm sideeffect "cpuid", "={ax},={bx},={cx},={dx},0,2"(i32 %leaf, i32 %subleaf)
+  %arg = call { i32, i32, i32, i32 } asm sideeffect "cpuid", "={ax},={bx},={cx},={dx},0,2"(i64 0, i32 %subleaf)
+  %short = call { i32, i32, i32 } asm sideeffect "cpuid", "={ax},={bx},={cx},0,2"(i32 %leaf, i32 %subleaf)
+  %pure = call { i32, i32, i32, i32 } asm "cpuid", "={ax},={bx},={cx},={dx},0,2"(i32 %leaf, i32 %subleaf)
+  ret { i32, i32, i32, i32 } %good
+}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-cpuid-catalog-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            module.write_text(source)
+            table = out/'table.tsv'
+            table.write_text('')
+            env = {key:value for key,value in os.environ.items()
+                   if not key.startswith('P_X86_KOP_')}
+            env.update(P_X86_TABLE=str(table), P_X86_RECORD=str(out/'forms.tsv'),
+                       P_X86_READY_RECORD=str(out/'ready.tsv'))
+            def run(passes, name):
+                output = out/name
+                result = subprocess.run(['opt', '-load-pass-plugin='+str(PLUGIN),
+                                         '-passes='+passes+',verify', '-S', str(module),
+                                         '-o', str(output)], env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return output.read_text()
+            self.assertIn('asm sideeffect " cpuid "', run('p-x86-lower', 'unbound.ll'))
+            env['P_X86_KOP_CPUID_BTF_ID'] = '130'
+            run('p-x86-inventory', 'inventory.ll')
+            self.assertEqual([row.split('\t',1)[0] for row in
+                              (out/'ready.tsv').read_text().splitlines()], ['0'])
+            lowered = run('p-x86-lower', 'lowered.ll')
+            markers = [line for line in lowered.splitlines() if '.byte 0x85,0x40' in line]
+            self.assertEqual(len(markers), 1)
+            self.assertTrue(markers[0].rstrip().endswith('(i32 %leaf, i32 %subleaf, ptr %kop.cpuid.cd)'), markers[0])
+            self.assertEqual(lowered.count('insertvalue { i32, i32, i32, i32 }'), 4)
+            self.assertEqual(lowered.count('lshr i64'), 2)
+            for instruction in ['alloca i64', 'store i64 0', 'load i64',
+                                '"cpuid; nop"', '"rdtsc"',
+                                '"={ax},={bx},={cx},={dx},0,1"',
+                                '"={ax},={cx},={bx},={dx},0,2"',
+                                'call { i64, i64, i64, i64 } asm',
+                                '(i64 0, i32 %subleaf)',
+                                'call { i32, i32, i32 } asm',
+                                'asm "cpuid"']:
+                self.assertIn(instruction, lowered)
+
     def test_pushf_catalog_requires_a_balanced_64_bit_pair(self):
         source = '''
 target triple = "x86_64-pc-linux-gnu"

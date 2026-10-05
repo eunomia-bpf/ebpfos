@@ -17,6 +17,7 @@ typedef uint8_t u8;
 struct intrinsic_result {
   uint64_t first, serial, last, seed, cr0, cr2, cr3, cr4, flags, asm_seed, cr3_after_reload;
   uint32_t aux, completed, seed_valid, asm_seed_valid;
+  uint32_t cpuid[4][4];
 };
 
 static uint64_t ordered_tsc(void)
@@ -38,14 +39,14 @@ static int emit_ids(const char *path)
   struct btf *btf = btf__parse(path, NULL);
   const char *keys[] = {"RDTSC", "RDTSCP", "COMPILER_BARRIER",
                          "CLFLUSH", "CLFLUSHOPT", "CLWB", "RDSEED64",
-                         "READ_CR0", "READ_CR2", "READ_CR3", "READ_CR4", "INVLPG", "PUSHF64", "RELOAD_CR3"};
+                         "READ_CR0", "READ_CR2", "READ_CR3", "READ_CR4", "INVLPG", "PUSHF64", "RELOAD_CR3", "CPUID"};
   const char *names[] = {"bpf_ebpfos_kop_rdtsc", "bpf_ebpfos_kop_rdtscp",
                          "bpf_ebpfos_kop_compiler_barrier", "bpf_ebpfos_kop_clflush",
                          "bpf_ebpfos_kop_clflushopt", "bpf_ebpfos_kop_clwb",
                          "bpf_ebpfos_kop_rdseed64", "bpf_ebpfos_kop_read_cr0",
                          "bpf_ebpfos_kop_read_cr2", "bpf_ebpfos_kop_read_cr3",
                          "bpf_ebpfos_kop_read_cr4", "bpf_ebpfos_kop_invlpg",
-                         "bpf_ebpfos_kop_pushf64", "bpf_ebpfos_kop_reload_cr3"};
+                         "bpf_ebpfos_kop_pushf64", "bpf_ebpfos_kop_reload_cr3", "bpf_ebpfos_kop_cpuid"};
   if (!btf || libbpf_get_error(btf)) return 1;
   for (unsigned i = 0; i < sizeof(keys)/sizeof(keys[0]); ++i) {
     int id = btf__find_by_name_kind(btf, names[i], BTF_KIND_FUNC);
@@ -74,9 +75,10 @@ static int check_jit(int fd)
                          EBPFOS_KOP_OPCODE_RDSEED64, EBPFOS_KOP_OPCODE_READ_CR0,
                          EBPFOS_KOP_OPCODE_READ_CR2, EBPFOS_KOP_OPCODE_MOV64rc,
                          EBPFOS_KOP_OPCODE_READ_CR4, EBPFOS_KOP_OPCODE_INVLPG,
-                         EBPFOS_KOP_OPCODE_PUSHF64, EBPFOS_KOP_OPCODE_RELOAD_CR3};
+                         EBPFOS_KOP_OPCODE_PUSHF64, EBPFOS_KOP_OPCODE_RELOAD_CR3,
+                         EBPFOS_KOP_OPCODE_CPUID};
   const char *labels[] = {"PAUSE", "RDTSC", "RDTSCP", "CLFLUSH", "CLFLUSHOPT",
-                          "CLWB", "RDSEED64", "READ_CR0", "READ_CR2", "READ_CR3", "READ_CR4", "INVLPG", "PUSHF64", "RELOAD_CR3"};
+                          "CLWB", "RDSEED64", "READ_CR0", "READ_CR2", "READ_CR3", "READ_CR4", "INVLPG", "PUSHF64", "RELOAD_CR3", "CPUID"};
   unsigned count = sizeof(indices)/sizeof(indices[0]);
   unsigned hits[sizeof(indices)/sizeof(indices[0])] = {};
   // Prefer the complete longer recipe and consume its bytes. CLFLUSHOPT's
@@ -96,7 +98,8 @@ static int check_jit(int fd)
   int failed = 0;
   for (unsigned n = 0; n < count; ++n) {
     printf("INTRINSIC_JIT_%s_HITS=%u\n", labels[n], hits[n]);
-    unsigned expected = indices[n] == EBPFOS_KOP_OPCODE_RDTSC ||
+    unsigned expected = indices[n] == EBPFOS_KOP_OPCODE_CPUID ? 4 :
+                        indices[n] == EBPFOS_KOP_OPCODE_RDTSC ||
                         indices[n] == EBPFOS_KOP_OPCODE_RDSEED64 ||
                         indices[n] == EBPFOS_KOP_OPCODE_MOV64rc ? 2 : 1;
     if (hits[n] != expected) failed = 1;
@@ -180,11 +183,26 @@ int main(int argc, char **argv)
       }
       seed_successes += observed.seed_valid;
       asm_seed_successes += observed.asm_seed_valid;
+      for (unsigned i = 0; i < 4; ++i) {
+        uint32_t expected[4];
+        uint32_t leaf = i == 0 ? 0 : i == 1 ? 1 : 7;
+        uint32_t subleaf = i == 3 ? 1 : 0;
+        asm volatile("cpuid" : "=a"(expected[0]), "=b"(expected[1]),
+                     "=c"(expected[2]), "=d"(expected[3]) : "0"(leaf), "2"(subleaf));
+        for (unsigned word = 0; word < 4; ++word)
+          if (observed.cpuid[i][word] != expected[word]) {
+            printf("CPUID_FAIL cpu=%u round=%u leaf=%u subleaf=%u word=%u "
+                   "observed=%08x expected=%08x\n", cpu, round, leaf,
+                   subleaf, word, observed.cpuid[i][word], expected[word]);
+            return 1;
+          }
+      }
     }
     printf("INTRINSIC_CPU_PASS=%u rounds=16\n", cpu);
   }
   printf("INTRINSIC_RDSEED_SUCCESSES=%u/64\n", seed_successes);
   printf("ASM_RDSEED_SUCCESSES=%u/64\n", asm_seed_successes);
+  printf("CPUID_PASS queries=256 words=1024\n");
   if (reject_scalar_pointer(argv[1], log)) return 1;
   printf("INTRINSIC_PASS executions=64\n");
   bpf_object__close(object);
