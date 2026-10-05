@@ -114,6 +114,11 @@ are examples; the remaining `steps` supply I's linking and ABI passes):
 }
 ```
 
+`prepare_unified.py` defaults to `typed-export`: the executable entry plus its
+stock tracing admission root. Choose `--entry-mode native` explicitly for a
+compiler ABI diagnostic without an executable L1 root, or `slot` for the narrow
+context interface. Native diagnostics carry no execution claim.
+
 Build the entry plugin with the retained C++ compiler build script. Build U's
 splitter and BTF function inventory tool from their retained C++/C sources.
 Reuse one work directory; compiler IR stays there, not under `results/`.
@@ -127,7 +132,10 @@ nice -n 10 python3 runtime/unified_cohort.py --config CONFIG.json \
 
 The build emits exactly one object per successful function. It does not use
 legacy probe admissions to select candidates and does not generate a second
-route object. Per-function temporary IR is removed after codegen. Results
+route object. Per-function temporary IR is removed after codegen. The native round driver
+compresses completed diagnostics of at least 1 MiB as `.log.gz` before loading
+objects; bytes are preserved, and the original stays intact until gzip output
+has closed and replaced its temporary file. Smaller logs stay directly readable. Results
 include `build.tsv`, `outcomes.tsv`, compiler logs and entry metadata JSON.
 `compiler-config.json` records the effective recipe, including the native ABI
 dictionary produced for that build. Native call-site compilation consumes

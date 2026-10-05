@@ -1,6 +1,6 @@
 # Generic native cohort owner
 
-Latest measurement: [c775 round](#latest-completed-round-c775e673d-2026-10-05),
+Latest measurement: [6dff round](#latest-completed-round-6dffecb30-2026-10-05),
 **16 clean running / 19 bound / 17 exercised**, with 17 counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
@@ -498,3 +498,130 @@ codegen. Three new clean roots are `arch_scale_freq_tick`,
 `mm_free_global_asid`, and the previously uncalled `is_mergeable_anon_vma`.
 The full-cut orchestration exposes the actual admission wall while preserving
 the running metric: **16 clean composed functions** this round.
+
+
+## Latest completed round: 6dffecb30, 2026-10-05
+
+Frozen source pin `/workspaces/canonical/20261005-6dffecb30/`:
+**994 functions / 106,494 source trace events**; Linux 7.1.8,
+kernel `6dffecb3079054ffbb5fdc1e00c6edbb8cd602f0`, LLVM 18.1.3,
+C++ snapshot `cabdff8f5a6e2baf015c43435986b1376e27e805`.
+Later S packed-ABI/caller/pointer entry changes, LK subprogram-symbol
+integration, native flexible-array metadata and newer canonical pins are
+excluded. The native build uses the default whole-link scalar metadata and
+pahole wrappers; actual BTF and runtime IDs come from this built image.
+
+Normal `nice -j4` Kbuild emits the compiler's native bridges and generic
+cohort owner. Actual image:
+`.build/r-6dff-route/native/kernel-build/arch/x86/boot/bzImage`, SHA-256
+`fe1c96e094658c523ae17f3883a434447fa567cd4a10b4c72145873c7e09fbd1`.
+This differs from the uninstrumented source pin. The final live-BTF authority
+include matches bootstrap byte for byte: **27 registered typed imports**,
+no image rebuild needed. Full native-cut units are retained for stock load;
+no alternate route object or BPF ELF rewriting is used.
+
+| Measurement | Functions / calls |
+|---|---:|
+| Source cohort | 994 |
+| Built once / stock load attempts | 751 / 751 |
+| Stock admitted / exact-object reloaded / bound together | 19 / 19 / 19 |
+| Exercised / clean running | 17 / **16** |
+| Compiled calls / native fallbacks | 3,818 / 17 |
+| BusyBox stdout identical / first divergence | yes / -1 |
+
+Both completed guests use real **four-vCPU / 3 GiB KVM**, the same image
+hash, QEMU exit zero and `F_GUEST_END`. Composed guest exit is zero. The
+loader clears, quiesces and resumes every binding before comparing the same
+`echo EBPFOS | busybox cat; busybox cat /hello` workload's captured stdout.
+Counters include control/background activity, particularly serial I/O;
+native-import counts and composed trace share remain unknown. This is one
+workload equality check, not general correctness or safe replay after effects.
+
+| Function | Compiled calls | Native fallbacks |
+|---|---:|---:|
+| __accumulate_pelt_segments | 10 | 0 |
+| __x64_sys_rseq | 4 | 0 |
+| arch_cpu_idle_exit | 71 | 0 |
+| arch_scale_freq_tick | 98 | 0 |
+| choose_idle_cpu | 24 | 0 |
+| d_op_flags | 4 | 0 |
+| fault_in_kernel_space | 229 | 0 |
+| inode_just_drop | 4 | 0 |
+| io_serial_in | 416 | 0 |
+| io_serial_out | 2,258 | 0 |
+| irq_fpu_usable | 2 | 0 |
+| is_mergeable_anon_vma | 5 | 0 |
+| kernfs_active | 0 | 0 |
+| mm_free_global_asid | 5 | 0 |
+| rcu_is_cpu_rrupt_from_idle | 580 | 0 |
+| sigaction_compat_abi | 2 | 17 |
+| special_mapping_close | 18 | 0 |
+| tracefs_d_revalidate | 0 | 0 |
+| vruntime_eligible | 88 | 0 |
+| **Total** | **3,818** | **17** |
+
+`sigaction_compat_abi` makes two compiled calls and all 17 fallbacks;
+`kernfs_active` and `tracefs_d_revalidate` remain uncalled. These three are
+excluded from the clean count. All 16 clean function names match the c775
+round; no additional clean composed function is gained.
+
+First end-to-end stages: **725 load / 160 codegen / 70 entry / 16 running /
+11 extract / 6 resolve / 3 workload / 2 lower / 1 link**, totaling 994.
+Largest first-failure cluster: **native kfunc permission 321** (first denied
+names include `_raw_spin_lock` 28, `_raw_spin_lock_irqsave` 13,
+`kmem_cache_alloc_noprof` 11). These need generic source compilation or
+verifier-visible effect/lifetime contracts, not unproved registration.
+Other/interleaved verifier diagnostics 180 remain an imprecise cluster;
+scalar dereference 83; typed-container offsets 47; unsupported call ABI 25;
+readonly native access 19. Entry exclusions include 26 nonstruct pointer
+results; compiler exclusions include 54 residual assembly forms, 39 call
+argument limits and 21 stack limits. No open failures or pending verdicts.
+
+Resolve failures fall **67 -> 6**. Of the 67 prior c775 rows, **59 now reach
+load and all still reject**, five retain a resolve failure and three are
+outside the new cohort. The sixth current resolve failure is `pgd_alloc`,
+which previously stopped at codegen. All six are missing variable BTF:
+`__end_rodata`, `warn_setuid_and_fcaps_mixed.warned`, `vmap_zone_size`,
+`__per_cpu_start`, `init_top_pgt`, `__start___ex_table`. No type-mismatch or
+missing-fault-service first failure remains. Crossing resolution is not an
+admission or running gain.
+
+### Orchestration and storage changes
+
+`prepare_unified.py` now defaults to the executable `typed-export` form and
+its stock TRACING/FENTRY admission root. Native ABI diagnostics remain an
+explicit mode. This round used the default, not a separate probe pipeline.
+`run_native_round.py` compresses completed diagnostics of at least 1 MiB
+before admission, retaining their exact bytes as `.log.gz`. It closes the
+gzip temporary before replacing it and deleting the original; an I/O failure
+retains the original. Two host tests verify exact retention, leaving other
+outputs intact and preserving the original on simulated disk-full failure;
+six existing orchestration tests also pass. These are host diagnostics.
+
+Actual round compression: **40 files, 667,783,414 -> 13,002,100 bytes**,
+reclaiming **654,781,314 bytes** before the guest. The native source and
+intermediates are pruned after authority convergence; actual image/BTF/map/
+config hashes are retained unchanged (`native-pruning.json`). Bootstrap units
+and completed guest roots are removed. Shared cut inputs read by P stay in
+place. Native images and large build IR remain outside results.
+
+Stock serial output contains two interleaved RCU warning groups; console
+recovery retains them, checks gzip CRCs, and recovers every stock verdict
+without parse errors. Composed output needs no recovery. No oracle failure
+or interrupted KVM attempt occurred. No deleted generator was restored or
+invoked; the recorded filesystem snapshot finds 0/82 present.
+
+Raw **`results/r-unified-6dff-20261005.tar.gz`** contains build/stock/
+end-to-end tables, both raw and decoded guests, commands/image hashes, native
+build commands/logs, source/effective recipes, per-provider counters,
+compressed compiler diagnostics (including LLVM IR dumps), recovery records,
+compression/pruning measurements and all eight host test outcomes.
+
+**Successive movement vs R c775: built 747 -> 751 (+4), admitted/bound
+19 -> 19 (+0), exercised 17 -> 17 (+0), clean running 16 -> 16 (+0).**
+The cohort changes 1,009 -> 994 (993 names shared); image and compiler also
+change. Sixteen name-aligned prior codegen failures now emit objects, with
+15 reaching load and one resolution; no new admission from those roots.
+This is the combined pipeline observation, not a paired gain attributed to
+the default-entry or log-compression changes. Main result remains
+**16 clean composed functions**.

@@ -230,8 +230,8 @@ if __name__ == '__main__':
     parser.add_argument('--p-table', type=Path, help='compiler rule table (contains no image BTF IDs)')
     parser.add_argument('--libbpf', type=Path, default=ROOT / '.build/libbpf-syscall-probe/build')
     parser.add_argument('--revision', default='HEAD')
-    parser.add_argument('--entry-mode', choices=('slot', 'native', 'typed-export'), default='native',
-                        help='native ABI baseline (default), narrow scalar slot, or typed export with tracing load entry')
+    parser.add_argument('--entry-mode', choices=('slot', 'native', 'typed-export'), default='typed-export',
+                        help='typed export with tracing load entry (default), native ABI diagnostic, or narrow scalar slot')
     parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))
     parser.add_argument('--build-cut-authority', action='store_true')
     parser.add_argument('--keep-native-cut', action='store_true',
