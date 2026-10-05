@@ -2,6 +2,7 @@
 // Live Linux globals are imports, not copies in BPF data maps. Emit their
 // actual source types through LLVM's BTF emitter before BPF code generation.
 #include "route_btf.h"
+#include "whole_kernel/native_storage_debug.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Module.h"
@@ -42,10 +43,11 @@ class StorageTypes {
   DIBuilder &debug;
   DIFile *file;
   const DataLayout &layout;
+  ebpfos::NativeStorageDebug &source;
   DenseMap<Type *, DIType *> cache;
 public:
-  StorageTypes(DIBuilder &d, DIFile *f, const DataLayout &l)
-      : debug(d), file(f), layout(l) {}
+  StorageTypes(DIBuilder &d, DIFile *f, const DataLayout &l,ebpfos::NativeStorageDebug &s)
+      : debug(d), file(f), layout(l),source(s) {}
   // Only assembler/linker symbols lacking source debug information use this
   // storage description. Never invent an erased pointee for an opaque ptr.
   DIType *get(Type *type) {
@@ -60,6 +62,7 @@ public:
       result=debug.createArrayType(bits,0,get(array->getElementType()),
           debug.getOrCreateArray({debug.getOrCreateSubrange(0,array->getNumElements())}));
     else if (auto *record=dyn_cast<StructType>(type)) {
+      if (auto *genuine=source.get(record)) {cache[type]=genuine;return genuine;}
       StringRef name=record->hasName() ? record->getName() : "";
       name.consume_front("struct.");
       auto *shape=debug.createStructType(file,name,file,0,bits,0,DINode::FlagZero,
@@ -108,6 +111,31 @@ static bool flexibleAllocation(const ebpfos::BTF &image, unsigned variable,
   return allocations==1;
 }
 
+// An unsized assembly array has an element type in LLVM but no count. Its
+// matching image supplies the count, backed by one exact ELF DATASEC extent.
+static unsigned completeArrayCount(const ebpfos::BTF &image, unsigned variable,
+                                  ArrayType *array,const DataLayout &layout) {
+  if (!array || array->getNumElements() || !array->getElementType()->isSized()) return 0;
+  auto *native=image.type(image.strip(image.type(variable)->type));
+  if (!native || !btf_is_array(native) || !btf_array(native)->nelems) return 0;
+  auto element=btf__resolve_size(image.data,btf_array(native)->type);
+  auto bytes=layout.getTypeAllocSize(array->getElementType()).getFixedValue();
+  if (element<=0 || uint64_t(element)!=bytes) return 0;
+  uint64_t extent=bytes*btf_array(native)->nelems;
+  unsigned allocations=0;
+  for (unsigned id=1;id<btf__type_cnt(image.data);id++) {
+    auto *section=image.type(id);
+    if (!btf_is_datasec(section)) continue;
+    for (unsigned index=0;index<btf_vlen(section);index++) {
+      auto &value=btf_var_secinfos(section)[index];
+      if (value.type!=variable) continue;
+      if (value.size!=extent) return 0;
+      ++allocations;
+    }
+  }
+  return allocations==1 ? btf_array(native)->nelems : 0;
+}
+
 static DIBasicType *scalarType(DIType *type) {
   while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
     unsigned tag=derived->getTag();
@@ -147,7 +175,8 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
     DICompileUnit *unit=nullptr;
     if (auto *units=module.getNamedMetadata("llvm.dbg.cu"))
       if (units->getNumOperands()) unit=dyn_cast<DICompileUnit>(units->getOperand(0));
-    StorageTypes storage(debug,file,module.getDataLayout());
+    ebpfos::NativeStorageDebug source(module,debug);
+    StorageTypes storage(debug,file,module.getDataLayout(),source);
     std::set<DIGlobalVariableExpression *> replaced;
     unsigned imports=0,recovered=0;
     for (GlobalVariable &global:module.globals()) {
@@ -177,7 +206,14 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
       auto ids=image.find(BTF_KIND_VAR,global.getName());
       if (ids.size()==1) {
         auto size=btf__resolve_size(image.data,image.type(ids.front())->type);
-        if (size>=0 && uint64_t(size)!=bytes && !flexibleAllocation(image,ids.front(),bytes))
+        auto *array=dyn_cast<ArrayType>(global.getValueType());
+        unsigned count=completeArrayCount(image,ids.front(),array,module.getDataLayout());
+        if (count) {
+          type=debug.createArrayType(uint64_t(size)*8,0,storage.get(array->getElementType()),
+              debug.getOrCreateArray({debug.getOrCreateSubrange(0,count)}));
+          ++recovered;
+        }
+        if (size>=0 && uint64_t(size)!=bytes && !count && !flexibleAllocation(image,ids.front(),bytes))
           report_fatal_error(Twine("native_global_btf_storage_mismatch: ")+global.getName());
         auto id=image.strip(image.type(ids.front())->type);
         auto *native=image.type(id);

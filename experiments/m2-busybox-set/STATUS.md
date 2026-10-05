@@ -1,6 +1,6 @@
 # BusyBox end-to-end measurement
 
-**Canonical cohort:** 1,027 executed functions, 109,731 calls; Linux `dd9ff6c42`, LLVM18.1.3. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261005-dd9ff6c42-0865d17a/` (image, optimized IR, matching map, BTF, config, lossless trace, actual features/symbols/operation IDs). Private LLVM plugin `0865d17a`, pahole v1.31; 9,512 VARs / ten DATASECs. Previous 1,009 cohort archived. Later compiler landings excluded from frozen cabd control.
+**Canonical cohort:** 1,062 executed functions, 119,085 calls; Linux `dd9ff6c42`, LLVM18.1.3. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261005-dd9ff-i-arrays/` (matching image/IR/map/BTF/config, lossless trace, actual features/symbols/operation IDs). Lane I's whole-link LLVM metadata and pahole v1.31 encoder complete assembly arrays: 9,517 VARs / ten DATASECs / zero overlaps; embedded BTF passes stock BTF_LOAD in four-vCPU KVM. Previous 1,027 cohort archived. Same 751-object control: 19 admitted, missing VAR four→three, resolve five→four; no new binding or composition. Table below is the preceding checkpoint; fresh matching-source execution remains unmeasured.
 
 <!-- UNIFIED_ROUND_BEGIN -->
 **End-to-end running: 16/994 (latest completed 6d/cabd cohort)**

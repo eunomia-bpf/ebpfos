@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Describe real scalar storage missing debug metadata or narrowed by LTO.
+// Describe real native storage missing debug metadata or narrowed by LTO.
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "native_storage_debug.h"
 using namespace llvm;
 
 namespace {
@@ -31,7 +32,8 @@ struct NativeVariableDebug : PassInfoMixin<NativeVariableDebug> {
     if (units.empty()) return PreservedAnalyses::all();
     auto *unit = *units.begin();
     DIBuilder debug(module, false, unit);
-    unsigned described = 0, narrowed = 0;
+    ebpfos::NativeStorageDebug storage(module,debug);
+    unsigned described = 0, aggregates = 0, narrowed = 0;
     SmallPtrSet<DIGlobalVariableExpression *,8> replaced;
     for (GlobalVariable &global : module.globals()) {
       // At full-link time, a C definition is no longer a declaration. Emitting
@@ -39,44 +41,43 @@ struct NativeVariableDebug : PassInfoMixin<NativeVariableDebug> {
       if (global.use_empty() ||
           global.getName().starts_with("llvm.") || global.isThreadLocal())
         continue;
-      auto *integer = dyn_cast<IntegerType>(global.getValueType());
-      if (!integer) continue; // Opaque pointers cannot supply a pointee type.
-      unsigned bits = integer->getBitWidth();
-      if (bits != 1 && bits != 8 && bits != 16 && bits != 32 && bits != 64) continue;
       SmallVector<DIGlobalVariableExpression *> descriptions;
       global.getDebugInfo(descriptions);
-      if (!global.isDeclaration()) {
-        if (descriptions.size()!=1) continue;
-        auto *expression=descriptions.front();
-        auto *variable=expression->getVariable();
-        auto *source=scalarType(variable->getType());
-        unsigned storage=module.getDataLayout().getTypeAllocSizeInBits(integer).getFixedValue();
-        if (!source || source->getSizeInBits()<=storage ||
-            source->getSizeInBits()>64 || expression->getExpression()->getFragmentInfo()) continue;
-        // GlobalOpt can encode a C integer's states in one byte and retain a
-        // DWARF value-reconstruction expression. VAR describes the allocated
-        // storage, not that reconstructed source value or its former extent.
-        auto *type=debug.createBasicType("__ebpfos_llvm_scalar_i"+std::to_string(storage),
-                                        storage,dwarf::DW_ATE_unsigned);
-        replaced.insert(expression);
-        global.eraseMetadata(LLVMContext::MD_dbg);
+      if (global.isDeclaration()) {
+        if (!descriptions.empty()) continue;
+        auto *type=storage.get(global.getValueType());
+        if (!type) continue;
+        // Scalar bits come from LLVM. Compound declarations retain a unique,
+        // complete C record whose members match the actual LLVM layout.
         global.addDebugInfo(debug.createGlobalVariableExpression(
-            variable->getScope(),global.getName(),global.getName(),
-            variable->getFile(),variable->getLine(),type,variable->isLocalToUnit(),true));
-        ++narrowed;
+            unit,global.getName(),global.getName(),unit->getFile(),0,type,false,true));
+        if (global.getValueType()->isIntegerTy()) ++described;
+        else ++aggregates;
         continue;
       }
-      if (bits==1) continue;
-      if (!descriptions.empty()) continue;
-      // LLVM integers are signless bit storage, not an inferred C spelling.
-      // pahole still requires a final ELF allocation at this address/size;
-      // scalar aliases need an exact same-address backing allocation.
-      auto *type = debug.createBasicType("__ebpfos_llvm_scalar_i" + std::to_string(bits),
-                                        bits, dwarf::DW_ATE_unsigned);
+      auto *integer = dyn_cast<IntegerType>(global.getValueType());
+      if (!integer) continue;
+      unsigned bits=integer->getBitWidth();
+      if (bits!=1 && bits!=8 && bits!=16 && bits!=32 && bits!=64) continue;
+      if (descriptions.size()!=1) continue;
+      auto *expression=descriptions.front();
+      auto *variable=expression->getVariable();
+      auto *source=scalarType(variable->getType());
+      unsigned storage=module.getDataLayout().getTypeAllocSizeInBits(integer).getFixedValue();
+      if (!source || source->getSizeInBits()<=storage ||
+          source->getSizeInBits()>64 || expression->getExpression()->getFragmentInfo()) continue;
+      // GlobalOpt can encode a C integer's states in one byte and retain a
+      // DWARF value-reconstruction expression. VAR describes the allocated
+      // storage, not that reconstructed source value or its former extent.
+      auto *type=debug.createBasicType("__ebpfos_llvm_scalar_i"+std::to_string(storage),
+                                      storage,dwarf::DW_ATE_unsigned);
+      replaced.insert(expression);
+      global.eraseMetadata(LLVMContext::MD_dbg);
       global.addDebugInfo(debug.createGlobalVariableExpression(
-          unit, global.getName(), global.getName(), unit->getFile(), 0, type,
-          false, true));
-      ++described;
+          variable->getScope(),global.getName(),global.getName(),
+          variable->getFile(),variable->getLine(),type,variable->isLocalToUnit(),true));
+      ++narrowed;
+      continue;
     }
     for (auto *cu : module.debug_compile_units()) {
       SmallVector<Metadata *,16> retained;
@@ -86,8 +87,9 @@ struct NativeVariableDebug : PassInfoMixin<NativeVariableDebug> {
     }
     debug.finalize();
     errs() << "native_variable_debug scalar_declarations=" << described
+           << " aggregate_declarations=" << aggregates
            << " narrowed_scalar_definitions=" << narrowed << '\n';
-    return described || narrowed ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    return described || aggregates || narrowed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 }

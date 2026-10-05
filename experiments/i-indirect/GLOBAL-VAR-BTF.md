@@ -473,3 +473,45 @@ R retires its files. Main-metric movement versus the preceding completed
 round is **compiled +4 / admitted +0 / composed +0 / clean running +0**, to
 **751 / 19 / 19 / 16**. The image tooling clears resolution barriers; later
 verifier rejections prevent an end-to-end increase.
+
+
+## Compound assembly storage (lane I, current step)
+
+The full-LTO native metadata pass now describes integer arrays and complete
+integer-only records from the module's genuine debug types. A record must
+match the actual LLVM allocation, member offsets and fields; conflicting
+source descriptions and opaque pointers remain unsupported. This describes
+LLVM storage after type merging, rather than guessing an erased C pointee.
+The component import pass shares the same record lookup.
+
+For an unsized array declaration, pahole completes the count from an exact
+positive STT_OBJECT allocation at the same name, address and section. The
+extent must contain whole elements and fit that section. It creates a new
+array type without altering the shared incomplete source type. Zero-sized
+objects, linker boundaries, undersized fixed arrays and fractional elements
+are omitted. The importer completes its array metadata only from the matching
+runtime BTF and exactly one DATASEC allocation of that extent.
+
+A normal upstream Kbuild of dd9ff6c42 embeds **9,517 VARs / ten DATASECs /
+zero overlaps**, up from M2's 9,512. Added allocations are init_top_pgt,
+early_top_pgt, early_dynamic_pgts, real_mode_blob and real_mode_relocs.
+init_top_pgt is an allocated 4,096-byte array. Full BTF passes stock BTF_LOAD
+in real four-vCPU / 2-GiB KVM. The diagnostic full-LTO replay preserves the
+entire native .text and System.map exactly. Thirteen host regressions pass.
+No kernel implementation or verifier change and no product-path Python or
+source/IR regex generation is added.
+
+The first incomplete-array attempt admitted zero-size ELF objects into
+DATASEC; the stock BTF loader rejected it. The positive-allocation fix and
+regression landed before this validated image; the failed console is retained
+alongside the successful boot in results/i-array-var-btf-20261005.tar.gz.
+The paired 751-object stock control is complete: admitted 19 -> 19,
+missing VAR four -> three against M2's dd9/0865 control; total resolve
+five -> four. pgd_alloc now reaches native-call permission rejection. No
+bindings are installed. The complete M2-format diagnostic pin is
+/workspaces/canonical/20261005-dd9ff-i-arrays/: 1,062 roots / 119,085 events,
+lossless and exactly joined to matching IR. M2's published manifest selects the new pin; the preceding 1,027-root pin
+is archived. R should compile fresh entries against these matching inputs.
+Actual services.tsv and koperation-ids.tsv must be used before composition.
+The latest complete unified metric remains 751 / 19 / 19 / 16; established
+compiled/admitted/composed/running movement this step is +0 / +0 / +0 / +0.

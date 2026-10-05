@@ -2085,3 +2085,72 @@ R retires its files. Main-metric movement versus the preceding completed
 round is **compiled +4 / admitted +0 / composed +0 / clean running +0**, to
 **751 / 19 / 19 / 16**. The image tooling clears resolution barriers; later
 verifier rejections prevent an end-to-end increase.
+
+
+## Step 39 — complete assembly array globals from real allocations
+
+The C++ full-LTO metadata pass now retains integer-array storage and genuine
+complete integer-only records matching LLVM member offsets and allocation.
+Opaque pointees and conflicting source descriptions remain omitted. LLVM
+can merge identical physical record types, so this describes the actual IR
+storage type, rather than reconstructing a lost original C spelling. The
+native-global import pass shares this lookup.
+
+For unsized array declarations, the pahole C encoder derives the count only
+from a positive final ELF STT_OBJECT at the exact name/address/section, within
+that section and containing whole elements. It creates a separate complete
+array type. Component metadata uses this count only with a matching runtime
+BTF VAR and one exact DATASEC extent. No extent is invented for boundaries.
+
+Thirteen host tests pass, including genuine array field names, unsized-array
+completion, fractional/undersized/zero-size allocations, opaque pointers,
+scalar aliases, narrowed scalars and initialized flexible arrays. The normal
+route compiler and default native plugin bootstrap build successfully. The
+compiler freezer copies whole committed headers for both the component and
+native recipes, and supports older revisions that predate the include.
+Product-path Python and source/IR regex generation added: **zero**.
+
+Upstream Kbuild of **dd9ff6c42 / LLVM 18.1.3**, with the native metadata pass
+and patched upstream pahole v1.31, embeds **9,517 VARs / ten DATASECs /
+zero overlaps**, versus M2's 9,512. Added allocations: `init_top_pgt`,
+`early_top_pgt`, `early_dynamic_pgts`, `real_mode_blob`, `real_mode_relocs`.
+`init_top_pgt` is a 4,096-byte array. Complete embedded BTF passes stock
+BTF_LOAD in real four-vCPU / 2-GiB KVM. The diagnostic native replay preserves
+all .text and System.map exactly. The first array attempt emitted zero-size
+objects and failed stock BTF_LOAD; that failure is retained, and the
+positive-allocation fix is covered by the fixture and successful guest.
+
+The exact **751 cabdff8f objects** are stock-loaded in four-vCPU / 3-GiB KVM:
+**19 admitted / four resolve / 727 verifier-load / one call relocation**,
+complete guest end and QEMU exit zero. Against M2's preceding dd9/0865
+same-object control: missing VAR **four -> three**, total resolve **five ->
+four**, admitted **19 -> 19**. `pgd_alloc` now reaches native-call permission
+rejection for `__alloc_frozen_pages_noprof`. The three remaining missing VARs
+are linker boundaries `__end_rodata`, `__per_cpu_start`, `__start___ex_table`;
+one missing FUNC `pcpu_block_refresh_hint` remains. Versus the preceding
+completed 6d/cabd round, missing VAR six -> three (two were cleared by Step38).
+This is a compatibility load, with no bindings installed or new composed
+execution; old numeric KOperation bindings are not valid for composition.
+
+A matching M2-format diagnostic pin is ready at
+`/workspaces/canonical/20261005-dd9ff-i-arrays/`: **1,062 traced functions /
+119,085 events**, all exact IR joins, no loss, real four-vCPU KVM. It includes
+normal image, retained full-LTO IR, map/BTF, actual features, native symbols,
+actual service/operation IDs, libbpf and manifest/cohort. M2's published manifest now selects this pin; its preceding 1,027-root
+dd9/0865 cohort is archived. R should compile fresh entries with these
+actual IDs before substitution. Large image
+and IR stay on PVC, outside results. Raw commands, successful/failed BTF
+loads, complete stock cohort log, per-root movement and trace are archived
+as **results/i-array-var-btf-20261005.tar.gz**. Owned replay and guest outputs
+are retired; only one active native variant is retained during handoff.
+
+The original 44 missing-native-address compiler failures remain cleared.
+This change does not modify dispatch: the latest complete cohort retains
+**216 sites / 140 roots, candidate min 0 / median 15 / max 807**, with
+15 static / 96 ops / 105 type-only. The observed single `cputime_adjust`
+call relocation is a different remaining link failure.
+
+Measured movement this step: **compiled +0 / admitted +0** in the 751-object
+control. New-image composed/running counts are unmeasured; the latest full
+unified result stays **751 compiled / 19 admitted / 19 composed / 16 clean
+running**, so established end-to-end movement is **+0 / +0 / +0 / +0**.

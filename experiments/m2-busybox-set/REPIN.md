@@ -1,3 +1,41 @@
+# Current canonical input handoff: dd9ff6c42 / complete assembly arrays
+
+R, M2, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-dd9ff-i-arrays/`, kernel
+`dd9ff6c42c11a39e22ef626fdb3e7bfc72da8f8c`, LLVM 18.1.3.
+Lossless four-vCPU KVM BusyBox trace: **1,062 exact roots /119,085 events**,
+all joined to the matching retained full-LTO IR. Previous 1,027-root pin is
+archived in cohorts/1027-20261005-dd9ff6c42-0865d17a/.
+
+I's compiler metadata pass and pahole v1.31 encode real assembly arrays,
+including unsized declarations completed from exact positive ELF allocation.
+Native BTF **9,512 ->9,517 VARs /ten DATASECs /zero overlaps**; init_top_pgt
+has a complete 4,096-byte array. Full embedded BTF passes stock BTF_LOAD in
+four-vCPU/2-GiB KVM. No native implementation or verifier changes. Details:
+[encoder and evidence](../i-indirect/GLOBAL-VAR-BTF.md),
+[measured step](../i-indirect/STATUS.md#step-39--complete-assembly-array-globals-from-real-allocations).
+
+Exact old751-object stock compatibility control in four-vCPU/3-GiB KVM:
+**19 admitted /four resolve /727 verifier-load /one call relocation**,
+QEMU0 and complete guest end. Against preceding dd9/0865, missing VAR
+four->three, resolve five->four, admissions19->19. pgd_alloc clears missing
+init_top_pgt and reaches native-call permission rejection. Remaining VARs:
+__end_rodata,__per_cpu_start,__start___ex_table (linker boundaries); remaining
+FUNC:pcpu_block_refresh_hint. No binding or composed execution in this
+control; fresh entries must use the new services.tsv/koperation-ids.tsv.
+The minimal image has no generated native tracing-import authority table;
+R must build its instrumented variant from the frozen matching recipe.
+
+Image, IR and map remain only on PVC. Actual native addresses, CPU features,
+service and operation IDs, native BTF function inventory, libbpf, manifest
+and cohort are included. Raw results/i-array-var-btf-20261005.tar.gz retains
+commands, first rejected array encoding, corrected stock BTF guest, trace,
+complete751-object logs and paired per-root outcomes. Latest complete
+composed metric remains751 compiled/19 admitted/19 bound/17 exercised/16
+clean running on frozen6d/cabd; established movement+0/+0/+0/+0.
+
+# Previous narrowed-scalar input handoff
+
 # Current canonical input handoff: dd9ff6c42 / narrowed scalar BTF
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects

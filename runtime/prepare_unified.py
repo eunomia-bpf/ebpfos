@@ -76,6 +76,19 @@ def prepare(args):
                    'function_route/route_result_types.h', 'component_link/subprograms.h'):
         copy('tools/componentizer/' + source, Path(source).name)
     copy('tools/componentizer/function_route/route_btf.h', 'function_route/route_btf.h')
+    storage_header = 'tools/componentizer/whole_kernel/native_storage_debug.h'
+    # Earlier committed recipes predate this compiler include. Keep them
+    # reproducible without interpreting the contents of any source file.
+    def copy_storage_header(source_revision, destination):
+        result = subprocess.run(['git', 'cat-file', '-e', source_revision + ':' + storage_header],
+                                cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if result.returncode == 0:
+            (build / destination).parent.mkdir(parents=True, exist_ok=True)
+            (build / destination).write_bytes(subprocess.check_output(
+                ['git', 'show', source_revision + ':' + storage_header], cwd=ROOT))
+    copy_storage_header(revision, 'whole_kernel/native_storage_debug.h')
+    copy_storage_header(getattr(args, 'native_var_revision', None) or revision,
+                        'native_storage_debug.h')
     for name, source in PASSES.items():
         copy('tools/componentizer/' + source, name + '.cpp')
         flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
