@@ -619,17 +619,19 @@ static bool incompleteDefinitionParameter(ImageTypes &types, unsigned id,
 
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused);
 
-// Completing a definition prototype must also update its parameter variables.
+// Completing a source prototype must also update its parameter variables.
 // BTF declaration tags are attached to those nodes; leaving their old types
 // disconnects the recovered signature from the global-call contract consumer.
-static void replaceParameterDebugTypes(Function &function,ArrayRef<Metadata *> signature) {
+static void replaceParameterDebugTypes(Function &function,ArrayRef<Metadata *> signature,
+                                      DISubprogram *previousScope=nullptr) {
   auto *scope=function.getSubprogram();
+  if (!previousScope)previousScope=scope;
   DenseMap<DILocalVariable *,DILocalVariable *> replacements;
   auto replace=[&](DILocalVariable *variable) -> DILocalVariable * {
     unsigned index=variable->getArg();
-    if (variable->getScope()!=scope || !index || index>=signature.size())return variable;
+    if (variable->getScope()!=previousScope || !index || index>=signature.size())return variable;
     auto *type=dyn_cast_or_null<DIType>(signature[index]);
-    if (!type || variable->getType()==type)return variable;
+    if (!type || (variable->getType()==type && previousScope==scope))return variable;
     auto found=replacements.find(variable);
     if (found!=replacements.end())return found->second;
     auto *replacement=DILocalVariable::get(function.getContext(),scope,
@@ -777,13 +779,31 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
             signature.push_back(target->get(btf_params(proto)[arg.getArgNo()].type));
         }
         auto functionIds=types.image.find(BTF_KIND_FUNC,function.getName());
-        bool declTags=functionIds.size()==1 && types.declarationTags.count(functionIds[0]);
+        bool declTags=functionIds.size()==1 && types.functionSignatureTags.count(functionIds[0]);
         if (target->supported && !declTags) {
           auto *signatureType=debug.createSubroutineType(debug.getOrCreateTypeArray(signature));
-          if (incomplete) {
-            source->replaceType(signatureType);
-            replaceParameterDebugTypes(function,signature);
-            ++recovered;
+          // A real source declaration can carry argument/function annotations.
+          // Retain its scope while replacing erased types, just as for a
+          // definition. Inherited adapter scopes belong to another symbol.
+          bool sourceDeclaration=function.isDeclaration() && source &&
+              source->getName()==function.getName() &&
+              (source->getLinkageName().empty() || source->getLinkageName()==function.getName());
+          if (incomplete || sourceDeclaration) {
+            auto *previousScope=source;
+            if (sourceDeclaration) {
+              // LLVM requires declarations to use uniqued nodes. Build
+              // a new node rather than mutating the shared source node.
+              source=DISubprogram::get(context,source->getScope(),source->getName(),
+                  source->getLinkageName(),source->getFile(),source->getLine(),
+                  signatureType,source->getScopeLine(),source->getContainingType(),
+                  source->getVirtualIndex(),source->getThisAdjustment(),source->getFlags(),
+                  source->getSPFlags(),source->getUnit(),source->getTemplateParams(),
+                  source->getDeclaration(),source->getRetainedNodes(),source->getThrownTypes(),
+                  source->getAnnotations(),source->getTargetFuncName());
+              function.setSubprogram(source);
+            } else source->replaceType(signatureType);
+            replaceParameterDebugTypes(function,signature,previousScope);
+            if (function.isDeclaration())++imports;else ++recovered;
             changed=true;
           } else {
             if (!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS matching BTF",true,"",0);

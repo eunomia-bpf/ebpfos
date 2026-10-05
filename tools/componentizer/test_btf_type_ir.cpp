@@ -177,16 +177,22 @@ int main(int argc,char **argv) {
     std::error_code errorCode;raw_fd_ostream out(argv[3],errorCode,sys::fs::OF_None);
     if (errorCode)return 2;WriteBitcodeToFile(*module,out);return 0;
   }
-  if (argc==3 && StringRef(argv[1])=="--check-definition-variables") {
+  if (argc==3 && (StringRef(argv[1])=="--check-definition-variables" ||
+                 StringRef(argv[1])=="--check-import-variables")) {
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
     if (!module)return 2;
     unsigned checked=0;
     for (auto &function:*module) {
       auto *scope=function.getSubprogram();
-      if (function.isDeclaration() || !scope || !scope->getType())continue;
+      bool imports=StringRef(argv[1])=="--check-import-variables";
+      if (function.isDeclaration()!=imports || !scope || !scope->getType())continue;
+      if (imports && (scope->getName()!=function.getName() || scope->getLine()!=17 ||
+          scope->getFile()->getFilename()!="erased-import-fixture"))return 1;
       auto signature=scope->getType()->getTypeArray();
       auto check=[&](DILocalVariable *variable) {
-        if (!variable || variable->getScope()!=scope || !variable->getArg())return true;
+        if (!variable || !variable->getArg())return true;
+        if (variable->getScope()!=scope)return !imports;
+        if (imports && (variable->getName()!="source_arg" || variable->getLine()!=23))return false;
         ++checked;
         bool matches=variable->getArg()<signature.size() &&
             variable->getType()==signature[variable->getArg()];
@@ -230,7 +236,8 @@ int main(int argc,char **argv) {
     }
     return 0;
   }
-  if (argc==4 && StringRef(argv[1])=="--erase-imports") {
+  if (argc==4 && (StringRef(argv[1])=="--erase-imports" ||
+                 StringRef(argv[1])=="--erase-annotated-imports")) {
     LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
     if (!module)return 2;
     DIBuilder debug(*module,true);auto *file=debug.createFile("erased-import-fixture",".");
@@ -242,9 +249,24 @@ int main(int argc,char **argv) {
     for (auto &function:*module)if (function.isDeclaration() && !function.isIntrinsic()) {
       SmallVector<Metadata *,8> signature{scalar(function.getReturnType())};
       for (auto &arg:function.args())signature.push_back(scalar(arg.getType()));
-      function.setSubprogram(debug.createFunction(file,function.getName(),function.getName(),file,0,
+      bool annotated=StringRef(argv[1])=="--erase-annotated-imports";
+      auto annotation=[&](StringRef name) {
+        return debug.getOrCreateArray({MDTuple::get(context,{
+            MDString::get(context,"btf_decl_tag"),MDString::get(context,name)})});
+      };
+      auto *scope=debug.createFunction(file,function.getName(),function.getName(),file,17,
           debug.createSubroutineType(debug.getOrCreateTypeArray(signature)),0,DINode::FlagPrototyped,
-          DISubprogram::SPFlagOptimized));
+          DISubprogram::SPFlagOptimized,nullptr,nullptr,nullptr,
+          annotated ? annotation("source_function") : DINodeArray());
+      function.setSubprogram(scope);
+      if (annotated) {
+        SmallVector<Metadata *,4> parameters;
+        for (auto &arg:function.args())
+          parameters.push_back(debug.createParameterVariable(scope,"source_arg",arg.getArgNo()+1,file,23,
+              cast<DIType>(signature[arg.getArgNo()+1]),false,DINode::FlagZero,
+              annotation("source_parameter")));
+        scope->replaceRetainedNodes(MDTuple::get(context,parameters));
+      }
     }
     debug.finalize();if (verifyModule(*module,&errs()))return 1;
     std::error_code errorCode;raw_fd_ostream out(argv[3],errorCode,sys::fs::OF_None);

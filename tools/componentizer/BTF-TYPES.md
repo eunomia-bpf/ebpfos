@@ -34,8 +34,23 @@ their actual ELF symbol; compiler adapters do not inherit a different native
 function's prototype through its debug name. Precise import declarations are
 retained. Recovered recursive records,
 qualifiers, pointer type tags and bitfields reach LLVM's normal BTF emitter
-and the existing argument-frame compiler. Unsupported declaration tags cause
+and the existing argument-frame compiler. Unsupported signature declaration tags cause
 prototype recovery to be skipped, rather than silently losing annotations.
+The function-level, non-value `bpf_kfunc` registration marker is exempt;
+parameter, value and unknown declaration annotations remain unsupported.
+Recovering an existing native source declaration retains its source scope,
+locations, flags, function annotations and parameter annotations. LLVM requires
+declaration subprograms to be uniqued, so recovery creates a new declaration
+node and updates its retained parameter types/scopes without mutating the
+shared source node. An inherited adapter scope is not treated as that native
+source declaration. The emitted-BTF regression covers registered imports,
+parameter/unknown markers, wrong ABI and repeat idempotence:
+
+```sh
+python3 tools/componentizer/test_btf_registered_imports.py \
+  --plugin .build/v-btf-types/btf-types.so
+```
+
 Aggregate ABI coercions, variadics and ambiguous names are skipped.
 
 Import comparisons follow native type graphs, including anonymous records,
