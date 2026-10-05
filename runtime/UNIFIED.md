@@ -181,5 +181,88 @@ No direct-entry cohort guest has run. Accepted, loaded, running, compiled-call
 and fallback counts remain unmeasured. The last completed diagnostic
 redirection KVM measurement remains **31 composed / 29 exercised / 792 compiled
 calls / zero fallbacks**, identical BusyBox output:
-`results/r-native-object-route-20261005/final/console.log`. Those historical
+`results/r-native-object-route-20261005.tar.gz` (`final/console.log`). Those historical
 counts and the retired probe census are not unified acceptance results.
+
+## Preparing the C++ recipe
+
+`prepare_unified.py` copies complete committed C++ files and headers, builds
+the plugins with LLVM and libbpf, and writes an orchestration configuration.
+It does not interpret or transform source, IR or ELF. One revision is captured
+before preparation so concurrent edits cannot mix compiler versions. The
+splitter and native BTF inventory are supplied from their C++/C tools.
+
+```sh
+nice -n 10 python3 runtime/prepare_unified.py \
+  --build .build/r-f696-route/unified-current \
+  --output .build/r-f696-route/unified/config-preserved.json \
+  --splitter .build/r-f696-route/unified-tools/split \
+  --native-btf-functions .build/r-f696-route/unified/native-btf-functions.txt
+```
+
+The recipe runs I's typed indirect dispatch and private ABI packing after the
+section/machine/MC sequence. The driver always runs I's read-only
+`ebpfos-route-validate-entry` on the final bitcode before its single codegen.
+This catches the observed bug where private argument packing changed the
+native-facing export. Its failures have a separate `entry_abi` stage. Eight
+host tests pass; the seven-argument regression deliberately uses the old
+packer and checks rejection before object emission.
+
+S's current `ebpfos_component_call_slot(slot, role, context, u32 *result)`
+invokes stock context programs. It cannot invoke the arbitrary native
+signatures emitted by I's entry pass. The separate
+`bpf_ebpfos_component_fault(s32)` import also needs an L1 implementation and
+standard kfunc registration. The orchestration configuration leaves the
+guest command unset until the typed entry and fault path exist; casting an
+export into the context API would invalidate its contract.
+
+## Combined native-entry build, 2026-10-05
+
+The prepared C++ snapshot is `20556063` (LLVM 18.1.3). This combines I's
+typed fault dispatch and preserved export ABI, R's native fentry removal,
+and the committed MC KOperation changes. It is not an isolated R-rule
+comparison. The same 1,031 pinned cut units and one work directory were reused.
+
+| First outcome | Previous R round | Combined round |
+|---|---:|---:|
+| Built | 369 | **778** |
+| Entry failure | 42 | 42 |
+| Lowering failure | 2 | 2 |
+| Link failure | 523 | **0** |
+| Final export ABI failure | 0 | 0 |
+| Codegen failure | 95 | 209 |
+
+There are **416 newly emitted objects and seven lost objects**, a net **+409**.
+All 523 former link failures advance: 416 build and 107 stop at codegen.
+The seven losses expose previously packed native interfaces: six entries
+need stack arguments and `timestamp_truncate` needs an aggregate return.
+Preserving their actual native ABI makes those backend limitations explicit.
+`MCInst 26` remains absent. The two lowering failures remain the invalid PHIs
+in `fpu_clone` and `fpu_flush_thread`.
+
+The 209 first codegen failures group as follows:
+
+| Diagnostic class | Functions |
+|---|---:|
+| Inline assembly / register constraints | 79 |
+| Unsupported builtin | 32 |
+| Native import argument count | 29 |
+| Native entry stack arguments | 23 |
+| Stack size | 17 |
+| Unimplemented backend opcode | 12 |
+| Native result ABI | 11 |
+| Branch range | 4 |
+| Other (MCInst 1536; dynamic stack allocation) | 2 |
+
+Raw: `results/r-unified-preserved-20261005/`, including `summary.json`,
+`build.tsv`, `outcomes.tsv`, `comparison.json`, compiler recipe/revision,
+and eight passing host tests. Large completed compiler logs are `.log.gz`;
+the directory is 51 MiB. IR and objects remain under
+`.build/r-f696-route/unified/`. R's obsolete kernel source/build trees for
+the retired redirection route were removed.
+
+No typed direct-entry cohort guest ran: **accepted, loaded, running,
+compiled calls and fallbacks remain unmeasured**. Object emission is not
+stock-verifier admission. The historical redirection result remains
+**31 composed / 29 exercised / 792 compiled calls / zero fallbacks**, equal
+BusyBox output; **composed count 31 -> 31**, with no new execution claim.
