@@ -1,5 +1,66 @@
 # LK component linker status (2026-10-05)
 
+
+## Retain paired-scope placement through native address binding (2026-10-05)
+
+C++ scope placement now reads an exact `direct-native` inventory when the
+constant callee address matches the supplied symbol table. The linker and
+standalone inventory use the same rule. Native-address conversion previously
+hid explicit stock preempt/RCU effects: the retained old linker reports zero
+joined pairs and promotes both opener members to global. The updated linker
+reports **two pairs**, with **two global / two static ordinary members** and
+two global entries. Already-cut replay and report-on/off controls pass;
+missing/mismatching identities emit no pairs, inputs stay unchanged, typed
+unmatched boundaries remain global, and CFG/recursion, direct-import,
+contract/refusal and collection/SCC controls pass. The existing aggregate
+scope test includes these controls; a full aggregate run is not claimed.
+
+Calls, counters and bodies stay intact. Downstream I fault lowering already
+makes all four ordinary members private, so **old/new final counted ELFs are
+byte-identical**, SHA-256
+`d0f95cc4a399ba702db0e2b87d5de0468da6dfe39616e08507bb878811814a24`.
+Their actual BTF is **two global entries / four static members**, six copies
+per object, **duplication 1.0**. This is placement evidence, not a general
+synchronization proof. New BTF native-context pair wrappers are not modeled
+by this analysis. No verifier, authority or kernel changes were made.
+
+Four-vCPU canonical Linux **7.1.8 #1**, image
+`ff8b34365e7fd70d80f91bef107bd89c498350fdb9c80420bdbb3e9aae776439`,
+LLVM **18.1.3**, libbpf **v1.8**, flags **0**, admits the counted object:
+**2 programs / 6 fixture functions**, verification **435 + 275 us**, load
+wall **11,133,235 ns**. Its ordinary uncounted control admits 2/6, verification
+107 + 98 us. The unmatched entry still rejects `BPF_EXIT instruction in main
+prog cannot be used inside bpf_preempt_disable-ed region` (49 us). Total
+4 loaded / 6 unique fixture functions; admission only, canonical `CONFIG_NET=n`.
+
+On unchanged four-vCPU Linux **7.1.8-00303-g48cdc9785170 #108**, image
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`,
+each identical counted object passes **48 CPU 0–3 comparisons / 96 native
+transitions** from the actual shared array map (type 2). Together: **4 loaded
+programs / 6 unique admitted fixture functions / 96 comparisons**. Final
+verification is **752 + 409 us** for current and **492 + 511 us** for old;
+load walls **10,232,280 / 6,739,110 ns**. TSC watchdog warnings remain, and
+these observations establish no timing improvement.
+
+Initial failures are retained: direct aggregate-return codegen fails;
+full-O2 argument elimination leaves an invalid BTF parameter, libbpf discards
+optional BTF and the inventory harness aborts after load returns success.
+The valid diagnostic uses existing C++ return packing and ABI description,
+with local LLVM simplification retaining arguments; R's unified compiler is
+unchanged. The first counter-reader trial incorrectly assumes a per-CPU map
+and refuses the actual shared array after 48 comparisons. Its corrected
+reader handles the actual map type. The diagnostic now prints the load result
+before inventory inspection, so an aborted inspection retains that evidence.
+
+**Programs loaded 4 / admitted fixture functions 6 / per-call costs unmeasured /
+linked BusyBox composed 0 / BusyBox gain 0.** Each compared component is 2/6;
+there is no admission gain because final objects are identical. R's separate
+18-clean/1,062 array round is unchanged; no linked unified round on the newer
+1,008-function canonical set is established. General non-sleepable L1 import
+emission/full component publication remain open. Raw
+`results/lk-scope-binding-20261005.tar.gz`; completed LK scratch removed after
+archiving. No retired generator restored or called.
+
 ## Preserve resolved components through U native binding (2026-10-05)
 
 U's C++ `u-bound-imports` pass now leaves declarations marked

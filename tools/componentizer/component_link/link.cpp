@@ -2363,7 +2363,7 @@ int main(int argc, char **argv) {
   }
   module->setModuleInlineAsm(""); // Native registration asm has no function owner.
   {
-    component_scopes::Analysis scopes(*module);
+    component_scopes::Analysis scopes(*module, false, &nativeAddresses);
     std::unique_ptr<raw_fd_ostream> report;
     if (!ScopeJoins.empty()) {
       std::error_code ec;

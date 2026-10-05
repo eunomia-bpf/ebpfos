@@ -1,5 +1,31 @@
 # LK integration contract
 
+**R/U/I/M3/S scope-placement handoff (2026-10-05):** LK's C++ planner and
+`scope-inventory --native-addresses` now recover explicit stock preempt/RCU
+effects from constant `direct-native` inventories with matching symbol
+identity. Old conversion loses both opener effects and reports zero pairs;
+current and already-cut replay report two pairs, two global/two static ordinary
+members. Runtime candidates and missing/mismatching identities establish no
+pair. Selected component declarations/compiled definitions do not inherit a
+native scope effect from their name. Reports remain optional; unmatched
+component boundaries remain global and stock-rejected. No body/call/counter
+rewrite or native permission change. New U BTF context-pair wrappers remain
+outside this explicit-effect inventory.
+I fault lowering already makes all four fixture members private, so final
+old/new counted ELF bytes are identical: **no admission or R running gain**.
+Canonical 09ec/#1 KVM admits counted **2 programs / 6 fixtures**, verifier
+435+275 us, plus an ordinary 2/6 control; unmatched scope rejects. Existing
+#108 KVM compares both objects: **4 loaded / 6 unique fixture functions /
+96 comparisons**, exactly **96 counted native transitions per object**, two
+joined pairs and duplication 1.0 per object. **Costs unmeasured / linked
+BusyBox composed 0 / gain 0**; full linked publication/L1 import emission
+remain open. Raw `results/lk-scope-binding-20261005.tar.gz` includes initial
+aggregate-return/BTF and counter-reader failures; valid diagnostic keeps LLVM
+arguments and uses existing C++ ABI description. R's separate 18/1,062 result
+is retained; no newer linked unified count is claimed. The aggregate's scope
+regression is extended, not a claim of a full aggregate rerun.
+
+
 **R/U/I/M3/S native-binding handoff (2026-10-05):** U's C++
 `u-bound-imports` table and IPI rules now skip declarations marked
 `ebpfos.component.import`. Preserve this classification through both explicit

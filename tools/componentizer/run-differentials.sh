@@ -261,7 +261,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-unit-constants.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --out "$host_cpp/out/unit-constants"
 	run_host component_link/test-unit-pointees.py --linker "$host_cpp/link" --out "$host_cpp/out/unit-pointees"
 	run_host component_link/test-unit-passes.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --globals-plugin "$host_cpp/route/route_globals.so" --out "$host_cpp/out/unit-passes"
-	run_host component_link/test-scope-policy.py --linker "$host_cpp/link" --build "$host_cpp/scope-build" --plugins "$host_cpp/route" --out "$host_cpp/out/scope-policy"
+	run_host component_link/test-scope-policy.py --linker "$host_cpp/link" --build "$host_cpp/scope-build" --plugins "$host_cpp/route" --scope-inventory "$host_cpp/scope-inventory" --out "$host_cpp/out/scope-policy"
 	run_host component_link/test-scope-effects.py --inventory "$host_cpp/scope-inventory" --out "$host_cpp/out/scope-effects"
 	run_host component_link/test-import-debug.py --linker "$host_cpp/link" --out "$host_cpp/out/import-debug"
 	run_host component_link/test-percpu-binding.py --globals-plugin "$host_cpp/route/route_globals.so" --machine-plugin "$host_cpp/machine.so" --out "$host_cpp/out/percpu-binding"

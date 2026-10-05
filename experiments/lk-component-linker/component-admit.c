@@ -98,6 +98,25 @@ static void invoke(struct bpf_program *program)
     require(found == 1, "one expected result per program");
     printf("LK_COMPONENT_EXECUTION program=%s comparisons=24 cpus=4\n", bpf_program__name(program));
 }
+static void native_transitions(struct bpf_object *obj, const char *path)
+{
+    struct bpf_map *map = bpf_object__find_map_by_name(obj, "i_native_calls");
+    if (!map) return;
+    enum bpf_map_type type = bpf_map__type(map);
+    require((type == BPF_MAP_TYPE_ARRAY || type == BPF_MAP_TYPE_PERCPU_ARRAY) &&
+            bpf_map__value_size(map) == sizeof(uint64_t), "native transition map ABI");
+    int values = type == BPF_MAP_TYPE_PERCPU_ARRAY ? libbpf_num_possible_cpus() : 1;
+    require(values > 0, "native transition value count");
+    uint64_t *counts = calloc(values, sizeof(*counts));
+    require(counts != NULL, "native transition values allocation");
+    unsigned key = 0;
+    require(!bpf_map_lookup_elem(bpf_map__fd(map), &key, counts), "native transition values");
+    uint64_t total = 0;
+    for (int value = 0; value < values; value++) total += counts[value];
+    printf("LK_COMPONENT_NATIVE_TRANSITIONS object=%s count=%llu map_type=%u values=%d\n",
+           path, (unsigned long long)total, type, values);
+    free(counts);
+}
 static struct bpf_object *admit(const char *path, const char *inventory)
 {
     unsigned before_comparisons = comparisons;
@@ -144,6 +163,8 @@ static struct bpf_object *admit(const char *path, const char *inventory)
     uint64_t start = now();
     int error = bpf_object__load(obj);
     uint64_t elapsed = now() - start;
+    printf("LK_COMPONENT_LOAD object=%s rc=%d object_programs=%u load_wall_ns=%llu\n",
+           path, error, programs, (unsigned long long)elapsed);
     index = 0;
     bpf_object__for_each_program(program, obj) {
         printf("LK_COMPONENT_VERIFIER_BEGIN object=%s program=%s\n%s\nLK_COMPONENT_VERIFIER_END\n",
@@ -152,6 +173,7 @@ static struct bpf_object *admit(const char *path, const char *inventory)
         free(logs[index++]);
         if (!error) { inspect(program, members, count); invoke(program); }
     }
+    if (comparisons > before_comparisons) native_transitions(obj, path);
     unsigned admitted = 0, global = 0, local = 0, copies = 0;
     for (unsigned j = 0; j < count; j++) {
         admitted += members[j].global || members[j].local;

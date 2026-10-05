@@ -11,6 +11,7 @@ static cl::opt<std::string> Members("members", cl::Required);
 static cl::opt<std::string> Effects("effects", cl::Required);
 static cl::opt<std::string> Pairs("pairs", cl::Required);
 static cl::opt<bool> Native("native-preempt-candidates", cl::init(false));
+static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   LLVMContext context;
@@ -26,7 +27,19 @@ int main(int argc, char **argv) {
   if (ec) return 1;
   effects << "function\tstatus\tpreempt_opens\tpreempt_closes\trcu_opens\trcu_closes\n";
   pairs << "entry\tscope\topen_function\topen_site\tclose_function\tclose_site\n";
-  component_scopes::Analysis analysis(*module, Native);
+  std::map<std::string, uint64_t> addresses;
+  if (!NativeAddresses.empty()) {
+    std::ifstream table(NativeAddresses);
+    if (!table) return 1;
+    std::string symbol, hex;
+    while (table >> symbol >> hex) {
+      uint64_t address;
+      if (StringRef(hex).getAsInteger(16, address)) return 1;
+      addresses[symbol] = address;
+    }
+    if (!table.eof()) return 1;
+  }
+  component_scopes::Analysis analysis(*module, Native, &addresses);
   std::string name;
   unsigned joined = 0, unresolved = 0, balanced = 0, split = 0;
   while (members >> name) {

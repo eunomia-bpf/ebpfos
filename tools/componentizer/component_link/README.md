@@ -60,6 +60,22 @@ binary signatures/linkage and boundary refusals. The LK `retry-policy.py`
 adapter only reads verifier logs and C++ policy reports and invokes those tools;
 its former source-text and ELF repair path is removed.
 
+Explicit stock preempt/RCU scope placement also consumes native-cut
+`direct-native` inventories when their constant address matches
+`--native-addresses`. A runtime callback candidate or a mismatching identity
+does not establish a scope operation. Native declarations retain their scope
+identity after address conversion; selected component imports and compiled
+definitions do not acquire a native effect from their spelling. This changes
+member policy and the joined-pair report without rewriting calls, counters or
+bodies. `scope-inventory --native-addresses symbols.tsv` uses the same rule.
+Other native effects, including new BTF context-pair wrappers, remain outside
+this explicit-effect analysis; stock verification remains required.
+`test-scope-policy.py --linker LINKER --scope-inventory INVENTORY --build BUILD
+--out RESULTS [--before OLD-LINKER]` checks native-cut replay, identity
+negatives and report-independent policy. I's fault lowering can independently
+make those members private, so restored planner pairs alone imply no admission
+or composed gain.
+
 Typed callback inventories naming local members pass through the linker to
 I's ordinary `ebpfos-indirect-dispatch`. LK checks each selected member's call
 ABI and native-address record, keeps the complete candidate inventory and
