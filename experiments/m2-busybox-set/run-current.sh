@@ -29,6 +29,7 @@ case $M2_CUT_NATIVE_CALLEES in
 esac
 M2_NATIVE_ADDRESSES=${M2_NATIVE_ADDRESSES:-$(canonical_input native_addresses)}
 M2_KOP_IDS=${M2_KOP_IDS:-$(canonical_input koperation_ids)}
+M2_LIBBPF_STATIC=${M2_LIBBPF_STATIC:-$(canonical_input libbpf_static)}
 M2_SECTION_CONVENTIONS=${M2_SECTION_CONVENTIONS:-1}
 if [ "$M2_SECTION_CONVENTIONS" = 1 ]; then
   M2_SECTION_FEATURES=${M2_SECTION_FEATURES:-$(canonical_input feature_bits)}
@@ -127,6 +128,9 @@ fi
 if [ "${M2_SECTION_CONVENTIONS:-0}" = 1 ]; then
   set -- "$@" --section-conventions
 fi
+if [ -n "${M2_SECTION_PLUGIN:-}" ]; then
+  set -- "$@" --section-plugin "$M2_SECTION_PLUGIN"
+fi
 if [ -n "${M2_SECTION_FEATURES:-}" ]; then
   set -- "$@" --section-features "$M2_SECTION_FEATURES"
 fi
@@ -149,6 +153,9 @@ run_set() {
     --entry-inline-target --entry-context \
     --no-lower-cttz --no-lower-dynamic-memset \
     --preflight --workers 2 --guest-batch 100 --chunk 100 "$@"
+  if [ -n "${M2_LIBBPF_STATIC:-}" ]; then
+    set -- "$@" --compile-only
+  fi
   if [ "${M2_CUT_NATIVE_CALLEES:-0}" = 1 ]; then
     : "${M2_NATIVE_ADDRESSES:?M2_NATIVE_ADDRESSES is required with M2_CUT_NATIVE_CALLEES}"
     set -- "$@" --native-addresses "$M2_NATIVE_ADDRESSES" --cut-native-callees
@@ -172,6 +179,11 @@ run_set() {
   else
     python3 "$root/experiments/m2-busybox-set/run-committed-driver.py" \
       "$driver_revision" "$@"
+  fi
+  if [ -n "${M2_LIBBPF_STATIC:-}" ]; then
+    python3 "$root/experiments/m2-busybox-set/load-frozen.py" \
+      --run "$run_output" --revision "$driver_revision" \
+      --libbpf "$M2_LIBBPF_STATIC"
   fi
 }
 run_set "$raw" "$raw/functions.txt" "$@"

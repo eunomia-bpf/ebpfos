@@ -22,6 +22,14 @@ comparison; the first closure baseline pinned all three revisions to
 `b691a797`. An optional `M2_TYPED_DISPATCH_PLUGIN` selects a built lane I
 pass; the cut otherwise builds it from `M2_PASS_REVISION`.
 
+The current manifest supplies all 16 KOperation IDs discovered in this image
+and the frozen `cc0b1e61` libbpf archive. The census compiles first, exports
+map linkage using U's loader metadata repair, and loads with a private copy
+of that archive in every KVM batch. `M2_LIBBPF_STATIC` chooses a different
+archive for an explicitly labelled loader comparison. The image and cohort
+remain fixed. `M2_SECTION_PLUGIN` permits a separate section-pass comparison
+while keeping the remaining compiler snapshot unchanged.
+
 The recipes below document earlier measurement cohorts and their historical
 inputs.
 

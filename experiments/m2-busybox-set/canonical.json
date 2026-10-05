@@ -26,6 +26,8 @@
   "p_source_table_sha256": "4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f",
   "bound_pairs": "/workspaces/canonical/20261004-f696333e3/bound-pairs.tsv",
   "bound_pairs_sha256": "7dbc9d4d21aade092c1d671749f86a5a656e9018d99a78ab19e57d6e14eb9c70",
-  "koperation_ids": "/workspaces/canonical/20261004-f696333e3/koperation-ids.tsv",
-  "koperation_ids_sha256": "4dd640a436d6e67a9b444bfdab84a022c1e7c7ee5c35061288e6ee5d0849ec79"
+  "koperation_ids": "/workspaces/canonical/20261004-f696333e3/koperation-ids-complete.tsv",
+  "koperation_ids_sha256": "207a760ef09eb9e733ed76c3c0df2c4a05f92262cede578a91ca9afc453fd2e1",
+  "libbpf_static": "/workspaces/canonical/20261004-f696333e3/libbpf-current-cc0b.a",
+  "libbpf_sha256": "cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b"
 }
