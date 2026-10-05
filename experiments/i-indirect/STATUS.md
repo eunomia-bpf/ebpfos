@@ -1315,8 +1315,14 @@ host allocation through the packed private ABI. Existing frame tests pass
 dispatch/static-call tests also pass. These are host diagnostics.
 Raw: `results/i-route-compiler-20261005/{preserved-cohort.json,
 preserved-cohort.log,entry-preservation-tests.log,entry-abi-frame-tests.log,
-entry-dispatch-packing-tests.log}`. The separate full cut compile is running in
-`unified-entry-preserved/`; measured stage counts will follow.
+entry-dispatch-packing-tests.log}`. The completed separate full cut compile is in `unified-entry-preserved/`:
+**1 built / 42 entry failures / 0 link / 0 lowering / 988 codegen**.
+The only stage changes versus Step 21 are the two allocator rows moving from
+lowering failure to codegen rejection. All 986 prior codegen failures remain
+rejected, and the sole built function is unchanged. Compiler/plugin hashes
+are unchanged through the run; the exact config, raw 1,031-row decision table,
+per-function logs and paired transitions are retained. No post-codegen repair
+is used.
 
 The deleted six-module product path had **1,700 Python lines / 119 regex call
 sites**. The coordinator removed those files in bf36c005; this continuation
@@ -1325,3 +1331,16 @@ lines / 0 regex uses**. S's current slot API still takes one verified context
 and a u32 result; arbitrary native argument/result entry invocation and the
 separate fault service are not available through that API yet. **No new
 admitted or composed count is claimed; attributable running gain remains +0.**
+
+
+Measured movement for Step 22: **+0 compiled**, ending at **1 / 1,031 built**;
+**admitted and composed counts remain unmeasured (null)**. Across Steps 21–22,
+all **524** dispatch link failures and **2** subsequent invalid-IR lowering
+failures are removed, but no additional function completes stock BPF codegen.
+The complete table is **1 built / 42 entry / 0 link / 0 lowering / 988 codegen**.
+The biggest remaining compiler cluster is MCInst 26; raw first diagnostics
+remain visible in both paired summaries. No running-count gain is claimed.
+The final host fault test also distinguishes a legitimate native `-EFAULT`
+result from an actual dispatch fault: only the miss invokes the separate L1
+fault service; successful source continuation is preserved for the native
+negative result. All 11 host tests still pass.

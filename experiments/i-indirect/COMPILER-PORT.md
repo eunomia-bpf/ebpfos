@@ -63,3 +63,11 @@ not be bound through that API by casting the function address or arguments.
 The separate dispatch fault service described above also remains required.
 The full host diagnostic retains all 991 emitted native entries after private
 packing; that is not evidence of guest admission or typed slot execution.
+
+
+The completed frozen R-input compiles are recorded in STATUS.md Steps 21–22.
+Dispatch-only: 1 built / 42 entry / 0 link / 2 lowering / 986 codegen.
+With entry preservation: 1 built / 42 entry / 0 link / 0 lowering / 988 codegen.
+Neither run has configured guest admission or composed execution. The 218-site
+candidate inventory (median 16, maximum 1,370) is unchanged. Raw results are
+`results/i-route-compiler-20261005/unified-{typed-fault,entry-preserved}/`.
