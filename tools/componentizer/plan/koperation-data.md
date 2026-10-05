@@ -346,3 +346,27 @@ UNIFIED_KOP_LOWERING=PATH_TO_SECTIONS_AND_MACHINE_PLUGINS \
 It runs the real C++ data and lowering passes, emits one ordinary BPF object,
 checks all eleven headers against the pinned C data, and keeps admission and
 execution unmeasured in its host summary.
+
+## Port handoff (2026-10-05)
+
+The data-production port of `opcode_koperation.py`, `koperation_generate.py`
+and `pointer_tag_koperation.py` is complete: the lifter emits all eleven L1
+headers, opcode/intrinsic reports, pointer/tag recipes and both image-binding
+manifests. The source/binding APIs above are the P/Q interface. No caller of
+those deleted tools remains in the audited C++, Python or shell paths under
+`tools/`, `runtime/` and `experiments/`.
+
+The saved `20261005-de109b8a1` input manifest has 598 intrinsic sites directly
+in 159 of its 1,015 executed roots: 305 reads and 293 writes of RSP. These
+need stack ownership and continuation semantics; emitting their MOV encoding
+does not provide that proof. These are input-site counts, not terminal
+failures or predicted admissions: later source lifting may consume a site.
+CR3/CR4 writes, IRQ transitions and tagged words loaded from memory likewise
+retain the authority and representation requirements described above.
+
+The audit and input-site join are in `results/q-kop-port-audit-20261005/`.
+It uses recorded results and adds no compiler rule or descriptor. The last
+execution evidence remains the 384 four-vCPU pointer/tag executions recorded
+in `results/q-kop-core-catalog-20261005/`; this audit ran no new KVM batch or
+full census. Measured movement for this handoff: **roots unblocked +0; no
+additional admission or composed-function gain established**.
