@@ -6,6 +6,15 @@
 namespace loop_iterators {
 using namespace llvm;
 
+static const SCEVConstant *iteratorBound(Loop &loop, ScalarEvolution &evolution) {
+  auto *bound = dyn_cast<SCEVConstant>(
+      evolution.getConstantMaxBackedgeTakenCount(&loop));
+  // The stock constructor rejects larger spans. Never truncate a source bound.
+  if (!bound || bound->getAPInt().getActiveBits() > 24 ||
+      bound->getAPInt().getZExtValue() > (1U << 23)) return nullptr;
+  return bound;
+}
+
 static void describe(Module &module, FunctionCallee create,
                      FunctionCallee next, FunctionCallee destroy) {
   DIBuilder debug(module, true);
@@ -55,13 +64,12 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution) {
   // a predecessor that bypasses the loop has no initialized iterator.
   for (auto [from, to] : exitEdges)
     if (!isa<BranchInst>(from->getTerminator())) return false;
-  auto *bound = dyn_cast<SCEVConstant>(
-      evolution.getConstantMaxBackedgeTakenCount(&loop));
+  auto *bound = iteratorBound(loop, evolution);
   // bpf_iter_num_new rejects spans above BPF_MAX_LOOPS (1 << 23). A larger
   // source bound must not silently become an empty iterator.
-  if (!bound || bound->getAPInt().getActiveBits() > 24) return false;
+  if (!bound) return false;
   uint64_t backedges = bound->getAPInt().getZExtValue();
-  if (!backedges || backedges > (1U << 23)) return false;
+  if (!backedges) return false;
   SmallVector<std::pair<PHINode *, ConstantInt *>, 4> induction;
   for (PHINode &phi : loop.getHeader()->phis()) {
     if (!phi.getType()->isIntegerTy()) continue;

@@ -27,6 +27,9 @@ __attribute__((noinline)) __u64 retry(struct p_step_counts *state, __u64 seed)
 	return value;
 #else
 	__u64 i = 0, value = seed;
+#if defined(P_DERIVED_BOUND) && !defined(P_STEP_CHILD_BODY)
+	const __u64 limit = state->limit;
+#endif
 #if defined(P_LOOP_SNAPSHOT) && !defined(P_STEP_CHILD_BODY)
 	__u64 snapshot = *(volatile __u64 *)&state->entries;
 #endif
@@ -34,6 +37,9 @@ __attribute__((noinline)) __u64 retry(struct p_step_counts *state, __u64 seed)
 		value += ++i;
 #if defined(P_LOOP_SNAPSHOT) && !defined(P_STEP_CHILD_BODY)
 		value += snapshot;
+#endif
+#if defined(P_DERIVED_BOUND) && !defined(P_STEP_CHILD_BODY)
+		*(volatile __u64 *)&state->value = value;
 #endif
 #ifdef P_BOUNDED_ITERATOR
 		*(volatile __u64 *)&state->value = value;
@@ -43,7 +49,11 @@ __attribute__((noinline)) __u64 retry(struct p_step_counts *state, __u64 seed)
 #endif
 	} while (i < P_ITERATIONS);
 #else
+#if defined(P_DERIVED_BOUND) && !defined(P_STEP_CHILD_BODY)
+	} while (i < limit);
+#else
 	} while (i < state->limit);
+#endif
 #endif
 #if defined(P_MULTIPLE_ITERATORS) && !defined(P_STEP_CHILD_BODY)
 	for (__u64 j = 0; j < P_ITERATIONS; ++j) {

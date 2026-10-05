@@ -52,6 +52,27 @@ void retry(volatile uint64_t *remaining, volatile uint64_t *result, uint64_t see
   *result ^= factor;
 }
 '''
+DERIVED = r'''
+#include <stdint.h>
+uint64_t prelude;
+__attribute__((noinline))
+void retry(volatile uint64_t *remaining, volatile uint64_t *result, uint64_t seed) {
+  ++prelude; ++remaining; ++result;
+#ifdef WIDE_BOUND
+  const uint64_t limit = (UINT64_C(1) << 23) + 2;
+  const uint64_t initial = limit - *remaining;
+#else
+  const uint64_t limit = *remaining;
+  const uint64_t initial = 0;
+#endif
+  for (uint64_t i = initial; i < limit; ++i) {
+    seed = seed * UINT64_C(6364136223846793005) + (seed | 1);
+    *result = seed;
+    --*remaining;
+  }
+  *result ^= limit;
+}
+'''
 POINTER = r'''
 #include <stdint.h>
 uint64_t prelude;
@@ -502,6 +523,32 @@ void ebpfos_function_output(uint64_t token, uint64_t value) {}
             "-o", out / "snapshot-inlined.bc")
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
             out / "snapshot-inlined.bc", "-o", out / "snapshot-bpf.o")
+        for mode, options in (("dynamic", []), ("wide", ["-DWIDE_BOUND"])):
+            (out / "derived.c").write_text(DERIVED)
+            run("clang", "-O1", "-g", *options, "-emit-llvm", "-c",
+                out / "derived.c", "-o", out / "derived.bc")
+            run("clang", "-O1", *options, "-Dretry=baseline",
+                "-Dprelude=baseline_prelude", "-c", out / "derived.c",
+                "-o", out / "derived-baseline.o")
+            run("llvm-link", out / "derived.bc", out / "entry.bc",
+                "-o", out / "derived-linked.bc")
+            checkpoint_entry(out / "derived-linked.bc", out / "pass.so", "retry",
+                             out / "derived-stepped.bc")
+            run("clang", "-O2", "-c", out / "derived-stepped.bc",
+                "-o", out / "derived-stepped.o")
+            derived_harness = harness.replace("{1, 63,", "{0, 1, 63,")
+            derived_harness = derived_harness.replace("case_id < 7", "case_id < 8")
+            derived_harness = derived_harness.replace("saves != (n - 1) / 64",
+                                                      "saves != (n ? (n - 1) / 64 : 0)")
+            (out / "derived-harness.c").write_text(derived_harness.replace(
+                "LOOP_ENTRY_DIFFERENTIAL_PASS", "LOOP_DERIVED_" + mode.upper() + "_PASS"))
+            run("clang", "-O2", out / "derived-harness.c", out / "derived-baseline.o",
+                out / "derived-stepped.o", "-o", out / "derived-compare")
+            run(out / "derived-compare")
+            run("opt", "-passes=always-inline,verify", out / "derived-stepped.bc",
+                "-o", out / "derived-inlined.bc")
+            run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+                out / "derived-inlined.bc", "-o", out / "derived-bpf.o")
         for mode, options in (("forward", []), ("reverse", ["-DREVERSE"]),
                               ("copy", ["-DCOPY"])):
             (out / "pointer.c").write_text(POINTER)

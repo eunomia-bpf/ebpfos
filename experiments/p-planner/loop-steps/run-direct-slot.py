@@ -23,6 +23,7 @@ def main():
     multiple = "--multiple-iterators" in sys.argv[3:]
     early = "--early-exits" in sys.argv[3:]
     pointers = "--pointers" in sys.argv[3:]
+    derived = "--derived-bounds" in sys.argv[3:]
     if iterators and snapshots:
         raise ValueError("snapshot fixture exercises resumable steps, not iterators")
     if multiple and not iterators:
@@ -31,6 +32,8 @@ def main():
         raise ValueError("early-exit fixture requires --iterators and one source loop")
     if pointers and (iterators or snapshots):
         raise ValueError("pointer fixture uses resumable offsets")
+    if derived and (iterators or snapshots or pointers):
+        raise ValueError("derived bound fixture uses resumable steps")
     options = ["-DP_BOUNDED_ITERATOR"] if iterators else []
     if multiple:
         options.append("-DP_MULTIPLE_ITERATORS")
@@ -40,6 +43,8 @@ def main():
         options.append("-DP_LOOP_SNAPSHOT")
     if pointers:
         options.append("-DP_POINTER_STEP")
+    if derived:
+        options.append("-DP_DERIVED_BOUND")
     out.mkdir(parents=True, exist_ok=True)
     work = ROOT / ".build/p-loop-direct-slot"
     stage = work / "root"
@@ -66,7 +71,9 @@ def main():
         run("clang", "-target", "bpf", "-I/usr/include/x86_64-linux-gnu",
             "-O1", "-g", "-emit-llvm", "-c", *extra, *options,
             HERE / "direct-slot.bpf.c", "-o", work / f"{name}.bc")
-        if name == "child":
+        # The derived-count control uses exactly the parent source loop;
+        # other fixtures retain the original memory-driven child control.
+        if name == ("parent" if derived else "child"):
             run("opt", "-passes=forceattrs,always-inline,internalize,globaldce,verify",
                 "-force-remove-attribute=retry:noinline", "-force-attribute=retry:alwaysinline",
                 "-internalize-public-api-list=step_entry,step_license,counts",

@@ -501,8 +501,12 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
           !(*loops.begin())->getSubLoops().empty()) return PreservedAnalyses::all();
       Loop &loop = **loops.begin();
       auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(function);
-      if (!isa<SCEVCouldNotCompute>(evolution.getBackedgeTakenCount(&loop)))
-        return PreservedAnalyses::all(); // Derivable bounds use iterators.
+      if (!isa<SCEVCouldNotCompute>(evolution.getBackedgeTakenCount(&loop)) &&
+          loop_iterators::iteratorBound(loop, evolution))
+        return PreservedAnalyses::all(); // Representable bounds use iterators.
+      // A finite trip count can exceed the iterator's supported span.
+      // Checkpoint it without changing the source predicate or cutting off
+      // iterations.
       auto &dominators = functions.getResult<DominatorTreeAnalysis>(function);
       if (checkpoint(function, loop, dominators)) {
         changed = true;
