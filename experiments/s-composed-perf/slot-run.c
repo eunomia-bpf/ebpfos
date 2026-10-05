@@ -51,7 +51,10 @@ static struct provider load(const char *path, int component)
     require(program != NULL, "program");
     log_buffer[0] = 0;
     require(!bpf_program__set_log_buf(program, log_buffer, sizeof(log_buffer)), "log buffer");
-    require(!bpf_program__set_log_level(program, 1), "log level");
+    /* Long diagnostic timer loops overflowed the instruction trace buffer.
+     * Stats-only logging preserves stock verification and its budgets.
+     */
+    require(!bpf_program__set_log_level(program, component ? 1 : 4), "log level");
     if (component) require(!bpf_program__set_flags(program, 1U << 10), "component flag");
     int error = bpf_object__load(p.object);
     printf("S_SLOT_VERIFIER_BEGIN path=%s\n%s\nS_SLOT_VERIFIER_END\n", path, log_buffer);
@@ -678,7 +681,97 @@ static void typed_exports(void)
     lifecycle(&context_hold, &context_next, 7, 22);
     puts("S_SLOT_CONTEXT_LIFECYCLE_PASS native_calls=1000 fault=EIO gate=EAGAIN epoch=24 active=0 replay=0");
 }
-int main(void)
+enum { TIMING_ROUNDS = 33 };
+static void timing_clock(void)
+{
+    FILE *file = fopen("/sys/devices/system/clocksource/clocksource0/current_clocksource", "r");
+    char source[32];
+    require(file && fscanf(file, "%31s", source) == 1 && !strcmp(source, "hpet"),
+            "HPET remains selected for timing");
+    fclose(file);
+}
+static void timing_sample(const char *name, unsigned mode, unsigned command, unsigned round, unsigned count)
+{
+    timing_clock();
+    struct s_slot_sample sample = call(mode, count, command);
+    require(!sample.error && sample.checksum == (uint64_t)sample.result * count,
+            "timing batch result and error");
+    if (command == S_SLOT_SAMPLE || mode == S_SLOT_STAGE_JIT)
+        require(sample.result == s_slot_mix(sample.seed), "timing native result");
+    else if (mode != S_SLOT_STAGE_GATE)
+        require(sample.result == 1, "timing stage result");
+    timing_clock();
+    printf("S_SLOT_BATCH mode=%s sample=%u calls=%u ns=%llu\n", name, round, count,
+           (unsigned long long)sample.ns);
+}
+static void timing_linked(void)
+{
+    struct provider providers[] = {load("/linked-2048.o", 0), load("/linked-4096.o", 0)};
+    int maps[2], attached[2];
+    for (unsigned i = 0; i < 2; i++) {
+        struct bpf_map *map = bpf_object__find_map_by_name(providers[i].object, "slot_timer");
+        require(map != NULL, "timing linked map");
+        maps[i] = bpf_map__fd(map);
+        attached[i] = bpf_raw_tracepoint_open("sys_enter", providers[i].prog);
+        require(attached[i] >= 0, "timing linked trigger");
+    }
+    for (unsigned round = 0; round < TIMING_ROUNDS; round++) {
+      for (unsigned pair = 0; pair < 2; pair++) {
+        unsigned i = (round % 2 == pair) ? 0 : 1;
+        unsigned count = i ? 4096 : 2048;
+        unsigned key = 0;
+        struct s_slot_linked_state state = {.seed = UINT64_C(0xfedcba9812345678), .owner_pid = getpid(), .armed = 1};
+        timing_clock();
+        require(!bpf_map_update_elem(maps[i], &key, &state, BPF_ANY), "timing linked arm");
+        syscall(SYS_getpid);
+        require(!bpf_map_lookup_elem(maps[i], &key, &state), "timing linked read");
+        require(state.runs == 1 && !state.armed &&
+                state.checksum == (uint64_t)s_slot_mix(state.seed) * count, "timing linked result");
+        timing_clock();
+        printf("S_SLOT_BATCH mode=linked sample=%u calls=%u ns=%llu\n", round, count,
+               (unsigned long long)state.ns);
+      }
+    }
+    for (unsigned i = 0; i < 2; i++) {
+        close(attached[i]);
+        bpf_object__close(providers[i].object);
+    }
+}
+static void timing_batches(void)
+{
+    struct provider raw = load("/provider.o", 1);
+    require(!publish(&raw, 0, 1), "timing raw publish");
+    const char *names[] = {"gate-lease", "callbacks-indirect", "accounting", "step-scope", "jit", "callbacks-direct"};
+    for (unsigned round = 0; round < TIMING_ROUNDS; round++) {
+        for (unsigned pair = 0; pair < 2; pair++) {
+            unsigned count = (round % 2 == pair) ? 2048 : 4096;
+            timing_sample("native", 0, S_SLOT_SAMPLE, round, count);
+            for (unsigned stage = 0; stage < 6; stage++)
+                timing_sample(names[stage], stage, S_SLOT_STAGE, round, count);
+        }
+    }
+    struct provider global = load("/export.o", 1);
+    require(!publish(&global, 1, 2), "timing typed export publish");
+    for (unsigned round = 0; round < TIMING_ROUNDS; round++)
+        for (unsigned pair = 0; pair < 2; pair++)
+            timing_sample("native-lease-global", 7, S_SLOT_SAMPLE, round,
+                          (round % 2 == pair) ? 2048 : 4096);
+    struct ebpfos_ioc_admission_runtime_info counts = info(&global);
+    require(counts.invocation_entries == TIMING_ROUNDS * (2048 + 4096) && !counts.active_invocations,
+            "timing global lease accounting");
+    struct provider context = load("/typed-scalar.o", 1);
+    require(!publish(&context, 2, 3), "timing context publish");
+    for (unsigned round = 0; round < TIMING_ROUNDS; round++)
+        for (unsigned pair = 0; pair < 2; pair++)
+            timing_sample("native-lease-context", 7, S_SLOT_SAMPLE, round,
+                          (round % 2 == pair) ? 2048 : 4096);
+    counts = info(&context);
+    require(counts.invocation_entries == TIMING_ROUNDS * (2048 + 4096) && !counts.active_invocations,
+            "timing context lease accounting");
+    timing_linked();
+    puts("S_SLOT_TIMING_PASS failures=0 fallbacks=0 active=0 attach_links_on_entry=0");
+}
+int main(int argc, char **argv)
 {
     setbuf(stdout, NULL);
     require(sysconf(_SC_NPROCESSORS_ONLN) == 4, "four vCPUs");
@@ -686,6 +779,11 @@ int main(void)
     ctl = open("/dev/ebpfos", O_RDWR);
     device = open("/dev/s-direct-slot", O_RDWR);
     require(ctl >= 0 && device >= 0, "devices");
+    if (argc == 2 && !strcmp(argv[1], "--timing")) {
+        timing_batches();
+        return 0;
+    }
+    require(argc == 1, "arguments");
     struct s_slot_sample missing = call(2, 1, S_SLOT_SAMPLE);
     require(missing.error == -ENOENT && !missing.checksum, "unpublished fallback");
     struct provider p = load("/provider.o", 1), linked = load("/linked.o", 0);

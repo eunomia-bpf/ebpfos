@@ -101,6 +101,9 @@ __attribute__((section("fentry/s_slot_native_body"), used)) int ebpfos_program(s
 }
 #elif defined(S_SLOT_LINKED)
 #include "slot-linked.h"
+#ifndef S_SLOT_LINKED_CALLS
+#define S_SLOT_LINKED_CALLS 32
+#endif
 struct {
     int (*type)[2]; /* BPF_MAP_TYPE_ARRAY */
     int (*max_entries)[1];
@@ -118,7 +121,7 @@ __attribute__((section("raw_tracepoint/sys_enter"), used)) int s_slot_linked(voi
         return 0;
     state->armed = 0;
     unsigned long long sum = 0, start = ktime_ns();
-    for (unsigned i = 0; i < 32; i++)
+    for (unsigned i = 0; i < S_SLOT_LINKED_CALLS; i++)
         sum += s_slot_mix(state->seed);
     state->checksum = sum;
     state->ns = ktime_ns() - start;

@@ -99,6 +99,17 @@ is broader than stock code generation, admission and execution; report each
 stage separately. These are admission/execution limits, never reasons to
 change or conceal the verifier's rules.
 
+The verified `c58c6a6dc` S image now has HPET timing evidence in real
+four-vCPU KVM: native global-export lease **29.5–31.3 ns/call**, checked
+context lease **49.5–55.0 ns/call**, versus **2.5–2.6 ns/call** for that
+diagnostic's tiny linked subprogram. Shared-host variation is wide. These
+are C test-owner enter/call/exit batches, excluding compiler bridge counters,
+and are not comparable as a speedup against the historical 13–14 ns Linux
+callee. [S's report](../experiments/s-composed-perf/README.md#native-lease-timing-on-the-verified-full-signature-image-2026-10-05)
+records stage estimates, raw runs, limits and the passing correctness replay.
+The binding interface below is unchanged; no kernel rebuild is required by
+the new timing harness.
+
 ### Binding a native typed export to a slot
 
 R uses kernel `de109b8a1` for direct-global exports, or `4a73cdb32` and later

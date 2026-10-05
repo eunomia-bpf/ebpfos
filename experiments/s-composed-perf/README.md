@@ -17,6 +17,105 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Native lease timing on the verified full-signature image (2026-10-05)
+
+The kernel integration R needs is already pushed: native lease/fault API
+`de109b8a1`, stock BTF argument marshalling under that lease `4a73cdb32`, and
+stock referenced-pointer transport `c58c6a6dc`. The agreed compiler interface
+and exact publication/binding sequence are in
+[runtime/README.md](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+This step adds a diagnostic C timing mode and log-only Python reporting,
+without restoring a product generator or changing kernel code.
+
+Passing raw runs: **`results/s-hpet-entry-timing-20261005/run-e/` and
+`run-f/`**. Both use real four-vCPU/3-GiB KVM, Linux **7.1.8 #59**, LLVM
+**18.1.3**, the same image SHA-256
+`4f4fa1185cb9e29c67a90b277817a7be9bae076d0011af5d8648003c6a487c52`,
+and the frozen runtime/verifier variant documented below. HPET is selected
+explicitly and checked before and after every batch; the clock watchdog stays
+enabled. Two warmups precede 31 retained pairs of 2,048 and 4,096 calls, with
+batch order reversed each round. Reported slopes are
+`(time4096 - time2048) / 2048`, removing constant clock-read overhead.
+Negative tail estimates expose noise rather than being clamped to zero.
+
+| Same-image diagnostic | Median slope ns/call, run-e | Run-f | Run-f p10–p90 |
+| --- | ---: | ---: | ---: |
+| Native tiny scalar body | 3.252 | 3.501 | 0.352–11.240 |
+| Linked BPF subprogram, same tiny body | 2.607 | 2.456 | -6.099–3.638 |
+| Native lease, verified global export | **29.521** | **31.299** | 16.191–49.912 |
+| Native lease, checked context entry | **49.463** | **55.044** | 21.245–119.702 |
+| Isolated gate and epoch lease pair | 8.794 | 8.125 | -3.867–12.012 |
+| Isolated stock callbacks, indirect | 6.558 | 6.943 | -9.272–15.947 |
+| Isolated stock callbacks, direct | 7.090 | 7.739 | 2.896–14.570 |
+| Isolated invocation accounting pair | 9.761 | 9.961 | -1.128–18.511 |
+| Isolated step-scope pair | 9.062 | 11.567 | 1.699–24.414 |
+| JIT root call under one batch-wide stock scope | 8.950 | 11.987 | 3.252–17.544 |
+
+These isolated stages are **not an additive attribution** of the native lease.
+Their loops, call topology and stock scopes differ. The context body also
+checks native IP and argument count and calls the result service; its gap from
+the global export cannot be assigned solely to argument marshalling. Native
+lease measurements use the C test owner’s enter/call/exit sequence, excluding
+the compiler bridge’s diagnostic counters and pre-entry argument guards.
+Neither call-site patch/jump cost nor return-only cost is isolated here.
+The linked timer's stock raw-tracepoint attachment is only its measurement
+trigger, outside the timed region; no attach link or ftrace enters either
+native lease backend. This is a synthetic scalar fixture, not a linked
+Linux package or BusyBox command-time measurement. The historical **13–14 ns**
+Linux-callee control used a different body and instrumentation; no reduction
+from historical 141–149 ns or attainment of that target is established here.
+Wide shared-host tails prevent ranking the isolated stages confidently.
+
+Each timing guest loads all **five** fixtures with stock verification and
+executes **202,752** calls through each native lease backend, with exact entry
+counts, zero call errors, zero native fallbacks and zero active leases at
+completion. The two longer linked loops retain their ordinary stock checks:
+34,847 and 69,663 processed instructions against the unchanged 1,000,000
+limit. `run-a/` and `run-b/` retain failures from verbose verifier log overflow;
+the fix is stock statistics-only logging (level 4) for the diagnostic timers,
+not a budget or verification change. `run-c/` passed in the guest but a kernel
+printk split a serial sample, so its report failed. `run-d/` passed with 15
+retained pairs; the final two runs use 31. Console printk is suppressed during
+sampling and the complete kernel log is emitted afterward.
+
+**Correctness replay:** `results/s-hpet-entry-timing-20261005/regression/`
+boots the same image with the updated C driver in its default mode. All prior
+**39 positive loads**, five negative verification cases, full-signature
+arguments, borrowed/referenced results, fault, step, rollback and drain checks
+pass. The archived matching census remains **976/1,031 accepted (+0)**:
+28 non-struct pointer results, nine aggregate returns and 18 absent FUNCs
+remain excluded. This is BTF model coverage, not stock admission or execution
+of 976 functions. No ordinary fixture load/attach failure or native fallback
+was added; intentional gate/type failure tests still exercise native fallback.
+
+**Measured movement:** formerly deferred lease costs now have HPET estimates;
+this harness changes runtime performance and model coverage by **+0**.
+Latest main-set handoff is M2's current `c58c6a6dc` pin in
+[REPIN.md](../m2-busybox-set/REPIN.md): **1,016** traced functions, prior-recipe
+projection **763 emitted / seven admitted**, 21 roots missing that build.
+The unchanged 779-object compatibility batch still has seven admissions,
+350 resolution failures, 421 verifier failures and one link failure (+0/+0).
+Raw: `results/m2-repin-c58c-20261005/`. No missing fault-service failure remains.
+R's **`61146890`** generic native image exits before init, so its attempted
+unified composed count is **zero**, with exercised calls/fallbacks unmeasured;
+see [NATIVE-COHORT.md](../../runtime/NATIVE-COHORT.md). The separate I PELT
+oracle remains **one composed / one exercised**, 60 BusyBox compiled calls,
+zero workload fallbacks and identical output. This timing step adds no
+BusyBox running-count gain.
+
+Reproduce after the correctness harness has populated the existing S cache:
+
+```
+sh experiments/s-composed-perf/run-slot-timing.sh results/s-hpet-entry-timing-new
+```
+
+The optional second argument selects that verified image. The script reuses
+`.build/tools/s-direct-slot`, compiles only diagnostic C fixtures and the C
+driver, and restores the correctness init script on exit. No kernel rebuild
+is needed; one source/build pair is retained. Images, BPF objects and IR stay
+outside results; raw logs, summaries, disassembly and source snapshots are
+retained under this run's results.
+
 ### Stock-referenced results under the native lease (2026-10-05)
 
 Kernel **`c58c6a6dc`** extends the checked result channel to stock referenced
