@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Compile normal native entries with the C++ passes; emit no source or IR."""
+import argparse
+import csv
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--manifest', type=Path)
+    parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--registry-plugin', type=Path, required=True)
+    args = parser.parse_args()
+    cfg = json.loads(args.config.read_text())
+    manifest = args.manifest or Path(cfg.get('canonical_manifest',
+                                        ROOT / 'experiments/m2-busybox-set/canonical.json'))
+    pin = json.loads(manifest.read_text())
+    work, out = args.work.resolve(), args.out.resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    source, output, owner = work / 'kernel-src', work / 'kernel-build', work / 'owner'
+    revision = pin['kernel_gitlink']
+    revision_file = work / 'kernel-revision.txt'
+    if revision_file.exists() and revision_file.read_text().strip() != revision:
+        raise ValueError('reuse one native build directory per kernel variant')
+    if not source.exists():
+        source.mkdir()
+        archive = subprocess.Popen(['git', '-C', str(ROOT / 'kernel'), 'archive', revision],
+                                   stdout=subprocess.PIPE)
+        subprocess.run(['tar', '-x', '-C', str(source)], stdin=archive.stdout, check=True)
+        archive.stdout.close()
+        if archive.wait(): raise RuntimeError('kernel source snapshot failed')
+        revision_file.write_text(revision + '\n')
+    output.mkdir(exist_ok=True)
+    owner.mkdir(exist_ok=True)
+    for name in ('cohort_bindings.c', 'cohort_bindings.h'):
+        shutil.copy2(ROOT / 'runtime' / name, owner / name)
+    shutil.copy2(ROOT / 'runtime/cohort-native.mk', owner / 'Makefile')
+    if not (output / '.config').exists():
+        shutil.copy2(pin['config'], output / '.config')
+    cohort = work / 'cohort.txt'
+    with Path(cfg['cohort']).open() as stream:
+        names = [row['function'] for row in csv.DictReader(stream, delimiter='\t')]
+    cohort.write_text(''.join(name + '\n' for name in names))
+    plugins = [cfg['entry_plugin'], str(Path(cfg['entry_plugin']).parent / 'route_binding.so'),
+               str(args.registry_plugin.resolve())]
+    flags = ' '.join('-fpass-plugin=' + plugin for plugin in plugins)
+    env = {**os.environ, 'EBPFOS_ROUTE_EMIT': '1', 'EBPFOS_ROUTE_TYPED_NATIVE': '1',
+           'EBPFOS_ROUTE_COHORT': str(cohort), 'EBPFOS_ROUTE_BTF': cfg['btf'],
+           'EBPFOS_ROUTE_RUNTIME_BTF': cfg['btf'],
+           'EBPFOS_ROUTE_NATIVE_ABI': cfg['native_abi']}
+    env.pop('EBPFOS_ROUTE_SYMBOL', None)
+    env.pop('EBPFOS_ROUTE_TYPED_ORACLE', None)
+    base = ['nice', '-n', '10', 'make', '-C', str(source), 'O=' + str(output), 'LLVM=1']
+    commands = [base + ['olddefconfig'],
+                base + ['-j4', 'prepare'],
+                base + ['M=' + str(owner), 'cohort_bindings.o'],
+                base + ['-j4', 'KCFLAGS=' + flags,
+                        'KBUILD_VMLINUX_OBJS=built-in.a lib/lib.a arch/x86/lib/lib.a ' +
+                        str(owner / 'cohort_bindings.o'), 'bzImage']]
+    (out / 'native-build-command.json').write_text(json.dumps(commands, indent=2) + '\n')
+    for index, command in enumerate(commands):
+        with (out / ('native-build-' + str(index) + '.log')).open('w') as log:
+            subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+    print(output / 'arch/x86/boot/bzImage', flush=True)
+
+
+if __name__ == '__main__':
+    main()

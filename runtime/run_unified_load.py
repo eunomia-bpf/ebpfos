@@ -29,6 +29,9 @@ def main():
     parser.add_argument('--object-archive', type=Path)
     parser.add_argument('--component', action='store_true',
                         help='load component FENTRY without the sleepable flag')
+    parser.add_argument('--admitted', type=Path,
+                        help='compose every accepted row from a completed matching-source load round')
+    parser.add_argument('--entry-reports', type=Path, default=os.environ.get('UNIFIED_ENTRY_REPORTS'))
     args = parser.parse_args()
     if args.build is None or args.out is None:
         parser.error('--build and --out (or unified environment) are required')
@@ -38,6 +41,14 @@ def main():
     with args.build.open() as stream:
         rows = list(csv.DictReader(stream, delimiter='\t'))
     built = [row for row in rows if row['stage'] == 'built']
+    candidates = built
+    if args.admitted:
+        with args.admitted.open() as stream:
+            accepted_names = {row['function'] for row in csv.DictReader(stream, delimiter='\t')
+                              if row['accepted'] == '1'}
+        candidates = [row for row in built if row['function'] in accepted_names]
+        if args.entry_reports is None:
+            parser.error('composition requires --entry-reports')
     # Restore a compressed completed build verbatim; never modify its ELF.
     object_archive = args.object_archive or Path(os.environ.get('UNIFIED_OBJECTS',
                                                    str(work / 'objects'))).parent / 'objects.tar.gz'
@@ -50,9 +61,15 @@ def main():
     for directory in ('bin', 'dev', 'proc', 'sys', 'tmp', 'objects'):
         (root / directory).mkdir(parents=True, exist_ok=True)
     with (root / 'cases').open('w') as cases:
-        for row in built:
+        for row in candidates:
             os.link(row['object'], root / 'objects' / (row['id'] + '__unit__closure.o'))
             cases.write(row['id'] + '\n')
+    if args.admitted:
+        with (root / 'composition-manifest').open('w') as stream:
+            for row in candidates:
+                metadata = json.loads((args.entry_reports / (row['id'] + '-program-entry.json')).read_text())
+                role = metadata[row['function']]['role']
+                stream.write(f"{row['id']}\t{row['function']}\t{role}\n")
     shutil.copy2('/bin/busybox', root / 'bin/busybox')
     (root / 'bin/sh').symlink_to('busybox')
     (root / 'hello').write_text('hello from the initramfs\n')
@@ -60,9 +77,10 @@ def main():
         (root / 'component-load').touch()
     shutil.copy2(ROOT / 'runtime/unified-load-init.sh', root / 'init')
     (root / 'init').chmod(0o755)
-    run(['gcc', '-O2', '-Wall', '-I', str(ROOT / 'kernel/tools/include/uapi'),
+    loader = 'runtime/compose_admitted.c' if args.admitted else 'experiments/m2-busybox-set/stock-load.c'
+    run(['gcc', '-O2', '-Wall', '-D__EXPORTED_HEADERS__', '-I', str(ROOT / 'kernel/include/uapi'),
          '-I', str(ROOT / 'kernel/tools/lib'), '-o', str(root / 'f-load'),
-         str(ROOT / 'experiments/m2-busybox-set/stock-load.c'), str(args.libbpf.resolve()),
+         str(ROOT / loader), str(args.libbpf.resolve()),
          '-lelf', '-lz', '-lzstd'], out / 'loader-build.log')
     for line in subprocess.check_output(['ldd', str(root / 'f-load')], text=True).splitlines():
         for token in line.split():
@@ -98,8 +116,12 @@ def main():
     (out / 'guest.log').write_text(decoded)
     (out / 'console-recovery.json').write_text(json.dumps(recovery, indent=2) + '\n')
     if result.returncode != 0 or 'F_GUEST_END' not in decoded:
+        (out / 'failure-summary.json').write_text(json.dumps({
+            'qemu_exit': result.returncode, 'guest_begin': 'F_GUEST_BEGIN' in decoded,
+            'guest_end': 'F_GUEST_END' in decoded, 'running': None,
+            'compiled_calls': None, 'fallbacks': None}, indent=2) + '\n')
         raise RuntimeError('incomplete KVM load round')
-    loads, pending = report['stock_verdicts'](rows, decoded)
+    loads, pending = report['stock_verdicts'](candidates, decoded)
     with (out / 'stock-loads.tsv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=('function', 'accepted', 'failure',
                                                     'diagnostic_kind', 'detail'), delimiter='\t')
@@ -110,6 +132,7 @@ def main():
         raise RuntimeError('missing stock load verdicts')
     accepted = sum(row['accepted'] == '1' for row in loads)
     summary = {'cohort': len(rows), 'built': len(built), 'accepted': accepted,
+               'load_attempted': len(candidates),
                'loaded': accepted, 'bound': 0, 'running': 0, 'exercised': 0,
                'compiled_calls': 0, 'fallbacks': 0,
                'typed_lease_present': 'UNIFIED_TYPED_LEASE present' in decoded,
@@ -118,6 +141,27 @@ def main():
                'note': 'Stock FENTRY load without attach. No native bindings installed; '
                        'zero bound calls/fallbacks and native control equality are not composed execution.'}
     (out / 'load-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    if args.admitted:
+        from guest_results import enabled_from_log
+        enabled = enabled_from_log(decoded)
+        prior = args.admitted.parent
+        prior_loads = list(csv.DictReader(args.admitted.open(), delimiter='\t'))
+        names = [row['function'] for row in rows]
+        checkpoint, _ = report['stock_checkpoint'](report['build_outcomes'](rows), names, prior_loads,
+                                                   (prior / 'guest.log').read_text())
+        outcomes, measured = report['summarize'](checkpoint, names, decoded)
+        with (out / 'composed-outcomes.tsv').open('w') as stream:
+            writer = csv.DictWriter(stream, fieldnames=tuple(outcomes[0]), delimiter='\t')
+            writer.writeheader()
+            writer.writerows(outcomes)
+        summary.update(bound=len(enabled), running=measured['running'],
+                       exercised=measured['exercised'], compiled_calls=measured['compiled_calls'],
+                       workload_ok=measured['workload_ok'],
+                       note='Exact admitted objects, native bindings emitted by LLVM.')
+        # The reporter checks that this total equals its per-provider counters.
+        import re
+        summary['fallbacks'] = int(re.findall(r'(?m)^COMPOSED_RESULT .*?\bfallbacks=(\d+)', decoded)[-1])
+        (out / 'composition-load-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)
     # Completed large transient images belong in the reused build directory.
     shutil.rmtree(root)

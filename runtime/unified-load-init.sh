@@ -15,6 +15,10 @@ if busybox grep -q ' ebpfos_component_typed_enter$' /proc/kallsyms; then
 else
     echo UNIFIED_TYPED_LEASE absent
 fi
+if [ -e /composition-manifest ]; then
+    /f-load /composition-manifest
+    echo "COMPOSED_GUEST_EXIT $?"
+else
 while read -r key; do
     echo "F_CASE_BEGIN ${key}__unit__closure"
     busybox timeout -s KILL 30 /f-load "/objects/${key}__unit__closure.o" > /tmp/case.log 2>&1
@@ -25,6 +29,7 @@ while read -r key; do
     echo "F_CASE_RC ${key}__unit__closure $status"
     echo "F_CASE_END ${key}__unit__closure"
 done < /cases
+fi
 # This load-only runner installs no native bindings. This control is useful
 # output evidence but establishes no execution of the admitted exports.
 busybox sh -c 'echo EBPFOS | busybox cat; busybox cat /hello' > /tmp/after.out

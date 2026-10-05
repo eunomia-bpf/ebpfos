@@ -16,6 +16,7 @@ PASSES = {
     'route_slot': 'function_route/route_slot.cpp',
     'route_publish': 'function_route/route_publish.cpp',
     'route_binding': 'function_route/route_binding.cpp',
+    'route_registry': 'function_route/route_registry.cpp',
     'route_globals': 'function_route/route_globals.cpp',
     'btf_types': 'btf_type_pass.cpp',
 }
@@ -30,6 +31,9 @@ def canonical_inputs(args, build):
     cohort = args.cohort or args.canonical_manifest.parent / manifest['functions']
     snapshot = build / 'cohort.tsv'
     shutil.copy2(cohort, snapshot)
+    manifest['functions'] = str(snapshot)
+    frozen_manifest = build / 'canonical.json'
+    frozen_manifest.write_text(json.dumps(manifest, indent=2) + '\n')
     return {
         'input': pinned('ir', 'linked-ir.bc'), 'btf': pinned('vmlinux', 'vmlinux'),
         'cohort': str(snapshot),
@@ -40,6 +44,7 @@ def canonical_inputs(args, build):
         'libbpf_static': pinned('libbpf_static', 'libbpf-current-cc0b.a'),
         'p_table': str(args.p_table.resolve()) if args.p_table else str(canonical / 'p-source-table.tsv'),
         'system_map': pinned('system_map', 'System.map'),
+        'canonical_manifest': str(frozen_manifest),
     }
 
 
@@ -92,6 +97,7 @@ def prepare(args):
                         inputs['native_addresses']], stdout=log, stderr=log, check=True)
     cfg = {
         'entry_mode': args.entry_mode,
+        'canonical_manifest': inputs['canonical_manifest'],
         'input': inputs['input'], 'btf': inputs['btf'],
         'cohort': inputs['cohort'], 'jobs': args.jobs,
         'entry_plugin': plugin('route_entry'), 'native_abi_plugin': plugin('route_native_abi'),

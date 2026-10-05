@@ -91,6 +91,7 @@ static Function *entry(Module &module,Function &source,Function &native,unsigned
   std::string name=single ? "ebpfos_function_entry" : "ebpfos_entry_"+ebpfos::digest(source.getName());
   if(module.getNamedValue(name))report_fatal_error("route entry name already exists");
   auto *result=Function::Create(source.getFunctionType(),GlobalValue::ExternalLinkage,name,module);
+  if (!single && source.isWeakForLinker()) result->setLinkage(source.getLinkage());
   result->setCallingConv(CallingConv::C);
   result->setAttributes(entryABI(source,native));
   result->setDSOLocal(true);

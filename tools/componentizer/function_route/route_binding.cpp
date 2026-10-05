@@ -96,9 +96,13 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       // Standard resolve_btfids fills this against the final instrumented image.
       // A BTF ID from an earlier image must never type a live invocation.
       auto *nativeId=global(module,status,"__BTF_ID__func__"+sourceName+"__"+suffix,ConstantInt::get(status,0));
+      // Native weak defaults must remain replaceable by their strong
+      // architecture definitions, including every generated binding symbol.
+      auto linkage=original->isWeakForLinker() ? original->getLinkage() : GlobalValue::ExternalLinkage;
+      for (auto *value:{slot,compiled,fallback,nativeId}) value->setLinkage(linkage);
       nativeId->setSection(".BTF_ids");nativeId->setAlignment(Align(4));nativeId->setExternallyInitialized(true);
       appendToCompilerUsed(module,{nativeId});
-      GlobalAlias::create(status,0,GlobalValue::ExternalLinkage,"ebpfos_native_btf_id_"+suffix,nativeId,&module);
+      GlobalAlias::create(status,0,linkage,"ebpfos_native_btf_id_"+suffix,nativeId,&module);
       original->setName("ebpfos_native_body_"+suffix);renameDebug(*original);
       auto *bridge=Function::Create(entry->getFunctionType(),original->getLinkage(),sourceName,module);
       bridge->setCallingConv(CallingConv::C);bridge->setAttributes(entry->getAttributes());
@@ -150,7 +154,7 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
           site->setCallingConv(CallingConv::C);site->setAttributes(bridge->getAttributes());
         }
       bridge->setMetadata("ebpfos.route.native_binding",record);
-      GlobalAlias::create(bridge->getFunctionType(),0,GlobalValue::ExternalLinkage,
+      GlobalAlias::create(bridge->getFunctionType(),0,linkage,
                           "ebpfos_native_call_"+suffix,bridge,&module);
       // Diagnostics can call a static original without changing its body or
       // linkage. Product builds need only the native fallback within bridge.
