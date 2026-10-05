@@ -140,12 +140,23 @@ struct LoopIterators : PassInfoMixin<LoopIterators> {
       return PreservedAnalyses::all();
     auto &functions = manager.getResult<FunctionAnalysisManagerModuleProxy>(
         module).getManager();
-    auto &loops = functions.getResult<LoopAnalysis>(*function);
-    if (std::distance(loops.begin(), loops.end()) != 1) return PreservedAnalyses::all();
-    auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(*function);
-    if (!lower(*function, **loops.begin(), evolution)) return PreservedAnalyses::all();
-    functions.invalidate(*function, PreservedAnalyses::none());
-    return PreservedAnalyses::none();
+    SmallVector<BasicBlock *> headers;
+    for (Loop *loop : functions.getResult<LoopAnalysis>(*function))
+      headers.push_back(loop->getHeader());
+    bool changed = false;
+    for (BasicBlock *header : headers) {
+      // Lowering changes the CFG and invalidates SCEV/LoopInfo. Keep only
+      // source block identities and obtain fresh analyses for each loop.
+      auto &loops = functions.getResult<LoopAnalysis>(*function);
+      Loop *loop = loops.getLoopFor(header);
+      auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(*function);
+      if (loop && loop->getHeader() == header &&
+          lower(*function, *loop, evolution)) {
+        changed = true;
+        functions.invalidate(*function, PreservedAnalyses::none());
+      }
+    }
+    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 } // namespace loop_iterators

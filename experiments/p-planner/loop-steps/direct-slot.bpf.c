@@ -29,6 +29,12 @@ __attribute__((noinline)) __u64 retry(struct p_step_counts *state, __u64 seed)
 #else
 	} while (i < state->limit);
 #endif
+#if defined(P_MULTIPLE_ITERATORS) && !defined(P_STEP_CHILD_BODY)
+	for (__u64 j = 0; j < P_ITERATIONS; ++j) {
+		value += j + 1;
+		*(volatile __u64 *)&state->value = value;
+	}
+#endif
 	state->value = value;
 	return value;
 }

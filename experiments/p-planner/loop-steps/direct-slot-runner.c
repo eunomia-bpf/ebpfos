@@ -139,6 +139,9 @@ int main(void)
 #ifdef P_LOOP_SNAPSHOT
 			wanted += n * (cpu_entries + 1);
 #endif
+#ifdef P_MULTIPLE_ITERATORS
+			wanted += n * (n + 1) / 2;
+#endif
 			require(!call.error && call.result == (uint32_t)wanted, "exact final return");
 			struct p_step_counts a[4], b[4];
 			counts(&parent, a); counts(&child, b);

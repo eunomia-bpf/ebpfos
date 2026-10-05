@@ -36,6 +36,14 @@ void retry(volatile uint64_t *remaining, volatile uint64_t *out, uint64_t seed) 
 #endif
            );
   out[1] = value;
+#ifdef MULTIPLE_LOOPS
+  for (uint64_t j = 0; j < ITERATIONS; ++j) {
+    value = value * UINT64_C(6364136223846793005) + seed + j;
+    *out = value;
+    --*remaining;
+  }
+  out[1] = value;
+#endif
 }
 '''
 HARNESS = r'''
@@ -50,6 +58,9 @@ static unsigned starts, advances, finishes;
 int bpf_iter_num_new(struct iterator *it, int start, int end) {
   unsigned maximum = ITERATIONS;
 #ifdef VARIABLE_STOP
+#ifdef MULTIPLE_LOOPS
+  if (starts == 0)
+#endif
   if (maximum > 512) maximum = 512;
 #endif
   if (start != 0 || end != maximum - 1) __builtin_trap();
@@ -75,14 +86,25 @@ int main(void) {
 #ifdef VARIABLE_STOP
     if (iterations > (seed & 511) + 1) iterations = (seed & 511) + 1;
 #endif
+    unsigned scopes = 1, expected_advances = iterations - 1;
+#ifdef MULTIPLE_LOOPS
+    scopes = 2;
+    expected_advances += ITERATIONS - 1;
+#endif
     if (memcmp(a, b, sizeof(a)) || memcmp(x, y, sizeof(x)) ||
-        prelude != 1 || baseline_prelude != 1 || starts != 1 ||
-        finishes != 1 || advances != iterations - 1) {
+        prelude != 1 || baseline_prelude != 1 || starts != scopes ||
+        finishes != scopes || advances != expected_advances) {
       fprintf(stderr, "mismatch case=%u starts=%u advances=%u finishes=%u\n",
               id, starts, advances, finishes); return 1;
     }
   }
-  printf("LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=%u init=once destroy=once\n", ITERATIONS);
+  printf("LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=%u scopes=%u\n", ITERATIONS,
+#ifdef MULTIPLE_LOOPS
+         2U
+#else
+         1U
+#endif
+         );
 }
 '''
 
@@ -102,7 +124,9 @@ def main():
         (work / "source.c").write_text(SOURCE)
         (work / "harness.c").write_text(HARNESS)
         for count, extra in ((63, []), (257, []), (1024, []),
-                             (1024, ["-DAFFINE_STATE", "-DVARIABLE_STOP"])):
+                             (1024, ["-DAFFINE_STATE", "-DVARIABLE_STOP"]),
+                             (257, ["-DMULTIPLE_LOOPS"]),
+                             (1024, ["-DMULTIPLE_LOOPS", "-DAFFINE_STATE", "-DVARIABLE_STOP"])):
             run("clang", "-O1", "-g", f"-DITERATIONS={count}", *extra, "-emit-llvm", "-c",
                 work / "source.c", "-o", work / "source.bc")
             run("clang", "-O1", f"-DITERATIONS={count}", *extra, "-Dretry=baseline",

@@ -20,9 +20,14 @@ def main():
     reuse_image = "--reuse-image" in sys.argv[3:]
     iterators = "--iterators" in sys.argv[3:]
     snapshots = "--snapshots" in sys.argv[3:]
+    multiple = "--multiple-iterators" in sys.argv[3:]
     if iterators and snapshots:
         raise ValueError("snapshot fixture exercises resumable steps, not iterators")
+    if multiple and not iterators:
+        raise ValueError("multiple iterator fixture requires --iterators")
     options = ["-DP_BOUNDED_ITERATOR"] if iterators else []
+    if multiple:
+        options.append("-DP_MULTIPLE_ITERATORS")
     if snapshots:
         options.append("-DP_LOOP_SNAPSHOT")
     out.mkdir(parents=True, exist_ok=True)
