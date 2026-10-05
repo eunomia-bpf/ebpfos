@@ -2038,3 +2038,50 @@ code changed; no full codegen/admission/composed census was repeated.
 Measured movement: **roots unblocked +0; no admission or composed-function
 gain established**. The preceding canonical inventory and source acceptance
 results are unchanged.
+
+## Source architecture is preserved when binding asm (2026-10-05)
+
+An observed compiler defect let x86-looking asm in a module with an AArch64,
+i386, BPF or unspecified source triple borrow the x86-64 MC catalog. The old
+plugin reported all twelve sites in the regression fixture ready and emitted
+eleven descriptor calls for each of those source triples. The retained minimal
+AArch64 RDTSC reproduction also contains the incorrectly emitted descriptor.
+This is host diagnostic evidence, not execution of foreign-ISA source.
+
+C++ inventory now requires x86-64 source before matching these asm bindings;
+its ordinary form record still retains every site. Lowering uses the source
+architecture captured before retargeting the module to BPF, as intrinsic
+lowering already does. This covers RFLAGS reads, INVLPG, CR reads and adjacent
+current-CR3 reloads, RDSEED64, CPUID, RDTSC and RDTSCP. MC operand/encoding
+selection and the eleven generated runtime headers are unchanged. The data
+emitter still works without a source module. No Python code production,
+verifier change, kernel change or descriptor was added.
+
+All nineteen C++ generator/binding host tests pass. The new test retains all
+twelve original asm calls and emits no descriptor call for each foreign or
+unspecified triple; its x86-64 positive case retains twelve ready sites and
+eleven calls. An initial placement of the source check inside the matchers
+incorrectly observed the already-retargeted BPF triple. Its seven failing
+host tests and pre-KVM codegen failure are retained; the final check uses the
+saved source architecture instead.
+
+The ordinary compiled fixture lowers 26 operations with zero unmapped sites,
+passes the stock verifier, contains all fifteen expected native JIT patterns,
+and passes 64 executions (sixteen on each of four vCPUs) in real KVM. CPUID
+matches 256 native queries / 1,024 words, and the scalar cache-pointer negative
+case stays rejected with -13. Guest image SHA-256:
+`2977faaf2c0bbb4e1af4dc11ccdc8a6fa902ebfd7d3d7c79e457569cec97cb9e`,
+Linux 7.1.8+, LLVM 18.1.3. This is a bounded fixture, not BusyBox substitution
+or a general proof.
+
+Paired canonical inventories use the same matching-image ID table and the
+pinned 1,031-root IR. Forms and readiness records are byte-identical; 893 roots
+still have an unmapped form in their same-IR direct-call closure, 138 have
+none, and 120 distinct blocking forms remain. Measured movement: **roots
+unblocked +0; no admission or composed-function gain established**. No full
+codegen/admission/composed census was repeated.
+
+Raw reproduction, failed first attempt, final compiler/test output, paired
+reports, source snapshots and guest output:
+`results/q-kop-source-arch-20261005/`. The temporary image, VM filesystems and
+initramfs were removed after execution; paired form/readiness TSVs compressed.

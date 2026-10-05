@@ -617,6 +617,60 @@ define { i32, i32, i32, i32 } @fixture(i32 %leaf, i32 %subleaf) {
                                 'asm "cpuid"']:
                 self.assertIn(instruction, lowered)
 
+    def test_asm_catalog_requires_x86_64_source_architecture(self):
+        source = '''
+target triple = "x86_64-pc-linux-gnu"
+define void @fixture(i64 %address) {
+  %flags = call i64 asm sideeffect "pushfq; popq $0", "=r,~{memory}"()
+  call void asm sideeffect "invlpg ($0)", "r,~{memory}"(i64 %address)
+  %cr0 = call i64 asm sideeffect "mov %cr0, $0", "=r"()
+  %cr2 = call i64 asm sideeffect "mov %cr2, $0", "=r"()
+  %cr3 = call i64 asm sideeffect "mov %cr3, $0", "=r"()
+  %cr4 = call i64 asm sideeffect "mov %cr4, $0", "=r"()
+  %reload = call i64 asm sideeffect "mov %cr3, $0", "=r"()
+  call void asm sideeffect "mov $0, %cr3", "r,~{memory}"(i64 %reload)
+  %seed = call { i8, i64 } asm sideeffect "rdseed $1", "={@ccc},=r,~{flags}"()
+  %cpu = call { i32, i32, i32, i32 } asm sideeffect "cpuid", "={ax},={bx},={cx},={dx},0,2"(i32 0, i32 0)
+  %tsc = call { i32, i32 } asm sideeffect "rdtsc", "={ax},={dx}"()
+  %tscp = call { i32, i32, i32 } asm sideeffect "rdtscp", "={ax},={dx},={cx}"()
+  ret void
+}
+'''
+        with tempfile.TemporaryDirectory(prefix='kop-source-arch-') as temp:
+            out = Path(temp)
+            module = out/'fixture.ll'
+            table = out/'table.tsv'
+            table.write_text('')
+            env = {key:value for key,value in os.environ.items()
+                   if not key.startswith('P_X86_KOP_')}
+            env.update(P_X86_TABLE=str(table), P_X86_RECORD=str(out/'forms.tsv'),
+                       P_X86_READY_RECORD=str(out/'ready.tsv'))
+            names = ['PUSHF64', 'INVLPG', 'READ_CR0', 'READ_CR2', 'READ_CR3',
+                     'READ_CR4', 'RELOAD_CR3', 'RDSEED64', 'CPUID', 'RDTSC', 'RDTSCP']
+            for ident, name in enumerate(names, 121):
+                env['P_X86_KOP_'+name+'_BTF_ID'] = str(ident)
+            for triple in ['x86_64-pc-linux-gnu', 'aarch64-unknown-linux-gnu',
+                           'i386-pc-linux-gnu', 'bpf', '']:
+                with self.subTest(triple=triple):
+                    module.write_text(source.replace('x86_64-pc-linux-gnu', triple))
+                    for phase in ['inventory', 'lower']:
+                        result = subprocess.run([
+                            'opt', '-load-pass-plugin='+str(PLUGIN),
+                            '-passes=p-x86-'+phase+',verify', '-S', str(module),
+                            '-o', str(out/(phase+'.ll'))],
+                            env=env, capture_output=True, text=True)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(len((out/'forms.tsv').read_text().splitlines()), 12)
+                    ready = (out/'ready.tsv').read_text().splitlines()
+                    lowered = (out/'lower.ll').read_text()
+                    if triple.startswith('x86_64'):
+                        self.assertEqual(len(ready), 12)
+                        self.assertEqual(lowered.count('.byte 0x85,0x40'), 11)
+                    else:
+                        self.assertEqual(ready, [])
+                        self.assertNotIn('.byte 0x85,0x40', lowered)
+                        self.assertEqual(lowered.count('asm sideeffect'), 12)
+
     def test_timestamp_catalog_preserves_words_and_auxiliary_register(self):
         source = '''
 target triple = "x86_64-pc-linux-gnu"

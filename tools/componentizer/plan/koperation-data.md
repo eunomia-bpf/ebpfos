@@ -60,6 +60,15 @@ segments, extra instructions and pointer inputs remain unbound by this
 address-only binder. CR8 stays unbound. Observers must copy results needed after parsing, rather
 than retain context or expression pointers.
 
+Source asm bindings also require an x86-64 module triple. Inventory keeps
+foreign or unspecified source sites in its form record but never marks them
+ready for these descriptors. Lowering uses the source architecture captured
+before the pass retargets the module to BPF. This applies to balanced RFLAGS
+reads, INVLPG, CR reads/current-CR3 reloads, RDSEED64, CPUID and timestamps;
+the catalog data emitter itself does not require a source module. A regression
+reproduces the formerly accepted AArch64, i386, BPF and unspecified triples
+and checks that they retain their original asm calls without descriptor calls.
+
 `registerIntrinsic(Intrinsic::ID, register)` binds LLVM read/write-register
 intrinsics to MC encodings using the whole 64-bit GPR ABI. The module walk
 checks the read's result type or the write's value type through LLVM objects;

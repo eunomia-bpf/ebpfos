@@ -159,6 +159,8 @@ static CallBase *matchReloadCr3Koperation(CallBase *read, InlineAsm *assembly);
 
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    // Descriptor bindings describe the source ISA, before retargeting to BPF.
+    const bool x86Source = Triple(M.getTargetTriple()).getArch() == Triple::x86_64;
     const char *path = std::getenv("P_X86_RECORD");
     if (!path) { errs() << "P_X86_RECORD is required\n"; return PreservedAnalyses::all(); }
     std::error_code error;
@@ -228,6 +230,7 @@ struct Inventory : PassInfoMixin<Inventory> {
                   << (assembly->hasSideEffects() ? 1 : 0) << '\t'
                   << (isa<CallBrInst>(call) ? "callbr" : "call") << '\n';
             out << entry.str();
+            if (!x86Source) { ++rowIndex; continue; }
             int crNumber = matchReadCrKoperation(call, assembly);
             const auto *timestamp = matchTimestampKoperation(call, assembly);
             bool reloadWrite = false;
@@ -262,7 +265,7 @@ struct Inventory : PassInfoMixin<Inventory> {
               entry << "intrinsic\t" << encodeBase64(name) << "\t\t"
                     << encodeBase64(sig.str()) << '\t' << F.getName() << "\t0\tcall\n";
               out << entry.str();
-              if (ready && Triple(M.getTargetTriple()).getArch() == Triple::x86_64 &&
+              if (ready && x86Source &&
                   koperation_data::bindIntrinsic(*call))
                 *ready << rowIndex << '\t' << entry.str();
               ++rowIndex;
@@ -1179,26 +1182,26 @@ struct Lower : PassInfoMixin<Lower> {
             }
           auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!assembly) continue;
-          if (liftPushfPopKoperation(call, assembly, pushf64BtfId)) {
+          if (x86Source && liftPushfPopKoperation(call, assembly, pushf64BtfId)) {
             ++changed; continue;
           }
-          if (liftInvlpgKoperation(call, assembly, invlpgBtfId)) {
+          if (x86Source && liftInvlpgKoperation(call, assembly, invlpgBtfId)) {
             ++changed; continue;
           }
-          if (liftReloadCr3Koperation(call, assembly, reloadCr3BtfId,
-                                     pendingReloadWrites)) {
+          if (x86Source && liftReloadCr3Koperation(call, assembly, reloadCr3BtfId,
+                                                 pendingReloadWrites)) {
             ++changed; continue;
           }
-          if (liftReadCrKoperation(call, assembly, readCrBtfIds)) {
+          if (x86Source && liftReadCrKoperation(call, assembly, readCrBtfIds)) {
             ++changed; continue;
           }
-          if (liftRdseed64Koperation(call, assembly, rdseed64BtfId)) {
+          if (x86Source && liftRdseed64Koperation(call, assembly, rdseed64BtfId)) {
             ++changed; continue;
           }
-          if (liftCpuidKoperation(call, assembly, cpuidBtfId)) {
+          if (x86Source && liftCpuidKoperation(call, assembly, cpuidBtfId)) {
             ++changed; continue;
           }
-          if (liftTimestampKoperation(call, assembly, timestampBtfIds)) {
+          if (x86Source && liftTimestampKoperation(call, assembly, timestampBtfIds)) {
             ++changed; continue;
           }
           if (asm_lifter::lift(call, assembly)) { ++changed; continue; }
