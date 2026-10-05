@@ -12,12 +12,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('manifest', 'components', 'image-btf', 'image', 'linker', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--provider-components', type=Path,
+                        help='same available component IDs used for compilation')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     plan = args.out.resolve() / 'load-plan.json'
     command = [args.linker.resolve(), '--manifest', args.manifest.resolve(),
                '--linked-components', args.components.resolve(),
                '--image-btf', args.image_btf.resolve(), '--plan-out', plan]
+    if args.provider_components:
+        command += ['--provider-components', args.provider_components.resolve()]
     with (args.out / 'plan.log').open('w') as log:
         subprocess.run(list(map(str, command)), stdout=log, stderr=log, check=True, cwd=ROOT)
     collection = json.loads(plan.read_text())['linked_collection']

@@ -18,6 +18,21 @@ The LK `cohort.py` command now only forwards inputs and reports this plan;
 its old Python graph planner and generated-route execution path are removed.
 For measured cut derivation, continue to supply `--coverage` and actual units.
 
+`--provider-components available.txt` supplies component IDs eligible to resolve
+imports. An empty file preserves outside calls as native candidates requiring
+U's counted transition and ordinary native authority checks. Without this option,
+the diagnostic plan considers all manifest exports. Availability changes neither
+M3 membership nor export contracts: multiple available owners, stale BTF function
+types and unequal type versions still refuse; a bad available contract never
+silently falls back to native. IDs name prospective providers, not proof of stock
+admission or live publication. Use the same file for compilation and compiled
+collection checking; actual represented imports still require matching provider
+objects. General L1 import emission remains unfinished. The LK build, cohort and
+collection-run adapters forward the file; C++ performs selection and ordering.
+`test-provider-components.py --linker LINKER --splitter CUT-SPLITTER
+--indirect-plugin INDIRECT --btf-versions BTF-TOOL --work BUILD --out RESULTS`
+checks real cut/dispatch native counters and actual ELF/BTF collection closure.
+
 For a measured global-member rejection, `--caller-context-retry SYMBOL --input
 lowered.bc --out retry.bc` changes one existing global `.text` subprogram to
 static LLVM/BTF linkage. It preserves bodies, signatures, data and all other

@@ -47,6 +47,7 @@ static cl::opt<std::string> Coverage("coverage", cl::desc("Optional per-function
 static cl::opt<std::string> Cohort("cohort", cl::desc("Function-set TSV without compilation/admission measurements; replaces coverage"));
 static cl::opt<std::string> PlanOutput("plan-out", cl::desc("Resolved component plan JSON"));
 static cl::opt<std::string> Component("component", cl::desc("Select members from this manifest component"));
+static cl::opt<std::string> ProviderComponents("provider-components", cl::desc("Available component IDs, one per line; empty file keeps outside calls native"));
 static cl::opt<std::string> ImageBtf("image-btf", cl::desc("Check resolved contracts against this loading image's binary BTF"));
 static cl::opt<std::string> LinkedObject("linked-object", cl::desc("Check compiled typed exports in this linked ELF object"));
 static cl::opt<std::string> EntryPairs("entry-pairs", cl::desc("C++-emitted source/admission-root/typed-export TSV for linked-object"));
@@ -713,6 +714,18 @@ public:
     }
     if (DeriveCut && !deriveCut(*entries)) return false;
     if (!indexComponents()) return false;
+    Strings providers;
+    if (!ProviderComponents.empty()) {
+      std::ifstream input(ProviderComponents);
+      if (!input) { errs() << "cannot read provider components\n"; return false; }
+      std::string ident;
+      while (input >> ident) {
+        if (!components.count(ident)) {
+          errs() << "unknown provider component: " << ident << '\n'; return false;
+        }
+        providers.insert(ident);
+      }
+    }
     if (!CutManifest.empty()) e2::writeJson(CutManifest, manifest);
     std::map<std::string, Strings> selected;
     json::Object ambiguous;
@@ -737,7 +750,18 @@ public:
         auto *item = value.getAsObject();
         if (!item || string(*item, "symbol").empty()) { errs() << "malformed component import\n"; return false; }
         std::string symbol = string(*item, "symbol");
-        const auto &candidates = exportOwners[symbol];
+        Strings candidates = exportOwners[symbol];
+        if (!ProviderComponents.empty()) {
+          for (auto it = candidates.begin(); it != candidates.end(); )
+            if (!providers.count(*it)) it = candidates.erase(it);
+            else ++it;
+          if (candidates.empty()) {
+            native.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
+              {"kind", "native_candidate_requires_counted_U_binding"},
+              {"unavailable_manifest_exporters", array(exportOwners[symbol])}});
+            continue;
+          }
+        }
         if (candidates.empty()) {
           if (!packages.empty()) {
             refused.push_back(json::Object{{"importer", ident}, {"symbol", symbol},
@@ -795,6 +819,9 @@ public:
         {"unassigned", unassignedCount}, {"selected_component_candidates", selected.size()},
         {"per_function_compiled", compiled}, {"per_function_admitted", admitted}}}};
     if (!Cohort.empty()) result["coverage_status"] = "not_measured";
+    if (!ProviderComponents.empty())
+      result["provider_selection"] = json::Object{{"components", array(providers)},
+        {"scope", "supplied availability; actual ELF contracts, stock admission and publication remain separate"}};
     if (image)
       result["image_binding_check"] = json::Object{
         {"accepted", result.getArray("bindings")->size()}, {"refused", imageRefused},
@@ -1949,13 +1976,13 @@ int main(int argc, char **argv) {
   if ((DeriveCut && (Manifest.empty() || !Packages.empty())) || (!CutManifest.empty() && !DeriveCut)) {
     errs() << "cut derivation requires a manifest; cut-manifest-out requires derivation\n"; return 1;
   }
-  if (!Packages.empty() && (!Manifest.empty() || hasInput || !Component.empty() || !Coverage.empty() || !Cohort.empty())) {
+  if (!Packages.empty() && (!Manifest.empty() || hasInput || !Component.empty() || !Coverage.empty() || !Cohort.empty() || !ProviderComponents.empty())) {
     errs() << "packages replaces manifest and is a selected-package diagnostic, not IR linking\n"; return 1;
   }
   if (CompiledEntries && (Component.empty() || !Entries.empty() || Scalar || ScalarEntries)) {
     errs() << "compiled-entries requires a manifest component and replaces explicit/scalar entries\n"; return 1;
   }
-  if (Manifest.empty() && Packages.empty() && (!Coverage.empty() || !Cohort.empty() || !PlanOutput.empty() || !Component.empty() || !ImageBtf.empty())) {
+  if (Manifest.empty() && Packages.empty() && (!Coverage.empty() || !Cohort.empty() || !PlanOutput.empty() || !Component.empty() || !ImageBtf.empty() || !ProviderComponents.empty())) {
     errs() << "manifest required for cohort, coverage, plan-out, component or image-btf\n"; return 1;
   }
   ComponentPlan plan;

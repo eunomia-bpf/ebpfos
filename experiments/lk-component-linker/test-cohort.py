@@ -67,6 +67,18 @@ def main():
         assert unmeasured['bindings'] == plan['bindings']
         assert all(c['per_function_compiled'] == c['per_function_admitted'] == 0
                    for c in unmeasured['components'])
+        providers = work / 'providers.txt'
+        providers.write_text('')
+        run(*command, '--cohort', coverage, '--provider-components', providers)
+        selected = json.loads((output / 'plan.json').read_text())
+        run(args.linker.resolve(), '--manifest', source, '--cohort', coverage,
+            '--provider-components', providers, '--plan-out', work / 'direct.json')
+        assert selected == json.loads((work / 'direct.json').read_text())
+        assert selected['provider_selection']['components'] == []
+        assert not selected['bindings'] and len(selected['native_candidates']) == 2
+        assert selected['dependency_order'] == [
+            {'components': ['a'], 'stubs_first': False},
+            {'components': ['b'], 'stubs_first': False}]
         # An invalid rerun cannot leave the previous success visible.
         source.write_bytes(gzip.compress(b'{"components": []}'))
         coverage.write_text('wrong_column\nroot\n')

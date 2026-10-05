@@ -1,5 +1,55 @@
 # LK component linker status (2026-10-05)
 
+## Available providers are selected in C++ (2026-10-05)
+
+Manifest exports describe prospective boundaries; they do not mean every
+provider exists in a compiled collection. `link --provider-components FILE`
+now resolves imports only against the supplied component IDs. An empty file
+leaves outside calls as native candidates requiring U's counted transition
+and normal authority checks. M3 ownership remains unchanged. Available
+ambiguous exports, mismatched BTF prototypes/type versions and actual missing
+provider objects still refuse; a failed available contract never falls back
+to native. Omitting the option retains the full-manifest diagnostic. Build,
+cohort and collection-run Python adapters forward this input without selecting
+members, parsing source/IR or generating code. No removed producer was restored
+or invoked. This is availability planning, not installed L1 bindings.
+
+Real C++ cut/dispatch controls execute six host source comparisons and observe
+**12 counted native transitions** when no providers are available. Selecting
+one provider preserves its pending component edge and the other counted native
+edge; two available export owners refuse. Actual Clang ELF/BTF collection
+controls require the represented selected provider object, check its binary
+contract and order it before the caller. Native-only objects require no
+component dependency. Existing plan, cohort, actual cut, linked BTF and
+collection controls pass. These host checks establish no stock admission.
+
+Current **dc7d / 992-function** matching-image planning records **324 unique /
+242 ambiguous / 426 unassigned / 107 candidate components**. The default
+full-manifest diagnostic retains **5,221 checked bindings / 5,705 refusals /
+19,186 native candidates / 13 cyclic SCCs**. Empty provider selection produces
+**0 component bindings / 30,112 native candidates / 0 component cycles** with
+identical membership. Those are full-manifest candidate counts, not loaded or
+authorized imports, and the removed component edges imply no admission gain.
+
+The real cached **6dff** `struct:prev_cputime` component builds in R's frozen
+typed-export form with the committed late helper finalizer: **one entry, one
+global member, zero static members, planned duplication 1.0, zero scope joins**.
+Its two availability settings produce identical ELF objects (no represented
+component imports). Four-vCPU KVM on R's actual 6dff instrumented runtime image
+stock-rejects it with **`R3 type=scalar expected=fp`**, verification **1,236 us**,
+load wall time **59,959,969 ns**. This cached component diagnostic is not a fresh
+dc7d composed run and makes no improvement claim over the per-function census.
+
+**Programs loaded 0 / admitted functions 0 / intra- and cross-component call
+costs unmeasured / linked composed count 0 / BusyBox gain 0.** R's separate
+completed 6dff round remains **19 admitted and bound / 17 exercised / 16 clean
+running of 994**. No fresh comparison to S's historical **13.4–14.1 ns**
+in-program call or **141–149 ns** native boundary was performed. General L1
+import emission, full linked publication and measured shared-member placement
+remain open. Raw logs, small fixture objects and cached component diagnostic:
+`results/lk-provider-availability-20261005.tar.gz`. Own build variant reused;
+completed outputs removed and raw results compressed.
+
 
 ## Caller-context retry is a C++ linkage operation (2026-10-05)
 

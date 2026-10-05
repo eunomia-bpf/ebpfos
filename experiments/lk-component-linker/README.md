@@ -74,6 +74,13 @@ admission only: cyclic stub binding, publication, epochs and source execution
 are not implemented by this orchestration. `LK_USE_L1=1` selects the existing
 component-admission flag when supported by the supplied image.
 
+Pass `--provider-components available.txt` to the build and collection runner
+with the same available component IDs. An empty file leaves outside calls on
+U's counted native path. This avoids treating every prospective M3 export as
+an installed component; it grants no native authority. C++ still refuses bad
+available contracts and missing actual component dependencies. The full-manifest
+diagnostic remains the default when the option is omitted.
+
 Current linked-form build (Python orchestration only; C++ owns membership,
 imports, linkage and load-order planning):
 

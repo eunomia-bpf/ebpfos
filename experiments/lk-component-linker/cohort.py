@@ -23,6 +23,8 @@ def main():
         'LK_LINKER', ROOT / '.build/lk-component-linker/link')))
     parser.add_argument('--image-btf', type=Path)
     parser.add_argument('--units', type=Path)
+    parser.add_argument('--provider-components', type=Path,
+                        help='available component IDs; C++ resolves their imports')
     parser.add_argument('--derive-cut-components', action='store_true')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
@@ -35,7 +37,7 @@ def main():
     summary_path.unlink(missing_ok=True)
     command = [args.linker.resolve(), '--manifest', args.manifest.resolve(),
                '--plan-out', target]
-    for option in ('coverage', 'cohort', 'image_btf', 'units'):
+    for option in ('coverage', 'cohort', 'image_btf', 'units', 'provider_components'):
         path = getattr(args, option)
         if path:
             command += ['--' + option.replace('_', '-'), path.resolve()]

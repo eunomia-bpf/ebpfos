@@ -1,5 +1,27 @@
 # LK integration contract
 
+**R/U/M3/S available-provider handoff (2026-10-05):** C++
+`link --provider-components FILE` separates available export owners from M3's
+prospective manifest exports. Empty file preserves outside calls as native
+candidates requiring U's counted transition and normal authority; it does not
+change membership or authorize a native import. Selected bad/ambiguous
+contracts refuse without native fallback. Build/cohort/collection adapters
+forward the same file; actual represented imports still require matching
+provider objects. Real cut/dispatch controls count 12 native calls over six
+host comparisons, and actual ELF/BTF collection closure/order controls pass.
+Current dc7d planning: 992 functions, 324 unique / 242 ambiguous / 426 unassigned;
+default 5,221 bindings / 5,705 refusals / 13 cyclic SCCs. No available providers:
+0 bindings / 30,112 native candidates / 0 component cycles, same membership;
+these are prospective counts, not admission or authority gains. Actual cached
+6dff `cputime_adjust` component compiles in frozen R typed-export form but
+four-vCPU stock KVM rejects `R3 type=scalar expected=fp`, **1,236 us**. Identical
+ELF with either provider setting; planned global/static 1/0, duplication 1.0,
+scope joins 0. **Programs loaded 0 / admitted functions 0 / costs unmeasured /
+linked composed 0 / gain 0.** R's separate completed 6dff count stays **16 clean
+running / 19 bound of 994**. General L1 import emission/full linked publication
+and shared-member placement measurements remain open. Raw
+`results/lk-provider-availability-20261005.tar.gz`; completed own outputs removed.
+
 **R/V/U/I/S caller-context retry handoff (2026-10-05):** the remaining
 source-text/ELF-repair retry path is removed. `link --caller-context-retry
 MEMBER --input lowered.bc --out retry.bc` changes only one existing global

@@ -33,6 +33,8 @@ def build(args):
     common = [linker, '--manifest', args.manifest.resolve(), '--component', args.component,
               '--image-btf', cfg['btf'],
               '--native-addresses', cfg['native_addresses']]
+    if args.provider_components:
+        common += ['--provider-components', args.provider_components.resolve()]
     binding = ['--unit-pass-plugin', str(args.state_plugin.resolve()),
                '--unit-passes', 'ebpfos-native-globals,verify']
     source = work / 'linked.bc'
@@ -219,6 +221,8 @@ if __name__ == '__main__':
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--publication-plugin', type=Path)
     parser.add_argument('--subprograms-plugin', type=Path, help='C++ finalizer; defaults to subprograms.so beside --linker')
+    parser.add_argument('--provider-components', type=Path,
+                        help='available component IDs; empty file preserves counted native imports')
     parser.add_argument('--component', required=True)
     parser.add_argument('--keep-final-ir', action='store_true', help='retain the last diagnostic bitcode in --work')
     raise SystemExit(build(parser.parse_args()))
