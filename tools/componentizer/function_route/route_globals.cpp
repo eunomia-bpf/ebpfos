@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Live Linux globals are imports, not copies in BPF data maps. Emit their
+// actual source types through LLVM's BTF emitter before BPF code generation.
+#include "route_btf.h"
+#include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/Module.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include "llvm/Support/ErrorHandling.h"
+#include <cstdlib>
+#include <fstream>
+using namespace llvm;
+namespace {
+class StorageTypes {
+  DIBuilder &debug;
+  DIFile *file;
+  const DataLayout &layout;
+  DenseMap<Type *, DIType *> cache;
+public:
+  StorageTypes(DIBuilder &d, DIFile *f, const DataLayout &l)
+      : debug(d), file(f), layout(l) {}
+  // Only assembler/linker symbols lacking source debug information use this
+  // storage description. Never invent an erased pointee for an opaque ptr.
+  DIType *get(Type *type) {
+    if (auto *found=cache.lookup(type)) return found;
+    if (!type->isSized()) report_fatal_error("native_global_unsized_storage");
+    uint64_t bits=layout.getTypeAllocSizeInBits(type).getFixedValue();
+    DIType *result=nullptr;
+    if (auto *integer=dyn_cast<IntegerType>(type))
+      result=debug.createBasicType("unsigned i"+std::to_string(integer->getBitWidth()),
+          integer->getBitWidth(),dwarf::DW_ATE_unsigned);
+    else if (auto *array=dyn_cast<ArrayType>(type))
+      result=debug.createArrayType(bits,0,get(array->getElementType()),
+          debug.getOrCreateArray({debug.getOrCreateSubrange(0,array->getNumElements())}));
+    else if (auto *record=dyn_cast<StructType>(type)) {
+      StringRef name=record->hasName() ? record->getName() : "";
+      name.consume_front("struct.");
+      auto *shape=debug.createStructType(file,name,file,0,bits,0,DINode::FlagZero,
+          nullptr,debug.getOrCreateArray({}));
+      shape=MDNode::replaceWithDistinct(shape->clone());cache[type]=shape;
+      SmallVector<Metadata *,8> members;
+      auto *offsets=layout.getStructLayout(record);
+      for (unsigned i=0;i<record->getNumElements();i++) {
+        auto *element=record->getElementType(i);
+        members.push_back(debug.createMemberType(shape,"field"+std::to_string(i),file,0,
+            layout.getTypeAllocSizeInBits(element).getFixedValue(),0,
+            offsets->getElementOffsetInBits(i),DINode::FlagZero,get(element)));
+      }
+      debug.replaceArrays(shape,debug.getOrCreateArray(members));result=shape;
+    } else report_fatal_error("native_global_missing_source_type");
+    cache[type]=result;return result;
+  }
+};
+
+struct NativeGlobals : PassInfoMixin<NativeGlobals> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    const char *addresses=std::getenv("EBPFOS_NATIVE_ADDRESSES");
+    const char *path=std::getenv("EBPFOS_ROUTE_BTF");
+    if (!path) path=std::getenv("EBPFOS_TYPE_BTF");
+    if (!addresses || !path) report_fatal_error("native_globals_require_matching_image");
+    ebpfos::BTF image(path);
+    if (!image.data) report_fatal_error(Twine(image.error));
+    std::ifstream input(addresses);
+    if (!input) report_fatal_error("native_globals_cannot_read_symbols");
+    std::map<std::string,uint64_t> symbols;std::string name,hex;
+    while (input>>name>>hex) {
+      uint64_t value;
+      if (StringRef(hex).getAsInteger(16,value)) report_fatal_error("native_globals_invalid_address");
+      auto [it,inserted]=symbols.emplace(name,value);
+      if (!inserted && it->second!=value) report_fatal_error("native_globals_ambiguous_symbol");
+    }
+    DIBuilder debug(module,true);
+    auto *file=debug.createFile("native-global-storage",".");
+    DICompileUnit *unit=nullptr;
+    if (auto *units=module.getNamedMetadata("llvm.dbg.cu"))
+      if (units->getNumOperands()) unit=dyn_cast<DICompileUnit>(units->getOperand(0));
+    StorageTypes storage(debug,file,module.getDataLayout());
+    std::set<DIGlobalVariableExpression *> replaced;
+    unsigned imports=0,recovered=0;
+    for (GlobalVariable &global:module.globals()) {
+      if (global.getName().starts_with("llvm.") || global.use_empty()) continue;
+      // Keep compiler-owned maps, counters, licenses and constants. An
+      // address from the matching image identifies an actual native object.
+      if (!symbols.count(global.getName().str())) continue;
+      SmallVector<DIGlobalVariableExpression *,2> descriptions;
+      global.getDebugInfo(descriptions);
+      DIType *type=nullptr;DIGlobalVariable *original=nullptr;
+      for (auto *expression:descriptions) {
+        replaced.insert(expression);
+        if (!original) original=expression->getVariable();
+      }
+      if (original) type=original->getType();
+      if (!type) {type=storage.get(global.getValueType());++recovered;}
+      auto bytes=module.getDataLayout().getTypeAllocSize(global.getValueType()).getFixedValue();
+      // Assembly aliases may have no BTF VAR. Where one exists, check that
+      // the source storage is the matching kernel object's real size.
+      auto ids=image.find(BTF_KIND_VAR,global.getName());
+      if (ids.size()==1) {
+        auto size=btf__resolve_size(image.data,image.type(ids.front())->type);
+        if (size>=0 && uint64_t(size)!=bytes)
+          report_fatal_error(Twine("native_global_btf_storage_mismatch: ")+global.getName());
+      }
+      if (!unit) unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS native globals",true,"",0);
+      global.setInitializer(nullptr);
+      global.setLinkage(GlobalValue::ExternalLinkage);
+      global.setVisibility(GlobalValue::DefaultVisibility);
+      global.setDSOLocal(false);global.setComdat(nullptr);global.setSection(".ksyms");
+      global.eraseMetadata(LLVMContext::MD_dbg);
+      global.addDebugInfo(debug.createGlobalVariableExpression(
+          original ? original->getScope() : unit,global.getName(),global.getName(),
+          original ? original->getFile() : file,original ? original->getLine() : 0,
+          type,false,false));
+      ++imports;
+    }
+    // Remove old definition records from compile units; otherwise their
+    // stale static linkage can survive alongside the new extern record.
+    if (auto *units=module.getNamedMetadata("llvm.dbg.cu"))
+      for (auto *operand:units->operands()) if (auto *cu=dyn_cast<DICompileUnit>(operand)) {
+        SmallVector<Metadata *,16> retained;
+        for (auto *expression:cu->getGlobalVariables())
+          if (!replaced.count(expression)) retained.push_back(expression);
+        cu->replaceGlobalVariables(DIGlobalVariableExpressionArray(debug.getOrCreateArray(retained)));
+      }
+    debug.finalize();
+    errs()<<"native_globals imports="<<imports<<" storage_types_recovered="<<recovered<<'\n';
+    return imports ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
+}
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION,"ebpfos-native-globals",LLVM_VERSION_STRING,
+    [](PassBuilder &builder) {
+      builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,
+          ArrayRef<PassBuilder::PipelineElement>) {
+        if (name!="ebpfos-native-globals") return false;
+        passes.addPass(NativeGlobals());return true;
+      });
+    }};
+}

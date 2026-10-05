@@ -130,11 +130,36 @@ reports both the load entry and `typed_entry`; the latter is what the native
 slot must call. The integration contract is in
 [the runtime README](../../../runtime/README.md#typed-export-integration-contract).
 
+The admission root uses standard `fentry/<native symbol>` placement and its
+typed export uses `.text`, where libbpf links BPF subprogram calls. No custom
+section registration or object repair is needed. The export retains its
+actual native argument and result types.
+
 `test_route_publish.py` executes the emitted entries as host diagnostics and
 reads the actual BPF object's binary BTF. Its four tests cover a wide result,
 void and pointer results, a by-value pair, native argument extension, and
 retained BTF argument names. Host checks do not claim stock admission or KVM
 execution.
+
+`route_globals.cpp` / `ebpfos-native-globals` imports live native globals
+through standard `.ksyms` declarations. Run it after machine/indirect lowering
+and before constant-table lowering, internalization and final codegen, followed
+by `globaldce`. Supply the matching binary BTF with `EBPFOS_ROUTE_BTF` (or
+`EBPFOS_TYPE_BTF`) and the matching image's symbol/address table with
+`EBPFOS_NATIVE_ADDRESSES`. The pass uses symbol membership to distinguish
+native storage from compiler-owned maps, counters and constants; it emits no
+integer addresses. It discards copied native initializers and native data
+section names, retains source debug types, emits extern debug records and
+removes their stale definition records. Assembler/linker storage lacking
+debug information is described from its LLVM storage type. An opaque pointer
+without a source type fails explicitly. Available native BTF VAR storage
+sizes are checked against LLVM. This repairs object opening; actual kernel
+BTF resolution, authority and verification are still loader/verifier work.
+
+`test_route_globals.py` reproduces a missing-extern-BTF open failure and
+checks that the corrected object opens with libbpf. It reads the emitted
+binary BTF separately to check native globals retain their actual sizes and
+extern linkage, including a source record containing a typed pointer.
 
 
 `route_binding.cpp` / `ebpfos-route-native-binding` emits the native binding
