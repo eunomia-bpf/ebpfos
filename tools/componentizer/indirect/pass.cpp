@@ -13,6 +13,7 @@
 #include "llvm/IR/Operator.h"
 #include "llvm/Support/ModRef.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
@@ -919,6 +920,13 @@ struct Dispatch : PassInfoMixin<Dispatch> {
           if (key.isDeclaration() && key.use_empty()) key.eraseFromParent();
         }
       }
+    // The cut holds BTF-less candidate bodies through earlier globaldce.
+    // Dispatch has now resolved the candidates, so release those temporary
+    // roots before replacing address uses and the final dead-code pass.
+    removeFromUsedLists(module, [](Constant *value) {
+      auto *function = dyn_cast<Function>(value->stripPointerCasts());
+      return function && function->getMetadata("ebpfos.cut.retain");
+    });
     // Address-taking must keep Linux identity even when the body is compiled
     // as a BPF subprogram. Direct call edges retain the actual Function.
     for (Function &function : module) {

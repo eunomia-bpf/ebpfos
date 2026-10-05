@@ -10,11 +10,14 @@
 - C++ dead-extern cleanup removed 24/24 metadata-only missing VAR first
   barriers in a paired KVM round, with zero admission gain. Raw:
   `results/u-unused-extern-2-20261005/`; see `UNUSED-EXTERNS.md`.
-- Current canonical cohort is 992 functions on `4a73cdb32`. Compatibility
-  reload has 756 compiled / seven admitted for 986 completed roots; no
-  matching-image admission or composed execution yet. This step changes no
-  canonical compiled/admitted count. See `experiments/m2-busybox-set/STATUS.md`.
-- Next: R's matching-image round must generate the tracing include from that
-  image, use the resulting kernel build, then measure stock admissions and
-  the composed BusyBox running count. Missing native VAR BTF (310 projected
-  roots) remains the largest import-side first barrier.
+- C++ cut/dispatch now preserves BTF-less candidate bodies until binding,
+  resolves exact image address uses, and gives LTO-renamed statics distinct
+  BTF names. In a paired de109 17-root KVM set, 13/13 old missing FUNC BTF
+  first failures moved; compiled 13→13, admitted 0→0, composed 0→0. Raw:
+  `results/u-function-identity-20261005/`; see `FUNCTION-IDENTITY.md`.
+- Current canonical cohort is 1,028 functions on `d93da09c4`; R's prior
+  1,016-root cut has 150 compiled / ten admitted. Current composed running
+  count is unmeasured. This selected de109 step has no measured full-cohort
+  delta. See `experiments/m2-busybox-set/STATUS.md`.
+- Next: resolve the current d93 cut's 815 unavailable-import roots, then
+  rerun matching-image admission and composed BusyBox execution.

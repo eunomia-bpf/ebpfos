@@ -23,12 +23,14 @@
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
 
 #include <algorithm>
 #include <chrono>
 #include <cstdlib>
 #include <fstream>
+#include <functional>
 #include <memory>
 #include <map>
 #include <set>
@@ -536,16 +538,86 @@ static std::unique_ptr<Module> slice(
     } else if (auto *function = dyn_cast<Function>(global)) {
       if (function->isDeclaration()) continue;
       Function *copy = cast<Function>(map[function]);
+      DISubprogram *renamedDebug = nullptr;
+      if (const DISubprogram *debug = function->getSubprogram();
+          debug && debug->getName() != function->getName() &&
+          nativeAddresses.count(function->getName().str())) {
+        // LTO gives distinct native functions a suffixed symbol while their
+        // source DISubprogram names can coincide with a separate extern.
+        // BTF FUNC names must follow the actual symbol in this unit.
+        renamedDebug = DISubprogram::getDistinct(
+            source.getContext(), debug->getScope(), function->getName(),
+            function->getName(), debug->getFile(), debug->getLine(),
+            debug->getType(), debug->getScopeLine(), debug->getContainingType(),
+            debug->getVirtualIndex(), debug->getThisAdjustment(),
+            debug->getFlags(), debug->getSPFlags(), debug->getUnit(),
+            debug->getTemplateParams(), debug->getDeclaration(),
+            debug->getRetainedNodes(), debug->getThrownTypes(),
+            debug->getAnnotations(), debug->getTargetFuncName());
+        map.MD()[debug].reset(renamedDebug);
+      }
       auto target = copy->arg_begin();
       for (const Argument &argument : function->args())
         map[&argument] = &*target++;
       SmallVector<ReturnInst *, 8> returns;
       CloneFunctionInto(copy, function, map,
                         CloneFunctionChangeType::DifferentModule, returns);
+      if (renamedDebug) copy->setSubprogram(renamedDebug);
       // CloneFunctionInto copies the native function section. The body is a
       // BPF subprogram called by the synthetic entry, so use libbpf's text.
       copy->setSection(".text");
     }
+  }
+  // A function address is native identity even when its body was copied as
+  // a private subprogram. If the image has no BTF FUNC for that name, an
+  // address-only LLVM use cannot survive as a .ksyms relocation. Materialize
+  // the exact-image address at the use; keep direct calls to copied bodies.
+  if (closure.nativeBtfFunctions)
+    for (const GlobalValue *global : orderedReferences) {
+      auto *function = dyn_cast<Function>(global);
+      if (!function || closure.nativeBtfFunctions->count(function->getName().str()))
+        continue;
+      auto address = nativeAddresses.find(function->getName().str());
+      if (address == nativeAddresses.end()) continue;
+      Function *copy = cast<Function>(map[function]);
+      Constant *identity = ConstantExpr::getIntToPtr(
+          ConstantInt::get(Type::getInt64Ty(source.getContext()), address->second),
+          copy->getType());
+      ValueToValueMapTy addresses;
+      addresses[copy] = identity;
+      SmallPtrSet<const Constant *, 8> seen;
+      std::function<void(Constant *)> replaceAddresses = [&](Constant *value) {
+        if (!seen.insert(value).second) return;
+        for (Use &use : make_early_inc_range(value->uses())) {
+          if (auto *expression = dyn_cast<ConstantExpr>(use.getUser())) {
+            replaceAddresses(expression);
+            continue;
+          }
+          auto *instruction = dyn_cast<Instruction>(use.getUser());
+          if (!instruction) continue;
+          if (auto *call = dyn_cast<CallBase>(instruction))
+            if (&use == &call->getCalledOperandUse()) continue;
+          use.set(cast<Constant>(MapValue(value, addresses,
+                                         RF_IgnoreMissingLocals)));
+        }
+      };
+      replaceAddresses(copy);
+    }
+  // Candidate names in !ebpfos.indirect.targets are metadata, so globaldce
+  // cannot see their eventual direct calls. Keep copied definitions that
+  // have an image address but no BTF FUNC alive until indirect dispatch can
+  // select the compiled subprogram instead of creating an unresolvable ksym.
+  if (closure.nativeBtfFunctions) {
+    SmallVector<GlobalValue *, 8> retained;
+    for (const Function *function : closure.functions)
+      if (!function->isDeclaration() &&
+          nativeAddresses.count(function->getName().str()) &&
+          !closure.nativeBtfFunctions->count(function->getName().str())) {
+        Function *copy = cast<Function>(map[function]);
+        copy->setMetadata("ebpfos.cut.retain", MDNode::get(source.getContext(), {}));
+        retained.push_back(copy);
+      }
+    if (!retained.empty()) appendToCompilerUsed(*result, retained);
   }
   // Lane I's typed dispatch already implements counted native calls and
   // component-export binding. Describe a cut direct edge as a one-target

@@ -384,6 +384,37 @@ int writes_global(int x) { state = x; return x; }
             "--count=0", "--cut-native-callees", "--native-addresses", addresses,
             "--native-btf-functions", btf, "--non-sleeping-functions", proof)
         assert proof.read_text().splitlines() == ["sleep_candidate"]
+        source.write_text('''
+static __attribute__((noinline)) int callback(int x) __asm__("callback.1");
+static __attribute__((noinline)) int callback(int x) { return x + 1; }
+unsigned long root(void) { return callback(1) + (unsigned long)&callback; }
+''')
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        addresses.write_text("callback.1 ffffffff81001000\n")
+        btf.write_text("")
+        selection = out / "address-selection.txt"
+        selection.write_text("0\n")
+        address_cut = out / "missing-btf-address"
+        run(split, "--input", ir, "--out", address_cut,
+            "--selection-file", selection, "--cut-native-callees",
+            "--native-addresses", addresses, "--native-btf-functions", btf)
+        unit = address_cut / "units/0.bc"
+        body = run("llvm-dis", unit, "-o", "-").stdout
+        assert "define internal i32 @callback.1" in body
+        assert 'DISubprogram(name: "callback.1"' in body
+        assert "-2130702336" in body
+        assert "ptrtoint (ptr @callback.1" not in body
+        assert "@llvm.compiler.used" in body
+        kept = run("opt", "-passes=globaldce,verify", "-S", unit, "-o", "-").stdout
+        assert "define internal i32 @callback.1" in kept
+        released = run("opt", "-load-pass-plugin=" + str(indirect),
+                       "-passes=ebpfos-indirect-dispatch,verify", "-S", unit, "-o", "-",
+                       env={**os.environ, "EBPFOS_NATIVE_ADDRESSES": str(addresses)}).stdout
+        assert "@llvm.compiler.used" not in released
+        obj = out / "missing-btf-address.o"
+        run("llc", "-mtriple=bpf", "-filetype=obj", unit, "-o", obj)
+        assert "U callback.1" not in run("llvm-nm", obj).stdout
         print("closure, native cut, denied/BTF fallback, targeted export dispatch, recursion: pass")
 
 
