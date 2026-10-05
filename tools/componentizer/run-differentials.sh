@@ -223,6 +223,7 @@ if [ "$host_ok" -eq 1 ]; then
 	# plan/test_memcpy_loops.py drives the p-x86-lower pass (x86_ir.so) over
 	# native memcpy loop expansion and compares guard bytes on the host.
 	P_MEMCPY_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memcpy_loops.py
+	P_DYNAMIC_GS_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_asm_dynamic_gs.py
 	# plan/test_memset_loops.py is the memset sibling, driving the same
 	# p-x86-lower pass over native memset loop expansion.
 	P_MEMSET_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memset_loops.py
@@ -256,6 +257,29 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-indirect-members.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --plugin "$host_cpp/indirect.so" --work "$host_cpp/out/indirect-members-work" --out "$host_cpp/out/indirect-members"
 	run_host component_link/test-pointer-units.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/pointer-units"
 	run_host component_link/test-private-subprograms.py --plugin "$host_cpp/subprograms.so" --lifter "$host_cpp/x86_ir.so" --btf-versions "$host_cpp/btf-versions" --build "$host_cpp/out/private-subprograms-work" --out "$host_cpp/out/private-subprograms"
+	# plan/test-unified-subprograms.py replays one real cached unit through the
+	# prepared per-function recipe with and without the subprograms finalizer
+	# (cputime_adjust, the unit whose link failure motivated the finalizer). It
+	# needs a prepared unified recipe plus its units table, so it is wired only
+	# when a route build has both and the unit is present.
+	unified_recipe=
+	unified_units=
+	unified_source=
+	for route_dir in "$here/../../.build"/r-*-route; do
+		[ -f "$route_dir/source-config.json" ] || continue
+		[ -f "$route_dir/unified/units/functions.tsv" ] || continue
+		unified_source=$(awk -F'\t' '$2=="cputime_adjust"{print $NF}' \
+			"$route_dir/unified/units/functions.tsv")
+		[ -n "$unified_source" ] && [ -f "$unified_source" ] || continue
+		unified_recipe="$route_dir/source-config.json"
+		unified_units="$route_dir/unified/units/functions.tsv"
+		break
+	done
+	if [ -n "$unified_recipe" ]; then
+		run_host component_link/test-unified-subprograms.py --config "$unified_recipe" --units "$unified_units" --function cputime_adjust --plugin "$host_cpp/subprograms.so" --work "$host_cpp/out/unified-subprograms-work" --out "$host_cpp/out/unified-subprograms"
+	else
+		echo "SKIP component_link/test-unified-subprograms.py (no prepared route recipe)"
+	fi
 	run_host component_link/test-map-exports.py --linker "$host_cpp/link" --work "$host_cpp/out/map-exports-work" --out "$host_cpp/out/map-exports"
 	run_host component_link/test-native-context.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --abi-plugin "$host_cpp/abi.so" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/native-context-work" --out "$host_cpp/out/native-context"
 	run_host indirect/test_native_identity.py --tool "$host_cpp/native-identity"
