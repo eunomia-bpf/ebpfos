@@ -525,6 +525,18 @@ from ordinary function declarations/definitions and their call sites. A stale
 `memory(none)` on a call between members otherwise lets LLVM discard that call
 even after its callee gains a pending L1 import. LLVM intrinsics keep their fixed
 effects; modules with only native imports keep the original optimization facts.
+This also discards inferred `returned` parameter attributes on functions and
+call sites before downstream optimization. They describe the old native body,
+not the manifest's same-signature replacement contract. Otherwise LLVM can
+keep an effectful import call but substitute its argument for its result.
+The subprogram finalizer reuses named parameters from producer debug intrinsics
+and records before synthesizing missing names; duplicate parameter metadata
+previously crashed normal DWARF code generation. Full BTF types remain intact.
+`test-import-returned.py --linker LINKER --splitter U-SPLITTER --btf-versions
+BTF-TOOL --work BUILD --out RESULTS [--before OLD-LINKER]` checks actual host
+replacement results, native-only and native-cut controls, unchanged caches,
+BTF prototypes, both debug representations and repeatable objects. Its late
+fixture-provider link is an in-program oracle, not installed L1 linking.
 ABI attributes, component contracts and counted-native inventories are preserved.
 
 P's resumable-loop or source-caller lowering may remove a source member's ordinary-call ABI and

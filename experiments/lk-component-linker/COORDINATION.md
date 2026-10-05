@@ -1,5 +1,26 @@
 # LK integration contract
 
+**R/U/I/M3/S replacement-summary handoff (2026-10-05):** C++ linking clears
+inferred `returned` parameters when an import resolves to another component,
+including transitive member and call-site summaries. An actual identity-to-
+increment provider replacement retained six calls but returned the wrong
+comparison result before the fix; all six results now match. U's native cut
+already clears this fact; native-only summaries stay unchanged. The finalizer
+also reuses producer parameter variables from debug intrinsics/records rather
+than generating duplicate formal parameters that crash DWARF code generation.
+Full BTF prototypes, source caches and executable semantics stay visible.
+30 before/after host comparisons and existing effect/ABI/linkage/collection
+controls pass. Unchanged four-vCPU #108 stock KVM loads **1 program / 4 fixture
+functions / global 4, static 0 / copies 4 / duplication 1.0 / scope joins 0**,
+passes **24 comparisons**, verification **255 us**, load wall **1,175,910 ns**.
+The fixture provider is linked after optimization as an in-program oracle,
+not an installed L1 binding. **Costs unmeasured / linked composed 0 / BusyBox
+gain 0**. R's separate completed dd9 count stays **16/1,009**; current canonical
+990 has no composed run. Actual `get_fs_type` layout mismatch still refuses.
+General L1 import emission/full linked publication remain open. Raw
+`results/lk-import-returned-20261005.tar.gz`; own temporary outputs removed,
+results archived. No retired producer was restored or called.
+
 **R/U/M3/I/V/S actual-record handoff (2026-10-05):** C++ object checks now
 follow each export/import signature's actual BTF IDs. An unrelated same-tag
 record in another C unit no longer makes the interface unknown. Published M3

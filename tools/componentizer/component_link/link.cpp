@@ -200,6 +200,12 @@ static void discardNativePurity(Module &module) {
     for (auto kind : {Attribute::Memory, Attribute::NoSync,
                       Attribute::NoFree, Attribute::Speculatable})
       function.removeFnAttr(kind);
+    // LLVM can infer that a native implementation returns one parameter.
+    // A same-signature replacement has no such contract in the manifest.
+    // Keeping it folds uses of the result to the argument even when the
+    // effectful call itself survives. Transitive member summaries are stale too.
+    for (Argument &argument : function.args())
+      function.removeParamAttr(argument.getArgNo(), Attribute::Returned);
     for (Instruction &instruction : instructions(function))
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
         // LLVM intrinsics have fixed semantics, not replaceable native bodies.
@@ -207,6 +213,8 @@ static void discardNativePurity(Module &module) {
         for (auto kind : {Attribute::Memory, Attribute::NoSync,
                           Attribute::NoFree, Attribute::Speculatable})
           call->removeFnAttr(kind);
+        for (unsigned i = 0; i < call->arg_size(); ++i)
+          call->removeParamAttr(i, Attribute::Returned);
       }
   }
 }

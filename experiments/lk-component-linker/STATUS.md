@@ -1,5 +1,49 @@
 # LK component linker status (2026-10-05)
 
+## Preserve replacement results and producer parameters (2026-10-05)
+
+C++ import extraction now clears inferred `returned` parameter attributes
+alongside native memory-effect summaries, on both functions and call sites.
+A native identity callee made LLVM infer that an intermediate member returns
+its argument. After a same-signature provider replacement, downstream O2 kept
+the six effectful calls but folded the caller's comparison to the old result:
+**1 instead of 0**. The updated linker returns **0 for all six inputs**. U's
+native-cut path already removed this summary and remains correct; native-only
+imports retain their valid summaries. No function body or ABI is rewritten.
+
+The fixture also exposed duplicate formal-parameter debug metadata in the
+subprogram finalizer: O0 producers kept named parameters in debug intrinsics,
+outside `retainedNodes`. Synthesizing `arg0` beside the original variable
+crashed LLVM 18 DWARF code generation. The C++ finalizer now retains the
+producer's variables from intrinsics and records before adding missing names.
+Updated host/BPF artifacts retain full debug information. Actual emitted BTF
+prototypes match native BTF; both debug representations emit identical ELF,
+and repeated finalization is identical. Only the old host oracle strips debug
+to expose its wrong result despite the recorded compiler crash.
+
+Before/after controls pass **30 bounded host comparisons**; current-only replay
+passes 18. Source and cached units remain unchanged. Existing memory-effect,
+extern-BTF, caller-context, MC-private-helper and collection contract/load-order
+controls pass. Deleted Python generators remain absent and unused.
+
+Four-vCPU KVM on unchanged Linux **7.1.8-00303-g48cdc9785170 #108**, LLVM
+**18.1.3**, libbpf **v1.8**, flags **0** loads **1 program / 4 fixture functions /
+global 4, static 0 / copies 4 / duplication 1.0 / split-scope joins 0** and
+passes **24 comparisons**. Verification **255 us**; load wall **1,175,910 ns**.
+The replacement fixture provider is linked after optimization as an ordinary
+in-program oracle. This is neither installed L1 dynamic binding nor a linked
+BusyBox cohort publication.
+
+**Programs loaded 1 / admitted fixture functions 4 / intra- and cross-component
+costs unmeasured / linked composed count 0 / BusyBox gain 0.** R's separate
+latest completed dd9 round remains **16 clean running / 18 bound of 1,009**;
+the current canonical pin has **990** executed functions and no composed run.
+General L1 import emission/full linked publication and shared-member placement
+measurement remain open. The complete recorded `cut:_raw_read_lock` group
+still refuses the actual `get_fs_type` layout mismatch; no refusal is bypassed.
+Raw `results/lk-import-returned-20261005.tar.gz`; own completed results archived
+and temporary outputs removed, retaining one active linker build.
+
 ## Check the signature's actual BTF records (2026-10-05)
 
 Object contract checking now follows the BTF type IDs referenced by each
