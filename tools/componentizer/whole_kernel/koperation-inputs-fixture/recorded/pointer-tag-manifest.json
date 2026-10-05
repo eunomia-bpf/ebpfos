@@ -1,0 +1,101 @@
+[
+  {
+    "instructions": [
+      {
+        "encoding": "4889f8",
+        "opcode": "MOV64rr"
+      },
+      {
+        "encoding": "4889f1",
+        "opcode": "MOV64rr"
+      },
+      {
+        "encoding": "4883e101",
+        "opcode": "AND64ri8"
+      },
+      {
+        "encoding": "48890a",
+        "opcode": "MOV64mr"
+      }
+    ],
+    "mask": 1,
+    "native": "4889f84889f14883e10148890a",
+    "opcode": "AND64ri8",
+    "proof": [
+      "BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)",
+      "BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)",
+      "BPF_ALU64_IMM(BPF_AND, BPF_REG_4, 1)",
+      "BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
+    ],
+    "semantic": "ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&1",
+    "semantic_sha256": "41a5c5124fe1602d11c8e92d28b96547b26546a84553a780fce65160d5b86be3",
+    "signature": "ptr(ptr pointer,u64 flags,u64 *flags_out)",
+    "source_requirement": "separate_typed_pointer_and_scalar_flags"
+  },
+  {
+    "instructions": [
+      {
+        "encoding": "4889f8",
+        "opcode": "MOV64rr"
+      },
+      {
+        "encoding": "4889f1",
+        "opcode": "MOV64rr"
+      },
+      {
+        "encoding": "4883e103",
+        "opcode": "AND64ri8"
+      },
+      {
+        "encoding": "48890a",
+        "opcode": "MOV64mr"
+      }
+    ],
+    "mask": 3,
+    "native": "4889f84889f14883e10348890a",
+    "opcode": "AND64ri8",
+    "proof": [
+      "BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)",
+      "BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)",
+      "BPF_ALU64_IMM(BPF_AND, BPF_REG_4, 3)",
+      "BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
+    ],
+    "semantic": "ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&3",
+    "semantic_sha256": "039c5845d9d8644e65fb57bbde3f30c94b4e18f1bf3ded33821f9902d1130d52",
+    "signature": "ptr(ptr pointer,u64 flags,u64 *flags_out)",
+    "source_requirement": "separate_typed_pointer_and_scalar_flags"
+  },
+  {
+    "instructions": [
+      {
+        "encoding": "4889f8",
+        "opcode": "MOV64rr"
+      },
+      {
+        "encoding": "4889f1",
+        "opcode": "MOV64rr"
+      },
+      {
+        "encoding": "4883e107",
+        "opcode": "AND64ri8"
+      },
+      {
+        "encoding": "48890a",
+        "opcode": "MOV64mr"
+      }
+    ],
+    "mask": 7,
+    "native": "4889f84889f14883e10748890a",
+    "opcode": "AND64ri8",
+    "proof": [
+      "BPF_MOV64_REG(BPF_REG_0, BPF_REG_1)",
+      "BPF_MOV64_REG(BPF_REG_4, BPF_REG_2)",
+      "BPF_ALU64_IMM(BPF_AND, BPF_REG_4, 7)",
+      "BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
+    ],
+    "semantic": "ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&7",
+    "semantic_sha256": "5a6eef793afb9651bdcfffe9e287b77d26faad0763c7cd9067313a30f948f3cc",
+    "signature": "ptr(ptr pointer,u64 flags,u64 *flags_out)",
+    "source_requirement": "separate_typed_pointer_and_scalar_flags"
+  }
+]

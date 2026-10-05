@@ -245,6 +245,7 @@ if [ "$host_ok" -eq 1 ]; then
 	route_test function_route/test_route_publish.py
 	route_test function_route/test_route_globals.py
 	route_test function_route/test_route_slot.py
+	route_test function_route/test_btf_bitfields.py
 	run_host imports/test_entry_context.py "$host_cpp/entry_context.so"
 	run_host imports/test_machine_counters.py "$host_cpp/machine.so"
 	run_host imports/test_unused_externs.py
@@ -252,6 +253,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host plan/test_global_preflight.py
 	run_host plan/test_mc_probe_debug.py
 	run_host whole_kernel/test_guest_results.py
+	run_host whole_kernel/test_koperation_inputs.py --plugin "$host_cpp/x86_ir.so" --image /workspaces/canonical/20261004-f696333e3/image.bzImage --expected-ids "$here/whole_kernel/koperation-inputs-fixture/expected-ids.tsv" --recorded-data "$here/whole_kernel/koperation-inputs-fixture/recorded"
 else
 	echo "DIFFERENTIAL_FAIL host C++ builds"
 	failed=1
