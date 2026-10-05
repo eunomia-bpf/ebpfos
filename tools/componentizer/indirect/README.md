@@ -212,3 +212,13 @@ caller continuation effects. The agreed native entry and fault interface is
 in [runtime/README.md](../../../runtime/README.md). Source effects before a
 fault are not rolled back. The stock-verifier census and focused diagnostic
 execution remain separate from full-cohort composed BusyBox measurements.
+
+`module_asm.cpp` runs after whole-program candidate discovery and before the
+native cut. LLVM MC assembles the module's assembly and decodes complete,
+executable ELF function extents. A C `void(void)` declaration whose first
+instruction is RET64 gets the corresponding LLVM return effect; only
+unreachable INT3 padding may follow. Unsized symbols, relocations, other
+instructions, other ABIs and static-call trampoline entries remain unchanged.
+Trampolines continue reading their live keys. No candidate is removed and no
+native body is hand-written. Run `test-module-asm.py --work <directory>` for
+the LLVM AST and native host diagnostics; these do not claim KVM admission.

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PASSES = {
     'sections': 'sections/pass.cpp', 'machine': 'imports/machine.cpp',
     'lifter': 'plan/x86_ir_pass.cpp', 'indirect': 'indirect/pass.cpp',
+    'module_asm': 'indirect/module_asm.cpp',
     'loops': 'plan/loop_steps.cpp',
     'abi': 'arena_abi_pass.cpp', 'route_entry': 'function_route/route_entry.cpp',
     'route_native_abi': 'function_route/route_native_abi.cpp',
@@ -109,8 +110,15 @@ def prepare(args):
     args.native_var_revision = native_revision
     copy_storage_header(native_revision, 'native_storage_debug.h')
     flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
-                                     'core', 'passes', 'mc', 'mcparser', '--system-libs'], text=True).split()
+                                     'core', 'passes', 'mc', 'mcparser', 'mcdisassembler',
+                                     'object', '--system-libs'], text=True).split()
+    module_assembly = subprocess.run(['git', 'cat-file', '-e', revision +
+        ':tools/componentizer/indirect/module_asm.cpp'], cwd=ROOT,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
     for name, source in PASSES.items():
+        # Preserve old committed recipes, which predate module-asm lifting.
+        if name == 'module_asm' and not module_assembly:
+            continue
         copy('tools/componentizer/' + source, name + '.cpp')
         extra = []
         if name.startswith('route_') or name == 'btf_types':
@@ -165,7 +173,10 @@ def prepare(args):
                 'EBPFOS_NATIVE_ADDRESSES': inputs['native_addresses'],
                 'EBPFOS_TYPE_BTF': inputs['btf']},
         'lowering': {name: plugin(name) for name in ('sections', 'machine', 'lifter')},
-        'whole_steps': [{'plugins': [plugin('indirect')], 'passes': 'ebpfos-indirect-candidates,verify'}],
+        'whole_steps': [{'plugins': [plugin('indirect')] +
+                         ([plugin('module_asm')] if module_assembly else []),
+                         'passes': 'ebpfos-indirect-candidates,' +
+                         ('ebpfos-module-asm-return,' if module_assembly else '') + 'verify'}],
         'pre_entry_steps': [{'stage': 'lower', 'plugins': [plugin('btf_types')],
                              'passes': 'ebpfos-btf-types,verify'}],
         'steps': [

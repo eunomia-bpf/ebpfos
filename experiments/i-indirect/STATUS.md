@@ -2266,3 +2266,37 @@ Measured end-of-round movement: **791 compiled / 19 admitted / 19 composed /
 16 clean running; +30 / +1 / +1 / +0** versus the preceding full round.
 On shared roots: **+0 / -1 / -1 / -2**. The variable fix clears three paired
 resolve barriers and adds **zero** admitted or clean-running functions.
+
+
+## Step 41 — module-assembly return effects before the native cut
+
+The global-variable image changes and exact native-address matching are already
+landed. On the current 990-root `636e0e8a3` pin, the remaining two missing
+VARs are unallocated linker boundaries, not missing variable definitions.
+M2's fresh full round is running; its unchanged-object projection has two
+missing VARs. The original 44 missing-address roots cleared link in step 40.
+
+The next dispatch-area extraction barrier is an assembly-only return target.
+`indirect/module_asm.cpp` uses LLVM MC assembly, ELF function extents and MC
+opcodes to materialize the ordinary C return effect of `void(void)` functions
+starting with RET64. Only unreachable INT3 padding may follow. Relocations,
+unsized/non-executable symbols, other instructions/ABIs and every static-call
+trampoline in the candidate inventory remain unsupported and unchanged. The
+pass runs after whole-program candidate discovery, preserving all candidate
+sets and the live-key static-call path, before the per-function cut. No kernel
+body, verifier rule, BPF object or candidate universe is rewritten by hand.
+
+Host diagnostics: two return effects execute, fifteen unsupported/mutable
+cases retain their declarations; LLVM AST assertions cover ABI exclusions,
+relocated opcodes, mutable trampolines and side effects. Published recipe
+input tests pass (two tests). The production recipe freezes this C++ pass,
+with historical revisions retaining their original pipeline. No product-path
+Python or source/IR regex generator is introduced.
+
+The canonical whole-IR diagnostic exposes `__static_call_return` (two bytes).
+This is a host extraction result, not stock admission or composed execution.
+A paired full 990-root build/load/substitute round follows using M2's exact
+matching native image and otherwise frozen compiler recipe. Raw diagnostics:
+`results/i-module-asm-20261005/`. The completed prior own round remains
+791 compiled /19 admitted /19 bound /16 clean running on its 1,062-root
+cohort; this host-only step changes measured counts by zero.
