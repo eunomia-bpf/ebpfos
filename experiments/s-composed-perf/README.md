@@ -17,6 +17,95 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Same-image timing of the NULL-aware entry (2026-10-05)
+
+The generalized slot and native lease/fault interface are already pushed;
+kernel **`983303c45`** / compiler **`06e56048`** provide the latest NULL-aware
+binding. This step adds a diagnostic sampling mode for
+`ebpfos_component_typed_enter_args(..., 0)` and compares it with the legacy
+entry against the **same published program and epoch**. It alternates API
+order and 2,048/4,096-call batch order, sums eight checked sub-batches, drops
+two warmup pairs and retains 31 pairs. Neither verifier budgets nor loop
+bounds change. The log reporter accepts both the archived ten-path format
+and this twelve-path format, rejects incomplete path/sample sets, and reports
+paired API differences. It reproduces the previous archived report.
+
+**Four-vCPU / 3 GiB KVM, HPET throughout**, Linux **7.1.8 #72**, LLVM
+**18.1.3**, Os/full LTO and INIT_STACK_ALL_ZERO. The active frozen S runtime
+is unchanged from the preceding NULL-contract correctness run; only its
+diagnostic ioctl fixture changes. As before, this variant excludes the later
+shared effect-authority and linked-export-tag changes. Image SHA-256:
+`6d3d1c9a2f328f441868f875ecac6ca983306dc19518bd5ea7d61e62ea1ab648`.
+Stock verifier and shared BTF decoder hashes match the preceding report.
+No TSC-derived elapsed time is used; the normal clock watchdog remains on.
+
+Median paired slopes, **ns/call**, from two completed guests:
+
+| Path or isolated stage | First guest | Repeat |
+| --- | ---: | ---: |
+| Native tiny diagnostic body | 6.401 | 5.765 |
+| In-program linked tiny body | 5.338 | 4.865 |
+| Legacy native lease, global export | 27.069 | 25.203 |
+| NULL-aware native lease, global export | **26.237** | **27.359** |
+| Legacy native lease, marshalled context | 44.432 | 49.178 |
+| NULL-aware native lease, marshalled context | **46.143** | **46.311** |
+| Gate / epoch lease | 8.454 | 10.555 |
+| Invocation accounting | 11.743 | 11.215 |
+| Stock callbacks, indirect | 4.476 | 4.710 |
+| Stock callbacks, direct | 3.823 | 4.099 |
+| Result / step scope | 4.689 | 5.634 |
+| Program entry / JIT body | 5.110 | 5.720 |
+
+The NULL-aware minus legacy **paired API** differences are global
+**-1.613 / +0.836 ns** and context **+1.636 / -0.493 ns**. Their p10–p90
+ranges span zero in both guests; no measurable entry regression or speedup
+is established. Global NULL-aware slopes have p10–p90 **21.856–35.356 /
+18.668–33.456 ns**, context **36.656–54.293 / 36.149–60.317 ns**. Individual
+negative slopes reflect shared-host scheduling/clock noise, not negative
+execution time. Accounting is the largest isolated stage in both guests.
+These isolated costs are **not additive attribution** of the complete path.
+The complete lease includes its native C call, epoch/gate, callbacks, selected
+scope, JIT entry and return. Native call-site patch/jump, compiler bridge
+counters, pointer NULL-bitmap construction and return-only cost are not
+separately measured here. The bitmap in this scalar diagnostic is zero.
+The historical **13–14 ns** linked Linux callee is a different workload from
+the tiny body above; these numbers do not establish a paired ratio to it.
+
+**Correctness on this image:** all **45 positive fixture loads / six
+expected stock-verifier rejections** pass, including NULL/non-null epoch
+replacement, stale rollback, first faults, pointer ownership, retained steps,
+recursion and both **262,144-call** native backends. Referenced-result drain
+is **203.951 ms**, closed gate EAGAIN, stale publication ESTALE, active zero.
+Each timing guest checks **3,244,032 exact entries per backend**, half through
+each API, with zero active leases, timing failures, workload fallbacks or
+entry attach links. Raw results and measured sources are archived in
+`results/s-nullable-cost-20261005.tar.gz` (`correctness/`, `timing/`,
+`repeat/`, `evidence/`). Large images and IR stay in the reused `.build`
+cache. S retains only its active source/kernel build pair; completed results
+are compressed in place.
+
+**R / I:** the [runtime binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+remains the agreed interface. Rebuild native bridges with matching runtime
+BTF to use the NULL-aware API; replacing the kernel alone preserves an old
+bridge's blanket guard. Epoch, drain, rollback and separate fault/result
+handling remain unchanged. No removed generator is restored or invoked.
+
+**Coverage and main metric:** both guest and pinned canonical model censuses
+remain **976/1,031 (+0)**: 28 non-struct pointer results, nine aggregate returns
+and 18 missing FUNC records remain excluded. This is argument/entry model
+coverage, not verifier admission or running coverage. The latest completed
+matching-source R round has now advanced collectively to **758 emitted /
+17 admitted and substituted / 15 exercised / 14 clean running** on its
+**1,020-function a306** cohort, with **989 compiled calls / 17 native
+fallbacks**, identical BusyBox stdout and first divergence -1. All 17 admitted
+objects reload and bind, so accepted-set load/attach failures remain **zero**;
+the 17 fallbacks are in `sigaction_compat_abi`, excluded from clean running.
+Source/guest: `results/r-unified-a306-20261005/`; completed report:
+[`runtime/NATIVE-COHORT.md`](../../runtime/NATIVE-COHORT.md#latest-completed-round-a306306fe-2026-10-05),
+commit **`5b079ce4`**. That image predates the NULL-aware binding. This timing
+step moves **compiled/admitted/composed/running +0** and establishes the new
+API's measured cost, with no demonstrated change against the legacy API.
+
 ### Stock nullable pointer entry contracts (2026-10-05)
 
 The native LLVM bridge previously rejected every NULL pointer before entering

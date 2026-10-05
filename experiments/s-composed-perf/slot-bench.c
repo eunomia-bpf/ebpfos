@@ -613,7 +613,7 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     if (copy_from_user(&sample, (void __user *)arg, sizeof(sample)))
         return -EFAULT;
     if (!sample.calls || sample.calls > 4096 ||
-        (cmd != S_SLOT_STAGE && sample.mode > 8))
+        (cmd != S_SLOT_STAGE && sample.mode > 9))
         return -EINVAL;
     if (cmd == S_SLOT_STAGE) {
         error = slot_stage(ebpfos_executor_root_lookup(S_SLOT_OBJECT), &sample);
@@ -622,7 +622,7 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     }
     if (cmd == S_SLOT_HOLD)
         atomic_set(&hold_state, 0);
-    if (sample.mode == 7 || sample.mode == 8) {
+    if (sample.mode == 7 || sample.mode == 8 || sample.mode == 9) {
         struct btf *btf = bpf_get_btf_vmlinux();
         int call_id = btf_find_by_name_kind(btf, "ebpfos_component_call", BTF_KIND_STRUCT);
         if (call_id < 0) return call_id;
@@ -631,8 +631,8 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
          */
         typed_call = kzalloc(btf_type_by_id(btf, call_id)->size, GFP_KERNEL);
         if (!typed_call) return -ENOMEM;
-        native_id = btf_find_by_name_kind(btf, sample.mode == 7 ?
-            "s_slot_native_body" : "s_slot_pointer_body", BTF_KIND_FUNC);
+        native_id = btf_find_by_name_kind(btf, sample.mode == 8 ?
+            "s_slot_pointer_body" : "s_slot_native_body", BTF_KIND_FUNC);
         if (native_id < 0) { kfree(typed_call); return native_id; }
     }
     slot = ebpfos_executor_root_lookup(S_SLOT_OBJECT);
@@ -653,7 +653,14 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     for (i = 0; i < sample.calls; i++) {
         if (typed_call) {
             void *entry = NULL;
-            error = ebpfos_component_typed_enter(slot, S_SLOT_ROLE, native_id, typed_call, &entry);
+            /* Compare legacy and NULL-aware services on the same bound
+             * program. This scalar fixture supplies a zero NULL bitmap.
+             */
+            if (sample.mode == 9)
+                error = ebpfos_component_typed_enter_args(slot, S_SLOT_ROLE, native_id,
+                                                         typed_call, &entry, 0);
+            else
+                error = ebpfos_component_typed_enter(slot, S_SLOT_ROLE, native_id, typed_call, &entry);
             if (error) break;
             do {
                 result = ((unsigned (*)(u64))entry)(sample.seed);

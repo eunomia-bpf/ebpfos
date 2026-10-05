@@ -9,6 +9,7 @@
 #include <fcntl.h>
 #include <pthread.h>
 #include <sched.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -825,6 +826,22 @@ static void timing_linked(void)
         bpf_object__close(providers[i].object);
     }
 }
+static void timing_entry_pair(const char *legacy, const char *null_aware)
+{
+    for (unsigned round = 0; round < TIMING_ROUNDS; round++) {
+        for (unsigned pair = 0; pair < 2; pair++) {
+            unsigned count = (round % 2 == pair) ? 2048 : 4096;
+            /* Alternate API order as well as batch size, retaining the
+             * same published export and epoch for the paired comparison.
+             */
+            for (unsigned variant = 0; variant < 2; variant++) {
+                bool args = (round + pair + variant) % 2;
+                timing_sample(args ? null_aware : legacy, args ? 9 : 7,
+                              S_SLOT_SAMPLE, round, count);
+            }
+        }
+    }
+}
 static void timing_batches(void)
 {
     struct provider raw = load("/provider.o", 1);
@@ -841,23 +858,23 @@ static void timing_batches(void)
     struct provider global = load("/export.o", 1);
     require(!publish(&global, 1, 2), "timing typed export publish");
     printf("S_SLOT_TIMING_SCOPE mode=native-lease-global needed=%d\n", scope_info(S_SLOT_OBJECT));
-    for (unsigned round = 0; round < TIMING_ROUNDS; round++)
-        for (unsigned pair = 0; pair < 2; pair++)
-            timing_sample("native-lease-global", 7, S_SLOT_SAMPLE, round,
-                          (round % 2 == pair) ? 2048 : 4096);
+    timing_entry_pair("native-lease-global", "native-lease-global-args");
     struct ebpfos_ioc_admission_runtime_info counts = info(&global);
-    require(counts.invocation_entries == TIMING_ROUNDS * (2048 + 4096) * TIMING_REPEATS && !counts.active_invocations,
+    require(counts.invocation_entries == 2 * TIMING_ROUNDS * (2048 + 4096) * TIMING_REPEATS && !counts.active_invocations,
             "timing global lease accounting");
+    printf("S_SLOT_TIMING_COUNTS backend=global entries=%llu active=%llu APIs=2\n",
+           (unsigned long long)counts.invocation_entries,
+           (unsigned long long)counts.active_invocations);
     struct provider context = load("/typed-scalar.o", 1);
     require(!publish(&context, 2, 3), "timing context publish");
     printf("S_SLOT_TIMING_SCOPE mode=native-lease-context needed=%d\n", scope_info(S_SLOT_OBJECT));
-    for (unsigned round = 0; round < TIMING_ROUNDS; round++)
-        for (unsigned pair = 0; pair < 2; pair++)
-            timing_sample("native-lease-context", 7, S_SLOT_SAMPLE, round,
-                          (round % 2 == pair) ? 2048 : 4096);
+    timing_entry_pair("native-lease-context", "native-lease-context-args");
     counts = info(&context);
-    require(counts.invocation_entries == TIMING_ROUNDS * (2048 + 4096) * TIMING_REPEATS && !counts.active_invocations,
+    require(counts.invocation_entries == 2 * TIMING_ROUNDS * (2048 + 4096) * TIMING_REPEATS && !counts.active_invocations,
             "timing context lease accounting");
+    printf("S_SLOT_TIMING_COUNTS backend=context entries=%llu active=%llu APIs=2\n",
+           (unsigned long long)counts.invocation_entries,
+           (unsigned long long)counts.active_invocations);
     timing_linked();
     puts("S_SLOT_TIMING_PASS failures=0 fallbacks=0 active=0 attach_links_on_entry=0");
 }
