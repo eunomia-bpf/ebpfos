@@ -5,6 +5,8 @@
 scope, re-enters the provider on the same CPU, and holds one binding invocation
 and epoch lease until completion. There is no native fallback between steps.
 Kernel substrate: `322fa3491`, pushed before the parent gitlink.
+The subsequent [direct-slot integration](DIRECT-SLOT.md), kernel `e31e4a38a`,
+shares this scope with L1's public direct entry and preserves nested scopes.
 
 Loop splitting and completion guarding are entirely in `loop_steps.cpp`.
 Run the pass after the compiler has linked the real entry to its root, before

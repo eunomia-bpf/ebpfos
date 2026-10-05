@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "direct-slot.h"
+#define SEC(name) __attribute__((section(name), used))
+struct {
+	int (*type)[6]; /* BPF_MAP_TYPE_PERCPU_ARRAY */
+	int (*max_entries)[1];
+	unsigned *key;
+	struct p_step_counts *value;
+} counts SEC(".maps");
+static void *(*lookup)(void *, const void *) = (void *)1;
+static unsigned (*cpu_id)(void) = (void *)8;
+
+__attribute__((noinline)) __u64 retry(struct p_step_counts *state, __u64 seed)
+{
+	++state->starts;
+	state->cpu = cpu_id();
+	__u64 i = 0, value = seed;
+	do {
+		value += ++i;
+	} while (i < state->limit);
+	state->value = value;
+	return value;
+}
+
+SEC("raw_tracepoint") int step_entry(__u64 *args)
+{
+	unsigned key = 0;
+	struct p_step_counts *state = lookup(&counts, &key);
+	if (!state)
+		return 0;
+	++state->entries;
+	state->limit = args[0];
+#ifndef P_STEP_CHILD_BODY
+	extern __u64 bpf_p_step_child(__u64) SEC(".ksyms");
+	__u64 child = bpf_p_step_child(args[1]);
+	if ((child >> 32) || (__u32)child != (__u32)(args[1] + 65 * 66 / 2))
+		++state->child_errors;
+#endif
+	__u64 value = retry(state, args[1]);
+	if (state->cpu != cpu_id())
+		++state->cpu_errors;
+	++state->completed;
+	return value;
+}
+char step_license[] SEC("license") = "GPL";

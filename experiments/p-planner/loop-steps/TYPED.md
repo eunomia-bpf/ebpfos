@@ -39,10 +39,11 @@ persistent would reset the loop's memory on each step.
   **252 entries / 84 logical calls**, final counter 128. It uses the diagnostic
   function route, whose existing L1 invocation scope already owns step state.
 
-The new direct-slot kernel implementation does not yet initialize that step
-scope or re-enter on pending. Thus **typed direct-entry KVM execution is not
-claimed**. Compiler integration is ready for that runtime contract; enabling
-the pass alone does not provide it. No verifier code or limits were changed.
+At this compiler landing, the direct-slot kernel implementation did not yet
+initialize the step scope or re-enter on pending. The subsequent
+[L1 integration](DIRECT-SLOT.md) supplies that scope and tests its current
+context/`u32` entry ABI in KVM. **Arbitrary typed native-entry KVM execution is
+still not claimed**. No verifier code or limits were changed.
 Nested loops, pointer checkpoint state, pre-loop snapshots and bounded-loop
 iterator lowering remain unsupported. Open resource scopes still cause
 stock-verifier rejection at a yield.
@@ -57,5 +58,5 @@ under `.build/p-loop-steps/direct/`; large intermediate IR is deleted.
 **Unified count movement remains unmeasured**: M2 still has no completed
 full-cohort direct-entry KVM round. No compiled/admitted/running gain is
 claimed. The legacy regression adds **zero** production substitutions.
-Next: wire L1's step scope into the direct entry, run the unified cohort, then
-use its first-stage loop/x86 failures to rank further lowering.
+Next: run the C++ loop pass through the actual native-ABI L1 entry path and
+use the unified cohort's first-stage loop/x86 failures to rank further work.
