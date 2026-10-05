@@ -1283,13 +1283,22 @@ struct MachineImports : PassInfoMixin<MachineImports> {
 // all lowering so the decision is based on the final executable IR.
 struct PruneUnusedExterns : PassInfoMixin<PruneUnusedExterns> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    bool changed = false;
+    for (Function &function : module)
+      if (!function.isDeclaration())
+        changed |= removeUnreachableBlocks(function);
     SmallVector<GlobalVariable *, 16> unused;
-    for (GlobalVariable &global : module.globals())
+    for (GlobalVariable &global : module.globals()) {
+      unsigned uses = global.getNumUses();
+      global.removeDeadConstantUsers();
+      changed |= global.getNumUses() != uses;
       if (global.isDeclaration() && global.use_empty())
         unused.push_back(&global);
+    }
     for (GlobalVariable *global : unused)
       global->eraseFromParent();
-    return unused.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    return changed || !unused.empty() ? PreservedAnalyses::none() :
+                                         PreservedAnalyses::all();
   }
 };
 } // namespace

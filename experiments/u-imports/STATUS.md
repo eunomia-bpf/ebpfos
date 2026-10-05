@@ -29,10 +29,11 @@
 - Kernel `aa8878771` consumed 80 generated kfunc entries in a full link.
   Four-vCPU guest denied ordinary syscall and admitted component
   `get_random_u64`; raw `results/u-generated-kfunc-final-20261005/`.
-- Latest full typed-export cohort: 784/1,031 compiled, six stock loaded;
-  composition unmeasured. A paired 24-case dead-extern subset moved 21
-  first barriers, with 24/0/0 compiled/admitted/composed on both sides.
-  See `UNUSED-EXTERNS.md`, raw `results/u-unused-extern-20261005/`.
+- Current 1,015-function image is pinned; unified build pending. Previous
+  1,031-function cohort: 784 compiled, six stock loaded, composition unmeasured.
+  A paired 24-case C++ dead-extern cleanup cleared 24 first barriers but
+  remained 24 compiled / zero admitted. See `UNUSED-EXTERNS.md`; raw
+  `results/u-unused-extern-2-20261005/`.
 - M3 candidates remain review-only; tracing field KVM load passed with a
   test declaration (`TRACING-AUTHORITY.md`, kernel `0eb425071`). The tracing
   atomic set admitted component but denied ordinary call (`TRACING-ATOMIC.md`,

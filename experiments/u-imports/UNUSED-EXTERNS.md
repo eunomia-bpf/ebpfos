@@ -28,3 +28,23 @@ Raw: `results/u-unused-extern-20261005/` (`metadata-only.tsv`,
 `comparison.tsv`, `guest.log`, `decoded-guest.log`, `stock-loads.tsv`).
 The real guest result shows removal of a false import dependency, followed
 by the next genuine barrier; it does not establish composed execution.
+
+## Follow-up on the remaining three
+
+`function(instcombine,dce)` now removes a load used only by a tautological
+assumption. The C++ pass removes CFG blocks unreachable from a function's
+entry and dead constant-expression users before testing a declaration.
+The focused test keeps reachable live and volatile imports.
+
+All 24 same-image units rebuilt; **24/24** reported BTF-only relocations
+are now absent. A second four-vCPU KVM load produced 24/24 verdicts and
+`F_GUEST_END`: **24 compiled / 0 admitted** both before and after this
+follow-up. Three first diagnostics moved: two to the missing component
+fault import and one to another tracepoint variable. No component was
+bound or run by this load-only probe. Raw output is under
+`results/u-unused-extern-2-20261005/` (`comparison.tsv`, `guest.log`,
+`decoded-guest.log`, `stock-loads.tsv`).
+
+The newly pinned 1,015-function `de109b8a1` cohort has not finished its
+unified build. Its compiled, admitted and composed deltas remain unmeasured;
+the 24-case comparison above uses the previous matching-image cohort.
