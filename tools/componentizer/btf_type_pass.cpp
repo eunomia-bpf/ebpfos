@@ -530,6 +530,8 @@ static bool erasedImportPointer(ImageTypes &types, Function &function,
   return false;
 }
 
+static unsigned callParameters(Module &module, ImageTypes &types);
+
 struct TypeRecovery : PassInfoMixin<TypeRecovery> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
@@ -716,23 +718,114 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         }
       }
     }
+    unsigned callTypes=callParameters(module,types);
+    changed |= callTypes!=0;
     debug.finalize();
     if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
     outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"pointer_values",values},
-        {"integer_pointer_values",integerPointers},{"field_accesses",fields},{"container_relations",containers}})<<'\n';
+        {"integer_pointer_values",integerPointers},{"field_accesses",fields},{"container_relations",containers},
+        {"call_parameters",callTypes}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 
+// A native struct pointer crossing a global BPF call is not a byte buffer.
+// Without an argument contract, stock BPF converts its BTF signature into
+// PTR_TO_MEM and checks a whole-record access at the caller. Use the stock
+// untrusted struct-pointer contract: it preserves native type identity, gives
+// no trust or write permission, and the verifier still checks every caller.
+// This applies only to generated native-ABI exports, not arbitrary pointers
+// described by the value analysis above.
+static unsigned callParameters(Module &module, ImageTypes &types) {
+    auto &context=module.getContext();unsigned tagged=0;
+    for (Function &function:module) {
+      auto *contract=function.getMetadata("ebpfos.route.entry");
+      auto *scope=function.getSubprogram();
+      if (function.isDeclaration() || function.hasLocalLinkage() || !scope ||
+          !scope->getType() || !contract || contract->getNumOperands()<9)continue;
+      bool admission=false;
+      for (Function &root:module)
+        admission |= root.getMetadata("ebpfos.route.admission")==contract &&
+            root.getSection().starts_with("fentry/");
+      if (!admission)continue;
+      auto *name=dyn_cast<MDString>(contract->getOperand(8));
+      if (!name)continue;
+      auto ids=types.image.find(BTF_KIND_FUNC,name->getString());
+      if (ids.size()!=1 || types.declarationTags.count(ids.front()))continue;
+      auto *proto=types.image.type(types.image.type(ids.front())->type);
+      if (!proto || !btf_is_func_proto(proto) || !matches(types,function,proto))continue;
+      auto signature=scope->getType()->getTypeArray();
+      if (signature.size()!=function.arg_size()+1)continue;
+      SmallVector<Metadata *,8> retained;
+      DenseMap<DILocalVariable *,DILocalVariable *> replacements;
+      for (DINode *node:scope->getRetainedNodes()) {
+        auto *variable=dyn_cast<DILocalVariable>(node);
+        unsigned index=variable ? variable->getArg() : 0;
+        if (!index || index>function.arg_size() || variable->getScope()!=scope) {
+          retained.push_back(node);continue;
+        }
+        unsigned id=btf_params(proto)[index-1].type;
+        auto *pointer=types.image.type(types.image.strip(id));
+        auto *source=dyn_cast_or_null<DIType>(signature[index]);
+        auto *record=pointer && btf_is_ptr(pointer) ?
+            types.image.type(types.image.strip(pointer->type)) : nullptr;
+        if (!record || !btf_is_struct(record) || !record->size ||
+            types.image.name(types.image.strip(pointer->type)).empty() ||
+            !types.describes(id,source) || variable->getType()!=source) {
+          retained.push_back(node);continue;
+        }
+        SmallVector<Metadata *,4> annotations;
+        bool existing=false;
+        if (auto *array=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
+          for (const MDOperand &operand:array->operands()) {
+            annotations.push_back(operand.get());
+            auto *annotation=dyn_cast_or_null<MDNode>(operand.get());
+            if (!annotation || annotation->getNumOperands()!=2)continue;
+            auto *kind=dyn_cast<MDString>(annotation->getOperand(0));
+            auto *value=dyn_cast<MDString>(annotation->getOperand(1));
+            existing |= kind && value && kind->getString()=="btf_decl_tag" &&
+                value->getString().starts_with("arg:");
+          }
+        if (existing) {retained.push_back(node);continue;}
+        annotations.push_back(MDTuple::get(context,{
+          MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:untrusted")}));
+        auto *replacement=DILocalVariable::get(context,scope,variable->getName(),
+            variable->getFile(),variable->getLine(),source,index,variable->getFlags(),
+            variable->getAlignInBits(),MDTuple::get(context,annotations));
+        retained.push_back(replacement);replacements[variable]=replacement;++tagged;
+      }
+      if (replacements.empty())continue;
+      scope->replaceRetainedNodes(MDTuple::get(context,retained));
+      for (Instruction &instruction:instructions(function))
+        if (auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction)) {
+          auto found=replacements.find(value->getVariable());
+          if (found!=replacements.end())value->setVariable(found->second);
+        }
+    }
+    return tagged;
+}
+struct CallTypes : PassInfoMixin<CallTypes> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_TYPE_BTF");
+    if (!path)report_fatal_error("ebpfos-btf-call-types requires EBPFOS_TYPE_BTF");
+    ImageTypes types(path,module.getDataLayout());
+    unsigned tagged=callParameters(module,types);
+    if (verifyModule(module,&errs()))report_fatal_error("invalid BTF call argument descriptions");
+    outs()<<json::Value(json::Object{{"call_parameters",tagged}})<<'\n';
+    return tagged ? PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
 
 }
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-btf-types",LLVM_VERSION_STRING,
     [](PassBuilder &builder) {builder.registerPipelineParsingCallback(
       [](StringRef name,ModulePassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
-        if (name!="ebpfos-btf-types")return false;
-        passes.addPass(TypeRecovery());return true;
+        if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
+        else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
+        else return false;
+        return true;
       });}};
 }

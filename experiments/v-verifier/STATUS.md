@@ -1,5 +1,28 @@
 # Verifier rejection lane, 2026-10-05
 
+## Native struct-pointer contracts across global calls (2026-10-05)
+
+The C++ BTF pass now carries matching named native struct-pointer parameters
+through generated global exports with the stock `arg:untrusted` declaration
+tag. A generated tracing admission root and complete source/native ABI/type
+match are required; existing contracts and unknown/incompatible types are
+preserved. The rule grants no trust or write permission. No executable bytes,
+kernel source, checker or limits change.
+
+Four paired captured-cut KVM arms each compile 150 of the 1,031 roots. Recovery
+off and prototype-only arms admit six, with classes **86/4/54**. The final
+call-type rule admits **seven**, adding `vruntime_eligible`, with **77/10/56**
+and no losses. Earlier compiler failures remain 843 extract, 14 entry and
+24 codegen. The reporting parser preserves the cause before the stock global
+call summary and is applied identically to all arms. Five pipeline and six
+diagnostic tests pass; the 551-function audit finds zero invalid forms.
+See [report](BTF-CALL-TYPES.md) and [full table](btf-call-types-20261005.tsv).
+
+Raw: `results/v-btf-export-20261005.tar.gz`.
+**End counts: captured typed-export cut 150 compiled / 7 accepted;
+(a)/(b)/(c) 77/10/56. Composed execution is unmeasured; V composed gain 0.
+Historical diagnostic cut 892/222, classes 101/57/512, not reloaded here.**
+
 ## Unified C++ recovery and slot-license origin repair (2026-10-05)
 
 BTF recovery now runs in the prepared unified recipe before entries and after

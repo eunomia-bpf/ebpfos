@@ -54,6 +54,14 @@ def terminal(case):
         while index >= 0 and (not lines[index] or lines[index].startswith(
                 ("old state:", "cur state:"))):
             index -= 1
+        if index > 0 and lines[index].startswith("Caller passes invalid args into func#"):
+            # Stock global-call checking appends this summary after the real
+            # argument/type error. Preserve the observed cause, not the wrapper.
+            cause = lines[index - 1]
+            if cause.startswith(("access beyond", "cannot access ptr member",
+                                 "arg#", "Arg#", "Global function ")) or \
+                    re.match(r"R\d+ type=", cause):
+                index -= 1
         return "verifier", lines[index] if index >= 0 else "verifier log truncated"
 
     open_fail = next((i for i, line in enumerate(lines) if line.startswith("OPEN_FAIL ")), None)
@@ -118,7 +126,9 @@ def classify(kind, message, origin):
     if "math between map_value pointer" in message:
         return "a", "map_pointer_arithmetic", "diagnostic map-backed argument arithmetic", "V"
     if re.search(r"ptr_\w+ invalid (?:negative access|variable offset)", message) or \
-            "access beyond struct" in message:
+            "access beyond struct" in message or \
+            "access beyond the end of member" in message or \
+            "cannot access ptr member" in message:
         return "a", "typed_container_offset", "container-of or byte-offset struct access", "V"
     if "invalid mem access 'rcu_ptr_or_null_'" in message:
         return "b", "nullable_rcu_dereference", "source relies on a nonnull RCU pointer without a proved guard", "V"

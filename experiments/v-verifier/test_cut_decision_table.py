@@ -40,6 +40,32 @@ class TerminalDiagnostics(unittest.TestCase):
         self.assertEqual(terminal(cause + "\nOPEN_FAIL -2\n"),
                          ("libbpf_open", cause))
 
+    def test_global_call_summary_keeps_native_struct_access_cause(self):
+        for cause in (
+                'access beyond struct (anon) at off 0 size 32',
+                'access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504',
+                'cannot access ptr member head with moff 0 in struct rcu_segcblist with off 0 size 120'):
+            case = '\n'.join((cause,
+                "Caller passes invalid args into func#1 ('ebpfos_function_entry')",
+                'processed 2 insns (limit 1000000) max_states_per_insn 0'))
+            self.assertEqual(terminal(case), ('verifier', cause))
+            self.assertEqual(classify(*terminal(case), '')[0], 'a')
+
+    def test_global_call_summary_keeps_unsupported_return_cause(self):
+        cause = ('Global function ebpfos_function_entry() return value not void or scalar. '
+                 'Only those are supported.')
+        case = '\n'.join((cause,
+            "Caller passes invalid args into func#1 ('ebpfos_function_entry')",
+            'processed 2 insns (limit 1000000) max_states_per_insn 0'))
+        self.assertEqual(terminal(case), ('verifier', cause))
+        self.assertEqual(classify(*terminal(case), '')[0], 'c')
+
+    def test_global_call_summary_without_a_cause_stays_visible(self):
+        cause = "Caller passes invalid args into func#1 ('ebpfos_function_entry')"
+        case = '\n'.join(('1: R1=ptr_rw_semaphore()', cause,
+            'processed 2 insns (limit 1000000) max_states_per_insn 0'))
+        self.assertEqual(terminal(case), ('verifier', cause))
+
 
 if __name__ == "__main__":
     unittest.main()

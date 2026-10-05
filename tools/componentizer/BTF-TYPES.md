@@ -74,9 +74,22 @@ These annotations describe C layout; they supply no verifier provenance,
 allocation bounds, ownership, pointer trust or access authority. Their IDs
 belong to the supplied native BTF, not LLVM's newly emitted object BTF.
 Current consumers of recovered prototypes are the LLVM BTF emitter and
-defined-call frame compiler. The additional value/access metadata is an
-analysis interface; no stock-verifier refinement consumes it yet. The pass
-does not change executable instructions. The prepared unified recipe now runs
+defined-call frame compiler. Generated native-ABI exports with a matching
+stock fentry admission root also carry named native struct-pointer parameters
+through global BPF calls using the stock `arg:untrusted` declaration tag.
+Without this contract the stock checker treats the pointer as a generic
+memory span and can reject a whole-record access before reaching the body.
+The actual LLVM ABI and complete source/native parameter graph must match.
+Existing argument contracts are retained; anonymous, erased and incompatible
+pointees are skipped. The tag grants no pointer trust, ownership or write
+permission, and the stock checker validates callers and field accesses.
+This runs automatically in `ebpfos-btf-types`; the separate
+`ebpfos-btf-call-types` pass applies only the call descriptions.
+See the [global-call measurement](../../experiments/v-verifier/BTF-CALL-TYPES.md).
+
+The additional value/access metadata is an analysis interface; no
+stock-verifier refinement consumes it yet. The pass does not change executable
+instructions. The prepared unified recipe runs
 it on each available cut unit before entry generation and again after indirect
 dispatch, before private ABI packing. `pre_entry_steps` carries the first
 invocation; `EBPFOS_TYPE_BTF` uses the recipe's matching BTF input. Python only
