@@ -265,15 +265,15 @@ with zero divergences).
 - `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
   kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
   `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
-- `results/omp-package-differentials-4c916c2-20261005/{char,dummy,veth}-s{7,99,1234}/`
+- `results/omp-package-differentials-b7ff9a9-20261005/{char,dummy,veth}-s{7,99,1234}/`
   — the current generator's packages (char mask `0xce`, dummy `0x7e`, veth
   `0x92`) vs a live component in real KVM at seeds 7/300, 99/500 and
   1234/800, 0 divergences, produced by `run-package-differentials.sh` against
-  a coherent build (`7.1.8-00292-g38d069e71fc3-dirty`, kernel worktree
-  `38d069e71`) whose bzImage and modules share one vermagic.  `packages.tsv`
-  carries these dirs as documentary `evidence`; `check-coverage.sh` does not
-  bind the dirs' contents (which a gitlink move invalidates), only that each
-  row's driver runs a component differential — see `STATUS.md`.
+  a coherent build (`7.1.8-00296-ge07ffd6050e9-dirty`, kernel `b7ff9a974`)
+  whose bzImage and modules share one vermagic.  `packages.tsv` carries these
+  dirs as documentary `evidence`; `check-coverage.sh` does not bind the dirs'
+  contents (which a gitlink move invalidates), only that each row's driver
+  runs a component differential — see `STATUS.md`.
 
 Older cited runs above were compressed in place to `results/<dir>.tar.gz`
 after the 2026-10-02 disk cleanup; the archive holds the cited files
