@@ -44,7 +44,7 @@ The table has one row for every name in [canonical-executed.tsv](canonical-execu
 | `first_failure` | Stable failure class, or empty when the stage is empty |
 | `detail` (optional) | Concrete diagnostic retained per function |
 
-Stages are `extract`, `entry`, `slot`, `lower`, `link`, `entry_abi`, `codegen`, `load`, `substitute`
+Stages are `extract`, `entry`, `slot`, `lower`, `link`, `entry_abi`, `codegen`, `open`, `load`, `substitute`
 and `workload`. Entry/signature failures stay in the denominator. The producer
 classifies failures from their real diagnostics, including opcode or section
 conventions when relevant. Per-function reasons stay in the raw outcome table.
@@ -113,6 +113,17 @@ verdicts or verdicts for functions that did not compile in that build.
 Comparisons report a stock-load delta only when both compiler and load
 checkpoints are complete. Partial admissions cannot become a complete count
 or an execution delta.
+
+For a C libbpf host-open audit, add `--host-opens opens.tsv` to
+`--checkpoint`. Its columns are `function`, `opened` (`0` or `1`),
+`failure` and `detail`. Join object paths from the C audit to the same build
+table; do not rebuild providers. Failed opens have first stage `open`;
+successful opens remain pending guest load, and unaudited objects remain
+pending open. Compiler failures keep their original stage. Duplicate or
+noncandidate verdicts are rejected. Complete paired audits report the host
+open delta separately from compilation; partial audits keep that delta
+unknown. Host open never supplies admission, substitution or running counts.
+Use the stock-load checkpoint when those objects subsequently reach KVM.
 
 No unified round has completed at this transition. The old census and route
 counts remain in [history](../../docs/history/m2-busybox-two-pipeline-20261005.md);

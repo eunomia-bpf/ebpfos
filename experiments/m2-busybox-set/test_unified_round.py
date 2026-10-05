@@ -24,6 +24,62 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_host_open_stops_before_stock_load(self):
+        rows = [row("opened"), row("rejected"), row("not_tested"),
+                row("compiler_failed", "codegen", "bad_register")]
+        opens = [{"function": "opened", "opened": "1", "failure": ""},
+                 {"function": "rejected", "opened": "0",
+                  "failure": "native_global_relocation", "detail": "libbpf: bad relocation"}]
+        outcomes, summary = REPORT["open_checkpoint"](rows, [r["function"] for r in rows], opens)
+        self.assertEqual(summary["host_opened"], 1)
+        self.assertEqual(summary["pending_open"], 1)
+        self.assertEqual(summary["pending_guest"], 1)
+        self.assertEqual(outcomes[1]["first_failure_stage"], "open")
+        self.assertEqual(outcomes[1]["detail"], opens[1]["detail"])
+        self.assertEqual(outcomes[2]["pending_stage"], "open")
+        self.assertIsNone(summary["running"])
+        self.assertNotIn("stock_loaded", summary)
+        rendered = REPORT["render"](summary, "test", "raw")
+        self.assertIn("Host-open checkpoint only", rendered)
+        self.assertIn("not stock-verifier admission or execution", rendered)
+        self.assertIn("Pending host open", rendered)
+
+    def test_complete_open_delta_keeps_compiler_and_execution_counts(self):
+        rows = [row("one"), row("two")]
+        names = [r["function"] for r in rows]
+        before = [{"function": name, "opened": "0", "failure": "outside_text"}
+                  for name in names]
+        after = [dict(r, opened="1", failure="") for r in before]
+        old, old_summary = REPORT["open_checkpoint"](rows, names, before)
+        new, summary = REPORT["open_checkpoint"](rows, names, after)
+        _, movement = REPORT["compare_rounds"](new, summary, old, old_summary)
+        self.assertEqual(movement["compiler_candidates_before"], 2)
+        self.assertEqual(movement["compiler_candidates_after"], 2)
+        self.assertEqual(movement["host_opened_delta"], 2)
+        self.assertIsNone(movement["stock_loaded_delta"])
+        self.assertIsNone(movement["running_delta"])
+        summary.update(movement=movement, previous_report="old")
+        self.assertIn("host opens 0 → 2 (+2)", REPORT["render"](summary, "test", "raw"))
+
+    def test_partial_open_count_is_not_a_complete_delta(self):
+        rows = [row("one"), row("two")]
+        names = [r["function"] for r in rows]
+        opens = [{"function": "one", "opened": "1", "failure": ""}]
+        old, old_summary = REPORT["open_checkpoint"](rows, names, opens)
+        new, summary = REPORT["open_checkpoint"](rows, names, opens + [dict(opens[0], function="two")])
+        _, movement = REPORT["compare_rounds"](new, summary, old, old_summary)
+        self.assertIsNone(movement["host_opened_before"])
+        self.assertIsNone(movement["host_opened_delta"])
+
+    def test_host_open_rejects_noncanonical_or_failed_candidates(self):
+        rows = [row("candidate"), row("failed", "entry", "unsupported")]
+        good = {"function": "candidate", "opened": "1", "failure": ""}
+        for opens in ([good, good], [dict(good, function="failed")],
+                      [dict(good, function="foreign")], [dict(good, opened="unknown")],
+                      [dict(good, opened="0")]):
+            with self.assertRaises(ValueError):
+                REPORT["open_checkpoint"](rows, ["candidate", "failed"], opens)
+
     def test_stock_admission_stops_at_pending_substitution(self):
         rows = [row("loaded"), row("rejected"), row("not_tested"),
                 row("compiler_failed", "codegen", "bad_register")]

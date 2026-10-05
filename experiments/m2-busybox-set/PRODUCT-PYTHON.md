@@ -205,3 +205,21 @@ The kernel/image is not rebuilt by M2, and no deleted generator is restored,
 copied or called. The later typed-export section fix is C++; its Python
 changes are test fixtures. No product Python reappearance was observed in
 these inspected updates.
+
+The typed-export host-open pair (`5ad7828e`) finds **0/82** deleted paths
+present; raw `results/m2-unified-export-open-20261005/{python-start,report/python}/`.
+M2 consumes the completed R/I compiler tables and repeats the retained C
+libbpf opener on I's exact emitted objects. Python joins diagnostic logs and
+TSV tables; the C audit source is copied whole from its committed version,
+then compiled normally. The reporter's new `open` stage and complete-audit
+delta supply no admission or execution credit. No source/IR regex producer,
+ELF rewriting or removed generator is restored, copied or invoked. The
+inspected runtime preparation change only adds a C++ pass invocation;
+product Python reappearance was not found in these updates.
+
+R's completed `46662a6d` typed-export round was then measured independently:
+1,031 rows, 784 objects opened, unchanged compiler and open counts. Its
+restoration snapshot also finds **0/82** paths; raw
+`results/m2-unified-export-open-20261005/r-current/report/python/`.
+The same committed C opener was used without regeneration of provider code.
+Admission/publication/BusyBox execution remain unmeasured for both rounds.

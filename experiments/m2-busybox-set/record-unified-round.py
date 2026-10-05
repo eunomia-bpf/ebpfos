@@ -15,7 +15,7 @@ from guest_results import enabled_from_log
 
 ROOT = LANE.parents[1]
 
-STAGES = ("extract", "entry", "slot", "lower", "entry_abi", "codegen", "link", "load",
+STAGES = ("extract", "entry", "slot", "lower", "entry_abi", "codegen", "link", "open", "load",
           "substitute", "workload")
 
 
@@ -130,7 +130,7 @@ def compare_rounds(outcomes, summary, previous, previous_summary):
         if any(row.get("pending_stage") == "build" for row in rows):
             return None
         return {row["function"] for row in rows if not row["first_failure_stage"] or
-                row["first_failure_stage"] in ("load", "substitute", "workload")}
+                row["first_failure_stage"] in ("open", "load", "substitute", "workload")}
     old_candidates, new_candidates = candidates(previous), candidates(outcomes)
     comparable = old_candidates is not None and new_candidates is not None
     movement = {"changed_functions": len(changes),
@@ -153,6 +153,14 @@ def compare_rounds(outcomes, summary, previous, previous_summary):
     movement.update(stock_loaded_before=old_stock, stock_loaded_after=new_stock,
                     stock_loaded_delta=new_stock - old_stock
                     if old_stock is not None and new_stock is not None else None)
+    def complete_open_count(item):
+        if item.get("pending_build") or item.get("pending_open"):
+            return None
+        return item.get("host_opened")
+    old_open, new_open = complete_open_count(previous_summary), complete_open_count(summary)
+    movement.update(host_opened_before=old_open, host_opened_after=new_open,
+                    host_opened_delta=new_open - old_open
+                    if old_open is not None and new_open is not None else None)
     return changes, movement
 
 
@@ -180,6 +188,34 @@ def checkpoint(rows, names):
                       "pending_build": len(names) - len(rows),
                       "pending_guest": sum(r["pending_stage"] == "load" for r in outcomes),
                       "clusters": failure_clusters(outcomes)}
+
+
+def open_checkpoint(rows, names, opens):
+    """Record libbpf host diagnostics; an opened object still needs stock load."""
+    outcomes, summary = checkpoint(rows, names)
+    candidates = {row["function"]: row for row in outcomes
+                  if row["pending_stage"] == "load"}
+    for row in candidates.values():
+        row["pending_stage"] = "open"
+    seen = set()
+    for opened in opens:
+        name = opened["function"]
+        if name in seen or name not in candidates:
+            raise ValueError("host open has duplicate or noncandidate function: " + name)
+        seen.add(name)
+        row = candidates[name]
+        if opened["opened"] == "1":
+            row["pending_stage"] = "load"
+        elif opened["opened"] == "0" and opened["failure"]:
+            row.update(first_failure_stage="open", first_failure=opened["failure"],
+                       detail=opened.get("detail", ""), pending_stage="")
+        else:
+            raise ValueError("host open needs a verdict and rejection class: " + name)
+    summary.update(host_opened=sum(r["pending_stage"] == "load" for r in outcomes),
+                   pending_open=sum(r["pending_stage"] == "open" for r in outcomes),
+                   pending_guest=sum(r["pending_stage"] == "load" for r in outcomes),
+                   clusters=failure_clusters(outcomes))
+    return outcomes, summary
 
 
 def stock_checkpoint(rows, names, loads, log):
@@ -279,6 +315,7 @@ def summarize(rows, names, log):
 
 def render(summary, revision, raw):
     checkpoint_label = ("Stock-load checkpoint only." if "stock_loaded" in summary
+                        else "Host-open checkpoint only." if "host_opened" in summary
                         else "Compiler checkpoint only.")
     headline = ("**End-to-end running: not yet measured.** " + checkpoint_label
                 if summary["running"] is None else
@@ -302,6 +339,7 @@ def render(summary, revision, raw):
     if summary["running"] is None:
         for key, label, reason in (
                 ("pending_build", "Pending build", "No compiler outcome yet"),
+                ("pending_open", "Pending host open", "Compiler candidate; no libbpf open outcome"),
                 ("pending_guest", "Pending guest", "Compiler candidate; no guest outcome"),
                 ("pending_substitution", "Pending substitution", "Stock loaded; not yet substituted")):
             if summary.get(key):
@@ -317,8 +355,11 @@ def render(summary, revision, raw):
     if summary["running"] is None:
         evidence = ("Stock loads measured; substitution and execution are unmeasured."
                     if "stock_loaded" in summary else
+                    "Host open is not stock-verifier admission or execution."
+                    if "host_opened" in summary else
                     "Admission and execution are unmeasured.")
-        label = "Stock-load checkpoint" if "stock_loaded" in summary else "Compiler checkpoint"
+        label = ("Stock-load checkpoint" if "stock_loaded" in summary else
+                 "Host-open checkpoint" if "host_opened" in summary else "Compiler checkpoint")
         lines += ["", f"{label} `{revision}`; raw `{raw}`. "
                   "No completed KVM BusyBox oracle. " + evidence]
     else:
@@ -341,8 +382,11 @@ def render(summary, revision, raw):
         stock = (f"stock loads {movement['stock_loaded_before']} → {movement['stock_loaded_after']} "
                  f"({movement['stock_loaded_delta']:+d}); "
                  if movement.get("stock_loaded_delta") is not None else "")
+        opened = (f"host opens {movement['host_opened_before']} → {movement['host_opened_after']} "
+                  f"({movement['host_opened_delta']:+d}); "
+                  if movement.get("host_opened_delta") is not None else "")
         lines += ["", f"Compared with `{summary['previous_report']}`: compiler candidates {compiler}; "
-                  f"{stock}running {running}. Changed known first outcomes {movement['changed_functions']}; "
+                  f"{opened}{stock}running {running}. Changed known first outcomes {movement['changed_functions']}; "
                   f"roots pending comparison {movement.get('pending_comparison', 0)}; "
                   f"raw `{raw}/changes.tsv`."]
     snapshot = summary.get("python_restoration")
@@ -381,18 +425,26 @@ def main():
                         help="checkpoint TSV: function, accepted (0/1), failure, detail")
     parser.add_argument("--stock-log", type=Path,
                         help="completed four-vCPU stock-load guest log")
+    parser.add_argument("--host-opens", type=Path,
+                        help="host diagnostic TSV: function, opened (0/1), failure, detail")
     parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     if bool(args.cut_functions) != bool(args.cut_bindings):
         parser.error("--cut-functions and --cut-bindings are used together")
     if bool(args.stock_loads) != bool(args.stock_log) or (args.stock_loads and not args.checkpoint):
         parser.error("--stock-loads and --stock-log require --checkpoint and each other")
+    if args.host_opens and (not args.checkpoint or args.stock_loads):
+        parser.error("--host-opens requires --checkpoint without --stock-loads")
     _, names = selection()
     with (args.outcomes or args.build).open(newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     if args.build:
         rows = build_outcomes(rows)
-    if args.stock_loads:
+    if args.host_opens:
+        with args.host_opens.open(newline="") as stream:
+            outcomes, summary = open_checkpoint(rows, names, csv.DictReader(stream, delimiter="\t"))
+        summary["host_open_table"] = str(args.host_opens.resolve())
+    elif args.stock_loads:
         with args.stock_loads.open(newline="") as stream:
             outcomes, summary = stock_checkpoint(
                 rows, names, csv.DictReader(stream, delimiter="\t"),
