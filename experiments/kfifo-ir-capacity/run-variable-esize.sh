@@ -62,7 +62,7 @@ if "$result/extract" "$result/unbounded-esize.ll" kfifo_variable_esize \
 	printf 'unbounded element size unexpectedly accepted\n' >&2
 	exit 1
 fi
-rg -q 'unbounded or zero element size at call site' \
+grep -q 'unbounded or zero element size at call site' \
 	"$result/unbounded-esize.log"
 sha256sum "$result/analysis-wrapper.ll" "$result/wrapper.ll" \
 	"$result/layout.bpf.o" "$result/checked/binding-plan.json" \

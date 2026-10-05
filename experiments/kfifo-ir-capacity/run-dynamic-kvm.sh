@@ -84,11 +84,11 @@ llvm-link-19 -S "$result/wrapper.ll" "$result/method.ll" \
 	-o "$result/linked.ll"
 opt-19 -inline-threshold=10000 -inline-cold-callsite-threshold=10000 \
 	-passes='default<O2>' -S "$result/linked.ll" -o "$result/final.ll"
-if rg -q 'call.*@__kfifo_init' "$result/final.ll"; then
+if grep -q 'call.*@__kfifo_init' "$result/final.ll"; then
 	printf 'source init call remained after lowering\n' >&2
 	exit 1
 fi
-rg -q 'llvm.ctlz' "$result/final.ll"
+grep -q 'llvm.ctlz' "$result/final.ll"
 llc-19 -march=bpf -filetype=obj "$result/final.ll" \
 	-o "$result/dynamic.raw.o" > "$result/codegen.log" 2>&1
 llvm-objcopy-19 --remove-section=.export_symbol \
@@ -136,5 +136,5 @@ printf 'qemu_status=%s\nbinding_mode=%s\n' "$qemu_status" \
 	"$binding_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
-rg -q 'KFIFO_DYNAMIC_EXEC_PASS sizes=2 calls=2 map_checks=2' \
+grep -q 'KFIFO_DYNAMIC_EXEC_PASS sizes=2 calls=2 map_checks=2' \
 	"$result/console.log"

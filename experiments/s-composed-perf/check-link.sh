@@ -40,7 +40,7 @@ if "$out/link" --root "$out/caller.bc" --provider "$out/bad.ll" --out "$out/bad.
   echo 'ABI mismatch unexpectedly linked' >&2
   exit 1
 fi
-rg -q 'incompatible compiled call ABI' "$out/bad.log"
+grep -q 'incompatible compiled call ABI' "$out/bad.log"
 echo "S_LINK_HOST_PASS $out"
 # Importing s_mix introduces s_leaf from an earlier provider. LLVM's
 # one-pass OnlyNeeded linking alone would leave that declaration unresolved.
@@ -67,7 +67,7 @@ if "$out/link" --root "$out/caller.bc" --provider "$out/callee.bc" --provider "$
   echo 'Ambiguous compiled definition unexpectedly linked' >&2
   exit 1
 fi
-rg -q 'ambiguous compiled definition' "$out/ambiguous.log"
+grep -q 'ambiguous compiled definition' "$out/ambiguous.log"
 echo "S_TRANSITIVE_HOST_PASS $out"
 # One provider can satisfy several declarations in a single LinkOnlyNeeded
 # operation. The second declaration must receive the same ABI validation.
@@ -90,5 +90,5 @@ if "$out/link" --root "$out/collision-root.bc" --provider "$out/collision-provid
   echo 'Secondary ABI mismatch unexpectedly linked' >&2
   exit 1
 fi
-rg -q 'incompatible compiled call ABI: s_leaf' "$out/collision.log"
+grep -q 'incompatible compiled call ABI: s_leaf' "$out/collision.log"
 echo "S_MULTI_IMPORT_HOST_PASS $out"

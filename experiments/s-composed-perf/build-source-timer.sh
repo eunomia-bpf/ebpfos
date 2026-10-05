@@ -38,7 +38,7 @@ if [ -n "${S_ABI_PLUGIN:-}" ]; then
 fi
 if ! llc -mtriple=bpf -mcpu=v3 -filetype=obj "$out/final.bc" -o "$out/source-direct.o" \
     > "$out/llc.log" 2>&1; then
-  rg -q 'Not supported instr: <MCInst 26>' "$out/llc.log"
+  grep -q 'Not supported instr: <MCInst 26>' "$out/llc.log"
   llc -mtriple=bpf -mcpu=v3 -filetype=asm "$out/final.bc" -o "$out/source-direct.s" \
     > "$out/assembly.log" 2>&1
   python3 - "$root" "$out/source-direct.s" <<'PY'

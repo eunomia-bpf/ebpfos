@@ -21,11 +21,11 @@ llvm-extract-"$llvm" --func=__kfifo_init -S "$method_ir" -o "$result/method.ll"
 llvm-link-"$llvm" -S "$result/wrapper.ll" "$result/method.ll" -o "$result/linked.ll"
 opt-"$llvm" -inline-threshold=10000 -passes='default<O2>' -S \
 	"$result/linked.ll" -o "$result/final.ll"
-if rg -q 'call.*@__kfifo_init' "$result/final.ll"; then
+if grep -q 'call.*@__kfifo_init' "$result/final.ll"; then
 	printf 'source method was not inlined\n' >&2
 	exit 1
 fi
-if rg -q 'bsrl|bsrq' "$result/final.ll"; then
+if grep -q 'bsrl|bsrq' "$result/final.ll"; then
 	printf 'x86 bit-scan asm remains in BPF IR\n' >&2
 	exit 1
 fi

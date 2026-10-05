@@ -86,18 +86,18 @@ printf 'qemu_status=%s\nmapping_mode=%s\n' "$qemu_status" \
 cat "$result/summary.txt"
 if [ "$mapping_mode" = correct ]; then
 	test "$qemu_status" -eq 1
-	rg -q 'KFIFO_DYNAMIC_MIGRATE_EXEC_PASS loads=3 migrations=2 calls=68 map_checks=38 sizes=2' \
+	grep -q 'KFIFO_DYNAMIC_MIGRATE_EXEC_PASS loads=3 migrations=2 calls=68 map_checks=38 sizes=2' \
 		"$result/console.log"
 elif [ "$mapping_mode" = layout ]; then
 	test "$qemu_status" -eq 1
-	rg -q 'KFIFO_DYNAMIC_MIGRATE_EXEC_PASS loads=2 migrations=1 calls=44 map_checks=24 sizes=1' \
+	grep -q 'KFIFO_DYNAMIC_MIGRATE_EXEC_PASS loads=2 migrations=1 calls=44 map_checks=24 sizes=1' \
 		"$result/console.log"
 elif [ "$mapping_mode" = layout_swap ]; then
 	test "$qemu_status" -eq 3
-	rg -q 'KFIFO_DYNAMIC_MIGRATE_RETURN_MISMATCH size=32 op=2' \
+	grep -q 'KFIFO_DYNAMIC_MIGRATE_RETURN_MISMATCH size=32 op=2' \
 		"$result/console.log"
 else
 	test "$qemu_status" -eq 3
-	rg -q 'KFIFO_DYNAMIC_MIGRATE_RETURN_MISMATCH size=16 op=2' \
+	grep -q 'KFIFO_DYNAMIC_MIGRATE_RETURN_MISMATCH size=16 op=2' \
 		"$result/console.log"
 fi

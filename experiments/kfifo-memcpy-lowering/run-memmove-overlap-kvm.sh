@@ -30,16 +30,16 @@ clang-19 -target bpf -O2 -g $source_flag -S -emit-llvm \
 	"$root/experiments/kfifo-memcpy-lowering/memmove_overlap.bpf.c" \
 	-o "$result/original.ll"
 if [ "$source_mode" = stack ]; then
-	rg -q 'call void @llvm.memcpy' "$result/original.ll"
+	grep -q 'call void @llvm.memcpy' "$result/original.ll"
 	copy_pass=expand-dynamic-memcpy
 else
-	rg -q 'call void @llvm.memmove' "$result/original.ll"
+	grep -q 'call void @llvm.memmove' "$result/original.ll"
 	copy_pass=expand-dynamic-memmove
 fi
 opt-19 -load-pass-plugin="$result/expand_memcpy.so" \
 	-passes="$copy_pass" -S "$result/original.ll" \
 	-o "$result/expanded.ll"
-if rg -q 'call void @llvm.memmove|call void @llvm.memcpy' "$result/expanded.ll"; then
+if grep -q 'call void @llvm.memmove|call void @llvm.memcpy' "$result/expanded.ll"; then
 	printf 'dynamic copy intrinsic remained after lowering\n' >&2
 	exit 1
 fi

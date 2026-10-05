@@ -35,7 +35,7 @@ status=$?
 set -e
 printf '%s\n' "$status" > "$result/qemu-exit.txt"
 test "$status" -eq 0
-rg -q '^NATIVE_DRAIN_PASS first=A second=B entries=2 waited=1' "$result/console.log"
-rg -q '^NATIVE_STATE_ROLLBACK_PASS buffered=1 restored=B gates=3' "$result/console.log"
-rg -q '^S_NATIVE_DRAIN_GUEST_EXIT=0' "$result/console.log"
+grep -q '^NATIVE_DRAIN_PASS first=A second=B entries=2 waited=1' "$result/console.log"
+grep -q '^NATIVE_STATE_ROLLBACK_PASS buffered=1 restored=B gates=3' "$result/console.log"
+grep -q '^S_NATIVE_DRAIN_GUEST_EXIT=0' "$result/console.log"
 printf 'S_NATIVE_DRAIN_KVM_PASS console=%s\n' "$result/console.log"

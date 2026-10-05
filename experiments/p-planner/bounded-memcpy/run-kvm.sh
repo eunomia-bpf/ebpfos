@@ -35,11 +35,11 @@ Path(sys.argv[2]).write_text(source.replace(attribute, attribute + ' alwaysinlin
 PY
 opt-18 -passes='always-inline,default<O2>,globaldce' -S \
 	"$result/inline.ll" -o "$result/final.ll"
-if rg -q 'call.*@mpi_read_buffer' "$result/final.ll"; then
+if grep -q 'call.*@mpi_read_buffer' "$result/final.ll"; then
 	printf 'source method was not inlined\n' >&2
 	exit 1
 fi
-if rg -q 'call.*@llvm.memcpy' "$result/final.ll"; then
+if grep -q 'call.*@llvm.memcpy' "$result/final.ll"; then
 	printf 'dynamic memcpy remains in BPF IR\n' >&2
 	exit 1
 fi

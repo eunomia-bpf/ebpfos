@@ -99,7 +99,7 @@ opt-19 -load-pass-plugin="$source_result/memcpy/expand_memcpy.so" \
 opt-19 -load-pass-plugin="$source_result/memcpy/expand_memcpy.so" \
 	-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
 	-o "$result/final.ll"
-if rg -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy|call void @llvm.memmove' \
+if grep -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy|call void @llvm.memmove' \
 	"$result/final.ll"; then
 	printf 'source or copy call remained after lowering\n' >&2
 	exit 1
@@ -156,18 +156,18 @@ printf 'qemu_status=%s\nmethod_mode=%s\n' "$qemu_status" \
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
 if [ "$method_mode" = init ]; then
-	rg -q 'KFIFO_VARIABLE_ESIZE_INIT_PASS methods=1 variants=4 calls=4 map_checks=4' \
+	grep -q 'KFIFO_VARIABLE_ESIZE_INIT_PASS methods=1 variants=4 calls=4 map_checks=4' \
 		"$result/console.log"
 elif [ "$method_mode" = specialized ]; then
-	rg -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
-	rg -q 'R7 unbounded memory access' "$result/console.log"
+	grep -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
+	grep -q 'R7 unbounded memory access' "$result/console.log"
 elif [ "$method_mode" = init_in ]; then
-	rg -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
-	rg -q 'R5 unbounded memory access' "$result/console.log"
+	grep -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
+	grep -q 'R5 unbounded memory access' "$result/console.log"
 elif [ "$method_mode" = init_out ]; then
-	rg -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
-	rg -q 'R6 unbounded memory access' "$result/console.log"
+	grep -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
+	grep -q 'R6 unbounded memory access' "$result/console.log"
 else
-	rg -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
-	rg -q 'R5 unbounded memory access' "$result/console.log"
+	grep -q 'KFIFO_VARIABLE_ESIZE_LOAD_REJECT' "$result/console.log"
+	grep -q 'R5 unbounded memory access' "$result/console.log"
 fi

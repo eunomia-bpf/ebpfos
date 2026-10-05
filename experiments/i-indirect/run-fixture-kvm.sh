@@ -53,6 +53,6 @@ timeout 120 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 1024M \
 status=$?
 set -e
 printf 'qemu_status=%s\n' "$status" > "$out/status.txt"
-rg 'INDIRECT_' "$out/guest.log"
-rg -q 'INDIRECT_FIXTURE_PASS' "$out/guest.log"
-rg -q 'INDIRECT_GUEST_EXIT 0' "$out/guest.log"
+grep 'INDIRECT_' "$out/guest.log"
+grep -q 'INDIRECT_FIXTURE_PASS' "$out/guest.log"
+grep -q 'INDIRECT_GUEST_EXIT 0' "$out/guest.log"

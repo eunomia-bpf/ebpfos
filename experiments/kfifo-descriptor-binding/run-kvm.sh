@@ -147,7 +147,7 @@ opt-19 -load-pass-plugin="$source_result/memcpy/expand_memcpy.so" \
 opt-19 -load-pass-plugin="$source_result/memcpy/expand_memcpy.so" \
 	-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
 	-o "$result/final.ll"
-if rg -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy|call void @llvm.memmove' \
+if grep -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy|call void @llvm.memmove' \
 	"$result/final.ll"; then
 	printf 'source or copy calls remained after lowering\n' >&2
 	exit 1
@@ -212,16 +212,16 @@ if [ "$binding_target" = data ] && [ "$scalar_binding_mode" = correct ] &&
 	[ "$state_layout" != v6 ]; then
 	test "$qemu_status" -eq 1
 	if [ "$state_layout" = v5 ]; then
-		rg -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=19 map_checks=13 esize=2' \
+		grep -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=19 map_checks=13 esize=2' \
 			"$result/console.log"
 	elif [ "$instance_mode" = multi ]; then
-		rg -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=6 map_checks=10 instances=2' \
+		grep -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=6 map_checks=10 instances=2' \
 			"$result/console.log"
 	else
-		rg -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6' \
+		grep -q 'KFIFO_PERSISTENT_EXEC_PASS methods=3 calls=8 map_checks=6' \
 			"$result/console.log"
 	fi
 else
 	test "$qemu_status" -eq 3
-	rg -q 'KFIFO_PERSISTENT_STATE_MISMATCH' "$result/console.log"
+	grep -q 'KFIFO_PERSISTENT_STATE_MISMATCH' "$result/console.log"
 fi

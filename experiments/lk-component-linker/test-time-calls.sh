@@ -35,7 +35,7 @@ if "$root/.build/lk-component-linker/time-calls" --input "$build/linked.bc" \
   echo 'absent call unexpectedly instrumented' >&2
   exit 1
 fi
-rg -q 'no matching source call sites' "$build/invalid.log"
+grep -q 'no matching source call sites' "$build/invalid.log"
 python3 - "$build" <<'PY'
 import re, sys
 from pathlib import Path

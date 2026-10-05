@@ -52,7 +52,7 @@ PY
 			printf 'short target unexpectedly accepted\n' >&2
 			exit 1
 		fi
-		rg -q 'required 32 bytes, found 16' "$result/short-generator.log"
+		grep -q 'required 32 bytes, found 16' "$result/short-generator.log"
 	fi
 done
 
@@ -86,14 +86,14 @@ if "$result/extract" "$result/unbounded.ll" kfifo_dynamic \
 	printf 'unbounded size unexpectedly accepted\n' >&2
 	exit 1
 fi
-rg -q 'unbounded byte extent at call site' "$result/unbounded.log"
+grep -q 'unbounded byte extent at call site' "$result/unbounded.log"
 
 if "$result/extract" "$full/wrapper.ll" kfifo_lifecycle \
 	__kfifo_init state 36 > "$result/wrong-offset.log" 2>&1; then
 	printf 'wrong state offset unexpectedly accepted\n' >&2
 	exit 1
 fi
-rg -q 'buffer does not trace to map value at expected offset' \
+grep -q 'buffer does not trace to map value at expected offset' \
 	"$result/wrong-offset.log"
 sha256sum "$full/wrapper.ll" "$short/wrapper.ll" \
 	"$result/dynamic.ll" "$result/unbounded.ll" \

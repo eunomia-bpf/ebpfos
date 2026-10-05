@@ -35,7 +35,7 @@ opt-19 -inline-threshold=10000 -passes='default<O2>' -S \
 opt-19 -load-pass-plugin="$result/compiler/expand_memcpy.so" \
 	-passes=expand-dynamic-memcpy -S "$result/inlined.ll" \
 	-o "$result/final.ll"
-if rg -q 'call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy' \
+if grep -q 'call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy' \
 	"$result/final.ll"; then
 	printf 'source calls or dynamic memcpy remained after lowering\n' >&2
 	exit 1

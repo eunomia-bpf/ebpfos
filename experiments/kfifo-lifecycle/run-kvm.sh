@@ -197,18 +197,18 @@ if { [ "$map_flag" = -DMAP_BACKED ] && [ "$size_mode" != dispatch256map ]; } || 
 	opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 		-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
 		-o "$result/final.ll"
-	if rg -q 'call void @llvm.memmove' "$result/final.ll"; then
+	if grep -q 'call void @llvm.memmove' "$result/final.ll"; then
 		printf 'dynamic memmove remained after lowering\n' >&2
 		exit 1
 	fi
 fi
-if rg -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy' \
+if grep -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy' \
 	"$result/final.ll"; then
 	printf 'source calls or dynamic memcpy remained after lowering\n' >&2
 	exit 1
 fi
 if [ "$size_mode" = dynamic ]; then
-	rg -q 'ctlz' "$result/final.ll"
+	grep -q 'ctlz' "$result/final.ll"
 fi
 set +e
 llc-19 -march=bpf -filetype=obj "$result/final.ll" \
@@ -222,11 +222,11 @@ if [ "$codegen_status" -ne 0 ]; then
 		> "$result/identity.txt"
 	cat "$result/summary.txt"
 	if [ "$size_mode" = dispatch256 ] && \
-		rg -q 'BPF stack limit is exceeded' "$result/codegen.log"; then
+		grep -q 'BPF stack limit is exceeded' "$result/codegen.log"; then
 		exit 0
 	fi
 	if [ "$size_mode" = dispatch256map ] && \
-		rg -q "built-in function 'memmove' is not supported" "$result/codegen.log"; then
+		grep -q "built-in function 'memmove' is not supported" "$result/codegen.log"; then
 		exit 0
 	fi
 	cat "$result/codegen.log" >&2
@@ -269,7 +269,7 @@ if [ "$size_mode" = persistent16migratev2 ] || \
 	opt-19 -load-pass-plugin="$result/memcpy/expand_memcpy.so" \
 		-passes=expand-dynamic-memmove -S "$result/pre-memmove-v2.ll" \
 		-o "$result/final-v2.ll"
-	if rg -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy|call void @llvm.memmove' \
+	if grep -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy|call void @llvm.memmove' \
 		"$result/final-v2.ll"; then
 		printf 'source or copy calls remained in v2\n' >&2
 		exit 1

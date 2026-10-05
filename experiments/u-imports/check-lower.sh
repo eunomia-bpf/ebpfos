@@ -16,9 +16,9 @@ obj="$out/eventfd/eventfd.o"
 llvm-nm -u "$obj" > "$out/undefined.txt"
 "$root/kernel/tools/bpf/bpftool/bpftool" btf dump file "$obj" format raw \
   > "$out/object-btf.txt"
-rg -q ' U bpf_ebpfos_import_fget$' "$out/undefined.txt"
-rg -q "FUNC 'bpf_ebpfos_import_fget'" "$out/object-btf.txt"
-if rg -q "FUNC 'fget' .*linkage=extern" "$out/object-btf.txt"; then
+grep -q ' U bpf_ebpfos_import_fget$' "$out/undefined.txt"
+grep -q "FUNC 'bpf_ebpfos_import_fget'" "$out/object-btf.txt"
+if grep -q "FUNC 'fget' .*linkage=extern" "$out/object-btf.txt"; then
   echo 'stale fget BTF declaration' >&2
   exit 1
 fi

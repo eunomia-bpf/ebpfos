@@ -95,7 +95,7 @@ opt-19 -load-pass-plugin="$source_result/memcpy/expand_memcpy.so" \
 opt-19 -load-pass-plugin="$source_result/memcpy/expand_memcpy.so" \
 	-passes=expand-dynamic-memmove -S "$result/pre-memmove.ll" \
 	-o "$result/final.ll"
-if rg -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy|call void @llvm.memmove' \
+if grep -q 'call.*@__kfifo_init|call.*@__kfifo_in|call.*@__kfifo_out|call void @llvm.memcpy|call void @llvm.memmove' \
 	"$result/final.ll"; then
 	printf 'source or copy call remained after lowering\n' >&2
 	exit 1
@@ -151,5 +151,5 @@ printf 'qemu_status=%s\nlayout_mode=%s\n' "$qemu_status" \
 	"$layout_mode" >> "$result/summary.txt"
 cat "$result/summary.txt"
 test "$qemu_status" -eq 1
-rg -q 'KFIFO_DYNAMIC_LIFECYCLE_EXEC_PASS methods=3 sizes=2 calls=58 map_checks=58 full_empty_wrap=2' \
+grep -q 'KFIFO_DYNAMIC_LIFECYCLE_EXEC_PASS methods=3 sizes=2 calls=58 map_checks=58 full_empty_wrap=2' \
 	"$result/console.log"

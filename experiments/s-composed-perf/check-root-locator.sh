@@ -47,6 +47,6 @@ status=$?
 set -e
 printf '%s\n' "$status" > "$result/qemu-exit.txt"
 test "$status" -eq 0
-rg -q '^FUNCTION_ROUTE_PASS ' "$result/console.log"
-rg -q '^S_ROOT_LOCATOR_GUEST_EXIT=0' "$result/console.log"
+grep -q '^FUNCTION_ROUTE_PASS ' "$result/console.log"
+grep -q '^S_ROOT_LOCATOR_GUEST_EXIT=0' "$result/console.log"
 printf 'S_ROOT_LOCATOR_KVM_PASS console=%s\n' "$result/console.log"

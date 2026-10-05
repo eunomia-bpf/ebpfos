@@ -81,14 +81,14 @@ qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2G \
 guest=$!
 trap 'kill "$guest" 2>/dev/null || true' EXIT HUP INT TERM
 for second in $(seq 1 120); do
-  if rg -q '^LK_GUEST_RC=' "$run/console.log"; then break; fi
+  if grep -q '^LK_GUEST_RC=' "$run/console.log"; then break; fi
   if ! kill -0 "$guest" 2>/dev/null; then break; fi
   sleep 1
 done
 kill "$guest" 2>/dev/null || true
 wait "$guest" 2>/dev/null || true
 trap - EXIT HUP INT TERM
-rg -q '^LK_DONE' "$run/console.log"
-rg -q '^LK_CPUS 4' "$run/console.log"
-rg -q '^LK_GUEST_RC=0' "$run/console.log"
+grep -q '^LK_DONE' "$run/console.log"
+grep -q '^LK_CPUS 4' "$run/console.log"
+grep -q '^LK_GUEST_RC=0' "$run/console.log"
 echo "LK_KVM_PASS $run"

@@ -84,8 +84,8 @@ rc=$?
 set -e
 printf '%s\n' "$rc" > "$run/qemu-exit.txt"
 test "$rc" -eq 0
-rg -q '^S_CPUS 4' "$run/console.log"
-rg -q '^S_GRAPH_END' "$run/console.log"
+grep -q '^S_CPUS 4' "$run/console.log"
+grep -q '^S_GRAPH_END' "$run/console.log"
 python3 - "$run" <<'PY'
 import base64, gzip, re, sys
 from pathlib import Path
@@ -98,5 +98,5 @@ for label in ('overrun', 'commit overrun', 'dropped events'):
     if len(values) != 4 or any(map(int, values)):
         raise SystemExit(f'trace loss {label}: {values}')
 PY
-rg -q '^S_MEASURE_RC=0' "$run/console.log"
+grep -q '^S_MEASURE_RC=0' "$run/console.log"
 echo "S_KVM_PASS $run"

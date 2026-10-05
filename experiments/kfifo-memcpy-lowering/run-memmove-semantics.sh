@@ -12,11 +12,11 @@ clang++-19 -std=c++17 -fPIC -shared -O2 \
 clang-19 -O0 -Xclang -disable-O0-optnone -S -emit-llvm \
 	"$root/experiments/kfifo-memcpy-lowering/memmove_semantics.c" \
 	-o "$result/original.ll"
-rg -q 'call void @llvm.memmove' "$result/original.ll"
+grep -q 'call void @llvm.memmove' "$result/original.ll"
 opt-19 -load-pass-plugin="$result/expand_memcpy.so" \
 	-passes=expand-dynamic-memmove -S "$result/original.ll" \
 	-o "$result/expanded.ll"
-if rg -q 'call void @llvm.memmove' "$result/expanded.ll"; then
+if grep -q 'call void @llvm.memmove' "$result/expanded.ll"; then
 	printf 'dynamic memmove remained\n' >&2
 	exit 1
 fi

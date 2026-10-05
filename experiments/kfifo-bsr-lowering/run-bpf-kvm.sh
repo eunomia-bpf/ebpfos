@@ -28,11 +28,11 @@ llvm-link-19 -S "$result/wrapper.ll" "$result/method.ll" \
 	-o "$result/linked.ll"
 opt-19 -inline-threshold=10000 -passes='default<O2>' -S \
 	"$result/linked.ll" -o "$result/final.ll"
-if rg -q 'call.*@__kfifo_init' "$result/final.ll"; then
+if grep -q 'call.*@__kfifo_init' "$result/final.ll"; then
 	printf 'source method was not inlined\n' >&2
 	exit 1
 fi
-rg -q 'ctlz' "$result/final.ll"
+grep -q 'ctlz' "$result/final.ll"
 llc-19 -march=bpf -filetype=obj "$result/final.ll" \
 	-o "$work/root/opt/kfifo/init.bpf.o"
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \

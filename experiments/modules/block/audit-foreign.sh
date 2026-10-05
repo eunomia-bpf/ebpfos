@@ -21,7 +21,7 @@ EBPFOS_FOREIGN_CONTRACT="$root/experiments/modules/block/foreign-contract.tsv" \
   > "$out/lowering.log" 2>&1
 rc=$?
 set -e
-rg '^foreign-handles: unmapped' "$out/lowering.log" \
+grep '^foreign-handles: unmapped' "$out/lowering.log" \
   > "$out/unmapped.txt" || true
 printf 'brd_foreign_audit front_end=0 lowering=%s unresolved_kinds=%s raw=%s\n' \
   "$rc" "$(wc -l < "$out/unmapped.txt")" "$out"
