@@ -22,8 +22,10 @@
 - Four-vCPU KVM: sixteen live pipe buffers migrate 40→48 bytes at G quiesce;
   epochs 1/2/3 publish/rollback. Normal rollback and fault after eight entries
   each restore 14 native bytes; workload and guest statuses zero.
-- Latest raw: `results/m3-pointer-alias-20261005/`: typedef ops-pointer
-  registration regression fixed; canonical manifest byte-identical, all deltas zero.
+- Latest raw: `results/m3-field-version-20261005/`: C++ field consumer checks
+  ownership versions with shared BTF model; stale versions now emit no declarations.
+  Same unified-unit inputs retain 395 field rows / 160 programs byte for byte.
+  Latest census: `results/m3-pointer-alias-20261005/`, all manifest deltas zero.
   Latest KVM: `results/m3-tag-contract-20261005/kvm/`.
   Earlier port: `results/m3-cpp-port-20261005/`. Reused builds in `.build/`.
   Reproduction and complete comparison: README.md and CPP-PORT.md.

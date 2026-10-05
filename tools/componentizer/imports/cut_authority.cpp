@@ -16,6 +16,7 @@
 #include <string>
 #include <tuple>
 #include <vector>
+#include "../../ownership/btf_model.h"
 
 struct import {
 	char *name;
@@ -225,10 +226,14 @@ static bool contains_id(const std::string &list, unsigned id)
 	return false;
 }
 
-static int emit_fields(const struct btf *btf, const char *functions_path,
+static int emit_fields(const struct btf *btf, const char *image_path, const char *functions_path,
 		       const char *ownership_path, const char *output_path,
 		       const char *program_type, const char *load_dir)
 {
+	e2::BtfModel model(image_path, e2::elfPointerSize(image_path));
+	std::map<std::string, std::set<std::string>> versions;
+	for (const auto &[name, layouts] : model.layouts)
+		for (const auto &layout : layouts) versions[name].insert(layout.version);
 	std::filesystem::path directory;
 	if (load_dir) {
 		directory = load_dir;
@@ -290,6 +295,7 @@ static int emit_fields(const struct btf *btf, const char *functions_path,
 		unsigned bits;
 		if (row.size() != header.size()) return 1;
 		if (row[status] != "single_source_candidate" || row[owner].empty() ||
+		    versions[row[object_type]] != std::set<std::string>{row[version]} ||
 		    row[owner] != row[candidate] ||
 		    row[owner] != "struct:" + row[object_type] ||
 		    row[sources_column].find(',') != std::string::npos ||
@@ -560,7 +566,7 @@ int main(int argc, char **argv)
 		fprintf(stderr, "source_fallback_edges=%zu\n", targets.size());
 	}
 	for (size_t i = 0; i < unique; i++) free(imports[i].name);
-	if (ownership_path && emit_fields(btf, functions_path, ownership_path,
+	if (ownership_path && emit_fields(btf, argv[1], functions_path, ownership_path,
 					fields_path, program_type, field_load_dir)) return 1;
 	free(imports); free(line); btf__free(btf);
 	fclose(manifest); fclose(output); fclose(report);

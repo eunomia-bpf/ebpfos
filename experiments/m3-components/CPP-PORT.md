@@ -226,3 +226,39 @@ This static correction claims no new execution or unified running gain.
 Latest real four-vCPU migration evidence remains
 `results/m3-tag-contract-20261005/kvm/`: 16 live buffers and normal/fault
 rollback. Arena compatibility provides isolation, not graph verification.
+
+## Field consumer version binding (2026-10-05)
+
+Lane U's C++ field-declaration consumer checked struct/member BTF IDs, names
+and scalar spans but copied M3's `type_version` without validating it.
+The real Clang BTF regression reproduced stale ownership metadata producing
+a declaration with an invalid version. The consumer now uses the shared
+libbpf `BtfModel` and requires exactly one layout hash equal to the supplied
+version before emitting a field candidate. Thus a change elsewhere in the
+struct cannot silently reuse ownership from an earlier type version.
+Ambiguous versions emit no declarations. This check binds candidate evidence
+to the layout; it does not prove exclusive ownership or synchronization.
+
+```sh
+sh tools/componentizer/imports/build-cut-register.sh .build/m3-cpp-port/cut-authority
+python3 tools/ownership/test_field_version_consumer.py \
+  .build/m3-cpp-port .build/m3-cpp-port/cut-authority
+```
+
+The matching fixture still emits one field; its stale-version variant moves
+from **one declaration to zero**. On the pinned canonical image and current
+unified unit inventory filtered to all 1,031 BusyBox names, old and new C++
+consumers emit **395 rows for 160 programs, byte-identical**, including the
+loader's numeric declarations. These inputs differ from U's earlier inventory
+with 307 rows / 142 programs; that difference is not credited to this fix.
+The shared model's array-offset comparisons also use explicitly unsigned
+positive strides so the consumer builds under its existing `-Werror` flags.
+
+Latest whole-IR census remains **1,605 components**, **584/1,031 BusyBox
+assignments**, **17,083 typed imports** plus **213 unresolved**, and **9,708
+ownership rows**. All count deltas are zero; no new compiler admission or
+composed running gain is claimed. Raw regression, before/after builds and
+identical-input comparison: `results/m3-field-version-20261005/`.
+Latest four-vCPU migration remains `results/m3-tag-contract-20261005/kvm/`:
+16 live buffers and normal/fault rollback. Arena compatibility provides
+isolation, not verification of the migrated graph.

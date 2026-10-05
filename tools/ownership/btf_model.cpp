@@ -308,8 +308,8 @@ std::set<std::tuple<std::string,std::string,uint32_t>> BtfModel::atOffset(
     auto id=resolve(f.id); auto *t=type(id);
     if(!f.width && btf_is_array(t)) {
       auto stride=size(btf_array(t)->type); auto count=btf_array(t)->nelems;
-      if(stride>0 && count && f.bits+stride*8*count<=uint64_t(l.size)*8 &&
-         offset>=f.bits && offset<f.bits+stride*8*count && (offset-f.bits)%(stride*8)==0)
+      if(stride>0 && count && f.bits+uint64_t(stride)*8*count<=uint64_t(l.size)*8 &&
+         offset>=f.bits && offset<f.bits+uint64_t(stride)*8*count && (offset-f.bits)%(stride*8)==0)
         result.emplace(f.name,f.type,0);
     }
   }
