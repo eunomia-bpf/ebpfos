@@ -47,3 +47,22 @@ Compiler checkpoint `ce362c672ea3`; raw `results/m2-unified-followup-20261005/re
 Full classes and per-function outcomes: `results/m2-unified-followup-20261005/report/summary.json`, `results/m2-unified-followup-20261005/report/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 
+## Restoration reporting update to ce362c672ea3
+
+Same frozen compiler table; restored-path flags now accompany every report. No new compiler or execution result.
+
+**End-to-end running: not yet measured.** Compiler checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| link | LLVM ERROR: indirect fault entry must return integer status (524) | 524 |
+| codegen | LLVM ERROR: Not supported instr: <MCInst 26> (386); call_argument_limit (27); register_constraint_output:{cx} (13); … | 464 |
+| entry | native_btf_function_count_0 (18); native_argument_count (16); native_parameter_type (4); … | 42 |
+| Pending guest | Compiler candidate; no guest outcome | 1 |
+
+Compiler checkpoint `ce362c672ea3`; raw `results/m2-unified-next-20261005/report`. No completed KVM BusyBox oracle; admission and execution are unmeasured.
+
+**Python restoration flag:** 82/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-next-20261005/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-next-20261005/report/summary.json`, `results/m2-unified-next-20261005/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+

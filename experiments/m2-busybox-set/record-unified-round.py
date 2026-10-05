@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 from canonical import LANE, selection
 from guest_results import enabled_from_log
@@ -16,6 +17,19 @@ ROOT = LANE.parents[1]
 
 STAGES = ("extract", "entry", "lower", "codegen", "link", "load",
           "substitute", "workload")
+
+
+def python_snapshot(out):
+    """Attach a reporting snapshot; its failure never blocks measurement."""
+    try:
+        result = subprocess.run(
+            [sys.executable, str(LANE / "report-python-restoration.py"),
+             "--out", str(out / "python")], capture_output=True, text=True)
+        if result.returncode:
+            return {"error": result.stderr.strip() or f"exit {result.returncode}"}
+        return json.loads(result.stdout)
+    except (OSError, ValueError) as error:
+        return {"error": str(error)}
 
 
 def build_outcomes(rows):
@@ -192,6 +206,15 @@ def render(summary, revision, raw):
                   f"compiled calls {summary['compiled_calls']}/{summary['trace_calls']}{share}; "
                   f"first divergence {summary['first_divergence']}. "
                   f"Workload oracle {'passed' if summary['workload_ok'] else 'failed'}."]
+    snapshot = summary.get("python_restoration")
+    if snapshot is not None:
+        if "error" in snapshot:
+            lines += ["", f"Python restoration snapshot unavailable; see `{raw}/summary.json`. Measurement retained."]
+        else:
+            flag = "**Python restoration flag:**" if snapshot["present"] else "Python restoration snapshot:"
+            lines += ["", f"{flag} {snapshot['present']}/{snapshot['removed_python_paths']} "
+                      "deleted paths present. Presence does not establish product use; "
+                      f"raw `{raw}/python/restored.tsv`."]
     lines += [f"Full classes and per-function outcomes: `{raw}/summary.json`, `{raw}/end-to-end.tsv`.",
               "Arena compat provides isolation, not verification."]
     return "\n".join(lines) + "\n"
@@ -225,6 +248,7 @@ def main():
     summary.update(revision=revision,
                    guest_log=str(args.guest_log.resolve()) if args.guest_log else None)
     args.out.mkdir(parents=True, exist_ok=True)
+    summary["python_restoration"] = python_snapshot(args.out)
     with (args.out / "end-to-end.tsv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=outcomes[0], delimiter="\t", lineterminator="\n")
         writer.writeheader()

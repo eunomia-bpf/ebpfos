@@ -69,3 +69,22 @@ raw `results/m2-unified-restoration-20261005/python/`. The full unified
 compiler table now has 524 link failures, 464 codegen failures, 42 entry
 failures and one object pending guest load. No admission or execution count
 is inferred from that object.
+
+## Restoration captured at `659bebb4`
+
+The next initial snapshot captured all **82/82** cleanup paths present in
+their original checkout locations: 65 implementation names and 17 test
+names. Raw path list: `results/m2-unified-next-20261005/python/restored.tsv`.
+These include restored code producers:
+
+| Restored path | Observed code production |
+| --- | --- |
+| `tools/componentizer/function_route/entry.py` | `build_entry()` parses source IR with regex and constructs an entry |
+| `runtime/generate_native_objects.py` | `generate()` emits native C accessors and BPF declarations |
+| `tools/componentizer/whole_kernel/normalize_btf_ext.py` | `normalize()` rewrites ELF BTF.ext data |
+
+This is a reappearance flag, not evidence that R's unified driver invoked
+these files. Its imports remain standard-library orchestration only. M2
+neither imports the restored generators nor deletes another lane's files.
+Every measurement now attaches its own non-gating restoration snapshot;
+snapshot errors do not suppress the compiler or execution result.

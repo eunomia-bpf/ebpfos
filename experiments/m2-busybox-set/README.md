@@ -88,3 +88,6 @@ the orchestration-only replacement. A host entry inspection is not a round.
 `report-python-restoration.py --out results/m2-ROUND/python` reports cleanup
 paths that have reappeared in the checkout. It reads git paths and filesystem
 presence, never source or IR, and does not gate compilation or execution.
+Each `record-unified-round.py` report now records that snapshot under its
+own `python/` directory and flags restored paths in the rendered round. A
+snapshot failure is reported alongside the measurement without blocking it.

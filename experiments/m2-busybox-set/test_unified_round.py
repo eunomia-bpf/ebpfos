@@ -4,6 +4,7 @@
 from pathlib import Path
 import runpy
 import unittest
+from unittest.mock import patch
 
 REPORT = runpy.run_path(str(Path(__file__).with_name("record-unified-round.py")))
 LOG = """smp: Brought up 1 node, 4 CPUs
@@ -143,6 +144,19 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertEqual([r["first_failure"] for r in outcomes], reasons)
         self.assertEqual({c["failure"]: c["functions"] for c in summary["clusters"]},
                          {"register_constraint_output:{cx}": 2, "call_argument_limit": 2})
+        self.assertIsNone(summary["running"])
+
+    def test_python_restoration_flag_does_not_assign_execution_or_product_use(self):
+        _, summary = REPORT["checkpoint"]([row("candidate")], ["candidate"])
+        summary["python_restoration"] = {"present": 82, "removed_python_paths": 82}
+        text = REPORT["render"](summary, "fixture", "raw")
+        self.assertIn("End-to-end running: not yet measured", text)
+        self.assertIn("Python restoration flag", text)
+        self.assertIn("Presence does not establish product use", text)
+        with patch("subprocess.run", side_effect=OSError("report command unavailable")):
+            summary["python_restoration"] = REPORT["python_snapshot"](Path("raw"))
+        text = REPORT["render"](summary, "fixture", "raw")
+        self.assertIn("Measurement retained", text)
         self.assertIsNone(summary["running"])
 
 
