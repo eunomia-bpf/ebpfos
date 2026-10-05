@@ -4,6 +4,57 @@ The unified cohort driver is documented in [UNIFIED.md](UNIFIED.md). It runs
 C++ compiler passes and records outcomes; it generates no product code in
 Python. Its new direct-entry execution result is currently unmeasured.
 
+## Typed export integration contract
+
+The coordinator's current requirement is a native typed export, not the
+context/u32 export used by the earlier scalar experiment. I's LLVM passes
+emit `ebpfos_function_entry` with the source's actual native LLVM argument and
+result types and ABI attributes. Its BTF FUNC and `ebpfos.route.entry`
+metadata identify that export. Private-call ABI packing must preserve it.
+
+`ebpfos-route-publish-entry` adds a separate `ebpfos_program` in
+`fentry/<native-function>` solely to present unknown native arguments to the
+stock tracing verifier. Load with that matching native BTF FUNC ID and never
+attach it. The load entry decodes the stock argument layout, directly calls
+the typed export, and returns zero; it does not publish or stage a native
+result. L1 must select the verified typed export within this program and call
+it using its actual C signature, with the published epoch, invocation count
+and stock run scope held across the call. Calling the load entry is not this
+native-entry interface. L1 must reject an ABI or argument-authority mismatch;
+verification of the load entry is not authority for stronger native inputs.
+
+The compiler's native binding pass calls the following L1 lease API:
+
+```c
+int ebpfos_component_typed_enter(struct ebpfos_executor_root_slot *slot,
+    u64 role, u32 native_func_id, struct ebpfos_component_call *call,
+    void **typed_entry);
+int ebpfos_component_typed_exit(struct ebpfos_component_call *call);
+```
+
+`call` is opaque to generated code; its size comes from matching binary BTF
+and its L1 layout has eight-byte alignment. Enter returns zero only after
+selecting a compatible, stock-verified typed export and acquiring the full
+invocation scope. A failed enter calls no program and releases its resources.
+Exit returns zero for a successful typed result, a negative fault after
+releasing the scope, or one to retain the same epoch/scope and call the same
+typed export again for a resumable step. The compiler uses the actual LLVM
+function type and native ABI attributes for that call, with no argument or
+result tuple. This API is implemented in the compiler against a host service
+mock; its L1 implementation and KVM execution are still outstanding.
+`native_func_id` is filled by standard kernel `resolve_btfids` in `.BTF_ids`,
+so it names the final image, not the earlier compiler input image.
+
+The native result remains the typed return value. A dispatch miss calls the
+ordinary `void bpf_ebpfos_component_fault(s32 error)` service, which records
+fault status separately in the current L1 invocation. Zero/void on that path
+is an unwind placeholder, never a successful native result. No result kfunc
+is needed by the typed export. Native replay after earlier effects can
+duplicate them and does not establish a safe composed result. The current
+context-marshalling implementation and result service described below are
+an intermediate implementation, not completion of this contract. The typed
+export selection, fault service and real KVM integration remain outstanding.
+
 `include/ebpfos_runtime.h` is a userspace control API. Register each stable
 object handle with a contract and schema, then replace its 1..N-program package
 with `ebpfos_runtime_replace`. The registry mirrors the published epoch for

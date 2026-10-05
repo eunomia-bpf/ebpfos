@@ -116,3 +116,36 @@ the existing compile unit. LLVM's BTF backend reads that list for function
 argument names; omitting it produced a real kernel `Invalid arg#1` BTF load
 failure. The slot test reads the actual BPF object's BTF through libbpf to
 check the generated context parameter, rather than inspecting IR text.
+
+
+`route_publish.cpp` / `ebpfos-route-publish-entry` retain the native typed
+export and add a separate stock fentry admission root, `ebpfos_program`.
+The pass reads binary BTF with libbpf, verifies the logical argument word
+layout against the actual LLVM ABI, decodes scalar, pointer and by-value
+arguments, and directly calls the unchanged native export. Memory-passed,
+variadic and unsupported layouts fail explicitly. The load entry returns
+zero and provides no result transport. Preserve `ebpfos_function_entry`,
+`ebpfos_program` and `ebpfos_entry_license` during internalization. JSON
+reports both the load entry and `typed_entry`; the latter is what the native
+slot must call. The integration contract is in
+[the runtime README](../../../runtime/README.md#typed-export-integration-contract).
+
+`test_route_publish.py` executes the emitted entries as host diagnostics and
+reads the actual BPF object's binary BTF. Its four tests cover a wide result,
+void and pointer results, a by-value pair, native argument extension, and
+retained BTF argument names. Host checks do not claim stock admission or KVM
+execution.
+
+
+`route_binding.cpp` / `ebpfos-route-native-binding` emits the native binding
+inside normal Clang compilation (`EBPFOS_ROUTE_TYPED_NATIVE=1`, after the
+entry plugin). It replaces direct and address-taken references with an
+entry of the same actual native type, preserves the original body for counted
+fallback, and calls a published typed export between L1 enter/exit services.
+It carries no argument or result tuple. The opaque call size and service
+prototypes come from binary BTF; the final native function ID uses normal
+kernel `.BTF_ids` resolution. An exit requesting a bounded step repeats the
+same typed call with the same lease. The four host tests exercise direct and
+address-taken calls, wide/void/pointer/aggregate results, re-entry, separate
+fault status and ordinary Clang plugin emission. The L1 lease API in the
+runtime README must land before these native bindings can execute in KVM.

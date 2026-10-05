@@ -1,0 +1,164 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Native call-site binding. L1 owns the lease, not argument/result conversion.
+#include "route_btf.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "llvm/Transforms/Utils/ValueMapper.h"
+#include <cstdlib>
+using namespace llvm;
+namespace {
+static void renameDebug(Function &function) {
+  auto *old=function.getSubprogram();if (!old) return;
+  auto clone=old->clone();
+  clone->replaceOperandWith(2,MDString::get(function.getContext(),function.getName()));
+  clone->replaceLinkageName(MDString::get(function.getContext(),function.getName()));
+  auto *fresh=MDNode::replaceWithDistinct(std::move(clone));
+  ValueToValueMapTy values;values.MD()[old].reset(fresh);function.setSubprogram(fresh);
+  for (auto &instruction:instructions(function)) RemapInstruction(&instruction,values,RF_IgnoreMissingLocals);
+  if (auto *nodes=old->getRawRetainedNodes())
+    fresh->replaceRetainedNodes(cast<MDTuple>(MapMetadata(nodes,values,RF_IgnoreMissingLocals)));
+}
+static void bridgeDebug(Module &module,Function &bridge,DISubprogram *source) {
+  if (!source) return;
+  DIBuilder debug(module,true);
+  auto *sp=debug.createFunction(source->getScope(),bridge.getName(),bridge.getName(),source->getFile(),
+    source->getLine(),source->getType(),source->getScopeLine(),source->getFlags(),
+    DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized);
+  sp->replaceUnit(source->getUnit());bridge.setSubprogram(sp);
+  auto types=source->getType()->getTypeArray();
+  for (unsigned i=1;i<types.size();i++) if (auto *type=dyn_cast_or_null<DIType>(types[i]))
+    debug.createParameterVariable(sp,"arg"+std::to_string(i-1),i,source->getFile(),source->getLine(),type,true);
+  for (auto &instruction:instructions(bridge))
+    instruction.setDebugLoc(DILocation::get(module.getContext(),source->getLine(),0,sp));
+  debug.finalizeSubprogram(sp);debug.finalize();
+}
+static GlobalVariable *global(Module &module,Type *type,StringRef name,Constant *initial) {
+  if (module.getNamedValue(name)) report_fatal_error("typed_binding_symbol_already_exists");
+  auto *value=new GlobalVariable(module,type,false,GlobalValue::ExternalLinkage,initial,name);
+  value->setDSOLocal(true);return value;
+}
+static bool service(ebpfos::BTF &btf,StringRef name,std::initializer_list<unsigned> kinds) {
+  auto ids=btf.find(BTF_KIND_FUNC,name);
+  if (ids.size()!=1) return false;
+  auto *prototype=btf.type(btf.type(ids.front())->type);
+  if (!prototype || !btf_is_func_proto(prototype) || btf_vlen(prototype)!=kinds.size() ||
+      btf.scalarSize(prototype->type)!=4) return false;
+  unsigned i=0;
+  for (auto kind:kinds) {
+    auto *type=btf.type(btf.strip(btf_params(prototype)[i++].type));
+    if (!type || btf_kind(type)!=kind) return false;
+    if (kind==BTF_KIND_INT && type->size!=(i==2 ? 8u : 4u)) return false;
+  }
+  return true;
+}
+struct NativeBinding : PassInfoMixin<NativeBinding> {
+  bool automatic=false;
+  explicit NativeBinding(bool value=false):automatic(value) {}
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    auto *records=module.getNamedMetadata("ebpfos.route.entries");
+    if (!records || !records->getNumOperands()) return PreservedAnalyses::all();
+    const char *path=std::getenv("EBPFOS_ROUTE_BTF");
+    if (!path) report_fatal_error("typed_binding_requires_matching_btf");
+    ebpfos::BTF btf(path);if (!btf.data) report_fatal_error(Twine(btf.error));
+    auto scopes=btf.find(BTF_KIND_STRUCT,"ebpfos_component_call");
+    if (scopes.size()!=1 || !btf.type(scopes.front())->size)
+      report_fatal_error("typed_binding_l1_call_scope_missing");
+    if (!service(btf,"ebpfos_component_typed_enter",{BTF_KIND_PTR,BTF_KIND_INT,BTF_KIND_INT,BTF_KIND_PTR,BTF_KIND_PTR}) ||
+        !service(btf,"ebpfos_component_typed_exit",{BTF_KIND_PTR}))
+      report_fatal_error("typed_binding_l1_service_signature_missing");
+    auto &context=module.getContext();auto *pointer=PointerType::getUnqual(context);
+    auto *word=Type::getInt64Ty(context);auto *status=Type::getInt32Ty(context);
+    auto *storage=ArrayType::get(Type::getInt8Ty(context),btf.type(scopes.front())->size);
+    auto enter=module.getOrInsertFunction("ebpfos_component_typed_enter",
+      FunctionType::get(status,{pointer,word,status,pointer,pointer},false));
+    auto exit=module.getOrInsertFunction("ebpfos_component_typed_exit",FunctionType::get(status,{pointer},false));
+    json::Object report;
+    for (auto *record:records->operands()) {
+      auto *exportName=cast<MDString>(record->getOperand(1));
+      auto *logical=cast<MDString>(record->getOperand(2));
+      auto *entry=module.getFunction(exportName->getString());
+      auto *original=module.getFunction(logical->getString());
+      if (!entry || !original || original->isDeclaration()) report_fatal_error("typed_binding_source_missing");
+      auto sourceName=logical->getString().str();auto suffix=ebpfos::digest(sourceName);
+      auto *slot=global(module,pointer,"ebpfos_slot_"+suffix,ConstantPointerNull::get(pointer));
+      auto *compiled=global(module,word,"ebpfos_compiled_"+suffix,ConstantInt::get(word,0));
+      auto *fallback=global(module,word,"ebpfos_fallback_"+suffix,ConstantInt::get(word,0));
+      // Standard resolve_btfids fills this against the final instrumented image.
+      // A BTF ID from an earlier image must never type a live invocation.
+      auto *nativeId=global(module,status,"__BTF_ID__func__"+sourceName+"__"+suffix,ConstantInt::get(status,0));
+      nativeId->setSection(".BTF_ids");nativeId->setAlignment(Align(4));nativeId->setExternallyInitialized(true);
+      appendToCompilerUsed(module,{nativeId});
+      GlobalAlias::create(status,0,GlobalValue::ExternalLinkage,"ebpfos_native_btf_id_"+suffix,nativeId,&module);
+      original->setName("ebpfos_native_body_"+suffix);renameDebug(*original);
+      auto *bridge=Function::Create(entry->getFunctionType(),original->getLinkage(),sourceName,module);
+      bridge->setCallingConv(CallingConv::C);bridge->setAttributes(entry->getAttributes());
+      bridge->addFnAttr(Attribute::NoInline);bridge->setDSOLocal(true);
+      SmallVector<Value*> args;
+      for (auto &arg:bridge->args()) args.push_back(&arg);
+      auto *begin=BasicBlock::Create(context,"entry",bridge);
+      auto *run=BasicBlock::Create(context,"typed.call",bridge);
+      auto *done=BasicBlock::Create(context,"compiled",bridge);
+      auto *failed=BasicBlock::Create(context,"native.fallback",bridge);
+      IRBuilder<> builder(begin);
+      auto *scope=builder.CreateAlloca(storage,nullptr,"l1.call");scope->setAlignment(Align(8));
+      auto *target=builder.CreateAlloca(pointer,nullptr,"typed.entry");
+      auto *bound=builder.CreateLoad(pointer,slot);bound->setAtomic(AtomicOrdering::Acquire);bound->setAlignment(Align(8));
+      auto *id=builder.CreateLoad(status,nativeId);id->setVolatile(true);
+      auto *role=mdconst::extract<ConstantInt>(record->getOperand(3));
+      auto *error=builder.CreateCall(enter,{bound,ConstantInt::get(word,role->getZExtValue()),id,scope,target});
+      builder.CreateCondBr(builder.CreateICmpEQ(error,builder.getInt32(0)),run,failed);
+      builder.SetInsertPoint(run);
+      auto *call=builder.CreateCall(entry->getFunctionType(),builder.CreateLoad(pointer,target),args);
+      call->setCallingConv(CallingConv::C);call->setAttributes(entry->getAttributes());
+      auto *finish=builder.CreateCall(exit,{scope});
+      auto *switcher=builder.CreateSwitch(finish,failed,2);
+      switcher->addCase(builder.getInt32(0),done);switcher->addCase(builder.getInt32(1),run);
+      builder.SetInsertPoint(done);
+      builder.CreateAtomicRMW(AtomicRMWInst::Add,compiled,builder.getInt64(1),Align(8),AtomicOrdering::Monotonic);
+      if (bridge->getReturnType()->isVoidTy()) builder.CreateRetVoid();else builder.CreateRet(call);
+      builder.SetInsertPoint(failed);
+      builder.CreateAtomicRMW(AtomicRMWInst::Add,fallback,builder.getInt64(1),Align(8),AtomicOrdering::Monotonic);
+      auto *native=builder.CreateCall(original,args);native->setCallingConv(original->getCallingConv());
+      native->setAttributes(original->getAttributes());
+      if (bridge->getReturnType()->isVoidTy()) builder.CreateRetVoid();else builder.CreateRet(native);
+      bridgeDebug(module,*bridge,entry->getSubprogram());
+      SmallVector<CallBase*> retained;
+      for (auto *user:original->users()) if (auto *site=dyn_cast<CallBase>(user))
+        if (site->getFunction()==bridge || site->getFunction()==entry) retained.push_back(site);
+      original->replaceAllUsesWith(bridge);
+      for (auto *site:retained) site->setCalledFunction(original);
+      for (auto *user:bridge->users()) if (auto *site=dyn_cast<CallBase>(user))
+        if (site->getCalledFunction()==bridge) {
+          site->setCallingConv(CallingConv::C);site->setAttributes(bridge->getAttributes());
+        }
+      bridge->setMetadata("ebpfos.route.native_binding",record);
+      GlobalAlias::create(bridge->getFunctionType(),0,GlobalValue::ExternalLinkage,
+                          "ebpfos_native_call_"+suffix,bridge,&module);
+      report[sourceName]=json::Object{{"native_call","ebpfos_native_call_"+suffix},
+        {"slot","ebpfos_slot_"+suffix},{"compiled","ebpfos_compiled_"+suffix},
+        {"fallback","ebpfos_fallback_"+suffix},{"native_btf_id","ebpfos_native_btf_id_"+suffix},
+        {"native_body",original->getName()},{"scope_bytes",storage->getNumElements()}};
+    }
+    if (verifyModule(module,&errs())) report_fatal_error("typed_binding_invalid_ir");
+    if (!automatic) outs()<<json::Value(std::move(report))<<'\n';
+    return PreservedAnalyses::none();
+  }
+};
+}
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION,"ebpfos-route-binding",LLVM_VERSION_STRING,[](PassBuilder &builder) {
+    builder.registerPipelineStartEPCallback([](ModulePassManager &pm,OptimizationLevel) {
+      auto *enabled=std::getenv("EBPFOS_ROUTE_TYPED_NATIVE");
+      if (enabled && StringRef(enabled)=="1") pm.addPass(NativeBinding(true));
+    });
+    builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &pm,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name!="ebpfos-route-native-binding") return false;
+      pm.addPass(NativeBinding());return true;
+    });
+  }};
+}

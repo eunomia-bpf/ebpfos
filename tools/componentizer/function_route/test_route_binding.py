@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Execute compiler-produced typed bindings against a host L1 service mock."""
+import ctypes
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[3]
+SOURCE = r'''
+#include <stdint.h>
+struct ebpfos_component_call { struct ebpfos_component_call *previous; int fault; };
+struct ebpfos_component_call *active;
+int repeat, enter_count, exit_count, fault_mode;
+int ebpfos_component_typed_enter(void *slot, uint64_t role, uint32_t id,
+                                 struct ebpfos_component_call *call, void **entry) {
+    enter_count++;
+    if (!slot) return -2;
+    if (id != 7) return -71;
+    call->previous = active; call->fault = 0; active = call; *entry = slot; return 0;
+}
+int ebpfos_component_typed_exit(struct ebpfos_component_call *call) {
+    exit_count++;
+    if (!call->fault && repeat > 0) { repeat--; return 1; }
+    active = call->previous; return call->fault;
+}
+void bpf_ebpfos_component_fault(int error) { if (active) active->fault = error; }
+__attribute__((noinline)) long wide(long n) { return n - 20; }
+long caller(long n) { return wide(n); }
+long (*address_taken)(long) = wide;
+long compiled_wide(long n) { if (fault_mode) bpf_ebpfos_component_fault(-14); return n - 20; }
+long observed;
+__attribute__((noinline)) void effect(long n) { observed = n; }
+void compiled_effect(long n) { observed = n; }
+__attribute__((noinline)) int *pointer(int *p) { return p; }
+int *compiled_pointer(int *p) { return p; }
+struct pair { unsigned long first, second; };
+__attribute__((noinline)) struct pair aggregate(struct pair p) {
+    p.first++; p.second--; return p;
+}
+struct pair compiled_aggregate(struct pair p) { p.first++; p.second--; return p; }
+'''
+
+
+def run(*args, **kwargs):
+    return subprocess.run(list(map(str, args)), check=True, capture_output=True, text=True, **kwargs)
+
+
+class BindingTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(prefix='route-binding-')
+        cls.work = Path(cls.tmp.name)
+        cls.plugins = Path(os.environ.get('ROUTE_PLUGIN_DIR', ROOT / '.build/i-indirect'))
+        (cls.work / 'source.c').write_text(SOURCE)
+        run('clang', '-O1', '-g', '-fPIC', '-emit-llvm', '-c', cls.work / 'source.c', '-o', cls.work / 'source.bc')
+        run('clang', '-O1', '-g', '-c', cls.work / 'source.c', '-o', cls.work / 'source.o')
+        run('pahole', '-J', cls.work / 'source.o')
+        cls.env = {**os.environ, 'EBPFOS_ROUTE_BTF': str(cls.work / 'source.o'),
+                   'EBPFOS_ROUTE_NATIVE_ABI': str(cls.work / 'source.bc')}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def emit(self, name):
+        env = {**self.env, 'EBPFOS_ROUTE_SYMBOL': name}
+        output = self.work / (name + '-' + self._testMethodName + '.bc')
+        run('opt', '-load-pass-plugin=' + str(self.plugins / 'route_entry.so'),
+            '-passes=ebpfos-route-entry,verify', self.work / 'source.bc', '-o', output, env=env)
+        result = run('opt', '-load-pass-plugin=' + str(self.plugins / 'route_binding.so'),
+                     '-passes=ebpfos-route-native-binding,verify', output, '-o', output, env=env)
+        run('opt', '-load-pass-plugin=' + str(self.plugins / 'route_entry.so'),
+            '-passes=ebpfos-route-validate-entry,verify', '-disable-output', output, env=env)
+        run('clang', '-shared', '-fPIC', output, '-o', output.with_suffix('.so'))
+        lib = ctypes.CDLL(str(output.with_suffix('.so')))
+        info = json.loads(result.stdout)[name]
+        ctypes.c_uint32.in_dll(lib, info['native_btf_id']).value = 7
+        return lib, info
+
+    def bind(self, lib, info, callback):
+        ctypes.c_void_p.in_dll(lib, info['slot']).value = ctypes.cast(getattr(lib, callback), ctypes.c_void_p).value
+
+    def test_wide_values_direct_and_address_taken_calls_and_reentry(self):
+        lib, info = self.emit('wide')
+        call = getattr(lib, info['native_call'])
+        call.argtypes, call.restype = [ctypes.c_long], ctypes.c_long
+        lib.caller.argtypes, lib.caller.restype = call.argtypes, call.restype
+        indirect = ctypes.CFUNCTYPE(ctypes.c_long, ctypes.c_long).in_dll(lib, 'address_taken')
+        for bound in (False, True):
+            if bound:
+                self.bind(lib, info, 'compiled_wide')
+            for n in (6, -1, 1 << 42):
+                for fn in (call, lib.caller, indirect):
+                    self.assertEqual(fn(n), n - 20)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 9)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 9)
+        ctypes.c_int.in_dll(lib, 'repeat').value = 2
+        before = ctypes.c_int.in_dll(lib, 'exit_count').value
+        self.assertEqual(call(77), 57)
+        self.assertEqual(ctypes.c_int.in_dll(lib, 'exit_count').value - before, 3)
+        self.assertEqual(ctypes.c_void_p.in_dll(lib, 'active').value, None)
+
+    def test_legitimate_negative_result_is_distinct_from_fault_status(self):
+        lib, info = self.emit('wide')
+        call = getattr(lib, info['native_call'])
+        call.argtypes, call.restype = [ctypes.c_long], ctypes.c_long
+        self.bind(lib, info, 'compiled_wide')
+        self.assertEqual(call(6), -14)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 1)
+        ctypes.c_int.in_dll(lib, 'fault_mode').value = 1
+        self.assertEqual(call(6), -14)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 1)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 1)
+        self.assertEqual(ctypes.c_void_p.in_dll(lib, 'active').value, None)
+        ctypes.c_uint32.in_dll(lib, info['native_btf_id']).value = 9
+        self.assertEqual(call(6), -14)
+        self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 2)
+
+    def test_void_pointer_and_aggregate_results_use_actual_native_abi(self):
+        lib, info = self.emit('effect')
+        self.bind(lib, info, 'compiled_effect')
+        call = getattr(lib, info['native_call'])
+        call.argtypes, call.restype = [ctypes.c_long], None
+        call(1 << 41)
+        self.assertEqual(ctypes.c_long.in_dll(lib, 'observed').value, 1 << 41)
+        lib, info = self.emit('pointer')
+        self.bind(lib, info, 'compiled_pointer')
+        call = getattr(lib, info['native_call'])
+        call.argtypes, call.restype = [ctypes.POINTER(ctypes.c_int)], ctypes.c_void_p
+        value = ctypes.c_int(43)
+        self.assertEqual(call(ctypes.byref(value)), ctypes.addressof(value))
+        class Pair(ctypes.Structure):
+            _fields_ = [('first', ctypes.c_ulong), ('second', ctypes.c_ulong)]
+        lib, info = self.emit('aggregate')
+        self.bind(lib, info, 'compiled_aggregate')
+        call = getattr(lib, info['native_call'])
+        call.argtypes, call.restype = [Pair], Pair
+        result = call(Pair(1 << 40, 99))
+        self.assertEqual((result.first, result.second), ((1 << 40) + 1, 98))
+
+    def test_native_binding_emits_in_normal_clang_pipeline(self):
+        (self.work / 'cohort').write_text('wide\n')
+        env = {**self.env, 'EBPFOS_ROUTE_COHORT': str(self.work / 'cohort'),
+               'EBPFOS_ROUTE_EMIT': '1', 'EBPFOS_ROUTE_TYPED_NATIVE': '1'}
+        run('clang', '-O1', '-g', '-fPIC', '-emit-llvm', '-c',
+            '-fpass-plugin=' + str(self.plugins / 'route_entry.so'),
+            '-fpass-plugin=' + str(self.plugins / 'route_binding.so'),
+            self.work / 'source.c', '-o', self.work / 'automatic.bc', env=env)
+        run('opt', '-load-pass-plugin=' + str(self.plugins / 'route_entry.so'),
+            '-passes=ebpfos-route-validate-entry,verify', '-disable-output', self.work / 'automatic.bc', env=env)
+        run('clang', '-shared', '-fPIC', self.work / 'automatic.bc', '-o', self.work / 'automatic.so')
+        lib = ctypes.CDLL(str(self.work / 'automatic.so'))
+        lib.caller.argtypes, lib.caller.restype = [ctypes.c_long], ctypes.c_long
+        self.assertEqual(lib.caller(1 << 40), (1 << 40) - 20)
+
+
+if __name__ == '__main__':
+    unittest.main()
