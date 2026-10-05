@@ -2,6 +2,7 @@
 // Give statically bounded loops the stock numeric-iterator proof boundary.
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
+#include "llvm/Transforms/InstCombine/InstCombine.h"
 
 namespace loop_iterators {
 using namespace llvm;
@@ -218,6 +219,9 @@ struct LoopIterators : PassInfoMixin<LoopIterators> {
         functions.invalidate(*function, PreservedAnalyses::none());
       }
     }
+    if (changed)
+      InstCombinePass(InstCombineOptions().setMaxIterations(4)
+                          .setVerifyFixpoint(true)).run(*function, functions);
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };

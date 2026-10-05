@@ -75,6 +75,7 @@ struct BoundOperand {
   std::string text;
   std::string reg;
   Value *value = nullptr;
+  std::string address;
 };
 
 static std::string registerText(unsigned number, unsigned bits) {
@@ -189,6 +190,11 @@ static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
     }
     const BoundOperand &operand = operands[index];
     if (modifier) {
+      if (modifier == 'a' && !operand.address.empty()) {
+        expanded += operand.address;
+        i = end;
+        continue;
+      }
       if (modifier == 'c' && operand.reg.empty() &&
           !operand.text.empty() && operand.text[0] == '$') {
         expanded += operand.text.substr(1);
@@ -1480,6 +1486,7 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
   if (!memory->getType()->isPointerTy()) return false;
   std::vector<BoundOperand> operands;
   unsigned outputs = 0, inputs = 0;
+  bool symbolic = false;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
@@ -1502,9 +1509,17 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
       bound.text = bits == 8 ? "%r10b" : bits == 16 ? "%r10w" :
                    registerText(10, bits);
     } else if (constraint.Type == InlineAsm::isInput &&
-               constraint.isIndirect && ++inputs == 1 &&
-               constraint.Codes.front() == "m") {
-      bound.text = "(%r11)";
+               ++inputs == 1) {
+      if (constraint.isIndirect && constraint.Codes.front() == "m") {
+        bound.text = "(%r11)";
+      } else if (!constraint.isIndirect && constraint.Codes.front() == "i" &&
+                 isa<Constant>(memory)) {
+        // Preserve an address immediate as an MC symbol, rather than
+        // manufacturing a register input for the source's constraint.
+        symbolic = true;
+        bound.address = "__p_lifter_address";
+        bound.text = "$" + bound.address;
+      } else return false;
     } else {
       return false;
     }
@@ -1516,7 +1531,17 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registerInfo;
   std::unique_ptr<MCInstrInfo> instructionInfo;
-  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+  bool addressMatches = !symbolic;
+  auto inspect = [&](const MCInst &inst, const MCInstrInfo &,
+                     const MCRegisterInfo &, MCContext &,
+                     const MCSubtargetInfo &, const Target &) {
+    if (!symbolic || inst.getNumOperands() != 6 ||
+        !inst.getOperand(4).isExpr()) return;
+    auto *symbol = dyn_cast<MCSymbolRefExpr>(inst.getOperand(4).getExpr());
+    addressMatches = symbol &&
+        symbol->getSymbol().getName() == "__p_lifter_address";
+  };
+  if (!parse(expanded, instructions, registerInfo, instructionInfo, inspect) ||
       instructions.size() != 1)
     return false;
   const MCInst &instruction = instructions.front();
@@ -1529,14 +1554,15 @@ static bool liftMemoryLoad(CallBase *call, InlineAsm *assembly,
           (bits == 8 ? "R10B" : bits == 16 ? "R10W" :
            bits == 32 ? "R10D" : "R10") ||
       !instruction.getOperand(1).isReg() ||
-      StringRef(registerInfo->getName(instruction.getOperand(1).getReg())) !=
-          "R11" ||
+      (symbolic ? instruction.getOperand(1).getReg() != 0 :
+       StringRef(registerInfo->getName(instruction.getOperand(1).getReg())) != "R11") ||
       !instruction.getOperand(2).isImm() ||
       instruction.getOperand(2).getImm() != 1 ||
       !instruction.getOperand(3).isReg() ||
       instruction.getOperand(3).getReg() != 0 ||
-      !instruction.getOperand(4).isImm() ||
-      instruction.getOperand(4).getImm() != 0 ||
+      !addressMatches || (!symbolic &&
+       (!instruction.getOperand(4).isImm() ||
+        instruction.getOperand(4).getImm() != 0)) ||
       !instruction.getOperand(5).isReg() ||
       StringRef(registerInfo->getName(instruction.getOperand(5).getReg())) !=
           "GS")

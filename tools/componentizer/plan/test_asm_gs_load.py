@@ -2,7 +2,6 @@
 """Compare MC-lifted per-CPU MOV loads with native x86 GS loads."""
 from pathlib import Path
 import os
-import re
 import subprocess
 import tempfile
 
@@ -43,6 +42,44 @@ u64 read_offset(void) {
   asm volatile("movq %%gs:%1, %0" : "=r"(result) : "m"(this_cpu_off));
   return result;
 }
+u8 address8(void) {
+  u8 result;
+  asm volatile("movb %%gs:%a1, %0" : "=q"(result) : "i"(&byte));
+  return result;
+}
+u16 address16(void) {
+  u16 result;
+  asm volatile("movw %%gs:%a1, %0" : "=r"(result) : "i"(&half));
+  return result;
+}
+u32 address32(void) {
+  u32 result;
+  asm volatile("movl %%gs:%a1, %0" : "=r"(result) : "i"(&word));
+  return result;
+}
+u64 address64(void) {
+  u64 result;
+  asm volatile("movq %%gs:%a1, %0" : "=r"(result) : "i"(&wide));
+  return result;
+}
+struct words { u64 before, field, after; };
+struct words tuple __attribute__((section(".data..percpu")));
+u64 address_field(void) {
+  u64 result;
+  asm volatile("movq %%gs:%a1, %0" : "=r"(result) : "i"(&tuple.field));
+  return result;
+}
+extern u64 ordinary;
+u64 address_ordinary(void) {
+  u64 result;
+  asm volatile("movq %%gs:%a1, %0" : "=r"(result) : "i"(&ordinary));
+  return result;
+}
+u64 address_adjusted(void) {
+  u64 result;
+  asm volatile("movq %%gs:8+%a1, %0" : "=r"(result) : "i"(&wide));
+  return result;
+}
 u32 unknown(u32 *address) {
   u32 result;
   asm volatile("movl %%gs:%1, %0" : "=r"(result) : "m"(*address));
@@ -71,6 +108,13 @@ extern uint16_t original_read16(void), lifted_read16(void);
 extern uint32_t original_read32(void), lifted_read32(void);
 extern uint64_t original_read64(void), lifted_read64(void);
 extern uint64_t original_read_offset(void), lifted_read_offset(void);
+extern uint8_t original_address8(void), lifted_address8(void);
+extern uint16_t original_address16(void), lifted_address16(void);
+extern uint32_t original_address32(void), lifted_address32(void);
+extern uint64_t original_address64(void), lifted_address64(void);
+extern uint64_t original_address_field(void), lifted_address_field(void);
+extern struct words { uint64_t before, field, after; } tuple;
+uint64_t ordinary;
 static uintptr_t gs_base;
 void *test_this_cpu_ptr(void *offset) { return (void *)(gs_base + (uintptr_t)offset); }
 static uint64_t seed = 0x946d792dca9ff701ULL;
@@ -87,6 +131,8 @@ int main(void) {
     cell = random_word();
     if (original_read8() != lifted_read8() ||
         lifted_read8() != (uint8_t)cell) return 8;
+    if (original_address8() != lifted_address8() ||
+        lifted_address8() != (uint8_t)cell) return 13;
   }
   gs_base = (uintptr_t)&cell - (uintptr_t)&half;
   if (syscall(SYS_arch_prctl, ARCH_SET_GS, gs_base)) return 9;
@@ -94,6 +140,8 @@ int main(void) {
     cell = random_word();
     if (original_read16() != lifted_read16() ||
         lifted_read16() != (uint16_t)cell) return 10;
+    if (original_address16() != lifted_address16() ||
+        lifted_address16() != (uint16_t)cell) return 14;
   }
   gs_base = (uintptr_t)&cell - (uintptr_t)&word;
   if (syscall(SYS_arch_prctl, ARCH_SET_GS, gs_base)) return 3;
@@ -101,6 +149,8 @@ int main(void) {
     cell = random_word();
     if (original_read32() != lifted_read32() ||
         lifted_read32() != (uint32_t)cell) return 4;
+    if (original_address32() != lifted_address32() ||
+        lifted_address32() != (uint32_t)cell) return 15;
   }
   gs_base = (uintptr_t)&cell - (uintptr_t)&wide;
   if (syscall(SYS_arch_prctl, ARCH_SET_GS, gs_base)) return 5;
@@ -108,6 +158,8 @@ int main(void) {
     cell = random_word();
     if (original_read64() != lifted_read64() ||
         lifted_read64() != cell) return 6;
+    if (original_address64() != lifted_address64() ||
+        lifted_address64() != cell) return 16;
   }
   gs_base = (uintptr_t)&cell - (uintptr_t)&this_cpu_off;
   if (syscall(SYS_arch_prctl, ARCH_SET_GS, gs_base)) return 11;
@@ -116,8 +168,15 @@ int main(void) {
     if (original_read_offset() != lifted_read_offset() ||
         lifted_read_offset() != cell) return 12;
   }
+  gs_base = (uintptr_t)&cell - (uintptr_t)&tuple.field;
+  if (syscall(SYS_arch_prctl, ARCH_SET_GS, gs_base)) return 17;
+  for (unsigned i = 0; i < 100000; ++i) {
+    cell = random_word();
+    if (original_address_field() != lifted_address_field() ||
+        lifted_address_field() != cell) return 18;
+  }
   if (syscall(SYS_arch_prctl, ARCH_SET_GS, previous)) return 7;
-  puts("MOV8/16/32/64rm GS loads, including this_cpu_off: 100000 native differential inputs each");
+  puts("10 MOV8/16/32/64rm GS memory/address fixtures: 100000 native differential inputs each");
 }
 '''
 
@@ -132,49 +191,32 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        run("clang++", "-fPIC", "-shared", PASS, "-o", out / "pass.so",
-            *flags, "-Wl,-z,defs")
+        plugin = os.environ.get("P_ASM_LOAD_PLUGIN")
+        if not plugin:
+            run("clang++", "-fPIC", "-shared", PASS, "-o", out / "pass.so",
+                *flags, "-Wl,-z,defs")
+            plugin = str(out / "pass.so")
         (out / "source.c").write_text(SOURCE)
-        run("clang-18", "-O1", "-S", "-emit-llvm", "-g",
+        run("clang-18", "-O1", "-S", "-emit-llvm", "-g", "-fno-pic", "-fno-pie",
             out / "source.c", "-o", out / "source.ll")
-        original = (out / "source.ll").read_text()
-        (out / "original.ll").write_text(
-            original.replace("@read8", "@original_read8")
-                    .replace("@read16", "@original_read16")
-                    .replace("@read32", "@original_read32")
-                    .replace("@read64", "@original_read64")
-                    .replace("@read_offset", "@original_read_offset"))
+        adapter_flags = subprocess.check_output(
+            ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "irreader", "bitwriter"],
+            text=True).split()
+        run("clang++", PASS.with_name("test_asm_gs_load.cpp"), "-o", out / "adapter", *adapter_flags)
+        run(out / "adapter", "original", out / "source.ll", out / "original.bc")
         (out / "table.tsv").write_text("")
-        run("opt-18", "-load-pass-plugin=" + str(out / "pass.so"),
+        run("opt-18", "-load-pass-plugin=" + plugin,
             "-passes=p-x86-lower,verify", "-S", out / "source.ll",
             "-o", out / "lifted.ll",
             env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
-        lifted = (out / "lifted.ll").read_text()
-        for name in ("read8", "read16", "read32", "read64", "read_offset"):
-            body = re.search(rf"(?s)define\b[^\n]*@{name}\b.*?^}}", lifted,
-                             re.M).group()
-            if " asm " in body or "inttoptr (i64 154 to ptr)" not in body:
-                raise RuntimeError(name + " did not become a per-CPU load")
-        for name in ("unknown", "other_segment"):
-            body = re.search(rf"(?s)define\b[^\n]*@{name}\b.*?^}}", lifted,
-                             re.M).group()
-            if " asm sideeffect " not in body:
-                raise RuntimeError(name + " lost its provenance guard")
-        positive = re.sub(r"(?ms)^define\b[^\n]*@(unknown|other_segment)\b.*?^}",
-                          "", lifted)
-        (out / "positive.ll").write_text(positive)
-        native = positive.replace("inttoptr (i64 154 to ptr)",
-                                  "@test_this_cpu_ptr")
-        for name in ("read8", "read16", "read32", "read64", "read_offset"):
-            native = native.replace("@" + name, "@lifted_" + name)
-        native += "\ndeclare ptr @test_this_cpu_ptr(ptr)\n"
-        (out / "native-lifted.ll").write_text(native)
+        run(out / "adapter", "positive", out / "lifted.ll", out / "positive.bc")
+        run(out / "adapter", "native", out / "lifted.ll", out / "native-lifted.bc")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "original.ll", "-o", out / "original.o")
+            out / "original.bc", "-o", out / "original.o")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "native-lifted.ll", "-o", out / "lifted.o")
+            out / "native-lifted.bc", "-o", out / "lifted.o")
         run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-            out / "positive.ll", "-o", out / "lifted-bpf.o")
+            out / "positive.bc", "-o", out / "lifted-bpf.o")
         (out / "harness.c").write_text(HARNESS)
         run("clang", "-O2", "-no-pie", out / "harness.c",
             out / "original.o", out / "lifted.o", "-o", out / "compare")

@@ -11,7 +11,10 @@
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DataLayout.h"
 #include "llvm/Analysis/ScalarEvolution.h"
+#include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
+#include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
+#include "llvm/Transforms/InstCombine/InstCombine.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -2184,17 +2187,45 @@ struct Lower : PassInfoMixin<Lower> {
     for (Function &F : M) {
       if (F.isDeclaration()) continue;
       SmallVector<MemCpyInst *> dynamicCopies;
+      SmallVector<MemCpyInst *> loopCopies;
       for (Instruction &I : instructions(F))
-        if (auto *copy = dyn_cast<MemCpyInst>(&I))
-          if (!isa<ConstantInt>(copy->getLength())) dynamicCopies.push_back(copy);
-      if (dynamicCopies.empty()) continue;
+        if (auto *copy = dyn_cast<MemCpyInst>(&I)) {
+          // LLVM 18's BPF MEMCPY expansion uses the alignment as its scalar
+          // access width. BPF scalar accesses stop at eight bytes. Retain
+          // the copy and length, but request a legal width even when the
+          // source objects happen to have stronger alignment.
+          if (copy->getDestAlign().valueOrOne() > Align(8) ||
+              copy->getSourceAlign().valueOrOne() > Align(8)) {
+            copy->setDestAlignment(std::min(copy->getDestAlign().valueOrOne(), Align(8)));
+            copy->setSourceAlignment(std::min(copy->getSourceAlign().valueOrOne(), Align(8)));
+            ++changed;
+          }
+          if (auto *length = dyn_cast<ConstantInt>(copy->getLength())) {
+            // LLVM 18's BPF expander accepts at most 128 scalar stores.
+            uint64_t width = std::min(copy->getDestAlign().valueOrOne(),
+                                      copy->getSourceAlign().valueOrOne()).value();
+            if (length->getValue().ugt(128 * width)) loopCopies.push_back(copy);
+          } else dynamicCopies.push_back(copy);
+        }
       SmallVector<std::pair<MemCpyInst *, unsigned>> copies;
-      auto &SE = FAM.getResult<ScalarEvolutionAnalysis>(F);
-      for (MemCpyInst *copy : dynamicCopies) {
-        APInt maximum = SE.getUnsignedRange(SE.getSCEV(copy->getLength()))
-                             .getUnsignedMax();
-        if (!maximum.isZero() && maximum.ule(16))
-          copies.emplace_back(copy, maximum.getZExtValue());
+      if (!dynamicCopies.empty()) {
+        auto &SE = FAM.getResult<ScalarEvolutionAnalysis>(F);
+        for (MemCpyInst *copy : dynamicCopies) {
+          APInt maximum = SE.getUnsignedRange(SE.getSCEV(copy->getLength()))
+                               .getUnsignedMax();
+          if (!maximum.isZero() && maximum.ule(16))
+            copies.emplace_back(copy, maximum.getZExtValue());
+          else loopCopies.push_back(copy);
+        }
+      }
+      if (!loopCopies.empty()) {
+        auto &TTI = FAM.getResult<TargetIRAnalysis>(F);
+        for (MemCpyInst *copy : loopCopies) {
+          expandMemCpyAsLoop(copy, TTI);
+          copy->eraseFromParent();
+          ++changed;
+          errs() << "P_MEMCPY_LOOP\t" << F.getName() << '\n';
+        }
       }
       for (auto [copy, maximum] : copies) {
         for (unsigned byte = 0; byte < maximum; ++byte) {
@@ -2214,6 +2245,14 @@ struct Lower : PassInfoMixin<Lower> {
         }
         copy->eraseFromParent();
         ++changed;
+      }
+      if (!loopCopies.empty()) {
+        // Canonicalize newly generated loop/address arithmetic before the
+        // iterator analyses and the pipeline's single-iteration fixpoint
+        // check. This is compiler worklist iteration, not a verifier budget.
+        FAM.invalidate(F, PreservedAnalyses::none());
+        InstCombinePass(InstCombineOptions().setMaxIterations(4)
+                            .setVerifyFixpoint(true)).run(F, FAM);
       }
     }
     errs() << "P_X86_LOWER changed=" << changed << " unmapped=" << unmapped << '\n';
