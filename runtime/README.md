@@ -160,6 +160,18 @@ test-owner measurement, separate from R's actual cohort composition.
 
 ### Binding a native typed export to a slot
 
+Kernel `a306306fe` skips empty pointer-result cleanup in scalar scopes.
+Entries with a published pointer channel retain all reference cleanup and
+transfer rules below. The full-signature API and matching-BTF **224-byte**
+opaque storage are unchanged on S's measured image. Forty positive stock
+loads, five negative cases, pointer ownership, steps/faults, concurrent typed
+calls, drain and rebind pass in four-vCPU KVM. Averaged HPET ABBA context
+medians are **54.92/50.15 → 43.20/42.37 ns**, scalar scope **11.37/10.30 →
+5.18/5.34**; global entry has no repeatable gain. Initial short samples were
+inconsistent and are retained alongside the new method. [S's report](../experiments/s-composed-perf/README.md#skip-empty-pointer-cleanup-in-scalar-scopes-2026-10-05)
+records both phases and the current cohort counts. This is a measured entry
+optimization, not an additional pointer-return admission or running function.
+
 R uses kernel `de109b8a1` for direct-global exports, or `4a73cdb32` and later
 for the checked context backend with the same native lease API. Keep the
 compiler's **native typed-export object**, not its diagnostic context/u32

@@ -714,7 +714,7 @@ static void typed_exports(void)
     puts("S_SLOT_CONTEXT_LIFECYCLE_PASS native_calls=1000 fault=EIO gate=EAGAIN epoch=24 active=0 replay=0");
     puts("S_SLOT_TYPED_SCOPE_PASS pure_global=0 opaque_global=1 context=1 active=0");
 }
-enum { TIMING_ROUNDS = 33 };
+enum { TIMING_ROUNDS = 33, TIMING_REPEATS = 8 };
 static void timing_clock(void)
 {
     FILE *file = fopen("/sys/devices/system/clocksource/clocksource0/current_clocksource", "r");
@@ -726,16 +726,21 @@ static void timing_clock(void)
 static void timing_sample(const char *name, unsigned mode, unsigned command, unsigned round, unsigned count)
 {
     timing_clock();
-    struct s_slot_sample sample = call(mode, count, command);
-    require(!sample.error && sample.checksum == (uint64_t)sample.result * count,
-            "timing batch result and error");
-    if (command == S_SLOT_SAMPLE || mode == S_SLOT_STAGE_JIT)
-        require(sample.result == s_slot_mix(sample.seed), "timing native result");
-    else if (mode != S_SLOT_STAGE_GATE)
-        require(sample.result == 1, "timing stage result");
+    uint64_t ns = 0;
+    for (unsigned repeat = 0; repeat < TIMING_REPEATS; repeat++) {
+        struct s_slot_sample sample = call(mode, count, command);
+        require(!sample.error && sample.checksum == (uint64_t)sample.result * count,
+                "timing batch result and error");
+        if (command == S_SLOT_SAMPLE || mode == S_SLOT_STAGE_JIT)
+            require(sample.result == s_slot_mix(sample.seed), "timing native result");
+        else if (mode != S_SLOT_STAGE_GATE)
+            require(sample.result == 1, "timing stage result");
+        ns += sample.ns;
+    }
     timing_clock();
-    printf("S_SLOT_BATCH mode=%s sample=%u calls=%u ns=%llu\n", name, round, count,
-           (unsigned long long)sample.ns);
+    printf("S_SLOT_BATCH mode=%s sample=%u calls=%u ns=%llu sub_batches=%u base_calls=%u\n",
+           name, round, count * TIMING_REPEATS, (unsigned long long)ns,
+           TIMING_REPEATS, count);
 }
 static void timing_linked(void)
 {
@@ -753,16 +758,21 @@ static void timing_linked(void)
         unsigned i = (round % 2 == pair) ? 0 : 1;
         unsigned count = i ? 4096 : 2048;
         unsigned key = 0;
-        struct s_slot_linked_state state = {.seed = UINT64_C(0xfedcba9812345678), .owner_pid = getpid(), .armed = 1};
+        uint64_t ns = 0;
         timing_clock();
-        require(!bpf_map_update_elem(maps[i], &key, &state, BPF_ANY), "timing linked arm");
-        syscall(SYS_getpid);
-        require(!bpf_map_lookup_elem(maps[i], &key, &state), "timing linked read");
-        require(state.runs == 1 && !state.armed &&
-                state.checksum == (uint64_t)s_slot_mix(state.seed) * count, "timing linked result");
+        for (unsigned repeat = 0; repeat < TIMING_REPEATS; repeat++) {
+            struct s_slot_linked_state state = {.seed = UINT64_C(0xfedcba9812345678), .owner_pid = getpid(), .armed = 1};
+            require(!bpf_map_update_elem(maps[i], &key, &state, BPF_ANY), "timing linked arm");
+            syscall(SYS_getpid);
+            require(!bpf_map_lookup_elem(maps[i], &key, &state), "timing linked read");
+            require(state.runs == 1 && !state.armed &&
+                    state.checksum == (uint64_t)s_slot_mix(state.seed) * count, "timing linked result");
+            ns += state.ns;
+        }
         timing_clock();
-        printf("S_SLOT_BATCH mode=linked sample=%u calls=%u ns=%llu\n", round, count,
-               (unsigned long long)state.ns);
+        printf("S_SLOT_BATCH mode=linked sample=%u calls=%u ns=%llu sub_batches=%u base_calls=%u\n",
+               round, count * TIMING_REPEATS, (unsigned long long)ns,
+               TIMING_REPEATS, count);
       }
     }
     for (unsigned i = 0; i < 2; i++) {
@@ -791,7 +801,7 @@ static void timing_batches(void)
             timing_sample("native-lease-global", 7, S_SLOT_SAMPLE, round,
                           (round % 2 == pair) ? 2048 : 4096);
     struct ebpfos_ioc_admission_runtime_info counts = info(&global);
-    require(counts.invocation_entries == TIMING_ROUNDS * (2048 + 4096) && !counts.active_invocations,
+    require(counts.invocation_entries == TIMING_ROUNDS * (2048 + 4096) * TIMING_REPEATS && !counts.active_invocations,
             "timing global lease accounting");
     struct provider context = load("/typed-scalar.o", 1);
     require(!publish(&context, 2, 3), "timing context publish");
@@ -801,7 +811,7 @@ static void timing_batches(void)
             timing_sample("native-lease-context", 7, S_SLOT_SAMPLE, round,
                           (round % 2 == pair) ? 2048 : 4096);
     counts = info(&context);
-    require(counts.invocation_entries == TIMING_ROUNDS * (2048 + 4096) && !counts.active_invocations,
+    require(counts.invocation_entries == TIMING_ROUNDS * (2048 + 4096) * TIMING_REPEATS && !counts.active_invocations,
             "timing context lease accounting");
     timing_linked();
     puts("S_SLOT_TIMING_PASS failures=0 fallbacks=0 active=0 attach_links_on_entry=0");

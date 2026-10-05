@@ -17,6 +17,110 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Skip empty pointer cleanup in scalar scopes (2026-10-05)
+
+Kernel **`a306306fe`** removes empty pointer cleanup/transfer calls from
+scalar invocation scopes. Enter initializes ownership fields to NULL. Only
+the publication-selected, exact-BTF result map can populate those fields;
+the pointer-result service requires that matching channel. With no channel,
+context entry resets only `has_result`, and final scope exit restores its
+parent without calling reference cleanup. Entries with a pointer channel
+retain reset, capture, transfer and fault/step/exit cleanup. No signature
+list, native function rewrite or verifier change is introduced.
+
+**R / I interface:** the full-native-C enter/call/exit API, fault status,
+result channels and [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+are unchanged. Opaque storage remains **224 bytes** on this measured variant,
+sized from matching runtime BTF. The previously requested native lease and
+fault path are published; context roots use stock BTF/arch marshalling and
+global exports use their checked JIT subprogram, with no ftrace or attach
+link on execution. Pointer-return transport retains exact native pointee BTF.
+
+**Correctness:** `results/s-scalar-result-cleanup-20261005/correctness/`,
+Linux **7.1.8 #66**, LLVM **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO,
+four-vCPU / 3 GiB KVM, HPET. All **40 positive fixture loads** and five stock
+negative cases pass. Both typed backends each pass **262,144** concurrent
+calls with exact counts and zero active leases. The suite also passes scalar,
+aggregate and pointer arguments, borrowed/owned/NULL pointer returns, 6,000
+logical ownership calls, recapture/omitted-capture cleanup, retained steps,
+300 entry rejections with first-fault/parent recovery, recursion, statistics,
+held-epoch rebind, stale rollback and drain. Referenced-pointer drain is
+**204 ms**, closed gate EAGAIN, stale publication ESTALE. Ordinary fixture
+load/attach failures and native fallbacks remain zero; intentional rejection
+and pre-entry fallback cases are reported separately. Faulting bodies are
+not replayed by this oracle; general post-effect native replay remains unsafe.
+
+Image SHA-256:
+`297380fa2036afac501ad5ccbc0fe2d4e64ca1d2b2476bbf022aa2473aff30ab`.
+The unchanged stock verifier source SHA-256 is
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`.
+`evidence/` records the tested runtime, patch, layout and native disassembly.
+The existing source/build pair is reused, with images and IR under `.build`.
+This frozen S variant does not include later unrelated live authority changes.
+
+**Timing method and all outcomes:** the original short ABBA samples are
+retained in `{old-a,new-a,new-b,old-b}/`. Their context medians are
+**52.139, 45.693, 62.197, 45.889 ns**; the reverse comparison contradicts
+the forward one, so no speedup is claimed from that phase. Instead of
+changing a verifier bound or extending a kernel loop, the driver now sums
+**eight independently checked 2,048/4,096 sub-batches per record**. Each pair
+therefore contains 16,384/32,768 actual calls, with eight clock pairs on both
+sides; the slope cancels the same constant sub-batch cost. Two warmups and
+31 retained pairs remain, with HPET checked before/after each group,
+per-sub-batch result/error checks and exact counts. Each native backend makes
+**1,622,016** calls per replay. The five
+timer programs and their stock bounds are unchanged. The log-only parser
+checks aggregate/base counts and continues to read earlier one-batch records.
+
+Averaged HPET ABBA: `results/s-scalar-result-cleanup-20261005/averaged-*/`.
+All timer loads, checksums, counts and clock checks pass, with zero ordinary
+failures, fallbacks and active leases.
+
+| Diagnostic | Old A ns/call | New A | New B | Old B |
+| --- | ---: | ---: | ---: | ---: |
+| Native tiny body | 6.686 | 5.781 | 7.589 | 6.080 |
+| Linked tiny subprogram | 7.078 | 7.488 | 4.757 | 5.071 |
+| Native global-export lease | 28.434 | 29.855 | 27.520 | 28.458 |
+| Native checked-context lease | **54.922** | **43.195** | **42.374** | **50.153** |
+| Isolated gate/epoch pair | 8.655 | 10.161 | 7.957 | 7.953 |
+| Isolated stock callbacks, indirect | 4.097 | 5.360 | 3.208 | 3.924 |
+| Isolated stock callbacks, direct | 4.796 | 4.156 | 4.425 | 4.713 |
+| Isolated invocation accounting | 10.582 | 11.469 | 11.134 | 10.750 |
+| Isolated scalar step/result scope | **11.370** | **5.178** | **5.340** | **10.297** |
+| JIT body inside a held batch scope | 5.172 | 5.798 | 5.626 | 5.444 |
+
+The averaged context medians decrease **11.727 ns (21.4%)** and **7.779 ns
+(15.5%)**; scalar scope decreases **6.192** and **4.957 ns**. Global entry
+has no repeatable gain; its pure export already omits the scope. Context
+new-A p10–p90 is **35.959–49.474 ns**, new-B **33.802–51.974**; control
+ranges overlap. These are observed medians, not a precise speedup guarantee.
+The short/averaged methods also differ in how they aggregate interruptions.
+Keep their tables separate. Isolated stages are not additive attribution,
+and the context body includes metadata checks/result-service work. This C
+owner excludes compiler bridge counters and argument guards. The historical
+**13–14 ns** linked Linux callee is a different body, not remeasured here.
+
+**Counts:** archived slot-model coverage remains **976/1,031 (+0)**, with
+28 non-struct pointer returns, nine aggregate returns and 18 missing FUNC
+records excluded by current stock model/return support. This is model
+coverage, not 976 verifier admissions. The latest I extension of R's frozen
+c58 execution round (`893822ab`) reports **766 emitted / ten admitted / ten
+composed / ten exercised**, **637 compiled calls**, zero ordinary native
+fallbacks and identical BusyBox output. All ten accepted objects reload and
+bind successfully. Raw `results/i-native-identity-20261005/composed/guest.log`
+contains the complete composed result, exit zero and guest end. Those calls
+include control/background activity; no composed trace denominator exists.
+I's compiler identity fix adds 23 objects and zero running functions; S's
+cleanup likewise claims **+0 composed functions**.
+
+M2's current **993-function 5ed** cohort is still uncomposed. The retained
+d93 batch reloads unchanged at **147 emitted / 12 admitted**, with canonical
+projection **142 emitted / 12 admitted**, six pending build roots, zero
+object-open failures, 47 BTF-resolution failures and 83 verifier rejections:
+`results/m2-repin-5ed-20261005/projection/report/`. That compatibility load
+does not establish running on the new cohort or image. The 1,031, 1,016
+and 993 denominators are kept separate.
+
 ### Release the typed invocation count without a CAS retry (2026-10-05)
 
 Kernel **`6566d5b6e`** makes the native typed exit use the same single, fully
