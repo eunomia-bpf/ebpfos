@@ -164,3 +164,40 @@ integration; the last four-vCPU migration remains
 `results/m3-cpp-migration-20261005/kvm/` (16 buffers, epochs 1/2/3 and normal/fault
 rollback). Arena compatibility provides isolation, not verification. No unified
 end-to-end running gain is measured.
+
+## Pointer tag contracts (2026-10-05)
+
+The C++ audit found a version collision: `btf_type_tag("user")` and
+`btf_type_tag("rcu")` on scalar pointers produced the same field shape and
+layout hash. Named struct pointees already retained tags; scalar, void and
+anonymous pointees lost the tag name. The shared libbpf model now includes
+TYPE_TAG names in those shapes and callable prototypes. This prevents a
+changed pointer contract from silently binding or migrating as an unchanged
+field. No verifier behavior or budget changes.
+
+Real Clang BTF regression tests distinguish both tags, accept an added field
+with the same tag and reject an implicit `user`→`rcu` migration. The canonical
+E2/P fact join rerun corrects **142 named type versions**, **1,005 component
+records**, **84 owned component versions** and **1,088 field rows**. Member
+lists, BusyBox assignments, field statuses and selected owners are unchanged.
+The earlier byte-identical comparisons above describe the initial port;
+the published manifest and TSVs now contain these corrected contracts.
+
+Counts remain **1,605 components**, **17,083 typed imports** plus **213
+unresolved**, **584/1,031 BusyBox assignments** and **9,708 field rows**
+(6,444 candidates, 2,390 ambiguous with no selected owner, 874 no-writer).
+All tools sharing `btf_model.cpp`, including the C++ linker, inherit the fix
+when rebuilt; cached field declarations must use the regenerated versions.
+
+The four-vCPU KVM migration rerun passes with the corrected manifest: **16**
+live pipe buffers, 40→48 bytes, publication epochs **1/2/3**, normal rollback
+and fault after **8** entries each restoring **14** native bytes. Both trial
+codes and guest status are zero. Guest Linux is
+`7.1.8-00274-g94ef8c32f3d5-dirty`; BPF Clang is 18.1.3 and fixture GCC is
+13.3.0. Arena compatibility provides isolation, not verification of the
+migrated graph; original pipe methods remain native. This correction adds
+**zero** measured composed BusyBox functions.
+
+Raw: `results/m3-tag-contract-20261005/` (before/after collision reports,
+manifest delta, build/test logs, regenerated field summary and `kvm/` guest
+output). Large manifest and builds remain in reused `.build/` directories.

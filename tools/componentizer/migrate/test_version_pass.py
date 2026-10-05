@@ -19,9 +19,9 @@ def main():
             return obj
         old = fixture('old', 'unsigned value; unsigned long token;')
         new = fixture('new', 'unsigned value; unsigned epoch; unsigned long token; unsigned long added;')
-        def generate(target, *, manifest=None):
-            command = [binary, '--old-btf', old, '--new-btf', target, '--old-type', 'object',
-                       '--new-type', 'object', '--elf', old, '--out', work/'layout.h',
+        def generate(target, *, manifest=None, before=old):
+            command = [binary, '--old-btf', before, '--new-btf', target, '--old-type', 'object',
+                       '--new-type', 'object', '--elf', before, '--out', work/'layout.h',
                        '--llvm-out', work/'migration.bc', '--observe-field', 'value']
             if manifest:
                 command += ['--component-manifest', manifest]
@@ -60,6 +60,16 @@ def main():
                             ('overlap', 'union { unsigned value; unsigned alias; }; unsigned long token; unsigned added;')]:
             assert generate(fixture(label, body)).returncode != 0, label
         assert generate(old).returncode != 0
+        tagged_old = fixture('tagged-old',
+            'unsigned value; unsigned long __attribute__((btf_type_tag("user"))) *token;')
+        for tag in ('user', 'rcu'):
+            tagged_new = fixture('tagged-'+tag,
+                'unsigned value; unsigned long __attribute__((btf_type_tag("'+tag+'"))) *token; unsigned long added;')
+            result = generate(tagged_new, before=tagged_old)
+            if tag == 'user':
+                assert result.returncode == 0, result.stderr
+            else:
+                assert result.returncode != 0 and 'changed field needs migration policy: token' in result.stderr
         manifest = work/'manifest.json'
         component = dict(id='struct:object', object_type='object', owned_type_version=plan['from'])
         manifest.write_text(json.dumps(dict(components=[component])))

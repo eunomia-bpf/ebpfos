@@ -137,7 +137,11 @@ std::string BtfModel::shape(uint32_t id, bool callable) {
 std::string BtfModel::shapeImpl(uint32_t id, bool callable, std::set<uint32_t> visiting) {
   if (!id) return "void";
   auto *t = type(id); auto k = btf_kind(t); auto kn = kindName(k); auto n = name(id);
-  if (btf_is_mod(t) || btf_is_type_tag(t) || btf_is_decl_tag(t))
+  // A tag is part of the pointer contract even for scalar/anonymous pointees,
+  // where nominal() cannot name the target. Do not erase user/rcu/etc.
+  if (btf_is_type_tag(t))
+    return lower(kn) + " " + n + "(" + shapeImpl(t->type, callable, visiting) + ")";
+  if (btf_is_mod(t) || btf_is_decl_tag(t))
     return lower(kn) + "(" + shapeImpl(t->type, callable, visiting) + ")";
   if (btf_is_typedef(t)) {
     auto target = shapeImpl(t->type, callable, visiting); auto root = resolve(t->type);

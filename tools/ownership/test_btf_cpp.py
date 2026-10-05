@@ -49,6 +49,18 @@ int access(struct sample *p) { return p->value; }
         assert old['bits'][0]['fields'][0][3] == 16
         assert old['bits'][0]['fields'][1][3] == 1
         assert outputs[0]['functions']['access'][0]['type_versions']['sample'] == old['sample'][0]['version']
+        tagged = []
+        for tag in ('user', 'rcu'):
+            c, obj = work/(tag+'.c'), work/(tag+'.o')
+            c.write_text('struct tagged { unsigned long __attribute__((btf_type_tag("'+tag+'"))) *value; };\n'
+                         'struct tagged object;\n'
+                         'int access(unsigned long __attribute__((btf_type_tag("'+tag+'"))) *p) { return p != 0; }\n')
+            subprocess.run(['clang', '-target', 'bpf', '-g', '-O2', '-c', c, '-o', obj], check=True)
+            tagged.append(read_btf(obj, elf=obj, tool=tools/'btf-versions'))
+        assert tagged[0]['type_versions']['tagged'][0]['version'] != tagged[1]['type_versions']['tagged'][0]['version']
+        for tag, report in zip(('user', 'rcu'), tagged):
+            assert 'type_tag '+tag+'(' in report['type_versions']['tagged'][0]['fields'][0][1]
+            assert 'type_tag '+tag+'(' in report['functions']['access'][0]['canonical_prototype']
         version = old['sample'][0]['version']
         def access(writers=('writer',), sources=('sample.c',), ambiguous=()):
             return dict(readers=[], writers=list(writers), writer_sources=list(sources),
