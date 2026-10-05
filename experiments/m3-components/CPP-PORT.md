@@ -389,3 +389,36 @@ JSON reuse the existing build directories. No compiler code changed and no
 compiler admission or composed running gain is credited to this image/cohort
 refresh. The prior four-vCPU migration evidence remains historical; no retired
 Python generators were restored or invoked.
+
+## Publishing current caller-field contracts: 6566 (2026-10-05)
+
+The canonical pin moved to `20261005-6566d5b6e`, with 1,020 measured
+functions. The unchanged C++/LLVM/libbpf tools passed the complete census
+against matching IR/BTF/ELF. The native image adds `caller` and `has_caller`
+to `ebpfos_component_call`. C++ discovery identifies their readers/writers,
+the additional component members and their common writer source. Its layout
+hash changes from `6e6e6739665a033e115d15f9b3ff23c73fc2c50f697548769cea8f4385ee7082`
+to `2321c96557ed0a09de628c8df1385771a83f310bcfa3d5f845cf3e72136e8ace`.
+The generated manifest/ownership input for U/LK refreshes all ten fields and
+the image-local BTF IDs. No hand-written component or field lists are added.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-6566-20261005
+```
+
+Compared with the 5ed pin, components remain **1,608**, with **17,099 typed**
+and **213 unresolved** imports. BusyBox assignments move **568/993→582/1,020**
+(+14 across cohorts), with 256 functions in multiple components and 438
+unassigned. Field rows move **9,736→9,738** and owner candidates
+**6,461→6,463**; **2,400 ambiguous** rows and **875 no-writer** rows remain.
+No ambiguous row selects an owner. U/LK must regenerate declarations against
+the current type version and image-local BTF IDs.
+
+The audit matches all 1,020 measured names to the manifest and confirms zero
+ambiguous rows with owners. Raw builds, passes, publisher output, retained
+input and audit: `results/m3-census-6566-20261005/`. Large facts/JSON reuse
+the existing build directories; no kernel build or IR/image copy is added.
+Compiler code is unchanged, and no compiler admission or composed running
+gain is credited to this image/cohort refresh. The four-vCPU migration
+evidence remains historical. No retired Python generator was restored or invoked.
