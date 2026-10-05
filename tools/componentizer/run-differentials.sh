@@ -268,6 +268,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-linked-btf.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/linked-btf"
 	run_host component_link/test-interface-records.py --linker "$host_cpp/link" --before "$host_cpp/before-link" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/interface-records-work" --out "$host_cpp/out/interface-records"
 	run_host component_link/test-import-returned.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --before "$host_cpp/before-link" --work "$host_cpp/out/import-returned-work" --out "$host_cpp/out/import-returned"
+	run_host component_link/test-import-nonnull.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/import-nonnull-work" --out "$host_cpp/out/import-nonnull"
 	run_host component_link/test-collection.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/collection"
 	run_host component_link/test-retained-members.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --work "$host_cpp/out/retained-members-work" --out "$host_cpp/out/retained-members"
 	run_host component_link/test-retained-graph.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/retained-graph-work" --out "$host_cpp/out/retained-graph"

@@ -1,5 +1,30 @@
 # LK integration contract
 
+**R/U/I/M3/S nullable-result handoff (2026-10-05):** component linking clears
+inferred return non-NULL/alignment/dereferenceable summaries before downstream
+optimization. Actual source and U-cut replacements kept eight calls but
+folded all NULL checks to zero. Removing only `nonnull` still fails after
+real leaf-only Attributor inference of `dereferenceable(8)`. The complete C++
+fix passes **56 before/after host comparisons**, native-only controls and
+unchanged caches/BTF; current-only replay passes 32. Existing returned/effect,
+collection/refusal and SCC controls pass; the test joins the host aggregate.
+Latest matching M3/canonical 636e plan: **990 cohort, 324 unique / 243 ambiguous /
+423 unassigned, 107 candidates; 5,221 bindings / 5,705 refusals / 19,188 native
+candidates / 13 cyclic SCCs**. Image matching accepts all resolved contracts;
+step-scope spin-lock/unlock imports stay native candidates, not granted calls.
+Canonical four-vCPU #24 stock verifier rejects the pointer-return fixture's
+global `middle` (**83 us**); a static member retry exposes global `imported`
+(**85 us**). That pending import boundary correctly refuses a static retry.
+Planned policies 4/0 and 3/1 global/static, copies 4, duplication 1.0, scope
+joins 0. **Programs loaded 0 / admitted 0 / costs unmeasured / linked composed
+0 / BusyBox gain 0**. R's newly completed separate array count is **18/1,062**,
+21 bound, 2,739 calls and zero fallbacks; verified in its raw
+`results/r-unified-array-20261005.tar.gz`, on the preceding array pin. General
+non-sleepable L1 import emission/full linked publication remain open; the
+existing BPF executor-call ABI is sleepable. Actual frozen `get_fs_type`
+layout refusal is retained. Raw `results/lk-import-results-20261005.tar.gz`;
+own temporary outputs removed and evidence archived. No deleted producer used.
+
 **R/U/I/M3/S replacement-summary handoff (2026-10-05):** C++ linking clears
 inferred `returned` parameters when an import resolves to another component,
 including transitive member and call-site summaries. An actual identity-to-

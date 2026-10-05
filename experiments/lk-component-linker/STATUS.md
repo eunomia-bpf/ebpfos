@@ -1,5 +1,57 @@
 # LK component linker status (2026-10-05)
 
+## Preserve nullable replacement results (2026-10-05)
+
+C++ import linking now drops inferred result `nonnull`, alignment,
+dereferenceable and dereferenceable-or-null attributes on ordinary functions
+and call sites when a component import resolves. Intrinsics and native-only
+modules keep their original facts; bodies, calling ABIs and BTF/type-version
+contracts remain unchanged. A native provider always returned a global
+object. Replacing it with a same-signature nullable provider retained all
+eight calls but folded the caller's NULL check to **0**, including five NULL
+results. Both source-module and real U-cut controls reproduce this defect.
+Clearing only `nonnull` fails a real leaf-only LLVM Attributor control:
+`dereferenceable(8)` lets downstream LLVM infer non-NULL again. The complete
+fix preserves all eight source comparisons and provider calls in each form.
+
+Before/after controls pass **56 bounded host comparisons**; current-only
+replay passes 32. Native-only behavior, cached inputs and actual emitted BTF
+prototypes stay unchanged. Existing returned-argument, memory-effect,
+collection/type refusal and dependency/SCC controls pass. The new test is
+wired into the host aggregate; its invocation and shell syntax are checked,
+without claiming another complete aggregate run. No retired producer is used.
+
+The refreshed M3 manifest and matching canonical 636e BTF/cohort resolve in
+C++: **990 cohort / 324 uniquely assigned / 243 ambiguous / 423 unassigned /
+107 selected candidates**; **5,221 bindings / 5,705 refusals / 19,188 counted-
+native candidates / 13 cyclic SCCs**. All 5,221 resolved contracts match the
+image; unresolved/ambiguous contracts remain refused. The added step-scope
+spin-lock/unlock imports remain native candidates. These are static plans,
+not availability, authority, loaded programs or measured native transitions.
+
+Real four-vCPU KVM on canonical Linux **7.1.8 #24**, image
+`c90d0c1b490b5b23bff0d3926226ff92d992ae3201f95b0f26e884345c622c48`,
+LLVM **18.1.3**, libbpf **v1.8**, flags **0** rejects the ordinary late-provider
+fixture: **global `middle` return value not void or scalar**, verification
+**83 us**, load wall **61,516,776 ns**. Making only that member static exposes
+the same global return rejection at `imported`: **85 us**, **16,855,123 ns**.
+The linker correctly refuses a static retry of that pending import boundary.
+No boundary marker, pointer type, body, verification rule or budget is changed.
+Planned policies are global/static **4/0** and **3/1**, four source copies,
+duplication **1.0**, split-scope joins **0**; neither form is admitted or run.
+
+**Programs loaded 0 / admitted functions 0 / intra- and cross-component costs
+unmeasured / linked composed count 0 / BusyBox gain 0.** R's newly completed
+separate array run reports **18 clean running / 21 bound of 1,062**; its raw
+`results/r-unified-array-20261005.tar.gz` confirms 2,739 compiled calls and
+zero fallbacks. It uses the preceding array pin, not canonical 990. General
+non-sleepable L1 import emission and full linked publication remain open;
+the available BPF executor-call service is sleepable and uses the executor
+frame ABI. The complete frozen `cut:_raw_read_lock` group still has its
+recorded actual `get_fs_type` layout refusal. Raw
+`results/lk-import-results-20261005.tar.gz`; completed own evidence archived
+and temporary outputs removed, retaining the active C++ linker build.
+
 ## Preserve replacement results and producer parameters (2026-10-05)
 
 C++ import extraction now clears inferred `returned` parameter attributes

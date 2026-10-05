@@ -537,6 +537,16 @@ BTF-TOOL --work BUILD --out RESULTS [--before OLD-LINKER]` checks actual host
 replacement results, native-only and native-cut controls, unchanged caches,
 BTF prototypes, both debug representations and repeatable objects. Its late
 fixture-provider link is an in-program oracle, not installed L1 linking.
+Replaceable result summaries also discard `nonnull`, alignment and
+dereferenceable attributes on functions and call sites. Clearing `nonnull`
+alone is insufficient: `dereferenceable` implies it again in the native
+address space. Neither fact follows from BTF layout versions. LLVM can retain
+all provider calls yet fold the caller's NULL check to the old result.
+`test-import-nonnull.py` accepts the same tool/work/output arguments, with an
+optional `--before` linker from d3d7c33a. Real native-cut and leaf-only
+attribute inference controls check nullable replacements and unchanged native
+behavior. Its KVM artifacts preserve pointer-return BTF; global pointer
+returns still reject, and an import boundary cannot be retried as static.
 ABI attributes, component contracts and counted-native inventories are preserved.
 
 P's resumable-loop or source-caller lowering may remove a source member's ordinary-call ABI and

@@ -206,6 +206,13 @@ static void discardNativePurity(Module &module) {
     // effectful call itself survives. Transitive member summaries are stale too.
     for (Argument &argument : function.args())
       function.removeParamAttr(argument.getArgNo(), Attribute::Returned);
+    // The old body may always return a global object. BTF/type versions do
+    // not promise that a replacement result is non-NULL, aligned or readable.
+    // Dereferenceable also implies non-NULL in the native address space;
+    // clearing only NonNull lets LLVM infer it again on transitive members.
+    for (auto kind : {Attribute::NonNull, Attribute::Alignment,
+                      Attribute::Dereferenceable, Attribute::DereferenceableOrNull})
+      function.removeRetAttr(kind);
     for (Instruction &instruction : instructions(function))
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
         // LLVM intrinsics have fixed semantics, not replaceable native bodies.
@@ -215,6 +222,9 @@ static void discardNativePurity(Module &module) {
           call->removeFnAttr(kind);
         for (unsigned i = 0; i < call->arg_size(); ++i)
           call->removeParamAttr(i, Attribute::Returned);
+        for (auto kind : {Attribute::NonNull, Attribute::Alignment,
+                          Attribute::Dereferenceable, Attribute::DereferenceableOrNull})
+          call->removeRetAttr(kind);
       }
   }
 }
