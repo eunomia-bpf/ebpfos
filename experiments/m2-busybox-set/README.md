@@ -182,3 +182,23 @@ libbpf call relocation is a link-stage loss after emission; it cannot erase
 credit for the existing object. Round comparisons still separate compilation,
 admission and running, and leave partial totals unknown. Retained older reports
 without the emission field recognize the recorded libbpf relocation class.
+
+## Incremental canonical image refresh
+
+`refresh-pin.py` updates an existing private `whole_kernel/prepare.py` build
+from committed kernel files only, retaining the prior config and build directory.
+It calls upstream Kbuild/LLD, copies the image and optimized linked IR to the PVC,
+and replays the native link for a map whose addresses match System.map. It produces
+no source, IR transformation or provider object. For the current refresh:
+
+```sh
+python3 experiments/m2-busybox-set/refresh-pin.py \
+  --work .build/m2-canonical-de109 --commit 4a73cdb32 --jobs 2 \
+  --pin /workspaces/canonical/20261005-4a73cdb32 \
+  --out results/m2-repin-4a73-20261005
+```
+
+Then capture the matching four-vCPU trace/features, use the C++ symbol/IR
+inventories and C BTF reader, and publish with `repin-cohort.py`. Existing-object
+reloads accept the unified table's exact `object` path as well as the frozen
+`ID__unit__closure.o` directory convention. Loading does not imply substitution.

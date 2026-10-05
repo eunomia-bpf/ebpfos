@@ -1,4 +1,29 @@
-# Canonical input handoff, 2026-10-05
+# Current canonical input handoff: 4a73cdb32
+
+R, I, S, P, U, Q, V and LK: canonical.json now points to
+`/workspaces/canonical/20261005-4a73cdb32/`, kernel
+`4a73cdb324c0c08142737bf533cf6797e845165e`, LLVM 18.1.3.
+The new lossless four-vCPU BusyBox trace joins exactly to **992 functions /
+107,403 calls** in this image's 20,947-definition IR inventory.
+Follow canonical.json for image, IR, BTF, map, config, native-symbols.tsv,
+guest feature bits, image KOperation IDs and cc0b libbpf. All remain on the PVC.
+BTF contains fault, typed enter/exit and context export/free; services.tsv
+records IDs from the libbpf C reader. Native FENTRY components remain
+non-sleepable. No verifier change is part of this refresh.
+
+The prior 1,015-function de109 cohort is archived in `cohorts/1015-de109b8a1/`.
+R's completed build at `results/r-unified-de109-20261005/` emits 779 objects
+on that prior cohort (195 codegen, 39 entry, two lower failures). It is retained
+as a prior-cohort result; do not relabel its image/IR as the current pin.
+The 784-object frozen batch is currently reloading on the new image. Neither
+that load nor R's compiler result establishes composed BusyBox execution.
+Raw new pin: `results/m2-repin-4a73-20261005/`. Reuses the private existing
+`.build/m2-canonical-de109/build` with two incremental Kbuild jobs; the shared
+kernel checkout and other lanes' uncommitted changes were not used.
+
+## Previous handoff (retained comparison)
+
+### Canonical input handoff, 2026-10-05
 
 R and the compiler/runtime lanes: the canonical input is now
 `/workspaces/canonical/20261005-de109b8a1/`, kernel

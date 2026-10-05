@@ -1,29 +1,23 @@
 # BusyBox end-to-end measurement
 
-**Canonical cohort:** 1,015 executed functions, 106,990 calls; Linux `de109b8a1`, LLVM 18.1.3. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261005-de109b8a1/` (image, linked IR, linker map, BTF, config, guest features and KOperation IDs).
-
-Fresh matching-image unified build is in progress: snapshot 177/1,015 final compiler outcomes, 117 emitted. This partial result establishes no admission or running count. [R and lane handoff](REPIN.md).
+**Canonical cohort:** 992 executed functions, 107,403 calls; Linux `4a73cdb32`, LLVM 18.1.3. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261005-4a73cdb32/` (image, linked IR, full linker map, BTF, config, guest features, native symbols and KOperation IDs).
 
 <!-- UNIFIED_ROUND_BEGIN -->
-**End-to-end running: not yet measured.** Compiler checkpoint only.
+**End-to-end running: not yet measured.** New matching-image trace; no completed compiled BusyBox oracle.
 
 | First end-to-end stage | Leading failure classes | Functions |
 | --- | --- | ---: |
-| codegen | <inline asm>:1:2: error: invalid register/token name (8); call_argument_limit (7); native_entry_stack_arguments (7); … | 48 |
-| entry | native_btf_function_count_0 (6); native_argument_count (4); native_parameter_type (1) | 11 |
-| lower | opt: /workspaces/repository/.build/r-de109-route/unified/units/units/11160.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 1 |
-| Pending build | No compiler outcome yet | 838 |
-| Pending guest | Compiler candidate; no guest outcome | 117 |
+| Pending build | New-cohort real-entry build has not completed | 992 |
 
-Compiler checkpoint `b4dfa9495a67`; raw `results/m2-measurement-handoff-20261005/fresh-build`. No completed KVM BusyBox oracle. Admission and execution are unmeasured.
-
-Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-measurement-handoff-20261005/fresh-build/python/restored.tsv`.
-Full classes and per-function outcomes: `results/m2-measurement-handoff-20261005/fresh-build/summary.json`, `results/m2-measurement-handoff-20261005/fresh-build/end-to-end.tsv`.
 Arena compat provides isolation, not verification.
 <!-- UNIFIED_ROUND_END -->
 
-Latest complete KVM result remains the previous-IR compatibility reload: 784 emitted, seven admitted, 362 BTF-resolution failures, 414 verifier rejections and one link failure; six admissions are in the new trace. Raw `results/m2-repin-de109-20261005/reload/`. Today's reporter change moves emitted/admitted 784 → 784 / 7 → 7; running and its delta stay unmeasured.
+Pin refresh: one reused private build, two incremental jobs; actual four-vCPU KVM trace has zero overruns/drops and all names join exactly to 20,947 IR definitions. Fault, typed lease and context export/free services are present in BTF. Raw `results/m2-repin-4a73-20261005/`; [lane handoff](REPIN.md).
 
-Input repair: the matching C++ symbol inventory is now persisted as `native-symbols.tsv` and selected by canonical.json. The prior raw nm list aborts the C++ splitter at ambiguous `_XFER`; the corrected table parses all 20,943 definitions. Image, IR, cohort and admissions are unchanged. Raw `results/m2-measurement-handoff-20261005/`; 38 reporter tests pass.
+Previous-cohort R build completed: 779/1,015 emitted; first compiler failures codegen 195, entry 39, lower 2. Admission and execution are unmeasured. Raw `results/m2-repin-4a73-20261005/r-de109/report/`. This is de109 IR, not a matching 4a73 build.
 
-Next: report R's completed new-cohort build, then its simultaneous load/binding/BusyBox result. Old 1,031-function counts and inputs remain under `cohorts/1031-f696333e3/`; no cross-cohort gain is claimed.
+Latest complete compatibility load remains de109: 784 emitted, seven admitted, 362 BTF-resolution, 414 verifier and one link failure. Those exact objects are reloading on 4a73. No cross-cohort compiled or running gain is claimed.
+
+38 reporter tests pass; 0/82 removed Python paths present. No removed generator was invoked/restored; the new Python helper only orchestrates git archive, Kbuild, native links and artifact copies.
+
+Next: finish unchanged-object reloads and report first failures; R rebuilds/binds all accepted functions against this pin for the simultaneous BusyBox oracle. Previous inputs/counts are archived under `cohorts/`.
