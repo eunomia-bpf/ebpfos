@@ -1,37 +1,36 @@
 # BusyBox end-to-end measurement
 
-**Canonical cohort:** 1,028 executed functions, 109,254 calls; Linux `d93da09c4`, LLVM 18.1.3. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261005-d93da09c4/` (image, IR, map, BTF, config, features, symbols, KOperation IDs).
+**Canonical cohort:** 993 executed functions, 106,551 calls; Linux `5ed9fab6c`, LLVM 18.1.3. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261005-5ed9fab6c/` (image, matching IR, full linker map, BTF, config, features, symbols, KOperation IDs).
 
 <!-- UNIFIED_ROUND_BEGIN -->
-**End-to-end running: not yet measured.** Fresh matching-source real entries loaded; no completed composed native oracle.
+**End-to-end running: not yet measured.** Existing real-entry objects reloaded; no completed composed native oracle.
 
 | First end-to-end stage | Leading failure classes | Functions |
 | --- | --- | ---: |
-| extract | unavailable_native_import 844 | 844 |
-| load | typed_container_offset 35; other_verifier_or_interleaved 19; … | 86 |
-| resolve | missing_extern_variable_btf 49 | 49 |
-| codegen | <inline asm>:1:2: error: invalid register/token name 5; register_constraint_output:{rsp} 3; … | 21 |
+| extract | unavailable_native_import 808 | 808 |
+| load | typed_container_offset 34; other_verifier_or_interleaved 19; … | 83 |
+| resolve | missing_extern_variable_btf 47 | 47 |
+| codegen | invalid register/token name 5; register_constraint_output:{rsp} 3; … | 21 |
 | entry | native_btf_function_count_0 7; native_argument_count 5; … | 15 |
-| lower | Invalid no_cfi record | 1 |
+| lower | instcombine did not reach fixpoint | 1 |
+| Pending build | New trace roots without compiler outcomes | 6 |
 | Pending substitution | Stock loaded, not bound/run | 12 |
 
 | Blocking callee | Roots affected | Form class |
 | --- | ---: | --- |
-| write_ibpb | 840 | unavailable_native_import |
+| write_ibpb | 804 | unavailable_native_import |
 | clocksource_read_inlined | 3 | missing_extern_variable_btf |
 | contig_page_data | 3 | missing_extern_variable_btf |
 
-Import rejection: four load cases. Full class/root/hub tables: `results/m2-fresh-d93-bf607-20261005/report/`. Arena compat provides isolation, not verification.
+Import rejection: four load cases. Full classes/roots/hubs: `results/m2-repin-5ed-20261005/projection/report/`. Arena compat provides isolation, not verification.
 <!-- UNIFIED_ROUND_END -->
 
-Fresh full cohort at C++ source bf607796: 147 emitted / 12 admitted / 49 BTF-resolution / 86 verifier rejections; zero open failures, no pending build/load rows. Same d93 image; raw `results/m2-fresh-d93-bf607-20261005/{compiler,load,report}/`.
+Round `33cb32e2`: unchanged d93-source batch, 147 emitted / 12 admitted / 49 BTF-resolution / 86 verifier; zero open failures or pending load cases. Versus the identical objects on d93: compiled +0, admitted +0, zero first-class changes. Running and its delta remain unmeasured.
 
-Versus prior c58-source projection on these 1,028 names: observed emitted 146→147, admissions 10→12. On the 998 previously measured roots, emitted stays 146; no compiler loss. The newly measured i8042_wait_write emits but rejects. 30 pending compiler roots are now measured; 21 known first classes change. Different source/compiler inputs preclude an isolated-rule gain claim.
+Canonical projection: 987 prior compiler rows / 142 emitted / 12 admitted; 41 producer roots outside the new trace, six missing. This is compatibility evidence, not a fresh matching-IR build. Previous 1,028-root d93 results stay in cohorts/1028-d93da09c4/; trace denominators are not compiler gains/losses.
 
-New admissions: __x64_sys_rseq (configured -ENOSYS body), sigaction_compat_abi (empty body); no recovered field access or composed execution is claimed. All nine missing-object-BTF opens advance to resolution/verifier failures.
+Four-vCPU KVM boot/trace has zero loss: 20,951 matching IR definitions, fault/lease/context/reference services confirmed. Minimal image embeds no generated tracing-import authority table. Raw `results/m2-repin-5ed-20261005/`.
 
-R’s prior composed native image exits before /init; scoped evidence remains in report/summary.json. Running/call share and their deltas stay unmeasured. The unmodified d93 pin boots and contains fault/lease services; no generated tracing-import authority table is embedded.
+[R/lane handoff](REPIN.md). Exact objects/metadata remain `.build/m2-unified/current-canonical/`; C++ bf607796 source recipe is retained. 0/82 deleted generators present; none restored/copied/called. R’s previous native-image boot failure stays separately scoped, not attributed to this booted pin.
 
-[R/lane handoff](REPIN.md). Matching objects and effective compiler recipe are retained under `.build/m2-unified/current-canonical/` and raw compiler-config.json. Reporter --canonical-manifest uses the frozen cohort even if the published pin changes; 43 tests pass, 0/82 removed generators present/called.
-
-Next: R composes this completed real-entry batch. Kernel 5ed9fab6 landed during this frozen round and is outside the d93 pin; refresh it in the next serialized round.
+Next: fresh matching-source build of these 993 roots, then R composes every accepted real entry on its matching instrumented runtime; end-to-end running/call share remain unmeasured.

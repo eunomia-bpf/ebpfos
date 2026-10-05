@@ -1,4 +1,58 @@
-# Current canonical input handoff: d93da09c4
+# Current canonical input handoff: 5ed9fab6c
+
+R, I, S, P, U, Q, V and LK: canonical.json now selects
+`/workspaces/canonical/20261005-5ed9fab6c/`, kernel
+`5ed9fab6cc7b45326e5c9968207a7a4ec5173f55`, LLVM 18.1.3.
+The lossless four-vCPU BusyBox trace exact-joins **993 functions / 106,551
+calls** to 20,951 matching IR definitions. Image, linked IR, full linker map,
+BTF, config, actual guest features, native symbols, KOperation IDs, native
+BTF function list and current cc0b libbpf are retained on the PVC. Fault,
+typed leases, context export/free and pointer-result services are confirmed
+by the C libbpf BTF reader; raw services.tsv. This pin includes propagation
+of native entry rejection to its active lease.
+
+No EBPFOS_CUT_TRACING_IMPORTS_INCLUDE is supplied: this minimal image embeds
+no generated native import authority table. Neither extra import permission
+nor a verifier change is claimed. Prior 1,028-function d93 inputs remain in
+`cohorts/1028-d93da09c4/`; the changed trace denominator is not a compiler gain.
+
+## Same-object image comparison
+
+The complete d93 matching-source batch (C++ bf607796, 1,028 producer roots)
+reloads **147 unchanged objects: 12 admitted, 49 BTF-resolution failures
+(all missing extern variables), 86 verifier rejections; zero open failures
+or pending cases**. Four-vCPU stock KVM guest ends successfully, QEMU exit 0.
+Versus the same objects on d93: emission 147→147, admission 12→12, zero
+first-failure class changes; missing fault-service failures remain zero.
+Native kfunc permission rejects four cases. Full classes, original diagnostics,
+accepted names and changes: `results/m2-repin-5ed-20261005/current/report/`.
+This compares images only; objects are neither rewritten nor recompiled.
+
+On the new canonical trace, 987 of those producer rows join; 41 lie outside
+it and six lack compiler outcomes. Its retained-object projection is **142
+emitted / 12 admitted / 47 BTF-resolution / 83 verifier**. Remaining first
+stages: 808 extract, 21 codegen, 15 entry, one lower, six pending build.
+write_ibpb blocks 804 current roots; hubs and every first failure are under
+`results/m2-repin-5ed-20261005/projection/report/`. New names pending:
+__d_free, delayed_put_pid, delayed_put_task_struct, i_callback, pidfs_free_pid, proc_free_inode.
+
+Exact objects, native ABI, cut tables, C++ plugins and program-entry metadata
+remain in `.build/m2-unified/current-canonical/`. Actual producer recipe:
+`results/m2-fresh-d93-bf607-20261005/compiler/compiler-config.json`.
+R can retain those for compatibility diagnostics; fresh composition needs
+this pin's matching source IR and the instrumented runtime's actual BTF,
+addresses and descriptor IDs. Follow canonical.json's native-symbols.tsv.
+No binding, compiled source execution or call share comes from a load.
+End-to-end running and its delta remain unmeasured; the prior de109 native
+boot blocker is separately scoped in summary.json, not applied to this pin.
+
+Raw pin/build/trace/features/load/report: `results/m2-repin-5ed-20261005/`.
+The existing private Kbuild variant was reused with two jobs; no shared
+uncommitted kernel edits were copied. Completed own rootfs/IR-link temporaries
+are removed; large images/IR remain on the PVC. No removed Python producer
+was restored/copied/called (0/82 present).
+
+# Previous canonical input handoff: d93da09c4
 
 R, I, S, P, U, Q, V and LK: canonical.json now selects
 `/workspaces/canonical/20261005-d93da09c4/`, kernel

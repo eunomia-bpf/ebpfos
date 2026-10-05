@@ -1218,3 +1218,84 @@ retained in .build/m2-unified/current-canonical/ for R's composition. Reporter
 --canonical-manifest selects the frozen matching-image table, independent of
 later publications; 43 tests pass, no removed generator invoked/restored.
 Kernel 5ed9fab6 landed during the frozen round and remains outside this pin.
+
+## 33cb32e2: 5ed9fab6c minimal pin refresh
+
+993 matching-image roots / 106,551 calls; persistent pin
+/workspaces/canonical/20261005-5ed9fab6c/. Same 147 d93-source objects
+retain 12 admissions, 49 resolve and 86 verifier failures: compiled/admitted
++0/+0, zero first-class changes; running and delta unmeasured.
+No generated tracing-import table is embedded.
+
+### Frozen producer cohort control
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (844) | 844 |
+| load | typed_container_offset (35); other_verifier_or_interleaved (19); scalar_for_pointer_argument (9); … | 86 |
+| resolve | missing_extern_variable_btf (49) | 49 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (5); register_constraint_output:{rsp} (3); call_argument_limit (2); … | 21 |
+| entry | native_btf_function_count_0 (7); native_argument_count (5); LLVM ERROR: publish_entry_nonstruct_pointer_result (1); … | 15 |
+| lower | LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations (1) | 1 |
+| Pending substitution | Stock loaded; not yet substituted | 12 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 840 | unavailable_native_import |
+| clocksource_read_inlined | 3 | missing_extern_variable_btf |
+| contig_page_data | 3 | missing_extern_variable_btf |
+| pcpu_chunk_lists | 3 | missing_extern_variable_btf |
+| __per_cpu_offset | 2 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-5ed-20261005/current/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 4 load cases.
+
+Pipeline blocker in `prior de109 1015-function composed native image`: `guest_boot/exit_before_guest_begin`; raw `/workspaces/repository/results/m2-repin-5ed-20261005/pipeline-failure.json`. No function cause or composed execution count is inferred from this failure.
+
+Stock-load checkpoint `33cb32e20364`; raw `results/m2-repin-5ed-20261005/current/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Compared with `results/m2-fresh-d93-bf607-20261005/report`: compiler candidates 147 → 147 (gained 0, lost 0); stock loads 12 → 12 (+0); running not comparable; execution unmeasured in at least one report. Changed known first outcomes 0; roots pending comparison 0; raw `results/m2-repin-5ed-20261005/current/report/changes.tsv`.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-5ed-20261005/current/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-5ed-20261005/current/report/summary.json`, `results/m2-repin-5ed-20261005/current/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+### New canonical cohort projection
+
+**End-to-end running: not yet measured.** Stock-load checkpoint only.
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| extract | unavailable_native_import (808) | 808 |
+| load | typed_container_offset (34); other_verifier_or_interleaved (19); scalar_for_pointer_argument (7); … | 83 |
+| resolve | missing_extern_variable_btf (47) | 47 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (5); register_constraint_output:{rsp} (3); call_argument_limit (2); … | 21 |
+| entry | native_btf_function_count_0 (7); native_argument_count (5); LLVM ERROR: publish_entry_nonstruct_pointer_result (1); … | 15 |
+| lower | LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations (1) | 1 |
+| Pending build | No compiler outcome yet | 6 |
+| Pending substitution | Stock loaded; not yet substituted | 12 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| write_ibpb | 804 | unavailable_native_import |
+| clocksource_read_inlined | 3 | missing_extern_variable_btf |
+| contig_page_data | 3 | missing_extern_variable_btf |
+| pcpu_chunk_lists | 3 | missing_extern_variable_btf |
+| __per_cpu_offset | 2 | missing_extern_variable_btf |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-5ed-20261005/projection/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 4 load cases.
+
+Retained compiler table: 987 of 1028 rows join this cohort; 41 outside it, 6 missing. This projection does not establish a fresh matching-image build.
+
+Pipeline blocker in `prior de109 1015-function composed native image`: `guest_boot/exit_before_guest_begin`; raw `/workspaces/repository/results/m2-repin-5ed-20261005/pipeline-failure.json`. No function cause or composed execution count is inferred from this failure.
+
+Stock-load checkpoint `33cb32e20364`; raw `results/m2-repin-5ed-20261005/projection/report`. No completed KVM BusyBox oracle. Stock loads measured; substitution and execution are unmeasured.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-repin-5ed-20261005/projection/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-repin-5ed-20261005/projection/report/summary.json`, `results/m2-repin-5ed-20261005/projection/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.

@@ -300,3 +300,11 @@ inventing a binding or execution count. Existing R orchestration drives one
 real-entry compilation per root and M2 loads those exact objects in KVM.
 No removed generator is restored/copied/called or new product Python
 producer observed in the inspected preparation/measurement changes.
+
+The 5ed minimal-image refresh, lossless matching trace and exact-object reload
+find **0/82** removed paths present (`results/m2-repin-5ed-20261005/python-start/`
+and both report/python/ snapshots). Python refresh/report/join code only
+orchestrates upstream Kbuild and C++/C tools or consumes tables/logs. The
+inspected prepare_native_runtime.py orchestrates metadata tools and structured
+recipe updates; it neither parses nor rewrites source/IR/ELF. No removed
+generator was restored/copied/called or product Python producer observed.
