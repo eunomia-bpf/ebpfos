@@ -3532,3 +3532,70 @@ retired;source IR stays pinned. One active M2 Kbuild tree remains
 .build/m2-canonical-de109/build. Shared build/KVM locks,four workers,2GiB guests.
 Removed Python snapshot 0/82;none restored or called. Python orchestrates/reports.
 Arena compat isolates,not verifies. Later landings are outside frozen 5d.
+## 5bc8fbaec711
+
+**End-to-end running: 23/1020**
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (293); scalar_dereference (97); store_at_verifier_log_end (93); … | 813 |
+| codegen | bpf_stack_limit (31); <inline asm>:1:2: error: invalid register/token name (28); register_constraint_output:{cx} (14); … | 101 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (16); … | 66 |
+| extract | unavailable_native_import (11) | 11 |
+| lower | invalid_no_cfi_record (2); LLVM ERROR: Broken module found, compilation aborted! (1) | 3 |
+| workload | not_exercised (3) | 3 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| _raw_spin_lock_irqsave | 13 | native_kfunc_permission |
+| kmem_cache_alloc_noprof | 12 | native_kfunc_permission |
+| __alloc_frozen_pages_noprof | 5 | native_kfunc_permission |
+| asm_exc_alignment_check | 5 | unavailable_native_import |
+| crng_make_state | 4 | native_kfunc_permission |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-unified-e8e-5bc8-20261006.tar.gz (report)/import-hubs.tsv`.
+
+Native kfunc permission rejections: 293 load cases.
+
+Round `5bc8fbaec711`; raw `results/m2-unified-e8e-5bc8-20261006.tar.gz (report)`. Substituted 26, exercised 23, compiled calls 5296; executed-call share unmeasured (no trace denominator); fallbacks 0; first divergence -1. Workload oracle passed. Admission-to-running gap 3.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-e8e-5bc8-20261006.tar.gz (report)/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-e8e-5bc8-20261006.tar.gz (report)/summary.json`, `results/m2-unified-e8e-5bc8-20261006.tar.gz (report)/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+## Same-cohort 5bc round retention and comparison
+
+R/I/S/P/U/Q/V/LK: canonical source/table remain
+**/workspaces/canonical/20261006-e8e943776/**, 1,020 roots/108,149 events.
+Actual matching production image and native authority metadata:
+**/workspaces/canonical/20261006-e8e943776/unified-5d58047e/**.
+It retains image/ELF/BTF/config/System.map/checked map; linked IR is in the parent.
+Kernel e8e943776, stock Linux7.1.8/LLVM18.1.3; image SHA
+`d7f5ac6dc266dac18220aa35b6faeb1b498530d456d9532e4c146adb699d2da9`.
+
+Frozen C++ **5bc8fbaec7119abf94b4d91239f1aa1e0ae0b846** plus admitted-name
+provider hints: **839 compiled/26 stock admitted and bound together/23 running**.
+BusyBox output equals native;5,296 compiled calls,zero fallback,divergence-1.
+Same cohort/image versus5d:compiled+14,admitted+2,running0. Compiler and provider
+hints changed jointly;51 first outcomes changed. New admissions/running:
+can_vma_merge_left/right. Unexercised:is_mergeable_anon_vma,kernfs_active,
+tracefs_d_revalidate;gap3. Call share unmeasured (background/control scope).
+
+First stages:load813/codegen101/entry66/extract11/lower3/workload3.
+BTF resolution0,missing component_fault0. Load leaders:permission293,scalar97,
+container44;store93/atomic57 are log endings,not precise causes. Permission hubs:
+_raw_spin_lock_irqsave13,kmem_cache_alloc_noprof12,__alloc_frozen_pages_noprof5.
+Both actual four-vCPU/2GiB KVMs exit0,F_GUEST_END;all839 stock and26 composed
+cases parsed,no console recovery. R ran the single real-entry round;M2 consumed
+its exact completed artifacts and real guest logs,without another build/guest.
+
+Raw **results/m2-unified-e8e-5bc8-20261006.tar.gz**:888 files/2,872,168 bytes,
+compared and fully read back. Cold **.build/m2-unified-e8e-5bc8/** retains839
+exact ELF files,839 C++ entry-role reports,frozen compiler,canonical inputs and
+cut tables. Completed object archive232,785,240 bytes,839 members CRC-read;
+hard-linked from the producer,no expanded object copies. This retention change
+moves no counts. Source IR/image stay on PVC;one active M2 Kbuild variant.
+Removed Python0/82;none restored/called. Python orchestrates/reports only.
+Arena compat isolates,not verifies. Later commits are outside frozen5bc.
+Next:measure next landing;native permission293 is the largest precise cluster.

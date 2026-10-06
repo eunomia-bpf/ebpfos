@@ -1,3 +1,41 @@
+# Current matching e8e measurement: 23/1,020
+
+R/I/S/P/U/Q/V/LK: canonical source/table remain
+**/workspaces/canonical/20261006-e8e943776/**, 1,020 roots/108,149 events.
+Actual matching production image and native authority metadata:
+**/workspaces/canonical/20261006-e8e943776/unified-5d58047e/**.
+It retains image/ELF/BTF/config/System.map/checked map; linked IR is in the parent.
+Kernel e8e943776, stock Linux7.1.8/LLVM18.1.3; image SHA
+`d7f5ac6dc266dac18220aa35b6faeb1b498530d456d9532e4c146adb699d2da9`.
+
+Frozen C++ **5bc8fbaec7119abf94b4d91239f1aa1e0ae0b846** plus admitted-name
+provider hints: **839 compiled/26 stock admitted and bound together/23 running**.
+BusyBox output equals native;5,296 compiled calls,zero fallback,divergence-1.
+Same cohort/image versus5d:compiled+14,admitted+2,running0. Compiler and provider
+hints changed jointly;51 first outcomes changed. New admissions/running:
+can_vma_merge_left/right. Unexercised:is_mergeable_anon_vma,kernfs_active,
+tracefs_d_revalidate;gap3. Call share unmeasured (background/control scope).
+
+First stages:load813/codegen101/entry66/extract11/lower3/workload3.
+BTF resolution0,missing component_fault0. Load leaders:permission293,scalar97,
+container44;store93/atomic57 are log endings,not precise causes. Permission hubs:
+_raw_spin_lock_irqsave13,kmem_cache_alloc_noprof12,__alloc_frozen_pages_noprof5.
+Both actual four-vCPU/2GiB KVMs exit0,F_GUEST_END;all839 stock and26 composed
+cases parsed,no console recovery. R ran the single real-entry round;M2 consumed
+its exact completed artifacts and real guest logs,without another build/guest.
+
+Raw **results/m2-unified-e8e-5bc8-20261006.tar.gz**:888 files/2,872,168 bytes,
+compared and fully read back. Cold **.build/m2-unified-e8e-5bc8/** retains839
+exact ELF files,839 C++ entry-role reports,frozen compiler,canonical inputs and
+cut tables. Completed object archive232,785,240 bytes,839 members CRC-read;
+hard-linked from the producer,no expanded object copies. This retention change
+moves no counts. Source IR/image stay on PVC;one active M2 Kbuild variant.
+Removed Python0/82;none restored/called. Python orchestrates/reports only.
+Arena compat isolates,not verifies. Later commits are outside frozen5bc.
+Next:measure next landing;native permission293 is the largest precise cluster.
+
+---
+
 # Completed matching e8e measurement: 23/1,020
 
 R/I/S/P/U/Q/V/LK: source pin **/workspaces/canonical/20261006-e8e943776/**

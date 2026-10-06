@@ -5,12 +5,13 @@ from contextlib import ExitStack
 import csv
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import tarfile
 
 
-def freeze(producer, out, objects):
+def freeze(producer, out, objects, archive_objects=False):
     out.mkdir(parents=True, exist_ok=True)
     objects.mkdir(parents=True, exist_ok=True)
     with ExitStack() as stack:
@@ -60,7 +61,18 @@ def freeze(producer, out, objects):
                                    ('bindings.tsv', 'cut-bindings.tsv')):
                 shutil.copyfile(units / source, out / target)
         missing = {}
-        for row in emitted:
+        object_archive = None
+        if emitted and archive_objects:
+            source = Path(emitted[0]['object']).parent.with_suffix('.tar.gz')
+            object_archive = objects.with_suffix('.tar.gz')
+            temporary = object_archive.with_suffix('.gz.tmp')
+            temporary.unlink(missing_ok=True)
+            try:
+                os.link(source, temporary)
+            except OSError:
+                shutil.copyfile(source, temporary)
+            temporary.replace(object_archive)
+        for row in ([] if archive_objects else emitted):
             source = Path(row['object'])
             target = objects / source.name
             try:
@@ -83,6 +95,7 @@ def freeze(producer, out, objects):
         result = {'producer': str(producer), 'cohort': manifest['cohort'],
                   'roots': len(rows), 'objects': len(emitted),
                   'running': summary['running'],
+                  'object_archive': str(object_archive) if object_archive else None,
                   'archives_read': sorted(str(path) for path in {*archives, *missing})}
         (out / 'snapshot.json').write_text(json.dumps(result, indent=2) + '\n')
         return result
@@ -94,5 +107,7 @@ if __name__ == '__main__':
                         help='completed result directory, or basename of its .tar.gz archive')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--objects', type=Path, required=True)
+    parser.add_argument('--archive-objects', action='store_true',
+                        help='retain the producer\'s completed archive without expanding objects')
     args = parser.parse_args()
-    print(json.dumps(freeze(args.producer, args.out, args.objects)))
+    print(json.dumps(freeze(args.producer, args.out, args.objects, args.archive_objects)))
