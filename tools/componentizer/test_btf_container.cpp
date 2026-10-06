@@ -88,7 +88,8 @@ int main(int argc,char **argv) {
       ++calls;
       if(a->isAtomic() || (function.getName()!="nonzero" && function.getName()!="zero" &&
           function.getName()!="guarded" && function.getName()!="integer" &&
-          function.getName()!="volatile_read"))return 1;
+          function.getName()!="volatile_read" && function.getName()!="via_inline" &&
+          function.getName()!="inline_guarded"))return 1;
       auto original=rawAddress(left,a->getPointerOperand()),base=rawAddress(right,cast->getArgOperand(0));
       APInt offset(64,0);
       if(!original || !base || !gep->accumulateConstantOffset(right.layout,offset))return 1;

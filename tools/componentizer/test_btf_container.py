@@ -25,6 +25,21 @@ struct farther { struct child child; word extra, tail; };
 word expose_parent(struct parent *p) { return p->tail; }
 word expose_front(struct front *p) { return p->tail; }
 word expose_farther(struct farther *p) { return p->tail; }
+static __attribute__((always_inline)) inline word inline_tail(struct parent *p) {
+    return p->tail;
+}
+word via_inline(struct child *c) {
+    return inline_tail((void *)((char *)c-__builtin_offsetof(struct parent,child)));
+}
+word inline_guarded(struct child *c) {
+    if (!c) return 123;
+    return inline_tail((void *)((char *)c-__builtin_offsetof(struct parent,child)));
+}
+#ifdef NATIVE_BTF
+word parameter_mismatch(struct child *p) { return p->value; }
+#else
+word parameter_mismatch(struct parent *p) { return p->tail; }
+#endif
 word ambiguous_view(struct child *c) {
     struct front *p=(void *)c; struct farther *q=(void *)c;
     return p->tail+q->extra;
@@ -87,10 +102,10 @@ def main():
             w/'facts.bc','-o',w/'typed.bc',env=env)
         print(measured.stderr,flush=True)
         first=json.loads(measured.stdout)
-        if first['container_reads']!=5:
+        if first['container_reads']!=7:
             for name in ['facts.bc','native.o']:
                 (a.plugin.resolve().parent/('container-fixture-'+name)).write_bytes((w/name).read_bytes())
-        assert first['container_reads']==5,first
+        assert first['container_reads']==7,first
         assert first['ambiguous_reads']>0,first
         second=json.loads(run('opt',plugin,'-passes=ebpfos-btf-container-reads,verify',
             w/'typed.bc','-o',w/'twice.bc',env=env).stdout)
@@ -99,7 +114,7 @@ def main():
         lib=ROOT/'.build/libbpf-syscall-probe/build'
         run('clang++','-O1',ROOT/'tools/componentizer/test_btf_container.cpp','-I',ROOT/'kernel/tools/lib',
             '-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',w/'inspect',*flags)
-        run(w/'inspect',w/'facts.bc',w/'typed.bc',w/'native.o','5')
+        run(w/'inspect',w/'facts.bc',w/'typed.bc',w/'native.o','7')
         for mode,expected in [('missing-helper',0),('wrong-helper',0),('helper-tag',0),
                               ('bad-layout',1),('ambiguous-parent',1)]:
             run(w/'inspect','--mutate',w/'native.o',w/(mode+'.btf'),mode)
@@ -120,7 +135,7 @@ def main():
         for mode in ['facts','typed']:
             run('clang','-O2','-shared','-fPIC',w/(mode+'.bc'),w/'cast.c','-o',w/(mode+'.so'))
             lib=ctypes.CDLL(str(w/(mode+'.so')))
-            for name in ['nonzero','zero','guarded','integer','volatile_read','atomic_read']:
+            for name in ['nonzero','zero','guarded','integer','volatile_read','atomic_read','via_inline','inline_guarded']:
                 fn=getattr(lib,name);fn.argtypes=[ctypes.c_void_p];fn.restype=ctypes.c_ulong
             libraries.append(lib)
         class Child(ctypes.Structure):
@@ -134,12 +149,13 @@ def main():
             value=generator.getrandbits(64)
             parent=Parent(123,Child(9,None),value);front=Front(Child(11,None),value)
             child=ctypes.addressof(parent)+Parent.child.offset
-            for name in ['nonzero','guarded','integer','volatile_read','atomic_read']:
+            for name in ['nonzero','guarded','integer','volatile_read','atomic_read','via_inline','inline_guarded']:
                 assert getattr(libraries[0],name)(child)==getattr(libraries[1],name)(child)==value
             assert libraries[0].zero(ctypes.addressof(front))==libraries[1].zero(ctypes.addressof(front))==value
         assert libraries[0].guarded(None)==libraries[1].guarded(None)==123
+        assert libraries[0].inline_guarded(None)==libraries[1].inline_guarded(None)==123
         print(json.dumps(first),flush=True)
-        print('nonzero and zero-offset containers, incomplete nested graph, integer view and volatile read recovered; raw comparisons, stores, atomics and read addresses preserved; scalar, narrowing, variable and wrong offsets excluded; idempotent')
+        print('nonzero and zero-offset containers, incomplete nested graph, integer view, volatile read and inlined source parameters recovered; raw comparisons, stores, atomics and read addresses preserved; entry parameter mismatch, scalar, narrowing, variable and wrong offsets excluded; idempotent')
         print('2000 native differential inputs and original null guard PASS; host diagnostic only')
 
 if __name__=='__main__':main()

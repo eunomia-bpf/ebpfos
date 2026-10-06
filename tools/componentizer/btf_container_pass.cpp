@@ -153,8 +153,15 @@ struct ContainerReads : PassInfoMixin<ContainerReads> {
       SmallVector<View,8> candidates;
       for(Instruction &instruction:instructions(function)) {
         auto *description=dyn_cast<DbgValueInst>(&instruction);
-        if(!description || description->getVariable()->getArg() ||
-            description->getNumVariableLocationOps()!=1)continue;
+        if(!description || description->getNumVariableLocationOps()!=1)continue;
+        // An inlined callee's source parameter is a local view in this
+        // definition, not its native entry argument. LLVM can retain a
+        // container conversion only in that parameter's debug expression.
+        // The current definition's own parameter descriptions still cannot
+        // supply an enclosing allocation contract.
+        if(description->getVariable()->getArg() &&
+            (!description->getDebugLoc() || !description->getDebugLoc()->getInlinedAt() ||
+             description->getVariable()->getScope()->getSubprogram()==function.getSubprogram()))continue;
         // Optimization can keep a container view solely as a debug value
         // with a constant address expression. Use LLVM's offset decoder;
         // dereferences, fragments and nonconstant expressions are excluded.
