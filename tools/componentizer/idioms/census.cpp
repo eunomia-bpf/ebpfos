@@ -61,7 +61,10 @@ Names apiIdioms(StringRef name) {
       "__free_pages", "___free_pages", "free_unref", "mempool_free", "folio_put"}))
     ids.insert("free");
   if (starts(name, {"refcount_", "__refcount_", "kref_", "percpu_ref_",
-      "get_page", "put_page", "folio_get", "folio_put"}))
+      "file_ref_", "__file_ref_", "page_ref_", "__page_ref_", "folio_ref_",
+      "ns_ref_", "__ns_ref_", "get_page", "put_page", "folio_get", "folio_put",
+      "folio_try_get"}) || name == "page_count" || name == "set_page_count" ||
+      name == "init_page_count" || name == "folio_set_count")
     ids.insert("reference_count");
   if (starts(name, {"this_cpu_", "__this_cpu_", "raw_cpu_", "per_cpu_",
       "__percpu_", "percpu_", "get_cpu_ptr", "put_cpu_ptr"}))

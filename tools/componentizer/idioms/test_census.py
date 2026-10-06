@@ -43,6 +43,10 @@ def main():
         'asm_global_output': {'kernel_global_write'},
         'ordinary_global_output': {'kernel_global_write'},
         'asm_register_output_and_memory_clobber': set(),
+        'file_references': {'reference_count'},
+        'page_references': {'reference_count'},
+        'namespace_active_references': {'reference_count'},
+        'ordinary_atomic_counter': set(),
     }
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)

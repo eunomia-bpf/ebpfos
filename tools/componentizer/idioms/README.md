@@ -9,7 +9,7 @@ Run from the repository root:
 ```sh
 python3 experiments/m2-busybox-set/idiom-census.py \
   --outcomes-archive results/m2-unified-e8e-5bc8-20261006.tar.gz \
-  --out results/m2-idiom-census-20261006 --publish
+  --out "results/m2-idiom-$(date -u +%Y%m%dT%H%M%SZ)" --publish
 python3 tools/componentizer/idioms/test_census.py \
   --plugin .build/m2-idiom-census/census.so
 python3 experiments/m2-busybox-set/test_idiom_census.py
@@ -36,6 +36,8 @@ cases, direct stack writes, allocation stores, IRQ locks, RCU read-side candidat
 per-CPU/reference operations, and nested types along the actual GEP path.
 Assembly writes use LLVM's parsed indirect-output constraints; fixtures exclude
 input-only operands, stack outputs and undirected memory clobbers.
+Reference fixtures cover file, page/folio and namespace counters, with ordinary
+atomic counters excluded. Counter use does not imply acquired ownership.
 Normalized IR is compared before/after the census. Report tests check that
 coverage requires the whole observed idiom set, excludes build failures and
 unmeasured roots, and preserves ambiguous verifier diagnoses.

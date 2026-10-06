@@ -192,3 +192,29 @@ define void @asm_register_output_and_memory_clobber(ptr %object) {
   %result = call i64 asm sideeffect "", "=r,r,~{memory}"(ptr %field)
   ret void
 }
+declare i1 @file_ref_get(ptr)
+declare i1 @__file_ref_put(ptr, i64)
+declare i32 @folio_ref_count(ptr)
+declare void @page_ref_add(ptr, i32)
+declare void @__ns_ref_active_get(ptr)
+declare void @__ns_ref_active_put(ptr)
+declare i32 @atomic_read(ptr)
+define void @file_references(ptr %counter) {
+  %acquired = call i1 @file_ref_get(ptr %counter)
+  %last = call i1 @__file_ref_put(ptr %counter, i64 0)
+  ret void
+}
+define i32 @page_references(ptr %page) {
+  %count = call i32 @folio_ref_count(ptr %page)
+  call void @page_ref_add(ptr %page, i32 1)
+  ret i32 %count
+}
+define void @namespace_active_references(ptr %namespace) {
+  call void @__ns_ref_active_get(ptr %namespace)
+  call void @__ns_ref_active_put(ptr %namespace)
+  ret void
+}
+define i32 @ordinary_atomic_counter(ptr %counter) {
+  %count = call i32 @atomic_read(ptr %counter)
+  ret i32 %count
+}

@@ -3812,3 +3812,38 @@ retains full census/join/greedy/comparison JSON, recorded KVM outcomes and
 source/test logs. Removed Python0/82;Python only orchestration/reports/tests.
 Latest whole-cohort KVM remains839 emitted/26 admitted/23 running on previous
 1,020/e8e;delta0/0/0. No broad rollout or new KVM execution was attempted.
+
+## 2026-10-06: file, page/folio and namespace reference census
+
+Continuation of8a6a710a. The API census omitted kernel file_ref_* and
+__file_ref_* helpers, page/folio counter operations and namespace reference
+and active-reference helpers. Original kernel header definitions confirm
+these are count reads/initialization/get/put primitives; none of that alone
+establishes acquired ownership, successful acquisition or verifier lifetime.
+Added only those families to the read-only C++ census. Ordinary atomic
+counters remain excluded. LLVM IR and all compilation/runtime semantics
+remain unchanged; no rollout or per-message compiler fix.
+
+Full current1,012 definitions measured;1,008 latest completed e8e/5bc KVM
+outcomes joined by name,four current roots unmeasured,805 load rejections.
+Own-body reference counts113->131 (+18),including109 projected load rejects;
+native reference effects25->66 (+41),including53 projected load rejects.
+55 root idiom sets change. Newly captured roots include__file_ref_put,
+__ns_ref_active_get,__ns_ref_active_put,folios_put_refs and try_grab_folio.
+All other idiom counts and KVM first-stage outcomes remain unchanged.
+
+First-failure associations remain339/367 (92.4%),28 disagreements and438
+unclassified. Incomplete atomic/store logs are not assigned to references
+from the function name. Greedy first{field writes,native possible writes}
+coverage65->63;adding per-CPU reaches88 (previous90). The next bundle differs
+and includes RCU/reference requirements;its cumulative445 is not comparable
+to the old366 bundle as an admission gain. These are conditional set-coverage
+rankings,not predicted stock admissions. IDIOMS.md retains all rejected sets.
+
+33 host fixtures and unchanged normalized IR pass;four report tests pass.
+Raw results/m2-idiom-reference-families-20261006.tar.gz retains complete
+census/join/greedy/comparison data,recorded KVM outcomes,source/test logs.
+Removed Python0/82. README example uses a new result name per measurement,
+so rerunning the current analysis does not reuse a cited historical raw name.
+Latest completed whole-cohort KVM remains839 emitted/26 admitted/23 running
+on previous1,020/e8e;delta0/0/0. No new KVM execution or rollout was attempted.
