@@ -289,19 +289,22 @@ for C* (OOPSLA, 2012). [Paper][kitsune].
   update points; the new program enters `main`, restores state, and routes
   control to corresponding points. `xfgen` generates graph-traversing
   transformers from specifications, permitting representation changes without
-  permanent type wrappers. [Kitsune, 2012][kitsune]
+  permanent type wrappers. The 109-line loading driver itself is not updatable.
+  [Kitsune, 2012, §2.1][kitsune]
 - **Consistency/safety/proof:** Threads rendezvous before replacement;
   programmers choose states with little in-flight work and specify migration
   and control restoration. This avoids continued old application frames, but
   does not prove that chosen points or transformations preserve semantics.
   The paper reports no formal proof of complete update correctness.
   [Kitsune, 2012][kitsune]
-- **Cost/limits:** Five application evaluations report essentially no normal
-  execution overhead; transfer cost grows with migrated state. Source changes
-  and migration specifications are required. Generated migrations assume no
-  interior pointers and standard allocation; external-library state and
-  multithreaded control restoration need explicit handling.
-  [Kitsune, 2012][kitsune]
+- **Cost/limits:** Normal execution overhead measured for four applications
+  ranged from −2.18% to 2.35%, described as noise; Tor was updated but not
+  benchmarked for this overhead. Median total update times were under 40 ms
+  except icecast, at about 0.9–1 s due to internal timing. These include
+  rendezvous, not just migration. Source changes and migration specifications
+  are required. Generated migrations assume no interior pointers and standard
+  allocation; library state and control restoration need explicit handling.
+  [Kitsune, 2012, §§3.2, 4.3][kitsune]
 
 ### UpStare — reconstructing active stacks
 
@@ -583,7 +586,7 @@ the design**, not that each isolated mechanism is absent from all prior work.
 |---|---|---|
 | Compile the entire unchanged Linux kernel automatically into verified, replaceable eBPF | Native patch extraction in [Ksplice][ksplice]/[kpatch][kpatch]; compiler-assisted [PROTEOS][proteos] updates | No whole-kernel Linux-to-eBPF compilation and stock-verifier admission. |
 | Functions and types are safety units; groups do not define safety | Function patching in [Linux livepatch][livepatch]; named-type updates in [Ginseng][ginseng] | No inferred field-write authority and static admission for every Linux function and type. |
-| One type version per epoch, with all readers/writers and live objects migrated together | Coordinated [Theseus][theseus] evolution; [F1][f1]/[BullFrog][bullfrog] schema protocols | No automatic BTF migration plus publication of the complete Linux reader/writer closure. |
+| One logical type version per epoch; coordinated reader/writer publication and eager or lazy object migration | Coordinated [Theseus][theseus] evolution; [F1][f1]/[BullFrog][bullfrog] schema protocols | No automatic BTF migration plus publication of the complete Linux reader/writer closure. |
 | Every call stays within one version, including restartable waits | [K42][k42] quiescence; [UpStare][upstare] stack reconstruction; [livepatch][livepatch] task transitions | No generic lowering of Linux waits into restart points coupled to statically verified function/type replacement. |
 | Rebind/revert every version-owned registration and exclude references to retired code | [Cordis][cordis] inverses/coeffects; [Nooks][nooks] resource tracking; [livepatch callbacks][callbacks] | No automatically extracted Linux effect ledger with a proof covering concurrent kernel calls and migration. |
 | Replace switching dependencies under the same verified protocol | [Theseus][theseus] evolution-client replacement; [DynAMOS][dynamos] self-update; whole-kernel [LUO][luo] | No demonstrated replacement of the verifier/JIT/runtime as verified eBPF under that same protocol. |
