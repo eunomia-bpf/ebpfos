@@ -91,6 +91,21 @@ and each kernel idiom has a lowering whose soundness is argued in
 component's entry are typed by the entry's context and BTF signature, and the
 callers that supply them are verified components or hardware entries.
 
+### Execution
+
+Entries are typed by context (task, softirq, hard interrupt, NMI, boot) and
+whether they may sleep. Loops without a provable bound run as bounded steps
+that the runtime re-enters on the same CPU until they finish. Machine
+operations (interrupt state, control registers, TLB, cache, timers, port and
+MMIO access, atomics without an eBPF form) are KOperations.
+
+### Bootstrap
+
+A loader brings up the machine, the upstream verifier and JIT admit and
+compile every component of the configured kernel, and control passes once to
+the eBPF kernel. After handoff, the verifier and JIT that admit new components
+are themselves compiled components. Nothing of the loader keeps running.
+
 ## Safety
 
 Safety here means the kernel cannot crash, corrupt memory or hang because of
@@ -134,21 +149,6 @@ runs. Four properties, all established before a component runs:
 What the verifier does not prove is functional correctness: that the
 compiled kernel behaves like the Linux it came from. That rests on faithful
 lowering (P4) and on differential tests against native Linux run separately.
-
-### Execution
-
-Entries are typed by context (task, softirq, hard interrupt, NMI, boot) and
-whether they may sleep. Loops without a provable bound run as bounded steps
-that the runtime re-enters on the same CPU until they finish. Machine
-operations (interrupt state, control registers, TLB, cache, timers, port and
-MMIO access, atomics without an eBPF form) are KOperations.
-
-### Bootstrap
-
-A loader brings up the machine, the upstream verifier and JIT admit and
-compile every component of the configured kernel, and control passes once to
-the eBPF kernel. After handoff, the verifier and JIT that admit new components
-are themselves compiled components. Nothing of the loader keeps running.
 
 ## Measurement and testing
 
