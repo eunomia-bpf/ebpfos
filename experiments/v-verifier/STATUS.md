@@ -1,5 +1,19 @@
 # Verifier rejection lane, 2026-10-06
 
+## Superseding guest resource policy (2026-10-06)
+
+`dc9953d6` removes the global KVM lock from the shared unified load runner.
+Guest memory is configurable through `--guest-memory` or
+`UNIFIED_GUEST_MEMORY`, without a maximum; the earlier 3 GiB default is
+restored. Syntax/CLI checks and a host-only replay with `--guest-memory 6144`
+preserve all **790 recorded verdicts / 22 accepted**, without a new guest.
+Raw replay diagnostics: `results/v-runner-policy-20261006.tar.gz`
+(SHA-256 `f587576f68e33700a4d7171d1e00340e5ad77a721e135706da97dbec32977043`;
+content readback and `gzip -t` pass; expanded diagnostics removed).
+The completed union run below retains the locks and resources actually used
+under the preceding instruction; it is historical execution evidence.
+**Latest KVM counts: 22 accepted, classes 60/45/663; 21 clean composed; new admissions 0.**
+
 ## Enclosing BTF views through union members on 6531 (2026-10-06)
 
 `ac23a062` follows native struct/union embedding paths while preserving exact
