@@ -7,6 +7,17 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`e8e943776`** checks packed invocation limits using the proposed
+increment's active-field wrap and carry into retirement. It retains the same
+limits, error priority, CAS ordering and exact retirement snapshot. The guard
+shrinks 91 -> 77 bytes. Four-vCPU/2-GiB KVM passes 524,288 private boundary cases,
+stock lifecycle regressions and 157,961,000 live replacement calls with zero
+ordinary fallback/mismatch. Wide HPET tails establish no causal speedup.
+R/I's typed entry format, binding recipe and matching-BTF 192-byte storage are
+unchanged. Coverage stays 985/1,031 models; latest BusyBox stays 22 bound /21
+exercised /zero counted fallbacks. [S's full result](../experiments/s-composed-perf/README.md#check-packed-invocation-limits-through-increment-carries-2026-10-06)
+reports both noisy timing runs, boundary checks and unchanged main counts.
+
 Kernel **`431e59a14`** removes the generic lease record duplicated inside a
 typed call. The typed path owns and directly pairs its non-sleepable RCU hold,
 including faults and retained steps; invocation accounting, retirement, drain

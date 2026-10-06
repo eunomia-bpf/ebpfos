@@ -23,6 +23,49 @@ int s_slot_original_call(struct ebpfos_executor_root_slot *, u64,
 #include "executor_root.h"
 #include "step_scope.h"
 
+/* Exercise the actual L1 counter API at boundaries that a practical call
+ * workload cannot reach. This binding is private and never published; no
+ * live provider's counts, references or retirement state are modified.
+ */
+static int accounting_limits(void)
+{
+    struct ebpfos_binding binding = {};
+    const u64 entry_max = (1ULL << 47) - 1;
+    const u64 sequences[] = {0, 1, entry_max - 1, entry_max};
+    u32 retired, sequence, active;
+
+    if (ebpfos_binding_invocation_enter(NULL) != -EINVAL) return -EUCLEAN;
+    for (retired = 0; retired < 2; retired++)
+        for (sequence = 0; sequence < ARRAY_SIZE(sequences); sequence++)
+            for (active = 0; active <= U16_MAX; active++) {
+                u64 entries = sequences[sequence];
+                u64 old = ((u64)retired << 63) | (entries << 16) | active;
+                int expected = retired ? -ESHUTDOWN :
+                    active == U16_MAX || entries == entry_max ? -EOVERFLOW : 0;
+
+                atomic64_set(&binding.invocation_state, old);
+                if (ebpfos_binding_invocation_enter(&binding) != expected ||
+                    atomic64_read(&binding.invocation_state) !=
+                        old + (expected ? 0 : (1ULL << 16) + 1)) return -EUCLEAN;
+                if (!expected) {
+                    if (ebpfos_binding_active_invocations(&binding) != active + 1 ||
+                        ebpfos_binding_invocation_entries(&binding) != entries + 1)
+                        return -EUCLEAN;
+                    ebpfos_binding_invocation_exit(&binding);
+                    if (atomic64_read(&binding.invocation_state) != old + (1ULL << 16))
+                        return -EUCLEAN;
+                }
+                cond_resched();
+            }
+    atomic64_set(&binding.invocation_state, (entry_max << 16) | U16_MAX);
+    ebpfos_binding_retire(&binding, 7);
+    if (binding.retired_epoch != 7 ||
+        binding.retirement_snapshot != (entry_max << 16 | U16_MAX) ||
+        ebpfos_binding_invocation_enter(&binding) != -ESHUTDOWN)
+        return -EUCLEAN;
+    return 0;
+}
+
 static atomic_t hold_state = ATOMIC_INIT(0);
 static struct ebpfos_executor_root_slot *import_slot;
 static atomic64_t import_errors = ATOMIC64_INIT(0);
@@ -553,6 +596,7 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     struct ebpfos_component_call *typed_call = NULL;
     int native_id = 0;
 
+    if (cmd == S_SLOT_ACCOUNTING_LIMITS) return accounting_limits();
     if (cmd == S_SLOT_ENTRY_REJECTION) return entry_rejection(arg);
     if (cmd == S_SLOT_NULLABLE_CHECK) {
         if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;

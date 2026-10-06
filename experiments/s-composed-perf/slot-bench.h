@@ -62,4 +62,5 @@ struct s_slot_hold_gate {
     __u32 closed;
 };
 #define S_SLOT_HOLD_GATE _IOWR('S', 35, struct s_slot_hold_gate)
+#define S_SLOT_ACCOUNTING_LIMITS _IO('S', 36)
 #endif

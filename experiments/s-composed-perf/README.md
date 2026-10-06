@@ -17,6 +17,84 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Check packed invocation limits through increment carries (2026-10-06)
+
+Kernel **`e8e943776`** simplifies the largest measured entry stage's packed
+accounting guard. The word contains 16 active bits, 47 cumulative-entry bits
+and retirement. After rejecting an already retired word, compute the proposed
+increment. Active exhaustion makes its low field zero; entry exhaustion carries
+into retirement. Reject either before the same fully ordered CAS. The proposed
+sum cannot overflow the full word while its old retirement bit is clear.
+Limits, error priority, failed-attempt counts and retirement snapshots stay
+identical. The native accounting entry shrinks **91 -> 77 bytes**, removing
+the full-width cumulative mask load/comparison; no verifier rule or budget
+changes and no per-function product code.
+
+**Real four-vCPU /2-GiB KVM, image #116:** the diagnostic calls the actual L1
+counter API on a private unpublished binding. It checks all 65,536 active
+values at four entry sequences (zero, one, penultimate and maximum), with both
+retirement states: **524,288 cases**, unchanged state on rejected entry, paired
+exit counts, NULL error and a maximal retirement snapshot. This is a bounded
+boundary test, not an exhaustive proof over all 64-bit words. Live providers'
+counts and references are untouched by the synthetic boundary cases. The stock
+ownership, pointer/NULL, fault, retained-step, recursion, stats, drain, rollback
+and entry-rejection suite also passes, plus three four-worker 262,144-call checks.
+
+Control #115, candidate #116 and its repeat each retain **four diagnostic
+providers bound and exercised /17,000 ordinary compiled calls /zero ordinary
+fallback /zero load-attach failure /zero mismatch**. Eight thousand deliberate
+unbound/closed-gate fallbacks per guest match native output. Each scalar/pointer
+path performs 128 replacements: control **46,455,000 +22,894,000 calls**;
+candidate **46,745,000 +29,478,000**; repeat **55,964,000 +25,774,000**. Counts are
+exact, with zero ordinary fallback/mismatch; drain/resume and stale rollback pass.
+
+| Complete call, HPET ns | Control | Candidate | Repeat |
+| --- | ---: | ---: | ---: |
+| Scalar | 26.755 | 30.117 | 30.410 |
+| Packed aggregate | 52.231 | 57.332 | 131.724 |
+| Pointer | 54.616 | 54.475 | 63.375 |
+
+Observed candidate movements are **+3.362/+5.101/-0.141 ns**; repeat movements
+**+3.655/+79.493/+8.759 ns**. Candidate p10–p90 ranges are
+24.244–205.784 /-128.649–150.744 /-135.045–275.369 ns; repeat ranges
+12.943–250.435 /-83.416–330.403 /26.768–252.521. No noisy samples are discarded.
+Both ends retain HPET, but the wide raw tails make a speed comparison unreliable:
+**no causal speedup or approach to the linked cost is established**. The measured
+deterministic change is the smaller guard, with verified boundary behavior.
+Accounting retains the same two atomic operations in an enter/exit pair.
+
+Same-image nonadditive stage medians are gate/lease **9.313**, accounting
+**12.646**, indirect/direct callbacks **6.188/5.903**, scope **5.325**, JIT
+**5.823 ns**. Accounting's p10–p90 is **-180.785–161.308 ns**, so its median
+cannot establish a regression or speedup against the prior 10.876-ns image.
+Global/context native leases are **24.772/51.399 ns**. Whole calls include the
+call-site jump, argument marshalling and return; those pieces are not separately
+isolated. Tiny native/linked controls are **3.378/2.272 ns**, with a different
+body from the historical 13–14 ns linked benchmark. Negative noisy slopes and
+clock-watchdog output remain in the evidence.
+
+**R/I:** API, entry format, publication, epoch/drain/rollback and matching-BTF
+**192-byte** storage are unchanged. Use the existing [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+Guest and original canonical model censuses stay **985/1,031**: 18 missing
+FUNCs /28 unsupported nonstruct pointer returns, including **114/142
+struct-pointer return models and all nine eligible integer aggregate returns**.
+This is model coverage, not admission or execution. Main-metric gain is zero.
+Latest completed [M2/R round](../m2-busybox-set/STATUS.md) remains **790 built /
+22 stock-admitted and bound /21 exercised /4,805 compiled calls /zero accepted
+reload-bind failures /zero counted fallback /identical stdout** on 1,006 roots.
+The active rerun is unmeasured; this step claims no additional BusyBox guest.
+
+Raw `results/s-counter-bounds-20261006.tar.gz`: **49 byte-verified files /
+1,388,625 payload bytes /155,494 compressed bytes**, SHA-256
+`1e3b351354d07ffd07c3a79f2515d581406332c0ce9a4f74c6f8e6b28efc627b`.
+Image SHA-256
+`87570aa2eecae2ef414a6caea73f7ca61e8e1d3e2caf0b9c003b1ebf4ac65425`.
+LLVM 18.1.3, with the unchanged owned stock verifier/BTF decoder identities
+from the preceding S image. The snapshot excludes newer shared compiler/import
+work. One locked kernel/LTO link uses four jobs/linker workers; all five guests
+hold the KVM lock and use at most 2 GiB. One S build variant remains; completed
+results are compressed and images/IR stay outside `results/`.
+
 ### Keep only the owned RCU hold in typed calls (2026-10-06)
 
 Kernel **`431e59a14`** removes redundant private lease state from the native

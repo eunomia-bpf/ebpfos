@@ -1088,6 +1088,8 @@ int main(int argc, char **argv)
         return 0;
     }
     require(argc == 1, "arguments");
+    require(!ioctl(device, S_SLOT_ACCOUNTING_LIMITS), "packed accounting boundaries");
+    puts("S_SLOT_ACCOUNTING_LIMITS_PASS states=524288 null=EINVAL retirement=ESHUTDOWN limits=EOVERFLOW paired_exit=1 snapshot=1");
     struct s_slot_sample missing = call(2, 1, S_SLOT_SAMPLE);
     require(missing.error == -ENOENT && !missing.checksum, "unpublished fallback");
     struct provider p = load("/provider.o", 1), linked = load("/linked.o", 0);
