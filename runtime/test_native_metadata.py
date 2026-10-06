@@ -19,8 +19,7 @@ class NativeMetadataTests(unittest.TestCase):
                 source = native / name
                 source.parent.mkdir(parents=True, exist_ok=True)
                 source.write_bytes(('original ' + name).encode())
-            with patch('resource_lock.LOCK_DIRECTORY', work / 'locks'):
-                retained = snapshot_native(native, work / 'round-metadata')
+            retained = snapshot_native(native, work / 'round-metadata')
             for name in ('arch/x86/boot/bzImage', 'vmlinux', 'System.map'):
                 (native / name).write_bytes(b'next kernel variant')
                 self.assertEqual((retained / name).read_bytes(),
@@ -33,8 +32,7 @@ class NativeMetadataTests(unittest.TestCase):
             native.mkdir()
             for name in ('image.bzImage', 'vmlinux', 'System.map'):
                 (native / name).write_bytes(name.encode())
-            with patch('resource_lock.LOCK_DIRECTORY', work / 'locks'):
-                retained = snapshot_native(native, work / 'round-metadata')
+            retained = snapshot_native(native, work / 'round-metadata')
             self.assertEqual((retained / 'arch/x86/boot/bzImage').read_bytes(),
                              b'image.bzImage')
             for name in ('vmlinux', 'System.map'):

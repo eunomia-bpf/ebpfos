@@ -30,7 +30,7 @@ def write_table(path, rows):
         writer.writerows(rows)
 
 
-def execute(argv, log, env=None, timeout=180, memory_heavy=False):
+def execute(argv, log, env=None, timeout=180):
     with log.open('w') as errors:
         result = subprocess.run(list(map(str, argv)), stdout=subprocess.PIPE, stderr=errors,
                                 text=True, env=env, timeout=timeout)
@@ -70,7 +70,7 @@ def prepare_koperation_data(cfg, out):
     env['P_X86_KOP_DATA_OUT'] = str(data)
     execute([cfg.get('opt', 'opt'), '-load-pass-plugin=' + lifter,
              '-passes=p-x86-koperation-data,verify', '-disable-output', cfg['input']],
-            out / 'koperation-data.log', env, cfg.get('extract_timeout', 900), memory_heavy=True)
+            out / 'koperation-data.log', env, cfg.get('extract_timeout', 900))
     return {**cfg, 'koperation_data': str(data)}
 
 
@@ -82,7 +82,7 @@ def prepare_native_identities(cfg, out):
     addresses = out / 'native-identities.tsv'
     execute([tool, cfg.get('runtime_btf', cfg['btf']), cfg['input'],
              cfg['native_addresses'], addresses], out / 'native-identities.log',
-            timeout=cfg.get('extract_timeout', 900), memory_heavy=True)
+            timeout=cfg.get('extract_timeout', 900))
     return {**cfg, 'native_addresses': str(addresses),
             'env': {**cfg.get('env', {}), 'EBPFOS_NATIVE_ADDRESSES': str(addresses)}}
 
@@ -141,11 +141,10 @@ def extract(cfg, work, out):
                      *['-load-pass-plugin=' + plugin for plugin in step.get('plugins', [])],
                      '-passes=' + step['passes'], *step.get('args', []), source, '-o', target],
                     out / ('whole-' + str(index) + '.log'), {**env, **step.get('env', {})},
-                    cfg.get('extract_timeout', 900), memory_heavy=True)
+                    cfg.get('extract_timeout', 900))
             source = target
         common = [cfg['splitter'], '--input', source, '--out', units]
-        execute(common, out / 'inventory.log', timeout=cfg.get('extract_timeout', 900),
-                memory_heavy=True)
+        execute(common, out / 'inventory.log', timeout=cfg.get('extract_timeout', 900))
         rows = cohort_rows(cfg, units)
         selection = work / 'selection.txt'
         selection.write_text(''.join(row['id'] + '\n' for row in rows if row['id']))
@@ -159,8 +158,7 @@ def extract(cfg, work, out):
         argument_writes = work / 'argument-writes.tsv'
         if cfg.get('argument_write_contracts'):
             cut.extend(['--argument-writes', argument_writes])
-        execute(cut, out / 'extract.log', timeout=cfg.get('extract_timeout', 900),
-                memory_heavy=True)
+        execute(cut, out / 'extract.log', timeout=cfg.get('extract_timeout', 900))
         def clear_units():
             for row in table(units / 'functions.tsv'):
                 if row['unit']:
@@ -184,7 +182,7 @@ def extract(cfg, work, out):
                 cut.extend(['--native-authority-report', authority])
                 execute(cut,
                         out / 'extract-authorized.log',
-                        timeout=cfg.get('extract_timeout', 900), memory_heavy=True)
+                        timeout=cfg.get('extract_timeout', 900))
         if cfg.get('provider_coverage'):
             if not cfg.get('cut_authority'):
                 raise ValueError('provider_coverage requires cut_authority')
@@ -197,7 +195,7 @@ def extract(cfg, work, out):
             cut.extend(['--provider-coverage', cfg['provider_coverage'],
                         '--provider-targets', targets])
             execute(cut, out / 'extract-provider.log',
-                    timeout=cfg.get('extract_timeout', 900), memory_heavy=True)
+                    timeout=cfg.get('extract_timeout', 900))
         if cfg.get('cut_authority'):
             # The first table authorizes the provisional cut. Source fallbacks
             # and provider bindings remove some of those imports, so emit the
@@ -230,7 +228,7 @@ def prepare_abi(cfg, work, out):
                       '-load-pass-plugin=' + cfg['native_abi_plugin'],
                       '-passes=ebpfos-route-native-abi', '-disable-output', cfg['input']],
                      out / 'native-declarations.log', env,
-                     cfg.get('extract_timeout', 900), memory_heavy=True)
+                     cfg.get('extract_timeout', 900))
     (out / 'native-declarations.json').write_text(json.dumps(json.loads(report), indent=2) + '\n')
     execute([cfg.get('clang', 'clang'), '-O2', '-g', '-mno-sse', '-mno-sse2',
              '-mno-mmx', '-mno-red-zone', '-fno-pic', '-fno-pie', '-mcmodel=kernel',
@@ -265,7 +263,7 @@ def inspect(cfg, work, out):
     env = entry_environment(cfg)
     env['EBPFOS_ROUTE_COHORT'] = str(selection)
     report = json.loads(execute(entry_command(cfg, cfg['input']), out / 'entry.log', env,
-                                timeout=cfg.get('extract_timeout', 900), memory_heavy=True))
+                                timeout=cfg.get('extract_timeout', 900)))
     (out / 'entries.json').write_text(json.dumps(report, indent=2) + '\n')
     failures = Counter(report[name]['error'] for name in names if 'error' in report[name])
     summary = {'cohort': len(names), 'entry_ready': len(names) - sum(failures.values()),

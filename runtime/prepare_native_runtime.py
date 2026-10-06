@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-from resource_lock import shared_lock
+from resource_lock import output_lock
 from unified_cohort import prepare_koperation_data
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def snapshot_native(native, metadata):
     """Retain the image and metadata before its shared Kbuild directory is reused."""
     retained = metadata / 'native-image'
-    with shared_lock('kernel-build'):
+    with output_lock(native):
         for name in ('arch/x86/boot/bzImage', 'vmlinux', 'System.map'):
             source = native / name
             if name == 'arch/x86/boot/bzImage' and not source.is_file():

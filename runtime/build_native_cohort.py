@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-from resource_lock import shared_lock
+from resource_lock import output_lock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -98,14 +98,15 @@ def main():
             if not include.is_file():
                 raise ValueError('context wrapper include is missing: ' + str(include))
             base.append(option + '=' + str(include))
+    jobs = '-j' + str(cfg.get('native_jobs', os.cpu_count() or 1))
     commands = [base + ['olddefconfig'],
-                base + ['-j4', 'prepare'],
+                base + [jobs, 'prepare'],
                 base + ['M=' + str(owner), 'cohort_bindings.o'],
-                base + ['-j4', 'KCFLAGS=' + flags,
+                base + [jobs, 'KCFLAGS=' + flags,
                         'KBUILD_VMLINUX_OBJS=built-in.a lib/lib.a arch/x86/lib/lib.a ' +
                         str(owner / 'cohort_bindings.o'), 'bzImage']]
     (out / 'native-build-command.json').write_text(json.dumps(commands, indent=2) + '\n')
-    with shared_lock('kernel-build'):
+    with output_lock(output):
         for index, command in enumerate(commands):
             with (out / ('native-build-' + str(index) + '.log')).open('w') as log:
                 subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
