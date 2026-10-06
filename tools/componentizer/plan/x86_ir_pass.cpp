@@ -711,8 +711,9 @@ static bool irqOpcode(CallInst *call, StringRef opcode) {
          opcodes->getName(instructions[0].getOpcode()) == opcode;
 }
 
-static unsigned liftLocalIrqRegions(Function &function) {
-  struct Region { CallInst *flags, *disable; BranchInst *restore; BasicBlock *join; };
+static unsigned liftLocalIrqRegions(Function &function, unsigned flagsBtfId = 0) {
+  struct Restore { BranchInst *guard; BasicBlock *join; CallInst *sti; bool fold; };
+  struct Region { CallInst *flags, *disable; SmallVector<Restore> restores; };
   SmallVector<Region> regions;
   DominatorTree dominance(function);
   PostDominatorTree postDominance(function);
@@ -720,50 +721,120 @@ static unsigned liftLocalIrqRegions(Function &function) {
     auto *flags = dyn_cast<CallInst>(&inst);
     auto *assembly = flags ? dyn_cast<InlineAsm>(flags->getCalledOperand()) : nullptr;
     if (!assembly || !matchPushfPopKoperation(flags, assembly) ||
-        !flags->hasOneUse()) continue;
+        flags->use_empty()) continue;
     auto *disable = dyn_cast_or_null<CallInst>(flags->getNextNonDebugInstruction());
     if (!irqOpcode(disable, "CLI")) continue;
-    auto *mask = dyn_cast<BinaryOperator>(*flags->user_begin());
-    if (!mask || mask->getOpcode() != Instruction::And || !mask->hasOneUse())
-      continue;
-    Value *other = mask->getOperand(mask->getOperand(0) == flags ? 1 : 0);
-    auto *bit = dyn_cast<ConstantInt>(other);
-    if (!bit || bit->getZExtValue() != 512) continue;
-    auto *condition = dyn_cast<ICmpInst>(*mask->user_begin());
-    if (!condition || !condition->hasOneUse() ||
-        (condition->getPredicate() != ICmpInst::ICMP_EQ &&
-         condition->getPredicate() != ICmpInst::ICMP_NE)) continue;
-    Value *zero = condition->getOperand(condition->getOperand(0) == mask ? 1 : 0);
-    if (!isa<ConstantInt>(zero) || !cast<ConstantInt>(zero)->isZero()) continue;
-    auto *restore = dyn_cast<BranchInst>(*condition->user_begin());
-    if (!restore || !restore->isConditional() ||
-        !dominance.dominates(disable, restore) ||
-        !postDominance.dominates(restore->getParent(), disable->getParent()))
-      continue;
-    unsigned enabled = condition->getPredicate() == ICmpInst::ICMP_NE ? 0 : 1;
-    BasicBlock *enable = restore->getSuccessor(enabled);
-    BasicBlock *join = restore->getSuccessor(1 - enabled);
-    auto *finish = dyn_cast<BranchInst>(enable->getTerminator());
-    if (enable->getSinglePredecessor() != restore->getParent() || !finish ||
-        !finish->isUnconditional() || finish->getSuccessor(0) != join)
-      continue;
-    CallInst *sti = nullptr;
+    Region region{flags, disable, {}};
     bool valid = true;
-    for (Instruction &instruction : *enable) {
-      if (instruction.isDebugOrPseudoInst() || instruction.isTerminator()) continue;
-      auto *call = dyn_cast<CallInst>(&instruction);
-      if (sti || !irqOpcode(call, "STI")) { valid = false; break; }
-      sti = call;
+    // Flags may feed several exit guards, but may not escape or be observed
+    // except for the original IF restore test. Keep native calls using flags.
+    for (User *user : flags->users()) {
+      auto *mask = dyn_cast<BinaryOperator>(user);
+      if (!mask || mask->getOpcode() != Instruction::And || mask->use_empty()) {
+        valid = false; break;
+      }
+      Value *other = mask->getOperand(mask->getOperand(0) == flags ? 1 : 0);
+      auto *bit = dyn_cast<ConstantInt>(other);
+      if (!bit || bit->getZExtValue() != 512) { valid = false; break; }
+      for (User *test : mask->users()) {
+        auto *condition = dyn_cast<ICmpInst>(test);
+        if (!condition || condition->use_empty() ||
+            (condition->getPredicate() != ICmpInst::ICMP_EQ &&
+             condition->getPredicate() != ICmpInst::ICMP_NE)) {
+          valid = false; break;
+        }
+        Value *zero = condition->getOperand(condition->getOperand(0) == mask ? 1 : 0);
+        if (!isa<ConstantInt>(zero) || !cast<ConstantInt>(zero)->isZero()) {
+          valid = false; break;
+        }
+        for (User *use : condition->users()) {
+          auto *guard = dyn_cast<BranchInst>(use);
+          if (!guard || !guard->isConditional() ||
+              !dominance.dominates(disable, guard)) { valid = false; break; }
+          unsigned enabled = condition->getPredicate() == ICmpInst::ICMP_NE ? 0 : 1;
+          BasicBlock *enable = guard->getSuccessor(enabled);
+          BasicBlock *join = guard->getSuccessor(1 - enabled);
+          if (enable->getSinglePredecessor() != guard->getParent()) {
+            valid = false; break;
+          }
+          // Preserve an effectful IF-enabled arm. It must be a closed CFG
+          // region with one STI, and every completing path must pass it.
+          SmallPtrSet<BasicBlock *, 32> arm;
+          SmallVector<BasicBlock *> pending{enable};
+          CallInst *sti = nullptr;
+          bool fold = true;
+          while (!pending.empty() && valid) {
+            BasicBlock *block = pending.pop_back_val();
+            if (block == join || !arm.insert(block).second) continue;
+            if (block == guard->getParent() || succ_empty(block)) {
+              valid = false; break;
+            }
+            for (Instruction &instruction : *block) {
+              if (instruction.isDebugOrPseudoInst() || instruction.isTerminator()) continue;
+              auto *call = dyn_cast<CallInst>(&instruction);
+              if (irqOpcode(call, "STI")) {
+                if (sti) { valid = false; break; }
+                sti = call;
+              } else fold = false;
+            }
+            for (BasicBlock *next : successors(block)) pending.push_back(next);
+          }
+          if (!valid || !sti || !postDominance.dominates(sti->getParent(), enable)) {
+            valid = false; break;
+          }
+          auto *finish = dyn_cast<BranchInst>(sti->getParent()->getTerminator());
+          if (!finish || !finish->isUnconditional() || finish->getSuccessor(0) != join ||
+              sti->getNextNonDebugInstruction() != finish) { valid = false; break; }
+          for (BasicBlock *block : arm)
+            for (BasicBlock *pred : predecessors(block))
+              if (!arm.contains(pred) &&
+                  !(block == enable && pred == guard->getParent())) valid = false;
+          fold &= arm.size() == 1;
+          // Different PHI values also require keeping the original IF branch.
+          for (PHINode &phi : join->phis()) {
+            int bypass = phi.getBasicBlockIndex(guard->getParent());
+            int enabled = phi.getBasicBlockIndex(sti->getParent());
+            fold &= bypass >= 0 && enabled >= 0 &&
+                    phi.getIncomingValue(bypass) == phi.getIncomingValue(enabled);
+          }
+          if (!valid || (!fold && !flagsBtfId)) { valid = false; break; }
+          region.restores.push_back({guard, join, sti, fold});
+        }
+        if (!valid) break;
+      }
+      if (!valid) break;
     }
-    // Deleting the STI edge must not change a result selected at the join.
-    for (PHINode &phi : join->phis()) {
-      int bypass = phi.getBasicBlockIndex(restore->getParent());
-      int enabled = phi.getBasicBlockIndex(enable);
-      valid &= bypass >= 0 && enabled >= 0 &&
-               phi.getIncomingValue(bypass) == phi.getIncomingValue(enabled);
+    if (!valid || region.restores.empty()) continue;
+    SmallPtrSet<BasicBlock *, 8> guards;
+    for (Restore restore : region.restores)
+      guards.insert(restore.guard->getParent());
+    // Every completion path from CLI must cross one of these restore guards.
+    // Revisiting the save block would overwrite a live verifier IRQ token.
+    SmallPtrSet<BasicBlock *, 32> visited;
+    SmallVector<BasicBlock *> pending{disable->getParent()};
+    while (!pending.empty() && valid) {
+      BasicBlock *block = pending.pop_back_val();
+      if (!visited.insert(block).second || guards.contains(block)) continue;
+      if (succ_empty(block)) { valid = false; break; }
+      for (BasicBlock *next : successors(block)) {
+        if (next == disable->getParent()) { valid = false; break; }
+        pending.push_back(next);
+      }
     }
-    if (valid && sti)
-      regions.push_back({flags, disable, restore, join});
+    if (!valid) continue;
+    // A consumed token must not reach another restore without a fresh save.
+    // Loops that begin another complete region can reuse its stack slot.
+    for (Restore restore : region.restores) {
+      visited.clear(); pending = {restore.join};
+      while (!pending.empty() && valid) {
+        BasicBlock *block = pending.pop_back_val();
+        if (!visited.insert(block).second || block == flags->getParent()) continue;
+        if (guards.contains(block)) { valid = false; break; }
+        for (BasicBlock *next : successors(block)) pending.push_back(next);
+      }
+      if (!valid) break;
+    }
+    if (valid) regions.push_back(std::move(region));
   }
   if (regions.empty()) return 0;
   Module &module = *function.getParent();
@@ -792,18 +863,43 @@ static unsigned liftLocalIrqRegions(Function &function) {
     IRBuilder<> begin(region.disable);
     begin.SetCurrentDebugLocation(region.disable->getDebugLoc());
     begin.CreateCall(save, {slot});
-    IRBuilder<> end(region.restore);
-    end.SetCurrentDebugLocation(region.restore->getDebugLoc());
-    end.CreateCall(restore, {slot});
-    // With a consumed token the source's IF test is redundant. The stock
-    // restore itself enables interrupts only if this invocation saved IF=1.
-    region.flags->replaceAllUsesWith(ConstantInt::get(region.flags->getType(), 0));
-    region.flags->eraseFromParent();
+    bool retainIf = false;
+    SmallVector<WeakTrackingVH> dead;
+    for (User *user : region.flags->users()) dead.push_back(user);
+    for (Restore restore : region.restores) {
+      if (restore.fold) {
+        IRBuilder<> end(restore.guard);
+        end.SetCurrentDebugLocation(restore.guard->getDebugLoc());
+        end.CreateCall(module.getFunction("bpf_local_irq_restore"), {slot});
+        end.CreateBr(restore.join);
+        restore.guard->eraseFromParent();
+      } else {
+        retainIf = true;
+        IRBuilder<> at(restore.sti);
+        at.SetCurrentDebugLocation(restore.sti->getDebugLoc());
+        at.CreateCall(module.getFunction("bpf_local_irq_restore"), {slot});
+        restore.sti->eraseFromParent();
+        // The bypass saved IF=0, but still owns a token that must be consumed.
+        BasicBlock *bypass = SplitEdge(restore.guard->getParent(), restore.join);
+        IRBuilder<> end(bypass->getTerminator());
+        end.CreateCall(module.getFunction("bpf_local_irq_restore"), {slot});
+      }
+    }
+    if (retainIf) {
+      // Only IF is observable here. Its MC-bound read remains before CLI;
+      // no flags-slot load or assumption that the caller enabled IRQs.
+      auto *assembly = cast<InlineAsm>(region.flags->getCalledOperand());
+      liftPushfPopKoperation(region.flags, assembly, flagsBtfId);
+    } else {
+      region.flags->replaceAllUsesWith(ConstantInt::get(region.flags->getType(), 0));
+      region.flags->eraseFromParent();
+    }
     region.disable->eraseFromParent();
-    Value *condition = region.restore->getCondition();
-    end.CreateBr(region.join);
-    region.restore->eraseFromParent();
-    RecursivelyDeleteTriviallyDeadInstructions(condition);
+    for (WeakTrackingVH value : dead)
+      if (auto *inst = dyn_cast_or_null<Instruction>(value))
+        RecursivelyDeleteTriviallyDeadInstructions(inst);
+    errs() << "P_ASM_IRQ_REGION\t" << function.getName() << '\t'
+           << region.restores.size() << '\n';
   }
   EliminateUnreachableBlocks(function);
   return regions.size();
@@ -1322,10 +1418,14 @@ struct Lower : PassInfoMixin<Lower> {
                              "patchable-function-prefix"})
         F.removeFnAttr(name);
     }
+    unsigned pushf64BtfId = 0;
+    if (const char *id = std::getenv("P_X86_KOP_PUSHF64_BTF_ID"))
+      pushf64BtfId = std::strtoul(id, nullptr, 10);
     unsigned changed = source_caller::lower(M), unmapped = 0;
     if (x86Source)
       for (Function &function : M)
-        if (!function.isDeclaration()) changed += liftLocalIrqRegions(function);
+        if (!function.isDeclaration())
+          changed += liftLocalIrqRegions(function, pushf64BtfId);
     unsigned kopBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_XADD64_BTF_ID"))
       kopBtfId = std::strtoul(id, nullptr, 10);
@@ -1347,9 +1447,6 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned invlpgBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_INVLPG_BTF_ID"))
       invlpgBtfId = std::strtoul(id, nullptr, 10);
-    unsigned pushf64BtfId = 0;
-    if (const char *id = std::getenv("P_X86_KOP_PUSHF64_BTF_ID"))
-      pushf64BtfId = std::strtoul(id, nullptr, 10);
     unsigned rdseed64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_RDSEED64_BTF_ID"))
       rdseed64BtfId = std::strtoul(id, nullptr, 10);
