@@ -16,12 +16,16 @@ inline void copyParameterDebug(llvm::DIBuilder &debug, llvm::DISubprogram *targe
     llvm::DILocalVariable *parameter = nullptr;
     for (auto *node : original->getRetainedNodes())
       if (auto *variable = llvm::dyn_cast<llvm::DILocalVariable>(node))
-        if (variable->getArg() == i) { parameter = variable; break; }
+        if (variable->getArg() == i && variable->getScope() == original) {
+          parameter = variable; break;
+        }
     // The frontend can run this pass before finalizing retained nodes.
+    // Inlined callees have their own argument numbers and BTF permissions.
     if (!parameter)
       for (auto &instruction : llvm::instructions(source))
         if (auto *intrinsic = llvm::dyn_cast<llvm::DbgVariableIntrinsic>(&instruction))
-          if (intrinsic->getVariable()->getArg() == i) {
+          if (intrinsic->getVariable()->getArg() == i &&
+              intrinsic->getVariable()->getScope() == original) {
             parameter = intrinsic->getVariable(); break;
           }
     debug.createParameterVariable(target,

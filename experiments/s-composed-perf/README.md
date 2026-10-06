@@ -17,6 +17,64 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Keep inlined parameter contracts out of native entries (2026-10-06)
+
+The C++ entry/binding metadata helper used argument numbers without checking
+their debug scope when the frontend had not finalized retained variables.
+A structured LLVM regression reproduces three incorrect copies of an inlined
+callee's `callee__nullable` name: the source's nonnullable parameter, its
+nullable parameter, and an optimized-out parameter. The helper now selects
+only variables in the original `DISubprogram`. Names, flags and annotations
+come from that variable; unavailable metadata retains the existing `argN`
+fallback. The regression uses valid LLVM modules and no source/IR matching.
+
+**R/I handoff:** rebuild `route_entry.so` and `route_binding.so` before the
+new matching-cohort build. Kernel `6531fb1b5`, the full native lease/fault API,
+publication format and the [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+are already published and unchanged. No new kernel commit is required.
+
+**Verification:** eleven host binding tests pass, including three early
+metadata cases and binary-BTF parameter names; seven entry tests pass and
+four optional integrations skip. Rebuilt LLVM providers pass real four-vCPU,
+2-GiB KVM on the unchanged published #107 image: **three diagnostic functions
+bound and exercised /13,000 ordinary compiled calls /zero ordinary native
+fallbacks /zero load-attach failures /zero mismatches**. The 6,000 intentional
+unbound/closed-gate fallbacks match native output. Drain, resume, stale rollback
+and 128 concurrent replacements per path pass, with **44,385,000 scalar +
+21,842,000 pointer calls**, exact accounting and zero fallbacks/mismatches.
+Native bridges in this image are reused; newly emitted bridges are verified
+on the host. These fixtures are excluded from the BusyBox running count.
+
+**HPET paired ns/call:** scalar **31.698**, packed **53.276**, pointer
+**59.005**; p10–p90 respectively 24.471–40.428, 48.944–60.127 and
+51.103–72.123. Prior #107 medians were 30.344/54.297/55.768: observed
+movement **+1.354/-1.021/+3.237 ns**, with overlapping distributions and
+**no demonstrated speedup**. Metadata selection does not alter the call body.
+The same image's previously measured isolated stages remain gate/lease 8.915,
+accounting 11.042, indirect/direct callbacks 2.937/3.515, result scope 4.787,
+JIT 4.095 ns; these are nonadditive diagnostics, not a sum for this bridge.
+The historical 13–14 ns linked body differs from these tiny controls.
+
+**Coverage/count movement:** latest original-cohort model coverage remains
+**985/1,031**, including **114/142 pointer** and all **nine eligible aggregate**
+returns. Eighteen native FUNCs are absent; 28 returns lack the stock typed
+struct-pointer channel (18 `void *`, nine `char *`, one pointer-to-pointer).
+No pointer is scalarized and no verifier rule/budget changes. Latest completed
+[R BusyBox replay](../../runtime/NATIVE-COHORT.md#matching-c850-completed-build-replay-2026-10-06):
+**768 built /22 stock admitted and bound /20 exercised /1,871 compiled calls /
+zero accepted reload-bind failures /zero counted native fallbacks /identical
+stdout**. M2 has now published a 1,006-function matching cohort; its matching
+composition is pending. **No BusyBox count gain is established by this fix.**
+
+Raw `results/s-parameter-scope-20261006.tar.gz`: **28 byte-verified files /
+171,774 payload bytes /19,047 compressed bytes**, SHA-256
+`7430ee8eb0a530f99b7761d41dd213e4a7a58dc8922a0ea61a19dab772f45d08`.
+Image SHA-256 `0c8ef0520d1e9a62a2a71731524101c985391fcd288c47fdc65a24135f7e9eba`,
+LLVM 18.1.3; owned stock verifier/BTF decoder identities remain those below.
+Only providers and host plugins were rebuilt; no kernel/LTO build was needed.
+KVM holds the shared lock. One S kernel variant is retained, completed results
+are compressed, and images/IR remain outside `results/`.
+
 ### Retain the checked context's NULL contract (2026-10-06)
 
 Kernel **`6531fb1b5`** fixes a publication bug: checked context roots left

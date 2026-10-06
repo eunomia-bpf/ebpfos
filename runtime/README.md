@@ -294,6 +294,16 @@ test-owner measurement, separate from R's actual cohort composition.
 
 ### Binding a native typed export to a slot
 
+The entry/binding C++ passes also restrict parameter metadata to the source
+function's own debug scope. In the early frontend path, an inlined callee's
+argument number must not supply a native parameter's name or nullable contract.
+R/I should rebuild both plugins for the new matching cohort; the kernel API,
+slot binding sequence and fault protocol below are unchanged. The structured
+LLVM regression and rebuilt providers pass; the four-vCPU KVM diagnostics have
+three bound/exercised functions and zero ordinary fallbacks. This establishes
+no BusyBox running-count gain. [S's result](../experiments/s-composed-perf/README.md#keep-inlined-parameter-contracts-out-of-native-entries-2026-10-06)
+records costs, raw evidence and the latest completed cohort counts.
+
 Kernel **`6531fb1b5`** derives checked context roots' native NULL permissions
 from the stock BTF context decoder at publication. Rebuild native entries and
 bridges with the updated C++ entry/binding passes: they now preserve original

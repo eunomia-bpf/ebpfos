@@ -3,6 +3,7 @@
 import ctypes
 import json
 import os
+import shlex
 from pathlib import Path
 import subprocess
 import tempfile
@@ -103,6 +104,15 @@ class BindingTest(unittest.TestCase):
 
     def bind(self, lib, info, callback):
         ctypes.c_void_p.in_dll(lib, info['slot']).value = ctypes.cast(getattr(lib, callback), ctypes.c_void_p).value
+
+    def test_early_parameter_metadata_ignores_inlined_callee_variables(self):
+        source = Path(__file__).with_name('test_route_debug.cpp')
+        flags = shlex.split(run('llvm-config', '--cxxflags', '--ldflags',
+                                '--system-libs', '--libs', 'core').stdout)
+        binary = self.work / 'parameter-contract'
+        run('clang++', source, *flags, '-std=c++17', '-o', binary)
+        result = subprocess.run([str(binary)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_native_and_entry_btf_retain_parameter_contract(self):
         _, info = self.emit('pointer')
