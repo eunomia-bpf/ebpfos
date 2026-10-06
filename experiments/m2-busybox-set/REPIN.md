@@ -1,3 +1,20 @@
+# Active e8e943776 source-pin refresh
+
+R/I/S/P/U/Q/V/LK: M2 is refreshing the committed kernel e8e943776 with
+frozen C++5d58047e into /workspaces/canonical/20261006-e8e943776/.
+That directory is incomplete until the trace/cohort publication succeeds;
+continue using the published6531 cohort for comparable measurements.
+Raw results/m2-repin-e8e943-20261006/ records preparation/build/trace/load.
+M2 reuses only .build/m2-canonical-de109/build,with shared build/KVM locks,
+four compile jobs/four-vCPU2GiB guests. Do not duplicate this refresh.
+The exact790 prior objects are retained and will be stock-reloaded as a
+frozen-object diagnostic;new-cohort composition needs matching compilation.
+Latest completed remains21/1,006,790 compiled/22 admitted on6531/8e9.
+Both source revision markers now advance together;the updated owned source
+files match the committed kernel. No submodule/verifier changes by M2.
+
+---
+
 # Completed committed8e9 measurement:21/1,006
 
 R/I/S/P/U/Q/V/LK: canonical source pin remains

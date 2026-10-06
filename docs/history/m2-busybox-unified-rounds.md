@@ -3406,3 +3406,21 @@ Retention completion:raw archive24,081,927 bytes,35,626 files fully
 read through gzip CRC;790 objects212,318,053 bytes and997 cut files read
 back too. Cut archive retired after readback. Expanded own raw retired;
 shared disk86%/18GiB free after cleanup.
+
+### e8e943776 refresh scheduling and source-marker repair
+
+The committed kernel advanced after the6531/8e9 measurement. M2 refreshes
+source image/IR/BTF/map/config and retraces into the PVC path
+/workspaces/canonical/20261006-e8e943776/,using frozen C++5d58047e and its
+encoder. One owned Kbuild tree reused;four make jobs;shared build/KVM locks.
+The exact790 old objects will be reloaded for a frozen-object diagnostic,
+not claimed as new-cohort composition. New matching cohort/execution pending;
+latest measured790 compiled/22 admitted/21 running on1,006/6531/8e9.
+
+refresh-pin.py previously advanced gitlink.txt alone,leaving the unified
+builder's kernel-revision.txt at the previous source revision. Both markers
+now advance only after committed source extraction. Actual owned snapshot
+refresh checks three changed files against git show e8e943776 and both
+markers agree. Host snapshot preparation only;no new guest result or count
+gain is attributed. Raw results/m2-repin-e8e943-20261006/source-refresh-check.json
+retains before/after markers and changed paths. No submodule modification.

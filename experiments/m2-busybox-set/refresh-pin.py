@@ -46,6 +46,7 @@ def refresh_source(work, commit, raw):
         if process.wait():
             raise RuntimeError('kernel source archive failed')
         marker.write_text(commit + '\n')
+        (work / 'kernel-revision.txt').write_text(commit + '\n')
         return source
     existing = set(subprocess.check_output([
         'git', '-C', str(ROOT / 'kernel'), 'ls-tree', '-r', '--name-only', '-z',
@@ -59,6 +60,7 @@ def refresh_source(work, commit, raw):
     for path in set(paths) - existing:
         (source / path).unlink()
     (work / 'gitlink.txt').write_text(commit + '\n')
+    (work / 'kernel-revision.txt').write_text(commit + '\n')
     return source
 
 

@@ -35,4 +35,5 @@ Same1,006/db39→8e9:compiled790→790,admitted22→22,running21→21 (+0/+0/+0)
 Gap1 is uncalled tracefs_d_revalidate. Counters include background/control;call share unmeasured. Terminal-instruction groups119 are log endings,not precise rejection causes. Exact objects/entry reports/frozen C++ retained under `.build/m2-unified-8e9a/`;raw/ELFs archived and read back;unused cut IR retired,source IR pinned on PVC.
 
 Next:measure subsequent committed landings;native permission234 remains the largest precise load cluster.
+Active refresh:committed kernel e8e943776/new PVC pin `/workspaces/canonical/20261006-e8e943776/`;one reused Kbuild,compiler5d58047e. Trace/cohort/new execution pending;latest completed result above uses6531.
 <!-- UNIFIED_ROUND_END -->
