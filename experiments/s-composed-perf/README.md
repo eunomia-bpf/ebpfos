@@ -17,6 +17,127 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Initialize the bound result scope once (2026-10-06)
+
+Kernel **`b83ecf9fd`** initializes each checked entry's result scope directly
+from its immutable role: checked map, per-CPU anchor and stock kptr ownership
+class. The CPU is pinned before resolving that anchor, and the per-CPU active
+scope is installed only after its metadata is complete. Typed and context
+entries no longer initialize an empty channel, install it and overwrite its
+fields. The empty-scope wrapper remains for diagnostics and the isolated
+scope timing. The existing publication checks still authorize map identity,
+exact native pointee and ownership/destructor; no per-call check, verifier
+rule, budget or entry format changes.
+
+Native disassembly confirms the channel's redundant clear-then-overwrite
+stores disappear. Total code size is mixed: borrowed raw-context slot
+**1,126 ->1,050 bytes**, typed enter **807 ->813**, raw slot **1,113 ->1,118**,
+typed exit unchanged **244 bytes**. Call/scope/role layouts are byte-identical
+**192/128/88 bytes**, checked against the previous image's layouts. The API,
+R/I's [binding, native lease and fault recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot),
+epoch selection, retirement retry, stock callbacks, reference transfer,
+fault cleanup, retained steps, drain and rollback are unchanged. The recipe
+now removes stale fixed-byte wording from the current NULL/caller instructions:
+opaque call storage is always sized from the matching runtime BTF.
+
+Nine sequential locked **four-vCPU /2-GiB KVM** guests complete with
+Linux7.1.8 /LLVM18.1.3. Candidate **#125** passes **50 positive stock loads /
+seven expected stock rejections**, borrowed/owned/NULL pointer returns,
+omitted capture/store, recapture, wrong-channel/first-fault, retained steps,
+recursion, enabled statistics, drain and stale rollback. Owned cases balance
+both native task reference counters, including a held old-epoch result during
+replacement. The existing **524,288 public /524,280 private** packed-counter
+cases and three four-worker **262,144-call** checks pass. No new fixture or
+per-function implementation is introduced.
+
+Each generated-bridge guest has **four composed/exercised diagnostic providers /
+17,000 ordinary compiled calls /zero ordinary fallback /zero load-bind failure /
+zero mismatch /8,000 intentional closed-unbound fallbacks /zero attach links**.
+Each timed backend has **12,976,128 exact entries**. Drain/resume and stale
+rollback pass. With128 replacements and two callers per check, candidate
+scalar/pointer concurrent replacement calls total
+**50,424,000 +23,185,000 =73,609,000** first and
+**50,681,000 +22,967,000 =73,648,000** on repeat:
+**147,257,000 exact candidate calls**, zero fallback/mismatch/remaining active.
+These are bounded checks, not a proof of every schedule or effect rollback.
+
+| Complete compiler bridge, HPET ns/call | Control #124 | Candidate #125 | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Scalar | 27.926 | 27.654 | 28.872 | 27.370 |
+| Packed aggregate | 55.802 | 56.953 | 54.484 | 56.781 |
+| Struct-pointer return | 53.300 | 50.660 | 52.062 | 50.536 |
+| Native scalar oracle | 5.110 | 5.104 | 4.930 | 4.806 |
+| Native packed oracle | 13.593 | 12.449 | 13.157 | 12.520 |
+| Native pointer oracle | 6.207 | 5.455 | 6.398 | 5.420 |
+
+First compiled movements are **-0.272/+1.151/-2.640 ns**; repeated movements
+**-1.502/+2.297/-1.526 ns**. Pointer cost is lower in both comparisons;
+packed aggregate cost is higher in both. Repeated pointer p10–p90 overlaps
+**49.361–56.344 ->49.006–51.818 ns**, scalar
+**26.814–31.342 ->25.214–29.174**, packed
+**51.494–56.993 ->54.690–59.156**. A general speedup is not established.
+Absolute large-batch compiled medians are **34.870/62.886/60.321 ->
+34.725/62.512/56.784 ns** first and **35.115/60.448/58.654 ->
+34.980/62.821/57.372 ns** on repeat. The observed initial raw-slot reduction
+also fails to repeat. These calls still exceed the historical **13–14 ns**
+in-program target; the tiny linked diagnostic below uses a different body.
+
+| Isolated operation, HPET ns/call | Control | Candidate | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Gate and lease | 9.802 | 9.028 | 8.661 | 9.579 |
+| Public acquire plus private release | 11.326 | 11.451 | 10.966 | 11.127 |
+| Indirect/direct stock callbacks | 3.890/4.691 | 4.241/5.130 | 5.553/6.157 | 5.551/5.348 |
+| Empty step scope | 4.257 | 4.822 | 6.336 | 5.028 |
+| JIT entry/body/return | 4.646 | 3.963 | 5.230 | 5.158 |
+| Complete global/context native lease | 23.340/39.166 | 23.211/39.642 | 23.267/38.439 | 22.982/40.078 |
+| Global/context lease with argument API | 23.388/39.725 | 23.626/39.465 | 23.398/39.230 | 23.116/42.447 |
+| Native raw/checked-context slot | 26.220/39.373 | 24.027/39.521 | 24.686/38.755 | 25.524/38.475 |
+| Tiny native/linked diagnostic | 6.577/3.569 | 6.176/5.432 | 5.613/6.379 | 6.378/5.989 |
+
+These stages are **nonadditive**, not a sum accounting for a full call.
+Accounting includes a public out-of-line acquire. The empty scope row does
+not isolate the new bound-channel setup. Jump, argument marshalling and return
+are included in complete calls, not separately timed. Every retained pair,
+negative slope, raw sub-batch and clock warning remains archived; HPET stays
+selected. Samples use64 sub-batches, paired131,072/262,144 calls, two warmups
+and31 retained pairs. Invocation accounting remains about11 ns.
+
+Guest and canonical signature-model coverage on the requested legacy cohort
+stay **985/1,031**: **18 missing native FUNCs /28 unsupported nonstruct pointer
+returns** (18 void*, nine char*, one pointer to pointer). This includes
+**114/142 struct-pointer returns and nine eligible integer aggregate returns**.
+It is model coverage, not a new admission or running-function count.
+
+Latest completed matching BusyBox remains the **1,020-root /e8e943776 /
+C++5bc8fbae /native recipe5d58047e** round: **839 built /26 stock-admitted,
+reloaded, published and bound /23 clean exercised-running /5,296 compiled
+root calls /zero accepted reload-bind failure /zero counted native fallback /
+identical stdout /divergence -1**. Matching image SHA-256 is
+`d7f5ac6dc266dac18220aa35b6faeb1b498530d456d9532e4c146adb699d2da9`,
+under `/workspaces/canonical/20261006-e8e943776/unified-5d58047e/`; raw
+`results/r-e8e-5bc8-20261006.tar.gz`. M2 has now pinned a distinct
+**1,012-root /107,384-event /2d3e88d9f** cohort; its full composed round is
+pending. This S step adds **0 compiled /0 admitted-bound /0 running**; no
+BusyBox run on the candidate image is claimed. Root counters include
+background/control; private exports, native imports and workload compiled-call
+share are unmeasured. Bounded stdout equality is not general equivalence.
+
+Raw **`results/s-scope-init-20261006.tar.gz`**: **97 files /4,719,476 payload
+bytes /1,093,040 compressed bytes**, fully read back and byte-compared.
+SHA-256 **`72af4a015b420c0206d7dc2d14864b99ea9a417ccc93e42c914d16c1aec84142`**.
+Control **#124** image:
+`2910500b52913084322e1d572a2bb00e79b63098a4889b4c7202d60071343c65`;
+candidate **#125**:
+`b409d8b52eee2daa19e2d292247001314950427d00bfc3ad9281c691c795c350`.
+Only the three L1 source changes were copied into the owned matching snapshot.
+Config, verifier/BTF decoder hashes, four provider ELFs and seven C++
+pass/BTF/IR hashes match controls. Disassembly, layouts, build warnings, full
+logs, patch and validation JSON are retained. The one active source/build is
+reused; large images/IR stay outside results. Expanded raw and temporary
+comparison images are removed after archive verification. Reproduction uses
+the existing stock-image, guest-only bridge and stage commands below; no
+removed Python product generator is restored or called.
+
 ### Smaller fully ordered private exit (2026-10-06)
 
 Kernel **`0b5468d5b`** shares the paired private invocation release and uses

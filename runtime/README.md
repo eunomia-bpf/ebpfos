@@ -7,6 +7,32 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`b83ecf9fd`** initializes a checked entry's result scope directly
+from its immutable bound channel before installing the per-CPU active scope.
+It resolves the channel's per-CPU anchor after pinning the CPU and avoids
+clearing then overwriting the result fields. The empty-scope API remains for
+diagnostics. Native entry format, lease/fault API, epochs, retirement retry,
+pointer authority and ownership, retained steps, drain and rollback are
+unchanged; BTF call/scope/role layouts stay byte-identical **192/128/88 bytes**.
+The current binding instructions below now remove stale fixed-byte wording:
+always derive opaque storage size from the matching runtime BTF.
+
+Nine locked four-vCPU/2-GiB guests pass50 positive stock loads,seven expected
+rejections,ownership/fault/step/drain/rollback regressions and **147,257,000**
+exact concurrent replacement calls with zero ordinary fallback/mismatch.
+Legacy signature coverage stays **985/1,031 /18 missing FUNCs /28 unsupported
+nonstruct pointer returns**. Repeated scalar/packed/pointer bridge costs move
+**28.872/54.484/52.062 ->27.370/56.781/50.536 ns**. Pointer cost is lower in
+both comparisons,packed higher;overlapping ranges establish no general
+speedup. The13–14 ns target remains unmet.
+
+Latest completed matching BusyBox remains **839 built /26 admitted-bound /
+23 clean exercised /5,296 compiled calls /zero accepted reload-bind failure /
+zero counted fallback /identical stdout** on1,020/e8e943776/C++5bc8fbae/native
+recipe5d58047e. M2's new1,012/2d3e88d9f cohort has no completed full round yet.
+This S step adds **0/0/0**;no candidate BusyBox run is claimed.
+[Full result and limitations](../experiments/s-composed-perf/README.md#initialize-the-bound-result-scope-once-2026-10-06).
+
 Kernel **`0b5468d5b`** uses the stock fully ordered
 `atomic64_dec_and_test()` in paired private invocation exits. x86 avoids the
 unused whole-word fetch and emits LOCK DEC; typed exit/raw slot shrink by
@@ -614,8 +640,10 @@ target, independently of its pre-entry fallback placeholder.
 For NULL-aware native binding, use the same five arguments plus a sixth
 `u64 null_args` with `ebpfos_component_typed_enter_args`. The variant
 `ebpfos_component_typed_enter_caller_args` adds the logical caller as argument
-seven. The actual C call, exit protocol, 224-byte matching-BTF storage and
-publication recipe are unchanged. `route_binding.cpp` selects these services
+seven. The actual C call, exit protocol, matching-BTF opaque storage and
+publication recipe are unchanged. Always derive its size from the current
+runtime BTF; older image sizes in the historical results are not ABI constants.
+`route_binding.cpp` selects these services
 from matching runtime BTF automatically and reports
 `null_contract: "published-export"`; `"legacy-nonnull"` identifies the older
 bridge. Rebuild the native bridges with the new compiler and runtime BTF;
