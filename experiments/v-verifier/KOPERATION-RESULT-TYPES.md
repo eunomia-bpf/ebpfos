@@ -68,7 +68,9 @@ Both recipes attempt all 992 roots afresh and emit **769**. The other
 223 roots stop at codegen (145), entry (65), source extraction (11) or
 lowering (2). No recorded non-emitted outcome is reused. Both complete
 stock KVM loads accept **22/769**, with rejected classes **193/42/512**.
-There are **zero verdict changes and zero changed raw diagnostics**.
+There are **zero stock-load verdict changes and zero changed raw load
+diagnostics**. Non-emitted stages also match; 56 compiler diagnostic strings
+vary and remain visible in the paired table.
 
 The full cohort reports **zero eligible KOperation pointer results and zero
 native VAR pointer results** for these new origin rules. This is a compiler
