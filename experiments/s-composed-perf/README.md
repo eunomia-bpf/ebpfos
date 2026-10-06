@@ -17,6 +17,95 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Reject native record alignment that BTF cannot determine (2026-10-06)
+
+Kernel **`6705e546f`** fixes two observed native ABI ambiguities in model
+construction. BTF omits explicit record alignment. A packed outer record
+containing eight bytes at offset one has identical BTF whether the inner
+record has alignment one or eight. The normal LLVM native frontend passes
+the first in integer registers and the second in memory; their returns use
+registers versus a hidden result pointer. The preceding model accepted both
+as integer-register layouts. Separately, a 16-byte aggregate following a
+scalar stack argument has identical BTF with alignment eight or sixteen,
+but the latter inserts padding that the contiguous-slot marshaller omitted.
+
+The generic guard bounds possible record alignment by the largest power of
+two dividing its size. It rejects nested placements whose classification
+depends on that absent attribute, unless ordinary unaligned fields already
+establish MEMORY independently. It also tracks the native six integer
+registers and stack cursor, rejecting stack padding that depends on omitted
+alignment. Safe aligned/compact records and definite MEMORY arguments remain
+accepted. This is a conservative exclusion: some valid C layouts sharing the
+ambiguous BTF are also rejected. There is no per-function rule, per-call check,
+verifier analysis/budget change or pointer-to-scalar authority conversion.
+
+**Observed regression and real four-vCPU/2-GiB KVM:** the structured LLVM/
+libbpf oracle confirms five pairs of identical BTF layouts with different
+native ABIs or stack alignments. Three old-image diagnostic attempts are
+retained; the complete control records all twelve new models as accepted
+before failing the ambiguity assertion. No unsafe signature is invoked.
+Candidate image **#117** rejects the six ambiguous new models with EOPNOTSUPP
+and accepts six safe/definite-memory cases. The nine existing bitfield models
+and the bounded depth walk also pass. These are model checks, not new compiled
+or executing BusyBox functions; the C fixtures are host data, not product stubs.
+
+The stock ownership, borrowed/NULL pointer, fault, retained-step, recursion,
+stats, drain, rollback and entry-rejection suite passes, including 524,288
+accounting boundary cases and three four-worker 262,144-call checks. Both guest
+and original canonical censuses stay **985/1,031 accepted /18 missing FUNCs /
+28 unsupported nonstruct pointer returns**. Coverage includes **114/142
+struct-pointer returns and all nine eligible integer aggregate returns**;
+none of the newly excluded ambiguous layouts occurs in this pinned cohort.
+
+The LLVM bridge guest retains **four bound/exercised providers /17,000 ordinary
+compiled calls /zero ordinary fallback /zero load-attach failure /zero mismatch**,
+plus 8,000 intentional closed/unbound fallbacks. Each timed backend has exactly
+12,976,128 entries. Two callers per scalar/pointer path perform 128 replacements:
+**46,328,000 +21,867,000 =68,195,000 calls**, all compiled with exact accounting
+and zero fallback/mismatch/active calls. Drain/resume and stale rollback pass;
+there are zero attach links and no ftrace on the entry path.
+
+| Complete compiled call, HPET ns | Prior #116, 64 batches | Candidate #117 | Observed movement |
+| --- | ---: | ---: | ---: |
+| Scalar | 31.974 | 29.369 | -2.605 |
+| Packed aggregate | 58.431 | 56.201 | -2.230 |
+| Pointer | 55.620 | 56.566 | +0.946 |
+
+Candidate p10–p90 ranges are **25.536–33.348 /28.023–59.348 /53.627–83.039 ns**.
+Absolute batch medians, including repeated clock reads, are
+**35.936/62.480/62.261 ns**. Matching native-oracle slopes are
+**5.742/12.519/6.877 ns**. The distributions overlap the prior samples:
+**no speedup is established**, and the guard runs only at model/publication
+time. HPET stays selected at both ends; negative control/stage estimates and
+clock-watchdog timeouts are retained. No measurement pair is filtered.
+
+Same-image nonadditive stage slopes: gate/lease **9.527**, accounting **11.542**,
+indirect/direct callbacks **4.077/4.623**, step scope **4.672**, JIT body
+**4.196 ns**. Global/context native lease slopes are **28.391/40.671 ns**.
+Call-site jump, native argument marshalling and return remain included in
+complete calls but not individually isolated. Tiny native/linked controls are
+**6.032/5.028 ns**, with a different body from the historical 13–14-ns control.
+The raw archive retains all ranges and absolute estimates.
+
+**R/I handoff:** kernel pushed; [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot),
+compiler typed-entry format, native lease/fault services, matching-BTF 192-byte
+storage, epochs/drain/rollback and typed-kptr transfer are unchanged. Current
+completed [M2 round](../m2-busybox-set/STATUS.md), recipe **8e9a023f** on the
+matching 1,006-root image, has **790 built /22 admitted and bound /21 exercised /
+3,378 compiled calls /zero accepted load-bind failures /zero counted fallbacks /
+identical stdout**. Main-metric movement is **zero**; no new BusyBox guest or
+extra pointer-return admission is claimed for this model fix.
+
+Raw `results/s-record-alignment-20261006.tar.gz`: **48 byte-verified files /
+1,778,208 payload bytes /332,975 compressed bytes**, SHA-256
+`999d7e3fc6af0713f080ae5b8a56399552ebec8fe472f6ecb3b217667b7ff70b`.
+Image SHA-256
+`a8c870c92dfa6aa9d51bd3c1de8df3f4c935cb718e917ef50c1b2484bd1aa36e`.
+LLVM 18.1.3; the stock verifier/BTF decoder hashes remain those recorded for
+the preceding S image. One source/build variant, one locked kernel/LTO link
+with four workers, six sequential locked guests at 2 GiB. Completed S results
+are compressed; images and IR stay outside `results/`.
+
 ### Retain longer HPET samples and their raw durations (2026-10-06)
 
 The diagnostic drivers now collect **64 rather than eight** checked sub-batches

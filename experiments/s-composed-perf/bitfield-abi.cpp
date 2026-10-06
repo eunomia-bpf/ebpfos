@@ -31,12 +31,12 @@ static bool sameLayout(const btf *types, unsigned a, unsigned b, unsigned depth 
         !sameLayout(types, btf_members(left)[i].type, btf_members(right)[i].type, depth + 1)) return false;
   return true;
 }
-static unsigned argument(const btf *types, const char *name) {
+static unsigned argument(const btf *types, const char *name, unsigned index = 1) {
   int id = btf__find_by_name_kind(types, name, BTF_KIND_FUNC);
   if (id < 1) return 0;
   auto *prototype = btf__type_by_id(types, btf__type_by_id(types, id)->type);
-  return prototype && btf_is_func_proto(prototype) && btf_vlen(prototype) == 3 ?
-         btf_params(prototype)[1].type : 0;
+  return prototype && btf_is_func_proto(prototype) && btf_vlen(prototype) > index ?
+         btf_params(prototype)[index].type : 0;
 }
 static unsigned result(const btf *types, const char *name) {
   int id = btf__find_by_name_kind(types, name, BTF_KIND_FUNC);
@@ -57,8 +57,14 @@ int main(int argc, char **argv) {
   for (auto &function : *module) {
     if (!function.getName().starts_with("s_bf_") || function.isDeclaration()) continue;
     bool memory = false;
-    for (auto &arg : function.args()) memory |= arg.hasByValAttr() || arg.hasStructRetAttr();
-    rows[function.getName()] = json::Object{{"llvm_arguments", function.arg_size()}, {"native_memory", memory}};
+    uint64_t stackAlignment = 0;
+    for (auto &arg : function.args()) {
+      memory |= arg.hasByValAttr() || arg.hasStructRetAttr();
+      if (arg.hasByValAttr()) stackAlignment = std::max(stackAlignment,
+          function.getParamAlign(arg.getArgNo()).valueOrOne().value());
+    }
+    rows[function.getName()] = json::Object{{"llvm_arguments", function.arg_size()}, {"native_memory", memory},
+                                         {"native_byval_alignment", stackAlignment}};
   }
   auto *natural = module->getFunction("s_bf_natural"), *packed = module->getFunction("s_bf_packed");
   bool distinct = natural && packed && natural->getArg(1)->hasByValAttr() &&
@@ -66,11 +72,35 @@ int main(int argc, char **argv) {
   auto *naturalResult = module->getFunction("s_bf_return_natural"), *packedResult = module->getFunction("s_bf_return_packed");
   bool distinctResult = naturalResult && packedResult && naturalResult->getArg(0)->hasStructRetAttr() &&
                         !packedResult->getArg(0)->hasStructRetAttr();
+  bool identicalAligned = sameLayout(types, argument(types, "s_bf_bytes_natural"),
+                                    argument(types, "s_bf_bytes_overaligned"));
+  bool identicalAlignedResult = sameLayout(types, result(types, "s_bf_bytes_return_natural"),
+                                          result(types, "s_bf_bytes_return_overaligned"));
+  auto *aligned = module->getFunction("s_bf_bytes_overaligned"), *bytes = module->getFunction("s_bf_bytes_natural");
+  auto *alignedResult = module->getFunction("s_bf_bytes_return_overaligned"),
+       *bytesResult = module->getFunction("s_bf_bytes_return_natural");
+  bool distinctAligned = aligned && bytes && aligned->getArg(1)->hasByValAttr() && !bytes->getArg(1)->hasByValAttr();
+  bool distinctAlignedResult = alignedResult && bytesResult && alignedResult->getArg(0)->hasStructRetAttr() &&
+                               !bytesResult->getArg(0)->hasStructRetAttr();
+  bool identicalStack = sameLayout(types, argument(types, "s_bf_stack_natural", 7),
+                                  argument(types, "s_bf_stack_overaligned", 7));
+  auto *stack = module->getFunction("s_bf_stack_natural"), *alignedStack = module->getFunction("s_bf_stack_overaligned");
+  bool distinctStack = stack && alignedStack && stack->getArg(7)->hasByValAttr() &&
+      alignedStack->getArg(7)->hasByValAttr() && stack->getParamAlign(7) == Align(8) &&
+      alignedStack->getParamAlign(7) == Align(16);
   outs() << json::Value(json::Object{{"same_btf_layout", identical},
                                     {"different_native_abi", distinct},
                                     {"same_btf_return_layout", identicalResult},
                                     {"different_native_return_abi", distinctResult},
+                                    {"same_btf_overaligned_layout", identicalAligned},
+                                    {"different_native_overaligned_abi", distinctAligned},
+                                    {"same_btf_overaligned_return_layout", identicalAlignedResult},
+                                    {"different_native_overaligned_return_abi", distinctAlignedResult},
+                                    {"same_btf_stack_layout", identicalStack},
+                                    {"different_native_stack_alignment", distinctStack},
                                     {"functions", std::move(rows)}}) << '\n';
   btf__free(types);
-  return identical && distinct && identicalResult && distinctResult ? 0 : 3;
+  return identical && distinct && identicalResult && distinctResult &&
+         identicalAligned && distinctAligned && identicalAlignedResult && distinctAlignedResult &&
+         identicalStack && distinctStack ? 0 : 3;
 }

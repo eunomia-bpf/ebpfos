@@ -162,6 +162,6 @@ test "$status" -eq 0
 rg -q '^S_BRIDGE_GUEST_EXIT status=0' "$result/console.log"
 rg -q '^S_BRIDGE_TIMING_PASS ' "$result/console.log"
 rg -q '^S_BRIDGE_REBIND_PASS' "$result/console.log"
-rg '^S_BRIDGE_(MODEL_DEPTH|MODEL_BITFIELD|COMPARE|PASS|TIMING_PASS|REBIND|GUEST_EXIT)' "$result/console.log"
+rg '^S_BRIDGE_(MODEL_DEPTH|MODEL_BITFIELD|MODEL_ALIGNMENT|COMPARE|PASS|TIMING_PASS|REBIND|GUEST_EXIT)' "$result/console.log"
 python3 "$root/experiments/s-composed-perf/summarize-bridge.py" "$result/console.log" > "$result/timing.txt"
 cat "$result/timing.txt"

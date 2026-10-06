@@ -7,6 +7,21 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`6705e546f`** rejects native aggregate layouts whose calling convention
+depends on explicit alignment absent from BTF. This covers nested record
+classification/hidden returns and padding between stack arguments; safe
+aligned/compact layouts and independently known MEMORY arguments remain
+accepted. The guard runs at model/publication time, with no per-call check or
+API/storage change. R/I's binding recipe, native lease/fault path and
+matching-BTF **192-byte** storage below are unchanged. Real four-vCPU/2-GiB KVM
+retains **985/1,031** models, all stock lifecycle regressions and 68,195,000
+replacement calls with zero ordinary fallback/mismatch. Scalar/packed/pointer
+estimates are **29.369/56.201/56.566 ns**, with no established speedup. Latest
+M2 recipe8e9 retains22 bound /21 exercised /zero accepted load-bind failures /
+zero counted fallback; main-metric gain0. [Observed ambiguity and complete
+result](../experiments/s-composed-perf/README.md#reject-native-record-alignment-that-btf-cannot-determine-2026-10-06)
+include the old model's incorrect acceptance and the remaining exclusions.
+
 The S timing drivers now retain **64 checked sub-batches** per HPET sample
 and every raw duration. Three locked four-vCPU/2-GiB guests use the unchanged
 published kernel `e8e943776`, native lease/fault API and matching-BTF 192-byte

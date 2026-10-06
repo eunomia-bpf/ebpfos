@@ -135,6 +135,22 @@ static void model_bitfields(void)
         require(model.error==(i<2 || i==5 || i==6 ? -EOPNOTSUPP : 0),"unambiguous bitfield native ABI");
         if (!model.error) require(!!(model.arg_flags[1]&4)==(i==4),"bitfield memory classification");
     }
+    const char *aligned_names[]={"s_bf_bytes_natural", "s_bf_bytes_overaligned", "s_bf_bytes_safe",
+        "s_bf_bytes_compact", "s_bf_bytes_memory", "s_bf_bytes_return_natural",
+        "s_bf_bytes_return_overaligned", "s_bf_bytes_return_safe", "s_bf_bytes_return_compact",
+        "s_bf_stack_natural", "s_bf_stack_overaligned", "s_bf_stack_safe"};
+    bool valid_alignment=true;
+    for (unsigned i=0; i<sizeof(aligned_names)/sizeof(aligned_names[0]); i++) {
+        struct s_slot_model model={.btf_fd=btf__fd(btf)};
+        strcpy(model.name,aligned_names[i]);
+        require(!ioctl(model_device,S_SLOT_MODEL_FROM_BTF,&model),"overaligned record model");
+        unsigned argument=i==11 ? 6 : i>=9 ? 7 : 1;
+        printf("S_BRIDGE_MODEL_ALIGNMENT name=%s stock_btf=accepted model_error=%d argument=%u memory=%u\n",
+               aligned_names[i],model.error,argument,!!(model.arg_flags[argument]&4));
+        valid_alignment &= model.error==(i<2 || i==5 || i==6 || i==9 || i==10 ? -EOPNOTSUPP : 0);
+        if (!model.error && i<5) valid_alignment &= !!(model.arg_flags[1]&4)==(i==4);
+    }
+    require(valid_alignment,"unambiguous record alignment ABI");
     btf__free(btf);
     close(model_device);
 }
