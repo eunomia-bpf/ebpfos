@@ -47,8 +47,8 @@ static cl::opt<std::string> SelectionFile("selection-file", cl::init(""));
 static cl::opt<bool> ConstantCallbacks("constant-callbacks", cl::init(false));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<bool> CutNativeCallees("cut-native-callees", cl::init(false));
-// A native import cannot carry a sixth BPF register argument. Keep its source
-// body by default so the typed-frame pass can lower both sides of that edge.
+// Native imports cannot use BPF's private argument/result frames. Keep an
+// available source body so the ABI pass can lower both sides of that edge.
 static cl::opt<bool> WideAbiFallback("wide-abi-fallback", cl::init(true));
 static cl::opt<std::string> NativeBtfFunctions("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ProviderCoverage("provider-coverage", cl::init(""));
@@ -327,16 +327,16 @@ struct Closure {
         }
         deniedFallbacks.insert(function);
       } else if (nativeBtfFunctions->count(function->getName().str())) {
-        if (WideAbiFallback && function->isDeclaration() &&
-            function->arg_size() > 5) {
+        bool frameAbi = function->arg_size() > 5 ||
+                        function->getReturnType()->isAggregateType();
+        if (WideAbiFallback && function->isDeclaration() && frameAbi) {
           unavailableImports.insert(function);
           return;
         }
-        if (WideAbiFallback && !function->isDeclaration() &&
-            function->arg_size() > 5) {
-          // The BPF call ABI packs these arguments. A native import would
-          // become an unresolvable synthetic __ebpfos_packed_* extern; keep
-          // its available body so the ABI pass lowers both sides together.
+        if (WideAbiFallback && !function->isDeclaration() && frameAbi) {
+          // The BPF ABI uses caller storage for aggregates and excess
+          // arguments. A native import has neither private convention;
+          // keep the body for typed argument/result lowering together.
           abiFallbacks.insert(function);
         } else {
           nativeImports.insert(function);

@@ -2889,3 +2889,30 @@ Measured movement on fixed inputs: **compiled +24 /admitted +0 /new running
 +0**. The supporting counts are **814 /22**; the standing end-to-end result
 is **21/1,006**. Next codegen barriers are the existing stack limit and
 register/token forms, with variadic ABI calls still unsupported.
+
+## Step 53 — source-retain aggregate results for typed private ABI
+
+The next ABI cluster after Step 52 is ten `only small returns supported`
+codegen roots. A native import of an LLVM aggregate result cannot use BPF's
+scalar return register; the existing C++ `ebpfos-pack-defined-return` pass
+already lowers available definitions to typed caller storage. The native cut
+now retains source bodies for aggregate results as well as excess arguments,
+so both ends of the edge use that private ABI. Missing bodies are reported
+as unavailable imports. The original pointer loads and source effects stay
+visible; native imports never receive a fabricated result frame.
+
+`tools/componentizer/whole_kernel/test_cut_result.py` checks the old import
+control, new source retention, missing-body diagnosis, LLVM verification,
+BPF object emission and 100,000 host differential inputs for an aggregate
+containing a scalar and pointer. These are compiler diagnostics, not KVM
+admission. The repeated CLI/STI forms include caller-held IRQ state that the
+existing closed local token proof does not cover; the repeated `{cx}` user
+copies include fault fixups. Their semantics are not dropped to emit objects.
+
+A full paired 1,006-source compile and stock KVM load follows on the frozen
+**db39/6531** recipe used by Step 52. The provisional old cut was interrupted
+before compilation, reusing its completed whole-program annotation for the
+new cut. One owned build directory and four workers are used; heavy source
+passes and the load guest take their respective shared locks. Pending actual
+measurement, counts remain **814 objects /22 admitted /21 standing running**,
+movement from Step 52 **+0 /+0 /+0**.
