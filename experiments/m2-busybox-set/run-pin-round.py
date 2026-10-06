@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import time
 
 
 def main():
@@ -11,8 +12,19 @@ def main():
     parser.add_argument('--commands', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--wait-for', type=Path,
+                        help='producer completion marker; phases consume its completed artifacts')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.wait_for:
+        waiting = args.out / 'wait-state.json'
+        state = {'path': str(args.wait_for), 'complete': False}
+        waiting.write_text(json.dumps(state, indent=2) + '\n')
+        print('waiting for', args.wait_for, flush=True)
+        while not args.wait_for.exists():
+            time.sleep(1)
+        state['complete'] = True
+        waiting.write_text(json.dumps(state, indent=2) + '\n')
     state_file = args.out / 'phase-state.json'
     state = json.loads(state_file.read_text()) if args.resume and state_file.exists() else {}
     for phase, command in json.loads(args.commands.read_text()):

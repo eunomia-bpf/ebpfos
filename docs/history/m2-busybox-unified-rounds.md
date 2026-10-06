@@ -3213,3 +3213,24 @@ Removed-Python snapshot0/82;none restored/copied/called. Raw compressed as
 results/m2-repin-6531-20261006.tar.gz;completed temporary objects and guest
 copies retired. Large assets remain PVC. Next:current C++ new1,006 full
 unified build and all-admitted composition. Arena compat isolates,not verifies.
+
+
+## 2026-10-06 — consume the fresh production round once complete
+
+R is already preparing the same published1,006/6531 cohort with C++db39f5fc
+and native metadata498d8caf. M2 reuses that production pipeline instead of
+starting another kernel/function build. The detached M2 consumer snapshots
+the requested cohort immediately,waits for producer round-summary.json,
+then freezes exact objects and raw stock/composed logs,then replays the
+existing canonical reporter with those frozen inputs. Own objects stay
+under .build,raw under results/m2-unified-6531-follow-20261006/.
+
+run-pin-round.py now accepts an optional producer completion marker and
+records waiting/completed state before it executes phases. A real host
+subprocess fixture leaves the marker absent,observes no phase execution,
+then publishes the marker and observes phase exit0 and completed waiting
+state. This is orchestration evidence,not KVM execution. Latest measured
+stock control remains768 emitted/22 admitted/1 resolution/745 load on6531;
+latest completed running21/992. Counts changed0/0/0. No new1,006 composition
+claim until the producer's actual KVM evidence is replayed. No deleted
+Python restored or called;no product generation/source or IR regex added.

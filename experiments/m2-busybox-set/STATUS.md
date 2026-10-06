@@ -35,4 +35,5 @@ Native/measure phases0;lossless four-vCPU/2GiB trace,12 asset hashes and1,006 ex
 Raw `results/m2-repin-6531-20261006.tar.gz` (current/report,projection/report,cohort,trace,native). Previous complete oracle `results/m2-unified-c850-20261006.tar.gz`. Removed Python snapshot0/82;none restored/copied/called. Arena compat isolates,not verifies.
 
 Cohort publication now updates the STATUS input paragraph while preserving measured execution;57 reporting tests pass. [Handoff](REPIN.md) tells R/I/S/P/U/Q/V/LK the new path. Next:full current C++/1,006 build and unified BusyBox composition. [History](../../docs/history/m2-busybox-unified-rounds.md).
+Active production round: R db39f5fc/6531/1,006;M2 consumer waits for its completion marker,then freezes exact objects and replays actual guest reports. Raw `results/m2-unified-6531-follow-20261006/`;no new execution count yet.
 <!-- UNIFIED_ROUND_END -->

@@ -1,3 +1,17 @@
+# Active unified measurement on the published1,006 cohort
+
+R is producing results/r-unified-6531-20261006 with frozen C++db39f5fc,
+metadata498d8caf and current6531 L1. M2's detached consumer at
+results/m2-unified-6531-follow-20261006 waits for the final round-summary.json,
+then snapshots final objects and actual stock/composed guest evidence and
+publishes the full canonical first-stage report. The cohort was captured
+before the wait;later compiler/pin landings are outside this round. No
+second kernel or function build is started. The completion marker grants
+no execution credit:the reporter still consumes real KVM evidence.
+Latest completed running remains21/992;new1,006 execution is unmeasured.
+
+---
+
 # Current canonical input handoff: 6531fb1b5 /1,006 executed roots
 
 R/I/S/P/U/Q/V/LK: use **`/workspaces/canonical/20261006-6531fb1b5/`**.
