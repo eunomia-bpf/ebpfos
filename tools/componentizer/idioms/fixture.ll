@@ -241,6 +241,45 @@ define i32 @native_transitive_import(ptr %counter) {
   ret i32 %count
 }
 
+define i64 @pointer_condition_selects_flags(ptr %condition_source, i64 %first, i64 %second) {
+  %address = ptrtoint ptr %condition_source to i64
+  %condition = trunc i64 %address to i1
+  %flags = select i1 %condition, i64 %first, i64 %second
+  %masked = and i64 %flags, 7
+  ret i64 %masked
+}
+define i64 @selects_pointer_values(ptr %first, ptr %second, i1 %condition) {
+  %a = ptrtoint ptr %first to i64
+  %b = ptrtoint ptr %second to i64
+  %address = select i1 %condition, i64 %a, i64 %b
+  %masked = and i64 %address, -4
+  ret i64 %masked
+}
+define void @allocation_condition_selects_existing(ptr %object, ptr %first, ptr %second) {
+  %new = call ptr @kmalloc(i64 64)
+  %address = ptrtoint ptr %new to i64
+  %condition = trunc i64 %address to i1
+  %existing = select i1 %condition, ptr %first, ptr %second
+  %field = getelementptr %struct.box, ptr %object, i32 0, i32 0
+  store ptr %existing, ptr %field
+  ret void
+}
+define void @allocation_index_selects_existing(ptr %object, ptr %array) {
+  %new = call ptr @kmalloc(i64 64)
+  %index = ptrtoint ptr %new to i64
+  %existing = getelementptr i8, ptr %array, i64 %index
+  %field = getelementptr %struct.box, ptr %object, i32 0, i32 0
+  store ptr %existing, ptr %field
+  ret void
+}
+define void @allocation_value_select_to_field(ptr %object, ptr %existing, i1 %condition) {
+  %new = call ptr @kmalloc(i64 64)
+  %chosen = select i1 %condition, ptr %new, ptr %existing
+  %field = getelementptr %struct.box, ptr %object, i32 0, i32 0
+  store ptr %chosen, ptr %field
+  ret void
+}
+
 !llvm.dbg.cu = !{!0}
 !llvm.module.flags = !{!3}
 !0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: "census fixture", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)

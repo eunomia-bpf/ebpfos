@@ -4,11 +4,11 @@ Current canonical cohort: **1012 functions**, `20261006-2d3e88d9f`; LLVM 18.1.3,
 
 Latest completed KVM oracle: **23 running /1020**, 839 emitted /26 admitted, `5bc8fbaec7119abf94b4d91239f1aa1e0ae0b846`. Its previous-cohort outcomes join **1008/1012** current names; 4 new roots are unmeasured, 12 old roots excluded. This is a name projection across kernel/cohort changes, not a new admission result.
 
-Raw: `results/m2-idiom-native-scopes-20261006.tar.gz` (`census.json`, `joined-idioms.json`, `per-function.tsv`, `greedy.json`, recorded KVM outcomes). The interrupted broad round was stopped for the design phase; no fresh composed count is inferred.
+Raw: `results/m2-idiom-value-flow-20261006.tar.gz` (`census.json`, `joined-idioms.json`, `per-function.tsv`, `greedy.json`, recorded KVM outcomes). The interrupted broad round was stopped for the design phase; no fresh composed count is inferred.
 
 ## Detection and limits
 
-- Lock acquire/release, IRQ/BH variants, allocation/free, references, RCU and user copies: named API families and LLVM inlined debug scopes. Allocation also uses `allocsize`; pointer-result uses are followed through casts, GEPs, PHIs and selects to stores, returns and call arguments. Sinks are observed flows, not proven ownership transfers.
+- Lock acquire/release, IRQ/BH variants, allocation/free, references, RCU and user copies: named API families and LLVM inlined debug scopes. Allocation also uses `allocsize`; pointer-result uses are followed through casts, GEP pointer bases, PHIs and selected values to stores, returns and call arguments. A select condition or GEP index alone does not carry the allocated value. Sinks are observed flows, not proven ownership transfers.
 - Reference families include `refcount_*`, `kref_*`, per-CPU references, `file_ref_*`, page/folio counts, and namespace reference/active-reference helpers. Count reads and initialization also use the idiom. An ordinary atomic counter alone is not classified as a reference; the labels do not infer an acquired reference, success, saturation behavior or lifetime.
 - Lists/trees: `list_head`, `hlist_node`, `rb_node` GEP types and API families. Container-of: negative constant GEP offsets, including array retreat candidates. Pointer traversals are struct-field pointer loads inside loops. Macro/type erasure can hide sites; candidates can include unrelated idioms.
 - Per-CPU: explicit x86 GS memory operands, per-CPU globals/offset loads and API/debug scopes. RCU pointer loads: volatile pointer loads with read-side API/scope evidence in the same function; a protected region is **not** proven. Exception-table accesses are user-copy candidates and may be kernel probes.

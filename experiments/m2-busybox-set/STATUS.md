@@ -20,7 +20,7 @@ C++ `5bc8fbaec711`: 26 substituted, 23 exercised, 5,296 compiled calls, zero fal
 
 **Current phase: design before rollout (`b186a217`).** Broad matching round stopped; its absent PIDs, partial logs and unchanged-object reload are archived in `results/m2-unified-2d3e88d-3206-20261006.tar.gz`. Retired own incomplete build scratch; canonical inputs retained.
 
-**Idiom census:** read-only C++ LLVM18 pass covers all 1,012 definitions. [IDIOMS.md](IDIOMS.md) publishes counts, rejected-root sets, allocation sinks and greedy coverage; raw `results/m2-idiom-native-scopes-20261006.tar.gz`.
+**Idiom census:** read-only C++ LLVM18 pass covers all 1,012 definitions. [IDIOMS.md](IDIOMS.md) publishes counts, rejected-root sets, allocation sinks and greedy coverage; raw `results/m2-idiom-value-flow-20261006.tar.gz`.
 
 Latest completed outcomes project by name onto 1,008 current roots: load805/codegen99/entry65/extract11/lower2/workload3/running23; four current roots unmeasured. This cross-cohort projection establishes no new admissions.
 
@@ -28,9 +28,9 @@ Largest own-body candidates: field writes597, global writes224, per-CPU460, lock
 
 First-failure cross-check:339/367 comparable load rejections agree (92.4%);28 disagree;438 unclassified. All mismatches are listed. Greedy first bundle {field writes, native possible writes} covers43/792 eligible sets, with16 supported first failures; the next21-idiom bundle reaches447. Conditional coverage, not predicted passes.
 
-38 host idiom fixtures and unchanged normalized IR pass; four report tests pass. Removed Python paths present0/82 (snapshot). No lowering, runtime or verifier change; no new KVM run.
+43 host idiom fixtures and unchanged normalized IR pass; four report tests pass. Removed Python paths present0/82 (snapshot). No lowering, runtime or verifier change; no new KVM run.
 
-Native effects now include inlined API debug scopes in the immediate callee body:518 sets change; RCU+244, references+114, list/tree+190, interrupt state+181. Callees beyond that body are not traversed. No execution, scope pairing or new admission inferred.
+Value-flow census now excludes select conditions and GEP indexes from allocation ancestry, and select conditions from pointer ancestry. Three fixture false positives reproduced and corrected; full-cohort sets/sinks/greedy unchanged. Native effects retain immediate-body inlined API scopes; no scope pairing or admission inferred.
 
 Next: U/V use the census to select designs and two or three real pilots. Main measured counts unchanged:839 emitted/26 admitted/23 running on previous cohort. Arena compat isolates, not verifies. [Pin handoff](REPIN.md); [history](../../docs/history/m2-busybox-unified-rounds.md).
 <!-- UNIFIED_ROUND_END -->

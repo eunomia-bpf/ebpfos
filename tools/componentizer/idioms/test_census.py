@@ -52,6 +52,11 @@ def main():
         'native_inline_imports': set(),
         'transitive_provider': set(),
         'native_transitive_import': set(),
+        'pointer_condition_selects_flags': set(),
+        'selects_pointer_values': {'tagged_pointer_candidate'},
+        'allocation_condition_selects_existing': {'allocation', 'kernel_field_write'},
+        'allocation_index_selects_existing': {'allocation', 'kernel_field_write'},
+        'allocation_value_select_to_field': {'allocation', 'allocation_escape', 'kernel_field_write'},
     }
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
@@ -85,6 +90,9 @@ def main():
         assert 'native_effect:reference_count' in records['native_inline_imports']['idioms']
         assert 'native_effect:rcu' in records['native_inline_imports']['idioms']
         assert records['native_transitive_import']['native_calls'][0]['effects'] == ['may_write']
+        assert records['allocation_condition_selects_existing']['allocation_sinks'][0]['sinks'] == []
+        assert records['allocation_index_selects_existing']['allocation_sinks'][0]['sinks'] == []
+        assert records['allocation_value_select_to_field']['allocation_sinks'][0]['sinks'] == ['field:struct.box[0,0]']
     print(f'{len(expected)} idiom fixtures and unchanged normalized IR: pass')
 
 

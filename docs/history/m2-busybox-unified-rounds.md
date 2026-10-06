@@ -3885,3 +3885,35 @@ comparison,real-source examples,recorded KVM outcomes and source/test logs.
 Deleted Python paths present0/82. Latest completed whole-cohort KVM remains
 839 emitted/26 admitted/23 running on previous1,020/e8e;delta0/0/0.
 No new KVM run, broad rollout or per-message compiler fix was attempted.
+
+## 2026-10-06: distinguish value flow from conditions and indexes
+
+Continuation of18bde08e. In the read-only census, ptrtoint ancestry followed
+all select operands, including its condition. Allocation-result tracing also
+followed select conditions and GEP indexes, incorrectly treating unrelated
+selected pointers or indexed bases as values carrying the allocation result.
+The C++ measurement now follows select values only and a GEP's pointer base
+only; LLVM IR and component compilation remain unchanged.
+
+Five regression fixtures include three reproduced false positives under the
+previous plugin: pointer-derived conditions selecting integer flags, an
+allocation-derived condition selecting existing pointers, and an allocation
+address used only as an unrelated GEP index. Corrected measurements exclude
+those ancestry/sink labels. Positive selected-pointer and allocation-value
+store fixtures still identify tagging and the actual field sink. The initial
+failing test and before/after structured fixture census are retained.
+
+Full current1,012 definitions measured,1,008 prior KVM outcomes joined by
+name,four unmeasured,805 projected load rejections. No current-cohort idiom
+set, allocation sink, greedy coverage or first-stage outcome changes.
+First-failure association remains339/367 (92.4%),28 disagreements,438
+unclassified. Greedy first {field writes,native possible writes} covers43;
+the next21-idiom added bundle reaches447/792 eligible observed sets.
+This is conditional coverage,not predicted admissions.
+
+43 fixtures and unchanged normalized IR pass;four report tests pass.
+Raw results/m2-idiom-value-flow-20261006.tar.gz retains full census/join/greedy,
+comparison,recorded KVM outcomes,source snapshots and regression/test logs.
+Removed Python0/82. Latest completed whole-cohort KVM remains839 emitted/
+26 admitted/23 running on previous1,020/e8e;delta0/0/0. No new KVM run,
+rollout, lowering or verifier change was attempted.

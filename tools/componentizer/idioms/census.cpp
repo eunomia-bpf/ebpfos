@@ -158,8 +158,11 @@ bool pointerInteger(Value *value) {
     Value *v = work.back(); work.pop_back();
     if (!visited.insert(v).second) continue;
     if (isa<PtrToIntOperator>(v)) return true;
-    if (auto *op = dyn_cast<Operator>(v))
-      if (isa<BinaryOperator>(v) || isa<CastInst>(v) || isa<PHINode>(v) || isa<SelectInst>(v))
+    if (auto *select = dyn_cast<SelectInst>(v)) {
+      work.push_back(select->getTrueValue());
+      work.push_back(select->getFalseValue());
+    } else if (auto *op = dyn_cast<Operator>(v))
+      if (isa<BinaryOperator>(v) || isa<CastInst>(v) || isa<PHINode>(v))
         for (Value *operand : op->operands()) work.push_back(operand);
   }
   return false;
@@ -271,8 +274,13 @@ void allocationUses(CallBase &allocation, Record &record) {
           if (intrinsic->isDebugOrPseudoInst()) continue;
         sinks.insert("call:" + (call->getCalledFunction() ?
                      call->getCalledFunction()->getName().str() : "indirect"));
-      } else if (isa<CastInst>(user) || isa<GetElementPtrInst>(user) ||
-                 isa<PHINode>(user) || isa<SelectInst>(user)) work.push_back(cast<Value>(user));
+      } else if (auto *select = dyn_cast<SelectInst>(user)) {
+        if (select->getTrueValue() == value || select->getFalseValue() == value)
+          work.push_back(select);
+      } else if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
+        if (gep->getPointerOperand() == value) work.push_back(gep);
+      } else if (isa<CastInst>(user) || isa<PHINode>(user))
+        work.push_back(cast<Value>(user));
     }
   }
   record.allocations.push_back(json::Object{{"callee", allocation.getCalledFunction()->getName()},
