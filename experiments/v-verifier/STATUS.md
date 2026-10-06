@@ -1,5 +1,22 @@
 # Verifier rejection lane, 2026-10-06
 
+## Callable linkage on 6531 (2026-10-06)
+
+`8de8e4de` makes final BTF reflect existing LLVM callable linkage, preserving
+source/debug types and executable instructions. All 120 current container
+roots rebuild with identical executable bytes. Stock KVM clears the initial
+container category in 73 but admits **zero additional roots**. Full exact-object
+load: **22/790**, classes **135/43/590** (recorded control **201/41/526**).
+Composed KVM: **22 bound / 21 clean running / 4,957 calls / zero fallbacks**,
+successful BusyBox output equal to native. The 790-object form audit is clean.
+This latest 1,006-root 6531 round has 120 container and 76 scalar baseline rows;
+it differs from the earlier 110/67 snapshot. Fresh replay covers 120 roots;
+the other 886 build outcomes are explicitly reused. No verifier changes or
+deleted generators. See [the report](BTF-CALLABLE-LINKAGE.md) and
+[complete table](btf-callable-linkage-6531-20261006.tsv).
+Raw: `results/v-container-6531-20261006.tar.gz`.
+**End counts: 22 accepted, classes 135/43/590; 21 clean composed; V gain 0.**
+
 ## Native result origins (2026-10-06)
 
 C++ LLVM producers retain native FUNC/VAR result identity; libbpf recovery
