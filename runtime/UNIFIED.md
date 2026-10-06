@@ -779,6 +779,12 @@ The KVM runner holds `/workspaces/.agent-state/locks/kvm.lock` through
 with the coordinator's `flock` commands; the guest timeout starts after acquiring
 the lock. The BPF recipe uses at most four compile workers.
 
+The parent orchestration waits for the guest driver without a separate deadline.
+`guest_timeout` is passed as `UNIFIED_GUEST_TIMEOUT` to the load runner and as
+`--guest-timeout` to composition (default 900 seconds). The runner applies it
+to QEMU after acquiring the lock. This avoids terminating a queued driver or
+leaving QEMU running after its parent was timed out.
+
 Context effect declarations come from the frozen source BTF. Instrumentation
 and pahole can drop those tags from the executable BTF. C++ `cut-authority`
 therefore receives both images through `--effect-btf`, reads source annotations,

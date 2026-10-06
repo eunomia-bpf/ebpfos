@@ -145,6 +145,7 @@ def main():
     if not args.report_only:
         run('runtime/run_unified_load.py',
             ['--image', image, '--libbpf', libbpf, '--component',
+             '--guest-timeout', effective.get('guest_timeout', 900),
              '--work', work / 'composition', '--build', out / 'build.tsv',
              '--out', composed, '--admitted', out / 'stock-loads.tsv',
              '--entry-reports', out], 'composition-driver.log')

@@ -1152,3 +1152,73 @@ Superseded partial diagnostic: `results/r-unified-9ac-context-20261005.tar.gz`
 Final objects and immutable units remain as compressed payload-verified
 archives under `.build/r-9ac-route/unified/`; large IR and images stay out
 of results. Thin reports and verdicts are in `.build/r-9ac-route/round-metadata/`.
+
+## Guest deadline control, 2026-10-06
+
+The outer load-command timeout included the shared KVM-lock wait and could
+terminate a queued runner or leave its QEMU child running. The parent now waits
+without that deadline; the runner applies `guest_timeout` to QEMU after taking
+the lock. Admission receives the value through its environment; composition
+receives the same value as a command argument. Nineteen host diagnostics pass,
+including a real flock wait exceeding the configured guest deadline.
+
+A fresh stock admission and composed control reuses all **755 unchanged objects**
+from the preceding 981-root 9ac round, on the **same matching image** (SHA
+`5eddfcaf493bb3f28857db619b6c917a7dd5fbf4ce995790c3d42ffe1fca3f16`).
+All object payloads match the retained archive. There is no new compilation,
+cut, kernel build, compiler lowering or verifier change in this control.
+Both real KVM guests used four CPUs and 2 GiB, held the shared lock, exited zero,
+retained F_GUEST_END and needed zero console recovery.
+
+**755 built /755 stock-load attempts /23 admitted /23 reloaded and bound /
+21 exercised and clean running /6,270 compiled calls /zero counted native
+fallbacks /identical BusyBox stdout**, first divergence -1.
+Every admitted object participates in the same composed run. Per-root counts:
+
+| Function | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 12 |
+| `__x64_sys_rseq` | 4 |
+| `arch_cpu_idle_exit` | 162 |
+| `can_vma_merge_left` | 30 |
+| `can_vma_merge_right` | 18 |
+| `choose_idle_cpu` | 29 |
+| `choose_new_asid` | 49 |
+| `d_op_flags` | 4 |
+| `fault_in_kernel_space` | 232 |
+| `inode_just_drop` | 4 |
+| `io_serial_in` | 767 |
+| `io_serial_out` | 4035 |
+| `irq_fpu_usable` | 6 |
+| `is_mergeable_anon_vma` | 0 |
+| `kernfs_active` | 32 |
+| `mm_free_global_asid` | 5 |
+| `name_to_int` | 2 |
+| `rcu_is_cpu_rrupt_from_idle` | 689 |
+| `reusable_anon_vma` | 14 |
+| `sigaction_compat_abi` | 19 |
+| `special_mapping_close` | 18 |
+| `tracefs_d_revalidate` | 0 |
+| `vruntime_eligible` | 139 |
+
+All listed roots have zero counted fallbacks. The two zero-call roots are
+excluded from the clean running count. Counters include background/control;
+private compiled exports, native imports and trace call share are unmeasured.
+This workload equality does not establish a general semantic or rollback proof.
+
+First stages are unchanged: load730/codegen143/entry69/running21/extract11/
+lower3/resolve2/workload2. Largest stock classes: denied native kfunc246,
+terminal instruction117 (incompletely classified), typed container116,
+scalar dereference73. No stock verdict class or admission changes.
+Measured movement: **built +0 /admitted +0 /composed +0** (755/23/21).
+The call-total variation from5,323 to6,270 is not a compiler gain.
+
+Raw: `results/r-guest-deadline-20261006.tar.gz` (71 verified payloads,
+1,144,214 bytes; SHA256 `5dfa0926d3e15a715210f6f02fcc91d57efc7f690e1614c80f89210655886b17`);
+verdicts, counters, comparisons, exact command/patch and guest transcripts retained.
+Restored objects and guest build outputs were removed after validation;
+retired the unused older array-variant cut archive (1.96 GB), retaining its
+object archive and small compiler/native inputs for other lanes. The c850 matching992-root
+round is still building in M2's active variant; this control is not its result.
+Next consume that completed batch for end-to-end composition rather than
+starting another kernel or compiler build of the same cohort.

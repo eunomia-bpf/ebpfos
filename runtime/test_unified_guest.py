@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Guest-command orchestration diagnostics; no KVM or execution claims."""
 import json
+import fcntl
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -62,6 +64,27 @@ class GuestReportingTest(unittest.TestCase):
             pipeline.run_guest(self.cfg, self.work, self.out, 'load_command')
         self.assertEqual(caught.exception.returncode, 7)
         self.assertIsNone(json.loads((self.out / 'diagnostic-report.json').read_text())['running'])
+
+    def test_lock_wait_does_not_consume_guest_deadline(self):
+        lock = self.work / 'kvm.lock'
+        script = self.work / 'queued-driver.py'
+        script.write_text('''import fcntl, os, sys
+with open(sys.argv[1], 'a') as guard:
+    fcntl.flock(guard, fcntl.LOCK_EX)
+    print('guest deadline:', os.environ['UNIFIED_GUEST_TIMEOUT'])
+''')
+        self.cfg.pop('report_command')
+        self.cfg['guest_timeout'] = 0.05
+        self.cfg['load_command'] = [sys.executable, str(script), str(lock)]
+        with lock.open('a') as guard:
+            fcntl.flock(guard, fcntl.LOCK_EX)
+            release = threading.Timer(0.2, fcntl.flock, args=(guard, fcntl.LOCK_UN))
+            release.start()
+            try:
+                output = pipeline.run_guest(self.cfg, self.work, self.out, 'load_command')
+            finally:
+                release.join()
+        self.assertEqual(output.strip(), 'guest deadline: 0.05')
 
 
 class AuthorityImageTest(unittest.TestCase):

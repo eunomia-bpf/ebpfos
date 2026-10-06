@@ -29,6 +29,9 @@ def main():
     parser.add_argument('--build', type=Path, default=os.environ.get('UNIFIED_BUILD_TABLE'))
     parser.add_argument('--out', type=Path, default=os.environ.get('UNIFIED_OUT'))
     parser.add_argument('--object-archive', type=Path)
+    parser.add_argument('--guest-timeout', type=float,
+                        default=float(os.environ.get('UNIFIED_GUEST_TIMEOUT', 900)),
+                        help='QEMU deadline in seconds after acquiring the KVM lock')
     parser.add_argument('--component', action='store_true',
                         help='load component FENTRY without the sleepable flag')
     parser.add_argument('--replay-guest', action='store_true',
@@ -117,7 +120,8 @@ def main():
     (out / 'guest-command.json').write_text(json.dumps(command, indent=2) + '\n')
     with shared_lock('kvm'):
         with (out / 'guest-wire.log').open('w') as log:
-            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=900)
+            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                                    timeout=args.guest_timeout)
     (out / 'qemu-exit.txt').write_text(str(result.returncode) + '\n')
     record_guest(args, rows, built, candidates, work, out)
 

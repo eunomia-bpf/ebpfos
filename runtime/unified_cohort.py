@@ -431,14 +431,16 @@ def run_guest(cfg, work, out, command_key='guest_command'):
            'UNIFIED_BUILD_TABLE': str(out / 'build.tsv'), 'UNIFIED_OUT': str(out),
            'UNIFIED_COHORT': cfg['cohort'], 'UNIFIED_OUTCOMES': str(out / 'outcomes.tsv'),
            'UNIFIED_BTF': cfg['btf'], 'UNIFIED_ENTRY_REPORTS': str(out),
-           'UNIFIED_COMPILER_CONFIG': str(out / 'compiler-config.json')}
+           'UNIFIED_COMPILER_CONFIG': str(out / 'compiler-config.json'),
+           'UNIFIED_GUEST_TIMEOUT': str(cfg.get('guest_timeout', 900))}
     if (out / 'field-load').exists():
         env['UNIFIED_FIELD_DECLS'] = str(out / 'field-load')
     guest_error = None
     output = ''
     try:
-        output = execute(cfg[command_key], out / 'guest-driver.log', env,
-                         cfg.get('guest_timeout', 600))
+        # The driver owns the guest deadline after acquiring kvm.lock. An
+        # outer timeout would kill a queued driver, or orphan its running QEMU.
+        output = execute(cfg[command_key], out / 'guest-driver.log', env, timeout=None)
     except (subprocess.SubprocessError, OSError) as error:
         guest_error = error
     if cfg.get('report_command'):
