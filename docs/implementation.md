@@ -75,6 +75,36 @@ returning substitute values.
   No linked BusyBox composed gain is claimed
   ([report](../experiments/lk-component-linker/STATUS.md)).
 
+## Current phase: design before rollout (2026-10-06)
+
+Status at the switch: 1,020-function cohort, about 840 compile to BPF, 26 pass
+the stock verifier, 23 run in place with identical output; 813 stop at load.
+The load failures are kernel idioms the verifier cannot follow (locks taken and
+released across functions, allocation with ownership moving into kernel
+structures, lists and container-of, per-CPU and RCU pointers, user copies,
+tagged pointers, unbounded loops, writes to kernel fields), not scattered
+compiler bugs. A function passes only when every idiom it uses is handled, so
+fixing failures by error message moved the count by one or two per day. The
+broad per-message rollout is stopped. Three steps, in order:
+
+1. **Idiom census (measurement only).** For every cohort function, the idioms
+   it uses, detected from LLVM IR by a C++ pass; per idiom, the functions that
+   use it; and for each idiom set S, how many functions would pass if S were
+   handled (functions whose blocking idioms all lie in S). This ranks the
+   design work by predicted payoff.
+2. **Idiom designs, each proven before rollout.** For each top idiom, a
+   written mapping onto a form the stock verifier already understands
+   (paired operations tracked as references for locks, owned objects and
+   ownership transfer for allocation, typed casts and iterators for lists and
+   container-of, the verifier's per-CPU and RCU pointer kinds, user-copy
+   operations with fault results), what L1 provides versus the compiler, and
+   why it is sound; then proof on two or three real cohort functions in KVM
+   with the stock verifier. No rollout until the design passes its pilots.
+3. **One complete component first.** After the designs, a small whole
+   component (eventfd) runs entirely as eBPF in place under a stress workload
+   with identical behavior, before breadth resumes. Idioms with no sound
+   mapping stay native, counted, and are reported.
+
 ## First: cut closures at native callees
 
 `split.cpp` puts each root's whole same-LTO-unit direct-call closure into its
@@ -118,16 +148,10 @@ pass order:
 
 | Lane | Model | Work | Oracle |
 |---|---|---|---|
-| P | assistant | Instruction-level inline-asm lifter, ranked by roots unblocked (hub callees first) | Roots unblocked per landing; unlifted-opcode table |
-| U | assistant | Closure cut: a callee with a native instance becomes an import (compiled export or counted native call); then the remaining exception-table classes | Per-function compiled/verified under the cut; native calls per root |
-| Q | assistant | C++ MCInst KOperation data port complete (`ec641617`, through `7717aac9`); CR3/CR4, IRQ and tagged-memory source proofs remain open ([handoff](../tools/componentizer/plan/koperation-data.md#port-handoff-2026-10-05)) | Recorded: eleven headers preserved, 24 host tests, 64 four-vCPU fixture executions on the test-enabled image; roots/composed gain +0 |
-| I | assistant (assistant model) | Indirect calls lowered to typed dispatch over whole-program candidate targets | Set rerun; candidate-set sizes |
-| V | assistant | Verifier admission by static proof: split rejections into lost type information (fixed by carrying or recovering BTF types) and code the verifier cannot prove (recorded) | Admitted count and the two class counts per round |
-| M2 | assistant | Measurement: one canonical set through the unified real-entry pipeline; rerun after compiler/runtime landings; flag product-path Python reappearance | End-to-end running count and first end-to-end failure clusters in STATUS.md; raw per-function outcomes |
-| M3 | assistant | Component discovery and type versions (design.md component model): components by field ownership and ops tables, BTF layout hashes, one versioned upgrade with generated migration in KVM | Generated manifest counts; migration with rollback in KVM |
-| R | assistant | Main metric: functions running composed in place of native; route interface shapes; copy-in replaced by direct typed access as V lands type recovery | Composed and exercised counts, compiled calls, fallbacks, identical output |
-| S | assistant (assistant model) | Composed breadth: load/attach failures and native fallbacks, then direct entries instead of redirection | Composed count; per-call cost |
-| LK | assistant (assistant model) | Component linker and loader: static linking of member functions as global functions, dynamic linking across components by BTF type and type version, dependency-ordered load, relink on replacement | Programs loaded, admitted functions, intra/cross-component call cost, composed count |
+| M2 | assistant (assistant model) | Idiom census (phase step 1) | Per-function idiom sets, per-idiom counts, predicted functions passing per idiom set |
+| U | assistant (assistant model) | Effect idiom designs and pilots: locking (including interrupt state), allocation and ownership transfer, reference counts | Design notes plus two or three real functions per idiom admitted by the stock verifier in KVM |
+| V | assistant (assistant model) | Type idiom designs and pilots: lists and container-of, per-CPU and RCU pointers, user copies, tagged pointers | Design notes plus two or three real functions per idiom admitted by the stock verifier in KVM |
+| P, Q, I, R, S, M3, LK | — | Stopped for the design phase (their last results are recorded in STATUS files) | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of what the C++ pipeline produces: lifted instructions against native execution, and composed BusyBox output against native. The Python package generators (`tools/componentizer/package/*.py` and the other 81 removed in `bf36c005`) are gone by design; never restore or call them; package differentials resume when the C++ pipeline emits packages | Mismatches reported as defects with the failing input |
 
 Done: K (kernel delta reduced to L1, `554d10e`), E2 (ownership analysis),
