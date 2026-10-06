@@ -35,4 +35,5 @@ Previous992/c850/4b→current1,006/6531/db39:compiled768→790 (+22),admitted22�
 Exact790 objects/entry-role reports and frozen C++ retained under `.build/m2-unified-6531/`;objects and raw archived/CRC-read,expanded copies retired. Snapshot helper now preserves the C++ role reports required for cold composition. Next:rerun after landings;U's native permission234 remains the largest cluster.
 
 Arena compat isolates, not verifies. [Inputs/handoff](REPIN.md); [round history](../../docs/history/m2-busybox-unified-rounds.md).
+Active committed-recipe rerun: C++8e9a023f/6531/same1,006 cohort;18 tools prepared,one reused M2 kernel directory. Scheduler freezes the cohort before preparation and records prepare/round/report phases. Raw `results/m2-unified-8e9a-20261006/`;new execution is unmeasured.
 <!-- UNIFIED_ROUND_END -->

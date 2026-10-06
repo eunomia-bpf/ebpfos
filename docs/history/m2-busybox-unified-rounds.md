@@ -3307,3 +3307,29 @@ results/m2-unified-6531-follow-20261006.tar.gz. Deleted-Python snapshot0/82;
 no removed generator restored or called. No kernel/verifier/gitlink changes.
 Next largest end-to-end cluster:native permission234. Arena compat isolates,
 not verifies. Header/recipe changes afterdb39 are outside this round.
+
+### 2026-10-06: queued committed8e9 recipe on the same1,006 cohort
+
+The committed kernel remains6531,so the published source pin is current.
+Latest completed db39 baseline is790/22/21;no new execution claim yet.
+The new8e9 recipe includes intervening committed compiler changes;U's
+separate active read-only splitter is an experimental recipe. M2 launches
+one full committed recipe using .build/m2-current-compiler and
+.build/m2-current-round/native,an alias to its single existing
+.build/m2-canonical-de109 kernel tree. No second owned Kbuild directory.
+Obsolete own pahole build/source and old metadata build outputs retired;
+completed own raw/object results remain compressed. Disk86% before launch.
+All18 committed C++ tools prepare successfully;the actual1,006 cohort equals
+the captured source cohort. Build/KVM locks and four-worker/2GiB bounds apply.
+
+prepare-unified-round.py records prepare/round/report commands,captures the
+published cohort before compilation and uses that snapshot for reporting.
+It maps the minimal builder's build directory to the production driver's
+kernel-build name with an alias,not another copy. A host regression changes
+the published cohort after scheduling;captured rows and both phase inputs
+remain original. The active real prepared1,006 rows also match. New code
+only orchestrates;it emits no C/IR/ELF. Latest count movement from this
+scheduling step is compiled0/admitted0/running0;actual new result pending
+under results/m2-unified-8e9a-20261006/. A reporting-only consumer waits for
+round-summary.json and consumes the actual KVM evidence,without repeating
+a build or guest. Later landings are outside8e9.

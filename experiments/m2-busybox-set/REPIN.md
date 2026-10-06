@@ -1,3 +1,28 @@
+# Active committed-recipe rerun on the published1,006 cohort
+
+R/I/S/P/U/Q/V/LK: M2 owns the next full committed C++8e9a023f recipe on
+source pin /workspaces/canonical/20261006-6531fb1b5/. Do not duplicate this
+recipe's production build. Work .build/m2-current-round/native aliases the
+single owned .build/m2-canonical-de109 kernel tree;no new Kbuild copy.
+Frozen compiler .build/m2-current-compiler;raw
+results/m2-unified-8e9a-20261006/. All18 tools prepared successfully;
+actual prepared cohort equals the scheduler's frozen1,006 rows. Native
+build/LTO and KVM use the shared locks;four workers/four CPUs/2GiB bounds.
+The reporting consumer publishes only after actual completed round evidence.
+Latest completed remains21/1,006,790 compiled/22 admitted;new run unmeasured.
+U's separate experimental read-only splitter run is a candidate,different
+from this committed recipe. Later landings are outside the frozen8e9 round.
+
+prepare-unified-round.py records prepare/round/report commands and snapshots
+the cohort before tool compilation. It aliases the existing owned native
+build rather than allocating another tree. One host regression reproduces
+pin publication while compiler work is queued;the captured cohort remains
+unchanged,and both preparation and reporting use it. Actual prepared1,006
+rows match the captured rows. Use run-pin-round.py on its commands.json;
+--resume preserves successful phases. Python only orchestrates and reports.
+
+---
+
 # Completed unified measurement:21/1,006
 
 R/I/S/P/U/Q/V/LK: source pin is
