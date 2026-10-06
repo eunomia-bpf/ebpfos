@@ -25,11 +25,11 @@
   Raw `results/u-tagged-btf-fix-20261006.tar.gz`; see
   `EFFECT-BTF-RECONCILIATION.md`. Admission is still pending.
 - The cut stores direct native calls as fixed-address dispatch records. The
-  context pass now checks each name, debug prototype and exact-image address
-  before lowering a matched lock pair. Host unit `list_lru_del` moved from
-  zero to two wrapper calls; wrong-address control stayed at zero. Raw
-  `results/u-cut-direct-pairs-20261006.tar.gz`. Same-image guest comparison
-  is building; no admission gain is claimed yet.
+  context pass checks each name, BTF struct shape and exact-image address.
+  Host `list_lru_del` and post-entry `___task_rq_lock` each moved from zero
+  to two wrapper calls; wrong-address controls stayed at zero. Raw
+  `results/u-cut-direct-pairs-20261006.tar.gz` and
+  `results/u-context-shape-20261006.tar.gz`. Guest comparison is building.
 - Whole-IR extraction now takes the shared kernel-build lock to prevent
   concurrent memory-heavy splits. The native builder and KVM runner also
   hold their shared locks; guests use 2 GiB and builds use at most four jobs.

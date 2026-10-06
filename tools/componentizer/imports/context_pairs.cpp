@@ -9,6 +9,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
+#include "llvm/BinaryFormat/Dwarf.h"
 
 #include <cstdlib>
 #include <fstream>
@@ -22,6 +23,7 @@ namespace {
 struct ContextPair {
   std::string acquire;
   std::string release;
+  std::string objectType;
 };
 
 static std::map<std::string, ContextPair> readPairs(const char *path) {
@@ -36,9 +38,13 @@ static std::map<std::string, ContextPair> readPairs(const char *path) {
     if (first == std::string::npos || second == std::string::npos ||
         line.find('\t', second + 1) != std::string::npos)
       report_fatal_error("invalid BTF context-pair row");
+    std::string pointerType = line.substr(second + 1);
+    if (pointerType.compare(0, 7, "struct "))
+      report_fatal_error("context pair needs a BTF struct pointer");
     ContextPair pair{line.substr(0, first),
-                     line.substr(first + 1, second - first - 1)};
-    if (pair.acquire.empty() || pair.release.empty() ||
+                     line.substr(first + 1, second - first - 1),
+                     pointerType.substr(7)};
+    if (pair.acquire.empty() || pair.release.empty() || pair.objectType.empty() ||
         !pairs.emplace(pair.acquire, pair).second)
       report_fatal_error("duplicate BTF context-pair acquire");
   }
@@ -62,7 +68,42 @@ static std::map<std::string, uint64_t> nativeAddresses(const char *path) {
   return addresses;
 }
 
-static Function *declaration(CallInst *call, StringRef name,
+static const DICompositeType *contextObject(const DISubroutineType *prototype,
+                                            StringRef expected) {
+  if (!prototype || prototype->getTypeArray().size() != 2 ||
+      prototype->getTypeArray()[0]) return nullptr;
+  auto *pointer = dyn_cast_or_null<DIDerivedType>(prototype->getTypeArray()[1]);
+  if (!pointer || pointer->getTag() != dwarf::DW_TAG_pointer_type) return nullptr;
+  DIType *type = pointer->getBaseType();
+  for (unsigned depth = 0; depth < 16; ++depth) {
+    auto *derived = dyn_cast_or_null<DIDerivedType>(type);
+    if (!derived || (derived->getTag() != dwarf::DW_TAG_typedef &&
+                     derived->getTag() != dwarf::DW_TAG_const_type &&
+                     derived->getTag() != dwarf::DW_TAG_volatile_type &&
+                     derived->getTag() != dwarf::DW_TAG_restrict_type)) break;
+    type = derived->getBaseType();
+  }
+  auto *object = dyn_cast_or_null<DICompositeType>(type);
+  return object && object->getTag() == dwarf::DW_TAG_structure_type &&
+                 object->getName() == expected && object->getSizeInBits()
+      ? object : nullptr;
+}
+
+static bool sameObject(const DICompositeType *left,
+                       const DICompositeType *right) {
+  if (!left || !right || left->getSizeInBits() != right->getSizeInBits() ||
+      left->getElements().size() != right->getElements().size()) return false;
+  for (unsigned i = 0; i < left->getElements().size(); ++i) {
+    auto *a = dyn_cast<DIDerivedType>(left->getElements()[i]);
+    auto *b = dyn_cast<DIDerivedType>(right->getElements()[i]);
+    if (!a || !b || a->getTag() != b->getTag() || a->getName() != b->getName() ||
+        a->getOffsetInBits() != b->getOffsetInBits() ||
+        a->getSizeInBits() != b->getSizeInBits()) return false;
+  }
+  return true;
+}
+
+static Function *declaration(CallInst *call, StringRef name, StringRef objectType,
                              const std::map<std::string, uint64_t> &addresses) {
   Function *callee = call->getModule()->getFunction(name);
   if (!callee || !callee->isDeclaration() ||
@@ -74,6 +115,10 @@ static Function *declaration(CallInst *call, StringRef name,
       call->getCallingConv() != callee->getCallingConv() ||
       call->getMetadata("ebpfos.component.import"))
     return nullptr;
+  auto *declType = callee->getSubprogram()
+      ? callee->getSubprogram()->getType() : nullptr;
+  const DICompositeType *declObject = contextObject(declType, objectType);
+  if (!declObject) return nullptr;
   if (call->getCalledFunction() == callee) return callee;
 
   // The cut encodes a direct native edge as a fixed-address call. Its
@@ -86,13 +131,14 @@ static Function *declaration(CallInst *call, StringRef name,
       ? dyn_cast_or_null<MDNode>(inventory->getOperand(1)) : nullptr;
   auto *recordName = record && record->getNumOperands() == 2
       ? dyn_cast_or_null<MDString>(record->getOperand(0)) : nullptr;
+  auto *recordType = record && record->getNumOperands() == 2
+      ? dyn_cast_or_null<DISubroutineType>(record->getOperand(1)) : nullptr;
   auto *address = dyn_cast<ConstantExpr>(call->getCalledOperand()->stripPointerCasts());
   auto *value = address && address->getOpcode() == Instruction::IntToPtr
       ? dyn_cast<ConstantInt>(address->getOperand(0)) : nullptr;
   auto found = addresses.find(name.str());
   if (!recordName || recordName->getString() != name ||
-      record->getOperand(1) !=
-          (callee->getSubprogram() ? callee->getSubprogram()->getType() : nullptr) ||
+      !sameObject(contextObject(recordType, objectType), declObject) ||
       !value || value->getBitWidth() > 64 || found == addresses.end() ||
       value->getZExtValue() != found->second)
     return nullptr;
@@ -142,8 +188,10 @@ struct ContextPairs : PassInfoMixin<ContextPairs> {
         for (Instruction &instruction : instructions(function)) {
           auto *call = dyn_cast<CallInst>(&instruction);
           if (!call) continue;
-          if (declaration(call, pair.acquire, addresses)) acquires.push_back(call);
-          if (declaration(call, pair.release, addresses)) releases.push_back(call);
+          if (declaration(call, pair.acquire, pair.objectType, addresses))
+            acquires.push_back(call);
+          if (declaration(call, pair.release, pair.objectType, addresses))
+            releases.push_back(call);
         }
         if (acquires.empty() || releases.empty()) continue;
         std::map<CallInst *, SmallVector<CallInst *, 4>> matched;

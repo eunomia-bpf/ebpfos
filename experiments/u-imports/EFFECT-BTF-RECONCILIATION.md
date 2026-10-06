@@ -40,3 +40,14 @@ changing the lock address by one byte left both native calls untouched. This
 is a host LLVM check, not stock admission. Raw symbol tables and image hash:
 `results/u-cut-direct-pairs-20261006.tar.gz`. A same-image corrected cohort
 run is in `results/u-tagged-fixed-20261006/`.
+
+Tracing the same cut form past entry construction exposed a second mismatch:
+the entry pass clones the debug type nodes, so the inventory and declaration
+prototype nodes are structurally equal but no longer pointer-identical. The
+context pass now compares their BTF-named struct type, size and member layout
+before using the exact native address. After BTF type recovery, entry,
+publish, early section and machine passes, `___task_rq_lock` changes from
+zero to two wrapper calls. Changing the image address still leaves both native
+calls intact. Host LLVM evidence is in
+`results/u-context-shape-20261006.tar.gz`; the full same-image candidate was
+restarted with this final pass and its guest count remains pending.
