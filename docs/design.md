@@ -57,52 +57,36 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
 
 ### Components, data and versions
 
-- **Unit of compilation: one function.** Diagnosis and caching are per
-  function.
-- **Component: one functional unit of the kernel together with the data it
-  owns and the interfaces it implements.** It is not a set of functions
-  alone. A component has four parts: its functions; the field groups it owns
-  (field-level, so one struct such as `task_struct` can be owned piecewise by
-  several components); the interfaces it implements or exports (ops tables,
-  exported symbols, syscall entries, hardware entries); and its
-  configuration feature (the Kconfig option and build objects that enable
-  it). Typical components: one filesystem's operations, one scheduler class,
-  one driver, one protocol, the page allocator, the slab allocator, VFS
-  core.
-- **Partitioning is automatic and uses the kernel's own structure.** Start
-  from what Linux already declares (ops-table implementations, exported
-  symbols, syscalls, Kconfig features and their build objects), then cluster
-  functions on a graph whose edges weigh measured call frequency and
-  co-written fields. Rules: a field group is written by exactly one
-  component; two candidates that co-write fields or call each other on a hot
-  path merge; declared interfaces with infrequent calls are the preferred
-  cut points. The result is checked by three numbers per workload:
-  cross-component call rate, fields written by more than one component
-  (target zero), and the size distribution.
-- **Granularity is a hierarchy.** The function is the compilation and
-  diagnosis unit; the component is the replacement, linking and versioning
-  unit (typically tens to a few hundred functions, the size of one interface
-  implementation); groups of components that share a type are upgraded
-  together when that type's layout changes.
-- **Unit of loading and linking: the component.** One BPF object per
-  component, one program per entry, members as subprograms (global where
-  they verify on their own, otherwise static in caller context). Calls across
-  components bind at publication by symbol, BTF type and type version.
-- **Data stays where it is, in one memory, typed by BTF.** Components access
-  objects through typed pointers; nothing is copied per call. Writes follow
-  field ownership: a component writes the fields its component owns.
+- **Safety units are the function and the type.** A function (together with
+  the functions that inlined it) is the unit of compilation, verification and
+  replacement, as kernel livepatch replaces functions. A function's write
+  authority is exactly the set of fields its own source writes, computed from
+  the IR; nothing else may be written by it. A type is the unit of data
+  versioning: the functions that read or write a type's layout are computed
+  from the IR, not chosen.
+- **Components are named groups of functions, not safety boundaries.** They
+  are formed from what Linux declares (ops-table implementations, exported
+  symbols, syscalls, Kconfig features and their build objects) and refined by
+  measured call frequency, so that hot call edges stay inside a group. They
+  name what is loaded, linked and replaced together (one filesystem, one
+  scheduler class, one driver, one protocol). A poor grouping costs
+  performance or convenience only; verification, write authority and
+  switching rest on functions and types.
+- **Loading and linking.** One BPF object per component, one program per
+  entry, members as subprograms (global where they verify on their own,
+  otherwise static in caller context). Calls across components bind at
+  publication by symbol, BTF type and type version.
+- **Data stays where it is, in one memory, typed by BTF.** Code accesses
+  objects through typed pointers; nothing is copied per call.
 - **Versions.** A type's version is the hash of its BTF layout. At any epoch,
   each type has exactly one live version, and every component that reads or
   writes that type's layout was compiled against it; linking refuses a
-  mismatch. Changing a layout is one epoch: quiesce the components that touch
+  mismatch. Changing a layout is one epoch: quiesce the functions that touch
   the layout, migrate every live object of the type with the BTF-generated
-  migration, publish the components compiled against the new layout
-  together, and roll back on any failure. To keep that set small, components
-  other than the owner touch an owned type only through the owner's exports
-  or through a fixed, unchanging prefix of the layout; a layout change then
-  involves the owner alone. For types with very large live populations the
-  migration may run per object on first access within the epoch, using a
-  per-object version tag owned by the type's component.
+  migration, publish every function compiled against the new layout
+  together, and roll back on any failure. For types with very large live
+  populations the migration may run per object on first access within the
+  epoch, using a per-object version tag.
 
 ### Verification
 
@@ -154,9 +138,14 @@ runs. Four properties, all established before a component runs:
      passed a quiescent point outside `M` (as RCU and kernel livepatch do), so
      ordinary calls pay nothing for switchability; `M` is retired after that
      grace period;
-   - nothing keeps a raw address of `M`'s code: ops tables, callbacks,
-     timers and work items point to `M`'s published entries, which the
-     switch rebinds, so they follow the new version;
+   - every effect `M` has on the rest of the system is recorded with its
+     inverse (an effect ledger, after Cordis's revertible effects): each
+     registration `M` performs (ops tables, callbacks, timers, work items,
+     notifiers, interrupt handlers, sysfs entries) is compiled from the
+     kernel's paired register/unregister idiom into a recorded effect owned by
+     the version that made it, pointing at `M`'s published entries; switching
+     rebinds these effects to `M'`, and removing a version reverts all of
+     them, so nothing keeps a raw address of retired code;
    - a call that sleeps inside `M` (a wait) resumes at a defined restart
      point: waits are entry-level restart points, so a long wait does not pin
      the old version indefinitely;
@@ -173,6 +162,17 @@ runs. Four properties, all established before a component runs:
 What the verifier does not prove is functional correctness: that the
 compiled kernel behaves like the Linux it came from. That rests on faithful
 lowering (P4) and on differential tests against native Linux run separately.
+
+### What is proven, and how
+
+| Property | Established by |
+|---|---|
+| Memory safety and termination of every function | The stock verifier, assuming the contracts of the trusted primitives |
+| Switching protocol: whole-call versions, no use of retired code or data, effect ledger rebinding and reversal, rollback, one type version per epoch | A formal model and proof built on the calculus of dynamic composition of Cordis (revertible effects, reactive coeffects), extended with concurrent in-flight calls and quiescence, versioned shared state with migration, and verifier-proven components |
+| Migrations | One theorem over the migration generator: for every supported layout change (add, remove, reorder, rename, widen), the generated migration preserves every retained field's value and sets declared defaults |
+| KOperations | Per-operation proof that the emitted instruction implements the semantics its proof sequence states |
+| Compiled code behaves like its source | Faithful lowering, translation validation where the same source is recompiled, and differential tests against native Linux run separately |
+| A different implementation is equivalent to the old one | Not claimed in general: interface contracts and differential tests, or a per-component refinement proof where needed |
 
 ## Performance
 
@@ -200,12 +200,30 @@ and their answers are:
 Measured on the same workloads as the native kernel: per-function cycles,
 syscall latency and throughput, and BusyBox and benchmark run time.
 
+## Use: application-specific kernels at run time
+
+Because any function can be switched safely while the system runs, and
+objects already carry per-object operations (a file's or socket's ops table
+points at entries), a kernel path can be specialized for one application and
+reverted when it exits: a variant of a subsystem compiled for the
+application (for example with its constants and sizes fixed, unused features
+removed, a different policy) is published for the objects that application
+creates, or for the whole system, and the effect ledger removes it cleanly
+afterwards. This gives part of the benefit of a library OS or unikernel
+inside one shared, Linux-compatible kernel, with each variant verified before
+it runs.
+
 ## Measurement and testing
 
-- **Headline:** for the target configuration (first: the minimal kernel that
-  runs BusyBox), the share of kernel functions whose entire call closure is
-  compiled and admitted with no external native dependency, and then whether
-  that kernel boots and runs BusyBox as eBPF.
+- **Target:** the minimal kernel that runs BusyBox, entirely as eBPF.
+- **First milestone:** one complete subsystem that BusyBox depends on (the
+  candidate with the smallest complete closure, for example pipes), with its
+  whole call closure compiled and admitted, exercised by closure tests, and
+  switched at run time between two compiled variants (the Linux code and a
+  specialized variant) under load, with migration and rollback.
+- **Headline:** for the target configuration, the share of kernel functions
+  whose entire call closure is compiled and admitted with no external native
+  dependency, then whether that kernel boots and runs BusyBox as eBPF.
 - **Closure tests:** a component and its full callee closure, compiled and
   admitted, exercised in KVM by an eBPF test driver against inputs built
   through the component's own exports, and compared with native Linux run
