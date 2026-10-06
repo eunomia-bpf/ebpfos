@@ -1,108 +1,56 @@
-# Reference counts: verifier-native design
+# Reference counts
 
-Status: design draft; no pilot admission or execution claimed. Ranking awaits
-M2's idiom census. Pointer-result denial counts do not distinguish counted
-references from borrowed pointers.
+Status: end-state draft; no complete closure proof.
 
-## Representation
+## Verifier-native representation
 
-An ordinary get operation returns the exact BTF object type with
-`KF_ACQUIRE`; an increment-unless-zero operation also has `KF_RET_NULL`.
-A put consumes that acquired reference with `KF_RELEASE` and invokes the
-native put/destructor path. Each acquired reference has its own verifier
-identity even when two gets refer to the same underlying kernel object.
+Get creates a reference to the exact object; increment-unless-zero creates
+none on failure. Put consumes that reference and runs the source last-put
+destructor. Existing stock acquire/nullable/release contracts describe
+those obligations, not an implemented replacement for the compiled counter
+and destructor closure. Each get has its own verifier reference identity,
+even if two gets refer to the same allocation.
 
-The original refcount may have saturation, resurrection rules, memory
-barriers and a last-put destructor. Plain BPF arithmetic or an atomic add
-alone does not implement that contract. Preserve the kernel primitive's
-semantics. BPF `bpf_refcount_acquire` applies to its supported BPF object
-layout, not arbitrary native `refcount_t` or Linux `file_ref_t` fields.
+Preserve saturation, resurrection restrictions and memory barriers. An
+atomic add alone does not implement Linux refcounts. Stock BPF-object
+refcounts apply to their supported layouts, not every Linux counter.
+An RCU lookup stays RCU-protected until a genuine get succeeds.
 
-A non-owning RCU lookup remains RCU-typed until a real get succeeds. Acquiring
-from that pointer must use the upstream RCU contract and the correct native
-increment primitive. Null or a failed increment creates no ownership.
+## Compiler and runtime
 
-## L1 versus compiler
+C++ analysis preserves the actual counter protocol and success/failure CFG,
+threads acquired values through uses, puts, returns and publication, and
+links cross-function pairs into one verified closure when necessary.
+Unannotated pointer returns do not prove acquisition; a cast cannot create
+it. A supported ownership handoff is needed across verified export boundaries.
 
-L1 exposes generic effect operations with exact BTF types, acquisition/null
-flags, optional `KF_RCU` and matching consuming put operations. A compiler
-emits any required typed adapters from BTF and proven contracts; the kernel
-provides the actual native lifetime operation. It does not interpret IR or
-infer ownership from function names.
+The owning component implements get, put and destruction as compiled code.
+The compiled runtime preserves context and reclamation order. Hardware
+atomics/barriers use single-opcode KOperations where BPF has no form.
+No counter/destructor callee may be omitted from the compiled closure.
 
-The C++ pass recognizes the native counter/get/put protocol from IR and its
-contract, preserves success/failure control flow and threads the acquired
-SSA value to uses, puts and ownership transfers. BTF records types and some
-annotations; an unannotated pointer result does not establish whether a get
-occurred. It must never be blanket-registered as acquired.
+## Soundness and limits
 
-Pairs spread over source functions must be linked into one component, with
-local subprograms/inlining where upstream ownership state cannot cross an
-independently verified global boundary. A native entry accepting an owned
-reference and a native return delivering one need explicit caller/callee
-ownership handoff, beyond ordinary trusted argument/return type checking.
+Each success performs one source get and creates one obligation. Failure
+creates none. Each put decrements once and performs source-equal last-put
+cleanup, invalidating aliases to that reference. Releasing one reference
+must not invalidate another independently held lifetime. Borrows never
+manufacture owned references. Return/publication transfers the existing
+count without an extra get/put. Sleeping destruction needs sleepable context.
 
-## Soundness obligations
+Verifier obligation counts are not the object's numeric counter. Source
+uniqueness tests still require their original synchronization. Arbitrary
+counter layouts, stock-compatible compiled acquire producers, RCU escape,
+saturation, deferred cleanup and ownership handoff remain unresolved.
 
-1. Each success performs precisely the source get and creates one verifier
-   reference; failed increment-unless-zero returns null with no reference.
-2. Each consuming put performs the source decrement and its actual last-put
-   destruction. The verifier invalidates aliases to that acquired reference.
-3. Additional successful gets represent additional native references; release
-   of one does not invalidate the other object's independently held lifetime.
-4. A borrowed field/RCU load never manufactures an acquired reference. Do not
-   add a fake acquire that merely casts a pointer to satisfy the checker.
-5. Returning or publishing a reference transfers the existing native count;
-   it does not silently increment again or compensate with an extra put.
-6. Native barriers, saturation and destructor effects remain intact, including
-   sleeping or deferred cleanup. Sleepable operations need sleepable entries.
+## Closure pilots
 
-Verifier ownership is an obligation count, not an assertion that the native
-numeric counter equals one. Source-only uniqueness tests such as
-`page_count(page) == 1` require their original synchronization and cannot be
-inferred from the existence of one BPF reference.
-
-## Pilot plan and present limits
-
-Candidates: `__get_file_rcu`, `get_task_exe_file`, `put_pid`. They cover a
-race-rechecked file get, RCU lookup with acquired result, and a last-put path.
-Their counter and destructor callees remain linked or typed native effects;
-no pilot may replace the entire candidate body with one native import and
-count that as compiled execution.
-
-| Design written | Candidate functions | Admitted with this design | Running with this design |
-|---|---|---:|---:|
-| yes, draft | three above | 0, untested | 0, untested |
-
-`put_pid` accepts an existing owned reference, so its present ordinary trusted
-entry pointer is insufficient for `KF_RELEASE`. The caller must transfer that
-reference through a verified entry contract or be linked into the pilot.
-`__get_file_rcu` retries after a changed slot, releasing each rejected
-candidate; both its RCU and loop idioms must be implemented. Returning the
-owned file pointer from `get_task_exe_file` requires a real native ownership
-handoff; a scalar return masquerading as a pointer is not admissible.
-
-Pilot proof includes rejected double put, missing put and use after put,
-failed-get cleanup and a concurrent RCU-slot change; then real four-vCPU KVM
-substitution with identical output and actual function invocation counts.
-Concurrent stress complements verification; it is not a proof of all races.
-
-## Pinned implementation evidence
-
-Native examples: `kernel/fs/file.c:__get_file_rcu`,
-`kernel/kernel/fork.c:get_task_exe_file`, `kernel/kernel/pid.c:put_pid`.
-Upstream typed acquire/release: `kernel/kernel/bpf/helpers.c:bpf_task_acquire`
-and `bpf_task_release`; flags and lifetime state are in `include/linux/btf.h`
-and `kernel/bpf/verifier.c`, at the chosen pilot's matching image pin.
-
-M2's refined census labels 113 functions with reference-count candidates.
-The initial aggregate-layout detector labelled 240; its false
-`rw_verify_area` counter candidate has been removed. These are observed
-idioms, not admission forecasts. Kernel-field writes and native effects are
-separate dependencies, so reference counts alone do not establish a pilot.
-
-Investigate references after locking: M2's conditional sequence adds 31
-candidate-covered functions when reference counts join the preceding bundle.
-That depends on all preceding designs and does not predict 31 admissions.
-Select actual get/put regions; merely reading a structure that contains a
-counter does not exercise this design.
+`__get_file_rcu`, `get_task_exe_file` and `put_pid` are candidates with their
+complete get/put/destructor callers. An owning `put_pid` argument must come
+from a verified acquisition. File-get retries must release rejected
+candidates. Construct resources through closure exports, admit the entire
+closure and compare success/failure, reference state and destruction in
+four-vCPU KVM with a separate native oracle. Include double-put, leak and
+use-after-put rejection diagnostics. Stress cannot prove every race.
+No complete closure admission/execution is claimed.
+Historical evidence: [history](../history/2026-10-06-effect-idiom-transitional-notes.md).
