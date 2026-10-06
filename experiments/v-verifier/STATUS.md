@@ -1,5 +1,24 @@
 # Verifier rejection lane, 2026-10-06
 
+## Anchored loop-carried native pointer facts on 6531 (2026-10-06)
+
+`c2ef0bbb` proves a loop PHI from a known incoming native address and checks
+all backedges against that private hypothesis. Loads through selected field
+addresses require equal native pointee IDs and offsets. The new fixture
+checks linked/nullable/selected traversal, guards, exclusions and 2,000 native
+differentials; existing regressions pass. Fresh paired replay builds all
+**35 container / 24 scalar** targets. Four additional container reads change
+two executables and clear two first container errors; both next logs end at
+store instructions. **Zero additional functions pass load or run composed.**
+Stock KVM: **790 built / 22 accepted**, candidate classes **63/45/660**,
+control **65/45/658**; residual container/scalar failures **33/24**.
+Composition: unchanged **22 bound / 20 clean running / 1,895 compiled calls /
+zero fallbacks**, native-equal BusyBox output. Both full form audits are clean.
+[Report](BTF-LOOP-POINTER-FACTS.md),
+[complete table](btf-loop-pointer-facts-6531-20261006.tsv).
+Raw: `results/v-loop-pointer-facts-6531-20261006.tar.gz`.
+**End counts: 22 accepted, classes 63/45/660; 20 clean composed; new admissions 0.**
+
 ## Native pointer facts versus void debug aliases on 6531 (2026-10-06)
 
 `430623ad` prevents pointee-ID-zero debug aliases from blocking native field
