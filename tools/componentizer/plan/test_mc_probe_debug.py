@@ -26,12 +26,21 @@ class ProbeDebugTest(unittest.TestCase):
             rows = ["\t".join((ident, asm, encode(constraints), signature, "1", "call"))
                     for ident, constraints in (("1", good),
                                                 ("2", good.replace("=r", "={made_up}")))]
+            for ident, body, signature in (
+                    ("3", "rep stosq", "{ i64, ptr } (i64, i64, ptr)"),
+                    ("4", "rep stosb", "{ i64, ptr, i64 } (i64, i64, ptr, i64)")):
+                constraints = ("={cx},={di},{ax},0,1,~{memory}" if ident == "3" else
+                               "={cx},={di},={rsp},{ax},0,1,2,~{memory}")
+                rows.append("\t".join((ident, encode(body), encode(constraints),
+                                       encode(signature), "1", "call")))
             result = subprocess.run([str(probe)], input="\n".join(rows) + "\n",
                                     text=True, capture_output=True, check=True)
             verdicts = [line.split("\t") for line in result.stdout.splitlines()]
             self.assertEqual(verdicts[0][:2], ["1", "yes"])
             self.assertIn("XADD16", verdicts[0][2])
             self.assertEqual(verdicts[1][:2], ["2", "no"])
+            self.assertEqual(verdicts[2], ["3", "yes", "STOSQ"])
+            self.assertEqual(verdicts[3], ["4", "yes", "STOSB"])
 
 
 if __name__ == "__main__":

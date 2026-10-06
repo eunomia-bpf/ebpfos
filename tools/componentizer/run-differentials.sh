@@ -245,6 +245,7 @@ if [ "$host_ok" -eq 1 ]; then
 	P_DYNAMIC_GS_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_asm_dynamic_gs.py
 	P_NARROW_MOV_PLUGIN="$host_cpp/x86_ir.so" P_NARROW_MOV_MACHINE_PLUGIN="$host_cpp/machine.so" run_host plan/test_asm_narrow_move.py
 	P_BIT_TEST_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_asm_bit_test.py
+	P_STOS_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_asm_string_store.py
 	# plan/test_memset_loops.py is the memset sibling, driving the same
 	# p-x86-lower pass over native memset loop expansion.
 	P_MEMSET_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memset_loops.py

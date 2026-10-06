@@ -26,6 +26,7 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 #include "asm_lifter.h"
+#include "asm_string_store.h"
 #include "koperation_data.h"
 #include "koperation_result.h"
 #include <cstdlib>
@@ -1371,6 +1372,17 @@ struct Lower : PassInfoMixin<Lower> {
       reloadCr3BtfId = std::strtoul(id, nullptr, 10);
     SmallVector<Instruction *> deadRegisterOps;
     std::set<Instruction *> pendingReloadWrites;
+    // String stores split blocks. Snapshot source calls before changing the
+    // CFG; the following per-block instruction traversal must not cross a
+    // moved block's end iterator.
+    SmallVector<CallInst *> stringStores;
+    for (Function &F : M)
+      for (Instruction &I : instructions(F))
+        if (auto *call = dyn_cast<CallInst>(&I))
+          if (isa<InlineAsm>(call->getCalledOperand())) stringStores.push_back(call);
+    for (CallInst *call : stringStores)
+      if (asm_lifter::liftStringStore(call,
+              cast<InlineAsm>(call->getCalledOperand()))) ++changed;
     for (Function &F : M)
       for (BasicBlock &B : F)
         for (Instruction &I : make_early_inc_range(B)) {

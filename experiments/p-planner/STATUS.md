@@ -1,40 +1,32 @@
 # P status (2026-10-06)
 
-- Lane: C++ LLVM opcode lifting and resumable loop splitting.
-- New step: MC-bound local PUSHF64/POP64r + CLI + IF-guarded STI regions
-  become stock bpf_local_irq_save/restore with verifier-tracked stack token.
-- Complete scope required; no exported flags, unmatched exits, directives,
-  extra instructions or differing join-PHI values. No kernel/verifier change.
-- Four native-template builds / LLVM+BPF checks; 400,000 host state-model
-  cases; seven exclusions. CLI/STI userspace execution is not claimed.
-- Matching 992-root cut, IRQ-only patch on R 4b8b168e:
-  **768/22/21 -> 778/22/21** compiled / admitted+bound / clean running.
-- All 768 existing objects identical, admitted set unchanged; no new root
-  admitted or executed. Ten codegen blockers move to stock load rejections.
-- 13 roots / 15 regions; three still fail segment/architecture asm or stack.
-- New load failures: six native permissions, cpumask offset, nullable memory,
-  scalar expected FP, one kfunc-count limit. Limits remain unchanged.
-- Candidate: 22 bound together / 21 running / 5,054 calls / zero fallback;
-  control 4,973 calls. Coverage variation earns no compiler credit.
-- Native BusyBox equal, workload passes, all completed candidate KVM exits0;
-  four-vCPU/2-GiB guests hold shared lock. LLVM18.1.3 / Linux7.1.8 / c850.
-- Raw: results/p-next-20261006.tar.gz; summary irq-regions.md.
-- Earlier graph/PAUSE: 77dd9c18, matching 981-root pair
-  755/23/20 -> 755/24/22; attributable +1 admission/+1 running.
-  That change is excluded from the IRQ-only causal comparison.
-- Graph checkpoints: shared 64-backedge budget, <=64-byte frame;
-  native BTF readonly pointer snapshots, prelude once, publish only on finish.
-- Writable tree pointers still need persistent typed authority; no fabricated
-  write/trusted cast or resource scope crossing a yield.
-- New assigned 109 "terminal" cases are 39 atomic /70 store endpoints;
-  zero missing-exit diagnostics. Silent L1 field-write denials need authority.
-- Reporter distinguishes endpoints; 58 tests and complete KVM-log replay pass.
-- Raw: results/p-terminal-20261006.tar.gz; TERMINAL-ENDPOINTS.md.
-- Latest R: 768 compiled /22 admitted /20 running; this step changes 0/0/0.
-- 6531 matching rebuild pending; its retained-object projection is 758/22.
-- Earlier residue: BTF-less callback CLI and four runtime_shift_* sections;
-  results/p-rmw-20261006.tar.gz. Neither can be repaired by local exit changes.
-- Next: genuine loop/opcode rejects; writable continuations require typed L1
-  authority. U resolves native imports and runtime patch sections.
-- Legacy exact IRQ rules await native privileged differential; codegen is not execution.
-- Obsolete P variants retired; no large IR/images or removed generators in raw.
+- Lane: C++ LLVM MC opcode lifting and resumable loop splitting.
+- New: constraint-bound REP STOSB/W/L/Q + optional SHR64ri emit LLVM loops.
+- Closed native SP read/unchanged-output/write identity removed; live SP and
+  intervening allocations retain native operations. No kernel/verifier change.
+- Native differential: 90,009 comparisons; nine unsupported forms, two open
+  SP identities excluded; LLVM verification and seven BPF codegen fixtures pass.
+- Live narrow AX -> wider STOS failed differential and is excluded. Constant
+  i32 zero retains the observed LLVM18 native zero-register semantics.
+- Matching 1,006-root cut cohort, pin6531 / R db39f5fc recipe:
+  **790/22/21 -> 791/22/21** compiled / stock admitted / composed running.
+- Bound together22; 4,410 compiled calls; zero fallback; BusyBox native equal.
+- Both real KVM guests exit0, no console recovery, four-vCPU/2-GiB shared lock.
+- New compilation dup_task_struct now fails native kmem_cache allocation
+  permission. All22 admitted objects identical; no admitted/running gain.
+- Five STOS sites across five units; four previously compiled roots preserved.
+- Raw: results/p-string-stores-20261006.tar.gz; STRING-STORES.md.
+- First-failure residue: CX14, live SP8, runtime_shift section4,
+  invalid register/token28; bounds_or_loop12 unchanged.
+- Writable tree continuations require persistent typed L1 authority; readonly
+  snapshots cannot authorize writes. Before-loop bounds need their own proof.
+- Legacy clear-page CALL alternatives await differential; exact rule remains.
+- Earlier IRQ 27eb1eba: matching992 pair768/22/21 ->778/22/21;
+  irq-regions.md, results/p-next-20261006.tar.gz.
+- Earlier graph/PAUSE77dd9c18: matching981 pair755/23/20 ->755/24/22;
+  attributable +1admission/+1running; results/p-loop-live-20261006.tar.gz.
+- Assigned terminal109:39atomic/70store endpoints, zero missing-exit logs;
+  dd57ab6c, TERMINAL-ENDPOINTS.md, results/p-terminal-20261006.tar.gz.
+- Next: remaining opcode failures and genuine bounded-step admission;
+  caller-held resource scopes and writable state need their L1 contracts.
+- Own completed IR copies retired; raw compressed; no removed generators used.

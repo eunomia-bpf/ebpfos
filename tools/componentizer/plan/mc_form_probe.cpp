@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Classify inventory forms through the same constraint binder and MC lifter as P.
 #include "asm_lifter.h"
+#include "asm_string_store.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Module.h"
@@ -101,6 +102,13 @@ static void probe(const std::vector<std::string> &fields) {
   if (resultText == "{ i64, i64 }")
     result = StructType::get(Type::getInt64Ty(context),
                              Type::getInt64Ty(context));
+  if (resultText == "{ i64, ptr }")
+    result = StructType::get(Type::getInt64Ty(context),
+                             PointerType::get(context, 0));
+  if (resultText == "{ i64, ptr, i64 }")
+    result = StructType::get(Type::getInt64Ty(context),
+                             PointerType::get(context, 0),
+                             Type::getInt64Ty(context));
   for (unsigned bits : {8U, 16U, 32U, 64U})
     if (resultText == "{ ptr, i" + std::to_string(bits) + ", i64 }")
       result = StructType::get(PointerType::get(context, 0),
@@ -160,6 +168,10 @@ static void probe(const std::vector<std::string> &fields) {
     builder.CreateRet(PoisonValue::get(result));
   else builder.CreateRet(call);
   std::string memoryOpcode;
+  if (asm_lifter::liftStringStore(call, assembly, &memoryOpcode)) {
+    std::cout << id << "\tyes\t" << memoryOpcode << '\n';
+    return;
+  }
   if (asm_lifter::liftUserRead(call, assembly)) {
     std::cout << id << "\tyes\tCALL64pcrel32\n";
     return;
