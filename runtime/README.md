@@ -294,6 +294,17 @@ test-owner measurement, separate from R's actual cohort composition.
 
 ### Binding a native typed export to a slot
 
+Kernel `b5b467fc5` skips empty ownership reset/transfer in the scalar context
+slot loop, matching the typed context entry's existing rule. Pointer channels
+retain their cleanup and transfer protocol. The full-native lease/fault API,
+224-byte matching-BTF call storage and binding recipe below are unchanged;
+R/I can continue the slot-form rebuild with the published interface. Four-vCPU,
+2-GiB KVM passes ownership, faults, drain, rebind and rollback. Context-slot
+ABBA mean medians are **42.346 -> 38.392 ns/call**; overlapping ranges establish
+no causal speedup. Coverage stays **985/1,031**, and the latest BusyBox control
+stays **23 bound / 21 exercised / zero counted fallbacks**. See
+[S's code and result](../experiments/s-composed-perf/README.md#skip-scalar-ownership-work-in-the-context-slot-2026-10-06).
+
 The complete LLVM-generated bridge now has a focused four-vCPU KVM check:
 [`run-bridge-kvm.sh`](../experiments/s-composed-perf/run-bridge-kvm.sh).
 It compiles unchanged native definitions through the entry/binding passes

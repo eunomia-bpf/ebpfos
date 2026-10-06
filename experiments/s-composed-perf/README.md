@@ -17,6 +17,92 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Skip scalar ownership work in the context slot (2026-10-06)
+
+Kernel **`b5b467fc5`** applies the typed context entry's existing scalar
+cleanup rule to the context-slot loop. Without a publication-selected pointer
+channel, each step clears only `has_result`, and final completion omits an
+empty ownership transfer. Pointer scopes retain reset, atomic capture,
+transfer and destruction. Native argument marshalling, epochs, exact invocation
+accounting, fault status, drain and rollback are unchanged. The stock verifier
+and its budgets are unchanged; there is no signature list or ftrace entry.
+
+**R/I handoff:** the generalized native lease/fault API is already published.
+The [typed-export binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and matching-BTF 224-byte call storage are unchanged. This optimization
+affects the context-slot loop, not the compiler bridge's typed enter/exit loop;
+R's slot-form rebuild does not depend on it.
+
+**HPET ABBA, context-slot ns/call:**
+
+| Guest | Median | p10–p90 |
+| --- | ---: | ---: |
+| Control A, #103 | 41.339 | 33.578–48.582 |
+| Candidate A, #104 | 37.487 | 31.290–45.316 |
+| Candidate B, #104 | 39.296 | 30.734–46.151 |
+| Control B, #103 | 43.353 | 30.326–53.584 |
+
+Mean medians **42.346 -> 38.392 ns**, observed **-3.955 ns (-9.34%)**.
+Distributions overlap, so these samples do not establish a causal speedup.
+Unchanged tiny global/context typed leases average **28.430/47.590 ns** on
+the candidate, versus **28.372/45.271** on the control. Raw slots average
+**28.331 vs 29.515 ns**. All raw samples, including negative scheduling
+slopes, remain. Each guest retains 31 pairs after two warmups, alternating
+16,384/32,768 calls in eight checked sub-batches; HPET is checked throughout.
+
+Candidate B's **isolated diagnostics**, ns/call: gate/epoch lease **8.441**;
+invocation accounting **11.553**; stock callbacks indirect/direct
+**4.086/3.949**; step scope **4.388**; held JIT **3.684**. These are not
+additive stage attribution. Call-site transfer, native argument marshalling
+and return are not individually isolated. Tiny native/linked controls average
+**6.786/5.205 ns**, using a different body from the historical 13–14 ns target.
+The complete compiler-produced scalar, packed and pointer bridges measure
+**30.317/57.846/59.203 ns**; pointer p10–p90 is **52.617–67.149 ns**.
+Those unchanged paths establish no speedup from this context-slot change.
+
+**Correctness:** all seven four-vCPU, 2-GiB KVM guests pass. The stock suite
+loads 50 positive fixtures, retains seven expected verifier rejections and
+passes three concurrent 262,144-call checks with exact accounting, zero errors
+and zero active leases. Borrowed/owned/NULL results, missing capture, wrong-map
+faults, first-fault preservation, resumable results and reference balance pass.
+Native/context drains span **212.024–295.782 ms**, owned drain **284.009 ms**;
+live retirement snapshots and stale rollback pass. Generated bridges pass
+262 loads, three composed/exercised diagnostics, 12,000 ordinary comparisons
+and zero ordinary fallback or accepted load/bind failure. Two concurrent
+128-replacement checks pass **42,236,000 scalar and 21,727,000 pointer calls**
+with exact accounting and no mismatch, fallback or active lease. Four aggregate
+diagnostics pass eight component loads and 16,000 ordinary comparisons with
+zero ordinary fallback or accepted load/bind failure. Intentional unbound/closed
+native controls and ordinary FEXIT attach rejection remain separate.
+
+**Coverage remains 985/1,031 (+0)** in both guest and original canonical BTF:
+114/142 struct-pointer return models and all nine integer aggregate returns.
+Excluded pointer returns remain 18 void pointers, nine char pointers and one
+pointer-to-pointer; the stock struct-kptr channel cannot carry them. Eighteen
+missing native FUNCs are separate. Model coverage is not admission or execution.
+
+**Latest main oracle:** R's [fresh same-image control](../../runtime/NATIVE-COHORT.md#guest-deadline-control-2026-10-06)
+reports **755 built / 23 admitted, reloaded and bound / 21 exercised and clean
+running / 6,270 compiled calls / zero accepted reload/bind failures / zero
+counted native fallbacks / identical BusyBox stdout**. This step claims
+**+0 compiled, admitted or running BusyBox functions**. The S fixtures are not
+BusyBox roots or D_L. R's raw control is `results/r-guest-deadline-20261006.tar.gz`.
+
+The candidate is Linux 7.1.8 / LLVM 18.1.3 / Os / full LTO, image #104, SHA
+`dc6deb8a2da615126c26d36c52cac9ce88cdf159f3ba646281ed89cf43e9384f`.
+The measured stock instruction-checker hash remains
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`;
+this retained variant excludes other lanes' later checker changes. Identities
+and that difference are archived. One owned source/build directory is reused;
+builds/LTO hold the shared lock with four jobs/linker threads, and each guest
+holds the KVM lock with 2 GiB. Completed results are compressed and byte-verified;
+images and IR stay in `.build/`. No removed Python generator was used.
+
+Raw: `results/s-scalar-context-reset-20261006.tar.gz`, **66 files / 1,646,992
+payload bytes**, seven passing guest transcripts, all timing samples, commands,
+config, patch, disassembly, compiler identities and the latest R result; SHA
+`b0d2b51297cbb58b4b71a37ffe4db6cc60cc5e9261a34e07e8b28bddd251ea61`.
+
 ### Hold drain and rebind until explicit release (2026-10-06)
 
 The lifecycle fixture now arms each held call and releases it explicitly.
