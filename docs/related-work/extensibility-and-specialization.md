@@ -518,17 +518,20 @@ including SGX-based protection from an untrusted host. Granularity is an
 application/process/libOS, not a kernel function/type.
 [Tsai et al., *Cooperation and Security Isolation of Library OSes for Multi-Process Applications*, EuroSys 2014](https://oscarlab.github.io/papers/tsai14graphene.pdf);
 [Graphene project rename/source, accessed 2026](https://github.com/gramineproject/graphene);
-[Gramine SGX documentation, 2024](https://gramine.readthedocs.io/en/stable/sgx-intro.html).
+[Gramine SGX documentation, v1.8, 2024](https://gramine.readthedocs.io/en/v1.8/sgx-intro.html).
 
-**Performance and limits.** Graphene evaluates execution and memory
-overhead; distributed POSIX state introduces communication costs. Gramine
-documents enclave-transition and IPC costs, and incomplete syscall support.
+**Performance and limits.** With reference monitoring enabled, Graphene's
+compilation benchmarks incur 5–30% execution-time overhead (Table 5).
+Its `fork+exit` microbenchmark takes 490 µs versus native Linux's 67 µs
+(Table 6); distributed state, serialization and monitoring introduce costs.
+[Graphene paper, §6, EuroSys 2014](https://oscarlab.github.io/papers/tsai14graphene.pdf).
+
+Gramine documents enclave-transition and IPC costs, and incomplete syscall support.
 Compatibility with unmodified application binaries does not mean automatically
 compiling the unmodified Linux kernel. Enclave isolation protects an instance
 without proving its internal memory safety or arbitrary live kernel updates.
-[Graphene paper, EuroSys 2014](https://oscarlab.github.io/papers/tsai14graphene.pdf);
 [Gramine performance documentation, v1.8, 2024](https://gramine.readthedocs.io/en/v1.8/performance.html);
-[Gramine feature/compatibility documentation, accessed 2026](https://gramine.readthedocs.io/en/stable/devel/features.html).
+[Gramine feature/compatibility documentation, v1.8, 2024](https://gramine.readthedocs.io/en/v1.8/devel/features.html).
 
 ### KASR
 
@@ -586,17 +589,22 @@ rebuilding the configured kernel.
 library OS and uniform asynchronous API across heterogeneous kernel-bypass
 devices, including DPDK and RDMA. It supplies userspace OS services for
 microsecond-scale applications. Its unit is an application datapath/libOS;
-device and process boundaries provide external protection, not static proof of
-all datapath code.
-[Zhang et al., *The Demikernel Datapath OS Architecture for Microsecond-scale Datacenter Systems*, SOSP 2021](https://www.microsoft.com/en-us/research/publication/the-demikernel-datapath-os-architecture-for-microsecond-scale-datacenter-systems/?lang=fr-ca);
+the application and libOS share a process/thread and mutually trust each other.
+Rust supplies memory safety for safe libOS code; unsafe C/C++ bindings remain
+trusted. The control-path kernel or bypass device provides external
+isolation; this is not complete static verification.
+[Zhang et al., *The Demikernel Datapath OS Architecture for Microsecond-scale Datacenter Systems*, SOSP 2021](https://www.irenezhang.net/papers/demikernel-sosp21.pdf);
 [Demikernel project source, accessed 2026](https://github.com/microsoft/demikernel).
 
-**Performance and limits.** The two prototypes demonstrate nanosecond-scale
-OS overheads and portability across bypass devices after applications are
-ported. This targets the I/O datapath, requires compatible devices and an API
-port, and retains a host environment. It is neither a whole Linux replacement
+**Performance and limits.** For 64-byte echo messages, the authors report
+mean processing overhead of 250 ns per I/O for RDMA Catmint and 125 ns per
+UDP packet / 200 ns per TCP packet for DPDK Catnip (§7.3).
+These are libOS processing costs, excluding
+network/device latency. Ported applications run across supported bypass
+devices. This requires compatible devices and an API port and retains a
+host environment. It is neither a whole Linux replacement
 nor an automatic compiler or general live function/type update protocol.
-[Demikernel paper, SOSP 2021](https://www.microsoft.com/en-us/research/publication/the-demikernel-datapath-os-architecture-for-microsecond-scale-datacenter-systems/?lang=fr-ca).
+[Demikernel paper, §§3.2, 5, 7.3, SOSP 2021](https://www.irenezhang.net/papers/demikernel-sosp21.pdf).
 
 ### Userspace eBPF runtimes: bpftime
 
