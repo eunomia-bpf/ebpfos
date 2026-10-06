@@ -7,31 +7,34 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
-Kernel **`b83ecf9fd`** initializes a checked entry's result scope directly
-from its immutable bound channel before installing the per-CPU active scope.
-It resolves the channel's per-CPU anchor after pinning the CPU and avoids
-clearing then overwriting the result fields. The empty-scope API remains for
-diagnostics. Native entry format, lease/fault API, epochs, retirement retry,
-pointer authority and ownership, retained steps, drain and rollback are
-unchanged; BTF call/scope/role layouts stay byte-identical **192/128/88 bytes**.
-The current binding instructions below now remove stale fixed-byte wording:
-always derive opaque storage size from the matching runtime BTF.
+Kernel **`2c61414cb`** lets native typed leases and context-slot scopes reuse
+RCU's preemption pin on non-preemptible RCU. PREEMPT_RCU retains explicit
+preemption pinning and stock callback migration pinning through retained
+steps and final cleanup. Ordinary diagnostic scopes still pin themselves.
+The compiler binding/fault recipe below, native C signature, pointer authority,
+reference transfer, epochs, exact counts, retirement retry, drain and rollback
+are unchanged. Matching-BTF call/scope/role layouts stay **192/128/88 bytes**.
 
-Nine locked four-vCPU/2-GiB guests pass50 positive stock loads,seven expected
-rejections,ownership/fault/step/drain/rollback regressions and **147,257,000**
-exact concurrent replacement calls with zero ordinary fallback/mismatch.
-Legacy signature coverage stays **985/1,031 /18 missing FUNCs /28 unsupported
-nonstruct pointer returns**. Repeated scalar/packed/pointer bridge costs move
-**28.872/54.484/52.062 ->27.370/56.781/50.536 ns**. Pointer cost is lower in
-both comparisons,packed higher;overlapping ranges establish no general
-speedup. The13–14 ns target remains unmet.
+Eleven locked four-vCPU/2-GiB guests pass default/PREEMPT_RCU stock lifecycle
+suites,50 positive loads/seven expected rejections,ownership/fault/step checks,
+and **216,945,000** exact candidate concurrent replacement calls with zero
+ordinary fallback/mismatch. Canonical/default signature models stay
+**985/1,031 /18 missing FUNCs /28 unsupported nonstruct pointer returns**;
+PREEMPT_RCU's guest has983 because two native FUNCs disappear,canonical985.
 
-Latest completed matching BusyBox remains **839 built /26 admitted-bound /
-23 clean exercised /5,296 compiled calls /zero accepted reload-bind failure /
+Checked-context slot cost falls **40.742 ->35.785 ns**,repeat
+**40.371 ->36.527**,with separated p10–p90 ranges. Complete scalar/packed/
+pointer compiler bridges move **27.415/55.906/51.864 ->28.342/58.096/51.060 ns**
+first and **27.785/56.771/52.089 ->30.622/55.930/51.158** repeat. Results are
+mixed;no general bridge speedup is established,and the13–14 ns target remains
+unmet. Typed enter/exit shrink813/244 ->797/206 bytes;context text size is mixed.
+
+Latest matching BusyBox remains **839 built /26 admitted-bound /23 clean
+exercised /5,296 compiled root calls /zero accepted reload-bind failure /
 zero counted fallback /identical stdout** on1,020/e8e943776/C++5bc8fbae/native
-recipe5d58047e. M2's new1,012/2d3e88d9f cohort has no completed full round yet.
-This S step adds **0/0/0**;no candidate BusyBox run is claimed.
-[Full result and limitations](../experiments/s-composed-perf/README.md#initialize-the-bound-result-scope-once-2026-10-06).
+recipe5d58047e. This step's gain is **0/0/0**;no candidate BusyBox run is claimed.
+The distinct1,012/2d3e88d9f full round remains pending.
+[Full stage costs, correctness, image identities and limitations](../experiments/s-composed-perf/README.md#reuse-the-cpu-pin-supplied-by-the-entry-epoch-2026-10-06).
 
 Kernel **`0b5468d5b`** uses the stock fully ordered
 `atomic64_dec_and_test()` in paired private invocation exits. x86 avoids the

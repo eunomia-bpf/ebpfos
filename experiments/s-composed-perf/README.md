@@ -17,6 +17,138 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Reuse the CPU pin supplied by the entry epoch (2026-10-06)
+
+Kernel **`2c61414cb`** removes the redundant preemption pin around native
+lease fault/result scopes and context-slot result scopes when their held
+non-sleepable RCU epoch already disables preemption. Under
+`CONFIG_PREEMPT_RCU`, entry still explicitly disables preemption; the stock
+callback retains its migration pin. Both remain through retained steps and
+final cleanup. Scopes without a held epoch keep their ordinary pin pair.
+No verifier rule, budget, native BTF contract, argument model, pointer authority,
+reference transfer, first-fault protocol, exact counter, publication retry,
+drain or rollback changes. R/I's
+[binding and fault recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and compiler entry format need no changes.
+
+Default native disassembly confirms that successful typed entry now has one
+preemption increment, and final exit one decrement, instead of two pairs.
+Typed enter/exit shrink **813/244 ->797/206 bytes**, raw64 slot
+**1,118 ->1,078**. Borrowed-context text grows **1,050 ->1,159 bytes** through
+compiler layout changes; total size is mixed. PREEMPT_RCU disassembly retains
+explicit scope preemption and stock callback migration pinning. Call/scope/role
+BTF layouts are byte-identical **192/128/88 bytes** across all three images.
+Opaque call storage must still be sized from the matching runtime BTF.
+
+Eleven sequential locked **four-vCPU /2-GiB KVM** guests pass with
+Linux7.1.8 /LLVM18.1.3. Default #126 and temporary PREEMPT_RCU #1 each pass
+**50 positive stock loads /seven expected stock rejections**, borrowed/owned/
+NULL returns, omitted store/capture, recapture, wrong channel, first fault,
+retained steps, recursion, enabled statistics, drain and stale rollback.
+Owned results balance both native task reference counters, including an
+old-epoch result held during replacement. Each stock guest passes the existing
+**524,288 public /524,280 private** counter cases and three four-worker
+**262,144-call** checks. No new fixture or per-function code is introduced.
+
+Every generated-bridge guest has **four composed/exercised diagnostic providers /
+17,000 ordinary compiled calls /zero ordinary fallback /zero load-bind failure /
+zero mismatch /8,000 intentional closed-unbound fallbacks /zero attach links**.
+Each timed backend has **12,976,128 exact entries**. Default candidate scalar/
+pointer replacement calls are **51,305,000 +23,848,000 =75,153,000** first and
+**52,424,000 +25,254,000 =77,678,000** repeat. PREEMPT_RCU adds
+**43,275,000 +20,839,000 =64,114,000**: **216,945,000 exact candidate calls**
+with zero fallback, mismatch or remaining active calls. These are bounded
+checks, not a proof of every schedule or general effect rollback.
+
+| Complete compiler bridge, HPET ns/call | Control #125 | Candidate #126 | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Scalar | 27.415 | 28.342 | 27.785 | 30.622 |
+| Packed aggregate | 55.906 | 58.096 | 56.771 | 55.930 |
+| Struct-pointer return | 51.864 | 51.060 | 52.089 | 51.158 |
+| Native scalar oracle | 5.846 | 5.597 | 5.820 | 3.718 |
+| Native packed oracle | 12.498 | 12.334 | 13.388 | 12.409 |
+| Native pointer oracle | 6.287 | 6.919 | 5.935 | 6.402 |
+
+Complete scalar/packed/pointer movements are **+0.927/+2.190/-0.804 ns**
+first and **+2.837/-0.841/-0.931 ns** repeat. Scalar bridge cost increases in
+both comparisons; packed cost changes direction; pointer ranges overlap.
+**A general compiler-bridge speedup is not established.** Absolute large-batch
+compiled medians are **35.046/62.506/57.665 ->35.502/64.159/57.485 ns** first
+and **35.021/62.906/57.561 ->35.695/62.796/56.926 ns** repeat. Calls still
+exceed the historical **13–14 ns** in-program target. Shared host load differs
+between builds/guests; the PREEMPT_RCU variant is a correctness check, not a
+matched timing control.
+
+| Isolated operation, HPET ns/call | Control | Candidate | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Gate and lease | 9.439 | 8.444 | 10.190 | 9.534 |
+| Public acquire plus private release | 11.299 | 11.432 | 10.954 | 11.456 |
+| Indirect/direct stock callbacks | 4.339/4.549 | 4.633/6.429 | 4.587/5.022 | 4.242/4.962 |
+| Empty step scope | 4.504 | 5.501 | 4.526 | 5.261 |
+| JIT entry/body/return | 4.656 | 4.139 | 4.532 | 4.857 |
+| Complete global/context native lease | 23.770/38.169 | 22.832/39.677 | 24.116/38.754 | 23.469/38.841 |
+| Global/context lease with argument API | 23.269/39.294 | 22.798/38.873 | 23.493/39.066 | 23.050/38.544 |
+| Native raw/checked-context slot | 26.047/40.742 | 25.678/35.785 | 25.131/40.371 | 27.968/36.527 |
+| Tiny native/linked diagnostic | 6.879/6.192 | 6.613/6.478 | 7.090/5.342 | 6.633/5.740 |
+
+The checked-context slot improves in both comparisons:
+**40.742 ->35.785 ns (-4.957 /-12.2%)**, repeat
+**40.371 ->36.527 ns (-3.844 /-9.5%)**. Its p10–p90 ranges are separated:
+**39.000–41.755 ->34.714–37.068 ns** first and
+**38.096–41.328 ->34.778–37.547** repeat. This is the diagnostic checked-context
+slot API; the complete compiler bridges above are measured separately.
+Global/context typed leases and raw slots show mixed movements. Isolated
+accounting remains about11 ns. Stages are **nonadditive**: they do not sum to
+full-call attribution. The unchanged empty-scope wrapper also varies; its row
+does not time the new epoch-borrowed scope. Jump, argument marshalling and
+return are included in full calls, not individually isolated. Every retained
+pair, negative slope, raw sub-batch and clock warning remains archived; HPET
+stays selected. There are64 sub-batches, paired131,072/262,144 calls, two
+warmups and31 retained pairs; no retained pair is filtered.
+
+Requested legacy canonical/default-guest signature-model coverage stays
+**985/1,031 /18 missing native FUNCs /28 unsupported nonstruct pointer returns**
+(18 void*, nine char*, one pointer to pointer), including **114/142 struct-pointer
+returns and all nine eligible integer aggregate returns**. PREEMPT_RCU's guest
+has **983 models /20 missing FUNCs /28 unsupported types** because two native
+FUNCs disappear with the configuration; its canonical census remains985.
+Model coverage is not a new stock-admission or running-function count.
+
+Latest completed matching BusyBox remains the **1,020-root /e8e943776 /
+C++5bc8fbae /native recipe5d58047e** round: **839 built /26 stock-admitted,
+reloaded, published and bound /23 clean exercised-running /5,296 compiled root
+calls /zero accepted reload-bind failure /zero counted native fallback /
+identical stdout /divergence -1**. Matching image SHA-256:
+`d7f5ac6dc266dac18220aa35b6faeb1b498530d456d9532e4c146adb699d2da9`,
+under `/workspaces/canonical/20261006-e8e943776/unified-5d58047e/`; raw
+`results/r-e8e-5bc8-20261006.tar.gz`. M2's distinct **1,012-root /107,384-event /
+2d3e88d9f** full round is pending. This S step adds **0 compiled /0 admitted-bound /
+0 running**; no BusyBox run on the candidate image is claimed. Root counters
+include background/control; private exports, native imports and workload
+compiled-call share remain unmeasured. Bounded stdout equality is not general
+equivalence.
+
+Raw **`results/s-epoch-pin-20261006.tar.gz`**: **142 files /8,213,675 payload
+bytes /1,740,475 compressed bytes**, fully read back and byte-compared.
+SHA-256 **`031ac9a943844406571e651f1d8187bac3c889788ef708e10f95fdd57b521c43`**.
+Control #125 image:
+`b409d8b52eee2daa19e2d292247001314950427d00bfc3ad9281c691c795c350`;
+candidate #126:
+`26ddc0d6390d2ce48a2309af2c784990860eb9dc7ab76b3641079356a0674efa`;
+PREEMPT_RCU #1:
+`0af7565906745bd9ebf3c3c03328c07c83a347e3dd96230e1d708b30ba745456`.
+The measured image is the owned **b83ecf9fd snapshot plus only this three-file
+L1 patch**; the unrelated shared-tree flags descriptor commit is excluded.
+Default config, stock verifier/BTF decoder and four provider ELF/seven frozen
+C++ pass/BTF/IR hashes match controls. Full logs, build warnings, source patch,
+native disassembly, layouts and validation JSON are retained. The active
+source/build is reused; temporary PREEMPT_RCU build/tools, comparison images
+and expanded raw are removed after archive readback. Large images/IR stay
+outside results; no deleted Python product generator is restored or called.
+Reproduction uses the existing stock-image, guest-only bridge and stage commands
+below; the PREEMPT_RCU variant changes only PREEMPT_LAZY off /PREEMPT on and
+uses locked olddefconfig/prepare before its ordinary four-worker build.
+
 ### Initialize the bound result scope once (2026-10-06)
 
 Kernel **`b83ecf9fd`** initializes each checked entry's result scope directly
