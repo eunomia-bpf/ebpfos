@@ -104,10 +104,10 @@ and ambiguous native VARs are skipped. The pass reports `global_storage_roots`.
 Constant-expression GEPs, full pointer-width casts and constant add/subtract
 are resolved in load/store operands with the same signed-offset and overflow
 rules as instructions. This preserves native field and loaded-pointer types
-when LLVM folds global addresses. Truncations and addresses outside the
-record/array remain untyped. Existing BTF/debug declarations and executable
-operations are unchanged. The emitted-BTF/LLVM fixture checks positive,
-forward-only, integer-address and incompatible cases:
+when LLVM folds global addresses. Truncations and field loads outside the
+record/array receive no pointer-field type. Existing BTF/debug declarations
+and executable operations are unchanged. The emitted-BTF/LLVM fixture checks
+positive, forward-only, integer-address and incompatible cases:
 
 ```sh
 python3 tools/componentizer/test_btf_native_storage.py \

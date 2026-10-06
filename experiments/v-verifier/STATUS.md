@@ -1,4 +1,31 @@
-# Verifier rejection lane, 2026-10-05
+# Verifier rejection lane, 2026-10-06
+
+## Native aggregate storage types (2026-10-06)
+
+The C++ LLVM/libbpf pass now recovers physically matching native array/record
+VAR roots and propagates field types through constant-expression addresses.
+Source `7203249b` is pushed. Nine emitted-BTF/LLVM cases pass with product and
+both frozen plugins; existing type/import checks pass. No removed generator,
+checker change or BPF object rewrite is involved.
+
+The complete matching replay adds 1,001 field facts, 172 pointer facts and
+28 integer-pointer facts across paired reports but remains **747 compiled /
+20 accepted**, classes **71/46/610**, with identical raw load diagnostics.
+Real serialized four-vCPU, two-GiB KVM binds 20, exercises 18 and runs **17**
+without fallback: **V gain 0**, 1,822 compiled calls and 17 sigaction fallbacks,
+BusyBox output equal to native. The fresh original rebuild/load remains
+**784/9**, classes **24/17/734**, with identical verdicts and raw diagnostics.
+Both full emitted-form audits are clean. Source/storage descriptions alone
+do not supply the stock verifier's stored-pointer provenance or bounds.
+[Report](BTF-NATIVE-STORAGE.md), [all 2,040 roots](btf-native-storage-20261005.tsv).
+
+Raw: `results/v-btf-native-storage-20261005.tar.gz`. The run preserves completed
+rows across two container restarts. KVM uses the shared lock and two-GiB
+runner `97dbdc09`; this lane has four compiler workers total and no kernel
+build/LTO link. Expanded evidence and the owned build directory are removed
+after archive verification.
+**End counts: original 784/9, (a)/(b)/(c) 24/17/734; matching c775
+747/20, classes 71/46/610; 17 clean composed, V gain 0 this step.**
 
 ## Registered native imports retain source type scopes (2026-10-05)
 
