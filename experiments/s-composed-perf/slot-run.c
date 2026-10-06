@@ -936,7 +936,7 @@ static void typed_exports(void)
     puts("S_SLOT_CONTEXT_LIFECYCLE_PASS native_calls=1000 fault=EIO gate=EAGAIN epoch=24 active=0 replay=0");
     puts("S_SLOT_TYPED_SCOPE_PASS pure_global=0 opaque_global=1 context=1 active=0");
 }
-enum { TIMING_ROUNDS = 33, TIMING_REPEATS = 8 };
+enum { TIMING_ROUNDS = 33, TIMING_REPEATS = 64 };
 static void timing_clock(void)
 {
     FILE *file = fopen("/sys/devices/system/clocksource/clocksource0/current_clocksource", "r");
@@ -949,6 +949,7 @@ static void timing_sample(const char *name, unsigned mode, unsigned command, uns
 {
     timing_clock();
     uint64_t ns = 0;
+    uint64_t durations[TIMING_REPEATS];
     for (unsigned repeat = 0; repeat < TIMING_REPEATS; repeat++) {
         struct s_slot_sample sample = call(mode, count, command);
         require(!sample.error && sample.checksum == (uint64_t)sample.result * count,
@@ -957,9 +958,14 @@ static void timing_sample(const char *name, unsigned mode, unsigned command, uns
             require(sample.result == s_slot_mix(sample.seed), "timing native result");
         else if (mode != S_SLOT_STAGE_GATE)
             require(sample.result == 1, "timing stage result");
+        durations[repeat] = sample.ns;
         ns += sample.ns;
     }
     timing_clock();
+    printf("S_SLOT_SUB_BATCHES mode=%s sample=%u base_calls=%u ns=", name, round, count);
+    for (unsigned repeat = 0; repeat < TIMING_REPEATS; repeat++)
+        printf("%s%llu", repeat ? "," : "", (unsigned long long)durations[repeat]);
+    putchar('\n');
     printf("S_SLOT_BATCH mode=%s sample=%u calls=%u ns=%llu sub_batches=%u base_calls=%u\n",
            name, round, count * TIMING_REPEATS, (unsigned long long)ns,
            TIMING_REPEATS, count);
@@ -981,6 +987,7 @@ static void timing_linked(void)
         unsigned count = i ? 4096 : 2048;
         unsigned key = 0;
         uint64_t ns = 0;
+        uint64_t durations[TIMING_REPEATS];
         timing_clock();
         for (unsigned repeat = 0; repeat < TIMING_REPEATS; repeat++) {
             struct s_slot_linked_state state = {.seed = UINT64_C(0xfedcba9812345678), .owner_pid = getpid(), .armed = 1};
@@ -989,9 +996,14 @@ static void timing_linked(void)
             require(!bpf_map_lookup_elem(maps[i], &key, &state), "timing linked read");
             require(state.runs == 1 && !state.armed &&
                     state.checksum == (uint64_t)s_slot_mix(state.seed) * count, "timing linked result");
+            durations[repeat] = state.ns;
             ns += state.ns;
         }
         timing_clock();
+        printf("S_SLOT_SUB_BATCHES mode=linked sample=%u base_calls=%u ns=", round, count);
+        for (unsigned repeat = 0; repeat < TIMING_REPEATS; repeat++)
+            printf("%s%llu", repeat ? "," : "", (unsigned long long)durations[repeat]);
+        putchar('\n');
         printf("S_SLOT_BATCH mode=linked sample=%u calls=%u ns=%llu sub_batches=%u base_calls=%u\n",
                round, count * TIMING_REPEATS, (unsigned long long)ns,
                TIMING_REPEATS, count);

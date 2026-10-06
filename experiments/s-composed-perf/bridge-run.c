@@ -147,14 +147,16 @@ static void clock_check(void)
 }
 static void timing(int admission, unsigned base_kind)
 {
+    enum { repeats = 64 };
     struct ebpfos_ioc_admission_runtime_info before=info(admission);
     for (unsigned round=0; round<33; round++) for (unsigned pair=0; pair<2; pair++) {
         unsigned count=(round%2==pair) ? 2048 : 4096;
         for (unsigned variant=0; variant<2; variant++) {
             unsigned kind=(round+pair+variant)%2;
             uint64_t ns=0;
+            uint64_t durations[repeats];
             clock_check();
-            for (unsigned repeat=0; repeat<8; repeat++) {
+            for (unsigned repeat=0; repeat<repeats; repeat++) {
                 struct s_bridge_sample sample={.kind=base_kind+kind, .calls=count};
                 require(!ioctl(device, S_BRIDGE_TIME, &sample), "timing sample");
                 uint64_t expected=(UINT64_C(0xfedcba9812345678)-100)*count+(uint64_t)count*(count-1)/2;
@@ -166,20 +168,28 @@ static void timing(int admission, unsigned base_kind)
                     expected = UINT64_C(0xfedcba9812345678) * (count / 2);
                 }
                 require(sample.checksum==expected, "full-width timing checksum");
+                durations[repeat]=sample.ns;
                 ns+=sample.ns;
             }
             clock_check();
-            printf("S_BRIDGE_BATCH mode=%s sample=%u calls=%u ns=%llu\n",
-                   base_kind == 4 ? (kind ? "compiled-pointer" : "native-pointer") :
+            const char *name=base_kind == 4 ? (kind ? "compiled-pointer" : "native-pointer") :
                    base_kind == 2 ? (kind ? "compiled-packed" : "native-packed") :
-                               (kind ? "compiled-bridge" : "native-oracle"),
-                   round, count*8, (unsigned long long)ns);
+                               (kind ? "compiled-bridge" : "native-oracle");
+            /* Print only after the full sample; serial output must not sit
+             * between the measured sub-batches. Retain pauses, not just sums.
+             */
+            printf("S_BRIDGE_SUB_BATCHES mode=%s sample=%u base_calls=%u ns=", name, round, count);
+            for (unsigned repeat=0; repeat<repeats; repeat++)
+                printf("%s%llu", repeat ? "," : "", (unsigned long long)durations[repeat]);
+            putchar('\n');
+            printf("S_BRIDGE_BATCH mode=%s sample=%u calls=%u ns=%llu sub_batches=%u base_calls=%u\n",
+                   name, round, count*repeats, (unsigned long long)ns, repeats, count);
         }
     }
     struct ebpfos_ioc_admission_runtime_info after=info(admission);
-    require(after.invocation_entries-before.invocation_entries==33*6144*8 && !after.active_invocations,
+    require(after.invocation_entries-before.invocation_entries==33*6144*repeats && !after.active_invocations,
             "timing exact entries");
-    printf("S_BRIDGE_TIMING_PASS kind=%u compiled_entries=1622016 active=0 failures=0\n",base_kind);
+    printf("S_BRIDGE_TIMING_PASS kind=%u compiled_entries=%u active=0 failures=0\n",base_kind,33*6144*repeats);
 }
 static void *rebind_caller(void *argument)
 {

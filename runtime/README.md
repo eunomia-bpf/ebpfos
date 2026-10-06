@@ -7,6 +7,19 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+The S timing drivers now retain **64 checked sub-batches** per HPET sample
+and every raw duration. Three locked four-vCPU/2-GiB guests use the unchanged
+published kernel `e8e943776`, native lease/fault API and matching-BTF 192-byte
+storage. Final scalar/packed/pointer slopes are **31.974/58.431/55.620 ns**;
+their ranges narrow relative to the eight-batch repeat, but negative estimates
+and clock-watchdog timeouts remain. This sampling change establishes **no
+runtime speedup**. Both bridge guests retain four diagnostic providers, zero
+ordinary fallback/mismatch and exact replacement counts; latest BusyBox stays
+22 bound /21 exercised /zero accepted load-bind failures /zero counted
+fallback. The recipe below is unchanged. [Full stage breakdown, raw ranges
+and evidence](../experiments/s-composed-perf/README.md#retain-longer-hpet-samples-and-their-raw-durations-2026-10-06)
+distinguish the measurements from the historical 13–14-ns body.
+
 Kernel **`e8e943776`** checks packed invocation limits using the proposed
 increment's active-field wrap and carry into retirement. It retains the same
 limits, error priority, CAS ordering and exact retirement snapshot. The guard

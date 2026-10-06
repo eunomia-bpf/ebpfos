@@ -17,6 +17,90 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Retain longer HPET samples and their raw durations (2026-10-06)
+
+The diagnostic drivers now collect **64 rather than eight** checked sub-batches
+per sample, pairing 131,072/262,144 calls. Each ioctl still holds CPU pinning
+for only 2,048/4,096 calls; there is no longer nonpreemptible kernel batch.
+All durations are emitted after sampling, packed in one record per sample.
+The reporters read both recorded formats, check the raw-duration sums, derive
+expected invocation counts from batch sizes, and show absolute cost ranges
+and negative slope counts. Seven host tests cover old/new formats, missing or
+duplicated raw durations, changed sums and incomplete pairs. Reprocessing the
+recorded eight-batch evidence reproduces its medians. Python reads logs only.
+
+**No kernel, compiler entry, provider or verifier change:** all three real
+four-vCPU/2-GiB guests use the published **`e8e943776`**, image #116, SHA-256
+`87570aa2eecae2ef414a6caea73f7ca61e8e1d3e2caf0b9c003b1ebf4ac65425`.
+One preliminary bridge guest used individual raw-duration records; the final
+bridge and stage guests use the compact format. Every guest exits zero and
+keeps HPET selected at both ends. Each console retains a clock-watchdog remote
+read timeout. Two warmups and all 31 measurement pairs stay in the raw logs;
+no negative estimate or slow sample is filtered.
+
+| Complete compiled call, paired HPET ns | Recorded eight-batch repeat | Preliminary 64-batch | Final 64-batch |
+| --- | ---: | ---: | ---: |
+| Scalar bridge | 30.410 | 35.176 | 31.974 |
+| Packed aggregate bridge | 131.724 | 59.391 | 58.431 |
+| Pointer bridge | 63.375 | 56.489 | 55.620 |
+
+Observed final movements are **+1.564/-73.293/-7.755 ns**. These are sampling
+changes on unchanged runtime code, **not speedups**. Final p10–p90 ranges are
+**15.006–60.887 /24.661–133.645 /38.579–116.094 ns**, with **2/1/0 negative
+pairs**. The corresponding recorded ranges were 12.943–250.435 /
+-83.416–330.403 /26.768–252.521 ns: all three ranges narrow, but considerable
+noise remains. Final absolute 262,144-call medians, including repeated batch
+clock reads, are **38.319/76.474/63.370 ns**, p10–p90
+35.663–54.274 /62.576–110.371 /60.642–93.377 ns. Final matching native-oracle
+slopes are **5.772/10.803/5.765 ns**. There is no reliable comparison to the
+historical 13–14-ns in-program call, whose body differs from these controls.
+
+| Same-image isolated stage | Paired HPET ns | p10–p90 ns |
+| --- | ---: | ---: |
+| Gate and epoch lease | 10.601 | -16.732–46.235 |
+| Invocation accounting | 12.719 | -18.096–50.217 |
+| Stock callbacks, indirect /direct | 5.308 /4.112 | -21.580–31.038 /-20.791–13.882 |
+| Step scope | 5.873 | 2.642–45.464 |
+| JIT body | 4.067 | -19.360–29.455 |
+
+These pairs are nonadditive diagnostics. Call-site jump, native argument
+marshalling and return are included in complete calls but remain unisolated.
+Global/context native lease slopes are **30.148/40.939 ns**; tiny native/linked
+controls are **7.363/4.802 ns**. The accounting range narrows from
+-180.785–161.308 to -18.096–50.217 ns; it still has five negative pairs.
+The new raw records permit inspecting those pauses without reconstructing
+source, IR or a timing estimate from filtered samples.
+
+Both bridge guests retain **four bound and exercised diagnostic providers /
+17,000 ordinary compiled calls /zero ordinary fallback /zero load-attach
+failure /zero mismatch**, with 8,000 intentional closed/unbound fallbacks.
+Each of the three timed backends accounts exactly **12,976,128 entries**.
+Two callers per scalar/pointer path perform 128 replacements: preliminary
+**45,623,000 +22,098,000**, final **45,383,000 +20,269,000 calls**, all compiled
+with exact counts and zero fallback/mismatch/active calls. Drain/resume and
+stale rollback pass. The stage guest verifies 12,976,128 entries per native
+slot and 25,952,256 per global/context two-API pair, with zero active calls.
+
+**R/I:** the [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot),
+native lease/fault API, stock typed-pointer channel and matching-BTF 192-byte
+storage are already published and unchanged. Original-cohort coverage remains
+the latest measured **985/1,031 models**, including **114/142 struct-pointer
+returns and nine eligible integer aggregate returns**. Eighteen missing FUNCs
+and 28 nonstruct pointer returns remain unsupported; model coverage is not
+admission or execution. Latest completed [BusyBox round](../m2-busybox-set/STATUS.md)
+still has **790 built /22 stock-admitted and bound /21 exercised /4,805 compiled
+calls /zero accepted load-bind failures /zero counted fallback /identical
+stdout**, on the matching 1,006-root cohort. Main-metric movement is **zero**;
+there is no new BusyBox guest in this step or claim about the pending reruns.
+
+Raw `results/s-long-batches-20261006.tar.gz`: **31 byte-verified files /
+3,280,330 payload bytes /409,417 compressed bytes**, SHA-256
+`3828343f016617e2d71d1d64e37af17b95befe05954871bac9a28543484a3dbc`.
+LLVM 18.1.3; actual cached compiler/provider identities are retained.
+Three sequential guests hold the KVM lock, with no kernel/LTO build and no
+new build variant. All completed S results are compressed; images and IR
+remain outside `results/`.
+
 ### Check packed invocation limits through increment carries (2026-10-06)
 
 Kernel **`e8e943776`** simplifies the largest measured entry stage's packed
