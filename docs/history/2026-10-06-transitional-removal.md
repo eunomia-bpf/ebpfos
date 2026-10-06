@@ -424,3 +424,19 @@ Measurement: no new KVM admission or execution claim. Latest M2 headline is
 0/21,462 configured-image functions **confirmed** closure-complete; actual
 admission share and all-eBPF BusyBox boot are unmeasured. This cleanup establishes
 no additional confirmed closure; prior native-route counts remain historical.
+
+## Follow-up audit: retained native storage and stale drivers
+
+- `tools/componentizer/btf_storage_types.h: nativeStorageRoots/nativePerCpuStorage` — Types extern `.ksyms` storage and native helper 154; keep only exact source storage definitions and ordinary constant addresses.
+- `tools/componentizer/btf_type_pass.cpp: native global recovery` — Imports erased native pointer VAR declarations; source definition layout recovery remains.
+- `tools/componentizer/test_btf_globals.py` and `test_btf_type_ir.cpp: global modes` — Fixture generation for imported native pointer slots; retire those modes.
+- `tools/componentizer/test_btf_native_storage.cpp/.py` — Native extern aggregate storage fixtures; replace with compiled-storage diagnostics.
+- `tools/componentizer/plan/test_asm_dynamic_gs.cpp` — Test adapter replaces native per-CPU helper 154; its paired native test was retired.
+- `tools/componentizer/plan/x86_codegen_round.py` — Invokes retired arena ABI and generated native bindings.
+- `tools/componentizer/plan/x86_ir_round.py` — Uses the retired native/arena candidate planner and text-classified service imports.
+- `tools/componentizer/plan/service_dwarf_compare.py` — Depends on the retired native service/cut planner.
+- `tools/componentizer/component_link/test-link.sh: native import/stub/entry cases` — Invokes deleted native binding and substitution options; compiled linking, ordinary imports and placement tests stay.
+- `tools/componentizer/migrate/README.md: arena workflow` — Instructions invoke retired native arena migration routes; C++ BTF migration generation stays.
+
+This is a removal/build follow-up, not an admission or running gain. The current
+confirmed closure-complete count remains 0/21,462 before this step.
