@@ -2319,3 +2319,74 @@ counts do not improve. The canonical candidate inventory is byte-identical:
 min 0 /median 15 /max 807. The reused instrumented image contains 9,523
 VARs /ten DATASECs /zero overlaps. Whole-cohort stock admission and
 composition are still running.
+
+
+## Step 42 — completed paired composition and real assembly debug definitions
+
+The full 990-root /107,309-event `636e0e8a3` paired round is complete. Frozen
+compiler base `d3d7c33a`, added MC pass `4ac6b090`; relocation follow-up
+`11968123` gives byte-identical complete cut input. Both stock load and
+composition use the same matching native image, four-vCPU/3-GiB KVM, and
+exact emitted objects. Results: **763 compiled /21 stock-admitted /21 bound /
+20 exercised and clean running**; **4,385 compiled calls /zero fallbacks**,
+identical BusyBox output, divergence -1, both QEMU exits zero. Paired baseline
+on the exact same 990 roots is **763 /21 /21 /20** (4,606 calls, zero fallbacks).
+Every root retains its compilation outcome and first failing stage. Raw
+failure strings differ in 59 rows, including process addresses, work paths and
+which oversized static adapter LLVM diagnoses first; they are retained.
+
+First stages: **144 codegen /69 entry /11 extract /3 lower /23 resolve /
+719 verifier load /one unexercised /20 clean**. Resolution is **21 BTF type
+mismatches /two missing VARs**. The latter are `alloc_vfsmnt`'s `__end_rodata`
+and `free_percpu`'s `__per_cpu_start`: unallocated linker boundaries, not
+allocated variables missing debug types. The image has **9,523 VARs /ten
+DATASECs /zero overlaps**. The original 44 missing-native-address link roots
+cleared link in step 40; this round has zero link failures. Candidates stay
+**215 sites /139 roots**, **min 0 /median 15 /max 807**; **15 static-key /96
+ops-field /104 type-only**. No target or static-call mutation is hidden.
+
+All five former return-target extraction failures now compile
+`__static_call_return` internally, but stop at `asm_exc_alignment_check`.
+Their unavailable-target counts remain one; none adds a compiled or running
+root. This is a barrier change, not a metric gain.
+
+A genuine Clang C declaration with `-g` revealed a further compiler bug:
+materializing its body retained declaration-only debug metadata and failed
+LLVM verification. The pass now emits a distinct definition with the actual
+IR `void(void)` prototype and a return debug location. The host suite passes
+(two return effects, sixteen unsupported/mutable exclusions, LLVM AST debug
+checks, genuine BPF object). That object's real subprogram call passes stock
+load and test-run in four-vCPU/2-GiB KVM: **load 0 /execute 0 /retval 0 /QEMU 0**.
+Diagnostic image: Linux **7.1.8-00269-gb809cfaaf37b-dirty**, GCC **13.3.0**,
+binutils **2.42**, CONFIG_NET=y. The canonical image lacks syscall test-run
+support: its diagnostic object loads but execution returns -524, retained as
+unsupported, not passing execution. Earlier repeated-test options on the
+separate diagnostic image returned -22; removing the unsupported repeat
+option gives the successful run. No image, verifier rule or limit is changed.
+This fixture is separate from the canonical composition count. Its runner
+holds the shared KVM lock and uses 2 GiB; the successful locked rerun is also
+retained. The completed historical full round predates the new 2-GiB rule.
+
+Raw paired build/load/composition, exact-object hashes, candidate and import
+inventories, and failed diagnostic attempts are preserved in
+`results/i-module-asm-20261005.tar.gz`; all 763 exact emitted objects are in
+`results/i-module-asm-objects-20261005.tar.gz` (210,427,980 compressed bytes,
+every object SHA256 verified). Only the 21 admitted objects remain in the
+active build variant. Successful debug-definition host/KVM
+validation is in `results/i-module-asm-validation-20261006.tar.gz`.
+The completed serial host cut comparison preserves 925/979 bitcode units
+byte-for-byte; 54 retain changed debug information. All 21 previously admitted
+units are unchanged. Both diagnostics use the same original address table,
+before the 69 source-origin aliases used in the measured round; this is not
+an exact replay of that round. Raw hashes, commands and cut manifests are in
+`results/i-module-asm-cut-check-20261006.tar.gz`. Restart-interrupted attempts
+are not counted. No new full-cohort admission or running count is inferred
+for `0f56bb91`; its execution evidence is the separate stock-KVM fixture.
+
+Large IR and images stay outside results. Completed raw evidence and all 763
+objects are compressed and hash-verified; only 21 admitted objects remain in
+the reused build variant. Obsolete guest roots, whole IR and comparison
+outputs are retired. Product-path Python/regex added/restored: zero.
+
+Measured movement against the paired 990-root baseline: **compiled +0 /
+admitted +0 /bound +0 /clean running +0**; final **763 /21 /21 /20**.
