@@ -45,6 +45,12 @@ unchanged Linux remains the experiment to perform.
   alone do not enforce access restrictions. See the unresolved writable-object
   representation in [kernel-writes.md](../idioms/kernel-writes.md). Replacement
   must not grant itself new rights merely by declaring a larger write set.
+- **Stock admission is part of the claim.** VEP verifies annotated C/bytecode
+  with a separate checker ([NSDI 2025](https://www.usenix.org/conference/nsdi25/presentation/wu-xiwei));
+  BCF adds proof-guided refinement to Linux's verifier
+  ([SOSP 2025](https://haosun.info/assets/pdf/BCF.pdf)). Their approaches are prior
+  verification capabilities, not evidence that unchanged stock admission of a
+  complete Linux closure works. Neither is a permitted fallback for this design.
 
 ## Ranking: novelty × feasibility
 
@@ -107,22 +113,33 @@ A semantic change needs a refinement argument or explicitly specified migration.
 during maintenance. Theseus's synchronous-to-asynchronous channel evolution had
 **385 μs median downtime**; that is an availability precedent, not a Linux or
 eBPFOS latency prediction ([OSDI 2020, §7.1](https://www.usenix.org/system/files/osdi20-boos.pdf)).
+An upstream pipe improvement reported **14.62 s → 1.70 s elapsed time** and
+**11.25 million → 1.21 million context switches** for a 64-process token-passing
+test ([Linux commit report, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
+That is the benefit of the native implementation change on the author's test
+machine, not a live-upgrade measurement or a BusyBox/eBPFOS forecast.
 
-**Demonstration.** A concrete candidate is upstream commit `3d252160b818` and its
-parent: it puts pipe head/tail in a union and changes lockless checks to load the
-pair atomically, fixing a reported pipe-wakeup hang
+**Demonstration.** Prefer a source pair spanning `0ddad21d3e99`: it replaces
+`wait` with `rd_wait, wr_wait`, adding a wait queue ahead of the pipe indexes;
+it also changes splice and coredump accessors
+([Linux source change, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
+Inspect both target BTFs for actual size/offset changes. Restart sleeping calls
+and rebuild queue heads/registrations; copying their lock/list bytes is unsafe.
+Preserve buffered data, poll users, aliases, and concurrent-close semantics;
+admit every enabled accessor/callee and compare each revision with its native
+oracle. Rename/add-field migration alone does not specify waiter reconstruction.
+Select revisions with relevant fixes: `472e5b056f00` subsequently fixed a splice
+wakeup race introduced by the split
+([upstream fix and stable submission, 2020](https://lore-kernel.gnuweeb.org/lkml/20201005142118.388341339%40linuxfoundation.org/)).
+
+A narrower control is `3d252160b818` and its parent: they put head/tail in a
+union and change lockless checks to load the pair atomically, fixing a wakeup hang
 ([Linux source change, 2025](https://github.com/torvalds/linux/commit/3d252160b818045f3a152b13756f6f37ca34639d)).
-Use both unchanged source revisions, the complete accessor/callee closure, and
-live buffered data, blocked readers/writers, poll users, and concurrent close.
-Compare each separately with its native oracle. Preserve head/tail, byte order,
-aliases, and wakeup state at the epoch; test rollback and pause distribution.
-This is a real typed-representation/atomicity change, **not evidence that byte
-offsets move on x86-64**; inspect target BTF. A separate source change with changed
-size/offsets is needed for that stronger claim. A compiler-generated field reorder
-is a useful migration pilot but does not demonstrate a cross-version source update.
-The union conversion also goes beyond the generator's listed add/remove/reorder/
-rename/widen cases: it needs a justified generic lowering before being claimed
-automatic. If unsupported, report that failure and choose a supported source diff.
+This representation/atomicity change may leave offsets unchanged on x86-64,
+and union migration needs a justified generic lowering beyond the listed
+add/remove/reorder/rename/widen cases. For either candidate use unchanged source
+revisions, report unsupported migration, and measure rollback and pause
+distributions. A generated reorder is only a pilot for cross-version updating.
 
 ## 2. Specialize kernel paths and data for one application
 
@@ -209,7 +226,11 @@ pipe closure belongs in a separate closure test, not a fabricated pipe result.
 
 ## 4. Static least write privilege per function
 
-**Prior work and delta.** SVA compiled Linux to a typed virtual instruction set
+**Prior work and delta.** Proof-carrying kernel extensions already restricted
+packet-filter writes to scratch memory and enforced the policy before execution
+([OSDI 1996, §3](https://www.usenix.org/legacy/publications/library/proceedings/osdi96/full_papers/necula/html/node11.html)).
+Static access restrictions without per-access checks are therefore a direct
+precedent. SVA compiled Linux to a typed virtual instruction set
 and combined analysis with runtime checks
 ([SOSP 2007, §§3–4](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
 KSplit analyzed field sharing and synchronization for driver isolation
@@ -237,6 +258,10 @@ does not establish that the source has semantically minimal privilege.
 not total eBPFOS cost. PerspicuOS reported **<1% average Apache overhead and
 2.7% kernel-compile overhead** for its different enforcement architecture
 ([ASPLOS 2015, abstract](https://nathandautenhahn.com/downloads/publications/asplos200-dautenhahn.pdf)).
+The PCC packet filters had **no runtime checking overhead**, with **1–3 ms
+one-time proof validation** on DEC Alpha
+([OSDI 1996, abstract](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
+Those costs concern hand-written filters, not automatic Linux componentization.
 
 **Demonstration.** Within a complete pipe closure, grant a selected function its
 original field set and try mutations that write a neighboring valid field,
@@ -500,6 +525,11 @@ closure's exports and reproduces BusyBox-relevant operations. Report this as a
 closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
+The current [closure census](../../experiments/m2-busybox-set/STATUS.md) reports
+no confirmed complete subsystem admission. Pipes are an illustrative experiment,
+not an established smallest closure. Select the first subsystem by resolving
+its indirect targets, unavailable bodies, and accessor dependencies; a traced
+function set or static callback envelope does not establish completeness.
 
 For each executed experiment preserve real KVM output under `results/<run>/`,
 compiler/verifier identities, raw rejections, source revisions, and the full
@@ -515,3 +545,6 @@ became available in the shared checkout. RW1 sharpened the LUCOS/DynAMOS,
 whole-kernel handover, and recovery comparisons; RW2 supplied the FACE-CHANGE,
 KASR, HAKC, and library-OS comparisons. The final claims link primary sources;
 lane notes provide the broader survey. Their presence is not an execution result.
+RW2's later proof-carrying approaches distinguish alternative verification from
+the required stock admission; the independent PCC comparison also prevents
+claiming check-free access restrictions as an invention.
