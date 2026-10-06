@@ -1,9 +1,9 @@
 # Generic native cohort owner
 
-Latest completed measurement: [landed C++ round](#landed-c-round-on-6531-2026-10-06),
-**23 clean running / 25 bound / 23 exercised**, with zero counted fallbacks.
-This started 1,006-root comparison uses6531; M2's new1,020/e8e pin was published
-during the run and needs its own matching compilation and composition.
+Latest completed measurement: [new-pin C++ round](#new-pin-c-round-on-e8e-2026-10-06),
+**23 clean running / 26 bound / 23 exercised**, with zero counted fallbacks.
+All 1,020 canonical roots were rebuilt for the matching e8e943776 runtime image:
+839 emitted objects, 26 stock admissions and 5,296 compiled root calls.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -1699,3 +1699,144 @@ M2 published the new1,020-root/e8e943776 cohort in2191f557 during this
 already-started comparable round. Its full matching-image compilation and
 composition are the next round;this old-cohort count is not transferred.
 **End composed count23 on1,006/6531.**
+
+## New-pin C++ round on e8e (2026-10-06)
+
+The orchestration now accepts M2's published flat image directory directly:
+`--native-build` selects `arch/x86/boot/bzImage` for a Kbuild directory or
+`image.bzImage` for a published variant. It snapshots that image, `vmlinux`
+and `System.map` under the existing shared build lock into the same standard
+runtime layout. C++/libbpf derives the live IDs and addresses; Python performs
+no code generation or source/IR transformation. Three snapshot/tool-selection
+checks and ten existing orchestration/resource/retention checks pass on the
+host; the two guests below are the execution evidence.
+
+Source pin `/workspaces/canonical/20261006-e8e943776/`: **1,020 roots /
+108,149 trace events**, kernel `e8e943776a60cbf3c402f19d73f0c13d13ad3fb0`,
+stock Linux 7.1.8 and LLVM 18.1.3. The source IR, cohort and source BTF remain
+at that pin. Frozen C++ `5bc8fbae` includes the landed runtime-constant lowering;
+frozen native metadata recipe is `5d58047e`. No shared uncommitted C++ is built.
+The actual executed native variant is
+`/workspaces/canonical/20261006-e8e943776/unified-5d58047e/`, image SHA-256
+`d7f5ac6dc266dac18220aa35b6faeb1b498530d456d9532e4c146adb699d2da9`.
+Its flat image was reused read-only; R performed no kernel rebuild. Later S
+kernel changes are not measured by these guests.
+
+| Measurement | Current round |
+|---|---:|
+| Canonical roots | 1,020 |
+| Built in executable entry form / stock load attempts | 839 / 839 |
+| Stock admitted / reloaded / published / bound | 26 / 26 / 26 / 26 |
+| Exercised / clean running | 23 / 23 |
+| Compiled root calls | 5,296 |
+| Counted native fallbacks | 0 |
+| BusyBox stdout identical / first divergence | yes / -1 |
+
+Both real KVM guests use **four vCPUs / 2 GiB**, under the shared KVM lock.
+Both exit0, emit `F_GUEST_END`, and have empty console-recovery lists. All839
+stock verdicts are parsed; zero ELF-open/BTF-resolution barriers and zero
+accepted reload, publication or bind failures. Every accepted object is
+substituted in one guest without ELF rewriting. Native/composed BusyBox uses
+the same pipe/cat workload described above and compares captured stdout.
+
+| First end-to-end stage | Functions |
+|---|---:|
+| Load | 813 |
+| Codegen | 101 |
+| Entry | 66 |
+| Extract | 11 |
+| Lower | 3 |
+| Workload: admitted but uncalled | 3 |
+| Clean running | 23 |
+
+Leading load clusters: denied native kfunc293, scalar dereference97,
+store at log end93, atomic at log end57, typed container offset44,
+other/interleaved43, scalar for pointer argument33, incomplete BTF argument27,
+unsupported call ABI27, recursive BPF call26, distinct kfunc limit18 and
+readonly access17. Store/atomic log endings and the interleaved group are
+incomplete causes, not precise semantic explanations. Permission remains the
+largest precise cluster for U's generated registration work; no verifier limit
+or rule changed. All original diagnostics remain in the raw archive.
+
+### Count movement
+
+Same cohort/image M2 control (`5d58047e`): **825 built /24 admitted and bound /
+23 running /5,608 calls /zero fallback**. Current: **839 /26 /23 /5,296 /zero**.
+Movement is **compiled+14 /admitted+2 /bound+2 /clean running+0**. Fourteen
+functions newly emit, none gains admission; no emission or admission is lost.
+The two admission gains are `can_vma_merge_left` and `can_vma_merge_right`,
+executing30 and18 calls. `is_mergeable_anon_vma` and `kernfs_active` execute0
+here versus5 and32 in M2's control; both still admit and bind. This execution
+variation offsets the two newly exercised admissions. Do not attribute an
+uncalled provider to a compilation regression or repeat the workload to select
+a larger count. `tracefs_d_revalidate` is also uncalled in both rounds.
+
+C++ recipe and provider hints changed together: M2's retained recipe has no
+provider-coverage seed; R uses25 prior admitted names. Names select only current-source bodies; all final objects were
+rebuilt and reverified. This is a combined comparison, not isolated pass credit.
+The14 build gains are `___d_drop`, `__d_lookup`, `__d_lookup_rcu`, `__d_rehash`,
+`atime_needs_update`, `create_pipe_files`, `current_time`,
+`inode_set_ctime_current`, `inode_update_time`, `kernfs_refresh_inode`,
+`notify_change`, `proc_pid_make_inode`, `setattr_copy`, `shmem_get_inode`.
+Eight reach denied native imports, two scalar dereferences, one misalignment
+and three terminal store/atomic log cases. Their first failures remain visible.
+
+Previous R completed control was **824 /25 /23 /7,090** on1,006/6531:
+current **839 /26 /23 /5,296**, hence **+15 built /+1 admitted /+0 running**.
+The cohorts share982 roots, add38 and remove24; cohort, kernel and compiler
+changed together. `hrtimer_active` is a new-cohort admission with10 calls.
+These deltas are descriptive, and call-count changes include scheduling and
+background/control variation.
+
+### All bound provider counters
+
+| Function | Compiled root calls | Native fallbacks |
+|---|---:|---:|
+| __accumulate_pelt_segments | 12 | 0 |
+| __x64_sys_rseq | 4 | 0 |
+| arch_cpu_idle_exit | 81 | 0 |
+| arch_scale_freq_tick | 83 | 0 |
+| can_vma_merge_left | 30 | 0 |
+| can_vma_merge_right | 18 | 0 |
+| choose_idle_cpu | 31 | 0 |
+| choose_new_asid | 65 | 0 |
+| d_op_flags | 4 | 0 |
+| fault_in_kernel_space | 227 | 0 |
+| hrtimer_active | 10 | 0 |
+| inode_just_drop | 4 | 0 |
+| io_serial_in | 596 | 0 |
+| io_serial_out | 3208 | 0 |
+| irq_fpu_usable | 6 | 0 |
+| is_mergeable_anon_vma | 0 | 0 |
+| kernfs_active | 0 | 0 |
+| mm_free_global_asid | 6 | 0 |
+| name_to_int | 2 | 0 |
+| rcu_is_cpu_rrupt_from_idle | 679 | 0 |
+| reusable_anon_vma | 14 | 0 |
+| sigaction_compat_abi | 19 | 0 |
+| special_mapping_close | 18 | 0 |
+| timestamp_truncate | 53 | 0 |
+| tracefs_d_revalidate | 0 | 0 |
+| vruntime_eligible | 126 | 0 |
+
+Root counters include background/control boundaries. Private exports, native
+imports and the workload's compiled-call share remain unmeasured. Zero counted
+fallback does not mean zero native imports. This bounded output equality check
+is not a general semantic-equivalence or rollback proof; no fault is injected
+in this round. Arena compatibility isolates, not verifies.
+
+Raw: `results/r-e8e-5bc8-20261006.tar.gz`; small round metadata is retained
+under `.build/r-e8e-5bc8-metadata/`, frozen C++ under `.build/r-e8e-compiler/`.
+Exact839 ELF objects and cut IR are archived/read back in the one reused
+`.build/r-current-round/unified/` outside results. The obsolete2.09GB cut archive
+was retired before building; exact824 prior ELF control remains in
+`.build/r-landed-6531-metadata/control-objects.tar.gz`. M2's producer and
+canonical image/IR are unchanged. Phase seconds, including lock waits:
+metadata1167.7, extraction1205.1, build2540.9, admission114.4, composition7.9,
+report0.3. Completed raw output is archived and read back before expanded
+files are removed.
+
+M2 adopted this exact round as its current canonical table in `b62cfe22`;
+that publication is the same guest evidence, not an additional execution.
+
+**End composed count:26 bound /23 clean exercised-running on1,020/e8e.**

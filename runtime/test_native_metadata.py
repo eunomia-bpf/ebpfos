@@ -19,11 +19,26 @@ class NativeMetadataTests(unittest.TestCase):
                 source = native / name
                 source.parent.mkdir(parents=True, exist_ok=True)
                 source.write_bytes(('original ' + name).encode())
-            retained = snapshot_native(native, work / 'round-metadata')
+            with patch('resource_lock.LOCK_DIRECTORY', work / 'locks'):
+                retained = snapshot_native(native, work / 'round-metadata')
             for name in ('arch/x86/boot/bzImage', 'vmlinux', 'System.map'):
                 (native / name).write_bytes(b'next kernel variant')
                 self.assertEqual((retained / name).read_bytes(),
                                  ('original ' + name).encode())
+
+    def test_published_flat_image_is_snapshotted_in_runtime_layout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            native = work / 'published'
+            native.mkdir()
+            for name in ('image.bzImage', 'vmlinux', 'System.map'):
+                (native / name).write_bytes(name.encode())
+            with patch('resource_lock.LOCK_DIRECTORY', work / 'locks'):
+                retained = snapshot_native(native, work / 'round-metadata')
+            self.assertEqual((retained / 'arch/x86/boot/bzImage').read_bytes(),
+                             b'image.bzImage')
+            for name in ('vmlinux', 'System.map'):
+                self.assertEqual((retained / name).read_bytes(), name.encode())
 
     def test_frozen_recipe_overrides_shared_tools(self):
         cfg = {'native_var_plugin': '/round/native_var_debug.so',

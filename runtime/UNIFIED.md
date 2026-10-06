@@ -202,6 +202,9 @@ cut before recompilation; the guest loader restores ELF objects before load.
 Report-only and reused-build rounds do not retire the producer's inputs.
 `run_native_round.py --native-build PATH` reuses a matching completed native
 Kbuild image, BTF and symbol map without rebuilding or modifying that directory.
+It accepts either a Kbuild directory (`arch/x86/boot/bzImage`) or a published
+pin variant (`image.bzImage`), each with `vmlinux` and `System.map`. Both are
+copied under the shared build lock into the round's standard runtime layout.
 The producer must use the same frozen kernel source, cohort and native compiler
 recipe. The runner resolves actual runtime IDs from that image, builds all cut
 units once, loads every emitted object, and composes every admitted object.

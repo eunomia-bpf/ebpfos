@@ -16,9 +16,12 @@ def snapshot_native(native, metadata):
     retained = metadata / 'native-image'
     with shared_lock('kernel-build'):
         for name in ('arch/x86/boot/bzImage', 'vmlinux', 'System.map'):
+            source = native / name
+            if name == 'arch/x86/boot/bzImage' and not source.is_file():
+                source = native / 'image.bzImage'
             target = retained / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(native / name, target)
+            shutil.copyfile(source, target)
     return retained
 
 
