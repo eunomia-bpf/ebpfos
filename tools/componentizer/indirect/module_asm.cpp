@@ -63,8 +63,10 @@ static unsigned relocationBytes(uint64_t type) {
 struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     Triple triple(module.getTargetTriple());
-    if (triple.getArch() != Triple::x86_64 ||
-        module.getModuleInlineAsm().empty()) return PreservedAnalyses::all();
+    if (triple.getArch() != Triple::x86_64) return PreservedAnalyses::all();
+    unsigned lifted = runtime_constants::lower(module);
+    if (module.getModuleInlineAsm().empty())
+      return lifted ? PreservedAnalyses::none() : PreservedAnalyses::all();
     auto *keys = module.getNamedMetadata("ebpfos.static.calls");
     if (!keys)
       report_fatal_error("module assembly requires static-call candidate discovery first");
@@ -103,7 +105,8 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
     parser->setTargetParser(*targetParser);
     // A failed assembly provides no instruction semantics. Keep the original
     // declarations; the normal extraction diagnostics remain authoritative.
-    if (parser->Run(false)) return PreservedAnalyses::all();
+    if (parser->Run(false))
+      return lifted ? PreservedAnalyses::none() : PreservedAnalyses::all();
     auto object = object::ObjectFile::createObjectFile(
         MemoryBufferRef(StringRef(bytes.data(), bytes.size()), "module assembly"));
     if (!object) report_fatal_error(Twine(toString(object.takeError())));
@@ -111,7 +114,6 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
     std::set<std::string> mutableEntries;
     for (MDNode *key : keys->operands())
       mutableEntries.insert(cast<MDString>(key->getOperand(0))->getString().str());
-    unsigned lifted = runtime_constants::lower(module);
     for (const object::SymbolRef &symbol : (*object)->symbols()) {
       object::ELFSymbolRef elfSymbol(symbol);
       if (elfSymbol.getELFType() != ELF::STT_FUNC || !elfSymbol.getSize()) continue;
