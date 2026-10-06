@@ -37,6 +37,12 @@ def main():
         'flags_choose_address': set(),
         'flags_share_address_constant': set(),
         'flags_mask_gep_index': set(),
+        'asm_field_output': {'kernel_field_write'},
+        'asm_field_input_only': set(),
+        'asm_stack_output': set(),
+        'asm_global_output': {'kernel_global_write'},
+        'ordinary_global_output': {'kernel_global_write'},
+        'asm_register_output_and_memory_clobber': set(),
     }
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
@@ -59,6 +65,7 @@ def main():
         assert records['allocate_to_field']['allocation_sinks'][0]['sinks'] == ['field:struct.box[0,0]']
         assert next(s for s in records['allocate_to_field']['sites']
                     if s['idiom'] == 'allocation_escape')['instruction'] == 3
+        assert records['asm_field_output']['sites'][0]['evidence'] == 'inline-asm indirect output: field:struct.box[0,1]'
     print(f'{len(expected)} idiom fixtures and unchanged normalized IR: pass')
 
 

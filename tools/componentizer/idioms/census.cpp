@@ -226,6 +226,26 @@ struct Record {
   }
 };
 
+void recordWrite(Value *pointer, const Instruction &instruction, Record &record,
+                 StringRef origin) {
+  Value *base = getUnderlyingObject(pointer);
+  if (isa<AllocaInst>(base)) return;
+  if (fieldGEP(pointer))
+    record.site("kernel_field_write", instruction, origin.str() + ": " + destination(pointer));
+  else if (isa<GlobalVariable>(base))
+    record.site("kernel_global_write", instruction, origin.str() + ": " + destination(pointer));
+}
+
+void assemblyWrites(CallBase &call, InlineAsm &assembly, Record &record) {
+  unsigned argument = 0;
+  for (const auto &constraint : assembly.ParseConstraints()) {
+    if (!constraint.hasArg()) continue;
+    Value *operand = call.getArgOperand(argument++);
+    if (constraint.Type == InlineAsm::isOutput && constraint.isIndirect)
+      recordWrite(operand, call, record, "inline-asm indirect output");
+  }
+}
+
 void allocationUses(CallBase &allocation, Record &record) {
   Names sinks;
   std::vector<Value *> work{&allocation};
@@ -302,6 +322,7 @@ struct Census : PassInfoMixin<Census> {
                 record.site("native_effect:" + effect, i, callee->getName());
             }
           } else if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) {
+            assemblyWrites(*call, *assembly, record);
             StringRef text = assembly->getAsmString();
             if (text.contains("%gs:")) record.site("per_cpu", i, "explicit x86 GS memory operand");
             if (text.contains("__ex_table")) record.site("user_copy_candidate", i, "inline exception-table access (may be a kernel probe)");
@@ -343,8 +364,7 @@ struct Census : PassInfoMixin<Census> {
         if (auto *atomic = dyn_cast<AtomicRMWInst>(&i)) written = atomic->getPointerOperand();
         if (auto *atomic = dyn_cast<AtomicCmpXchgInst>(&i)) written = atomic->getPointerOperand();
         if (auto *memory = dyn_cast<MemIntrinsic>(&i)) written = memory->getRawDest();
-        if (written && !isa<AllocaInst>(getUnderlyingObject(written)) && fieldGEP(written))
-          record.site("kernel_field_write", i, destination(written));
+        if (written) recordWrite(written, i, record, "LLVM memory write");
       }
       if (!f.isDeclaration()) {
         auto &loops = functions.getResult<LoopAnalysis>(f);

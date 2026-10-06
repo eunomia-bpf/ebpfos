@@ -34,6 +34,8 @@ Fixtures check pointer versus integer tagging, bounded versus unknown loops,
 stored-address tag tests/subtraction, negative select-predicate/index/constant
 cases, direct stack writes, allocation stores, IRQ locks, RCU read-side candidates,
 per-CPU/reference operations, and nested types along the actual GEP path.
+Assembly writes use LLVM's parsed indirect-output constraints; fixtures exclude
+input-only operands, stack outputs and undirected memory clobbers.
 Normalized IR is compared before/after the census. Report tests check that
 coverage requires the whole observed idiom set, excludes build failures and
 unmeasured roots, and preserves ambiguous verifier diagnoses.

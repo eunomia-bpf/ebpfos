@@ -45,7 +45,7 @@ def crosscheck(record, outcome):
     if failure == 'typed_container_offset':
         expected = {'container_of_candidate', 'list_or_tree'}
     elif failure == 'native_readonly_access':
-        expected = {'kernel_field_write', 'allocation_escape', 'native_effect:may_write'}
+        expected = {'kernel_field_write', 'kernel_global_write', 'allocation_escape', 'native_effect:may_write'}
     elif failure == 'pointer_integer_operation':
         expected = {'tagged_pointer_candidate', 'container_of_candidate'}
     elif failure == 'bounds_or_loop' and ('loop' in detail.lower() or 'back-edge' in detail.lower()):
@@ -129,7 +129,7 @@ def report(census, manifest, names, outcomes, prior, raw):
         '- Lists/trees: `list_head`, `hlist_node`, `rb_node` GEP types and API families. Container-of: negative constant GEP offsets, including array retreat candidates. Pointer traversals are struct-field pointer loads inside loops. Macro/type erasure can hide sites; candidates can include unrelated idioms.',
         '- Per-CPU: explicit x86 GS memory operands, per-CPU globals/offset loads and API/debug scopes. RCU pointer loads: volatile pointer loads with read-side API/scope evidence in the same function; a protected region is **not** proven. Exception-table accesses are user-copy candidates and may be kernel probes.',
         '- Tagged pointers: bitwise arithmetic with SSA `ptrtoint` ancestry or on an integer carrier later converted by `inttoptr`. The latter includes a stored tag tested before subtracting it from the same carrier. Select predicates, constants and GEP indexes do not propagate address evidence; integer flags alone are excluded. Integer address/index masking can still be a candidate. Loops: ScalarEvolution has no constant maximum backedge count. A symbolic bound may still exist; a constant bound does not imply verifier admission.',
-        '- Kernel-field writes: stores, atomics and memory intrinsics through struct GEPs, excluding direct stack objects. Unknown/untyped destinations and inline-asm stores can be missed. This does not infer write authority.',
+        '- Kernel-field/global writes: stores, atomics, memory intrinsics and inline-assembly indirect outputs identified by LLVM parsed constraints. Struct GEP destinations and globals are recorded separately; globals include per-CPU storage such as `__preempt_count`. Direct stack objects are excluded. Input-only operands and memory clobbers do not identify a write destination. Unknown/untyped destinations and hidden assembly stores can still be missed. This does not infer write authority.',
         '- Native-call effects: matching-image native symbols; callee own-body memory effects plus immediate named API calls. `may_write` includes calls with unknown effects; this is not a transitive effect or non-sleeping proof. Indirect targets remain explicit.', '',
         '## Per-idiom function counts', '',
         '| Idiom | All current roots | Rejected at any build/load stage | Rejected at load |',
@@ -138,7 +138,7 @@ def report(census, manifest, names, outcomes, prior, raw):
         lines.append(f"| `{idiom}` | {count} | {sum(idiom in r['idioms'] for r in rejected)} | {sum(idiom in r['idioms'] for r in loads)} |")
     lines += ['', '## Agreement with actual first verifier failures', '',
         f"Supported structural association: **{agreement}** comparable load rejections. **{supported['unclassified']}** other load diagnoses do not identify a unique measured idiom and are excluded from that denominator. Atomic/store log endings are incomplete diagnostics. Agreement is not proof of the cause or of detector completeness.", '',
-        'Native permission checks require the exact denied callee in the census direct-native-call list. Container offsets require container/list evidence; readonly writes require a field/escape/mutating-call site; pointer-integer failures require pointer tagging/container evidence. Other messages remain unclassified. Cohort drift, imported closures and erased source evidence can cause disagreement.', '',
+        'Native permission checks require the exact denied callee in the census direct-native-call list. Container offsets require container/list evidence; readonly writes require a field/global/escape/mutating-call site; pointer-integer failures require pointer tagging/container evidence. Other messages remain unclassified. Cohort drift, imported closures and erased source evidence can cause disagreement.', '',
         '| First verifier failure | Agreement | Disagreement | Unclassified |',
         '| --- | ---: | ---: | ---: |']
     for failure in sorted({key[0] for key in classes}):

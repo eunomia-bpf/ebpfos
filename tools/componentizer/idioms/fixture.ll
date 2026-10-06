@@ -5,6 +5,7 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.refcount = type { i32 }
 %struct.nested = type { i32, %struct.list_head, %struct.refcount }
 @cpu_data = global i32 0, section ".data..percpu"
+@global_counter = global i32 0
 declare ptr @kmalloc(i64)
 declare void @kfree(ptr)
 declare void @_raw_spin_lock_irqsave(ptr)
@@ -161,4 +162,33 @@ define ptr @flags_mask_gep_index(ptr %base, i64 %index) {
   %bounded = and i64 %index, 7
   %pointer = getelementptr i8, ptr %base, i64 %bounded
   ret ptr %pointer
+}
+define void @asm_field_output(ptr %object) {
+  %field = getelementptr %struct.box, ptr %object, i32 0, i32 1
+  %result = call i32 asm sideeffect "", "=r,=*m,r,*m,~{memory}"(ptr elementtype(i32) %field, i32 1, ptr elementtype(i32) %field)
+  ret void
+}
+define void @asm_field_input_only(ptr %object) {
+  %field = getelementptr %struct.box, ptr %object, i32 0, i32 1
+  call void asm sideeffect "", "*m,~{memory}"(ptr elementtype(i32) %field)
+  ret void
+}
+define void @asm_stack_output() {
+  %object = alloca %struct.box
+  %field = getelementptr %struct.box, ptr %object, i32 0, i32 1
+  call void asm sideeffect "", "=*m,~{memory}"(ptr elementtype(i32) %field)
+  ret void
+}
+define void @asm_global_output() {
+  call void asm sideeffect "", "=*m,~{memory}"(ptr elementtype(i32) @global_counter)
+  ret void
+}
+define void @ordinary_global_output() {
+  store i32 1, ptr @global_counter
+  ret void
+}
+define void @asm_register_output_and_memory_clobber(ptr %object) {
+  %field = getelementptr %struct.box, ptr %object, i32 0, i32 1
+  %result = call i64 asm sideeffect "", "=r,r,~{memory}"(ptr %field)
+  ret void
 }

@@ -3775,3 +3775,40 @@ full census/join/greedy JSON, copied recorded KVM outcomes, test logs and a
 scratch was removed; matching image/IR remain on PVC. Removed Python0/82.
 Latest complete end-to-end remains839 emitted/26 admitted/23 running on
 previous1,020/e8e;change0/0/0. No fresh whole-cohort KVM run is claimed.
+
+## 2026-10-06: census of assembly memory outputs and global writes
+
+Continuation of03192afa; no current canonical or completed KVM outcome change.
+The census had omitted field writes expressed as inline-assembly indirect
+outputs and scalar-global destinations. Added measurement using LLVM's
+InlineAsm::ParseConstraints and ConstraintInfo::hasArg: register outputs do
+not consume call arguments; indirect outputs name their destination operand.
+Input-only operands and memory clobbers alone establish no destination;
+direct stack outputs remain excluded. Explicit IR stores/atomics/memintrinsics
+and assembly outputs now record struct fields or scalar/global storage.
+Global destinations include per-CPU variables, notably __preempt_count.
+No compiler lowering, runtime, kernel or verifier change.
+
+Full1,012 current definitions measured;1,008 old KVM outcomes joined by name,
+four unmeasured current roots,805 projected load rejections. Field-write
+roots541->597 (+56);global-write roots224,including154 load rejections.
+264 roots have additional recorded write idioms. Native mutation effects,
+other idiom categories and actual KVM first stages remain unchanged.
+First-failure associations336->339/367 (92.4%);disagreements31->28,
+unclassified438. Newly supported:calc_global_load (avenrun stores),
+irq_enter_rcu (__preempt_count output),try_release_thread_stack_to_cache
+(__preempt_count/cached_stacks outputs). All17 readonly-write diagnoses now
+have a write/escape/native-mutation candidate; this is association,not a
+proof of cause or authority.
+
+Greedy ranking first handles{field writes,native possible writes},covering65
+recorded sets;then per-CPU adds25,total90. The next13-idiom bundle adds276,
+total366/792 eligible sets. The expanded sets require more designs;coverage
+is conditional,not predicted admissions. IDIOMS.md lists every rejected set.
+29 host fixtures and unchanged normalized IR pass;four report tests pass.
+The initial invalid fixture constraint ordering was corrected and its host
+diagnosis is retained. Raw results/m2-idiom-memory-outputs-20261006.tar.gz
+retains full census/join/greedy/comparison JSON, recorded KVM outcomes and
+source/test logs. Removed Python0/82;Python only orchestration/reports/tests.
+Latest whole-cohort KVM remains839 emitted/26 admitted/23 running on previous
+1,020/e8e;delta0/0/0. No broad rollout or new KVM execution was attempted.
