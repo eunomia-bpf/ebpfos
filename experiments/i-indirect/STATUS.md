@@ -2485,3 +2485,61 @@ Measured movement against the paired baseline: **compiled +1 (incidental) /
 admitted +0 /bound +0 /clean running -1**; final **764 /21 /21 /19**.
 The rule clears the resolve cluster but adds **zero** admitted or running
 functions. R can consume the generic rule on its current matching cohort.
+
+## Step 45 — verify registered callback types in the current recipe
+
+The current M2 pin is **c850dcfc0 /992 executed roots**. Its 24 projected
+resolve failures came from retained older objects, not a matching-source
+rebuild. Direct libbpf BTF inspection of the old `call_timer_fn` object shows
+`acpi_thermal_zone_device_hot` taking a pointer to a **FWD**
+`thermal_zone_device`; the matching native prototype uses the complete
+**992-byte /33-member STRUCT** and has a function-level `bpf_kfunc` marker.
+The old frozen type pass treated that registration marker as an unsupported
+signature annotation. Existing compiler correction **7be0c44c** distinguishes
+registration from a pointer contract and repairs this type after dispatch.
+No additional product rule is needed for that observed failure.
+
+A replay of the current C++ recipe confirms the mechanism: early BTF recovery
+has the complete record; intervening pruning drops its unused declaration;
+dispatch reconstructs the original forward-only candidate prototype; late
+BTF recovery restores the complete record before emission. The new
+`indirect/test_typed_imports.py` integration regression exercises this full
+chain. Plain and registered imports pass; unknown contract tags and mismatched
+LLVM ABIs remain unrecovered. Executable sections and native input bytes stay
+unchanged; repeating type recovery emits identical BTF. The current plugin
+passes all four cases. The recorded older plugin fails the registered case
+with zero recovered imports, reproducing the real historical bug. These are
+host compiler checks, not KVM execution claims. Python added here is a test
+only; product-path Python/regex added or restored: **zero**.
+
+One locked four-vCPU/**2-GiB** stock-load KVM diagnostic consumes **ten exact
+already-built objects** from M2's current matching recipe (no second build or
+ELF rewriting). All ten previously stopped at extern prototype resolution;
+**zero** now have missing variables or prototype resolve failures. All ten
+remain **unadmitted**: **five** reach *too many different kernel function
+calls*, **three** reach recursive BPF calls, and **two** reach unsupported
+`_printk` varargs. Guest/QEMU exit zero. This subset is not the full 992-root
+round and supplies no composed count; no unadmitted object is substituted.
+The runtime variant image SHA is
+`45921f40df156573e8299f4c3b81ba141231c668b97e2c9bfb32758405a2e13d`,
+Linux **7.1.8**, LLVM **18.1.3**, libbpf from the c850 canonical package.
+
+The current whole-program address resolver reports **5,232 resolved /69
+source-origin aliases /zero unavailable**. The 992-root dispatch inventory is
+**217 sites /141 roots**, **min 0 /median 15 /max 807**: **15 static-key /97
+ops-field /105 type-only**. It is unchanged by this test/diagnostic step;
+its difference from the historical 990 inventory reflects the new cohort.
+No target is dropped, static-key mutation frozen, recursion hidden or
+verifier budget raised to bypass the newly exposed call-graph barriers.
+
+Raw current/baseline compiler snapshots, direct IR/BTF inspectors and output,
+regression controls, exact diagnostic object hashes/objects, commands and
+stock guest console are hash-verified in
+`results/i-native-prototypes-20261006.tar.gz` (**77 hash-verified files /
+9,569,166 compressed bytes**). Large replay IR and completed guest files are removed from the single reused active variant. The full
+matching 992-source build/load/composition remains M2/R's ongoing round;
+no full-cohort extrapolation is made from these ten cases.
+
+Measured movement this test-only step: **compiled +0 /admitted +0 /clean
+running +0**. Latest completed lane full result remains **764 /21 /19**;
+the ten-case admission diagnostic is **10 built /0 admitted /uncomposed**.

@@ -235,3 +235,27 @@ sh tools/componentizer/indirect/test-module-asm-kvm.sh IMAGE WORK/return.o LIBBP
 
 Fixture execution is diagnostic; the canonical BusyBox composition count is
 measured separately with its matching image and exact accepted objects.
+
+The BTF type pass runs again after dispatch. Dead-code elimination can remove
+an unused native declaration even when candidate instruction metadata keeps
+its original source prototype. Recreating that declaration restores the
+original prototype, which may contain a forward-only pointee. Post-dispatch
+`ebpfos-btf-types` completes it from the matching native FUNC before LLVM
+emits BTF. A function-level `bpf_kfunc` registration marker does not change
+the C signature; parameter/contract annotations and incompatible LLVM ABIs
+still prevent unsupported recovery. This changes type descriptions only;
+ordinary pointer operations and stock call checks remain visible.
+
+The integration regression covers discovery, early BTF recovery, declaration
+pruning, native dispatch reconstruction, late recovery and BPF emission:
+
+```sh
+python3 tools/componentizer/indirect/test_typed_imports.py \
+  --indirect-plugin .build/i-indirect/indirect.so \
+  --btf-plugin .build/i-indirect/btf-types.so
+```
+
+Plain and registered imports acquire the complete outer record. Unknown
+contracts and wrong ABIs retain their original descriptions. Executable
+sections and the native BTF input remain unchanged; repeated recovery is
+idempotent. This host regression is not verifier or composition evidence.
