@@ -17,6 +17,7 @@ struct root *pointer_result(void) { return (void *)0; }
 struct root *pointer_with_argument(unsigned long address) { return (void *)address; }
 struct root *bpf_ebpfos_kop_current_task(void) { return (void *)0; }
 unsigned long scalar_result(void) { return 0; }
+void *opaque_result(void) { return (void *)0; }
 struct root __attribute__((btf_type_tag("special"))) *tagged_result(void) { return (void *)0; }
 void *bpf_rdonly_cast(const void *value, unsigned type) { return (void *)value; }
 unsigned long native_read(struct root *value) { return value->child->value; }
@@ -24,6 +25,7 @@ unsigned long native_read_child(struct child *value) { return value->value; }
 struct root *current_task;
 unsigned long scalar_storage;
 struct root __attribute__((btf_type_tag("special"))) *tagged_root;
+void *opaque_storage;
 '''
 EMITTER_SOURCE = r'''
 struct child { unsigned long value; };

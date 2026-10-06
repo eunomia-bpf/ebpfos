@@ -393,7 +393,7 @@ static std::optional<Address> koperationResult(ImageTypes &types, Instruction &v
   // Preserve contracts we cannot interpret instead of erasing TYPE_TAGs.
   unsigned target=types.image.strip(result->type,false);
   auto *record=types.image.type(target);
-  if (!record || btf_is_type_tag(record) || btf_is_fwd(record) ||
+  if (!target || !record || btf__resolve_size(types.image.data,target)<=0 || btf_is_type_tag(record) || btf_is_fwd(record) ||
       types.declarationTags.count(target) || !types.addressValue(value.getType()))return std::nullopt;
   return Address{result->type,0};
 }
@@ -412,7 +412,7 @@ static std::optional<Address> nativeVariableResult(ImageTypes &types, Instructio
   if (!pointer || !btf_is_ptr(pointer))return std::nullopt;
   unsigned target=types.image.strip(pointer->type,false);
   auto *type=types.image.type(target);
-  if (!type || btf_is_type_tag(type) || btf_is_fwd(type) || types.declarationTags.count(target))return std::nullopt;
+  if (!target || !type || btf__resolve_size(types.image.data,target)<=0 || btf_is_type_tag(type) || btf_is_fwd(type) || types.declarationTags.count(target))return std::nullopt;
   return Address{pointer->type,0};
 }
 

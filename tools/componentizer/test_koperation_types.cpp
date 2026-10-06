@@ -25,6 +25,7 @@ int main(int argc,char **argv) {
   unsigned packedProducer=named(btf,BTF_KIND_FUNC,"pointer_with_argument");
   unsigned scalar=named(btf,BTF_KIND_FUNC,"scalar_result");
   unsigned tagged=named(btf,BTF_KIND_FUNC,"tagged_result");
+  unsigned opaque=named(btf,BTF_KIND_FUNC,"opaque_result");
   unsigned root=named(btf,BTF_KIND_STRUCT,"root");
   unsigned child=named(btf,BTF_KIND_STRUCT,"child");
   if(StringRef(argv[1])=="--id") {
@@ -37,7 +38,8 @@ int main(int argc,char **argv) {
     auto *ptr=PointerType::get(context,0);
     for (StringRef name:{"direct","packed","chain","echo","scalar","tagged",
                          "missing","malformed","nonfunction","bad_id","narrow",
-                         "variable","missing_variable","scalar_variable","numeric_variable","tagged_variable"}) {
+                         "variable","missing_variable","scalar_variable","numeric_variable","tagged_variable",
+                         "opaque","opaque_variable"}) {
       auto *function=Function::Create(FunctionType::get(word,false),GlobalValue::ExternalLinkage,name,module);
       IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
       bool packed=name=="packed" || name=="echo";
@@ -54,9 +56,10 @@ int main(int argc,char **argv) {
       else call=builder.CreateCall(assembly,arguments,"native.result");
       if(variable)ebpfos::describeNativeVariableResult(*call,
           name=="scalar_variable" ? "scalar_storage" : name=="tagged_variable" ? "tagged_root" :
+          name=="opaque_variable" ? "opaque_storage" :
           name=="missing_variable" ? "unknown_variable" : "current_task");
       else if(name!="missing")ebpfos::describeKoperation(*call,
-          name=="scalar" ? scalar : name=="tagged" ? tagged :
+          name=="scalar" ? scalar : name=="tagged" ? tagged : name=="opaque" ? opaque :
           name=="nonfunction" ? root : name=="bad_id" ? 0x7fffffff :
           packed ? packedProducer : producer);
       if(name=="malformed")call->setMetadata("ebpfos.koperation.func",
@@ -131,5 +134,5 @@ int main(int argc,char **argv) {
     }
     positive+=eligible;
   }
-  assert(positive==4);outs()<<"KOPERATION_TYPES_PASS positive=4 excluded=12 null_tests_preserved=16\n";
+  assert(positive==4);outs()<<"KOPERATION_TYPES_PASS positive=4 excluded=14 null_tests_preserved=18\n";
 }
