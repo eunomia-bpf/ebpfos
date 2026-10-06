@@ -3234,3 +3234,76 @@ stock control remains768 emitted/22 admitted/1 resolution/745 load on6531;
 latest completed running21/992. Counts changed0/0/0. No new1,006 composition
 claim until the producer's actual KVM evidence is replayed. No deleted
 Python restored or called;no product generation/source or IR regex added.
+## db39f5fc3171
+
+**End-to-end running: 21/1006**
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (234); typed_container_offset (120); scalar_dereference (76); … | 768 |
+| codegen | call_argument_limit (38); <inline asm>:1:2: error: invalid register/token name (28); bpf_stack_limit (22); … | 137 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (14); … | 64 |
+| extract | unavailable_native_import (11) | 11 |
+| lower | invalid_no_cfi_record (3); LLVM ERROR: Broken module found, compilation aborted! (1) | 4 |
+| workload | not_exercised (1) | 1 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| kmem_cache_alloc_noprof | 11 | native_kfunc_permission |
+| _raw_spin_lock_irqsave | 7 | native_kfunc_permission |
+| __alloc_frozen_pages_noprof | 5 | native_kfunc_permission |
+| asm_exc_alignment_check | 5 | unavailable_native_import |
+| crng_make_state | 4 | native_kfunc_permission |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `/workspaces/repository/results/m2-unified-6531-follow-20261006/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 234 load cases.
+
+Round `db39f5fc3171`; raw `/workspaces/repository/results/m2-unified-6531-follow-20261006/report`. Substituted 22, exercised 21, compiled calls 4805; executed-call share unmeasured (no trace denominator); fallbacks 0; first divergence -1. Workload oracle passed. Admission-to-running gap 1.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-6531-follow-20261006.tar.gz (report/python/restored.tsv)`.
+Full classes and per-function outcomes: `results/m2-unified-6531-follow-20261006.tar.gz (report/summary.json)`, `results/m2-unified-6531-follow-20261006.tar.gz (report/end-to-end.tsv)`.
+Arena compat provides isolation, not verification.
+
+
+### 2026-10-06: complete1,006-cohort production measurement and cold retention
+
+Frozen C++db39f5fc/current6531 L1 on the1,006 matching-source cohort:
+790 compiled/22 stock admitted and bound together/21 clean running;
+4,805 compiled calls,zero fallbacks,identical BusyBox stdout,divergence-1.
+Uncalled tracefs_d_revalidate is excluded,gap1. Counters include background
+and control;no executed-call share is assigned. Both actual R production
+KVMs use four CPUs/2GiB under kvm.lock,exit0/F_GUEST_END. M2 consumes the
+completed pipeline without an extra build or guest. All790 cases parsed;
+no console recovery or pending verdict;BTF resolution0/missing fault0.
+First stages load768/codegen137/entry64/extract11/lower4/workload1.
+Permission234/container120/scalar76 dominate load. Store75/atomic44 terminal
+instruction groups do not establish a precise cause. Hubs kmemcache11,
+irqsave7,frozenpages5. Every first outcome and import hub is in the raw report.
+
+Compared with previous992/c850/4b 768/22/21,the nominal change is+22/0/0;
+cohort,image and compiler recipe changed together,no isolated credit.
+Shared979 names:compiled758→768,running21→21;215 first outcomes differ;
+old-only13/new-only27 names recorded. First complete1,006 baseline.
+
+Actual generated native image is retained at
+/workspaces/canonical/20261006-6531fb1b5/unified-db39f5fc/;
+SHA f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4,
+matching both actual guest image hashes. It retains native ELF/BTF/config,
+System.map,accurate linker.map,authority/context inputs and runtime metadata.
+Final-link replay holds kernel-build.lock and matches System.map. Source IR
+and canonical cohort remain in the parent source pin. Frozen compiler is
+retained under .build/m2-unified-6531/compiler (6.1MiB).
+
+freeze-unified-round.py now retains every emitted C++ program-entry JSON:
+run_unified_load.py requires its function role for cold composition,which
+was absent from the old snapshot. The changed helper was run on this real
+completed pipeline;all790 reports parse and contain their root's role.
+Exact790 copied object bytes also match production. Cold table/object paths,
+stock table,entry-role JSONs and cut TSVs are retained under
+.build/m2-unified-6531/. Objects and own raw directory are compressed and
+fully CRC-read before retiring expanded copies. Actual raw:
+results/m2-unified-6531-follow-20261006.tar.gz. Deleted-Python snapshot0/82;
+no removed generator restored or called. No kernel/verifier/gitlink changes.
+Next largest end-to-end cluster:native permission234. Arena compat isolates,
+not verifies. Header/recipe changes afterdb39 are outside this round.

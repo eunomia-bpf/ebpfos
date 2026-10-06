@@ -49,6 +49,11 @@ def freeze(producer, out, objects):
         shutil.copyfile(compiler / 'revision.txt', out / 'compiler-revision.txt')
         rows = list(csv.DictReader(io.StringIO(read('build.tsv').decode()), delimiter='\t'))
         emitted = [row for row in rows if row['stage'] == 'built']
+        # Composition reads the C++ entry's role from this report. Keep it
+        # with the object so producer cleanup cannot prevent a cold replay.
+        for row in emitted:
+            name = row['id'] + '-program-entry.json'
+            (out / name).write_bytes(read(name))
         if emitted:
             units = Path(emitted[0]['object']).parent.parent / 'units'
             for source, target in (('functions.tsv', 'cut-functions.tsv'),

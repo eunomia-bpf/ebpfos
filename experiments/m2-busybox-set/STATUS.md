@@ -1,39 +1,38 @@
 # BusyBox end-to-end measurement
 
-**Canonical cohort:** 1,006 executed functions /106,793 events; committed Linux `6531fb1b5`. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261006-6531fb1b5/` retains matching image/IR/map/ELF/BTF/config and lossless four-vCPU/2GiB trace. Previous cohorts are historical; the latest completed execution below may use a previous cohort.
+**Canonical cohort:** 1,006 executed functions /106,793 events; committed Linux `6531fb1b5`. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261006-6531fb1b5/` retains matching image/IR/map/ELF/BTF/config and lossless four-vCPU/2GiB trace. Previous cohorts are historical.
 
 <!-- UNIFIED_ROUND_BEGIN -->
-**End-to-end running: 21/992 (latest completed composition,c850/4b8b168e).**
+**End-to-end running: 21/1006**
 
-Completed baseline:768 compiled/22 admitted+bound/21 exercised;4,973 compiled calls/zero fallbacks,BusyBox stdout identical,divergence-1. Gap1 is uncalled tracefs_d_revalidate;call share unmeasured. New1,006-cohort composition is unmeasured.
+Latest table: `20261006-6531fb1b5`, `db39f5fc3171`. Substituted 22; exercised 21; compiled calls 4805; fallbacks 0; divergence -1. Call share unmeasured. Workload oracle passed.
 
-6531 re-pin,current unchanged768-object/source992 control:22 admitted/1 BTF-resolution/745 verifier-load;all768 cases complete,QEMU0,no console recovery. Missing fault0;only missing extern pcpu_block_refresh_hint. Permission241/container113/scalar67/terminal instruction111/old numeric BTF ID not FUNC35.
-
-| First stage (current1,006 projection) | Functions | Leading failure classes |
+| First stage | Functions | Leading failure classes |
 | --- | ---: | --- |
-| load | 735 | permission239; container110; terminal instruction109; scalar67; BTF ID not FUNC32 |
-| codegen | 145 | invalid inline-asm register/token39; call arguments37; stack22 |
-| entry | 62 | nonstruct pointer result26; native BTF absent16; argument count14 |
-| extract | 11 | unavailable native import11 |
-| lower | 3 | invalid no_cfi record3 |
-| resolve | 1 | missing native FUNC pcpu_block_refresh_hint |
-| pending build | 27 | roots absent from retained source992 table |
-| pending substitution | 22 | stock admitted;new composition unmeasured |
+| load | 768 | native_kfunc_permission 234; typed_container_offset 120 |
+| codegen | 137 | call_argument_limit 38; <inline asm>:1:2: error: invalid register/token name 28 |
+| entry | 64 | LLVM ERROR: publish_entry_nonstruct_pointer_result 26; native_btf_function_count_0 18 |
+| extract | 11 | unavailable_native_import 11 |
+| lower | 4 | invalid_no_cfi_record 3; LLVM ERROR: Broken module found, compilation aborted! 1 |
+| workload | 1 | not_exercised 1 |
 
-Projection selects979/992,excludes13,missing27:758 emitted/22 admitted. This is a retained-object projection,not a matching-source rebuild. First failures and excluded/missing names are retained per root.
+Emitted 790; stock admitted 22; BTF resolution failures 0; native permission rejections 234. Full diagnostics: `results/m2-unified-6531-follow-20261006.tar.gz` (report/summary.json). Admission-to-running gap 1.
 
 | Blocking callee | Roots affected | Form class |
 | --- | ---: | --- |
-| _raw_spin_lock | 23 | native_kfunc_permission |
-| kmem_cache_alloc_noprof | 10 | native_kfunc_permission |
-| _raw_spin_lock_irqsave | 6 | native_kfunc_permission |
+| kmem_cache_alloc_noprof | 11 | native_kfunc_permission |
+| _raw_spin_lock_irqsave | 7 | native_kfunc_permission |
+| __alloc_frozen_pages_noprof | 5 | native_kfunc_permission |
 
-Same768 objects versusprevious c850 composed image:compiled768→768/admitted22→22;72 first outcomes change,zero pending comparisons;running change unmeasured. This minimal pin lacks cohort-generated authority/context wrappers,so no isolated registration gain is claimed. Rebuild the native composed variant through current C++.
+Removed Python paths present: 0/82 (filesystem snapshot, not a use claim); `results/m2-unified-6531-follow-20261006.tar.gz` (report/python/restored.tsv).
 
-Native/measure phases0;lossless four-vCPU/2GiB trace,12 asset hashes and1,006 exact rows checked. Native build/LTO hold kernel-build.lock,jobs2/link workers4 (observed five threads including main);all KVM hold kvm.lock. One owned Kbuild;completed temporary objects/guest copies retired.
+Actual native variant: `/workspaces/canonical/20261006-6531fb1b5/unified-db39f5fc/`; source IR/cohort at the parent pin. Stock Linux7.1.8/LLVM18.1.3. Both production four-vCPU/2GiB KVMs exit0,F_GUEST_END;790 stock cases parsed,no console recovery. M2 replays R's completed evidence,with no additional guest.
 
-Raw `results/m2-repin-6531-20261006.tar.gz` (current/report,projection/report,cohort,trace,native). Previous complete oracle `results/m2-unified-c850-20261006.tar.gz`. Removed Python snapshot0/82;none restored/copied/called. Arena compat isolates,not verifies.
+Gap1 is uncalled tracefs_d_revalidate. Terminal-instruction groups119 describe the log ending,not a precise cause. Counters cover background/control too;call share unmeasured.
 
-Cohort publication now updates the STATUS input paragraph while preserving measured execution;57 reporting tests pass. [Handoff](REPIN.md) tells R/I/S/P/U/Q/V/LK the new path. Next:full current C++/1,006 build and unified BusyBox composition. [History](../../docs/history/m2-busybox-unified-rounds.md).
-Active production round: R db39f5fc/6531/1,006;M2 consumer waits for its completion marker,then freezes exact objects and replays actual guest reports. Raw `results/m2-unified-6531-follow-20261006/`;no new execution count yet.
+Previous992/c850/4b→current1,006/6531/db39:compiled768→790 (+22),admitted22→22,running21→21. Cohort/image/recipe changed together,no isolated pass credit. Shared979 names:compiled758→768,running21→21;215 first outcomes change.
+
+Exact790 objects/entry-role reports and frozen C++ retained under `.build/m2-unified-6531/`;objects and raw archived/CRC-read,expanded copies retired. Snapshot helper now preserves the C++ role reports required for cold composition. Next:rerun after landings;U's native permission234 remains the largest cluster.
+
+Arena compat isolates, not verifies. [Inputs/handoff](REPIN.md); [round history](../../docs/history/m2-busybox-unified-rounds.md).
 <!-- UNIFIED_ROUND_END -->

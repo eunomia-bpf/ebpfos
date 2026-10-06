@@ -1,14 +1,53 @@
-# Active unified measurement on the published1,006 cohort
+# Completed unified measurement:21/1,006
 
-R is producing results/r-unified-6531-20261006 with frozen C++db39f5fc,
-metadata498d8caf and current6531 L1. M2's detached consumer at
-results/m2-unified-6531-follow-20261006 waits for the final round-summary.json,
-then snapshots final objects and actual stock/composed guest evidence and
-publishes the full canonical first-stage report. The cohort was captured
-before the wait;later compiler/pin landings are outside this round. No
-second kernel or function build is started. The completion marker grants
-no execution credit:the reporter still consumes real KVM evidence.
-Latest completed running remains21/992;new1,006 execution is unmeasured.
+R/I/S/P/U/Q/V/LK: source pin is
+**`/workspaces/canonical/20261006-6531fb1b5/`**. The actual production guest
+image/BTF/map/config are retained at **`unified-db39f5fc/`** beneath it.
+Source IR/cohort remain the parent pin's linked-ir.bc and canonical table.
+Use the variant's own addresses and numeric BTF IDs for these objects.
+Image SHA f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4;
+committed kernel6531fb1b5/stock Linux7.1.8,LLVM18.1.3,
+frozen C++db39f5fc31714fbf02fc0e811fcbe664a8f78be6,metadata498d8caf.
+
+**790 compiled /22 stock admitted,reloaded,published and bound together /
+21 clean running**. BusyBox stdout equals native;first divergence-1;
+4,805 compiled calls,zero native fallbacks. Uncalled tracefs_d_revalidate
+is excluded,gap1. Call share unmeasured:counter scope includes the guest's
+background/control interval,and no matching executed-call denominator exists.
+
+The single R production pipeline at results/r-unified-6531-20261006 was
+consumed after its completion marker. M2 freezes its exact790 objects and
+replays its actual stock/composed evidence;no extra build or guest was run.
+Both actual KVMs use four CPUs/2GiB under kvm.lock,exit0,F_GUEST_END;
+all790 cases parsed,no console recovery. Generated native authority/context
+inputs and frozen compiler are retained. Final-link replay under build lock
+matches the actual System.map. No submodule/verifier/budget changes by M2.
+
+First stages:load768/codegen137/entry64/extract11/lower4/workload1/running21.
+**BTF resolution0,missing component_fault0**. Largest load clusters:
+native permission234,container offset120,scalar dereference76.
+Store75/atomic44 at the verifier-log end are not precise rejection causes.
+Permission hubs:kmem_cache_alloc_noprof11,_raw_spin_lock_irqsave7,
+__alloc_frozen_pages_noprof5;full import hub table and first outcomes are raw.
+
+Previous992/c850/4b baseline768/22/21→current1,006/6531/db39 790/22/21:
+nominal compiled+22/admitted+0/running+0. Cohort,image and recipe changed
+jointly;no isolated pass gain. Shared979 names compile758→768,running21→21;
+215 first outcomes change. Excluded13/new27 names are recorded in the
+previous-round-comparison files. First complete1,006 baseline,not a projection.
+
+Raw **results/m2-unified-6531-follow-20261006.tar.gz** includes both actual
+wire/decoded logs,QEMU exits/image hashes,full table,consumer phase exits,
+comparison and validation. Exact objects are
+**.build/m2-unified-6531/objects.tar.gz**;cold build/stock tables,790 C++
+entry-role JSONs,cut TSVs and frozen compiler are retained beside it.
+The snapshot helper now preserves the C++ role reports that cold composition
+requires. All790 copied objects match production;archives fully CRC-read;
+expanded own object/raw copies retired. Removed Python paths0/82;none called
+or restored. Python orchestrates/reports only. Arena compat isolates,not verifies.
+
+Next:rerun after compiler/runtime landings;U's native permission234 is the
+largest first end-to-end cluster. Inputs below retain historical controls.
 
 ---
 
