@@ -1,5 +1,28 @@
 # Verifier rejection lane, 2026-10-06
 
+## Enclosing BTF views through union members on 6531 (2026-10-06)
+
+`ac23a062` follows native struct/union embedding paths while preserving exact
+constant offsets and storage-graph checks. Pointer/array alternatives,
+bitfields and wrong offsets remain excluded. Five union-container reads,
+LLVM API address/guard/attribute checks, idempotence, 2,000 native
+differential pairs and existing regressions pass. All **31 container / 24
+scalar** targets build in both arms; all 55 control objects exactly match
+the preceding census. Five folio reads clear `free_tail_page_prepare`'s
+offset-80 page error; its next failure is native `bad_page` permission.
+**No fresh target passes load or runs composed.** Stock KVM: **790 built /
+22 accepted**, candidate classes **60/45/663**, control **61/45/662**;
+residual container/scalar failures **30/24**. Composition: unchanged **22
+bound**, observing **21 clean providers / 4,164 compiled calls / zero
+fallbacks**, native-equal BusyBox output. `kernfs_active` is exercised this
+run; this sample variation adds no admitted provider. Both full
+instruction-form audits are clean; the upstream classifier is unchanged.
+[Report](BTF-UNION-CONTAINERS.md),
+[complete table](btf-union-containers-6531-20261006.tsv).
+Raw: `results/v-union-containers-6531-20261006.tar.gz` (content hashes and
+compression verified; completed variants removed).
+**End counts: 22 accepted, classes 60/45/663; 21 clean composed; new admissions 0.**
+
 ## Enclosing BTF views through identical address aliases on 6531 (2026-10-06)
 
 `0332f676` retains an enclosing-record view across PHIs/selects only when all
