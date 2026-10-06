@@ -1,40 +1,34 @@
 # BusyBox end-to-end measurement
 
-**Canonical cohort:** 1,012 executed functions /107,384 events; committed Linux `2d3e88d9f`. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261006-2d3e88d9f/` retains matching image/IR/map/ELF/BTF/config and lossless four-vCPU/2GiB trace. Previous cohorts are historical; the latest completed execution below may use a previous cohort.
+**Canonical cohort:** 1,012 functions /107,384 events, committed Linux `2d3e88d9f`. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261006-2d3e88d9f/` retains matching image/IR/map/ELF/BTF/config and lossless four-vCPU KVM trace. Previous cohorts are historical.
 
 <!-- UNIFIED_ROUND_BEGIN -->
 **Latest completed end-to-end running: 23/1,020 (previous e8e cohort)**
 
-Latest table: `20261006-e8e943776`, `5bc8fbaec711`. Substituted 26; exercised 23; compiled calls 5296; fallbacks 0; divergence -1. Call share unmeasured. Workload oracle passed.
+C++ `5bc8fbaec711`: 26 substituted, 23 exercised, 5,296 compiled calls, zero fallback, equal output, divergence -1. Call share unmeasured. Raw `results/m2-unified-e8e-5bc8-20261006.tar.gz`.
 
 | First stage | Functions | Leading failure classes |
 | --- | ---: | --- |
-| load | 813 | native_kfunc_permission 293; scalar_dereference 97 |
-| codegen | 101 | bpf_stack_limit 31; <inline asm>:1:2: error: invalid register/token name 28 |
-| entry | 66 | LLVM ERROR: publish_entry_nonstruct_pointer_result 26; native_btf_function_count_0 18 |
-| extract | 11 | unavailable_native_import 11 |
-| lower | 3 | invalid_no_cfi_record 2; LLVM ERROR: Broken module found, compilation aborted! 1 |
-| workload | 3 | not_exercised 3 |
+| load | 813 | native permission 293; scalar dereference 97 |
+| codegen | 101 | BPF stack 31; invalid asm register/token 28 |
+| entry | 66 | nonstruct pointer result 26; native BTF function count zero 18 |
+| extract | 11 | unavailable native import 11 |
+| lower | 3 | invalid no-CFI record 2; broken module 1 |
+| workload | 3 | not exercised 3 |
 
-Emitted 839; stock admitted 26; BTF resolution failures 0; native permission rejections 293. Full diagnostics: `results/m2-unified-e8e-5bc8-20261006.tar.gz (report/summary.json)`. Admission-to-running gap 3.
+839 emitted /26 stock admitted; admission-to-running gap 3; BTF-resolution failures 0. This is the latest completed oracle, not current-pin composition.
 
-| Blocking callee | Roots affected | Form class |
-| --- | ---: | --- |
-| _raw_spin_lock_irqsave | 13 | native_kfunc_permission |
-| kmem_cache_alloc_noprof | 12 | native_kfunc_permission |
-| __alloc_frozen_pages_noprof | 5 | native_kfunc_permission |
+**Current phase: design before rollout (`b186a217`).** Broad matching round stopped; its absent PIDs, partial logs and unchanged-object reload are archived in `results/m2-unified-2d3e88d-3206-20261006.tar.gz`. Retired own incomplete build scratch; canonical inputs retained.
 
-Removed Python paths present: 0/82 (filesystem snapshot, not a use claim); `results/m2-unified-e8e-5bc8-20261006.tar.gz (report/python/restored.tsv)`.
+**Idiom census:** read-only C++ LLVM18 pass covers all 1,012 definitions. [IDIOMS.md](IDIOMS.md) publishes counts, rejected-root sets, allocation sinks and greedy coverage; raw `results/m2-idiom-census-20261006.tar.gz`.
 
-Arena compat isolates, not verifies. [Inputs/handoff](REPIN.md); [round history](../../docs/history/m2-busybox-unified-rounds.md).
+Latest completed outcomes project by name onto 1,008 current roots: load805/codegen99/entry65/extract11/lower2/workload3/running23; four current roots unmeasured. This cross-cohort projection establishes no new admissions.
 
-New canonical pin: `/workspaces/canonical/20261006-2d3e88d9f/`, committed kernel2d3e88d9f; 1,012 roots/107,384 events, zero unmatched/drop/overrun. Image/IR/map/ELF/BTF/config retained. All ten refreshed source files match the commit; no shared kernel edits used.
+Largest own-body candidates: field writes541, per-CPU460, lock release274/acquire258, unknown constant loop bound264, list/tree260, container122, reference113. Native calls with possible writes873. Observed sets are not exhaustive blocking proofs.
 
-Unchanged e8e/5bc objects on the new minimal pin: 839 attempted/25 admitted/107 BTF-resolution/707 verifier loads; missing component_fault 0. Missing generated spin-lock wrappers 93+14; hrtimer_active now readonly-rejected. This diagnostic is not a matching build or composed run.
+First-failure cross-check:330/367 comparable load rejections agree (89.9%);37 disagree;438 unclassified. All mismatches are listed. Greedy first bundle {field writes, native possible writes, per-CPU} covers105/791 eligible sets, with37 supported first failures; conditional coverage, not predicted passes.
 
-Raw pin/control: `results/m2-repin-2d3e88d-20261006.tar.gz`; all 839 cases parsed, QEMU0/F_GUEST_END, recovery[]. Twelve retained assets match the manifest; raw archive compared/read back. Reload now reads the exact ELF archive directly into guest staging; no extra expanded object copy.
+18 host idiom fixtures and unchanged normalized IR pass; four report tests pass. Removed Python paths present0/82 (snapshot). No lowering, runtime or verifier change; no new KVM run.
 
-Active matching round: frozen C++3206638d with U scalar-write contracts plus previous26 admitted-name hints, `results/m2-unified-2d3e88d-3206-20261006/`; interrupted processes preserved and restarted; bootstrap cut running, fresh baseline/composed count pending. Global queues/caps removed; only the shared Kbuild output is locked. [New lane handoff](REPIN.md).
-
-Unserialized four-vCPU/3GiB KVM reload:839 unchanged objects/25 admitted/107 BTF/707 verifier failures, missing fault0; no first-outcome change. Raw active round `serialization-removal/reload.tar.gz`, compared/read back. Reporting58/preparation1 host tests pass; removed Python0/82. Latest composed839/26/23 on previous cohort unchanged; fresh baseline pending.
+Next: U/V use the census to select designs and two or three real pilots. Main measured counts unchanged:839 emitted/26 admitted/23 running on previous cohort. Arena compat isolates, not verifies. [Pin handoff](REPIN.md); [history](../../docs/history/m2-busybox-unified-rounds.md).
 <!-- UNIFIED_ROUND_END -->

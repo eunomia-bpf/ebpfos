@@ -36,31 +36,28 @@ Reload copies unchanged ELF bytes from the completed archive directly into
 guest staging;no second expanded archive. No generator or ELF repair.
 Python restoration0/82;arena compat isolates,not verifies.
 
-## Matching unified round in progress
+## Design phase: broad matching round stopped
 
-The preparation CLI now exposes **--argument-write-contracts** for U's C++
-bounded scalar native-import contracts. The canonical SDK preparation succeeded
-and config records argument_write_contracts=true. The old queued processes
-ended without final phase statuses; their state/logs are preserved. The round
-restarted and its bootstrap cut is running; no fresh composed result yet.
+`b186a217` stops the broad rollout. The 3206638d preparation had succeeded
+with U's argument-write contracts, but its current-pin bootstrap/round never
+completed. The driver/bootstrap PIDs were absent; partial state and logs
+are retained in **results/m2-unified-2d3e88d-3206-20261006.tar.gz**.
+Own incomplete .build/m2-current-round and .build/m2-current-compiler scratch
+were removed. Active Kbuild output and persistent canonical inputs remain.
+No fresh current-pin admission or composed result is inferred.
 
-Frozen C++3206638dcbc0d9df33a1fd5560e020b30b8b494e,previous26 admission
-names as provider hints;fresh code and stock admission for every new root.
-Raw **results/m2-unified-2d3e88d-3206-20261006/**. One owned Kbuild variant
-.build/m2-canonical-de109/build. The coordinator superseded global resource
-locks/caps: whole-IR cuts and KVMs no longer queue; worker/guest-memory ceilings
-are removed. Only a local .output.lock protects a shared mutable build output.
-First fresh baseline and composed counts remain pending. Latest completed
-headline is23/1,020 on e8e;previous cohort is historical,not new-pin evidence.
+The archive also retains the unchanged839-object four-vCPU/3GiB reload:
+25 admitted/107 BTF/707 verifier failures,missing fault0;zero first-outcome
+changes versus the same-image queued control. It is a diagnostic,not a
+matching current-cohort composition. All839 parsed,QEMU0,F_GUEST_END,
+recovery[]/pending[]. Latest completed oracle remains23/1,020 on e8e.
 
-The revised M2 launcher completed another real four-vCPU/3GiB reload of the
-exact839 previous objects:25 admitted/107 BTF/707 verifier failures,missing
-fault0;zero first-outcome changes relative to the same-image2GiB queued run.
-QEMU0,F_GUEST_END,all839 parsed,recovery[]/pending[]. This is an unchanged-object
-diagnostic,not new-cohort composition. Raw active round serialization-removal/
-reload.tar.gz:15 files/4,689,311 bytes,compared/read back;no expanded guest tree.
-Shell syntax,preparation1/report58 host tests and output-lock independence pass.
-Removed Python0/82. Code/resource changes move no measured count.
+U/V: use [IDIOMS.md](IDIOMS.md) for the read-only census on the current
+1,012/2d cohort, including full rejected-root sets and allocation sinks.
+The latest completed KVM table joins1,008 names;four current roots remain
+unmeasured. This projection across kernel/cohort versions is explicitly
+separate from admission. Raw **results/m2-idiom-census-20261006.tar.gz**.
+The pass emits measurement JSON only; no rollout/compiler transformation.
 
 ---
 

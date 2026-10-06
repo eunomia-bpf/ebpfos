@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Host checks for census measurements and its read-only property; no KVM claims."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--plugin', type=Path, required=True)
+    args = parser.parse_args()
+    fixture = Path(__file__).with_name('fixture.ll')
+    expected = {
+        'allocate_to_field': {'allocation', 'allocation_escape', 'kernel_field_write'},
+        'stack_only': set(),
+        'lock_irq_pair': {'lock_acquire', 'lock_release', 'lock_interrupt_state'},
+        'tag_and_container': {'tagged_pointer_candidate', 'container_of_candidate'},
+        'integer_flags': set(),
+        'list_walk': {'list_or_tree', 'pointer_traversal_candidate', 'loop_no_static_bound'},
+        'bounded_loop': set(),
+        'rcu_load': {'rcu', 'rcu_pointer_load_candidate'},
+        'volatile_without_rcu': set(),
+        'percpu_and_reference': {'per_cpu', 'reference_count', 'kernel_field_write'},
+        'copy_and_free': {'user_copy', 'free'},
+        'unrelated_nested_member': set(),
+        'actual_nested_list': {'list_or_tree'},
+        'actual_nested_reference': {'reference_count'},
+        'deferred_free_is_not_read_side': {'rcu'},
+        'bh_trylock': {'lock_acquire', 'lock_release', 'lock_bottom_half'},
+        'rw_irq_pair': {'lock_acquire', 'lock_release', 'lock_interrupt_state'},
+        'semaphore_pair': {'lock_acquire', 'lock_release'},
+    }
+    with tempfile.TemporaryDirectory() as directory:
+        work = Path(directory)
+        (work / 'cohort').write_text('\n'.join(expected) + '\n')
+        (work / 'native').write_text('kmalloc\t1\nkfree\t2\n_copy_from_user\t3\n')
+        env = {**os.environ, 'EBPFOS_IDIOM_COHORT': str(work / 'cohort'),
+               'EBPFOS_IDIOM_NATIVE_SYMBOLS': str(work / 'native'),
+               'EBPFOS_IDIOM_OUT': str(work / 'census.json')}
+        subprocess.run(['opt-18', '-S', '-passes=verify', fixture, '-o', work / 'before.ll'], check=True)
+        subprocess.run(['opt-18', '-S', '-load-pass-plugin=' + str(args.plugin.resolve()),
+                        '-passes=ebpfos-idiom-census,verify', fixture,
+                        '-o', work / 'after.ll'], env=env, check=True)
+        assert (work / 'before.ll').read_bytes() == (work / 'after.ll').read_bytes(), 'census changed IR'
+        census = json.loads((work / 'census.json').read_text())
+        assert census['missing'] == []
+        records = {r['function']: r for r in census['functions']}
+        for name, ids in expected.items():
+            measured = set(records[name]['idioms'])
+            assert measured - {i for i in measured if i.startswith('native_effect:')} == ids, (name, measured, ids)
+        assert records['allocate_to_field']['allocation_sinks'][0]['sinks'] == ['field:struct.box[0,0]']
+        assert next(s for s in records['allocate_to_field']['sites']
+                    if s['idiom'] == 'allocation_escape')['instruction'] == 3
+    print(f'{len(expected)} idiom fixtures and unchanged normalized IR: pass')
+
+
+if __name__ == '__main__':
+    main()

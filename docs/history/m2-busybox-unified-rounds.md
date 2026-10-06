@@ -3699,3 +3699,47 @@ Raw results/m2-unified-2d3e88d-3206-20261006/serialization-removal/reload.tar.gz
 Removed Python0/82. This diagnostic does not establish composition.
 Latest completed end-to-end remains839 compiled/26 admitted/23 running on
 previous1,020/e8e;resource-policy changes move measured counts0/0/0.
+
+## 2026-10-06: idiom census for design before rollout
+
+At coordinator phase commit b186a217, the unfinished 3206638d broad round
+was stopped; driver/bootstrap PIDs were already absent. Partial state,
+interruption logs and the completed unchanged-object control are retained
+in results/m2-unified-2d3e88d-3206-20261006.tar.gz (76 files compared with
+originals before removing the expanded directory). Retired own incomplete
+.build/m2-current-round (2.9GiB) and .build/m2-current-compiler scratch;
+active Kbuild variant and persistent pins remain.
+
+Added tools/componentizer/idioms/census.cpp: a read-only LLVM18 module pass
+on the original matching-image IR. It records instruction/source evidence,
+API and inline scopes, allocator result stores/returns/receiving calls,
+loop ScalarEvolution results and direct-native-call effect classes. No
+lowering, authority, kernel or verifier change. Nested type fixtures caught
+and corrected layout-wide overcounting; only types along the actual GEP
+path classify list/reference access. Census returns PreservedAnalyses::all().
+
+All1,012 current canonical definitions measured; latest real KVM outcomes
+from previous1,020/e8e/5bc join1,008 names, exclude12, leave four unmeasured.
+The projected first stages are load805/codegen99/entry65/extract11/lower2,
+workload3/running23. This is a cross-cohort name projection, not a new run.
+Own-body candidate counts: field writes541/per-CPU460/lock release274 and
+acquire258/loops lacking constant bounds264/list-tree260/container122/
+references113. Allocation74, direct result flows67 roots, field/global
+escape candidates28. Native calls with possible writes873.
+
+First-failure associations330/367 (89.9%);37 disagreements explicitly listed,
+438 unclassified (including incomplete store/atomic log ends). Permission
+checks require the exact denied callee,282/290 supported. The greedy model
+requires each rejected root's entire observed candidate set: first bundle
+{field writes,native possible writes,per-CPU} covers105 roots; next bundle
+adds263, cumulative368/791 eligible roots. These are coverage rankings,
+not predicted verifier admissions; unknown idioms and other obligations remain.
+
+Published experiments/m2-busybox-set/IDIOMS.md with every rejected-root set,
+allocation sinks, per-idiom counts, mismatch table and cumulative greedy table.
+Raw results/m2-idiom-census-20261006.tar.gz preserves structured evidence and
+recorded real KVM outcomes. Host18 idiom fixtures, unchanged normalized IR
+and four coverage/log-comparison tests pass. Removed Python0/82; Python
+only builds/invokes the C++ analysis and joins/renders structured reports.
+Latest actual compiled/admitted/running remain839/26/23 on previous cohort,
+measured delta0/0/0. No new KVM execution or broad rollout was attempted.

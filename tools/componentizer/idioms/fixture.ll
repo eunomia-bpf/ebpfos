@@ -1,0 +1,129 @@
+target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"
+target triple = "x86_64-pc-linux-gnu"
+%struct.box = type { ptr, i32 }
+%struct.list_head = type { ptr, ptr }
+%struct.refcount = type { i32 }
+%struct.nested = type { i32, %struct.list_head, %struct.refcount }
+@cpu_data = global i32 0, section ".data..percpu"
+declare ptr @kmalloc(i64)
+declare void @kfree(ptr)
+declare void @_raw_spin_lock_irqsave(ptr)
+declare void @_raw_spin_unlock_irqrestore(ptr)
+declare void @rcu_read_lock()
+declare void @rcu_read_unlock()
+declare i64 @_copy_from_user(ptr, ptr, i64)
+
+define void @allocate_to_field(ptr %object) {
+  %new = call ptr @kmalloc(i64 64)
+  %field = getelementptr %struct.box, ptr %object, i32 0, i32 0
+  store ptr %new, ptr %field
+  ret void
+}
+define void @stack_only() {
+  %local = alloca %struct.box
+  %field = getelementptr %struct.box, ptr %local, i32 0, i32 1
+  store i32 1, ptr %field
+  ret void
+}
+define void @lock_irq_pair(ptr %lock) {
+  call void @_raw_spin_lock_irqsave(ptr %lock)
+  call void @_raw_spin_unlock_irqrestore(ptr %lock)
+  ret void
+}
+define ptr @tag_and_container(ptr %member) {
+  %parent = getelementptr i8, ptr %member, i64 -16
+  %address = ptrtoint ptr %parent to i64
+  %masked = and i64 %address, -4
+  %pointer = inttoptr i64 %masked to ptr
+  ret ptr %pointer
+}
+define i32 @integer_flags(i32 %flags) {
+  %masked = and i32 %flags, 7
+  ret i32 %masked
+}
+define void @list_walk(ptr %first) {
+entry:
+  br label %loop
+loop:
+  %node = phi ptr [ %first, %entry ], [ %next, %loop ]
+  %field = getelementptr %struct.list_head, ptr %node, i32 0, i32 0
+  %next = load ptr, ptr %field
+  %more = icmp ne ptr %next, null
+  br i1 %more, label %loop, label %exit
+exit:
+  ret void
+}
+define void @bounded_loop() {
+entry:
+  br label %loop
+loop:
+  %i = phi i32 [0, %entry], [%next, %loop]
+  %next = add nuw i32 %i, 1
+  %more = icmp ult i32 %next, 8
+  br i1 %more, label %loop, label %exit
+exit:
+  ret void
+}
+define ptr @rcu_load(ptr %object) {
+  call void @rcu_read_lock()
+  %pointer = load volatile ptr, ptr %object
+  call void @rcu_read_unlock()
+  ret ptr %pointer
+}
+define ptr @volatile_without_rcu(ptr %object) {
+  %pointer = load volatile ptr, ptr %object
+  ret ptr %pointer
+}
+define i32 @percpu_and_reference(ptr %ref) {
+  %cpu = load i32, ptr @cpu_data
+  %field = getelementptr %struct.refcount, ptr %ref, i32 0, i32 0
+  %old = atomicrmw add ptr %field, i32 1 monotonic
+  ret i32 %cpu
+}
+define void @copy_and_free(ptr %target, ptr %user, ptr %dead) {
+  %copied = call i64 @_copy_from_user(ptr %target, ptr %user, i64 8)
+  call void @kfree(ptr %dead)
+  ret void
+}
+define i32 @unrelated_nested_member(ptr %object) {
+  %field = getelementptr %struct.nested, ptr %object, i32 0, i32 0
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define ptr @actual_nested_list(ptr %object) {
+  %field = getelementptr %struct.nested, ptr %object, i32 0, i32 1, i32 0
+  %value = load ptr, ptr %field
+  ret ptr %value
+}
+define i32 @actual_nested_reference(ptr %object) {
+  %field = getelementptr %struct.nested, ptr %object, i32 0, i32 2, i32 0
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define ptr @deferred_free_is_not_read_side(ptr %object) {
+  call void @call_rcu(ptr %object)
+  %value = load volatile ptr, ptr %object
+  ret ptr %value
+}
+declare void @call_rcu(ptr)
+declare i32 @_raw_spin_trylock_bh(ptr)
+declare void @_raw_spin_unlock_bh(ptr)
+declare void @_raw_read_lock_irq(ptr)
+declare void @_raw_read_unlock_irq(ptr)
+declare void @down(ptr)
+declare void @up(ptr)
+define void @bh_trylock(ptr %lock) {
+  %got = call i32 @_raw_spin_trylock_bh(ptr %lock)
+  call void @_raw_spin_unlock_bh(ptr %lock)
+  ret void
+}
+define void @rw_irq_pair(ptr %lock) {
+  call void @_raw_read_lock_irq(ptr %lock)
+  call void @_raw_read_unlock_irq(ptr %lock)
+  ret void
+}
+define void @semaphore_pair(ptr %lock) {
+  call void @down(ptr %lock)
+  call void @up(ptr %lock)
+  ret void
+}
