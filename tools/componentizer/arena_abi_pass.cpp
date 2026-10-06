@@ -346,8 +346,14 @@ public:
         if (auto *call = dyn_cast<CallInst>(user)) calls.push_back(call);
       for (CallInst *call : calls) {
         IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
-        Value *frame = entry.CreateAlloca(frameType, nullptr, "ebpfos.args");
+        AllocaInst *frame = entry.CreateAlloca(frameType, nullptr, "ebpfos.args");
         IRBuilder<> at(call);
+        // The private callee decodes this frame into SSA arguments on entry;
+        // it never exposes the frame address to the source body. Its storage
+        // is live only across this call, so LLVM may color sequential and
+        // mutually exclusive dispatch frames onto the same stack bytes.
+        auto *bytes = at.getInt64(module.getDataLayout().getTypeAllocSize(frameType));
+        at.CreateLifetimeStart(frame, bytes);
         for (unsigned i = 0; i < call->arg_size(); ++i) {
           Value *slot = at.CreateStructGEP(frameType, frame, i);
           at.CreateStore(call->getArgOperand(i), slot);
@@ -355,6 +361,7 @@ public:
         CallInst *replacement = at.CreateCall(packed, {frame});
         replacement->setCallingConv(call->getCallingConv());
         replacement->setDebugLoc(call->getDebugLoc());
+        at.CreateLifetimeEnd(frame, bytes);
         call->replaceAllUsesWith(replacement);
         call->eraseFromParent();
       }
@@ -459,8 +466,10 @@ public:
         if (auto *call = dyn_cast<CallInst>(user)) calls.push_back(call);
       for (CallInst *call : calls) {
         IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
-        Value *slot = entry.CreateAlloca(resultType, nullptr, "ebpfos.result");
+        AllocaInst *slot = entry.CreateAlloca(resultType, nullptr, "ebpfos.result");
         IRBuilder<> at(call);
+        auto *bytes = at.getInt64(module.getDataLayout().getTypeAllocSize(resultType));
+        at.CreateLifetimeStart(slot, bytes);
         SmallVector<Value *, 8> arguments;
         for (Value *argument : call->args()) arguments.push_back(argument);
         arguments.push_back(slot);
@@ -471,6 +480,9 @@ public:
           Value *value = at.CreateLoad(resultType, slot);
           call->replaceAllUsesWith(value);
         }
+        // The aggregate has been loaded into SSA. No source operation can
+        // retain a pointer to this compiler-created result slot.
+        at.CreateLifetimeEnd(slot, bytes);
         call->eraseFromParent();
       }
       old->eraseFromParent();
