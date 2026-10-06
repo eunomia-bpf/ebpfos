@@ -7,7 +7,9 @@ are measured by the guest runner, never inferred from compiler outcomes.
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 import csv
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -30,10 +32,16 @@ def write_table(path, rows):
         writer.writerows(rows)
 
 
-def execute(argv, log, env=None, timeout=180):
-    with log.open('w') as errors:
-        result = subprocess.run(list(map(str, argv)), stdout=subprocess.PIPE, stderr=errors,
-                                text=True, env=env, timeout=timeout)
+def execute(argv, log, env=None, timeout=180, memory_heavy=False):
+    lock = Path('/workspaces/.agent-state/locks/kernel-build.lock')
+    if memory_heavy:
+        lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open('a+') if memory_heavy else nullcontext() as stream:
+        if memory_heavy:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+        with log.open('w') as errors:
+            result = subprocess.run(list(map(str, argv)), stdout=subprocess.PIPE, stderr=errors,
+                                    text=True, env=env, timeout=timeout)
     log.with_suffix('.stdout').write_text(result.stdout)
     result.check_returncode()
     return result.stdout
@@ -130,10 +138,11 @@ def extract(cfg, work, out):
                      *['-load-pass-plugin=' + plugin for plugin in step.get('plugins', [])],
                      '-passes=' + step['passes'], *step.get('args', []), source, '-o', target],
                     out / ('whole-' + str(index) + '.log'), {**env, **step.get('env', {})},
-                    cfg.get('extract_timeout', 900))
+                    cfg.get('extract_timeout', 900), memory_heavy=True)
             source = target
         common = [cfg['splitter'], '--input', source, '--out', units]
-        execute(common, out / 'inventory.log', timeout=cfg.get('extract_timeout', 900))
+        execute(common, out / 'inventory.log', timeout=cfg.get('extract_timeout', 900),
+                memory_heavy=True)
         rows = cohort_rows(cfg, units)
         selection = work / 'selection.txt'
         selection.write_text(''.join(row['id'] + '\n' for row in rows if row['id']))
@@ -144,7 +153,8 @@ def extract(cfg, work, out):
         non_sleeping = work / 'non-sleeping-functions.txt'
         if cfg.get('cut_authority') and cfg['program_type'] == 'TRACING':
             cut.extend(['--non-sleeping-functions', non_sleeping])
-        execute(cut, out / 'extract.log', timeout=cfg.get('extract_timeout', 900))
+        execute(cut, out / 'extract.log', timeout=cfg.get('extract_timeout', 900),
+                memory_heavy=True)
         def clear_units():
             for row in table(units / 'functions.tsv'):
                 if row['unit']:
@@ -164,7 +174,7 @@ def extract(cfg, work, out):
                 cut.extend(['--native-authority-report', authority])
                 execute(cut,
                         out / 'extract-authorized.log',
-                        timeout=cfg.get('extract_timeout', 900))
+                        timeout=cfg.get('extract_timeout', 900), memory_heavy=True)
         if cfg.get('provider_coverage'):
             if not cfg.get('cut_authority'):
                 raise ValueError('provider_coverage requires cut_authority')
@@ -177,7 +187,7 @@ def extract(cfg, work, out):
             cut.extend(['--provider-coverage', cfg['provider_coverage'],
                         '--provider-targets', targets])
             execute(cut, out / 'extract-provider.log',
-                    timeout=cfg.get('extract_timeout', 900))
+                    timeout=cfg.get('extract_timeout', 900), memory_heavy=True)
         if cfg.get('cut_authority'):
             # The first table authorizes the provisional cut. Source fallbacks
             # and provider bindings remove some of those imports, so emit the
