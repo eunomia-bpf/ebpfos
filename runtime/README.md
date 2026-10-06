@@ -7,6 +7,18 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`c850dcfc0`** skips empty per-CPU pointer-channel cleanup calls and
+exchanges. Nonempty channels still use atomic removal and stock destructor
+handling. The binding recipe, compiler entry format, lease/fault/step API and
+224-byte opaque storage are unchanged. Four-vCPU, 2-GiB KVM retains
+**985/1,031** signature models, balanced owned references and zero ordinary
+fallbacks under concurrent replacement. Complete pointer medians are
+**61.880/57.456 ns**, versus control **64.118/58.149 ns**; overlapping samples
+establish no speedup. No new BusyBox running gain is established.
+[S's measurements](../experiments/s-composed-perf/README.md#empty-pointer-channel-cleanup-2026-10-06)
+include the raw evidence and remaining 18 void-pointer, nine char-pointer
+and one pointer-to-pointer return exclusions.
+
 R / I: kernel **`a40256544`** and the C++ publisher extend the checked
 context backend to pointer-free integer aggregate results up to **16 bytes**
 on x86-64. The native model classifies the C BTF prototype; the native entry

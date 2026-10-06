@@ -44,7 +44,8 @@ INIT
 chmod +x "$work/root/init"
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc) | gzip -1 > "$work/initramfs.gz"
 set +e
-timeout 180 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G \
+flock /workspaces/.agent-state/locks/kvm.lock \
+timeout 180 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2G \
     -kernel "$image" -initrd "$work/initramfs.gz" \
     -append 'console=ttyS0 panic=-1 kunit.enable=0 clocksource=hpet' \
     -nographic -no-reboot > "$result/console.log" 2>&1

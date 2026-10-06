@@ -21,11 +21,13 @@ cp "$root/experiments/s-composed-perf/slot-bench.c" "$work/slot-bench.c"
 printf '%s\n' 'obj-y := slot-bench.o slot-original.o' \
     "ccflags-y := -I$root/experiments/s-composed-perf -I$source/kernel/ebpfos" \
     'CFLAGS_slot-original.o := -Debpfos_component_call_slot=s_slot_original_call -Debpfos_component_call_slot_rcu=s_slot_original_call_rcu' > "$work/Makefile"
-make -C "$source" O="$output" LLVM=1 M="$work" slot-bench.o > "$result/bootstrap-build.log" 2>&1
+flock /workspaces/.agent-state/locks/kernel-build.lock \
+make -C "$source" O="$output" LLVM=1 LD='ld.lld --threads=4' -j4 M="$work" slot-bench.o > "$result/bootstrap-build.log" 2>&1
 cp "$work/slot-bench.o" "$work/bridge-native.bc"
 # The bootstrap must contain every diagnostic definition, including newly
 # added aggregate types. Reuse this output directory and replace the image.
-make -C "$source" O="$output" LLVM=1 -j4 \
+flock /workspaces/.agent-state/locks/kernel-build.lock \
+make -C "$source" O="$output" LLVM=1 LD='ld.lld --threads=4' -j4 \
     KBUILD_VMLINUX_OBJS="built-in.a lib/lib.a arch/x86/lib/lib.a $work/slot-bench.o $work/slot-original.o" \
     bzImage > "$result/bootstrap-image-build.log" 2>&1
 objcopy --dump-section ".BTF=$work/bridge-bootstrap.btf" "$output/vmlinux" "$work/bridge-bootstrap-elf.tmp"
@@ -60,8 +62,10 @@ printf '%s\n' 'obj-y := slot-bench.o slot-original.o bridge-fixture.o' \
     "CFLAGS_slot-bench.o := -fpass-plugin=$compiler/route_entry.so -fpass-plugin=$compiler/route_binding.so" \
     "CFLAGS_bridge-fixture.o := $(cat "$work/bridge-flags")" > "$work/Makefile"
 export EBPFOS_ROUTE_EMIT=1 EBPFOS_ROUTE_TYPED_NATIVE=1
-make -C "$source" O="$output" LLVM=1 M="$work" slot-bench.o bridge-fixture.o > "$result/native-build.log" 2>&1
-make -C "$source" O="$output" LLVM=1 -j4 \
+flock /workspaces/.agent-state/locks/kernel-build.lock \
+make -C "$source" O="$output" LLVM=1 LD='ld.lld --threads=4' -j4 M="$work" slot-bench.o bridge-fixture.o > "$result/native-build.log" 2>&1
+flock /workspaces/.agent-state/locks/kernel-build.lock \
+make -C "$source" O="$output" LLVM=1 LD='ld.lld --threads=4' -j4 \
     KBUILD_VMLINUX_OBJS="built-in.a lib/lib.a arch/x86/lib/lib.a $work/slot-bench.o $work/slot-original.o $work/bridge-fixture.o" \
     bzImage > "$result/image-build.log" 2>&1
 cp "$output/arch/x86/boot/bzImage" "$work/bzImage"
@@ -126,7 +130,8 @@ INIT
 chmod +x "$work/root/init"
 (cd "$work/root" && find . -print0 | cpio --null -o --format=newc) | gzip -1 > "$work/initramfs.gz"
 set +e
-timeout 180 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G \
+flock /workspaces/.agent-state/locks/kvm.lock \
+timeout 180 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2G \
     -kernel "$work/bzImage" -initrd "$work/initramfs.gz" \
     -append 'console=ttyS0 panic=-1 kunit.enable=0 clocksource=hpet' \
     -nographic -no-reboot > "$result/console.log" 2>&1

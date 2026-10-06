@@ -17,6 +17,119 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Empty pointer-channel cleanup (2026-10-06)
+
+Kernel **`c850dcfc0`** removes cleanup calls and locked exchanges when the
+leased per-CPU pointer-result channel is already NULL. A caller-side
+`READ_ONCE` check keeps the empty path inline; nonempty observations still
+reach atomic take-and-clear and the stock kptr destructor. Capture, native
+type matching, reference transfer, fault status, epochs and invocation
+accounting are unchanged. Publication permits one program writer for these
+maps; the existing stock recursion guard and CPU hold cover the invocation.
+This is a generic cleanup rule, with no signature or function-name list.
+
+R/I use the published [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+unchanged. The earlier generalized slot, lease/fault API and two-register
+results are already in **`a40256544` / `4fb54da9`**; this optimization is not
+a prerequisite for rebuilding in slot form. Opaque storage remains 224 bytes
+on the measured S variant. The compiler publisher and provider objects are
+unchanged in this comparison.
+
+**Coverage:** the final four-vCPU KVM guest again accepts **985/1,031** native
+signature models from both guest and canonical BTF (**+0 this step**).
+All nine integer aggregate-return models remain covered. Of the original
+142 pointer-return models, 114 struct-pointer models are supported. Binary
+BTF analysis of the remaining 28 identifies **18 void pointers, nine char
+pointers and one pointer-to-pointer**. The stock struct-kptr channel cannot
+carry these; neither pointer-to-scalar conversion nor a fabricated struct
+type is used. Eighteen missing native FUNCs remain separate exclusions.
+Model coverage is not program admission or execution.
+
+**Complete pointer bridge, HPET ns/call:**
+
+| Phase / guest | Median | p10–p90 |
+| --- | ---: | ---: |
+| Control, 2 GiB A | 64.118 | 58.162–73.109 |
+| Control, 2 GiB B | 58.149 | 50.110–63.734 |
+| Exchange-only refinement A | 63.197 | 55.917–67.458 |
+| Exchange-only refinement B | 56.537 | 46.650–66.804 |
+| Final, caller-side check A | 61.880 | 50.810–68.907 |
+| Final, caller-side check B | 57.456 | 47.037–66.907 |
+
+The mean of the two control medians is **61.133 ns**, versus **59.668 ns**
+for the final image: observed **-1.465 ns (-2.4%)**. Distributions overlap;
+this establishes **no causal speedup**. The gap to the historical 13–14 ns
+in-program call remains. Every guest retains 31 paired slopes after two
+warmups, alternating native/compiled order and 16,384/32,768 calls, with
+eight checked sub-batches and HPET confirmed before and after. No negative
+slopes or scheduling tails are deleted. The first two controls used the
+earlier 3-GiB recipe before the new memory instruction arrived; they remain
+raw evidence but are excluded from this 2-GiB comparison.
+
+Each final generated-bridge guest passes **262 stock loads / three bound,
+composed and exercised diagnostics / 12,000 ordinary compiled comparisons /
+zero ordinary fallback / zero accepted load or binding failure / zero attach
+links**. Unbound/closed controls account for 7,000 intentional native calls.
+Drain, stale ESTALE rollback, rebind and exact old/new entry counts pass.
+Each of the scalar/packed/pointer timing providers has exactly 1,622,016
+entries. With two callers during 128 replacements per guest, final pointer
+calls are **20,107,000 / 20,631,000**, with exact entry counts and zero
+mismatch, fallback or active lease. Diagnostic fixtures are excluded from
+the full BusyBox count.
+
+The final stock suite passes **50 positive loads / seven expected verifier
+rejections**, borrowed/owned/NULL pointer identity, omitted capture/store,
+wrong-map faults, first-fault preservation, recapture and resumable results.
+All reference counts balance. Owned held-call drain is **204.282 ms**;
+native/context drains are **191.992 / 192.093 / 196.159 ms**, with the
+150-ms assertion unchanged. Three parallel 262,144-call checks have zero
+errors or active leases. Four aggregate diagnostics also remain composed
+and exercised, with eight component loads, 16,000 ordinary comparisons and
+zero ordinary fallback or accepted load/bind failure. Their two-register
+bridge costs **48.817 ns**; the expected ordinary FEXIT attach rejection
+remains EOPNOTSUPP, separate from accepted component bindings.
+
+**Same-image isolated stages, ns:** gate/epoch **8.423**, accounting
+**11.566**, callbacks indirect/direct **6.302/4.885**, step scope **5.645**,
+held JIT **6.279**. These separate loops are **not additive attribution**;
+call-site transfer, native argument marshalling and return are not separately
+isolated. Complete tiny global/context leases cost **28.118/43.495 ns**;
+direct raw/context slots **30.897/42.242 ns**. Tiny native/linked controls
+**4.462/5.472 ns** use a different body from the historical 13–14 ns target.
+
+**Main result, latest completed full round cited:** R still reports
+**764 built / 23 admitted and bound / 21 exercised and clean running**,
+5,242 compiled calls, zero accepted reload/binding failures, zero counted
+fallbacks and identical BusyBox stdout on the frozen 990-function image.
+This S change establishes **+0 measured BusyBox gain**. M2 has published a
+new 1,017-function a402 pin; its composition is pending and is not substituted
+for that completed oracle. [Full result](../../runtime/NATIVE-COHORT.md#latest-completed-round-provider-hints-2026-10-05),
+raw `results/r-unified-636e-providers-20261005.tar.gz`.
+
+The final image is S's retained Linux 7.1.8 / LLVM 18.1.3 / Os / full-LTO
+variant, **#99**, four vCPUs and **2 GiB KVM**, SHA-256
+`4a90a7508df04908cae9ef42dd594f94733212b7278fb96fc7dde3f5a81d883e`.
+The actual instruction-checker hash remains
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`;
+BTF decoder hash remains
+`db9c592319fb81eb2d3cce8401db165c5fdaa4ba45e0b3f7bc5b1edb7d06fce0`.
+This variant excludes other lanes' later shared changes; the actual source
+hashes and difference from the shared checker are retained. No verifier
+semantics or budget changed. Intermediate #98 and all control logs remain
+available. The initial unlocked build was interrupted before a new image
+appeared; later builds hold the shared kernel-build lock, use four make jobs
+and four linker threads. All subsequent guests hold the shared KVM lock with
+2 GiB. The four active S guest harnesses now enforce these limits, and the
+bridge harness also serializes its kernel builds. Host BTF-report failures
+and corrected reports are retained as diagnostics, not execution proof.
+
+Raw evidence: **`results/s-empty-pointer-channel-20261006.tar.gz`**. One S
+source/build variant is reused; completed results are compressed, and images
+and IR remain outside results.
+The archive contains **132 files / 3,666,483 payload bytes**, SHA-256
+`ef402b29d639c61c3679499c49aaa45a410403bc97f25c0ac7133e229bfb62e0`.
+Every archived file was byte-verified before its expanded copy was removed.
+
 ### Two-register integer aggregate results (2026-10-05)
 
 Kernel **`a40256544`** extends the same x86-64 native model to aligned,
