@@ -1,6 +1,24 @@
 # Indirect-call lane
 
-Latest valid cut loader step (2026-10-04, Step 15): **867 compiled / 174
+**Current handoff (2026-10-06):** the global-variable BTF and native-address
+fixes are integrated in M2's matching **c850 /992-function** recipe. The
+latest completed lane full round (step 44, historical 990 cohort) is
+**764 compiled /21 admitted /21 bound /19 clean running**; its missing
+variable and indirect-address link failures are both **zero**. That paired
+step adds no admission or running gain. M2's latest completed separate
+recipe runs **21/990**; the fresh 992-source composition remains pending.
+
+A current-build snapshot opens **463/463** objects with pinned **libbpf
+v1.8** and finds all **669** extern-variable references in matching native
+BTF (**9,523 VAR /10 DATASEC**). The whole-program resolver reports
+**5,232 resolved /69 source-origin aliases /zero unavailable**. This is a
+partial host diagnostic, not a verifier or execution count; details and raw
+evidence are in step 46. The older M2 projected resolve rows are retained
+objects, not failures observed in this matching rebuild.
+
+## Historical pipeline results
+
+Latest valid cut loader step in the 2026-10-04 pipeline (Step 15): **867 compiled / 174
 admitted**, unchanged against its paired selection, on the pinned
 1,031-function cohort and matching-source registration image. Static-map
 first failures move **119 → 0**; bad native-data relocations are **68** and
@@ -2543,3 +2561,44 @@ no full-cohort extrapolation is made from these ten cases.
 Measured movement this test-only step: **compiled +0 /admitted +0 /clean
 running +0**. Latest completed lane full result remains **764 /21 /19**;
 the ten-case admission diagnostic is **10 built /0 admitted /uncomposed**.
+
+## Step 46 — current-image variable and address handoff
+
+M2's current matching **992-root** round includes the generic global-variable
+encoder, source-origin native-address resolver and ELF address-symbol binding.
+No additional kernel or compiler rule is needed for the original 297-variable
+or 44-address clusters. The current image contains **9,523 BTF VAR /10
+DATASEC**; the whole-program resolver records **5,232 targets resolved /69
+aliases /zero unavailable**. Current dispatch candidates remain **217 sites
+/141 roots**, **min 0 /median 15 /max 807**, split **15 static-key /97
+ops-field /105 type-only**. No candidate is excluded.
+
+An independent host snapshot examines the **623 completed build rows**:
+**463 emitted /99 codegen /48 entry /10 extract /three lower**, zero link
+failures. Using the canonical static **libbpf v1.8**, all **463 emitted
+objects open** without modification. Inspection of their original BTF before
+libbpf's normal extern-linkage normalization finds **669** variable references
+across **281** roots, **249** distinct names, and **zero missing VAR names**
+in the exact runtime image. All 463 object hashes remain unchanged. These
+are partial name-coverage and ELF-open checks, not stock admission, type
+compatibility or composed execution claims.
+
+The same diagnostic against the historical 5ed image (**236 VAR /one
+DATASEC**) reports **459 absent references /218 distinct absent names /198
+affected roots**. This positive control demonstrates that the diagnostic
+detects absent variables; the images and cohorts differ, so it is not a
+paired verifier or running comparison. The current full build remains
+M2's active round; no duplicate full build or additional guest was started.
+
+Raw diagnostic C source/binary, pinned BTF inputs, compiler source snapshots
+and configuration, commands, both full name-coverage reports, exact object
+hashes and native-address log are archived in
+`results/i-current-variables-20261006.tar.gz` (**24 hash-verified files /
+2,486,386 compressed bytes**). Completed owned diagnostic files are removed;
+one reused active build variant remains. No large IR or image was copied into
+results. Product-path Python/regex added or restored: **zero**.
+
+Measured movement for this diagnostic-only step: **compiled +0 /admitted
++0 /bound +0 /clean running +0**. Latest completed lane full count remains
+**764 /21 /21 /19**; matching 992-source admission and running counts are
+unmeasured until M2/R completes that round.
