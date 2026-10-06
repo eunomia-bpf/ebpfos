@@ -35,6 +35,8 @@ public:
   std::set<unsigned> functionSignatureTags;
   std::map<std::pair<unsigned,unsigned>,std::vector<unsigned>> wrappers;
   std::vector<unsigned> pointers;
+  std::map<unsigned,std::vector<unsigned>> recordPointers;
+  DenseMap<DIType *,unsigned> enclosingIds;
   ImageTypes(const char *path, const DataLayout &dl) : image(path), layout(dl) {
     if (!image.data) report_fatal_error(Twine(image.error));
     if (btf__pointer_size(image.data) != layout.getPointerSize(0))
@@ -55,6 +57,8 @@ public:
       if (btf_is_ptr(type) || btf_is_const(type) || btf_is_volatile(type) ||
           btf_is_restrict(type)) wrappers[{btf_kind(type),type->type}].push_back(id);
     }
+    for (unsigned id:pointers)
+      recordPointers[image.strip(image.type(id)->type)].push_back(id);
   }
   unsigned one(unsigned kind, StringRef name, uint64_t bits=0) {
     unsigned result=0;
@@ -118,7 +122,7 @@ public:
   }
   bool describes(unsigned id,DIType *source,
                  std::set<std::pair<unsigned,DIType *>> &seen,
-                 bool parameter=false) {
+                 bool parameter=false, bool exactTags=false) {
     if (!id)return !source;
     if (!source)return false;
     if (!seen.insert({id,source}).second)return true;
@@ -141,18 +145,18 @@ public:
               btf_is_volatile(type) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
           return qualifier && qualifier->getTag()==expected && self(self,type->type,qualifier->getBaseType());
         }
-        return describes(next,description,seen,parameter);
+        return describes(next,description,seen,parameter,exactTags);
       };
       auto sourceTags=pointerTags(derived);
       return pointee(pointee,native->type,derived->getBaseType()) &&
-          (tags==sourceTags || (parameter && sourceTags.empty()));
+          (tags==sourceTags || (parameter && !exactTags && sourceTags.empty()));
     }
     if (btf_is_typedef(native) || btf_is_const(native) || btf_is_volatile(native) || btf_is_restrict(native)) {
       unsigned expected=btf_is_typedef(native) ? dwarf::DW_TAG_typedef :
           btf_is_const(native) ? dwarf::DW_TAG_const_type :
           btf_is_volatile(native) ? dwarf::DW_TAG_volatile_type : dwarf::DW_TAG_restrict_type;
       return derived && tag==expected && (!btf_is_typedef(native) || source->getName()==image.name(id)) &&
-          describes(native->type,derived->getBaseType(),seen,parameter);
+          describes(native->type,derived->getBaseType(),seen,parameter,exactTags);
     }
     if (btf_is_struct(native) || btf_is_union(native) || btf_is_fwd(native)) {
       bool isUnion=btf_is_union(native) || (btf_is_fwd(native) && btf_kflag(native));
@@ -176,7 +180,7 @@ public:
         if (member->getName()!=btf__name_by_offset(image.data,field.name_off) ||
             member->getOffsetInBits()!=btf_member_bit_offset(native,i) || size<0 ||
             member->getSizeInBits()!=(bits ? bits : uint64_t(size)*8) ||
-            !describes(field.type,member->getBaseType(),seen,parameter))return false;
+            !describes(field.type,member->getBaseType(),seen,parameter,exactTags))return false;
       }
       return true;
     }
@@ -187,7 +191,7 @@ public:
       if (parameters.size()!=btf_vlen(native)+1)return false;
       for (unsigned i=0;i<parameters.size();++i)
         if (!describes(i ? btf_params(native)[i-1].type : native->type,
-                       dyn_cast_or_null<DIType>(parameters[i]),seen,parameter))return false;
+                       dyn_cast_or_null<DIType>(parameters[i]),seen,parameter,exactTags))return false;
       return true;
     }
     if (btf_is_array(native)) {
@@ -199,7 +203,7 @@ public:
           !source->getSizeInBits() && !btf_array(native)->nelems;
       return count && (flexible || (count->getValue().isIntN(32) &&
           count->getZExtValue()==btf_array(native)->nelems)) &&
-          describes(btf_array(native)->type,array->getBaseType(),seen,parameter);
+          describes(btf_array(native)->type,array->getBaseType(),seen,parameter,exactTags);
     }
     if (btf_is_enum(native) || btf_is_enum64(native)) {
       auto *enumeration=dyn_cast<DICompositeType>(source);
@@ -219,6 +223,43 @@ public:
       return true;
     }
     return equivalent(fromDebug(source),id);
+  }
+  // A container view needs a complete, uniquely matched enclosing record.
+  // Nested forward declarations carry no fields to contradict native BTF;
+  // all present fields, qualifiers and pointer tags must still match. This
+  // describes storage only and never grants pointer trust or write authority.
+  unsigned enclosingRecord(DIType *source) {
+    auto cached=enclosingIds.find(source);
+    if(cached!=enclosingIds.end())return cached->second;
+    enclosingIds[source]=0;
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(source);
+    if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+        pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return 0;
+    DIType *target=pointer->getBaseType();
+    while(auto *qualifier=dyn_cast_or_null<DIDerivedType>(target)) {
+      unsigned tag=qualifier->getTag();
+      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)return 0;
+      target=qualifier->getBaseType();
+    }
+    auto *record=dyn_cast_or_null<DICompositeType>(target);
+    if(!record || record->isForwardDecl() || !record->getSizeInBits() ||
+        record->getTag()!=dwarf::DW_TAG_structure_type)return 0;
+    unsigned result=0;
+    for(unsigned id:image.find(BTF_KIND_STRUCT,record->getName())) {
+      auto found=recordPointers.find(id);
+      if(found==recordPointers.end())continue;
+      bool matched=false;
+      for(unsigned native:found->second) {
+        std::set<std::pair<unsigned,DIType *>> seen;
+        matched |= describes(native,source,seen,true,true);
+      }
+      if(!matched)continue;
+      if(result)return 0;
+      result=id;
+    }
+    enclosingIds[source]=result;
+    return result;
   }
   // LLVM attaches BTF type tags to the pointer, while native BTF nests them
   // among pointee qualifiers. Compare both representations without dropping
