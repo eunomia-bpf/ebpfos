@@ -11,8 +11,6 @@ import shutil
 import subprocess
 import sys
 
-from resource_lock import shared_lock
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -31,7 +29,9 @@ def main():
     parser.add_argument('--object-archive', type=Path)
     parser.add_argument('--guest-timeout', type=float,
                         default=float(os.environ.get('UNIFIED_GUEST_TIMEOUT', 900)),
-                        help='QEMU deadline in seconds after acquiring the KVM lock')
+                        help='QEMU deadline in seconds')
+    parser.add_argument('--guest-memory', default=os.environ.get('UNIFIED_GUEST_MEMORY', '3072'),
+                        help='QEMU memory size passed to -m; no project maximum')
     parser.add_argument('--component', action='store_true',
                         help='load component FENTRY without the sleepable flag')
     parser.add_argument('--replay-guest', action='store_true',
@@ -112,16 +112,15 @@ def main():
         if archive.returncode or gzip.wait():
             raise RuntimeError('initramfs construction failed')
     command = ['qemu-system-x86_64', '-enable-kvm', '-machine', 'q35', '-cpu', 'host',
-               '-smp', '4', '-m', '2048',
+               '-smp', '4', '-m', args.guest_memory,
                '-kernel', str(image), '-initrd', str(initramfs),
                '-append', 'console=ttyS0 earlycon=uart,io,0x3f8,115200 '
                           'init=/init panic=-1 loglevel=4 nokaslr',
                '-nographic', '-no-reboot']
     (out / 'guest-command.json').write_text(json.dumps(command, indent=2) + '\n')
-    with shared_lock('kvm'):
-        with (out / 'guest-wire.log').open('w') as log:
-            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
-                                    timeout=args.guest_timeout)
+    with (out / 'guest-wire.log').open('w') as log:
+        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                                timeout=args.guest_timeout)
     (out / 'qemu-exit.txt').write_text(str(result.returncode) + '\n')
     record_guest(args, rows, built, candidates, work, out)
 
