@@ -2722,3 +2722,32 @@ Measured totals versus the previous completed **764 /23 /21** full oracle:
 different matching cohort/recipe. This validation and cleanup adds **+0 /+0
 /+0** attributable gain. Both assigned first-failure clusters are zero;
 the end-to-end running count remains **21**.
+
+## Step 49 — check the new matching pin's variable and address inputs
+
+M2 publishes **6531fb1b5 /1,006 executed functions**. A host libbpf **v1.8**
+inspection of that exact canonical ELF finds **9,517 VAR /10 DATASEC /20,540
+FUNC** records; `jiffies`, `init_mm` and `phys_base` retain VAR records.
+The existing C++ native-identity resolver, run under `kernel-build.lock`
+against the new matching ELF/whole-program IR/address table, reports
+**5,232 resolved /zero changed /zero unavailable**. No address candidate is
+removed and no product compiler or kernel change is needed for this check.
+
+M2's unchanged-object control on this image has **zero missing variables**;
+its sole missing extern is FUNC `pcpu_block_refresh_hint`, also absent from
+the host BTF inspection. That control uses older emitted objects and is not
+a matching-source rebuild. R's fresh current-C++ **1,006-function** production
+round is active; its composition count remains unmeasured. The latest full
+matching oracle is still **768 compiled /22 admitted /21 clean running**
+on the previous **992-function c850** cohort.
+
+Host diagnostic source/binaries, commands, canonical manifest, exact native
+identity output and M2 status snapshot are compressed in
+`results/i-pin-6531-20261006.tar.gz` (**12 hash-verified files /1,230,300
+compressed bytes**). No image or IR is copied into results. The owned scratch
+build and unpacked results are removed; no build or guest duplicates R's
+round. Product-path Python/regex added or restored: **zero**.
+
+Measured movement attributable to this host validation: **compiled +0
+/admitted +0 /clean running +0**. The end-to-end running count remains **21**;
+no new-pin execution gain is claimed.
