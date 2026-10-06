@@ -107,7 +107,7 @@ def main():
         if archive.returncode or gzip.wait():
             raise RuntimeError('initramfs construction failed')
     command = ['qemu-system-x86_64', '-enable-kvm', '-machine', 'q35', '-cpu', 'host',
-               '-smp', '4', '-m', '3072',
+               '-smp', '4', '-m', '2048',
                '-kernel', str(image), '-initrd', str(initramfs),
                '-append', 'console=ttyS0 earlycon=uart,io,0x3f8,115200 '
                           'init=/init panic=-1 loglevel=4 nokaslr',
