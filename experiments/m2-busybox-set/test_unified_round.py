@@ -398,8 +398,8 @@ class UnifiedReportTest(unittest.TestCase):
             "kernel btf_id 33754 is not a function": "kernel_btf_id_not_function",
             "recursive call from () to ()": "recursive_bpf_call",
             "too many different kernel function calls": "kernel_call_limit",
-            "18: (c3) r2 = atomic_fetch_add((u32 *)(r9 +52), r2)": "instruction_at_verifier_log_end",
-            "38: (63) *(u32 *)(r7 +132) = r1": "instruction_at_verifier_log_end",
+            "18: (c3) r2 = atomic_fetch_add((u32 *)(r9 +52), r2)": "atomic_at_verifier_log_end",
+            "38: (63) *(u32 *)(r7 +132) = r1": "store_at_verifier_log_end",
             "arg#0 reference type('UNKNOWN ') size cannot be determined: -22": "btf_argument_type_incomplete",
             "Global function entry() return value not void or scalar. Only those are supported.": "global_result_type_unsupported",
             "Arg#0 type STRUCT in entry() is not supported yet.": "global_argument_type_unsupported",
@@ -417,6 +417,24 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertIsNone(summary["running"])
         self.assertEqual(REPORT["load_failure"]("other_verifier_or_interleaved", "unknown diagnostic"),
                          ("load", "other_verifier_or_interleaved"))
+
+    def test_logged_write_endpoint_is_not_a_missing_program_exit(self):
+        messages = {
+            "12: (c3) r0 = atomic_cmpxchg((u32 *)(r6 +0), r0, r1)": "atomic_at_verifier_log_end",
+            "12: (db) r2 = atomic_fetch_add((u64 *)(r6 +0), r2)": "atomic_at_verifier_log_end",
+            "7: (73) *(u8 *)(r1 +0) = r2": "store_at_verifier_log_end",
+            "7: (72) *(u8 *)(r1 +0) = 0": "store_at_verifier_log_end",
+            "7: (79) r1 = *(u64 *)(r2 +0)": "instruction_at_verifier_log_end",
+            "7: (95) exit": "instruction_at_verifier_log_end",
+        }
+        for message, expected in messages.items():
+            with self.subTest(message=message):
+                self.assertEqual(REPORT["load_failure"]("other_verifier_or_interleaved", message),
+                                 ("load", expected))
+        # A genuine control-flow diagnostic retains its explicit class.
+        self.assertEqual(REPORT["load_failure"]("invalid_bpf_form",
+                                              "last insn is not an exit or jmp"),
+                         ("load", "invalid_bpf_form"))
 
     def test_host_open_stops_before_stock_load(self):
         rows = [row("opened"), row("rejected"), row("not_tested"),

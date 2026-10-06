@@ -26,9 +26,15 @@
   native BTF readonly pointer snapshots, prelude once, publish only on finish.
 - Writable tree pointers still need persistent typed authority; no fabricated
   write/trusted cast or resource scope crossing a yield.
-- Next: remaining opcode/context bindings and pointer/loop rejects in the
-  latest end-to-end round. U owns native-call permission; Q architecture.
-- Legacy exact IRQ rules retained pending native privileged differential;
-  no codegen progress is reported as new runtime execution.
-- Obsolete P variants retired; raw contains no large IR/images or removed
-  product Python generators. No Kbuild or source/IR regex generation.
+- New assigned 109 "terminal" cases are 39 atomic /70 store endpoints;
+  zero missing-exit diagnostics. Silent L1 field-write denials need authority.
+- Reporter distinguishes endpoints; 58 tests and complete KVM-log replay pass.
+- Raw: results/p-terminal-20261006.tar.gz; TERMINAL-ENDPOINTS.md.
+- Latest R: 768 compiled /22 admitted /20 running; this step changes 0/0/0.
+- 6531 matching rebuild pending; its retained-object projection is 758/22.
+- Earlier residue: BTF-less callback CLI and four runtime_shift_* sections;
+  results/p-rmw-20261006.tar.gz. Neither can be repaired by local exit changes.
+- Next: genuine loop/opcode rejects; writable continuations require typed L1
+  authority. U resolves native imports and runtime patch sections.
+- Legacy exact IRQ rules await native privileged differential; codegen is not execution.
+- Obsolete P variants retired; no large IR/images or removed generators in raw.

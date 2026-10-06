@@ -174,7 +174,17 @@ def load_failure(failure, detail):
             return "load", "recursive_bpf_call"
         if detail == "too many different kernel function calls":
             return "load", "kernel_call_limit"
-        if re.match(r"\d+: \([0-9a-f]{2}\) ", detail):
+        instruction = re.match(r"\d+: \(([0-9a-f]{2})\) ", detail)
+        if instruction:
+            # This is the last *logged* instruction, not the program's last
+            # instruction. In particular, the L1 field-access callback can
+            # deny a write without logging its cause. Keep that uncertainty;
+            # a store/atomic endpoint is not a missing-exit diagnostic.
+            opcode = int(instruction[1], 16)
+            if (opcode & 7) == 3 and (opcode & 0xe0) == 0xc0:
+                return "load", "atomic_at_verifier_log_end"
+            if (opcode & 7) in (2, 3):
+                return "load", "store_at_verifier_log_end"
             return "load", "instruction_at_verifier_log_end"
         if re.match(r"arg#\d+ reference type\(", detail) and "size cannot be determined" in detail:
             return "load", "btf_argument_type_incomplete"
