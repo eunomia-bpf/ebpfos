@@ -2,78 +2,52 @@
 
 ## Verifier-native form
 
-An enclosing struct can embed a native record through a union. Follow the
-exact native storage path and constant member offset, validate the complete
-storage graph and emit an untrusted struct read view. The existing
-[C++ container pass](../../tools/componentizer/btf_container_pass.cpp)
-supports this subset. The stock readonly cast takes a **struct or void** ID;
-a union ID is not itself an accepted cast target.
+Recover source-selected alternatives through exact BTF/LLVM storage paths
+and live type versions. A struct embedded through a union can have an
+enclosing read view; stock readonly casts accept struct/void IDs, not union
+IDs. The untrusted view supplies no allocation, lifetime or write authority.
 
-A union's storage layout does not identify its active alternative. Pointer
-propagation must require a proven source-selected alternative and its full
-pointer width, qualifiers and lifetime; overlapping integer/pointer members
-must not collapse into a guessed pointer type. For integer reads, preserve
-the source storage-unit load and bit pattern even if the union also contains
-a pointer, and let the stock verifier check the native enclosing field.
-A whole-width scalar-storage predicate separated from pointer inference is
-a possible compiler design, not an implemented or verified rollout here.
-The unverified draft of that predicate was reverted at the phase switch.
+A storage layout does not select an active alternative. Pointer propagation
+requires the discriminator, full pointer width, qualifiers and lifetime on
+every path. Overlapping pointer/integer members cannot become guessed
+pointers. Integer union reads preserve their storage-width bit patterns and
+establish no pointer provenance. General scalar-union recovery is unproven.
 
-For bitfields, LLVM emits the original storage-unit load, shift/mask and
-signed or unsigned extension using exact target endian/layout information.
-BTF member bit offset/width and LLVM DI bitfield layout must agree. Preserve
-volatile accesses and source access width; do not split an atomic or packed
-storage unit into independent reads. Bitfield writes require a matching
-read-modify-write operation and field ownership, not a relaxed read rule.
+Bitfields retain source storage-unit loads, endian offsets, masks, shifts,
+signedness and extensions. BTF and LLVM bitfield layouts must agree.
+Preserve volatile widths and tearing; do not split atomic/packed loads.
+Writes need equivalent read-modify-write, field ownership and synchronization.
 
-## Compiler and L1
+## Compiler and runtime responsibilities
 
-LLVM chooses only source-proven views, retains discriminant control flow
-and lowered storage operations, and keeps pointer facts separate from raw
-union bits. It must carry these facts before optimizations erase the source
-alternative. libbpf provides exact native BTF, including bitfield offsets.
-L1 supplies ordinary typed entries, epochs and any actual atomic effect
-service selected by generic MC/KOperation lowering. No union-specific kernel
-access hook or verifier change is required for reads that stock BTF permits.
-U's authority/effect designs are required for stores and references.
+C++ passes preserve alternative selection and distinguish raw bits from
+pointer facts. libbpf's C API provides exact BTF offsets and widths. Owners
+construct objects and implement transitions/updates through compiled
+exports. The compiled runtime supplies typed linking and version migration;
+machine instructions without BPF forms use single-opcode KOperations.
+No special union-access service or verifier rule is proposed.
 
 ## Soundness and limits
 
-An enclosing view changes no numerical address and must agree with the
-native allocation and layout. Union reinterpretation must preserve the
-source bytes rather than assume inactive storage is a different allocation.
-Bit extraction uses the same storage width, endian offset, signedness and
-mask. Load/store ordering, tearing and concurrent updates must match the
-source operation.
+Views preserve addresses and source storage bytes. Extraction preserves
+width, offset and signedness. Transitions and updates preserve ordering,
+lifetime and atomicity. Layout compatibility cannot validate an inactive
+pointer alternative.
 
-Padding/spanning accesses, partial pointer reads, ambiguous pointer
-alternatives, packed/unaligned accesses, atomics, inactive-member lifetime,
-unknown discriminator, write authority and native imported-call permission
-remain limits. A bitfield-backed flag read is not proof of arbitrary union
-pointer recovery. The preceding 6531 union-embedding run cleared a page/folio
-read error but admitted **zero** additional functions; advancing the first
-error is not a successful idiom pilot.
+Padding/spanning accesses, packed/unaligned fields, partial pointers,
+missing discriminants, atomics, alternative lifetimes and stores remain
+obligations. A bitfield reader does not prove union pointer recovery;
+clearing one verifier error does not prove a closure.
 
-## Real pilots
+## Closure pilots
 
-`free_vmap_area_rb_augment_cb_rotate` combines a container view and scalar/
-pointer union overlap; `free_tail_page_prepare` combines page/folio union
-storage, writes and native calls; `tracefs_d_revalidate` reads the
-`eventfs_inode::is_freed` bitfield. All are current-cohort targets. They must
-be distinguished in reporting: a successful bitfield read alone does not
-prove the two union/container cases. Results: [pilot status](README.md).
+`tracefs_d_revalidate` is a real bitfield-read candidate needing its full
+closure and valid eventfs fixture. Select a second small real bitfield
+reader. `can_vma_merge_left`/`can_vma_merge_right` are potential integer-union
+candidates, subject to checking actual fields and complete helper closures.
+Containing a union/bitfield that a function never reads does not count.
 
-**Pilot result: 3 built / 1 admitted / 0 running.** The admitted bitfield
-reader is unbound; the union/container cases retain enclosing-access failures.
-No complete union/bitfield pilot has passed.
-
-## First in-place bitfield reader
-
-The same original `tracefs_d_revalidate` body is now freshly admitted and
-bound on an isolated matching-source image. It receives **3,552** compiled
-calls in the focused tracefs workload, with zero fallbacks and native-equal
-output in four-vCPU KVM. The default BusyBox workload leaves it uncalled.
-This is **one** successful bitfield reader, below the required two or three
-real pilots. The two union/container cases remain unproven; there is no
-union pointer, bitfield write or general rollout claim.
-[Execution evidence](../../experiments/v-verifier/LIST-PREDICATE-PILOTS.md).
+`free_vmap_area_rb_augment_cb_rotate` and `free_tail_page_prepare` remain
+larger union/container candidates with additional effects. Compare bytes,
+identities and state with the separate native oracle. No paired closure
+proof exists yet. [Status](../../experiments/v-verifier/STATUS.md).

@@ -2,73 +2,52 @@
 
 ## Verifier-native form
 
-Import a native per-CPU VAR as an extern `.ksyms` object, retaining the
-source per-CPU storage convention and exact-image BTF. Libbpf relocation and
-the stock verifier establish `PTR_TO_BTF_ID | MEM_PERCPU`; an ordinary
-integer address or `bpf_rdonly_cast` cannot manufacture this flag.
+A per-CPU object needs genuine per-CPU provenance, such as stock
+`PTR_TO_BTF_ID | MEM_PERCPU`. An integer address or read cast cannot create
+that kind. Storage type, extent and version belong to its owner.
 
-For current-CPU addressing emit `bpf_this_cpu_ptr` (helper 154). For an
-explicit CPU emit `bpf_per_cpu_ptr` (153), retaining its nullable result and
-source CPU-validity conditions. These helpers remove the per-CPU flag for
-one CPU instance and return readonly memory or a BTF pointer with the native
-storage size/type. A pointer-valued VAR is a *slot*: load the slot before
-using its pointee. Do not mistake its address for the loaded object.
+Stock `bpf_this_cpu_ptr` and `bpf_per_cpu_ptr` describe CPU-selection
+contracts. Selection returns one instance's read-only memory/BTF view;
+explicit selection retains nullability and source CPU-validity conditions.
+Load pointer-valued slots before using their pointees.
 
-The existing C++ [GS operand lowering](../../tools/componentizer/plan/asm_lifter.h)
-and [native per-CPU storage analysis](../../tools/componentizer/btf_storage_types.h)
-implement the named-global current-CPU subset. The helper arguments and
-return kinds are defined in [kernel helpers](../../kernel/kernel/bpf/helpers.c);
-`MEM_PERCPU` prohibits direct access before CPU-instance selection in the
-[stock verifier](../../kernel/kernel/bpf/verifier.c).
+End-state allocations and selection are compiled owner exports. Their
+representation must retain the same extent, CPU-instance and context facts.
+A Linux `.ksyms` object is not an implementation of component-owned storage.
+If an export cannot preserve the stock kind, the design is unresolved;
+an annotation or scalar conversion cannot supply the missing provenance.
 
-## Compiler and L1
+## Compiler and runtime responsibilities
 
-LLVM retains section/BTF provenance, lifts GS operands through LLVM MC,
-emits the CPU-selection helper and exact field accesses, and preserves the
-source integer/pointer storage distinction. Dynamic per-CPU pointers must
-already have verifier-recognized provenance; no numeric address fallback is
-a replacement. Explicit CPU indices, offsets, size and nullability remain
-visible to the verifier.
+LLVM MC lifts GS operands. C++ passes retain storage provenance, CPU index,
+access width, NULL branches and slot loads. Selection and accesses remain
+in the source context, preserving preemption/interrupt state, migration
+exclusion and atomicity. Re-entry cannot switch instance halfway through
+an operation.
 
-L1 executes a non-sleeping component on the selected CPU through its entry
-and epoch lease. It must preserve the native caller's interrupt/preemption
-context used by context-sensitive operations. Migration prevention is
-necessary across CPU selection and access. Source operations requiring
-interrupt exclusion or atomic this-CPU updates need U's matching effect
-contract; migration prevention alone is insufficient. Added entry bookkeeping
-must not change the value of a source preemption-state query.
+The owner implements allocation, initialization and lifetime as compiled
+exports. The compiled runtime supplies context-typed entries, epochs and
+same-CPU re-entry. CPU-local machine operations without BPF meanings use
+single-opcode KOperations. A code epoch alone prevents neither migration
+nor unauthorized field writes.
 
 ## Soundness and limits
 
-The relocated VAR denotes the same native per-CPU allocation. CPU selection
-returns the same instance as the source GS/per-CPU operation; typed field
-access has the same native offset and width. This argument assumes the
-source execution context and helper/access stay on that CPU. No copying or
-snapshot of the whole per-CPU object is introduced.
+Select the same source CPU instance at the same execution point, with the
+same width and ordering. Do not copy whole objects per call. An invalid-CPU
+NULL cannot replace an operation requiring a valid CPU. Added bookkeeping
+must not change a source preemption query.
 
-The implemented pilot subset is named-global current-CPU **reads**. Stores,
-atomic operations, mutable returned pointers, CPU migration across steps,
-unknown explicit CPU indices and arbitrary scalarized per-CPU pointers are
-not covered by these pilots. Readonly helper results do not authorize native
-writes. An added null return for an invalid CPU cannot silently replace a
-source operation whose contract required a valid CPU.
+Writes, atomics, explicit-index bounds, instance escape, migration across
+steps and scalarized addresses need separate proofs. Read-only selection
+does not grant mutable access. Stock kinds alone do not establish an
+all-eBPF allocator/export implementation.
 
-## Real pilots
+## Closure pilots
 
-`irq_fpu_usable` reads per-CPU preemption/FPU state; `rcu_is_cpu_rrupt_from_idle`
-reads per-CPU context-tracking counters. Both belong to the current cohort.
-The latter's name does not make it an RCU-pointer pilot: its relevant idiom
-is current-CPU storage. A completed pilot must show helper 154 in each
-emitted object, stock admission, native replacement calls and identical
-BusyBox output in four-vCPU KVM. Results: [pilot status](README.md).
-
-## Completed pilot evidence
-
-On the isolated matching-source **2d3e88d9f** runtime variant, both freshly
-compiled bodies are stock admitted, published, bound and exercised in
-four-vCPU KVM. `irq_fpu_usable` receives **1** compiled call;
-`rcu_is_cpu_rrupt_from_idle` receives **48**; **zero fallbacks**, native-equal
-BusyBox output and first divergence **−1**. Emitted helper-154 counts are
-**3** and **2**, respectively. The source-valid current-CPU read subset
-passes these pilots; CPU-indexed reads, writes and atomic updates remain
-unproven. [Full report and limits](../../experiments/v-verifier/TYPE-IDIOM-PILOTS.md).
+`irq_fpu_usable` and `rcu_is_cpu_rrupt_from_idle` are cohort candidates.
+Their complete closures need controlled context inputs from compiled
+exports, runs on each of four vCPUs, and a separate native oracle under
+equal context. The latter reads counters, not RCU pointer lifetime.
+No end-state closure proof is claimed yet.
+[Status](../../experiments/v-verifier/STATUS.md).
