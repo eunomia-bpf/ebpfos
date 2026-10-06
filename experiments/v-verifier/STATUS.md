@@ -1,5 +1,22 @@
 # Verifier rejection lane, 2026-10-06
 
+## Native pointer joins on 6531 (2026-10-06)
+
+`7c3965fe` extends the experimental C++ LLVM/libbpf read consumer through
+PHI/select joins whose native pointer origins all agree. Host structural
+checks and 2,000 native differentials pass, including null guards and actual
+null-join exclusion. Fresh paired replay compiles all 84 scalar targets;
+both arms rewrite 44 reads in 12 roots, with **zero additional eligible joins**.
+All 84 paired objects are byte-identical. Both full stock KVM loads remain
+**790/22**, classes **126/43/599**, with no paired diagnostic changes;
+**zero target functions move past load**. Default recipe unchanged.
+Composition: **22 bound / 21 clean running / 4,839 calls / zero fallbacks**,
+native-equal BusyBox output; admitted objects are unchanged reused objects.
+Both full form audits are clean. [Report](BTF-POINTER-JOINS.md),
+[complete table](btf-pointer-merges-6531-20261006.tsv).
+Raw: `results/v-pointer-merges-6531-20261006.tar.gz`.
+**End counts: 22 accepted, classes 126/43/599; 21 clean composed; V gain 0.**
+
 ## Enclosing-record reads on 6531 (2026-10-06)
 
 Experimental C++ LLVM/libbpf pass `4273e859` recovers 38 reads in 14 residual
