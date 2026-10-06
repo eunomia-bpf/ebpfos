@@ -21,6 +21,7 @@ int s_slot_original_call(struct ebpfos_executor_root_slot *, u64,
 #include "slot-bench.h"
 #include "slot-body.h"
 #include "executor_root.h"
+#include "invocation.h"
 #include "step_scope.h"
 
 /* Exercise the actual L1 counter API at boundaries that a practical call
@@ -33,6 +34,7 @@ static int accounting_limits(void)
     const u64 entry_max = (1ULL << 47) - 1;
     const u64 sequences[] = {0, 1, entry_max - 1, entry_max};
     u32 retired, sequence, active;
+    u32 private_exits = 0;
 
     if (ebpfos_binding_invocation_enter(NULL) != -EINVAL) return -EUCLEAN;
     for (retired = 0; retired < 2; retired++)
@@ -55,6 +57,17 @@ static int accounting_limits(void)
                     if (atomic64_read(&binding.invocation_state) != old + (1ULL << 16))
                         return -EUCLEAN;
                 }
+                /* The private release must preserve both high fields at
+                 * every positive active count, including retired bindings.
+                 * No live binding is modified by these synthetic limits.
+                 */
+                if (active) {
+                    atomic64_set(&binding.invocation_state, old);
+                    ebpfos_binding_release_invocation(&binding);
+                    if (atomic64_read(&binding.invocation_state) != old - 1)
+                        return -EUCLEAN;
+                    ++private_exits;
+                }
                 cond_resched();
             }
     atomic64_set(&binding.invocation_state, (entry_max << 16) | U16_MAX);
@@ -63,6 +76,8 @@ static int accounting_limits(void)
         binding.retirement_snapshot != (entry_max << 16 | U16_MAX) ||
         ebpfos_binding_invocation_enter(&binding) != -ESHUTDOWN)
         return -EUCLEAN;
+    pr_info("S_SLOT_PRIVATE_EXIT_LIMITS_PASS states=%u entry_field=preserved retirement_bit=preserved active_decrement=1\n",
+            private_exits);
     return 0;
 }
 
@@ -536,7 +551,7 @@ static int slot_stage(struct ebpfos_executor_root_slot *slot,
         }
         case S_SLOT_STAGE_ACCOUNTING:
             error = ebpfos_binding_invocation_enter(binding);
-            if (!error) atomic64_dec_return(&binding->invocation_state);
+            if (!error) ebpfos_binding_release_invocation(binding);
             result = !error;
             break;
         case S_SLOT_STAGE_STEPS:

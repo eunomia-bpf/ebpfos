@@ -7,6 +7,31 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`0b5468d5b`** uses the stock fully ordered
+`atomic64_dec_and_test()` in paired private invocation exits. x86 avoids the
+unused whole-word fetch and emits LOCK DEC; typed exit/raw slot shrink by
+**eight bytes each**. Acquisition, public defensive exits, epochs, retirement,
+stock callbacks, pointer authority, faults, retained steps, drain and rollback
+keep their existing behavior. The real C signature, compiler binding/fault
+recipe below and BTF call/scope/role sizes **192/128/88 bytes** are unchanged.
+
+Nine locked four-vCPU/2-GiB KVM guests pass, including **524,288 public /
+524,280 private packed-count states**,50 positive stock loads,seven expected
+stock rejections and **146,393,000** exact candidate concurrent replacement
+calls with zero ordinary fallback/mismatch. Model coverage remains
+**985/1,031**, with18 missing native FUNCs and28 unsupported nonstruct pointer
+returns. Repeated scalar/packed/pointer bridge costs move
+**28.147/52.342/50.037 ->27.699/56.050/52.357 ns**; accounting
+**11.141 ->11.384 ns**. Packed calls are slower in both comparisons;
+**no speedup is established**, and the13–14 ns target remains unmet.
+
+Latest matching BusyBox is R's **1,020-root/e8e943776/C++5bc8fbae/native
+recipe5d58047e** round: **839 built /26 admitted and bound /23 clean exercised /
+5,296 compiled calls /zero accepted reload-bind failure /zero counted fallback /
+identical stdout**. M2 adopted the same evidence; this S step's gain is
+**0/0/0**, with no BusyBox run on the new candidate image claimed.
+[Full costs, correctness and raw evidence](../experiments/s-composed-perf/README.md#smaller-fully-ordered-private-exit-2026-10-06).
+
 Kernel **`2d3e88d9f`** binds the checked result channel's immutable kptr
 ownership class at publication and copies it into each selected call scope.
 Capture and cleanup avoid repeated map-record type reads while retaining

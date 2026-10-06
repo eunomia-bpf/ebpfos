@@ -17,6 +17,131 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Smaller fully ordered private exit (2026-10-06)
+
+Kernel **`0b5468d5b`** shares the paired private invocation release and uses
+stock **`atomic64_dec_and_test()`**, whose API guarantees full ordering on
+all architectures. The unused Boolean is discarded; x86 emits **LOCK DEC**
+instead of loading -1 and issuing LOCK XADD for an unused whole-word result.
+Typed exit shrinks **252 ->244 bytes**, the raw slot **1,121 ->1,113 bytes**;
+typed entry stays 807 bytes. This is a code-size reduction, **not an established
+call-cost improvement**. The unordered nonreturning atomic decrement is not
+used. This differs from the earlier rejected nonreturning decrement plus
+explicit barrier experiment.
+
+A successful private enter owns one active count through all retained steps.
+Other paired exits cannot consume that count. Retirement changes the high
+retirement bit; subtracting one at positive active count cannot borrow into
+the cumulative entry field. The public API keeps its defensive zero-count
+check. The candidate does not change acquisition, count limits, retirement
+retry, stock recursion/statistics, RCU epochs, pointer authority, fault cleanup,
+drain or rollback. This ordering follows the stock atomic API contract; the
+bounded KVM checks below do not prove memory ordering or every schedule.
+
+Nine sequential locked **four-vCPU /2-GiB** KVM guests completed with
+Linux7.1.8 /LLVM18.1.3. Candidate **#124** passes **50 positive stock loads /
+seven expected stock rejections**, borrowed/owned/NULL pointer results,
+omitted capture/store, recapture, wrong-channel/first-fault, retained steps,
+recursion, enabled statistics, drain and stale rollback. The fixture checks
+**524,288 public accounting states** and, using the actual private helper,
+**524,280 positive active-count states** across four entry-sequence boundaries
+and both retirement states. Each checks the complete resulting packed word;
+no live binding is modified. The new private marker comes from the candidate
+kernel, after the assertions succeed. Three four-worker **262,144-call**
+checks pass with zero remaining active calls or errors.
+
+Each generated-bridge guest has **four composed/exercised diagnostic providers /
+17,000 ordinary compiled calls /zero ordinary fallback /zero load-bind failure /
+zero mismatch /8,000 intentional closed-unbound fallbacks /zero attach links**.
+Each timed backend has **12,976,128 exact entries**. Drain/resume and stale
+rollback pass. Candidate concurrent replacement checks, each with 128
+replacements and two callers, total **49,387,000 +21,926,000 =71,313,000**
+calls first and **50,953,000 +24,127,000 =75,080,000** on repeat:
+**146,393,000 exact candidate calls**, zero fallback/mismatch/remaining active.
+
+| Complete compiler bridge, HPET ns/call | Control #123 | Candidate #124 | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Scalar | 27.854 | 32.032 | 28.147 | 27.699 |
+| Packed aggregate | 52.657 | 55.374 | 52.342 | 56.050 |
+| Struct-pointer return | 51.100 | 51.922 | 50.037 | 52.357 |
+| Native scalar oracle | 5.295 | 2.856 | 5.110 | 5.070 |
+| Native packed oracle | 12.196 | 12.171 | 12.784 | 12.466 |
+| Native pointer oracle | 4.741 | 6.139 | 5.675 | 6.196 |
+
+First compiled movements are **+4.178/+2.717/+0.822 ns**; repeated movements
+**-0.448/+3.708/+2.320 ns**. Packed aggregate is slower in both comparisons;
+repeated p10–p90 **50.418–55.551 ->53.406–57.787 ns**. Scalar repeated ranges
+are **25.993–33.288 ->26.356–30.072**, pointer **38.303–63.808 ->49.527–55.568**.
+Absolute large-batch compiled medians are **34.613/59.751/57.542 ->
+36.403/62.661/58.831 ns** first and **35.088/60.036/57.738 ->
+34.848/61.919/57.988 ns** on repeat. No speedup is established; these calls
+still exceed the historical **13–14 ns** in-program target. The tiny linked
+diagnostic below uses a different body and is not a new measurement of that
+historical target.
+
+| Isolated operation, HPET ns/call | Control | Candidate | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Gate and lease | 10.155 | 9.796 | 9.410 | 9.758 |
+| Public acquire plus private release | 10.627 | 11.870 | 11.141 | 11.384 |
+| Indirect/direct stock callbacks | 4.502/5.622 | 4.563/5.246 | 4.442/5.774 | 4.696/4.771 |
+| Step scope | 5.354 | 5.085 | 4.855 | 4.519 |
+| JIT entry/body/return | 4.379 | 4.391 | 4.999 | 4.945 |
+| Complete global/context native lease | 23.854/39.592 | 23.070/39.400 | 23.006/39.596 | 23.230/40.388 |
+| Global/context lease with argument API | 23.733/38.941 | 22.460/39.110 | 22.244/38.507 | 23.405/39.368 |
+| Native raw/checked-context slot | 28.418/40.940 | 26.794/40.596 | 26.576/39.080 | 26.981/38.099 |
+| Tiny native/linked diagnostic | 6.243/5.783 | 6.501/5.375 | 6.332/5.210 | 6.683/6.708 |
+
+These stages are **nonadditive**, not a sum accounting for a full call.
+Accounting includes its public out-of-line acquire. Jump, argument marshalling
+and return are included in complete calls, not separately timed. All retained
+pairs, negative slopes, raw sub-batches and clock warnings remain in the
+archive. HPET remains selected; samples use 64 sub-batches, paired
+131,072/262,144 calls, two warmups and 31 retained pairs. Repeated accounting
+p10–p90 **9.301–12.750 ->8.800–13.206 ns** overlaps; eliminating the unused
+fetch result has not removed the cost of the locked memory operation.
+
+R/I's [typed-export binding, lease and fault recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+is unchanged. The compiler emits the real C signature, selects an immutable
+bound slot, calls its entry under the matching lease and always completes
+exit/re-entry; no ftrace or attach link is on that call path. Call/scope/role
+sizes stay **192/128/88 bytes**, with unchanged member offsets. Guest and
+canonical model coverage stay **985/1,031**: **18 missing native FUNCs /
+28 unsupported nonstruct pointer returns** (18 void*, nine char*, one pointer
+to pointer). Coverage includes **114/142 struct-pointer returns and nine
+eligible integer aggregate returns**. This is signature-model coverage, not
+new admission or end-to-end execution.
+
+Latest matching BusyBox is R's completed **1,020-root /e8e943776 /
+C++5bc8fbae /native recipe5d58047e** round: **839 built /26 stock-admitted,
+reloaded, published and bound /23 exercised and clean running /5,296 compiled
+root calls /zero accepted reload-bind failure /zero counted fallback /
+identical stdout /divergence -1**. Matching image SHA-256 is
+`d7f5ac6dc266dac18220aa35b6faeb1b498530d456d9532e4c146adb699d2da9`,
+under `/workspaces/canonical/20261006-e8e943776/unified-5d58047e/`; raw
+`results/r-e8e-5bc8-20261006.tar.gz`. M2 adopted that same evidence in
+`b62cfe22`. This S runtime step adds **0 compiled /0 admitted-bound /0 running**;
+no BusyBox run on the new S candidate image is claimed. Root counts include
+background/control calls; private exports, native imports and workload
+compiled-call share are unmeasured. Bounded stdout equality is not a general
+semantic-equivalence or effect-rollback proof.
+
+Raw **`results/s-private-exit-20261006.tar.gz`**: **95 files /4,692,618 payload
+bytes /1,096,325 compressed bytes**, fully read back and byte-compared.
+SHA-256 **`5d544d737437e4886f8132706c4cdf61a6ed39a456ac042cb827ff830287d206`**.
+Control **#123** image:
+`667ee563c544f0d210bdcee58721b0b549857eef956891f061ded87b7764398a`;
+candidate **#124**:
+`2910500b52913084322e1d572a2bb00e79b63098a4889b4c7202d60071343c65`.
+Only the three L1 source changes and the accounting fixture were copied into
+the existing owned source/build. Config, stock verifier/BTF decoder hashes,
+four provider ELFs and seven C++ pass/BTF/IR hashes match controls. Native
+disassembly, layouts, build warnings, full logs, patches and `validation.json`
+are retained. One active build is reused; large images/IR stay outside results.
+Expanded results and temporary comparison images are removed after archive
+verification. The stock-image, guest-only bridge and stage commands below
+reproduce the execution; no deleted Python product generator is restored or
+called.
+
 ### Bind pointer-result ownership at publication (2026-10-06)
 
 Kernel **`2d3e88d9f`** binds the result channel's immutable stock kptr
