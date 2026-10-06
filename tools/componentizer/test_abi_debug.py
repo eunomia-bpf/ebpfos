@@ -56,6 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plugin", type=Path, required=True)
     parser.add_argument("--abi-plugin", type=Path, required=True)
+    parser.add_argument("--subprogram-plugin", type=Path)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="abi-debug-") as directory:
         out = Path(directory)
@@ -101,6 +102,7 @@ __attribute__((section("syscall"))) long entry(long x) {
         run('clang++', ROOT / 'tools/componentizer/test_abi_debug_ir.cpp',
             '-o', out / 'inspect-ir', *flags, '-Wl,-z,defs')
         run(out / 'inspect-ir', out / 'named.bc')
+        run(out / 'inspect-ir', out / 'control.bc', '--record-linkage')
         for name in ("control", "named", "twice"):
             run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj", out / (name + ".bc"),
                 "-o", out / (name + ".o"))
@@ -117,6 +119,22 @@ __attribute__((section("syscall"))) long entry(long x) {
         assert named[".BTF"][1] == twice[".BTF"][1]
         for name, (header, data) in control.items():
             if header[2] & 4: assert data == named[name][1]
+        if args.subprogram_plugin:
+            for source_name, target_name in (("control", "finalized"),
+                                             ("finalized", "finalized-twice")):
+                run("opt", "-load-pass-plugin=" + str(args.subprogram_plugin.resolve()),
+                    "-passes=ebpfos-component-subprograms,verify",
+                    out / (source_name + ".bc"), "-o", out / (target_name + ".bc"))
+                run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+                    out / (target_name + ".bc"), "-o", out / (target_name + ".o"))
+            run(out / 'inspect-ir', out / "finalized.bc")
+            finalized = sections((out / "finalized.o").read_bytes())[1]
+            assert function_linkages(out / "finalized.o")["original_global"] == 0
+            assert function_linkages(out / "finalized.o")["entry"] == 1
+            assert not missing_parameters(out / "finalized.o")
+            assert (out / "finalized.o").read_bytes() == (out / "finalized-twice.o").read_bytes()
+            for name, (header, data) in control.items():
+                if header[2] & 4: assert data == finalized[name][1]
         print("producer result argument named; private/global BTF matches callable visibility; idempotent; executable bytes unchanged")
 
 

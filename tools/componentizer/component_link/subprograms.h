@@ -6,6 +6,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include "parameter_debug.h"
+#include "../debug_linkage.h"
 
 namespace component_link {
 // LLVM private symbols may be omitted from ELF. Libbpf needs a FUNC symbol at
@@ -21,6 +22,7 @@ inline bool finalizeSubprograms(llvm::Module &module) {
       function.setLinkage(GlobalValue::InternalLinkage);
       changed = true;
     }
+    changed |= ebpfos::normalizeDebugLinkage(function);
     if (auto *scope = function.getSubprogram()) {
       changed |= normalizePrivateParameters(function);
       // ABI lowering can add a parameter to an existing debug signature. The
