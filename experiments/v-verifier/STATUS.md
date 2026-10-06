@@ -1,5 +1,25 @@
 # Verifier rejection lane, 2026-10-06
 
+## Duplicate native container records on 6531 (2026-10-06)
+
+`cdd06953` resolves duplicate enclosing-record BTF IDs only when their full
+native storage graphs, including nested layouts and tags, agree. Prototype
+and pointer identity rules are unchanged. Exact/recursive duplicate fixtures,
+layout/tag exclusions, existing regressions and 2,000 native differentials
+pass. All 39 remaining container targets compile in both arms; 16 additional
+reads change four executables. Four first container errors clear, but
+**zero additional functions pass load or run composed**. Their next failures
+are two native kfunc permissions and two logs ending at store instructions.
+Stock KVM: **790 built / 22 accepted**, candidate classes **65/45/658**,
+control **69/45/654**; residual container/scalar first failures **35/24**.
+Composition: unchanged **22 bound / 21 clean running / 4,643 compiled calls /
+zero fallbacks**, native-equal BusyBox output. Both full instruction-form
+audits are clean. Experimental read consumer remains opt-in.
+[Report](BTF-DUPLICATE-CONTAINERS.md),
+[complete table](btf-duplicate-containers-6531-20261006.tsv).
+Raw: `results/v-duplicate-containers-6531-20261006.tar.gz`.
+**End counts: 22 accepted, classes 65/45/658; 21 clean composed; V gain 0.**
+
 ## Inlined parameter container views on 6531 (2026-10-06)
 
 `e0b6ed10` considers an inlined callee's source parameter as a local enclosing
