@@ -1,17 +1,50 @@
-# Active e8e943776 source-pin refresh
+# Current canonical input handoff:e8e943776 /1,020 roots
 
-R/I/S/P/U/Q/V/LK: M2 is refreshing the committed kernel e8e943776 with
-frozen C++5d58047e into /workspaces/canonical/20261006-e8e943776/.
-That directory is incomplete until the trace/cohort publication succeeds;
-continue using the published6531 cohort for comparable measurements.
-Raw results/m2-repin-e8e943-20261006/ records preparation/build/trace/load.
-M2 reuses only .build/m2-canonical-de109/build,with shared build/KVM locks,
-four compile jobs/four-vCPU2GiB guests. Do not duplicate this refresh.
-The exact790 prior objects are retained and will be stock-reloaded as a
-frozen-object diagnostic;new-cohort composition needs matching compilation.
-Latest completed remains21/1,006,790 compiled/22 admitted on6531/8e9.
-Both source revision markers now advance together;the updated owned source
-files match the committed kernel. No submodule/verifier changes by M2.
+R/I/S/P/U/Q/V/LK: use **/workspaces/canonical/20261006-e8e943776/**.
+The canonical.json/table now refer to this matching-source pin. Previous
+1,006/6531 cohort is archived under cohorts/1006-20261006-6531fb1b5/.
+Committed kernel e8e943776a60cbf3c402f19d73f0c13d13ad3fb0,stock Linux7.1.8,
+LLVM18.1.3,native metadata5d58047e;image SHAdb1d4103fd6e6ec95e713549db470b9585e8a7bbe59b4d40d073b3a14773d070.
+**1,020 exact roots /108,149 events**,CPU49,547/9,411/7,680/41,511;
+zero unmatched/drop/overrun. Actual four-vCPU/2GiB trace KVM,exit0.
+PVC retains image,linked IR,checked native linker map,ELF/BTF,config,
+System.map,trace,features,native symbols,BTF functions,KOperation IDs,
+libbpf/compiler table,and encoder/plugin dependencies. Fault/lease services
+are present;IDs in services.tsv (fault32990,typed enter38868/exit38873).
+The retained-IR link is recorded;final-map replay matches System.map.
+
+## Unchanged-object diagnostic
+
+Exact prior790 objects (source1,006/6531,C++8e9/generated native variant)
+reloaded on the new minimal source pin: **22 admitted /105 BTF-resolution /
+663 verifier-load failures**. All790 cases parsed,QEMU0,F_GUEST_END,no console
+recovery. Missing component_fault0. Missing FUNC names:compiler-generated
+lock imports bpf_ebpfos_import_acquire__raw_spin_lock91,irq13;
+pcpu_block_refresh_hint1. The minimal source pin has no cohort-generated
+lock wrappers;its numeric IDs/addresses also differ from the old variant.
+This diagnostic is not a matching-source rebuild or composed execution.
+Permission206/container111/scalar63 lead load clusters;store67/atomic35
+at the log end are not precise causes. Twenty-two admissions unchanged;
+permission234→206 is preempted by resolve failures,not an isolated gain.
+
+Old-table projection joins982/1,006 names,excludes24,leaves38 unbuilt:
+768 emitted/22 admitted,100 first BTF failures,646 verifier loads. This
+projection is not the new baseline. Full names are recorded in raw reports.
+
+## Active matching unified round
+
+M2 owns the full frozen C++5d58047e real-entry build on the new1,020 table.
+All18 tools prepared;actual prepared cohort matches the published rows.
+Raw results/m2-unified-e8e-5d580-20261006/. Same single owned Kbuild tree,
+.build/m2-canonical-de109/build;build/LTO/KVM locks,four workers/CPUs,2GiB.
+Do not duplicate this recipe. The generated composed variant will get its
+own image/BTF/map/addresses beneath this source pin before results publish.
+Latest completed end-to-end remains **21/1,006**,790 compiled/22 admitted,
+zero fallback/equal BusyBox output on6531/8e9;new execution is unmeasured.
+Raw source-pin/control evidence:results/m2-repin-e8e943-20261006.tar.gz.
+Source revision markers now agree and source files match committed e8e.
+No M2 submodule/verifier modifications;removed Python snapshot0/82.
+Python only orchestrates/reports;arena compat isolates,not verifies.
 
 ---
 

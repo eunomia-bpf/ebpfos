@@ -1,6 +1,6 @@
 # BusyBox end-to-end measurement
 
-**Canonical cohort:** 1,006 executed functions /106,793 events; committed Linux `6531fb1b5`. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261006-6531fb1b5/` retains matching image/IR/map/ELF/BTF/config and lossless four-vCPU/2GiB trace. Previous cohorts are historical.
+**Canonical cohort:** 1,020 executed functions /108,149 events; committed Linux `e8e943776`. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261006-e8e943776/` retains matching image/IR/map/ELF/BTF/config and lossless four-vCPU/2GiB trace. Previous cohorts are historical; the latest completed execution below may use a previous cohort.
 
 <!-- UNIFIED_ROUND_BEGIN -->
 **End-to-end running: 21/1006**
@@ -35,5 +35,5 @@ Same1,006/db39→8e9:compiled790→790,admitted22→22,running21→21 (+0/+0/+0)
 Gap1 is uncalled tracefs_d_revalidate. Counters include background/control;call share unmeasured. Terminal-instruction groups119 are log endings,not precise rejection causes. Exact objects/entry reports/frozen C++ retained under `.build/m2-unified-8e9a/`;raw/ELFs archived and read back;unused cut IR retired,source IR pinned on PVC.
 
 Next:measure subsequent committed landings;native permission234 remains the largest precise load cluster.
-Active refresh:committed kernel e8e943776/new PVC pin `/workspaces/canonical/20261006-e8e943776/`;one reused Kbuild,compiler5d58047e. Trace/cohort/new execution pending;latest completed result above uses6531.
+New e8e pin published:1,020 roots/108,149 events,zero trace loss. Exact old790 objects reload22 admitted/105 BTF-resolution/663 verifier loads;fault missing0. Raw `results/m2-repin-e8e943-20261006.tar.gz`. Fresh matching5d58047e full round active;latest completed execution above is the previous1,006/6531 cohort.
 <!-- UNIFIED_ROUND_END -->

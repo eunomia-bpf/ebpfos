@@ -3424,3 +3424,42 @@ refresh checks three changed files against git show e8e943776 and both
 markers agree. Host snapshot preparation only;no new guest result or count
 gain is attributed. Raw results/m2-repin-e8e943-20261006/source-refresh-check.json
 retains before/after markers and changed paths. No submodule modification.
+
+### Published e8e943776 source pin and unchanged-object load
+
+New canonical1,020 roots/108,149 events,CPU49,547/9,411/7,680/41,511,
+zero unmatched/drop/overrun. Actual four-vCPU/2GiB trace and stock guests
+exit0;all790 old cases parsed,no console recovery. Matching committed
+source e8e943776,LLVM18.1.3,native metadata5d58047e,stock Linux7.1.8.
+Image SHAdb1d4103fd6e6ec95e713549db470b9585e8a7bbe59b4d40d073b3a14773d070;
+IR SHA4b35b72cf30b6b993812d1c7426668648b535a3e55d622f740aa3cfd622ffd55. Image/IR/map/ELF/BTF/config
+and compiler/encoder dependencies at /workspaces/canonical/20261006-e8e943776/.
+Final map replay matches System.map. Fault32990,typed enter38868/exit38873
+present in BTF;the actual source L1 includes current fault and lease services.
+
+Exact prior790 objects reloaded unchanged:22 admitted/105 first BTF failures/
+663 verifier loads. Missing fault0;missing generated lock imports raw_spin_lock
+91,raw_spin_lock_irq13,pcpu_block_refresh_hint1. Minimal source pin lacks
+cohort-generated wrappers;old numeric IDs/addresses are not a composed
+variant. Permission206/container111/scalar63,terminal store67/atomic35 are
+load clusters;terminal groups do not identify exact causes. Twenty-two
+admitted unchanged;permission234→206 preempted by resolution failures,not
+a measured isolated registration gain. Composition unmeasured on this
+diagnostic. Old1,006 table selects982,excludes24 and leaves38 new functions
+unbuilt;projection768 emitted/22 admitted/100 resolve/646 load is not the
+new matching baseline. Per-function names and clusters remain raw.
+
+Canonical publication archived the previous1,006 table;STATUS input paragraph
+and REPIN handoff identify1,020/e8e. Fresh unified C++5d58047e full round
+started after completed pin/old load;all18 tools prepared,actual1,020 rows
+match published cohort. One reused M2 Kbuild tree;shared locks and four
+workers/CPUs/2GiB bounds. Latest completed running count remains21/1,006
+on6531/8e9 with790/22 compiled/admitted (+0/+0/+0 so far);new matching
+execution pending. Raw results/m2-repin-e8e943-20261006.tar.gz and active
+results/m2-unified-e8e-5d580-20261006/. Removed Python snapshot0/82.
+Arena compat isolates,not verifies.
+
+Pin/control retention:79 raw files/11,810,124 bytes fully CRC-read and
+compared with expanded originals. All twelve canonical asset hashes agree.
+Expanded pin raw/790 control objects/completed guest scratch retired;
+active full-round consumer log relocated into its own active result directory.
