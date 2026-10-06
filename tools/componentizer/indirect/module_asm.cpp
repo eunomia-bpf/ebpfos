@@ -24,6 +24,7 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/TargetSelect.h"
+#include "runtime_constants.h"
 #include <set>
 
 using namespace llvm;
@@ -110,7 +111,7 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
     std::set<std::string> mutableEntries;
     for (MDNode *key : keys->operands())
       mutableEntries.insert(cast<MDString>(key->getOperand(0))->getString().str());
-    unsigned lifted = 0;
+    unsigned lifted = runtime_constants::lower(module);
     for (const object::SymbolRef &symbol : (*object)->symbols()) {
       object::ELFSymbolRef elfSymbol(symbol);
       if (elfSymbol.getELFType() != ELF::STT_FUNC || !elfSymbol.getSize()) continue;

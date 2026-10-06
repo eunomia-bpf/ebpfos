@@ -169,9 +169,9 @@ static bool bindOperands(const InlineAsm &assembly, CallBase &call,
 }
 
 static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
-                   std::string &expanded) {
-  if (body.contains('.') || body.contains('\\') ||
-      body.contains('%') && body.contains("$${"))
+                   std::string &expanded, bool allowDirectives = false) {
+  if ((!allowDirectives && body.contains('.')) || body.contains('\\') ||
+      (body.contains('%') && body.contains("$${")))
     return false; // Metadata sections, labels and macro escapes belong upstream.
   for (size_t i = 0; i < body.size();) {
     if (body[i] != '$') { expanded += body[i++]; continue; }

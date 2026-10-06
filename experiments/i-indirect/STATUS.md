@@ -2976,3 +2976,35 @@ Measured movement from Step 52: **compiled +9 /admitted +0 /new running +0**.
 Latest supporting counts are **823 /22**; the standing end-to-end running
 count is **21/1,006**. Argument-limit, unmatched IRQ/register forms and
 faultable-copy semantics remain explicit codegen barriers.
+
+## Step 55 — decode Linux runtime-const patch records before the native cut
+
+The remaining four `shrl $$12,${0:k}` codegen rows are not ordinary constant
+shifts: Linux boot patches their immediate from `d_hash_shift`. The same
+upstream ABI patches pointer immediates from read-only-after-init globals.
+The C++ whole-module MC pass now assembles the constraint-bound template,
+checks the decoded instruction together with its allocated runtime-const
+section and PC-relative patch relocation, and replaces it with a typed load
+of the named LLVM global. This runs before closure extraction, so the global
+participates in the existing native-global import path. Shift lowering
+truncates the operand to 32 bits, masks the loaded count to five bits, and
+zero-extends the result when the original result is 64 bits. No initial
+placeholder immediate is treated as the running value.
+
+The rule accepts only globals in Linux's `.ro_after_init` storage. It leaves
+unsupported instructions, side effects, mutable/missing globals, extra
+sections and malformed patch relocations as explicit assembly. Its parser
+uses LLVM MC and ELF APIs, with no source or IR-text regular expressions.
+
+`test-runtime-constants.py` passes **524,288 native patched-text comparisons**
+(all 256 immediate bytes, 32/64-bit results and typed/integer pointer results),
+LLVM verification and BPF codegen. Seven unsupported forms remain assembly.
+These are host diagnostics, not an execution or admission claim. The paired
+full **1,006-function /6531fb1b5 /db39f5fc image** compile and stock-load census
+is in progress under `results/i-codegen-runtime-20261006/`; it uses the
+previous measured splitter and frozen plugins plus this MC rule. The newer
+1,020-function e8e943 pin remains M2's current canonical set; this paired run
+is deliberately labelled with the older cohort to isolate the compiler rule.
+
+Measured result at this step: **823 objects /22 stock admitted /21 standing
+composed** remains the previous evidence; new compile and KVM deltas pending.
