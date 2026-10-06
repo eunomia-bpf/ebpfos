@@ -96,7 +96,9 @@ def main():
         'file', str(pin / 'vmlinux'), 'format', 'raw']))
     (pin / 'btf-kind-counts.json').write_text(json.dumps(
         dict(Counter(row['kind'] for row in btf['types'])), indent=2) + '\n')
-    shutil.copyfile(args.libbpf, pin / 'libbpf-current-cc0b.a')
+    library = pin / 'libbpf-current-cc0b.a'
+    if args.libbpf != library:
+        shutil.copyfile(args.libbpf, library)
     run(['python3', LANE / 'repin-cohort.py', '--pin', pin, '--trace', raw / 'trace',
          '--inventory', pin / 'inventory/functions.tsv', '--kernel-commit',
          args.kernel_commit, '--out', raw / 'cohort', '--publish'], 'cohort-driver.log')

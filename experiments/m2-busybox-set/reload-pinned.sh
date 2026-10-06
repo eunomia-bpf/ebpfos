@@ -5,7 +5,7 @@ set -eu
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 image=${1:?image required}
 build=${2:?compiler table required}
-objects=${3:?existing object directory required}
+objects=${3:?existing object directory or completed archive required}
 libbpf=${4:?libbpf archive required}
 work=${5:?private work directory required}
 raw=${6:?raw result directory required}
@@ -28,13 +28,23 @@ python3 - "$build" "$objects" "$root" <<'PY'
 import csv
 import os
 from pathlib import Path
+import shutil
 import sys
+import tarfile
 build, objects, root = map(Path, sys.argv[1:])
+archived = {}
 with build.open() as source, (root / 'cases').open('w') as cases:
     for row in csv.DictReader(source, delimiter='\t'):
         if row['stage'] != 'built':
             continue
         key = row['id'] + '__unit__closure'
+        target = root / 'objects' / (key + '.o')
+        target.unlink(missing_ok=True)
+        cases.write(key + '\n')
+        if objects.is_file():
+            name = Path(row['object']).name if row.get('object') else key + '.o'
+            archived[name] = target
+            continue
         # Current unified tables name their exact emitted object explicitly.
         # Older frozen tables use the retained ID__unit__closure convention.
         source = objects / (key + '.o')
@@ -42,10 +52,18 @@ with build.open() as source, (root / 'cases').open('w') as cases:
             source = objects / Path(row['object']).name
         if not source.is_file():
             source = Path(row['object'])
-        target = root / 'objects' / (key + '.o')
-        target.unlink(missing_ok=True)
         os.link(source, target)
-        cases.write(key + '\n')
+if archived:
+    # Copy unchanged ELF bytes straight into the guest staging directory.
+    # Visit gzip once; no second expanded archive is needed for cold replay.
+    with tarfile.open(objects, 'r|gz') as saved:
+        for member in saved:
+            target = archived.pop(Path(member.name).name, None) if member.isfile() else None
+            if target is not None:
+                with saved.extractfile(member) as source, target.open('wb') as output:
+                    shutil.copyfileobj(source, output)
+    if archived:
+        raise FileNotFoundError(f'{objects}: missing objects {sorted(archived)}')
 PY
 cat > "$root/init" <<'INIT'
 #!/bin/busybox sh

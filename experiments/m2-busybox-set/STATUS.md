@@ -1,9 +1,9 @@
 # BusyBox end-to-end measurement
 
-**Canonical cohort:** 1,020 executed functions / 108,149 events; committed Linux `e8e943776`. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261006-e8e943776/` retains matching image/IR/map/ELF/BTF/config and lossless four-vCPU/2GiB trace. Previous cohorts are historical.
+**Canonical cohort:** 1,012 executed functions /107,384 events; committed Linux `2d3e88d9f`. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261006-2d3e88d9f/` retains matching image/IR/map/ELF/BTF/config and lossless four-vCPU/2GiB trace. Previous cohorts are historical; the latest completed execution below may use a previous cohort.
 
 <!-- UNIFIED_ROUND_BEGIN -->
-**End-to-end running: 23/1,020**
+**Latest completed end-to-end running: 23/1,020 (previous e8e cohort)**
 
 Latest table: `20261006-e8e943776`, `5bc8fbaec711`. Substituted 26; exercised 23; compiled calls 5296; fallbacks 0; divergence -1. Call share unmeasured. Workload oracle passed.
 
@@ -28,11 +28,11 @@ Removed Python paths present: 0/82 (filesystem snapshot, not a use claim); `resu
 
 Arena compat isolates, not verifies. [Inputs/handoff](REPIN.md); [round history](../../docs/history/m2-busybox-unified-rounds.md).
 
-Actual image/ELF/BTF/config/checked map: `/workspaces/canonical/20261006-e8e943776/unified-5d58047e/`; source IR in parent pin. Stock Linux 7.1.8 / LLVM 18.1.3. Both four-vCPU/2GiB KVMs exit 0; all 839/26 cases parsed, no console recovery. Missing component_fault 0.
+New canonical pin: `/workspaces/canonical/20261006-2d3e88d9f/`, committed kernel2d3e88d9f; 1,012 roots/107,384 events, zero unmatched/drop/overrun. Image/IR/map/ELF/BTF/config retained. All ten refreshed source files match the commit; no shared kernel edits used.
 
-Same 1,020 cohort/image, 5d58047e→5bc8fbae: compiled 825→839 (+14), admitted 24→26 (+2), running 23→23 (0). Compiler and provider hints changed jointly; 51 first outcomes changed. Archive retention changes no code or counts.
+Unchanged e8e/5bc objects on the new minimal pin: 839 attempted/25 admitted/107 BTF-resolution/707 verifier loads; missing component_fault 0. Missing generated spin-lock wrappers 93+14; hrtimer_active now readonly-rejected. This diagnostic is not a matching build or composed run.
 
-New admissions/running: can_vma_merge_left/right. is_mergeable_anon_vma, kernfs_active and tracefs_d_revalidate were unexercised. Counter scope includes background/control; call share unmeasured. Container 44; terminal store 93/atomic 57 are log endings, not precise causes.
+Raw pin/control: `results/m2-repin-2d3e88d-20261006.tar.gz`; all 839 cases parsed, QEMU0/F_GUEST_END, recovery[]. Twelve retained assets match the manifest; raw archive compared/read back. Reload now reads the exact ELF archive directly into guest staging; no extra expanded object copy.
 
-Exact 839 ELF files/entry reports/frozen C++/cut tables retained in `.build/m2-unified-e8e-5bc8/`; shared completed object archive fully CRC-read, no expanded object copies. Raw archive compared/read back. Next: subsequent landings; native permission 293 is the largest precise rejection cluster.
+Active matching round: frozen C++3206638d plus previous26 admitted-name hints, `results/m2-unified-2d3e88d-3206-20261006/`; fresh baseline/composed count pending. One owned Kbuild tree; shared locks, four workers, guests≤2GiB. [New lane handoff](REPIN.md).
 <!-- UNIFIED_ROUND_END -->

@@ -3599,3 +3599,50 @@ moves no counts. Source IR/image stay on PVC;one active M2 Kbuild variant.
 Removed Python0/82;none restored/called. Python orchestrates/reports only.
 Arena compat isolates,not verifies. Later commits are outside frozen5bc.
 Next:measure next landing;native permission293 is the largest precise cluster.
+
+# New canonical input handoff: 2d3e88d9f /1,012 roots
+
+R/I/S/P/U/Q/V/LK: use **/workspaces/canonical/20261006-2d3e88d9f/**.
+The canonical.json/table now publish **1,012 functions/107,384 trace events**
+from committed kernel2d3e88d9fb7725029ffa85e56a6374b204d77a57.
+Stock Linux7.1.8/LLVM18.1.3; lossless four-vCPU/2GiB KVM trace,
+CPU56,848/25,511/7,618/17,407; zero unmatched/drop/overrun.
+Image,linked IR,checked final map,ELF/BTF,config,System.map,trace/features,
+matching native symbols/BTF functions,KOperation IDs,libbpf/compiler table,
+encoder and native metadata plugin retained on PVC. All twelve manifest
+assets match;ten refreshed source files match the committed snapshot.
+Shared uncommitted kernel changes were not used or changed by M2.
+
+Fault/lease services are present:services.tsv has component_fault32993,
+typed enter38871/exit38876,context export38854/free38855,pointer result32994.
+Previous1,020/e8e cohort is under cohorts/1020-20261006-e8e943776/.
+
+## Unchanged-object diagnostic (not a new baseline)
+
+The exact previous839 e8e/5bc ELF files were loaded directly from their
+retained archive: **25 admitted/107 BTF resolution/707 verifier loads**.
+All839 cases parsed;QEMU0,F_GUEST_END,recovery[]. Missing component_fault0.
+All107 missing externs are generated lock wrappers absent from this minimal
+image:acquire__raw_spin_lock93,acquire__raw_spin_lock_irq14.
+Compared with the previous actual variant's26 admissions,hrtimer_active now
+fails native readonly access. Other admissions unchanged;no composed claim.
+Permission260/scalar82/container40 lead loads;store84/atomic47 are incomplete
+log-end groups. The old table projection joins1,008 names,excludes12 and
+has4 new unbuilt roots;831 emitted/25 admitted/105 first resolution failures.
+This projection does not establish a fresh matching-image build.
+
+Raw **results/m2-repin-2d3e88d-20261006.tar.gz**:86 files/12,032,107 bytes,
+compared and fully read back. It retains the initial SameFileError diagnosis;
+measure-pin now skips copying an already-retained library onto itself.
+Reload copies unchanged ELF bytes from the completed archive directly into
+guest staging;no second expanded archive. No generator or ELF repair.
+Python restoration0/82;arena compat isolates,not verifies.
+
+## Matching unified round in progress
+
+Frozen C++3206638dcbc0d9df33a1fd5560e020b30b8b494e,previous26 admission
+names as provider hints;fresh code and stock admission for every new root.
+Raw **results/m2-unified-2d3e88d-3206-20261006/**. One owned Kbuild variant
+.build/m2-canonical-de109/build,shared build/KVM locks,≤4 workers/2GiB guests.
+First fresh baseline and composed counts remain pending. Latest completed
+headline is23/1,020 on e8e;previous cohort is historical,not new-pin evidence.
