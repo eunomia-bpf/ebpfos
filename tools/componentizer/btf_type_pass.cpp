@@ -922,6 +922,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
           facts[&instruction]=*fact;++koperationReturns;
         } else if (auto fact=nativeVariableResult(types,instruction)) {
           facts[&instruction]=*fact;++variableResults;
+        } else if (auto fact=nativePerCpuStorage(types,instruction,facts)) {
+          facts[&instruction]=*fact;
         }
       DenseMap<Value *,Address> descriptions;
       SmallPtrSet<Value *,16> ambiguous;

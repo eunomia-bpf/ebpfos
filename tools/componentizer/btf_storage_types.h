@@ -115,4 +115,26 @@ static std::optional<Address> constantAddress(ImageTypes &types,Value *value,
   }
   return std::nullopt;
 }
+// bpf_this_cpu_ptr changes the CPU instance of native storage, not its VAR
+// type. In particular, pointer-valued VARs are pointer *storage*: loading
+// them produces the pointee, whereas the helper result still addresses a slot.
+static std::optional<Address> nativePerCpuStorage(ImageTypes &types,
+    Instruction &instruction,const DenseMap<Value *,Address> &facts) {
+  auto *call=dyn_cast<CallInst>(&instruction);
+  if (!call || !call->getType()->isPointerTy() ||
+      call->getType()->getPointerAddressSpace()!=0 || call->arg_size()!=1 ||
+      call->getFunctionType()->isVarArg() || call->getFunctionType()->getNumParams()!=1 ||
+      !call->getArgOperand(0)->getType()->isPointerTy() ||
+      call->getArgOperand(0)->getType()->getPointerAddressSpace()!=0 || call->isInlineAsm())return std::nullopt;
+  auto *helper=dyn_cast<ConstantExpr>(call->getCalledOperand());
+  auto *id=helper && helper->getOpcode()==Instruction::IntToPtr ?
+      dyn_cast<ConstantInt>(helper->getOperand(0)) : nullptr;
+  if (!id || !id->getType()->isIntegerTy(64) || id->getZExtValue()!=154)return std::nullopt;
+  // The machine lowering declares the actual native per-CPU ksym. Do not
+  // transfer a type from a loaded pointer, arbitrary address or another helper.
+  auto *global=dyn_cast<GlobalVariable>(call->getArgOperand(0));
+  if (!global || !global->isDeclaration() || !global->hasExternalLinkage() ||
+      global->getSection()!=".ksyms" || !global->getMetadata("ebpfos.percpu_ksym"))return std::nullopt;
+  return constantAddress(types,global,facts);
+}
 #endif
