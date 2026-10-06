@@ -1,39 +1,25 @@
 # U status (2026-10-06)
 
-- Latest completed matching-image U round: 1,009 dd9ff roots, **761 BPF
-  compiled / 20 stock admitted / 17 clean composed running**. Its 247 first
-  native-permission and 124 typed-container-offset failures are in
-  `results/u-provider-full-dd9-20261005.tar.gz` and `PROVIDER-BOUND-DD9.md`.
-- The current 9acfc86b3 pin has 981 BusyBox-executed roots. A fresh cut,
-  stock load and composition are running in
-  `results/u-tagged-context-20261005/`; the previous partial extraction is
-  archived at `results/u-tagged-context-20261005.tar.gz`. No new admission
-  count is claimed yet.
-- C++ cut resolution and BTF authority emit one native kfunc set per hook;
-  compiled providers are substituted only after stock admission. Generated
-  raw-spinlock context wrappers use `KF_ACQUIRE` and `KF_RELEASE` from BTF
-  effect tags. Host evidence: `results/u-context-pairs-20261005.tar.gz` and
-  `results/u-context-lowering-20261005.tar.gz`.
-- The 9acf bootstrap authority table registers 164 typed native names; 4,031
-  names still need a mutable-pointer effect contract and 279 pointer returns
-  need a lifetime contract. Calling those opaque effects without a contract
-  would lose verifier-visible pairing. The two generated raw-spinlock pairs
-  are installed in the current image; their guest effect is pending.
-- The instrumented image dropped the source FUNC effect tags during BTF
-  encoding. C++ now checks the pinned source tags against the runtime BTF
-  prototype and struct layout: final-image pairs **0→2**, four kfunc IDs.
-  Raw `results/u-tagged-btf-fix-20261006.tar.gz`; see
-  `EFFECT-BTF-RECONCILIATION.md`. Admission is still pending.
-- The cut stores direct native calls as fixed-address dispatch records. The
-  context pass checks each name, BTF struct shape and exact-image address.
-  Host `list_lru_del` and post-entry `___task_rq_lock` each moved from zero
-  to two wrapper calls; wrong-address controls stayed at zero. Raw
-  `results/u-cut-direct-pairs-20261006.tar.gz` and
-  `results/u-context-shape-20261006.tar.gz`. Guest comparison is building.
-- Whole-IR extraction now takes the shared kernel-build lock to prevent
-  concurrent memory-heavy splits. The native builder and KVM runner also
-  hold their shared locks; guests use 2 GiB and builds use at most four jobs.
-- Next: finish the 9acf baseline and corrected load/composition rounds from
-  the same extracted units; report compiled/admitted/running and first permission,
-  container-offset and distinct-kfunc counts. Then work the first remaining
-  safe native-import or container-offset class.
+- Pinned 9acfc86b3 BusyBox cohort: 981 executed functions, Clang/LLVM 18.1.3,
+  one per-function native cut. The corrected C++ context pass compiles 756.
+- On the original generated-registration image: 21 stock admitted, 19 clean
+  composed running; 250 first native-permission, 115 typed-container-offset,
+  and 16 distinct-kfunc-limit failures. Raw
+  `results/u-tagged-fixed-20261006.tar.gz`.
+- Exact-image BTF has 168 generated import IDs; all are valid FUNC prototypes.
+  Existing tracing sets total 89 IDs, so adding 168 would exceed the unchanged
+  256-entry upstream bound. The 77-entry COMMON set has room. Raw boot trace
+  and ID-count diagnosis: `results/u-kfunc-initcall-20261006.tar.gz`.
+- The L1 generated set now registers on the stock COMMON hook, with its
+  existing filter still requiring a non-sleepable EBPFOS tracing component.
+  Reusing the same 756 BPF objects on the rebuilt KVM image gave 21 admitted,
+  20 clean composed, 221 first permission failures, 115 container offsets,
+  and 16 distinct-kfunc-limit failures. All 29 progressed permission rows
+  next fail typed/trusted arguments; no admission gain is claimed. Raw
+  `results/u-common-registration-20261006.tar.gz`; details in
+  `REGISTRATION-COMMON.md`.
+- The 19-to-20 composed variation is not attributed to the registration:
+  admitted names are identical, and the original image also ran 20 in an
+  earlier guest. No verifier rule or limit changed.
+- Next: recover verifier-tracked object provenance at generated wrapper
+  arguments, then address typed container offsets without suppressing checks.
