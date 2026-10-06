@@ -1,5 +1,26 @@
 # Verifier rejection lane, 2026-10-06
 
+## Native pointer facts versus void debug aliases on 6531 (2026-10-06)
+
+`430623ad` prevents pointee-ID-zero debug aliases from blocking native field
+or return facts. A two-origin host fixture reproduces the control failure,
+checks both recovered types and an opaque-return exclusion, and passes 2,000
+native differentials. Existing regressions pass. Kernel LLVM inspection
+confirms `pid_delete_dentry` now carries the native inode fact; its enclosing
+proc-inode view remains missing. Fresh paired replay builds all **35 container /
+24 scalar** targets; all 59 objects are byte-identical, with no diagnostic or
+admission changes. **Zero additional functions pass load or run composed.**
+Stock KVM: **790 built / 22 accepted**, classes **65/45/658** in both arms.
+Composition: **22 bound / 20 clean running / 1,882 compiled calls / zero
+fallbacks**, native-equal BusyBox output. `kernfs_active` and
+`tracefs_d_revalidate` are unexercised; the prior run exercised 21 with the
+same admitted objects. Both full form audits are clean. An initial initramfs
+preparation failure and the successful retry are retained.
+[Report](BTF-VOID-POINTER-FACTS.md),
+[complete table](btf-void-pointer-facts-6531-20261006.tsv).
+Raw: `results/v-void-pointer-facts-6531-20261006.tar.gz`.
+**End counts: 22 accepted, classes 65/45/658; 20 clean composed; new admissions 0.**
+
 ## Duplicate native container records on 6531 (2026-10-06)
 
 `cdd06953` resolves duplicate enclosing-record BTF IDs only when their full
