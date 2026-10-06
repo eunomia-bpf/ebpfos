@@ -17,6 +17,87 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Reject BTF-ambiguous bitfield call conventions (2026-10-06)
+
+Kernel **`14951dce7`** fixes a publication-time ABI error. The native alignment
+walk skipped bitfields. A naturally aligned eight-byte bitfield record nested
+at byte one of a packed outer record consequently selected integer registers,
+although the native frontend passes that argument in memory. The published
+#110 guest reproduces **stock BTF accepted /model success /MEMORY flag absent**;
+the new regression exits with failure before executing a substituted call.
+
+The C++ diagnostic reads actual Clang IR and libbpf BTF, without source/IR text
+matching. It proves that a natural record and its packed counterpart have
+**identical BTF layouts but different native argument and return ABIs**.
+BTF lacks their packing/alignment distinction. L1 now tracks possible bitfield
+container alignment, bounded by the record size. It rejects an ambiguous
+INTEGER/MEMORY choice with `EOPNOTSUPP`, retaining compact/aligned bitfields and
+arguments whose ordinary unaligned fields already establish MEMORY. Aggregate
+returns use the same classification: the integer-register backend cannot accept
+a possible hidden result pointer. This is a generic BTF walk, with no function
+names or signature-shape list in product code. Ambiguous nested bitfields are
+an additional unsupported type outside the pinned cohort; they are not counted
+as safely supported merely because their context fits. Native bitfield-return
+ABI divergence is a host observation; the old guest reproducer is the argument
+case, not a claimed executed return failure.
+
+**R/I handoff:** rebuild the native image on `14951dce7` or later. The full native
+lease/fault API, 224-byte matching-BTF storage, entry format, publication epochs,
+drain and rollback are unchanged. The [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+already describes compiler typed exports. No compiler rebuild is required for
+this kernel-only product change; earlier NULL-mask/compiler fixes remain needed.
+Unsupported ABI classification happens before entering the JIT, never through
+ftrace or per-call conversion. No verifier analysis or budget changes, and no
+pointer authority is converted to scalar bits.
+
+**Real four-vCPU /2-GiB KVM, rebuilt image #113:** nine native model cases pass,
+including four deliberate ambiguity rejections and five positive models.
+Four compiled diagnostic entries remain bound/exercised, with **17,000 ordinary
+compiled calls /zero ordinary fallback /zero load-attach failure /zero mismatch**.
+Eight thousand intentional closed/unbound-gate fallbacks match native output.
+Drain/resume, stale rollback and 128 replacements per scalar/pointer path pass:
+**41,117,000 +21,435,000 calls**, exact accounting, zero fallback/mismatch.
+The same image passes **50 stock positive loads /seven negative verifier cases**,
+owned/borrowed pointer results, faults, retained steps and three four-worker
+262,144-call checks. Host fixture functions only provide native ABI/BTF data;
+they are not kernel hooks, compiled providers or new BusyBox roots.
+
+**HPET complete scalar/packed/pointer ns/call: 32.252/55.534/58.068**;
+p10–p90 respectively 24.342–39.637, 49.966–61.641 and 45.426–63.328.
+Against the preceding published #110 controls' average medians, movement is
+**-0.052/-0.900/-0.194 ns**. Different images and overlapping distributions
+establish **no causal speedup**; this fix adds no work on invocation. Same-image
+isolated stages are gate/lease **8.106**, accounting **10.688**, indirect/direct
+callbacks **5.381/4.505**, scope **6.356**, JIT **4.192** ns. These are nonadditive.
+Whole paths include jump/return and marshalling; their separate costs are not
+inferred. Global/context native leases measure 32.052/46.775; the context slot
+44.474. Tiny native/linked controls are 4.526/5.956; the historical 13–14 ns
+linked body differs. HPET is selected at both ends; watchdog and noisy samples
+remain enabled/retained.
+
+**Count movement: zero.** Fresh guest and original canonical censuses both
+remain **985/1,031**, with 18 absent FUNCs /28 unsupported pointer returns,
+including **114/142 struct-pointer models and all nine eligible integer
+aggregate-return models**. Model coverage is not admission or execution.
+The matching 1,006-function round completed during this step. Latest completed
+[M2/R report](../m2-busybox-set/STATUS.md) is **790 built /22 stock-admitted and
+bound /21 exercised /4,805 compiled
+calls /zero accepted reload-bind failures /zero counted native fallbacks /
+identical stdout**. Against the preceding 992-function round, built count rises
+768→790 while admission/binding/execution stays 22/22/21. Image/cohort/compiler
+changed together; that nominal +22 is not attributed to S. S cites the completed
+production evidence and does not claim an additional BusyBox guest.
+
+Raw `results/s-bitfield-native-20261006.tar.gz`: **60 byte-verified files /
+1,198,518 payload bytes /166,438 compressed bytes**, SHA-256
+`dff4661509ccdcf5cd07b1a187af1cd42c40f09bd44bc75d7cae87318a5065be`.
+Image SHA-256 `4320bedf0b8f154bd34d6920724556fee25ad2ef80bf9dc7a8d3f1f4900b9451`;
+LLVM 18.1.3; owned verifier/BTF decoder identities remain those below. The S
+snapshot excludes newer shared verifier/import work. All kernel/LTO builds
+hold the shared lock with four jobs/linker workers; all four guests hold the
+KVM lock. One S build variant remains, results are compressed, and images/IR
+stay in `.build/`.
+
 ### Map NULL permissions through the native aggregate ABI (2026-10-06)
 
 The native bridge numbered NULL-mask bits by LLVM argument position, while

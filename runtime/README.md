@@ -509,6 +509,24 @@ marshalling; I owns LLVM entry generation and native call-site bindings.
 The old Python entry/stub/contract generators are removed and must not be
 restored or used. Ftrace redirection is a diagnostic only.
 
+Kernel `14951dce7` rejects native aggregate ABI ambiguity from nested bitfield
+containers. BTF omits packing/alignment: identical record layouts can be passed
+in registers or memory, or returned in registers versus a hidden result pointer.
+The published model skipped bitfields and wrongly selected registers for an
+observed native stack argument. Its generic alignment walk now rejects that
+ambiguity, retaining compact/aligned bitfields and definitely MEMORY arguments.
+The full native lease/fault API, matching-BTF 224-byte storage and
+[typed-export binding recipe](#binding-a-native-typed-export-to-a-slot) are
+unchanged; R/I need the new native image, not a new entry format. Unsupported
+ABI models return `EOPNOTSUPP` before entry, without changing verification or
+pointer authority. Four-vCPU KVM passes nine model cases, four bound/exercised
+providers, 17,000 ordinary compiled calls and 62,552,000 concurrent-rebind calls,
+with zero ordinary fallback/mismatch; drain, rollback and the stock regression
+suite pass. Original model coverage stays 985/1,031. Scalar/packed/pointer costs
+are 32.252/55.534/58.068 ns, with no causal speedup or BusyBox count gain claimed.
+[S's evidence](../experiments/s-composed-perf/README.md#reject-btf-ambiguous-bitfield-call-conventions-2026-10-06)
+records the limitation, old failure, identities and results.
+
 The native side calls `ebpfos_component_entry_create(slot, role, btf,
 func_id, native_fallback)` once, before installing its call sites. `func_id`
 is a real BTF FUNC from the matching kernel BTF. Creation distills its

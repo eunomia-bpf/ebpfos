@@ -116,6 +116,28 @@ static void model_depth(void)
     }
     close(model_device);
 }
+static void model_bitfields(void)
+{
+    int model_device=open("/dev/s-direct-slot",O_RDWR);
+    struct btf *btf=btf__parse("/bitfield-layouts.o",NULL);
+    require(model_device>=0 && !libbpf_get_error(btf),"bitfield model inputs");
+    require(!btf__load_into_kernel(btf),"stock bitfield BTF validation");
+    const char *names[]={"s_bf_natural","s_bf_packed","s_bf_compact",
+                         "s_bf_aligned","s_bf_definite_memory",
+                         "s_bf_return_natural","s_bf_return_packed",
+                         "s_bf_return_compact","s_bf_return_aligned"};
+    for (unsigned i=0;i<sizeof(names)/sizeof(names[0]);i++) {
+        struct s_slot_model model={.btf_fd=btf__fd(btf)};
+        strcpy(model.name,names[i]);
+        require(!ioctl(model_device,S_SLOT_MODEL_FROM_BTF,&model),"bitfield model");
+        printf("S_BRIDGE_MODEL_BITFIELD name=%s stock_btf=accepted model_error=%d memory=%u\n",
+               names[i],model.error,!!(model.arg_flags[1]&4));
+        require(model.error==(i<2 || i==5 || i==6 ? -EOPNOTSUPP : 0),"unambiguous bitfield native ABI");
+        if (!model.error) require(!!(model.arg_flags[1]&4)==(i==4),"bitfield memory classification");
+    }
+    btf__free(btf);
+    close(model_device);
+}
 static void clock_check(void)
 {
     FILE *file=fopen("/sys/devices/system/clocksource/clocksource0/current_clocksource", "r");
@@ -221,6 +243,7 @@ int main(int argc, char **argv)
     ctl=open("/dev/ebpfos", O_RDWR); device=open("/dev/s-compiled-bridge", O_RDWR);
     require(ctl>=0 && device>=0, "devices");
     model_depth();
+    model_bitfields();
     uint64_t roles[]={strtoull(argv[1], NULL, 10), strtoull(argv[2], NULL, 10),
                       strtoull(argv[3], NULL, 10), strtoull(argv[4], NULL, 10)};
     const char *paths[]={"/bridge-scalar.o", "/bridge-pointer.o", "/bridge-packed.o", "/bridge-mixed.o"};

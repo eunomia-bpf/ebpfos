@@ -9,6 +9,22 @@ mkdir -p "$result"
 result=$(realpath "$result")
 work=$root/.build/tools/s-direct-slot
 compiler=$work/compiler
+# Diagnose native ABI ambiguity using the native frontend and actual BTF.
+# This fixture is a host object read as data by the guest, never kernel code.
+clang -O2 -g -mno-sse -mno-sse2 -mno-mmx -mno-red-zone \
+    -emit-llvm -c "$root/experiments/s-composed-perf/bitfield-layouts.c" \
+    -o "$work/bitfield-layouts.bc"
+clang -O2 -g -mno-sse -mno-sse2 -mno-mmx -mno-red-zone \
+    -c "$root/experiments/s-composed-perf/bitfield-layouts.c" \
+    -o "$work/root/bitfield-layouts.o"
+pahole -J "$work/root/bitfield-layouts.o"
+clang++ $(llvm-config --cxxflags) -std=c++17 -O2 \
+    -I "$root/kernel/tools/lib" "$root/experiments/s-composed-perf/bitfield-abi.cpp" \
+    "$root/.build/libbpf-syscall-probe/build/libbpf.a" -lelf -lz -lzstd \
+    $(llvm-config --ldflags --system-libs --libs core irreader) \
+    -o "$work/bitfield-abi" > "$result/bitfield-abi-build.log" 2>&1
+"$work/bitfield-abi" "$work/bitfield-layouts.bc" "$work/root/bitfield-layouts.o" \
+    > "$result/bitfield-abi.json"
 if [ "${S_BRIDGE_GUEST_ONLY:-0}" = 0 ]; then
 if [ "${S_BRIDGE_PROVIDERS_ONLY:-0}" = 0 ]; then
 printf '%s\n' 'Rebuilt native bridges and providers with LLVM.' > "$result/build-mode.txt"
@@ -146,6 +162,6 @@ test "$status" -eq 0
 rg -q '^S_BRIDGE_GUEST_EXIT status=0' "$result/console.log"
 rg -q '^S_BRIDGE_TIMING_PASS ' "$result/console.log"
 rg -q '^S_BRIDGE_REBIND_PASS' "$result/console.log"
-rg '^S_BRIDGE_(MODEL_DEPTH|COMPARE|PASS|TIMING_PASS|REBIND|GUEST_EXIT)' "$result/console.log"
+rg '^S_BRIDGE_(MODEL_DEPTH|MODEL_BITFIELD|COMPARE|PASS|TIMING_PASS|REBIND|GUEST_EXIT)' "$result/console.log"
 python3 "$root/experiments/s-composed-perf/summarize-bridge.py" "$result/console.log" > "$result/timing.txt"
 cat "$result/timing.txt"
