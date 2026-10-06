@@ -3847,3 +3847,41 @@ Removed Python0/82. README example uses a new result name per measurement,
 so rerunning the current analysis does not reuse a cited historical raw name.
 Latest completed whole-cohort KVM remains839 emitted/26 admitted/23 running
 on previous1,020/e8e;delta0/0/0. No new KVM execution or rollout was attempted.
+
+## 2026-10-06: inlined native-callee API effect census
+
+Continuation of 954a6f43. Root-body idioms used inlined debug scopes, but
+native-call classifications inspected only callee names and immediate API
+calls. The read-only C++ pass now also includes API scopes in that native
+callee's own body. It does not traverse another callee's body, infer an
+executed operation, establish a paired region, or grant native-call authority.
+No compilation, runtime, verifier or scope-pairing semantics changed.
+
+Full current 1,012 definitions measured; latest completed KVM outcomes join
+1,008 by name, four remain unmeasured, 805 projected load rejections. Native
+effect counts change: RCU61->305, references66->180, list/tree20->210,
+interrupt state0->181, free182->199, acquire490->498, release502->511,
+per-CPU60->63, user copies27->40. 518 root sets gain only native-effect labels;
+all own-body idioms and recorded KVM outcomes are unchanged. Raw examples
+retain matching callee-body instruction/source sites: folio_batch_move_lru
+RCU, __free_frozen_pages page references, get_page_from_freelist list use,
+and the IRQ-save/restore spin primitives' interrupt-state scopes.
+
+First-failure association stays339/367 (92.4%),28 disagreements,438
+unclassified. Greedy first {field writes,native possible writes} coverage
+63->43 with16 first-failure-supported roots. The next21-idiom added bundle
+covers404 more,447 cumulative; its differing requirements prevent comparison
+as an admission gain. Native-body idioms may be provided by an authorized
+native effect contract; these observed candidate sets are not an exhaustive
+list of blocking obligations or predicted verifier admissions.
+
+38 fixtures and unchanged normalized IR pass;four report tests pass. The
+initial fixture expected read_only for a volatile load, whereas LLVM's
+mayWriteToMemory conservatively reports may_write; corrected only that test
+expectation and retained the diagnosis. Fixtures include inlined reference
+and RCU API effects and a negative non-transitive propagation check.
+Raw results/m2-idiom-native-scopes-20261006.tar.gz retains census,join,greedy,
+comparison,real-source examples,recorded KVM outcomes and source/test logs.
+Deleted Python paths present0/82. Latest completed whole-cohort KVM remains
+839 emitted/26 admitted/23 running on previous1,020/e8e;delta0/0/0.
+No new KVM run, broad rollout or per-message compiler fix was attempted.

@@ -47,11 +47,18 @@ def main():
         'page_references': {'reference_count'},
         'namespace_active_references': {'reference_count'},
         'ordinary_atomic_counter': set(),
+        'inline_reference_provider': {'reference_count'},
+        'inline_rcu_provider': {'rcu', 'rcu_pointer_load_candidate'},
+        'native_inline_imports': set(),
+        'transitive_provider': set(),
+        'native_transitive_import': set(),
     }
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)
         (work / 'cohort').write_text('\n'.join(expected) + '\n')
-        (work / 'native').write_text('kmalloc\t1\nkfree\t2\n_copy_from_user\t3\n')
+        (work / 'native').write_text('kmalloc\t1\nkfree\t2\n_copy_from_user\t3\n'
+                                    'inline_reference_provider\t4\ninline_rcu_provider\t5\n'
+                                    'transitive_provider\t6\n')
         env = {**os.environ, 'EBPFOS_IDIOM_COHORT': str(work / 'cohort'),
                'EBPFOS_IDIOM_NATIVE_SYMBOLS': str(work / 'native'),
                'EBPFOS_IDIOM_OUT': str(work / 'census.json')}
@@ -70,6 +77,14 @@ def main():
         assert next(s for s in records['allocate_to_field']['sites']
                     if s['idiom'] == 'allocation_escape')['instruction'] == 3
         assert records['asm_field_output']['sites'][0]['evidence'] == 'inline-asm indirect output: field:struct.box[0,1]'
+        imported = {call['callee']: set(call['effects'])
+                    for call in records['native_inline_imports']['native_calls']}
+        assert imported['inline_reference_provider'] == {'reference_count', 'read_only'}
+        # LLVM conservatively marks a volatile load as potentially writing.
+        assert imported['inline_rcu_provider'] == {'rcu', 'may_write'}
+        assert 'native_effect:reference_count' in records['native_inline_imports']['idioms']
+        assert 'native_effect:rcu' in records['native_inline_imports']['idioms']
+        assert records['native_transitive_import']['native_calls'][0]['effects'] == ['may_write']
     print(f'{len(expected)} idiom fixtures and unchanged normalized IR: pass')
 
 

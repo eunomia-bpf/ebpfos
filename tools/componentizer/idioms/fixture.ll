@@ -218,3 +218,42 @@ define i32 @ordinary_atomic_counter(ptr %counter) {
   %count = call i32 @atomic_read(ptr %counter)
   ret i32 %count
 }
+
+define i32 @inline_reference_provider(ptr %counter) !dbg !4 {
+  %count = load i32, ptr %counter, !dbg !7
+  ret i32 %count, !dbg !8
+}
+define ptr @inline_rcu_provider(ptr %object) !dbg !9 {
+  %value = load volatile ptr, ptr %object, !dbg !12
+  ret ptr %value, !dbg !13
+}
+define void @native_inline_imports(ptr %counter, ptr %object) {
+  %count = call i32 @inline_reference_provider(ptr %counter)
+  %value = call ptr @inline_rcu_provider(ptr %object)
+  ret void
+}
+define i32 @transitive_provider(ptr %counter) {
+  %count = call i32 @inline_reference_provider(ptr %counter)
+  ret i32 %count
+}
+define i32 @native_transitive_import(ptr %counter) {
+  %count = call i32 @transitive_provider(ptr %counter)
+  ret i32 %count
+}
+
+!llvm.dbg.cu = !{!0}
+!llvm.module.flags = !{!3}
+!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: "census fixture", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)
+!1 = !DIFile(filename: "fixture.c", directory: "/census")
+!2 = !DISubroutineType(types: !{})
+!3 = !{i32 2, !"Debug Info Version", i32 3}
+!4 = distinct !DISubprogram(name: "inline_reference_provider", scope: !1, file: !1, line: 1, type: !2, scopeLine: 1, spFlags: DISPFlagDefinition, unit: !0)
+!5 = distinct !DISubprogram(name: "file_ref_read", scope: !1, file: !1, line: 10, type: !2, scopeLine: 10, spFlags: DISPFlagDefinition, unit: !0)
+!6 = !DILocation(line: 2, scope: !4)
+!7 = !DILocation(line: 11, scope: !5, inlinedAt: !6)
+!8 = !DILocation(line: 3, scope: !4)
+!9 = distinct !DISubprogram(name: "inline_rcu_provider", scope: !1, file: !1, line: 20, type: !2, scopeLine: 20, spFlags: DISPFlagDefinition, unit: !0)
+!10 = distinct !DISubprogram(name: "rcu_dereference", scope: !1, file: !1, line: 30, type: !2, scopeLine: 30, spFlags: DISPFlagDefinition, unit: !0)
+!11 = !DILocation(line: 21, scope: !9)
+!12 = !DILocation(line: 31, scope: !10, inlinedAt: !11)
+!13 = !DILocation(line: 22, scope: !9)

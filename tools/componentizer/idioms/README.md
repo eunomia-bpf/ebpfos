@@ -38,6 +38,9 @@ Assembly writes use LLVM's parsed indirect-output constraints; fixtures exclude
 input-only operands, stack outputs and undirected memory clobbers.
 Reference fixtures cover file, page/folio and namespace counters, with ordinary
 atomic counters excluded. Counter use does not imply acquired ownership.
+Native-call effect fixtures include API scopes in the callee's own inlined
+body and exclude propagation through another callee's body. Debug-scope
+evidence does not prove execution, scope pairing or a non-sleeping contract.
 Normalized IR is compared before/after the census. Report tests check that
 coverage requires the whole observed idiom set, excludes build failures and
 unmeasured roots, and preserves ambiguous verifier diagnoses.

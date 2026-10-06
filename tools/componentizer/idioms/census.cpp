@@ -193,6 +193,8 @@ Names nativeEffects(Function &function) {
   Names result = functionIdioms(function);
   bool read = false, write = false, unresolved = false;
   for (Instruction &i : instructions(function)) {
+    Names inlined = scopeIdioms(i);
+    result.insert(inlined.begin(), inlined.end());
     read |= i.mayReadFromMemory();
     write |= i.mayWriteToMemory();
     if (auto *call = dyn_cast<CallBase>(&i)) {
@@ -401,7 +403,7 @@ struct Census : PassInfoMixin<Census> {
     if (error) report_fatal_error("cannot write idiom census");
     file << formatv("{0:2}\n", json::Value(json::Object{{"schema", 1},
         {"functions", std::move(rows)}, {"missing", strings(missing)},
-        {"effect_scope", "native callee's own body and immediate named API calls; no transitive closure proof"}}));
+        {"effect_scope", "native callee's own body, inlined debug scopes and immediate named API calls; no transitive closure proof"}}));
     return PreservedAnalyses::all();
   }
 };
