@@ -17,6 +17,94 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Bind the native prototype before publication (2026-10-06)
+
+Kernel **`0b29d4b46`** moves the immutable BTF namespace/FUNC lookup from
+every native typed invocation into publication. The role stores the native
+FUNC ID only when its verified program belongs to the vmlinux namespace;
+zero means this API cannot enter it. Calls still compare the caller's actual
+native FUNC ID before acquiring a count or executing BPF. Retirement retries
+select the new immutable role and repeat that check. Module numeric IDs cannot
+alias vmlinux IDs; the explicit-BTF context-entry API remains separate.
+
+This binds an existing contract check rather than adding a new policy or
+weakening proof. The loaded program's attach BTF/ID are set at load and stay
+immutable. Disassembly confirms that typed entry no longer calls the BTF
+getter or walks program/aux pointers to inspect the native prototype. Its code
+shrinks **797 -> 780 bytes**. The new four-byte field uses existing padding:
+roles stay **88 bytes**, with every pre-existing field at the same offset;
+the opaque native call layout stays byte-identical at **192 bytes**.
+
+**Real four-vCPU/2-GiB locked KVM:** candidate image **#119** passes the stock
+ownership, borrowed/NULL pointer, explicit fault, retained-step, recursion,
+statistics, drain, rollback and entry-rejection suite. A wrong native target
+still executes no BPF instruction and advances no invocation count. The
+524,288 accounting boundary cases and three four-worker 262,144-call checks
+pass. Guest/canonical censuses remain **985/1,031 models /18 missing FUNCs /
+28 unsupported nonstruct pointer returns**, including **114/142 struct-pointer
+returns and all nine eligible integer aggregate returns**. These are models,
+not newly admitted or executed BusyBox functions. Modules are disabled in this
+image; no module execution check is claimed.
+
+The provider ELFs, C++ passes and input ABI hashes are identical across both
+images. Each of two candidate bridge guests has **four composed/exercised
+providers /17,000 ordinary compiled calls /zero ordinary fallback /zero
+load-bind failure /zero mismatch**, and 8,000 intentional closed/unbound
+fallbacks. Each timed backend has exactly 12,976,128 entries per guest.
+Concurrent rebind checks total **73,996,000 +72,721,000 =146,717,000 calls**
+with exact counts, zero fallback/mismatch and zero active calls afterward.
+Drain/resume and stale rollback pass; no attach links or ftrace are used.
+
+| Complete compiled call, HPET ns | Control #118 | Candidate #119 | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Scalar | 28.314 | 27.742 | 28.332 | 28.513 |
+| Packed aggregate | 53.841 | 55.083 | 53.229 | 53.388 |
+| Pointer | 52.621 | 52.701 | 51.827 | 51.935 |
+
+The repeated comparison moves medians **+0.181/+0.159/+0.108 ns**; **no
+per-call gain is established**. Candidate repeat p10–p90 ranges are
+**26.819–32.687 /49.623–73.909 /50.107–54.996 ns**, versus control repeat
+**26.305–31.083 /49.635–57.109 /50.217–54.734 ns**. Absolute large-batch
+medians including clock reads are **35.359/60.305/58.581 ns**, versus
+**35.420/59.781/59.014 ns**. Matching native-oracle slopes are
+**5.773/12.394/6.401 ns**. Both complete comparisons, all raw sub-batches,
+negative estimates and clock-watchdog/TSC warnings remain in the archive.
+HPET is selected at both ends; no pair is filtered.
+
+Same-image nonadditive stages: gate/lease **9.118**, public accounting helper
+**11.339**, indirect/direct callbacks **3.662/4.561**, step scope **4.649**,
+JIT body **5.044 ns**. The public accounting diagnostic includes its unchanged
+out-of-line helper, rather than isolating typed entry's inlined acquisition.
+Native global/context leases are **23.488/38.771 ns**. Jump, native argument
+marshalling and return remain included in complete calls, not independently
+isolated. Tiny native/linked controls are **5.844/6.778 ns**, with a different
+body from the historical 13–14-ns control; the boundary target is not achieved.
+
+**R/I handoff:** kernel pushed; the [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot),
+compiler entry format, native lease/fault services, matching-BTF call storage,
+NULL permissions, typed-kptr transfer, epochs, drain and rollback are unchanged.
+The bridge still passes its final `.BTF_ids` native FUNC ID; the kernel binds
+the corresponding prototype before making the role visible. Latest completed
+[R BusyBox round](../../runtime/STATUS.md), frozen C++ **625204a4**, kernel
+**6531fb1b5** /1,006 roots, has **824 built /25 stock-admitted and bound /
+23 exercised /7,090 compiled calls /zero accepted reload-bind failures /zero
+counted native fallbacks /identical stdout**. R published it during this S
+step (`53f75d42`, raw `results/r-landed-6531-20261006.tar.gz`): its combined
+compiler/provider changes moved **+32 compiled /+1 admitted /+2 exercised**
+against its matching control. Those are R's measured gains. This S step's
+compiled/admitted/exercised gain is **0/0/0**; no new S BusyBox round is claimed.
+M2's new 1,020-function/e8e943776 pin still needs its own matching composed round.
+
+Raw `results/s-bound-prototype-20261006.tar.gz`: **62 byte-verified files /
+2,900,958 payload bytes /584,203 compressed bytes**, SHA-256
+`047c2445ccd8e702205ba898b0eb17359ca9577fec56265624b42e80e836abfe`.
+Candidate image SHA-256
+`92c87a4ddf5961a7b5ba3d82b8474c6716f624619893ab4496db764d41b030e2`.
+LLVM 18.1.3; stock verifier/BTF decoder sources unchanged. One reused source/
+build variant, one locked four-worker kernel/LTO link, six sequential locked
+guests at 2 GiB. Completed raw directories were byte-verified and compressed;
+the temporary control image was removed. Images and IR stay outside results.
+
 ### Inline accounting acquisition in direct entries (2026-10-06)
 
 Kernel **`fa4d59ef2`** removes the out-of-line accounting call from both the

@@ -7,6 +7,21 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`0b29d4b46`** binds the native vmlinux FUNC ID in immutable role metadata
+at publication, removing a BTF getter from each typed invocation. The per-call
+prototype check and retirement retry remain; role size stays 88 bytes and the
+compiler-facing call layout remains byte-identical at **192 bytes**. R/I's
+entry format, final `.BTF_ids` argument and binding/fault protocol below are
+unchanged. Four-vCPU/2-GiB KVM passes lifecycle/prototype-rejection checks and
+**146,717,000** exact concurrent rebind calls with zero ordinary fallback or
+mismatch. Coverage stays **985/1,031** models. Repeated scalar/packed/pointer
+medians move **28.332/53.229/51.827 -> 28.513/53.388/51.935 ns**; no measured
+gain is established. R's newly published matching 1,006-root round has
+**824 built /25 admitted and bound /23 exercised /7,090 compiled calls /zero
+accepted reload-bind failure /zero counted fallback /identical stdout**;
+this S step's gain is **0/0/0**. R's compiler/provider gains are separate.
+[Complete evidence and limits](../experiments/s-composed-perf/README.md#bind-the-native-prototype-before-publication-2026-10-06).
+
 Kernel **`fa4d59ef2`** inlines the unchanged accounting acquisition in the
 typed lease and native-context slot paths. Epoch/retirement/overflow ordering,
 fault/re-entry/result transfer, drain and rollback remain intact. R/I's
