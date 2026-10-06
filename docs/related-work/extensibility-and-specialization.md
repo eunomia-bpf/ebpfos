@@ -62,9 +62,11 @@ functions or versioned C types.
 [Engler, Kaashoek and O'Toole, *Exokernel: An Operating System Architecture for Application-Level Resource Management*, SOSP 1995](https://pdos.csail.mit.edu/6.828/2008/readings/engler95exokernel.pdf).
 
 **Performance and limits.** Moving authorization to binding time makes
-repeated resource use cheap; the Aegis/ExOS evaluation measures primitive
-operations and application-level management. This architecture requires new
-library OS implementations above a resource interface. It does not statically
+repeated resource use cheap. ExOS virtual-memory and IPC primitives are
+reported 5–40× faster than Ultrix's on the evaluated historical hardware;
+these are primitive costs, not current Linux application results. This
+architecture requires new library OS implementations above a resource interface.
+It does not statically
 verify their entire code or automatically transform a monolithic Linux kernel
 into replaceable verified functions.
 [Exokernel paper, §§3–6, SOSP 1995](https://pdos.csail.mit.edu/6.828/2008/readings/engler95exokernel.pdf).
@@ -228,6 +230,59 @@ multiplication checks at 8 bits are not a 64-bit proof. Translation passes,
 LLVM and the solver remain trusted.
 [Agni paper, §§6–7, CAV 2023](https://link.springer.com/chapter/10.1007/978-3-031-37709-9_12).
 
+### Proof-carrying verification: VEP
+
+**Capability, safety and granularity.** VEP verifies annotated eBPF-C,
+compiles it to annotated bytecode, and checks proofs with VEP-eBPF. This
+separates source-level verification from lightweight bytecode proof checking.
+The unit is an annotated extension program; safety depends on the proof
+checker and its contracts, rather than admission by Linux's existing verifier.
+[Wu et al., *VEP: A Two-stage Verification Toolchain for Full eBPF Programmability*, NSDI 2025](https://www.usenix.org/conference/nsdi25/presentation/wu-xiwei).
+
+**Performance and limits.** The evaluation reports faster VEP-eBPF checking
+than PREVAIL and 2–3 MB memory usage; Linux's verifier averages 0.94 ms on the
+same benchmarks (§6.1). These measure verification, not execution throughput.
+Annotation-guided verification and a separate checker do not establish
+automatic compilation of all unmodified Linux, stock admission, or live
+function/type migration. A proof accepted for a program is distinct from a
+mechanized correctness proof of the checker implementation.
+[VEP paper, NSDI 2025](https://www.usenix.org/system/files/nsdi25-wu-xiwei.pdf).
+
+### Refinement-type verification: VeRefine
+
+**Capability, safety and granularity.** VeRefine infers flow-sensitive
+refinement types for eBPF bytecode. Its type-system soundness argument covers
+region bounds and information-flow safety, including preventing pointer address
+leakage. Certificates are intended for simpler checking in a trusted environment;
+the implemented prototype performs inference and limited checking, with no
+standalone certificate checker (§7).
+[Hamza et al., *A Flow-Sensitive Refinement Type System for Verifying eBPF Programs*, OOPSLA 2025](https://jorgenavas.github.io/papers/types-ebpf-oopsla-2025.pdf).
+
+**Performance and limits.** On the common 401 benchmarks, mean analysis
+time is 0.06 s versus PREVAIL's 0.51 s; VeRefine produces ten false positives
+against that baseline. The authors explicitly describe a simpler, restricted
+analysis. These are bytecode-analysis results, not evidence of a mechanically
+verified deployed checker, complete Linux verification, or safe live replacement.
+[VeRefine paper, §7.1, OOPSLA 2025](https://jorgenavas.github.io/papers/types-ebpf-oopsla-2025.pdf).
+
+### Proof-guided verifier refinement: BCF
+
+**Capability, safety and granularity.** BCF augments Linux's verifier with
+on-demand abstraction refinement: userspace SMT reasoning supplies proofs,
+and an in-kernel checker validates them before refining abstract state. The
+unit is a refinement condition within extension analysis. The existing verifier
+and added checker remain trusted; this is an augmented verifier, rather than
+unchanged stock admission or a mechanized proof of the entire verifier.
+[Sun and Su, *Prove It to the Kernel: Precise Extension Analysis via Proof-Guided Abstraction Refinement*, SOSP 2025](https://haosun.info/assets/pdf/BCF.pdf).
+
+**Performance and limits.** BCF admits 403 of 512 program objects curated
+as safe but previously rejected. Mean proof size is 541 bytes and proof-check
+time 48.5 µs, while total program analysis averages 9.0 s. Precision gains
+are load-time results; rejection still occurs from imprecision, missing
+instrumentation and verifier budgets. The evaluation does not demonstrate
+whole-kernel compilation or live function/type switching.
+[BCF paper, §6, SOSP 2025](https://haosun.info/assets/pdf/BCF.pdf).
+
 ### KFlex
 
 **Capability, safety and granularity.** KFlex separates protection of
@@ -388,9 +443,17 @@ invariants; it is not a memory-safety verifier.
 **Performance and limits.** The production-OS toolkit reports improved
 signal delivery, allocation and RPC. Its guards monitor specialization
 assumptions, and Replugger replaces generic functions with specialized ones.
-Thus runtime function specialization predates eBPFOS. It requires identifying
-invariants and integration points; preserving an invariant through guards is
-different from static verification and a general protocol for concurrent
+Thus runtime function specialization predates eBPFOS.
+[Cowan et al., *A Toolkit for Specializing Production Operating System Code*, OGI technical report CSE-97-004, 1997](https://web.cecs.pdx.edu/~black/publications/97-004.pdf).
+
+Tempo's Sun RPC specialization reports up to 1.5× speedup for the evaluated
+test programs and up to 3.75× for marshaling microbenchmarks. These are
+selected RPC paths, not whole-OS speedups.
+[Muller et al., *Fast, Optimized Sun RPC Using Automatic Program Specialization*, ICDCS 1998](https://faculty.cc.gatech.edu/~calton/publications/dcs-98.pdf).
+
+Specialization requires identifying invariants and integration points;
+preserving an invariant through guards is different from static verification
+and a general protocol for concurrent
 layout changes, sleeping calls and reversible registrations.
 [Cowan et al., *A Toolkit for Specializing Production Operating System Code*, OGI technical report CSE-97-004, 1997](https://web.cecs.pdx.edu/~black/publications/97-004.pdf).
 
@@ -567,7 +630,7 @@ identify the closest demonstrated pieces and their scopes.
 |---|---|---|
 | Automatically compile unmodified Linux, including entry, allocator, scheduler and verifier/JIT, entirely to verified eBPF except single-instruction KOperations (P1–P4, P8–P9) | [KSplit, OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe) analyzes legacy C; [Kops, preprint 2026](https://arxiv.org/abs/2606.24213) relates selected native operations to BPF sequences. | Whole-kernel compilation, stock admission and preserved Linux semantics together; neither scoped result establishes this. |
 | Functions and types as universal safety units, with source-derived field write authority; component grouping affects convenience/performance rather than safety | [SPIN, SOSP 1995](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf) protects language interfaces; [KSplit, OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe) discovers shared fields; [Rust for Linux, 2024](https://docs.kernel.org/6.12/rust/coding-guidelines.html) checks new safe code. | Automatic static authority for every original Linux function/type, independent of manually chosen isolation domains or rewritten source. |
-| Static safety before execution throughout the kernel, with unchanged stock-verifier rules/budgets (P3, P7) | [PREVAIL, PLDI 2019](https://doi.org/10.1145/3314221.3314590) verifies BPF programs; [Agni, CAV 2023](https://link.springer.com/chapter/10.1007/978-3-031-37709-9_12) checks selected verifier analyses; [CertrBPF, CAV 2022](https://link.springer.com/chapter/10.1007/978-3-031-13188-2_15) verifies a defensive VM. | Stock admission of all automatically compiled kernel code and its contexts. Alternative analysis, verified runtime checking and region isolation each establish narrower properties. |
+| Static safety before execution throughout the kernel, with unchanged stock-verifier rules/budgets (P3, P7) | [PREVAIL, PLDI 2019](https://doi.org/10.1145/3314221.3314590) verifies BPF programs; [Agni, CAV 2023](https://link.springer.com/chapter/10.1007/978-3-031-37709-9_12) checks selected verifier analyses; [CertrBPF, CAV 2022](https://link.springer.com/chapter/10.1007/978-3-031-13188-2_15) verifies a defensive VM; [BCF, SOSP 2025](https://haosun.info/assets/pdf/BCF.pdf) checks refinement proofs. | Stock admission of all automatically compiled kernel code and its contexts. Alternative analysis, verifier augmentation and verified runtime checking establish narrower properties. |
 | Replace any function while preserving whole-call versions, restarting sleeping calls, quiescing callers and rolling back (P5) | [SPIN, SOSP 1995](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf) loads handlers; [Tempo/toolkit, report 1997](https://web.cecs.pdx.edu/~black/publications/97-004.pdf) replugs specialized functions; [sched_ext, Linux 2024](https://docs.kernel.org/6.12/scheduler/sched-ext.html) switches scheduling policy. | One automatic protocol covering arbitrary original kernel functions, in-flight execution/waits and replacement of the switching machinery itself. |
 | Replace any type layout in a coordinated epoch, migrate live objects preserving abstract state, update all layout users and roll back (P5) | [Singularity, OSR 2007](https://pdos.csail.mit.edu/6.828/2008/readings/hunt07singularity.pdf) separates object spaces; [Drawbridge, ASPLOS 2011](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/asplos2011-drawbridge.pdf) migrates instances. | Automatic live shared-kernel type migration with a single version per epoch and coordinated publication of every affected function. |
 | Compile registrations and their inverses into an effect ledger that rebinds callbacks/timers/work/handlers and leaves no retired code references | [VINO, OSDI 1996](https://www.usenix.org/conference/osdi-96/dealing-disaster-surviving-misbehaved-kernel-extensions) recovers transactions; [struct_ops, Linux 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/bpf_struct_ops.c) manages supported registrations. | Automatic, kernel-wide ownership and reversal of persistent effects integrated with function/type epochs; transaction recovery and supported-table lifetimes have narrower scope. |
