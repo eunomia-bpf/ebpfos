@@ -57,7 +57,7 @@ def snapshot_plugin(revision, source, output, log, extra_libraries=()):
     if source == "tools/componentizer/plan/x86_ir_pass.cpp":
         # Reused snapshot directories must take headers from the same revision
         # as the pass, including revisions before C++ KOperation generation.
-        for name in ("asm_lifter.h", "asm_string_store.h", "koperation_data.h",
+        for name in ("asm_lifter.h", "asm_string_store.h", "asm_stack_call.h", "koperation_data.h",
                      "koperation_result.h"):
             snapshot_header(revision, "tools/componentizer/plan/" + name,
                             output.parent / name)
@@ -76,7 +76,7 @@ def snapshot_mc_probe(revision, output, log):
     source.write_bytes(subprocess.check_output(
         ["git", "show", f"{revision}:tools/componentizer/plan/mc_form_probe.cpp"],
         cwd=ROOT))
-    for name in ("asm_lifter.h", "asm_string_store.h"):
+    for name in ("asm_lifter.h", "asm_string_store.h", "asm_stack_call.h"):
         snapshot_header(revision, "tools/componentizer/plan/" + name,
                         output.parent / name)
     flags = subprocess.check_output(

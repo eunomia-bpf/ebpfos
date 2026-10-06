@@ -259,6 +259,13 @@ static std::map<unsigned, std::set<std::string>> readProviderTargets(
 }
 
 static Function *directCallee(const CallBase &call) {
+  // The whole-module MC pass has decoded a register-preserving assembly
+  // wrapper. Its eventual typed call participates in the same native cut,
+  // authority and dependency decisions as a source IR call.
+  if (MDNode *record = call.getMetadata("ebpfos.asm.native-call"))
+    if (record->getNumOperands() == 2)
+      if (auto *reference = dyn_cast<ValueAsMetadata>(record->getOperand(1)))
+        if (auto *callee = dyn_cast<Function>(reference->getValue())) return callee;
   Value *target = call.getCalledOperand()->stripPointerCasts();
   while (auto *alias = dyn_cast<GlobalAlias>(target)) {
     // An overridable alias does not identify its eventual callee.
@@ -336,7 +343,10 @@ struct Closure {
           return;
         }
         deniedFallbacks.insert(function);
-      } else if (nativeBtfFunctions->count(function->getName().str())) {
+      } else if (nativeBtfFunctions->count(function->getName().str()) ||
+                 function->hasFnAttribute("ebpfos.asm.wrapper")) {
+        // MC established this assembly entry's C ABI. Its absent native BTF
+        // remains a normal libbpf/load rejection, not a fabricated kfunc ID.
         bool frameAbi = function->arg_size() > 5 ||
                         function->getReturnType()->isAggregateType();
         if (WideAbiFallback && function->isDeclaration() && frameAbi) {
@@ -700,6 +710,24 @@ static std::unique_ptr<Module> slice(
     auto *declaration = cast<Function>(map[native]);
     auto address = nativeAddresses.find(native->getName().str());
     if (address == nativeAddresses.end()) report_fatal_error("cut import lost native address");
+    // An MC-decoded wrapper is still an asm until the late lifter, after
+    // paired resource lowering. Give that future call the ordinary cut edge.
+    for (Function &function : *result)
+      for (Instruction &instruction : instructions(function))
+        if (auto *call = dyn_cast<CallInst>(&instruction))
+          if (MDNode *effect = call->getMetadata("ebpfos.asm.native-call"))
+            if (effect->getNumOperands() == 2)
+              if (auto *reference = dyn_cast<ValueAsMetadata>(effect->getOperand(1));
+                  reference && reference->getValue() == declaration) {
+                auto *record = MDNode::get(source.getContext(), {
+                    MDString::get(source.getContext(), native->getName()),
+                    native->getSubprogram() ? native->getSubprogram()->getType() : nullptr});
+                call->setMetadata("ebpfos.indirect.targets", MDNode::get(source.getContext(), {
+                    MDString::get(source.getContext(), "direct-native"), record}));
+                call->setMetadata("ebpfos.asm.native-address", MDNode::get(source.getContext(), {
+                    ConstantAsMetadata::get(ConstantInt::get(
+                        Type::getInt64Ty(source.getContext()), address->second))}));
+              }
     for (User *user : make_early_inc_range(declaration->users())) {
       auto *call = dyn_cast<CallInst>(user);
       if (!call || call->getCalledOperand() != declaration) continue;

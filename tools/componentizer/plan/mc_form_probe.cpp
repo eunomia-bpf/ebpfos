@@ -2,6 +2,7 @@
 // Classify inventory forms through the same constraint binder and MC lifter as P.
 #include "asm_lifter.h"
 #include "asm_string_store.h"
+#include "asm_stack_call.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Module.h"
@@ -167,6 +168,13 @@ static void probe(const std::vector<std::string> &fields) {
   else if (result->isIntegerTy(64) && arguments.empty())
     builder.CreateRet(PoisonValue::get(result));
   else builder.CreateRet(call);
+  std::string callTarget;
+  if (asm_lifter::stackCallTarget(call, callTarget)) {
+    // The inventory records neither wrapper bytes nor its native prototype.
+    // Name the opcode for ranking, without claiming the ABI proof is ready.
+    std::cout << id << "\tno\tCALL64pcrel32\n";
+    return;
+  }
   std::string memoryOpcode;
   if (asm_lifter::liftStringStore(call, assembly, &memoryOpcode)) {
     std::cout << id << "\tyes\t" << memoryOpcode << '\n';

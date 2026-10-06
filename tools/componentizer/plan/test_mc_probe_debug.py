@@ -33,6 +33,8 @@ class ProbeDebugTest(unittest.TestCase):
                                "={cx},={di},={rsp},{ax},0,1,2,~{memory}")
                 rows.append("\t".join((ident, encode(body), encode(constraints),
                                        encode(signature), "1", "call")))
+            rows.append("\t".join(("5", encode("callq arbitrary.wrapper"),
+                encode("={rsp},0,~{flags}"), encode("i64 (i64)"), "1", "call")))
             result = subprocess.run([str(probe)], input="\n".join(rows) + "\n",
                                     text=True, capture_output=True, check=True)
             verdicts = [line.split("\t") for line in result.stdout.splitlines()]
@@ -41,6 +43,7 @@ class ProbeDebugTest(unittest.TestCase):
             self.assertEqual(verdicts[1][:2], ["2", "no"])
             self.assertEqual(verdicts[2], ["3", "yes", "STOSQ"])
             self.assertEqual(verdicts[3], ["4", "yes", "STOSB"])
+            self.assertEqual(verdicts[4], ["5", "no", "CALL64pcrel32"])
 
 
 if __name__ == "__main__":

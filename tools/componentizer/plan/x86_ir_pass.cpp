@@ -27,6 +27,7 @@
 #include "llvm/Support/raw_ostream.h"
 #include "asm_lifter.h"
 #include "asm_string_store.h"
+#include "asm_stack_call.h"
 #include "koperation_data.h"
 #include "koperation_result.h"
 #include <cstdlib>
@@ -1381,7 +1382,8 @@ struct Lower : PassInfoMixin<Lower> {
         if (auto *call = dyn_cast<CallInst>(&I))
           if (isa<InlineAsm>(call->getCalledOperand())) stringStores.push_back(call);
     for (CallInst *call : stringStores)
-      if (asm_lifter::liftStringStore(call,
+      if (asm_lifter::liftStackCall(call) ||
+          asm_lifter::liftStringStore(call,
               cast<InlineAsm>(call->getCalledOperand()))) ++changed;
     for (Function &F : M)
       for (BasicBlock &B : F)
