@@ -1,0 +1,328 @@
+# Transitional removal — 2026-10-06
+
+Inventory published before deletion, against design `4fc6ead1` and implementation
+`05e98ecc`. These mechanisms exist to mix native Linux and eBPF in one running
+kernel and violate the end-state design. Native Linux remains a **separately
+run differential oracle**, never a callable fallback. Historical result reports
+are retained as history, not current execution claims.
+
+## Whole paths to remove
+
+Each line includes build/test adapters belonging solely to the retired mechanism.
+
+### Kernel submodule
+
+- `kernel/include/linux/ebpfos_entry.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_fops_route.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_function_direct.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_function_route.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_irq_route.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_restricted_block.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_restricted_completion.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_restricted_irq_event.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_restricted_napi.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_restricted_vq_drain.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_restricted_work.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_services.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/linux/ebpfos_typed.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_block_effect.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_bops_route.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_fops_route.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_locked_section.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_mqops_route.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_netdev_route.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_restricted_block.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_restricted_completion.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_restricted_irq_event.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_restricted_napi.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_restricted_vq_drain.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/include/uapi/linux/ebpfos_restricted_work.h` — Public/internal native route, object takeover or effect-service ABI.
+- `kernel/kernel/ebpfos/atomic_byte.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/bops-route-generated.h` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/bops_route.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/component_entry.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/cut-imports-generated.inc` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/fops-route-generated.h` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/fops_route.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/fops_route_dispatch.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/function_route.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/function_stubs_generated.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/imports-generated.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/irq_route_dispatch.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/irq_route_dispatch.h` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/mqops-route-generated.h` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/mqops_route.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/netdev-route-generated.h` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/netdev_route.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/restricted-block-route-generated.h` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/restricted_block.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/restricted_completion.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/restricted_irq_event.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/restricted_napi.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/restricted_vq_drain.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/restricted_work.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/services.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/typed_args.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+- `kernel/kernel/ebpfos/typed_entry.c` — Native function/object routes, imports, effect services or native argument/ABI marshalling.
+
+### Tools and runtime
+
+- `runtime/audit_cut_probe.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/build_native_cohort.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/build_unified_lowering.sh` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/cohort-native.mk` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/cohort_bindings.c` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/cohort_bindings.h` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/completed_build.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/completed_logs.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/compose_admitted.c` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/field_access.h` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/kvm-test.sh` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/native_symbols.cpp` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/prepare_native_runtime.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/prepare_unified.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/run_native_round.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/run_provider_bound_round.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/run_unified_load.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/structops-eval/bench.h` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/structops-eval/net-bench.h` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/structops-eval/probe.c` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/structops-eval/run-kvm.sh` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_completed_build.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_completed_logs.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_native_metadata.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_native_registry.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_native_round_resume.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_provider_hints.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_unified.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_unified_btf.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_unified_guest.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_unified_koperations.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_unified_loops.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_unified_pin.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_unified_publish.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/test_unified_slot.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/unified-load-init.sh` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `runtime/unified_cohort.py` — Builds, loads, publishes or measures compiled functions inside a still-running native kernel (including tests and native binding tables).
+- `tools/componentizer/arch/ebpf/arena-runtime.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/atomic.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/barrier.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/byteorder.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/cmpxchg.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/current.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/elf.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/io.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/jump_label.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/mmu_context.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/page.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/pgtable.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/processor.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/ptrace.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/sigcontext.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/smp.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/sparsemem.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/spinlock.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/spinlock_types.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/string.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/sync_core.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/thread_info.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/tlbbatch.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/topology.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/uaccess.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/uprobes.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/asm/vmalloc.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/linux/mutex.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/linux/mutex_types.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arch/ebpf/include/linux/wait.h` — Arena compatibility architecture substitutes native services for kernel execution.
+- `tools/componentizer/arena_abi_pass.cpp` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/arena_roots.bpf.c` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/build.sh` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/component_link/loader.c` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/loader.h` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-cut-imports.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-image.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-import-abi.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-import-nonnull.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-import-returned.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-indirect-imports.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-linked-btf.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-map-exports.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-packages.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-preempt-binding.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-retained-graph.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-retained-members.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/component_link/test-slots.py` — Individual replacement/import route diagnostics or freplace stub loader; component extraction/linking stays.
+- `tools/componentizer/context/device_work_route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/irq_route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/private_mmio_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/vq_completion_route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/vq_drain_route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/vq_napi_route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/vq_owner_bind_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/vq_request_drain_route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/vq_route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/vq_wake_route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/context/vq_work_route_pass.cpp` — Compiles native device/object takeover routes and their scope adapters.
+- `tools/componentizer/foreign_handle_pass.cpp` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/function_route/address_arguments.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/build-compiler.sh` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/compare_route_contracts.py` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/native_objects.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/output.c` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_binding.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_btf.h` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_contracts.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_contracts.h` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_debug.h` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_entry.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_globals.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_native_abi.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_publish.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_registry.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_result_types.h` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/route_slot.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_address_symbols.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_address_symbols.py` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_address_symbols_kvm.py` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_address_symbols_kvm.sh` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_address_symbols_run.c` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_btf_bitfields.py` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_native_record_names.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_route_binding.py` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_route_debug.cpp` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_route_entry.py` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_route_globals.py` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_route_publish.py` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/function_route/test_route_slot.py` — Generates native caller entries, slots, native object projections or route substitution (and its tests).
+- `tools/componentizer/imports/bind.c` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/build-bind.sh` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/build-cut-register.sh` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/build-lower.sh` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/build-sleep.sh` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/build.sh` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/context_pairs.cpp` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/cut_authority.cpp` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/generate.c` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/irq_pairs.cpp` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/lower.cpp` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/machine.cpp` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/native_section.h` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/sleep.cpp` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/test_machine_counters.py` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/test_machine_lower.py` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/imports/test_unused_externs.py` — Resolves/registers native imports, counted machine/native services or native context-pair wrappers.
+- `tools/componentizer/indirect/build-native-identity.sh` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/build.sh` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/native_identity.cpp` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/pass.cpp` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/run.py` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/test-module-asm-kvm.sh` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/test-module-asm-run.c` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/test.py` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/test_cut_callbacks.py` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/test_native_identity.py` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/indirect/test_typed_imports.py` — Dispatches native-address callback/import identities or executes their native-coexistence diagnostics.
+- `tools/componentizer/iter_effect_pass.cpp` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/migrate/build.sh` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/migrate/gen.c` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/migrate/live_arena.c` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/migrate/live_arena.h` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/migrate/pipe_version_report.py` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/migrate/relayout.c` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/migrate/relayout.h` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/migrate/root_call.bpf.c` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/migrate/schema.h` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/migrate/version_provider.bpf.c` — Arena compatibility migration/live-object takeover fixture; BTF migration pass and graph algorithms stay.
+- `tools/componentizer/mutex_pass.cpp` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/native_globals_pass.cpp` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/net_effect_pass.cpp` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/pipe_pass.cpp` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/plan/entry_inline/pass.cpp` — Native route entry/fallback adaptation and its diagnostic.
+- `tools/componentizer/plan/entry_inline/test_retained_scopes.py` — Native route entry/fallback adaptation and its diagnostic.
+- `tools/componentizer/plan/entry_root/map.c` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/pass.cpp` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/pointer_graph.cpp` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/test_constant_gep.py` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/test_graph_arguments.py` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/test_loop_indices.py` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/test_opaque_leaf_fallback.py` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/test_pointer_fields.py` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/test_pointer_graph.py` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/test_pointer_select.py` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/test_scalar_callees.py` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/entry_root/test_sparse_mirrors.py` — Copies native argument graphs into synthetic map roots; not a component entry.
+- `tools/componentizer/plan/test_loop_route_entry.py` — Native route entry/fallback adaptation and its diagnostic.
+- `tools/componentizer/plan/wait_caller_ir.py` — Native route entry/fallback adaptation and its diagnostic.
+- `tools/componentizer/plan/wait_handoff_ir.py` — Native route entry/fallback adaptation and its diagnostic.
+- `tools/componentizer/run-differentials.sh` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/spin_pass.cpp` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/test_btf_imports.py` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/test_btf_registered_imports.py` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/test_native_globals.py` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/tests/foreign_handles.c` — Foreign native objects are replaced by handles and native services.
+- `tools/componentizer/tests/foreign_handles.tsv` — Foreign native objects are replaced by handles and native services.
+- `tools/componentizer/tests/run-foreign-handles.sh` — Foreign native objects are replaced by handles and native services.
+- `tools/componentizer/wait_pass.cpp` — Arena/handle/native-effect compatibility compilation or its native runtime test/build adapter.
+- `tools/componentizer/whole_kernel/native_global_btf.py` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/native_storage_debug.h` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/native_var_debug.cpp` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/pahole-native-vars.patch` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/prepare.py` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/run.py` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/select_btf_retry.py` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/test_cut.py` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/test_cut_result.py` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/test_guest_results.py` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/componentizer/whole_kernel/test_koperation_inputs.py` — Native-cut/coexistence pipeline, native global storage or retry against native entries.
+- `tools/difftest/run-composed-differentials.sh` — Exercises translated packages through native takeover routes; separate Linux oracle adapters stay.
+- `tools/difftest/run-package-differentials.sh` — Exercises translated packages through native takeover routes; separate Linux oracle adapters stay.
+- `tools/dl-count/dl-count-test.c` — Counts native dependencies for the retired D_L metric.
+- `tools/dl-count/dl-count.bpf.c` — Counts native dependencies for the retired D_L metric.
+- `tools/dl-count/dl-count.c` — Counts native dependencies for the retired D_L metric.
+- `tools/dl-count/dl-count.h` — Counts native dependencies for the retired D_L metric.
+- `tools/dl-count/run-dl-count.sh` — Counts native dependencies for the retired D_L metric.
+
+## Mixed files: remove only these regions
+
+- `kernel/kernel/ebpfos/Makefile`, `Kconfig` — route/service object lists and build inputs for generated native registrations; keep component publication and KOperation build entries.
+- `kernel/kernel/ebpfos/core.c` — native function-route ioctl case and include; keep component publication/quiescence control.
+- `kernel/kernel/ebpfos/executor_root.c`, `executor_root.h` — native typed exports, marshaller images, native FUNC IDs, native pointer-result channels and native entry leases; keep immutable eBPF bundle publication, drain, retirement, rollback and eBPF-to-eBPF component call.
+- `kernel/kernel/ebpfos/step_scope.c`, `step_scope.h` — native result, kptr transfer and native-import scope detection; keep bounded-step checkpoint/re-entry state.
+- `kernel/include/linux/ebpfos.h`, `include/uapi/linux/ebpfos.h` — native/IRQ caller argument frames and function-route command/types; keep component/version and publication ABI.
+- `kernel/kernel/ebpfos/admission.c` — native caller ABI admission; keep component identity/type compatibility and transactional admission.
+- `kernel/include/linux/fs.h`, `include/linux/netdevice.h` — route pointers inserted into native file/netdevice objects; these supported native takeover.
+- `kernel/tools/include/uapi/linux/bpf.h` — obsolete provider/meta flags for native coexistence; retain generic component field ownership declaration.
+- `tools/componentizer/whole_kernel/split.cpp` — matching-native-address cut, native BTF fallback, admitted-provider retry and native identity/call metadata; retain per-function units and explicit full-closure extraction.
+- `tools/componentizer/whole_kernel/prune_unit.cpp` — native route entry roots; retain ordinary dead definition pruning.
+- `tools/componentizer/component_link/link.cpp` — native candidate bindings, native address inventory, route admission/export pairs, fentry context checks, private native ABI helpers and route call restoration; retain component discovery/contract resolution, type versions, IR unit/member assembly and static/global subprogram policy.
+- `tools/componentizer/component_link/subprograms.h`, `subprograms.cpp`, `parameter_debug.h` — route/native-entry handling only; retain source BTF and global/static subprogram metadata.
+- `tools/componentizer/imports/spin_regions.cpp`, `build-spin-regions.sh` — native fixed-address wrappers, registrations, counters and unfinished borrowed-native-argument getters; retain generic paired-lock idiom analysis/lowering, without native runtime emission.
+- `tools/componentizer/imports/entry_context.cpp`, `test_entry_context.py` — synthetic native route entry wrapping; retain context effect analysis only where applicable to a verified component entry.
+- `tools/componentizer/imports/subprograms.cpp` — native-provider naming; retain subprogram preservation and source registration metadata stripping.
+- `tools/componentizer/indirect/module_asm.cpp`, `runtime_constants.h` — native import/identity handoff only; retain LLVM MC instruction lifting and kernel runtime-constant section interpretation.
+- `tools/componentizer/plan/asm_stack_call.h` — fixed native addresses in assembly-call lowering; keep direct source-call lifting for compiled callees.
+- `tools/componentizer/plan/loop_steps.cpp`, `loop_graph_steps.h` — native caller route/result plumbing; keep bounded loop continuation analysis and same-CPU step lowering.
+- `tools/componentizer/plan/x86_ir_pass.cpp`, `asm_lifter.h`, `koperation_result.h` — native effect/import bridges and copied native-object accesses; keep instruction semantics, verifier-proof KOperation emission and compiler barrier handling.
+- `tools/componentizer/btf_type_pass.cpp`, `btf_container_pass.cpp`, `btf_storage_types.h` — native entry/route compatibility branches only; retain source/BTF type recovery and enclosing-object idiom analysis.
+- `tools/componentizer/whole_kernel/preflight.py`, `modules.py`, `summarize.py`, `tools/componentizer/plan/plan.py` — stale invocations/measurements of removed native generators; keep diagnostic orchestration/reporting if independent of them.
+- `runtime/include/ebpfos_runtime.h`, `ebpfos_runtime.c`, `ebpfos_control.c` — first-native-handoff assumptions only; retain the host transaction model for component epochs, quiescence, migration and rollback (a model, not the end-state eBPF runtime).
+- `tools/componentizer/migrate/version_pass.cpp`, `graph.c`, `graph.h` — native-address/object takeover or arena access adapters only; retain layout-derived migration IR and graph/version transaction algorithms.
+- `Makefile` and build/test adapters that reference the removed paths — retire native-coexistence targets, retain compiler, ownership, migration and separate-oracle checks.
+- `docs/idioms/README.md` and U's unfinished spin pilot edits — drop native-entry trust/getter design and argument-access helper work. Earlier native pilots remain historical, not closure-complete proofs.
+
+## End-state work retained
+
+- LLVM MC instruction lifter (`plan/asm_lifter.h`, `x86_ir_pass.cpp`, `indirect/module_asm.cpp`) and section conventions (`sections/pass.cpp`).
+- C++ BTF type recovery, component/field ownership discovery and idiom census; paired idiom designs/analysis are kept independently of native wrappers.
+- Per-function IR extraction, compiled component linking and BTF signature/layout-version comparison; missing compiled callees stay unresolved, never native fallbacks.
+- Immutable component bundles, eBPF-to-eBPF call semantics, epochs, quiescence, migration and rollback algorithms. Existing host/kernel C is source/diagnostic scaffolding that must itself compile to eBPF; retention is no claim that end-state boot exists.
+- BTF migration compiler and graph algorithms; arena/native takeover fixtures are removed.
+- KOperation proof descriptors, compiler emission, generic verifier/JIT integration and hardware/section semantics. KOperations remain the only permitted machine-code exception.
+- Native Linux build/boot and differential adapters **only as separate oracle processes/guests**, plus host tests of retained algorithms.
+
+## Delivery record
+
+Pending: remove the listed mechanisms, rebuild retained compiler/kernel targets,
+and run retained host tests. No new execution or closure-complete result is
+claimed by this inventory.
