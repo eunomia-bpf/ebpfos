@@ -29,6 +29,22 @@ struct RawAddress {Value *root;int64_t offset;};
 static std::optional<RawAddress> rawAddress(ImageTypes &types,Value *value,
                                            SmallPtrSet<Value *,16> seen={}) {
   if(!value || !types.addressValue(value->getType()) || !seen.insert(value).second)return std::nullopt;
+  // Address identity, rather than equal pointee types, carries an enclosing
+  // view across aliases such as loop-exit PHIs. Keep an unresolved join as
+  // its own root when paths differ or recurse; never drop a nullable edge.
+  if(isa<PHINode>(value) || isa<SelectInst>(value)) {
+    SmallVector<Value *,8> inputs;
+    if(auto *phi=dyn_cast<PHINode>(value))for(Value *input:phi->incoming_values())inputs.push_back(input);
+    else {auto *select=cast<SelectInst>(value);inputs={select->getTrueValue(),select->getFalseValue()};}
+    std::optional<RawAddress> common;
+    for(Value *input:inputs) {
+      auto next=rawAddress(types,input,seen);
+      if(!next || (common && (common->root!=next->root || common->offset!=next->offset)))
+        return RawAddress{value,0};
+      common=next;
+    }
+    return common ? common : std::optional<RawAddress>({value,0});
+  }
   auto *op=dyn_cast<Operator>(value);
   if(!op)return RawAddress{value,0};
   if(op->getOpcode()!=Instruction::GetElementPtr && op->getOpcode()!=Instruction::PtrToInt &&
