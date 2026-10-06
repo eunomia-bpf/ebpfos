@@ -8,13 +8,15 @@ variable and indirect-address link failures are both **zero**. That paired
 step adds no admission or running gain. M2's latest completed separate
 recipe runs **21/990**; the fresh 992-source composition remains pending.
 
-A current-build snapshot opens **463/463** objects with pinned **libbpf
-v1.8** and finds all **669** extern-variable references in matching native
-BTF (**9,523 VAR /10 DATASEC**). The whole-program resolver reports
-**5,232 resolved /69 source-origin aliases /zero unavailable**. This is a
-partial host diagnostic, not a verifier or execution count; details and raw
-evidence are in step 46. The older M2 projected resolve rows are retained
-objects, not failures observed in this matching rebuild.
+The current-build **735-completed-case snapshot** emits **556** objects,
+admits **15**, and runs all **15** together in KVM: **4,125 compiled calls /
+zero fallbacks /identical BusyBox output**. All 556 reach the stock verifier;
+open and extern-resolution failures are **zero**. This partial run does not
+replace the full-cohort oracle; details and raw evidence are in step 47.
+The matching runtime BTF has **9,523 VAR /10 DATASEC**; the whole-program
+resolver reports **5,232 resolved /69 source-origin aliases /zero
+unavailable**. The older M2 projected resolve rows are retained objects,
+not failures observed in this matching rebuild.
 
 ## Historical pipeline results
 
@@ -2602,3 +2604,53 @@ Measured movement for this diagnostic-only step: **compiled +0 /admitted
 +0 /bound +0 /clean running +0**. Latest completed lane full count remains
 **764 /21 /21 /19**; matching 992-source admission and running counts are
 unmeasured until M2/R completes that round.
+
+## Step 47 — stock-load and compose the current completed-case snapshot
+
+The matching M2 **c850 /992-root** build continues. One fixed snapshot of
+its **735 completed cases** has **556 emitted /111 codegen /55 entry /10
+extract /three lower**, with **zero indirect-address link failures**.
+Two locked four-vCPU/**2-GiB** KVM guests consume these already-built objects:
+first all **556** are stock-loaded; then every one of the **15** admitted
+objects is bound together and run through BusyBox. No function is rebuilt,
+no ELF is changed, and all 556 input hashes remain unchanged.
+
+The load guest records **15 admitted /541 verifier rejections /zero open
+failures /zero extern-resolution failures**. In particular there are **zero
+missing variables**, missing functions or prototype-resolution mismatches
+in this snapshot. Its leading final rejection classes are **179 native
+kfunc permission /81 instruction at verifier-log end /80 container offsets
+/60 scalar dereferences**. The latter log-ending class is a recorded first
+diagnostic, not a claimed root cause. Dispatch still exposes the stock
+barriers honestly: **19 recursive-call /13 kernel-call-limit** rejections.
+No target is pruned or verifier limit raised.
+
+Composition records **15 bound /15 exercised /15 clean running**, **4,125
+compiled calls /zero fallbacks**, identical native/substituted BusyBox
+stdout and **first divergence -1**. Both guests exit **QEMU0**, contain their
+complete end markers and require **zero console recovery**. Exact runtime
+image SHA:
+`45921f40df156573e8299f4c3b81ba141231c668b97e2c9bfb32758405a2e13d`.
+This is a partial-round execution result, not an extrapolation to the 257
+cases absent from the snapshot. The full 992-source oracle remains M2/R's
+active round.
+
+Whole-program dispatch inventory is unchanged: **217 sites /141 roots**,
+sizes **min 0 /median 15 /max 807**, **15 static-key /97 ops-field /105
+type-only**. Native identities remain **5,232 resolved /69 aliases /zero
+unavailable**. The original variable/address blockers are cleared in this
+snapshot; no additional product compiler or kernel change is needed for them.
+
+Raw build snapshot, all 556 input hashes and stock verdicts, exact 15
+composed objects/entry reports, compiler hashes/configuration, native identity
+and candidate inventories, harness sources/commands and both guest consoles
+are archived in `results/i-current-round-20261006.tar.gz` (**71
+hash-verified files /3,119,530 compressed bytes**). Completed owned guest
+directories are removed from the single reused active variant. No large IR
+or image is copied into results; product-path Python/regex added or restored:
+**zero**.
+
+Measured movement attributable to this validation-only step: **compiled +0
+/admitted +0 /clean running +0**. The newly measured partial snapshot is
+**556 /15 /15**; it is not paired with the previous full 990-source result
+and does not change its **764 /23 /21** unified oracle.
