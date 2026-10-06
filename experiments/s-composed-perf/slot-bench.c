@@ -362,12 +362,16 @@ __bpf_kfunc void bpf_s_slot_step_save(const void *src, u32 src__sz, struct bpf_p
 }
 __bpf_kfunc void bpf_s_slot_hold(void)
 {
-    u64 end = ktime_get_ns() + 200000000;
+    /* Bounded diagnostic hold, released after the control thread observes
+     * the operation under test. Host scheduling cannot end the hold early.
+     */
+    u64 end = ktime_get_ns() + 5000000000ULL;
 
     atomic_set_release(&hold_state, 1);
-    while (ktime_get_ns() < end)
+    while (atomic_read_acquire(&hold_state) != 3 && ktime_get_ns() < end)
         cpu_relax();
-    atomic_set_release(&hold_state, 2);
+    atomic_set_release(&hold_state,
+                       atomic_read_acquire(&hold_state) == 3 ? 2 : 4);
 }
 /* A typed scalar measurement bridge. The parent is invoked through L1 and
  * keeps RCU across this nested call. No program address is cached here.
@@ -624,6 +628,22 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
         result = atomic_read_acquire(&hold_state);
         return copy_to_user((void __user *)arg, &result, sizeof(result)) ? -EFAULT : 0;
     }
+    if (cmd == S_SLOT_HOLD_ARM) {
+        if (atomic_read_acquire(&hold_state) == 1) return -EBUSY;
+        atomic_set_release(&hold_state, 0);
+        return 0;
+    }
+    if (cmd == S_SLOT_HOLD_RELEASE)
+        return atomic_cmpxchg(&hold_state, 1, 3) == 1 ? 0 : -EINVAL;
+    if (cmd == S_SLOT_HOLD_GATE) {
+        struct s_slot_hold_gate request;
+
+        if (copy_from_user(&request, (void __user *)arg, sizeof(request))) return -EFAULT;
+        slot = ebpfos_executor_root_lookup(request.object);
+        if (!slot) return -ENOENT;
+        request.closed = !!(atomic_long_read_acquire(&slot->gate.state) & EBPFOS_GATE_DRAINING);
+        return copy_to_user((void __user *)arg, &request, sizeof(request)) ? -EFAULT : 0;
+    }
     if (cmd == S_SLOT_QUIESCE) {
         if (copy_from_user(&epoch, (void __user *)arg, sizeof(epoch)))
             return -EFAULT;
@@ -645,8 +665,6 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
         if (error) return error;
         return copy_to_user((void __user *)arg, &sample, sizeof(sample)) ? -EFAULT : 0;
     }
-    if (cmd == S_SLOT_HOLD)
-        atomic_set(&hold_state, 0);
     if (sample.mode == 7 || sample.mode == 8 || sample.mode == 9) {
         struct btf *btf = bpf_get_btf_vmlinux();
         int call_id = btf_find_by_name_kind(btf, "ebpfos_component_call", BTF_KIND_STRUCT);

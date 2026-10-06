@@ -414,6 +414,13 @@ exit; that behavior does **not** establish safe replay after partial effects.
 The fault service records status without erasing the native result, and the
 runtime's lease tests check release without replaying the faulting body.
 
+S's experiment-only lifecycle fixture now holds a compiled call until an
+explicit release. Drain release follows observed gate closure by 200 ms;
+rebind checks observe the live retirement snapshot before releasing the call.
+The 150-ms drain assertion, exact counts and ownership checks remain.
+The native binding, lease and fault interfaces are unchanged; see the
+[lifecycle result](../experiments/s-composed-perf/README.md#hold-drain-and-rebind-until-explicit-release-2026-10-06).
+
 ## Implemented BTF marshalling interface (S)
 
 Kernel `09ec4fd40` binds a typed-pointer channel's immutable per-CPU storage

@@ -338,6 +338,7 @@ static void *owned_hold_thread(void *unused)
 static pthread_t owned_hold_start(void)
 {
     pthread_t thread;
+    require(!ioctl(device, S_SLOT_HOLD_ARM), "arm owned hold");
     require(!pthread_create(&thread, NULL, owned_hold_thread, NULL), "owned hold thread");
     uint64_t deadline = now() + 2000000000;
     uint32_t state;
@@ -345,6 +346,36 @@ static pthread_t owned_hold_start(void)
         require(!ioctl(device, S_SLOT_HOLD_STATE, &state), "owned hold state");
         require(now() < deadline, "owned hold timeout");
     } while (state != 1);
+    return thread;
+}
+static void hold_release(void)
+{
+    require(!ioctl(device, S_SLOT_HOLD_RELEASE), "release active held call");
+}
+static void hold_completed(void)
+{
+    uint32_t state;
+    require(!ioctl(device, S_SLOT_HOLD_STATE, &state) && state == 2,
+            "held call released before diagnostic timeout");
+}
+static void *drain_release_thread(void *arg)
+{
+    pin(3);
+    struct s_slot_hold_gate request = {.object = (uintptr_t)arg};
+    uint64_t deadline = now() + 2000000000;
+    do {
+        require(!ioctl(device, S_SLOT_HOLD_GATE, &request), "drain gate state");
+        require(now() < deadline, "drain gate timeout");
+    } while (!request.closed);
+    usleep(200000);
+    hold_release();
+    return NULL;
+}
+static pthread_t drain_release_start(uint64_t object)
+{
+    pthread_t thread;
+    require(!pthread_create(&thread, NULL, drain_release_thread,
+                            (void *)(uintptr_t)object), "drain release thread");
     return thread;
 }
 static void nullable_calls(void)
@@ -422,24 +453,35 @@ static void owned_pointer_calls(void)
     struct provider hold = load("/owned-hold.o", 1), next = load("/owned-return.o", 1);
     require(!publish_at(&hold, S_SLOT_OBJECT + 5, 5, 6), "owned hold publish");
     pthread_t thread = owned_hold_start();
+    pthread_t release = drain_release_start(S_SLOT_OBJECT + 5);
     struct ebpfos_ioc_root_quiesce quiesce = {.object_id = S_SLOT_OBJECT + 5, .expected_epoch = 6};
     uint64_t start = now();
     require(!ioctl(ctl, EBPFOS_IOC_ROOT_QUIESCE, &quiesce), "owned drain");
     uint64_t drain_ns = now() - start;
+    require(!pthread_join(release, NULL), "join owned drain release");
     require(!pthread_join(thread, NULL) && drain_ns > 150000000, "owned held call drains");
+    hold_completed();
     request.mode = 6;
     require(ioctl(device, S_SLOT_OWNED_POINTER_CHECK, &request) == -1 && errno == EAGAIN,
             "owned closed gate enters no program");
     require(!ioctl(ctl, EBPFOS_IOC_ROOT_RESUME), "owned gate reopen");
     thread = owned_hold_start();
+    uint64_t observed = now();
     require(publish_at(&next, S_SLOT_OBJECT + 5, 5, 7) == -1 && errno == ESTALE,
             "owned active-call stale rollback");
     require(!publish_at(&next, S_SLOT_OBJECT + 5, 6, 7), "owned rebind under held reference");
     counted = info(&hold);
+    printf("S_SLOT_OWNED_RETIRE_OBSERVE elapsed_ns=%llu retired=%llu active=%llu entries=%llu\n",
+           (unsigned long long)(now() - observed),
+           (unsigned long long)counted.retired_epoch,
+           (unsigned long long)counted.active_at_publication,
+           (unsigned long long)counted.entries_at_publication);
     require(counted.retired_epoch == 7 && counted.active_at_publication == 1 &&
             counted.entries_at_publication == 2, "owned exact retirement observation");
     require(!ioctl(device, S_SLOT_OWNED_POINTER_CHECK, &request), "owned new route identity");
+    hold_release();
     require(!pthread_join(thread, NULL), "owned old reference completes");
+    hold_completed();
     counted = info(&hold);
     require(counted.invocation_entries == 2 && !counted.active_invocations, "owned old bundle drained");
     printf("S_SLOT_OWNED_LIFECYCLE_PASS epoch=7 old_entries=2 active_at_publication=1 drain_ns=%llu closed=EAGAIN rollback=ESTALE refcount_balanced=1 active=0\n",
@@ -490,10 +532,9 @@ static void *hold_thread(void *unused)
 static pthread_t hold_start(void)
 {
     pthread_t thread;
+    require(!ioctl(device, S_SLOT_HOLD_ARM), "arm hold");
     require(!pthread_create(&thread, NULL, hold_thread, NULL), "hold thread");
     uint32_t state = 0;
-    /* The fixture resets state inside S_SLOT_HOLD. Allow thread to start. */
-    usleep(10000);
     uint64_t deadline = now() + 2000000000;
     do {
         require(!ioctl(device, S_SLOT_HOLD_STATE, &state), "hold state");
@@ -662,10 +703,13 @@ static void lifecycle(struct provider *p, struct provider *next, unsigned mode, 
     hold_mode = mode;
     require(!publish(p, base, base + 1), "hold publish");
     pthread_t thread = hold_start();
+    pthread_t release = drain_release_start(S_SLOT_OBJECT);
     uint64_t epoch = base + 1, start = now();
     require(!ioctl(device, S_SLOT_QUIESCE, &epoch), "drain");
     uint64_t drain_ns = now() - start;
+    require(!pthread_join(release, NULL), "join drain release");
     require(!pthread_join(thread, NULL), "join drain");
+    hold_completed();
     printf("S_SLOT_DRAIN_OBSERVE mode=%u call_ns=%llu drain_ns=%llu error=%d\n",
            mode,(unsigned long long)held.ns,(unsigned long long)drain_ns,held.error);
     require(!held.error && held.result == s_slot_mix(held.seed) && drain_ns > 150000000,
@@ -695,8 +739,10 @@ static void lifecycle(struct provider *p, struct provider *next, unsigned mode, 
             retired.entries_at_publication == 2, "exact retirement observation");
     struct s_slot_sample current = call(mode, 1, S_SLOT_SAMPLE);
     require(!current.error && current.result == s_slot_mix(current.seed) + 1, "new binding");
+    hold_release();
     require(!pthread_join(thread, NULL) && !held.error && held.result == s_slot_mix(held.seed),
             "old call finishes old body");
+    hold_completed();
     struct ebpfos_ioc_admission_runtime_info after = info(p);
     require(!after.active_invocations && after.invocation_entries == 2, "old binding drained");
     printf("S_SLOT_REBIND_PASS mode=%u old_result=%u new_result=%u epoch=%llu old_entries=2 active_at_publication=1 rollback=ESTALE\n",
@@ -727,7 +773,9 @@ static void component_rebind(struct provider *old, struct provider *next)
     struct ebpfos_ioc_admission_runtime_info retired = info(old);
     require(retired.retired_epoch == 7 && retired.active_at_publication == 1 &&
             retired.entries_at_publication == 1, "component retirement observation");
+    hold_release();
     require(!pthread_join(thread, NULL) && !held.error, "component old finishes");
+    hold_completed();
     uint32_t wanted = s_slot_mix(held.seed);
     wanted += (s_slot_mix(held.seed) + 1) * 31;
     require(held.result == wanted, "each import observes live binding");

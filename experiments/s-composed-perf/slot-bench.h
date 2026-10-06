@@ -54,4 +54,12 @@ struct s_slot_model {
 #define S_SLOT_CONTEXT_OBJECT (S_SLOT_OBJECT + 6)
 #define S_SLOT_NULLABLE_CHECK _IOWR('S', 31, struct s_slot_sample)
 #define S_SLOT_LEASE_ZERO_CHECK _IO('S', 32)
+/* A held call ends only after the test observes drain/publication. */
+#define S_SLOT_HOLD_ARM _IO('S', 33)
+#define S_SLOT_HOLD_RELEASE _IO('S', 34)
+struct s_slot_hold_gate {
+    __u64 object;
+    __u32 closed;
+};
+#define S_SLOT_HOLD_GATE _IOWR('S', 35, struct s_slot_hold_gate)
 #endif

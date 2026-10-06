@@ -17,6 +17,119 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Hold drain and rebind until explicit release (2026-10-06)
+
+The lifecycle fixture now arms each held call and releases it explicitly.
+A third guest CPU observes the existing root gate closing, waits 200 ms,
+then releases the drain fixture. Rebind and stale-publication checks inspect
+the live retirement snapshot before release. The hold has a bounded five-second
+diagnostic timeout; joined calls must report explicit release, not timeout.
+The **150-ms drain assertion**, exact entry counts, old/new results, closed
+gate behavior and reference balance checks remain. These ioctl additions
+belong only to the private test device, not the production slot API.
+
+This fixes an observed test window: three candidate guests failed respectively
+at hold observation, owned retirement observation and the 150-ms drain check
+(141.360 ms). The unchanged control image also failed owned hold observation.
+All four failures remain in the raw archive. They do not establish a production
+entry regression. The corrected fixture passes on both the candidate and the
+restored production runtime; the stricter release-completion check passes on
+the latter twice.
+
+**Retained code:** the fixture and its result documentation only. A generic
+borrowed-kptr capture optimization was tested and fully reverted:
+
+| Complete pointer bridge, HPET ns/call | Median | p10–p90 |
+| --- | ---: | ---: |
+| Control A, image #99 | 62.751 | 44.554–166.830 |
+| Candidate A, image #102 | 64.847 | 58.591–74.203 |
+| Candidate B, image #102 | 63.574 | 50.058–68.591 |
+| Control B, image #99 | 58.687 | 50.686–66.637 |
+| Restored runtime and corrected fixture, #103 | 61.559 | 53.336–113.931 |
+
+Control mean of medians **60.719 -> candidate 64.210 ns**, observed
+**+3.491 ns (+5.75%)**. Overlapping distributions establish no causal gain;
+the original atomic capture remains. The earlier #101 candidate's 106.484-ns
+median and negative scheduling slopes are also retained. Each bridge retains
+31 paired slopes after two warmups, alternating native/compiled order,
+16,384/32,768 calls and eight checked sub-batches. No negative slope or tail
+was removed. Compiler-produced bridge counters are included in these costs.
+
+**Restored-image isolated stages, ns/call:**
+
+| Diagnostic | Median |
+| --- | ---: |
+| Gate and epoch lease | 9.634 |
+| Invocation accounting | 10.712 |
+| Callbacks, indirect / direct | 4.540 / 6.816 |
+| Step scope | 6.773 |
+| Held JIT entry | 5.259 |
+| Complete tiny global / context lease | 27.803 / 44.929 |
+| Direct raw / context slot | 27.716 / 43.537 |
+
+These loops are **not additive stage attribution**. Call-site transfer, native
+argument marshalling and return are not separately isolated. Tiny native/linked
+controls cost **6.002/3.973 ns** and use a different body from the historical
+13–14 ns in-program target. The target has not been reached.
+
+Both restored-runtime regression guests pass **50 positive stock loads /
+seven expected verifier rejections / three parallel 262,144-call checks /
+zero errors or active leases**. Borrowed/owned/NULL results, omitted capture,
+wrong-map faults, first-fault preservation, resumable results and destructor
+balance pass. Native/context drains span **212.009–303.795 ms**; owned drains
+are **291.764/279.749 ms**. The restored generated-bridge guest passes **262
+loads / three composed and exercised diagnostics / 12,000 ordinary compiled
+comparisons / zero ordinary fallback or accepted load/binding failure**.
+Its two-caller pointer stress passes 128 replacements and 22,418,000 calls
+with exact accounting, zero mismatch, fallback or active lease.
+Four aggregate diagnostics pass eight component loads and 16,000 ordinary
+comparisons, with zero ordinary fallback or accepted load/binding failure.
+Intentional unbound/closed native controls and the expected ordinary FEXIT
+attach rejection remain separate. These fixtures do not count as BusyBox
+functions or D_L.
+
+**Coverage remains 985/1,031 (+0)** in both guest and original canonical BTF.
+All nine integer aggregate-return models and 114/142 struct-pointer return
+models remain covered. Remaining pointer returns are **18 void pointers,
+nine char pointers and one pointer-to-pointer**; the stock struct-kptr channel
+cannot carry them. Eighteen missing native FUNCs remain separate exclusions.
+Models are not admissions or running functions. R/I's generalized slot and
+native lease/fault interface are already published; the
+[typed-export binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+is unchanged, with 224-byte opaque storage on this variant.
+
+**Latest completed main oracle:** R's source-context round on its matching
+981-root image reports **755 built / 23 admitted, reloaded and bound / 21
+exercised and clean running / 5,323 compiled calls / zero accepted reload or
+binding failures / zero counted native fallbacks / identical BusyBox stdout**.
+Two uncalled bindings are excluded from running. This S change establishes
+**+0 compiled, admitted or running BusyBox gain**, and no per-call improvement.
+[R's result](../../runtime/NATIVE-COHORT.md#latest-completed-round-source-context-2026-10-06),
+raw `results/r-unified-9ac-source-context-20261006.tar.gz`, image SHA
+`5eddfcaf493bb3f28857db619b6c917a7dd5fbf4ce995790c3d42ffe1fca3f16`.
+
+The restored S image is Linux 7.1.8 / LLVM 18.1.3 / Os / full LTO, **#103**,
+four-vCPU **2-GiB KVM**, SHA
+`de1dc52b907f44d34fe5f095fc55bc2c63a10e0093b24ac7827ed55aba10a31d`.
+Its actual instruction-checker hash is
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`;
+the BTF decoder remains
+`db9c592319fb81eb2d3cce8401db165c5fdaa4ba45e0b3f7bc5b1edb7d06fce0`.
+This retained variant excludes other lanes' later checker changes; the source
+identities and difference are recorded. No verifier semantics or budget changed
+in this step. The kernel working tree is clean: no production change or gitlink
+is committed. All builds/LTO links hold the kernel-build flock with at most
+four jobs/linker threads; every guest holds the KVM flock with 2 GiB.
+One owned source/build directory is reused. No removed Python generator was
+restored or called; images and IR remain outside results.
+
+Raw evidence: `results/s-borrowed-pointer-capture-20261006.tar.gz`, including
+all **22 guest attempts**, four preceding failures, corrected fixtures,
+commands, identities, disassembly, stage slopes and the latest R summary.
+The archive contains **192 files / 5,972,435 payload bytes**, SHA-256
+`53d269dce5a5abe08115db0184873d6467002bfeb0c423b9326fa4468897db7c`.
+Every archived file was byte-verified before removing its expanded copy.
+
 ### Empty pointer-channel cleanup (2026-10-06)
 
 Kernel **`c850dcfc0`** removes cleanup calls and locked exchanges when the
