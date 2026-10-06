@@ -27,6 +27,7 @@
 #include "llvm/Support/raw_ostream.h"
 #include "asm_lifter.h"
 #include "koperation_data.h"
+#include "koperation_result.h"
 #include <cstdlib>
 #include <cstdio>
 #include <fstream>
@@ -561,7 +562,8 @@ static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
     constraints += ",~{r" + std::to_string(i) + "}";
   constraints += ",~{memory}";
   InlineAsm *operation = InlineAsm::get(type, body, constraints, true);
-  Value *call = builder.CreateCall(operation, arguments);
+  CallInst *call = builder.CreateCall(operation, arguments);
+  ebpfos::describeKoperation(*call, btfId);
   return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
 }
 
@@ -2175,8 +2177,9 @@ struct Lower : PassInfoMixin<Lower> {
                 FunctionType *helper = FunctionType::get(builder.getPtrTy(), false);
                 Value *number = ConstantExpr::getIntToPtr(
                     ConstantInt::get(builder.getInt64Ty(), 158), builder.getPtrTy());
-                replacement = builder.CreatePtrToInt(builder.CreateCall(helper, number),
-                                                      builder.getInt64Ty());
+                CallInst *pointer = builder.CreateCall(helper, number);
+                ebpfos::describeNativeVariableResult(*pointer, G->getName());
+                replacement = builder.CreatePtrToInt(pointer, builder.getInt64Ty());
               }
             }
           } else if (rule == "static_key_import" && isa<CallBrInst>(call) &&
