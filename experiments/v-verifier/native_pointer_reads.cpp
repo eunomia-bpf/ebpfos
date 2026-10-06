@@ -26,13 +26,30 @@ static const btf_type *readonlyPrototype(ImageTypes &types) {
       integer && btf_is_int(integer) && integer->size==4 &&
       btf_int_bits(integer)==32 && !btf_int_offset(integer) && !btf_int_encoding(integer) ? proto : nullptr;
 }
-struct PointerOrigin {LoadInst *load;int64_t offset;};
+struct PointerOrigin {Value *base;unsigned target;int64_t offset;};
 static std::optional<PointerOrigin> pointerOrigin(ImageTypes &types,Value *value,
     const DenseMap<LoadInst *,unsigned> &reads,SmallPtrSet<Value *,16> seen={}) {
   if(!value || !types.addressValue(value->getType()) || !seen.insert(value).second)return std::nullopt;
   if(auto *load=dyn_cast<LoadInst>(value)) {
-    if(reads.count(load))return PointerOrigin{load,0};
+    auto found=reads.find(load);
+    if(found!=reads.end())return PointerOrigin{load,found->second,0};
     return std::nullopt;
+  }
+  // A join carries a native pointer-field type only when every incoming
+  // path proves the same complete record at its base. Unknown/null inputs,
+  // offsets into records and recursive joins are left to later analysis.
+  if(isa<PHINode>(value) || isa<SelectInst>(value)) {
+    SmallVector<Value *,4> inputs;
+    if(auto *phi=dyn_cast<PHINode>(value))for(Value *input:phi->incoming_values())inputs.push_back(input);
+    else {auto *select=cast<SelectInst>(value);inputs={select->getTrueValue(),select->getFalseValue()};}
+    std::optional<unsigned> target;
+    for(Value *input:inputs) {
+      auto origin=pointerOrigin(types,input,reads,seen);
+      if(!origin || origin->offset || (target && *target!=origin->target))return std::nullopt;
+      target=origin->target;
+    }
+    if(!target)return std::nullopt;
+    return PointerOrigin{value,*target,0};
   }
   auto *operation=dyn_cast<Operator>(value);if(!operation)return std::nullopt;
   auto origin=pointerOrigin(types,operation->getOperand(0),reads,seen);if(!origin)return std::nullopt;
@@ -55,7 +72,18 @@ static std::optional<PointerOrigin> pointerOrigin(ImageTypes &types,Value *value
 static std::optional<Address> derivedAddress(ImageTypes &types,Instruction &instruction,
                                              const DenseMap<Value *,Address> &facts) {
   auto copy=[&](Value *value) {return constantAddress(types,value,facts);};
-  if(auto *gep=dyn_cast<GetElementPtrInst>(&instruction)) {
+  if(isa<PHINode>(instruction) || isa<SelectInst>(instruction)) {
+    SmallVector<Value *,4> inputs;
+    if(auto *phi=dyn_cast<PHINode>(&instruction))for(Value *input:phi->incoming_values())inputs.push_back(input);
+    else {auto *select=cast<SelectInst>(&instruction);inputs={select->getTrueValue(),select->getFalseValue()};}
+    std::optional<Address> result;
+    for(Value *input:inputs) {
+      auto fact=copy(input);
+      if(!fact || (result && *result!=*fact))return std::nullopt;
+      result=fact;
+    }
+    return result;
+  } else if(auto *gep=dyn_cast<GetElementPtrInst>(&instruction)) {
     APInt offset(types.layout.getIndexSizeInBits(gep->getPointerAddressSpace()),0);
     if(!gep->accumulateConstantOffset(types.layout,offset) || !offset.isSignedIntN(64))return std::nullopt;
     auto fact=copy(gep->getPointerOperand());int64_t next;
@@ -160,7 +188,7 @@ struct NativePointerReads : PassInfoMixin<NativePointerReads> {
         if(load->isAtomic() || !(load->getType()->isIntegerTy() || load->getType()->isPointerTy()))continue;
         auto origin=pointerOrigin(types,load->getPointerOperand(),pointerReads);
         if(!origin || origin->offset<0)continue;
-        unsigned target=pointerReads[origin->load];
+        unsigned target=origin->target;
         auto size=types.layout.getTypeStoreSize(load->getType());
         if(size.isScalable() || !size.getFixedValue() || size.getFixedValue()>8 ||
             !types.field(target,origin->offset,size.getFixedValue()))continue;
@@ -177,9 +205,11 @@ struct NativePointerReads : PassInfoMixin<NativePointerReads> {
         // PTR_UNTRUSTED is non-null in the checker; using it in a source null
         // test could fold that test. Only this dereference address is typed.
         IRBuilder<> at(load);at.SetCurrentDebugLocation(load->getDebugLoc());
-        Value *input=origin->load->getType()->isPointerTy() ? static_cast<Value *>(origin->load) : at.CreateIntToPtr(origin->load,pointer);
+        Value *input=origin->base->getType()->isPointerTy() ? origin->base : at.CreateIntToPtr(origin->base,pointer);
         Value *cast=at.CreateCall(callee,{input,at.getInt32(target)},"native.pointer");
         load->setOperand(0,at.CreateGEP(at.getInt8Ty(),cast,at.getInt64(origin->offset),"native.field"));
+        errs()<<"btf_native_pointer_read\t"<<function.getName()<<'\t'<<target<<'\t'
+              <<origin->offset<<'\t'<<(isa<PHINode>(origin->base) || isa<SelectInst>(origin->base) ? "join" : "field")<<'\n';
         ++reads;
       }
     }
