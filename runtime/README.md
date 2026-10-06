@@ -7,6 +7,20 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`fa4d59ef2`** inlines the unchanged accounting acquisition in the
+typed lease and native-context slot paths. Epoch/retirement/overflow ordering,
+fault/re-entry/result transfer, drain and rollback remain intact. R/I's
+binding recipe below and matching-BTF **192-byte** call storage are unchanged.
+Four-vCPU/2-GiB KVM passes the lifecycle suite and **136,156,000** concurrent
+replacement calls with exact accounting and zero ordinary fallback/mismatch.
+Model coverage stays **985/1,031**. Repeated complete scalar/packed/pointer
+costs move **28.539/55.852/55.552 -> 27.609/52.675/53.141 ns**; overlapping
+ranges limit causal claims. Latest completed R BusyBox stays **792 built /
+24 admitted and bound /21 exercised /zero accepted reload-bind failures /
+zero counted fallbacks /identical stdout**, with no count gain from this step.
+[Both control/candidate runs and stage costs](../experiments/s-composed-perf/README.md#inline-accounting-acquisition-in-direct-entries-2026-10-06)
+retain the complete timing/correctness evidence and unchanged binding format.
+
 Kernel **`6705e546f`** rejects native aggregate layouts whose calling convention
 depends on explicit alignment absent from BTF. This covers nested record
 classification/hidden returns and padding between stack arguments; safe

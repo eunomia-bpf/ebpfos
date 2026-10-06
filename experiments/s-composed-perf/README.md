@@ -17,6 +17,84 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Inline accounting acquisition in direct entries (2026-10-06)
+
+Kernel **`fa4d59ef2`** removes the out-of-line accounting call from both the
+native typed lease and native-context slot entry. A private inline helper
+shares the existing packed-state CAS with the public API. These two paths
+already selected a non-NULL binding under RCU; the public API retains its
+NULL check. The atomic operation, full ordering, overflow/retirement checks,
+publication-collision retry, counts, drain and rollback are unchanged.
+Disassembly confirms the typed path contains the CAS rather than a call to
+the accounting helper. Its code grows **740 -> 797 bytes**; the public helper
+stays **77 bytes**. No verifier, signature, storage or publication ABI changes.
+
+**Real four-vCPU/2-GiB locked KVM, same providers and C++ passes:** candidate
+image **#118** passes the complete stock lifecycle suite: ownership, borrowed/
+NULL pointers, faults, retained steps, recursion, statistics, drain, rollback,
+entry rejection, 524,288 accounting boundary cases and three four-worker
+262,144-call checks. Guest and original canonical model censuses remain
+**985/1,031**, with 18 missing FUNCs and 28 unsupported nonstruct pointer
+returns; this includes **114/142 struct-pointer returns and all nine eligible
+integer aggregate returns**. These are model counts, not BusyBox admissions.
+
+Both candidate bridge guests retain **four composed/exercised providers /
+17,000 ordinary compiled calls each /zero ordinary fallback /zero load-bind
+failure /zero mismatch**, plus 8,000 intentional closed/unbound fallbacks each.
+Each timed backend has exactly 12,976,128 entries per guest. The two concurrent
+rebind checks total **67,476,000 +68,680,000 =136,156,000 calls** with exact
+accounting, zero fallback/mismatch and zero remaining active calls. Drain/
+resume and stale rollback pass. There are zero attach links and no ftrace on
+the path. Seven host timing-log diagnostics also pass.
+
+| Whole compiled call, HPET ns | Control #117 | Candidate #118 | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Scalar | 29.417 | 28.356 | 28.539 | 27.609 |
+| Packed aggregate | 55.091 | 52.900 | 55.852 | 52.675 |
+| Pointer | 54.544 | 52.866 | 55.552 | 53.141 |
+
+The final comparison moves these medians **-0.930/-3.177/-2.411 ns**. Candidate
+repeat p10–p90 ranges are **25.762–29.074 /50.433–56.225 /51.122–57.639 ns**;
+control repeat ranges are **26.487–31.462 /53.273–57.959 /52.893–57.519 ns**.
+Absolute 262,144-call batch medians, including clock reads, are
+**34.909/59.297/59.981 ns**, versus **35.497/61.920/61.451 ns** on the repeated
+control. Matching native-oracle slopes are **6.038/12.279/6.713 ns**. Both
+comparisons have lower candidate whole-call medians, but ranges overlap:
+this is an observed reduction, not an established causal speedup. All raw
+samples, negative estimates and clock-watchdog/TSC warnings are retained;
+HPET stays selected at both ends of every timed guest. No pair is filtered.
+
+Same-image nonadditive stages: gate/lease **9.574**, public accounting helper
+**11.285**, indirect/direct callbacks **3.937/4.747**, step scope **4.969**, JIT
+body **3.963 ns**. The accounting diagnostic still calls the unchanged public
+helper; it does not separately measure the newly inlined acquisition.
+Native global/context leases measure **23.844/40.147 ns**, versus control
+**26.212/42.581 ns**. Jump, argument marshalling and return are included in
+complete calls, not separately isolated. Tiny native/linked controls are
+**6.246/6.078 ns**, with a different body from the historical 13–14-ns control;
+the complete boundary still exceeds that historical target.
+
+**R/I handoff:** kernel pushed; [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot),
+compiler entry format, native lease/fault services, matching-BTF **192-byte**
+storage, epochs and typed-kptr result transfer are unchanged. Latest completed
+[R BusyBox round](../../runtime/STATUS.md), frozen recipe **db39f5fc** on matching
+kernel **6531fb1b5** /1,006 roots, remains **792 built /24 stock-admitted and
+bound /21 exercised /6,778 compiled calls /zero accepted reload-bind failures /
+zero counted native fallbacks /identical stdout**. This S step moves its
+compiled/admitted/exercised counts by **0/0/0**; no new BusyBox run is claimed.
+R's next matching round is separate from these four diagnostic providers.
+
+Raw `results/s-inline-accounting-20261006.tar.gz`: **68 byte-verified files /
+3,461,783 payload bytes /736,756 compressed bytes**, SHA-256
+`5b5963c5c91cfc719a774451fa6b8f07934ee02678d7917294598551c071c338`.
+Candidate image SHA-256
+`a3374070eb30a4bd0c2b0f8f7ebde6c8e1b6d5bc52c09b46a391902cc8771700`.
+LLVM 18.1.3, unchanged stock verifier/BTF decoder sources. One source/build
+variant, one locked four-worker kernel/LTO link and seven sequential locked
+guests at 2 GiB. Completed raw directories were compressed and byte-checked
+before removal; the temporary control image was deleted. Images/IR stay in
+the reused build cache, outside `results/`.
+
 ### Reject native record alignment that BTF cannot determine (2026-10-06)
 
 Kernel **`6705e546f`** fixes two observed native ABI ambiguities in model
