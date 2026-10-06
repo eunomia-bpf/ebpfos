@@ -20,6 +20,13 @@ Relative to the previous full 992-source oracle, totals move **compiled +22
 pass gain or regression is attributed. Neither original failure cluster adds
 an admitted or running function after clearing its first barrier.
 
+**Latest paired codegen/load result:** the frozen **db39** recipe with the
+wide-call rule enabled emits **814 objects /22 stock admitted**, **+24 objects
+/zero losses /zero new admissions**. Its 22 admitted objects are byte-identical
+to the completed composition above; composition is not rerun. Step 52 records
+the paired counts and exact artifacts. The standing running oracle remains
+**21/1,006**.
+
 ## Historical pipeline results
 
 Latest valid cut loader step in the 2026-10-04 pipeline (Step 15): **867 compiled / 174
@@ -2807,8 +2814,8 @@ ABI packs available direct-call definitions into typed frames, but the cut
 previously imported native six-or-more-argument functions unless an optional
 flag was set. Those declarations cannot use the five-register BPF call ABI.
 The C++ cut now retains their available source bodies by default for the
-existing frame pass to lower both sides. No native wrapper hides pointer
-arguments or effects; the complete copied body stays visible to verification.
+existing frame pass to lower both sides. The complete copied body, pointer
+loads and effects stay visible to verification.
 Variadic calls remain a separate unsupported case. The explicit
 `--wide-abi-fallback=false` control still reproduces the old cut.
 
@@ -2826,3 +2833,59 @@ is `.build/i-codegen`. No kernel build or KVM duplicates those lanes. The
 full unified compile/load measurement follows the trial; no result is claimed
 before it completes. Current measured totals stay **790 compiled /22 admitted
 /21 running**, movement so far **+0 /+0 /+0**.
+
+## Step 52 — paired full compile gains 24 objects, zero new stock admissions
+
+The single full **1,006-function** rerun uses the frozen **db39f5fc** C++ tools,
+with `--wide-abi-fallback` explicitly enabled. This exercises the same C++
+source-retention rule made default in **02945347**, while holding the other
+compiler passes, cohort and generated **6531/unified-db39** native image fixed.
+The initial 38-root preparation is cancelled while waiting for the shared
+build lock, before its whole-program pass starts; the full rerun supplies all
+measurements below. Product code is C++, not a Python or regex generator.
+
+Full first stages change from **790 built /137 codegen /64 entry /11 extract
+/four lower** to **814 built /114 codegen /64 entry /11 extract /three lower**.
+There are **24 gained objects /zero lost objects**. **23 of the original 38
+argument-limit roots** now compile; six still stop at variadic `_printk`
+calls and nine clear that barrier but exceed the existing BPF stack limit.
+The extra gain is `alloc_pid`, previously a lowering failure. The compiler
+retains **245 wide-ABI fallback edges** in the full cut. No native body is
+hand-rewritten, and no verifier limit or candidate set is reduced.
+
+One locked four-vCPU/**2-GiB KVM** load guest attempts all **814** exact emitted
+objects: **22 admitted /792 stock-verifier rejected**, **zero ELF-open or
+BTF-resolution failures**. It exits **QEMU0**, has `F_GUEST_END` and requires
+**zero console recovery**. Executed image SHA remains
+`f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4`;
+Linux **7.1.8**, LLVM **18.1.3** and libbpf **v1.8** are the actual identities.
+
+**None of the 24 new objects is admitted.** Their next first diagnostics are
+**ten scalar dereferences /five native kfunc permissions /one container
+offset /one unsupported variadic ABI /one pointer-integer operation /six
+other diagnostics**. The six raw others include two recursive call graphs,
+an invalid spill size, a stack-pointer expectation, prohibited 32-bit pointer
+arithmetic and a store at verifier-log end. The final store is a log-ending
+diagnostic, not a precise root cause. Raw failures stay visible.
+
+The admitted name set is identical and all **22** admitted object SHA256s
+match the baseline exactly. No new composition guest is launched: the prior
+**21** exercised functions and **4,805 calls /zero fallbacks** remain the
+standing execution oracle, rather than load-only counters being counted as
+execution. The new guest has **zero bound/running calls** by design.
+
+Full build and load verdicts, all joined transitions, host regressions,
+actual configuration/tool hashes, source/default patch, native identities,
+wide fallback bindings and raw/decoded KVM console are compressed in
+`results/i-codegen-20261006.tar.gz` (**35,634 hash-verified files /17,509,686
+compressed bytes**). All **814** exact objects are separately compressed in
+`results/i-codegen-objects-20261006.tar.gz` (**212,624,459 bytes**), with their
+SHA256 table in the diagnostic archive. No native image or large IR is copied
+to results. Completed input units are removed during compilation; the owned
+build and unpacked results are removed after archive verification. Borrowed
+canonical and M2 assets are untouched.
+
+Measured movement on fixed inputs: **compiled +24 /admitted +0 /new running
++0**. The supporting counts are **814 /22**; the standing end-to-end result
+is **21/1,006**. Next codegen barriers are the existing stack limit and
+register/token forms, with variadic ABI calls still unsupported.
