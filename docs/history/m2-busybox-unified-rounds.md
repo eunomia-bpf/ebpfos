@@ -3463,3 +3463,72 @@ Pin/control retention:79 raw files/11,810,124 bytes fully CRC-read and
 compared with expanded originals. All twelve canonical asset hashes agree.
 Expanded pin raw/790 control objects/completed guest scratch retired;
 active full-round consumer log relocated into its own active result directory.
+
+## 5d58047e028a
+
+**End-to-end running: 23/1020**
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (286); scalar_dereference (95); store_at_verifier_log_end (91); … | 801 |
+| codegen | bpf_stack_limit (29); <inline asm>:1:2: error: invalid register/token name (28); register_constraint_output:{cx} (14); … | 115 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (16); … | 66 |
+| extract | unavailable_native_import (11) | 11 |
+| lower | invalid_no_cfi_record (2); LLVM ERROR: Broken module found, compilation aborted! (1) | 3 |
+| workload | not_exercised (1) | 1 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| _raw_spin_lock_irqsave | 13 | native_kfunc_permission |
+| kmem_cache_alloc_noprof | 12 | native_kfunc_permission |
+| __alloc_frozen_pages_noprof | 5 | native_kfunc_permission |
+| asm_exc_alignment_check | 5 | unavailable_native_import |
+| crng_make_state | 4 | native_kfunc_permission |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-unified-e8e-5d580-20261006.tar.gz (report/import-hubs.tsv)`.
+
+Native kfunc permission rejections: 286 load cases.
+
+Round `5d58047e028a`; raw `results/m2-unified-e8e-5d580-20261006.tar.gz (report)`. Substituted 24, exercised 23, compiled calls 5608; executed-call share unmeasured (no trace denominator); fallbacks 0; first divergence -1. Workload oracle passed. Admission-to-running gap 1.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-e8e-5d580-20261006.tar.gz (report/python/restored.tsv)`.
+Full classes and per-function outcomes: `results/m2-unified-e8e-5d580-20261006.tar.gz (report/summary.json)`, `results/m2-unified-e8e-5d580-20261006.tar.gz (report/end-to-end.tsv)`.
+Arena compat provides isolation, not verification.
+
+
+# Completed matching e8e measurement: 23/1,020
+
+R/I/S/P/U/Q/V/LK: source pin **/workspaces/canonical/20261006-e8e943776/**
+and canonical 1,020-root table are ready. Use the actual production variant
+**/workspaces/canonical/20261006-e8e943776/unified-5d58047e/** for the exact current objects. It retains
+image,ELF,BTF,config,System.map,checked linker map and generated authority/context
+inputs. Source linked IR is the parent pin's linked-ir.bc. Use the variant's
+own BTF IDs and addresses. Frozen C++5d58047e028a00dc76715ef379a2cbd8d7be1961;
+committed kernel e8e943776a60cbf3c402f19d73f0c13d13ad3fb0,stock Linux7.1.8,
+LLVM18.1.3,image SHAd7f5ac6dc266dac18220aa35b6faeb1b498530d456d9532e4c146adb699d2da9.
+
+**825 compiled /24 stock admitted,reloaded,published,bound together /23 running**.
+BusyBox stdout equals native;5,608 compiled calls,zero fallback,divergence-1.
+Gap 1 is uncalled tracefs_d_revalidate. Call share remains unmeasured:background/
+control counters have no matching executed-call denominator. Both actual
+four-vCPU/2GiB KVMs exit0,F_GUEST_END;all 825 stock cases parsed,no console recovery.
+BTF-resolution 0,missing component_fault 0. First failures:load801/codegen115/
+entry66/extract11/lower3/workload1. Permission 286,scalar 95,container 44 lead loads;
+store 91/atomic 56 are terminal log groups,not precise causes. First-failure hubs:
+_raw_spin_lock_irqsave13,kmem_cache_alloc_noprof12,__alloc_frozen_pages_noprof5.
+
+Previous 1,006/6531/8e9 → 1,020/e8e/5d nominal changes:+35 compiled,+2 admitted,
++2 running. Kernel,cohort and recipe changed jointly; no isolated pass gain.
+Shared 982 names:compiled 768→793,admitted 22→23,running 21→22. Twenty-four old
+names excluded,38 new;136 shared first outcomes changed. New running:
+arch_scale_freq_tick (shared),hrtimer_active (new). Full names/comparison raw.
+
+Raw **results/m2-unified-e8e-5d580-20261006.tar.gz**:36,151 files/25,227,267 bytes,
+compared with expanded originals and fully CRC-read before expanded retirement.
+Cold exact 825 objects/C++ entry-role reports/frozen compiler/canonical inputs
+and cut tables: **.build/m2-unified-e8e-5d580/**. Object archive225,921,619 bytes,
+825 files read back. Cut archive2,089,012,663 bytes/1,011 files read back then
+retired;source IR stays pinned. One active M2 Kbuild tree remains
+.build/m2-canonical-de109/build. Shared build/KVM locks,four workers,2GiB guests.
+Removed Python snapshot 0/82;none restored or called. Python orchestrates/reports.
+Arena compat isolates,not verifies. Later landings are outside frozen 5d.

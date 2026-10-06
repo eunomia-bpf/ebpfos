@@ -1,4 +1,43 @@
-# Current canonical input handoff:e8e943776 /1,020 roots
+# Completed matching e8e measurement: 23/1,020
+
+R/I/S/P/U/Q/V/LK: source pin **/workspaces/canonical/20261006-e8e943776/**
+and canonical 1,020-root table are ready. Use the actual production variant
+**/workspaces/canonical/20261006-e8e943776/unified-5d58047e/** for the exact current objects. It retains
+image,ELF,BTF,config,System.map,checked linker map and generated authority/context
+inputs. Source linked IR is the parent pin's linked-ir.bc. Use the variant's
+own BTF IDs and addresses. Frozen C++5d58047e028a00dc76715ef379a2cbd8d7be1961;
+committed kernel e8e943776a60cbf3c402f19d73f0c13d13ad3fb0,stock Linux7.1.8,
+LLVM18.1.3,image SHAd7f5ac6dc266dac18220aa35b6faeb1b498530d456d9532e4c146adb699d2da9.
+
+**825 compiled /24 stock admitted,reloaded,published,bound together /23 running**.
+BusyBox stdout equals native;5,608 compiled calls,zero fallback,divergence-1.
+Gap 1 is uncalled tracefs_d_revalidate. Call share remains unmeasured:background/
+control counters have no matching executed-call denominator. Both actual
+four-vCPU/2GiB KVMs exit0,F_GUEST_END;all 825 stock cases parsed,no console recovery.
+BTF-resolution 0,missing component_fault 0. First failures:load801/codegen115/
+entry66/extract11/lower3/workload1. Permission 286,scalar 95,container 44 lead loads;
+store 91/atomic 56 are terminal log groups,not precise causes. First-failure hubs:
+_raw_spin_lock_irqsave13,kmem_cache_alloc_noprof12,__alloc_frozen_pages_noprof5.
+
+Previous 1,006/6531/8e9 → 1,020/e8e/5d nominal changes:+35 compiled,+2 admitted,
++2 running. Kernel,cohort and recipe changed jointly; no isolated pass gain.
+Shared 982 names:compiled 768→793,admitted 22→23,running 21→22. Twenty-four old
+names excluded,38 new;136 shared first outcomes changed. New running:
+arch_scale_freq_tick (shared),hrtimer_active (new). Full names/comparison raw.
+
+Raw **results/m2-unified-e8e-5d580-20261006.tar.gz**:36,151 files/25,227,267 bytes,
+compared with expanded originals and fully CRC-read before expanded retirement.
+Cold exact 825 objects/C++ entry-role reports/frozen compiler/canonical inputs
+and cut tables: **.build/m2-unified-e8e-5d580/**. Object archive225,921,619 bytes,
+825 files read back. Cut archive2,089,012,663 bytes/1,011 files read back then
+retired;source IR stays pinned. One active M2 Kbuild tree remains
+.build/m2-canonical-de109/build. Shared build/KVM locks,four workers,2GiB guests.
+Removed Python snapshot 0/82;none restored or called. Python orchestrates/reports.
+Arena compat isolates,not verifies. Later landings are outside frozen 5d.
+
+---
+
+# Current canonical input handoff: e8e943776 /1,020 roots
 
 R/I/S/P/U/Q/V/LK: use **/workspaces/canonical/20261006-e8e943776/**.
 The canonical.json/table now refer to this matching-source pin. Previous
@@ -18,7 +57,7 @@ The retained-IR link is recorded;final-map replay matches System.map.
 Exact prior790 objects (source1,006/6531,C++8e9/generated native variant)
 reloaded on the new minimal source pin: **22 admitted /105 BTF-resolution /
 663 verifier-load failures**. All790 cases parsed,QEMU0,F_GUEST_END,no console
-recovery. Missing component_fault0. Missing FUNC names:compiler-generated
+recovery. Missing component_fault 0. Missing FUNC names:compiler-generated
 lock imports bpf_ebpfos_import_acquire__raw_spin_lock91,irq13;
 pcpu_block_refresh_hint1. The minimal source pin has no cohort-generated
 lock wrappers;its numeric IDs/addresses also differ from the old variant.
@@ -31,20 +70,17 @@ Old-table projection joins982/1,006 names,excludes24,leaves38 unbuilt:
 768 emitted/22 admitted,100 first BTF failures,646 verifier loads. This
 projection is not the new baseline. Full names are recorded in raw reports.
 
-## Active matching unified round
+## Matching unified round (completed above)
 
-M2 owns the full frozen C++5d58047e real-entry build on the new1,020 table.
-All18 tools prepared;actual prepared cohort matches the published rows.
-Raw results/m2-unified-e8e-5d580-20261006/. Same single owned Kbuild tree,
-.build/m2-canonical-de109/build;build/LTO/KVM locks,four workers/CPUs,2GiB.
-Do not duplicate this recipe. The generated composed variant will get its
-own image/BTF/map/addresses beneath this source pin before results publish.
-Latest completed end-to-end remains **21/1,006**,790 compiled/22 admitted,
-zero fallback/equal BusyBox output on6531/8e9;new execution is unmeasured.
-Raw source-pin/control evidence:results/m2-repin-e8e943-20261006.tar.gz.
-Source revision markers now agree and source files match committed e8e.
-No M2 submodule/verifier modifications;removed Python snapshot0/82.
-Python only orchestrates/reports;arena compat isolates,not verifies.
+M2 completed the frozen C++5d58047e real-entry build on the new 1,020 table.
+The prepared cohort matches the published rows. Raw and actual production
+variant are retained above. The latest completed end-to-end is 23/1,020,
+825 compiled/24 admitted,zero fallback/equal output. The previous 21/1,006
+result remains historical. Source revision markers agree and source files
+match committed e8e. Source-pin/control raw:
+results/m2-repin-e8e943-20261006.tar.gz. No M2 submodule/verifier changes.
+Removed Python snapshot 0/82. Python only orchestrates/reports;
+arena compat isolates,not verifies.
 
 ---
 
