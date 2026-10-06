@@ -38,5 +38,6 @@ BusyBox as eBPF.
 | U | assistant (assistant model) | Remove transitional code (inventory first in `docs/history/2026-10-06-transitional-removal.md`), then effect idiom designs (locking, allocation and ownership, reference counts) in end-state form | Removal list and passing build/tests; closure tests per idiom |
 | V | assistant (assistant model) | Type idiom designs (lists and container-of, per-CPU, RCU, user copies, tagged pointers, unions/bitfields) proven by closure tests | Closure tests per idiom |
 | M2 | assistant (assistant model) | Closure-complete measurement and the field-write idiom design | STATUS.md headline; closure tests for writes |
+| Research: live update | assistant | Related work on live update and hot-swappable components in `docs/related-work/live-update.md` | Primary-source citations, explicit proof and measurement limits, comparison with `design.md` |
 | P, Q, I, R, S, M3, LK | — | Stopped for the design phase | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
