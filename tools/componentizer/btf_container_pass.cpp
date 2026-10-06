@@ -6,18 +6,20 @@
 #include "llvm/IR/IRBuilder.h"
 
 namespace {
+// Unions retain embedded record storage. Follow record members,
+// never pointer alternatives, array elements or bitfield storage.
 static bool embedded(ImageTypes &types,unsigned parent,unsigned child,int64_t offset,
                      std::set<unsigned> seen={}) {
   parent=types.image.strip(parent);child=types.image.strip(child);
   auto *record=types.image.type(parent);
-  if(offset<0 || !record || !btf_is_struct(record) || !seen.insert(parent).second)return false;
+  if(offset<0 || !record || !(btf_is_struct(record) || btf_is_union(record)) || !seen.insert(parent).second)return false;
   for(unsigned i=0;i<btf_vlen(record);++i) {
     if(btf_member_bitfield_size(record,i))continue;
     unsigned bits=btf_member_bit_offset(record,i);
     if(bits%8 || int64_t(bits/8)>offset)continue;
     unsigned member=types.image.strip(btf_members(record)[i].type);
     auto *type=types.image.type(member);
-    if(!type || !btf_is_struct(type))continue;
+    if(!type || !(btf_is_struct(type) || btf_is_union(type)))continue;
     int64_t delta=offset-bits/8;
     std::set<std::pair<unsigned,unsigned>> pairs;
     if(!delta && types.sameStorage(member,child,pairs))return true;
