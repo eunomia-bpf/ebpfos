@@ -17,6 +17,78 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Keep only the owned RCU hold in typed calls (2026-10-06)
+
+Kernel **`431e59a14`** removes redundant private lease state from the native
+typed-call path. Typed enter always owns one non-sleepable RCU read-side hold.
+Its generic lease record nevertheless repeated the binding pointer and stored
+slot, epoch and flags that only the general-purpose release helper used.
+Pre-entry failures and final exit now directly release that owned hold;
+retained steps keep it. Immutable binding selection, retirement retry under
+the slot lock, exact invocation accounting, stock callbacks, CPU pinning,
+fault status, pointer transfer, drain and rollback retain their previous rules.
+No verifier analysis or budget changes and no per-function product code.
+
+**R/I handoff:** refresh matching runtime BTF before compiling native bridges
+on this kernel. All four C++ binding reports read **192 opaque bytes**, versus
+224 on the control image: **32 fewer bytes per active call**. Entry signatures,
+compiler entry format, publication roles and the exit protocol are unchanged.
+There is no C++ pass change. The native typed enter/exit symbols together shrink
+**1,060 -> 992 bytes** on the measured images. The [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+also corrects stale prose about native BTF NULL-mask numbering and the checked
+context's stock NULL contract.
+
+**Real four-vCPU /2-GiB KVM, control #113 and compact #115:** four providers
+bound and exercised on both, **17,000 ordinary compiled calls per guest /zero
+ordinary fallback /zero load-attach failure /zero mismatch**. Eight thousand
+intentional closed/unbound-gate fallbacks per guest match native output. Drain,
+resume and stale rollback pass, plus 128 replacements per scalar/pointer path:
+control **43,654,000 +21,856,000 calls**, compact **45,468,000 +22,052,000**, exact
+entry counts and zero ordinary fallback/mismatch. The compact image also passes
+the stock ownership, borrowed/NULL pointer, fault, retained-step, recursion,
+stats, stale-channel and entry-rejection suite and three four-worker
+262,144-call checks. Both guest/original canonical model censuses remain
+**985/1,031**, with **18 missing FUNCs /28 unsupported nonstruct pointer returns**.
+This includes 114/142 struct-pointer return models and all nine eligible integer
+aggregate-return models. Coverage is not verifier admission or execution;
+ambiguous nested bitfield ABI exclusions outside the cohort remain explicit.
+
+| Complete call, HPET ns | Control | Compact | Observed movement |
+| --- | ---: | ---: | ---: |
+| Scalar | 31.299 | 31.016 | -0.283 |
+| Packed aggregate | 56.785 | 58.481 | +1.696 |
+| Pointer | 61.706 | 52.723 | -8.983 |
+
+Compact p10–p90 ranges are **25.715–43.616 /50.543–65.916 /46.310–61.664 ns**.
+Paired overhead medians are 26.486/44.589/46.287 ns versus control
+24.304/45.577/55.238. Samples overlap and image code layout changes:
+**no causal speedup is established**. The deterministic improvement is reduced
+private state and code, without removing required accounting or safety checks.
+Same-image native global/context leases measure **25.491/42.003 ns**. Isolated,
+nonadditive stages are gate/lease **5.361**, accounting **10.876**,
+indirect/direct callbacks **5.535/5.196**, scope **8.416**, JIT **5.441 ns**.
+Whole calls include call-site jump, argument marshalling and return; these
+pieces are not separately isolated. Tiny native/linked controls are 5.296/3.179
+ns; their bodies differ from the historical 13–14 ns linked benchmark. Noisy,
+including negative, HPET slopes and clock watchdog output are retained.
+
+**Main-metric movement: zero.** Latest completed [M2/R report](../m2-busybox-set/STATUS.md)
+remains **790 built /22 stock-admitted and bound /21 exercised /4,805 compiled
+calls /zero accepted reload-bind failures /zero counted fallback /identical
+stdout** on the matching 1,006-function cohort. This step cites that production
+round; it does not claim another BusyBox run or a new admission. The active
+M2 rerun remains unmeasured here.
+
+Raw evidence: `results/s-compact-lease-20261006.tar.gz`: **64 byte-verified files /
+1,323,102 payload bytes /167,805 compressed bytes**, SHA-256
+`04cbc037428a4e53ba9046b6b56489506647b88de80494fd66275a5fb2ffcd38`.
+Image SHA-256 `474cf77dcb45de1274a9e243b03040ee21bd33c10acb439e7a7278f3ea6c97dd`;
+LLVM 18.1.3, with the same owned verifier/BTF decoder identities as the preceding
+S image. The S snapshot excludes newer shared import/compiler work. Two locked
+kernel/LTO links use four jobs/linker workers; four locked KVM guests use at most
+2 GiB. One S build variant remains; completed results are compressed and images
+and IR remain in `.build/`.
+
 ### Reject BTF-ambiguous bitfield call conventions (2026-10-06)
 
 Kernel **`14951dce7`** fixes a publication-time ABI error. The native alignment

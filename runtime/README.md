@@ -7,6 +7,22 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`431e59a14`** removes the generic lease record duplicated inside a
+typed call. The typed path owns and directly pairs its non-sleepable RCU hold,
+including faults and retained steps; invocation accounting, retirement, drain
+and rollback are preserved. Opaque storage is now **192 bytes** on S's x86-64
+image, versus the earlier 224 bytes. R/I should refresh matching runtime BTF
+before generating native bridges; the existing C++ pass reads its storage size
+from `ebpfos_component_call`. No entry or exit prototype changes. The binding
+recipe below applies, and the 224-byte results below describe earlier images.
+Four-vCPU/2-GiB KVM passes four LLVM-generated bridges and 67,520,000 concurrent
+replacement calls with zero ordinary fallback or mismatch. Complete
+scalar/packed/pointer medians are **31.016/58.481/52.723 ns**; overlapping control
+ranges establish no causal speedup. Coverage stays 985/1,031 models and the
+latest BusyBox result stays 22 bound /21 exercised /zero counted fallbacks.
+[S's code and evidence](../experiments/s-composed-perf/README.md#keep-only-the-owned-rcu-hold-in-typed-calls-2026-10-06)
+include the stock fault, ownership, NULL, step, drain and rollback checks.
+
 Kernel **`c850dcfc0`** skips empty per-CPU pointer-channel cleanup calls and
 exchanges. Nonempty channels still use atomic removal and stock destructor
 handling. The binding recipe, compiler entry format, lease/fault/step API and
@@ -208,12 +224,13 @@ captures its checked result channel under the already-held lease; gate lookup,
 epoch acquisition and invocation accounting are not repeated. Native NULL pointer
 arguments use the checked export's argument contract. The new compiler bridge
 calls `ebpfos_component_typed_enter_args(..., u64 null_args)`, where bit i
-marks a NULL pointer in LLVM argument i. L1 accepts that bit only when the
-stock BTF argument decoder reports `PTR_MAYBE_NULL` for the actual checked
-global export selected by this epoch. Ordinary unannotated global memory
+marks a NULL pointer in native BTF parameter i. Split aggregate pieces,
+byval storage and hidden sret storage do not introduce mask bits. L1 accepts
+that bit only when the stock BTF argument decoder permits NULL for the actual
+checked entry selected by this epoch. Ordinary unannotated global memory
 pointers are nullable; non-null, trusted/context and other contracts can
 differ. Invalid bits return `-EINVAL` before executing or counting BPF. Checked
-context roots conservatively retain zero nullable bits. A matching prototype
+context roots use their stock context-access NULL contract. A matching prototype
 alone never lets a replacement inherit another export's NULL permission.
 Older runtime BTF without this service retains the compiler's legacy non-null
 guard and counted pre-entry fallback.
@@ -293,6 +310,16 @@ global export and **45.55 ns** for a checked context root. This remains a C
 test-owner measurement, separate from R's actual cohort composition.
 
 ### Binding a native typed export to a slot
+
+The typed call's non-sleepable lease now pairs its own RCU hold directly.
+It does not store a second binding pointer, slot, epoch or generic lease flags
+that this path never reads. Publication still owns the immutable bundle,
+invocation accounting still rejects retired bindings, and the same RCU grace
+period drains the selected entry. Faults and retained steps use that same hold.
+The entry functions and exit protocol are unchanged. Compiler bridges must
+continue to obtain opaque storage size from the matching runtime BTF; the
+storage size is not a fixed ABI constant. See
+[S's compact-lease result](../experiments/s-composed-perf/README.md#keep-only-the-owned-rcu-hold-in-typed-calls-2026-10-06).
 
 `null_args` bits name parameters in the native BTF prototype. The C++ binding
 pass now maps lowered LLVM arguments back through the native context word
