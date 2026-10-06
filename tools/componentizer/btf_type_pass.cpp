@@ -4,6 +4,7 @@
 #include "function_route/route_btf.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
@@ -818,6 +819,91 @@ static void replaceParameterDebugTypes(Function &function,ArrayRef<Metadata *> s
   if (!replacements.empty())scope->replaceRetainedNodes(MDTuple::get(function.getContext(),retained));
 }
 
+// Decode exact finite PHI/select choices and boolean casts using LLVM values.
+// Non-boolean cycles and unknown integer leaves remain unresolved.
+static bool constantIndices(Value *value,std::set<int64_t> &choices,
+    SmallPtrSet<Value *,16> &active,DenseMap<Value *,std::set<int64_t>> &done) {
+  if(!value->getType()->isIntegerTy() || value->getType()->getIntegerBitWidth()>64 ||
+      isa<UndefValue>(value) || isa<PoisonValue>(value))return false;
+  if(auto *constant=dyn_cast<ConstantInt>(value)) {
+    choices.insert(constant->getSExtValue());return true;
+  }
+  auto cached=done.find(value);
+  if(cached!=done.end()) {choices.insert(cached->second.begin(),cached->second.end());return true;}
+  // i1 has precisely these two signed bit patterns. A zext maps true to 1;
+  // a sext (or the GEP's implicit sign extension) maps it to -1.
+  if(value->getType()->isIntegerTy(1)) {choices.insert(0);choices.insert(-1);return true;}
+  if(!active.insert(value).second)return false;
+  std::set<int64_t> result;
+  if(auto *cast=dyn_cast<CastInst>(value)) {
+    unsigned opcode=cast->getOpcode();
+    if(opcode!=Instruction::ZExt && opcode!=Instruction::SExt && opcode!=Instruction::Trunc)return false;
+    std::set<int64_t> inputs;
+    if(!constantIndices(cast->getOperand(0),inputs,active,done))return false;
+    unsigned from=cast->getOperand(0)->getType()->getIntegerBitWidth(),to=cast->getType()->getIntegerBitWidth();
+    for(int64_t input:inputs) {
+      APInt bits(from,input,true);
+      result.insert((opcode==Instruction::SExt?bits.sextOrTrunc(to):bits.zextOrTrunc(to)).getSExtValue());
+    }
+  } else {
+    SmallVector<Value *,8> inputs;
+    if(auto *phi=dyn_cast<PHINode>(value))for(Value *input:phi->incoming_values())inputs.push_back(input);
+    else if(auto *select=dyn_cast<SelectInst>(value))inputs={select->getTrueValue(),select->getFalseValue()};
+    else return false;
+    for(Value *input:inputs)if(!constantIndices(input,result,active,done))return false;
+  }
+  active.erase(value);done[value]=result;choices.insert(result.begin(),result.end());return true;
+}
+// A load may choose among distinct native field addresses. Only its loaded
+// pointer type is a single fact; the variable address retains every offset.
+template<typename Resolve>
+static std::optional<Address> loadedPointer(ImageTypes &types,Value *address,Type *result,
+                                            Resolve resolve,SmallPtrSet<Value *,16> seen={}) {
+  if(!address || !types.addressValue(result))return std::nullopt;
+  auto bytes=types.layout.getTypeStoreSize(result);
+  if(bytes.isScalable())return std::nullopt;
+  auto memberPointer=[&](Address location) -> std::optional<Address> {
+    if(auto member=types.field(location.object,location.offset,bytes.getFixedValue()))
+      return types.pointer(*member,result);
+    return std::nullopt;
+  };
+  if(auto location=resolve(address))return memberPointer(*location);
+  if(!seen.insert(address).second)return std::nullopt;
+  if(auto *gep=dyn_cast<GEPOperator>(address)) {
+    unsigned bits=types.layout.getIndexSizeInBits(gep->getPointerAddressSpace());
+    if(bits>64)return std::nullopt;
+    MapVector<Value *,APInt> variables;APInt constant(bits,0);
+    if(!gep->collectOffset(types.layout,bits,variables,constant) || variables.size()!=1)return std::nullopt;
+    auto base=resolve(gep->getPointerOperand());if(!base)return std::nullopt;
+    std::set<int64_t> choices;SmallPtrSet<Value *,16> active;DenseMap<Value *,std::set<int64_t>> done;
+    auto &variable=*variables.begin();
+    if(!constantIndices(variable.first,choices,active,done) || choices.empty())return std::nullopt;
+    std::optional<Address> fact;
+    for(int64_t choice:choices) {
+      bool overflow=false;
+      APInt delta=APInt(bits,choice,true).smul_ov(variable.second,overflow);
+      if(overflow)return std::nullopt;
+      delta=delta.sadd_ov(constant,overflow);int64_t offset;
+      if(overflow || __builtin_add_overflow(base->offset,delta.getSExtValue(),&offset))return std::nullopt;
+      auto next=memberPointer({base->object,offset});
+      if(!next || (fact && *fact!=*next))return std::nullopt;
+      fact=next;
+    }
+    return fact;
+  }
+  SmallVector<Value *,8> inputs;
+  if(auto *phi=dyn_cast<PHINode>(address))for(Value *input:phi->incoming_values())inputs.push_back(input);
+  else if(auto *select=dyn_cast<SelectInst>(address))inputs={select->getTrueValue(),select->getFalseValue()};
+  else return std::nullopt;
+  std::optional<Address> fact;
+  for(Value *input:inputs) {
+    auto next=loadedPointer(types,input,result,resolve,seen);
+    if(!next || (fact && *fact!=*next))return std::nullopt;
+    fact=next;
+  }
+  return fact;
+}
+
 // Prove a loop-carried address type by induction, without publishing the
 // hypothesis as a fact. A known incoming address anchors the proof; every
 // other incoming path must reproduce its exact native type and offset.
@@ -876,26 +962,9 @@ static std::optional<Address> inductiveAddress(ImageTypes &types,Value *value,
 static std::optional<Address> inductiveLoad(ImageTypes &types,Value *address,Type *result,
     PHINode &anchor,Address hypothesis,const DenseMap<Value *,Address> &facts,
     SmallPtrSet<Value *,16> seen) {
-  if(auto location=inductiveAddress(types,address,anchor,hypothesis,facts,seen)) {
-    auto bytes=types.layout.getTypeStoreSize(result);
-    if(!bytes.isScalable())if(auto member=types.field(location->object,location->offset,
-        bytes.getFixedValue()))return types.pointer(*member,result);
-    return std::nullopt;
-  }
-  if(!address || !seen.insert(address).second)return std::nullopt;
-  // A selected load address can name different native fields. Their byte
-  // offsets need not agree, but every loaded pointee type must agree exactly.
-  SmallVector<Value *,8> inputs;
-  if(auto *phi=dyn_cast<PHINode>(address))for(Value *input:phi->incoming_values())inputs.push_back(input);
-  else if(auto *select=dyn_cast<SelectInst>(address))inputs={select->getTrueValue(),select->getFalseValue()};
-  else return std::nullopt;
-  std::optional<Address> fact;
-  for(Value *input:inputs) {
-    auto next=inductiveLoad(types,input,result,anchor,hypothesis,facts,seen);
-    if(!next || (fact && *fact!=*next))return std::nullopt;
-    fact=next;
-  }
-  return fact;
+  return loadedPointer(types,address,result,[&](Value *value) {
+    return inductiveAddress(types,value,anchor,hypothesis,facts,seen);
+  },seen);
 }
 static std::optional<Address> inductivePhi(ImageTypes &types,PHINode &phi,
                                           const DenseMap<Value *,Address> &facts) {
@@ -1174,9 +1243,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
                 if (overflow)fact.reset();else fact->offset=next;}
             }
           } else if (auto *load=dyn_cast<LoadInst>(&instruction)) {
-            auto address=constantAddress(types,load->getPointerOperand(),facts);
-            if (address)if (auto member=types.field(address->object,address->offset,
-                types.layout.getTypeStoreSize(load->getType()).getFixedValue()))fact=types.pointer(*member,load->getType());
+            fact=loadedPointer(types,load->getPointerOperand(),load->getType(),
+                [&](Value *value) {return constantAddress(types,value,facts);});
           } else if (auto *call=dyn_cast<CallInst>(&instruction)) {
             if (auto *callee=call->getCalledFunction())if (auto *calleeProto=prototype(types,*callee))
               if (matches(types,*callee,calleeProto))fact=types.pointer(calleeProto->type,call->getType());
