@@ -193,6 +193,13 @@ clang++ -std=c++17 -fPIC -shared "$here/abi_debug_pass.cpp" -o "$host_cpp/abi-de
 # indirect/native_identity.cpp is the host native/LTO link-order identity
 # checker that indirect/test_native_identity.py drives.
 sh "$here/indirect/build-native-identity.sh" "$host_cpp/native-identity" >/dev/null 2>&1 || host_ok=0
+# indirect/module_asm.cpp is the ebpfos-module-asm-return pass that
+# indirect/test-module-asm.py and indirect/test-runtime-constants.py load.
+clang++ -O2 -shared -fPIC "$here/indirect/module_asm.cpp" -o "$host_cpp/module_asm.so" \
+	$(llvm-config --cxxflags --ldflags --libs core passes mc mcparser mcdisassembler object irreader bitwriter --system-libs) -Wl,-z,defs >/dev/null 2>&1 || host_ok=0
+# btf_type_pass.cpp is the ebpfos-btf-types recovery pass that
+# indirect/test_typed_imports.py loads as its BTF plugin.
+sh "$here/build-btf-types.sh" "$host_cpp" >/dev/null 2>&1 || host_ok=0
 bash "$here/function_route/build-compiler.sh" "$host_cpp/route" >/dev/null 2>&1 || :
 cp "$host_cpp/indirect.so" "$host_cpp/route/slot-dispatch.so" 2>/dev/null || :
 # plan/test_source_caller.py loads route_entry/route_binding plus the p-x86
@@ -212,7 +219,7 @@ if [ "$host_ok" -eq 1 ]; then
 	}
 	route_test() {
 		route_name=$1
-		if ROUTE_PLUGIN_DIR="$host_cpp/route" \
+		if ROUTE_PLUGIN_DIR="$host_cpp/route" ROUTE_ABI_PLUGIN="$host_cpp/abi.so" \
 		   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/$route_name"; then
 			:
 		else
@@ -239,6 +246,9 @@ if [ "$host_ok" -eq 1 ]; then
 	# over two-level stock iterators at full-span boundaries; the plugin is the
 	# loops.so built above.
 	P_LARGE_LOOP_PLUGIN="$host_cpp/loops.so" run_host plan/test_loop_large_iterators.py
+	# plan/test_loop_graph_steps.py drives p-loop-steps (loops.so) over
+	# multi-header continuation state and retained volatile-pointer snapshots.
+	P_GRAPH_PLUGIN="$host_cpp/loops.so" run_host plan/test_loop_graph_steps.py
 	# plan/test_memcpy_loops.py drives the p-x86-lower pass (x86_ir.so) over
 	# native memcpy loop expansion and compares guard bytes on the host.
 	P_MEMCPY_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memcpy_loops.py
@@ -249,6 +259,8 @@ if [ "$host_ok" -eq 1 ]; then
 	# plan/test_memset_loops.py is the memset sibling, driving the same
 	# p-x86-lower pass over native memset loop expansion.
 	P_MEMSET_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_memset_loops.py
+	P_IRQ_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_asm_irq_regions.py
+	P_PAUSE_PLUGIN="$host_cpp/x86_ir.so" run_host plan/test_asm_pause.py
 	if ROUTE_ENTRY_PLUGIN="$host_cpp/route/route_entry.so" \
 	   PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 "$here/function_route/test_route_entry.py"; then
 		:
@@ -278,6 +290,7 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host component_link/test-interface-records.py --linker "$host_cpp/link" --before "$host_cpp/before-link" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/interface-records-work" --out "$host_cpp/out/interface-records"
 	run_host component_link/test-import-returned.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --before "$host_cpp/before-link" --work "$host_cpp/out/import-returned-work" --out "$host_cpp/out/import-returned"
 	run_host component_link/test-import-nonnull.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/import-nonnull-work" --out "$host_cpp/out/import-nonnull"
+	run_host component_link/test-import-noalias.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/import-noalias-work" --out "$host_cpp/out/import-noalias"
 	run_host component_link/test-collection.py --linker "$host_cpp/link" --btf-versions "$host_cpp/btf-versions" --out "$host_cpp/out/collection"
 	run_host component_link/test-retained-members.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --work "$host_cpp/out/retained-members-work" --out "$host_cpp/out/retained-members"
 	run_host component_link/test-retained-graph.py --linker "$host_cpp/link" --splitter "$host_cpp/split" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/retained-graph-work" --out "$host_cpp/out/retained-graph"
@@ -316,6 +329,9 @@ if [ "$host_ok" -eq 1 ]; then
 	run_host indirect/test_native_identity.py --tool "$host_cpp/native-identity"
 	run_host indirect/test-module-asm.py --work "$host_cpp/out/module-asm-work"
 	run_host indirect/test-stack-calls.py --work "$host_cpp/out/stack-calls-work" --splitter "$host_cpp/split"
+	run_host indirect/test-runtime-constants.py --plugin "$host_cpp/module_asm.so"
+	run_host indirect/test_typed_imports.py --indirect-plugin "$host_cpp/indirect.so" --btf-plugin "$host_cpp/btf-types.so"
+	run_host whole_kernel/test_cut_result.py --splitter "$host_cpp/split" --abi-plugin "$host_cpp/abi.so" --indirect-plugin "$host_cpp/indirect.so"
 	run_host component_link/test-private-storage.py --linker "$host_cpp/link" --plugins "$host_cpp/route" --btf-versions "$host_cpp/btf-versions" --work "$host_cpp/out/private-storage-work" --out "$host_cpp/out/private-storage" --bpftool "$here/../../kernel/tools/bpf/bpftool/bpftool"
 	P_CALLER_PLUGINS="$host_cpp/route" run_host plan/test_source_caller.py
 	route_test function_route/test_route_binding.py
@@ -323,6 +339,7 @@ if [ "$host_ok" -eq 1 ]; then
 	route_test function_route/test_route_globals.py
 	route_test function_route/test_route_slot.py
 	route_test function_route/test_btf_bitfields.py
+	run_host function_route/test_address_symbols.py --plugin "$host_cpp/route/route_globals.so" --work "$host_cpp/out/address-symbols-work"
 	run_host imports/test_entry_context.py "$host_cpp/entry_context.so"
 	run_host imports/test_machine_counters.py "$host_cpp/machine.so"
 	run_host imports/test_unused_externs.py

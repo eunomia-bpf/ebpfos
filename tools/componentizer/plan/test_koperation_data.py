@@ -715,7 +715,8 @@ define { i32, i32, i32, i32 } @fixture(i32 %leaf, i32 %subleaf) {
             lowered = run('p-x86-lower', 'lowered.ll')
             markers = [line for line in lowered.splitlines() if '.byte 0x85,0x40' in line]
             self.assertEqual(len(markers), 1)
-            self.assertTrue(markers[0].rstrip().endswith('(i32 %leaf, i32 %subleaf, ptr %kop.cpuid.cd)'), markers[0])
+            self.assertIn('(i32 %leaf, i32 %subleaf, ptr %kop.cpuid.cd)', markers[0])
+            self.assertIn('!ebpfos.koperation.func', markers[0])
             self.assertEqual(lowered.count('insertvalue { i32, i32, i32, i32 }'), 4)
             self.assertEqual(lowered.count('lshr i64'), 2)
             for instruction in ['alloca i64', 'store i64 0', 'load i64',
@@ -924,7 +925,8 @@ define void @fixture(i64 %address, ptr %pointer) {
             self.assertNotIn('"invlpg ($0)", "r,~{memory}"(i64 %address)', lowered)
             markers = [line for line in lowered.splitlines() if '.byte 0x85,0x40' in line]
             self.assertEqual(len(markers), 1)
-            self.assertTrue(markers[0].rstrip().endswith('(i64 %address)'), markers[0])
+            self.assertIn('(i64 %address)', markers[0])
+            self.assertIn('!ebpfos.koperation.func', markers[0])
             self.assertNotIn('inttoptr', lowered)
             self.assertNotIn('ptrtoint', lowered)
             for form in ['invlpg 8($0)', 'invlpg ($0,$0,2)', 'invlpg %gs:($0)',
