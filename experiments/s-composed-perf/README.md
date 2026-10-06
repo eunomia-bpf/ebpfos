@@ -17,6 +17,76 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Map NULL permissions through the native aggregate ABI (2026-10-06)
+
+The native bridge numbered NULL-mask bits by LLVM argument position, while
+L1's checked context contract numbers native BTF parameters. A split aggregate
+before a pointer therefore shifted its bit. A pointer-containing by-value
+record could also be mistaken for a native pointer parameter. The old C++
+bridge fails the host regression with masks **4 instead of 2** and **3 instead
+of 2**, respectively. The corrected bridge uses the canonical BTF prototype
+and publication's rounded word layout to associate LLVM arguments with native
+pointer parameters. It excludes aggregate pieces, byval storage and hidden
+sret storage; no per-signature list or source/IR matching is used.
+
+**R/I handoff:** rebuild `route_binding.so` for the current matching cohort.
+The kernel's full-signature slot, typed enter/exit fault API, epoch binding,
+drain and rollback are already published. The [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and matching-BTF 224-byte storage are unchanged. Bits in `null_args` name native
+BTF parameters, not LLVM arguments or context words. There is no kernel edit
+in this step. S's KVM harness now runs the unified pipeline's existing C++
+private ABI packing passes; its first wide-provider codegen failure, from
+omitting that pass, is retained in the raw results.
+
+**Real four-vCPU, 2-GiB KVM on rebuilt image #110:** four stock-loaded providers
+are bound and exercised, with **17,000 ordinary compiled calls /zero ordinary
+fallbacks /zero load-attach failures /zero mismatches**. The new fixture with
+seven native parameters and eight LLVM arguments executes **4,000 compiled calls**, including
+**2,000 NULL inputs** after a split aggregate, through drain, resume, stale
+rollback and rebind. Eight thousand intentional unbound/closed-gate fallbacks
+match native output. Concurrent replacement passes 128 replacements per path,
+**42,940,000 scalar +21,156,000 pointer calls**, exact accounting and zero
+fallbacks/mismatches. These are diagnostics, not additional BusyBox roots.
+Twelve host binding tests pass, including split, packed/byval and pointer-
+containing aggregate cases. The same image passes **50 stock positive loads,
+seven negative cases**, pointer ownership/fault/step checks, drain, rollback,
+and three four-worker 262,144-call checks.
+
+**HPET ns/call on #110:** complete scalar/packed/pointer bridges are
+**31.797/55.064/55.813** (p10–p90 24.090–38.280, 49.117–61.893,
+47.599–65.074). Against the preceding #107 medians, observed movement is
+**+0.099/+1.788/-3.192 ns**; the image changed, ranges overlap, and no speedup
+is established. Same-image tiny native/linked bodies are **6.725/4.896**;
+global/context native leases are **28.572/45.652**. The historical 13–14 ns
+linked body is different. Isolated stages are **gate/lease 8.956, accounting
+10.490, indirect/direct callbacks 5.326/4.242, scope 6.271, JIT 4.193**.
+They are nonadditive diagnostics; complete paths include jump and return,
+whose separate costs are not inferred. Argument-aware global/context leases
+are 28.307/44.079, and the context slot is 38.868. Timing uses HPET with the
+watchdog enabled; raw noisy samples are retained.
+
+**Coverage/count movement:** fresh guest and original canonical censuses both
+remain **985/1,031**, with **18 absent FUNCs /28 unsupported pointer returns**.
+Typed pointer models remain **114/142** (18 `void *`, nine `char *`, one pointer-
+to-pointer excluded); all nine eligible integer aggregate models remain covered.
+No pointer is scalarized or verifier semantics/budgets changed. Latest completed
+[R snapshot replay](../../runtime/NATIVE-COHORT.md#runtime-input-snapshot-control-2026-10-06)
+is **768 built /22 admitted and bound /21 exercised /4,996 compiled calls /
+zero accepted reload-bind failures /zero counted native fallbacks /identical
+stdout**. The new matching 1,006-function composition is in progress.
+**No attributable BusyBox count gain** is established. The new diagnostic adds
+one exercised shape; the previous host mask failures now execute compiled.
+
+Raw `results/s-aggregate-null-mask-20261006.tar.gz`: **77 byte-verified files /
+1,133,576 payload bytes /150,631 compressed bytes**, SHA-256
+`93eb64a1e6380232120c15f5e0ac2a3eb27f5c4927d327f44d85c7b517ed08c9`.
+Image SHA-256 `98ae42666515f60c64a01752cd0f7b7c8515cd9364208b04969f4b54caca92ae`;
+LLVM 18.1.3, owned stock verifier/BTF decoder identities remain those below.
+The reused S snapshot excludes the concurrently newer shared verifier/import
+changes. Every kernel/LTO build holds `kernel-build.lock`, with four jobs and
+four linker workers; every guest holds `kvm.lock`. One S kernel variant is
+retained, finished results are compressed, and images/IR stay in `.build/`.
+
 ### Keep inlined parameter contracts out of native entries (2026-10-06)
 
 The C++ entry/binding metadata helper used argument numbers without checking

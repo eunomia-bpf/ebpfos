@@ -13,7 +13,7 @@ if [ "${S_BRIDGE_GUEST_ONLY:-0}" = 0 ]; then
 if [ "${S_BRIDGE_PROVIDERS_ONLY:-0}" = 0 ]; then
 printf '%s\n' 'Rebuilt native bridges and providers with LLVM.' > "$result/build-mode.txt"
 export EBPFOS_ROUTE_COHORT=$work/bridge-cohort.txt
-printf '%s\n' s_slot_nullable_body s_slot_pointer_return_body s_slot_packed_body > "$EBPFOS_ROUTE_COHORT"
+printf '%s\n' s_slot_nullable_body s_slot_pointer_return_body s_slot_packed_body s_slot_aggregate_pointer_body > "$EBPFOS_ROUTE_COHORT"
 # Recompile the unchanged diagnostic definitions without instrumentation.
 # Reuse the current image's bootstrap ABI, rather than another kernel build.
 unset EBPFOS_ROUTE_EMIT EBPFOS_ROUTE_TYPED_NATIVE EBPFOS_ROUTE_TYPED_ORACLE
@@ -46,7 +46,8 @@ python3 - "$result/bindings.json" "$work/bridge-flags" "$work/root/bridge-roles"
 import json, sys
 rows = json.load(open(sys.argv[1]))
 flags, roles = [], []
-for prefix, name in [('SCALAR', 's_slot_nullable_body'), ('POINTER', 's_slot_pointer_return_body'), ('PACKED', 's_slot_packed_body')]:
+for prefix, name in [('SCALAR', 's_slot_nullable_body'), ('POINTER', 's_slot_pointer_return_body'),
+                     ('PACKED', 's_slot_packed_body'), ('MIXED', 's_slot_aggregate_pointer_body')]:
     row = rows[name]
     for macro, key in [('CALL','native_call'), ('ORACLE','native_oracle'), ('SLOT','slot'),
                        ('COMPILED','compiled'), ('FALLBACK','fallback')]:
@@ -77,7 +78,7 @@ fi
 export EBPFOS_ROUTE_BTF=$work/bridge-bootstrap.btf
 export EBPFOS_ROUTE_RUNTIME_BTF=$work/bridge-bootstrap.btf
 export EBPFOS_ROUTE_NATIVE_ABI=$work/bridge-native.bc
-for spec in scalar:s_slot_nullable_body pointer:s_slot_pointer_return_body packed:s_slot_packed_body; do
+for spec in scalar:s_slot_nullable_body pointer:s_slot_pointer_return_body packed:s_slot_packed_body mixed:s_slot_aggregate_pointer_body; do
     kind=${spec%%:*}
     export EBPFOS_ROUTE_SYMBOL=${spec#*:}
     llvm-extract --recursive --func="$EBPFOS_ROUTE_SYMBOL" "$work/bridge-native.bc" -o "$work/bridge-$kind.bc"
@@ -88,7 +89,10 @@ for spec in scalar:s_slot_nullable_body pointer:s_slot_pointer_return_body packe
         "$work/bridge-$kind.bc" -o "$work/bridge-$kind.bc" > "$result/$kind-entry.json"
     opt -load-pass-plugin="$compiler/route_publish.so" -passes=ebpfos-route-publish-entry,verify \
         "$work/bridge-$kind.bc" -o "$work/bridge-$kind.bc" > "$result/$kind-publish.json"
-    opt -passes=always-inline,internalize,globaldce,verify \
+    # The unified production pipeline packs private calls after publication.
+    # Wide native C entries remain checked roots, not BPF stack-argument calls.
+    opt -load-pass-plugin="$compiler/abi.so" \
+        -passes=ebpfos-pack-defined-return,ebpfos-pack-defined-abi,always-inline,internalize,globaldce,verify \
         -internalize-public-api-list=ebpfos_program,ebpfos_function_entry,ebpfos_entry_license \
         "$work/bridge-$kind.bc" -o "$work/bridge-$kind.bc"
     opt -load-pass-plugin="$compiler/route_publish.so" -passes=ebpfos-route-finalize-maps,verify \
@@ -106,7 +110,7 @@ gcc -O2 -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ -I "$root/kernel/t
     -o "$work/root/bridge-run" "$root/.build/libbpf-syscall-probe/build/libbpf.a" -lelf -lz -lzstd \
     > "$result/driver-build.log" 2>&1
 sha256sum "$work/bzImage" "$work/root/bridge-"*.o "$compiler/route_entry.so" \
-    "$compiler/route_binding.so" "$compiler/route_publish.so" "$work/compiler-lifter.so" \
+    "$compiler/route_binding.so" "$compiler/route_publish.so" "$compiler/abi.so" "$work/compiler-lifter.so" \
     "$work/bridge-bootstrap.btf" "$work/bridge-native.bc" > "$result/identities.sha256"
 clang --version > "$result/compiler.txt"
 cp "$work/root/init" "$work/bridge-init-previous"

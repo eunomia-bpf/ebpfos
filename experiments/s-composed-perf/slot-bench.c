@@ -39,6 +39,14 @@ noinline __used u64 s_slot_packed_body(u64 prefix, struct s_native_packed payloa
 }
 static u64 (*aggregate_call)(u64, u64, u64, u64, u64, struct s_native_pair, u64);
 struct s_native_object { u64 value; };
+u64 s_slot_aggregate_pointer_body(struct s_native_pair pair, u64 a, u64 b,
+                                 u64 c, u64 d, u64 e, struct s_native_object *object__nullable);
+noinline __used u64 s_slot_aggregate_pointer_body(struct s_native_pair pair, u64 a, u64 b,
+                                                u64 c, u64 d, u64 e,
+                                                struct s_native_object *object__nullable)
+{
+    return pair.a * 3 + pair.b * 5 + a + b + c + d + e + (object__nullable ? 17 : 0);
+}
 static u64 (*pointer_call)(struct s_native_object *, s32);
 static struct s_native_object *(*pointer_return_call)(struct s_native_object *, s32);
 struct task_struct *s_slot_owned_return_body(struct task_struct *task, s32 choose);

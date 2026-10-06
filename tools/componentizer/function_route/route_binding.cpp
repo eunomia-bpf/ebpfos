@@ -73,6 +73,42 @@ static bool service(ebpfos::BTF &btf,StringRef name,std::initializer_list<Type *
   }
   return true;
 }
+// Use the same flattened word layout as publication's native context. One
+// native aggregate can occupy several LLVM arguments, or one byval pointer;
+// neither its pieces nor its storage pointer is a native pointer parameter.
+static SmallVector<std::pair<unsigned,unsigned>> nativePointerArguments(
+    ebpfos::BTF &btf, StringRef name, Function &function) {
+  auto ids=btf.find(BTF_KIND_FUNC,name);
+  if (ids.size()!=1) report_fatal_error("typed_binding_native_prototype_missing");
+  auto *prototype=btf.type(btf.type(ids.front())->type);
+  std::map<unsigned,unsigned> pointers;
+  unsigned nativeWords=0;
+  for (unsigned i=0;i<btf_vlen(prototype);++i) {
+    auto id=btf_params(prototype)[i].type;
+    auto *type=btf.type(btf.strip(id));
+    auto size=btf__resolve_size(btf.data,id);
+    if (size<=0) report_fatal_error("typed_binding_native_argument_size");
+    if (type && btf_is_ptr(type)) pointers[nativeWords]=i;
+    nativeWords+=(size+7)/8;
+  }
+  unsigned offset=0;
+  SmallVector<std::pair<unsigned,unsigned>> arguments;
+  for (auto &arg:function.args()) {
+    if (arg.hasStructRetAttr()) continue;
+    auto found=pointers.find(offset);
+    if (found!=pointers.end()) {
+      if (!arg.getType()->isPointerTy() || arg.hasByValAttr())
+        report_fatal_error("typed_binding_native_pointer_layout");
+      arguments.push_back({arg.getArgNo(),found->second});
+      pointers.erase(found);
+    }
+    auto *type=arg.hasByValAttr() ? arg.getParamByValType() : arg.getType();
+    offset+=type->isIntegerTy() ? (type->getIntegerBitWidth()+63)/64 :
+        (function.getParent()->getDataLayout().getTypeAllocSize(type).getFixedValue()+7)/8;
+  }
+  if (!pointers.empty()) report_fatal_error("typed_binding_native_pointer_layout");
+  return arguments;
+}
 struct NativeBinding : PassInfoMixin<NativeBinding> {
   bool automatic=false;
   explicit NativeBinding(bool value=false):automatic(value) {}
@@ -87,6 +123,8 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
     const char *runtimePath=std::getenv("EBPFOS_ROUTE_RUNTIME_BTF");
     ebpfos::BTF btf(runtimePath ? runtimePath : path);
     if (!btf.data) report_fatal_error(Twine(btf.error));
+    ebpfos::BTF nativeBtf(path);
+    if (!nativeBtf.data) report_fatal_error(Twine(nativeBtf.error));
     auto &context=module.getContext();auto *pointer=PointerType::getUnqual(context);
     auto *word=Type::getInt64Ty(context);auto *status=Type::getInt32Ty(context);
     auto scopes=btf.find(BTF_KIND_STRUCT,"ebpfos_component_call");
@@ -154,16 +192,14 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       // tagged nonnull/trusted/context contracts and checked roots can differ.
       Value *nullArgs=builder.getInt64(0);
       Value *nonnull=builder.getTrue();
-      unsigned argumentIndex=0;
-      for (auto &arg:bridge->args()) {
-        if (arg.getType()->isPointerTy()) {
-          if (argumentIndex >= 64) report_fatal_error("typed_binding_null_mask_argument_count");
-          auto *isNull=builder.CreateICmpEQ(&arg,ConstantPointerNull::get(pointer));
-          nullArgs=builder.CreateOr(nullArgs,builder.CreateSelect(isNull,
-              builder.getInt64(UINT64_C(1)<<argumentIndex),builder.getInt64(0)));
-          nonnull=builder.CreateAnd(nonnull,builder.CreateNot(isNull));
-        }
-        ++argumentIndex;
+      for (auto argument:nativePointerArguments(nativeBtf,sourceName,*bridge)) {
+        auto *arg=bridge->getArg(argument.first);
+        unsigned argumentIndex=argument.second;
+        if (argumentIndex >= 64) report_fatal_error("typed_binding_null_mask_argument_count");
+        auto *isNull=builder.CreateICmpEQ(arg,ConstantPointerNull::get(pointer));
+        nullArgs=builder.CreateOr(nullArgs,builder.CreateSelect(isNull,
+            builder.getInt64(UINT64_C(1)<<argumentIndex),builder.getInt64(0)));
+        nonnull=builder.CreateAnd(nonnull,builder.CreateNot(isNull));
       }
       auto *acquire=BasicBlock::Create(context,"acquire",bridge);
       if (nullService) builder.CreateBr(acquire);

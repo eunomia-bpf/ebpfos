@@ -50,6 +50,29 @@ __attribute__((noinline)) struct pair aggregate(struct pair p) {
     p.first++; p.second--; return p;
 }
 struct pair compiled_aggregate(struct pair p) { p.first++; p.second--; return p; }
+__attribute__((noinline)) long aggregate_pointer(struct pair pair, int *p__nullable) {
+    return pair.first + pair.second + (p__nullable ? *p__nullable : 0);
+}
+long compiled_aggregate_pointer(struct pair pair, int *p) {
+    return pair.first + pair.second + (p ? *p : 0);
+}
+struct packed_pair { char first; unsigned long second; } __attribute__((packed));
+__attribute__((noinline)) long packed_pointer(struct packed_pair pair, int *p__nullable) {
+    return pair.first + pair.second + (p__nullable ? *p__nullable : 0);
+}
+long compiled_packed_pointer(struct packed_pair pair, int *p) {
+    return pair.first + pair.second + (p ? *p : 0);
+}
+struct pointer_wrapper { int *value; };
+__attribute__((noinline)) long wrapper_pointer(struct pointer_wrapper wrapper, int *p__nullable) {
+    return (wrapper.value != 0) + (p__nullable ? *p__nullable : 0);
+}
+long compiled_wrapper_pointer(struct pointer_wrapper wrapper, int *p) {
+    return (wrapper.value != 0) + (p ? *p : 0);
+}
+long exercise_aggregate_pointer(void) { return aggregate_pointer((struct pair){41, 2}, 0); }
+long exercise_packed_pointer(void) { return packed_pointer((struct packed_pair){1, 42}, 0); }
+long exercise_wrapper_pointer(void) { return wrapper_pointer((struct pointer_wrapper){0}, 0); }
 static jmp_buf escape;
 int step_count;
 __attribute__((noreturn,noinline)) void endless(void) {
@@ -260,6 +283,50 @@ int ebpfos_component_typed_enter_args(void *slot, uint64_t role, uint32_t id,
         value = ctypes.c_int(43)
         self.assertEqual(call(ctypes.byref(value)), ctypes.addressof(value))
         self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 2)
+
+    def test_null_mask_uses_native_parameters_after_aggregate_lowering(self):
+        runtime = self.work / 'aggregate-null-runtime.c'
+        runtime.write_text(SOURCE + r'''
+uint64_t observed_null_args;
+int ebpfos_component_typed_enter_args(void *slot, uint64_t role, uint32_t id,
+    struct ebpfos_component_call *call, void **entry, uint64_t null_args) {
+    observed_null_args = null_args;
+    if (null_args & ~UINT64_C(2)) return -22;
+    return ebpfos_component_typed_enter(slot, role, id, call, entry);
+}
+''')
+        run('clang', '-O1', '-g', '-c', runtime, '-o', runtime.with_suffix('.o'))
+        run('pahole', '-J', runtime.with_suffix('.o'))
+        source = self.work / 'source.bc'
+        original, saved = source.read_bytes(), self.env
+        try:
+            run('clang', '-O1', '-g', '-fPIC', '-emit-llvm', '-c', runtime, '-o', source)
+            self.env = {**self.env, 'EBPFOS_ROUTE_BTF': str(runtime.with_suffix('.o')),
+                        'EBPFOS_ROUTE_RUNTIME_BTF': str(runtime.with_suffix('.o'))}
+            for name, expected in (('aggregate_pointer', 43),
+                                   ('packed_pointer', 43), ('wrapper_pointer', 0)):
+                with self.subTest(name=name):
+                    lib, info = self.emit(name)
+                    self.bind(lib, info, 'compiled_' + name)
+                    call = getattr(lib, 'exercise_' + name)
+                    call.argtypes, call.restype = [], ctypes.c_long
+                    if name == 'wrapper_pointer':
+                        class Wrapper(ctypes.Structure):
+                            _fields_ = [('value', ctypes.POINTER(ctypes.c_int))]
+                        # The frontend folds the all-constant wrapper caller.
+                        call = getattr(lib, info['native_call'])
+                        call.argtypes = [Wrapper, ctypes.POINTER(ctypes.c_int)]
+                        call.restype = ctypes.c_long
+                        actual = call(Wrapper(None), None)
+                    else:
+                        actual = call()
+                    self.assertEqual(actual, expected)
+                    self.assertEqual(ctypes.c_uint64.in_dll(lib, 'observed_null_args').value, 2)
+                    self.assertEqual(ctypes.c_uint64.in_dll(lib, info['compiled']).value, 1)
+                    self.assertEqual(ctypes.c_uint64.in_dll(lib, info['fallback']).value, 0)
+        finally:
+            source.write_bytes(original)
+            self.env = saved
 
     def test_nullable_caller_service_preserves_seventh_word_argument(self):
         runtime = self.work / 'caller-runtime.c'

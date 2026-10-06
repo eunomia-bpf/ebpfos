@@ -12,6 +12,7 @@
 
 struct s_native_object { u64 value; };
 struct s_native_packed { u8 tag; u64 value; } __packed;
+struct s_native_pair { u64 a, b; };
 extern u64 S_BRIDGE_SCALAR_CALL(struct s_native_object *, s32);
 extern u64 S_BRIDGE_SCALAR_ORACLE(struct s_native_object *, s32);
 extern struct s_native_object *S_BRIDGE_POINTER_CALL(struct s_native_object *, s32);
@@ -23,6 +24,10 @@ extern u64 S_BRIDGE_PACKED_CALL(u64, struct s_native_packed, u64);
 extern u64 S_BRIDGE_PACKED_ORACLE(u64, struct s_native_packed, u64);
 extern struct ebpfos_executor_root_slot *S_BRIDGE_PACKED_SLOT;
 extern u64 S_BRIDGE_PACKED_COMPILED, S_BRIDGE_PACKED_FALLBACK;
+extern u64 S_BRIDGE_MIXED_CALL(struct s_native_pair, u64, u64, u64, u64, u64, struct s_native_object *);
+extern u64 S_BRIDGE_MIXED_ORACLE(struct s_native_pair, u64, u64, u64, u64, u64, struct s_native_object *);
+extern struct ebpfos_executor_root_slot *S_BRIDGE_MIXED_SLOT;
+extern u64 S_BRIDGE_MIXED_COMPILED, S_BRIDGE_MIXED_FALLBACK;
 
 static long bridge_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
@@ -31,7 +36,7 @@ static long bridge_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     u64 *compiled, *fallback;
     (void)file;
     if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;
-    if (sample.kind > 3 && (cmd != S_BRIDGE_TIME || sample.kind > 5)) return -EINVAL;
+    if (sample.kind > 5 || (sample.kind == 5 && cmd != S_BRIDGE_TIME)) return -EINVAL;
     binding = sample.kind ? &S_BRIDGE_POINTER_SLOT : &S_BRIDGE_SCALAR_SLOT;
     compiled = sample.kind ? &S_BRIDGE_POINTER_COMPILED : &S_BRIDGE_SCALAR_COMPILED;
     fallback = sample.kind ? &S_BRIDGE_POINTER_FALLBACK : &S_BRIDGE_SCALAR_FALLBACK;
@@ -40,9 +45,15 @@ static long bridge_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
         compiled = &S_BRIDGE_PACKED_COMPILED;
         fallback = &S_BRIDGE_PACKED_FALLBACK;
     }
+    if (sample.kind == 4 && cmd != S_BRIDGE_TIME) {
+        binding = &S_BRIDGE_MIXED_SLOT;
+        compiled = &S_BRIDGE_MIXED_COMPILED;
+        fallback = &S_BRIDGE_MIXED_FALLBACK;
+    }
     switch (cmd) {
     case S_BRIDGE_BIND:
-        slot = ebpfos_executor_root_lookup(S_BRIDGE_OBJECT + (sample.kind == 3 ? 2 : !!sample.kind));
+        slot = ebpfos_executor_root_lookup(S_BRIDGE_OBJECT +
+                (sample.kind == 4 ? 3 : sample.kind == 3 ? 2 : !!sample.kind));
         if (!slot) return -ENOENT;
         smp_store_release(binding, slot);
         return 0;
@@ -51,7 +62,12 @@ static long bridge_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
         sample.mismatches = 0;
         for (unsigned i = 0; i < sample.calls; i++) {
             struct s_native_object object = {.value = 0xfedcba9812345678ULL + i};
-            if (sample.kind == 3) {
+            if (sample.kind == 4) {
+                struct s_native_pair pair = {.a = object.value, .b = i};
+                struct s_native_object *input = i % 2 ? &object : NULL;
+                u64 expected = S_BRIDGE_MIXED_ORACLE(pair, i, i*3, i*5, i*7, i*11, input);
+                sample.mismatches += S_BRIDGE_MIXED_CALL(pair, i, i*3, i*5, i*7, i*11, input) != expected;
+            } else if (sample.kind == 3) {
                 struct s_native_packed payload = {.tag = i, .value = object.value};
                 u64 prefix = object.value * 13, suffix = object.value * 17;
                 u64 expected = S_BRIDGE_PACKED_ORACLE(prefix, payload, suffix);

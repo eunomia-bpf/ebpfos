@@ -214,18 +214,19 @@ static void concurrent_rebind(int initial, uint64_t role, unsigned kind, const c
 }
 int main(int argc, char **argv)
 {
-    setbuf(stdout, NULL); require(argc==4, "usage SCALAR_ROLE POINTER_ROLE PACKED_ROLE");
+    setbuf(stdout, NULL); require(argc==5, "usage SCALAR_ROLE POINTER_ROLE PACKED_ROLE MIXED_ROLE");
     require(sysconf(_SC_NPROCESSORS_ONLN)==4, "four vCPUs");
     cpu_set_t cpus; CPU_ZERO(&cpus); CPU_SET(1, &cpus);
     require(!sched_setaffinity(0, sizeof(cpus), &cpus), "CPU pin");
     ctl=open("/dev/ebpfos", O_RDWR); device=open("/dev/s-compiled-bridge", O_RDWR);
     require(ctl>=0 && device>=0, "devices");
     model_depth();
-    uint64_t roles[]={strtoull(argv[1], NULL, 10), strtoull(argv[2], NULL, 10), strtoull(argv[3], NULL, 10)};
-    const char *paths[]={"/bridge-scalar.o", "/bridge-pointer.o", "/bridge-packed.o"};
-    int first[3], next[3];
-    for (unsigned kind=0; kind<3; kind++) {
-        unsigned shape=kind==2 ? 3 : kind;
+    uint64_t roles[]={strtoull(argv[1], NULL, 10), strtoull(argv[2], NULL, 10),
+                      strtoull(argv[3], NULL, 10), strtoull(argv[4], NULL, 10)};
+    const char *paths[]={"/bridge-scalar.o", "/bridge-pointer.o", "/bridge-packed.o", "/bridge-mixed.o"};
+    int first[4], next[4];
+    for (unsigned kind=0; kind<4; kind++) {
+        unsigned shape=kind>=2 ? kind+1 : kind;
         check(shape, 0, 1000);
         first[kind]=load(paths[kind]);
         require(!publish(first[kind], kind, roles[kind], 0, 1), "initial publish");
@@ -255,7 +256,7 @@ int main(int argc, char **argv)
      */
     check(2, 1000, 0);
     require(info(next[1]).invocation_entries==2000, "NULL compiled entry accounting");
-    puts("S_BRIDGE_PASS fixtures=3 composed=3 exercised=3 ordinary_compiled=13000 ordinary_fallbacks=0 intentional_fallbacks=6000 mismatches=0 drain=1 rebind=1 rollback=ESTALE active=0 attach_links=0 cohort_gain=0");
+    puts("S_BRIDGE_PASS fixtures=4 composed=4 exercised=4 ordinary_compiled=17000 ordinary_fallbacks=0 intentional_fallbacks=8000 mismatches=0 drain=1 rebind=1 rollback=ESTALE active=0 attach_links=0 cohort_gain=0");
     timing(next[0],0);
     timing(next[2],2);
     timing(next[1],4);

@@ -294,6 +294,17 @@ test-owner measurement, separate from R's actual cohort composition.
 
 ### Binding a native typed export to a slot
 
+`null_args` bits name parameters in the native BTF prototype. The C++ binding
+pass now maps lowered LLVM arguments back through the native context word
+layout: split aggregate pieces, byval storage and hidden sret storage are not
+independent native pointer parameters. Rebuild `route_binding.so` for R/I's
+matching-cohort run. The kernel API and publication format below are unchanged.
+A real four-vCPU KVM check passes 4,000 calls with a nullable pointer after a
+split aggregate, including 2,000 NULL inputs, drain and rollback; all four
+diagnostic providers have zero ordinary fallbacks. Coverage stays 985/1,031,
+and no BusyBox count gain is established. [S's result](../experiments/s-composed-perf/README.md#map-null-permissions-through-the-native-aggregate-abi-2026-10-06)
+includes costs and the same-image stock suite.
+
 The entry/binding C++ passes also restrict parameter metadata to the source
 function's own debug scope. In the early frontend path, an inlined callee's
 argument number must not supply a native parameter's name or nullable contract.
