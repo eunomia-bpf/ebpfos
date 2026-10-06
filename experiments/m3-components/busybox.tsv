@@ -11,6 +11,7 @@ __anon_vma_prepare	4	struct:anon_vma,struct:anon_vma_chain,struct:list_head,stru
 __cleanup_sighand	1	struct:sighand_struct
 __common_interrupt	0	<unassigned>
 __d_alloc	1	struct:dentry
+__d_free	0	<unassigned>
 __d_instantiate	3	struct:dentry,struct:hlist_node,struct:inode
 __d_lookup	0	<unassigned>
 __d_lookup_rcu	0	<unassigned>
@@ -43,6 +44,7 @@ __handle_irq_event_percpu	0	<unassigned>
 __hrtimer_get_next_event	1	struct:hrtimer_cpu_base
 __hrtimer_run_queues	0	<unassigned>
 __hrtimer_setup	2	struct:hrtimer,struct:rb_node_linked
+__i8042_command	0	<unassigned>
 __kernel_read	1	struct:kvec
 __kmalloc_cache_node_noprof	0	<unassigned>
 __kmalloc_cache_noprof	0	<unassigned>
@@ -65,6 +67,7 @@ __ns_ref_active_get	0	<unassigned>
 __ns_ref_active_put	0	<unassigned>
 __page_cache_release	1	struct:list_head
 __pmd_alloc	2	struct:page,struct:ptdesc
+__ps2_command	2	struct:ps2dev,struct:wait_queue_entry
 __pte_alloc	1	struct:page
 __pte_offset_map	0	<unassigned>
 __ptrace_may_access	0	<unassigned>
@@ -273,6 +276,8 @@ d_splice_alias_ops	0	<unassigned>
 d_walk	0	<unassigned>
 deactivate_super	0	<unassigned>
 default_send_IPI_single_phys	0	<unassigned>
+delayed_put_pid	0	<unassigned>
+delayed_put_task_struct	0	<unassigned>
 delayed_uprobe_remove	1	struct:list_head
 dentry_free	0	<unassigned>
 dentry_needs_remove_privs	0	<unassigned>
@@ -442,6 +447,7 @@ futex_hash_free	0	<unassigned>
 generic_fillattr	1	struct:kstat
 generic_permission	0	<unassigned>
 generic_update_time	0	<unassigned>
+genius_detect	1	struct:psmouse
 get_arg_page	0	<unassigned>
 get_free_pages_noprof	1	struct:page
 get_fs_type	0	<unassigned>
@@ -477,12 +483,18 @@ hrtimer_setup	0	<unassigned>
 hrtimer_start_range_ns	4	struct:hrtimer,struct:hrtimer_clock_base,struct:hrtimer_cpu_base,struct:timerqueue_linked_node
 hrtimer_try_to_cancel	0	<unassigned>
 hrtimer_update_next_event	1	struct:hrtimer_cpu_base
+i8042_aux_write	0	<unassigned>
+i8042_command	0	<unassigned>
+i8042_handle_data	0	<unassigned>
+i8042_interrupt	0	<unassigned>
+i8042_wait_write	0	<unassigned>
+i_callback	0	<unassigned>
 igrab	0	<unassigned>
 in_group_p	0	<unassigned>
 inc_rlimit_get_ucounts	1	struct:ucounts
 init_dl_entity	1	struct:sched_dl_entity
 init_file	2	struct:cred,struct:file
-init_once.15496	1	struct:proc_inode
+init_once.15498	1	struct:proc_inode
 inode_init_always_gfp	1	struct:inode
 inode_init_owner	1	struct:inode
 inode_io_list_del	2	struct:inode,struct:list_head
@@ -493,6 +505,7 @@ inode_set_ctime_current	2	struct:inode,struct:timespec64
 inode_set_ctime_to_ts	2	struct:inode,struct:timespec64
 inode_update_time	1	struct:inode
 inode_wait_for_writeback	1	struct:wait_bit_queue_entry
+input_set_capability	0	<unassigned>
 insert_vm_struct	1	struct:vm_area_struct
 insert_vmap_area	2	struct:list_head,struct:vmap_area
 insert_vmap_area_augment	2	struct:list_head,struct:vmap_area
@@ -521,6 +534,7 @@ kernfs_iop_permission	1	struct:inode
 kernfs_refresh_inode	1	struct:inode
 kfree	0	<unassigned>
 kfree_link	0	<unassigned>
+kick_pool	2	struct:pool_workqueue,struct:task_struct
 kick_process	0	<unassigned>
 kill_fasync	0	<unassigned>
 kill_orphaned_pgrp	0	<unassigned>
@@ -584,6 +598,7 @@ memalloc_apply_gfp_scope	1	struct:task_struct
 memdup_user	0	<unassigned>
 memfd_check_seals_mmap	0	<unassigned>
 memory_open	1	struct:file
+migrate_task_rq_fair	2	struct:rq,struct:task_struct
 mlock_drain_local	0	<unassigned>
 mlock_future_ok	1	struct:task_struct
 mm_alloc	0	<unassigned>
@@ -669,6 +684,7 @@ pid_revalidate	0	<unassigned>
 pid_vnr	0	<unassigned>
 pidfs_add_pid	2	struct:pcpu_gen_cookie,struct:pid
 pidfs_exit	2	struct:pid,struct:pidfs_attr
+pidfs_free_pid	0	<unassigned>
 pidfs_remove_pid	0	<unassigned>
 pipe_lock	0	<unassigned>
 pipe_release	2	struct:inode,struct:pipe_inode_info
@@ -687,6 +703,7 @@ prepend_path	1	struct:prepend_buffer
 proc_alloc_inode	2	struct:proc_inode,struct:super_block
 proc_evict_inode	1	struct:super_block
 proc_exe_link	0	<unassigned>
+proc_free_inode	1	struct:super_block
 proc_invalidate_siblings_dcache	1	struct:hlist_node
 proc_pid_evict_inode	2	struct:hlist_node,struct:proc_inode
 proc_pid_get_link	0	<unassigned>
@@ -703,6 +720,14 @@ proc_self_get_link	2	struct:delayed_call,struct:inode
 proc_tgid_base_lookup	1	struct:inode
 process_echoes	1	struct:n_tty_data
 process_timeout	0	<unassigned>
+ps2_command	0	<unassigned>
+ps2_do_sendbyte	2	struct:ps2dev,struct:wait_queue_entry
+ps2_handle_response	1	struct:ps2dev
+ps2_interrupt	1	struct:ps2dev
+ps2pp_detect	1	struct:psmouse
+psmouse_apply_defaults	2	struct:input_dev,struct:psmouse
+psmouse_pre_receive_byte	0	<unassigned>
+psmouse_try_protocol	0	<unassigned>
 pte_alloc_one	2	struct:page,struct:ptdesc
 pte_offset_map_lock	0	<unassigned>
 pte_offset_map_rw_nolock	0	<unassigned>
@@ -742,6 +767,7 @@ rcu_report_qs_rnp	1	struct:rcu_node
 rcu_sched_clock_irq	1	struct:task_struct
 rcu_segcblist_accelerate	0	<unassigned>
 rcu_segcblist_advance	1	struct:rcu_segcblist
+rcu_segcblist_extract_done_cbs	2	struct:rcu_cblist,struct:rcu_segcblist
 rcu_stall_kick_kthreads	0	<unassigned>
 rcu_start_this_gp	2	struct:rcu_data,struct:rcu_node
 rcu_watching_snap_save	1	struct:rcu_data
@@ -783,6 +809,7 @@ serial8250_interrupt	0	<unassigned>
 serial8250_modem_status	2	struct:uart_8250_port,struct:uart_port
 serial8250_start_tx	3	struct:uart_8250_em485,struct:uart_8250_port,struct:uart_port
 serial8250_tx_chars	1	struct:uart_port
+serio_interrupt	0	<unassigned>
 set_cred_ucounts	1	struct:cred
 set_dumpable	0	<unassigned>
 set_mm_exe_file	0	<unassigned>
@@ -791,7 +818,8 @@ set_next_task_idle	2	struct:rq,struct:task_struct
 set_normalized_timespec64	1	struct:timespec64
 set_personality_64bit	3	struct:pt_regs,struct:task_struct,struct:thread_info
 set_pte_range	0	<unassigned>
-set_root.14225	1	struct:nameidata
+set_root.14227	1	struct:nameidata
+set_task_cpu	2	struct:task_struct,struct:thread_info
 set_task_max_allowed_capacity	1	struct:task_struct
 set_tracefs_inode_owner	1	struct:inode
 setattr_copy	1	struct:inode
@@ -870,6 +898,7 @@ touch_atime	0	<unassigned>
 tracefs_d_revalidate	1	struct:super_block
 tracefs_permission	1	struct:inode
 tracefs_setattr	2	struct:inode,struct:tracefs_inode
+trackpoint_detect	2	struct:psmouse,struct:trackpoint_data
 truncate_inode_pages_final	0	<unassigned>
 truncate_inode_pages_range	1	struct:folio_batch
 truncate_pagecache	0	<unassigned>
@@ -977,6 +1006,8 @@ wakeup_preempt_idle	0	<unassigned>
 woken_wake_function	0	<unassigned>
 workingset_activation	0	<unassigned>
 would_dump	1	struct:linux_binprm
+wq_worker_running	2	struct:worker,struct:worker_pool
+wq_worker_sleeping	3	struct:pool_workqueue,struct:worker,struct:worker_pool
 x64_setup_rt_frame	1	struct:pt_regs
 xattr_resolve_name	0	<unassigned>
 zap_other_threads	2	struct:signal_struct,struct:task_struct

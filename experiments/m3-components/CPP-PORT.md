@@ -994,3 +994,53 @@ Python generator was restored or invoked. This static refresh measures no
 compiler admission, unified running gain or live migration on the new pin.
 Four-vCPU migration evidence remains historical; arena compatibility provides
 isolation, not verification.
+
+## Publishing changed runtime layouts: 2d3e (2026-10-06)
+
+The canonical pin moved to `20261006-2d3e88d9f`, with 1,012 measured
+functions. C++ builds and complete whole-IR ownership, ops inventory,
+discovery and field publication passed against matching IR/BTF/ELF.
+Six layout versions change: `ebpfos_component_call`,
+`ebpfos_executor_root_bundle`, `ebpfos_executor_root_role`,
+`ebpfos_function_result_scope`, `ebpfos_native_entry`, and `ebpfos_step_scope`.
+The call layout removes `lease`, adds `wide_result`, and shrinks 224→192
+bytes. The root role adds `wide_result`, `pointer_owned` and `native_func_id`
+within its existing 88-byte layout; its containing bundle version changes.
+The native entry adds `wide_result`. Step scope adds `pointer_owned` and
+`result_high`, moving `size` and `state` within its 128-byte layout; the
+containing function result scope version changes too. Other layout hash
+sets are unchanged. 3,362 type-name records refresh image bindings, changing
+all 1,608 component records. Generated layout and field-status deltas retain
+the exact evidence. This publishes product contracts for U/LK; compiler
+source is unchanged.
+
+```sh
+python3 experiments/m3-components/rerun.py \
+  --run results/m3-census-2d3e-20261006
+```
+
+Components remain **1,608** (1,114 single-source candidates, 484 shared or
+unresolved, 10 table-only), median/max members **2/769**. Typed/unresolved
+imports move **17,130/190→17,138/190** (+8 typed imports); bound tables
+remain **994** (**990** typed), unassigned/tied **1,633**. BusyBox assignments
+move **564/981→579/1,012** (+15 across measured image cohorts), with **251**
+multi-component and **433** unassigned functions. Bulk field records move
+12,418→12,442 across 1,633→1,636 functions. Field publication moves
+**9,740→9,743 rows**: **6,460 owner candidates** unchanged,
+**2,406→2,409 ambiguous**, and **874 without writers** unchanged.
+`bpf_tramp_run_ctx.bpf_cookie`, `bpf_tramp_run_ctx.saved_run_ctx` and
+`btf_func_model.ret_size` move from candidates to ambiguous due to multiple
+writer sources; all three now select no owner. The removed call `lease`
+row and four new runtime field candidates give a net three added rows.
+Excluded nominal BTF offsets remain 100. The audit matches all 1,012
+measured names and verifies zero ambiguous rows with selected owners.
+
+Raw logs, captured pin/list, audit and deltas are archived in
+`results/m3-census-2d3e-20261006.tar.gz`. M3 scripts have no global lock,
+queue or worker cap; their original four-vCPU, 2 GiB KVM fixture configuration
+remains. The two retained build directories are reused; completed scratch
+facts and uncompressed manifest are removed after publication. No IR/image
+copy is added, and no retired Python generator was restored or invoked.
+This static refresh measures no compiler admission, unified running gain or
+live migration on the new pin. Four-vCPU migration evidence remains
+historical; arena compatibility provides isolation, not verification.
