@@ -255,6 +255,60 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                                            provider_coverage=guest_coverage,
                                            provider_targets=targets)
         assert guest_targeted["compiled_exports"] == "1" and "define internal i32 @native" in body
+        # The provisional cut hides dependencies of an imported provider.
+        # Select only its first edge, then bind admitted dependencies reached
+        # through a local helper. Visit the helper and a native sibling first
+        # to check that binding does not depend on call traversal order.
+        source.write_text('''
+static __attribute__((noinline)) int deeper(int x) { return x * 2; }
+static __attribute__((noinline)) int local(int x) { return deeper(x); }
+static __attribute__((noinline)) int native(int x) { return local(x) + 1; }
+int root(int x) { return deeper(x) + local(x) + native(x); }
+''')
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        # Definitions preceding root change the selection ID in this fixture.
+        inventory = out / "provider-inventory"
+        run(split, "--input", ir, "--out", inventory)
+        inventory_rows = list(csv.DictReader(
+            (inventory / "functions.tsv").open(), delimiter="\t"))
+        root_id = next(row["id"] for row in inventory_rows if row["function"] == "root")
+        addresses.write_text("native ffffffff81001000\n"
+                             "deeper ffffffff81002000\n")
+        btf.write_text("native\ndeeper\n")
+        coverage.write_text("function\taccepted\n"
+                            "native\t1\ndeeper\t1\nlocal\t0\n")
+        targets.write_text("id\tcallee\n" + root_id + "\tnative\n")
+        transitive_folder = out / "transitive-provider"
+        run(split, "--input", ir, "--out", transitive_folder,
+            "--start=" + root_id, "--count=1", "--cut-native-callees",
+            "--native-addresses", addresses, "--native-btf-functions", btf,
+            "--provider-coverage", coverage, "--provider-targets", targets)
+        bindings = (transitive_folder / "bindings.tsv").read_text()
+        assert "deeper\tcompiled_export" in bindings
+        assert "native_candidate" not in bindings
+        body = run("llvm-dis", transitive_folder / ("units/" + root_id + ".bc"),
+                   "-o", "-").stdout
+        assert "define internal i32 @deeper" in body
+        # A failed provider verdict retains its counted native binding.
+        coverage.write_text("function\taccepted\n"
+                            "native\t1\ndeeper\t0\nlocal\t0\n")
+        rejected_folder = out / "rejected-provider-dependency"
+        run(split, "--input", ir, "--out", rejected_folder,
+            "--start=" + root_id, "--count=1", "--cut-native-callees",
+            "--native-addresses", addresses, "--native-btf-functions", btf,
+            "--provider-coverage", coverage, "--provider-targets", targets)
+        assert "deeper\tnative_candidate" in (rejected_folder / "bindings.tsv").read_text()
+        # Restore the first fixture for the remaining ABI/metadata checks.
+        source.write_text('''
+static __attribute__((noinline)) int native(int x) { return x + 1; }
+static __attribute__((noinline)) int local(int x) { return x * 2; }
+int root(int x) { return native(x) + native(x + 1) + local(x); }
+''')
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        addresses.write_text("native ffffffff81001000\n")
+        btf.write_text("native\n")
         stock_loads = out / "stock-loads.tsv"
         stock_loads.write_text("function\taccepted\tfailure\n"
                                "native\t1\t\nlocal\t0\tverifier\n")

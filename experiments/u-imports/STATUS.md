@@ -21,5 +21,16 @@
 - The 19-to-20 composed variation is not attributed to the registration:
   admitted names are identical, and the original image also ran 20 in an
   earlier guest. No verifier rule or limit changed.
-- Next: recover verifier-tracked object provenance at generated wrapper
-  arguments, then address typed container offsets without suppressing checks.
+- The C++ provider cut now follows admitted dependencies of selected
+  providers, promoting earlier native visits and retaining rejected imports.
+  Host traversal-order/rejected-dependency regressions pass.
+- Same image/cohort, 54 affected roots rebuilt: 756 compiled /23 admitted /
+  21 clean running; before 756 /21 /20. Both can_vma_merge functions newly
+  execute; is_mergeable_anon_vma runs inside them, its own entry now uncalled.
+  Permission 221->220, container offsets 115 unchanged, call-limit 16
+  unchanged. Zero fallbacks, BusyBox output identical. Static native edges
+  decrease by 54; measured D_L remains unavailable. The deeper rule adds no
+  extra edge here; admission gains come from activating provider binding.
+  Raw `results/u-provider-bind-20261006.tar.gz`; `PROVIDER-DEPENDENCIES.md`.
+- Next: typed/trusted arguments and native lifetime/effect contracts, then
+  typed container provenance. Newer 992-root canonical counts are separate.

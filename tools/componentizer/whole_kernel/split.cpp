@@ -234,12 +234,14 @@ struct Closure {
   DenseSet<const Function *> nativeImports;
   DenseSet<const Function *> missingBtf;
   DenseSet<const Function *> compiledExports;
+  DenseSet<const Function *> providerDependenciesVisited;
   DenseSet<const Function *> deniedFallbacks;
   DenseSet<const Function *> abiFallbacks;
   DenseSet<const Function *> unavailableImports;
   const std::map<std::string, uint64_t> *nativeAddresses = nullptr;
   const std::set<std::string> *nativeBtfFunctions = nullptr;
   const std::set<std::string> *verifiedProviders = nullptr;
+  const std::set<std::string> *providerTargets = nullptr;
   const std::set<std::string> *deniedNativeImports = nullptr;
   const std::set<std::string> *authorityPermitted = nullptr;
   unsigned constantCallbackArgs = 0;
@@ -259,17 +261,36 @@ struct Closure {
     }
   }
 
-  void visitFunction(Function *function, bool root = false) {
-    if (!unavailableImports.empty() || functions.contains(function)) return;
-    if (!root && nativeAddresses &&
+  void visitFunction(Function *function, bool root = false,
+                     bool providerDependency = false) {
+    if (!unavailableImports.empty()) return;
+    bool compiledProvider = !root && nativeAddresses &&
+        nativeAddresses->count(function->getName().str()) &&
+        !function->isDeclaration() && verifiedProviders &&
+        verifiedProviders->count(function->getName().str()) &&
+        (!providerTargets || providerTargets->count(function->getName().str()) ||
+         providerDependency);
+    if (compiledProvider) {
+      // A selected provider may expose another admitted callee absent from
+      // the provisional import manifest. Bind that dependency too. A sibling
+      // may already have visited it as native, so promotion must precede the
+      // visited check and remove its old binding regardless of traversal order.
+      compiledExports.insert(function);
+      nativeImports.erase(function);
+      missingBtf.erase(function);
+      deniedFallbacks.erase(function);
+      abiFallbacks.erase(function);
+    }
+    bool providerDependencies = providerDependency || compiledProvider;
+    bool newProviderDependencies = providerDependencies &&
+        providerDependenciesVisited.insert(function).second;
+    if (functions.contains(function) && !newProviderDependencies) return;
+    if (!root && !compiledProvider && nativeAddresses &&
         nativeAddresses->count(function->getName().str())) {
-      if (!function->isDeclaration() && verifiedProviders &&
-          verifiedProviders->count(function->getName().str())) {
-        compiledExports.insert(function);
-      } else if (deniedNativeImports->count(function->getName().str()) ||
-                 (authorityPermitted &&
-                  nativeBtfFunctions->count(function->getName().str()) &&
-                  !authorityPermitted->count(function->getName().str()))) {
+      if (deniedNativeImports->count(function->getName().str()) ||
+          (authorityPermitted &&
+           nativeBtfFunctions->count(function->getName().str()) &&
+           !authorityPermitted->count(function->getName().str()))) {
         if (function->isDeclaration()) {
           unavailableImports.insert(function);
           return;
@@ -299,26 +320,28 @@ struct Closure {
         missingBtf.insert(function);
       }
     }
-    functions.insert(function);
+    bool firstVisit = functions.insert(function).second;
     if (function->isDeclaration()) return;
     globals.insert(function);
     for (Instruction &instruction : instructions(function)) {
       if (!unavailableImports.empty()) return;
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
         if (Function *callee = call->getCalledFunction())
-          visitFunction(callee);
+          visitFunction(callee, false, providerDependencies);
         if (nativeAddresses) {
           // Whole-LTO dispatch records names rather than IR operands. Retain
           // an available body when its native import has no BTF contract or
           // cannot use the BPF call ABI. The dispatcher will then call the
           // compiled subprogram, with both sides packed together.
           visitDispatchTargets(function->getParent(),
-                               call->getMetadata("ebpfos.indirect.targets"));
+                               call->getMetadata("ebpfos.indirect.targets"),
+                               providerDependencies);
           if (MDNode *adapters = call->getMetadata("ebpfos.static.inventory"))
             for (const MDOperand &operand : adapters->operands()) {
               auto *adapter = cast<MDNode>(operand);
               visitDispatchTargets(function->getParent(),
-                                   cast<MDNode>(adapter->getOperand(2)));
+                                   cast<MDNode>(adapter->getOperand(2)),
+                                   providerDependencies);
             }
         }
         // A constant callback passed to a copied helper belongs to this
@@ -328,15 +351,16 @@ struct Closure {
           for (Use &argument : call->args())
             if (auto *callback = dyn_cast<Function>(
                     argument->stripPointerCasts())) {
-              if (!callback->isDeclaration()) ++constantCallbackArgs;
-              visitFunction(callback);
+              if (firstVisit && !callback->isDeclaration()) ++constantCallbackArgs;
+              visitFunction(callback, false, providerDependencies);
             }
       }
       for (Value *operand : instruction.operands()) visitData(operand);
     }
   }
 
-  void visitDispatchTargets(Module *module, MDNode *inventory) {
+  void visitDispatchTargets(Module *module, MDNode *inventory,
+                            bool providerDependency) {
     if (!inventory) return;
     for (unsigned i = 1; i < inventory->getNumOperands(); ++i) {
       if (!unavailableImports.empty()) return;
@@ -355,7 +379,7 @@ struct Closure {
         unavailableImports.insert(target);
         return;
       }
-      visitFunction(target);
+      visitFunction(target, false, providerDependency);
     }
   }
 };
@@ -778,7 +802,8 @@ int main(int argc, char **argv) {
     if (CutNativeCallees) {
       closure.nativeAddresses = &nativeAddresses;
       closure.nativeBtfFunctions = &nativeBtfFunctions;
-      closure.verifiedProviders = &rootProviders;
+      closure.verifiedProviders = &verifiedProviders;
+      if (!ProviderTargets.empty()) closure.providerTargets = &rootProviders;
       closure.deniedNativeImports = &rootDenied;
       if (!NativeAuthorityReport.empty())
         closure.authorityPermitted = &authorityPermitted;

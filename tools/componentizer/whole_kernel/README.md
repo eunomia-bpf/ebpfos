@@ -39,6 +39,12 @@ reads an earlier matching-image cut result and links bodies of admitted
 callees as compiled providers; the combined unit must pass the stock verifier
 again. This is static provider composition, not a call between independently
 loaded BPF programs. `bindings.tsv` records each choice per root.
+With `--provider-targets`, the table selects the initial provider edges.
+Their reachable dependencies also bind to compiled bodies when the coverage
+table admits them, including calls through local helpers and callback
+inventories. Rejected or unmeasured dependencies retain the native cut.
+These bindings reduce native callees without changing verifier call limits;
+the final linked importer still needs its own stock-verifier admission.
 The C++ cut authority tool emits the exact-image BTF FUNC inventory with
 `cut-authority --btf-functions vmlinux names.txt`. The Python runner only
 orchestrates that tool; it does not inspect BTF or source text itself.
