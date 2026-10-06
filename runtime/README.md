@@ -7,6 +7,33 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`442342d8a`** lets the direct native typed lease and context slot
+reuse their existing non-sleepable RCU epoch inside the stock recursion,
+run-context and statistics callbacks. The borrowed pair keeps migration
+pinning under `CONFIG_PREEMPT_RCU`; fault/step scopes keep their preemption
+pin. Epoch selection, retirement retry, exact invocation counts, retained
+steps, result ownership, drain and rollback keep their existing behavior.
+The entry/fault API, binding recipe below and matching-BTF **192-byte** opaque
+storage are unchanged. R/I need the new image, not a new compiler entry format.
+
+Eleven locked four-vCPU/2-GiB guests pass default and PREEMPT_RCU correctness,
+including **201,005,000** exact candidate concurrent replacement calls with
+zero ordinary fallback/mismatch. Default guest/canonical signature models
+stay **985/1,031**. The alternate guest has 983 models because two native
+FUNCs disappear; its canonical models remain 985 and unsupported types 28.
+Repeated complete scalar/packed/pointer bridge medians move
+**28.275/55.770/50.111 ->27.387/53.289/51.295 ns**; overlapping ranges and
+inconsistent isolated callback estimates establish no causal speedup.
+The historical 13–14 ns target remains unmet.
+[Correctness, every stage, raw estimates and limits](../experiments/s-composed-perf/README.md#reuse-the-callers-rcu-epoch-in-stock-callbacks-2026-10-06).
+
+Latest completed M2 BusyBox is now the matching **1,020-root /e8e943776 /
+5d58047e028a** round: **825 built /24 admitted, reloaded and bound /23 exercised /
+5,608 compiled calls /zero accepted reload-bind failure /zero counted native
+fallback /identical stdout**. R's separate completed 1,006-root round remains
+824/25/23/7,090/0. This S runtime step's compiled/admitted/running gain is
+**0/0/0**; no new BusyBox execution is claimed.
+
 Kernel **`cd8f2498f`** uses binary selection over the already sorted immutable
 role bundle, retaining a short first-role path. Typed/context entries and
 public RCU leases keep the same prototype, NULL, recursion, fault, epoch,
@@ -17,10 +44,10 @@ and **72,908,000** concurrent compiler-bridge replacement calls, with zero
 ordinary fallback/mismatch. In 64-role components, repeated native typed
 middle/last medians move **44.819/65.280 ->25.603/31.780 ns**. Single-role cost
 **24.071 ->24.477 ns** has overlapping ranges; no gain is established there.
-Models remain **985/1,031**; latest completed R BusyBox remains **25 bound /
+Models remain **985/1,031**; at that landing, completed R BusyBox was **25 bound /
 23 exercised /zero accepted load-bind failure /zero counted fallback**.
-This S step's compiled/admitted/running gain is **0/0/0**. The next 1,020-root
-matching-image round remains pending. [Full correctness, bridge and stage
+That S step's compiled/admitted/running gain is **0/0/0**. The next 1,020-root
+matching-image round was still pending then. [Full correctness, bridge and stage
 measurements](../experiments/s-composed-perf/README.md#bound-role-selection-for-multi-entry-components-2026-10-06)
 retain raw estimates and distinguish model coverage from actual execution.
 

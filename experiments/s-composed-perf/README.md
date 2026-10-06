@@ -17,6 +17,142 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Reuse the caller's RCU epoch in stock callbacks (2026-10-06)
+
+Kernel **`442342d8a`** shares the existing stock recursion, run-context
+and statistics callback bodies with an entry/exit pair that borrows its
+caller's non-sleepable RCU hold. L1 already holds that epoch from selecting
+the immutable binding until its final invocation-count decrement. Native
+typed leases and context slots now avoid acquiring a second RCU hold.
+On non-preemptible RCU, the outer hold already pins the CPU. On
+`CONFIG_PREEMPT_RCU`, the new pair retains the stock `migrate_disable/enable`
+pair. Per-CPU fault/step scopes retain their separate preemption pin.
+Recursion failure, retirement retry and final exit still pair the same
+callbacks, including zero-start cleanup. Retained steps keep their binding
+and pin until final exit. No verifier rule, budget, pointer authority,
+publication ordering, exact counter, drain or rollback condition changes.
+
+R/I's [binding and fault protocol](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and matching-BTF **192-byte** opaque call storage are unchanged. The default
+image's ordinary callbacks remain **129/72 bytes**; the borrowed callbacks
+are **122/56 bytes**. Typed entry/exit remain **803/252 bytes**. No ftrace or
+attach link enters the runtime path. Provider ELFs and C++ passes are unchanged.
+
+Eleven sequential locked four-vCPU/2-GiB guests completed. The default
+candidate **#122**, LLVM18.1.3/Linux7.1.8, passes the stock
+ownership, borrowed/NULL pointer, fault, retained-step, recursion, enabled
+statistics, drain, rollback and rejection suite, **524,288** accounting
+boundary cases and three four-worker **262,144-call** checks. Guest and
+canonical model coverage remains **985/1,031 /18 missing FUNCs /28 unsupported
+nonstruct pointer returns**, including **114/142 struct-pointer returns and
+all nine eligible integer aggregate returns**. Coverage describes signatures,
+not verifier admissions or newly running BusyBox functions.
+
+A temporary **PREEMPT_RCU** variant also passes the stock and generated-bridge
+suites. Its canonical models remain 985; its guest models are **983 /20 missing
+FUNCs /28 unsupported types**, because the configuration changes native FUNC
+availability. Its scalar/pointer concurrent replacement tests total
+**42,202,000 +18,331,000 =60,533,000 exact calls**, with zero fallback,
+mismatch or active count. Migration pinning is present in recorded native
+disassembly. This is a configuration correctness check, not a timing control.
+The first fresh build failed before generating architecture headers; the raw
+log retains that failure and the successful build after `make prepare`.
+The temporary build and tool directories were removed after testing.
+
+Every generated-bridge guest has **four composed/exercised diagnostic
+providers /17,000 ordinary compiled calls /zero ordinary fallback /zero
+load-bind failure /zero mismatch /8,000 intentional closed-unbound fallbacks**.
+Each timed backend records **12,976,128 exact entries**. Drain/resume and
+stale rollback pass. The first default candidate's scalar/pointer concurrent
+replacement tests total **48,185,000 +21,550,000 =69,735,000 calls**.
+The repeat adds **46,905,000 +23,832,000 =70,737,000**, for **140,472,000**
+default-candidate concurrent calls; including the alternate configuration,
+candidate replacement checks total **201,005,000**. Every counter agrees.
+These bounded executions do not prove all schedules, layouts or effect replay.
+
+| Complete compiler bridge, HPET ns | Control #121 | Candidate #122 | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Scalar | 29.901 | 27.790 | 28.275 | 27.387 |
+| Packed aggregate | 55.171 | 53.309 | 55.770 | 53.289 |
+| Struct-pointer return | 51.860 | 51.384 | 50.111 | 51.295 |
+
+The first comparison moves medians **-2.111/-1.862/-0.476 ns**, with overlapping
+ranges. The repeat moves **-0.888/-2.481/+1.184 ns**. Candidate repeated
+p10–p90 is **24.942–31.317 /50.646–55.476 /46.680–55.899 ns**, versus control
+**25.954–30.335 /52.561–58.635 /41.821–54.942**; no causal speedup is established.
+The pointer median changes direction. Candidate repeated absolute costs are
+**35.122/59.559/58.195**, versus **34.928/61.609/57.906 ns**.
+All raw estimates, including negative pairs and long pauses, remain
+in the reports. Absolute large-batch medians are **34.944/62.447/58.420 ->
+35.027/59.785/58.312 ns**, including clock reads. HPET remains selected; raw
+kernel clock-watchdog/TSC warnings are retained. Stage tests measure isolated
+operations, not an additive breakdown of one call: ordinary indirect
+callbacks retain their own RCU hold, while candidate direct callbacks borrow
+the enclosing test batch's hold as production L1 does. The public accounting
+diagnostic includes an out-of-line helper; jump, marshalling and return are
+included in the whole-call measurement, not separately isolated.
+
+| Isolated/default-image operation, HPET ns | Control | Candidate | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Gate and lease | 9.464 | 9.324 | 9.965 | 9.601 |
+| Public accounting helper | 11.117 | 11.474 | 11.563 | 11.365 |
+| Indirect stock callbacks, own RCU | 5.111 | 4.676 | 4.495 | 4.799 |
+| Direct callbacks, candidate borrows RCU | 4.661 | 4.248 | 4.363 | 6.156 |
+| Step scope | 6.092 | 4.468 | 4.451 | 5.376 |
+| JIT entry/body/return | 4.593 | 5.518 | 4.287 | 4.490 |
+| Complete global native lease | 24.700 | 24.005 | 24.212 | 23.931 |
+| Complete checked-context native lease | 42.270 | 50.073 | 39.942 | 38.980 |
+| Global lease with argument API | 24.755 | 25.455 | 23.929 | 24.133 |
+| Context lease with argument API | 41.408 | 45.514 | 39.825 | 39.085 |
+| Native raw-context slot | 26.708 | 31.491 | 29.024 | 27.802 |
+| Native checked-context slot | 40.297 | 39.455 | 39.596 | 39.298 |
+| Tiny native diagnostic | 6.007 | 7.329 | 6.357 | 6.294 |
+| Tiny linked diagnostic | 6.193 | 5.879 | 6.332 | 5.922 |
+
+The first candidate stages have severe noise, including context-lease
+p10–p90 **4.752–118.928** and direct-callback **-16.870–11.141 ns**; that prompted
+the one repeated comparison. Its direct-callback estimate still overlaps
+the control (**0.799–8.600 vs1.792–7.963 ns**). The structural nested-RCU
+removal is verified, but its isolated cost reduction is not established.
+Complete compiler bridges remain above the historical **13–14 ns** in-program
+target. The tiny linked diagnostic uses a different body and is not that target.
+
+The latest completed matching BusyBox round is M2 **`1636463a`**, cohort
+**1,020 functions /108,149 events**, image **`e8e943776`**, frozen C++ recipe
+**`5d58047e028a`**: **825 built /24 stock-admitted, reloaded, published and
+bound /23 exercised /5,608 compiled calls /zero accepted reload-bind failure /
+zero counted native fallback /identical stdout /divergence -1**. The one
+unexercised accepted function is `tracefs_d_revalidate`. Raw evidence:
+`results/m2-unified-e8e-5d580-20261006.tar.gz`, matching inputs under
+`/workspaces/canonical/20261006-e8e943776/unified-5d58047e/`.
+R's separately completed 1,006-root round remains **824/25/23/7,090/0**;
+the cohorts must not be mixed. This S runtime step's BusyBox
+compiled/admitted/running gain is **0/0/0**; no new BusyBox round is claimed.
+
+Raw: **`results/s-borrowed-callback-20261006.tar.gz`**, **104 files /
+5,959,983 payload bytes /1,297,702 compressed bytes**, fully read back and
+compared byte-for-byte before removing expanded results. SHA-256:
+**`b43d7a5f18320d231659030392022c96ed201783ccc23b4963818e04be8f7eec`**.
+Control **#121** image SHA-256:
+`ecaf3ef011b88ce8915b8487fe4cde8a24e1898ca9625b0285c1ec4e91ad93ae`;
+candidate **#122**:
+`52a76f9084ef3a78aefa7e11e8ffabe6fc80e56269e8a7dbe36ab42c74518177`;
+PREEMPT_RCU check **#1**:
+`201302136d93e1d9bc1653ca560580a238c16899f2107445e1b8e9f958b8c4ad`.
+Control and candidate use the same owned source snapshot, stock verifier and
+BTF decoder hashes, unchanged provider ELFs/C++ passes and native BTF/IR;
+`validation.json` checks these comparisons and all eleven exit/counter records.
+Only the four runtime source changes and the diagnostic callback selection
+were applied to the snapshot. Large images and IR remain outside results.
+
+Reproduce on the cached matching image:
+
+```sh
+sh experiments/s-composed-perf/run-slot-image-kvm.sh results/<stock-run>
+S_BRIDGE_GUEST_ONLY=1 sh experiments/s-composed-perf/run-bridge-kvm.sh .build/s-entry-src .build/kernel-s-entry results/<bridge-run>
+sh experiments/s-composed-perf/run-slot-timing.sh results/<stage-run>
+```
+
 ### Bound role selection for multi-entry components (2026-10-06)
 
 Kernel **`cd8f2498f`** uses the existing publication-time unsigned role sort

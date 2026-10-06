@@ -527,8 +527,9 @@ static int slot_stage(struct ebpfos_executor_root_slot *slot,
             break;
         }
         case S_SLOT_STAGE_CALLBACKS_DIRECT: {
-            u64 token = __bpf_prog_enter_recur(binding->prog, &run_ctx);
-            __bpf_prog_exit_recur(binding->prog, token, &run_ctx);
+            /* This batch already owns RCU, as the production direct entry does. */
+            u64 token = __bpf_prog_enter_recur_rcu(binding->prog, &run_ctx);
+            __bpf_prog_exit_recur_rcu(binding->prog, token, &run_ctx);
             if (!token) error = -EBUSY;
             result = !!token;
             break;
