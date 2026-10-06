@@ -1,32 +1,38 @@
 # Indirect-call lane
 
-**Current full matching oracle (2026-10-06): 790 compiled /22 admitted
-/22 bound /21 clean running**, R compiler **db39f5fc**, Linux **6531fb1b5**,
-all **1,006 canonical functions**. BusyBox records **4,805 compiled calls
-/zero fallbacks /identical stdout /first divergence -1**. One binding,
-`tracefs_d_revalidate`, is unexercised and excluded from running.
+**Latest full matching oracle (2026-10-06): 839 compiled /26 admitted
+/26 substituted /23 running**, R compiler **5bc8fbae**, Linux **e8e943776**,
+all **1,020 canonical functions**. BusyBox records **5,296 compiled calls
+/zero fallbacks /first divergence -1**, workload passed. Three bindings are
+unexercised. M2 has since published a new **1,012-function** canonical pin;
+its matching full compile/load/composition remains pending. See
+[M2 status](../m2-busybox-set/STATUS.md).
 
-The global-variable BTF and source-origin address fixes are integrated.
-All **790** emitted objects reach the stock verifier: **zero ELF-open or
-extern-resolution failures**, including **zero missing variables**. Full
-cohort indirect-address link failures are **zero**. The matching address
-resolver reports **5,232 resolved /69 aliases /zero unavailable**. Candidate
-sets are **218 sites /142 roots**, sizes **min 0 /median 15 /max 807**.
-Step 50 records the latest original-cluster comparison and raw evidence.
-This supersedes the retained-object projection and partial build snapshots.
+**Latest isolated codegen/load result (Step 57):** private ABI frame
+lifetimes, commit **0cb77ac0**, move the frozen **5d58047e** recipe on its
+matching **1,020-function e8e** cohort **825→826 objects /24→24 stock
+admitted**. Stack-limit first failures move **29→8**; one becomes an object,
+nineteen become call-argument failures, and one becomes an IRQ asm failure.
+The new object, `serial8250_tx_chars`, fails stock load with **too many
+different kernel function calls**. All 24 admitted objects are byte-identical
+to the paired baseline, so composition is not repeated. **Compiled +1
+/admitted +0 /composed +0**; the standing running oracle remains **23**.
+This isolated older recipe does not replace the 839-object full oracle.
 
-Relative to the previous full 992-source oracle, totals move **compiled +22
-/admitted +0 /clean running +0**. Source/image/recipe differ, so no isolated
-pass gain or regression is attributed. Neither original failure cluster adds
-an admitted or running function after clearing its first barrier.
+Global-variable BTF and source-origin addresses are integrated: all **826**
+objects reach the stock verifier, with **zero ELF-open or extern-resolution
+failures**. All **4,069** whole-program candidate rows match the paired
+baseline. Cohort candidate sets are **230 sites /146 roots**, sizes
+**min 0 /median 11.5 /max 807**. Step 50 retains the older original-cluster
+comparison and raw evidence.
 
-**Latest paired codegen/load result:** the frozen **db39** recipe with the
+**Earlier paired codegen/load result:** the frozen **db39** recipe with the
 argument/result-frame cut rules and MC runtime-const lowering emits **827
 objects /22 stock admitted**. Relative to Step 54 this is **four object gains
 /zero losses /zero new admissions**; relative to the 790-object full baseline,
 **compiled +37**. All 22 admitted objects remain byte-identical, so composition
 is not rerun. Step 56 records the exact artifacts. The standing running
-oracle remains **21/1,006** from the previous full composed run. This paired
+oracle was **21/1,006** from the previous full composed run. This paired
 compiler measurement uses the older 1,006 cohort; M2's newer e8e943 canonical
 cohort has 1,020 functions.
 
@@ -3074,3 +3080,61 @@ Measured movement for this step: **compiled +4 /admitted +0 /composed +0**.
 Supporting counts are **827 /22**; the standing execution evidence remains
 **21/1,006**. Across the three paired codegen rules, objects move **790→827
 (+37)** while admission and composed counts remain unchanged.
+
+## Step 57 — private ABI temporary lifetimes (2026-10-06)
+
+Commit **0cb77ac0** adds LLVM lifetime markers to compiler-created argument
+and aggregate-result slots in `arena_abi_pass.cpp`. An argument frame begins
+before its stores and ends after its direct private call. The callee decodes
+the frame into SSA arguments without exposing the frame address to the
+source body. A result slot ends after its aggregate is loaded into SSA.
+Sequential and mutually exclusive calls can therefore share stack bytes.
+The source bodies, typed fields, dispatch comparisons, separate fault status,
+native imports and stock 512-byte stack limit retain their semantics.
+
+`test_abi_frame_lifetimes.py` compares against the frozen baseline plugin:
+32 sequential six-argument calls and 64 aggregate-result calls each fail
+baseline BPF code generation with the stack-limit diagnostic, then emit ELF
+with this pass. Both match native results on **100,000 inputs** each.
+`test_abi_frame_types.py` also passes its BTF offsets, source pointer-member
+types, dead-argument handling and native differential checks. These are host
+diagnostics, not composed execution.
+
+The full paired **1,020-function** compile uses M2's frozen **5d58047e**
+plugins, matching **e8e943776** source/runtime image, and replaces only the
+ABI plugin. This predates the newer 839-object recipe and the 1,012-function
+pin. Objects move **825→826 (+1, zero losses)**. Remaining stages are
+**114 codegen /66 entry /11 extract /3 lower**. Stack first failures move
+**29→8**: **19** expose variadic `seq_printf` call-argument failures,
+**one** exposes invalid IRQ assembly, and `serial8250_tx_chars` emits an
+object. Call-argument first failures consequently move **10→29**. The other
+eight stack cases still need a compiler fix; no verifier budget is raised.
+
+All **826** exact objects are loaded in one matching **four-vCPU /2GiB KVM**
+guest: **24 admitted /802 rejected**, all rejections at the stock verifier,
+with **zero ELF-open /zero extern-BTF resolution failures**. QEMU exits
+**0**, the decoded log contains `F_GUEST_END`, recovery is **[]**, and all
+826 cases are parsed. The new UART object fails **too many different kernel
+function calls**. All **181** changed previously emitted objects remain
+rejected; the admitted set and all **24** admitted ELF hashes are identical
+to the paired baseline. This load-only run installs no bindings and executes
+no compiled calls. Composition is not repeated, and no new running function
+is claimed. The latest full running oracle remains **23/1,020**.
+
+Candidate discovery is unchanged: **4,069** whole-program rows match the
+baseline exactly. Cohort roots have **230 sites /146 roots**, candidate sizes
+**0–807**, median **11.5**; `candidate-summary.json` retains the histogram.
+
+Raw/decoded guest logs, build/load tables, diagnostics, measured source,
+input hashes, candidate summary and object digests are archived in
+`results/i-codegen-lifetimes-20261006.tar.gz`: **36,093 hash-verified files
+/45,161,145 bytes**, SHA-256
+`30a1635403ed8935f085706e795bfdcd2122e3f27fe865fdf25c73e6f815af54`.
+All **826** exact objects are retained in
+`results/i-codegen-lifetimes-objects-20261006.tar.gz`: **593,998,288 bytes**,
+SHA-256 `998b1b6c0f5ccc6104a363e764b064799d500ac283c131920283de2fece97d8f`.
+Both archives are read back sequentially and every file hash is checked
+before deleting owned build and unpacked result directories. Large IR and
+images remain outside results in the matching canonical artifact directory.
+
+Measured movement: **compiled +1 /admitted +0 /composed +0**.
