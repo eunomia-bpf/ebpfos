@@ -584,6 +584,58 @@ static int slot_scope_info(unsigned long arg)
     return error ?: (copy_to_user((void __user *)arg, &info, sizeof(info)) ? -EFAULT : 0);
 }
 
+static int slot_roles(unsigned long arg)
+{
+    struct s_slot_roles request;
+    struct ebpfos_executor_root_slot *slot;
+    struct ebpfos_component_call *call = NULL;
+    struct ebpfos_component_irq_frame frame = {};
+    u64 start;
+    int native_id = 0;
+
+    if (copy_from_user(&request, (void __user *)arg, sizeof(request))) return -EFAULT;
+    if (!request.calls || request.calls > 4096 || request.native > 1) return -EINVAL;
+    slot = ebpfos_executor_root_lookup(request.object);
+    if (request.native) {
+        struct btf *btf = bpf_get_btf_vmlinux();
+        int call_id = btf_find_by_name_kind(btf, "ebpfos_component_call", BTF_KIND_STRUCT);
+
+        if (call_id < 0) return call_id;
+        native_id = btf_find_by_name_kind(btf, "s_slot_native_body", BTF_KIND_FUNC);
+        if (native_id < 0) return native_id;
+        call = kzalloc(btf_type_by_id(btf, call_id)->size, GFP_KERNEL);
+        if (!call) return -ENOMEM;
+    }
+    frame.args[0] = 0xfedcba9812345678ULL;
+    request.checksum = 0;
+    request.error = 0;
+    preempt_disable();
+    start = ktime_get_ns();
+    for (unsigned i = 0; i < request.calls; i++) {
+        u32 result = 0;
+
+        if (request.native) {
+            void *entry = NULL;
+
+            request.error = ebpfos_component_typed_enter(slot, request.role,
+                                                        native_id, call, &entry);
+            if (request.error) break;
+            do {
+                result = ((unsigned (*)(u64))entry)(frame.args[0]);
+                request.error = ebpfos_component_typed_exit(call);
+            } while (request.error == 1);
+        } else {
+            request.error = ebpfos_component_call_slot(slot, request.role, &frame, &result);
+        }
+        if (request.error) break;
+        request.checksum += result;
+    }
+    request.ns = ktime_get_ns() - start;
+    preempt_enable();
+    kfree(call);
+    return copy_to_user((void __user *)arg, &request, sizeof(request)) ? -EFAULT : 0;
+}
+
 static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
     struct ebpfos_executor_root_slot *slot;
@@ -597,6 +649,7 @@ static long slot_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     int native_id = 0;
 
     if (cmd == S_SLOT_ACCOUNTING_LIMITS) return accounting_limits();
+    if (cmd == S_SLOT_ROLES) return slot_roles(arg);
     if (cmd == S_SLOT_ENTRY_REJECTION) return entry_rejection(arg);
     if (cmd == S_SLOT_NULLABLE_CHECK) {
         if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;

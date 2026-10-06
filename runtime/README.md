@@ -7,6 +7,23 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`cd8f2498f`** uses binary selection over the already sorted immutable
+role bundle, retaining a short first-role path. Typed/context entries and
+public RCU leases keep the same prototype, NULL, recursion, fault, epoch,
+retirement, drain and rollback checks. R/I's entry format, binding recipe
+below and matching-BTF **192-byte** opaque call storage are unchanged.
+Four-vCPU/2-GiB KVM passes lifecycle checks, **207,618,820** multi-role calls
+and **72,908,000** concurrent compiler-bridge replacement calls, with zero
+ordinary fallback/mismatch. In 64-role components, repeated native typed
+middle/last medians move **44.819/65.280 ->25.603/31.780 ns**. Single-role cost
+**24.071 ->24.477 ns** has overlapping ranges; no gain is established there.
+Models remain **985/1,031**; latest completed R BusyBox remains **25 bound /
+23 exercised /zero accepted load-bind failure /zero counted fallback**.
+This S step's compiled/admitted/running gain is **0/0/0**. The next 1,020-root
+matching-image round remains pending. [Full correctness, bridge and stage
+measurements](../experiments/s-composed-perf/README.md#bound-role-selection-for-multi-entry-components-2026-10-06)
+retain raw estimates and distinguish model coverage from actual execution.
+
 Kernel **`0b29d4b46`** binds the native vmlinux FUNC ID in immutable role metadata
 at publication, removing a BTF getter from each typed invocation. The per-call
 prototype check and retirement retry remain; role size stays 88 bytes and the

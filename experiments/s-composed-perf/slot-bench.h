@@ -63,4 +63,11 @@ struct s_slot_hold_gate {
 };
 #define S_SLOT_HOLD_GATE _IOWR('S', 35, struct s_slot_hold_gate)
 #define S_SLOT_ACCOUNTING_LIMITS _IO('S', 36)
+/* End-to-end selection through a real published multi-role bundle. */
+struct s_slot_roles {
+    __u64 object, role, ns, checksum;
+    __u32 calls, native;
+    __s32 error;
+};
+#define S_SLOT_ROLES _IOWR('S', 37, struct s_slot_roles)
 #endif

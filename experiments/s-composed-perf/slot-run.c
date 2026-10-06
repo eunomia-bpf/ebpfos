@@ -1083,6 +1083,145 @@ static void timing_batches(void)
     timing_linked();
     puts("S_SLOT_TIMING_PASS failures=0 fallbacks=0 active=0 attach_links_on_entry=0");
 }
+static uint64_t role_key(unsigned index, unsigned count)
+{
+    return index ? UINT64_MAX - 2 * (count - index - 1) : 1;
+}
+static void role_bundles(void)
+{
+    const unsigned sizes[] = {1, 2, 3, 4, 8, 16, 32, EBPFOS_ROOT_MAX_ROLES};
+    const unsigned sub_batches = 64;
+    unsigned checks = 0, missing = 0;
+    uint64_t total = 0;
+
+    for (unsigned native = 0; native < 2; native++)
+        for (unsigned size = 0; size < sizeof(sizes) / sizeof(sizes[0]); size++) {
+            unsigned count = sizes[size];
+            struct provider providers[EBPFOS_ROOT_MAX_ROLES];
+            uint64_t entries[EBPFOS_ROOT_MAX_ROLES] = {};
+            uint64_t object = S_SLOT_OBJECT + 100 + native * 16 + size;
+            struct ebpfos_ioc_root_publish publish = {
+                .version = 1, .object_id = object, .target_epoch = 1, .role_count = count};
+
+            for (unsigned i = 0; i < count; i++) {
+                providers[i] = load(native ? "/export.o" : "/provider.o", 1);
+                /* Reverse input order: publication must sort unsigned keys. */
+                publish.roles[count - i - 1] = (struct ebpfos_ioc_root_role) {
+                    .admission_fd = providers[i].grant, .role_type = role_key(i, count)};
+            }
+            require(!ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &publish), "multi-role publication");
+            for (unsigned i = 0; i < count; i++) {
+                struct s_slot_roles request = {.object = object, .role = role_key(i, count),
+                    .native = native, .calls = 1};
+                require(!ioctl(device, S_SLOT_ROLES, &request) && !request.error &&
+                    request.checksum == s_slot_mix(UINT64_C(0xfedcba9812345678)),
+                    "each multi-role entry result");
+                entries[i]++;
+                /* Identical bodies cannot hide selecting another role. */
+                for (unsigned j = 0; j < count; j++) {
+                    struct ebpfos_ioc_admission_runtime_info observed = info(&providers[j]);
+                    require(observed.invocation_entries == entries[j] && !observed.active_invocations,
+                            "each multi-role binding identity and accounting");
+                }
+                checks++;
+            }
+            const uint64_t absent[] = {0, 2, UINT64_MAX - 1};
+            for (unsigned i = 0; i < sizeof(absent) / sizeof(absent[0]); i++) {
+                struct s_slot_roles request = {.object = object, .role = absent[i],
+                    .native = native, .calls = 1};
+                require(!ioctl(device, S_SLOT_ROLES, &request) &&
+                    request.error == (native ? -EPROTOTYPE : -ENOENT) && !request.checksum,
+                    "missing multi-role executes no BPF");
+                missing++;
+            }
+            if (count == 1 || count == EBPFOS_ROOT_MAX_ROLES) {
+                unsigned positions[] = {0, count / 2, count - 1};
+                unsigned positions_count = count == 1 ? 1 : 3;
+                for (unsigned round = 0; round < 33; round++)
+                    for (unsigned j = 0; j < positions_count; j++) {
+                        unsigned position = positions[round % 2 ? positions_count - 1 - j : j];
+                        for (unsigned pair = 0; pair < 2; pair++) {
+                            unsigned calls = (round % 2 ? !pair : pair) ? 4096 : 2048;
+                            uint64_t sum = 0, durations[64];
+                            timing_clock();
+                            for (unsigned sub = 0; sub < sub_batches; sub++) {
+                                struct s_slot_roles request = {.object = object,
+                                    .role = role_key(position, count), .native = native, .calls = calls};
+                                require(!ioctl(device, S_SLOT_ROLES, &request) && !request.error &&
+                                    request.checksum == (uint64_t)s_slot_mix(UINT64_C(0xfedcba9812345678)) * calls,
+                                    "multi-role timed result");
+                                durations[sub] = request.ns;
+                                sum += request.ns;
+                                entries[position] += calls;
+                            }
+                            timing_clock();
+                            printf("S_SLOT_ROLE_BATCH native=%u roles=%u position=%u sample=%u calls=%u ns=%llu sub_batches=%u durations=",
+                                native, count, position, round, calls * sub_batches,
+                                (unsigned long long)sum, sub_batches);
+                            for (unsigned sub = 0; sub < sub_batches; sub++)
+                                printf("%s%llu", sub ? "," : "", (unsigned long long)durations[sub]);
+                            putchar('\n');
+                        }
+                    }
+            }
+            for (unsigned i = 0; i < count; i++) {
+                struct ebpfos_ioc_admission_runtime_info observed = info(&providers[i]);
+                require(observed.invocation_entries == entries[i] && !observed.active_invocations,
+                        "complete multi-role exact accounting");
+                total += entries[i];
+            }
+            if (count == EBPFOS_ROOT_MAX_ROLES) {
+                struct provider replacements[EBPFOS_ROOT_MAX_ROLES - 1];
+
+                publish.expected_epoch = 1;
+                publish.target_epoch = 2;
+                publish.role_count = count - 1;
+                for (unsigned i = 0; i < count - 1; i++) {
+                    replacements[i] = load(native ? "/export.o" : "/provider.o", 1);
+                    publish.roles[i] = (struct ebpfos_ioc_root_role) {
+                        .admission_fd = replacements[i].grant, .role_type = role_key(i, count)};
+                }
+                require(!ioctl(ctl, EBPFOS_IOC_ROOT_PUBLISH, &publish), "replace multi-role bundle");
+                for (unsigned i = 0; i < count; i++) {
+                    struct s_slot_roles request = {.object = object, .role = role_key(i, count),
+                        .native = native, .calls = 1};
+                    require(!ioctl(device, S_SLOT_ROLES, &request), "rebound multi-role call");
+                    if (i == count - 1) {
+                        require(request.error == (native ? -EPROTOTYPE : -ENOENT) && !request.checksum,
+                                "removed role cannot enter retired provider");
+                        missing++;
+                    } else {
+                        require(!request.error && request.checksum == s_slot_mix(UINT64_C(0xfedcba9812345678)),
+                                "rebound multi-role value");
+                        struct ebpfos_ioc_admission_runtime_info observed = info(&replacements[i]);
+                        require(observed.invocation_entries == 1 && !observed.active_invocations,
+                                "rebound multi-role identity");
+                        checks++;
+                        total++;
+                    }
+                }
+                for (unsigned i = 0; i < count; i++) {
+                    struct ebpfos_ioc_admission_runtime_info observed = info(&providers[i]);
+                    require(observed.invocation_entries == entries[i] && !observed.active_invocations,
+                            "retired multi-role count unchanged");
+                }
+                for (unsigned i = 0; i < count - 1; i++) {
+                    close(replacements[i].grant);
+                    bpf_object__close(replacements[i].object);
+                }
+                printf("S_SLOT_ROLE_REBIND_PASS native=%u old_roles=64 new_roles=63 epoch=2 retired_entries=0 removed_role_entries=0 active=0\n", native);
+            }
+            for (unsigned i = 0; i < count; i++) {
+                close(providers[i].grant);
+                bpf_object__close(providers[i].object);
+            }
+            printf("S_SLOT_ROLE_BUNDLE_PASS native=%u roles=%u sorted_input=0 epoch=1 missing=3 active=0 errors=0\n",
+                   native, count);
+        }
+    printf("S_SLOT_ROLES_PASS checked_roles=%u missing=%u calls=%llu active=0 failures=0\n",
+           checks, missing, (unsigned long long)total);
+}
+
 int main(int argc, char **argv)
 {
     setbuf(stdout, NULL);
@@ -1091,6 +1230,10 @@ int main(int argc, char **argv)
     ctl = open("/dev/ebpfos", O_RDWR);
     device = open("/dev/s-direct-slot", O_RDWR);
     require(ctl >= 0 && device >= 0, "devices");
+    if (argc == 2 && !strcmp(argv[1], "--roles")) {
+        role_bundles();
+        return 0;
+    }
     if (argc == 2 && !strcmp(argv[1], "--timing")) {
         timing_batches();
         return 0;

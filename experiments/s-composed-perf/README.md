@@ -17,6 +17,116 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Bound role selection for multi-entry components (2026-10-06)
+
+Kernel **`cd8f2498f`** uses the existing publication-time unsigned role sort
+for binary lookup in native typed entry, native/context entry and public RCU
+leases. The first-role path stays short. A 64-role component's middle/last
+entries previously scanned 33/64 roles; they now examine 2/7 including the
+first-role check. No new cache, policy, signature, verifier rule or budget is
+introduced. Every selected role still receives the same native prototype,
+NULL permission, recursion, epoch/count and retirement-retry checks. Drain,
+rollback and fault/result transfer remain unchanged.
+
+The opaque compiler-facing call layout stays byte-identical at **192 bytes**,
+and immutable roles at **88 bytes**. Typed entry grows **780 ->803 bytes**,
+context slot **1,016 ->1,039**, public borrowed lease **176 ->229**; typed exit
+stays **252 bytes**. The [R/I binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and `.BTF_ids` protocol are unchanged; no entry-format migration is needed.
+
+**Eight sequential locked four-vCPU/2-GiB KVM guests, LLVM18.1.3/Linux7.1.8:**
+the candidate **#121** passes the stock ownership, borrowed/NULL pointer,
+fault, retained-step, recursion, statistics, drain, rollback and rejection
+suite, 524,288 accounting boundary cases and three four-worker 262,144-call
+checks. Guest/canonical coverage remains **985/1,031 models /18 missing FUNCs /
+28 unsupported nonstruct pointer returns**, including **114/142 struct-pointer
+returns and nine eligible integer aggregate returns**. These are signature
+models, not newly admitted or running BusyBox functions.
+
+The new end-to-end fixture publishes **1/2/3/4/8/16/32/64-role bundles** in
+reverse key order, with unsigned high keys through `UINT64_MAX`. It invokes
+every entry and checks every binding's exact count: identical bodies cannot
+hide selecting the wrong role. Missing keys execute no BPF. Replacing 64 roles
+with 63 changes the selected bindings, leaves retired counts unchanged and
+rejects the removed role. Each guest passes **103,809,410 exact calls /386
+entry checks /50 missing-role checks /zero error or remaining active count**.
+Two candidate guests total **207,618,820 calls /772 checks /100 missing cases**.
+These bounded tests do not prove all possible schedules or layouts.
+
+| Complete native typed lease, HPET ns | Control #120 | Candidate #121 | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Single role | 23.911 | 24.047 | 24.071 | 24.477 |
+| 64 roles, first | 23.582 | 24.052 | 23.832 | 24.170 |
+| 64 roles, middle | 44.928 | 27.814 | 44.819 | 25.603 |
+| 64 roles, last | 64.418 | 32.320 | 65.280 | 31.780 |
+
+The repeated comparison moves middle/last medians **-19.216/-33.500 ns**;
+candidate p10–p90 **22.946–28.709 /28.199–33.697**, versus control
+**33.275–56.769 /54.421–82.213 ns**. Both comparisons reduce the measured
+multi-role cost. Single-role movement is **+0.406 ns**, with overlapping
+ranges; no single-role gain is established. The corresponding context-slot
+middle/last repeated medians move **41.089/63.523 ->23.311/28.477 ns**.
+
+All 64 raw sub-batches per sample, both 131,072/262,144-call batch sizes and
+all 31 post-warmup pairs are retained. The report checks raw sums, complete
+pairs and exact counts, without filtering negative estimates. HPET stays
+selected; clock-watchdog/TSC-skew warnings remain in the completed logs.
+The diagnostic invokes the real kernel lease and stock JIT; compiler bridge
+counters are measured separately below. Reproduce on the cached matching image:
+
+```sh
+S_SLOT_RUN_MODE=--roles sh experiments/s-composed-perf/run-slot-image-kvm.sh results/<run>
+```
+
+The unchanged C++ passes and provider ELFs also pass the generated-bridge
+guest: **four composed/exercised diagnostic providers /17,000 ordinary
+compiled calls /zero ordinary fallback /zero load-bind failure /zero mismatch**,
+plus 8,000 intentional closed/unbound fallbacks. Each timed backend has
+12,976,128 exact entries. The candidate's two-caller/128-replacement scalar
+and pointer checks total **49,952,000 +22,956,000 =72,908,000 calls**, with exact
+accounting, zero fallback/mismatch and no active calls afterward. Control has
+76,232,000 corresponding calls. Drain/resume and stale rollback pass; no
+attach links or ftrace are used on entry.
+
+Complete compiler-generated scalar/packed/pointer bridge medians are
+**27.436/53.850/50.435 ns**, versus **28.417/56.531/53.317 ns** on control:
+movement **-0.981/-2.681/-2.882 ns**, but broad overlapping ranges and negative
+estimates establish no single-role speedup. Candidate absolute large-batch
+medians including clock reads are **35.876/60.379/60.116 ns**, versus
+**36.978/62.892/58.482 ns**. This separates a measured multi-entry selection
+improvement from uncertain whole-bridge changes.
+
+Same-image nonadditive stages: gate/lease **8.980**, public accounting
+**11.122**, indirect/direct callbacks **4.529/4.216**, step scope **5.085**,
+JIT body **4.093 ns**. Public accounting includes its out-of-line helper,
+not isolated inlined acquisition. Native global/context leases are
+**25.362/39.356 ns**. Jump, argument marshalling and return are included in
+complete calls, not separately isolated. Tiny native/linked controls measure
+**6.413/6.487 ns**, using a different body from the historical 13–14-ns control;
+the historical boundary target remains unmet.
+
+**R/I handoff:** kernel pushed; native lease/fault APIs, full-signature
+marshalling, typed-kptr result authority, matching-BTF storage and the binding
+recipe are unchanged. Latest completed [R BusyBox round](../../runtime/STATUS.md)
+is still **824 built /25 stock-admitted and bound /23 exercised /7,090 compiled
+calls /zero accepted reload-bind failure /zero counted native fallback /
+identical stdout**, on 1,006 roots/kernel6531fb1b5, frozen C++625204a4.
+This S step moves BusyBox compiled/admitted/running counts by **0/0/0**;
+no new S BusyBox execution is claimed. The new 1,020-root/e8e943776 matching
+round remains pending and must not inherit these old-image execution counts.
+
+Raw `results/s-role-lookup-20261006.tar.gz`: **67 byte-verified files /
+4,324,193 payload bytes /912,831 compressed bytes**, SHA-256
+`c3c1dbfc03b3cf44ea797423a572613e8f8bcc11627f57a5c1c881f767154282`.
+Candidate image SHA-256
+`ecaf3ef011b88ce8915b8487fe4cde8a24e1898ca9625b0285c1ec4e91ad93ae`;
+control image
+`8d143af26ac645da94d6dfcf8614f205172da855e977105da9574b6d56d38b1a`.
+Stock verifier/BTF decoder sources unchanged. One reused kernel source/build
+variant, two locked four-worker builds/LTO links. Completed raw files were
+read back byte-for-byte before compression cleanup; temporary control images
+were deleted. Large images and IR stay outside results.
+
 ### Bind the native prototype before publication (2026-10-06)
 
 Kernel **`0b29d4b46`** moves the immutable BTF namespace/FUNC lookup from
