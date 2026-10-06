@@ -1759,3 +1759,22 @@ one private invalid terminal also present in its recorded control, with no
 Raw: `results/v-btf-storage-reads-20261006.tar.gz`.
 **End counts: original 9 accepted (24/17/734); frozen matching 21 accepted
 (205/46/519); 18 clean composed, V gain 0.**
+
+## Native pointer-field read consumer (2026-10-06)
+
+The optional C++ LLVM/libbpf pass in `c42ba29d` types 109 reads in 40 cuts;
+eight host cases pass, including preservation of original pointer null tests.
+Corrected stock KVM on the frozen 1,062-root matching cohort admits **21/791**,
+classes **203/46/521**, with no verdict changes. KVM binds 21, exercises and
+runs 19 cleanly, with **5,140 compiled calls / zero fallbacks** and native
+BusyBox equality. Both already-admitted rewritten providers run. The extra
+exercised provider has unchanged executable bytes; **V gain 0**. The initial
+wrong-runtime-address-table variant is excluded and retained as a diagnostic.
+The old recipe's private invalid terminal still matches its control; zero
+new indirect-call forms or reserved-register operands occur. The original
+1,031 cohort is not rerun and remains last verified **9/784**, **24/17/734**.
+See [the report](BTF-POINTER-READS.md), its native KOperation return-type
+handoff, and [the complete comparison](btf-pointer-reads-20261006.tsv).
+Raw: `results/v-btf-pointer-reads-20261006.tar.gz`.
+**End counts: original last verified 9 accepted (24/17/734); frozen matching
+21 accepted (203/46/521); 19 clean composed, V gain 0.**
