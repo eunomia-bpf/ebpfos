@@ -2415,8 +2415,9 @@ bound value loads and executes (status zero /retval zero); raw byte load is
 rejected by stock verification with **R1 invalid mem access 'scalar'**, -13.
 QEMU and fixture exit zero. Shared KVM lock held. The fixture proves no new
 memory authority is granted by address binding; it is not a BusyBox count.
-Raw source, compiler commands and guest console are under
-`results/i-native-address-symbols-20261006/`; IR/images stay outside results.
+Raw source, compiler commands, both exact fixture objects and guest console
+are hash-verified in `results/i-native-address-symbols-20261006.tar.gz`
+(39 files /967,466 compressed bytes); IR/images stay outside results.
 No kernel, verifier or limit changes; product-path Python/regex added zero.
 
 A paired full 990-root compile/load/compose round follows with the original
@@ -2425,3 +2426,62 @@ current a402/1,017 cohort is separate and R/M2 are rebuilding it. Latest
 completed lane counts remain **763 compiled /21 admitted /21 bound /20 clean
 running**. Measured movement so far: **0 /0 /0 /0**; no inference from the
 host or focused fixture is credited to the main metric.
+
+## Step 44 — full paired address-symbol build/load/composition
+
+Compiler rule `15d54c1c` clears the last two missing-variable resolve rows in
+this paired historical cohort: **two → zero**. The full **990-root** run uses
+the same 636 instrumented image and frozen **d3d7c33a +4ac6b090** recipe as
+step 42, changing only the C++ native-global plugin. This is separate from
+R/M2's current a402/1,017 rebuild. Current shared orchestration uses at most
+four workers and locked four-vCPU/2-GiB guests; the historical baseline
+predates the 2-GiB rule. LLVM is **18.1.3**. The reused image records pahole
+**1.31**, **9,523 VARs /ten DATASECs /zero overlaps**; no image or verifier
+changes in this step.
+
+Measured result: **764 compiled /21 stock admitted /21 bound /19 exercised
+and clean running**, **4,329 compiled calls /zero fallbacks**, identical
+workload stdout, first divergence **-1**. Both stock-load and composition
+QEMU exits are zero. Every emitted object is stock-load attempted; every
+admitted object is composed together without replacement or regeneration.
+
+First stages: **144 codegen /69 entry /11 extract /two lower /21 resolve /
+722 verifier load /two unexercised /19 clean**. All remaining resolve rows
+are **function BTF prototype mismatches**, not missing variables. Link
+failures remain **zero**. `alloc_vfsmnt` now reaches the stock rejection
+**calling kernel function kmem_cache_alloc_noprof is not allowed**;
+`free_percpu` reaches **arg#0 reference type('UNKNOWN ') size cannot be
+determined: -22**. Neither adds admission.
+
+The comparison retains **758/763** baseline objects byte-for-byte. Five
+objects differ: the two boundary-symbol roots and `complete_walk`,
+`serial8250_handle_irq_locked`, `serial8250_modem_status`; the latter three
+bind no address symbols and retain distinct generated `.text`/debug records.
+All **21 admitted objects are byte-identical**. `kernfs_active`, exercised
+in the baseline, has zero calls here; `tracefs_d_revalidate` is also
+unexercised. This is an observed workload count; neither a regression nor a gain is
+attributed to the compiler rule. The additional emitted `alloc_pid` previously stopped on an
+**Invalid no_cfi record** while reading the cut input, before the changed
+pass ran; that incidental compilation difference is not credited to this
+rule. Its `__top_init_kernel_stack` address binds generically, and the stock
+verifier then rejects `kmem_cache_alloc_noprof` permission.
+
+Dispatch candidates are **byte-identical**: **215 sites /139 roots**, sizes
+**min 0 /median 15 /max 807**, **15 static-key /96 ops-field /104 type-only**.
+No candidate set, static mutation, kernel body, verifier semantic rule or
+limit is changed. Product-path Python/regex added or restored: **zero**.
+
+Raw exact compiler snapshots, commands, all root verdicts, object hashes,
+paired stage changes and both guest consoles are compressed under
+`results/i-boundary-unified-20261006.tar.gz` (**33,123 hash-verified files /
+18,041,560 compressed bytes**). All **764** emitted objects are separately
+hash-verified in `results/i-boundary-unified-objects-20261006.tar.gz`
+(**205,372,699 compressed bytes**).
+Only the 21 admitted objects remain in the single reused active variant;
+completed source IR and guest files are retired. Focused address-value and
+stock memory-rejection evidence is independently archived in step 43.
+
+Measured movement against the paired baseline: **compiled +1 (incidental) /
+admitted +0 /bound +0 /clean running -1**; final **764 /21 /21 /19**.
+The rule clears the resolve cluster but adds **zero** admitted or running
+functions. R can consume the generic rule on its current matching cohort.
