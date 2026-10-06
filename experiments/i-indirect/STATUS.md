@@ -1,23 +1,22 @@
 # Indirect-call lane
 
-**Current full matching oracle (2026-10-06): 768 compiled /22 admitted
-/22 bound /21 clean running**, M2 compiler **4b8b168e**, Linux **c850dcfc0**,
-all **992 canonical functions**. BusyBox records **4,973 compiled calls
+**Current full matching oracle (2026-10-06): 790 compiled /22 admitted
+/22 bound /21 clean running**, R compiler **db39f5fc**, Linux **6531fb1b5**,
+all **1,006 canonical functions**. BusyBox records **4,805 compiled calls
 /zero fallbacks /identical stdout /first divergence -1**. One binding,
 `tracefs_d_revalidate`, is unexercised and excluded from running.
 
 The global-variable BTF and source-origin address fixes are integrated.
-All **768** emitted objects reach the stock verifier: **zero ELF-open or
+All **790** emitted objects reach the stock verifier: **zero ELF-open or
 extern-resolution failures**, including **zero missing variables**. Full
-cohort indirect-address link failures are **zero**. The matching runtime BTF
-has **9,523 VAR /10 DATASEC**; the address resolver reports **5,232 resolved
-/69 aliases /zero unavailable**. Candidate sets remain **217 sites /141
-roots**, sizes **min 0 /median 15 /max 807**. Step 48 records the full
-original-cluster comparison and raw evidence. This supersedes the older
-retained-object projection and the partial snapshot in step 47.
+cohort indirect-address link failures are **zero**. The matching address
+resolver reports **5,232 resolved /69 aliases /zero unavailable**. Candidate
+sets are **218 sites /142 roots**, sizes **min 0 /median 15 /max 807**.
+Step 50 records the latest original-cluster comparison and raw evidence.
+This supersedes the retained-object projection and partial build snapshots.
 
-Relative to the previous full 990-source oracle, totals move **compiled +4
-/admitted -1 /clean running +0**. Source/image/recipe differ, so no isolated
+Relative to the previous full 992-source oracle, totals move **compiled +22
+/admitted +0 /clean running +0**. Source/image/recipe differ, so no isolated
 pass gain or regression is attributed. Neither original failure cluster adds
 an admitted or running function after clearing its first barrier.
 
@@ -2751,3 +2750,51 @@ round. Product-path Python/regex added or restored: **zero**.
 Measured movement attributable to this host validation: **compiled +0
 /admitted +0 /clean running +0**. The end-to-end running count remains **21**;
 no new-pin execution gain is claimed.
+
+## Step 50 — both assigned clusters stay clear in the fresh 1,006-function round
+
+R's frozen **db39f5fc** C++ recipe completes all **1,006** matching source
+cases on **6531fb1b5**: **790 compiled /137 codegen /64 entry /11 extract
+/four lower**, with **zero link failures**. All **790** emitted objects are
+attempted in KVM and have `diagnostic_kind=verifier`: **22 admitted /768
+stock-verifier rejections**, **zero ELF-open or extern-resolution failures**.
+This fresh rebuild clears the projected old `pcpu_block_refresh_hint` import;
+neither missing VAR nor missing FUNC remains a first failure.
+
+The following guest binds all **22** admitted objects together. **21** execute,
+with **4,805 compiled calls /zero fallbacks**, identical native BusyBox stdout
+and **first divergence -1**. `tracefs_d_revalidate` is uncalled and excluded.
+Both four-vCPU/**2-GiB** guests exit **QEMU0**, have `F_GUEST_END`, and require
+**zero console recovery**. Exact executed image SHA is
+`f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4`;
+the minimal source-pin image is not substituted for this generated variant.
+
+Exact-name joins retain **294 of the original 297 missing-variable roots**:
+**288** now reach verifier load, **four** stop at codegen and **two** at
+lowering; three are outside this cohort. All **44** original missing-address
+roots remain and clear link: **20** reach verifier load and **24** stop at
+codegen. Neither original cluster has an admitted function. The generic
+global-variable encoder and source-origin address resolution stay effective;
+later stock-verifier barriers still prevent their execution.
+
+The matching resolver reports **5,232 resolved /69 source-origin aliases
+/zero unavailable**. Cohort dispatch inventory is **218 sites /142 roots**,
+candidate sizes **min 0 /median 15 /max 807**, split **15 static-key /97
+ops-field /106 type-only**. No candidate is removed and no verifier rule or
+budget is changed. Leading remaining first failures are **234 native kfunc
+permission /120 container offsets /76 scalar dereferences**; **22 recursive
+calls /18 kernel-call-limit** rejections remain visible.
+
+Original rows and joined transitions, all current build/load/final verdicts,
+native identities/candidates, configurations, hashes of all 790 objects,
+exact 22 admitted objects/entry reports and both raw/decoded guest consoles
+are archived in `results/i-6531-clusters-20261006.tar.gz` (**83 hash-verified
+files /4,598,844 compressed bytes**). No image or large IR is copied. The owned
+unpacked result directory is removed; no owned build remains. R/M2 inputs are
+read-only, and no duplicate build or guest is launched. Product-path
+Python/regex added or restored: **zero**.
+
+Measured totals versus the completed **768 /22 /21** oracle move **compiled
++22 /admitted +0 /clean running +0** on a different cohort/image/recipe;
+this validation adds **+0 /+0 /+0** attributable gain. Both assigned clusters
+are zero, and the new matching end-to-end count is **21/1,006**.
