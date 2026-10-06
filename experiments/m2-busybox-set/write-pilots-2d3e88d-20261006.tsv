@@ -1,0 +1,3 @@
+function	idioms	built	accepted	running	compiled_calls	fallbacks
+bprm_stack_limits	kernel_field_write	1	1	1	4	0
+vm_stat_account	kernel_field_write	1	1	1	42	0

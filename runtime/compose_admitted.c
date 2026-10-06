@@ -13,6 +13,7 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 #include "cohort_bindings.h"
+#include "field_access.h"
 
 static char verifier[4 * 1024 * 1024];
 struct provider {
@@ -83,7 +84,7 @@ static int install(int control, int owner, struct provider *provider,
             bpf_program__set_log_buf(program, verifier, sizeof(verifier));
             bpf_program__set_log_level(program, 1);
         }
-        error = bpf_object__load(provider->object);
+        error = component_object_load(provider->object, path);
     } else provider->object = NULL;
     program = error ? NULL : bpf_object__find_program_by_name(provider->object, "ebpfos_program");
     if (!error && !program) error = -ENOENT;

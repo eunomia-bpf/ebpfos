@@ -13,11 +13,19 @@
       "functions": ["is_mergeable_anon_vma", "reusable_anon_vma"],
       "evidence": "experiments/v-verifier/LIST-PREDICATE-PILOTS.md",
       "scope": "Two complete source-body pilots; no traversal, container conversion or writable link claim."
+    },
+    {
+      "design": "borrowed-root scalar field writes",
+      "idioms": ["kernel_field_write"],
+      "functions": ["bprm_stack_limits", "vm_stat_account"],
+      "evidence": "experiments/m2-busybox-set/WRITE-PILOTS.md",
+      "scope": "Exact declared 8-byte fields of these live entry arguments; no global, per-CPU, pointer or loaded-child writes claim."
     }
   ],
   "unproven": [
     "U plain-spin guards: 0/2 source pilots admitted; borrowed-pointer trust barrier remains.",
     "V bitfield reader: one complete pilot, below the paired pilot threshold.",
+    "V 661439bd source-return container reads: pid_delete_dentry admitted/running, memfd_check_seals_mmap blocked by native shmem_mapping; paired design threshold unmet.",
     "General RCU, user copies, tagged pointers, container conversion and allocation remain unproven."
   ]
 }

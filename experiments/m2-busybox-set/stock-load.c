@@ -5,6 +5,7 @@ struct bpf_ebpfos_field_access;
 #include <linux/bpf.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "../../runtime/field_access.h"
 
 static char log_buffer[4 * 1024 * 1024];
 
@@ -39,7 +40,7 @@ int main(int argc, char **argv)
             }
         }
     }
-    error = programs ? bpf_object__load(object) : -1;
+    error = programs ? component_object_load(object, argv[1]) : -1;
     printf("VERIFIER_LOG_BEGIN\n%s\nVERIFIER_LOG_END\n", log_buffer);
     bpf_object__for_each_program(program, object)
         printf("PROGRAM %s %s fd=%d\n", bpf_program__name(program),

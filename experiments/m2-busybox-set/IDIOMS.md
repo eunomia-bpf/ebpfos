@@ -4,7 +4,7 @@ Current canonical cohort: **1012 functions**, `20261006-2d3e88d9f`; LLVM 18.1.3,
 
 Latest completed KVM oracle: **23 running /1020**, 839 emitted /26 admitted, `5bc8fbaec7119abf94b4d91239f1aa1e0ae0b846`. Its previous-cohort outcomes join **1008/1012** current names; 4 new roots are unmeasured, 12 old roots excluded. This is a name projection across kernel/cohort changes, not a new admission result.
 
-Raw: `results/m2-write-design-coverage-20261006.tar.gz` (`census.json`, `joined-idioms.json`, `per-function.tsv`, `greedy.json`, recorded KVM outcomes). The interrupted broad round was stopped for the design phase; no fresh composed count is inferred.
+Raw: `results/m2-write-design-final-20261006.tar.gz` (`census.json`, `joined-idioms.json`, `per-function.tsv`, `greedy.json`, recorded KVM outcomes). The interrupted broad round was stopped for the design phase; no fresh composed count is inferred.
 
 ## Detection and limits
 
@@ -101,11 +101,13 @@ Coverage is scoped to the source bodies actually admitted and exercised. A narro
 | --- | --- | --- |
 | named current-CPU reads | `irq_fpu_usable`, `rcu_is_cpu_rrupt_from_idle` | Two complete source-body pilots; no writable per-CPU or arbitrary projection claim. [TYPE-IDIOM-PILOTS](../../experiments/v-verifier/TYPE-IDIOM-PILOTS.md) |
 | native-list singularity predicates | `is_mergeable_anon_vma`, `reusable_anon_vma` | Two complete source-body pilots; no traversal, container conversion or writable link claim. [LIST-PREDICATE-PILOTS](../../experiments/v-verifier/LIST-PREDICATE-PILOTS.md) |
+| borrowed-root scalar field writes | `bprm_stack_limits`, `vm_stat_account` | Exact declared 8-byte fields of these live entry arguments; no global, per-CPU, pointer or loaded-child writes claim. [WRITE-PILOTS](../../experiments/m2-busybox-set/WRITE-PILOTS.md) |
 
-Recomputed complete observed-set coverage: **4 current functions**, including **0 recorded prior load rejections**. The latter are separate pilot outcomes, not a rerun of the whole cohort.
+Recomputed complete observed-set coverage: **6 current functions**, including **2 recorded prior load rejections**. The latter are separate pilot outcomes, not a rerun of the whole cohort.
 
 U plain-spin guards: 0/2 source pilots admitted; borrowed-pointer trust barrier remains.
 V bitfield reader: one complete pilot, below the paired pilot threshold.
+V 661439bd source-return container reads: pid_delete_dentry admitted/running, memfd_check_seals_mmap blocked by native shmem_mapping; paired design threshold unmet.
 General RCU, user copies, tagged pointers, container conversion and allocation remain unproven.
 
 ## Greedy design coverage
@@ -116,7 +118,8 @@ Conditional model: **handle idiom set S → N more functions have every recorded
 
 | Round | Added idiom set | More functions | Cumulative covered | Covered with first-failure support |
 | --- | --- | ---: | ---: | ---: |
-| 1 | `kernel_field_write`, `native_effect:may_write` | 43 | 43 | 16 |
+| 0 | Scoped proven pilots above | 2 | 2 | 0 |
+| 1 | `kernel_field_write`, `native_effect:may_write` | 41 | 43 | 16 |
 | 2 | `container_of_candidate`, `kernel_global_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:interrupt_state`, `native_effect:list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:rcu`, `native_effect:reference_count`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate`, `rcu`, `rcu_pointer_load_candidate`, `reference_count` | 404 | 447 | 184 |
 | 3 | `indirect_call` | 64 | 511 | 200 |
 | 4 | `free`, `tagged_pointer_candidate` | 86 | 597 | 234 |
@@ -1219,4 +1222,4 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 
 `call_timer_fn`, `genius_detect`, `process_timeout`, `rcu_watching_snap_save`
 
-No compiler/runtime rollout or new execution is claimed. Arena compat isolates, not verifies.
+No whole-cohort rerun or rollout is claimed. Scoped pilot execution is recorded above; arena compat isolates, not verifies.

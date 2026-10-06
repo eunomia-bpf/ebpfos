@@ -39,6 +39,9 @@ def main():
     parser.add_argument('--admitted', type=Path,
                         help='compose every accepted row from a completed matching-source load round')
     parser.add_argument('--entry-reports', type=Path, default=os.environ.get('UNIFIED_ENTRY_REPORTS'))
+    parser.add_argument('--field-declarations', type=Path,
+                        default=os.environ.get('UNIFIED_FIELD_DECLS'),
+                        help='C++ emitted per-root field declarations, used before load')
     parser.add_argument('--workload-script', type=Path,
                         help='shell workload run identically before and after composition')
     parser.add_argument('--guest-program', type=Path, action='append', default=[],
@@ -74,6 +77,15 @@ def main():
         shutil.rmtree(root)
     for directory in ('bin', 'dev', 'proc', 'sys', 'tmp', 'objects'):
         (root / directory).mkdir(parents=True, exist_ok=True)
+    if args.field_declarations:
+        if not args.field_declarations.is_dir():
+            raise ValueError('field declaration directory is missing')
+        (root / 'fields').mkdir()
+        for row in candidates:
+            declaration = args.field_declarations / (row['id'] + '.tsv')
+            if declaration.is_file():
+                shutil.copy2(declaration, root / 'fields' / declaration.name)
+        shutil.copytree(root / 'fields', out / 'fields', dirs_exist_ok=True)
     with (root / 'cases').open('w') as cases:
         for row in candidates:
             os.link(row['object'], root / 'objects' / (row['id'] + '__unit__closure.o'))

@@ -189,6 +189,8 @@ def report(census, manifest, names, outcomes, prior, raw):
         'Conditional model: **handle idiom set S → N more functions have every recorded candidate idiom handled**. Start with only the scoped pilot coverage above; S is the cumulative union of the added idioms through that row. This ranks coverage, **not predicted passes**: missing idioms, authority, signature constraints and other verifier obligations can still block a function. Bundles maximize additional covered functions per added idiom (unit design cost); a real design may cost more. The raw greedy table retains each newly covered function.', '',
         '| Round | Added idiom set | More functions | Cumulative covered | Covered with first-failure support |',
         '| --- | --- | ---: | ---: | ---: |']
+    if prior_loads:
+        lines.append(f"| 0 | Scoped proven pilots above | {len(prior_loads)} | {len(prior_loads)} | {sum(r['function'] in prior_loads and r['crosscheck']['status'] == 'agreement' for r in loads)} |")
     for index, step in enumerate(steps, 1):
         lines.append(f"| {index} | {', '.join('`' + i + '`' for i in step['added'])} | {step['more_functions']} | {step['covered']} | {step['first_failure_supported']} |")
     lines += ['', '## Allocation result locations', '',
@@ -205,7 +207,7 @@ def report(census, manifest, names, outcomes, prior, raw):
         reason = (outcome['first_failure_stage'] + '/' + outcome['first_failure']).replace('|', '/').replace('\n', ' ')[:180]
         lines.append(f"| `{r['function']}` | {reason} | {', '.join('`' + i + '`' for i in r['idioms']) or 'None detected'} |")
     lines += ['', '## Unmeasured current roots', '', ', '.join('`' + name + '`' for name in unknown) or 'None.', '',
-              'No compiler/runtime rollout or new execution is claimed. Arena compat isolates, not verifies.', '']
+              'No whole-cohort rerun or rollout is claimed. Scoped pilot execution is recorded above; arena compat isolates, not verifies.', '']
     return summary, '\n'.join(lines)
 
 

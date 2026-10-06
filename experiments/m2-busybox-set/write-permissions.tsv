@@ -1,0 +1,6 @@
+function	argument	field
+bprm_stack_limits	0	argmin
+vm_stat_account	0	total_vm
+vm_stat_account	0	exec_vm
+vm_stat_account	0	stack_vm
+vm_stat_account	0	data_vm

@@ -1,6 +1,7 @@
 # Kernel field and global writes
 
-Status: design draft; the scoped field-write pilots below are not yet proven.
+Status: scoped scalar-field design proven on two complete source-body pilots:
+two stock admissions, two running in place, native-equal BusyBox output.
 No rollout. Matching source: the 1,012-function `2d3e88d9f` canonical cohort.
 The stock verifier's memory, lifetime and bounds checks remain unchanged.
 
@@ -48,13 +49,15 @@ checking and loading that exact program.
 An independently verified global BPF subprogram can lose the actual caller's
 pointer facts. When that contract cannot express a native borrowed argument,
 the complete source body must be private in the checked native-context entry
-and verified in that caller context. The existing L1 context marshaller must
+and verified in that caller context. The opt-in borrowed-entry policy reuses
+the existing checked-context path; it does not change register trust. The L1 context marshaller must
 enter the same verified root with the original arguments. No cast, helper or
 metadata assertion may upgrade an untrusted value. This pilot tests that
 entry choice separately from field permission.
 
-The declaration is necessary but not sufficient: a trusted accessor result,
-caller-held lifetime, a nonnullable source argument and the component's
+The declaration is necessary but not sufficient: a source-valid borrowed
+root or trusted accessor result, caller-held lifetime, a nonnullable source
+argument and the component's
 synchronization protocol still matter. Permission neither acquires a lock
 nor transfers a reference. Faulting after a visible write cannot be followed
 by re-executing native code unless rollback restores the original state;
@@ -94,15 +97,29 @@ no native import in their inlined source bodies. Their previous first
 failures end at stores; that log ending alone is not a causal proof.
 Check the original complete bodies, not replacement implementations.
 
-Required paired evidence: declarations absent versus exact declarations;
-missing/wrong field or width must still reject the corresponding store;
-readonly/untrusted destinations must stay rejected. Then load the identical
-emitted bodies in four-vCPU KVM, bind both together, run BusyBox identically
-before and after, and record each provider's calls, zero fallbacks and first
-divergence. Admission or an uncalled provider is not execution. Until those
-pilots complete, field writes remain unproven. Globals, pointer fields,
+Paired four-vCPU KVM evidence, using the same final objects:
+
+| Declaration input | `bprm_stack_limits` | `vm_stat_account` |
+| --- | ---: | ---: |
+| Absent | Rejected | Rejected |
+| Width 4 instead of source width 8 | Rejected | Rejected |
+| Exact actual-image fields | Admitted | Admitted |
+
+Both final programs run together: **4 + 42 = 46 compiled calls**, zero
+fallbacks, native-equal BusyBox output, first divergence **−1**. No source-body
+probe or per-call copy/writeback is used. The unchanged stock verifier checks
+the ordinary stores and all original control flow. In the retained global
+subprogram control, the binprm is `untrusted_ptr_linux_binprm`; even an exact
+field grant rejects that store. Native-context verification preserves the
+borrowed entry pointer without upgrading an untrusted value. The MM root
+already used checked context because of duplicate native BTF record names.
+
+This is a bounded source-valid execution demonstration. It does not exhaust
+all argument values, concurrency states or write branches. Global readonly
+storage is not tested as writable. Globals, pointer fields,
 bitfield updates, atomics, allocation/RCU ownership and concurrent publication
-are outside this first subset.
+are outside this first subset. [Pilot report](../../experiments/m2-busybox-set/WRITE-PILOTS.md)
+retains the controls, source/entry identities and reproduction inputs.
 
 ## Implementation references
 
