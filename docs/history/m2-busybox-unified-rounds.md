@@ -3095,3 +3095,75 @@ result or count gain is assigned to preparation,partial compilation or the
 thread-limit fix. Latest complete stock control remains763/22/24 resolution/
 717 verifier-load;latest completed clean composed remains21/990. Subsequent
 U/V/I landings are outside this frozen C++ recipe. Removed-path snapshot0/82.
+## 4b8b168ea50b
+
+**End-to-end running: 21/992**
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (256); instruction_at_verifier_log_end (118); typed_container_offset (118); … | 746 |
+| codegen | <inline asm>:1:2: error: invalid register/token name (39); call_argument_limit (37); bpf_stack_limit (22); … | 145 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (15); … | 65 |
+| extract | unavailable_native_import (11) | 11 |
+| lower | invalid_no_cfi_record (3) | 3 |
+| workload | not_exercised (1) | 1 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| _raw_spin_lock | 25 | native_kfunc_permission |
+| kmem_cache_alloc_noprof | 11 | native_kfunc_permission |
+| _raw_spin_lock_irqsave | 8 | native_kfunc_permission |
+| __alloc_frozen_pages_noprof | 5 | native_kfunc_permission |
+| asm_exc_alignment_check | 5 | unavailable_native_import |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-unified-c850-20261006/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 256 load cases.
+
+Round `4b8b168ea50b`; raw `results/m2-unified-c850-20261006/report`. Substituted 22, exercised 21, compiled calls 4973; executed-call share unmeasured (no trace denominator); fallbacks 0; first divergence -1. Workload oracle passed.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `results/m2-unified-c850-20261006/report/python/restored.tsv`.
+Full classes and per-function outcomes: `results/m2-unified-c850-20261006/report/summary.json`, `results/m2-unified-c850-20261006/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+
+## 2026-10-06 — first completed matching992 unified baseline
+
+Frozen C++4b8b168ea50b,stock Linux7.1.8/c850dcfc0,LLVM18.1.3:
+768 compiled/22 admitted+loaded+bound together/**21 clean running of992**.
+All22 admitted exact objects were substituted;tracefs_d_revalidate had
+zero compiled calls and is excluded. Compiled calls4,973/fallbacks0;
+BusyBox stdout identical,first divergence-1. Call share unmeasured:no
+same-run trace denominator;guest counters include the measurement interval.
+Both locked four-vCPU/2GiB KVM guests exit0,F_GUEST_END,no recovered console
+frames;all768 stock load cases parsed. Missing component_fault0;
+BTF-resolution failures0. Verifier/load746:permission256,container118,
+terminal instruction118 (cause incompletely classified),scalar dereference74;
+full classes per root in report/. Other first stages:codegen145,entry65,
+extract11,lower3,workload1. Leading hubs:_raw_spin_lock25,
+kmem_cache_alloc_noprof11,_raw_spin_lock_irqsave8,
+__alloc_frozen_pages_noprof5. Every root has one first outcome;hubs may overlap.
+
+The instrumented image/native ELF/BTF/config/map and generated authority
+inputs remain on PVC /workspaces/canonical/20261006-c850dcfc0/unified-4b8b168e/;
+source matching IR/cohort remain in the minimal pin. Native authority
+converged on first image. Final native link replay with thread limit4
+matches System.map;initial LTO used17 threads before that verified fix.
+All later compiler/kernel landings are outside this frozen round.
+
+Reporting now explicitly retains fallback count,zero BTF-resolution and
+admission-to-running gap each completed round. Regression covers an
+admitted but uncalled root:headline0/2,gap1,resolution0,zero fallbacks;
+56 host report tests pass (diagnostics,not execution). Replayed the full
+actual guest logs through the updated reporter:21/992 unchanged. Removed
+Python snapshot0/82;none restored/copied/called.
+
+First full matching992 baseline. Previous990/R1b764/23/21 gives nominal
+compiled+4/admitted-1/running+0,but cohort,image,recipe and provider hints
+changed;no isolated gain assigned. Earlier992 projection757/21 had ten
+unbuilt roots and is not a comparable complete baseline. Raw archived at
+results/m2-unified-c850-20261006.tar.gz;exact768 final objects retained as
+.build/m2-unified-c850/unified/objects.tar.gz. Completed3.1GiB extracted
+bitcode retired,one active owned Kbuild retained. Arena compat isolates,
+not verifies. Next round must freeze the newly landed kernel/compiler.

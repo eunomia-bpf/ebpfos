@@ -444,6 +444,7 @@ def summarize(rows, names, log):
         "guest_substituted": len(installed),
         "exercised": int(result["exercised"]),
         "compiled_calls": int(result["compiled_calls"]),
+        "fallbacks": int(result["fallbacks"]),
         "trace_calls": int(result["trace_calls"]) if "trace_calls" in result else None,
         "native_imports": int(result["native_imports"]) if "native_imports" in result else None,
         "first_divergence": int(result["first_divergence"]),
@@ -533,9 +534,11 @@ def render(summary, revision, raw):
                  "(no trace denominator)")
         lines += ["", f"Round `{revision}`; raw `{raw}`. "
                   f"Substituted {summary['substituted']}, exercised {summary['exercised']}, "
-                  f"{calls}; "
+                  f"{calls}; fallbacks {summary['fallbacks']}; "
                   f"first divergence {summary['first_divergence']}. "
                   f"Workload oracle {'passed' if summary['workload_ok'] else 'failed'}."]
+        if "stock_loaded" in summary:
+            lines[-1] += f" Admission-to-running gap {summary['stock_loaded'] - summary['running']}."
     movement = summary.get("movement")
     if movement is not None:
         compiler = (f"{movement['compiler_candidates_before']} → {movement['compiler_candidates_after']} "
@@ -581,10 +584,12 @@ def status_text(summary, revision, raw, existing):
     else:
         headline = f"**End-to-end running: {summary['running']}/{summary['cohort_size']}**"
         scope = (f"Substituted {summary['substituted']}; exercised {summary['exercised']}; "
-                 f"compiled calls {summary['compiled_calls']}; divergence {summary['first_divergence']}. "
+                 f"compiled calls {summary['compiled_calls']}; fallbacks {summary['fallbacks']}; "
+                 f"divergence {summary['first_divergence']}. "
                  "Call share unmeasured." if not summary.get("trace_calls") else
                  f"Substituted {summary['substituted']}; exercised {summary['exercised']}; "
                  f"compiled calls {summary['compiled_calls']}/{summary['trace_calls']}; "
+                 f"fallbacks {summary['fallbacks']}; "
                  f"divergence {summary['first_divergence']}.")
         scope += f" Workload oracle {'passed' if summary['workload_ok'] else 'failed'}."
     lines = [headline, "", f"Latest table: `{summary['canonical_cohort']}`, `{revision}`. {scope}", "",
@@ -604,8 +609,12 @@ def status_text(summary, revision, raw, existing):
         reason = "; ".join(f"{stage.removeprefix('pending_')} {count}" for stage, count in pending.items())
         lines.append(f"| pending | {sum(pending.values())} | {reason} |")
     lines += ["", f"Emitted {summary.get('compiler_emitted', 'unknown')}; stock admitted "
-              f"{summary.get('stock_loaded', 'unknown')}; native permission rejections "
+              f"{summary.get('stock_loaded', 'unknown')}; BTF resolution failures "
+              f"{counts.get('resolve', 0) if 'stock_loaded' in summary else 'unmeasured'}; "
+              "native permission rejections "
               f"{summary.get('import_rejections', 'unknown')}. Full diagnostics: `{raw}/summary.json`."]
+    if summary["running"] is not None and "stock_loaded" in summary:
+        lines[-1] += f" Admission-to-running gap {summary['stock_loaded'] - summary['running']}."
     projection = summary.get("build_projection")
     if projection:
         lines += ["", f"Retained producer projection: {projection['selected_rows']}/{projection['input_rows']} "

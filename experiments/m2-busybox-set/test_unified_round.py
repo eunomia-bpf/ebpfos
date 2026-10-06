@@ -110,6 +110,18 @@ class UnifiedReportTest(unittest.TestCase):
         self.assertEqual(summary["running"], 0)
         self.assertEqual(outcomes[0]["first_failure"], "not_exercised")
 
+    def test_completed_status_reports_zero_resolution_and_uncalled_gap(self):
+        log = LOG.replace("compiled_calls=3", "compiled_calls=0").replace("exercised=1", "exercised=0")
+        _, summary = REPORT["summarize"](
+            [row("running"), row("load_failed")], ["running", "load_failed"], log)
+        summary.update(canonical_cohort="pin", compiler_emitted=2, stock_loaded=1,
+                       first_stage_counts={"load": 1, "workload": 1})
+        text = REPORT["status_text"](summary, "snapshot", "raw", "# Measurement\n\n")
+        self.assertIn("**End-to-end running: 0/2**", text)
+        self.assertIn("BTF resolution failures 0", text)
+        self.assertIn("Admission-to-running gap 1", text)
+        self.assertIn("fallbacks 0", text)
+
     def test_native_binding_provider_counter_format(self):
         log = LOG.replace("symbol=running compiled_calls=3", "symbol=running compiled=3")
         _, summary = REPORT["summarize"](

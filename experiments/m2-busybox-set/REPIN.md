@@ -1,3 +1,47 @@
+# Completed canonical unified round: 21/992
+
+R/I/S/P/U/Q/V/LK: current source pin remains
+**`/workspaces/canonical/20261006-c850dcfc0/`**. Use the actual composed
+image and native BTF at **`unified-4b8b168e/`** beneath that pin for this
+round's objects; the minimal image has different addresses and authority.
+C++ recipe4b8b168ea50b4a4d449ac6bc04f999546ea20e05,committed Linux
+c850dcfc0ae0d7b8fd99dda80897db45b29bb5e2,LLVM18.1.3. Source/cohort992 are
+frozen: newer kernel and compiler landings are not included.
+
+Fresh rebuild: **768 emitted /22 stock admitted,loaded,published and bound
+in one run /21 clean running**. Gap1 is uncalled tracefs_d_revalidate.
+4,973 compiled calls,zero fallbacks,identical BusyBox stdout,first divergence-1.
+Executed-call share remains unmeasured: counters cover the guest interval,
+and this run does not supply a matching trace denominator.
+Both actual four-vCPU/2GiB KVM runs held kvm.lock,exit0,F_GUEST_END,no console
+recovery;all768 stock cases parsed. Missing component_fault0 and **BTF
+resolution0**;746 verifier/load failures. Native permission256;container
+118;terminal-instruction118 (not a precise cause);scalar dereference74.
+Other first stages:codegen145/entry65/extract11/lower3/workload1.
+Hubs:spinlock25/kmemcache11/irqsave8/alloc_frozen_pages5;full names/outcomes
+are in report/import-hubs.tsv and report/end-to-end.tsv.
+
+Image SHA45921f40df156573e8299f4c3b81ba141231c668b97e2c9bfb32758405a2e13d.
+Native variant retains image,ELF,BTF,config,System.map,accurate linker.map
+and generated import/context inputs. Matching source IR is the minimal
+pin's linked-ir.bc. Final-link replay with threads4 matches System.map;
+initial LTO had17 threads before the memory fix. Make4/BPF2 workers,shared
+build lock,one owned Kbuild. Raw **results/m2-unified-c850-20261006.tar.gz**,
+768 exact objects **.build/m2-unified-c850/unified/objects.tar.gz**;small
+cut functions/bindings TSVs and frozen compiler inputs are retained.
+freeze-unified-round.py can read the raw/object archives for comparisons.
+Completed extracted bitcode is retired. Removed Python snapshot0/82.
+Python orchestration/reports only;no kernel/verifier/gitlink changes.
+Arena compat provides isolation,not verification.
+
+First complete matching992 baseline. The old990/R1b recipe had764/23/21:
+nominal compiled+4/admitted-1/running+0 across different cohorts/images/
+recipes,not an isolated pass comparison. The old current992 projection
+(757/21,ten unbuilt roots) was incomplete,not a full baseline.
+The round below is the earlier unchanged-object control,not this rebuild.
+
+---
+
 # Current canonical input handoff: c850dcfc0 / empty-pointer-channel cleanup
 
 R/I/S/P/U/Q/V/LK: use **`/workspaces/canonical/20261006-c850dcfc0/`**.
