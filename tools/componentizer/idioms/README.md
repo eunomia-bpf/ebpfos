@@ -31,7 +31,8 @@ coverage assumptions are documented in
 [IDIOMS.md](../../../experiments/m2-busybox-set/IDIOMS.md).
 
 Fixtures check pointer versus integer tagging, bounded versus unknown loops,
-direct stack writes, allocation stores, IRQ locks, RCU read-side candidates,
+stored-address tag tests/subtraction, negative select-predicate/index/constant
+cases, direct stack writes, allocation stores, IRQ locks, RCU read-side candidates,
 per-CPU/reference operations, and nested types along the actual GEP path.
 Normalized IR is compared before/after the census. Report tests check that
 coverage requires the whole observed idiom set, excludes build failures and

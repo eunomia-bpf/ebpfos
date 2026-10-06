@@ -162,6 +162,30 @@ bool pointerInteger(Value *value) {
   return false;
 }
 
+// Stored addresses need not originate in ptrtoint. Follow only the integer
+// values that become addresses, excluding select predicates and GEP indexes.
+std::set<Value *> addressIntegers(Function &function) {
+  std::vector<Value *> work;
+  std::set<Value *> values;
+  for (Instruction &i : instructions(function))
+    if (auto *cast = dyn_cast<IntToPtrInst>(&i)) work.push_back(cast->getOperand(0));
+  while (!work.empty()) {
+    Value *value = work.back(); work.pop_back();
+    if (isa<Constant>(value)) continue;
+    if (!values.insert(value).second) continue;
+    if (auto *select = dyn_cast<SelectInst>(value)) {
+      work.push_back(select->getTrueValue());
+      work.push_back(select->getFalseValue());
+    } else if (auto *i = dyn_cast<Instruction>(value)) {
+      if (isa<BinaryOperator>(i) || isa<PHINode>(i) ||
+          (isa<CastInst>(i) && !isa<PtrToIntInst>(i)))
+        for (Value *operand : i->operands())
+          if (operand->getType()->isIntegerTy()) work.push_back(operand);
+    }
+  }
+  return values;
+}
+
 Names nativeEffects(Function &function) {
   Names result = functionIdioms(function);
   bool read = false, write = false, unresolved = false;
@@ -253,6 +277,7 @@ struct Census : PassInfoMixin<Census> {
       Record record;
       unsigned position = 0;
       for (Instruction &i : instructions(f)) record.positions[&i] = ++position;
+      const auto storedAddresses = addressIntegers(f);
       bool rcuContext = rcuRead(f.getName());
       for (Instruction &i : instructions(f)) {
         for (const DILocation *location = i.getDebugLoc().get(); location;
@@ -299,8 +324,13 @@ struct Census : PassInfoMixin<Census> {
         }
         if (auto *binary = dyn_cast<BinaryOperator>(&i))
           if ((binary->getOpcode() == Instruction::And || binary->getOpcode() == Instruction::Or ||
-               binary->getOpcode() == Instruction::Xor) && pointerInteger(binary))
-            record.site("tagged_pointer_candidate", i, "bitwise operation with ptrtoint ancestry");
+               binary->getOpcode() == Instruction::Xor)) {
+            if (pointerInteger(binary))
+              record.site("tagged_pointer_candidate", i, "bitwise operation with ptrtoint ancestry");
+            else if (storedAddresses.count(binary) || storedAddresses.count(binary->getOperand(0)) ||
+                     storedAddresses.count(binary->getOperand(1)))
+              record.site("tagged_pointer_candidate", i, "bitwise operation on an integer carrier converted to a pointer");
+          }
         if (auto *load = dyn_cast<LoadInst>(&i)) {
           if (rcuContext && load->isVolatile() && load->getType()->isPointerTy())
             record.site("rcu_pointer_load_candidate", i, "volatile pointer load in a function containing RCU evidence; region not proven");

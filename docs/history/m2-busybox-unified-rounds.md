@@ -3743,3 +3743,35 @@ and four coverage/log-comparison tests pass. Removed Python0/82; Python
 only builds/invokes the C++ analysis and joins/renders structured reports.
 Latest actual compiled/admitted/running remain839/26/23 on previous cohort,
 measured delta0/0/0. No new KVM execution or broad rollout was attempted.
+
+## 2026-10-06: census of stored integer pointer tags
+
+Continuation of de8da77e; current1,012/2d pin and latest completed e8e/5bc
+KVM outcomes unchanged. Inspection of original unlock_page,
+anon_pipe_put_page and page_cache_pipe_buf_release IR found a census miss:
+compound-head tags are tested in a loaded integer, subtracted, then selected
+with a fallback address and converted by inttoptr. No ptrtoint ancestor
+exists for the initial tag test. Added a read-only integer-address SSA walk
+to the census, excluding select predicates, GEP indexes and shared constants.
+No lowering/runtime/kernel/verifier change and no rollout.
+
+Full current-source census:1,012 definitions,1,008 joined names,four unmeasured,
+805 projected load rejections. Stored-pointer candidates59->99 (+40 roots);
+load-rejected tag candidates40->70. First-failure associations330->336/367
+(91.6%);disagreements37->31,unclassified438. Newly supported:anon_pipe_put_page,
+finish_fault,page_cache_pipe_buf_confirm,page_cache_pipe_buf_release,
+put_arg_page,unlock_page. Remaining pointer-math disagreements3 are retained.
+These are structural associations, not proof of blocker exhaustiveness.
+
+Greedy first {field writes,native possible writes,per-CPU} bundle105->104;
+the next lock/list/loop/indirect bundle263->257,cumulative368->361.
+The larger candidate sets reduce conditional coverage: design priority
+changes, not measured admissions. Later reference+tag bundle covers60 more.
+23 host fixtures, unchanged normalized IR and four report tests pass.
+
+Raw results/m2-idiom-pointer-flows-20261006.tar.gz retains comparison.json,
+full census/join/greedy JSON, copied recorded KVM outcomes, test logs and a
+14KiB stripped review of three original bodies. Large extracted bitcode
+scratch was removed; matching image/IR remain on PVC. Removed Python0/82.
+Latest complete end-to-end remains839 emitted/26 admitted/23 running on
+previous1,020/e8e;change0/0/0. No fresh whole-cohort KVM run is claimed.

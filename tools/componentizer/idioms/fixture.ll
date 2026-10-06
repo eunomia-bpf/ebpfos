@@ -127,3 +127,38 @@ define void @semaphore_pair(ptr %lock) {
   call void @up(ptr %lock)
   ret void
 }
+define ptr @stored_tag_test_then_subtract(ptr %storage, ptr %fallback) {
+  %encoded = load i64, ptr %storage
+  %tag = and i64 %encoded, 1
+  %untagged = add i64 %encoded, -1
+  %fallback_address = ptrtoint ptr %fallback to i64
+  %untagged_case = icmp eq i64 %tag, 0
+  %chosen = select i1 %untagged_case, i64 %fallback_address, i64 %untagged
+  %pointer = inttoptr i64 %chosen to ptr
+  ret ptr %pointer
+}
+define ptr @stored_tag_mask(ptr %storage) {
+  %encoded = load i64, ptr %storage
+  %address = and i64 %encoded, -4
+  %pointer = inttoptr i64 %address to ptr
+  ret ptr %pointer
+}
+define ptr @flags_choose_address(i64 %flags, i64 %first, i64 %second) {
+  %masked = and i64 %flags, 1
+  %condition = icmp eq i64 %masked, 0
+  %address = select i1 %condition, i64 %first, i64 %second
+  %pointer = inttoptr i64 %address to ptr
+  ret ptr %pointer
+}
+define i64 @flags_share_address_constant(i64 %flags, i64 %address, ptr %out) {
+  %offset = add i64 %address, 1
+  %pointer = inttoptr i64 %offset to ptr
+  store ptr %pointer, ptr %out
+  %masked = and i64 %flags, 1
+  ret i64 %masked
+}
+define ptr @flags_mask_gep_index(ptr %base, i64 %index) {
+  %bounded = and i64 %index, 7
+  %pointer = getelementptr i8, ptr %base, i64 %bounded
+  ret ptr %pointer
+}

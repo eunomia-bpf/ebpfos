@@ -32,6 +32,11 @@ def main():
         'bh_trylock': {'lock_acquire', 'lock_release', 'lock_bottom_half'},
         'rw_irq_pair': {'lock_acquire', 'lock_release', 'lock_interrupt_state'},
         'semaphore_pair': {'lock_acquire', 'lock_release'},
+        'stored_tag_test_then_subtract': {'tagged_pointer_candidate'},
+        'stored_tag_mask': {'tagged_pointer_candidate'},
+        'flags_choose_address': set(),
+        'flags_share_address_constant': set(),
+        'flags_mask_gep_index': set(),
     }
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)

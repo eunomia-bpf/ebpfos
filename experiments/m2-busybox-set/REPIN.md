@@ -56,7 +56,8 @@ U/V: use [IDIOMS.md](IDIOMS.md) for the read-only census on the current
 1,012/2d cohort, including full rejected-root sets and allocation sinks.
 The latest completed KVM table joins1,008 names;four current roots remain
 unmeasured. This projection across kernel/cohort versions is explicitly
-separate from admission. Raw **results/m2-idiom-census-20261006.tar.gz**.
+separate from admission. Latest raw **results/m2-idiom-pointer-flows-20261006.tar.gz**; previous census
+results/m2-idiom-census-20261006.tar.gz remains for comparison.
 The pass emits measurement JSON only; no rollout/compiler transformation.
 
 ---

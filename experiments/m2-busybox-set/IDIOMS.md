@@ -4,14 +4,14 @@ Current canonical cohort: **1012 functions**, `20261006-2d3e88d9f`; LLVM 18.1.3,
 
 Latest completed KVM oracle: **23 running /1020**, 839 emitted /26 admitted, `5bc8fbaec7119abf94b4d91239f1aa1e0ae0b846`. Its previous-cohort outcomes join **1008/1012** current names; 4 new roots are unmeasured, 12 old roots excluded. This is a name projection across kernel/cohort changes, not a new admission result.
 
-Raw: `results/m2-idiom-census-20261006.tar.gz` (`census.json`, `joined-idioms.json`, `per-function.tsv`, `greedy.json`, recorded KVM outcomes). The interrupted broad round was stopped for the design phase; no fresh composed count is inferred.
+Raw: `results/m2-idiom-pointer-flows-20261006.tar.gz` (`census.json`, `joined-idioms.json`, `per-function.tsv`, `greedy.json`, recorded KVM outcomes). The interrupted broad round was stopped for the design phase; no fresh composed count is inferred.
 
 ## Detection and limits
 
 - Lock acquire/release, IRQ/BH variants, allocation/free, references, RCU and user copies: named API families and LLVM inlined debug scopes. Allocation also uses `allocsize`; pointer-result uses are followed through casts, GEPs, PHIs and selects to stores, returns and call arguments. Sinks are observed flows, not proven ownership transfers.
 - Lists/trees: `list_head`, `hlist_node`, `rb_node` GEP types and API families. Container-of: negative constant GEP offsets, including array retreat candidates. Pointer traversals are struct-field pointer loads inside loops. Macro/type erasure can hide sites; candidates can include unrelated idioms.
 - Per-CPU: explicit x86 GS memory operands, per-CPU globals/offset loads and API/debug scopes. RCU pointer loads: volatile pointer loads with read-side API/scope evidence in the same function; a protected region is **not** proven. Exception-table accesses are user-copy candidates and may be kernel probes.
-- Tagged pointers: bitwise arithmetic with SSA `ptrtoint` ancestry; integer flags alone are excluded. Loops: ScalarEvolution has no constant maximum backedge count. A symbolic bound may still exist; a constant bound does not imply verifier admission.
+- Tagged pointers: bitwise arithmetic with SSA `ptrtoint` ancestry or on an integer carrier later converted by `inttoptr`. The latter includes a stored tag tested before subtracting it from the same carrier. Select predicates, constants and GEP indexes do not propagate address evidence; integer flags alone are excluded. Integer address/index masking can still be a candidate. Loops: ScalarEvolution has no constant maximum backedge count. A symbolic bound may still exist; a constant bound does not imply verifier admission.
 - Kernel-field writes: stores, atomics and memory intrinsics through struct GEPs, excluding direct stack objects. Unknown/untyped destinations and inline-asm stores can be missed. This does not infer write authority.
 - Native-call effects: matching-image native symbols; callee own-body memory effects plus immediate named API calls. `may_write` includes calls with unknown effects; this is not a transitive effect or non-sleeping proof. Indirect targets remain explicit.
 
@@ -37,13 +37,13 @@ Raw: `results/m2-idiom-census-20261006.tar.gz` (`census.json`, `joined-idioms.js
 | `container_of_candidate` | 122 | 122 | 94 |
 | `reference_count` | 113 | 113 | 93 |
 | `lock_interrupt_state` | 100 | 99 | 77 |
+| `tagged_pointer_candidate` | 99 | 99 | 70 |
 | `rcu` | 97 | 96 | 74 |
 | `free` | 93 | 93 | 70 |
 | `allocation` | 74 | 74 | 40 |
 | `native_effect:read_only` | 67 | 67 | 49 |
 | `native_effect:rcu` | 61 | 61 | 55 |
 | `native_effect:per_cpu` | 60 | 60 | 48 |
-| `tagged_pointer_candidate` | 59 | 59 | 40 |
 | `rcu_pointer_load_candidate` | 51 | 50 | 36 |
 | `interrupt_state` | 42 | 42 | 10 |
 | `user_copy` | 34 | 34 | 12 |
@@ -56,7 +56,7 @@ Raw: `results/m2-idiom-census-20261006.tar.gz` (`census.json`, `joined-idioms.js
 
 ## Agreement with actual first verifier failures
 
-Supported structural association: **330/367 (89.9%)** comparable load rejections. **438** other load diagnoses do not identify a unique measured idiom and are excluded from that denominator. Atomic/store log endings are incomplete diagnostics. Agreement is not proof of the cause or of detector completeness.
+Supported structural association: **336/367 (91.6%)** comparable load rejections. **438** other load diagnoses do not identify a unique measured idiom and are excluded from that denominator. Atomic/store log endings are incomplete diagnostics. Agreement is not proof of the cause or of detector completeness.
 
 Native permission checks require the exact denied callee in the census direct-native-call list. Container offsets require container/list evidence; readonly writes require a field/escape/mutating-call site; pointer-integer failures require pointer tagging/container evidence. Other messages remain unclassified. Cohort drift, imported closures and erased source evidence can cause disagreement.
 
@@ -71,7 +71,7 @@ Native permission checks require the exact denied callee in the census direct-na
 | `native_kfunc_permission` | 282 | 8 | 0 |
 | `native_readonly_access` | 14 | 3 | 0 |
 | `other_verifier_or_interleaved` | 0 | 0 | 42 |
-| `pointer_integer_operation` | 4 | 9 | 0 |
+| `pointer_integer_operation` | 10 | 3 | 0 |
 | `recursive_bpf_call` | 0 | 0 | 26 |
 | `scalar_dereference` | 0 | 0 | 96 |
 | `scalar_for_pointer_argument` | 0 | 0 | 33 |
@@ -82,13 +82,13 @@ Native permission checks require the exact denied callee in the census direct-na
 
 ### Disagreements to inspect
 
-All mismatches are retained here. The existing `typed_container_offset` group also includes indexed fields and positive offsets, beyond the negative-offset/list detector. Pointer math can occur in imported callees or on integer-encoded addresses with no local `ptrtoint` ancestry. Resolved indirect calls can name native targets absent from this direct-call census. These are measurement limitations to investigate, not evidence that a verifier design already handles them.
+All mismatches are retained here. The existing `typed_container_offset` group also includes indexed fields and positive offsets, beyond the negative-offset/list detector. Pointer math can occur in imported callees or use arithmetic without a measured tag/container form. Resolved indirect calls can name native targets absent from this direct-call census. These are measurement limitations to investigate, not evidence that a verifier design already handles them.
 
 | First failure | Current roots without matching evidence |
 | --- | --- |
 | `native_kfunc_permission` | `alloc_inode`, `atime_needs_update`, `d_same_name`, `inode_update_time`, `remove_vma`, `shmem_file_read_iter`, `special_mapping_fault`, `wakeup_preempt` |
 | `native_readonly_access` | `calc_global_load`, `irq_enter_rcu`, `try_release_thread_stack_to_cache` |
-| `pointer_integer_operation` | `__uart_start`, `anon_pipe_put_page`, `finish_fault`, `inode_wait_for_writeback`, `page_cache_pipe_buf_confirm`, `page_cache_pipe_buf_release`, `put_arg_page`, `simple_offset_add`, `unlock_page` |
+| `pointer_integer_operation` | `__uart_start`, `inode_wait_for_writeback`, `simple_offset_add` |
 | `typed_container_offset` | `__legitimize_mnt`, `do_dec_rlimit_put_ucounts`, `get_old_pud`, `get_pid_task`, `inc_rlimit_get_ucounts`, `invoke_rcu_core`, `mnt_get_write_access`, `mnt_put_write_access`, `pid_child_should_wake`, `put_pid`, `sched_balance_trigger`, `set_task_cpu`, `set_task_max_allowed_capacity`, `set_tracefs_inode_owner`, `splice_folio_into_pipe`, `tracefs_setattr`, `ttwu_queue_wakelist` |
 
 ## Greedy design coverage
@@ -99,20 +99,20 @@ Conditional model: **handle idiom set S → N more functions have every recorded
 
 | Round | Added idiom set | More functions | Cumulative covered | Covered with first-failure support |
 | --- | --- | ---: | ---: | ---: |
-| 1 | `kernel_field_write`, `native_effect:may_write`, `per_cpu` | 105 | 105 | 37 |
-| 2 | `indirect_call`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:unknown`, `pointer_traversal_candidate` | 263 | 368 | 137 |
-| 3 | `container_of_candidate` | 43 | 411 | 163 |
-| 4 | `reference_count` | 31 | 442 | 172 |
-| 5 | `native_effect:read_only` | 31 | 473 | 189 |
-| 6 | `free`, `native_effect:free` | 53 | 526 | 208 |
-| 7 | `native_effect:allocation`, `native_effect:per_cpu` | 53 | 579 | 236 |
-| 8 | `native_effect:rcu`, `rcu`, `rcu_pointer_load_candidate`, `tagged_pointer_candidate` | 111 | 690 | 277 |
-| 9 | `allocation`, `allocation_escape`, `native_effect:reference_count` | 49 | 739 | 308 |
-| 10 | `native_effect:list_or_tree` | 16 | 755 | 312 |
-| 11 | `native_effect:user_copy`, `user_copy` | 21 | 776 | 322 |
-| 12 | `interrupt_state` | 10 | 786 | 329 |
-| 13 | `user_copy_candidate` | 3 | 789 | 330 |
-| 14 | `native_effect:no_memory` | 2 | 791 | 330 |
+| 1 | `kernel_field_write`, `native_effect:may_write`, `per_cpu` | 104 | 104 | 37 |
+| 2 | `indirect_call`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:unknown`, `pointer_traversal_candidate` | 257 | 361 | 135 |
+| 3 | `container_of_candidate` | 39 | 400 | 158 |
+| 4 | `reference_count`, `tagged_pointer_candidate` | 60 | 460 | 178 |
+| 5 | `native_effect:read_only` | 31 | 491 | 195 |
+| 6 | `free`, `native_effect:free` | 59 | 550 | 219 |
+| 7 | `native_effect:allocation`, `native_effect:per_cpu` | 53 | 603 | 247 |
+| 8 | `native_effect:rcu`, `rcu`, `rcu_pointer_load_candidate` | 87 | 690 | 283 |
+| 9 | `allocation`, `allocation_escape`, `native_effect:reference_count` | 49 | 739 | 314 |
+| 10 | `native_effect:list_or_tree` | 16 | 755 | 318 |
+| 11 | `native_effect:user_copy`, `user_copy` | 21 | 776 | 328 |
+| 12 | `interrupt_state` | 10 | 786 | 335 |
+| 13 | `user_copy_candidate` | 3 | 789 | 336 |
+| 14 | `native_effect:no_memory` | 2 | 791 | 336 |
 
 ## Allocation result locations
 
@@ -235,12 +235,12 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `__d_rehash` | load/bounds_or_loop | `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `per_cpu`, `tagged_pointer_candidate` |
 | `__default_send_IPI_dest_field` | load/native_kfunc_permission | `loop_no_static_bound`, `native_effect:may_write` |
 | `__dentry_kill` | load/store_at_verifier_log_end | `container_of_candidate`, `indirect_call`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `native_effect:unknown`, `per_cpu`, `reference_count` |
-| `__dequeue_entity` | load/bounds_or_loop | `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate` |
+| `__dequeue_entity` | load/bounds_or_loop | `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate`, `tagged_pointer_candidate` |
 | `__dequeue_signal` | entry/native_parameter_type | `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:free`, `native_effect:may_write` |
-| `__do_fault` | load/native_kfunc_permission | `indirect_call`, `kernel_field_write`, `native_effect:allocation`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write` |
+| `__do_fault` | load/native_kfunc_permission | `indirect_call`, `kernel_field_write`, `native_effect:allocation`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `tagged_pointer_candidate` |
 | `__do_pipe_flags` | load/scalar_for_pointer_argument | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `__do_wait` | load/store_at_verifier_log_end | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `per_cpu`, `pointer_traversal_candidate` |
-| `__enqueue_entity` | load/store_at_verifier_log_end | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate` |
+| `__enqueue_entity` | load/store_at_verifier_log_end | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate`, `tagged_pointer_candidate` |
 | `__file_ref_put` | load/atomic_at_verifier_log_end | `native_effect:may_write` |
 | `__filename_parentat` | load/other_verifier_or_interleaved | `kernel_field_write`, `list_or_tree`, `native_effect:free`, `native_effect:may_write`, `per_cpu` |
 | `__flush_smp_call_function_queue` | load/unsupported_call_abi | `indirect_call`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate` |
@@ -285,7 +285,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `__pmd_alloc` | load/native_kfunc_permission | `allocation`, `free`, `kernel_field_write`, `lock_acquire`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:reference_count`, `tagged_pointer_candidate` |
 | `__ps2_command` | load/scalar_for_pointer_argument | `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu` |
 | `__pte_alloc` | load/native_kfunc_permission | `free`, `kernel_field_write`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
-| `__pte_offset_map` | load/store_at_verifier_log_end | `native_effect:may_write`, `per_cpu`, `rcu` |
+| `__pte_offset_map` | load/store_at_verifier_log_end | `native_effect:may_write`, `per_cpu`, `rcu`, `tagged_pointer_candidate` |
 | `__ptrace_may_access` | load/scalar_dereference | `native_effect:may_write`, `per_cpu`, `rcu`, `rcu_pointer_load_candidate` |
 | `__pud_alloc` | load/native_kfunc_permission | `allocation`, `free`, `kernel_field_write`, `lock_acquire`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:reference_count`, `tagged_pointer_candidate` |
 | `__put_anon_vma` | load/native_kfunc_permission | `free`, `lock_acquire`, `lock_release`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
@@ -337,7 +337,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `__x64_sys_dup2` | load/scalar_dereference | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `rcu` |
 | `__x64_sys_execve` | load/native_kfunc_permission | `native_effect:allocation`, `native_effect:free`, `native_effect:may_write`, `native_effect:user_copy` |
 | `__x64_sys_exit_group` | load/native_kfunc_permission | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write` |
-| `__x64_sys_fcntl` | codegen/error: couldn't allocate output register for constraint '{cx}' at line 5116026 | `indirect_call`, `kernel_field_write`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:no_memory`, `native_effect:read_only`, `native_effect:user_copy`, `per_cpu`, `rcu`, `rcu_pointer_load_candidate`, `user_copy`, `user_copy_candidate` |
+| `__x64_sys_fcntl` | codegen/error: couldn't allocate output register for constraint '{cx}' at line 5116026 | `indirect_call`, `kernel_field_write`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:no_memory`, `native_effect:read_only`, `native_effect:user_copy`, `per_cpu`, `rcu`, `rcu_pointer_load_candidate`, `tagged_pointer_candidate`, `user_copy`, `user_copy_candidate` |
 | `__x64_sys_getppid` | entry/native_btf_function_count_0 | `native_effect:may_write`, `per_cpu`, `rcu`, `rcu_pointer_load_candidate` |
 | `__x64_sys_getrandom` | load/native_kfunc_permission | `native_effect:may_write` |
 | `__x64_sys_mmap` | codegen/error: kernel-src/mm/vma.c:0:0: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array  | `native_effect:may_write` |
@@ -345,7 +345,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `__x64_sys_newfstatat` | load/native_kfunc_permission | `native_effect:may_write` |
 | `__x64_sys_newuname` | codegen/error: couldn't allocate output register for constraint '{cx}' at line 5116026 | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `user_copy`, `user_copy_candidate` |
 | `__x64_sys_openat` | load/native_kfunc_permission | `native_effect:may_write` |
-| `__x64_sys_prctl` | codegen/error: couldn't allocate output register for constraint '{cx}' at line 5116026 | `kernel_field_write`, `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:no_memory`, `native_effect:unknown`, `native_effect:user_copy`, `per_cpu`, `user_copy`, `user_copy_candidate` |
+| `__x64_sys_prctl` | codegen/error: couldn't allocate output register for constraint '{cx}' at line 5116026 | `kernel_field_write`, `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:no_memory`, `native_effect:unknown`, `native_effect:user_copy`, `per_cpu`, `tagged_pointer_candidate`, `user_copy`, `user_copy_candidate` |
 | `__x64_sys_prlimit64` | codegen/error: couldn't allocate output register for constraint '{cx}' at line 5116026 | `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `native_effect:user_copy`, `per_cpu`, `rcu`, `rcu_pointer_load_candidate`, `reference_count`, `user_copy`, `user_copy_candidate` |
 | `__x64_sys_rt_sigaction` | codegen/error: couldn't allocate output register for constraint '{cx}' at line 5116026 | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:user_copy`, `user_copy`, `user_copy_candidate` |
 | `__x64_sys_rt_sigreturn` | entry/native_btf_function_count_0 | `container_of_candidate`, `kernel_field_write`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:user_copy`, `per_cpu`, `tagged_pointer_candidate`, `user_copy` |
@@ -383,19 +383,19 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `alloc_from_pcs` | entry/native_argument_count | `kernel_field_write`, `per_cpu` |
 | `alloc_fs_context` | load/native_kfunc_permission | `allocation`, `indirect_call`, `kernel_field_write`, `list_or_tree`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `reference_count` |
 | `alloc_inode` | load/native_kfunc_permission | `allocation`, `indirect_call`, `native_effect:allocation`, `native_effect:may_write` |
-| `alloc_new_pud` | load/other_verifier_or_interleaved | `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
+| `alloc_new_pud` | load/other_verifier_or_interleaved | `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `tagged_pointer_candidate` |
 | `alloc_pid` | load/native_kfunc_permission | `allocation`, `allocation_escape`, `container_of_candidate`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate`, `reference_count` |
 | `alloc_pipe_info` | load/scalar_dereference | `allocation`, `allocation_escape`, `free`, `kernel_field_write`, `list_or_tree`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:reference_count`, `per_cpu`, `reference_count` |
 | `alloc_vfsmnt` | load/native_kfunc_permission | `allocation`, `allocation_escape`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
-| `alloc_vmap_area` | codegen/error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_notifier_register void (ptr, ptr, ptr): Looks like the  | `allocation`, `container_of_candidate`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate` |
+| `alloc_vmap_area` | codegen/error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_notifier_register void (ptr, ptr, ptr): Looks like the  | `allocation`, `container_of_candidate`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate`, `tagged_pointer_candidate` |
 | `anon_pipe_buf_release` | load/native_kfunc_permission | `native_effect:may_write` |
-| `anon_pipe_put_page` | load/pointer_integer_operation | `free`, `kernel_field_write`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `reference_count` |
+| `anon_pipe_put_page` | load/pointer_integer_operation | `free`, `kernel_field_write`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `reference_count`, `tagged_pointer_candidate` |
 | `anon_pipe_read` | codegen/error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_pelt_dl_tp void (ptr, ptr, ptr): Looks like th | `indirect_call`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate` |
 | `anon_pipe_write` | codegen/error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_pelt_cfs_tp void (ptr, ptr, ptr): Looks like the BPF st | `allocation`, `allocation_escape`, `indirect_call`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:reference_count`, `per_cpu`, `pointer_traversal_candidate` |
 | `anon_vma_clone` | load/native_kfunc_permission | `allocation`, `allocation_escape`, `container_of_candidate`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `pointer_traversal_candidate` |
 | `anon_vma_fork` | load/store_at_verifier_log_end | `allocation`, `allocation_escape`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
 | `anon_vma_interval_tree_insert` | load/typed_container_offset | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown` |
-| `anon_vma_interval_tree_remove` | load/bounds_or_loop | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate` |
+| `anon_vma_interval_tree_remove` | load/bounds_or_loop | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate`, `tagged_pointer_candidate` |
 | `apic_ack_edge` | load/native_kfunc_permission | `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate` |
 | `apic_ack_irq` | extract/unavailable_native_import | `native_effect:may_write`, `native_effect:unknown` |
 | `arch_align_stack` | load/scalar_dereference | `native_effect:may_write`, `per_cpu` |
@@ -489,7 +489,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `dentry_free` | load/native_readonly_access | `container_of_candidate`, `free`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `rcu` |
 | `dentry_needs_remove_privs` | load/native_kfunc_permission | `native_effect:may_write`, `native_effect:unknown` |
 | `dentry_unlink_inode` | load/kernel_call_limit | `indirect_call`, `kernel_field_write`, `list_or_tree`, `lock_release`, `native_effect:list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `reference_count` |
-| `dequeue_entities` | load/typed_container_offset | `container_of_candidate`, `indirect_call`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:read_only`, `native_effect:unknown`, `per_cpu` |
+| `dequeue_entities` | load/typed_container_offset | `container_of_candidate`, `indirect_call`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:read_only`, `native_effect:unknown`, `per_cpu`, `tagged_pointer_candidate` |
 | `dequeue_signal` | load/scalar_dereference | `kernel_field_write`, `native_effect:may_write`, `per_cpu` |
 | `dequeue_task_fair` | load/store_at_verifier_log_end | `kernel_field_write`, `native_effect:may_write`, `native_effect:unknown` |
 | `destroy_inode` | load/atomic_at_verifier_log_end | `indirect_call`, `kernel_field_write`, `list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `per_cpu`, `rcu` |
@@ -510,7 +510,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `do_dentry_open` | codegen/error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_irq_matrix_online void (ptr, ptr, ptr): Looks like the  | `indirect_call`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write` |
 | `do_dup2` | load/atomic_at_verifier_log_end | `lock_release`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `reference_count` |
 | `do_execveat_common` | load/unsupported_call_abi | `kernel_field_write`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `native_effect:user_copy`, `per_cpu`, `pointer_traversal_candidate`, `user_copy` |
-| `do_exit` | codegen/<inline asm>:1:2: error: invalid register/token name | `container_of_candidate`, `free`, `interrupt_state`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate`, `reference_count` |
+| `do_exit` | codegen/<inline asm>:1:2: error: invalid register/token name | `container_of_candidate`, `free`, `interrupt_state`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate`, `reference_count`, `tagged_pointer_candidate` |
 | `do_file_open` | load/scalar_dereference | `kernel_field_write`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu` |
 | `do_getname` | entry/native_argument_count | `allocation`, `allocation_escape`, `free`, `kernel_field_write`, `native_effect:allocation`, `native_effect:free`, `native_effect:may_write`, `native_effect:user_copy`, `user_copy` |
 | `do_group_exit` | load/scalar_dereference | `kernel_field_write`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
@@ -526,7 +526,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `do_pipe2` | codegen/error: couldn't allocate output register for constraint '{cx}' at line 5116026 | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `user_copy`, `user_copy_candidate` |
 | `do_prlimit` | load/native_kfunc_permission | `kernel_field_write`, `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `do_readlinkat` | load/scalar_for_pointer_argument | `list_or_tree`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `native_effect:unknown`, `native_effect:user_copy`, `pointer_traversal_candidate` |
-| `do_sendfile` | load/scalar_for_pointer_argument | `kernel_field_write`, `native_effect:may_write`, `native_effect:read_only`, `per_cpu` |
+| `do_sendfile` | load/scalar_for_pointer_argument | `kernel_field_write`, `native_effect:may_write`, `native_effect:read_only`, `per_cpu`, `tagged_pointer_candidate` |
 | `do_sigaction` | load/scalar_dereference | `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:no_memory`, `per_cpu`, `pointer_traversal_candidate` |
 | `do_sigaltstack` | entry/native_argument_count | `kernel_field_write`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `do_splice_direct_actor` | load/scalar_dereference | `native_effect:may_write`, `native_effect:unknown` |
@@ -551,10 +551,10 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `dup_mmap` | load/kernel_call_limit | `indirect_call`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `native_effect:rcu`, `native_effect:reference_count`, `per_cpu`, `pointer_traversal_candidate`, `reference_count` |
 | `dup_task_struct` | load/native_kfunc_permission | `allocation`, `allocation_escape`, `free`, `kernel_field_write`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `reference_count` |
 | `dup_user_cpus_ptr` | load/store_at_verifier_log_end | `allocation`, `allocation_escape`, `free`, `kernel_field_write`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write` |
-| `elf_load` | codegen/error: kernel-src/mm/vma.c:0:0: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array  | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `user_copy`, `user_copy_candidate` |
+| `elf_load` | codegen/error: kernel-src/mm/vma.c:0:0: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array  | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `tagged_pointer_candidate`, `user_copy`, `user_copy_candidate` |
 | `end_creating_path` | load/native_kfunc_permission | `container_of_candidate`, `list_or_tree`, `native_effect:lock_release`, `native_effect:may_write` |
 | `end_dirop` | load/native_kfunc_permission | `lock_release`, `native_effect:lock_release`, `native_effect:may_write` |
-| `enqueue_task_fair` | load/store_at_verifier_log_end | `indirect_call`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu` |
+| `enqueue_task_fair` | load/store_at_verifier_log_end | `indirect_call`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `tagged_pointer_candidate` |
 | `enqueue_timer` | load/typed_container_offset | `kernel_field_write`, `list_or_tree`, `native_effect:may_write` |
 | `entity_lag` | entry/native_btf_function_count_0 | `container_of_candidate` |
 | `evict` | load/native_kfunc_permission | `indirect_call`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `native_effect:unknown`, `per_cpu` |
@@ -576,7 +576,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `fc_mount` | load/native_kfunc_permission | `lock_release`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown` |
 | `fd_install` | load/scalar_dereference | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `rcu`, `rcu_pointer_load_candidate` |
 | `fdget` | load/scalar_dereference | `native_effect:may_write`, `per_cpu`, `tagged_pointer_candidate` |
-| `fdget_pos` | load/native_kfunc_permission | `lock_acquire`, `native_effect:may_write`, `per_cpu`, `reference_count` |
+| `fdget_pos` | load/native_kfunc_permission | `lock_acquire`, `native_effect:may_write`, `per_cpu`, `reference_count`, `tagged_pointer_candidate` |
 | `fdget_raw` | load/scalar_dereference | `native_effect:may_write`, `per_cpu`, `tagged_pointer_candidate` |
 | `file_close_fd` | load/scalar_dereference | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `file_close_fd_locked` | load/native_readonly_access | `native_effect:may_write` |
@@ -597,7 +597,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `find_task_by_pid_ns` | load/native_kfunc_permission | `container_of_candidate`, `native_effect:may_write` |
 | `find_vmap_area` | load/scalar_for_pointer_argument | `container_of_candidate`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `pointer_traversal_candidate` |
 | `finish_dput` | codegen/error: couldn't allocate output register for constraint '{rsp}' at line 2151111724 | `indirect_call`, `list_or_tree`, `lock_release`, `loop_no_static_bound`, `native_effect:list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate`, `rcu`, `reference_count` |
-| `finish_fault` | load/pointer_integer_operation | `kernel_field_write`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `per_cpu`, `pointer_traversal_candidate`, `rcu`, `reference_count` |
+| `finish_fault` | load/pointer_integer_operation | `kernel_field_write`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `per_cpu`, `pointer_traversal_candidate`, `rcu`, `reference_count`, `tagged_pointer_candidate` |
 | `finish_rcuwait` | load/store_at_verifier_log_end | `kernel_field_write`, `native_effect:may_write`, `per_cpu` |
 | `finish_swait` | load/native_kfunc_permission | `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `finish_task_switch` | entry/native_return_type | `indirect_call`, `interrupt_state`, `kernel_field_write`, `list_or_tree`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `native_effect:rcu`, `per_cpu`, `pointer_traversal_candidate` |
@@ -634,12 +634,12 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `free_inode_nonrcu` | load/native_kfunc_permission | `free`, `native_effect:free`, `native_effect:may_write` |
 | `free_pages` | load/native_kfunc_permission | `free`, `native_effect:free`, `native_effect:may_write` |
 | `free_percpu` | load/btf_argument_type_incomplete | `allocation`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
-| `free_pgd_range` | load/unsupported_call_abi | `kernel_field_write`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:rcu` |
+| `free_pgd_range` | load/unsupported_call_abi | `kernel_field_write`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:rcu`, `tagged_pointer_candidate` |
 | `free_pgtables` | load/native_kfunc_permission | `kernel_field_write`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate` |
 | `free_pid` | load/typed_container_offset | `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `native_effect:unknown`, `pointer_traversal_candidate`, `rcu` |
 | `free_pipe_info` | load/kernel_call_limit | `free`, `indirect_call`, `kernel_field_write`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:reference_count`, `pointer_traversal_candidate`, `reference_count` |
 | `free_slab` | entry/native_parameter_type | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `rcu` |
-| `free_tail_page_prepare` | load/typed_container_offset | `kernel_field_write`, `list_or_tree`, `native_effect:may_write` |
+| `free_tail_page_prepare` | load/typed_container_offset | `kernel_field_write`, `list_or_tree`, `native_effect:may_write`, `tagged_pointer_candidate` |
 | `free_to_partial_list` | entry/native_argument_count | `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu` |
 | `free_to_pcs` | entry/native_argument_count | `kernel_field_write`, `per_cpu` |
 | `free_uid` | load/native_kfunc_permission | `free`, `kernel_field_write`, `list_or_tree`, `lock_interrupt_state`, `lock_release`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:reference_count`, `reference_count` |
@@ -659,14 +659,14 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `get_mm_exe_file` | load/native_kfunc_permission | `loop_no_static_bound`, `native_effect:may_write`, `per_cpu`, `rcu` |
 | `get_mountpoint` | load/other_verifier_or_interleaved | `allocation`, `allocation_escape`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `reference_count`, `tagged_pointer_candidate` |
 | `get_next_ino` | load/atomic_at_verifier_log_end | `per_cpu` |
-| `get_old_pud` | load/typed_container_offset | `native_effect:may_write` |
+| `get_old_pud` | load/typed_container_offset | `native_effect:may_write`, `tagged_pointer_candidate` |
 | `get_page_from_freelist` | codegen/error: kernel-src/mm/page_alloc.c:0:0: in function get_page_from_freelist void (i32, i32, i32, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on s | `container_of_candidate`, `interrupt_state`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate`, `reference_count`, `tagged_pointer_candidate` |
 | `get_pid_task` | load/typed_container_offset | `kernel_field_write`, `per_cpu`, `rcu`, `rcu_pointer_load_candidate`, `reference_count` |
 | `get_random_bytes_user` | load/native_kfunc_permission | `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `get_random_u16` | load/native_kfunc_permission | `interrupt_state`, `kernel_field_write`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `get_random_u32` | load/native_kfunc_permission | `interrupt_state`, `kernel_field_write`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `get_random_u64` | load/native_kfunc_permission | `interrupt_state`, `kernel_field_write`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
-| `get_sigframe` | entry/LLVM ERROR: publish_entry_nonstruct_pointer_result | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
+| `get_sigframe` | entry/LLVM ERROR: publish_entry_nonstruct_pointer_result | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `tagged_pointer_candidate` |
 | `get_signal` | load/unsupported_call_abi | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate` |
 | `get_task_exe_file` | load/other_verifier_or_interleaved | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
 | `get_task_pid` | load/atomic_at_verifier_log_end | `per_cpu`, `rcu`, `rcu_pointer_load_candidate`, `reference_count` |
@@ -711,7 +711,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `input_set_capability` | load/unsupported_call_abi | `native_effect:allocation`, `native_effect:may_write` |
 | `insert_vm_struct` | load/native_kfunc_permission | `kernel_field_write`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `per_cpu` |
 | `insert_vmap_area` | load/typed_container_offset | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write` |
-| `insert_vmap_area_augment` | entry/native_argument_count | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown` |
+| `insert_vmap_area_augment` | entry/native_argument_count | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown`, `tagged_pointer_candidate` |
 | `internal_add_timer` | load/native_kfunc_permission | `native_effect:may_write` |
 | `invoke_rcu_core` | load/typed_container_offset | `interrupt_state`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu` |
 | `iput` | load/atomic_at_verifier_log_end | `indirect_call`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu` |
@@ -730,9 +730,9 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `kernfs_dop_revalidate` | load/native_kfunc_permission | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:read_only`, `per_cpu`, `rcu`, `rcu_pointer_load_candidate` |
 | `kernfs_iop_permission` | load/scalar_dereference | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `rcu`, `rcu_pointer_load_candidate` |
 | `kernfs_refresh_inode` | load/store_at_verifier_log_end | `kernel_field_write`, `native_effect:may_write` |
-| `kfree` | load/btf_argument_type_incomplete | `free`, `native_effect:may_write` |
+| `kfree` | load/btf_argument_type_incomplete | `free`, `native_effect:may_write`, `tagged_pointer_candidate` |
 | `kfree_link` | load/btf_argument_type_incomplete | `free`, `native_effect:free`, `native_effect:may_write` |
-| `kick_pool` | load/native_kfunc_permission | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu` |
+| `kick_pool` | load/native_kfunc_permission | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `tagged_pointer_candidate` |
 | `kick_process` | load/recursive_bpf_call | `indirect_call`, `native_effect:may_write`, `per_cpu` |
 | `kill_fasync` | load/unsupported_call_abi | `lock_acquire`, `lock_interrupt_state`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate`, `rcu`, `rcu_pointer_load_candidate` |
 | `kill_orphaned_pgrp` | load/native_kfunc_permission | `container_of_candidate`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `pointer_traversal_candidate` |
@@ -740,7 +740,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `kmem_cache_alloc_lru_noprof` | entry/LLVM ERROR: publish_entry_nonstruct_pointer_result | `allocation`, `native_effect:allocation`, `native_effect:may_write` |
 | `kmem_cache_alloc_node_noprof` | entry/LLVM ERROR: publish_entry_nonstruct_pointer_result | `allocation`, `native_effect:allocation`, `native_effect:may_write` |
 | `kmem_cache_alloc_noprof` | entry/LLVM ERROR: publish_entry_nonstruct_pointer_result | `allocation`, `native_effect:allocation`, `native_effect:may_write` |
-| `kmem_cache_free` | load/btf_argument_type_incomplete | `free`, `native_effect:may_write` |
+| `kmem_cache_free` | load/btf_argument_type_incomplete | `free`, `native_effect:may_write`, `tagged_pointer_candidate` |
 | `kmem_cache_free_bulk` | load/scalar_for_pointer_argument | `free`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `pointer_traversal_candidate` |
 | `kmem_cache_prefill_sheaf` | load/native_kfunc_permission | `allocation`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `kmem_cache_return_sheaf` | load/typed_container_offset | `free`, `kernel_field_write`, `list_or_tree`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
@@ -748,8 +748,8 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `kstrdup` | entry/LLVM ERROR: publish_entry_nonstruct_pointer_result | `allocation`, `native_effect:allocation`, `native_effect:may_write`, `native_effect:read_only` |
 | `ksys_dup3` | load/scalar_dereference | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `per_cpu`, `tagged_pointer_candidate` |
 | `ksys_mmap_pgoff` | codegen/error: kernel-src/mm/vma.c:0:0: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array  | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
-| `ksys_read` | load/scalar_for_pointer_argument | `kernel_field_write`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu` |
-| `ksys_write` | load/scalar_for_pointer_argument | `kernel_field_write`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `native_effect:unknown`, `per_cpu` |
+| `ksys_read` | load/scalar_for_pointer_argument | `kernel_field_write`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `tagged_pointer_candidate` |
+| `ksys_write` | load/scalar_for_pointer_argument | `kernel_field_write`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `native_effect:unknown`, `per_cpu`, `tagged_pointer_candidate` |
 | `ktime_expiry_to_cycles` | load/scalar_for_pointer_argument | `loop_no_static_bound` |
 | `ktime_get` | load/scalar_dereference | `indirect_call`, `loop_no_static_bound`, `native_effect:read_only` |
 | `ktime_get_coarse_real_ts64_mg` | load/unknown_effect_pointer | `loop_no_static_bound` |
@@ -817,7 +817,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `mod_node_page_state` | load/other_verifier_or_interleaved | `loop_no_static_bound`, `per_cpu` |
 | `mount_capable` | load/scalar_dereference | `kernel_field_write`, `native_effect:may_write`, `per_cpu` |
 | `mount_too_revealing` | load/scalar_dereference | `container_of_candidate`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:read_only`, `per_cpu`, `pointer_traversal_candidate` |
-| `move_page_tables` | load/native_kfunc_permission | `kernel_field_write`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate`, `rcu` |
+| `move_page_tables` | load/native_kfunc_permission | `kernel_field_write`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate`, `rcu`, `tagged_pointer_candidate` |
 | `mprotect_fixup` | load/scalar_dereference | `kernel_field_write`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `native_effect:unknown`, `native_effect:user_copy`, `per_cpu` |
 | `mprotect_folio_pte_batch` | load/bounds_or_loop | None detected |
 | `mutex_trylock` | load/atomic_at_verifier_log_end | `lock_acquire`, `loop_no_static_bound`, `per_cpu` |
@@ -828,17 +828,17 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `nd_jump_link` | load/scalar_dereference | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `native_effect:may_write`, `per_cpu` |
 | `nd_jump_root` | load/scalar_dereference | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
 | `new_inode` | load/native_kfunc_permission | `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `native_effect:allocation`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown` |
-| `new_slab` | load/kernel_call_limit | `allocation`, `indirect_call`, `kernel_field_write`, `native_effect:allocation`, `native_effect:may_write`, `native_effect:reference_count`, `pointer_traversal_candidate` |
+| `new_slab` | load/kernel_call_limit | `allocation`, `indirect_call`, `kernel_field_write`, `native_effect:allocation`, `native_effect:may_write`, `native_effect:reference_count`, `pointer_traversal_candidate`, `tagged_pointer_candidate` |
 | `next_uptodate_folio` | load/pointer_integer_operation | `free`, `kernel_field_write`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `pointer_traversal_candidate`, `reference_count`, `tagged_pointer_candidate` |
 | `note_gp_changes` | codegen/<inline asm>:1:2: error: invalid register/token name | `interrupt_state`, `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write` |
 | `note_interrupt` | load/unsupported_call_abi | `kernel_field_write`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown` |
 | `notifier_call_chain` | load/recursive_bpf_call | `indirect_call`, `native_effect:may_write`, `pointer_traversal_candidate` |
 | `notify_change` | load/native_kfunc_permission | `indirect_call`, `kernel_field_write`, `native_effect:may_write`, `native_effect:read_only`, `native_effect:unknown` |
 | `override_release` | codegen/error: couldn't allocate output register for constraint '{cx}' at line 5116026 | `loop_no_static_bound`, `native_effect:may_write`, `per_cpu`, `user_copy`, `user_copy_candidate` |
-| `page_cache_pipe_buf_confirm` | load/pointer_integer_operation | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write` |
-| `page_cache_pipe_buf_release` | load/pointer_integer_operation | `free`, `kernel_field_write`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `reference_count` |
+| `page_cache_pipe_buf_confirm` | load/pointer_integer_operation | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `tagged_pointer_candidate` |
+| `page_cache_pipe_buf_release` | load/pointer_integer_operation | `free`, `kernel_field_write`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `reference_count`, `tagged_pointer_candidate` |
 | `path_get` | load/typed_container_offset | `list_or_tree`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `reference_count` |
-| `path_init` | entry/LLVM ERROR: publish_entry_nonstruct_pointer_result | `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate`, `rcu` |
+| `path_init` | entry/LLVM ERROR: publish_entry_nonstruct_pointer_result | `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate`, `rcu`, `tagged_pointer_candidate` |
 | `path_lookupat` | load/native_kfunc_permission | `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate` |
 | `path_mount` | codegen/error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_initcall_start void (ptr, ptr, ptr): Looks like the BPF | `container_of_candidate`, `indirect_call`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:no_memory`, `native_effect:read_only`, `native_effect:unknown`, `per_cpu`, `tagged_pointer_candidate` |
 | `path_openat` | load/kernel_call_limit | `container_of_candidate`, `indirect_call`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate` |
@@ -928,7 +928,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `pte_offset_map_rw_nolock` | load/native_kfunc_permission | `native_effect:may_write` |
 | `ptep_clear_flush` | load/atomic_at_verifier_log_end | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write` |
 | `ptrace_may_access` | load/other_verifier_or_interleaved | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
-| `put_arg_page` | load/pointer_integer_operation | `free`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `reference_count` |
+| `put_arg_page` | load/pointer_integer_operation | `free`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `reference_count`, `tagged_pointer_candidate` |
 | `put_files_struct` | load/atomic_at_verifier_log_end | `free`, `loop_no_static_bound`, `native_effect:free`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate` |
 | `put_fs_context` | load/kernel_call_limit | `free`, `indirect_call`, `kernel_field_write`, `list_or_tree`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:may_write`, `native_effect:rcu`, `pointer_traversal_candidate`, `reference_count` |
 | `put_pid` | load/typed_container_offset | `free`, `native_effect:free`, `native_effect:list_or_tree`, `native_effect:may_write`, `reference_count` |
@@ -1049,7 +1049,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `simple_setattr` | load/native_kfunc_permission | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown` |
 | `slab_alloc_node` | entry/native_btf_function_count_0 | `allocation`, `native_effect:allocation`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu` |
 | `slab_free` | entry/native_argument_count | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write` |
-| `special_mapping_fault` | load/native_kfunc_permission | `indirect_call`, `kernel_field_write`, `reference_count` |
+| `special_mapping_fault` | load/native_kfunc_permission | `indirect_call`, `kernel_field_write`, `reference_count`, `tagged_pointer_candidate` |
 | `splice_direct_to_actor` | codegen/error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/cpu/proc.c:0:0: in function __SCT__tp_func_pelt_se_tp void (ptr, ptr, ptr): Looks like th | `indirect_call`, `kernel_field_write`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:may_write`, `native_effect:per_cpu`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate` |
 | `splice_file_to_pipe` | load/native_kfunc_permission | `native_effect:may_write`, `native_effect:unknown` |
 | `splice_folio_into_pipe` | load/typed_container_offset | `kernel_field_write`, `loop_no_static_bound`, `pointer_traversal_candidate`, `reference_count` |
@@ -1112,7 +1112,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `unlink_anon_vmas` | load/native_kfunc_permission | `container_of_candidate`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `pointer_traversal_candidate` |
 | `unlink_file_vma_batch_add` | load/native_kfunc_permission | `kernel_field_write`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
 | `unlink_file_vma_batch_process` | load/native_kfunc_permission | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `pointer_traversal_candidate` |
-| `unlock_page` | load/pointer_integer_operation | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write` |
+| `unlock_page` | load/pointer_integer_operation | `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `tagged_pointer_candidate` |
 | `unmap_mapping_pages` | load/native_kfunc_permission | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
 | `unmap_region` | load/native_kfunc_permission | `kernel_field_write`, `native_effect:free`, `native_effect:may_write`, `per_cpu` |
 | `unmap_vmas` | load/native_kfunc_permission | `loop_no_static_bound`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:per_cpu` |
@@ -1135,18 +1135,18 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `update_se` | load/store_at_verifier_log_end | `kernel_field_write`, `native_effect:may_write` |
 | `update_vsyscall` | load/scalar_dereference | `kernel_field_write`, `loop_no_static_bound` |
 | `update_wall_time` | load/unsupported_call_abi | `lock_acquire`, `lock_interrupt_state`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:unknown` |
-| `uprobe_clear_state` | load/atomic_at_verifier_log_end | `free`, `lock_acquire`, `lock_release`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `reference_count` |
+| `uprobe_clear_state` | load/atomic_at_verifier_log_end | `free`, `lock_acquire`, `lock_release`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `per_cpu`, `reference_count`, `tagged_pointer_candidate` |
 | `uprobe_copy_process` | load/unsupported_call_abi | `allocation`, `allocation_escape`, `free`, `kernel_field_write`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:may_write`, `per_cpu`, `pointer_traversal_candidate`, `rcu`, `rcu_pointer_load_candidate` |
 | `uprobe_deny_signal` | load/scalar_dereference | `kernel_field_write`, `per_cpu` |
 | `uprobe_end_dup_mmap` | load/native_readonly_access | `native_effect:may_write`, `per_cpu` |
 | `uprobe_free_utask` | load/store_at_verifier_log_end | `free`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:rcu`, `per_cpu`, `pointer_traversal_candidate` |
-| `uprobe_mmap` | codegen/error: kernel-src/kernel/events/uprobes.c:347:2: in function uprobe_mmap void (ptr, ptr): 0x5bc19ff68c30: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/events/upro | `container_of_candidate`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:read_only`, `native_effect:unknown`, `native_effect:user_copy`, `per_cpu`, `pointer_traversal_candidate` |
+| `uprobe_mmap` | codegen/error: kernel-src/kernel/events/uprobes.c:347:2: in function uprobe_mmap void (ptr, ptr): 0x5bc19ff68c30: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/events/upro | `container_of_candidate`, `free`, `kernel_field_write`, `list_or_tree`, `lock_acquire`, `lock_release`, `loop_no_static_bound`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_interrupt_state`, `native_effect:lock_release`, `native_effect:may_write`, `native_effect:read_only`, `native_effect:unknown`, `native_effect:user_copy`, `per_cpu`, `pointer_traversal_candidate`, `tagged_pointer_candidate` |
 | `uprobe_munmap` | load/native_kfunc_permission | `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
 | `uprobe_start_dup_mmap` | load/native_readonly_access | `native_effect:may_write`, `native_effect:per_cpu`, `per_cpu` |
 | `user_disable_single_step` | load/native_kfunc_permission | `container_of_candidate`, `kernel_field_write`, `native_effect:may_write` |
 | `user_path_at` | load/native_kfunc_permission | `native_effect:allocation`, `native_effect:free`, `native_effect:may_write`, `native_effect:user_copy` |
-| `va_alloc` | entry/native_btf_function_count_0 | `allocation`, `container_of_candidate`, `free`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate` |
-| `vdso_fault` | load/store_at_verifier_log_end | `kernel_field_write`, `reference_count` |
+| `va_alloc` | entry/native_btf_function_count_0 | `allocation`, `container_of_candidate`, `free`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:allocation`, `native_effect:free`, `native_effect:may_write`, `native_effect:unknown`, `per_cpu`, `pointer_traversal_candidate`, `tagged_pointer_candidate` |
+| `vdso_fault` | load/store_at_verifier_log_end | `kernel_field_write`, `reference_count`, `tagged_pointer_candidate` |
 | `vfs_create_mount` | load/native_kfunc_permission | `kernel_field_write`, `native_effect:allocation`, `native_effect:free`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
 | `vfs_fstatat` | load/scalar_for_pointer_argument | `native_effect:allocation`, `native_effect:free`, `native_effect:may_write`, `native_effect:user_copy` |
 | `vfs_get_tree` | codegen/<inline asm>:1:2: error: invalid register/token name | `indirect_call`, `kernel_field_write`, `native_effect:may_write` |
@@ -1173,7 +1173,7 @@ Every joined root rejected before workload is listed below. `joined-idioms.json`
 | `vma_interval_tree_augment_rotate` | load/typed_container_offset | `container_of_candidate`, `kernel_field_write` |
 | `vma_interval_tree_insert` | load/typed_container_offset | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown` |
 | `vma_interval_tree_insert_after` | load/typed_container_offset | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown` |
-| `vma_interval_tree_remove` | load/bounds_or_loop | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate` |
+| `vma_interval_tree_remove` | load/bounds_or_loop | `container_of_candidate`, `kernel_field_write`, `list_or_tree`, `loop_no_static_bound`, `native_effect:may_write`, `native_effect:unknown`, `pointer_traversal_candidate`, `tagged_pointer_candidate` |
 | `vma_link` | load/native_kfunc_permission | `kernel_field_write`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write`, `reference_count` |
 | `vma_link_file` | load/native_kfunc_permission | `lock_acquire`, `lock_release`, `native_effect:lock_acquire`, `native_effect:lock_release`, `native_effect:may_write` |
 | `vma_merge_new_range` | load/store_at_verifier_log_end | `kernel_field_write`, `native_effect:may_write` |
