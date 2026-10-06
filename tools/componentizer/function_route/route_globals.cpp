@@ -8,6 +8,7 @@
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/Object/ELFObjectFile.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
@@ -15,6 +16,32 @@
 #include <fstream>
 using namespace llvm;
 namespace {
+// An ELF address symbol has no object type or allocation extent. Binding its
+// value supplies a scalar address, never BTF pointer authority for a load.
+// Real objects (including zero-sized STT_OBJECT symbols) remain typed imports.
+static std::map<std::string,uint64_t> addressSymbols(const char *path) {
+  std::map<std::string,uint64_t> result;
+  auto image=object::ObjectFile::createObjectFile(path);
+  if (!image) {consumeError(image.takeError());return result;}
+  auto *elf=dyn_cast<object::ELFObjectFileBase>(image->getBinary());
+  if (!elf || (elf->getEType()!=ELF::ET_EXEC && elf->getEType()!=ELF::ET_DYN)) return result;
+  for (const auto &symbol:elf->symbols()) {
+    object::ELFSymbolRef entry(symbol);
+    if (entry.getELFType()!=ELF::STT_NOTYPE || entry.getSize() ||
+        entry.getBinding()!=ELF::STB_GLOBAL) continue;
+    auto name=symbol.getName();auto address=symbol.getAddress();auto section=symbol.getSection();
+    if (!name || !address || !section) {
+      if (!name) consumeError(name.takeError());
+      if (!address) consumeError(address.takeError());
+      if (!section) consumeError(section.takeError());
+      continue;
+    }
+    if (*section==elf->section_end() ||
+        !(object::ELFSectionRef(**section).getFlags()&ELF::SHF_ALLOC)) continue;
+    result.emplace(name->str(),*address);
+  }
+  return result;
+}
 // An immutable integer table whose address is used only to load its values
 // has no live storage or pointer identity contract. Retain the source table
 // as ordinary verifier-visible constant data, not a missing native BTF VAR.
@@ -161,6 +188,7 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
     if (!addresses || !path) report_fatal_error("native_globals_require_matching_image");
     ebpfos::BTF image(path);
     if (!image.data) report_fatal_error(Twine(image.error));
+    auto markers=addressSymbols(path);
     std::ifstream input(addresses);
     if (!input) report_fatal_error("native_globals_cannot_read_symbols");
     std::map<std::string,uint64_t> symbols;std::string name,hex;
@@ -179,6 +207,7 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
     StorageTypes storage(debug,file,module.getDataLayout(),source);
     std::set<DIGlobalVariableExpression *> replaced;
     unsigned imports=0,recovered=0;
+    SmallVector<GlobalVariable *,4> boundAddresses;
     for (GlobalVariable &global:module.globals()) {
       if (global.getName().starts_with("llvm.") || global.use_empty()) continue;
       // Keep compiler-owned maps, counters, licenses and constants. An
@@ -193,6 +222,19 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
       }
       SmallVector<DIGlobalVariableExpression *,2> descriptions;
       global.getDebugInfo(descriptions);
+      auto *array=dyn_cast<ArrayType>(global.getValueType());
+      auto marker=markers.find(global.getName().str());
+      if (global.isDeclaration() && !global.getAddressSpace() && array && !array->getNumElements() &&
+          marker!=markers.end() && marker->second==symbols.at(global.getName().str()) &&
+          image.find(BTF_KIND_VAR,global.getName()).empty()) {
+        for (auto *expression:descriptions) replaced.insert(expression);
+        auto *integer=module.getDataLayout().getIntPtrType(global.getType());
+        global.replaceAllUsesWith(ConstantExpr::getIntToPtr(
+            ConstantInt::get(integer,marker->second),global.getType()));
+        errs()<<"native_address_symbol\t"<<global.getName()<<'\n';
+        boundAddresses.push_back(&global);
+        continue;
+      }
       DIType *type=nullptr;DIGlobalVariable *original=nullptr;
       for (auto *expression:descriptions) {
         replaced.insert(expression);
@@ -258,8 +300,10 @@ struct NativeGlobals : PassInfoMixin<NativeGlobals> {
         cu->replaceGlobalVariables(DIGlobalVariableExpressionArray(debug.getOrCreateArray(retained)));
       }
     debug.finalize();
-    errs()<<"native_globals imports="<<imports<<" storage_types_recovered="<<recovered<<'\n';
-    return imports ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    for (auto *global:boundAddresses) global->eraseFromParent();
+    errs()<<"native_globals imports="<<imports<<" storage_types_recovered="<<recovered
+          <<" address_symbols="<<boundAddresses.size()<<'\n';
+    return imports || !boundAddresses.empty() ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 }

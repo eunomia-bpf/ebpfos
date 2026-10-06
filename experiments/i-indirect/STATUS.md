@@ -2390,3 +2390,38 @@ outputs are retired. Product-path Python/regex added/restored: zero.
 
 Measured movement against the paired 990-root baseline: **compiled +0 /
 admitted +0 /bound +0 /clean running +0**; final **763 /21 /21 /20**.
+
+
+## Step 43 — bind storage-free ELF address symbols without pointer authority
+
+The two remaining missing-VAR rows name linker addresses, not allocated
+variables. The C++ native-global pass now binds an external unsized array
+when its matching ELF has a global zero-sized STT_NOTYPE symbol in an
+allocated section, the supplied address agrees, and no BTF VAR exists.
+Only assigned executable/shared-image addresses qualify; object-file offsets,
+real STT_OBJECT definitions (including size zero), undefined symbols, other
+LLVM storage types/address spaces and mismatched images retain typed imports.
+No symbol name or kernel body is special-cased. Binding produces an ordinary
+scalar constant; every original memory operation stays verifier-visible.
+
+Host regressions pass: ELF/LLVM distinctions, exact value, visible volatile
+load/store, and the existing native-global ELF/BTF test. On the new a402
+canonical source, both affected original functions verify as LLVM IR; the
+pass binds `__per_cpu_start`, `__start_rodata`, `__end_rodata`, while retaining
+19 actual global imports. This is not verifier or composition evidence.
+
+Real four-vCPU/2-GiB KVM on the matching existing test-enabled b809 image:
+bound value loads and executes (status zero /retval zero); raw byte load is
+rejected by stock verification with **R1 invalid mem access 'scalar'**, -13.
+QEMU and fixture exit zero. Shared KVM lock held. The fixture proves no new
+memory authority is granted by address binding; it is not a BusyBox count.
+Raw source, compiler commands and guest console are under
+`results/i-native-address-symbols-20261006/`; IR/images stay outside results.
+No kernel, verifier or limit changes; product-path Python/regex added zero.
+
+A paired full 990-root compile/load/compose round follows with the original
+matching 636 image and frozen recipe, changing only this compiler pass. The
+current a402/1,017 cohort is separate and R/M2 are rebuilding it. Latest
+completed lane counts remain **763 compiled /21 admitted /21 bound /20 clean
+running**. Measured movement so far: **0 /0 /0 /0**; no inference from the
+host or focused fixture is credited to the main metric.

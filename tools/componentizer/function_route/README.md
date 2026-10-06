@@ -246,3 +246,17 @@ contract; the final validator checks that the executable root survives with
 its context ABI. It does not require private packed calls to retain native
 signatures. The native ABI was checked before emission and stays unchanged
 in the separately compiled native binding.
+
+`ebpfos-native-globals` distinguishes object imports from ELF address symbols.
+An external unsized LLVM array backed by a global, zero-sized `STT_NOTYPE`
+symbol in an allocated section of the matching executable image, with no BTF
+VAR, binds to its exact scalar address. The address table must agree with ELF.
+Real objects, undefined symbols and mismatched images retain typed imports.
+Loads and stores remain ordinary instructions: a scalar address grants no
+BTF pointer authority. The stock verifier rejects a raw dereference.
+
+`test_address_symbols.py --plugin PASS.so --work WORK` checks ELF distinctions
+and LLVM operands. `test_address_symbols_kvm.py` accepts `--plugin`, `--checker`
+(the host test's checker), matching `--image` / `--elf`, `--libbpf`, `--work`
+and `--out`; it executes a bound address comparison and requires stock
+rejection of a raw load. The diagnostic uses the shared KVM lock and 2 GiB.
