@@ -39,5 +39,10 @@ BusyBox as eBPF.
 | V | assistant (assistant model) | Type idiom designs (lists and container-of, per-CPU, RCU, user copies, tagged pointers, unions/bitfields) proven by closure tests | Closure tests per idiom |
 | M2 | assistant (assistant model) | Closure-complete measurement and the field-write idiom design | STATUS.md headline; closure tests for writes |
 | Research: live update | assistant | Related work on live update and hot-swappable components in `docs/related-work/live-update.md` | Primary-source citations, explicit proof and measurement limits, comparison with `design.md` |
+| RW1 | assistant (assistant model, web search) | Related work: live update and hot-swappable OS components | `docs/related-work/live-update.md` with citations |
+| RW2 | assistant (assistant model, web search) | Related work: safe extensibility, verification, compartmentalization, specialization | `docs/related-work/extensibility-and-specialization.md` |
+| RW3 | assistant (assistant model, web search) | New capabilities that were not possible before, ranked; recommends the paper's core | `docs/related-work/new-capabilities.md` |
+| OM1 | contributor (local-large, local-small subagents) | Effect ledger catalog: paired kernel registration operations in the BusyBox configuration | `docs/idioms/effect-ledger-catalog.md` |
+| OM2 | contributor (local-large, local-small subagents) | Trusted primitive candidates: operations whose safety rests on a global invariant | `docs/idioms/trusted-primitive-candidates.md` |
 | P, Q, I, R, S, M3, LK | — | Stopped for the design phase | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
