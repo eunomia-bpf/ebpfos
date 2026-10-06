@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Report subsystem candidates from read-only LLVM structure/call censuses."""
+import argparse
+from collections import Counter
+import csv
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import tarfile
+from canonical import digest, selection
+from closure_analysis import closure, admitted_closures
+
+ROOT = Path(__file__).resolve().parents[2]
+CANDIDATES = [
+    {'name': 'pipes', 'tables': ['pipeanon_fops', 'pipefifo_fops'],
+     'public_files': ['fs/pipe.c'], 'config': 'built-in', 'milestone_boundary': True},
+    {'name': 'ramfs file operations', 'tables': ['ramfs_file_operations'],
+     'public_files': [], 'config': 'built-in'},
+    {'name': 'tmpfs file operations', 'tables': ['shmem_file_operations'],
+     'public_files': [], 'config': 'CONFIG_TMPFS'},
+    {'name': 'tty line discipline + console write',
+     'tables': ['n_tty_ops', 'tty_fops', 'console_fops'], 'public_files': [],
+     'console_tables': ['univ8250_console', 'vt_console_driver'], 'config': 'CONFIG_TTY'},
+    {'name': 'ramfs construction + lifecycle', 'tables': [], 'public_files': [],
+     'feature_files': ['fs/ramfs/'], 'config': 'built-in', 'milestone_boundary': True},
+    {'name': 'tmpfs construction + lifecycle', 'tables': [], 'public_files': [],
+     'feature_files': ['mm/shmem.c'], 'config': 'CONFIG_TMPFS', 'milestone_boundary': True},
+    {'name': 'tty + console construction + lifecycle', 'tables': [], 'public_files': [],
+     'feature_files': ['drivers/tty/'], 'config': 'CONFIG_TTY', 'milestone_boundary': True},
+    {'name': 'eventfd', 'tables': ['eventfd_fops'],
+     'public_files': ['fs/eventfd.c'], 'config': 'CONFIG_EVENTFD'},
+]
+
+
+def archived_json(archive, suffix):
+    member = next(m for m in archive.getmembers() if m.name.endswith('/' + suffix))
+    return json.load(archive.extractfile(member))
+
+
+def entries(candidate, structure):
+    found, missing, roots = [], [], set()
+    for name in candidate['tables'] + candidate.get('console_tables', []):
+        tables = [t for t in structure['interfaces'] if t['global'] == name or
+                  t['global'].startswith(name + '.llvm.')]
+        if not tables:
+            missing.append(name)
+        for table in tables:
+            selected = table['entries']
+            if name in candidate.get('console_tables', []):
+                selected = [f for m in table['members'] if m['field'] == 'write' for f in m['entries']]
+                if not selected:
+                    raise ValueError(f'cannot resolve declared console write member: {name}')
+            found.append({'table': table['global'], 'entries': selected})
+            roots.update(selected)
+    roots.update(f['function'] for f in structure['functions'] if
+                 f['file'] in candidate['public_files'] and not f['local'] and not f['declaration'])
+    scopes = candidate.get('feature_files', [])
+    in_scope = lambda file: any(file.startswith(p) if p.endswith('/') else file == p for p in scopes)
+    roots.update(f['function'] for f in structure['functions'] if
+                 in_scope(f['file']) and not f['declaration'])
+    for table in structure['interfaces']:
+        if in_scope(table.get('file', '')):
+            roots.update(table['entries'])
+            found.append({'table': table['global'], 'entries': table['entries']})
+    return sorted(roots), found, missing
+
+
+def envelope(graph, structure, roots):
+    """Include statically referenced callback registrations, not just direct calls."""
+    functions = {f['function']: f for f in structure['functions']}
+    tables = {t['global']: t for t in structure['interfaces']}
+    seen, work, referenced = set(), list(roots), set()
+    while work:
+        name = work.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        work.extend(graph.get(name, {}).get('callees', []))
+        for global_name in functions.get(name, {}).get('referenced_globals', []):
+            if global_name in tables:
+                referenced.add(global_name)
+                work.extend(tables[global_name]['entries'])
+    return seen, sorted(referenced)
+
+
+def shared_core(members, records, functions):
+    categories = {
+        'allocation/free': {'allocation', 'free'},
+        'locking/IRQ': {'lock_acquire', 'lock_release', 'lock_interrupt_state', 'lock_bottom_half', 'interrupt_state'},
+        'user copies': {'user_copy', 'user_copy_candidate'},
+        'scheduling': set(), 'wait queues': set(),
+    }
+    result = {}
+    for label, idioms in categories.items():
+        matches = []
+        for name in members:
+            ids = set(records.get(name, {}).get('idioms', []))
+            file = functions.get(name, {}).get('file', '')
+            if (idioms & ids or
+                (label == 'scheduling' and file.startswith('kernel/sched/')) or
+                (label == 'wait queues' and (file == 'kernel/sched/wait.c' or
+                 name.startswith(('prepare_to_wait', 'finish_wait', '__wake_up', 'add_wait_queue', 'remove_wait_queue'))))):
+                matches.append(name)
+        result[label] = sorted(matches)
+    return result
+
+
+def measure(candidate, census, structure, outcomes, proofs=()):
+    graph = {r['function']: r for r in census['call_graph']}
+    records = {r['function']: r for r in census['functions']}
+    functions = {f['function']: f for f in structure['functions']}
+    roots, tables, missing = entries(candidate, structure)
+    direct = set().union(*(closure(graph, n) for n in roots)) if roots else set()
+    members, callbacks = envelope(graph, structure, roots)
+    qualified = admitted_closures(graph, proofs)
+    unavailable = sorted(n for n in members if n not in graph or graph[n]['declaration'])
+    indirect = sorted(n for n in members if graph.get(n, {}).get('indirect_sites'))
+    unmeasured = sorted(n for n in members if n not in outcomes)
+    idioms = Counter(i for n in members - qualified for i in records.get(n, {}).get('idioms', [])
+                     if not i.startswith('native_effect:'))
+    return {**candidate, 'entries': roots, 'entry_tables': tables, 'missing_tables': missing,
+            'configured': bool(roots), 'known_direct_functions': len(direct),
+            'known_callback_envelope_functions': len(members), 'members': sorted(members),
+            'referenced_callback_tables': callbacks,
+            'complete_closure_size': None if not roots or unavailable or indirect or any(graph.get(n, {}).get('assembly_sites') for n in members) else len(members),
+            'closure_complete_admitted': sorted(members & qualified),
+            'legacy_compiled': sorted(n for n in members if outcomes.get(n, {}).get('compiler_emitted') == '1'),
+            'legacy_loaded': sorted(n for n in members if n in outcomes and outcomes[n]['first_failure_stage'] in ('', 'workload')),
+            'legacy_unmeasured': unmeasured, 'unavailable': unavailable, 'indirect_functions': indirect,
+            'assembly_functions': sorted(n for n in members if graph.get(n, {}).get('assembly_sites')),
+            'blocking_idiom_candidates': dict(idioms), 'shared_core': shared_core(members, records, functions)}
+
+
+def markdown(rows, manifest, raw):
+    available = [r for r in rows if r['configured']]
+    smallest = min([r for r in available if r.get('milestone_boundary')], key=lambda r: (r['known_callback_envelope_functions'], r['known_direct_functions']))
+    lines = ['# First complete BusyBox subsystem: candidates', '',
+        f"Matching minimal configuration: `{manifest['cohort']}` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline remains **0/21,462 confirmed closure-complete**. No candidate has a completed end-state closure admission test.", '',
+        '## Size and admission evidence', '',
+        'The exact complete closure is **unresolved** whenever an indirect target, unavailable body or opaque assembly remains. Known direct counts include unavailable function names. They omit unresolved call targets. The callback envelope additionally includes every callback in a statically referenced table, recursively; it can include unused callbacks and is not an exact dynamic call set. It still cannot resolve callbacks supplied at run time or calls hidden in assembly. An absent feature is N/A, never a zero-sized winning candidate.', '',
+        '| Candidate | Entries | Known direct closure | Static callback envelope | Exact complete closure | Confirmed compiled + admitted closure members | Legacy individually emitted / loaded / unmeasured | Unavailable / indirect functions |',
+        '| --- | ---: | ---: | ---: | --- | ---: | --- | --- |']
+    for r in rows:
+        if not r['configured']:
+            lines.append(f"| {r['name']} | — | — | — | N/A: {r['config']}=n | — | — | — |")
+            continue
+        exact = r['complete_closure_size'] if r['complete_closure_size'] is not None else 'Unresolved'
+        lines.append(f"| {r['name']} | {len(r['entries'])} | {r['known_direct_functions']} | {r['known_callback_envelope_functions']} | {exact} | {len(r['closure_complete_admitted'])} | {len(r['legacy_compiled'])} / {len(r['legacy_loaded'])} / {len(r['legacy_unmeasured'])} | {len(r['unavailable'])} / {len(r['indirect_functions'])} |")
+    lines += ['',
+        'Legacy counts project the previous-cohort whole-round records by exact function name; they are not current-pin or end-state admissions, and may include test-entry plumbing. They cannot be subtracted from the closure as completed work. Unmeasured includes shared helpers outside that old census. Compiled + admitted means complete source bodies and all dependencies, no native imports, linked and admitted in the execution form.', '',
+        '## Recommendation', '',
+        f"**{smallest['name']} is the recommended full-feature candidate to resolve: it has the smallest measured static callback envelope among construction/lifecycle boundaries ({smallest['known_callback_envelope_functions']} function names; direct lower bound {smallest['known_direct_functions']}).** It is not yet a proven smallest complete closure. The exact ranking cannot be established until the open targets/bodies below are resolved. Eventfd is disabled and therefore not a BusyBox dependency of this image.", '',
+        'Requested ramfs/tmpfs file-operation rows are supplemented with conservative construction/lifecycle boundaries: every defined function and declared callback table in fs/ramfs/, mm/shmem.c or drivers/tty/, respectively. This avoids recommending an isolated file-ops slice as a complete filesystem. Pipes include both ops tables and every nonlocal fs/pipe.c definition, including construction, buffer management and syscall entries. TTY requested path includes n_tty_ops, tty_fops, console_fops and the configured VT/8250 console write callbacks; the lifecycle row includes the configured tty driver bodies too. Source-scope seeding may include helpers unreachable from public entries; whole-subsystem entry/assembly resolution is still required.', '',
+        '## Entry definitions', '',
+        '| Candidate | Declared tables/members | Source entries (first 30 for lifecycle scopes) |', '| --- | --- | --- |']
+    for r in rows:
+        tables = '; '.join(t['table']+': '+', '.join(t['entries']) for t in r['entry_tables'][:8])
+        if len(r['entry_tables']) > 8:
+            tables += f"; … ({len(r['entry_tables'])} tables, complete list in raw JSON)"
+        table_entries = {f for t in r['entry_tables'] for f in t['entries']}
+        lines.append(f"| {r['name']} | {tables or 'Absent'} | {', '.join([n for n in r['entries'] if n not in table_entries][:30]) or 'None'} |")
+    lines += ['', '## Blocking idiom candidates in the remaining envelope', '',
+        'Counts include every body in the static envelope, not merely BusyBox-traced roots. Native_effect:* descriptions are excluded: actual callee code must compile. These are observed idiom candidates, not exhaustive causal proofs of every rejection.', '',
+        '| Candidate | Idiom → number of bodies |', '| --- | --- |']
+    for r in available:
+        lines.append(f"| {r['name']} | {'; '.join(i+': '+str(c) for i,c in sorted(r['blocking_idiom_candidates'].items(), key=lambda x: (-x[1],x[0])))} |")
+    lines += ['', '## Shared core pulled into each envelope', '',
+        'API/debug-scope classifications come from IDIOMS.md\'s C++ census. Scheduling and waits additionally use LLVM debug source paths and named wait APIs. A function can appear in several categories. Full lists, not just these examples, are in the raw JSON.', '',
+        '| Candidate | Class | Bodies | Examples |', '| --- | --- | ---: | --- |']
+    for r in available:
+        for kind, names in r['shared_core'].items():
+            lines.append(f"| {r['name']} | {kind} | {len(names)} | {', '.join(names[:12])} |")
+    lines += ['', '## Open dependencies', '',
+        '| Candidate | Unavailable bodies (first 20) | Functions with unresolved indirect calls (first 20) | Opaque assembly functions |', '| --- | --- | --- | ---: |']
+    for r in available:
+        lines.append(f"| {r['name']} | {', '.join(r['unavailable'][:20])} | {', '.join(r['indirect_functions'][:20])} | {len(r['assembly_functions'])} |")
+    lines += ['',
+        f"Raw: `results/{raw.name}.tar.gz` and input `results/m2-closure-census-20261006.tar.gz` retain exact entry/table selection, all closure members and blockers, original census inputs, source structure, configured feature evidence and legacy outcomes. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. No compilation/admission or KVM switching result is claimed by this census.", '']
+    return '\n'.join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--census-archive', type=Path, default=ROOT/'results/m2-closure-census-20261006.tar.gz')
+    parser.add_argument('--reuse-structure', action='store_true')
+    parser.add_argument('--publish', action='store_true')
+    args = parser.parse_args()
+    raw = args.out.resolve(); raw.mkdir(parents=True, exist_ok=True)
+    manifest, _ = selection()
+    if digest(Path(manifest['ir'])) != manifest['ir_sha256']:
+        raise SystemExit('matching linked IR changed')
+    with tarfile.open(args.census_archive) as archive:
+        census = archived_json(archive, 'census.json')
+        table = next(m for m in archive.getmembers() if m.name.endswith('/latest-end-to-end.tsv'))
+        text = archive.extractfile(table).read().decode()
+    outcomes = {r['function']: r for r in csv.DictReader(text.splitlines(), delimiter='\t')}
+    (raw/'legacy-outcomes.tsv').write_text(text)
+    (raw/'canonical.json').write_text(json.dumps(manifest, indent=2)+'\n')
+    config = Path(manifest['config']).read_text()
+    (raw/'kernel.config').write_text(config)
+    if not args.reuse_structure:
+        build = ROOT/'.build/m2-idiom-census'; build.mkdir(parents=True, exist_ok=True)
+        plugin = build/'structure.so'
+        flags = shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','analysis','passes'],text=True))
+        commands = [['clang++-18','-fPIC','-shared',str(ROOT/'tools/componentizer/idioms/structure.cpp'),'-o',str(plugin),*flags,'-Wl,-z,defs'],
+                    ['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-structure-census','-disable-output',manifest['ir']]]
+        (raw/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
+        for command in commands:
+            with (raw/('build.log' if command[0]=='clang++-18' else 'structure.log')).open('w') as log:
+                subprocess.run(command,env={**os.environ,'EBPFOS_STRUCTURE_OUT':str(raw/'structure.json')},stdout=log,stderr=subprocess.STDOUT,check=True)
+    structure = json.loads((raw/'structure.json').read_text())
+    rows = [measure(c, census, structure, outcomes) for c in CANDIDATES]
+    (raw/'milestone.json').write_text(json.dumps(rows,indent=2)+'\n')
+    report = markdown(rows, manifest, raw)
+    (raw/'MILESTONE.md').write_text(report)
+    if args.publish:
+        Path(__file__).with_name('MILESTONE.md').write_text(report)
+    print(json.dumps([{k:r[k] for k in ['name','configured','known_direct_functions','known_callback_envelope_functions','complete_closure_size']} for r in rows]))
+
+
+if __name__ == '__main__':
+    main()

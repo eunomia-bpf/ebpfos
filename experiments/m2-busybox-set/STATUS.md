@@ -31,4 +31,6 @@ A function counts only when its full callee closure is compiled, linked and admi
 
 Traced subset:170 closed graphs,842 open; all1,012 measured. Historical first-failure association339/367 (92.4%),28 mismatches,438 unclassified, not new closure verdicts. Largest leaf reach:`_raw_spin_unlock`695 rejected callers, `_raw_spin_unlock_irqrestore`666, `_find_next_bit`621; confirmed callers unblocked0.
 
-43 idiom fixtures plus alias/indirect/leaf and whole-module read-only checks;10 closure/report tests. [Retired running and D_L history](../../docs/history/m2-busybox-native-route-measurements.md). Next: admit and differentially test a complete small closure with an eBPF driver and a separate native oracle; update this metric from that result.
+**Milestone candidates:**[MILESTONE.md](MILESTONE.md). Pipes are the smallest measured construction/lifecycle envelope:3,060 names (1,381 direct); ramfs3,143, tmpfs3,185, tty/console4,167. Exact complete closures unresolved; eventfd=n. Confirmed admissions unchanged0. Raw:`results/m2-milestone-20261006.tar.gz`; read-only C++ inventory plus9 accounting/structure tests.
+
+43 idiom fixtures plus alias/indirect/leaf and whole-module read-only checks;10 closure/report tests. [Retired running and D_L history](../../docs/history/m2-busybox-native-route-measurements.md). Next: resolve the pipe closure and design compiled-component switching; the KVM milestone requires end-state admission/publication, currently absent.
