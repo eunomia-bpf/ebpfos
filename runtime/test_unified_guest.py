@@ -65,6 +65,25 @@ class GuestReportingTest(unittest.TestCase):
 
 
 class AuthorityImageTest(unittest.TestCase):
+    def test_context_effect_tags_use_source_btf_and_prototypes_use_runtime_btf(self):
+        with tempfile.TemporaryDirectory(prefix='r-context-images-') as directory:
+            work = Path(directory)
+            units = work / 'units'
+            units.mkdir()
+            (units / 'functions.tsv').write_text('id\tfunction\tunit\n0\texample\t\n')
+            (work / 'cohort.tsv').write_text('function\nexample\n')
+            cfg = dict(input='source.bc', btf='source-vmlinux',
+                       runtime_btf='executed-vmlinux', cohort=work / 'cohort.tsv',
+                       splitter='splitter', native_addresses='addresses.tsv',
+                       native_btf_functions='functions.txt', cut_authority='authority',
+                       program_type='TRACING', lowering=dict(context_pairs='context.so'))
+            with patch.object(pipeline, 'execute') as execute:
+                pipeline.extract(cfg, work, work)
+            command = next(call.args[0] for call in execute.call_args_list
+                           if '--context-pairs' in call.args[0])
+            self.assertEqual(command[2], 'executed-vmlinux')
+            self.assertEqual(command[-2:], ['--effect-btf', 'source-vmlinux'])
+
     def test_final_authority_and_fields_use_runtime_btf_but_bootstrap_uses_source(self):
         with tempfile.TemporaryDirectory(prefix='r-authority-image-') as directory:
             work = Path(directory)

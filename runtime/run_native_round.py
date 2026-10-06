@@ -37,9 +37,13 @@ def main():
                         help='resume final-image extraction using this work directory\'s frozen source recipe')
     parser.add_argument('--native-build', type=Path,
                         help='reuse a matching instrumented image/BTF read-only; skip bootstrap and Kbuild')
+    parser.add_argument('--reuse-extraction', action='store_true',
+                        help='reuse the completed cut for the same source/image; refresh C++ context metadata')
     parser.add_argument('--provider-coverage', type=Path,
                         help='prior guest verdicts as callee-name hints; rebuild and stock-check current source')
     args = parser.parse_args()
+    if args.reuse_extraction and not (args.native_build or args.reuse_native_build):
+        parser.error('--reuse-extraction requires --native-build or --reuse-native-build')
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
@@ -106,9 +110,10 @@ def main():
                 ['--config', source_config, '--native-build', native, '--btf-tool', btf_tool,
                  '--metadata', work / 'runtime-inputs', '--output', runtime_config],
                 'runtime-inputs-driver.log')
+            phase = 'context' if args.reuse_extraction else 'extract'
             run('runtime/unified_cohort.py',
                 ['--config', runtime_config, '--work', units, '--out', out,
-                 '--phase', 'extract'], 'extract-driver.log')
+                 '--phase', phase], phase + '-driver.log')
             import_match = not include or include.read_bytes() == (units / 'native-imports.inc').read_bytes()
             context_match = not context_defs or (
                 context_defs.read_bytes() == (units / 'context-defs.inc').read_bytes() and

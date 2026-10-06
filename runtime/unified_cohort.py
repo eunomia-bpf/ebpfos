@@ -124,6 +124,17 @@ def cohort_rows(cfg, units):
     return [dict(inventory.get(name, {'id': '', 'unit': ''}), function=name) for name in names]
 
 
+def refresh_context_pairs(cfg, work, out):
+    if cfg.get('program_type') == 'TRACING' and cfg.get('lowering', {}).get('context_pairs'):
+        execute([cfg['cut_authority'], '--context-pairs',
+                 cfg.get('runtime_btf', cfg['btf']), work / 'units/bindings.tsv',
+                 work / 'context-defs.inc', work / 'context-ids.inc',
+                 work / 'context-pairs.tsv',
+                 *(['--effect-btf', cfg['btf']]
+                   if cfg.get('runtime_btf', cfg['btf']) != cfg['btf'] else [])],
+                out / 'context-pairs.log')
+
+
 def extract(cfg, work, out):
     units = work / 'units'
     units.mkdir(exist_ok=True)
@@ -194,14 +205,7 @@ def extract(cfg, work, out):
             # image registration table from the final binding manifest too.
             # The native-round driver compares this exact table with Kbuild.
             execute(command, out / 'cut-authority-final.log')
-            if program_type == 'TRACING' and cfg.get('lowering', {}).get('context_pairs'):
-                execute([cfg['cut_authority'], '--context-pairs',
-                         cfg.get('runtime_btf', cfg['btf']), units / 'bindings.tsv',
-                         work / 'context-defs.inc', work / 'context-ids.inc',
-                         work / 'context-pairs.tsv',
-                         *(['--effect-btf', cfg['btf']]
-                           if cfg.get('runtime_btf', cfg['btf']) != cfg['btf'] else [])],
-                        out / 'context-pairs.log')
+            refresh_context_pairs(cfg, work, out)
             if cfg.get('field_ownership'):
                 execute([cfg['cut_authority'], '--field-declarations', cfg.get('runtime_btf', cfg['btf']),
                          units / 'functions.tsv', cfg['field_ownership'],
@@ -462,7 +466,7 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--phase', choices=('extract', 'abi', 'inspect', 'build', 'admit', 'run', 'round'), required=True)
+    parser.add_argument('--phase', choices=('extract', 'context', 'abi', 'inspect', 'build', 'admit', 'run', 'round'), required=True)
     args = parser.parse_args()
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     cfg = json.loads(args.config.read_text())
@@ -471,7 +475,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     if args.phase in ('extract', 'build', 'round'):
         cfg = prepare_native_identities(cfg, out)
-    {'extract': extract, 'abi': prepare_abi, 'inspect': inspect, 'build': build,
+    {'extract': extract, 'context': refresh_context_pairs, 'abi': prepare_abi, 'inspect': inspect, 'build': build,
      'admit': lambda c, w, o: run_guest(c, w, o, 'load_command'),
      'run': run_guest, 'round': round_run}[args.phase](cfg, work, out)
 

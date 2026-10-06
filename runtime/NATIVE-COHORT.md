@@ -1,6 +1,6 @@
 # Generic native cohort owner
 
-Latest measurement: [unified provider-hints round](#latest-completed-round-provider-hints-2026-10-05),
+Latest measurement: [source context round](#latest-completed-round-source-context-2026-10-06),
 **21 clean running / 23 bound / 21 exercised**, with zero counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
@@ -1035,3 +1035,120 @@ All 33,049 regular-file payload hashes and the full gzip stream were checked
 before removing the expanded results. Thin verdict/report metadata remains
 at `.build/r-636e-route/round-metadata/`; the next round can pass its
 `stock-loads.tsv` as callee-name hints without expanding old code.
+
+## Latest completed round: source context, 2026-10-06
+
+Pin `/workspaces/canonical/20261005-9acfc86b3/`: **981 roots / 105,863
+source trace events**, kernel `9acfc86b37cb0380423dd839b034a4c34e3bdbe9`,
+Linux 7.1.8, LLVM 18.1.3. Backends and cut are frozen at `859b5dff`;
+context authority is `2588850f`, with all three copied C++ source payloads
+matching that commit. Native metadata is `498d8caf`. The read-only native
+snapshot reuses U's first completed image, produced by recipe `badc3f17`;
+bridge sources and cohort match the backend recipe. Image SHA:
+`5eddfcaf493bb3f28857db619b6c917a7dd5fbf4ce995790c3d42ffe1fca3f16`.
+R ran no duplicate native Kbuild.
+
+The old extraction was interrupted by two container restarts. After resuming,
+C++ discovery using executable BTF alone emitted no context pairs, although
+four wrapper definitions and registrations existed in the image. The source
+BTF yielded two pairs. U's dual-BTF discovery now reads source effect tags
+and validates prototypes against executable BTF; it restores both pairs.
+The partial 229-outcome build was stopped before any stock load or guest.
+It is archived as a diagnostic, **not a completed baseline**.
+
+The completed cut was reused and all final forms were rebuilt with the
+corrected metadata. Prior 23 admissions supply name hints only: C++ selected
+63 edges from current source. No old ELF was promoted to current admission.
+Every successful final object was stock-loaded, then every admission was
+reloaded and substituted together through the native bindings.
+
+| Measurement | Result |
+| --- | ---: |
+| Built / all-object stock attempts | 755 / 755 |
+| Admitted / exact reloaded / bound together | 23 / 23 / 23 |
+| Exercised / clean running | 21 / 21 |
+| Compiled calls / counted native fallbacks | 5,323 / **0** |
+| BusyBox stdout identical / first divergence | yes / -1 |
+
+Both guests used real KVM, **four vCPUs / 2 GiB**, under the shared KVM
+flock. Both QEMU exits were zero, `F_GUEST_END` was present, composed guest
+exit was zero, and console recovery lists were empty. Uncalled
+`is_mergeable_anon_vma` and `tracefs_d_revalidate` are excluded from running.
+Counters include background/control activity; private export calls, native
+imports and trace share are unmeasured. This is one workload equality result,
+not general correctness or rollback proof.
+
+| First end-to-end stage | Functions |
+| --- | ---: |
+| Load | 730 |
+| Codegen | 143 |
+| Entry | 69 |
+| Running | 21 |
+| Extract | 11 |
+| Lower | 3 |
+| Resolve | 2 |
+| Workload: uncalled | 2 |
+
+Largest failures: native kfunc permission **246**, typed container bounds
+**116**, scalar dereference **73**; another **117** terminate with an
+instruction diagnostic that remains incompletely classified. Permission hubs
+are `_raw_spin_lock` (25), `kmem_cache_alloc_noprof` (10) and
+`_raw_spin_lock_irqsave` (8). Residual assembly rejects 39 roots at codegen,
+argument counts 37, BPF stack size 22 and `{cx}` output constraints 15.
+
+The restored context table is supplied to the C++ lowering pass, but LLVM's
+ELF relocation report finds **zero acquire/release wrapper references in
+all 755 emitted objects**. Metadata restoration has therefore produced
+**no measured admission or composed gain**. The remaining lock-call class
+needs a generic C++ lowering fix; no per-function source rewrite or verifier
+change was used.
+
+Previous R -> current: built **764 -> 755 (-9)**, admitted **23 -> 23 (0)**,
+clean composed **21 -> 21 (0)**. Cohort, image and backend recipe changed,
+so these observations are not a paired effect of context discovery. New
+admission `choose_new_asid` executes 66 compiled calls; former admission
+`ksoftirqd_should_run` is absent from this cohort.
+
+Every bound provider (all counted fallbacks zero):
+
+| Function | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 10 |
+| `__x64_sys_rseq` | 4 |
+| `arch_cpu_idle_exit` | 143 |
+| `can_vma_merge_left` | 30 |
+| `can_vma_merge_right` | 18 |
+| `choose_idle_cpu` | 35 |
+| `choose_new_asid` | 66 |
+| `d_op_flags` | 4 |
+| `fault_in_kernel_space` | 224 |
+| `inode_just_drop` | 4 |
+| `io_serial_in` | 602 |
+| `io_serial_out` | 3261 |
+| `irq_fpu_usable` | 1 |
+| `is_mergeable_anon_vma` | 0 |
+| `kernfs_active` | 32 |
+| `mm_free_global_asid` | 7 |
+| `name_to_int` | 2 |
+| `rcu_is_cpu_rrupt_from_idle` | 657 |
+| `reusable_anon_vma` | 14 |
+| `sigaction_compat_abi` | 19 |
+| `special_mapping_close` | 18 |
+| `tracefs_d_revalidate` | 0 |
+| `vruntime_eligible` | 172 |
+
+Eighteen host diagnostics pass, including lock exclusion/release, preservation
+of context registrations on native resume, and context metadata refresh
+without repeating a completed cut. Host tests are not execution evidence.
+`run_native_round.py --reuse-extraction` now exposes that continuation;
+`unified_cohort.py --phase context` invokes only the C++ metadata tool.
+
+Raw completed evidence: `results/r-unified-9ac-source-context-20261006.tar.gz`.
+SHA `310029833e769303fb2771cce7b8c792b089c9dae64467c9d167f4234881e0df`;
+34,472 file payloads and complete gzip stream verified. Objects: 755 files,
+201,362,474 compressed bytes; immutable units: 970 files, 1,837,619,804 bytes.
+Superseded partial diagnostic: `results/r-unified-9ac-context-20261005.tar.gz`
+(SHA `921d126b84818a81ed1e2ab320fec872f7b46a4dace701a6b1f0905e0679be3c`).
+Final objects and immutable units remain as compressed payload-verified
+archives under `.build/r-9ac-route/unified/`; large IR and images stay out
+of results. Thin reports and verdicts are in `.build/r-9ac-route/round-metadata/`.

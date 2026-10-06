@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Host diagnostic: resume must rebuild changed C++ context registrations."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import run_native_round as driver
+
+
+class NativeRoundResumeTest(unittest.TestCase):
+    def test_context_only_change_rebuilds_with_both_generated_includes(self):
+        self.resume(False)
+
+    def test_reuse_completed_cut_refreshes_context_without_extracting(self):
+        self.resume(True)
+
+    def resume(self, reuse_extraction):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            out = work / 'results'
+            compiler = work / 'compiler'
+            compiler.mkdir()
+            (compiler / 'revision.txt').write_text('host-diagnostic\n')
+            cfg = dict(entry_mode='typed-export', program_type='TRACING',
+                       entry_plugin=str(compiler / 'entry.so'),
+                       cut_authority='diagnostic-tool',
+                       lowering=dict(context_pairs='context.so'),
+                       canonical_manifest='diagnostic-manifest',
+                       load_command=['loader', '--image', 'diagnostic-image',
+                                     '--libbpf', 'diagnostic-library'])
+            (work / 'source-config.json').write_text(json.dumps(cfg))
+            (work / 'authority-bootstrap.inc').write_text('unchanged imports\n')
+            (work / 'context-bootstrap-defs.inc').write_text('previous definitions\n')
+            (work / 'context-bootstrap-ids.inc').write_text('previous IDs\n')
+            builds = []
+            phases = []
+
+            def option(command, flag):
+                return Path(command[command.index(flag) + 1])
+
+            def completed(command, **kwargs):
+                script = Path(command[4]).name
+                if script == 'prepare_native_runtime.py':
+                    option(command, '--output').write_text(json.dumps(cfg))
+                elif script == 'unified_cohort.py':
+                    phase = command[command.index('--phase') + 1]
+                    phases.append(phase)
+                    units = work / 'unified'
+                    if phase in ('extract', 'context'):
+                        (units / 'native-imports.inc').write_text('unchanged imports\n')
+                        (units / 'context-defs.inc').write_text('current definitions\n')
+                        (units / 'context-ids.inc').write_text('current IDs\n')
+                    elif phase == 'admit':
+                        (out / 'compiler-config.json').write_text(json.dumps(cfg))
+                        (out / 'load-summary.json').write_text(
+                            '{"accepted": 1, "load_attempted": 1}')
+                elif script == 'build_native_cohort.py':
+                    builds.append(command)
+                    self.assertEqual(option(command, '--context-defs').read_text(),
+                                     'current definitions\n')
+                    self.assertEqual(option(command, '--context-ids').read_text(),
+                                     'current IDs\n')
+                elif script == 'run_unified_load.py':
+                    composed = option(command, '--out')
+                    composed.mkdir()
+                    (composed / 'load-summary.json').write_text('{"running": 1}')
+                elif script == 'record-unified-round.py':
+                    report = option(command, '--out')
+                    report.mkdir()
+                    (report / 'summary.json').write_text(json.dumps(dict(
+                        first_stage_counts=dict(running=1), first_divergence=-1,
+                        trace_calls=None, native_imports=None)))
+                else:
+                    self.fail('unexpected subprocess: ' + script)
+                return subprocess.CompletedProcess(command, 0)
+
+            argv = ['native-round', '--config', 'unused.json', '--work', str(work),
+                    '--out', str(out), '--reuse-native-build']
+            if reuse_extraction:
+                argv.append('--reuse-extraction')
+            with patch('sys.argv', argv), patch.object(driver.subprocess, 'run',
+                                                       side_effect=completed):
+                driver.main()
+            self.assertEqual(len(builds), 1)
+            self.assertEqual(phases[:2], ['context' if reuse_extraction else 'extract'] * 2)
+
+
+if __name__ == '__main__':
+    unittest.main()

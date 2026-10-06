@@ -759,6 +759,34 @@ all-object load-attempt count as well as the admitted-object reload and
 composition counts. The report retains every root's first end-to-end stage.
 Python invokes compiler and loader commands; it derives no signature or code.
 
+When resuming with `--reuse-native-build`, both C++ context wrapper definitions
+and their kfunc registrations participate in native-image convergence. A
+context-only change rebuilds the image with both generated includes even when
+the ordinary import list is unchanged. This fixes a resume path that silently
+omitted context registrations; Python still only compares and passes files.
+
+For a completed cut on the same frozen source and native image, add
+`--reuse-extraction` together with `--native-build` or `--reuse-native-build`.
+The driver refreshes executable metadata, runs the C++ context discovery phase,
+then rebuilds every final object and performs fresh stock admission and
+composition. It reuses neither previous admission nor previous BPF objects.
+The authority tool must support the current `--effect-btf` interface. The
+standalone metadata phase is `unified_cohort.py --phase context`.
+
+The KVM runner holds `/workspaces/.agent-state/locks/kvm.lock` through
+`flock(2)` during each four-vCPU, 2 GiB guest. The native builder holds
+`kernel-build.lock` across its normal Kbuild commands. These locks interoperate
+with the coordinator's `flock` commands; the guest timeout starts after acquiring
+the lock. The BPF recipe uses at most four compile workers.
+
+Context effect declarations come from the frozen source BTF. Instrumentation
+and pahole can drop those tags from the executable BTF. C++ `cut-authority`
+therefore receives both images through `--effect-btf`, reads source annotations,
+and validates native prototypes against the executed image before emitting
+wrapper definitions and registrations. Runtime IDs and addresses still come
+from the executed image. The 9acf diagnostic found zero pairs from executable
+BTF alone and two pairs with source effects and matching native prototypes.
+
 The composed C driver reports the compiled and fallback counters it actually
 reads. It omits the executed-call denominator and native-import count because
 this runner does not collect them; the reporter preserves absent counters as
