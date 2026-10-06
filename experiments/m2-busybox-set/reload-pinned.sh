@@ -78,11 +78,20 @@ test -e "$root/dev/null" || mknod "$root/dev/null" c 1 3
 cp "$build" "$raw/build.tsv"
 sha256sum "$image" > "$raw/kernel-image.sha256"
 sha256sum "$root/f-load" > "$raw/loader.sha256"
-set +e
-timeout 900 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3072 \
+mkdir -p /workspaces/.agent-state/locks
+set -- flock /workspaces/.agent-state/locks/kvm.lock \
+  timeout 900 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2048 \
   -kernel "$image" -initrd "$work/initramfs.cpio.gz" \
   -append 'console=ttyS0 init=/init panic=-1 quiet loglevel=0 nokaslr' \
-  -nographic -no-reboot > "$raw/guest-wire.log" 2>&1
+  -nographic -no-reboot
+python3 - "$raw/guest-command.json" "$@" <<'PY'
+import json
+from pathlib import Path
+import sys
+Path(sys.argv[1]).write_text(json.dumps(sys.argv[2:], indent=2) + '\n')
+PY
+set +e
+"$@" > "$raw/guest-wire.log" 2>&1
 status=$?
 set -e
 printf '%s\n' "$status" > "$raw/qemu-exit.txt"

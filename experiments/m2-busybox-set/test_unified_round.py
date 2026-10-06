@@ -28,6 +28,16 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_prototype_mismatch_hubs_count_first_failure_roots(self):
+        detail = ("libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': "
+                  "func_proto [801] incompatible with vmlinux [15615]")
+        rows = [dict(row(name, "resolve", "extern_btf_type_mismatch"), detail=detail)
+                for name in ("caller_a", "caller_b", "caller_a")]
+        rows.append(dict(row("earlier_failure", "codegen", "bpf_stack_limit"), detail=detail))
+        self.assertEqual(REPORT["load_import_hubs"](rows), [
+            {"callee": "acpi_thermal_zone_device_hot", "functions": 2,
+             "failure": "extern_btf_type_mismatch"}])
+
     def test_same_kernel_and_size_cohorts_keep_separate_archives(self):
         archive = runpy.run_path(str(Path(__file__).with_name('repin-cohort.py')))['archive_previous']
         with tempfile.TemporaryDirectory() as directory:

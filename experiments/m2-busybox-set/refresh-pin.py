@@ -10,6 +10,12 @@ import subprocess
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
+BUILD_LOCK = Path('/workspaces/.agent-state/locks/kernel-build.lock')
+
+
+def locked(argv):
+    BUILD_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    return ['flock', BUILD_LOCK, *argv]
 
 
 def run(argv, log, cwd=None):
@@ -79,6 +85,8 @@ def main():
     parser.add_argument('--force-native-link', action='store_true',
                         help='regenerate native BTF after changing the pahole encoder')
     args = parser.parse_args()
+    if not 1 <= args.jobs <= 4:
+        parser.error('--jobs must be between 1 and 4')
     work, pin, raw = args.work.resolve(), args.pin.resolve(), args.out.resolve()
     pin.mkdir(parents=True, exist_ok=True)
     raw.mkdir(parents=True, exist_ok=True)
@@ -108,15 +116,16 @@ def main():
     make = ['nice', '-n', '10', 'make', '-C', source, f'O={build}', 'LLVM=1',
             'PAHOLE=' + str(ROOT / 'scripts/pahole-globals.sh'),
             'LD=' + args.linker]
-    run([*make, 'olddefconfig'], raw / 'config.log')
-    run([*make, f'-j{args.jobs}', 'bzImage'], raw / 'build.log')
+    run(locked([*make, 'olddefconfig']), raw / 'config.log')
+    run(locked([*make, f'-j{args.jobs}', 'bzImage']), raw / 'build.log')
 
     # Replay the upstream LTO link solely to retain its optimized IR.
     command = saved_command(build / '.vmlinux.o.cmd')
     command.insert(1, '--save-temps')
     linked = work / 'lto-vmlinux.o'
     command[command.index('-o') + 1] = str(linked)
-    (raw / 'lto-link-command.txt').write_text(shlex.join(command) + '\n')
+    command = locked(command)
+    (raw / 'lto-link-command.txt').write_text(shlex.join(map(str, command)) + '\n')
     run(command, raw / 'lto-link.log', build)
     optimized = sorted(work.glob('lto-vmlinux.o.*.opt.bc'))
     if len(optimized) != 1:
@@ -140,6 +149,7 @@ def main():
                'vmlinux.o', '.vmlinux.export.o', 'init/version-timestamp.o',
                '--no-whole-archive', '--start-group', '--end-group',
                symbols.with_suffix('.kallsyms.o'), '.tmp_vmlinux1.btf.o']
+    command = locked(command)
     (raw / 'map-link-command.txt').write_text(shlex.join(map(str, command)) + '\n')
     run(command, raw / 'map-link.log', build)
     native_map = subprocess.check_output(['llvm-nm', '-n', str(replay)])

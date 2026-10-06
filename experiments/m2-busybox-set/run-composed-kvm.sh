@@ -60,7 +60,10 @@ mknod "$work/root/dev/null" c 1 3
 	gzip -1 > "$work/initramfs.gz"
 sha256sum "$image" > "$out/kernel-image.sha256"
 sha256sum "$libbpf" > "$out/libbpf.sha256"
-qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 3072M \
+mkdir -p /workspaces/.agent-state/locks
+exec 9>/workspaces/.agent-state/locks/kvm.lock
+flock 9
+qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2G \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x01 \
 	-kernel "$image" -initrd "$work/initramfs.gz" \
 	-append "console=ttyS0 panic=-1 init=/init ${COMPOSED_KERNEL_ARGS:-}" \

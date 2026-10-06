@@ -1,4 +1,93 @@
-# Current canonical input handoff: 9acfc86b3 / current L1 context and aggregate entry
+# Current canonical input handoff: a40256544 / two-register native results
+
+R/I/S/P/U/Q/V/LK: use **`/workspaces/canonical/20261005-a40256544/`**.
+Committed kernel `a402565446f4d06a38165f0a8487f0b2f9a56fc5`, stock Linux7.1.8,
+LLVM18.1.3. Built Oct5 and measured Oct6; the directory retains its build date.
+**1,017 exact executed roots /106,409 events**, four-vCPU/2GiB real KVM;
+CPU events25,975/11,513/7,386/61,535,zero unmatched/drop/overrun.
+Image SHA86433a18a36d065125d4c1dc6d4c0b177e49e8edf08737e6ed70d3e4bb9173f0.
+The published canonical.json/table and all twelve referenced asset hashes were
+checked against PVC bytes. Previous981 cohort is archived in cohorts/.
+
+The pin retains image,optimized linked IR,full native linker map,ELF/BTF/config,
+System.map,actual features,native symbols,BTF functions,service/operation IDs,
+cohort,compiler table,libbpf and encoder dependencies. Native BTF contains9,517
+VARs/ten DATASECs/20,539 FUNCs/376 DECL_TAGs. Metadata plugin498d8caf retains
+ten scalar declarations,122 aggregate declarations and58 narrowed definitions.
+Current fault/lease/context/pointer-result/aggregate-entry and two-register
+integer result services are included. Actual IDs:fault32989,typed enter38866,
+exit38871,context export38850/free38851,pointer result32990. Read each composed
+variant's own IDs and addresses. The minimal pin has no cohort-specific native
+import authority/context wrappers; generate the instrumented variant from the
+frozen C++ recipe for composition. No M2 submodule/verifier changes.
+
+## Current-pin reload and canonical projection
+
+All764 latest completed R objects were recovered unchanged from its final
+object archive; producer compiler1b1817c1/source990/kernel636e. Full stock reload
+on a402 gives **24 admitted /three BTF-resolution /737 verifier-load**.
+Resolution:__end_rodata/__per_cpu_start missingVAR;pcpu_block_refresh_hint
+missingFUNC. Fault-name failures0. Permission232/container114/instruction at
+verifier-log end112/scalar dereference65;kernel BTF ID not FUNC39. The latter
+is a real frozen-object/current-image incompatibility,not permission success.
+The locked four-vCPU/2GiB run reaches F_GUEST_END,QEMU0,all764 cases;it matches
+the earlier3GiB run on every first outcome. No composition on a402 is claimed.
+
+Projection onto current1,017 selects986 source roots,excludes4 and leaves31
+unbuilt. It gives761 emitted/23 admitted:load735/codegen143/entry69/resolve3/
+extract11/lower2/pending_build31/pending_substitute23. Native permission231;
+hubs:_raw_spin_lock23,kmem_cache_alloc_noprof10,irqsave6,static-call import5.
+This reuses final objects;it is not a matching-source rebuild. Excluded roots:
+do_softirq,ksoftirqd_should_run,rcu_accelerate_cbs_unlocked,rcu_watching_snap_save.
+Full missing names and outcomes are in bounded/projection/summary.json and TSV.
+Rebuild using current canonical.json and linked-ir.bc before claiming a current
+cohort compiled/admitted/composed result.
+
+## Latest completed composed oracle and paired movement
+
+Independent replay of R's recorded final990 round:764 compiled/23 admitted
+and bound together/**21 clean running**,5,242 compiled calls,zero fallbacks,
+BusyBox output identical,divergence-1. Both actual guest logs complete/QEMU0.
+Uncalled is_mergeable_anon_vma/tracefs_d_revalidate are excluded from running.
+Compared against completed M2 d3d7c33a round on identical990 cohort/native image
+SHAae10764a05ba4f7217dfed3beefbe6d4ad6782f4418b9cb4aa1a4e36d945638c:
+compiled763→764(+alloc_pid),admitted21→23,clean20→21. Twenty-seven first outcomes
+change;no pending comparison. Clean can_vma_merge_left/right gained while
+is_mergeable_anon_vma became uncalled. Compiler recipe bundle differs;do not
+attribute the whole gain to one pass. Source-body proof is required in every
+admission;recorded composition consumes those same objects,not test probes.
+Call share/native-import call totals remain unmeasured.
+First stages:load739/codegen144/entry69/extract11/lower2/resolve2/workload2.
+Leading load failures:permission244/container119/instruction-at-end118/scalar71.
+Hubs:spinlock25/kmemcache11/irqsave8/static-call5. Arena compat isolates,not verifies.
+
+## Reporting fix, memory limits and retained evidence
+
+Import-hub reporting now recognizes prototype-incompatibility diagnostics.
+Actual old M2 replay restores21 lost hub roots:acpi_thermal_zone_device_hot12,
+bad_inode_permission4,bad_inode_set_acl3,anon_inode_setattr1,bad_inode_getattr1.
+Compiler/admission/running delta from the reporting change is0/0/0;55 tests pass.
+Removed generator snapshot0/82;no deleted Python restored,copied or called.
+Only archived data/logs were recovered after restart,never generator files.
+
+Future M2 native build and both link replays hold shared
+/workspaces/.agent-state/locks/kernel-build.lock;make jobs must be1–4.
+All M2 KVM launchers and feature capture hold shared kvm.lock with≤2GiB RAM.
+The bounded stock reload verifies this envelope with the actual saved argv;
+the original native build,feature capture and initial stock reload preceded
+the new memory rules. No retrospective locked-build claim is made.
+Only one active private Kbuild variant remains;final objects and completed
+raw output are compressed,guest/current-object copies retired. Native assets
+remain on PVC,large code/image data are absent from raw results.
+
+Raw `results/m2-repin-a402-20261006.tar.gz` contains native build/LTO/map logs,
+trace/cohort,features,producer inputs and stock/composed guest logs,paired
+outcomes,initial and bounded reloads,tests and asset verification. Its recovered
+Oct5 inputs are documented in continuation.json;partial Oct5 archive remains.
+Next:matching1,017 rebuild through current C++ pipeline and all-admissions
+composed KVM under the shared locks. Checkpoint/projection is not running.
+
+# Previous canonical input handoff: 9acfc86b3 / current L1 context and aggregate entry
 
 R/I/S/P/U/Q/V/LK: use `/workspaces/canonical/20261005-9acfc86b3/`, committed
 kernel9acfc86b37cb0380423dd839b034a4c34e3bdbe9,stock Linux7.1.8,

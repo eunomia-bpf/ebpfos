@@ -195,7 +195,8 @@ def load_import_hubs(outcomes):
     for row in outcomes:
         if row["first_failure_stage"] not in ("resolve", "load"):
             continue
-        target = re.search(r"libbpf: extern \((?:func|var) ksym\) '([^']+)': not found|"
+        target = re.search(r"libbpf: extern \((?:func|var) ksym\) '([^']+)': "
+                           r"(?:not found|[^\n]*incompatible)|"
                            r"calling kernel function (\w+) is not allowed", row["detail"])
         if target:
             key = (target[1] or target[2], row["first_failure"])
