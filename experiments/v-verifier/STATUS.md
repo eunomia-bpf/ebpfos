@@ -1,5 +1,20 @@
 # Verifier rejection lane, 2026-10-06
 
+## Design phase: actual source return views (2026-10-06)
+
+The pilot-only C++ frontend pass carries actual struct-pointer call results
+through ordinary inlining. The existing BTF consumer recovers both enclosing
+reads. `pid_delete_dentry` moves from negative-offset rejection to stock
+admission and **37 compiled calls / zero fallbacks / native-equal output** in
+four-vCPU KVM. `memfd_check_seals_mmap` still fails on native `shmem_mapping`;
+its calls remain native. The paired container threshold is not met. All six
+type designs remain written; other unproven subsets are unchanged.
+[Report](SOURCE-RETURN-CONTAINER-PILOTS.md),
+[outcomes](source-return-container-pilots-2d3e88d-20261006.tsv).
+
+**End counts: control 0 accepted, classes (a)/(b)/(c) 1/0/1;
+typed 1 accepted / 1 running, classes 0/0/1. No whole-cohort count or rollout.**
+
 ## Design phase: native-list predicate pilots (2026-10-06)
 
 `is_mergeable_anon_vma` and `reusable_anon_vma` pass their complete read/list

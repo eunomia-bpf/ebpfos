@@ -95,3 +95,39 @@ The [report](../../experiments/v-verifier/LIST-PREDICATE-PILOTS.md) retains
 the initial failed bindings, the generic Kbuild cache repair and both
 workloads. `pid_delete_dentry` and `insert_vmap_area` remain failed container
 diagnostics from the preceding step; their full design is still unproven.
+
+## Preserving actual source return values before inlining
+
+The pilot-only C++ pass `ebpfos-source-return-types` runs at the native
+frontend's pipeline start. For a direct LLVM call whose source prototype
+returns a complete struct pointer, it carries that **call's actual SSA result**
+as a caller-scoped artificial `llvm.dbg.value` with the source return type.
+Ordinary inlining and address simplification can then preserve the view as
+an offset expression. Caller scope matters: a view in the callee's return
+scope is discarded by ordinary dead-debug elimination once that scope ends.
+Existing retained parameter/local nodes are merged, never replaced.
+
+The producer adds no executable instructions, casts, pointer trust or BTF
+numeric IDs. The late C++ container consumer still requires the actual-image
+BTF storage graph, a typed native child root, and an exact constant embedded
+member path before emitting a read-only cast. This binds an actual source
+value to its declared type; it does not guess from the lexical scope of an
+unrelated instruction. Stores, returned raw addresses, guards and sentinel
+comparisons retain their original operands.
+
+Missing/incomplete DI, indirect calls, non-struct returns, non-default
+address spaces and helpers already inlined before this pass remain limits.
+Clang's early treatment of `always_inline` can erase a return before the
+pipeline starts. A captured type proves neither allocation nor lifetime;
+caller/source contracts must still provide those, and nullable/sentinel
+paths must still be guarded. No RCU, per-CPU, writable or reference authority
+is carried by this debug view. Whole-function KVM pilots determine whether
+all other idioms are handled before any rollout.
+
+The [return-view pilots](../../experiments/v-verifier/SOURCE-RETURN-CONTAINER-PILOTS.md)
+recover one enclosing read in each of `pid_delete_dentry` and
+`memfd_check_seals_mmap`. The first moves from a stock negative-offset rejection
+to admission and **37 in-place compiled calls / zero fallbacks / native-equal
+output** in four-vCPU KVM. The second still fails on the native
+`shmem_mapping` call. **1 admitted / 1 running of two** does not meet the paired
+container proof threshold. This is no traversal, write or lifetime proof.

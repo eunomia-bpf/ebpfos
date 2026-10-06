@@ -68,7 +68,8 @@ def main():
     with Path(cfg['cohort']).open() as stream:
         names = [row['function'] for row in csv.DictReader(stream, delimiter='\t')]
     cohort.write_text(''.join(name + '\n' for name in names))
-    plugins = [cfg['entry_plugin'], str(Path(cfg['entry_plugin']).parent / 'route_binding.so'),
+    plugins = [*cfg.get('native_pass_plugins', []), cfg['entry_plugin'],
+               str(Path(cfg['entry_plugin']).parent / 'route_binding.so'),
                str(args.registry_plugin.resolve())]
     flags = ' '.join('-fpass-plugin=' + plugin for plugin in plugins)
     # These pass inputs are read through the environment, outside clang's
@@ -82,8 +83,9 @@ def main():
     key = hashlib.sha256()
     for path in inputs:
         key.update(hashlib.sha256(path.read_bytes()).digest())
+    key.update(json.dumps(cfg.get('native_pass_env', {}), sort_keys=True).encode())
     flags += ' -DEBPFOS_NATIVE_PASS_INPUTS=' + key.hexdigest()
-    env = {**native_metadata_environment(cfg),
+    env = {**native_metadata_environment(cfg), **cfg.get('native_pass_env', {}),
            'EBPFOS_ROUTE_EMIT': '1', 'EBPFOS_ROUTE_TYPED_NATIVE': '1',
            'EBPFOS_ROUTE_COHORT': str(cohort), 'EBPFOS_ROUTE_BTF': cfg['btf'],
            'EBPFOS_ROUTE_RUNTIME_BTF': cfg['btf'],
