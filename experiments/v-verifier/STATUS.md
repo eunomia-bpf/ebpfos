@@ -1742,3 +1742,20 @@ No compiler rule or verifier-admission change is claimed by this audit.
 The existing 254 BPF / 97 verifier admissions / four composed KVM functions
 remain the measured baseline. Arena compat isolation is not verification;
 synthetic-entry admission is not live component execution.
+
+## Native storage read consumer (2026-10-06)
+
+The C++ LLVM trial types 489 reads in 133 cuts but gains no admissions;
+`89d9b53a` retains it as an experiment, with product-pass edits removed.
+Seventeen LLVM/libbpf fixtures pass. Fresh stock KVM on R's frozen 1,062-root
+matching image admits **21/791**, classes **205/46/519**, with no verdict change;
+21 bind, 18 run clean, **6,324 compiled calls / zero fallbacks**, output equal
+to native. None of the admitted objects has a rewritten read. Original
+1,031-cohort exact-object reload remains **9/784**, classes **24/17/734**.
+The original form audit is clean; the older frozen matching recipe retains
+one private invalid terminal also present in its recorded control, with no
+`KF_NORETURN` exemption. See [the report](BTF-STORAGE-READS.md) and
+[complete comparison](btf-storage-reads-20261006.tsv).
+Raw: `results/v-btf-storage-reads-20261006.tar.gz`.
+**End counts: original 9 accepted (24/17/734); frozen matching 21 accepted
+(205/46/519); 18 clean composed, V gain 0.**
