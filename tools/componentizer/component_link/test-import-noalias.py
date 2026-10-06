@@ -24,7 +24,7 @@ const char lk_license[] __attribute__((section("license"),used)) = "GPL";
 '''
 REPLACEMENT = '''
 volatile unsigned long imported_calls;
-__attribute__((noinline)) long *imported(long *x) { ++imported_calls; return x; }
+__attribute__((noinline,section(".text"))) long *imported(long *x) { ++imported_calls; return x; }
 '''
 NATIVE = '''
 volatile unsigned long imported_calls;
@@ -137,9 +137,20 @@ def main():
         assert all(emitted[name][0]['prototype'] == functions[name][0]['prototype']
                    for name in names), emitted
     # The pending import boundary cannot be made static to hide pointer returns.
+    # Its .text provider definition replaces the declaration's metadata, so
+    # this control must honor the component contract on the incoming call.
+    if args.before:
+        accepted = run(args.before.resolve(), '--input', work / 'after-cut-final.bc',
+                       '--caller-context-retry', 'imported', '--out', work / 'before-boundary-retry.bc')
+        assert json.loads(accepted.stdout)['policy'] == 'static'
     refused = run(args.linker.resolve(), '--input', work / 'after-cut-final.bc',
                   '--caller-context-retry', 'imported', '--out', work / 'refused.bc', ok=False)
     assert refused.returncode and 'not an entry or import' in refused.stderr, refused.stderr
+    # The ordinary wrapper remains eligible for caller-context verification.
+    run(args.linker.resolve(), '--input', work / 'after-cut-final.bc',
+        '--caller-context-retry', 'middle', '--out', work / 'middle-static.bc')
+    run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'middle-static.bc',
+        '-o', out / 'middle-static.o')
     shutil.copy2(out / 'after-cut.o', out / 'linked.o')
     (out / 'inventory.tsv').write_text('function\nroot\nfirst\nmiddle\nimported\n')
     (out / 'test-returns.tsv').write_text('root 18\n')

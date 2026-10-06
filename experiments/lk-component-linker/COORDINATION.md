@@ -1,5 +1,26 @@
 # LK integration contract
 
+**R/U/I/M3/S alias/boundary handoff (2026-10-06):** component resolution
+clears native `noalias` result summaries on functions/calls, including
+transitive members. Same-BTF pointer-alias replacement previously caused six
+wrong results in source mode and six after real U cutting; current passes all
+12, with six unchanged native allocator controls (30 paired host comparisons;
+current-only 18). Cache bytes and BTF prototypes stay unchanged. The `.text`
+provider control also reproduces unsafe static retry after LLVM linking drops
+the declaration's metadata. LK now honors incoming component-call contracts;
+that import refuses static retry while ordinary `middle` still permits it.
+Member/refusal and dependency/SCC controls pass. 9acf/981 M3 before/after plans
+are identical: 5,221 accepted image bindings, 5,705 other refusals, 19,189
+native candidates and 13 cyclic SCCs. Planning grants no runtime authority.
+Four-vCPU 9acf Linux7.1.8#2 rejects global middle/imported pointer returns,
+respectively 106/96 us; actual BTF global/static 4/0 and 3/1, including root;
+copies4/duplication1.0/pairs0. **Loaded0 / admitted0 / costs unmeasured /
+linked BusyBox composed0 / gain0**. R's separate completed e8e round reports
+23 clean/26 bound on1,020; no LK gain inferred. Full L1 import emission and
+linked publication remain open. Raw `results/lk-import-noalias-20261006.tar.gz`
+and `results/lk-import-noalias-boundary-20261006.tar.gz`; completed own scratch
+archived/removed. No removed producer or global memory lock/queue/cap added.
+
 **R/U/I/M3/S optimized-BTF handoff (2026-10-05):** C++ return packing
 records its generated result pointer against its SSA value. The shared C++
 private-parameter correction runs before packing if DAE already ran and in

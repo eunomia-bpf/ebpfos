@@ -210,7 +210,10 @@ static void discardNativePurity(Module &module) {
     // not promise that a replacement result is non-NULL, aligned or readable.
     // Dereferenceable also implies non-NULL in the native address space;
     // clearing only NonNull lets LLVM infer it again on transitive members.
-    for (auto kind : {Attribute::NonNull, Attribute::Alignment,
+    // A native allocator's noalias result is likewise not a BTF promise.
+    // A replacement can return an existing argument; retaining noalias lets
+    // LLVM discard loads after writes through that result.
+    for (auto kind : {Attribute::NoAlias, Attribute::NonNull, Attribute::Alignment,
                       Attribute::Dereferenceable, Attribute::DereferenceableOrNull})
       function.removeRetAttr(kind);
     for (Instruction &instruction : instructions(function))
@@ -222,7 +225,7 @@ static void discardNativePurity(Module &module) {
           call->removeFnAttr(kind);
         for (unsigned i = 0; i < call->arg_size(); ++i)
           call->removeParamAttr(i, Attribute::Returned);
-        for (auto kind : {Attribute::NonNull, Attribute::Alignment,
+        for (auto kind : {Attribute::NoAlias, Attribute::NonNull, Attribute::Alignment,
                           Attribute::Dereferenceable, Attribute::DereferenceableOrNull})
           call->removeRetAttr(kind);
       }
@@ -1985,11 +1988,21 @@ static int retryCallerContext(const char *program) {
   auto module = parseIRFile(Input, error, context);
   if (!module) { error.print(program, errs()); return 1; }
   auto *member = module->getFunction(CallerContextRetry);
+  bool importBoundary = member && member->getMetadata("ebpfos.component.import");
+  // Linking a provider definition can replace a declaration's function
+  // metadata, while its callers still carry the resolved component contract.
+  // Such an export remains a global boundary even when its body is present.
+  for (Function &function : *module)
+    for (Instruction &instruction : instructions(function))
+      if (auto *call = dyn_cast<CallBase>(&instruction))
+        if (call->getMetadata("ebpfos.component.import") &&
+            call->getCalledOperand()->stripPointerCasts() == member)
+          importBoundary = true;
   // Actual program roots and typed exports must retain their checked global
   // boundaries. This mode only changes an existing global .text subprogram;
   // it cannot create a body, grant pointer trust or alter native authority.
   if (!member || member->isDeclaration() || member->hasLocalLinkage() ||
-      member->getSection() != ".text" || entryRecord(*member) ||
+      member->getSection() != ".text" || entryRecord(*member) || importBoundary ||
       member->getMetadata("ebpfos.route.admission")) {
     errs() << "caller-context retry requires a global member, not an entry or import: "
            << CallerContextRetry << '\n'; return 1;

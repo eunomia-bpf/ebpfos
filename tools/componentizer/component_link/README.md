@@ -596,6 +596,19 @@ attribute inference controls check nullable replacements and unchanged native
 behavior. Its KVM artifacts preserve pointer-return BTF; global pointer
 returns still reject, and an import boundary cannot be retried as static.
 ABI attributes, component contracts and counted-native inventories are preserved.
+The linker also discards native `noalias` return summaries on functions and
+call sites when a component import resolves. BTF does not promise fresh
+allocation storage: a same-signature replacement can return an argument, so
+the caller must observe writes through that result. Native-only modules keep
+their original summaries. `test-import-noalias.py` accepts the same
+tool/work/output arguments, with an optional `--before` control. It checks
+actual source/U-cut replacement results, native allocator behavior, BTF
+prototypes and unchanged caches. Its provider link is a diagnostic only.
+Caller-context retries also inspect incoming calls' component contracts;
+LLVM linking can replace declaration metadata with a provider definition.
+A supplied `.text` body does not turn that import into a private member.
+The ordinary wrapper can retry as static, while the imported pointer-return
+boundary stays global and faces the stock verifier's rejection.
 
 P's resumable-loop or source-caller lowering may remove a source member's ordinary-call ABI and
 retain its implementation only behind its compiled entry. Its C++ producer marks

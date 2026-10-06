@@ -1,5 +1,53 @@
-# LK component linker status (2026-10-05)
+# LK component linker status (2026-10-06)
 
+
+## Preserve alias semantics and imported boundaries (2026-10-06)
+
+The C++ linker now discards native `noalias` return summaries on definitions
+and calls when resolving a replaceable import. A same-BTF provider can return
+an existing argument instead of fresh allocation storage. Previously both
+source and actual U-cut callers executed the replacement but ignored its
+write through that alias: **six wrong results per mode**. Current results
+match all twelve replacements; six native-only allocator results stay
+unchanged. **30 paired host comparisons**, current-only 18, unchanged caches
+and emitted BTF prototypes pass. Returned/non-NULL and member-retry controls
+also pass. The host aggregate invokes the regression; no full aggregate rerun
+is claimed. No kernel, verifier, authority or source-body rewrite.
+
+The regression exposed a second bypass: a provider definition with section
+`.text` replaces its declaration's function metadata, letting the old
+`--caller-context-retry` make that pending component import static. Current
+retry checks the contract on the incoming call and refuses it. Ordinary
+member `middle` still retries; program roots and typed exports remain
+protected. Collection/refusal and dependency/SCC tests pass. The actual
+9acf/981 M3 plan remains byte-identical before/after: 323 uniquely assigned,
+241 ambiguous, 417 unassigned, 107 component candidates; 5,221 accepted image
+bindings, 5,705 other refusals, 19,189 counted-native candidates, 13 cyclic
+SCCs. These are planning counts, not admissions or executed bindings.
+
+Four-vCPU canonical **Linux 7.1.8 #2**, LLVM **18.1.3**, libbpf **v1.8**,
+flags **0**, image
+`85214f724cd247f6d1e7665d8f42b52f6cd7faf15d18febbee9b6833ca157dae`:
+stock verification rejects the ordinary global `middle` pointer result
+(**106 us**). A linkage-only middle retry exposes the imported global
+pointer result (**96 us**), which is deliberately retained. Both objects
+have one program/four source functions; actual BTF policies **global/static
+4/0 and 3/1**, including one global program root. Copies four,
+**duplication 1.0**, **scope pairs 0**. **0 programs loaded / 0 functions
+admitted / no execution**. The earlier raw global trial also rejected (344
+us); all failures remain. The late provider is an ordinary diagnostic link,
+not an installed L1 import, so no dynamic-composition result is credited.
+
+**Programs loaded 0 / admitted functions 0 / intra- and cross-component call
+costs unmeasured / linked BusyBox composed 0 / BusyBox gain 0.** R separately
+reports 23 clean running/26 bound on its completed 1,020/e8e round; these
+changes were not measured in that run. Its current largest precise cluster
+is native permission (293); no ELF-open/BTF-resolution barrier remains there.
+General non-sleepable L1 import emission/full linked publication remain open.
+Raw `results/lk-import-noalias-20261006.tar.gz` and
+`results/lk-import-noalias-boundary-20261006.tar.gz`; own completed scratch
+removed after archiving. No deleted producer restored or called. LK adds no
+global memory lock, queue or cap; existing LK locks only protect reused output.
 
 ## Keep optimized private signatures accurate in emitted BTF (2026-10-05)
 
