@@ -88,6 +88,10 @@ def prepare(args):
                    'plan/loop_iterators.h', 'function_route/route_btf.h',
                    'function_route/route_result_types.h', 'component_link/subprograms.h'):
         copy('tools/componentizer/' + source, Path(source).name)
+    graph_header = 'tools/componentizer/plan/loop_graph_steps.h'
+    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + graph_header],
+                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        copy(graph_header, 'loop_graph_steps.h')
     section_header = 'tools/componentizer/imports/native_section.h'
     if subprocess.run(['git', 'cat-file', '-e', revision + ':' + section_header],
                       cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:

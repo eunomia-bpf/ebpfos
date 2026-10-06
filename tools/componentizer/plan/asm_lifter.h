@@ -1711,7 +1711,38 @@ static bool liftMemoryBitTest(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+// PAUSE is a spin-wait hint, not a memory-ordering instruction. Retain its
+// compiler side effect, without an opaque native call in a resumable loop.
+static bool liftPause(CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !call->getType()->isVoidTy() ||
+      !call->arg_empty()) return false;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type != InlineAsm::isClobber || constraint.Codes.size() != 1)
+      return false;
+    StringRef code = constraint.Codes.front();
+    if (code != "{memory}" && code != "{dirflag}" && code != "{fpsr}" &&
+        code != "{flags}" && code != "{cc}") return false;
+  }
+  std::string expanded;
+  if (!expand(assembly->getAsmString(), {}, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!parse(expanded, instructions, registers, opcodes, {}, true) ||
+      instructions.empty()) return false;
+  for (const MCInst &instruction : instructions)
+    if (opcodes->getName(instruction.getOpcode()) != "PAUSE" ||
+        instruction.getFlags() || instruction.getNumOperands()) return false;
+  IRBuilder<> builder(call);
+  builder.SetCurrentDebugLocation(call->getDebugLoc());
+  builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
+                                   "", "~{memory}", true));
+  call->eraseFromParent();
+  return true;
+}
+
 static bool lift(CallBase *call, InlineAsm *assembly) {
+  if (liftPause(call, assembly)) return true;
   if (liftUserRead(call, assembly)) return true;
   if (liftDeadLea(call, assembly)) return true;
   if (liftWideMultiply(call, assembly)) return true;

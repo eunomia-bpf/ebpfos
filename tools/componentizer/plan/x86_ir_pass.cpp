@@ -1482,12 +1482,10 @@ struct Lower : PassInfoMixin<Lower> {
             builder.CreateCall(effect);
             call->eraseFromParent(); ++changed; continue;
           }
-          if ((rule == "kop_compiler_barrier" || rule == "kop_pause") &&
+          if (rule == "kop_compiler_barrier" &&
               isa<CallInst>(call) &&
               barrierBtfId && call->arg_empty() && call->getType()->isVoidTy()) {
-            uint64_t payload = rule == "kop_pause" ?
-                (uint64_t(barrierBtfId) << 8) | 2 : barrierBtfId;
-            emitKoperation(builder, barrierBtfId, payload, {}, 64);
+            emitKoperation(builder, barrierBtfId, barrierBtfId, {}, 64);
             call->eraseFromParent(); ++changed; continue;
           } else if (rule == "kop_load32" && isa<CallInst>(call) &&
                      load32BtfId && call->arg_size() == 1 &&

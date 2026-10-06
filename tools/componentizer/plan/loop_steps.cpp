@@ -13,8 +13,10 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/SSAUpdater.h"
+#include "llvm/Transforms/Utils/PromoteMemToReg.h"
 #include <cstdlib>
 #include <optional>
+#include <functional>
 #include "loop_iterators.h"
 
 using namespace llvm;
@@ -432,6 +434,8 @@ bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
   return true;
 }
 
+#include "loop_graph_steps.h"
+
 void guardEntryReturn(Function &function, CallInst &call) {
   // The continuation flag is private to this linked root/entry pair. It is
   // never a native ABI argument, and no yielded source result is published.
@@ -622,18 +626,20 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
         return PreservedAnalyses::none();
       }
       auto &loops = functions.getResult<LoopAnalysis>(function);
-      if (std::distance(loops.begin(), loops.end()) != 1 ||
-          !(*loops.begin())->getSubLoops().empty()) return PreservedAnalyses::all();
-      Loop &loop = **loops.begin();
+      if (loops.empty()) return PreservedAnalyses::all();
       auto &evolution = functions.getResult<ScalarEvolutionAnalysis>(function);
-      if (!isa<SCEVCouldNotCompute>(evolution.getBackedgeTakenCount(&loop)) &&
+      bool single = std::distance(loops.begin(), loops.end()) == 1 &&
+                    (*loops.begin())->getSubLoops().empty();
+      Loop &loop = **loops.begin();
+      if (single && !isa<SCEVCouldNotCompute>(evolution.getBackedgeTakenCount(&loop)) &&
           loop_iterators::iteratorBound(loop, evolution))
         return PreservedAnalyses::all(); // Representable bounds use iterators.
       // A finite trip count can exceed the iterator's supported span.
       // Checkpoint it without changing the source predicate or cutting off
       // iterations.
       auto &dominators = functions.getResult<DominatorTreeAnalysis>(function);
-      if (checkpoint(function, loop, dominators)) {
+      if ((single && checkpoint(function, loop, dominators)) ||
+          graph_steps::checkpoint(function, loops, dominators)) {
         changed = true;
         functions.invalidate(function, PreservedAnalyses::none());
         if (entryCall) {
