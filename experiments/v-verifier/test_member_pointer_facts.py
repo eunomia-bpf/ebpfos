@@ -80,13 +80,15 @@ def main():
   generator=random.Random(6531)
   for _ in range(2000):
    parents=[Parent(123,Node(None,None,None,321),generator.getrandbits(64)) for i in range(generator.randrange(1,8))]
-   for i in range(len(parents)-1):parents[i].node.next=parents[i].node.right=ctypes.addressof(parents[i+1])+Parent.node.offset
+   for i,parent in enumerate(parents):
+    if i+1<len(parents):parent.node.next=ctypes.addressof(parents[i+1])+Parent.node.offset
+    if i+2<len(parents):parent.node.right=ctypes.addressof(parents[i+2])+Parent.node.offset
    holder=ctypes.c_void_p(ctypes.addressof(parents[0])+Parent.node.offset);n=generator.randrange(0,10)
-   want=sum(p.tail for p in parents[:n])&((1<<64)-1)
    for lib in libraries:
     for pick in [0,1]:
+     step=1 if pick else 2;want=sum(p.tail for p in parents[::step][:n])&((1<<64)-1)
      assert lib.offset_read(ctypes.byref(holder),n,pick)==lib.scaled_read(ctypes.byref(holder),n,pick)==want
-     assert lib.finite_read(ctypes.byref(holder),pick)==(parents[1].tail if len(parents)>1 else 0)
-    empty=ctypes.c_void_p(None);assert lib.offset_read(ctypes.byref(empty),n,0)==0
-  print('finite field-index PHIs/selects and scaling proved; unknown, differing, scalar, partial, negative, overflow and cyclic choices excluded; guards preserved; idempotent; 2000 native differential chains PASS; host diagnostic only')
+     assert lib.finite_read(ctypes.byref(holder),pick)==(parents[step].tail if len(parents)>step else 0)
+    empty=ctypes.c_void_p(None);assert lib.offset_read(ctypes.byref(empty),n,0)==lib.scaled_read(ctypes.byref(empty),n,0)==0
+  print('finite field-index PHIs/selects and scaling proved; unknown, differing, scalar, partial, negative, overflow and cyclic choices excluded; guards preserved; idempotent; 2000 native differential chains with distinct branch routes PASS; host diagnostic only')
 if __name__=='__main__':main()

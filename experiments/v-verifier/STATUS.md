@@ -1,5 +1,25 @@
 # Verifier rejection lane, 2026-10-06
 
+## Native pointer types through finite field choices on 6531 (2026-10-06)
+
+`71aa4d5e` recovers a loaded pointer type when every finite field-index choice
+names an exact native field with the same pointee ID and offset. LLVM API
+checks cover PHIs/selects, scaling, boolean extension, truncation, overflow,
+tags and exclusions; 2,000 native differentials and existing regressions pass.
+All **33 container / 24 scalar** targets build in both arms. Three additional
+container reads change two executables: `begin_new_exec` next hits native
+`down_write` permission; `insert_vmap_area` advances from offset −16 to a
+later enclosing access at offset 32. **Zero additional functions pass load
+or run composed.** Stock KVM: **790 built / 22 accepted**, candidate classes
+**62/45/661**, control **63/45/660**; residual container/scalar failures
+**32/24**. Composition: unchanged **22 bound / 20 clean running / 4,604
+compiled calls / zero fallbacks**, native-equal BusyBox output. Both full
+instruction-form audits are clean.
+[Report](BTF-MEMBER-POINTER-FACTS.md),
+[complete table](btf-member-pointer-facts-6531-20261006.tsv).
+Raw: `results/v-container-member-paths-6531-20261006.tar.gz`.
+**End counts: 22 accepted, classes 62/45/661; 20 clean composed; new admissions 0.**
+
 ## Anchored loop-carried native pointer facts on 6531 (2026-10-06)
 
 `c2ef0bbb` proves a loop PHI from a known incoming native address and checks
