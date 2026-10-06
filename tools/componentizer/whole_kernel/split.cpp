@@ -59,15 +59,18 @@ static cl::opt<std::string> NativeAuthorityReport("native-authority-report", cl:
 static cl::opt<std::string> NonSleepingFunctions("non-sleeping-functions", cl::init(""));
 
 // BTF carries types, not sleepability. Restrict non-sleepable native imports
-// to matching-image bodies with no native calls or visible effects. LLVM's
+// to matching-image bodies with no visible effects or unknown calls. LLVM's
 // memory and side-effect attributes also prove pure value intrinsics safe.
-static bool pureNativeLeaf(const Function &function) {
+static bool readOnlyBody(const Function &function,
+                         SmallPtrSetImpl<const Function *> &callees) {
   if (function.isDeclaration() || function.isVarArg()) return false;
   for (const Instruction &instruction : instructions(function)) {
     if (auto *call = dyn_cast<CallBase>(&instruction)) {
       Function *callee = call->getCalledFunction();
-      if (!callee || !callee->isIntrinsic() ||
-          !(callee->getName().starts_with("llvm.dbg.") ||
+      if (!callee) return false;
+      if (!callee->isIntrinsic()) {
+        callees.insert(callee);
+      } else if (!(callee->getName().starts_with("llvm.dbg.") ||
             callee->getName().starts_with("llvm.lifetime.") ||
             callee->getName() == "llvm.assume" ||
             callee->getName() == "llvm.experimental.noalias.scope.decl" ||
@@ -82,6 +85,29 @@ static bool pureNativeLeaf(const Function &function) {
       if (load->isVolatile() || load->isAtomic()) return false;
   }
   return true;
+}
+
+static DenseSet<const Function *> readOnlyBodies(const Module &module) {
+  DenseMap<const Function *, unsigned> pending;
+  DenseMap<const Function *, SmallVector<const Function *, 4>> callers;
+  SmallVector<const Function *, 32> ready;
+  for (const Function &function : module) {
+    SmallPtrSet<const Function *, 8> callees;
+    if (!readOnlyBody(function, callees)) continue;
+    pending[&function] = callees.size();
+    if (callees.empty()) ready.push_back(&function);
+    for (const Function *callee : callees)
+      callers[callee].push_back(&function);
+  }
+  DenseSet<const Function *> proven;
+  while (!ready.empty()) {
+    const Function *function = ready.pop_back_val();
+    proven.insert(function);
+    for (const Function *caller : callers[function])
+      if (--pending[caller] == 0) ready.push_back(caller);
+  }
+  // Unknown callees, rejected bodies and recursion never enter the worklist.
+  return proven;
 }
 
 static std::map<std::string, uint64_t> readNativeAddresses() {
@@ -726,6 +752,7 @@ int main(int argc, char **argv) {
     if (!function.isDeclaration() && !function.isIntrinsic())
       functions.push_back(&function);
   if (!NonSleepingFunctions.empty()) {
+    auto readOnly = readOnlyBodies(*source);
     std::error_code error;
     raw_fd_ostream out(NonSleepingFunctions, error);
     if (error) report_fatal_error(Twine("cannot write non-sleeping import set: ") +
@@ -733,7 +760,7 @@ int main(int argc, char **argv) {
     for (Function *function : functions)
       if (nativeAddresses.count(function->getName().str()) &&
           nativeBtfFunctions.count(function->getName().str()) &&
-          pureNativeLeaf(*function))
+          readOnly.contains(function))
         out << function->getName() << '\n';
     if (out.has_error()) report_fatal_error("cannot finish non-sleeping import set");
   }

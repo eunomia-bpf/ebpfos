@@ -1,40 +1,31 @@
 # U status (2026-10-06)
 
-- Pinned 9acfc86b3 BusyBox cohort: 981 executed functions, Clang/LLVM 18.1.3,
-  one per-function native cut. The corrected C++ context pass compiles 756.
-- On the original generated-registration image: 21 stock admitted, 19 clean
-  composed running; 250 first native-permission, 115 typed-container-offset,
-  and 16 distinct-kfunc-limit failures. Raw
-  `results/u-tagged-fixed-20261006.tar.gz`.
-- Exact-image BTF has 168 generated import IDs; all are valid FUNC prototypes.
-  Existing tracing sets total 89 IDs, so adding 168 would exceed the unchanged
-  256-entry upstream bound. The 77-entry COMMON set has room. Raw boot trace
-  and ID-count diagnosis: `results/u-kfunc-initcall-20261006.tar.gz`.
-- The L1 generated set now registers on the stock COMMON hook, with its
-  existing filter still requiring a non-sleepable EBPFOS tracing component.
-  Reusing the same 756 BPF objects on the rebuilt KVM image gave 21 admitted,
-  20 clean composed, 221 first permission failures, 115 container offsets,
-  and 16 distinct-kfunc-limit failures. All 29 progressed permission rows
-  next fail typed/trusted arguments; no admission gain is claimed. Raw
-  `results/u-common-registration-20261006.tar.gz`; details in
-  `REGISTRATION-COMMON.md`.
-- The 19-to-20 running variation is not a registration gain; no limit changed.
-- The C++ provider cut now follows admitted dependencies of selected
-  providers, promoting earlier native visits and retaining rejected imports.
-  Host traversal-order/rejected-dependency regressions pass.
-- Same image/cohort, 54 affected roots rebuilt: 756 compiled /23 admitted /
-  21 clean running; before 756 /21 /20. Both can_vma_merge functions newly
-  execute; is_mergeable_anon_vma runs inside them, its own entry now uncalled.
-  Permission 221->220, container offsets 115 unchanged, call-limit 16
-  unchanged. Zero fallbacks, BusyBox output identical. Static native edges
-  decrease by 54; measured D_L remains unavailable. The deeper rule adds no
-  extra edge here; admission gains come from activating provider binding.
-  Raw `results/u-provider-bind-20261006.tar.gz`; `PROVIDER-DEPENDENCIES.md`.
-- Pure value intrinsics now use LLVM effect attributes in the body proof.
-  Current 6531/1,006 host cut: 164->167 eligible native IDs, four edges in
-  three roots; COMMON capacity 77+171=248 within the unchanged 256 bound.
-  Regression passes; `PURE-VALUE-IMPORTS.md`; raw
-  `results/u-intrinsic-authority-20261006.tar.gz`. Guest gain unmeasured.
-- Latest complete canonical oracle remains 768 compiled /22 admitted /
-  21 running on 992 roots; R's matching 1,006-root round is active.
-- Next: R image measurement; native lifetime/effect and container contracts.
+- Current canonical pin: 6531fb1b5, 1,006 BusyBox-executed functions,
+  Clang/LLVM 18.1.3, per-function native cut and standard stock verifier.
+- Latest full KVM candidate: 790 compiled /22 admitted and bound /20 clean
+  exercised, versus R's matched control 790 /22 /21. All 790 stock verdicts
+  and first diagnostics are identical. kernfs_active was uncalled in the
+  candidate; tracefs_d_revalidate was uncalled in both. No gain claimed.
+- Native permission 234 unchanged; container offsets 120 unchanged;
+  distinct-kfunc limit 18 unchanged; KOperation permission 3 unchanged.
+  Composed: 1,829 compiled calls, zero fallbacks, equal BusyBox stdout,
+  no first divergence. Dynamic native-call D_L is still unavailable.
+- C++ read-only effect summaries now propagate through direct call closures.
+  Unknown calls, recursion, writes, atomics and volatile effects stay excluded.
+  Matching body summaries 2,027->2,169; five more eligible native IDs.
+  With previous pure-intrinsic work, generated IDs 164->172 plus four
+  context wrappers. COMMON total 77+176=253, below unchanged 256 bound.
+  Host call-graph regression passes; every object rebuilt against actual BTF.
+- Remaining first denied imports: 142 mutation/context contracts, 67 pointer
+  lifetimes, 12 buffer contracts; other classes total 13. Prototype-only
+  registration cannot supply the missing effects and lifetime constraints.
+  Details: READONLY-CLOSURE.md; raw
+  results/u-readonly-closure-20261006.tar.gz.
+- Earlier COMMON registration moved permission 250->221 on the old 981-root
+  pin, admission unchanged; REGISTRATION-COMMON.md. Earlier provider binding
+  gave 756 /23 /21 versus 756 /21 /20 on that pin; two can_vma_merge entries
+  newly ran. PROVIDER-DEPENDENCIES.md; raw u-provider-bind-20261006.tar.gz.
+- One own active kernel build remains; completed raw results and cut outputs
+  are compressed. Kernel/LTO and KVM use shared locks; four workers, 2 GiB.
+- Next: use current admitted providers to reduce native edges; generate
+  mutation/lifetime contracts for remaining denied calls, then containers.

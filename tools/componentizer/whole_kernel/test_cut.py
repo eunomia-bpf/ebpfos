@@ -437,21 +437,32 @@ int root(int x) { return callback(x); }
 volatile int state;
 extern int unknown(int);
 int sleep_candidate(int x) { return x + 1; }
-int calls_unknown(int x) { return unknown(x); }
+__attribute__((noinline)) int calls_unknown(int x) { return unknown(x); }
 int reads_volatile(void) { return state; }
-int writes_global(int x) { state = x; return x; }
+__attribute__((noinline)) int writes_global(int x) { state = x; return x; }
 int counts_bits(unsigned *x) { return __builtin_popcount(*x); }
 int counts_zeros(unsigned x) { return __builtin_clz(x); }
 unsigned swaps_bytes(unsigned x) { return __builtin_bswap32(x); }
 void traps(void) { __builtin_trap(); }
 unsigned long reads_clock(void) { return __builtin_readcyclecounter(); }
 int reads_atomic(void) { return __atomic_load_n(&state, __ATOMIC_RELAXED); }
+static __attribute__((noinline)) int pure_local(int x) { return x * 7; }
+__attribute__((noinline)) int pure_parent(int x) { return pure_local(x) + pure_local(x + 1); }
+int pure_grandparent(int x) { return pure_parent(x) + sleep_candidate(x); }
+int effect_parent(int x) { return writes_global(x); }
+int unknown_parent(int x) { return calls_unknown(x); }
+int indirect_parent(int (*callback)(int), int x) { return callback(x); }
+int recursive(int x) { return x ? recursive(x - 1) + recursive(x - 2) : 0; }
+__attribute__((noinline, optnone)) int cycle_b(int);
+__attribute__((noinline, optnone)) int cycle_a(int x) { return cycle_b(x); }
+__attribute__((noinline, optnone)) int cycle_b(int x) { return cycle_a(x); }
 ''')
         run("clang", "-O1", "-g", "-fshort-wchar", "-emit-llvm", "-c",
             source, "-o", ir)
         names = ("sleep_candidate", "calls_unknown", "reads_volatile", "writes_global",
                  "counts_bits", "counts_zeros", "swaps_bytes", "traps", "reads_clock",
-                 "reads_atomic")
+                 "reads_atomic", "pure_parent", "pure_grandparent", "effect_parent",
+                 "unknown_parent", "indirect_parent", "recursive", "cycle_a", "cycle_b")
         addresses.write_text(''.join(name + " ffffffff81001000\n" for name in names))
         btf.write_text(''.join(name + "\n" for name in names))
         proof = out / "non-sleeping.txt"
@@ -459,7 +470,8 @@ int reads_atomic(void) { return __atomic_load_n(&state, __ATOMIC_RELAXED); }
             "--count=0", "--cut-native-callees", "--native-addresses", addresses,
             "--native-btf-functions", btf, "--non-sleeping-functions", proof)
         assert proof.read_text().splitlines() == [
-            "sleep_candidate", "counts_bits", "counts_zeros", "swaps_bytes"]
+            "sleep_candidate", "counts_bits", "counts_zeros", "swaps_bytes",
+            "pure_parent", "pure_grandparent"]
         source.write_text('''
 static __attribute__((noinline)) int callback(int x) __asm__("callback.1");
 static __attribute__((noinline)) int callback(int x) { return x + 1; }
