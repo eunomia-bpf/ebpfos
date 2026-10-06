@@ -21,12 +21,14 @@ pass gain or regression is attributed. Neither original failure cluster adds
 an admitted or running function after clearing its first barrier.
 
 **Latest paired codegen/load result:** the frozen **db39** recipe with the
-argument/result-frame cut rules emits **823 objects /22 stock admitted**.
-Relative to Step 52 this is **ten object gains /one loss /net +9 /zero new
-admissions**; relative to the 790-object full baseline, **compiled +33**.
-All 22 admitted objects remain byte-identical, so composition is not rerun.
-Step 54 records the exact artifacts. The standing running oracle remains
-**21/1,006**.
+argument/result-frame cut rules and MC runtime-const lowering emits **827
+objects /22 stock admitted**. Relative to Step 54 this is **four object gains
+/zero losses /zero new admissions**; relative to the 790-object full baseline,
+**compiled +37**. All 22 admitted objects remain byte-identical, so composition
+is not rerun. Step 56 records the exact artifacts. The standing running
+oracle remains **21/1,006** from the previous full composed run. This paired
+compiler measurement uses the older 1,006 cohort; M2's newer e8e943 canonical
+cohort has 1,020 functions.
 
 ## Historical pipeline results
 
@@ -3011,3 +3013,64 @@ is deliberately labelled with the older cohort to isolate the compiler rule.
 
 Measured result at this step: **823 objects /22 stock admitted /21 standing
 composed** remains the previous evidence; new compile and KVM deltas pending.
+
+## Step 56 — four runtime-const gains reach the stock verifier
+
+The full paired **1,006-function** compile completes at **827 built /100
+codegen /64 entry /11 extract /4 lower**. Against Step 54's **823 /104 /64
+/11 /4**, all four former runtime-shift failures now produce objects:
+`___d_drop`, `__d_lookup`, `__d_lookup_rcu`, and `__d_rehash`. There are
+**four gains /zero losses**. Nine other existing ELF hashes change; their
+admission verdicts remain unchanged. All **22** previously admitted objects
+are byte-identical. The running object set has therefore not changed.
+
+The compiler rule is C++ LLVM/MC code, committed in `8e7d46bf`, `cbb7d2c4`
+and `5bc8fbae`. Its host regression passes **524,288 native patched-text
+comparisons**, LLVM verification, BPF codegen, seven unsupported-form
+exclusions, and memory-effect propagation through two callers. The measured
+module pass source matches `5bc8fbae` exactly. This isolated run retains the
+previous measured argument/result-frame splitter and other frozen **db39**
+plugins; it does not claim a test of every concurrent HEAD change. It uses
+the **6531fb1b5** source and matching db39 image, SHA-256
+`f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4`.
+M2's newer **e8e943 /1,020-function** canonical pin is a separate round.
+
+One shared-lock **four-vCPU /2-GiB KVM** guest attempts all **827** emitted
+objects: **22 admitted /805 rejected /zero ELF-open /zero BTF-resolution
+failures**. All rows reach verifier diagnostics. QEMU exits **0**, the raw
+guest ends with `F_GUEST_END`, and console recovery is `[]`. None of the
+four new objects is admitted:
+
+| Function | Retained verifier diagnostic |
+| --- | --- |
+| `___d_drop` | Log stops at `atomic64_fetch_or` on a native pointer; no precise cause is retained |
+| `__d_lookup` | `R6 invalid mem access 'scalar'` |
+| `__d_lookup_rcu` | `calling kernel function __d_lookup_rcu_op_compare is not allowed` |
+| `__d_rehash` | `misaligned access off (0x0; 0xffffffffffffffff)+0 size 8` |
+
+Native-function permission failures are **246**, typed container offsets
+**121**, scalar dereferences **88**, and other/interleaved verifier logs
+**275**. The last class is preserved rather than assigned an invented cause.
+The load-only guest binds and runs **zero** functions; its zero counters are
+not composed execution. No substitution rerun is claimed because the
+accepted set and all its ELF hashes are unchanged.
+
+Dispatch discovery remains unchanged: all **4,065** whole-LTO candidate rows
+match Step 54. Cohort roots contain **218** sites, candidate sizes **0–807**
+(median **15**); the exact histogram is in `candidate-summary.json`.
+
+Raw and decoded KVM logs, all build/entry diagnostics, compile/load tables,
+object digests, measured source, inputs and comparison reports are in
+`results/i-codegen-runtime-20261006.tar.gz`: **35,621
+hash-verified files /18,303,823 bytes**, archive SHA-256
+`c7afbe1186feffd2193643e74c066eee860edb1389aaddc036f2a9b70e22c7eb`. All **827** exact ELF objects are in
+`results/i-codegen-runtime-objects-20261006.tar.gz`: **217,052,682
+bytes**, SHA-256 `38ba1e66f12da88dc61cdcbd8876e2ff455d6062fd11d3893febba2dc0849b48`; every object digest was
+verified through the archive. Owned build and unpacked result directories
+are removed after verification. Large source IR and images remain in their
+canonical artifact directory.
+
+Measured movement for this step: **compiled +4 /admitted +0 /composed +0**.
+Supporting counts are **827 /22**; the standing execution evidence remains
+**21/1,006**. Across the three paired codegen rules, objects move **790→827
+(+37)** while admission and composed counts remain unchanged.
