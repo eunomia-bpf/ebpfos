@@ -70,3 +70,7 @@ pilot and cannot establish traversal or negative-offset recovery. The first
 two deliberately expose missing enclosing evidence and write authority.
 See [pilot status](README.md); rejected pilots are not proof or rollout
 approval.
+
+**Pilot result: 3 built / 1 admitted / 0 running.** The admitted list
+predicate is not a traversal or enclosing-conversion proof. The complete
+list/container design remains unproven.

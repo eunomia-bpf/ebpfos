@@ -1,5 +1,23 @@
 # Verifier rejection lane, 2026-10-06
 
+## Design phase: first type idiom pilots (2026-10-06)
+
+The broad retry rollout is stopped. `4d4a6c11` writes all six
+[type idiom designs](../../docs/idioms/README.md), with compiler/L1 split,
+soundness arguments and limits. Fourteen real new-pin functions are selected;
+11 build, four are stock admitted, first classes **5/1/1**. Only the named
+current-CPU read design passes its complete pilots: isolated matching-source
+2d3e88d9f image, **2 freshly admitted / 2 bound / 2 running / 49 compiled calls /
+zero fallbacks**, native-equal BusyBox output in four-vCPU KVM. The other five
+designs remain unproven; no broad rollout or whole-cohort admission gain is
+claimed. The initial measurement image's missing cohort device and all failed
+pilots are retained. The unverified scalar-union draft is reverted and the
+owned old build retired. [Pilot report](TYPE-IDIOM-PILOTS.md),
+[complete outcomes](type-idiom-pilots-2d3e88d-20261006.tsv).
+**End counts: per-CPU pilot 2 accepted / 2 running, classes 0/0/0;
+diagnostic selection 4 accepted, classes 5/1/1.**
+
+
 ## Superseding guest resource policy (2026-10-06)
 
 `dc9953d6` removes the global KVM lock from the shared unified load runner.

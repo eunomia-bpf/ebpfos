@@ -65,3 +65,7 @@ cleanup. They are current-cohort targets, chosen to expose the full contract
 rather than prove a standalone helper. A successful allocation-only or
 native-call-only diagnostic is not proof that their compiled copies run.
 Results: [pilot status](README.md).
+
+**Pilot result: 0 built / 0 admitted / 0 running.** Both functions stop at
+the nonstruct pointer-result entry contract. User-copy success and fault
+behavior have not been exercised by their compiled bodies.

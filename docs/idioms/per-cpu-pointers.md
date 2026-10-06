@@ -61,3 +61,14 @@ The latter's name does not make it an RCU-pointer pilot: its relevant idiom
 is current-CPU storage. A completed pilot must show helper 154 in each
 emitted object, stock admission, native replacement calls and identical
 BusyBox output in four-vCPU KVM. Results: [pilot status](README.md).
+
+## Completed pilot evidence
+
+On the isolated matching-source **2d3e88d9f** runtime variant, both freshly
+compiled bodies are stock admitted, published, bound and exercised in
+four-vCPU KVM. `irq_fpu_usable` receives **1** compiled call;
+`rcu_is_cpu_rrupt_from_idle` receives **48**; **zero fallbacks**, native-equal
+BusyBox output and first divergence **−1**. Emitted helper-154 counts are
+**3** and **2**, respectively. The source-valid current-CPU read subset
+passes these pilots; CPU-indexed reads, writes and atomic updates remain
+unproven. [Full report and limits](../../experiments/v-verifier/TYPE-IDIOM-PILOTS.md).

@@ -62,3 +62,7 @@ storage, writes and native calls; `tracefs_d_revalidate` reads the
 `eventfs_inode::is_freed` bitfield. All are current-cohort targets. They must
 be distinguished in reporting: a successful bitfield read alone does not
 prove the two union/container cases. Results: [pilot status](README.md).
+
+**Pilot result: 3 built / 1 admitted / 0 running.** The admitted bitfield
+reader is unbound; the union/container cases retain enclosing-access failures.
+No complete union/bitfield pilot has passed.

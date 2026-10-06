@@ -1,0 +1,15 @@
+idiom	function	stage	accepted	first_class	first_cluster	detail	running	proof
+lists-container-of	pid_delete_dentry	built	0	a	typed_container_offset	R1 is ptr_inode invalid negative access: off=-72	0	unproven
+lists-container-of	insert_vmap_area	built	0	a	typed_container_offset	R2 is ptr_rb_node invalid negative access: off=-16	0	unproven
+lists-container-of	reusable_anon_vma	built	1	admitted	admitted		0	unproven
+per-cpu-pointers	irq_fpu_usable	built	1	admitted	admitted		1	named-global current-CPU reads
+per-cpu-pointers	rcu_is_cpu_rrupt_from_idle	built	1	admitted	admitted		1	named-global current-CPU reads
+rcu-protected-pointers	__get_file_rcu	built	0	a	scalar_dereference	R8 invalid mem access 'scalar'	0	unproven
+rcu-protected-pointers	__legitimize_mnt	built	0	c	libbpf_load_or_diagnostic	libbpf: extern (func ksym) 'bpf_ebpfos_import_acquire__raw_spin_lock': not found in kernel or module BTFs	0	unproven
+user-copies	memdup_user	entry	0	-	-	LLVM ERROR: publish_entry_nonstruct_pointer_result	0	unproven
+user-copies	strndup_user	entry	0	-	-	LLVM ERROR: publish_entry_nonstruct_pointer_result	0	unproven
+tagged-pointers	next_uptodate_folio	built	0	b	pointer_integer_operation	R2 bitwise operator &= on pointer prohibited	0	unproven
+tagged-pointers	shmem_get_folio_gfp	entry	0	-	-	native_btf_function_count_0	0	unproven
+unions-bitfields	free_vmap_area_rb_augment_cb_rotate	built	0	a	typed_container_offset	access beyond struct rb_node at off 40 size 8	0	unproven
+unions-bitfields	free_tail_page_prepare	built	0	a	typed_container_offset	access beyond struct page at off 80 size 4	0	unproven
+unions-bitfields	tracefs_d_revalidate	built	1	admitted	admitted		0	unproven

@@ -61,3 +61,7 @@ Both are current-cohort functions. Their complete bodies, including reference
 failure/retry paths, must be admitted and executed, not replaced by a
 handwritten RCU wrapper or a native call to the whole function. Results and
 remaining effect dependencies: [pilot status](README.md).
+
+**Pilot result: 2 built / 0 admitted / 0 running.** The current image
+rejects a scalar file-pointer access and cannot resolve the acquire-spin-lock
+wrapper. No RCU lifetime design is established by these failures.

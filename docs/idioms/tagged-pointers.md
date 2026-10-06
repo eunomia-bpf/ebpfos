@@ -15,6 +15,16 @@ pointer case. Carry that contract before inlining erases it. Preserve tag
 updates and pointer-integer round trips exactly. A mask such as `~255` does
 not independently prove either pointer provenance or a record type.
 
+This form requires the encoded word to reach the verifier as a real scalar
+from integer-typed native storage or an actual integer-result producer.
+`ptrtoint` on a verifier pointer does not establish that kind: the
+`next_uptodate_folio` pilot still fails on pointer `&=`. If native BTF describes
+pointer-typed XArray storage, changing its compiler/debug type to integer is
+not a solution. A genuine encoding-aware producer must expose integer bits
+and preserve the source pointer/discriminator contract through standard APIs;
+no general such producer is implemented here. An enclosing readonly cast
+after the illegal bitwise operation cannot repair the preceding failure.
+
 A KOperation can emit the corresponding native bit operation after its
 stock proof sequence is checked. It cannot turn an arbitrary scalar into a
 trusted kernel pointer merely by declaring a pointer-shaped result. A new
@@ -59,3 +69,7 @@ current cohort. The encoding predicates and pointer branch must be proved
 in their actual lowered bodies. A diagnostic whose tagged decoding remains
 inside a native callee does not prove this mapping. Results and remaining
 dependencies: [pilot status](README.md).
+
+**Pilot result: 1 built / 0 admitted / 0 running.** The XArray pointer
+bitwise operation is rejected; the second function lacks a matching native
+BTF FUNC for publication. Both complete-function designs remain unproven.
