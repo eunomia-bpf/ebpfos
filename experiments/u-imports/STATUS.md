@@ -24,10 +24,16 @@
   prototype and struct layout: final-image pairs **0→2**, four kfunc IDs.
   Raw `results/u-tagged-btf-fix-20261006.tar.gz`; see
   `EFFECT-BTF-RECONCILIATION.md`. Admission is still pending.
+- The cut stores direct native calls as fixed-address dispatch records. The
+  context pass now checks each name, debug prototype and exact-image address
+  before lowering a matched lock pair. Host unit `list_lru_del` moved from
+  zero to two wrapper calls; wrong-address control stayed at zero. Raw
+  `results/u-cut-direct-pairs-20261006.tar.gz`. Same-image guest comparison
+  is building; no admission gain is claimed yet.
 - Whole-IR extraction now takes the shared kernel-build lock to prevent
   concurrent memory-heavy splits. The native builder and KVM runner also
   hold their shared locks; guests use 2 GiB and builds use at most four jobs.
-- Next: finish the 9acf load/composition round, run a same-image control from
-  the extracted units, report compiled/admitted/running and first permission,
+- Next: finish the 9acf baseline and corrected load/composition rounds from
+  the same extracted units; report compiled/admitted/running and first permission,
   container-offset and distinct-kfunc counts. Then work the first remaining
   safe native-import or container-offset class.

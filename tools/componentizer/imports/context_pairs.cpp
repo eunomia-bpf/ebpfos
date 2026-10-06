@@ -46,13 +46,57 @@ static std::map<std::string, ContextPair> readPairs(const char *path) {
   return pairs;
 }
 
-static bool declaration(CallInst *call, StringRef name) {
-  Function *callee = call->getCalledFunction();
-  return callee && callee->isDeclaration() && callee->getName() == name &&
-         !callee->getMetadata("ebpfos.component.import") &&
-         callee->getReturnType()->isVoidTy() && callee->arg_size() == 1 &&
-         callee->getArg(0)->getType()->isPointerTy() &&
-         call->arg_size() == 1 && !call->isMustTailCall();
+static std::map<std::string, uint64_t> nativeAddresses(const char *path) {
+  std::ifstream input(path);
+  if (!input) report_fatal_error("missing native address table for context pairs");
+  std::map<std::string, uint64_t> addresses;
+  std::string name, hex;
+  while (input >> name >> hex) {
+    size_t end = 0;
+    uint64_t address = std::stoull(hex, &end, 16);
+    if (end != hex.size() || !addresses.emplace(name, address).second)
+      report_fatal_error("invalid native address table for context pairs");
+  }
+  if (input.bad() || !input.eof())
+    report_fatal_error("invalid native address table for context pairs");
+  return addresses;
+}
+
+static Function *declaration(CallInst *call, StringRef name,
+                             const std::map<std::string, uint64_t> &addresses) {
+  Function *callee = call->getModule()->getFunction(name);
+  if (!callee || !callee->isDeclaration() ||
+      callee->getMetadata("ebpfos.component.import") ||
+      !callee->getReturnType()->isVoidTy() || callee->arg_size() != 1 ||
+      !callee->getArg(0)->getType()->isPointerTy() ||
+      call->arg_size() != 1 || call->isMustTailCall() ||
+      call->getFunctionType() != callee->getFunctionType() ||
+      call->getCallingConv() != callee->getCallingConv() ||
+      call->getMetadata("ebpfos.component.import"))
+    return nullptr;
+  if (call->getCalledFunction() == callee) return callee;
+
+  // The cut encodes a direct native edge as a fixed-address call. Its
+  // inventory carries the original name and debug prototype; check both
+  // against the exact-image address table before replacing the call.
+  MDNode *inventory = call->getMetadata("ebpfos.indirect.targets");
+  auto *kind = inventory && inventory->getNumOperands() == 2
+      ? dyn_cast_or_null<MDString>(inventory->getOperand(0)) : nullptr;
+  auto *record = kind && kind->getString() == "direct-native"
+      ? dyn_cast_or_null<MDNode>(inventory->getOperand(1)) : nullptr;
+  auto *recordName = record && record->getNumOperands() == 2
+      ? dyn_cast_or_null<MDString>(record->getOperand(0)) : nullptr;
+  auto *address = dyn_cast<ConstantExpr>(call->getCalledOperand()->stripPointerCasts());
+  auto *value = address && address->getOpcode() == Instruction::IntToPtr
+      ? dyn_cast<ConstantInt>(address->getOperand(0)) : nullptr;
+  auto found = addresses.find(name.str());
+  if (!recordName || recordName->getString() != name ||
+      record->getOperand(1) !=
+          (callee->getSubprogram() ? callee->getSubprogram()->getType() : nullptr) ||
+      !value || value->getBitWidth() > 64 || found == addresses.end() ||
+      value->getZExtValue() != found->second)
+    return nullptr;
+  return callee;
 }
 
 static DIType *argumentType(Function *function) {
@@ -85,6 +129,10 @@ struct ContextPairs : PassInfoMixin<ContextPairs> {
     if (!path) return PreservedAnalyses::all();
     auto pairs = readPairs(path);
     if (pairs.empty()) return PreservedAnalyses::all();
+    const char *addressPath = std::getenv("EBPFOS_NATIVE_ADDRESSES");
+    if (!addressPath)
+      report_fatal_error("context pairs require exact-image native addresses");
+    auto addresses = nativeAddresses(addressPath);
     bool changed = false;
     for (Function &function : module) {
       if (function.isDeclaration()) continue;
@@ -94,8 +142,8 @@ struct ContextPairs : PassInfoMixin<ContextPairs> {
         for (Instruction &instruction : instructions(function)) {
           auto *call = dyn_cast<CallInst>(&instruction);
           if (!call) continue;
-          if (declaration(call, pair.acquire)) acquires.push_back(call);
-          if (declaration(call, pair.release)) releases.push_back(call);
+          if (declaration(call, pair.acquire, addresses)) acquires.push_back(call);
+          if (declaration(call, pair.release, addresses)) releases.push_back(call);
         }
         if (acquires.empty() || releases.empty()) continue;
         std::map<CallInst *, SmallVector<CallInst *, 4>> matched;
@@ -111,8 +159,8 @@ struct ContextPairs : PassInfoMixin<ContextPairs> {
           if (owner && !ambiguous) matched[owner].push_back(release);
         }
         for (auto &[acquire, owners] : matched) {
-          Function *acquireFn = acquire->getCalledFunction();
-          Function *releaseFn = owners.front()->getCalledFunction();
+          Function *acquireFn = module.getFunction(pair.acquire);
+          Function *releaseFn = module.getFunction(pair.release);
           Type *pointer = acquire->getArgOperand(0)->getType();
           if (releaseFn->getArg(0)->getType() != pointer ||
               !argumentType(acquireFn) || !argumentType(releaseFn)) continue;

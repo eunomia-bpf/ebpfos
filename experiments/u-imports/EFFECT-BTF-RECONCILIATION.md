@@ -28,3 +28,15 @@ codegen and four-vCPU stock-KVM admission are running separately in
 or composition delta yet**. The latest completed U round remains 761
 compiled / 20 admitted / 17 clean running on the older 1,009-root dd9ff
 cohort, which is not a same-image control for this change.
+
+The split encodes each cut native call as an exact-address `inttoptr` call
+with a `direct-native` target record. The initial context pass recognized
+only a named declaration call, so it missed this cut form. It now checks the
+recorded name and debug prototype against the declaration, and the call
+address against the matching-image linker map before replacing a paired
+lock/unlock. On the extracted `list_lru_del` unit, the old pass emitted zero
+wrapper calls and the corrected pass emitted both acquire and release calls;
+changing the lock address by one byte left both native calls untouched. This
+is a host LLVM check, not stock admission. Raw symbol tables and image hash:
+`results/u-cut-direct-pairs-20261006.tar.gz`. A same-image corrected cohort
+run is in `results/u-tagged-fixed-20261006/`.
