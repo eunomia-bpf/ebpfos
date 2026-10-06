@@ -14,12 +14,24 @@ Live update, specialization, isolation, and tracing individually have precedents
 cited below. A literature comparison cannot establish universal impossibility
 or justify an unrestricted “first” claim.
 
+This revision incorporates [RW1: live update](live-update.md) and
+[RW2: extensibility and specialization](extensibility-and-specialization.md).
+The comparisons cite their underlying papers/sources directly. The practical
+new opportunity is to make an application's **running kernel implementation**
+changeable under the same admission, authority, and retirement contract, rather
+than expose only predefined policy hooks. Whether that combination works for
+unchanged Linux remains the experiment to perform.
+
 ## Constraints that change the claims
 
 - **One layout per type per epoch.** Concurrent code variants may share that
   layout. Incompatible layouts of the same type cannot coexist per tenant under
   the present design. Distinct variant-private type identities would require an
   explicit extension and a safe boundary for shared objects.
+- **Specialization needs a compiler, not just switchability.** Partial evaluation,
+  aggregate relayout, and fused-path generation need generic LLVM transformations
+  and semantic validation. The baseline compiler preserves source layouts;
+  runtime replacement alone does not generate optimized data layouts.
 - **BTF describes representation, not meaning.** Retaining fields does not prove
   a cross-version semantic migration. Pointer aliases, locks, reference counts,
   and external state also need preservation. Unsupported migrations must be
@@ -42,6 +54,10 @@ Feasibility (F): 1 requires substantial additional mechanisms, 5 fits a small
 extension once the first complete subsystem and its switching runtime work.
 Scores are conditional on that milestone, not estimates of current readiness.
 Ties favor a clearer BusyBox demonstration.
+The ranking favors shared-state migration and reversible implementation lifetimes;
+tracing, profile-guided optimization, and debloating have strong direct precedents.
+Tenant layout divergence and general recovery need mechanisms outside the current
+switching contract, which lowers their feasibility.
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
@@ -49,9 +65,9 @@ Ties favor a clearer BusyBox demonstration.
 | 2 | Application specialization, including data layouts | 4 | 3 | 12 | Valid constants; shared-layout migration |
 | 3 | Temporary kernel capabilities with complete teardown (added) | 3 | 4 | 12 | Complete effect discovery and cancellation |
 | 4 | Static least write privilege for each function | 5 | 2 | 10 | Verifier-enforced representation is unresolved |
-| 5 | Compatible subsystem versions per tenant | 4 | 2 | 8 | Shared types and cross-tenant object transfer |
-| 6 | Profile-guided re-optimization while running | 2 | 4 | 8 | Compile/admit cost versus phase duration |
-| 7 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
+| 5 | Profile-guided re-optimization while running | 2 | 4 | 8 | Compile/admit cost versus phase duration |
+| 6 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
+| 7 | Compatible subsystem versions per tenant | 3 | 2 | 6 | DynAMOS precedent; shared types and cross-tenant object transfer |
 | 8 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
 | 9 | Instrumented implementation variants on demand | 1 | 5 | 5 | Context safety and observer effects |
 | 10 | Function-granular containment and component micro-reboot | 4 | 1 | 4 | Recovery semantics extend beyond static memory safety |
@@ -69,9 +85,17 @@ automatic type-changing state transfer in PROTEOS
 ([ASPLOS 2013, §5](https://download.vusec.net/papers/asplos-2013.pdf)), and core
 component evolution in Theseus
 ([OSDI 2020, §7.1](https://www.usenix.org/system/files/osdi20-boos.pdf)).
+LUCOS already updated **Linux code and data** on Xen using programmer-supplied
+state transfers and trapping writes to synchronize old/new representations
+([VEE 2006, §§3–4](https://agassiz.cs.umn.edu/Paper/chen.haibo.vee06.pdf)).
+Linux's Live Update Orchestrator also preserves selected resources across a
+whole-kernel kexec through explicit handlers
+([kernel documentation, accessed 2026](https://docs.kernel.org/core-api/liveupdate.html)).
 The proposed advance is their combination with automatic componentization of
-unmodified Linux and statically admitted replacements/migrations, rather than
-live update itself. Do not claim arbitrary Linux-version upgrades.
+unmodified Linux and statically admitted replacements/migrations, with one typed
+epoch inside the continuing kernel. Updating existing Linux state is already
+possible; automatic static admission and accessor-complete switching are the
+distinguishing obligations. Do not claim arbitrary Linux-version upgrades.
 
 **Needs.** Discover every function accessing a changed type, including inlined
 accesses; quiesce calls and restart waits; migrate all live objects and aliases;
@@ -84,13 +108,21 @@ during maintenance. Theseus's synchronous-to-asynchronous channel evolution had
 **385 μs median downtime**; that is an availability precedent, not a Linux or
 eBPFOS latency prediction ([OSDI 2020, §7.1](https://www.usenix.org/system/files/osdi20-boos.pdf)).
 
-**Demonstration.** Choose two actual upstream Linux revisions with a supported
-pipe-state layout change after inspecting their diffs. Switch the complete pipe
-closure with buffered bytes, blocked readers/writers, poll users, and concurrent
-close. Compare each revision separately with its native oracle; check retained
-stream contents, wakeups, rollback, and pause distribution. A compiler-generated
-field reorder is a useful migration pilot but does **not** demonstrate a
-cross-Linux-version upgrade.
+**Demonstration.** A concrete candidate is upstream commit `3d252160b818` and its
+parent: it puts pipe head/tail in a union and changes lockless checks to load the
+pair atomically, fixing a reported pipe-wakeup hang
+([Linux source change, 2025](https://github.com/torvalds/linux/commit/3d252160b818045f3a152b13756f6f37ca34639d)).
+Use both unchanged source revisions, the complete accessor/callee closure, and
+live buffered data, blocked readers/writers, poll users, and concurrent close.
+Compare each separately with its native oracle. Preserve head/tail, byte order,
+aliases, and wakeup state at the epoch; test rollback and pause distribution.
+This is a real typed-representation/atomicity change, **not evidence that byte
+offsets move on x86-64**; inspect target BTF. A separate source change with changed
+size/offsets is needed for that stronger claim. A compiler-generated field reorder
+is a useful migration pilot but does not demonstrate a cross-version source update.
+The union conversion also goes beyond the generator's listed add/remove/reorder/
+rename/widen cases: it needs a justified generic lowering before being claimed
+automatic. If unsupported, report that failure and choose a supported source diff.
 
 ## 2. Specialize kernel paths and data for one application
 
@@ -104,6 +136,10 @@ predates eBPFOS ([IEEE LCN 2004](https://faculty.cc.gatech.edu/~calton/publicati
 The proposed delta is a generic, verified transformation/replacement path over
 unchanged Linux input, including coordinated live data-layout changes and clean
 variant retirement. Partial evaluation and path fusion themselves are not new.
+Unikraft already builds specialized application images from selected libraries
+([EuroSys 2021](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf));
+the intended difference is publication into an existing shared kernel while
+application state remains live, rather than a newly deployed image.
 
 **Needs.** An LLVM specialization pass and justified application constants;
 invalidation on changes to those constants; object-associated entry binding;
@@ -111,6 +147,9 @@ verified resulting closure. Removing a feature must preserve the application's
 contract and handle previously created objects. Fusion must preserve locking,
 fault handling, and observable ordering. A shared type's optimized layout switches
 for all its users; per-application layouts require private types or an extension.
+Fixed sizes, reader counts, and file flags are specialization assumptions only
+when their change is prevented by the application contract or triggers safe
+invalidation; profiling does not make them immutable.
 
 **Benefit.** Fewer instructions, calls, and bytes per object. Tempo reported
 **2× application-level improvement** for its signal-heavy experiment, and **7×
@@ -120,6 +159,10 @@ BusyBox speedups ([TOCS 2001, §§4–5](https://imagine.enpc.fr/~marletr/LaBRI/
 The Linux protocol-specialization paper's abstract reports **about 25% faster
 code, up to 20× smaller code, and up to 21% higher throughput** in its three-platform
 experiments ([LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
+Unikraft reported **1.7–2.7× performance over Linux guests** for its evaluated
+nginx/SQLite/Redis configurations; its image/library changes and VM setting
+preclude predicting the same gain inside a shared eBPFOS kernel
+([EuroSys 2021, abstract](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
 
 **Demonstration.** Specialize the pipe closure first for immutable creation-time
 properties supported by Linux, then for an explicit application contract.
@@ -135,6 +178,8 @@ variant before they change.
 
 **Prior work and delta.** Nooks already tracked kernel resources for cleanup and
 recovery ([SOSP 2003, §§3–4](https://nooks.cs.washington.edu/nooks-sosp.pdf)).
+VINO also used lightweight transactions to recover extension effects
+([OSDI 1996](https://www.usenix.org/conference/osdi-96/dealing-disaster-surviving-misbehaved-kernel-extensions)).
 Linux livepatch already provides state compatibility/restoration APIs, with
 callbacks responsible for cleanup ([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/system-state.html)).
 Cordis formalizes revertible effects and reactive dependencies for dynamic
@@ -174,6 +219,12 @@ PerspicuOS mediated privileged writes in a nested kernel
 The proposed distinguishing property is an enforced, source-derived field write
 set **for every function**, independent of its component grouping, with static
 admission instead of dynamic write mediation.
+HAKC also enforced native-kernel compartment policies using runtime pointer
+authentication/tagging; its reported overhead was estimated with instruction
+analogs rather than measured on real PAC/MTE enforcement
+([NDSS 2022, §6.A](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)).
+Low-cost kernel least privilege is therefore a prior goal; the claimed advance
+must be the static per-function field contract on automatically compiled Linux.
 
 **Needs.** Sound alias/effect analysis and immutable authority contracts; actual
 stock-verifier enforcement of field bounds, lifetime, access kind, and call
@@ -195,22 +246,99 @@ Measure added instructions and cycles relative to the same admitted closure
 without that authority restriction. A compiler diagnostic alone cannot support
 a verifier-enforced claim.
 
-## 5. Different subsystem versions per container or tenant
+## 5. Profile-guided re-optimization while code runs
+
+**Prior work and delta.** Tempo's replugging already supported replacing
+specialized code concurrently ([TOCS 2001, §3.5](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
+DynAMOS also adaptively selected native function editions in a running Linux
+kernel ([EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+Kernel profile-guided optimization is established: a Meta developer reported
+**2% improvement for one production application** after applying BOLT to a
+kernel ([LLVM developer report, 2024; not a peer-reviewed kernel result](https://discourse.llvm.org/t/optimizing-the-linux-kernel-with-autofdo-including-thinlto-and-propeller/79108)).
+The proposed delta is publishing a newly optimized, statically admitted Linux
+closure into the running kernel with its existing state and registrations.
+
+**Needs.** Profiling, preserved LLVM IR, standard LLVM optimization, stock BPF
+codegen/verifier/JIT, and epoch publication. No project-specific JIT or code cache.
+Preserve function contracts; profile likelihood is not a valid correctness
+assumption. Discard stale profiles or unprofitable variants.
+An optimized phase must save more execution time than the measured preparation,
+publication, and interference costs. For equal completed work, report total
+elapsed time including those costs, alongside steady-state throughput. A profile
+shift that arrives before break-even should leave the generic version in place.
+
+**Benefit.** Adapt to workload phases without restarting the application. The
+2% report is evidence that kernel code layout matters, not evidence for online
+optimization or an eBPFOS gain.
+
+**Demonstration.** Alternate small-message and bulk BusyBox pipe phases; collect
+profiles, rebuild the closure, and switch under load without a layout change.
+Compare generic, offline PGO, and online PGO. Report end-to-end cycles, pause,
+compiler/admission cost, and break-even phase length; a faster hot loop alone is
+insufficient.
+
+## 6. Per-application debloating: load only needed functions
+
+**Prior work and delta.** MultiK already supported function/basic-block kernel
+reduction. Its Apache example removed **93.68% of code and 19 of 23 evaluated
+known vulnerabilities** ([2019 preprint, abstract and §4](https://arxiv.org/pdf/1903.06889)).
+FACE-CHANGE already recovered missing code after incomplete profiling and could
+load new views without restarting the guest
+([DSN 2014, §§I, III](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
+KASR already restricted execution by lifetime phase
+([RAID 2018, §4](https://arxiv.org/pdf/1802.07062)).
+The candidate delta is loading and retiring dependency-complete verified
+functions with their state/effects as an application's needs change. Dynamic
+debloating, demand recovery, and phase-dependent code access are already possible;
+the distinguishing property is statically admitted implementation lifetimes.
+A training trace is not a completeness proof.
+
+**Needs.** Conservative reachability including indirect calls, interrupts,
+cleanup, uncommon error paths, and shared system services; generic safe loading
+on legitimate new demand. Global removal and restricting one application's
+reachable code are different properties. If another tenant's code remains
+globally callable, per-application attack-surface reduction is unproven.
+
+**Benefit.** Less resident text and fewer reachable unused implementations.
+KASR reported **64% attack-surface reduction** and average overheads of **0.23%
+for SPECint and 0.90% for httperf** against its Xen baseline; respective maxima
+were **1.47% and 1.94%**, so “under 1%” is not a worst-case bound
+([RAID 2018, §6](https://arxiv.org/pdf/1802.07062)).
+These counts apply to those profiles/kernels, not to verified BusyBox or present
+Linux vulnerability coverage. eBPFOS must measure reachable code and resource
+cost, not simply count unloaded functions.
+
+**Demonstration.** On the minimal kernel, contrast kernel closures for BusyBox
+`cat`, pipe pipelines, and a broader applet suite. Include error/cleanup tests
+and interrupt/system closures. Remove a now-unneeded closure, then add a workload
+needing it. Report text bytes, admission/first-use delay, remaining executable
+entry reachability, and behavior on paths not observed during training.
+
+## 7. Different subsystem versions per container or tenant
 
 **Prior work and delta.** MultiK ran multiple application-specialized Linux text
 images without virtualization and shared the original kernel data; it also
 evaluated Docker deployments ([arXiv preprint 2019, §3.2 and appendix A.1; no conference
-venue asserted](https://arxiv.org/pdf/1903.06889)). Thus “different kernels for
-applications on one host” is already possible. The proposed advance is
-independently verified **implementation versions of selected subsystems**, with
-stateful replacement and effect retirement, instead of reduced views of one
-implementation's text.
+venue asserted](https://arxiv.org/pdf/1903.06889)). FACE-CHANGE previously switched
+application-specific minimized code views inside one guest
+([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)), and Drawbridge
+provided per-application OS personalities above a host ABI
+([ASPLOS 2011](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/asplos2011-drawbridge.pdf)).
+DynAMOS explicitly proposed multiple editions of a specialized subsystem for
+different processes in the same OS
+([EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+Thus “different kernels for applications on one host” is already possible.
+The proposed advance is independently verified **implementation versions of
+selected subsystems**, with generated authority and state/effect retirement
+contracts. Concurrent implementation editions themselves are not new.
 
 **Needs.** Bind versions to kernel objects rather than just the current task;
 retain common shared layouts/contracts; account for IRQ/workqueue execution and
 descriptor inheritance/transfer. Keep the version association with a transferred
 object. Tenant-specific incompatible versions of a shared type are outside the
-current one-layout design.
+current one-layout design. Equal BTF layouts are insufficient when implementations
+assign incompatible meanings to shared fields or globals. A real cross-Linux-version
+tenant experiment must satisfy those semantic contracts, not just load two copies.
 
 **Benefit.** Roll out a compatible subsystem update to one tenant while keeping
 others on the old implementation; avoid separate whole-kernel instances. MultiK
@@ -223,57 +351,6 @@ implementations on one minimal kernel. Update one group's objects, transfer or
 inherit a descriptor between groups, and exercise deferred work. Compare both
 groups with their own native implementation oracles. Measure interference and
 variant text/state footprint. Namespace labels alone do not prove isolation.
-
-## 6. Profile-guided re-optimization while code runs
-
-**Prior work and delta.** Tempo's replugging already supported replacing
-specialized code concurrently ([TOCS 2001, §3.5](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
-Kernel profile-guided optimization is established: a Meta developer reported
-**2% improvement for one production application** after applying BOLT to a
-kernel ([LLVM developer report, 2024; not a peer-reviewed kernel result](https://discourse.llvm.org/t/optimizing-the-linux-kernel-with-autofdo-including-thinlto-and-propeller/79108)).
-The proposed delta is publishing a newly optimized, statically admitted Linux
-closure into the running kernel with its existing state and registrations.
-
-**Needs.** Profiling, preserved LLVM IR, standard LLVM optimization, stock BPF
-codegen/verifier/JIT, and epoch publication. No project-specific JIT or code cache.
-Preserve function contracts; profile likelihood is not a valid correctness
-assumption. Discard stale profiles or unprofitable variants.
-
-**Benefit.** Adapt to workload phases without restarting the application. The
-2% report is evidence that kernel code layout matters, not evidence for online
-optimization or an eBPFOS gain.
-
-**Demonstration.** Alternate small-message and bulk BusyBox pipe phases; collect
-profiles, rebuild the closure, and switch under load without a layout change.
-Compare generic, offline PGO, and online PGO. Report end-to-end cycles, pause,
-compiler/admission cost, and break-even phase length; a faster hot loop alone is
-insufficient.
-
-## 7. Per-application debloating: load only needed functions
-
-**Prior work and delta.** MultiK already supported function/basic-block kernel
-reduction. Its Apache example removed **93.68% of code and 19 of 23 evaluated
-known vulnerabilities** ([2019 preprint, abstract and §4](https://arxiv.org/pdf/1903.06889)).
-The candidate delta is loading and retiring dependency-complete verified
-functions with their state/effects as an application's needs change. “Only what
-the application uses” is not new, and a training trace is not a completeness proof.
-
-**Needs.** Conservative reachability including indirect calls, interrupts,
-cleanup, uncommon error paths, and shared system services; generic safe loading
-on legitimate new demand. Global removal and restricting one application's
-reachable code are different properties. If another tenant's code remains
-globally callable, per-application attack-surface reduction is unproven.
-
-**Benefit.** Less resident text and fewer reachable unused implementations.
-MultiK's counts apply to its profiles/kernel, not to verified BusyBox or present
-Linux vulnerability coverage. eBPFOS must measure reachable code and resource
-cost, not simply count unloaded functions.
-
-**Demonstration.** On the minimal kernel, contrast kernel closures for BusyBox
-`cat`, pipe pipelines, and a broader applet suite. Include error/cleanup tests
-and interrupt/system closures. Remove a now-unneeded closure, then add a workload
-needing it. Report text bytes, admission/first-use delay, remaining executable
-entry reachability, and behavior on paths not observed during training.
 
 ## 8. Live component regrouping without changing authority (added)
 
@@ -315,8 +392,10 @@ verified variant exposing internal state or branch/value instrumentation, then
 fully retire it; on-demand observability itself is not new.
 
 **Needs.** Compiler insertion, bounded telemetry, context-correct instrumentation,
-and epoch retirement. “Any function” requires solutions for entry/NMI paths and
-the verifier/runtime's own instrumentation; it is not established by a pipe demo.
+and epoch retirement. Use a declared diagnostic export rather than enlarging
+the original function's authority over kernel fields. “Any function” requires
+solutions for entry/NMI paths and the verifier/runtime's own instrumentation;
+it is not established by a pipe demo.
 
 **Benefit.** Diagnostics without permanently instrumenting every function.
 Disabled and enabled costs must both be measured; DTrace prevents claiming
@@ -335,6 +414,10 @@ in **2,000 fault-injection tests** it automatically recovered **99% of faults
 that otherwise crashed Linux** ([SOSP 2003, abstract and §5](https://nooks.cs.washington.edu/nooks-sosp.pdf)).
 Theseus recovered core-component faults in a system designed for state control
 ([OSDI 2020, §7.2](https://www.usenix.org/system/files/osdi20-boos.pdf)).
+RedLeaf recovered failed safe-language driver domains through shadow drivers
+([OSDI 2020](https://users.cs.utah.edu/~aburtsev/doc/redleaf-osdi20.pdf)); Otherworld
+resurrected applications after rebooting a crashed Linux kernel, rather than
+restarting one subsystem ([EuroSys 2010](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
 KFlex separates verified kernel-resource safety from runtime-isolated extension
 heaps ([SOSP 2024, §3](https://rs3lab.github.io/assets/papers/2024/dwivedi:kflex.pdf));
 heap isolation is not static verification of heap accesses. The proposed delta
@@ -399,6 +482,14 @@ has enough genuine asynchronous/registration effects to make it substantive;
 otherwise present it as a required part of safe replacement. Static write
 authority is a foundational safety contribution once enforcement is demonstrated.
 
+The two main experiments must show more than a faster or newly configurable
+policy: an unchanged-source **complete implementation closure** must be compiled
+and admitted, and its live objects/callers must survive publication and retirement.
+Layout migration distinguishes the upgrade experiment; justified constants,
+removed features or fused code plus measured benefit distinguish specialization.
+Use a generic variant and native same-source Linux as separate performance
+baselines; a gain over generic eBPFOS alone does not establish a gain over Linux.
+
 The distinguishing claim should be scoped to **automatically compiled Linux
 closures that have actually been admitted and run**. A pipe result supports one
 complete subsystem; it does not establish a verified whole kernel, arbitrary
@@ -419,8 +510,8 @@ load. These are proposed measurements; this research lane ran no KVM experiment.
 
 ## Related-work lane integration
 
-Checked `docs/related-work/live-update.md` (RW1) and
-`docs/related-work/extensibility-and-specialization.md` (RW2); neither had landed
-at delivery. The comparisons above use directly searched primary sources.
-Reconcile these notes with those lanes when available, especially the scope of
-live update, field authority enforcement, and prior Linux specialization.
+Read [RW1](live-update.md) and [RW2](extensibility-and-specialization.md) as they
+became available in the shared checkout. RW1 sharpened the LUCOS/DynAMOS,
+whole-kernel handover, and recovery comparisons; RW2 supplied the FACE-CHANGE,
+KASR, HAKC, and library-OS comparisons. The final claims link primary sources;
+lane notes provide the broader survey. Their presence is not an execution result.
