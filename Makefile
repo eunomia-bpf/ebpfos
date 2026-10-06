@@ -10,7 +10,7 @@ JOBS ?= $(shell nproc)
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 
-.PHONY: all build check-submodule kernel-image bpftool libbpf kvm-test busybox-kernel busybox-kvm elf-program-set-check component-closure-entrypoints-check
+.PHONY: all build check-submodule kernel-image bpftool libbpf busybox-kernel busybox-kvm elf-program-set-check component-closure-entrypoints-check
 
 all: build
 
@@ -31,11 +31,6 @@ bpftool: check-submodule
 libbpf: check-submodule
 	@mkdir -p "$(LIBBPF_OUT)"
 	@$(MAKE) -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
-
-# Component runtime diagnostics and real component calls in 4-vCPU KVM guests.
-kvm-test:
-	@nice -n 10 $(MAKE) JOBS=4 KERNEL_OUT="$(ROOT)/.build/kvm-test-kernel-x86_64" kernel-image
-	@./runtime/kvm-test.sh "$(ROOT)/.build/kvm-test-kernel-x86_64" "$(RESULTS)/kvm-test-$(shell date -u +%Y%m%dT%H%M%SZ)"
 
 elf-program-set-check:
 	@./tests/elf-program-set/check.sh

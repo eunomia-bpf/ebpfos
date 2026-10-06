@@ -36,27 +36,6 @@
 namespace asm_lifter {
 using namespace llvm;
 
-static void describeAtomic16Effect(Module &module, FunctionCallee callee) {
-  Function *effect = dyn_cast<Function>(callee.getCallee());
-  if (!effect || effect->getSubprogram()) return;
-  effect->setSection(".ksyms");
-  NamedMDNode *units = module.getNamedMetadata("llvm.dbg.cu");
-  auto *unit = units && units->getNumOperands() ?
-      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-  if (!unit) report_fatal_error("word atomic effect requires BTF debug metadata");
-  DIBuilder debug(module, true);
-  DIFile *file = unit->getFile();
-  DIType *word = debug.createBasicType("unsigned short", 16, dwarf::DW_ATE_unsigned);
-  DIType *ptr = debug.createPointerType(nullptr, 64);
-  DIType *size = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
-  auto *type = debug.createSubroutineType(
-      debug.getOrCreateTypeArray({word, ptr, size, word}));
-  effect->setSubprogram(debug.createFunction(
-      file, effect->getName(), effect->getName(), file, 0, type, 0,
-      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
-  debug.finalize();
-}
-
 struct RecordingStreamer final : MCStreamer {
   SmallVector<MCInst> instructions;
   unsigned sectionSwitches = 0;
@@ -87,6 +66,7 @@ struct BoundOperand {
   Value *value = nullptr;
   std::string address;
 };
+
 
 static std::string registerText(unsigned number, unsigned bits) {
   std::string base = "r" + std::to_string(number);
@@ -283,89 +263,6 @@ static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
   return true;
 }
 
-// The x86 user-load thunk takes the user address in AX, returns the value in
-// DX and zero or -EFAULT in AX, and leaves SP untouched. Bind that ABI before
-// interpreting the MC call target; the call opcode alone has no read meaning.
-static bool liftUserRead(CallBase *call, InlineAsm *assembly) {
-  if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
-      call->arg_size() != 3 || !call->getType()->isStructTy())
-    return false;
-  auto *resultType = cast<StructType>(call->getType());
-  if (resultType->getNumElements() != 3 ||
-      !resultType->getElementType(0)->isPointerTy() ||
-      !resultType->getElementType(1)->isIntegerTy() ||
-      !resultType->getElementType(2)->isIntegerTy(64) ||
-      !call->getArgOperand(0)->getType()->isPointerTy() ||
-      !call->getArgOperand(1)->getType()->isIntegerTy(64) ||
-      !call->getArgOperand(2)->getType()->isIntegerTy(64))
-    return false;
-  unsigned bits = resultType->getElementType(1)->getIntegerBitWidth();
-  if (bits != 8 && bits != 16 && bits != 32 && bits != 64) return false;
-  auto *width = dyn_cast<ConstantInt>(call->getArgOperand(1));
-  if (!width || width->getZExtValue() != bits / 8) return false;
-  auto constraints = assembly->ParseConstraints();
-  if (constraints.size() != 9) return false;
-  const char *expected[] = {"{ax}", "{rdx}", "{rsp}", "0", "i", "{rsp}"};
-  for (unsigned i = 0; i < 6; ++i)
-    if (constraints[i].isIndirect || constraints[i].isMultipleAlternative ||
-        constraints[i].isEarlyClobber || constraints[i].isCommutative ||
-        constraints[i].Codes.size() != 1 ||
-        constraints[i].Codes.front() != expected[i] ||
-        constraints[i].Type != (i < 3 ? InlineAsm::isOutput : InlineAsm::isInput))
-      return false;
-  if (constraints[0].MatchingInput != 3 ||
-      constraints[1].hasMatchingInput() || constraints[2].hasMatchingInput())
-    return false;
-  const char *clobbers[] = {"{dirflag}", "{fpsr}", "{flags}"};
-  for (unsigned i = 6; i < 9; ++i)
-    if (constraints[i].Type != InlineAsm::isClobber ||
-        constraints[i].Codes.size() != 1 ||
-        constraints[i].Codes.front() != clobbers[i - 6]) return false;
-  std::vector<BoundOperand> operands(6);
-  operands[4].text = "$" + std::to_string(bits / 8);
-  std::string expanded;
-  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
-  SmallVector<MCInst> instructions;
-  std::unique_ptr<MCRegisterInfo> registerInfo;
-  std::unique_ptr<MCInstrInfo> instructionInfo;
-  std::string target;
-  auto inspect = [&](const MCInst &inst, const MCInstrInfo &info,
-                     const MCRegisterInfo &, MCContext &,
-                     const MCSubtargetInfo &, const Target &) {
-    if (info.getName(inst.getOpcode()) != "CALL64pcrel32" || inst.getFlags() ||
-        inst.getNumOperands() != 1 || !inst.getOperand(0).isExpr()) return;
-    auto *symbol = dyn_cast<MCSymbolRefExpr>(inst.getOperand(0).getExpr());
-    if (symbol && symbol->getKind() == MCSymbolRefExpr::VK_None)
-      target = symbol->getSymbol().getName().str();
-  };
-  if (!parse(expanded, instructions, registerInfo, instructionInfo, inspect, true) ||
-      instructions.size() != 1 ||
-      target != "__get_user_nocheck_" + std::to_string(bits / 8)) return false;
-
-  IRBuilder<> builder(call);
-  IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());
-  Value *slot = entry.CreateAlloca(resultType->getElementType(1));
-  builder.CreateStore(Constant::getNullValue(resultType->getElementType(1)), slot);
-  FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
-      {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
-  Value *number = ConstantExpr::getIntToPtr(builder.getInt64(112), builder.getPtrTy());
-  Value *error = builder.CreateCall(helper, number,
-      {slot, builder.getInt32(bits / 8), call->getArgOperand(0)});
-  Value *success = builder.CreateICmpEQ(error, builder.getInt64(0));
-  Value *status = builder.CreateSelect(success,
-      builder.getInt64(0), builder.getInt64(-14));
-  Value *result = PoisonValue::get(resultType);
-  result = builder.CreateInsertValue(result, builder.CreateIntToPtr(status,
-      resultType->getElementType(0)), 0);
-  result = builder.CreateInsertValue(result, builder.CreateSelect(success,
-      builder.CreateLoad(resultType->getElementType(1), slot),
-      Constant::getNullValue(resultType->getElementType(1))), 1);
-  result = builder.CreateInsertValue(result, call->getArgOperand(2), 2);
-  call->replaceAllUsesWith(result);
-  call->eraseFromParent();
-  return true;
-}
-
 static bool supported(StringRef opcode, const MCInst &instruction) {
   if (instruction.getFlags() || instruction.getNumOperands() < 2) return false;
   for (unsigned bits : {32U, 64U}) {
@@ -449,44 +346,10 @@ static Value *leadingCount(IRBuilder<> &builder, Value *input) {
                            populationCount(builder, filled));
 }
 
-static Value *gsCurrentCpuPointer(IRBuilder<> &builder, Value *target,
-                                  bool allowOffsetRead = false,
-                                  bool allowDynamic = false) {
-  SmallVector<GEPOperator *, 4> offsets;
-  Value *base = target->stripPointerCasts();
-  while (auto *ge = dyn_cast<GEPOperator>(base)) {
-    offsets.push_back(ge);
-    base = ge->getPointerOperand()->stripPointerCasts();
-  }
-  auto *global = dyn_cast<GlobalVariable>(base);
-  if (global) {
-    if ((!global->getSection().starts_with(".data..percpu") &&
-         !global->getMetadata("ebpfos.percpu_ksym")) ||
-        (global->getName() == "this_cpu_off" && !allowOffsetRead))
-      return nullptr;
-    // U runs first. It marks globals already converted for its own imports;
-    // convert any remaining named per-CPU global before emitting helper 154.
-    global->setInitializer(nullptr);
-    global->setLinkage(GlobalValue::ExternalLinkage);
-    global->setVisibility(GlobalValue::DefaultVisibility);
-    global->setSection(".ksyms");
-    global->setMetadata("ebpfos.percpu_ksym",
-                        MDNode::get(global->getContext(), {}));
-  } else if (!allowDynamic || !base->getType()->isPointerTy()) {
-    return nullptr;
-  }
-  // For a dynamic per-CPU operand the stock verifier must prove the helper's
-  // ARG_PTR_TO_PERCPU_BTF_ID input. No cast can manufacture that provenance.
-  FunctionType *type = FunctionType::get(builder.getPtrTy(),
-                                         {builder.getPtrTy()}, false);
-  Value *helper = ConstantExpr::getIntToPtr(
-      ConstantInt::get(builder.getInt64Ty(), 154), builder.getPtrTy());
-  Value *pointer = builder.CreateCall(type, helper, {base});
-  for (GEPOperator *ge : reverse(offsets)) {
-    SmallVector<Value *, 4> indices(ge->idx_begin(), ge->idx_end());
-    pointer = builder.CreateGEP(ge->getSourceElementType(), pointer, indices);
-  }
-  return pointer;
+// Native per-CPU pointer helpers are retired. Preserve unsupported source
+// operations for the per-CPU idiom pass rather than borrowing native storage.
+static Value *gsCurrentCpuPointer(IRBuilder<> &, Value *, bool = false, bool = false) {
+  return nullptr;
 }
 
 static bool liftDeadLea(CallBase *call, InlineAsm *assembly,
@@ -902,7 +765,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
                      std::string *liftedOpcode = nullptr) {
   if (!isa<CallInst>(call) || !call->getType()->isIntegerTy()) return false;
   unsigned bits = call->getType()->getIntegerBitWidth();
-  if (bits != 16 && bits != 32 && bits != 64) return false;
+  if (bits != 32 && bits != 64) return false;
   StringRef scratch = bits == 16 ? "R12W" : bits == 32 ? "R12D" : "R12";
   StringRef scratchText = bits == 16 ? "%r12w" :
                           bits == 32 ? "%r12d" : "%r12";
@@ -1006,19 +869,9 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     if (!memory) return false;
   }
   Value *old;
-  if (bits == 16) {
-    FunctionCallee effect = call->getModule()->getOrInsertFunction(
-        "bpf_ebpfos_effect_atomic_fetch_add16",
-        FunctionType::get(builder.getInt16Ty(),
-                          {builder.getPtrTy(), builder.getInt32Ty(),
-                           builder.getInt16Ty()}, false));
-    describeAtomic16Effect(*call->getModule(), effect);
-    old = builder.CreateCall(effect, {memory, builder.getInt32(2), delta});
-  } else {
-    old = builder.CreateAtomicRMW(
-        AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
-        AtomicOrdering::SequentiallyConsistent);
-  }
+  old = builder.CreateAtomicRMW(
+      AtomicRMWInst::Add, memory, delta, MaybeAlign(bits / 8),
+      AtomicOrdering::SequentiallyConsistent);
   call->replaceAllUsesWith(old);
   call->eraseFromParent();
   return true;
@@ -1749,7 +1602,7 @@ static bool liftPause(CallBase *call, InlineAsm *assembly) {
 
 static bool lift(CallBase *call, InlineAsm *assembly) {
   if (liftPause(call, assembly)) return true;
-  if (liftUserRead(call, assembly)) return true;
+
   if (liftDeadLea(call, assembly)) return true;
   if (liftWideMultiply(call, assembly)) return true;
   if (liftWideDivide(call, assembly)) return true;

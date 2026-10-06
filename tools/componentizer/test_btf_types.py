@@ -59,7 +59,6 @@ def run(*args, **kwargs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
-    parser.add_argument('--abi-plugin', type=Path)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='btf-types-') as directory:
         out = Path(directory)
@@ -104,24 +103,11 @@ def main():
         wide_env = {**os.environ, 'EBPFOS_TYPE_BTF': str(out / 'wide-native.o')}
         run('opt', '-load-pass-plugin=' + str(args.plugin.resolve()), '-passes=ebpfos-btf-types,verify',
             out / 'wide-stripped.bc', '-o', out / 'wide-typed.bc', env=wide_env)
-        abi = args.abi_plugin.resolve() if args.abi_plugin else out / 'abi.so'
-        if not args.abi_plugin:
-            abi_flags = run('llvm-config', '--cxxflags', '--ldflags', '--libs', 'core', 'passes').stdout.split()
-            run('clang++', '-shared', '-fPIC', ROOT / 'tools/componentizer/arena_abi_pass.cpp',
-                '-o', abi, *abi_flags, '-Wl,-z,defs')
-        run('opt', '-load-pass-plugin=' + str(abi), '-passes=ebpfos-pack-defined-abi,verify',
-            out / 'wide-typed.bc', '-o', out / 'wide-packed.bc')
-        run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'wide-packed.bc', '-o', out / 'wide-packed.o')
-        types = btf_types(out / 'wide-packed.o')
-        frame = next(t for t in types.values() if t['name'] == '__ebpfos_args_wide')
-        members = [struct.unpack_from('<III', frame['payload'], i * 12) for i in range(6)]
-        assert frame['count'] == 6 and frame['target'] == 40
-        assert [offset for _, _, offset in members] == [0, 64, 128, 160, 192, 256]
-        for index in (1, 5):
-            pointer = types[members[index][1]]
-            assert pointer['kind'] == 2 and types[pointer['target']]['name'] == 'child'
+        # Wide source signatures are recoverable descriptions. Their compiled
+        # calling convention is a separate pass, never an arena adapter.
+        run('opt', '-passes=verify', out / 'wide-typed.bc', '-disable-output')
         print(json.dumps(report))
-        print('BTF prototypes, recursive pointer members, qualifiers, tags and bitfields recovered; source pointer types reach ABI frames; full-width integer descriptions retained; truncations, mixed joins and ambiguous unions skipped; executable bytes unchanged')
+        print('BTF prototypes, recursive pointer members, qualifiers, tags and bitfields recovered; wide source prototypes retained; full-width integer descriptions retained; truncations, mixed joins and ambiguous unions skipped; executable bytes unchanged')
 
 
 if __name__ == '__main__':

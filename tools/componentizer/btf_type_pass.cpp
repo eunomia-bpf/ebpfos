@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Recover source type descriptions from matching-image BTF. These descriptions
 // are not verifier provenance, allocation bounds, ownership or pointer trust.
-#include "function_route/route_btf.h"
+#include "btf_image.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -502,29 +502,6 @@ static std::optional<Address> koperationResult(ImageTypes &types, Instruction &v
   return Address{result->type,0};
 }
 
-static std::optional<Address> nativeVariableResult(ImageTypes &types, Instruction &value) {
-  auto *call=dyn_cast<CallInst>(&value);
-  auto *record=call ? call->getMetadata("ebpfos.btf.native-var-result") : nullptr;
-  auto *name=record && record->getNumOperands()==1 ? dyn_cast<MDString>(record->getOperand(0)) : nullptr;
-  // Only the actual typed pointer result is seeded. Derivations retain it
-  // through full-width conversions; a numeric address helper is not seeded.
-  if (!name || !call->getType()->isPointerTy() || !types.addressValue(call->getType()))return std::nullopt;
-  auto ids=types.image.find(BTF_KIND_VAR,name->getString());
-  if (ids.size()!=1 || types.declarationTags.count(ids[0]))return std::nullopt;
-  unsigned id=types.image.type(ids[0])->type;
-  auto *pointer=types.image.type(types.image.strip(id,false));
-  if (!pointer || !btf_is_ptr(pointer))return std::nullopt;
-  unsigned target=types.image.strip(pointer->type,false);
-  auto *type=types.image.type(target);
-  if (!target || !type || btf__resolve_size(types.image.data,target)<=0 || btf_is_type_tag(type) || btf_is_fwd(type) || types.declarationTags.count(target))return std::nullopt;
-  return Address{pointer->type,0};
-}
-
-static std::optional<Address> nativeProducedPointer(ImageTypes &types, Instruction &value) {
-  if (auto fact=koperationResult(types,value))return fact;
-  return nativeVariableResult(types,value);
-}
-
 // Use normal LLVM debug nodes so recovered prototypes reach LLVM's BTF
 // emitter. Recursive records are cached before their members are imported.
 class DebugTypes {
@@ -990,7 +967,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
-    DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,globals=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0,variableResults=0;
+    DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,globals=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0;
     bool changed=false;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
@@ -1166,8 +1143,6 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
       for (Instruction &instruction:instructions(function))
         if (auto fact=koperationResult(types,instruction)) {
           facts[&instruction]=*fact;++koperationReturns;
-        } else if (auto fact=nativeVariableResult(types,instruction)) {
-          facts[&instruction]=*fact;++variableResults;
         } else if (auto fact=nativePerCpuStorage(types,instruction,facts)) {
           facts[&instruction]=*fact;
         }
@@ -1332,8 +1307,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_import_types",globals},{"global_storage_roots",storageRoots},{"pointer_values",values},
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
-        {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
-        {"native_variable_pointer_results",variableResults}})<<'\n';
+        {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
@@ -1343,8 +1317,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
 // PTR_TO_MEM and checks a whole-record access at the caller. Use the stock
 // untrusted struct-pointer contract: it preserves native type identity, gives
 // no trust or write permission, and the verifier still checks every caller.
-// Apply this to native-ABI exports and matching original global definitions
-// in their admission module, not arbitrary pointers from value analysis.
+// Apply this only to matching compiled global definitions, never arbitrary
+// pointers inferred from value analysis or a native caller frame.
 static bool observesArgument(Argument &argument) {
     SmallVector<Argument *,8> pending{&argument};
     SmallPtrSet<Argument *,32> seen;
@@ -1390,12 +1364,6 @@ static bool observesArgument(Argument &argument) {
 
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     auto &context=module.getContext();unsigned tagged=0;
-    bool admissionModule=false;
-    for (Function &root:module)
-      if (auto *contract=root.getMetadata("ebpfos.route.admission"))
-        admissionModule |= contract->getNumOperands()>=9 &&
-            root.getSection().starts_with("fentry/");
-    if (!admissionModule)return 0;
     auto uniqueRecord=[&](unsigned id) {
       std::string name=types.image.name(id);
       auto essential=[](StringRef name) {return name.split("___").first;};
@@ -1406,25 +1374,15 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
       return candidates==1;
     };
     for (Function &function:module) {
-      auto *contract=function.getMetadata("ebpfos.route.entry");
+      auto *contract=function.getMetadata("ebpfos.component.entry");
       auto *scope=function.getSubprogram();
       if (function.isDeclaration() || function.hasLocalLinkage() || !scope ||
           !scope->getType())continue;
       StringRef name=function.getName();
-      if (contract) {
-        if (contract->getNumOperands()<9)continue;
-        bool admission=false;
-        for (Function &root:module)
-          admission |= root.getMetadata("ebpfos.route.admission")==contract &&
-              root.getSection().starts_with("fentry/");
-        auto *source=dyn_cast<MDString>(contract->getOperand(8));
-        if (!admission || !source)continue;
-        name=source->getString();
-      } else if (scope->getName()!=name) {
-        // Compiler adapters are not the native function named by their
-        // inherited debug scope. Original definitions match their ELF name.
-        continue;
-      }
+      // Exact source signatures describe ordinary compiled BPF calls.
+      // The annotation below grants neither trust nor ownership; stock call
+      // checking must still establish the caller's pointer type and lifetime.
+      if (scope->getName()!=name)continue;
       auto ids=types.image.find(BTF_KIND_FUNC,name);
       if (ids.size()!=1 || types.functionSignatureTags.count(ids.front()))continue;
       auto *proto=types.image.type(types.image.type(ids.front())->type);

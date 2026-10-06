@@ -7,15 +7,12 @@ Three rewrites of the pass are exercised:
   text;
 * alternative selection (`.altinstructions` feature vector -> old or new
   variant, including `ALT_FLAG_NOT` inversion);
-* exception-table fault loads (`.pushsection __ex_table`), lowered to the two
+* exception-table fault accesses retained for a verifier-native idiom, without the two
   stock nofault readers and a fault edge.
 
-The first two run the *original* template and the *pass-processed* template
-natively in userspace on the same random memory values and compare the observed
-effect, so a strip that drops/reorders an instruction or a selection that picks
-the wrong variant is reported with its failing input.  The fault-load rewrite
-binds fixed kernel helper addresses (page 0 is unmappable here), so it is
-asserted on the lowered IR shape instead.
+The first two compare the original and selected templates on the host.
+Fault accesses remain explicit source operations until their idiom is proved.
+Host comparisons are diagnostics; they establish no KVM admission or execution.
 """
 from pathlib import Path
 import os
@@ -129,12 +126,7 @@ ALT_NATIVE = '\n'.join([
     ''])
 
 
-# lowerFaultLoad rewrites a `callbr` scalar load guarded by an `__ex_table`
-# fixup into sequential calls to the stock nofault readers at fixed kernel helper
-# addresses (112/113) plus the fault edge.  The helpers are called
-# through absolute low addresses, and page 0 is unmappable on the host, so this
-# fixture is checked by lowered shape rather than executed.  The last case has
-# the wrong fixup constant, which `faultLoadWidth` must reject.
+# Exception access/control-flow templates must survive without native readers.
 FAULT_WIDTHS = [("b", 8, 1, "=q", "3"), ("w", 16, 2, "=r", "3"),
                 ("l", 32, 4, "=r", "3"), ("q", 64, 8, "=r", "3"),
                 ("l_bad", 32, 4, "=r", "4")]
@@ -193,8 +185,7 @@ int main(void) {
   }
    puts("3 section-convention templates + 4 alternative selections "
         "x 100000 inputs: match");
-  puts("4 exception-table fault loads lowered to the nofault "
-       "helper pair + fault edge: shape match");
+  puts("Exception access templates retained without native helper fallback");
 }
 '''
 
@@ -254,65 +245,12 @@ def main():
             str(folder / "fault.ll"), "-o", "-"], text=True, check=True,
             capture_output=True, env={**os.environ, "U_SECTION_EARLY": "1"})
         (folder / "fault-selected.ll").write_text(fault.stdout)
-        # Every matching width must lower, and the wrong-fixup control must not.
-        assert "U_SECTION_EX_LOWERED=4" in fault.stderr
-        parts = {}
-        for part in fault.stdout.split("define ")[1:]:
-            parts[part.split("(")[0].split()[-1]] = part
-        for suffix, bits, length, out, fixup in FAULT_WIDTHS:
-            chunk = parts[f"@lift_fault_{suffix}"]
-            if fixup != "3":
-                assert "callbr" in chunk and "inttoptr (i64 112" not in chunk
-                continue
-            assert "callbr" not in chunk
-            assert "inttoptr (i64 112 to ptr)" in chunk
-            assert "inttoptr (i64 113 to ptr)" in chunk
-            assert f"i32 {length}, ptr %src)" in chunk
-            assert "label %u.read.done, label %u.kernel.read" in chunk
-            assert "label %ok, label %fault" in chunk
-            assert f"phi i{bits}" in chunk
-            assert "phi i1" in chunk
-        # Substitute host functions for the two BPF helper addresses and
-        # exercise success, fallback success, and the original fault edge.
-        run("llvm-extract", "--func=lift_fault_b", "-S",
-            folder / "fault-selected.ll", "-o", folder / "fault-byte.ll")
-        host_ir = (folder / "fault-byte.ll").read_text()
-        host_ir = host_ir.replace("inttoptr (i64 112 to ptr)", "@mock_user")
-        host_ir = host_ir.replace("inttoptr (i64 113 to ptr)", "@mock_kernel")
-        host_ir += "\ndeclare i64 @mock_user(ptr, i32, ptr)\n"
-        host_ir += "declare i64 @mock_kernel(ptr, i32, ptr)\n"
-        (folder / "fault-host.ll").write_text(host_ir)
-        (folder / "fault-host.c").write_text('''
-extern unsigned char lift_fault_b(void *);
-static int mode, user_calls, kernel_calls;
-long mock_user(void *out, int size, void *source) {
-  ++user_calls;
-  if (mode) return -1;
-  *(unsigned char *)out = 0x12;
-  return 0;
-}
-long mock_kernel(void *out, int size, void *source) {
-  ++kernel_calls;
-  if (mode != 1) return -1;
-  *(unsigned char *)out = 0x34;
-  return 0;
-}
-int main(void) {
-  if (lift_fault_b(0) != 0x12 || user_calls != 1 || kernel_calls != 0)
-    return 1;
-  mode = 1; user_calls = kernel_calls = 0;
-  if (lift_fault_b(0) != 0x34 || user_calls != 1 || kernel_calls != 1)
-    return 2;
-  mode = 2; user_calls = kernel_calls = 0;
-  if (lift_fault_b(0) != 255 || user_calls != 1 || kernel_calls != 1)
-    return 3;
-  return 0;
-}
-''')
-        run("clang", "-Wno-override-module", folder / "fault-host.ll", folder / "fault-host.c",
-            "-o", folder / "fault-host")
-        run(folder / "fault-host")
-        print("fault load helper fallback and fixup native execution: match")
+        # Fault accesses await an end-state idiom; do not replace them with
+        # native nofault helper calls or manufacture an admission claim.
+        assert "U_SECTION_EX_LOWERED=0" in fault.stderr
+        assert fault.stdout.count("callbr") == len(FAULT_WIDTHS)
+        assert "inttoptr (i64 112" not in fault.stdout
+        assert "inttoptr (i64 113" not in fault.stdout
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
             folder / "native.ll", "-o", folder / "native.o")
         run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",

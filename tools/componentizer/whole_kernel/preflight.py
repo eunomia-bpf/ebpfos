@@ -14,14 +14,8 @@ def blocked_functions(functions, forms, table, classify=None, ready_forms=None):
              for row in csv.DictReader(table, delimiter="\t")}
     names = {row["function"]: int(row["id"]) for row in functions}
     parents = [[] for _ in functions]
-    # P replaces direct calls to these time readers with one L1 effect. Their
-    # x86 clocksource bodies are therefore absent from the emitted closure.
-    replaced_time_readers = {"ktime_get_real_ts64", "ktime_get_real_ts64_mg",
-                             "ktime_get_coarse_real_ts64_mg"}
     for row in functions:
         for callee in filter(None, row["internal_callees"].split(",")):
-            if functions[int(callee)]["function"] in replaced_time_readers:
-                continue
             parents[int(callee)].append(int(row["id"]))
     direct = {}
     ready = (set((int(row[0]), tuple(row[1:])) for row in

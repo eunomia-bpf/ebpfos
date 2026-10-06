@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-#include "function_route/route_btf.h"
+#include "btf_image.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
@@ -154,28 +154,18 @@ int main(int argc,char **argv) {
     }
     return checked ? 0 : 1;
   }
-  if (argc==4 && StringRef(argv[1])=="--add-admission-root") {
-    LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[2],error,context);
-    if (!module)return 2;
+  if (argc==4 && StringRef(argv[1])=="--add-component-root") {
+    LLVMContext context; SMDiagnostic error;
+    auto module=parseIRFile(argv[2],error,context);
+    if (!module) return 2;
     auto *source=module->getFunction("forward_parameter");
-    if (!source || source->isVarArg())return 1;
-    auto *root=Function::Create(FunctionType::get(Type::getInt32Ty(context),
-        {PointerType::get(context,0)},false),GlobalValue::ExternalLinkage,
-        "definition_root",*module);
-    root->setSection("fentry/forward_parameter");
-    // Test-only admission metadata enables the normal contract consumer.
-    SmallVector<Metadata *,9> contract(9,MDString::get(context,"fixture"));
-    root->setMetadata("ebpfos.route.admission",MDTuple::get(context,contract));
-    IRBuilder<> body(BasicBlock::Create(context,"entry",root));
-    SmallVector<Value *,4> arguments;
-    for (auto &argument:source->args()) {
-      auto *slot=body.CreateGEP(body.getInt64Ty(),root->getArg(0),body.getInt64(argument.getArgNo()));
-      arguments.push_back(body.CreateLoad(argument.getType(),slot));
-    }
-    body.CreateCall(source,arguments);body.CreateRet(body.getInt32(0));
-    if (verifyModule(*module,&errs()))return 1;
-    std::error_code errorCode;raw_fd_ostream out(argv[3],errorCode,sys::fs::OF_None);
-    if (errorCode)return 2;WriteBitcodeToFile(*module,out);return 0;
+    if (!source || source->isVarArg()) return 1;
+    source->setMetadata("ebpfos.component.entry",MDTuple::get(context,{
+        MDString::get(context,"1"),MDString::get(context,"fixture"),
+        MDString::get(context,"forward_parameter")}));
+    if (verifyModule(*module,&errs())) return 1;
+    std::error_code ec; raw_fd_ostream output(argv[3],ec,sys::fs::OF_None);
+    if (ec) return 2; WriteBitcodeToFile(*module,output); return 0;
   }
   if (argc==3 && (StringRef(argv[1])=="--check-definition-variables" ||
                  StringRef(argv[1])=="--check-import-variables")) {

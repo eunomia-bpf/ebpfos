@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Recover enclosing-record read addresses without modifying raw pointer uses.
+// Analyze enclosing-record read addresses without manufacturing authority.
 #define llvmGetPassPluginInfo ebpfosContainerTypeAnalysisPluginInfo
 #include "btf_type_pass.cpp"
 #undef llvmGetPassPluginInfo
@@ -67,41 +67,15 @@ static std::optional<RawAddress> rawAddress(ImageTypes &types,Value *value,
   if(__builtin_add_overflow(base->offset,delta,&next))return std::nullopt;
   base->offset=next;return base;
 }
-static const btf_type *readonlyPrototype(ImageTypes &types) {
-  auto ids=types.image.find(BTF_KIND_FUNC,"bpf_rdonly_cast");
-  if(ids.size()!=1)return nullptr;
-  auto *proto=types.image.type(types.image.type(ids[0])->type);
-  if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=2)return nullptr;
-  for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
-    auto *tag=types.image.type(id);
-    if(!btf_is_decl_tag(tag) || tag->type!=ids[0])continue;
-    if(btf_kflag(tag) || btf_decl_tag(tag)->component_idx!=-1 ||
-        (types.image.name(id)!="bpf_kfunc" && types.image.name(id)!="bpf_fastcall"))return nullptr;
-  }
-  auto voidPointer=[&](unsigned id) {
-    auto *type=types.image.type(types.image.strip(id,false));
-    return type && btf_is_ptr(type) && !types.image.strip(type->type,false);
-  };
-  auto *integer=types.image.type(types.image.strip(btf_params(proto)[1].type,false));
-  return voidPointer(proto->type) && voidPointer(btf_params(proto)[0].type) &&
-      integer && btf_is_int(integer) && integer->size==4 && btf_int_bits(integer)==32 &&
-      !btf_int_offset(integer) && !btf_int_encoding(integer) ? proto : nullptr;
-}
 struct ContainerReads : PassInfoMixin<ContainerReads> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if(!path)report_fatal_error("ebpfos-btf-container-reads requires EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
-    auto *proto=readonlyPrototype(types);auto &context=module.getContext();
-    auto *pointer=PointerType::get(context,0);
-    auto *signature=FunctionType::get(pointer,{pointer,Type::getInt32Ty(context)},false);
-    auto *callee=module.getFunction("bpf_rdonly_cast");
-    if(callee && (!callee->isDeclaration() || callee->getFunctionType()!=signature ||
-        !callee->hasExternalLinkage() || callee->hasFnAttribute(Attribute::NoReturn) ||
-        callee->getSection()!=".ksyms" || callee->getCallingConv()!=CallingConv::C))proto=nullptr;
-    DIBuilder debug(module,true);unsigned views=0,reads=0,ambiguous=0;
+    auto &context=module.getContext();
+    unsigned views=0,reads=0,ambiguous=0;
     struct View {Value *root;int64_t offset;unsigned parent;};
-    if(proto)for(Function &function:module) {
+    for(Function &function:module) {
       if(function.isDeclaration())continue;
       DenseMap<Value *,Address> facts;
       auto *native=prototype(types,function);
@@ -171,35 +145,18 @@ struct ContainerReads : PassInfoMixin<ContainerReads> {
         }
         if(conflict){++ambiguous;continue;}
         if(!selected)continue;
-        if(!callee || !callee->getSubprogram()) {
-          if(!callee) {
-            callee=Function::Create(signature,GlobalValue::ExternalLinkage,"bpf_rdonly_cast",module);
-            callee->setSection(".ksyms");
-          }
-          auto *file=debug.createFile("matching-image-btf",".");DebugTypes imported(types,debug,file);
-          SmallVector<Metadata *,4> parameters{imported.get(proto->type)};
-          for(unsigned i=0;i<2;++i)parameters.push_back(imported.get(btf_params(proto)[i].type));
-          if(!imported.supported)report_fatal_error("unsupported readonly cast prototype");
-          callee->setSubprogram(debug.createFunction(file,callee->getName(),callee->getName(),file,0,
-              debug.createSubroutineType(debug.getOrCreateTypeArray(parameters)),0,
-              DINode::FlagPrototyped,DISubprogram::SPFlagOptimized));
-        }
-        IRBuilder<> at(load);at.SetCurrentDebugLocation(load->getDebugLoc());
-        Value *base=selected->root;
-        if(!base->getType()->isPointerTy())base=at.CreateIntToPtr(base,pointer);
-        base=at.CreateGEP(at.getInt8Ty(),base,at.getInt64(selected->offset),"container.base");
-        Value *typed=at.CreateCall(callee,{base,at.getInt32(selected->parent)},"container.readonly");
-        load->setOperand(0,at.CreateGEP(at.getInt8Ty(),typed,at.getInt64(selectedOffset),"container.field"));
-        errs()<<"btf_container_read\t"<<function.getName()<<'\t'<<selected->parent<<'\t'
+        // A source enclosing-record fact does not grant pointer authority.
+        // Report the candidate without calling a native cast or replacing the
+        // address. The component's idiom lowering must prove the full view.
+        errs()<<"btf_container_candidate\t"<<function.getName()<<'\t'<<selected->parent<<'\t'
               <<selected->offset<<'\t'<<selectedOffset<<'\n';
         ++reads;
       }
     }
-    debug.finalize();
     if(verifyModule(module,&errs()))report_fatal_error("invalid enclosing-record read lowering");
-    outs()<<json::Value(json::Object{{"container_views",views},{"container_reads",reads},
-        {"ambiguous_reads",ambiguous},{"cast_prototype_supported",bool(proto)}})<<'\n';
-    return reads ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    outs()<<json::Value(json::Object{{"container_views",views},{"container_read_candidates",reads},
+        {"ambiguous_reads",ambiguous}})<<'\n';
+    return PreservedAnalyses::all();
   }
 };
 }

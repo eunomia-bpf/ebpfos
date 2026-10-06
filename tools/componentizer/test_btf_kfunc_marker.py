@@ -7,7 +7,13 @@ from pathlib import Path
 import struct
 import tempfile
 
-from test_btf_imports import ROOT, run
+from pathlib import Path
+import subprocess
+ROOT = Path(__file__).resolve().parents[2]
+def run(*args, **kwargs):
+    result = subprocess.run(list(map(str, args)), text=True, capture_output=True, **kwargs)
+    if result.returncode: raise RuntimeError(result.stdout + result.stderr)
+    return result
 from test_abi_frame_types import btf_types
 
 SOURCE = r'''
@@ -102,7 +108,7 @@ long forward_parameter(const struct detail *p) { return p->value; }
                 assert ('bpf_kfunc', 0) in before, before
             run('clang', '-O1', '-g', '-emit-llvm', *(['-DWRONG_LAYOUT'] if wrong else []),
                 '-c', source, '-o', work / 'source.bc')
-            run(inspector, '--add-admission-root', work / 'source.bc', work / 'admission.bc')
+            run(inspector, '--add-component-root', work / 'source.bc', work / 'admission.bc')
             env = {**os.environ, 'EBPFOS_TYPE_BTF': str(native)}
             plugin = '-load-pass-plugin=' + str(args.plugin.resolve())
             first = json.loads(run('opt', plugin, '-passes=ebpfos-btf-call-types,verify',

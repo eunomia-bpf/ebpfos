@@ -83,17 +83,12 @@ def main():
             (args.out / (name + '-refusal.log')).write_text(result.stderr)
         units()
         run(*command)
-        # The real native cut records these calls as imports. After ordinary
-        # LLVM type remapping, local member restoration must preserve byval ABI.
-        addresses, native = work / 'addresses.tsv', work / 'native.txt'
-        addresses.write_text('first\t1000\nsecond\t2000\nshared\t3000\n')
-        native.write_text('first\nsecond\nshared\n')
-        run(splitter, '--input', work / 'source.bc', '--out', work / 'cut', '--count', '3',
-            '--cut-native-callees', '--native-addresses', addresses, '--native-btf-functions', native)
+        # Per-function units retain typed declarations until component assembly.
+        run(splitter, '--input', work / 'source.bc', '--out', work / 'cut', '--count', '3')
         rows = list(csv.DictReader((work / 'cut/functions.tsv').open(), delimiter='\t'))
         assert {row['function'] for row in rows} == {'first', 'second', 'shared'}
         table.write_text('function\tunit\n' + ''.join(row['function'] + '\t' + row['unit'] + '\n' for row in rows))
-        run(*command, '--native-addresses', addresses, '--native-btf-functions', native)
+        run(*command)
         run('opt', '-passes=verify', work / 'linked.bc', '-disable-output')
         run('llvm-dis', work / 'linked.bc', '-o', args.out / 'cut-linked.ll')
         graph = (work / 'calls.tsv').read_text()
@@ -106,7 +101,7 @@ def main():
             entry.argtypes, entry.restype = [ctypes.c_long], ctypes.c_long
             for value in [-101, -1, 0, 1, 101]:
                 assert entry(value) == 6 * value + offset
-    print('LK_UNIT_TYPES_HOST_PASS equivalent Clang byval and actual U-cut units merged; 20 native result cases; incompatible fields/packing/size refused; KVM unmeasured')
+    print('LK_UNIT_TYPES_HOST_PASS equivalent Clang byval and per-function units merged; 20 host result cases; incompatible fields/packing/size refused; KVM unmeasured')
 
 
 if __name__ == '__main__':

@@ -14,8 +14,7 @@ inline bool normalizePrivateParameters(llvm::Function &function) {
   using namespace llvm;
   auto *scope = function.getSubprogram();
   if (!function.hasLocalLinkage() || !scope || !scope->getType() ||
-      function.isVarArg() || function.getMetadata("ebpfos.route.entry") ||
-      function.getMetadata("ebpfos.route.context.entry")) return false;
+      function.isVarArg()) return false;
   auto signature = scope->getType()->getTypeArray();
   if (!signature.size() || signature.size() == function.arg_size() + 1) return false;
   SmallVector<DILocalVariable *> parameters(function.arg_size(), nullptr);

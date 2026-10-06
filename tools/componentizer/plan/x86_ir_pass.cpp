@@ -40,124 +40,7 @@
 
 using namespace llvm;
 
-namespace source_caller {
-using namespace llvm;
 
-static unsigned lower(Module &module) {
-  const char *name = std::getenv("EBPFOS_ROUTE_SYMBOL");
-  Function *source = name ? module.getFunction(name) : nullptr;
-  if (!source || source->isDeclaration() ||
-      source->hasFnAttribute("ebpfos.source-caller")) return 0;
-  // Only the selected native entry has the corresponding invocation scope.
-  // A returnaddress in a separately called helper names a different caller.
-  bool entry = false;
-  for (User *user : source->users()) {
-    auto *call = dyn_cast<CallInst>(user);
-    MDNode *record = call ? call->getFunction()->getMetadata("ebpfos.route.entry") : nullptr;
-    // Publishing can fold the ABI forwarder into the checked native-context
-    // entry. That entry still owns this source's original caller scope.
-    if (!record && call)
-      record = call->getFunction()->getMetadata("ebpfos.route.context.entry");
-    auto *root = record && record->getNumOperands() >= 3 ?
-        dyn_cast<MDString>(record->getOperand(2)) : nullptr;
-    if (!root || root->getString() != source->getName() ||
-        call->getCalledFunction() != source) return 0;
-    entry = true;
-  }
-  if (!entry) return 0;
-  SmallVector<IntrinsicInst *> sites;
-  for (Instruction &inst : instructions(*source))
-    if (auto *call = dyn_cast<IntrinsicInst>(&inst))
-      if (call->getIntrinsicID() == Intrinsic::returnaddress)
-        if (auto *depth = dyn_cast<ConstantInt>(call->getArgOperand(0));
-            depth && depth->isZero()) sites.push_back(call);
-  if (sites.empty()) return 0;
-
-  LLVMContext &context = module.getContext();
-  auto *pointer = PointerType::getUnqual(context);
-  auto *word = Type::getInt64Ty(context);
-  auto *integer = Type::getInt32Ty(context);
-  auto query = module.getOrInsertFunction("bpf_ebpfos_component_caller",
-      FunctionType::get(integer, {pointer, integer, pointer}, false));
-  auto *service = cast<Function>(query.getCallee());
-  service->setSection(".ksyms");
-  if (!service->getSubprogram()) {
-    DIBuilder debug(module, true);
-    auto *units = module.getNamedMetadata("llvm.dbg.cu");
-    auto *unit = units && units->getNumOperands() ?
-        dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-    auto *file = unit ? unit->getFile() : debug.createFile("source_caller.c", ".");
-    auto *u64 = debug.createBasicType("unsigned long long", 64, dwarf::DW_ATE_unsigned);
-    auto *u32 = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
-    auto *i32 = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
-    auto *aux = debug.createStructType(file, "bpf_prog_aux", file, 0, 0, 0,
-        DINode::FlagZero, nullptr, debug.getOrCreateArray({}));
-    service->setSubprogram(debug.createFunction(file, service->getName(),
-        service->getName(), file, 0, debug.createSubroutineType(
-            debug.getOrCreateTypeArray({i32, debug.createPointerType(u64, 64),
-                u32, debug.createPointerType(aux, 64)})), 0,
-        DINode::FlagPrototyped, DISubprogram::SPFlagZero));
-    debug.finalize();
-  }
-  BasicBlock *body = &source->getEntryBlock();
-  BasicBlock *begin = BasicBlock::Create(context, "caller.entry", source, body);
-  BasicBlock *missing = BasicBlock::Create(context, "caller.missing", source);
-  IRBuilder<> builder(begin);
-  builder.SetCurrentDebugLocation(sites.front()->getDebugLoc());
-  auto *storage = builder.CreateAlloca(word, nullptr, "source.caller");
-  builder.CreateStore(builder.getInt64(0), storage);
-  Value *valid = builder.CreateCall(query, {storage, builder.getInt32(8),
-      ConstantPointerNull::get(pointer)});
-  Value *bits = builder.CreateLoad(word, storage);
-  Value *address = builder.CreateIntToPtr(bits, pointer);
-  builder.CreateCondBr(builder.CreateICmpNE(valid, builder.getInt32(0)), body, missing);
-  builder.SetInsertPoint(missing);
-  if (source->getReturnType()->isVoidTy()) builder.CreateRetVoid();
-  else builder.CreateRet(Constant::getNullValue(source->getReturnType()));
-  for (auto *site : sites) {
-    // Keep address observations scalar. An inttoptr/ptrtoint round trip
-    // otherwise looks like a live borrowed pointer to the checkpoint pass.
-    for (User *user : make_early_inc_range(site->users()))
-      if (auto *cast = dyn_cast<PtrToIntInst>(user)) {
-        IRBuilder<> at(cast);
-        cast->replaceAllUsesWith(at.CreateZExtOrTrunc(bits, cast->getType()));
-        cast->eraseFromParent();
-      }
-    site->replaceAllUsesWith(address);
-    site->eraseFromParent();
-  }
-  // Static composition must not call this body under another root's caller
-  // scope. Reuse the entry-only contract already consumed by the linker.
-  auto *boundary = MDNode::get(context, {
-      ConstantAsMetadata::get(ConstantInt::get(integer, 1)),
-      MDString::get(context, source->getName())});
-  source->setLinkage(GlobalValue::InternalLinkage);
-  source->removeFnAttr(Attribute::NoInline);
-  source->addFnAttr(Attribute::AlwaysInline);
-  source->setMetadata("ebpfos.component.implementation", boundary);
-  for (User *user : source->users())
-    cast<CallInst>(user)->getFunction()->setMetadata("ebpfos.component.entry-only", boundary);
-  SmallVector<Function *> callers{source};
-  SmallPtrSet<Function *, 8> visited;
-  while (!callers.empty()) {
-    Function *function = callers.pop_back_val();
-    if (!visited.insert(function).second) continue;
-    for (auto attribute : {Attribute::Memory, Attribute::NoSync, Attribute::NoReturn,
-                           Attribute::MustProgress, Attribute::WillReturn})
-      function->removeFnAttr(attribute);
-    for (User *user : function->users())
-      if (auto *call = dyn_cast<CallBase>(user)) {
-        for (auto attribute : {Attribute::Memory, Attribute::NoSync, Attribute::NoReturn,
-                               Attribute::MustProgress, Attribute::WillReturn})
-          call->removeFnAttr(attribute);
-        callers.push_back(call->getFunction());
-      }
-  }
-  source->addFnAttr("ebpfos.source-caller");
-  errs() << "P_SOURCE_CALLER\t" << source->getName() << '\t' << sites.size() << '\n';
-  return sites.size();
-}
-} // namespace source_caller
 
 namespace {
 struct EmitKoperationData : PassInfoMixin<EmitKoperationData> {
@@ -179,108 +62,6 @@ struct EmitKoperationData : PassInfoMixin<EmitKoperationData> {
     return PreservedAnalyses::all();
   }
 };
-
-static void describeIoPortEffect(Module &M, FunctionCallee callee, bool read) {
-  Function *effect = dyn_cast<Function>(callee.getCallee());
-  if (!effect || effect->getSubprogram()) return;
-  effect->setSection(".ksyms");
-  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
-  auto *unit = units && units->getNumOperands() ?
-      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-  if (!unit) report_fatal_error("port effect requires BTF debug metadata");
-
-  DIBuilder debug(M, true);
-  DIFile *file = unit->getFile();
-  DIType *byte = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
-  DIType *port = debug.createBasicType("unsigned short", 16, dwarf::DW_ATE_unsigned);
-  SmallVector<Metadata *> types = read ? SmallVector<Metadata *>{byte, port} :
-      SmallVector<Metadata *>{nullptr, byte, port};
-  auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray(types));
-  auto *subprogram = debug.createFunction(
-      file, effect->getName(), effect->getName(), file, 0, type, 0,
-      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized);
-  effect->setSubprogram(subprogram);
-  debug.finalize();
-}
-
-static void describeVoidEffect(Module &M, FunctionCallee callee, bool noReturn) {
-  Function *effect = dyn_cast<Function>(callee.getCallee());
-  if (!effect || effect->getSubprogram()) return;
-  effect->setSection(".ksyms");
-  if (noReturn) effect->addFnAttr(Attribute::NoReturn);
-  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
-  auto *unit = units && units->getNumOperands() ?
-      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-  if (!unit) report_fatal_error("void effect requires BTF debug metadata");
-  DIBuilder debug(M, true);
-  DIFile *file = unit->getFile();
-  auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray({nullptr}));
-  auto *subprogram = debug.createFunction(
-      file, effect->getName(), effect->getName(), file, 0, type, 0,
-      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized);
-  effect->setSubprogram(subprogram);
-  debug.finalize();
-}
-
-static void describeTimeEffect(Module &M, FunctionCallee callee) {
-  Function *effect = dyn_cast<Function>(callee.getCallee());
-  if (!effect || effect->getSubprogram()) return;
-  effect->setSection(".ksyms");
-  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
-  auto *unit = units && units->getNumOperands() ?
-      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-  if (!unit) report_fatal_error("time effect requires BTF debug metadata");
-  DIBuilder debug(M, true);
-  DIFile *file = unit->getFile();
-  DIType *ptr = debug.createPointerType(nullptr, 64);
-  DIType *word = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
-  auto *type = debug.createSubroutineType(
-      debug.getOrCreateTypeArray({nullptr, ptr, word, word}));
-  effect->setSubprogram(debug.createFunction(
-      file, effect->getName(), effect->getName(), file, 0, type, 0,
-      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
-  debug.finalize();
-}
-
-static void describePkruEffect(Module &M, FunctionCallee callee) {
-  Function *effect = dyn_cast<Function>(callee.getCallee());
-  if (!effect || effect->getSubprogram()) return;
-  effect->setSection(".ksyms");
-  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
-  auto *unit = units && units->getNumOperands() ?
-      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-  if (!unit) report_fatal_error("PKRU effect requires BTF debug metadata");
-  DIBuilder debug(M, true);
-  DIFile *file = unit->getFile();
-  DIType *value = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
-  auto *type = debug.createSubroutineType(debug.getOrCreateTypeArray({value}));
-  effect->setSubprogram(debug.createFunction(
-      file, effect->getName(), effect->getName(), file, 0, type, 0,
-      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
-  debug.finalize();
-}
-
-static void describeAtomic8Effect(Module &M, FunctionCallee callee,
-                                  bool returnsSign = false) {
-  Function *effect = dyn_cast<Function>(callee.getCallee());
-  if (!effect || effect->getSubprogram()) return;
-  effect->setSection(".ksyms");
-  NamedMDNode *units = M.getNamedMetadata("llvm.dbg.cu");
-  auto *unit = units && units->getNumOperands() ?
-      dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-  if (!unit) report_fatal_error("byte atomic effect requires BTF debug metadata");
-  DIBuilder debug(M, true);
-  DIFile *file = unit->getFile();
-  DIType *ptr = debug.createPointerType(nullptr, 64);
-  DIType *size = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
-  DIType *byte = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
-  auto *type = debug.createSubroutineType(
-      debug.getOrCreateTypeArray({returnsSign ? byte : nullptr, ptr, size, byte}));
-  effect->setSubprogram(debug.createFunction(
-      file, effect->getName(), effect->getName(), file, 0, type, 0,
-      DINode::FlagPrototyped, DISubprogram::SPFlagOptimized));
-  debug.finalize();
-}
 
 static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly);
 static bool matchInvlpgKoperation(CallBase *call, InlineAsm *assembly);
@@ -726,14 +507,43 @@ static unsigned liftLocalIrqRegions(Function &function, unsigned flagsBtfId = 0)
     if (!irqOpcode(disable, "CLI")) continue;
     Region region{flags, disable, {}};
     bool valid = true;
+    // LCSSA and CFG joins can forward the saved flags through PHIs. A closed
+    // graph whose incoming values are this save or another such PHI carries
+    // the same value, including loop self-edges. Dominance excludes a copy
+    // reached before this save; a mixed save, constant or undef is not a copy.
+    SmallPtrSet<Value *, 32> copies;
+    SmallVector<Value *> orderedCopies;
+    SmallVector<Value *> pendingCopies{flags};
+    while (!pendingCopies.empty()) {
+      Value *value = pendingCopies.pop_back_val();
+      if (!copies.insert(value).second) continue;
+      orderedCopies.push_back(value);
+      for (User *user : value->users())
+        if (isa<PHINode>(user)) pendingCopies.push_back(user);
+    }
+    for (Value *value : copies)
+      if (auto *phi = dyn_cast<PHINode>(value)) {
+        if (!dominance.dominates(flags, phi) ||
+            llvm::any_of(phi->incoming_values(),
+                         [&](Value *input) { return !copies.contains(input); })) {
+          valid = false; break;
+        }
+      }
+    if (!valid) continue;
     // Flags may feed several exit guards, but may not escape or be observed
     // except for the original IF restore test. Keep native calls using flags.
-    for (User *user : flags->users()) {
+    SmallPtrSet<User *, 32> seenUses;
+    SmallVector<User *> uses;
+    for (Value *value : orderedCopies)
+      for (User *user : value->users())
+        if (!copies.contains(user) && seenUses.insert(user).second)
+          uses.push_back(user);
+    for (User *user : uses) {
       auto *mask = dyn_cast<BinaryOperator>(user);
       if (!mask || mask->getOpcode() != Instruction::And || mask->use_empty()) {
         valid = false; break;
       }
-      Value *other = mask->getOperand(mask->getOperand(0) == flags ? 1 : 0);
+      Value *other = mask->getOperand(copies.contains(mask->getOperand(0)) ? 1 : 0);
       auto *bit = dyn_cast<ConstantInt>(other);
       if (!bit || bit->getZExtValue() != 512) { valid = false; break; }
       for (User *test : mask->users()) {
@@ -850,7 +660,6 @@ static unsigned liftLocalIrqRegions(Function &function, unsigned flagsBtfId = 0)
       {nullptr, debug.createPointerType(word, 64)}));
   for (FunctionCallee callee : {save, restore}) {
     auto *declaration = cast<Function>(callee.getCallee());
-    declaration->setSection(".ksyms");
     if (!declaration->getSubprogram())
       declaration->setSubprogram(debug.createFunction(file, declaration->getName(),
           declaration->getName(), file, 0, prototype, 0, DINode::FlagPrototyped,
@@ -1421,7 +1230,7 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned pushf64BtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_PUSHF64_BTF_ID"))
       pushf64BtfId = std::strtoul(id, nullptr, 10);
-    unsigned changed = source_caller::lower(M), unmapped = 0;
+    unsigned changed = 0, unmapped = 0;
     if (x86Source)
       for (Function &function : M)
         if (!function.isDeclaration())
@@ -1493,31 +1302,6 @@ struct Lower : PassInfoMixin<Lower> {
           if (!call) continue;
           if (x86Source && lowerKoperationIntrinsic(call)) {
             ++changed; continue;
-          }
-          // The probe entry must still invoke the selected source body.
-          if (auto *callee = call->getCalledFunction();
-              callee && call->getFunction()->getName() != "f_probe_entry" &&
-              isa<CallInst>(call) && call->arg_size() == 1 &&
-              call->getType()->isVoidTy() &&
-              call->getArgOperand(0)->getType()->isPointerTy()) {
-            unsigned mode = 3;
-            if (callee->getName() == "ktime_get_real_ts64") mode = 0;
-            else if (callee->getName() == "ktime_get_real_ts64_mg") mode = 1;
-            else if (callee->getName() == "ktime_get_coarse_real_ts64_mg") mode = 2;
-            if (mode != 3) {
-              IRBuilder<> builder(call);
-              builder.SetCurrentDebugLocation(call->getDebugLoc());
-              FunctionCallee effect = M.getOrInsertFunction(
-                  "bpf_ebpfos_effect_time_real_ts64",
-                  FunctionType::get(builder.getVoidTy(),
-                      {builder.getPtrTy(), builder.getInt32Ty(),
-                       builder.getInt32Ty()}, false));
-              describeTimeEffect(M, effect);
-              builder.CreateCall(effect,
-                  {call->getArgOperand(0), builder.getInt32(16),
-                   builder.getInt32(mode)});
-              call->eraseFromParent(); ++changed; continue;
-            }
           }
           if (auto *intrinsic = dyn_cast<IntrinsicInst>(call))
             if (intrinsic->getIntrinsicID() == Intrinsic::umul_with_overflow &&
@@ -1591,70 +1375,11 @@ struct Lower : PassInfoMixin<Lower> {
           StringRef rule = rules[key];
           IRBuilder<> builder(call);
           Value *replacement = nullptr;
-          if (rule == "ir_nofault_scalar_load" && isa<CallBrInst>(call) &&
-              call->arg_size() == 1 && call->getArgOperand(0)->getType()->isPointerTy() &&
-              call->getType()->isIntegerTy() &&
-              (call->getType()->getIntegerBitWidth() == 8 ||
-               call->getType()->getIntegerBitWidth() == 16 ||
-               call->getType()->getIntegerBitWidth() == 32 ||
-               call->getType()->getIntegerBitWidth() == 64)) {
-            auto *branch = cast<CallBrInst>(call);
-            if (branch->getNumIndirectDests() == 1) {
-              IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
-              Value *slot = slots.CreateAlloca(call->getType());
-              builder.CreateStore(Constant::getNullValue(call->getType()), slot);
-              FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
-                  {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
-              Value *number = ConstantExpr::getIntToPtr(
-                  builder.getInt64(113), builder.getPtrTy());
-              Value *error = builder.CreateCall(helper, number,
-                  {slot, builder.getInt32(call->getType()->getIntegerBitWidth() / 8),
-                   call->getArgOperand(0)});
-              call->replaceAllUsesWith(builder.CreateLoad(call->getType(), slot));
-              builder.CreateCondBr(builder.CreateICmpNE(error, builder.getInt64(0)),
-                                   branch->getIndirectDest(0), branch->getDefaultDest());
-              branch->eraseFromParent(); ++changed; continue;
-            }
-          }
-          if (rule == "effect_fpu_wait" && isa<CallInst>(call) &&
-              call->getType()->isVoidTy() && call->arg_empty()) {
-            FunctionCallee effect = M.getOrInsertFunction(
-                "bpf_ebpfos_effect_fpu_wait",
-                FunctionType::get(builder.getVoidTy(), false));
-            describeVoidEffect(M, effect, false);
-            builder.CreateCall(effect);
-            call->eraseFromParent(); ++changed; continue;
-          }
           if (rule == "ir_prefetch_hint" && isa<CallInst>(call) &&
               call->getType()->isVoidTy() && call->arg_size() == 2 &&
               call->getArgOperand(0)->getType()->isIntegerTy(32) &&
               call->getArgOperand(1)->getType()->isPointerTy()) {
             call->eraseFromParent(); ++changed; continue;
-          }
-          if (rule == "ir_zeropad_load64" && isa<CallInst>(call) &&
-              call->getType()->isIntegerTy(64) && call->arg_size() == 1 &&
-              call->getArgOperand(0)->getType()->isPointerTy()) {
-            // Read bytes separately: a page-crossing fault leaves the bytes
-            // before the boundary intact and zeroes the unavailable suffix.
-            IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
-            Value *byteSlot = slots.CreateAlloca(builder.getInt8Ty());
-            FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
-                {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
-            Value *number = ConstantExpr::getIntToPtr(
-                builder.getInt64(113), builder.getPtrTy());
-            Value *word = builder.getInt64(0);
-            for (unsigned offset = 0; offset < 8; ++offset) {
-              builder.CreateStore(builder.getInt8(0), byteSlot);
-              Value *source = builder.CreateConstGEP1_64(
-                  builder.getInt8Ty(), call->getArgOperand(0), offset);
-              builder.CreateCall(helper, number,
-                  {byteSlot, builder.getInt32(1), source});
-              Value *byte = builder.CreateZExt(
-                  builder.CreateLoad(builder.getInt8Ty(), byteSlot), builder.getInt64Ty());
-              word = builder.CreateOr(word, builder.CreateShl(byte,
-                  builder.getInt64(8 * offset)));
-            }
-            replacement = word;
           }
           if (rule == "ir_clear_page4k" && isa<CallInst>(call) &&
               call->arg_size() == 4 && call->getType()->isStructTy() &&
@@ -1712,16 +1437,6 @@ struct Lower : PassInfoMixin<Lower> {
               all_of(call->args(), [](const Use &arg) { return isa<Constant>(arg.get()); })) {
             call->eraseFromParent(); ++changed; continue;
           }
-          if (rule == "effect_fatal_bug" && isa<CallInst>(call) &&
-              call->arg_empty() && call->getType()->isVoidTy() &&
-              isa<UnreachableInst>(call->getNextNode())) {
-            FunctionCallee effect = M.getOrInsertFunction(
-                "bpf_ebpfos_effect_fatal_bug",
-                FunctionType::get(builder.getVoidTy(), false));
-            describeVoidEffect(M, effect, true);
-            builder.CreateCall(effect);
-            call->eraseFromParent(); ++changed; continue;
-          }
           if (rule == "kop_compiler_barrier" &&
               isa<CallInst>(call) &&
               barrierBtfId && call->arg_empty() && call->getType()->isVoidTy()) {
@@ -1733,77 +1448,6 @@ struct Lower : PassInfoMixin<Lower> {
                      call->getArgOperand(0)->getType()->isPointerTy()) {
             replacement = emitKoperation(builder, load32BtfId,
                 load32BtfId, {call->getArgOperand(0)}, 32);
-          } else if (rule == "effect_io_port_read8" && isa<CallInst>(call) &&
-                     call->arg_size() == 1 && call->getType()->isIntegerTy(8) &&
-                     call->getArgOperand(0)->getType()->isIntegerTy(16)) {
-            FunctionCallee effect = M.getOrInsertFunction(
-                "bpf_ebpfos_effect_io_port_read8",
-                FunctionType::get(builder.getInt8Ty(), {builder.getInt16Ty()}, false));
-            describeIoPortEffect(M, effect, true);
-            replacement = builder.CreateCall(effect, {call->getArgOperand(0)});
-          } else if (rule == "effect_pkru_read" && isa<CallInst>(call) &&
-                     call->arg_size() == 1 &&
-                     isa<ConstantInt>(call->getArgOperand(0)) &&
-                     cast<ConstantInt>(call->getArgOperand(0))->isZero() &&
-                     call->getType()->isStructTy() &&
-                     call->getType()->getStructNumElements() == 2 &&
-                     call->getType()->getStructElementType(0)->isIntegerTy(32) &&
-                     call->getType()->getStructElementType(1)->isIntegerTy(32)) {
-            FunctionCallee effect = M.getOrInsertFunction(
-                "bpf_ebpfos_effect_pkru_read",
-                FunctionType::get(builder.getInt32Ty(), false));
-            describePkruEffect(M, effect);
-            Value *result = PoisonValue::get(call->getType());
-            result = builder.CreateInsertValue(result, builder.CreateCall(effect), 0);
-            replacement = builder.CreateInsertValue(result, builder.getInt32(0), 1);
-          } else if ((rule == "effect_atomic_or8" ||
-                      rule == "effect_atomic_and8") && isa<CallInst>(call) &&
-                     call->arg_size() == 3 && call->getType()->isVoidTy() &&
-                     call->getArgOperand(0)->getType()->isPointerTy() &&
-                     call->getArgOperand(1)->getType()->isIntegerTy(32) &&
-                     call->getArgOperand(0) == call->getArgOperand(2)) {
-            StringRef name = rule == "effect_atomic_or8" ?
-                "bpf_ebpfos_effect_atomic_or8" :
-                "bpf_ebpfos_effect_atomic_and8";
-            FunctionCallee effect = M.getOrInsertFunction(
-                name, FunctionType::get(builder.getVoidTy(),
-                                        {builder.getPtrTy(), builder.getInt32Ty(),
-                                         builder.getInt8Ty()}, false));
-            describeAtomic8Effect(M, effect);
-            builder.CreateCall(effect,
-                {call->getArgOperand(0), builder.getInt32(1),
-                 builder.CreateTrunc(call->getArgOperand(1), builder.getInt8Ty())});
-            call->eraseFromParent(); ++changed; continue;
-          } else if (rule == "effect_atomic_xor8_sign" &&
-                     isa<CallInst>(call) && call->arg_size() == 3 &&
-                     call->getType()->isIntegerTy(8) &&
-                     call->getArgOperand(0)->getType()->isPointerTy() &&
-                     call->getArgOperand(1)->getType()->isIntegerTy(8) &&
-                     call->getArgOperand(0) == call->getArgOperand(2)) {
-            FunctionCallee effect = M.getOrInsertFunction(
-                "bpf_ebpfos_effect_atomic_xor8_sign",
-                FunctionType::get(builder.getInt8Ty(),
-                                  {builder.getPtrTy(), builder.getInt32Ty(),
-                                   builder.getInt8Ty()}, false));
-            describeAtomic8Effect(M, effect, true);
-            replacement = builder.CreateCall(effect,
-                {call->getArgOperand(0), builder.getInt32(1),
-                 call->getArgOperand(1)});
-          } else if (rule == "effect_atomic_xchg16" && isa<CallInst>(call) &&
-                     call->arg_size() == 3 && call->getType()->isIntegerTy(16) &&
-                     call->getArgOperand(0)->getType()->isPointerTy() &&
-                     call->getArgOperand(1)->getType()->isIntegerTy(16) &&
-                     call->getArgOperand(0)->stripPointerCasts() ==
-                         call->getArgOperand(2)->stripPointerCasts()) {
-            FunctionCallee effect = M.getOrInsertFunction(
-                "bpf_ebpfos_effect_atomic_xchg16",
-                FunctionType::get(builder.getInt16Ty(),
-                                  {builder.getPtrTy(), builder.getInt32Ty(),
-                                   builder.getInt16Ty()}, false));
-            asm_lifter::describeAtomic16Effect(M, effect);
-            replacement = builder.CreateCall(effect,
-                {call->getArgOperand(0), builder.getInt32(2),
-                 call->getArgOperand(1)});
           } else if (rule == "ir_bit32_set" && isa<CallInst>(call) &&
                      call->arg_size() == 3 && call->getType()->isIntegerTy(8) &&
                      call->getArgOperand(0)->getType()->isPointerTy() &&
@@ -1820,18 +1464,6 @@ struct Lower : PassInfoMixin<Lower> {
             replacement = builder.CreateZExt(builder.CreateICmpNE(
                 builder.CreateAnd(old, mask), builder.getInt32(0)),
                 builder.getInt8Ty());
-          } else if (rule == "effect_io_port_write8" && isa<CallInst>(call) &&
-                     call->arg_size() == 2 && call->getType()->isVoidTy() &&
-                     call->getArgOperand(0)->getType()->isIntegerTy(8) &&
-                     call->getArgOperand(1)->getType()->isIntegerTy(16)) {
-            FunctionCallee effect = M.getOrInsertFunction(
-                "bpf_ebpfos_effect_io_port_write8",
-                FunctionType::get(builder.getVoidTy(),
-                                  {builder.getInt8Ty(), builder.getInt16Ty()}, false));
-            describeIoPortEffect(M, effect, false);
-            builder.CreateCall(effect,
-                {call->getArgOperand(0), call->getArgOperand(1)});
-            call->eraseFromParent(); ++changed; continue;
           } else if (rule == "kop_current_task" && isa<CallInst>(call) &&
                      currentTaskBtfId && call->arg_size() == 1 &&
                      call->getType()->isIntegerTy(64)) {
@@ -2140,24 +1772,6 @@ struct Lower : PassInfoMixin<Lower> {
             }
             replacement = builder.CreateZExt(builder.CreateICmpNE(
                 builder.CreateAnd(old, mask), builder.getInt64(0)), builder.getInt8Ty());
-          } else if (rule == "atomic_byte_mask" && isa<CallInst>(call) &&
-                     call->arg_size() == 3 && call->getType()->isVoidTy() &&
-                     call->getArgOperand(0)->getType()->isPointerTy() &&
-                     call->getArgOperand(1)->getType()->isIntegerTy() &&
-                     call->getArgOperand(0)->stripPointerCasts() ==
-                         call->getArgOperand(2)->stripPointerCasts()) {
-            bool isAnd = StringRef(assembly->getAsmString()).contains("andb");
-            StringRef name = isAnd ? "bpf_ebpfos_effect_atomic_and8" :
-                                     "bpf_ebpfos_effect_atomic_or8";
-            FunctionCallee effect = M.getOrInsertFunction(
-                name, FunctionType::get(builder.getVoidTy(),
-                                        {builder.getPtrTy(), builder.getInt32Ty(),
-                                         builder.getInt8Ty()}, false));
-            describeAtomic8Effect(M, effect);
-            Value *mask = builder.CreateTrunc(call->getArgOperand(1), builder.getInt8Ty());
-            builder.CreateCall(effect,
-                {call->getArgOperand(0), builder.getInt32(1), mask});
-            call->eraseFromParent(); ++changed; continue;
           } else if (rule == "atomic_xchg" && isa<CallInst>(call) &&
                      call->arg_size() == 3 &&
                      call->getArgOperand(0)->stripPointerCasts() ==
@@ -2202,117 +1816,6 @@ struct Lower : PassInfoMixin<Lower> {
                 builder.CreatePtrToInt(address, builder.getInt64Ty()), limit);
             replacement = builder.CreateSelect(above,
                 builder.CreateIntToPtr(limit, call->getType()), address);
-          } else if (rule == "user_put_import" && isa<CallInst>(call) &&
-                     call->arg_size() == 4 &&
-                     call->getArgOperand(2)->getType()->isIntegerTy(64)) {
-            auto *read = dyn_cast<CallInst>(call->getArgOperand(3));
-            SmallVector<CallInst *> writes;
-            bool matched = stackRegister(read) && read->hasOneUse();
-            for (User *use : call->users()) {
-              auto *extract = dyn_cast<ExtractValueInst>(use);
-              if (!extract || extract->getNumIndices() != 1) { matched = false; break; }
-              if (extract->getIndices()[0] != 1) continue;
-              for (User *writeUse : extract->users()) {
-                auto *write = dyn_cast<CallInst>(writeUse);
-                if (!stackRegister(write) || write->arg_size() != 2 ||
-                    write->getArgOperand(1) != extract || !write->use_empty()) {
-                  matched = false; break;
-                }
-                writes.push_back(write);
-              }
-            }
-            if (matched) {
-              Value *value = call->getArgOperand(1);
-              IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
-              Value *valueSlot = slots.CreateAlloca(value->getType());
-              builder.CreateStore(value, valueSlot);
-              Value *bytes = builder.CreateTrunc(call->getArgOperand(2), builder.getInt32Ty());
-              FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
-                  {builder.getPtrTy(), builder.getPtrTy(), builder.getInt32Ty()}, false);
-              Value *number = ConstantExpr::getIntToPtr(
-                  ConstantInt::get(builder.getInt64Ty(), 36), builder.getPtrTy());
-              Value *error = builder.CreateCall(helper, number,
-                  {call->getArgOperand(0), valueSlot, bytes});
-              Value *errorPointer = builder.CreateIntToPtr(error, builder.getPtrTy());
-              Value *result = PoisonValue::get(call->getType());
-              result = builder.CreateInsertValue(result, errorPointer, 0);
-              replacement = builder.CreateInsertValue(result, builder.getInt64(0), 1);
-              deadRegisterOps.push_back(read);
-              for (CallInst *write : writes) deadRegisterOps.push_back(write);
-            }
-          } else if (rule == "user_get_import" && isa<CallInst>(call) &&
-                     call->arg_size() == 3 &&
-                     call->getArgOperand(1)->getType()->isIntegerTy(64)) {
-            auto *read = dyn_cast<CallInst>(call->getArgOperand(2));
-            SmallVector<CallInst *> writes;
-            bool matched = stackRegister(read) && read->hasOneUse();
-            for (User *use : call->users()) {
-              auto *extract = dyn_cast<ExtractValueInst>(use);
-              if (!extract || extract->getNumIndices() != 1) { matched = false; break; }
-              if (extract->getIndices()[0] != 2) continue;
-              for (User *writeUse : extract->users()) {
-                auto *write = dyn_cast<CallInst>(writeUse);
-                if (!stackRegister(write) || write->arg_size() != 2 ||
-                    write->getArgOperand(1) != extract || !write->use_empty()) {
-                  matched = false; break;
-                }
-                writes.push_back(write);
-              }
-            }
-            if (matched) {
-              Type *valueType = cast<StructType>(call->getType())->getElementType(1);
-              IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
-              Value *valueSlot = slots.CreateAlloca(valueType);
-              builder.CreateStore(Constant::getNullValue(valueType), valueSlot);
-              Value *bytes = builder.CreateTrunc(call->getArgOperand(1), builder.getInt32Ty());
-              FunctionType *helper = FunctionType::get(builder.getInt64Ty(),
-                  {builder.getPtrTy(), builder.getInt32Ty(), builder.getPtrTy()}, false);
-              Value *number = ConstantExpr::getIntToPtr(
-                  ConstantInt::get(builder.getInt64Ty(), 112), builder.getPtrTy());
-              Value *error = builder.CreateCall(helper, number,
-                  {valueSlot, bytes, call->getArgOperand(0)});
-              Value *errorPointer = builder.CreateIntToPtr(error, builder.getPtrTy());
-              Value *result = PoisonValue::get(call->getType());
-              result = builder.CreateInsertValue(result, errorPointer, 0);
-              result = builder.CreateInsertValue(result, builder.CreateLoad(valueType, valueSlot), 1);
-              replacement = builder.CreateInsertValue(result, builder.getInt64(0), 2);
-              deadRegisterOps.push_back(read);
-              for (CallInst *write : writes) deadRegisterOps.push_back(write);
-            }
-          } else if (rule == "current_task" && isa<CallInst>(call) && call->arg_size() == 1) {
-            auto *G = dyn_cast<GlobalValue>(call->getArgOperand(0)->stripPointerCasts());
-            if (G && G->getName() == "current_task") {
-              Value *address = lowerCurrentTaskAddressUses(call, builder);
-              if (address && call->use_empty()) replacement = address;
-              else {
-                FunctionType *helper = FunctionType::get(builder.getPtrTy(), false);
-                Value *number = ConstantExpr::getIntToPtr(
-                    ConstantInt::get(builder.getInt64Ty(), 158), builder.getPtrTy());
-                CallInst *pointer = builder.CreateCall(helper, number);
-                ebpfos::describeNativeVariableResult(*pointer, G->getName());
-                replacement = builder.CreatePtrToInt(pointer, builder.getInt64Ty());
-              }
-            }
-          } else if (rule == "static_key_import" && isa<CallBrInst>(call) &&
-                     call->arg_size() == 2) {
-            auto *branch = cast<CallBrInst>(call);
-            if (branch->getNumIndirectDests() == 1) {
-              FunctionCallee effect = M.getOrInsertFunction(
-                  "bpf_ebpfos_effect_static_key_enabled",
-                  FunctionType::get(builder.getInt1Ty(), {builder.getPtrTy()}, false));
-              Value *enabled = builder.CreateCall(effect, {call->getArgOperand(0)});
-              Value *take = builder.CreateXor(enabled, call->getArgOperand(1));
-              builder.CreateCondBr(take, branch->getIndirectDest(0), branch->getDefaultDest());
-              branch->eraseFromParent(); ++changed; continue;
-            }
-          } else if ((rule == "effect_mb" || rule == "full_barrier_import") &&
-                     isa<CallInst>(call) && call->arg_empty() &&
-                     call->getType()->isVoidTy()) {
-            FunctionCallee effect = M.getOrInsertFunction(
-                "bpf_ebpfos_effect_mb", FunctionType::get(builder.getVoidTy(), false));
-            describeVoidEffect(M, effect, false);
-            builder.CreateCall(effect);
-            call->eraseFromParent(); ++changed; continue;
           } else if (rule.starts_with("import:") && isa<CallInst>(call)) {
             FunctionCallee effect = M.getOrInsertFunction(
                 rule.drop_front(sizeof("import:") - 1), call->getFunctionType());
@@ -2512,113 +2015,6 @@ struct Lower : PassInfoMixin<Lower> {
   }
 };
 
-struct AggregateImports : PassInfoMixin<AggregateImports> {
-  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
-    unsigned changed = 0;
-    for (Function &F : M)
-      for (BasicBlock &B : F)
-        for (Instruction &I : make_early_inc_range(B)) {
-          auto *call = dyn_cast<CallInst>(&I);
-          if (!call) continue;
-          Function *target = call->getCalledFunction();
-          if (!target || !target->isDeclaration() || target->isIntrinsic() ||
-              target->isVarArg()) continue;
-          bool byValue = call->getType()->isAggregateType();
-          for (Value *arg : call->args()) byValue |= arg->getType()->isAggregateType();
-          if (!byValue) continue;
-          IRBuilder<> builder(call);
-          IRBuilder<> slots(&*F.getEntryBlock().getFirstInsertionPt());
-          SmallVector<Type *> parameterTypes;
-          SmallVector<Value *> arguments;
-          for (Value *arg : call->args()) {
-            if (arg->getType()->isAggregateType()) {
-              Value *slot = slots.CreateAlloca(arg->getType());
-              builder.CreateStore(arg, slot);
-              parameterTypes.push_back(builder.getPtrTy());
-              arguments.push_back(slot);
-            } else {
-              parameterTypes.push_back(arg->getType());
-              arguments.push_back(arg);
-            }
-          }
-          Value *resultSlot = nullptr;
-          Type *resultType = call->getType();
-          if (resultType->isAggregateType()) {
-            resultSlot = slots.CreateAlloca(resultType);
-            parameterTypes.push_back(builder.getPtrTy());
-            arguments.push_back(resultSlot);
-          }
-          FunctionCallee import = M.getOrInsertFunction(
-              ("__ebpfos_byval_" + target->getName()).str(),
-              FunctionType::get(resultSlot ? builder.getVoidTy() : resultType,
-                                parameterTypes, false));
-          Value *replacement = builder.CreateCall(import, arguments);
-          if (resultSlot) replacement = builder.CreateLoad(resultType, resultSlot);
-          if (!call->getType()->isVoidTy()) call->replaceAllUsesWith(replacement);
-          call->eraseFromParent();
-          ++changed;
-        }
-    errs() << "P_X86_BYVAL changed=" << changed << '\n';
-    return PreservedAnalyses::none();
-  }
-};
-
-struct VariadicImports : PassInfoMixin<VariadicImports> {
-  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
-    std::ofstream record;
-    if (const char *path = std::getenv("P_X86_VARIADIC_RECORD")) {
-      record.open(path);
-      if (!record) report_fatal_error("cannot write variadic import contract");
-      record << "symbol\tnative_symbol\tfixed_signature\targument_offsets\n";
-    }
-    unsigned changed = 0;
-    for (Function &F : M)
-      for (BasicBlock &B : F)
-        for (Instruction &I : make_early_inc_range(B)) {
-          auto *call = dyn_cast<CallInst>(&I);
-          if (!call || call->arg_size() <= 5) continue;
-          Function *target = call->getCalledFunction();
-          if (!target || !target->isDeclaration() || !target->isVarArg() ||
-              target->isIntrinsic() || call->getType()->isAggregateType()) continue;
-          SmallVector<Type *> types;
-          SmallVector<Value *> args;
-          for (Use &arg : call->args()) {
-            types.push_back(arg->getType());
-            args.push_back(arg.get());
-          }
-          FunctionType *fixed = FunctionType::get(call->getType(), types, false);
-          std::string signature;
-          raw_string_ostream output(signature);
-          fixed->print(output);
-          output.flush();
-          uint64_t hash = 14695981039346656037ULL;
-          for (char byte : signature) {
-            hash ^= static_cast<unsigned char>(byte);
-            hash *= 1099511628211ULL;
-          }
-          std::string name = ("__ebpfos_variadic_" + target->getName()).str() +
-                             "_" + std::to_string(hash);
-          if (record) {
-            StructType *shape = StructType::get(M.getContext(), types);
-            const StructLayout *layout = M.getDataLayout().getStructLayout(shape);
-            record << name << '\t' << target->getName().str() << '\t' << signature << '\t';
-            for (unsigned index = 0; index < types.size(); ++index)
-              record << (index ? "," : "") << layout->getElementOffset(index);
-            record << '\n';
-          }
-          FunctionCallee import = M.getOrInsertFunction(name, fixed);
-          IRBuilder<> builder(call);
-          CallInst *replacement = builder.CreateCall(import, args);
-          replacement->setDebugLoc(call->getDebugLoc());
-          if (!call->getType()->isVoidTy()) call->replaceAllUsesWith(replacement);
-          call->eraseFromParent();
-          ++changed;
-        }
-    errs() << "P_X86_VARIADIC changed=" << changed << '\n';
-    return PreservedAnalyses::none();
-  }
-};
-
 // A diagnostic for BTF.ext line records rejected after libbpf joins a
 // synthetic entry with its .text closure. Keep function/type metadata and
 // instruction bytes, but emit one source location per function.
@@ -2657,8 +2053,6 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 if (name == "p-x86-bug-flags") { MPM.addPass(BugFlags()); return true; }
                 if (name == "p-x86-closure") { MPM.addPass(Closure()); return true; }
                 if (name == "p-x86-lower") { MPM.addPass(Lower()); return true; }
-                if (name == "p-x86-aggregate-imports") { MPM.addPass(AggregateImports()); return true; }
-                if (name == "p-x86-variadic-imports") { MPM.addPass(VariadicImports()); return true; }
                 if (name == "p-x86-coalesce-line-locations") { MPM.addPass(CoalesceLineLocations()); return true; }
                 return false;
               }); }};

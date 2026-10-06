@@ -14,31 +14,6 @@ int main(int argc, char **argv) {
   LLVMContext context; SMDiagnostic error;
   auto module = parseIRFile(argv[2], error, context); assert(module);
   StringRef mode(argv[1]);
-  if (mode == "cut" || mode == "cut-lifted") {
-    Function *root = module->getFunction("good_wrapper"); assert(root && !root->isDeclaration());
-    unsigned calls = 0;
-    for (Instruction &instruction : instructions(root))
-      if (auto *call = dyn_cast<CallInst>(&instruction)) {
-        if (mode == "cut" && !isa<InlineAsm>(call->getCalledOperand())) continue;
-        if (mode == "cut-lifted" && call->getIntrinsicID() != Intrinsic::not_intrinsic) continue;
-        auto *targets = call->getMetadata("ebpfos.indirect.targets"); assert(targets);
-        assert(cast<MDString>(targets->getOperand(0))->getString() == "direct-native");
-        if (mode == "cut") {
-          auto *address = call->getMetadata("ebpfos.asm.native-address"); assert(address);
-          assert(mdconst::extract<ConstantInt>(address->getOperand(0))->getZExtValue() == 0x1234);
-          auto *effect = call->getMetadata("ebpfos.asm.native-call"); assert(effect);
-          auto *callee = cast<Function>(cast<ValueAsMetadata>(effect->getOperand(1))->getValue());
-          assert(callee == module->getFunction("wrapper") && callee->isDeclaration());
-        } else {
-          assert(isa<ConstantExpr>(call->getCalledOperand()));
-          assert(cast<ConstantInt>(cast<ConstantExpr>(call->getCalledOperand())->getOperand(0))->getZExtValue() == 0x1234);
-        }
-        ++calls;
-      }
-    assert(calls == 1);
-    outs() << "STACK_CALL_AST_PASS " << mode << '\n';
-    return 0;
-  }
   for (Function &function : *module) {
     if (function.isDeclaration()) continue;
     unsigned asms = 0, calls = 0, registers = 0, records = 0;
@@ -49,7 +24,7 @@ int main(int argc, char **argv) {
             call->getCalledFunction()->hasFnAttribute("ebpfos.asm.wrapper");
         registers += call->getIntrinsicID() == Intrinsic::read_register ||
                      call->getIntrinsicID() == Intrinsic::write_register;
-        records += !!call->getMetadata("ebpfos.asm.native-call");
+        records += !!call->getMetadata("ebpfos.asm.source-call");
       }
     bool good = function.getName().starts_with("good");
     if (mode == "annotated") {

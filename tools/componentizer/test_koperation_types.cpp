@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-#include "function_route/route_btf.h"
+#include "btf_image.h"
 #include "plan/koperation_result.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/InstIterator.h"
@@ -38,27 +38,18 @@ int main(int argc,char **argv) {
     auto *ptr=PointerType::get(context,0);
     for (StringRef name:{"direct","packed","chain","echo","scalar","tagged",
                          "missing","malformed","nonfunction","bad_id","narrow",
-                         "variable","missing_variable","scalar_variable","numeric_variable","tagged_variable",
-                         "opaque","opaque_variable"}) {
+                         "opaque"}) {
       auto *function=Function::Create(FunctionType::get(word,false),GlobalValue::ExternalLinkage,name,module);
       IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
       bool packed=name=="packed" || name=="echo";
-      bool variable=name.contains("variable");
       Type *result=name=="narrow" ? builder.getInt32Ty() : word;
-      if(variable && name!="numeric_variable")result=ptr;
       if (packed)result=StructType::get(context,{word,word});
       auto *signature=FunctionType::get(result,packed ? ArrayRef<Type *>({word}) : ArrayRef<Type *>(),false);
       auto *assembly=InlineAsm::get(signature,packed ? "r0 = 0\n# $2" : "r0 = 0",
           packed ? "={r0},={r1},1" : "={r0}",true);
       SmallVector<Value *,1> arguments;if(packed)arguments.push_back(builder.getInt64(0));
-      CallInst *call;
-      if(variable)call=builder.CreateCall(signature,ConstantExpr::getIntToPtr(builder.getInt64(158),ptr),{},"native.result");
-      else call=builder.CreateCall(assembly,arguments,"native.result");
-      if(variable)ebpfos::describeNativeVariableResult(*call,
-          name=="scalar_variable" ? "scalar_storage" : name=="tagged_variable" ? "tagged_root" :
-          name=="opaque_variable" ? "opaque_storage" :
-          name=="missing_variable" ? "unknown_variable" : "current_task");
-      else if(name!="missing")ebpfos::describeKoperation(*call,
+      auto *call=builder.CreateCall(assembly,arguments,"proof.result");
+      if(name!="missing")ebpfos::describeKoperation(*call,
           name=="scalar" ? scalar : name=="tagged" ? tagged : name=="opaque" ? opaque :
           name=="nonfunction" ? root : name=="bad_id" ? 0x7fffffff :
           packed ? packedProducer : producer);
@@ -82,35 +73,15 @@ int main(int argc,char **argv) {
     return 0;
   }
   SMDiagnostic error;auto module=parseIRFile(argv[3],error,context);assert(module);
-  bool consumed=StringRef(argv[1])=="consumer";
-  if(StringRef(argv[1])=="origin" || StringRef(argv[1])=="kop-origin") {
-    unsigned recovered=0;
-    for(Function &function:*module)for(Instruction &instruction:instructions(function))
-      if(auto *call=dyn_cast<CallInst>(&instruction))
-        if(auto *record=call->getMetadata(StringRef(argv[1])=="origin" ? "ebpfos.btf.native-var-result" : "ebpfos.koperation.func")) {
-          assert(record->getNumOperands()==1);
-          if(StringRef(argv[1])=="origin") {
-            assert(cast<MDString>(record->getOperand(0))->getString()=="current_task");
-            assert(call->getType()->isPointerTy());
-          } else assert(number(record,0)==named(btf,BTF_KIND_FUNC,"bpf_ebpfos_kop_current_task"));
-          assert(number(call->getMetadata("ebpfos.btf.pointee"),0)==root);
-          ++recovered;
-        }
-    assert(recovered==1);outs()<<"REAL_EMITTER_ORIGIN_PASS "<<argv[1]<<" pointer_results=1\n";return 0;
-  }
   unsigned positive=0;
   for(Function &function:*module) {
     if(function.isDeclaration())continue;
-    StringRef name=function.getName();bool eligible=name=="direct" || name=="packed" || name=="chain" || name=="variable";
+    StringRef name=function.getName();bool eligible=name=="direct" || name=="packed" || name=="chain";
     CallInst *raw=nullptr;Instruction *result=nullptr;LoadInst *childLoad=nullptr,*read=nullptr;ICmpInst *null=nullptr;
     unsigned casts=0;
     for(Instruction &instruction:instructions(function)) {
       if(auto *call=dyn_cast<CallInst>(&instruction)) {
-        if(call->getName()=="native.result")raw=call;
-        else if(call->getCalledFunction() && call->getCalledFunction()->getName()=="bpf_rdonly_cast") {
-          assert(eligible);++casts;
-          assert(cast<ConstantInt>(call->getArgOperand(1))->getZExtValue()==child);
-        }
+        if(call->getName()=="proof.result")raw=call;
       }
       if(instruction.getName()=="register.result")result=&instruction;
       if(instruction.getName()=="raw.child")childLoad=cast<LoadInst>(&instruction);
@@ -119,8 +90,6 @@ int main(int argc,char **argv) {
     }
     assert(raw && childLoad && read && null);assert(null->getOperand(0)==childLoad);
     if(!result)result=raw;
-    if(consumed)assert(casts==unsigned(eligible));
-    else {
       assert(bool(result->getMetadata("ebpfos.btf.pointee"))==eligible);
       assert(bool(childLoad->getMetadata("ebpfos.btf.pointee"))==eligible);
       if(eligible) {
@@ -131,8 +100,7 @@ int main(int argc,char **argv) {
         assert(number(read->getMetadata("ebpfos.btf.access"),1)==unsigned(name=="chain" ? 8 : 0));
       }
       assert(!casts);
-    }
     positive+=eligible;
   }
-  assert(positive==4);outs()<<"KOPERATION_TYPES_PASS positive=4 excluded=14 null_tests_preserved=18\n";
+  assert(positive==3);outs()<<"KOPERATION_TYPES_PASS positive=3 excluded=8 null_tests_preserved=11\n";
 }

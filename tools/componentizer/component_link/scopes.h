@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Compiler placement evidence for explicit stock scope kfuncs, not a proof.
-// Cyclic CFGs/call graphs and unequal exit effects remain unresolved. Native
-// imports may have additional effects; the stock verifier remains the oracle.
+// Cyclic CFGs/call graphs and unequal exit effects remain unresolved.
+// This is compiler placement evidence, never an admission proof.
 #pragma once
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Module.h"
-#include "../imports/native_section.h"
 #include <array>
 #include <cstdint>
 #include <functional>
@@ -72,8 +71,6 @@ inline Effect then(Effect left, const Effect &right) {
 class Analysis {
   std::set<llvm::Function *> active;
   std::map<llvm::Function *, std::optional<Effect>> cache;
-  bool native;
-  const std::map<std::string, uint64_t> *addresses;
   static int namedOperation(llvm::StringRef name) {
     if (name == "bpf_preempt_disable") return 0;
     if (name == "bpf_preempt_enable") return 1;
@@ -86,47 +83,11 @@ class Analysis {
       if (callee->isDeclaration() && !callee->getMetadata("ebpfos.component.import"))
         return namedOperation(callee->getName());
     }
-    // Native cutting and linking retain the original direct-call identity in
-    // an inventory. A callback candidate alone does not establish an effect:
-    // require the constant address to match this symbol in the supplied table.
-    if (addresses && call.getType()->isVoidTy() && call.arg_empty()) {
-      auto *inventory = call.getMetadata("ebpfos.indirect.targets");
-      auto *kind = inventory && inventory->getNumOperands() == 2
-          ? llvm::dyn_cast_or_null<llvm::MDString>(inventory->getOperand(0)) : nullptr;
-      auto *record = kind && kind->getString() == "direct-native"
-          ? llvm::dyn_cast_or_null<llvm::MDNode>(inventory->getOperand(1)) : nullptr;
-      auto *name = record && record->getNumOperands()
-          ? llvm::dyn_cast_or_null<llvm::MDString>(record->getOperand(0)) : nullptr;
-      auto *pointer = llvm::dyn_cast<llvm::ConstantExpr>(call.getCalledOperand()->stripPointerCasts());
-      auto *integer = pointer && pointer->getOpcode() == llvm::Instruction::IntToPtr
-          ? llvm::dyn_cast<llvm::ConstantInt>(pointer->getOperand(0)) : nullptr;
-      if (name && integer && integer->getBitWidth() <= 64 &&
-          !call.getMetadata("ebpfos.component.import")) {
-        auto found = addresses->find(name->getString().str());
-        if (found != addresses->end() && found->second == integer->getZExtValue())
-          return namedOperation(name->getString());
-      }
-    }
-    // Native inventory candidates only. The machine compiler must still
-    // recognize/validate/lower these forms before stock verification.
-    auto *assembly = llvm::dyn_cast<llvm::InlineAsm>(call.getCalledOperand());
-    if (!native || !assembly || call.arg_size() != 2 ||
-        call.getArgOperand(0) != call.getArgOperand(1)) return -1;
-    auto *global = llvm::dyn_cast<llvm::GlobalVariable>(call.getArgOperand(0)->stripPointerCasts());
-    if (!global || global->getName() != "__preempt_count" ||
-        !ebpfos::nativeSection(*global).starts_with(".data..percpu")) return -1;
-    if (assembly->getAsmString() == "incl %gs:$0" && call.getType()->isVoidTy() &&
-        assembly->getConstraintString() == "=*m,*m,~{dirflag},~{fpsr},~{flags}") return 0;
-    if (assembly->getAsmString() == "decl %gs:$0" && call.getType()->isIntegerTy(8) &&
-        assembly->hasSideEffects() && assembly->getConstraintString() ==
-            "=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}") return 1;
     return -1;
   }
   std::set<llvm::Function *> relevant;
 public:
-  explicit Analysis(llvm::Module &module, bool nativeCandidates = false,
-                    const std::map<std::string, uint64_t> *nativeAddresses = nullptr)
-      : native(nativeCandidates), addresses(nativeAddresses) {
+  explicit Analysis(llvm::Module &module) {
     std::map<llvm::Function *, std::set<llvm::Function *>> callers;
     std::vector<llvm::Function *> work;
     for (llvm::Function &function : module) {

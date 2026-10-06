@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Plain spin regions only: exact BTF member projections and linear guards.
+// Plain-spin candidate analysis. No native wrappers or semantic replacement.
+// A future lowering must implement the primitive and its full eBPF closure.
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <linux/btf.h>
@@ -8,6 +9,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <tuple>
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Dominators.h"
@@ -20,26 +22,6 @@
 
 using namespace llvm;
 namespace {
-constexpr const char *Guard = "ebpfos_plain_spin_guard";
-constexpr const char *Drop = "bpf_ebpfos_plain_spin_drop";
-using Addresses = std::map<std::string, uint64_t>;
-
-static Addresses addresses() {
-  const char *path = std::getenv("EBPFOS_NATIVE_ADDRESSES");
-  if (!path) report_fatal_error("spin regions: native addresses required");
-  std::ifstream input(path);
-  Addresses result;
-  std::string name, address;
-  if (!input) report_fatal_error("spin regions: cannot read native addresses");
-  while (input >> name >> address) {
-    uint64_t value;
-    if (StringRef(address).getAsInteger(16, value) || !result.emplace(name, value).second)
-      report_fatal_error("spin regions: invalid native address table");
-  }
-  if (!input.eof()) report_fatal_error("spin regions: incomplete native addresses");
-  return result;
-}
-
 struct Image {
   btf *types;
   explicit Image(const char *path) : types(btf__parse_elf(path, nullptr)) {
@@ -112,15 +94,8 @@ static const DICompositeType *objectType(DIType *type) {
 
 static StringRef callName(CallInst *call) {
   if (auto *f = call->getCalledFunction()) return f->getName();
-  // The cut's direct edge still carries its original prototype and name.
-  auto *n = call->getMetadata("ebpfos.indirect.targets");
-  auto *kind = n && n->getNumOperands() == 2 ?
-      dyn_cast_or_null<MDString>(n->getOperand(0)) : nullptr;
-  auto *record = kind && kind->getString() == "direct-native" ?
-      dyn_cast_or_null<MDNode>(n->getOperand(1)) : nullptr;
-  auto *name = record && record->getNumOperands() == 2 ?
-      dyn_cast_or_null<MDString>(record->getOperand(0)) : nullptr;
-  return name ? name->getString() : StringRef();
+  return {};
+
 }
 
 struct Projection {
@@ -133,22 +108,11 @@ struct Projection {
   }
 };
 
-static bool project(CallInst *call, const Image &image, const Addresses &native,
+static bool project(CallInst *call, const Image &image,
                     Projection &p) {
   if (call->arg_size() != 1 || !call->getType()->isVoidTy() ||
       call->isMustTailCall()) return false;
   StringRef name = callName(call);
-  auto address = native.find(name.str());
-  Function *original = call->getModule()->getFunction(name);
-  if (address == native.end() || !original || !original->isDeclaration() ||
-      original->getFunctionType() != call->getFunctionType()) return false;
-  if (call->getCalledFunction() != original) {
-    auto *expr = dyn_cast<ConstantExpr>(call->getCalledOperand());
-    auto *value = expr && expr->getOpcode() == Instruction::IntToPtr ?
-        dyn_cast<ConstantInt>(expr->getOperand(0)) : nullptr;
-    if (!value || value->getBitWidth() > 64 || value->getZExtValue() != address->second)
-      return false;
-  }
   int64_t offset = 0;
   Value *base = GetPointerBaseWithConstantOffset(call->getArgOperand(0), offset,
                                                call->getModule()->getDataLayout());
@@ -166,50 +130,15 @@ static bool project(CallInst *call, const Image &image, const Addresses &native,
   return true;
 }
 
-static std::string takeName(const Projection &p) {
-  return "bpf_ebpfos_plain_spin_take_" + p.type + "_" + std::to_string(p.offset);
-}
-
-static Function *declare(Module &m, DIBuilder &di, DISubprogram *scope,
-                         StringRef name, DIType *result, DIType *arg) {
-  auto *ptr = PointerType::getUnqual(m.getContext());
-  FunctionType *type = FunctionType::get(result ? ptr : Type::getVoidTy(m.getContext()),
-                                        {ptr}, false);
-  auto *f = cast<Function>(m.getOrInsertFunction(name, type).getCallee());
-  auto *prototype = di.createSubroutineType(di.getOrCreateTypeArray({result, arg}));
-  f->setSubprogram(DISubprogram::get(m.getContext(), scope->getScope(), name, name,
-      scope->getFile(), scope->getLine(), prototype, scope->getScopeLine(), nullptr,
-      0, 0, DINode::FlagPrototyped, DISubprogram::SPFlagZero, nullptr));
-  f->setSection(".ksyms");
-  return f;
-}
-
-static CallInst *invoke(IRBuilder<> &builder, Function *fn, Value *arg,
-                        const Addresses &native, bool planning) {
-  auto *call = builder.CreateCall(fn, {arg});
-  auto found = native.find(fn->getName().str());
-  if (planning) return call; // Bootstrap inventory, never runnable evidence.
-  if (found == native.end()) report_fatal_error("spin regions: guard absent from image");
-  LLVMContext &ctx = fn->getContext();
-  call->setMetadata("ebpfos.indirect.targets", MDNode::get(ctx, {
-      MDString::get(ctx, "direct-native"), MDNode::get(ctx, {
-          MDString::get(ctx, fn->getName()), fn->getSubprogram()->getType()})}));
-  call->setCalledOperand(ConstantExpr::getIntToPtr(
-      builder.getInt64(found->second), fn->getType()));
-  return call; // Lane I's dispatch accounts for the native transition.
-}
-
 struct SpinRegions : PassInfoMixin<SpinRegions> {
   PreservedAnalyses run(Module &m, ModuleAnalysisManager &) {
     const char *path = std::getenv("U_SPIN_BTF");
     const char *dir = std::getenv("U_SPIN_OUTPUT");
     if (!path || !dir) report_fatal_error("spin regions: BTF/output required");
     Image image(path);
-    auto native = addresses();
-    bool planning = std::getenv("U_SPIN_PLAN_ONLY") != nullptr;
     std::filesystem::create_directories(dir);
     std::set<std::pair<std::string, uint64_t>> projections;
-    bool changed = false;
+    std::set<std::tuple<std::string, unsigned, std::string>> arguments;
     for (Function &f : m) {
       if (f.isDeclaration() || !f.getSubprogram()) continue;
       SmallVector<CallInst *, 4> takes, drops;
@@ -222,11 +151,11 @@ struct SpinRegions : PassInfoMixin<SpinRegions> {
       std::map<CallInst *, Projection> owners;
       for (CallInst *take : takes) {
         Projection p;
-        if (project(take, image, native, p)) owners.emplace(take, p);
+        if (project(take, image, p)) owners.emplace(take, p);
       }
       for (CallInst *drop : drops) {
         Projection p;
-        if (!project(drop, image, native, p)) continue;
+        if (!project(drop, image, p)) continue;
         CallInst *match = nullptr;
         bool ambiguous = false;
         for (const auto &[take, owner] : owners)
@@ -237,36 +166,11 @@ struct SpinRegions : PassInfoMixin<SpinRegions> {
         if (match && !ambiguous) pairs[match].push_back(drop);
       }
       if (pairs.empty()) continue;
-      DIBuilder di(m, true);
-      auto *byte = di.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
-      auto *array = di.createArrayType(image.lockSize() * 8, 8, byte,
-          di.getOrCreateArray({di.getOrCreateSubrange(0, image.lockSize())}));
-      auto *member = di.createMemberType(f.getSubprogram()->getScope(), "opaque",
-          f.getSubprogram()->getFile(), 0, image.lockSize() * 8, 8, 0, DINode::FlagZero, array);
-      auto *guard = di.createStructType(f.getSubprogram()->getScope(), Guard,
-          f.getSubprogram()->getFile(), 0, image.lockSize() * 8, 0, DINode::FlagZero,
-          nullptr, di.getOrCreateArray({member}));
-      auto *guardPtr = di.createPointerType(guard, 64);
-      for (auto &[take, releases] : pairs) {
+      for (const auto &[take, releases] : pairs) {
         const auto &owner = owners.at(take);
-        Function *getter = declare(m, di, f.getSubprogram(), takeName(owner), guardPtr,
-                                   owner.pointerType);
-        Function *putter = declare(m, di, f.getSubprogram(), Drop, nullptr, guardPtr);
-        IRBuilder<> b(take);
-        b.SetCurrentDebugLocation(take->getDebugLoc());
-        Value *token = invoke(b, getter, owner.owner, native, planning);
-        token->setName("u.spin.guard");
-        for (CallInst *release : releases) {
-          IRBuilder<> at(release);
-          at.SetCurrentDebugLocation(release->getDebugLoc());
-          invoke(at, putter, token, native, planning);
-          release->eraseFromParent();
-        }
-        take->eraseFromParent();
         projections.emplace(owner.type, owner.offset);
-        changed = true;
+        arguments.emplace(f.getName().str(), owner.owner->getArgNo(), owner.type);
       }
-      di.finalize();
     }
     // Each cut unit writes its own fragment; the C++ emitter merges fragments.
     std::filesystem::path file = std::filesystem::path(dir) /
@@ -275,60 +179,25 @@ struct SpinRegions : PassInfoMixin<SpinRegions> {
     out << "owner\toffset\n";
     for (const auto &[owner, offset] : projections) out << owner << '\t' << offset << '\n';
     if (!out) report_fatal_error("spin regions: cannot write projection fragment");
-    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    std::ofstream args(file.string() + ".args");
+    args << "function\targument\towner\n";
+    for (const auto &[function, argument, owner] : arguments)
+      args << function << '\t' << argument << '\t' << owner << '\n';
+    if (!args) report_fatal_error("spin regions: cannot write lock-owner arguments");
+    return PreservedAnalyses::all();
   }
 };
+
 } // namespace
 
-#ifndef U_SPIN_EMITTER
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "u-spin-regions", LLVM_VERSION_STRING,
     [](PassBuilder &b) {
       b.registerPipelineParsingCallback([](StringRef name, ModulePassManager &p,
                                            ArrayRef<PassBuilder::PipelineElement>) {
         if (name != "u-spin-regions") return false;
-        p.addPass(SpinRegions()); return true;
+        p.addPass(SpinRegions());
+        return true;
       });
     }};
 }
-#else
-int main(int argc, char **argv) {
-  if (argc != 5) return 2; // vmlinux, fragments directory, definitions, IDs
-  Image image(argv[1]);
-  std::set<std::pair<std::string, uint64_t>> projections;
-  for (const auto &file : std::filesystem::directory_iterator(argv[2])) {
-    if (file.path().extension() != ".tsv") continue;
-    std::ifstream input(file.path());
-    std::string header, owner;
-    uint64_t offset;
-    if (!std::getline(input, header) || header != "owner\toffset") return 1;
-    while (input >> owner >> offset) {
-      unsigned id = image.structure(owner);
-      if (!id || !image.projection(owner, offset)) return 1;
-      projections.emplace(owner, offset);
-    }
-    if (!input.eof()) return 1;
-  }
-  std::ofstream defs(argv[3]), ids(argv[4]);
-  defs << "/* Generated exact BTF plain-spin member projections. */\n"
-       << "#include <linux/spinlock.h>\n"
-       << "static_assert(sizeof(raw_spinlock_t) == " << image.lockSize() << ");\n"
-       << "struct " << Guard << " { unsigned char opaque[sizeof(raw_spinlock_t)]; } "
-       << "__aligned(__alignof__(raw_spinlock_t));\n";
-  for (const auto &[owner, offset] : projections) {
-    Projection p{nullptr, offset, nullptr, owner};
-    defs << "struct " << owner << ";\n"
-         << "__bpf_kfunc struct " << Guard << " *" << takeName(p)
-         << "(struct " << owner << " *owner)\n{\n"
-         << " raw_spinlock_t *lock = (raw_spinlock_t *)((char *)owner + " << offset << ");\n"
-         << " _raw_spin_lock(lock);\n return (struct " << Guard << " *)lock;\n}\n";
-    ids << "BTF_ID_FLAGS(func, " << takeName(p) << ", KF_ACQUIRE)\n";
-  }
-  if (!projections.empty()) {
-    defs << "__bpf_kfunc void " << Drop << "(struct " << Guard << " *guard)\n{\n"
-         << " _raw_spin_unlock((raw_spinlock_t *)guard);\n}\n";
-    ids << "BTF_ID_FLAGS(func, " << Drop << ", KF_RELEASE)\n";
-  }
-  return defs && ids ? 0 : 1;
-}
-#endif

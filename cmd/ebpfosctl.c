@@ -27,41 +27,6 @@ static int status(int fd)
 	return 0;
 }
 
-static int function_route(int fd, int argc, char **argv)
-{
-	struct ebpfos_ioc_function_route request = {};
-	char *end;
-
-	if (strlen(argv[2]) >= sizeof(request.symbol))
-		return 2;
-	strcpy(request.symbol, argv[2]);
-	if (!strcmp(argv[1], "route-on")) {
-		if (argc != 5)
-			return 2;
-		errno = 0;
-		request.object_id = strtoull(argv[3], &end, 0);
-		if (errno || !request.object_id || *end)
-			return 2;
-		errno = 0;
-		request.role_type = strtoull(argv[4], &end, 0);
-		if (errno || !request.role_type || *end)
-			return 2;
-		request.enable = 1;
-	} else if (argc != 3) {
-		return 2;
-	}
-	if (ioctl(fd, EBPFOS_IOC_FUNCTION_ROUTE, &request)) {
-		perror("function route");
-		return 1;
-	}
-	printf("symbol=%s compiled=%llu fallback=%llu epoch=%llu provider=%u\n",
-	       request.symbol,
-	       (unsigned long long)request.component_calls,
-	       (unsigned long long)request.native_fallbacks,
-	       (unsigned long long)request.last_epoch, request.last_provider_id);
-	return 0;
-}
-
 static int publish(int fd, int argc, char **argv,
 		   unsigned long long handle, unsigned long long epoch,
 		   unsigned long long target, int first_role)
@@ -114,12 +79,9 @@ int main(int argc, char **argv)
 	int result;
 	int publishing = argc >= 5 && !strcmp(argv[1], "publish");
 	int publishing_at = argc >= 6 && !strcmp(argv[1], "publish-at");
-	int routing_on = argc == 5 && !strcmp(argv[1], "route-on");
-	int routing_off = argc == 3 && !strcmp(argv[1], "route-off");
 	int first_role = publishing_at ? 5 : 4;
 
 	if (argc != 2 && !publishing && !publishing_at &&
-	    !routing_on && !routing_off &&
 	    (argc < 5 || strcmp(argv[1], "gate-run")))
 		return 2;
 	if (argc == 2 && strcmp(argv[1], "status"))
@@ -134,10 +96,6 @@ int main(int argc, char **argv)
 	}
 	if (argc == 2) {
 		result = status(fd);
-		goto out;
-	}
-	if (routing_on || routing_off) {
-		result = function_route(fd, argc, argv);
 		goto out;
 	}
 	errno = 0;

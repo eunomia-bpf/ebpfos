@@ -12,67 +12,12 @@
 using namespace llvm;
 
 namespace {
-struct ProviderClosure : PassInfoMixin<ProviderClosure> {
-  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    const char *text = std::getenv("U_PROVIDER_ROOTS");
-    if (!text) report_fatal_error("U_PROVIDER_ROOTS is required");
-    SmallVector<StringRef> names;
-    StringRef(text).split(names, ',', -1, false);
-    std::set<std::string> roots;
-    for (StringRef name : names) roots.insert(name.str());
-    for (Function &function : module) {
-      if (function.isDeclaration()) continue;
-      if (roots.count(function.getName().str()))
-        function.setLinkage(GlobalValue::ExternalLinkage);
-      else if (!function.hasLocalLinkage())
-        function.setLinkage(GlobalValue::InternalLinkage);
-    }
-    for (GlobalVariable &global : module.globals())
-      if (!global.isDeclaration() && !global.hasLocalLinkage() &&
-          !global.getName().starts_with("llvm."))
-        global.setLinkage(GlobalValue::InternalLinkage);
-    for (StringRef name : {"llvm.used", "llvm.compiler.used"})
-      if (GlobalVariable *global = module.getGlobalVariable(name, true))
-        global->eraseFromParent();
-    return PreservedAnalyses::none();
-  }
-};
-
 struct GlobalSubprograms : PassInfoMixin<GlobalSubprograms> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     bool changed = false;
-    // Native registration sections publish symbols to the Linux image. They
-    // are not component calls; their relocations otherwise appear to libbpf
-    // as unresolved imports. Keep executable and unknown assembly intact.
-    SmallVector<StringRef> asmLines;
-    StringRef(module.getModuleInlineAsm()).split(asmLines, '\n', -1, false);
-    std::string keptAsm;
-    StringRef closing;
-    for (StringRef line : asmLines) {
-      StringRef trimmed = line.trim();
-      if (!closing.empty()) {
-        if (trimmed.starts_with(".section") ||
-            trimmed.starts_with(".pushsection"))
-          report_fatal_error("nested native registration assembly");
-        if (trimmed.starts_with(closing)) closing = "";
-        continue;
-      }
-      bool registration = trimmed.starts_with(".section") &&
-                          trimmed.contains("\"a\"") &&
-                          (trimmed.contains(".export_symbol") ||
-                           trimmed.contains(".initcall") ||
-                           trimmed.contains("__tracepoints_ptrs"));
-      bool annotation = trimmed.starts_with(".pushsection .discard.");
-      if (registration || annotation) {
-        StringRef end = annotation ? ".popsection" : ".previous";
-        if (!trimmed.contains(end)) closing = end;
-        changed = true;
-        continue;
-      }
-      keptAsm.append(line.str()).append("\n");
-    }
-    if (!closing.empty()) report_fatal_error("unterminated native registration section");
-    if (changed) module.setModuleInlineAsm(keptAsm);
+    // Assembly sections belong to the convention/MC passes. Initcall and
+    // export tables are inputs to whole-kernel initialization and linking;
+    // they must not disappear to make an isolated object easier to open.
     for (Function &function : module) {
       if (function.isDeclaration() || function.getName().starts_with("llvm."))
         continue;
@@ -96,9 +41,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
             builder.registerPipelineParsingCallback(
                 [](StringRef name, ModulePassManager &manager,
                    ArrayRef<PassBuilder::PipelineElement>) {
-                  if (name == "u-provider-closure")
-                    manager.addPass(ProviderClosure());
-                  else if (name == "u-global-subprograms")
+                  if (name == "u-global-subprograms")
                     manager.addPass(GlobalSubprograms());
                   else return false;
                   return true;

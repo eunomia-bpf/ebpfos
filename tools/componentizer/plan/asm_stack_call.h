@@ -61,7 +61,7 @@ static bool nullaryVoidCallee(Function *callee) {
 }
 
 static bool liftStackCall(CallInst *call) {
-  MDNode *record = call->getMetadata("ebpfos.asm.native-call");
+  MDNode *record = call->getMetadata("ebpfos.asm.source-call");
   if (!record || record->getNumOperands() != 2) return false;
   auto *wrapper = dyn_cast<MDString>(record->getOperand(0));
   auto *reference = dyn_cast<ValueAsMetadata>(record->getOperand(1));
@@ -86,15 +86,7 @@ static bool liftStackCall(CallInst *call) {
       write->getArgOperand(1) == call;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
-  CallInst *effect = builder.CreateCall(callee); // Preserve scheduling and other effects.
-  if (MDNode *address = call->getMetadata("ebpfos.asm.native-address")) {
-    auto *number = address->getNumOperands() == 1 ?
-        mdconst::dyn_extract<ConstantInt>(address->getOperand(0)) : nullptr;
-    if (!number || !number->getType()->isIntegerTy(64))
-      report_fatal_error("malformed MC native call address");
-    effect->setCalledOperand(ConstantExpr::getIntToPtr(number, callee->getType()));
-    effect->setMetadata("ebpfos.indirect.targets", call->getMetadata("ebpfos.indirect.targets"));
-  }
+  builder.CreateCall(callee); // Preserve scheduling and other effects.
   errs() << "P_ASM_CALL\t" << call->getFunction()->getName() << '\t' << target
          << '\t' << callee->getName() << '\t' << (closed ? "sp_identity" : "live_sp") << '\n';
   if (closed) write->eraseFromParent();

@@ -24,12 +24,12 @@ struct ebpfos_state_chunk {
 struct ebpfos_contract_ops {
 	/* Prepare all package members and their migration schema as a unit. */
 	int (*admit)(const struct ebpfos_runtime_package *package, void *context);
-	/* Drain the live object boundary. For epoch 0, gate its native route too. */
+	/* Drain calls through the published component epoch. */
 	int (*quiesce)(uint64_t handle, uint64_t expected_epoch, void *context);
 	/* Reopen acquired gates; safe after quiesce fails with none or some held. */
 	int (*resume)(uint64_t handle, void *context);
 	/* State hooks are all present or all absent for a stateless contract. */
-	/* old_package is NULL for the first Linux-to-component migration. */
+	/* old_package is NULL before the first component publication. */
 	int (*export_state)(const struct ebpfos_runtime_package *old_package,
 			    struct ebpfos_state_chunk *chunk, void *context);
 	int (*import_state)(const struct ebpfos_runtime_package *new_package,
@@ -80,7 +80,7 @@ int ebpfos_runtime_call(struct ebpfos_runtime *runtime, uint64_t handle,
 	uint64_t method, const void *input, size_t input_size,
 	void *output, size_t *output_size);
 
-/* Root gate adapters; a native route has a separate gate for first handoff. */
+/* Component epoch gate adapters. */
 int ebpfos_runtime_kernel_quiesce(int control_fd, uint64_t handle,
 	uint64_t expected_epoch);
 int ebpfos_runtime_kernel_resume(int control_fd);

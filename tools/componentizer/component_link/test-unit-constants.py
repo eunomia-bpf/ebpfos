@@ -54,11 +54,7 @@ def main():
             entry.argtypes, entry.restype = [ctypes.c_long], ctypes.c_long
             for value in (-101, -1, 0, 1, 101):
                 assert entry(value) == (value + 7 if name == 'first' else value * 5)
-        addresses, native = work / 'addresses.tsv', work / 'native.txt'
-        addresses.write_text('first\t1000\nsecond\t2000\n')
-        native.write_text('first\nsecond\n')
-        run(splitter, '--input', work / 'source.bc', '--out', work / 'cut', '--count', '2',
-            '--cut-native-callees', '--native-addresses', addresses, '--native-btf-functions', native)
+        run(splitter, '--input', work / 'source.bc', '--out', work / 'cut', '--count', '2')
         rows = list(csv.DictReader((work / 'cut/functions.tsv').open(), delimiter='\t'))
         assert {row['function'] for row in rows} == {'first', 'second'}
         table.write_text('function\tunit\n' + ''.join(row['function'] + '\t' + row['unit'] + '\n' for row in rows))
@@ -94,7 +90,7 @@ def main():
             result = run(*command, ok=False)
             assert result.returncode and reason in result.stderr, result.stderr
             (args.out / (name + '-refusal.log')).write_text(result.stderr)
-    print('LK_UNIT_CONSTANTS_HOST_PASS equivalent Clang/U-cut aggregate constants coalesced; 20 native results; layout/value/GEP/symbol/writable conflicts refused; KVM unmeasured')
+    print('LK_UNIT_CONSTANTS_HOST_PASS equivalent Clang/per-function aggregate constants coalesced; 20 host results; layout/value/GEP/symbol/writable conflicts refused; KVM unmeasured')
 
 
 if __name__ == '__main__':

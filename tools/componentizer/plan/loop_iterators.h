@@ -36,7 +36,6 @@ static void describe(Module &module, FunctionCallee create,
   auto *pointer = debug.createPointerType(state, 64);
   auto prototype = [&](FunctionCallee callee, ArrayRef<Metadata *> types) {
     auto *function = cast<Function>(callee.getCallee());
-    function->setSection(".ksyms");
     if (function->getSubprogram()) return;
     function->setSubprogram(debug.createFunction(file, function->getName(),
         function->getName(), file, 0,
@@ -216,7 +215,6 @@ static bool lower(Function &function, Loop &loop, ScalarEvolution &evolution,
 struct LoopIterators : PassInfoMixin<LoopIterators> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &manager) {
     const char *root = std::getenv("P_LOOP_ROOT");
-    if (!root) root = std::getenv("EBPFOS_ROUTE_SYMBOL");
     if (!root) return PreservedAnalyses::all();
     Function *function = module.getFunction(root);
     if (!function || function->isDeclaration() ||

@@ -132,28 +132,9 @@ def main():
     subprocess.run(['opt', '-load-pass-plugin=' + str(work / 'module_asm.so'),
         '-passes=ebpfos-module-asm-return,verify', str(work / 'external-source.bc'),
         '-o', str(work / 'external-annotated.bc')], check=True, cwd=ROOT,
-        env={**env, 'EBPFOS_ROUTE_RUNTIME_BTF': str(work / 'execute')})
+        env={**env, 'EBPFOS_ASM_IMAGE': str(work / 'execute')})
     run(work / 'check', 'annotated', work / 'external-annotated.bc', work / 'external-copy.bc')
     run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'lifted-native.bc', '-o', work / 'lifted-bpf.o')
-    if args.splitter:
-        splitter = args.splitter.resolve()
-        (work / 'addresses.tsv').write_text('wrapper\t1234\n')
-        (work / 'btf-functions.txt').write_text('') # MC ABI is known; native BTF absent.
-        common = [splitter, '--input', work / 'annotated.bc', '--out', work / 'cut']
-        run(*common)
-        with (work / 'cut/functions.tsv').open() as stream:
-            row = next(row for row in csv.DictReader(stream, delimiter='\t')
-                       if row['function'] == 'good_wrapper')
-        (work / 'selection.txt').write_text(row['id'] + '\n')
-        run(*common, '--selection-file', work / 'selection.txt', '--cut-native-callees',
-            '--native-addresses', work / 'addresses.tsv', '--native-btf-functions', work / 'btf-functions.txt')
-        with (work / 'cut/functions.tsv').open() as stream:
-            row = next(row for row in csv.DictReader(stream, delimiter='\t')
-                       if row['function'] == 'good_wrapper')
-        run(work / 'check', 'cut', row['unit'], work / 'unused.bc')
-        run('opt', '-load-pass-plugin=' + str(work / 'lifter.so'),
-            '-passes=p-x86-lower,verify', row['unit'], '-o', work / 'cut-lifted.bc')
-        run(work / 'check', 'cut-lifted', work / 'cut-lifted.bc', work / 'unused.bc')
     print('STACK_CALL_PASS 2 closed/1 live lifted; 13 unsupported wrappers retained; BPF CALL emitted')
 
 

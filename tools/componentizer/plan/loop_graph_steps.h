@@ -2,7 +2,7 @@
 #pragma once
 
 // Natural-loop continuations. Each backedge spends the same per-entry budget;
-// saved LLVM values and a header ordinal describe where native control resumes.
+// saved LLVM values and a header ordinal describe where component control resumes.
 // Split the original CFG at backedges and resume the original headers.
 namespace graph_steps {
 struct Header {
@@ -13,34 +13,6 @@ struct Header {
   SmallPtrSet<Value *, 32> needed;
 };
 
-static bool readOnly(Value *value, SmallPtrSetImpl<Value *> &seen) {
-  if (!seen.insert(value).second) return true;
-  for (User *user : value->users()) {
-    if (isa<DbgInfoIntrinsic>(user) || isa<CmpInst>(user)) continue;
-    if (auto *load = dyn_cast<LoadInst>(user)) {
-      if (load->getPointerOperand() != value) return false;
-      if (!load->getType()->isPointerTy()) continue;
-    } else if (!isa<GetElementPtrInst>(user) && !isa<PHINode>(user) &&
-               !isa<SelectInst>(user) && !isa<BitCastInst>(user)) return false;
-    if (!readOnly(cast<Value>(user), seen)) return false;
-  }
-  return true;
-}
-
-// TypeRecovery supplies the actual native BTF ID and offset. A readonly cast
-// grants no write/trusted-pointer authority and does not acquire a reference.
-static unsigned pointerType(Value *value) {
-  auto *inst = dyn_cast<Instruction>(value);
-  auto *record = inst ? inst->getMetadata("ebpfos.btf.pointee") : nullptr;
-  if (!record || record->getNumOperands() != 2) return 0;
-  auto *id = mdconst::dyn_extract<ConstantInt>(record->getOperand(0));
-  auto *offset = mdconst::dyn_extract<ConstantInt>(record->getOperand(1));
-  SmallPtrSet<Value *, 32> seen;
-  if (!id || !offset || !offset->isZero() || !id->getValue().isIntN(32) ||
-      !readOnly(value, seen)) return 0;
-  return id->getZExtValue();
-}
-
 static bool pure(Instruction *inst) {
   return isa<CastInst>(inst) || isa<GetElementPtrInst>(inst) ||
          isa<BinaryOperator>(inst) || isa<CmpInst>(inst) || isa<SelectInst>(inst);
@@ -49,17 +21,10 @@ static bool pure(Instruction *inst) {
 struct Capture {
   SmallVector<Value *> values;
   DenseMap<Value *, unsigned> slot;
-  DenseMap<Value *, unsigned> pointerTypes;
   bool add(Value *value) {
     if (slot.contains(value)) return true;
     Type *type = value->getType();
-    if (type->isPointerTy()) {
-      if (type->getPointerAddressSpace() != 0) return false;
-      unsigned id = pointerType(value);
-      // Loaded pointers, not stack addresses or acquired resources.
-      if (!id || (!isa<LoadInst>(value) && !isa<PHINode>(value))) return false;
-      pointerTypes[value] = id;
-    } else if (!type->isIntegerTy() || type->getIntegerBitWidth() > 64)
+    if (!type->isIntegerTy() || type->getIntegerBitWidth() > 64)
       return false;
     slot[value] = values.size() + 1; // slot zero is the continuation ordinal.
     values.push_back(value);
@@ -90,21 +55,6 @@ static Value *recover(Value *value, IRBuilder<> &builder,
   builder.Insert(copy, "step.recomputed");
   map[value] = copy;
   return copy;
-}
-
-static void describeCast(FunctionCallee cast) {
-  auto *function = llvm::cast<Function>(cast.getCallee());
-  if (function->getSubprogram()) return;
-  function->setSection(".ksyms");
-  DIBuilder debug(*function->getParent(), true);
-  auto *file = debug.createFile("loop_graph_steps.h", ".");
-  auto *ptr = debug.createPointerType(nullptr, 64);
-  auto *id = debug.createBasicType("unsigned int", 32, dwarf::DW_ATE_unsigned);
-  function->setSubprogram(debug.createFunction(file, function->getName(),
-      function->getName(), file, 1,
-      debug.createSubroutineType(debug.getOrCreateTypeArray({ptr, ptr, id})),
-      1, DINode::FlagZero, DISubprogram::SPFlagZero));
-  debug.finalize();
 }
 
 static bool checkpoint(Function &function, LoopInfo &loops,
@@ -215,12 +165,6 @@ static bool checkpoint(Function &function, LoopInfo &loops,
   auto save = module.getOrInsertFunction("bpf_ebpfos_function_step_save",
       FunctionType::get(Type::getVoidTy(context), {ptr, i32, ptr}, false));
   describe(read, true); describe(save, false);
-  FunctionCallee castPointer;
-  if (!capture.pointerTypes.empty()) {
-    castPointer = module.getOrInsertFunction("bpf_rdonly_cast",
-        FunctionType::get(ptr, {ptr, i32}, false));
-    describeCast(castPointer);
-  }
   auto *oldEntry = &function.getEntryBlock();
   auto *entry = BasicBlock::Create(context, "step.entry", &function, oldEntry);
   auto *dispatch = BasicBlock::Create(context, "step.dispatch", &function);
@@ -251,9 +195,6 @@ static bool checkpoint(Function &function, LoopInfo &loops,
       if (!plan.needed.contains(value) && !llvm::is_contained(plan.phis, value)) continue;
       Value *loaded = builder.CreateLoad(fields[capture.slot[value]],
           builder.CreateStructGEP(frameType, frame, capture.slot[value]));
-      if (unsigned id = capture.pointerTypes.lookup(value))
-        loaded = builder.CreateCall(castPointer,
-            {builder.CreateIntToPtr(loaded, ptr), builder.getInt32(id)});
       map[value] = loaded;
       if (!llvm::is_contained(plan.phis, value))
         available[value].emplace_back(resume, loaded);
@@ -311,14 +252,6 @@ static bool checkpoint(Function &function, LoopInfo &loops,
   DominatorTree updated(function);
   PromoteMemToReg({counter}, updated);
   dropSourcePromises(function);
-  // A pointer PHI can contain an argument's address. Saving its bits escapes
-  // that address beyond this private step's return. A restored pointer also
-  // no longer derives from the new invocation's argument for alias analysis.
-  if (!capture.pointerTypes.empty())
-    for (Argument &argument : function.args()) {
-      argument.removeAttr(Attribute::NoCapture);
-      argument.removeAttr(Attribute::NoAlias);
-    }
   function.addFnAttr("ebpfos.resumable");
   errs() << "P_LOOP_GRAPH\t" << function.getName() << '\t' << headers.size()
          << '\t' << bytes << "\t64\n";

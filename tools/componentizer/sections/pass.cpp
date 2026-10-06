@@ -407,127 +407,6 @@ static bool lowerAuxFeature(CallBrInst *branch, StringRef body,
   return true;
 }
 
-// Machine imports may lower an alternative branch before this pass runs.
-// The declared effect reads the same boot CPU bits as the alternatives, so
-// preserve image specialization after that lowering as well.
-static bool lowerFeatureEffect(CallBase *call,
-                               const std::map<unsigned, bool> &features) {
-  auto *plain = dyn_cast<CallInst>(call);
-  Function *callee = call->getCalledFunction();
-  if (!plain || !callee || !callee->isDeclaration() ||
-      callee->getName() != "bpf_ebpfos_effect_cpu_feature" ||
-      !call->getType()->isIntegerTy(32) || call->arg_size() != 1)
-    return false;
-  auto *feature = dyn_cast<ConstantInt>(call->getArgOperand(0));
-  if (!feature || !feature->getType()->isIntegerTy(32)) return false;
-  auto present = features.find(feature->getZExtValue());
-  if (present == features.end()) return false;
-  call->replaceAllUsesWith(ConstantInt::get(call->getType(), present->second));
-  call->eraseFromParent();
-  return true;
-}
-
-// EX_TYPE_UACCESS identifies the exception handler, not the address space:
-// copy_from_kernel_nofault also uses it. A raw scalar load can address either
-// domain, so try both stock nofault readers and take the entry's fixup only
-// when neither succeeds.
-static std::optional<unsigned> faultLoadWidth(StringRef body) {
-  size_t section = body.find(".pushsection __ex_table");
-  if (section == StringRef::npos || body.count(".pushsection __ex_table") != 1 ||
-      body.contains(".altinstructions")) return std::nullopt;
-  StringRef code = body.take_front(section).trim();
-  if (!code.consume_front("1:")) return std::nullopt;
-  code = code.trim();
-  if (!code.consume_front("mov") || code.empty()) return std::nullopt;
-  unsigned width;
-  switch (code.front()) {
-  case 'b': width = 8; break;
-  case 'w': width = 16; break;
-  case 'l': width = 32; break;
-  case 'q': width = 64; break;
-  default: return std::nullopt;
-  }
-  if (code.drop_front().trim() != "$1,$0") return std::nullopt;
-  StringRef table = body.drop_front(section);
-  size_t end = table.find(".popsection");
-  if (end == StringRef::npos ||
-      !table.drop_front(end + strlen(".popsection")).trim().empty())
-    return std::nullopt;
-  SmallVector<StringRef, 4> words;
-  SmallVector<StringRef, 12> lines;
-  table.take_front(end).split(lines, '\n');
-  for (StringRef line : lines) {
-    line = line.trim();
-    if (line.consume_front(".long")) words.push_back(line.trim());
-  }
-  if (words.size() != 3 || words[0] != "(1b) - ." ||
-      words[1] != "(${2:l}) - ." ||
-      ConstantExpression(words[2]).value() != 3)
-    return std::nullopt;
-  return width;
-}
-
-static bool lowerFaultLoad(CallBrInst *branch, StringRef body) {
-  if (branch->getNumIndirectDests() != 1 || branch->arg_size() != 1 ||
-      !branch->getType()->isIntegerTy() ||
-      !branch->getArgOperand(0)->getType()->isPointerTy() ||
-      branch->getDefaultDest() == branch->getIndirectDest(0)) return false;
-  auto width = faultLoadWidth(body);
-  if (!width || branch->getType()->getIntegerBitWidth() != *width)
-    return false;
-  IRBuilder<> slots(&*branch->getFunction()->getEntryBlock().getFirstInsertionPt());
-  Value *userSlot = slots.CreateAlloca(branch->getType());
-  Value *kernelSlot = slots.CreateAlloca(branch->getType());
-  slots.CreateStore(Constant::getNullValue(branch->getType()), userSlot);
-  slots.CreateStore(Constant::getNullValue(branch->getType()), kernelSlot);
-  Function *function = branch->getFunction();
-  BasicBlock *original = branch->getParent();
-  BasicBlock *normal = branch->getDefaultDest();
-  BasicBlock *fixup = branch->getIndirectDest(0);
-  BasicBlock *kernelRead = BasicBlock::Create(function->getContext(),
-      "u.kernel.read", function, normal);
-  BasicBlock *done = BasicBlock::Create(function->getContext(),
-      "u.read.done", function, normal);
-  IRBuilder<> userBuilder(branch);
-  FunctionType *helper = FunctionType::get(userBuilder.getInt64Ty(),
-      {userBuilder.getPtrTy(), userBuilder.getInt32Ty(),
-       userBuilder.getPtrTy()}, false);
-  Value *source = branch->getArgOperand(0);
-  Value *length = userBuilder.getInt32(*width / 8);
-  Value *user = ConstantExpr::getIntToPtr(userBuilder.getInt64(112),
-                                          userBuilder.getPtrTy());
-  Value *userError = userBuilder.CreateCall(helper, user,
-                                            {userSlot, length, source});
-  Value *userSucceeded = userBuilder.CreateICmpEQ(userError,
-                                                   userBuilder.getInt64(0));
-  Value *userValue = userBuilder.CreateLoad(branch->getType(), userSlot);
-  userBuilder.CreateCondBr(userSucceeded, done, kernelRead);
-  IRBuilder<> kernelBuilder(kernelRead);
-  Value *kernel = ConstantExpr::getIntToPtr(kernelBuilder.getInt64(113),
-                                            kernelBuilder.getPtrTy());
-  Value *kernelError = kernelBuilder.CreateCall(helper, kernel,
-                                                {kernelSlot, length, source});
-  Value *kernelSucceeded = kernelBuilder.CreateICmpEQ(kernelError,
-                                                       kernelBuilder.getInt64(0));
-  Value *kernelValue = kernelBuilder.CreateLoad(branch->getType(), kernelSlot);
-  kernelBuilder.CreateBr(done);
-  IRBuilder<> doneBuilder(done);
-  PHINode *result = doneBuilder.CreatePHI(branch->getType(), 2);
-  result->addIncoming(userValue, original);
-  result->addIncoming(kernelValue, kernelRead);
-  PHINode *succeeded = doneBuilder.CreatePHI(doneBuilder.getInt1Ty(), 2);
-  succeeded->addIncoming(doneBuilder.getTrue(), original);
-  succeeded->addIncoming(kernelSucceeded, kernelRead);
-  doneBuilder.CreateCondBr(succeeded, normal, fixup);
-  for (PHINode &phi : normal->phis())
-    phi.replaceIncomingBlockWith(original, done);
-  for (PHINode &phi : fixup->phis())
-    phi.replaceIncomingBlockWith(original, done);
-  branch->replaceAllUsesWith(result);
-  branch->eraseFromParent();
-  return true;
-}
-
 struct SectionConventions : PassInfoMixin<SectionConventions> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     bool changed = false;
@@ -545,18 +424,8 @@ struct SectionConventions : PassInfoMixin<SectionConventions> {
         for (Instruction &instruction : make_early_inc_range(block)) {
           auto *call = dyn_cast<CallBase>(&instruction);
           if (!call) continue;
-          if (!early && lowerFeatureEffect(call, features)) {
-            changed = true;
-            continue;
-          }
           auto *old = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!old) continue;
-          if (auto *branch = dyn_cast<CallBrInst>(call))
-            if (lowerFaultLoad(branch, old->getAsmString())) {
-              changed = true;
-              ++exceptionLoads;
-              continue;
-            }
           if (early) continue;
           std::string body = withoutMetadataSections(old->getAsmString());
           if (auto *branch = dyn_cast<CallBrInst>(call))

@@ -162,7 +162,7 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
           std::string target;
           if (asm_lifter::stackCallTarget(call, target)) calledWrappers.insert(target);
         }
-    const char *nativePath = std::getenv("EBPFOS_ROUTE_RUNTIME_BTF");
+    const char *nativePath = std::getenv("EBPFOS_ASM_IMAGE");
     if (!nativePath) nativePath = std::getenv("EBPFOS_TYPE_BTF");
     if (module.getModuleInlineAsm().empty() && (!nativePath || calledWrappers.empty()))
       return lifted ? PreservedAnalyses::none() : PreservedAnalyses::all();
@@ -386,7 +386,7 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
         if (auto *call = dyn_cast<CallInst>(&inst)) {
           std::string target;
           if (asm_lifter::stackCallTarget(call, target) && wrappers.count(target) && wrappers[target]) {
-            call->setMetadata("ebpfos.asm.native-call", MDNode::get(module.getContext(),
+            call->setMetadata("ebpfos.asm.source-call", MDNode::get(module.getContext(),
                 {MDString::get(module.getContext(), target),
                  ValueAsMetadata::get(wrappers[target])}));
             errs() << "module_asm_call\t" << function.getName() << '\t' << target

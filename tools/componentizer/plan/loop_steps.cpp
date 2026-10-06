@@ -36,7 +36,6 @@ bool scalarState(Type *type) {
 void describe(FunctionCallee callee, bool returnsInt) {
   auto *function = cast<Function>(callee.getCallee());
   if (function->getSubprogram()) return;
-  function->setSection(".ksyms");
   DIBuilder debug(*function->getParent(), true);
   auto *units = function->getParent()->getNamedMetadata("llvm.dbg.cu");
   auto *unit = units && units->getNumOperands() ?
@@ -109,14 +108,9 @@ void dropSourcePromises(Function &function) {
 }
 
 bool typedEntryFor(Function &entry, Function &source) {
-  // This metadata is emitted by ebpfos-route-entry. A section name alone
-  // does not turn an ordinary caller into an L1 re-entry boundary.
-  MDNode *record = entry.getMetadata("ebpfos.route.entry");
-  bool context = false;
-  if (!record) {
-    record = entry.getMetadata("ebpfos.route.context.entry");
-    context = true;
-  }
+  // A component entry marker, never a native route or section name alone
+  // establishes the continuation boundary.
+  MDNode *record = entry.getMetadata("ebpfos.component.entry");
   if (!record || record->getNumOperands() < 3) return false;
   auto *version = mdconst::dyn_extract<ConstantInt>(record->getOperand(0));
   auto *name = dyn_cast_or_null<MDString>(record->getOperand(1));
@@ -124,62 +118,7 @@ bool typedEntryFor(Function &entry, Function &source) {
   return version && version->equalsInt(1) && name && root &&
          name->getString() == entry.getName() &&
          root->getString() == source.getName() &&
-         (context ? entry.getCallingConv() == CallingConv::C &&
-                    entry.arg_size() == 1 &&
-                    entry.getArg(0)->getType()->isPointerTy() &&
-                    entry.getReturnType()->isIntegerTy(32) :
-                    entry.getFunctionType() == source.getFunctionType());
-}
-
-bool admissionCaller(CallInst &call, Function &entry, Function &source) {
-  Function &wrapper = *call.getFunction();
-  MDNode *record = wrapper.getMetadata("ebpfos.route.admission");
-  if (!typedEntryFor(entry, source) || !record ||
-      record->getNumOperands() != 9 || call.getCalledFunction() != &entry ||
-      !call.use_empty() || wrapper.size() != 1 || wrapper.arg_size() != 1 ||
-      !wrapper.getArg(0)->getType()->isPointerTy() ||
-      !wrapper.getReturnType()->isIntegerTy(32) ||
-      !wrapper.getSection().starts_with("fentry/") ||
-      any_of(wrapper.users(), [](User *user) { return isa<CallBase>(user); }))
-    return false;
-  auto *name = dyn_cast_or_null<MDString>(record->getOperand(1));
-  auto *root = dyn_cast_or_null<MDString>(record->getOperand(8));
-  if (!name || !root || name->getString() != entry.getName() ||
-      root->getString() != source.getName()) return false;
-  // The published root only decodes the unchanged tracing context and
-  // discards the typed return. Repeating a store, a volatile read or any
-  // completion effect here would require its own continuation state.
-  bool called = false;
-  for (Instruction &inst : wrapper.getEntryBlock()) {
-    if (isa<DbgInfoIntrinsic>(inst)) continue;
-    if (&inst == &call) { called = true; continue; }
-    if (auto *ret = dyn_cast<ReturnInst>(&inst)) {
-      auto *value = dyn_cast_or_null<ConstantInt>(ret->getReturnValue());
-      if (!called || !value || !value->isZero()) return false;
-      continue;
-    }
-    if (called) return false;
-    if (auto *load = dyn_cast<LoadInst>(&inst)) {
-      if (load->isVolatile() || load->isAtomic()) return false;
-      Value *address = load->getPointerOperand()->stripPointerCasts();
-      while (auto *gep = dyn_cast<GetElementPtrInst>(address)) {
-        if (!gep->hasAllConstantIndices()) return false;
-        address = gep->getPointerOperand()->stripPointerCasts();
-      }
-      if (address != wrapper.getArg(0)) return false;
-    } else if (!isa<GetElementPtrInst>(inst) && !isa<CastInst>(inst) &&
-               !isa<InsertValueInst>(inst)) return false;
-  }
-  return called;
-}
-
-void markAdmissionWrappers(Function &entry) {
-  for (User *user : entry.users())
-    if (auto *call = dyn_cast<CallInst>(user)) {
-      Function &wrapper = *call->getFunction();
-      dropSourcePromises(wrapper);
-      wrapper.addFnAttr("ebpfos.resumable");
-    }
+         entry.getFunctionType() == source.getFunctionType();
 }
 
 bool checkpoint(Function &function, Loop &loop, DominatorTree &dominators) {
@@ -566,7 +505,7 @@ void guardEntryReturn(Function &function, CallInst &call) {
   before->getTerminator()->eraseFromParent();
   builder.SetInsertPoint(before);
   builder.CreateCondBr(suspended, yield, complete);
-  // L1 must retain the native arguments and invocation lease across steps
+  // L1 must retain the component arguments and invocation epoch across steps
   // and consume only the final result. Keep the marker on the exported entry.
   entry->addFnAttr("ebpfos.resumable");
   entry->setMetadata("ebpfos.component.entry-only", implementation);
@@ -576,7 +515,6 @@ void guardEntryReturn(Function &function, CallInst &call) {
 struct LoopSteps : PassInfoMixin<LoopSteps> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &manager) {
     const char *root = std::getenv("P_LOOP_ROOT");
-    if (!root || !*root) root = std::getenv("EBPFOS_ROUTE_SYMBOL");
     if (!root || !*root) return PreservedAnalyses::all();
     auto &functions = manager.getResult<FunctionAnalysisManagerModuleProxy>(
         module).getManager();
@@ -604,12 +542,8 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
                     call->getFunction()->getReturnType()->isIntegerTy(32)) ||
                    typedEntryFor(*call->getFunction(), function));
         if (call)
-          for (User *entryUser : call->getFunction()->users())
-            if (auto *caller = dyn_cast<CallBase>(entryUser)) {
-              auto *admission = dyn_cast<CallInst>(caller);
-              direct &= admission && admissionCaller(*admission,
-                  *call->getFunction(), function);
-            } // Ordinary entry callers still need continuation propagation.
+          direct &= none_of(call->getFunction()->users(),
+              [](User *user) { return isa<CallBase>(user); });
         if (call) entryCall = call;
         if (call)
           direct &= functions.getResult<LoopAnalysis>(*call->getFunction()).empty();
@@ -621,7 +555,6 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
         Function *entry = entryCall->getFunction();
         functions.clear(function, function.getName());
         guardEntryReturn(function, *entryCall);
-        markAdmissionWrappers(*entry);
         functions.invalidate(*entry, PreservedAnalyses::none());
         return PreservedAnalyses::none();
       }
@@ -646,8 +579,7 @@ struct LoopSteps : PassInfoMixin<LoopSteps> {
           Function *entry = entryCall->getFunction();
           functions.clear(function, function.getName());
           guardEntryReturn(function, *entryCall);
-          markAdmissionWrappers(*entry);
-          functions.invalidate(*entry, PreservedAnalyses::none());
+            functions.invalidate(*entry, PreservedAnalyses::none());
         }
       }
     }

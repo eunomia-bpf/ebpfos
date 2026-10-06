@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Remove copied native definitions that become unreachable after lowering.
+// Remove compiled definitions that become unreachable after lowering.
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -38,10 +38,6 @@ public:
     };
 
     enqueue(entry);
-    // The generated typed entry is a second verifier candidate. A native
-    // function's section must not make it a new entry to this unit.
-    if (Function *typed = module.getFunction("f_probe_fent"))
-      if (!typed->isDeclaration()) enqueue(typed);
     for (GlobalVariable &global : module.globals())
       if (global.hasSection() &&
           (global.getSection() == "license" ||

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Supply a synthetic caller's preemption context; do not change the callee.
+// Analyze compiled component preemption effects; never manufacture a native caller.
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InlineAsm.h"
@@ -148,89 +148,17 @@ public:
   }
 };
 
-static FunctionCallee preempt(Module &module, StringRef name) {
-  LLVMContext &context = module.getContext();
-  auto callee = module.getOrInsertFunction(name,
-      FunctionType::get(Type::getVoidTy(context), false));
-  auto *function = cast<Function>(callee.getCallee());
-  function->setSection(".ksyms");
-  if (!function->getSubprogram()) {
-    auto *units = module.getNamedMetadata("llvm.dbg.cu");
-    auto *unit = units && units->getNumOperands() ?
-        dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
-    if (!unit) report_fatal_error("entry context requires BTF debug metadata");
-    DIBuilder debug(module, true);
-    auto *prototype = debug.createSubroutineType(debug.getOrCreateTypeArray({nullptr}));
-    function->setSubprogram(debug.createFunction(unit->getFile(), name, name,
-        unit->getFile(), 0, prototype, 0, DINode::FlagPrototyped,
-        DISubprogram::SPFlagOptimized));
-    debug.finalize();
-  }
-  return callee;
-}
-
 struct EntryContext : PassInfoMixin<EntryContext> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
-    Function *entry = module.getFunction("f_probe_entry");
-    if (!entry) return PreservedAnalyses::all();
     Effects effects;
-    SmallVector<CallInst *, 4> calls;
-    for (Instruction &instruction : instructions(entry))
-      if (auto *call = dyn_cast<CallInst>(&instruction))
-        if (Function *target = call->getCalledFunction();
-            target && !target->isDeclaration()) calls.push_back(call);
-    unsigned changed = 0;
-    for (CallInst *call : calls) {
-      auto effect = effects.function(call->getCalledFunction());
-      if (!effect) {
-        auto outcomes = effects.returns(call->getCalledFunction());
-        if (!outcomes || call->getType() != call->getCalledFunction()->getReturnType())
-          continue;
-        int incoming = 0;
-        for (auto &[value, result] : *outcomes)
-          incoming = std::max(incoming, -result.minimum);
-        std::optional<uint64_t> needsEnable;
-        bool valid = true;
-        for (auto &[value, result] : *outcomes) {
-          int outgoing = incoming + result.delta;
-          if (outgoing < 0 || outgoing > 1 ||
-              (outgoing && needsEnable)) valid = false;
-          if (outgoing) needsEnable = value;
-        }
-        if (!valid || !needsEnable) continue;
-        IRBuilder<> before(call), after(call->getNextNode());
-        before.SetCurrentDebugLocation(call->getDebugLoc());
-        after.SetCurrentDebugLocation(call->getDebugLoc());
-        for (int i = 0; i < incoming; ++i)
-          before.CreateCall(preempt(module, "bpf_preempt_disable"));
-        Instruction *continueAt = call->getNextNode();
-        Value *selected = after.CreateICmpEQ(
-            call, ConstantInt::get(call->getType(), *needsEnable));
-        Instruction *thenTerm = SplitBlockAndInsertIfThen(
-            selected, continueAt, false);
-        IRBuilder<> enabled(thenTerm);
-        enabled.SetCurrentDebugLocation(call->getDebugLoc());
-        enabled.CreateCall(preempt(module, "bpf_preempt_enable"));
-        errs() << "entry_context conditional target="
-               << call->getCalledFunction()->getName() << '\n';
-        ++changed;
-        continue;
-      }
-      int incoming = std::max(0, -effect->minimum);
-      int outgoing = incoming + effect->delta;
-      if (!incoming && !outgoing) continue;
-      IRBuilder<> before(call), after(call->getNextNode());
-      before.SetCurrentDebugLocation(call->getDebugLoc());
-      after.SetCurrentDebugLocation(call->getDebugLoc());
-      for (int i = 0; i < incoming; ++i)
-        before.CreateCall(preempt(module, "bpf_preempt_disable"));
-      for (int i = 0; i < outgoing; ++i)
-        after.CreateCall(preempt(module, "bpf_preempt_enable"));
-      errs() << "entry_context target=" << call->getCalledFunction()->getName()
-             << " incoming=" << incoming << " outgoing=" << outgoing << '\n';
-      ++changed;
+    for (Function &function : module) {
+      if (function.isDeclaration()) continue;
+      if (auto effect = effects.function(&function))
+        errs() << "component_context " << function.getName()
+               << " delta=" << effect->delta << " minimum=" << effect->minimum << '\n';
+      else errs() << "component_context " << function.getName() << " unresolved\n";
     }
-    return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
+    return PreservedAnalyses::all();
   }
 };
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {

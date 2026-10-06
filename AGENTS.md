@@ -35,21 +35,18 @@ quotes go in `docs/user-instruction.md`; the current TODO is
   policy-free L1 substrate in `docs/design.md` and should be upstreamable.
   Raising verifier budgets, forking verifier analyses, or rewriting bytecode
   to hide structure from the verifier is not a fix for a rejection.
-- Arena-based compat components provide isolation, not verification; say so
-  wherever their results are reported.
 - Report real compiler/verifier identities and raw failures honestly — never
   hide limitations, claim an unexecuted experiment, or promote a bounded check
   to a proof.
 
 ## Product architecture
 
-The architecture is `docs/design.md`: L1 replaceable-component runtime, L2
-compat components from automatic componentization of Linux C, L3 clean
-verifier-strict components, all meeting at the component contract. Linux is
-the bootloader, first implementation and semantic oracle. No per-subsystem
-manual hooks; hook or program counts are not ownership. Progress is measured
-by the experiment and lane oracles in `docs/implementation.md` and by `D_L`,
-never by how far a verifier frontier moved.
+The architecture is `docs/design.md`: all kernel code is compiled eBPF except
+single-instruction KOperations. Components own data fields and typed exports;
+the runtime is itself compiled code. Native Linux runs separately as the
+differential oracle. Transitional native/eBPF coexistence mechanisms are removed.
+Progress follows `docs/implementation.md`: closure-complete compilation and
+stock admission, then an eBPF kernel that boots and runs BusyBox.
 
 ## Execution evidence
 

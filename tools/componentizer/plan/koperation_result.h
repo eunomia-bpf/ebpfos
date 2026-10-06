@@ -6,14 +6,6 @@
 #include "llvm/IR/Metadata.h"
 
 namespace ebpfos {
-// A typed helper replacing a native VAR read retains the source VAR identity.
-// This is a type description; the helper's ordinary verifier contract still
-// determines pointer provenance and authority.
-inline void describeNativeVariableResult(llvm::CallInst &call, llvm::StringRef variable) {
-  call.setMetadata("ebpfos.btf.native-var-result", llvm::MDNode::get(
-      call.getContext(), llvm::MDString::get(call.getContext(),variable)));
-}
-
 // The native FUNC describes r0. Tied argument outputs in the inline-asm
 // aggregate are register clobbers, not additional native return values.
 inline void describeKoperation(llvm::CallInst &call, unsigned function) {

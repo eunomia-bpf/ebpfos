@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Resolve compiled imports before native-import lowering and BPF codegen.
+// Link compiled definitions before ordinary BPF codegen; unresolved calls stay unresolved.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"

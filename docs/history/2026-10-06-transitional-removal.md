@@ -299,7 +299,7 @@ Each line includes build/test adapters belonging solely to the retired mechanism
 - `tools/componentizer/component_link/subprograms.h`, `subprograms.cpp`, `parameter_debug.h` — route/native-entry handling only; retain source BTF and global/static subprogram metadata.
 - `tools/componentizer/imports/spin_regions.cpp`, `build-spin-regions.sh` — native fixed-address wrappers, registrations, counters and unfinished borrowed-native-argument getters; retain generic paired-lock idiom analysis/lowering, without native runtime emission.
 - `tools/componentizer/imports/entry_context.cpp`, `test_entry_context.py` — synthetic native route entry wrapping; retain context effect analysis only where applicable to a verified component entry.
-- `tools/componentizer/imports/subprograms.cpp` — native-provider naming; retain subprogram preservation and source registration metadata stripping.
+- `tools/componentizer/imports/subprograms.cpp` — native-provider naming; retain subprogram preservation; source initcall/export tables stay for section interpretation and component initialization.
 - `tools/componentizer/indirect/module_asm.cpp`, `runtime_constants.h` — native import/identity handoff only; retain LLVM MC instruction lifting and kernel runtime-constant section interpretation.
 - `tools/componentizer/plan/asm_stack_call.h` — fixed native addresses in assembly-call lowering; keep direct source-call lifting for compiled callees.
 - `tools/componentizer/plan/loop_steps.cpp`, `loop_graph_steps.h` — native caller route/result plumbing; keep bounded loop continuation analysis and same-CPU step lowering.
@@ -326,3 +326,101 @@ Each line includes build/test adapters belonging solely to the retired mechanism
 Pending: remove the listed mechanisms, rebuild retained compiler/kernel targets,
 and run retained host tests. No new execution or closure-complete result is
 claimed by this inventory.
+
+## Additional regions found during deletion
+
+- `tools/componentizer/plan/plan.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/plan/test.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-entries.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-native-context.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-pointer-units.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-resumable-units.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-percpu-binding.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-unit-passes.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-provider-components.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-compiled-cut.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-indirect-members.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-import-effects.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-import-noalias.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-scope-policy.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-collection.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-cut-components.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-private-storage.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/component_link/test-admission-units.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/plan/test_asm_dynamic_gs.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/plan/test_asm_gs_unary.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/plan/test_asm_user_read.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `tools/componentizer/plan/test_asm_xadd16.py` — Native import, entry, pointer binding or service-fallback diagnostic/generator; retired with its mechanism.
+- `cmd/ebpfosctl.c: function_route and route-on/off CLI` — Control client for the removed native substitution ioctl; generic publication stays.
+- `Makefile: kvm-test` — Launches the deleted native/coexistence diagnostic pipeline.
+- `tools/componentizer/btf_container_pass.cpp: readonlyPrototype and native cast emission` — Retypes an address through a running native helper; source view analysis stays without granting authority.
+- `tools/componentizer/plan/asm_lifter.h: user-read helper, per-CPU native storage and word-atomic helper` — Native helper fallback for source instructions; MC/IR/KOperation lifting stays.
+- `tools/componentizer/plan/x86_ir_pass.cpp: nofault helper fallback` — Native fault-access service; unsupported source accesses stay explicit until their idiom is proved.
+- `tools/componentizer/imports/subprograms.cpp: ProviderClosure` — Native provider-root selection adapter; generic BPF subprogram normalization stays.
+- `tools/componentizer/plan/loop_iterators.h, loop_graph_steps.h and loop_steps.cpp: native service sections` — Runtime declarations become ordinary compiled-component symbols; iterator and continuation analysis stays.
+- `tools/componentizer/migrate/graph.c and graph.h` — Arena/native-object graph serialization coupled to the removed arena schema; versioned migration IR stays.
+- `tools/componentizer/component_link/test-units.py and test-parameter-debug.py` — Native cut/entry adapters; per-function ABI and pointee tests stay.
+- `tools/componentizer/imports/test_entry_context.py` — Synthetic native admission wrapper test; source effect analysis stays.
+- `tools/componentizer/plan/test_source_caller.py and test_source_caller_context.cpp` — Native caller return-address helper test.
+
+The initial retention note for `migrate/graph.c/.h` is superseded: these files are arena compatibility serializers, not the end-state migration implementation.
+
+- `tools/componentizer/plan/round.py` — Arena/native-helper orchestration or its test; requires the removed compilation adapters.
+- `tools/componentizer/plan/test_asm_gs_memory.py` — Arena/native-helper orchestration or its test; requires the removed compilation adapters.
+- `tools/componentizer/plan/test_section_machine_order.py` — Arena/native-helper orchestration or its test; requires the removed compilation adapters.
+- `tools/componentizer/btf_image.h` — Retains only generic source BTF parsing/indexing formerly shared with route code; no signature marshaller or binding.
+- `tools/componentizer/test_btf_container.cpp` — Native readonly-cast execution/authority diagnostic; source container relation analysis stays.
+- `tools/componentizer/test_btf_container.py` — Native readonly-cast execution/authority diagnostic; source container relation analysis stays.
+- `tools/componentizer/sections/pass.cpp: lowerFeatureEffect/lowerFaultLoad` — Native boot-feature and dual nofault service fallback; metadata/alternative selection stays.
+- `tools/componentizer/plan/loop_graph_steps.h: pointer checkpoint cast` — Restored pointer bits through a native readonly cast; scalar continuations stay, pointer snapshots now require an end-state design.
+- `tools/componentizer/test_abi_static_alloca.py` — Retired arena ABI or native linked-object/entry-pair admission harness; compiled ABI/type-version checks stay.
+- `tools/componentizer/component_link/test-interface-records.py` — Retired arena ABI or native linked-object/entry-pair admission harness; compiled ABI/type-version checks stay.
+- `tools/componentizer/test_abi_frame_types.py: arena compiler harness` — Retired arena ABI frame compiler test; the read-only BTF report parser stays.
+
+
+## Delivered removal and retained checks
+
+Kernel commit `29b9b93fd` was pushed before updating the parent pin. It removes
+52 whole paths and native regions in 12 retained files. The retained nucleus
+and full `bzImage` build pass with LLVM 18.1.3. No stock verifier budgets,
+registration limits or admission analyses were changed.
+
+The compiler/runtime removal includes every whole path above plus the mixed
+regions. Historical runtime/toolchain reports were moved under
+`docs/history/runtime-before-end-state/` and
+`docs/history/toolchain-before-end-state/`. Pending edits on retired paths
+were preserved in the raw patch rather than silently overwritten. The
+unfinished native borrowed-argument helper and its probe were dropped.
+
+Remaining C++ passes lift source instructions, select section alternatives,
+recover source BTF, analyze effects and link compiled definitions. Missing
+compiled exports, mismatched ABI/layouts and unsupported idioms remain explicit
+failures; there is no callable native fallback. Container reads and spin-region
+candidates are analyses, not admitted idiom lowerings. Initcall/export tables
+are preserved rather than discarded to open isolated objects. Scalar
+continuations remain; restoring pointer authority through native casts is gone.
+
+The retained C runtime/kernel nucleus is a reference implementation of
+component publication, epochs, quiescence, explicit step state, migration and
+rollback. It still needs compilation to eBPF before satisfying the end state.
+KOperation proof/data/JIT integration and field-ownership checking remain.
+
+Passing host checks: per-function/closure extraction with aliases and BPF
+codegen; compiled-export/version/SCC planning; aggregate ABI, recursive pointee,
+constant/state conflicts and global/static placement; private MC helper BTF;
+source BTF recovery and KOperation pointer-result metadata with identical
+executable bytes; scope effects; scalar/graph continuations; assembly-call and
+opcode differentials; section/alternative differentials; 24 KOperation data
+checks; runtime transactions; ELF program sets and component entrypoint linking.
+Native oracle calls in these host tests are diagnostics, not in-kernel native
+substitution or KVM evidence.
+
+Raw logs: `results/u-transitional-removal-20261006/`. Kernel build cache:
+`.build/u-endstate-kernel/`; compiler cache: `.build/u-endstate-compiler/`.
+Obsolete own kernel/pilot caches were removed; historical generators were
+neither restored nor called. No large image or whole-kernel IR was put in results.
+
+Measurement: no new KVM admission or execution claim. Latest M2 headline is
+0/21,462 configured-image functions **confirmed** closure-complete; actual
+admission share and all-eBPF BusyBox boot are unmeasured. This cleanup establishes
+no additional confirmed closure; prior native-route counts remain historical.
