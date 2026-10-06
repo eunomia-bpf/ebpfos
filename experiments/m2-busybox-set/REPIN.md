@@ -1,25 +1,45 @@
-# Active committed-recipe rerun on the published1,006 cohort
+# Completed committed8e9 measurement:21/1,006
 
-R/I/S/P/U/Q/V/LK: M2 owns the next full committed C++8e9a023f recipe on
-source pin /workspaces/canonical/20261006-6531fb1b5/. Do not duplicate this
-recipe's production build. Work .build/m2-current-round/native aliases the
-single owned .build/m2-canonical-de109 kernel tree;no new Kbuild copy.
-Frozen compiler .build/m2-current-compiler;raw
-results/m2-unified-8e9a-20261006/. All18 tools prepared successfully;
-actual prepared cohort equals the scheduler's frozen1,006 rows. Native
-build/LTO and KVM use the shared locks;four workers/four CPUs/2GiB bounds.
-The reporting consumer publishes only after actual completed round evidence.
-Latest completed remains21/1,006,790 compiled/22 admitted;new run unmeasured.
-U's separate experimental read-only splitter run is a candidate,different
-from this committed recipe. Later landings are outside the frozen8e9 round.
+R/I/S/P/U/Q/V/LK: canonical source pin remains
+**/workspaces/canonical/20261006-6531fb1b5/** (matching1,006 roots,
+106,793 events,committed kernel6531fb1b5). The exact current production
+image/ELF/BTF/config/System.map/checked linker map and generated authority
+are retained at **unified-8e9a023f/** beneath it. Source linked IR is the
+parent pin's linked-ir.bc. Use the variant's own addresses and BTF IDs.
+Image SHA42956de470dcd83fa3b653055d539b3cfdbef20a8bb4204a63e8ce6fc29da6b2;
+frozen C++8e9a023f1a1d34633d57b93f80202af0fe8618c8,LLVM18.1.3,
+stock Linux7.1.8. The map replay matches the actual production System.map.
 
-prepare-unified-round.py records prepare/round/report commands and snapshots
-the cohort before tool compilation. It aliases the existing owned native
-build rather than allocating another tree. One host regression reproduces
-pin publication while compiler work is queued;the captured cohort remains
-unchanged,and both preparation and reporting use it. Actual prepared1,006
-rows match the captured rows. Use run-pin-round.py on its commands.json;
---resume preserves successful phases. Python only orchestrates and reports.
+**790 compiled /22 stock admitted,reloaded,published,bound together /
+21 clean running.** BusyBox stdout equals native;first divergence-1;
+3,378 compiled calls,zero fallbacks. Uncalled tracefs_d_revalidate is the
+one-function gap. Call share is unmeasured:counter scope includes background
+and control,and there is no same-run trace denominator.
+
+Both actual KVMs use four vCPUs/2GiB under the shared lock;exit0,F_GUEST_END.
+All790 stock cases parsed,no console recovery. BTF-resolution0,missingfault0;
+load768 led by native permission234,container offset120,scalar76.
+First stages:codegen137,entry64,extract11,lower4,workload1,running21.
+Top permission hubs:kmem_cache_alloc_noprof11,_raw_spin_lock_irqsave7,
+__alloc_frozen_pages_noprof5. Terminal store75/atomic44 groups are log endings,
+not precise rejection causes. Removed Python snapshot0/82;none restored.
+
+Against the completed db39 recipe on the same1,006 names,compiled/admitted/
+running stay790/22/21 (+0/+0/+0),with identical membership and first stages.
+Sixty raw first-failure strings differ,including addresses and scratch paths;
+these are not sixty functions progressing. Argument-limit cluster38→39,
+stack-limit21→20. No count gain from the combined compiler landings.
+
+Raw:results/m2-unified-8e9a-20261006.tar.gz,including both real guest logs,
+commands,per-function report,comparison and retention/map replay diagnostics.
+Cold exact objects/entry-role JSONs/frozen C++/cohort under
+.build/m2-unified-8e9a/. The single active M2 Kbuild tree remains
+.build/m2-canonical-de109/build,aliased by .build/m2-current-round/native.
+Completed units/objects/function scratch retired after readback;unused cut
+IR archive retired too,exact object archive retained;
+images and source IR stay on PVC. Later landings are outside frozen8e9.
+Python only orchestrates/reports;the scheduler preserves the cohort before
+compiler preparation. Arena compat isolates,not verifies.
 
 ---
 

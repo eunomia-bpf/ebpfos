@@ -3333,3 +3333,76 @@ scheduling step is compiled0/admitted0/running0;actual new result pending
 under results/m2-unified-8e9a-20261006/. A reporting-only consumer waits for
 round-summary.json and consumes the actual KVM evidence,without repeating
 a build or guest. Later landings are outside8e9.
+## 8e9a023f1a1d
+
+**End-to-end running: 21/1006**
+
+| First end-to-end stage | Leading failure classes | Functions |
+| --- | --- | ---: |
+| load | native_kfunc_permission (234); typed_container_offset (120); scalar_dereference (76); … | 768 |
+| codegen | call_argument_limit (39); <inline asm>:1:2: error: invalid register/token name (28); bpf_stack_limit (20); … | 137 |
+| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (14); … | 64 |
+| extract | unavailable_native_import (11) | 11 |
+| lower | invalid_no_cfi_record (3); LLVM ERROR: Broken module found, compilation aborted! (1) | 4 |
+| workload | not_exercised (1) | 1 |
+
+| Blocking callee | Roots affected | Form class |
+| --- | ---: | --- |
+| kmem_cache_alloc_noprof | 11 | native_kfunc_permission |
+| _raw_spin_lock_irqsave | 7 | native_kfunc_permission |
+| __alloc_frozen_pages_noprof | 5 | native_kfunc_permission |
+| asm_exc_alignment_check | 5 | unavailable_native_import |
+| crng_make_state | 4 | native_kfunc_permission |
+
+Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `/workspaces/repository/results/m2-unified-8e9a-20261006/report/import-hubs.tsv`.
+
+Native kfunc permission rejections: 234 load cases.
+
+Round `8e9a023f1a1d`; raw `/workspaces/repository/results/m2-unified-8e9a-20261006/report`. Substituted 22, exercised 21, compiled calls 3378; executed-call share unmeasured (no trace denominator); fallbacks 0; first divergence -1. Workload oracle passed. Admission-to-running gap 1.
+
+Python restoration snapshot: 0/82 deleted paths present. Presence does not establish product use; raw `/workspaces/repository/results/m2-unified-8e9a-20261006/report/python/restored.tsv`.
+Full classes and per-function outcomes: `/workspaces/repository/results/m2-unified-8e9a-20261006/report/summary.json`, `/workspaces/repository/results/m2-unified-8e9a-20261006/report/end-to-end.tsv`.
+Arena compat provides isolation, not verification.
+
+
+### Completed8e9 full round on the matching1,006 cohort
+
+C++8e9a023f/kernel6531fb1b5:compiled790,stock admitted22,composed and
+exercised21;compiled calls3,378,fallbacks0,stdout equality true,divergence-1.
+The same1,006 names as db39 produce identical compiled/admitted/running sets
+and first stages:load768,codegen137,entry64,extract11,lower4,workload1,
+running21. Count movement compiled0/admitted0/running0;native permission
+234→234,BTF resolution0→0. Sixty raw first-failure strings differ,including
+volatile addresses and scratch paths;these do not show sixty functions
+progressing. Argument-limit38→39,stack-limit21→20;no isolated pass credit
+from the combined landings. Gap1 is uncalled tracefs_d_revalidate.
+
+Both stock and composed KVMs used four vCPUs/2GiB,held the shared KVM lock,
+exit0,F_GUEST_END,identical imageSHA42956de470dcd83fa3b653055d539b3cfdbef20a8bb4204a63e8ce6fc29da6b2.
+All790 stock cases parsed with no console recovery;missingfault0. The largest
+precise rejection cluster is native permission234,then container offset120
+and scalar76. Terminal store75/atomic44 groups describe log endings,not
+precise causes. Top permission hubs:kmem_cache_alloc_noprof11,irqsave7,
+__alloc_frozen_pages_noprof5. Removed Python filesystem snapshot0/82.
+
+Actual native variant:image/ELF/BTF/config/System.map/checked linker map,
+authority/context metadata at /workspaces/canonical/20261006-6531fb1b5/
+unified-8e9a023f/. Final ELF map replay matched the retained production
+System.map. Source IR/cohort remain in the parent pin. One reused owned
+kernel tree,no second Kbuild output. Scheduler preparation/reporting uses
+the cohort captured before preparation;all18 frozen tools prepared.
+Cold exact790 objects/entry reports/compiler/cohort: .build/m2-unified-8e9a/.
+Completed expanded units/objects/function scratch retired after archive
+comparison/readback. The unused1.89GB cut IR archive is retired too;source
+IR remains pinned on PVC,and the212,318,053-byte exact object archive and
+790 C++ entry-role reports remain cold for replay. Raw results/m2-unified-8e9a-20261006.tar.gz contains
+commands,both actual guest logs,per-function outcomes and comparison.
+Call share remains unmeasured because compiled counters include background
+and control without a same-run trace denominator. Arena compat isolates,
+not verifies. Next:measure later committed recipes;no new pass developed
+by M2.
+
+Retention completion:raw archive24,081,927 bytes,35,626 files fully
+read through gzip CRC;790 objects212,318,053 bytes and997 cut files read
+back too. Cut archive retired after readback. Expanded own raw retired;
+shared disk86%/18GiB free after cleanup.
