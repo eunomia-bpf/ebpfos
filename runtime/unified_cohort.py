@@ -9,7 +9,6 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 import csv
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -17,6 +16,7 @@ import resource
 import subprocess
 
 from completed_logs import compress_completed_logs
+from resource_lock import shared_lock
 
 
 def table(path):
@@ -33,12 +33,7 @@ def write_table(path, rows):
 
 
 def execute(argv, log, env=None, timeout=180, memory_heavy=False):
-    lock = Path('/workspaces/.agent-state/locks/kernel-build.lock')
-    if memory_heavy:
-        lock.parent.mkdir(parents=True, exist_ok=True)
-    with lock.open('a+') if memory_heavy else nullcontext() as stream:
-        if memory_heavy:
-            fcntl.flock(stream, fcntl.LOCK_EX)
+    with shared_lock('kernel-build') if memory_heavy else nullcontext():
         with log.open('w') as errors:
             result = subprocess.run(list(map(str, argv)), stdout=subprocess.PIPE, stderr=errors,
                                     text=True, env=env, timeout=timeout)
@@ -231,7 +226,7 @@ def prepare_abi(cfg, work, out):
                       '-load-pass-plugin=' + cfg['native_abi_plugin'],
                       '-passes=ebpfos-route-native-abi', '-disable-output', cfg['input']],
                      out / 'native-declarations.log', env,
-                     cfg.get('extract_timeout', 900))
+                     cfg.get('extract_timeout', 900), memory_heavy=True)
     (out / 'native-declarations.json').write_text(json.dumps(json.loads(report), indent=2) + '\n')
     execute([cfg.get('clang', 'clang'), '-O2', '-g', '-mno-sse', '-mno-sse2',
              '-mno-mmx', '-mno-red-zone', '-fno-pic', '-fno-pie', '-mcmodel=kernel',
@@ -266,7 +261,7 @@ def inspect(cfg, work, out):
     env = entry_environment(cfg)
     env['EBPFOS_ROUTE_COHORT'] = str(selection)
     report = json.loads(execute(entry_command(cfg, cfg['input']), out / 'entry.log', env,
-                                timeout=cfg.get('extract_timeout', 900)))
+                                timeout=cfg.get('extract_timeout', 900), memory_heavy=True))
     (out / 'entries.json').write_text(json.dumps(report, indent=2) + '\n')
     failures = Counter(report[name]['error'] for name in names if 'error' in report[name])
     summary = {'cohort': len(names), 'entry_ready': len(names) - sum(failures.values()),

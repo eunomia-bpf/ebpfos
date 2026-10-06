@@ -1,7 +1,9 @@
 # Generic native cohort owner
 
-Latest measurement: [full provider round](#full-provider-round-6531-2026-10-06),
-**21 clean running / 24 bound / 21 exercised**, with zero counted fallbacks.
+Latest completed measurement: [landed C++ round](#landed-c-round-on-6531-2026-10-06),
+**23 clean running / 25 bound / 23 exercised**, with zero counted fallbacks.
+This started 1,006-root comparison uses6531; M2's new1,020/e8e pin was published
+during the run and needs its own matching compilation and composition.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -1591,3 +1593,109 @@ bytes); matching canonical image/ELF/map/commands and active SDK remain.
 Next: use the24 admissions as C++ hints on the next matching full round and
 consume landed compiler improvements; native permission235 remains largest.
 This round ends with composed count21.
+
+## Landed C++ round on 6531, 2026-10-06
+
+A fresh full1,006-root round combines the committed C++625204a4 snapshot
+(including wide-call and aggregate-result retention) with24 prior admitted
+names. Native metadata remains498d8caf. The exact same source cohort and
+instrumented native image as the previous provider round are used:
+`/workspaces/canonical/20261006-6531fb1b5/unified-db39f5fc/`, SHA
+`f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4`.
+Linux7.1.8/LLVM18.1.3. This is a cold rebuild of all roots, followed by
+fresh stock admission of every final object, not reused verdicts.
+
+| Measure | Provider control | Landed C++ round | Change |
+| --- | ---: | ---: | ---: |
+| Built | 792 | 824 | +32 |
+| Stock-admitted/reloaded/bound | 24 | 25 | +1 |
+| Clean exercised/running | 21 | 23 | +2 measured |
+| Public root compiled calls | 6,778 | 7,090 | +312 |
+| Counted native fallbacks | 0 | 0 | 0 |
+
+Both four-vCPU/2GiB KVM guests hold the shared KVM lock, exit0 and finish
+F_GUEST_END;console recovery is empty. All824 stock outcomes are parsed;
+all25 admitted objects are reloaded,published and substituted together,
+with no reload/bind failure. BusyBox stdout matches native,first divergence-1.
+
+Newly admitted `arch_scale_freq_tick` executes109 calls;its control rejected
+R6 as mem_or_null. No admission is lost. `kernfs_active` executes32 calls
+this time,after zero in the control:that extra exercised root is run variation,
+not a second admission or an isolated compiler gain. Two entries remain
+uncalled:`is_mergeable_anon_vma` and `tracefs_d_revalidate`.
+
+Thirty-three functions gain codegen,mostly wider calls and aggregate results;
+one old object,`alloc_pid`,is lost at invalid_no_cfi_record. None of33 newly
+emitted objects is admitted. The admission gain is an already-emitted root's
+changed form. Multiple landed passes and the seed change are combined;
+no single pass receives isolated credit. The raw comparison lists all names.
+Of792 control ELFs,548 are identical and243 change;33 are new and one lost.
+
+First stages:load799/codegen103/entry64/extract11/lower4/running23/workload2.
+Native permission283 remains the largest precise stock cluster,followed by
+scalar96,store-at-log-end92,atomic-at-log-end58,container47. The endpoint
+labels do not establish precise rejection reasons. No link,ELF-open or
+BTF-resolution barrier is recorded. Pointer-frontier movement alone earns
+no admitted/running credit.
+
+### Public root counters
+
+All fallback counters are zero. These counters include background/control
+activity. Private compiled exports,native imports and workload call share
+remain unmeasured;zero fallback is not zero native imports. Bounded workload
+equality is not a general semantic-equivalence or rollback proof. Arena
+compat provides isolation,not verification.
+
+| Function | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 10 |
+| `__x64_sys_rseq` | 4 |
+| `arch_cpu_idle_exit` | 115 |
+| `arch_scale_freq_tick` | 109 |
+| `can_vma_merge_left` | 30 |
+| `can_vma_merge_right` | 18 |
+| `choose_idle_cpu` | 46 |
+| `choose_new_asid` | 71 |
+| `d_op_flags` | 4 |
+| `fault_in_kernel_space` | 230 |
+| `inode_just_drop` | 4 |
+| `io_serial_in` | 848 |
+| `io_serial_out` | 4568 |
+| `irq_fpu_usable` | 6 |
+| `is_mergeable_anon_vma` | 0 |
+| `kernfs_active` | 32 |
+| `mm_free_global_asid` | 6 |
+| `name_to_int` | 2 |
+| `rcu_is_cpu_rrupt_from_idle` | 733 |
+| `reusable_anon_vma` | 14 |
+| `sigaction_compat_abi` | 19 |
+| `special_mapping_close` | 18 |
+| `timestamp_truncate` | 52 |
+| `tracefs_d_revalidate` | 0 |
+| `vruntime_eligible` | 151 |
+
+### Orchestration and retention
+
+The driver now records per-phase elapsed seconds and completion,including
+shared-lock waiting,without converting failed phases into success. Actual
+metadata/extract/build/admit/compose/report durations are198/1383/2041/57/5/<1
+seconds. Whole-source ABI discovery and entry inspection now use the existing
+shared build lock;ten host checks pass,including real flock exclusion and
+release after failure. The first ABI preparation in this running invocation
+preceded that lock fix;its new branch is host-tested,not a separate guest claim.
+
+Raw `results/r-landed-6531-20261006.tar.gz` retains all824 final entry reports,
+full stage/stock tables,raw compiler failures,both guest commands/consoles,
+image hashes,all root counters,24-name seed,control/ELF comparison and timings.
+Large images/IR stay outside results. Automatic archive readback completed
+before retiring expanded cut IR and824 ELFs:current work has units.tar.gz
+2,088,181,771 bytes and objects.tar.gz230,833,858 bytes. Exact old control
+ELFs are retained at`.build/r-provider-6531-metadata/control-objects.tar.gz`;
+small current reports at`.build/r-landed-6531-metadata/`. Frozen compiler
+snapshot is`.build/r-next-compiler/`. The superseded1,890,190,745-byte cut
+archive was retired before this build,with source/recipe/control retained.
+
+M2 published the new1,020-root/e8e943776 cohort in2191f557 during this
+already-started comparable round. Its full matching-image compilation and
+composition are the next round;this old-cohort count is not transferred.
+**End composed count23 on1,006/6531.**

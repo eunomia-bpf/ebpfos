@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
 
 from unified_cohort import prepare_abi, require_guest, table
 from completed_logs import compress_completed_logs
@@ -111,14 +112,23 @@ def main():
             cfg = prepare_abi(cfg, units, out)
         source_config.write_text(json.dumps(cfg, indent=2) + '\n')
     compiler = Path(cfg['entry_plugin']).parent
+    timings = []
 
     def run(script, arguments, log):
         command = ['nice', '-n', '10', sys.executable, str(ROOT / script),
                    *map(str, arguments)]
         print('START ' + log, flush=True)
-        with (out / log).open('w') as stream:
-            subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
-        print('DONE ' + log, flush=True)
+        started = time.monotonic()
+        succeeded = False
+        try:
+            with (out / log).open('w') as stream:
+                subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+            succeeded = True
+        finally:
+            elapsed = time.monotonic() - started
+            timings.append(dict(log=log, seconds=elapsed, succeeded=succeeded))
+            (out / 'phase-timings.json').write_text(json.dumps(timings, indent=2) + '\n')
+        print(f'DONE {log} ({elapsed:.1f}s)', flush=True)
 
     if not args.report_only and not args.reuse_build:
         include = None

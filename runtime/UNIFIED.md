@@ -384,6 +384,11 @@ written automatically as `report/first-stage-counts.json`.
 The native-round driver also includes these totals and `first_divergence`
 in its printed result and `round-summary.json`, covering the entire cohort.
 Admission comes from the stock guest, separately from composition reloads.
+`phase-timings.json` records elapsed seconds and completion for each invoked
+phase, including shared-lock waiting. Completed phases also print their
+duration; a failed phase retains its timing and original subprocess error.
+Whole-source ABI discovery and entry inspection use the same shared build
+lock as whole-source lowering and extraction.
 After interrupted final-image extraction, `run_native_round.py
 --reuse-native-build` resumes from the work directory's frozen
 `source-config.json`, retaining the native build and bootstrap table. It
