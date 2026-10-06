@@ -96,6 +96,11 @@ def prepare(args):
     if subprocess.run(['git', 'cat-file', '-e', revision + ':' + debug_header],
                       cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
         copy(debug_header, 'route_debug.h')
+    result_header = 'tools/componentizer/plan/koperation_result.h'
+    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + result_header],
+                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        copy(result_header, 'koperation_result.h')
+        copy(result_header, 'plan/koperation_result.h')
     section_header = 'tools/componentizer/imports/native_section.h'
     if subprocess.run(['git', 'cat-file', '-e', revision + ':' + section_header],
                       cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:

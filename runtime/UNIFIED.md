@@ -139,6 +139,8 @@ IR links, so a round must keep its plugin fixed across authority convergence.
 The frozen C++ snapshot also retains `route_debug.h` when that revision contains
 it, carrying S's parameter names and NULL annotations into entry and binding
 passes. Earlier committed recipes remain usable without that header.
+It retains U/V's `koperation_result.h` in both include layouts used by the
+lifter and BTF type pass, keeping their native result identities coupled.
 Runtime preparation copies the executable image, ELF/BTF and symbol map into
 `runtime-inputs/native-image/` under the shared build lock, and resolves runtime
 metadata and guest commands from those copies. Reusing a producer's Kbuild

@@ -1309,3 +1309,61 @@ freshly load all final forms, then compose all admissions together again.
 
 Archive validation: 813 payloads, 1179604 bytes,
 SHA256 `34f9854bf0d0e8c281841d746e94152f590c32d82223749d9545e2d9d3913fe1`; complete gzip verified before retiring expanded output.
+
+## Runtime input snapshot control (2026-10-06)
+
+The unchanged matching c850 batch freshly stock-checks **768**, admits and
+binds **22**, and exercises **21 cleanly** in two complete locked four-vCPU,
+2-GiB KVM guests. Compiled calls **4,996**, counted native fallbacks **zero**,
+BusyBox stdout identical, first divergence -1. The copied image keeps SHA
+`45921f40df156573e8299f4c3b81ba141231c668b97e2c9bfb32758405a2e13d`.
+The owned source-build fixture was replaced after copying; canonical retained
+files were untouched. The live M2 Kbuild directory meanwhile contains its
+new 6531 image, so it cannot be used to replay the old c850 objects.
+
+| Admitted root | Compiled calls | Counted fallback |
+| --- | ---: | ---: |
+| `__accumulate_pelt_segments` | 10 | 0 |
+| `__x64_sys_rseq` | 4 | 0 |
+| `arch_cpu_idle_exit` | 144 | 0 |
+| `choose_idle_cpu` | 22 | 0 |
+| `choose_new_asid` | 67 | 0 |
+| `d_op_flags` | 4 | 0 |
+| `fault_in_kernel_space` | 227 | 0 |
+| `inode_just_drop` | 4 | 0 |
+| `io_serial_in` | 566 | 0 |
+| `io_serial_out` | 3068 | 0 |
+| `irq_fpu_usable` | 1 | 0 |
+| `is_mergeable_anon_vma` | 5 | 0 |
+| `kernfs_active` | 32 | 0 |
+| `mm_free_global_asid` | 6 | 0 |
+| `name_to_int` | 2 | 0 |
+| `rcu_is_cpu_rrupt_from_idle` | 598 | 0 |
+| `reusable_anon_vma` | 14 | 0 |
+| `sigaction_compat_abi` | 19 | 0 |
+| `special_mapping_close` | 18 | 0 |
+| `timestamp_truncate` | 52 | 0 |
+| `tracefs_d_revalidate` | 0 | 0 |
+| `vruntime_eligible` | 133 | 0 |
+
+Only `tracefs_d_revalidate` is uncalled. Stock verdicts and first load classes
+are identical to R's previous same-object replay: native permission256,
+typed container118, terminal instruction118 (incomplete diagnostic), scalar74.
+Movement **compiled+0 / admitted+0 / bound+0 / exercised+1 / clean running+1**.
+`kernfs_active` is called again; **attributed compiler gain0**. Against M2's
+source round, the count remains768/22/21. Counters include background/control;
+private exports, native imports and executed-call share remain unmeasured.
+Workload equality is not a general semantic or rollback proof.
+
+Raw `results/r-runtime-image-snapshot-20261006.tar.gz`:810 payloads verified,
+1150592 bytes, SHA256 `a7ac311db066cb718abec5537706d25d3e82ae2239d9d4b1fb05e238a1c83a14`. Expanded results,
+owned guest scratch and image copies retired afterward. The old R260 build
+and R9ac extracted-IR archive were also retired; shared SDK/native inputs
+and the M2 final-object archive remain.
+
+The snapshot integration builds S's nullable-entry C++ passes and preserves
+image/ELF/map before producer reuse;22 host diagnostics pass. Next-round
+preparation also needs U/V's committed `koperation_result.h` in both copied
+include layouts. Initial missing-header failures are retained as diagnostics.
+New published 6531 pin:1,006 roots /106,793 events; fresh final-form build
+is being prepared. Its end-to-end running count is not yet measured.
