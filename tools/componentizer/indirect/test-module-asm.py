@@ -27,6 +27,17 @@ def main():
     subprocess.run([work / 'check', work / 'fixture.bc', work / 'execute.bc'], check=True)
     subprocess.run(['clang', work / 'execute.bc', '-o', work / 'execute'], check=True)
     subprocess.run([work / 'execute'], check=True)
+    subprocess.run(['sh', HERE / 'build.sh', work / 'indirect.so'], check=True)
+    subprocess.run(['clang', '-target', 'x86_64-linux-gnu', '-O2', '-g', '-emit-llvm', '-c',
+                    HERE / 'fixtures/module_asm.c', '-o', work / 'debug-source.bc'], check=True)
+    subprocess.run(['opt', '-load-pass-plugin=' + str(work / 'indirect.so'),
+                    '-load-pass-plugin=' + str(work / 'module_asm.so'),
+                    '-passes=ebpfos-indirect-candidates,ebpfos-module-asm-return,verify',
+                    work / 'debug-source.bc', '-o', work / 'debug-whole.bc'], check=True)
+    subprocess.run([work / 'check', '--debug-fixture', work / 'debug-whole.bc',
+                    work / 'debug-execute.bc'], check=True)
+    subprocess.run(['llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                    work / 'debug-execute.bc', '-o', work / 'return.o'], check=True)
     print('LLVM AST exclusions and native return execution passed (host diagnostic)')
 
 

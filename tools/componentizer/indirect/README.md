@@ -222,3 +222,16 @@ instructions, other ABIs and static-call trampoline entries remain unchanged.
 Trampolines continue reading their live keys. No candidate is removed and no
 native body is hand-written. Run `test-module-asm.py --work <directory>` for
 the LLVM AST and native host diagnostics; these do not claim KVM admission.
+
+Emitted bodies get distinct definition debug metadata and their actual IR
+`void(void)` prototype, so LLVM verification and BTF describe the real return.
+The host suite includes a genuine Clang C declaration with debug information.
+To load and execute that compiler-produced object using the stock verifier
+and JIT on a syscall-test-run capable image:
+
+```sh
+sh tools/componentizer/indirect/test-module-asm-kvm.sh IMAGE WORK/return.o LIBBPF.a GUEST-WORK RAW-RESULTS
+```
+
+Fixture execution is diagnostic; the canonical BusyBox composition count is
+measured separately with its matching image and exact accepted objects.

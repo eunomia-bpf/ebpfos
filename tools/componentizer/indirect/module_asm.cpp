@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Materialize return-only assembly functions from LLVM MC, before the cut.
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/PassManager.h"
 #include "llvm/MC/MCAsmBackend.h"
 #include "llvm/MC/MCAsmInfo.h"
@@ -167,7 +168,29 @@ struct ModuleAssembly : PassInfoMixin<ModuleAssembly> {
         offset += length;
       }
       if (!supported || !returns) continue;
+      // A declaration's !dbg node is not a definition. Describe the emitted
+      // body using its actual IR void(void) prototype, both for LLVM validity
+      // and BTF's void-return information at BPF subprogram exits.
+      DISubprogram *definition = nullptr;
+      if (auto *units = module.getNamedMetadata("llvm.dbg.cu")) {
+        auto *unit = units->getNumOperands() ?
+            dyn_cast<DICompileUnit>(units->getOperand(0)) : nullptr;
+        if (unit) {
+          DIBuilder debug(module, true);
+          auto *file = function->getSubprogram() ? function->getSubprogram()->getFile() :
+              debug.createFile("module-assembly", ".");
+          auto *prototype = debug.createSubroutineType(debug.getOrCreateTypeArray({nullptr}));
+          auto flags = DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized;
+          if (function->hasLocalLinkage()) flags |= DISubprogram::SPFlagLocalToUnit;
+          definition = debug.createFunction(file, function->getName(), function->getName(),
+              file, 0, prototype, 0, DINode::FlagPrototyped | DINode::FlagArtificial, flags);
+          definition->replaceUnit(unit);
+          function->setSubprogram(definition);
+          debug.finalize();
+        }
+      }
       IRBuilder<> builder(BasicBlock::Create(module.getContext(), "entry", function));
+      if (definition) builder.SetCurrentDebugLocation(DILocation::get(module.getContext(), 0, 0, definition));
       builder.CreateRetVoid();
       errs() << "module_asm_return\t" << function->getName() << '\t' << size << '\n';
       ++lifted;
