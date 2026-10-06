@@ -15,7 +15,8 @@ SOURCE = r'''
 typedef unsigned long word;
 struct opaque;
 #ifdef NATIVE_BTF
-struct opaque { word state; };
+struct opaque { word state; struct opaque *next; };
+word expose_opaque(struct opaque *p) { return p->state; }
 void *bpf_rdonly_cast(const void *obj__ign,unsigned int btf_id__k) { return (void *)obj__ign; }
 #endif
 struct child { word value; struct opaque *other; };
@@ -116,7 +117,8 @@ def main():
             '-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',w/'inspect',*flags)
         run(w/'inspect',w/'facts.bc',w/'typed.bc',w/'native.o','7')
         for mode,expected in [('missing-helper',0),('wrong-helper',0),('helper-tag',0),
-                              ('bad-layout',1),('ambiguous-parent',1)]:
+                              ('bad-layout',1),('duplicate-parent',7),('recursive-parent',7),
+                              ('ambiguous-parent',1),('tagged-parent',1)]:
             run(w/'inspect','--mutate',w/'native.o',w/(mode+'.btf'),mode)
             changed_env={**env,'EBPFOS_TYPE_BTF':str(w/(mode+'.btf'))}
             report=json.loads(run('opt',plugin,'-passes=ebpfos-btf-container-reads,verify',

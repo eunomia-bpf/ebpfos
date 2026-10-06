@@ -6,59 +6,6 @@
 #include "llvm/IR/IRBuilder.h"
 
 namespace {
-// Compare native storage graphs only to recognize duplicate BTF IDs for an
-// embedded record. Do not merge their identities in prototype/type recovery.
-static bool sameStorage(ImageTypes &types,unsigned a,unsigned b,
-                         std::set<std::pair<unsigned,unsigned>> &seen) {
-  if(a==b)return true;
-  if(!a || !b)return false;
-  auto *x=types.image.type(a),*y=types.image.type(b);
-  if(!x || !y || btf_kind(x)!=btf_kind(y) || btf_vlen(x)!=btf_vlen(y) ||
-      btf_kflag(x)!=btf_kflag(y) || types.image.name(a)!=types.image.name(b))return false;
-  if(!seen.insert({a,b}).second)return true;
-  if(btf_is_struct(x) || btf_is_union(x)) {
-    if(x->size!=y->size)return false;
-    for(unsigned i=0;i<btf_vlen(x);++i) {
-      auto p=btf_members(x)[i],q=btf_members(y)[i];
-      if(p.offset!=q.offset || StringRef(btf__name_by_offset(types.image.data,p.name_off))!=
-          btf__name_by_offset(types.image.data,q.name_off) || !sameStorage(types,p.type,q.type,seen))return false;
-    }
-    return true;
-  }
-  if(btf_is_array(x)) {
-    auto *p=btf_array(x),*q=btf_array(y);
-    return p->nelems==q->nelems && sameStorage(types,p->type,q->type,seen) &&
-        sameStorage(types,p->index_type,q->index_type,seen);
-  }
-  if(btf_is_ptr(x) || btf_is_typedef(x) || btf_is_const(x) || btf_is_volatile(x) ||
-      btf_is_restrict(x) || btf_is_type_tag(x))return sameStorage(types,x->type,y->type,seen);
-  if(btf_is_int(x))return x->size==y->size && btf_int_encoding(x)==btf_int_encoding(y) &&
-      btf_int_offset(x)==btf_int_offset(y) && btf_int_bits(x)==btf_int_bits(y);
-  if(btf_is_func_proto(x)) {
-    if(!sameStorage(types,x->type,y->type,seen))return false;
-    for(unsigned i=0;i<btf_vlen(x);++i)
-      if(!sameStorage(types,btf_params(x)[i].type,btf_params(y)[i].type,seen))return false;
-    return true;
-  }
-  if(btf_is_enum(x) || btf_is_enum64(x)) {
-    if(x->size!=y->size)return false;
-    for(unsigned i=0;i<btf_vlen(x);++i) {
-      unsigned p=btf_is_enum(x)?btf_enum(x)[i].name_off:btf_enum64(x)[i].name_off;
-      unsigned q=btf_is_enum(y)?btf_enum(y)[i].name_off:btf_enum64(y)[i].name_off;
-      uint64_t v=btf_is_enum(x)?uint32_t(btf_enum(x)[i].val):
-          uint64_t(btf_enum64(x)[i].val_hi32)<<32 | btf_enum64(x)[i].val_lo32;
-      uint64_t w=btf_is_enum(y)?uint32_t(btf_enum(y)[i].val):
-          uint64_t(btf_enum64(y)[i].val_hi32)<<32 | btf_enum64(y)[i].val_lo32;
-      if(v!=w || StringRef(btf__name_by_offset(types.image.data,p))!=
-          btf__name_by_offset(types.image.data,q))return false;
-    }
-    return true;
-  }
-  if(btf_is_float(x))return x->size==y->size;
-  if(btf_is_fwd(x))return true;
-  // Other distinct nodes require existing exact native equivalence.
-  return types.equivalent(a,b);
-}
 static bool embedded(ImageTypes &types,unsigned parent,unsigned child,int64_t offset,
                      std::set<unsigned> seen={}) {
   parent=types.image.strip(parent);child=types.image.strip(child);
@@ -73,7 +20,7 @@ static bool embedded(ImageTypes &types,unsigned parent,unsigned child,int64_t of
     if(!type || !btf_is_struct(type))continue;
     int64_t delta=offset-bits/8;
     std::set<std::pair<unsigned,unsigned>> pairs;
-    if(!delta && sameStorage(types,member,child,pairs))return true;
+    if(!delta && types.sameStorage(member,child,pairs))return true;
     if(delta<int64_t(type->size) && embedded(types,member,child,delta,seen))return true;
   }
   return false;

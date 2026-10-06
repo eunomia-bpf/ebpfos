@@ -23,17 +23,55 @@ int main(int argc,char **argv) {
     } else if(mode=="bad-layout") {
       auto *parent=const_cast<btf_type *>(image.type(parents[0]));
       const_cast<btf_member *>(btf_members(parent))[2].offset+=8;
-    } else if(mode=="ambiguous-parent") {
+    } else if(mode=="ambiguous-parent" || mode=="duplicate-parent" ||
+              mode=="recursive-parent" || mode=="tagged-parent") {
       auto *parent=image.type(parents[0]);unsigned size=parent->size;
       SmallVector<std::tuple<std::string,unsigned,unsigned>> fields;
       for(unsigned i=0;i<btf_vlen(parent);++i) {
         auto field=btf_members(parent)[i];fields.emplace_back(
             btf__name_by_offset(image.data,field.name_off),field.type,field.offset);
       }
+      if(mode=="ambiguous-parent" || mode=="recursive-parent") {
+        auto opaque=image.find(BTF_KIND_STRUCT,"opaque"),children=image.find(BTF_KIND_STRUCT,"child");
+        if(opaque.size()!=1 || children.size()!=1)return 1;
+        auto snapshot=[&](unsigned original) {
+          SmallVector<std::tuple<std::string,unsigned,unsigned>> result;
+          auto *record=image.type(original);
+          for(unsigned i=0;i<btf_vlen(record);++i) {
+            auto field=btf_members(record)[i];result.emplace_back(
+                btf__name_by_offset(image.data,field.name_off),field.type,field.offset);
+          }
+          return result;
+        };
+        auto original=snapshot(opaque[0]);unsigned bytes=image.type(opaque[0])->size;
+        int target=btf__add_struct(image.data,"opaque",bytes+(mode=="ambiguous-parent"?8:0));
+        if(target<0)return 1;
+        for(auto &field:original)if(btf__add_field(image.data,std::get<0>(field).c_str(),
+            std::get<1>(field),std::get<2>(field),0)<0)return 1;
+        if(mode=="ambiguous-parent" && btf__add_field(image.data,"changed",
+            std::get<1>(original[0]),bytes*8,0)<0)return 1;
+        int pointer=btf__add_ptr(image.data,target);if(pointer<0)return 1;
+        // Complete the native recursive graph without changing its shape.
+        auto *record=const_cast<btf_type *>(image.type(target));
+        for(unsigned i=0;i<original.size();++i) {
+          auto *field=image.type(std::get<1>(original[i]));
+          if(btf_is_ptr(field) && field->type==opaque[0])
+            const_cast<btf_member *>(btf_members(record))[i].type=pointer;
+        }
+        auto child=snapshot(children[0]);bytes=image.type(children[0])->size;
+        int clone=btf__add_struct(image.data,"child",bytes);if(clone<0)return 1;
+        for(auto &field:child) {
+          unsigned type=std::get<1>(field);auto *node=image.type(type);
+          if(btf_is_ptr(node) && node->type==opaque[0])type=pointer;
+          if(btf__add_field(image.data,std::get<0>(field).c_str(),type,std::get<2>(field),0)<0)return 1;
+        }
+        for(auto &field:fields)if(std::get<1>(field)==children[0])std::get<1>(field)=clone;
+      }
       int id=btf__add_struct(image.data,"parent",size);if(id<0)return 1;
       for(auto &field:fields)if(btf__add_field(image.data,std::get<0>(field).c_str(),
           std::get<1>(field),std::get<2>(field),0)<0)return 1;
       if(btf__add_ptr(image.data,id)<0)return 1;
+      if(mode=="tagged-parent" && btf__add_decl_tag(image.data,"owned",id,-1)<0)return 1;
     } else return 2;
     __u32 size;const void *data=btf__raw_data(image.data,&size);
     std::error_code code;raw_fd_ostream output(argv[3],code);
