@@ -1,7 +1,8 @@
 # Locking: verifier-native design
 
-Status: design draft; no pilot admission or execution claimed. Payoff ranking is pending
-M2's completed per-function idiom report. The preceding e8e first-denial sample contains
+Status: design draft with a scoped plain-spin implementation. Two real pilots compile
+but neither is admitted or running. A separate guard diagnostic is admitted; it is not
+proof of the real functions. The preceding e8e first-denial sample contains
 42 locking/IRQ rows; this is not an idiom census or a payoff prediction.
 
 ## Representation
@@ -59,9 +60,40 @@ a trusted enclosing object; each projection must preserve the enclosing
 object's lifetime and check its member's type/layout. An integer address is
 not lock authority.
 
-The C++ pass links a region's acquire, uses and release into the same component
-program, matches object identity and lock mode, threads the returned guard to
-each release, and preserves trylock/interruptible-acquisition branches.
+### Implemented plain-spin subset
+
+`tools/componentizer/imports/spin_regions.cpp` recognizes same-function,
+balanced `_raw_spin_lock/unlock` calls on constant BTF member projections of
+root arguments. The scoped pilot folds the intermediate preemption states
+inside the original full native primitives:
+
+```
+plain_spin_take(typed_parent) -> private plain_spin_guard   KF_ACQUIRE
+plain_spin_drop(guard)       -> void                       KF_RELEASE
+```
+
+Acquisition computes the exact member address from the parent, calls the
+original `_raw_spin_lock` (including its preemption disable), and returns
+an opaque view of that lock. Release calls the original `_raw_spin_unlock`
+(including its preemption enable). This subset adds no preemption operation,
+allocation or fallible acquisition. Its private guard type is accepted only
+by the plain release; it does not implement IRQ, mutex or RCU modes.
+
+The LLVM pass checks the original native call address and the constant
+member offset. All qualifier-tagged BTF copies must agree on parent size
+and that offset's raw-spinlock member. The C++ emitter rechecks the projection
+and emits wrapper definitions and one kfunc ID include; the existing L1
+generated-set mechanism consumes them. Actual-image BTF is checked again.
+Lane I's native dispatch metadata counts the new transitions; no counter
+or native-call reduction is claimed without execution.
+
+This is an opt-in pilot pass, absent from the canonical cohort recipe.
+Unsupported projections or ambiguous pairs remain native. Cross-function
+pairs require linking/inlining before this subset can recognize them.
+
+The compiler must link a region's acquire, uses and release into the same component
+program, match object identity and lock mode, thread the returned guard to
+each release, and preserve trylock/interruptible-acquisition branches.
 It emits the upstream IRQ stack-slot protocol instead of scalar saved flags.
 RCU sections emit the upstream RCU operations, not an untyped native import.
 
@@ -111,15 +143,60 @@ component-contract obligations; no broader proof is claimed.
 
 ## Pilot plan and present limits
 
-Candidate cohort functions: `inode_io_list_del` (nested spin locks),
+### Measured plain-spin pilots, 2026-10-06
+
+Matching source pin: **2d3e88d9f**, LLVM **18.1.3**, native image built with
+the C++ entry/binding passes and four generated guard kfuncs. The kernel's
+verifier is unchanged; both admission and composition use four-vCPU KVM.
+
+| Form on the same scoped image | Real functions | Compiled | Admitted | Running |
+|---|---|---:|---:|---:|
+| Unlowered native lock imports (control) | `ptrace_may_access`, `d_instantiate` | 2 | 0 | 0 |
+| Plain-spin guards | same two | 2 | 0 | 0 |
+
+The control rejects `_raw_spin_lock` permission. The guard version reaches
+the registered acquisition, then rejects **`R1 must be referenced or trusted`**.
+The source argument decoded from FENTRY is `ptr_task_struct()` or
+`ptr_inode()`, with no trusted/reference qualifier. BTF layout recovery does
+not establish lifetime. Registration and a correct projection cannot turn
+that argument into a trusted pointer. Two first diagnostics changed; **zero
+functions moved past load**. Allocation and reference pilots remain untested.
+
+The separate C diagnostic uses upstream `bpf_get_current_task_btf`, a genuinely
+trusted source, solely to test the guard protocol. The stock verifier admits
+its balanced case and rejects missing release, double release, a task pointer
+cast to a guard, and use after release. An invalid member offset is rejected
+by the C++ emitter. These are diagnostics, not additional cohort admissions.
+The current-task helper must not substitute for an arbitrary task argument.
+
+Composition installs no rejected object: **0 bound /0 compiled calls /0
+running**. Native output is identical, but no guard pilot ran in place, so
+the idiom is **not proven** and cannot be rolled out. Later native import
+contracts and counted-call fault exits still need checking after admission
+can reach them; a successful protocol diagnostic does not discharge them.
+
+Next prerequisite: a sound borrowed native-argument handoff through the
+invocation lease, jointly with type recovery. A typed getter would have to
+return the original argument from the active, prototype-checked native call,
+check the program/argument type and null contract, and preserve caller-held
+lifetime until exit. It must return no authority outside that invocation;
+it cannot be a caster accepting an arbitrary address. This is a design
+obligation, not an implemented service or a reason to change the verifier.
+
+Raw evidence: `results/u-spin-pilots-2d3e-20261006.tar.gz` (control,
+original-function admission/composition, diagnostic verifier logs, generated
+includes, reproducible-driver replay and compiler identities). Active image
+and build cache: `.build/u-effect-active/work/native/kernel-build/`.
+
+The latest full composed cohort remains R e8e: **839 compiled /26 admitted /
+23 running**, with **no measured gain** from this pilot. The current 1,012-root
+2d3e census is not a new full composed result.
+
+Follow-up cohort candidates: `inode_io_list_del` (nested spin locks),
 `get_task_exe_file` (task spin lock plus a callee's RCU file get), and `mutex_trylock`
 (linked with a real caller and its unlock). These are candidates, not an
-assertion that their other idioms have been handled. M2's census must select
-functions with the smallest remaining dependency sets before implementation.
-
-| Design written | Candidate functions | Admitted with this design | Running with this design |
-|---|---|---:|---:|
-| yes, draft | three above | 0, untested | 0, untested |
+assertion that their other idioms have been handled; none has been tested
+with this design.
 
 `inode_io_list_del` also uses lists and transfers a held writeback-list lock
 from `inode_to_wb_and_lock_list`; the entire pair must be linked. A standalone
@@ -141,7 +218,8 @@ The upstream mechanisms are in `kernel/kernel/bpf/verifier.c`:
 `check_resource_leak`, `process_irq_flag`, `in_sleepable_context` and
 `check_kfunc_call`; RCU helpers are in `kernel/kernel/bpf/helpers.c`.
 L1's current entry limitation is in `kernel/kernel/ebpfos/typed_entry.c`.
-The original pilot bodies are in `fs/fs-writeback.c`, `kernel/fork.c` and
+The measured pilot bodies are in `kernel/ptrace.c` and `fs/dcache.c`;
+follow-up bodies are in `fs/fs-writeback.c`, `kernel/fork.c` and
 `kernel/locking/mutex.c`. Read these at the pilot's matching image pin.
 
 The first M2 raw census on 2d3e88d9f records 285 functions with lock acquire
