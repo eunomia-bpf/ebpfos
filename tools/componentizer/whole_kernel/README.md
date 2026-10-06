@@ -50,6 +50,16 @@ decisions as direct calls. Alias chains resolve before the slice is cloned.
 The C++ cut authority tool emits the exact-image BTF FUNC inventory with
 `cut-authority --btf-functions vmlinux names.txt`. The Python runner only
 orchestrates that tool; it does not inspect BTF or source text itself.
+`--argument-writes effects.tsv` emits scalar stores at constant argument
+offsets, excluding unknown calls, pointer stores, atomics and volatile effects.
+The C++ authority tool accepts the same table and checks every store against
+its BTF struct argument, rejecting writes that overlap pointer fields.
+This kernel pin requires trusted struct arguments for
+ordinary kfunc calls by default; the stock checker validates the caller's
+pointers. Native buffer writes and reference lifetimes
+need separate contracts. In a unified recipe, `argument_write_contracts: true`
+enables both outputs; `cut_authority_priority` optionally supplies observed
+admission/first-denial counts to select within the existing hook capacity.
 The splitter's non-sleeping body inventory excludes stores, atomics and
 volatile accesses. A caller is proven only after every direct callee's body
 is proven; unknown callees, indirect calls and recursive cycles stay excluded.

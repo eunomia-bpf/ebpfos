@@ -33,7 +33,13 @@ struct import {
 enum {
 	RETURN_RCU = 1,
 	ARGUMENT_RCU = 2,
+	ARGUMENT_WRITES = 4,
 };
+
+struct argument_write { unsigned argument, offset, bytes; };
+
+static bool bounded_writes(const struct btf *btf, const struct btf_type *proto,
+                          const std::vector<argument_write> &writes);
 
 static int by_name(const void *left, const void *right)
 {
@@ -103,6 +109,7 @@ static bool bounded_buffer(const struct btf *btf,
 
 static const char *classify(const struct btf *btf, const struct btf_type *proto,
 			    bool pointer_tags_present, bool read_only_body,
+			    const std::vector<argument_write> &writes,
 			    unsigned *flags)
 {
 	const struct btf_type *result;
@@ -110,6 +117,9 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 	int width;
 	if (!proto || !btf_is_func_proto(proto)) return "invalid_proto";
 	if (btf_vlen(proto) > 5) return "wide_abi";
+	bool argument_writes = !writes.empty() && bounded_writes(btf, proto, writes);
+	if (!writes.empty() && !argument_writes) return "unbounded_argument_write";
+	if (argument_writes) *flags |= ARGUMENT_WRITES;
 	/* BTF type ID zero is void, including a void function result. */
 	result = proto->type ? qualified(btf, proto->type, &is_const,
 					   &is_rcu, &is_foreign) : NULL;
@@ -147,10 +157,9 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 			if (!pointee || is_foreign ||
 			    (pointer_rcu && !btf_is_struct(pointee)))
 				return "foreign_pointer";
-			/* The split pass proves this exact native call closure has no
-			 * unknown calls, stores, atomics or volatile accesses. Only then can a
-			 * mutable argument be treated as a read-only input. */
-			if (!is_const && !read_only_body)
+			/* Read-only closures or bounded scalar argument stores are proven
+			 * by LLVM. The latter also require trusted kernel arguments. */
+			if (!is_const && !read_only_body && !argument_writes)
 				return "mutable_pointer_needs_effect";
 			if (btf_is_struct(pointee)) {
 				if (pointer_rcu) *flags |= ARGUMENT_RCU;
@@ -168,8 +177,66 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 	/* A void result says nothing about effects. A zero-argument unlock,
 	 * scheduler or IRQ operation would otherwise appear safe to expose as a
 	 * plain kfunc, losing the stock verifier's pairing constraints. */
-	return proto->type || read_only_body ? "eligible" :
+	return proto->type || read_only_body || argument_writes ? "eligible" :
 		"void_return_needs_effect";
+}
+
+static bool scalar_storage(const struct btf *btf, unsigned id, unsigned offset, unsigned bytes)
+{
+	const struct btf_type *type = btf__type_by_id(btf, id);
+	while (type && (btf_is_typedef(type) || btf_is_restrict(type)))
+		type = btf__type_by_id(btf, type->type);
+	if (!type) return false;
+	if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type)) return true;
+	if (btf_is_array(type)) {
+		unsigned element = btf_array(type)->type;
+		int size = btf__resolve_size(btf, element);
+		if (size <= 0) return false;
+		for (unsigned pos = offset; pos < offset + bytes;) {
+			unsigned part = std::min(offset + bytes - pos,
+				static_cast<unsigned>(size) - pos % size);
+			if (!scalar_storage(btf, element, pos % size, part)) return false;
+			pos += part;
+		}
+		return true;
+	}
+	if (!btf_is_struct(type) && !btf_is_union(type)) return false;
+	for (unsigned i = 0; i < btf_vlen(type); ++i) {
+		const struct btf_member &member = btf_members(type)[i];
+		unsigned start = btf_member_bit_offset(type, i) / 8;
+		int size = btf__resolve_size(btf, member.type);
+		if (size <= 0) return false;
+		unsigned low = std::max(offset, start);
+		unsigned high = std::min(offset + bytes, start + size);
+		if (low < high && !scalar_storage(btf, member.type, low - start, high - low))
+			return false;
+	}
+	// Padding carries no reference; every overlapping field must be scalar.
+	return true;
+}
+
+static bool bounded_writes(const struct btf *btf, const struct btf_type *proto,
+                          const std::vector<argument_write> &writes)
+{
+	for (const auto &write : writes) {
+		if (write.argument >= btf_vlen(proto) ||
+		    (write.bytes != 1 && write.bytes != 2 && write.bytes != 4 && write.bytes != 8))
+			return false;
+		bool is_const = false, is_rcu = false, is_foreign = false;
+		const struct btf_type *pointer = qualified(btf,
+			btf_params(proto)[write.argument].type, &is_const, &is_rcu, &is_foreign);
+		if (!pointer || !btf_is_ptr(pointer) || is_rcu || is_foreign) return false;
+		is_const = false;
+		const struct btf_type *pointee = qualified(btf, pointer->type,
+			&is_const, &is_rcu, &is_foreign);
+		if (!pointee || !btf_is_struct(pointee) || is_const || is_rcu || is_foreign)
+			return false;
+		int size = btf__resolve_size(btf, pointer->type);
+		if (size <= 0 || write.offset >= static_cast<unsigned>(size) ||
+		    write.bytes > static_cast<unsigned>(size) - write.offset) return false;
+		if (!scalar_storage(btf, pointer->type, write.offset, write.bytes)) return false;
+	}
+	return true;
 }
 
 static int by_priority(const void *left, const void *right)
@@ -579,6 +646,28 @@ static std::set<std::string> non_sleeping_bodies(const char *path)
 	return names;
 }
 
+static std::map<std::string, std::vector<argument_write>> argument_write_bodies(const char *path)
+{
+	std::ifstream input(path);
+	std::map<std::string, std::vector<argument_write>> writes;
+	std::string line;
+	if (!input || !std::getline(input, line) ||
+	    line != "symbol\targument\toffset\tbytes") {
+		fprintf(stderr, "cannot read matching-image argument effects\n"); exit(1);
+	}
+	while (std::getline(input, line)) {
+		auto row = cells(line);
+		argument_write write;
+		if (row.size() != 4 || !identifier(row[0].c_str()) ||
+		    !number(row[1], &write.argument) || !number(row[2], &write.offset) ||
+		    !number(row[3], &write.bytes)) {
+			fprintf(stderr, "invalid argument effect row\n"); exit(1);
+		}
+		writes[row[0]].push_back(write);
+	}
+	return writes;
+}
+
 static int emit_provider_targets(const char *coverage_path,
 				 const char *bindings_path, const char *functions_path,
 				 const char *output_path)
@@ -703,9 +792,10 @@ int main(int argc, char **argv)
 	const char *field_load_dir = NULL;
 	const char *fallback_path = NULL;
 	const char *non_sleeping_path = NULL;
+	const char *argument_writes_path = NULL;
 	const char *program_type = "SYSCALL";
 	if (argc < 6) {
-		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv] [--functions functions.tsv --ownership field-ownership.tsv --fields-out fields.tsv --field-load-dir DIR --fallback-targets targets.tsv --non-sleeping-functions names.txt --program-type SYSCALL|RAW_TRACEPOINT|TRACING]\n", argv[0]);
+		fprintf(stderr, "usage: %s vmlinux bindings.tsv output.inc report.tsv max_entries [priority.tsv] [--functions functions.tsv --ownership field-ownership.tsv --fields-out fields.tsv --field-load-dir DIR --fallback-targets targets.tsv --non-sleeping-functions names.txt --argument-writes writes.tsv --program-type SYSCALL|RAW_TRACEPOINT|TRACING]\n", argv[0]);
 		fprintf(stderr, "       %s --field-declarations vmlinux functions.tsv ownership.tsv fields.tsv load-dir SYSCALL|RAW_TRACEPOINT|TRACING\n", argv[0]);
 		return 2;
 	}
@@ -720,6 +810,7 @@ int main(int argc, char **argv)
 		else if (!strcmp(argv[option], "--field-load-dir")) field_load_dir = argv[option + 1];
 		else if (!strcmp(argv[option], "--fallback-targets")) fallback_path = argv[option + 1];
 		else if (!strcmp(argv[option], "--non-sleeping-functions")) non_sleeping_path = argv[option + 1];
+		else if (!strcmp(argv[option], "--argument-writes")) argument_writes_path = argv[option + 1];
 		else if (!strcmp(argv[option], "--program-type")) program_type = argv[option + 1];
 		else return 2;
 	}
@@ -731,6 +822,8 @@ int main(int argc, char **argv)
 	     strcmp(program_type, "TRACING"))) return 2;
 	std::set<std::string> non_sleeping = non_sleeping_path ?
 		non_sleeping_bodies(non_sleeping_path) : std::set<std::string>{};
+	auto argument_writes = argument_writes_path ? argument_write_bodies(argument_writes_path) :
+		std::map<std::string, std::vector<argument_write>>{};
 	max_entries = strtoul(argv[5], &end, 10);
 	if (!*argv[5] || *end || !max_entries || max_entries > 256) return 2;
 	btf = btf__parse_elf(argv[1], NULL);
@@ -809,6 +902,7 @@ int main(int argc, char **argv)
 		imports[i].status = imports[i].btf_matches == 1 ?
 			classify(btf, proto, pointer_tags_present,
 				 non_sleeping.count(imports[i].name),
+				 argument_writes[imports[i].name],
 				 &imports[i].flags) : "ambiguous_or_missing_btf";
 	}
 	qsort(imports, unique, sizeof(*imports), by_priority);
@@ -819,7 +913,8 @@ int main(int argc, char **argv)
 		if (!strcmp(status, "eligible") &&
 		    strcmp(program_type, "SYSCALL") &&
 		    (strcmp(program_type, "TRACING") ||
-		     !non_sleeping.count(imports[i].name)))
+		     (!non_sleeping.count(imports[i].name) &&
+		      !(imports[i].flags & ARGUMENT_WRITES))))
 			status = "program_type_not_registered";
 		else if (!strcmp(status, "eligible") && admitted == max_entries)
 			status = "deferred_capacity";

@@ -25,6 +25,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
+#include "llvm/Analysis/ValueTracking.h"
 
 #include <algorithm>
 #include <chrono>
@@ -57,6 +58,7 @@ static cl::opt<std::string> DeniedNativeImports("denied-native-imports", cl::ini
 static cl::opt<std::string> DeniedNativeTargets("denied-native-targets", cl::init(""));
 static cl::opt<std::string> NativeAuthorityReport("native-authority-report", cl::init(""));
 static cl::opt<std::string> NonSleepingFunctions("non-sleeping-functions", cl::init(""));
+static cl::opt<std::string> ArgumentWrites("argument-writes", cl::init(""));
 
 // BTF carries types, not sleepability. Restrict non-sleepable native imports
 // to matching-image bodies with no visible effects or unknown calls. LLVM's
@@ -109,6 +111,54 @@ static DenseSet<const Function *> readOnlyBodies(const Module &module) {
   // Unknown callees, rejected bodies and recursion never enter the worklist.
   return proven;
 }
+
+namespace ebpfos {
+struct ArgumentWrite {
+  unsigned argument;
+  uint64_t offset;
+  uint64_t bytes;
+};
+
+inline bool argumentWrites(const llvm::Function &function,
+                          const llvm::DenseSet<const llvm::Function *> &readOnly,
+                          llvm::SmallVectorImpl<ArgumentWrite> &writes) {
+  using namespace llvm;
+  if (function.isDeclaration() || function.isVarArg()) return false;
+  const DataLayout &layout = function.getParent()->getDataLayout();
+  for (const Instruction &instruction : instructions(function)) {
+    if (isa<PtrToIntInst>(instruction) || isa<IntToPtrInst>(instruction)) return false;
+    if (auto *store = dyn_cast<StoreInst>(&instruction)) {
+      if (store->isAtomic() || store->isVolatile() ||
+          !store->getValueOperand()->getType()->isIntegerTy()) return false;
+      int64_t offset = 0;
+      const Value *base = GetPointerBaseWithConstantOffset(
+          store->getPointerOperand(), offset, layout);
+      if (isa<AllocaInst>(base)) continue;
+      auto *argument = dyn_cast<Argument>(base);
+      if (!argument || offset < 0) return false;
+      auto bytes = layout.getTypeStoreSize(store->getValueOperand()->getType());
+      if (bytes.isScalable()) return false;
+      writes.push_back({argument->getArgNo(), static_cast<uint64_t>(offset),
+                        bytes.getFixedValue()});
+    } else if (auto *load = dyn_cast<LoadInst>(&instruction)) {
+      if (load->isAtomic() || load->isVolatile()) return false;
+    } else if (auto *call = dyn_cast<CallBase>(&instruction)) {
+      Function *callee = call->getCalledFunction();
+      if (!callee || (!readOnly.contains(callee) &&
+          !(callee->isIntrinsic() &&
+            (callee->getName().starts_with("llvm.dbg.") ||
+             callee->getName().starts_with("llvm.lifetime.") ||
+             callee->getName() == "llvm.assume" ||
+             (call->doesNotAccessMemory() && !call->mayHaveSideEffects())))))
+        return false;
+    } else if (isa<AtomicRMWInst>(instruction) ||
+               isa<AtomicCmpXchgInst>(instruction) || isa<FenceInst>(instruction) ||
+               isa<VAArgInst>(instruction)) return false;
+  }
+  // Local stores alone don't provide an argument mutation contract.
+  return !writes.empty();
+}
+} // namespace ebpfos
 
 static std::map<std::string, uint64_t> readNativeAddresses() {
   std::map<std::string, uint64_t> addresses;
@@ -790,18 +840,36 @@ int main(int argc, char **argv) {
   for (Function &function : *source)
     if (!function.isDeclaration() && !function.isIntrinsic())
       functions.push_back(&function);
-  if (!NonSleepingFunctions.empty()) {
+  if (!NonSleepingFunctions.empty() || !ArgumentWrites.empty()) {
     auto readOnly = readOnlyBodies(*source);
-    std::error_code error;
-    raw_fd_ostream out(NonSleepingFunctions, error);
-    if (error) report_fatal_error(Twine("cannot write non-sleeping import set: ") +
-                                  error.message());
-    for (Function *function : functions)
-      if (nativeAddresses.count(function->getName().str()) &&
-          nativeBtfFunctions.count(function->getName().str()) &&
-          readOnly.contains(function))
-        out << function->getName() << '\n';
-    if (out.has_error()) report_fatal_error("cannot finish non-sleeping import set");
+    if (!ArgumentWrites.empty()) {
+      std::error_code error;
+      raw_fd_ostream out(ArgumentWrites, error);
+      if (error) report_fatal_error(Twine("cannot write argument effects: ") + error.message());
+      out << "symbol\targument\toffset\tbytes\n";
+      for (Function *function : functions) {
+        if (!nativeAddresses.count(function->getName().str()) ||
+            !nativeBtfFunctions.count(function->getName().str())) continue;
+        SmallVector<ebpfos::ArgumentWrite, 4> writes;
+        if (!ebpfos::argumentWrites(*function, readOnly, writes)) continue;
+        for (const auto &write : writes)
+          out << function->getName() << '\t' << write.argument << '\t'
+              << write.offset << '\t' << write.bytes << '\n';
+      }
+      if (out.has_error()) report_fatal_error("cannot finish argument effect table");
+    }
+    if (!NonSleepingFunctions.empty()) {
+      std::error_code error;
+      raw_fd_ostream out(NonSleepingFunctions, error);
+      if (error) report_fatal_error(Twine("cannot write non-sleeping import set: ") +
+                                    error.message());
+      for (Function *function : functions)
+        if (nativeAddresses.count(function->getName().str()) &&
+            nativeBtfFunctions.count(function->getName().str()) &&
+            readOnly.contains(function))
+          out << function->getName() << '\n';
+      if (out.has_error()) report_fatal_error("cannot finish non-sleeping import set");
+    }
   }
   DenseMap<const Function *, unsigned> indices;
   for (unsigned index = 0; index < functions.size(); ++index)

@@ -73,7 +73,7 @@ def prepare_koperation_data(cfg, out):
     env['P_X86_KOP_DATA_OUT'] = str(data)
     execute([cfg.get('opt', 'opt'), '-load-pass-plugin=' + lifter,
              '-passes=p-x86-koperation-data,verify', '-disable-output', cfg['input']],
-            out / 'koperation-data.log', env, cfg.get('extract_timeout', 900))
+            out / 'koperation-data.log', env, cfg.get('extract_timeout', 900), memory_heavy=True)
     return {**cfg, 'koperation_data': str(data)}
 
 
@@ -85,7 +85,7 @@ def prepare_native_identities(cfg, out):
     addresses = out / 'native-identities.tsv'
     execute([tool, cfg.get('runtime_btf', cfg['btf']), cfg['input'],
              cfg['native_addresses'], addresses], out / 'native-identities.log',
-            timeout=cfg.get('extract_timeout', 900))
+            timeout=cfg.get('extract_timeout', 900), memory_heavy=True)
     return {**cfg, 'native_addresses': str(addresses),
             'env': {**cfg.get('env', {}), 'EBPFOS_NATIVE_ADDRESSES': str(addresses)}}
 
@@ -159,6 +159,9 @@ def extract(cfg, work, out):
         non_sleeping = work / 'non-sleeping-functions.txt'
         if cfg.get('cut_authority') and cfg['program_type'] == 'TRACING':
             cut.extend(['--non-sleeping-functions', non_sleeping])
+        argument_writes = work / 'argument-writes.tsv'
+        if cfg.get('argument_write_contracts'):
+            cut.extend(['--argument-writes', argument_writes])
         execute(cut, out / 'extract.log', timeout=cfg.get('extract_timeout', 900),
                 memory_heavy=True)
         def clear_units():
@@ -170,10 +173,14 @@ def extract(cfg, work, out):
             authority = work / 'native-authority.tsv'
             command = [cfg['cut_authority'], cfg.get('runtime_btf', cfg['btf']), units / 'bindings.tsv',
                        work / 'native-imports.inc', authority,
-                       str(cfg.get('cut_authority_max_entries', 256)),
-                       '--program-type', program_type]
+                       str(cfg.get('cut_authority_max_entries', 256))]
+            if cfg.get('cut_authority_priority'):
+                command.append(cfg['cut_authority_priority'])
+            command.extend(['--program-type', program_type])
             if program_type == 'TRACING':
                 command.extend(['--non-sleeping-functions', non_sleeping])
+            if cfg.get('argument_write_contracts'):
+                command.extend(['--argument-writes', argument_writes])
             execute(command, out / 'cut-authority.log')
             if cfg.get('filter_native_authority', True):
                 clear_units()
