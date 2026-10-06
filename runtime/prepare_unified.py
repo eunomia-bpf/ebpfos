@@ -2,6 +2,7 @@
 """Build committed C++ passes and write their unified orchestration recipe."""
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -308,7 +309,7 @@ if __name__ == '__main__':
                         help='reuse this native BTF encoder for every image link')
     parser.add_argument('--entry-mode', choices=('slot', 'native', 'typed-export'), default='typed-export',
                         help='typed export with tracing load entry (default), native ABI diagnostic, or narrow scalar slot')
-    parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))
+    parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
     parser.add_argument('--build-cut-authority', action='store_true')
     parser.add_argument('--argument-write-contracts', action='store_true',
                         help='include C++ bounded scalar-store contracts in native authority')

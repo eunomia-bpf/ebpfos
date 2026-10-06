@@ -4,4 +4,4 @@
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 plugin=${EBPFOS_NATIVE_VAR_DEBUG_PLUGIN:-$(sh "$root/scripts/build-native-var-debug.sh")}
-exec "${EBPFOS_NATIVE_LLD:-ld.lld}" --threads=4 --load-pass-plugin="$plugin" "$@"
+exec "${EBPFOS_NATIVE_LLD:-ld.lld}" --load-pass-plugin="$plugin" "$@"

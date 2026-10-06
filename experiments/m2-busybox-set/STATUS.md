@@ -34,7 +34,7 @@ Unchanged e8e/5bc objects on the new minimal pin: 839 attempted/25 admitted/107 
 
 Raw pin/control: `results/m2-repin-2d3e88d-20261006.tar.gz`; all 839 cases parsed, QEMU0/F_GUEST_END, recovery[]. Twelve retained assets match the manifest; raw archive compared/read back. Reload now reads the exact ELF archive directly into guest staging; no extra expanded object copy.
 
-Active matching round: frozen C++3206638d with U scalar-write contracts plus previous26 admitted-name hints, `results/m2-unified-2d3e88d-3206-20261006/`; SDK preparation passed; authority bootstrap queued on the shared build lock, fresh baseline/composed count pending. One owned Kbuild tree; shared locks, four workers, guests≤2GiB. [New lane handoff](REPIN.md).
+Active matching round: frozen C++3206638d with U scalar-write contracts plus previous26 admitted-name hints, `results/m2-unified-2d3e88d-3206-20261006/`; interrupted processes preserved and restarted; bootstrap cut running, fresh baseline/composed count pending. Global queues/caps removed; only the shared Kbuild output is locked. [New lane handoff](REPIN.md).
 
-Reporter now preserves a completed previous-cohort headline during checkpoints: observed failure reproduced, 58 host reporting tests pass. Counts unchanged: latest completed 839 emitted/26 admitted/23 running; new-cohort baseline pending. Raw `checkpoint-headline-{before,after}.log` in the active round.
+Unserialized four-vCPU/3GiB KVM reload:839 unchanged objects/25 admitted/107 BTF/707 verifier failures, missing fault0; no first-outcome change. Raw active round `serialization-removal/reload.tar.gz`, compared/read back. Reporting58/preparation1 host tests pass; removed Python0/82. Latest composed839/26/23 on previous cohort unchanged; fresh baseline pending.
 <!-- UNIFIED_ROUND_END -->

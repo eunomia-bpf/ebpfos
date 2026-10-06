@@ -96,9 +96,7 @@ test -e "$root/dev/null" || mknod "$root/dev/null" c 1 3
 cp "$build" "$raw/build.tsv"
 sha256sum "$image" > "$raw/kernel-image.sha256"
 sha256sum "$root/f-load" > "$raw/loader.sha256"
-mkdir -p /workspaces/.agent-state/locks
-set -- flock /workspaces/.agent-state/locks/kvm.lock \
-  timeout 900 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2048 \
+set -- timeout 900 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m "${UNIFIED_GUEST_MEMORY:-3072}" \
   -kernel "$image" -initrd "$work/initramfs.cpio.gz" \
   -append 'console=ttyS0 init=/init panic=-1 quiet loglevel=0 nokaslr' \
   -nographic -no-reboot

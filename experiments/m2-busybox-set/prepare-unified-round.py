@@ -48,8 +48,7 @@ def prepare(args):
                      '--build-cut-authority', '--keep-native-cut',
                      *(['--argument-write-contracts']
                        if getattr(args, 'argument_write_contracts', False) else []),
-                     '--entry-mode', 'typed-export', '--program-type', 'TRACING',
-                     '--jobs', '4']],
+                     '--entry-mode', 'typed-export', '--program-type', 'TRACING']],
         ['round', ['python3', str(ROOT / 'runtime/run_native_round.py'),
                    '--config', str(config), '--work', str(work), '--out', str(raw)]],
         ['report', ['python3', str(ROOT / 'experiments/m2-busybox-set/record-unified-round.py'),

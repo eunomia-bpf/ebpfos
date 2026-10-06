@@ -3672,3 +3672,30 @@ results/m2-unified-2d3e88d-3206-20261006/checkpoint-headline-{before,after}.log.
 This reporting correction changes no compiled/admitted/running count:
 latest completed839/26/23 on1,020/e8e;1,012/2d fresh baseline remains queued.
 Removed Python filesystem snapshot is0/82. No new KVM execution is claimed.
+
+### Coordinator resource-policy replacement
+
+Removed M2's global trace/reload/composition KVM locks, four-worker preparation
+ceiling and forced linker thread count. Guest memory is configurable again
+(default3GiB); preparation uses available CPUs without a worker ceiling.
+Native refresh locks only build/.output.lock, shared with the runtime builder
+and snapshot reader, to protect the same mutable output. Independent outputs
+pass the host exclusion/independence diagnostic; shell syntax and existing
+preparation1/report58 host tests pass. No stock-verifier semantics changed.
+
+The previous active driver/bootstrap PIDs were absent with exit:null records.
+Preserved the interrupted phase state/logs; restarted the same3206638d recipe
+on1,012/2d with16 workers, U contracts and previous26 admission-name hints.
+Bootstrap cut is now running without a global queue; fresh composition pending.
+
+Real four-vCPU/3GiB KVM reload of the same839 e8e/5bc objects on minimal2d:
+25 admitted/107 BTF-resolution/707 verifier failures,zero missing fault.
+First failure permission260/scalar82/container40;all107 BTF failures name
+generated spin-lock wrappers93+14. Broad/interleaved249 is not a precise cause.
+All839 cases parsed,QEMU0,F_GUEST_END,recovery[]/pending[]. Versus the identical
+queued2GiB control:admission delta0 and zero first-outcome changes.
+Raw results/m2-unified-2d3e88d-3206-20261006/serialization-removal/reload.tar.gz,
+15 files/4,689,311 bytes,compared and fully read back; guest staging removed.
+Removed Python0/82. This diagnostic does not establish composition.
+Latest completed end-to-end remains839 compiled/26 admitted/23 running on
+previous1,020/e8e;resource-policy changes move measured counts0/0/0.

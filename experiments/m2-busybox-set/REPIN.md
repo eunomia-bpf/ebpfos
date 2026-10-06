@@ -40,15 +40,27 @@ Python restoration0/82;arena compat isolates,not verifies.
 
 The preparation CLI now exposes **--argument-write-contracts** for U's C++
 bounded scalar native-import contracts. The canonical SDK preparation succeeded
-and config records argument_write_contracts=true. Authority bootstrap remains
-queued under the shared build lock; no fresh admission or composed result yet.
+and config records argument_write_contracts=true. The old queued processes
+ended without final phase statuses; their state/logs are preserved. The round
+restarted and its bootstrap cut is running; no fresh composed result yet.
 
 Frozen C++3206638dcbc0d9df33a1fd5560e020b30b8b494e,previous26 admission
 names as provider hints;fresh code and stock admission for every new root.
 Raw **results/m2-unified-2d3e88d-3206-20261006/**. One owned Kbuild variant
-.build/m2-canonical-de109/build,shared build/KVM locks,≤4 workers/2GiB guests.
+.build/m2-canonical-de109/build. The coordinator superseded global resource
+locks/caps: whole-IR cuts and KVMs no longer queue; worker/guest-memory ceilings
+are removed. Only a local .output.lock protects a shared mutable build output.
 First fresh baseline and composed counts remain pending. Latest completed
 headline is23/1,020 on e8e;previous cohort is historical,not new-pin evidence.
+
+The revised M2 launcher completed another real four-vCPU/3GiB reload of the
+exact839 previous objects:25 admitted/107 BTF/707 verifier failures,missing
+fault0;zero first-outcome changes relative to the same-image2GiB queued run.
+QEMU0,F_GUEST_END,all839 parsed,recovery[]/pending[]. This is an unchanged-object
+diagnostic,not new-cohort composition. Raw active round serialization-removal/
+reload.tar.gz:15 files/4,689,311 bytes,compared/read back;no expanded guest tree.
+Shell syntax,preparation1/report58 host tests and output-lock independence pass.
+Removed Python0/82. Code/resource changes move no measured count.
 
 ---
 
