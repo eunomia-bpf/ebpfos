@@ -2998,3 +2998,24 @@ Oct5 inputs are documented in continuation.json;partial Oct5 archive remains.
 Next:matching1,017 rebuild through current C++ pipeline and all-admissions
 composed KVM under the shared locks. Checkpoint/projection is not running.
 
+
+## 2026-10-06: repair frozen unified compiler preparation
+
+The current committed recipe080f2d11 stopped before cohort compilation because
+prepare_unified.py omitted component_link/parameter_debug.h,used by the ABI
+pass and subprogram metadata,and btf_storage_types.h,used by the BTF pass.
+The orchestration now copies those exact committed headers,including the
+relative locations required by its flattened translation units. Conditional
+copies retain support for older recipes which predate those includes. No
+source or IR is interpreted or rewritten by Python.
+
+Actual full preparation now succeeds through all C++ shared plugins,native
+identity tools,splitter and authority tool;two existing pin-input diagnostics
+pass. The initial compiler diagnostics and exact commands are retained under
+results/m2-unified-a402-20261006/. Source pin remains1017/a402;compiler080f2d11
+and native metadata498d8caf are frozen. No function-level compiled/admitted/
+running gain is assigned to successful tool preparation. Latest completed
+oracle remains764/23/21;latest current-pin stock control764/24/three BTF-
+resolution/737 verifier-load. The matching-source full native round is active
+with two BPF workers,shared build/KVM locks and2GiB guests;prior23 admission
+names are provider hints only,not old source/objects.

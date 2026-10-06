@@ -93,6 +93,15 @@ def prepare(args):
                       cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
         copy(section_header, 'native_section.h')
     copy('tools/componentizer/function_route/route_btf.h', 'function_route/route_btf.h')
+    parameter_header = 'tools/componentizer/component_link/parameter_debug.h'
+    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + parameter_header],
+                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        copy(parameter_header, 'component_link/parameter_debug.h')
+        copy(parameter_header, 'parameter_debug.h')
+    btf_storage_header = 'tools/componentizer/btf_storage_types.h'
+    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + btf_storage_header],
+                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        copy(btf_storage_header, 'btf_storage_types.h')
     storage_header = 'tools/componentizer/whole_kernel/native_storage_debug.h'
     # Earlier committed recipes predate this compiler include. Keep them
     # reproducible without interpreting the contents of any source file.

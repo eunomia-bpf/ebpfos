@@ -35,4 +35,6 @@ Reporter now includes prototype-incompatibility import hubs:replaying old frozen
 All M2 KVM launchers serialize on shared kvm.lock at≤2GiB;native build/LTO replay serialize on kernel-build.lock,make jobs1–4. Actual bounded reload verifies the KVM change;native lock changes have not rebuilt this pin. Earlier build/feature/stock guests predate these rules.
 
 Raw `results/m2-repin-a402-20261006.tar.gz` (including recovered Oct5 data/logs);large image/IR on PVC,completed guest/object copies retired. [Handoff](REPIN.md) tells R/I/S/P/U/Q/V/LK the new path. Next:matching1,017 rebuild and all-admissions composition with current C++ landings. Arena compat isolates,not verifies. [History](../../docs/history/m2-busybox-unified-rounds.md).
+Preparation080f2d11 now succeeds after retaining its committed parameter_debug.h and btf_storage_types.h;both initial missing-header failures retained. Two pin tests pass. Matching1,017 full round is active at `results/m2-unified-a402-20261006/`,waiting on shared extraction/build lock;new compiled/admitted/running unmeasured.
+
 <!-- UNIFIED_ROUND_END -->
