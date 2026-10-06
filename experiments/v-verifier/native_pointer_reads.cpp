@@ -136,18 +136,11 @@ struct NativePointerReads : PassInfoMixin<NativePointerReads> {
       for(Instruction &instruction:instructions(function))
         if(auto fact=nativeProducedPointer(types,instruction))facts[&instruction]=*fact;
         else if(auto fact=nativePerCpuStorage(types,instruction,facts))facts[&instruction]=*fact;
-      // A compiler adapter's inherited scope does not identify its native ABI.
-      auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
-      auto *native=ids.size()==1 ? types.image.type(types.image.type(ids[0])->type) : nullptr;
-      auto *scope=function.getSubprogram();
-      if(matches(types,function,native) && scope && scope->getName()==function.getName() && scope->getType()) {
-        auto args=scope->getType()->getTypeArray();
-        if(args.size()==function.arg_size()+1)for(Argument &arg:function.args()) {
+      if(auto *native=nativeDefinitionParameters(types,function))
+        for(Argument &arg:function.args()) {
           unsigned id=btf_params(native)[arg.getArgNo()].type;
-          if(types.describesParameter(id,dyn_cast_or_null<DIType>(args[arg.getArgNo()+1])))
-            if(auto fact=types.pointer(id,arg.getType()))facts[&arg]=*fact;
+          if(auto fact=types.pointer(id,arg.getType()))facts[&arg]=*fact;
         }
-      }
       SmallVector<std::pair<LoadInst *,unsigned>,16> candidates;
       bool progress=true;
       while(progress) {

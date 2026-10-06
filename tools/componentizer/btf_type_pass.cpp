@@ -651,6 +651,26 @@ static bool matches(ImageTypes &types, Function &function, const btf_type *proto
     if (!matches(types,arg.getType(),btf_params(proto)[arg.getArgNo()].type))return false;
   return true;
 }
+// Internal lowering can change the return ABI without changing arguments
+// (for example, adding dispatch status). Keep the native parameter contract
+// independently; an adapter's inherited debug scope does not identify its ABI.
+static const btf_type *nativeDefinitionParameters(ImageTypes &types,Function &function) {
+  auto *scope=function.getSubprogram();
+  if (function.isDeclaration() || function.isVarArg() || !scope || !scope->getType() ||
+      scope->getName()!=function.getName())return nullptr;
+  auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
+  if (ids.size()!=1 || types.functionSignatureTags.count(ids[0]))return nullptr;
+  auto *proto=types.image.type(types.image.type(ids[0])->type);
+  if (!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=function.arg_size())return nullptr;
+  auto description=scope->getType()->getTypeArray();
+  if (description.size()!=function.arg_size()+1)return nullptr;
+  for (Argument &arg:function.args()) {
+    unsigned id=btf_params(proto)[arg.getArgNo()].type;
+    if (!matches(types,arg.getType(),id) || !types.describesParameter(id,
+        dyn_cast_or_null<DIType>(description[arg.getArgNo()+1])))return nullptr;
+  }
+  return proto;
+}
 // Import declarations name the native function directly. If their generic IR
 // fallback describes a native typed pointer as void*, recover the authoritative
 // source prototype rather than emitting the erased pointee into object BTF.
@@ -932,8 +952,12 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         if (found!=descriptions.end() && found->second!=fact)ambiguous.insert(value);
         else descriptions.try_emplace(value,fact);
       };
-      if (exact) {
+      if (auto *parameters=nativeDefinitionParameters(types,function)) {
+        for (Argument &arg:function.args())if (auto fact=types.pointer(btf_params(parameters)[arg.getArgNo()].type,arg.getType()))facts[&arg]=*fact;
+      } else if (exact) {
         for (Argument &arg:function.args())if (auto fact=types.pointer(btf_params(proto)[arg.getArgNo()].type,arg.getType()))facts[&arg]=*fact;
+      }
+      if (exact) {
         for (BasicBlock &block:function)if (auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
           if (ret->getReturnValue())if (auto fact=types.pointer(proto->type,ret->getReturnValue()->getType()))expected[ret->getReturnValue()]=*fact;
       }
