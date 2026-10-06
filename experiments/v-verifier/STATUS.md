@@ -1,5 +1,22 @@
 # Verifier rejection lane, 2026-10-06
 
+## Native per-CPU storage on 6531 (2026-10-06)
+
+`84583b2e` carries native VAR storage facts through the LLVM per-CPU helper
+and subsequent full-width pointer loads. The experimental readonly consumer
+remains opt-in. All 84 scalar targets compile in both paired arms; 244
+additional reads are typed and 66 paired executables change. The rule clears
+57 first scalar errors, but **zero additional functions pass load**.
+Stock KVM: **790 built / 22 accepted**, candidate classes **71/45/652**,
+control **123/44/601**; residual scalar/container first failures **24/41**.
+Composition: unchanged **22 bound / 21 clean running / 4,386 calls /
+zero fallbacks**, native-equal BusyBox output. Eight provenance fixtures and
+existing BTF regressions pass; both full instruction-form audits are clean.
+[Report](BTF-PERCPU-STORAGE.md),
+[complete table](btf-percpu-storage-6531-20261006.tsv).
+Raw: `results/v-scalar-origins-6531-20261006.tar.gz`.
+**End counts: 22 accepted, classes 71/45/652; 21 clean composed; V gain 0.**
+
 ## Native pointer joins on 6531 (2026-10-06)
 
 `7c3965fe` extends the experimental C++ LLVM/libbpf read consumer through
