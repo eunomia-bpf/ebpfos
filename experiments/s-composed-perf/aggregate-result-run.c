@@ -74,7 +74,7 @@ static void check(unsigned kind, unsigned compiled, unsigned fallback)
     require(after.compiled - before.compiled == compiled &&
         after.fallback - before.fallback == fallback, "exact compiled/fallback count");
 }
-static void negative(unsigned kind)
+static void negative(unsigned kind, const char *reason)
 {
     char path[64]; snprintf(path, sizeof(path), "/result-bad-%u.o", kind);
     struct bpf_object *object = bpf_object__open_file(path, NULL);
@@ -87,7 +87,7 @@ static void negative(unsigned kind)
     log_buffer[0] = 0;
     int error = bpf_object__load(object);
     printf("S_RESULT_NEGATIVE kind=%u error=%d\n%s\n", kind, error, log_buffer);
-    require(error < 0 && strstr(log_buffer, "return type STRUCT is unsupported"), "unsupported native return rejected");
+    require(error < 0 && strstr(log_buffer, reason), "unsupported native return or service rejected");
     bpf_object__close(object);
 }
 static void negative_model(void)
@@ -107,9 +107,13 @@ static void negative_model(void)
         !btf__add_field(btf, "value", word, 8, 0), "unaligned result fields");
     int sse = btf__add_struct(btf, "sse_result", 8);
     require(sse > 0 && !btf__add_field(btf, "value", floating, 0, 0), "SSE result field");
-    int types[] = {packed, sse};
-    const char *names[] = {"packed_return", "sse_return"};
-    for (unsigned i = 0; i < 2; i++) {
+    int wide = btf__add_struct(btf, "memory_result", 24);
+    require(wide > 0 && !btf__add_field(btf, "first", word, 0, 0) &&
+        !btf__add_field(btf, "second", word, 64, 0) &&
+        !btf__add_field(btf, "third", word, 128, 0), "memory result fields");
+    int types[] = {packed, sse, wide};
+    const char *names[] = {"packed_return", "sse_return", "memory_return"};
+    for (unsigned i = 0; i < 3; i++) {
         int proto = btf__add_func_proto(btf, types[i]);
         require(proto > 0 && btf__add_func(btf, names[i], BTF_FUNC_GLOBAL, proto) > 0,
             "diagnostic prototype");
@@ -117,7 +121,7 @@ static void negative_model(void)
     require(!btf__load_into_kernel(btf), "diagnostic BTF load");
     int model_device = open("/dev/s-direct-slot", O_RDWR);
     require(model_device >= 0, "model device");
-    for (unsigned i = 0; i < 2; i++) {
+    for (unsigned i = 0; i < 3; i++) {
         struct s_slot_model model = {.btf_fd = btf__fd(btf)};
         strcpy(model.name, names[i]);
         require(!ioctl(model_device, S_SLOT_MODEL_FROM_BTF, &model) &&
@@ -126,6 +130,27 @@ static void negative_model(void)
     }
     close(model_device);
     btf__free(btf);
+}
+static void tracing_guard(void)
+{
+    /* Ordinary tracing's saved return is still RAX-only. The new native
+     * model must not silently expose its two-register form through fexit.
+     */
+    struct bpf_object *object = bpf_object__open_file("/result-tracing.o", NULL);
+    require(!libbpf_get_error(object), "tracing guard object");
+    struct bpf_program *program = bpf_object__next_program(object, NULL);
+    require(program != NULL, "tracing guard program");
+    log_buffer[0] = 0;
+    require(!bpf_program__set_log_buf(program, log_buffer, sizeof(log_buffer)) &&
+        !bpf_program__set_log_level(program, 1), "tracing guard log");
+    int load_error = bpf_object__load(object);
+    printf("S_RESULT_TRACE_LOAD error=%d\n%s\n", load_error, log_buffer);
+    require(!load_error, "tracing guard stock load");
+    struct bpf_link *link = bpf_program__attach_trace(program);
+    long error = libbpf_get_error(link);
+    printf("S_RESULT_TRACE_GUARD attach_error=%ld\n", error);
+    require(error == -EOPNOTSUPP, "unsupported RAX-only trampoline rejected");
+    bpf_object__close(object);
 }
 static void timing(unsigned kind, int admission)
 {
@@ -162,16 +187,18 @@ static void timing(unsigned kind, int admission)
 int main(int argc, char **argv)
 {
     setbuf(stdout, NULL);
-    require(argc == 4 && sysconf(_SC_NPROCESSORS_ONLN) == 4, "roles / four vCPUs");
+    require(argc == 5 && sysconf(_SC_NPROCESSORS_ONLN) == 4, "roles / four vCPUs");
     cpu_set_t cpus; CPU_ZERO(&cpus); CPU_SET(1, &cpus);
     require(!sched_setaffinity(0, sizeof(cpus), &cpus), "CPU pin");
     ctl = open("/dev/ebpfos", O_RDWR); device = open("/dev/s-aggregate-result", O_RDWR);
     require(ctl >= 0 && device >= 0, "devices");
-    negative(0);
-    negative(2);
+    negative(0, "return type STRUCT is unsupported");
+    negative(3, "is not allowed");
+    negative(4, "is not allowed");
     negative_model();
-    int admissions[3];
-    for (unsigned kind = 0; kind < 3; kind++) {
+    tracing_guard();
+    int admissions[4];
+    for (unsigned kind = 0; kind < 4; kind++) {
         uint64_t role = strtoull(argv[kind + 1], NULL, 10);
         check(kind, 0, 1000);
         int first = load(kind), next = load(kind);
@@ -193,7 +220,7 @@ int main(int argc, char **argv)
             !info(first).active_invocations && !info(next).active_invocations, "rebound exact identity");
         admissions[kind] = next;
     }
-    for (unsigned kind = 0; kind < 3; kind++) timing(kind, admissions[kind]);
-    puts("S_RESULT_PASS composed=3 exercised=3 ordinary_compiled=12000 ordinary_fallbacks=0 intentional_fallbacks=6000 failures=0 attach_links=0 rollback=ESTALE drain=1");
+    for (unsigned kind = 0; kind < 4; kind++) timing(kind, admissions[kind]);
+    puts("S_RESULT_PASS composed=4 exercised=4 ordinary_compiled=16000 ordinary_fallbacks=0 intentional_fallbacks=8000 failures=0 attach_links=0 rollback=ESTALE drain=1");
     return 0;
 }

@@ -18,11 +18,11 @@ for line in lines:
     count = int(row["calls"])
     assert count in (16384, 32768) and count not in rows[key]
     rows[key][count] = int(row["ns"])
-assert set(rows) == {(kind, native, sample) for kind in range(3)
+assert set(rows) == {(kind, native, sample) for kind in range(4)
                      for native in range(2) for sample in range(33)}
 print("HPET, four vCPUs, eight checked sub-batches; paired 16384/32768 calls,")
 print("alternating order, two warmups and 31 retained pairs; native C result bytes checked.")
-for kind, name in enumerate(("nested-bitfields", "integer-union", "small-bitfields")):
+for kind, name in enumerate(("nested-bitfields", "integer-union", "small-bitfields", "two-register-record")):
     assert f"S_RESULT_TIMING_PASS kind={kind} entries=1622016 active=0 fallback=0" in lines
     for native in (1, 0):
         pairs = [rows[kind, native, sample] for sample in range(2, 33)]

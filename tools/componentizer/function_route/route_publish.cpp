@@ -190,11 +190,20 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     if (ids.size()!=1) report_fatal_error("publish_entry_btf_function_missing");
     auto *prototype=btf.type(btf.type(ids.front())->type);
     if (!prototype || !btf_is_func_proto(prototype)) report_fatal_error("publish_entry_btf_prototype_missing");
-    // The native frontend has already coerced a one-register integer
+    // The native frontend has already coerced an integer-register
     // aggregate result. Keep its C BTF result and check the actual body from
     // the native context, rather than presenting a scalar public prototype.
     auto *nativeResult=btf.type(btf.strip(prototype->type));
-    checkedContext|=nativeResult && (btf_is_struct(nativeResult) || btf_is_union(nativeResult));
+    bool aggregateResult=nativeResult && (btf_is_struct(nativeResult) || btf_is_union(nativeResult));
+    bool wideResult=aggregateResult && nativeResult->size>8 && nativeResult->size<=16;
+    checkedContext|=aggregateResult;
+    auto *resultType=entry->getReturnType();
+    auto *pairType=dyn_cast<StructType>(resultType);
+    bool integerPair=wideResult && pairType && pairType->getNumElements()==2 &&
+        pairType->getElementType(0)->isIntegerTy() && pairType->getElementType(1)->isIntegerTy() &&
+        pairType->getElementType(0)->getIntegerBitWidth()<=64 &&
+        pairType->getElementType(1)->getIntegerBitWidth()<=64;
+    bool wideInteger=wideResult && resultType->isIntegerTy() && resultType->getIntegerBitWidth()<=128;
     // A global BPF struct-pointer contract resolves its record by name.
     // Native BTF can have multiple complete records with that spelling;
     // even equivalent layouts cannot identify one native reference type.
@@ -217,6 +226,7 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     }
     if (checkedContext && !entry->getReturnType()->isVoidTy() &&
         !entry->getReturnType()->isPointerTy() &&
+        !integerPair && !wideInteger &&
         (!entry->getReturnType()->isIntegerTy() || entry->getReturnType()->getIntegerBitWidth()>64))
       report_fatal_error("publish_entry_context_result_abi");
     unsigned pointeeId=0;
@@ -315,10 +325,15 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
     } else if (checkedContext && !entry->getReturnType()->isVoidTy()) {
       auto *owner=root->getSubprogram();
       if (!owner) report_fatal_error("publish_entry_context_result_debug_missing");
-      capture=service(module,debug,owner,"bpf_ebpfos_component_result",builder.getVoidTy(),
-          {builder.getInt64Ty(),builder.getPtrTy()},
-          {nullptr,debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned),
-              debug.createPointerType(emptyRecord(debug,owner->getFile(),"bpf_prog_aux"),64)}, {"value","aux"});
+      auto *word=debug.createBasicType("unsigned long long",64,dwarf::DW_ATE_unsigned);
+      auto *aux=debug.createPointerType(emptyRecord(debug,owner->getFile(),"bpf_prog_aux"),64);
+      if (wideResult)
+        capture=service(module,debug,owner,"bpf_ebpfos_component_result_pair",builder.getVoidTy(),
+            {builder.getInt64Ty(),builder.getInt64Ty(),builder.getPtrTy()},
+            {nullptr,word,word,aux},{"first","second","aux"});
+      else
+        capture=service(module,debug,owner,"bpf_ebpfos_component_result",builder.getVoidTy(),
+            {builder.getInt64Ty(),builder.getPtrTy()}, {nullptr,word,aux}, {"value","aux"});
     }
     SmallVector<Value*> args;uint64_t offset=0;
     for (auto &arg:entry->args()) {
@@ -351,7 +366,18 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
       builder.CreateStore(call,resultSlot)->setAlignment(Align(8));
       builder.CreateCall(capture,{map,ConstantPointerNull::get(builder.getPtrTy())});
     } else if (capture) {
-      builder.CreateCall(capture,{builder.CreateZExtOrTrunc(call,builder.getInt64Ty()),
+      if (wideResult) {
+        Value *first, *second;
+        if (integerPair) {
+          first=builder.CreateZExtOrTrunc(builder.CreateExtractValue(call,0),builder.getInt64Ty());
+          second=builder.CreateZExtOrTrunc(builder.CreateExtractValue(call,1),builder.getInt64Ty());
+        } else {
+          auto *bits=builder.CreateZExtOrTrunc(call,builder.getInt128Ty());
+          first=builder.CreateTrunc(bits,builder.getInt64Ty());
+          second=builder.CreateTrunc(builder.CreateLShr(bits,64),builder.getInt64Ty());
+        }
+        builder.CreateCall(capture,{first,second,ConstantPointerNull::get(builder.getPtrTy())});
+      } else builder.CreateCall(capture,{builder.CreateZExtOrTrunc(call,builder.getInt64Ty()),
           ConstantPointerNull::get(builder.getPtrTy())});
     }
     builder.CreateRet(builder.getInt32(0));
@@ -363,10 +389,11 @@ struct PublishEntry : PassInfoMixin<PublishEntry> {
       // ordinary private-call packing. No packed helper is a native export.
       InlineFunctionInfo info;
       if (!InlineFunction(*call,info).isSuccess()) report_fatal_error("publish_entry_native_wrapper_inline");
-      if (byValue) {
+      if (byValue || wideResult) {
         // The native byval attribute belongs to the native caller ABI.
         // Fold the called definition into its checked root rather than
-        // sending a native memory-passing call to the BPF backend.
+        // sending a native memory-passing call or two-register result to
+        // the BPF backend, whose private call ABI has only one result.
         auto *implementation=module.getFunction(cast<MDString>(record->getOperand(2))->getString());
         SmallVector<CallBase *> calls;
         for (auto &instruction:instructions(root)) if (auto *sourceCall=dyn_cast<CallBase>(&instruction))

@@ -14,10 +14,13 @@
 extern struct s_result_integer S_RESULT_INTEGER_CALL(u64), S_RESULT_INTEGER_ORACLE(u64);
 extern union s_result_union S_RESULT_UNION_CALL(u64), S_RESULT_UNION_ORACLE(u64);
 extern struct s_result_small S_RESULT_SMALL_CALL(u64), S_RESULT_SMALL_ORACLE(u64);
+extern struct s_result_wide S_RESULT_WIDE_CALL(u64), S_RESULT_WIDE_ORACLE(u64);
 extern struct ebpfos_executor_root_slot *S_RESULT_INTEGER_SLOT, *S_RESULT_UNION_SLOT, *S_RESULT_SMALL_SLOT;
+extern struct ebpfos_executor_root_slot *S_RESULT_WIDE_SLOT;
 extern u64 S_RESULT_INTEGER_COMPILED, S_RESULT_INTEGER_FALLBACK;
 extern u64 S_RESULT_UNION_COMPILED, S_RESULT_UNION_FALLBACK;
 extern u64 S_RESULT_SMALL_COMPILED, S_RESULT_SMALL_FALLBACK;
+extern u64 S_RESULT_WIDE_COMPILED, S_RESULT_WIDE_FALLBACK;
 
 static long result_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
@@ -26,13 +29,16 @@ static long result_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
     u64 *compiled, *fallback, start;
 
     if (copy_from_user(&sample, (void __user *)arg, sizeof(sample))) return -EFAULT;
-    if (sample.kind > 2) return -EINVAL;
+    if (sample.kind > 3) return -EINVAL;
     binding = sample.kind == 0 ? &S_RESULT_INTEGER_SLOT :
-        sample.kind == 1 ? &S_RESULT_UNION_SLOT : &S_RESULT_SMALL_SLOT;
+        sample.kind == 1 ? &S_RESULT_UNION_SLOT :
+        sample.kind == 2 ? &S_RESULT_SMALL_SLOT : &S_RESULT_WIDE_SLOT;
     compiled = sample.kind == 0 ? &S_RESULT_INTEGER_COMPILED :
-        sample.kind == 1 ? &S_RESULT_UNION_COMPILED : &S_RESULT_SMALL_COMPILED;
+        sample.kind == 1 ? &S_RESULT_UNION_COMPILED :
+        sample.kind == 2 ? &S_RESULT_SMALL_COMPILED : &S_RESULT_WIDE_COMPILED;
     fallback = sample.kind == 0 ? &S_RESULT_INTEGER_FALLBACK :
-        sample.kind == 1 ? &S_RESULT_UNION_FALLBACK : &S_RESULT_SMALL_FALLBACK;
+        sample.kind == 1 ? &S_RESULT_UNION_FALLBACK :
+        sample.kind == 2 ? &S_RESULT_SMALL_FALLBACK : &S_RESULT_WIDE_FALLBACK;
     if (cmd == S_RESULT_BIND) {
         slot = ebpfos_executor_root_lookup(S_RESULT_OBJECT + sample.kind);
         if (!slot) return -ENOENT;
@@ -63,12 +69,20 @@ static long result_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
                 sample.checksum += actual.bits;
                 if (cmd == S_RESULT_CHECK)
                     sample.mismatches += actual.bits != S_RESULT_UNION_ORACLE(seed).bits;
-            } else {
+            } else if (sample.kind == 2) {
                 struct s_result_small actual = sample.native ?
                     S_RESULT_SMALL_ORACLE(seed) : S_RESULT_SMALL_CALL(seed);
                 sample.checksum += actual.number + actual.flag + actual.reserved;
                 if (cmd == S_RESULT_CHECK) {
                     struct s_result_small expected = S_RESULT_SMALL_ORACLE(seed);
+                    sample.mismatches += memcmp(&actual, &expected, sizeof(actual)) != 0;
+                }
+            } else {
+                struct s_result_wide actual = sample.native ?
+                    S_RESULT_WIDE_ORACLE(seed) : S_RESULT_WIDE_CALL(seed);
+                sample.checksum += actual.first + actual.second;
+                if (cmd == S_RESULT_CHECK) {
+                    struct s_result_wide expected = S_RESULT_WIDE_ORACLE(seed);
                     sample.mismatches += memcmp(&actual, &expected, sizeof(actual)) != 0;
                 }
             }
@@ -86,7 +100,7 @@ static const struct file_operations result_ops = {
 static struct miscdevice result_device = {
     .minor = MISC_DYNAMIC_MINOR, .name = "s-aggregate-result", .fops = &result_ops,
 };
-static void *unsupported_targets[3];
+static void *unsupported_targets[2];
 static int __init result_init(void)
 {
     /* Keep the actual unsupported native prototypes in this LTO image.
@@ -94,7 +108,6 @@ static int __init result_init(void)
      */
     WRITE_ONCE(unsupported_targets[0], s_return_pointer_record);
     WRITE_ONCE(unsupported_targets[1], s_return_unaligned);
-    WRITE_ONCE(unsupported_targets[2], s_return_wide);
     return misc_register(&result_device);
 }
 device_initcall(result_init);

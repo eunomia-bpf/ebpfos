@@ -17,6 +17,141 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Two-register integer aggregate results (2026-10-05)
+
+Kernel **`a40256544`** extends the same x86-64 native model to aligned,
+pointer-free integer records/unions of up to **16 bytes**. The existing
+architecture emitter carries two checked scalar words in **RAX/RDX**.
+Publication binds return width once; invocation does not traverse BTF.
+The C++ publisher preserves the native C prototype, folds its two-register
+returning body into the checked root and calls the generic
+`bpf_ebpfos_component_result_pair(first, second, aux)` service. Stock BPF
+subprograms still return only R0; no such helper is called as a two-register
+native export. There is no function-name rule, custom JIT or verifier analysis.
+Pointer-containing results do not enter this scalar channel. Opaque storage
+remains **224 bytes**, and lease/fault/step/context-export APIs are unchanged.
+R/I rebuild the kernel and C++ publisher together and use the same
+[binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot).
+
+**Pinned model coverage in real four-vCPU KVM:** guest and canonical BTF both
+move **981 -> 985 / 1,031 (+4)**. Gains: `current_time`,
+`inode_set_ctime_current`, `inode_set_ctime_to_ts`, `timestamp_truncate`.
+All nine aggregate-return models on this pin are now covered. The remaining
+**28 nonstruct pointer returns / 18 missing FUNCs** stay explicit. This is
+native model coverage, separate from stock program admission and BusyBox
+execution. Floating/SSE, unaligned MEMORY, aggregates over 16 bytes, scalar
+i128 interfaces and other unsupported architecture modes remain exclusions.
+
+**Real four-vCPU KVM, final image #97:** eight compiler-produced component
+loads bind four native diagnostics. **4 composed / 4 exercised / 16,000
+ordinary compiled calls / zero ordinary fallback / zero accepted load or
+binding failures / zero attach links**, with exact native output comparisons.
+The added 16-byte result has two varying 64-bit fields; both words are checked.
+Unbound/closed controls add 8,000 intentional native calls. Drain/resume,
+stale **ESTALE**, rebind, exact old/new entries and zero active leases pass.
+Each timing provider additionally accounts for **1,622,016** entries, with
+native/compiled batch checksums equal. These fixtures are excluded from the
+full BusyBox running metric.
+
+The existing full suite passes **50 positive stock loads / seven expected
+verifier rejections**, including borrowed/owned/NULL pointer authority,
+destructor balance, faults, resumable steps, stale rollback and three parallel
+**262,144-call** checks with zero errors or active leases. Held-call drains
+are **192.093–200.200 ms**; owned-result drain **204.083 ms**, with the 150 ms
+assertion unchanged. New negative component probes reject pointer-containing
+native results with **EINVAL** and the pair service on scalar and pointer
+prototypes with **EACCES**. Three non-executable diagnostic BTF model queries
+reject packed, SSE and 24-byte results; they are not program admissions.
+
+**Ordinary tracing safety:** its existing saved return has only RAX. Model
+support must not let an fexit trampoline clobber RDX, or make a stock
+struct_ops program manufacture a two-register return. That unsupported saved
+return path remains rejected. A separate ordinary FEXIT program loads on the
+16-byte prototype but its attach correctly fails **EOPNOTSUPP (-95)**. This
+is one expected diagnostic attach rejection, not a failed component binding.
+The component roots are admitted but never attached; direct entry carries
+both words without ftrace. The tracing/struct_ops saved-return path is not
+extended or claimed to execute wide results.
+
+**Preceding failures retained:** the first pair-service negative fixture used
+an incomplete `bpf_prog_aux` FWD, so libbpf rejected its declaration before
+verification. The fixture now uses the same empty STRUCT declaration as the
+existing diagnostic service probes, reaching the actual EACCES verdict.
+The first full regression guest on #96 also exposed an API mistake: a new
+fourth context-export parameter broke an existing three-argument diagnostic
+caller and caused a NULL write. The original API was restored; publication
+now derives width from the already-checked immutable BTF result. Diagnostic
+consumers were rebuilt against the current private headers before #97.
+Both failed guests remain raw evidence. An extra host-only aggregate audit
+on a VOID-returning service exited 139; that old utility expects a nonvoid
+aggregate and is not part of compilation, verification or execution.
+
+**Complete HPET bridge medians, ns/call:**
+
+| Result | Native oracle | Compiled bridge | Bridge p10–p90 |
+| --- | ---: | ---: | ---: |
+| Nested array / bitfields, 8 bytes | 4.207 | **49.142** | 42.145–56.295 |
+| Integer union, 8 bytes | 5.684 | **46.382** | 38.915–52.236 |
+| Integer bitfields, 4 bytes | 5.370 | **44.800** | 40.158–53.851 |
+| Two-register record, 16 bytes | 4.348 | **46.095** | 40.169–50.855 |
+
+The newly executing two-register path had no earlier valid timing baseline;
+this is a coverage gain, not a demonstrated speedup. Against the preceding
+single-run #93 samples, the three old bridges move **+0.250 / +0.791 / -0.798
+ns**; their distributions overlap and establish no causal cost change. The
+first passing #96 sample has severe scheduling tails (retained), including
+wide-result p90 **282.985 ns**. Final medians do not delete those samples.
+Every timing guest uses HPET before/after, eight checked sub-batches, paired
+16,384/32,768 calls, alternating order and 31 retained pairs after two warmups.
+
+**Same-image entry stages:** gate/epoch **8.589 ns**, accounting **11.604 ns**,
+stock callbacks indirect/direct **4.117/4.573 ns**, step/result scope **4.524
+ns**, held JIT **4.034 ns**. Separate loops are **not additive attribution**;
+call-site transfer, argument marshalling and return are not individually
+isolated. Complete tiny native global/context leases measure **25.991/45.598
+ns**, with argument checks **27.921/46.539 ns**; direct raw/context slots
+**24.724/44.472 ns**. Tiny native/linked controls **7.451/5.581 ns** use a
+different body from the historical 13–14 ns linked call. The boundary cost
+gap remains; this change claims no performance convergence.
+
+The unchanged compiler-produced scalar, packed-argument and pointer bridges
+also pass on #97: **262 stock loads**, three bound/exercised diagnostics,
+12,000 ordinary compiled comparisons, zero ordinary fallback or load/binding
+failures, 7,000 intentional fallbacks, drain and stale rollback. Under 128
+replacements with two callers, scalar **43,345,000** and pointer **19,586,000**
+calls have exact entry counts and zero mismatch, fallback or active leases.
+Complete scalar/packed/pointer costs are **32.941/59.731/61.210 ns**; native
+pointer oracle **4.601 ns**. These are same-image regression/performance
+checks, not additional BusyBox providers or a paired optimization claim.
+
+**Latest full BusyBox result, cited:** R's provider-hints round reports
+**764 built / 23 admitted and bound / 21 exercised and clean running**,
+zero accepted reload/binding failures, zero ordinary fallback, identical
+stdout, on its frozen **990-function** image, with 5,242 compiled calls.
+That round moves clean running **18 -> 21 (+3)** with changed cohort, image
+and compiler recipe; this S step contributes **+0 measured BusyBox gain**.
+[Full result](../../runtime/NATIVE-COHORT.md#latest-completed-round-provider-hints-2026-10-05),
+raw `results/r-unified-636e-providers-20261005.tar.gz`; the four model gains await a
+full round with the new kernel/publisher. Do not mix its denominator with
+the pinned signature census or add diagnostic counts to the main metric.
+
+Linux **7.1.8**, LLVM/LLD **18.1.3**, Os/full LTO, INIT_STACK_ALL_ZERO,
+four vCPUs / 3 GiB / KVM. Actual final #97 image SHA-256:
+`f1a72968419ee49def5fb5b152bd1ebd127bc6e3fabafbb34b33845a0e201a54`.
+Stock instruction-checker hash remains
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`;
+BTF decoder hash is
+`db9c592319fb81eb2d3cce8401db165c5fdaa4ba45e0b3f7bc5b1edb7d06fce0`.
+The retained S variant excludes other lanes' later shared changes; actual
+source hashes and the executed patch identify these checks. Instruction
+verification and budgets are unchanged. Raw evidence, failed guests,
+commands, compiler reports, configuration and identities are in
+**`results/s-two-register-return-20261005.tar.gz`**. One S source/build variant
+is reused; obsolete comparisons are removed, results compressed, and no
+large image or IR is placed in results.
+The archive retains 101 files / 2,951,003 bytes, SHA-256
+`78b0f25c8406de9daee648b930eeeffe653b0aeaf398404dfdc4f0a892e4e1aa`; every file was byte-verified before its expanded copy was removed.
+
 ### Single-register integer aggregate results (2026-10-05)
 
 Kernel **`96c0af671`** extends the stock native function model on x86-64 for

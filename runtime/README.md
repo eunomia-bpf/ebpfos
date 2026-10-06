@@ -7,7 +7,38 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
-R / I: kernel **`96c0af671`** and the C++ publisher now support native
+R / I: kernel **`a40256544`** and the C++ publisher extend the checked
+context backend to pointer-free integer aggregate results up to **16 bytes**
+on x86-64. The native model classifies the C BTF prototype; the native entry
+returns both integer words in RAX/RDX. LLVM folds the native aggregate-returning
+body into the checked root, extracts the frontend's two return words and
+calls `bpf_ebpfos_component_result_pair(first, second, aux)`. Both remain
+verified scalars. The service is denied for scalar and pointer prototypes;
+pointer fields/results still require the existing typed-kptr channel. Floating,
+unaligned MEMORY, wider aggregates and scalar i128 interfaces remain unsupported.
+
+Rebuild `route_publish.so` from `tools/componentizer/function_route/route_publish.cpp`
+and use the unchanged load/seal/bind recipe below. Lease, fault, steps and the
+three-argument context-export API are unchanged. Opaque call storage remains
+**224 bytes** on S's measured image; continue deriving it from matching runtime
+BTF. Return width is bound once at publication, with no per-call BTF walk.
+The original C result stays in BTF; no integer public prototype replaces it.
+Ordinary tracing/struct_ops trampolines that save only RAX still reject these
+two-register returns with **EOPNOTSUPP**; component entries use the direct
+marshaller without an attach link or ftrace path.
+
+Pinned model coverage is **985/1,031 (+4)**, including all nine aggregate-return
+models. Gains: `current_time`, `inode_set_ctime_current`, `inode_set_ctime_to_ts`
+and `timestamp_truncate`; 28 nonstruct pointer returns and 18 missing FUNCs
+remain excluded. Four aggregate diagnostics run composed in four-vCPU KVM
+with eight accepted component loads, 16,000 exact native comparisons, zero
+ordinary fallback or binding failures, stale rollback, drain/resume and rebind.
+The complete two-register call costs **46.095 ns** using HPET. This model and
+diagnostic gain establishes no new full BusyBox running count.
+[S's result](../experiments/s-composed-perf/README.md#two-register-integer-aggregate-results-2026-10-05)
+includes the preceding failures, stock regression suite and full pointer bridge.
+
+The earlier step, kernel **`96c0af671`** and its C++ publisher, supports native
 pointer-free integer aggregate results that fit one x86-64 return register
 (at most eight bytes). Nested records, arrays, integer bitfields and unions
 are classified from BTF; no function-name or signature-shape table is used.
@@ -19,9 +50,9 @@ there is no new lease, fault or result-service ABI. Rebuild `route_publish.so`
 from `tools/componentizer/function_route/route_publish.cpp` along with the
 kernel; do not replace the native aggregate prototype with an integer one.
 
-The pinned signature model rises **976 -> 981 / 1,031**: `choose_new_asid`,
+That earlier pinned signature model rose **976 -> 981 / 1,031**: `choose_new_asid`,
 `fdget`, `fdget_pos`, `fdget_raw` and `ptep_clear_flush`. Four wider aggregate
-results, 28 nonstruct-pointer results and 18 missing FUNCs remain excluded.
+results, 28 nonstruct-pointer results and 18 missing FUNCs were then excluded.
 This is model coverage, not five new BusyBox running functions. Three
 compiler-produced aggregate diagnostics run composed in real four-vCPU KVM,
 with six stock loads, 12,000 exact native comparisons, zero ordinary fallback,
@@ -200,8 +231,8 @@ checks, 200 parent calls and 300 fresh-lease calls in real four-vCPU KVM:
 `results/s-entry-fault-propagation-20261005/fault-only/`.
 
 Direct-global-export publication supports the stock x86 subprogram C ABI
-with scalar/void results and the pointer-free integer aggregates admitted by
-the native model above. The compiler selects checked context roots for these
+with scalar/void results and pointer-free integer aggregates of at most eight
+bytes admitted by the native model. The compiler selects checked context roots for these
 aggregates. Stock global BPF returns prohibit pointer results;
 a matching pointer declaration alone cannot authorize scalar bits as a native
 pointer. Pointer and other aggregate returns remain exclusions for that direct-global
