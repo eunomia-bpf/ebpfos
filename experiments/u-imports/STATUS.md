@@ -6,8 +6,8 @@
   [references](../../docs/idioms/reference-counts.md): three drafts written.
 - Each design records L1/compiler split, soundness obligations, limits and
   three real cohort candidates. New-design admitted/running: 0/0, untested.
-  M2's first 2d3e census: lock candidates 285, references 240, allocation 74;
-  aggregate-layout candidates are not proven idioms or predicted gains.
+  M2's refined 2d3e census: lock candidates 285, references 113, allocation 74;
+  candidate incidence is not a proven blocker set or predicted gain.
 - Candidate pilots require complete idiom coverage: inode_io_list_del needs
   linked lock pairs plus list authority; owned input/output needs a genuine
   caller handoff; blocking mutexes need sleepable L1 entries (currently rejected).

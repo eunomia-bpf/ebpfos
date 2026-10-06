@@ -95,7 +95,14 @@ Upstream typed acquire/release: `kernel/kernel/bpf/helpers.c:bpf_task_acquire`
 and `bpf_task_release`; flags and lifetime state are in `include/linux/btf.h`
 and `kernel/bpf/verifier.c`, at the chosen pilot's matching image pin.
 
-The initial M2 raw census labels 240 functions with reference-count
-candidates, including aggregate layouts containing a counter. For example,
-`rw_verify_area` is labelled despite having no get/put in its own body;
-these candidates need semantic refinement before being used as blockers.
+M2's refined census labels 113 functions with reference-count candidates.
+The initial aggregate-layout detector labelled 240; its false
+`rw_verify_area` counter candidate has been removed. These are observed
+idioms, not admission forecasts. Kernel-field writes and native effects are
+separate dependencies, so reference counts alone do not establish a pilot.
+
+Investigate references after locking: M2's conditional sequence adds 31
+candidate-covered functions when reference counts join the preceding bundle.
+That depends on all preceding designs and does not predict 31 admissions.
+Select actual get/put regions; merely reading a structure that contains a
+counter does not exercise this design.

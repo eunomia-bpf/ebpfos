@@ -122,3 +122,10 @@ Pilot source: `fs/pipe.c` and `fs/file.c`, at the matching canonical pin.
 The initial M2 raw census labels 74 functions with allocation candidates.
 This is own-body incidence, not predicted admission gain, and excludes
 callee-effect allocation labels unless also detected in the root.
+
+Investigate ownership after the locking/reference interfaces are settled.
+M2's conditional sequence separates free (53 more candidate-covered
+functions), native allocation/per-CPU effects (53), and allocation/escape
+plus native reference effects (49). These are dependent coverage bundles,
+not allocator-only predicted gains. Transfer pilots also need synchronization
+and field authority; allocation/free-only pilots cannot establish transfer.
