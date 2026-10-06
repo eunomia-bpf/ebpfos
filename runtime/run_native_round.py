@@ -96,8 +96,10 @@ def main():
     def run(script, arguments, log):
         command = ['nice', '-n', '10', sys.executable, str(ROOT / script),
                    *map(str, arguments)]
+        print('START ' + log, flush=True)
         with (out / log).open('w') as stream:
             subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        print('DONE ' + log, flush=True)
 
     if not args.report_only and not args.reuse_build:
         include = None
@@ -182,7 +184,7 @@ def main():
              '--work', composition_work, '--build', out / 'build.tsv',
              '--out', composed, '--admitted', out / 'stock-loads.tsv',
              '--entry-reports', out], 'composition-driver.log')
-    revision = (compiler / 'revision.txt').read_text().strip()
+    revision = effective.get('compiler_revision') or (compiler / 'revision.txt').read_text().strip()
     run('experiments/m2-busybox-set/record-unified-round.py',
         ['--build', out / 'build.tsv', '--stock-loads', out / 'stock-loads.tsv',
          '--stock-log', out / 'guest.log',

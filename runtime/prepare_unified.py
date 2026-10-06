@@ -180,6 +180,7 @@ def prepare(args):
         subprocess.run([build / 'native-symbols', inputs['system_map'],
                         inputs['native_addresses']], stdout=log, stderr=log, check=True)
     cfg = {
+        'compiler_revision': revision,
         'native_var_plugin': plugin('native_var_debug'),
         'native_identity_tool': str(build / 'native-identity'),
         'entry_mode': args.entry_mode,

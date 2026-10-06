@@ -24,6 +24,7 @@ class NativeRoundResumeTest(unittest.TestCase):
             cohort = work / 'cohort.tsv'
             cohort.write_text('function\nfirst\nsecond\n')
             cfg = dict(cohort=str(cohort), canonical_manifest='frozen-manifest',
+                       compiler_revision='frozen-compiler',
                        entry_plugin=str(compiler / 'entry.so'),
                        load_command=['loader', '--image', 'frozen-image',
                                      '--libbpf', 'frozen-library', '--work', 'source-guest-work'])
@@ -56,6 +57,8 @@ class NativeRoundResumeTest(unittest.TestCase):
                     self.assertEqual(command[command.index('--work') + 1],
                                      str(work.parent / 'reuse-results/composition'))
                 elif script == 'record-unified-round.py':
+                    self.assertEqual(command[command.index('--revision') + 1],
+                                     'frozen-compiler')
                     report = out / 'report'
                     report.mkdir()
                     (report / 'summary.json').write_text(json.dumps(dict(

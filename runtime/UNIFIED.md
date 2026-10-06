@@ -152,6 +152,11 @@ compilation therefore cannot pair a new image with an earlier inventory.
 The prepared `btf_tool` supplies actual-image inventory to the native round;
 `--btf-tool` is an optional diagnostic override. This avoids selecting a stale
 utility with a different command-line interface when resuming a round.
+`compiler_revision` records the selected C++ revision in the recipe. Completed
+build and report replays use that value for their revision label, so later SDK
+directory reuse cannot relabel old objects. Earlier recipes fall back to the
+SDK's `revision.txt`. The parent driver prints START/DONE phase log names;
+DONE appears only after the child succeeds, and child failures still propagate.
 
 Build the entry plugin with the retained C++ compiler build script. Build U's
 splitter and BTF function inventory tool from their retained C++/C sources.

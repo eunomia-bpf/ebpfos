@@ -1367,3 +1367,103 @@ preparation also needs U/V's committed `koperation_result.h` in both copied
 include layouts. Initial missing-header failures are retained as diagnostics.
 New published 6531 pin:1,006 roots /106,793 events; fresh final-form build
 is being prepared. Its end-to-end running count is not yet measured.
+
+## Fresh unified 6531 round (2026-10-06)
+
+**End-to-end clean running:21/1,006.** The published cohort records106,793
+trace events; kernel6531fb1b5/Linux7.1.8, LLVM18.1.3. C++ recipe frozen at
+`db39f5fc31714fbf02fc0e811fcbe664a8f78be6`, native metadata498d8caf.
+The normal native build and every compiler invocation consume these frozen
+inputs; Python orchestrates and reports. No removed generator, source/IR
+regex, verifier change, raised budget or post-codegen ELF repair is involved.
+
+| Stage | Functions |
+| --- | ---: |
+| Cohort outcomes | 1,006 |
+| Final objects built and stock-load attempted | 790 |
+| Stock admitted / reloaded / published / bound | 22 / 22 / 22 / 22 |
+| Exercised and clean running | 21 / 21 |
+
+Two complete real four-vCPU,2-GiB KVM guests hold the shared KVM lock;
+QEMU exits0, F_GUEST_END present, console recovery empty. BusyBox stdout
+matches native; first divergence-1; compiled calls4,805, counted native
+fallbacksZERO. Every admitted function is bound together; no second route
+object or signature-based selection. Only tracefs_d_revalidate is uncalled.
+Counters include background/control. Native imports, private exports and
+executed-call share are unmeasured; equality is a workload check rather than
+a general semantic or rollback proof. Arena compat isolates, not verifies.
+
+| Admitted root | Compiled calls | Counted fallback |
+| --- | ---: | ---: |
+| `__accumulate_pelt_segments` | 14 | 0 |
+| `__x64_sys_rseq` | 4 | 0 |
+| `arch_cpu_idle_exit` | 88 | 0 |
+| `choose_idle_cpu` | 23 | 0 |
+| `choose_new_asid` | 65 | 0 |
+| `d_op_flags` | 4 | 0 |
+| `fault_in_kernel_space` | 229 | 0 |
+| `inode_just_drop` | 4 | 0 |
+| `io_serial_in` | 548 | 0 |
+| `io_serial_out` | 2971 | 0 |
+| `irq_fpu_usable` | 1 | 0 |
+| `is_mergeable_anon_vma` | 5 | 0 |
+| `kernfs_active` | 32 | 0 |
+| `mm_free_global_asid` | 6 | 0 |
+| `name_to_int` | 2 | 0 |
+| `rcu_is_cpu_rrupt_from_idle` | 577 | 0 |
+| `reusable_anon_vma` | 14 | 0 |
+| `sigaction_compat_abi` | 19 | 0 |
+| `special_mapping_close` | 18 | 0 |
+| `timestamp_truncate` | 52 | 0 |
+| `tracefs_d_revalidate` | 0 | 0 |
+| `vruntime_eligible` | 129 | 0 |
+
+First stages:load768/codegen137/entry64/extract11/lower4/running21/workload1.
+No link/open/resolve/bind rejection. Leading stock classes: native permission
+234, typed container120, scalar dereference76, store at log end75 and atomic
+at log end44. The latter endpoints lack a complete explanatory diagnostic;
+the current reporter distinguishes them from missing exits. Its category
+change is not a verifier improvement. Codegen:call-argument limit38, unlifted
+register/token28, stack22. Nonstruct pointer-result entry barrier26 remains.
+Permission hubs:kmem_cache_alloc_noprof11,_raw_spin_lock_irqsave7,
+__alloc_frozen_pages_noprof5,crng_make_state4. Full classes/roots/hubs in raw.
+
+Previous complete992/c850 recipe:768/22/21. New1006/6531 recipe:790/22/21.
+Movement **compiled+22/admitted+0/composed+0**; the admitted name set is
+unchanged. Cohort,image and compiler recipe changed together; these are
+nominal count changes, not an isolated attribution to any individual pass.
+The source cohort, actual native/BTF image and runtime addresses match this
+new run; M2's earlier same-object minimal-image projection is not substituted
+for the fresh build.
+
+Matching native variant (read-only reuse):
+`/workspaces/canonical/20261006-6531fb1b5/unified-db39f5fc/`.
+Image SHA256 `f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4`.
+Includes image/ELF/map/config, producer commands and generated import/context
+inputs; arch/x86/boot/bzImage links to the retained image for --native-build.
+The actual executed variant differs from the source pin's minimal image.
+One R Kbuild remains at .build/r-current-round/native/kernel-build.
+Final objects retained verbatim in .build/r-current-round/unified/objects.tar.gz;
+compressed cuts in units.tar.gz, small cut tables directly available. Restore
+the cuts before --reuse-extraction; --reuse-build restores objects normally.
+
+Raw `results/r-unified-6531-20261006.tar.gz`:full compiler entry reports,
+stock failures, per-root counters, both guest commands/consoles, all stage
+tables and producer recipe. Large image/IR files remain outside results.
+Initial missing-header failures are retained; the fixed snapshot builds all18
+C++ passes/tools, including route_debug.h and both koperation_result.h layouts.
+The observed empty parent log during long work is addressed by START/DONE
+phase messages. Recorded compiler_revision labels completed-build reports,
+including reuse, even after a shared SDK directory changes;4 host resume
+diagnostics pass. Earlier22 input/lock/guest diagnostics also pass.
+
+Next round: consume largest native-permission improvements (U's landed
+pure-intrinsic contracts postdate this frozen recipe), plus S's aggregate NULL
+mapping. Rebuild real final forms against the matching native authority and
+repeat all-object stock loads/all-admission composition. This round ends21.
+
+Archive validation: 35610 payloads, 23127786 bytes,
+SHA256 `d4d8a6417e2fbe2291fc08a70a920aceae180fb09ef01fac4d317abd0802bf63`. All790 object members and every cut member
+were checked before expanded copies were retired. Completed native warning
+logs are compressed; expanded raw results removed. Retained object archive
+200,836,147 bytes; cut archive1,733,965,906 bytes.

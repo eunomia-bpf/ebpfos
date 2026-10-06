@@ -1,40 +1,40 @@
 # Lane R status
 
-- C++ LLVM/libbpf produces code; Python orchestration/reports/tests only.
-  No deleted generators, source/IR regex, kernel/verifier changes or budgets.
-- Latest complete R round: matching c850992 roots /106,859 events,
-  kernelc850dcfc0/Linux7.1.8/LLVM18.1.3; frozen C++4b8b168e.
-  Native /workspaces/canonical/20261006-c850dcfc0/unified-4b8b168e/.
-  Image SHA45921f40df156573e8299f4c3b81ba141231c668b97e2c9bfb32758405a2e13d.
-- Reused all768 emitted objects; every one freshly stock-load attempted.
-  Admitted/reloaded/published/bound22; exercised/clean21/21.
-  Compiled calls4,996; counted native fallbacksZERO; BusyBox stdout identical.
-  Divergence-1; both QEMU exits0, F_GUEST_END, console recovery empty.
-  Real four-vCPU/2GiB guests under shared KVM lock; build locks retained.
-- tracefs_d_revalidate uncalled, excluded from21.
-  Calls include background/control; imports/private exports/share unmeasured.
+- Unified C++ LLVM/libbpf produces code; Python orchestration/reports/tests.
+  No deleted generators, source/IR regex, verifier change/budget or ELF repair.
+- Current matching pin:1,006 roots /106,793 events, kernel6531fb1b5,
+  Linux7.1.8/LLVM18.1.3; frozen C++db39f5fc, native metadata498d8caf.
+- Fresh real-entry build790; every object stock-load attempted on matching
+  composed variant; admitted/reloaded/published/bound22/22/22/22.
+  Exercised/clean running21/21; compiled calls4,805; counted fallbacksZERO.
+  BusyBox stdout identical; first divergence-1; both QEMU exits0,
+  F_GUEST_END present; no console recovery; real four-vCPU/2GiB locked guests.
+- Only tracefs_d_revalidate uncalled, excluded from21.
+  Counters include background/control; imports/private exports/share unknown.
   Workload equality is not a general semantic or rollback proof.
-- Paired prior R768/22/20 ->768/22/21: compiled0/admitted0/bound0/clean+1.
-  kernfs_active called again; unchanged bodies/verdicts; compiler credit0.
-  Paired M2 source768/22/21 ->same counts; no admission gain claimed.
-- First stages:load746/codegen145/entry65/extract11/lower3/running21/workload1.
-  No link/open/resolve/bind rejection in this matching batch.
-  Largest classes: native permission256, typed container118, terminal
-  instruction118 (incomplete diagnostic), scalar dereference74.
-- Runtime image/ELF/map retained under build lock against producer reuse.
-  Owned source fixture replaced after snapshot; complete KVM control passes.
-  Initial S route_debug.h snapshot omission fixed; all18 C++ passes build.
-  Twenty-two host diagnostics pass; snapshot integration compiler credit0.
-- Raw results/r-runtime-image-snapshot-20261006.tar.gz; per-root counts
-  in NATIVE-COHORT.md;810 payloads checked, expanded evidence/scratch retired.
-  Prior results/r-unified-c850-reuse-20261006.tar.gz retained.
-  Host results/r-compiler-null-snapshot-20261006.tar.gz retained.
-- Retired owned obsolete R260 build and R9ac cut-IR archive (~2GiB);
-  keep shared SDK/native inputs, compressed objects; disk back under80%.
-- New published pin /workspaces/canonical/20261006-6531fb1b5/:
-  1,006 roots /106,793 events; all18 C++db39f5fc passes/tools now built.
-  U/V koperation_result.h frozen in both compiler include layouts.
-  Initial missing-header diagnostics retained; new-pin count unmeasured.
-- R owns next full1006 round: .build/r-current-round + frozen SDK
-  .build/r-current-compiler; native variant/extraction need one producer.
-  Stock-load every final object, compose all admissions, report full stages.
+- Previous complete992/c850:768 built/22 admitted/21 clean.
+  New1006/6531:790/22/21; nominal compiled+22/admitted0/composed0.
+  Cohort/image/recipe change together; no isolated compiler credit claimed.
+  The22 admitted names are unchanged.
+- First stages:load768/codegen137/entry64/extract11/lower4/running21/workload1.
+  No link/open/resolve/bind failure. Native permission234 leads, then
+  typed container120/scalar76/store-end75/atomic-end44 (incomplete reasons).
+  kmem_cache_alloc_noprof11,_raw_spin_lock_irqsave7,__alloc_frozen_pages_noprof5 lead hubs.
+- Matching executed variant (read-only):
+  /workspaces/canonical/20261006-6531fb1b5/unified-db39f5fc/.
+  Image SHA f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4.
+  One owned Kbuild .build/r-current-round/native/kernel-build,locked -j4.
+- Runtime snapshots image/ELF/map before producer reuse; S route_debug.h
+  and U/V koperation_result.h retained in both compiler include layouts.
+  All18 frozen C++ passes/tools build; initial missing-header failures retained.
+  START/DONE parent phase feedback; recorded compiler revision for replay.
+  Four resume diagnostics pass; earlier22 host diagnostics also pass.
+- Raw results/r-unified-6531-20261006.tar.gz; every-root results/counters
+  in NATIVE-COHORT.md;35,610 raw payloads and790 objects checked.
+  Expanded raw/cuts/objects retired; compressed inputs outside results.
+  Image/IR outside results; prior owned R260/oldR9ac cut IR retired.
+- Snapshot control raw results/r-runtime-image-snapshot-20261006.tar.gz:
+  unchanged768/22/21; copied image survives source replacement; credit0.
+- Next: largest native-permission class, using U's new pure contracts;
+  S aggregate NULL mapping also postdates this recipe. Rebuild final forms,
+  repeat all stock admission and all-admission composition. End count21.
