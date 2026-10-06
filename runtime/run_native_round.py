@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import sys
 
-from unified_cohort import prepare_abi, require_guest
+from unified_cohort import prepare_abi, require_guest, table
 from completed_logs import compress_completed_logs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +24,14 @@ def summarize_round(admission, composition, report):
             'native_imports': report['native_imports']}
 
 
+def require_completed_build(cfg, out):
+    cohort = table(cfg['cohort'])
+    built = table(out / 'build.tsv')
+    if (len(built) != len(cohort) or
+            {row['function'] for row in built} != {row['function'] for row in cohort}):
+        raise ValueError('incomplete build: cannot reuse a partial cohort')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
@@ -33,6 +41,8 @@ def main():
                         help='diagnostic override; default is the recipe\'s C++ BTF tool')
     parser.add_argument('--report-only', action='store_true',
                         help='replay completed guest evidence without rebuilding or booting')
+    parser.add_argument('--reuse-build', type=Path,
+                        help='completed build results to reuse; write fresh guest evidence to --out')
     parser.add_argument('--reuse-native-build', action='store_true',
                         help='resume final-image extraction using this work directory\'s frozen source recipe')
     parser.add_argument('--native-build', type=Path,
@@ -42,24 +52,36 @@ def main():
     parser.add_argument('--provider-coverage', type=Path,
                         help='prior guest verdicts as callee-name hints; rebuild and stock-check current source')
     args = parser.parse_args()
+    if args.reuse_build and (args.report_only or args.reuse_native_build or
+                            args.native_build or args.reuse_extraction or args.provider_coverage):
+        parser.error('--reuse-build uses the recorded build recipe; omit build and report overrides')
     if args.reuse_extraction and not (args.native_build or args.reuse_native_build):
         parser.error('--reuse-extraction requires --native-build or --reuse-native-build')
     work, out = args.work.resolve(), args.out.resolve()
+    if args.reuse_build and args.reuse_build.resolve() == out:
+        parser.error('--reuse-build and --out must differ to retain previous guest evidence')
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     units = work / 'unified'
     units.mkdir(exist_ok=True)
     source_config = work / 'source-config.json'
     config = (out / 'compiler-config.json' if args.report_only else
+              args.reuse_build / 'compiler-config.json' if args.reuse_build else
               source_config if args.reuse_native_build else args.config)
     cfg = json.loads(config.read_text())
+    if args.reuse_build:
+        require_completed_build(cfg, args.reuse_build)
+        shutil.copyfile(config, out / 'compiler-config.json')
+        shutil.copyfile(args.reuse_build / 'build.tsv', out / 'build.tsv')
+        for report in args.reuse_build.glob('*-program-entry.json'):
+            shutil.copyfile(report, out / report.name)
     if args.provider_coverage and not args.report_only:
         cfg = {**cfg, 'provider_coverage': str(args.provider_coverage.resolve())}
     btf_tool = args.btf_tool or cfg.get('btf_tool') or cfg.get('cut_authority')
-    if not args.report_only and not btf_tool:
+    if not args.report_only and not args.reuse_build and not btf_tool:
         parser.error('the recipe needs btf_tool or --btf-tool')
     require_guest(cfg, 'load_command')
-    if not args.report_only and not args.reuse_native_build:
+    if not args.report_only and not args.reuse_build and not args.reuse_native_build:
         cfg = prepare_abi(cfg, units, out)
         source_config.write_text(json.dumps(cfg, indent=2) + '\n')
     compiler = Path(cfg['entry_plugin']).parent
@@ -70,7 +92,7 @@ def main():
         with (out / log).open('w') as stream:
             subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
 
-    if not args.report_only:
+    if not args.report_only and not args.reuse_build:
         include = None
         context_defs = context_ids = None
         if (not args.native_build and cfg.get('cut_authority') and
@@ -130,12 +152,14 @@ def main():
                 shutil.copyfile(units / 'context-defs.inc', context_defs)
                 shutil.copyfile(units / 'context-ids.inc', context_ids)
             build_native()
-        for phase in ('build', 'admit'):
-            run('runtime/unified_cohort.py',
-                ['--config', runtime_config, '--work', units, '--out', out, '--phase', phase],
-                phase + '-driver.log')
-            if phase == 'build':
-                compress_completed_logs(out)
+        run('runtime/unified_cohort.py',
+            ['--config', runtime_config, '--work', units, '--out', out, '--phase', 'build'],
+            'build-driver.log')
+        compress_completed_logs(out)
+    if not args.report_only:
+        run('runtime/unified_cohort.py',
+            ['--config', out / 'compiler-config.json', '--work', units, '--out', out,
+             '--phase', 'admit'], 'admit-driver.log')
     # Admission and composition consume the same objects and actual image.
     effective = json.loads((out / 'compiler-config.json').read_text())
     load = effective['load_command']

@@ -1222,3 +1222,16 @@ object archive and small compiler/native inputs for other lanes. The c850 matchi
 round is still building in M2's active variant; this control is not its result.
 Next consume that completed batch for end-to-end composition rather than
 starting another kernel or compiler build of the same cohort.
+
+## Completed-build resume, 2026-10-06
+
+`--reuse-build <completed-results>` restores orchestration from the recorded
+compiler recipe and every final build outcome, without native/BPF compilation.
+Fresh admission and composition write a separate output, preserving prior
+failed guest diagnostics. The host suite passes21 diagnostics; a live408/992
+partial table and duplicate-root control are rejected before any guest work.
+Raw host diagnostics: `results/r-build-resume-20261006.tar.gz`.
+No new execution is inferred from this host step: latest measured755 built /
+23 admitted /21 clean running is the preceding matching9ac KVM control above;
+compiled/admitted/composed movement from the resume API is unmeasured, not a gain.
+The current matching992 M2 round remains in progress.

@@ -23,7 +23,10 @@
   composed21->21: all deltasZERO. Call-total variation is not a compiler gain.
 - Fixed parent deadline including KVM-lock wait. Driver now owns the QEMU
   deadline after lock acquisition, with one timeout value for both phases.
-  Nineteen host diagnostics pass, including queued real-flock regression.
+  Twenty-one host diagnostics pass, including queued real-flock regression.
+- --reuse-build takes a completed frozen batch into fresh admission/compose
+  output without rebuilding. Partial/duplicate cohorts are rejected; earlier
+  guest diagnostics retained. Live partial992 batch correctly refused.
 - Raw results/r-guest-deadline-20261006.tar.gz. Prior source-context raw,
   objects/units compressed; restored guest/object outputs retired after run.
 - Current published pin:992 roots /106,859 events, c850dcfc0.

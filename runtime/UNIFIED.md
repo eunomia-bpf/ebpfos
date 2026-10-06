@@ -773,6 +773,15 @@ composition. It reuses neither previous admission nor previous BPF objects.
 The authority tool must support the current `--effect-btf` interface. The
 standalone metadata phase is `unified_cohort.py --phase context`.
 
+After compilation completes, `run_native_round.py --reuse-build <build-results>`
+skips native/BPF compilation and metadata generation. It uses that directory's
+recorded compiler recipe, complete cohort table and compiler-emitted entry
+reports, then freshly stock-loads every built object and composes every admission.
+Choose a different `--out` directory to retain the earlier guest diagnostics.
+`--work` still names the original variant, including its objects or object
+archive and cut tables. A partial or duplicate-root build table is rejected;
+it cannot stand in for a completed cohort after a container interruption.
+
 The KVM runner holds `/workspaces/.agent-state/locks/kvm.lock` through
 `flock(2)` during each four-vCPU, 2 GiB guest. The native builder holds
 `kernel-build.lock` across its normal Kbuild commands. These locks interoperate

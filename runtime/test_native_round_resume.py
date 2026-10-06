@@ -11,6 +11,72 @@ import run_native_round as driver
 
 
 class NativeRoundResumeTest(unittest.TestCase):
+    def test_completed_build_is_freshly_admitted_without_compiling_again(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            out = work / 'results'
+            out.mkdir()
+            compiler = work / 'compiler'
+            compiler.mkdir()
+            (compiler / 'revision.txt').write_text('host-diagnostic\n')
+            cohort = work / 'cohort.tsv'
+            cohort.write_text('function\nfirst\nsecond\n')
+            cfg = dict(cohort=str(cohort), canonical_manifest='frozen-manifest',
+                       entry_plugin=str(compiler / 'entry.so'),
+                       load_command=['loader', '--image', 'frozen-image',
+                                     '--libbpf', 'frozen-library'])
+            previous = work / 'previous'
+            previous.mkdir()
+            (previous / 'compiler-config.json').write_text(json.dumps(cfg))
+            (previous / 'build.tsv').write_text('function\tstage\nfirst\tbuilt\nsecond\tcodegen\n')
+            (previous / '1-program-entry.json').write_text('{"first":{"role":1}}')
+            (previous / 'guest.log').write_text('previous failed guest diagnostic\n')
+            commands = []
+
+            def completed(command, **kwargs):
+                commands.append(command)
+                script = Path(command[4]).name
+                if script == 'unified_cohort.py':
+                    self.assertEqual(command[-1], 'admit')
+                    self.assertEqual(command[command.index('--config') + 1],
+                                     str(out / 'compiler-config.json'))
+                    (out / 'load-summary.json').write_text('{"accepted": 1, "load_attempted": 1}')
+                elif script == 'run_unified_load.py':
+                    composed = out / 'composed'
+                    composed.mkdir()
+                    (composed / 'load-summary.json').write_text('{"running": 1}')
+                    self.assertIn('--admitted', command)
+                    self.assertEqual(command[command.index('--image') + 1], 'frozen-image')
+                elif script == 'record-unified-round.py':
+                    report = out / 'report'
+                    report.mkdir()
+                    (report / 'summary.json').write_text(json.dumps(dict(
+                        first_stage_counts=dict(running=1, codegen=1), first_divergence=-1,
+                        trace_calls=None, native_imports=None)))
+                else:
+                    self.fail('reuse compiled again: ' + script)
+                return subprocess.CompletedProcess(command, 0)
+
+            argv = ['native-round', '--config', 'unused.json', '--work', str(work),
+                    '--out', str(out), '--reuse-build', str(previous)]
+            with patch('sys.argv', argv), patch.object(driver.subprocess, 'run',
+                                                       side_effect=completed):
+                driver.main()
+            self.assertEqual(len(commands), 3)
+            self.assertEqual((previous / 'guest.log').read_text(), 'previous failed guest diagnostic\n')
+            self.assertEqual((out / '1-program-entry.json').read_bytes(),
+                             (previous / '1-program-entry.json').read_bytes())
+
+    def test_partial_build_cannot_be_reused_as_a_complete_round(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            cohort = out / 'cohort.tsv'
+            cohort.write_text('function\nfirst\nsecond\n')
+            for rows in ('first\tbuilt\n', 'first\tbuilt\nfirst\tbuilt\n'):
+                (out / 'build.tsv').write_text('function\tstage\n' + rows)
+                with self.assertRaisesRegex(ValueError, 'incomplete build'):
+                    driver.require_completed_build(dict(cohort=cohort), out)
+
     def test_context_only_change_rebuilds_with_both_generated_includes(self):
         self.resume(False)
 
