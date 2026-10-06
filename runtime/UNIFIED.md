@@ -136,6 +136,13 @@ encoder. The recipe records `native_var_plugin` and optional `native_pahole`;
 every native Kbuild invocation uses those selections, overriding inherited
 shared-tool defaults. M2 observed the shared plugin changing between image and
 IR links, so a round must keep its plugin fixed across authority convergence.
+The frozen C++ snapshot also retains `route_debug.h` when that revision contains
+it, carrying S's parameter names and NULL annotations into entry and binding
+passes. Earlier committed recipes remain usable without that header.
+Runtime preparation copies the executable image, ELF/BTF and symbol map into
+`runtime-inputs/native-image/` under the shared build lock, and resolves runtime
+metadata and guest commands from those copies. Reusing a producer's Kbuild
+directory for a repin therefore cannot change an already prepared round.
 Preparation snapshots the pin before compiling tools and prefers its immutable
 cohort copy beside the image. The default native BTF-function inventory comes
 from that same directory and is copied into the recipe. A repin during tool

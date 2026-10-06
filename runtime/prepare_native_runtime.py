@@ -3,10 +3,23 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import subprocess
+from resource_lock import shared_lock
 from unified_cohort import prepare_koperation_data
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def snapshot_native(native, metadata):
+    """Retain the image and metadata before its shared Kbuild directory is reused."""
+    retained = metadata / 'native-image'
+    with shared_lock('kernel-build'):
+        for name in ('arch/x86/boot/bzImage', 'vmlinux', 'System.map'):
+            target = retained / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(native / name, target)
+    return retained
 
 
 def main():
@@ -20,6 +33,7 @@ def main():
     cfg = json.loads(args.config.read_text())
     native, metadata = args.native_build.resolve(), args.metadata.resolve()
     metadata.mkdir(parents=True, exist_ok=True)
+    native = snapshot_native(native, metadata)
     cfg = prepare_koperation_data(cfg, metadata)
     image, btf = native / 'arch/x86/boot/bzImage', native / 'vmlinux'
     addresses = metadata / 'native-addresses.tsv'

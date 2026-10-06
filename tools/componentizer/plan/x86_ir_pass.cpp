@@ -11,6 +11,7 @@
 #include "llvm/IR/Module.h"
 #include "llvm/IR/DataLayout.h"
 #include "llvm/Analysis/ScalarEvolution.h"
+#include "llvm/Analysis/PostDominators.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
 #include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
@@ -681,6 +682,129 @@ static bool liftPushfPopKoperation(CallBase *call, InlineAsm *assembly,
   return true;
 }
 
+// CLI and STI are context transitions, not scalar instructions. Bind only a
+// complete local save/restore region to the stock verifier's IRQ flag token.
+// The source flags must be used solely to restore the original IF bit.
+static bool irqOpcode(CallInst *call, StringRef opcode) {
+  auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
+  if (!assembly || !assembly->hasSideEffects() || !call->arg_empty() ||
+      !call->getType()->isVoidTy()) return false;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type != InlineAsm::isClobber || constraint.Codes.size() != 1)
+      return false;
+    StringRef code = constraint.Codes.front();
+    if (code != "{memory}" && code != "{dirflag}" && code != "{fpsr}" &&
+        code != "{flags}" && code != "{cc}") return false;
+  }
+  std::string expanded;
+  if (!asm_lifter::expand(assembly->getAsmString(), {}, expanded)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  return asm_lifter::parse(expanded, instructions, registers, opcodes, {}, true) &&
+         instructions.size() == 1 && !instructions[0].getFlags() &&
+         !instructions[0].getNumOperands() &&
+         opcodes->getName(instructions[0].getOpcode()) == opcode;
+}
+
+static unsigned liftLocalIrqRegions(Function &function) {
+  struct Region { CallInst *flags, *disable; BranchInst *restore; BasicBlock *join; };
+  SmallVector<Region> regions;
+  DominatorTree dominance(function);
+  PostDominatorTree postDominance(function);
+  for (Instruction &inst : instructions(function)) {
+    auto *flags = dyn_cast<CallInst>(&inst);
+    auto *assembly = flags ? dyn_cast<InlineAsm>(flags->getCalledOperand()) : nullptr;
+    if (!assembly || !matchPushfPopKoperation(flags, assembly) ||
+        !flags->hasOneUse()) continue;
+    auto *disable = dyn_cast_or_null<CallInst>(flags->getNextNonDebugInstruction());
+    if (!irqOpcode(disable, "CLI")) continue;
+    auto *mask = dyn_cast<BinaryOperator>(*flags->user_begin());
+    if (!mask || mask->getOpcode() != Instruction::And || !mask->hasOneUse())
+      continue;
+    Value *other = mask->getOperand(mask->getOperand(0) == flags ? 1 : 0);
+    auto *bit = dyn_cast<ConstantInt>(other);
+    if (!bit || bit->getZExtValue() != 512) continue;
+    auto *condition = dyn_cast<ICmpInst>(*mask->user_begin());
+    if (!condition || !condition->hasOneUse() ||
+        (condition->getPredicate() != ICmpInst::ICMP_EQ &&
+         condition->getPredicate() != ICmpInst::ICMP_NE)) continue;
+    Value *zero = condition->getOperand(condition->getOperand(0) == mask ? 1 : 0);
+    if (!isa<ConstantInt>(zero) || !cast<ConstantInt>(zero)->isZero()) continue;
+    auto *restore = dyn_cast<BranchInst>(*condition->user_begin());
+    if (!restore || !restore->isConditional() ||
+        !dominance.dominates(disable, restore) ||
+        !postDominance.dominates(restore->getParent(), disable->getParent()))
+      continue;
+    unsigned enabled = condition->getPredicate() == ICmpInst::ICMP_NE ? 0 : 1;
+    BasicBlock *enable = restore->getSuccessor(enabled);
+    BasicBlock *join = restore->getSuccessor(1 - enabled);
+    auto *finish = dyn_cast<BranchInst>(enable->getTerminator());
+    if (enable->getSinglePredecessor() != restore->getParent() || !finish ||
+        !finish->isUnconditional() || finish->getSuccessor(0) != join)
+      continue;
+    CallInst *sti = nullptr;
+    bool valid = true;
+    for (Instruction &instruction : *enable) {
+      if (instruction.isDebugOrPseudoInst() || instruction.isTerminator()) continue;
+      auto *call = dyn_cast<CallInst>(&instruction);
+      if (sti || !irqOpcode(call, "STI")) { valid = false; break; }
+      sti = call;
+    }
+    // Deleting the STI edge must not change a result selected at the join.
+    for (PHINode &phi : join->phis()) {
+      int bypass = phi.getBasicBlockIndex(restore->getParent());
+      int enabled = phi.getBasicBlockIndex(enable);
+      valid &= bypass >= 0 && enabled >= 0 &&
+               phi.getIncomingValue(bypass) == phi.getIncomingValue(enabled);
+    }
+    if (valid && sti)
+      regions.push_back({flags, disable, restore, join});
+  }
+  if (regions.empty()) return 0;
+  Module &module = *function.getParent();
+  LLVMContext &context = module.getContext();
+  auto *type = FunctionType::get(Type::getVoidTy(context),
+                                {PointerType::getUnqual(context)}, false);
+  auto save = module.getOrInsertFunction("bpf_local_irq_save", type);
+  auto restore = module.getOrInsertFunction("bpf_local_irq_restore", type);
+  DIBuilder debug(module, true);
+  auto *file = debug.createFile("irq_regions", ".");
+  auto *word = debug.createBasicType("unsigned long", 64, dwarf::DW_ATE_unsigned);
+  auto *prototype = debug.createSubroutineType(debug.getOrCreateTypeArray(
+      {nullptr, debug.createPointerType(word, 64)}));
+  for (FunctionCallee callee : {save, restore}) {
+    auto *declaration = cast<Function>(callee.getCallee());
+    declaration->setSection(".ksyms");
+    if (!declaration->getSubprogram())
+      declaration->setSubprogram(debug.createFunction(file, declaration->getName(),
+          declaration->getName(), file, 0, prototype, 0, DINode::FlagPrototyped,
+          DISubprogram::SPFlagZero));
+  }
+  debug.finalize();
+  for (Region region : regions) {
+    IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+    auto *slot = entry.CreateAlloca(entry.getInt64Ty(), nullptr, "irq.flags");
+    IRBuilder<> begin(region.disable);
+    begin.SetCurrentDebugLocation(region.disable->getDebugLoc());
+    begin.CreateCall(save, {slot});
+    IRBuilder<> end(region.restore);
+    end.SetCurrentDebugLocation(region.restore->getDebugLoc());
+    end.CreateCall(restore, {slot});
+    // With a consumed token the source's IF test is redundant. The stock
+    // restore itself enables interrupts only if this invocation saved IF=1.
+    region.flags->replaceAllUsesWith(ConstantInt::get(region.flags->getType(), 0));
+    region.flags->eraseFromParent();
+    region.disable->eraseFromParent();
+    Value *condition = region.restore->getCondition();
+    end.CreateBr(region.join);
+    region.restore->eraseFromParent();
+    RecursivelyDeleteTriviallyDeadInstructions(condition);
+  }
+  EliminateUnreachableBlocks(function);
+  return regions.size();
+}
+
 // Bind an address-only INVLPG through its MC identity and memory operands.
 // The KOperation proof accepts the original scalar linear address; no host
 // pointer dereference or fabricated BPF pointer is involved.
@@ -1195,6 +1319,9 @@ struct Lower : PassInfoMixin<Lower> {
         F.removeFnAttr(name);
     }
     unsigned changed = source_caller::lower(M), unmapped = 0;
+    if (x86Source)
+      for (Function &function : M)
+        if (!function.isDeclaration()) changed += liftLocalIrqRegions(function);
     unsigned kopBtfId = 0;
     if (const char *id = std::getenv("P_X86_KOP_XADD64_BTF_ID"))
       kopBtfId = std::strtoul(id, nullptr, 10);

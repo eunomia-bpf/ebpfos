@@ -92,6 +92,10 @@ def prepare(args):
     if subprocess.run(['git', 'cat-file', '-e', revision + ':' + graph_header],
                       cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
         copy(graph_header, 'loop_graph_steps.h')
+    debug_header = 'tools/componentizer/function_route/route_debug.h'
+    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + debug_header],
+                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        copy(debug_header, 'route_debug.h')
     section_header = 'tools/componentizer/imports/native_section.h'
     if subprocess.run(['git', 'cat-file', '-e', revision + ':' + section_header],
                       cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:

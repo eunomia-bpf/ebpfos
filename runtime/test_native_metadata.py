@@ -1,13 +1,30 @@
 #!/usr/bin/env python3
 """Check isolation from the shared metadata-tool selection seen by M2."""
 import os
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
 from build_native_cohort import native_metadata_environment
+from prepare_native_runtime import snapshot_native
 
 
 class NativeMetadataTests(unittest.TestCase):
+    def test_runtime_inputs_survive_reuse_of_the_source_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            native = work / 'shared-build'
+            for name in ('arch/x86/boot/bzImage', 'vmlinux', 'System.map'):
+                source = native / name
+                source.parent.mkdir(parents=True, exist_ok=True)
+                source.write_bytes(('original ' + name).encode())
+            retained = snapshot_native(native, work / 'round-metadata')
+            for name in ('arch/x86/boot/bzImage', 'vmlinux', 'System.map'):
+                (native / name).write_bytes(b'next kernel variant')
+                self.assertEqual((retained / name).read_bytes(),
+                                 ('original ' + name).encode())
+
     def test_frozen_recipe_overrides_shared_tools(self):
         cfg = {'native_var_plugin': '/round/native_var_debug.so',
                'native_pahole': '/round/pahole'}

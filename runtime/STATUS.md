@@ -33,6 +33,8 @@
   counters, paired comparison and guest evidence. Large IR/images outside
   results; source M2 raw archived separately, no deleted generator restored.
 - Previous21-count9ac control and resume host diagnostics archived.
-- Next: integrate generic compiler rules against this matching992 baseline;
-  U owns native-import permission, V pointer proof, S slot/fault paths.
-  Rebuild final forms once per round; freshly admit and compose all admissions.
+- Snapshot fix: all18 C++ passes at522f2d52 build with S's route_debug.h;
+  runtime image/ELF/map retained under build lock against producer reuse.
+  Twenty-two host diagnostics pass; main metric gain0 (latest R20).
+  Raw results/r-compiler-null-snapshot-20261006.tar.gz.
+- Next: new6531 pin/final-form rebuild; M2 trace/reload currently in progress.
