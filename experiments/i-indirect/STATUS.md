@@ -1,22 +1,25 @@
 # Indirect-call lane
 
-**Current handoff (2026-10-06):** the global-variable BTF and native-address
-fixes are integrated in M2's matching **c850 /992-function** recipe. The
-latest completed lane full round (step 44, historical 990 cohort) is
-**764 compiled /21 admitted /21 bound /19 clean running**; its missing
-variable and indirect-address link failures are both **zero**. That paired
-step adds no admission or running gain. M2's latest completed separate
-recipe runs **21/990**; the fresh 992-source composition remains pending.
+**Current full matching oracle (2026-10-06): 768 compiled /22 admitted
+/22 bound /21 clean running**, M2 compiler **4b8b168e**, Linux **c850dcfc0**,
+all **992 canonical functions**. BusyBox records **4,973 compiled calls
+/zero fallbacks /identical stdout /first divergence -1**. One binding,
+`tracefs_d_revalidate`, is unexercised and excluded from running.
 
-The current-build **735-completed-case snapshot** emits **556** objects,
-admits **15**, and runs all **15** together in KVM: **4,125 compiled calls /
-zero fallbacks /identical BusyBox output**. All 556 reach the stock verifier;
-open and extern-resolution failures are **zero**. This partial run does not
-replace the full-cohort oracle; details and raw evidence are in step 47.
-The matching runtime BTF has **9,523 VAR /10 DATASEC**; the whole-program
-resolver reports **5,232 resolved /69 source-origin aliases /zero
-unavailable**. The older M2 projected resolve rows are retained objects,
-not failures observed in this matching rebuild.
+The global-variable BTF and source-origin address fixes are integrated.
+All **768** emitted objects reach the stock verifier: **zero ELF-open or
+extern-resolution failures**, including **zero missing variables**. Full
+cohort indirect-address link failures are **zero**. The matching runtime BTF
+has **9,523 VAR /10 DATASEC**; the address resolver reports **5,232 resolved
+/69 aliases /zero unavailable**. Candidate sets remain **217 sites /141
+roots**, sizes **min 0 /median 15 /max 807**. Step 48 records the full
+original-cluster comparison and raw evidence. This supersedes the older
+retained-object projection and the partial snapshot in step 47.
+
+Relative to the previous full 990-source oracle, totals move **compiled +4
+/admitted -1 /clean running +0**. Source/image/recipe differ, so no isolated
+pass gain or regression is attributed. Neither original failure cluster adds
+an admitted or running function after clearing its first barrier.
 
 ## Historical pipeline results
 
@@ -2654,3 +2657,68 @@ Measured movement attributable to this validation-only step: **compiled +0
 /admitted +0 /clean running +0**. The newly measured partial snapshot is
 **556 /15 /15**; it is not paired with the previous full 990-source result
 and does not change its **764 /23 /21** unified oracle.
+
+## Step 48 — confirm both assigned clusters in the full matching round
+
+M2's **4b8b168e** C++ recipe completes every **992** source case against its
+matching **c850dcfc0** instrumented image. Supporting first stages are
+**768 compiled /145 codegen /65 entry /11 extract /three lower**;
+**link failures zero**. Its stock-load guest attempts all 768 exact emitted
+objects and records **22 admitted /746 verifier rejections**, with **zero
+ELF-open, missing-VAR, missing-FUNC or prototype-resolution failures**.
+The assigned resolve cluster is cleared in a full matching-source rebuild,
+not inferred from older object projection or host name coverage.
+
+All **22** admitted objects bind together in the following workload guest.
+**21** execute cleanly, counting **4,973 compiled calls /zero fallbacks**;
+`tracefs_d_revalidate` has zero calls and is excluded. BusyBox stdout equals
+native and **first divergence is -1**. Both four-vCPU/**2-GiB** guests run
+under the shared KVM lock, exit **QEMU0**, have complete end markers and
+require **zero console recovery**. Linux **7.1.8**, LLVM **18.1.3**, and
+the pinned libbpf **v1.8** are the actual tool/runtime identities. Exact
+image SHA remains
+`45921f40df156573e8299f4c3b81ba141231c668b97e2c9bfb32758405a2e13d`.
+
+The original recorded **297 missing-variable roots** join by exact function
+name to **293** current-cohort roots; four are outside this pin. Of those
+293, **288** compile and now stop at verifier load, **four** stop at codegen,
+and **one** stops at lowering. None is newly admitted. Every one of the
+original **44 missing-address roots** remains in the cohort and clears link:
+**19 compile and stop at verifier load /25 stop at codegen**. None is admitted.
+These per-root joins preserve the cohort exclusions; they are not a paired
+single-pass causal comparison.
+
+Native identities are **5,232 resolved /69 source-origin aliases /zero
+unavailable**. Dispatch inventory is **217 sites /141 roots**, sizes **min
+0 /median 15 /max 807**, **15 static-key /97 ops-field /105 type-only**.
+No candidate, key update, native body, verifier rule or budget is changed.
+The largest remaining first cluster is **256 native kfunc permission**,
+followed by **118 container offsets /118 instruction at verifier-log end
+/74 scalar dereferences**. The authority table marks `_raw_spin_lock` as
+`mutable_pointer_needs_effect` and `kmem_cache_alloc_noprof` as
+`pointer_return_needs_lifetime`; their first diagnostics affect **25** and
+**11** roots respectively. They need genuine effect/lifetime contracts,
+not blanket registration to bypass the recorded authority exclusions.
+
+Raw original failure rows, all current verdicts and joined transitions,
+full build/report/configuration, all 768 input hashes, exact 22 admitted
+objects/entry reports, native authority/address/candidate records and both
+guest consoles are archived in
+`results/i-current-cluster-20261006.tar.gz` (**78 hash-verified files /
+4,609,929 compressed bytes**). No extra build or guest duplicates M2's
+completed full round. Product-path Python/regex added or restored: **zero**.
+
+The now-unused owned `.build/i-module-asm` variant is removed after preserving
+its exact historical native image/ELF/map, configurations and runtime metadata
+in `results/i-retired-native-20261006.tar.gz` (**31 hash-verified files /
+58,628,968 compressed bytes**), with a separate SHA256 manifest. This image
+archive preserves the previously cited step-44 native control; compiler
+snapshots and BPF objects were already archived. Current M2 assets are borrowed
+read-only and remain untouched. All completed owned result directories are
+compressed; no owned kernel build remains active.
+
+Measured totals versus the previous completed **764 /23 /21** full oracle:
+**compiled +4 /admitted -1 /clean running +0**, new **768 /22 /21** on a
+different matching cohort/recipe. This validation and cleanup adds **+0 /+0
+/+0** attributable gain. Both assigned first-failure clusters are zero;
+the end-to-end running count remains **21**.
