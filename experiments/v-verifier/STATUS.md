@@ -1,5 +1,22 @@
 # Verifier rejection lane, 2026-10-06
 
+## Enclosing-record reads on 6531 (2026-10-06)
+
+Experimental C++ LLVM/libbpf pass `4273e859` recovers 38 reads in 14 residual
+container roots, including −32 conversions retained only in debug expressions.
+All 47 targets compile; fresh stock KVM loads all 790 objects and remains
+**22 accepted**, classes **126/43/599** (control **135/43/590**). Ten first
+container errors clear; **zero additional functions pass load**. Default
+compiler recipe unchanged. Composition binds 22, exercises/runs **20**,
+1,977 compiled calls, zero fallbacks, native-equal BusyBox output. All admitted
+objects are unchanged control objects. The full form audit and host tests
+pass, including 2,000 native differential inputs. See
+[report](BTF-ENCLOSING-READS.md) and
+[complete table](btf-enclosing-6531-20261006.tsv).
+Raw: `results/v-enclosing-6531-20261006.tar.gz`; parent archive supplies reused
+objects. **End counts: 22 accepted, classes 126/43/599; 20 clean composed;
+V gain 0.**
+
 ## Callable linkage on 6531 (2026-10-06)
 
 `8de8e4de` makes final BTF reflect existing LLVM callable linkage, preserving

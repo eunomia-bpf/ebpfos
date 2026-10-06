@@ -96,8 +96,10 @@ information loss: the source describes `anon_vma_chain` and `mount` enclosing
 records, but the full-graph matcher returns no type because nested source
 graphs are incomplete. Matching complete outer records while permitting
 their nested forward declarations succeeds for both. The `anon_vma_chain`
-conversion retains only `rb_node` with offset -32; the zero-offset `mount`
-view shares the original `vfsmount` SSA value. This is a diagnosis, not a
+conversion retains only `rb_node` with offset -32. The `mount` view shares
+the original `vfsmount` SSA value, but its debug expression carries offset
+-32; the earlier zero-offset description omitted that expression. This
+correction leaves the measured counts unchanged. This is a diagnosis, not a
 landed enclosing-pointer recovery or a new permission. The original null
 tests and failing accesses remain intact. Scalar first failures now total 83.
 
