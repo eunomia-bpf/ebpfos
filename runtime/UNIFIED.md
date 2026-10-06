@@ -182,6 +182,13 @@ include `build.tsv`, `outcomes.tsv`, compiler logs and entry metadata JSON.
 `compiler-config.json` records the effective recipe, including the native ABI
 dictionary produced for that build. Native call-site compilation consumes
 that dictionary and those C++ plugins.
+After a complete native round, the driver archives its cut IR and ELF objects
+as `unified/units.tar.gz` and `unified/objects.tar.gz` in the build directory.
+GNU tar compares the completed archive with the originals before the expanded
+copies are removed. Small cut tables remain available for reporting, and
+`build-retention.json` records the archives. `--reuse-extraction` restores the
+cut before recompilation; the guest loader restores ELF objects before load.
+Report-only and reused-build rounds do not retire the producer's inputs.
 `run_native_round.py --native-build PATH` reuses a matching completed native
 Kbuild image, BTF and symbol map without rebuilding or modifying that directory.
 The producer must use the same frozen kernel source, cohort and native compiler

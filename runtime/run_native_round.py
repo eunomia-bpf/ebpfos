@@ -9,6 +9,7 @@ import sys
 
 from unified_cohort import prepare_abi, require_guest, table
 from completed_logs import compress_completed_logs
+from completed_build import archive_completed_build, restore_completed_cut
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -142,6 +143,8 @@ def main():
                  '--metadata', work / 'runtime-inputs', '--output', runtime_config],
                 'runtime-inputs-driver.log')
             phase = 'context' if args.reuse_extraction else 'extract'
+            if args.reuse_extraction:
+                restore_completed_cut(units)
             run('runtime/unified_cohort.py',
                 ['--config', runtime_config, '--work', units, '--out', out,
                  '--phase', phase], phase + '-driver.log')
@@ -198,6 +201,11 @@ def main():
     summary = summarize_round(admission, composition, report)
     (out / 'round-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)
+    if not args.report_only and not args.reuse_build:
+        print('START completed build retention', flush=True)
+        retained = archive_completed_build(units)
+        (out / 'build-retention.json').write_text(json.dumps(retained, indent=2) + '\n')
+        print('DONE completed build retention', flush=True)
 
 
 if __name__ == '__main__':

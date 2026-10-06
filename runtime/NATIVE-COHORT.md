@@ -1,7 +1,7 @@
 # Generic native cohort owner
 
-Latest measurement: [source context round](#latest-completed-round-source-context-2026-10-06),
-**21 clean running / 23 bound / 21 exercised**, with zero counted fallbacks.
+Latest measurement: [fresh unified 6531 round](#fresh-unified-6531-round-2026-10-06),
+**21 clean running / 22 bound / 21 exercised**, with zero counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -1467,3 +1467,26 @@ SHA256 `d4d8a6417e2fbe2291fc08a70a920aceae180fb09ef01fac4d317abd0802bf63`. All79
 were checked before expanded copies were retired. Completed native warning
 logs are compressed; expanded raw results removed. Retained object archive
 200,836,147 bytes; cut archive1,733,965,906 bytes.
+
+## Automatic completed-build retention (2026-10-06)
+
+The native-round driver now compresses completed cut IR and ELF directories
+after reporting the two complete guests. Archive readback compares the originals
+before removal; cut tables remain for reports, and reused extraction restores
+the archived cut. Failed rounds and report/reused-build runs do not retire input
+directories. This replaces manual cleanup after each round on the shared disk.
+
+Six host diagnostics pass, including failed readback preserving both originals
+and a previous archive. The same helper restored and retired all **790 actual
+ELFs** from the completed 6531 build, with every archive payload compared by
+GNU tar. Its retained object archive is now212,291,977 bytes; ELF bytes are
+unchanged. The existing cut archive was left intact, with only its report tables
+expanded. Raw diagnostics: `results/r-build-retention-20261006.tar.gz`.
+
+No new guest or compiler transformation is claimed for this retention step.
+Latest completed KVM evidence remains `results/r-unified-6531-20261006.tar.gz`:
+**790 built /22 admitted and bound /21 clean running**,4,805 compiled calls,
+zero counted native fallback, identical BusyBox stdout. This change moves
+compiled/admitted/composed counts by **0/0/0**. M2's next full matching 1,006-root
+round is already active with frozen C++8e9a023f, including U's pure import proof
+and S's aggregate NULL mapping; its admission/execution gains remain unmeasured.

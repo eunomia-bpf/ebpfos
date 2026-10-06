@@ -1,5 +1,4 @@
 # Lane R status
-
 - Unified C++ LLVM/libbpf produces code; Python orchestration/reports/tests.
   No deleted generators, source/IR regex, verifier change/budget or ELF repair.
 - Current matching pin:1,006 roots /106,793 events, kernel6531fb1b5,
@@ -28,13 +27,14 @@
   and U/V koperation_result.h retained in both compiler include layouts.
   All18 frozen C++ passes/tools build; initial missing-header failures retained.
   START/DONE parent phase feedback; recorded compiler revision for replay.
-  Four resume diagnostics pass; earlier22 host diagnostics also pass.
+  Automatic archive/readback/retirement; reused extraction restores cut IR.
+  Six retention/resume diagnostics pass;790 actual ELFs compared and retired.
 - Raw results/r-unified-6531-20261006.tar.gz; every-root results/counters
   in NATIVE-COHORT.md;35,610 raw payloads and790 objects checked.
   Expanded raw/cuts/objects retired; compressed inputs outside results.
   Image/IR outside results; prior owned R260/oldR9ac cut IR retired.
 - Snapshot control raw results/r-runtime-image-snapshot-20261006.tar.gz:
   unchanged768/22/21; copied image survives source replacement; credit0.
-- Next: largest native-permission class, using U's new pure contracts;
-  S aggregate NULL mapping also postdates this recipe. Rebuild final forms,
-  repeat all stock admission and all-admission composition. End count21.
+- Retention raw:results/r-build-retention-20261006.tar.gz; metric change0/0/0.
+- M2 owns next full1006/8e9a round already active; U pure contracts and S
+  aggregate NULL mapping included. Replay its completed guests. End count21.
