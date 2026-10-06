@@ -93,10 +93,12 @@ acceptance or composition result is claimed.
 
 The corrected frozen matching form audit reports **791 objects / 2,247
 functions / 791 published exits / 83 KOperation sidecars**. There are zero
-indirect-call forms or reserved-register operands. One private
-`__get_user_pages` terminal is invalid, byte-for-byte the same failure as its
-recorded control. The actual native `bpf_ebpfos_effect_fatal_bug` flags are
-**0**; it receives no `KF_NORETURN` audit exemption. Earlier repairs of the
+indirect-call forms or reserved-register operands. The initial audit reports
+one private `__get_user_pages` terminal, identical to its recorded control.
+**Correction (2026-10-06):** matching actual BTF IDs in the sorted runtime
+registration set finds `KF_NORETURN` on the fatal call. The previous flags-zero
+claim read the stale function-label position and is withdrawn; this terminal
+is valid. See [the actual-image diagnostic](KOPERATION-RESULT-TYPES.md). Earlier repairs of the
 30 targeted original-cohort forms remain at their LLVM IR origins, documented
 in [the origin-repair report](ABI-TYPE-PROPAGATION.md), and the original audit
 was clean. This frozen recipe predates some later repairs.

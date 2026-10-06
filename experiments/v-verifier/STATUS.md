@@ -1,5 +1,38 @@
 # Verifier rejection lane, 2026-10-06
 
+## Native result origins (2026-10-06)
+
+C++ LLVM producers retain native FUNC/VAR result identity; libbpf recovery
+carries complete pointer types through full-width conversions and fields.
+Source commits `b6c94689`, `c03714c4`, `56fe285c`, `db39f5fc` are pushed.
+Four positive origins, fourteen exclusions and all eighteen raw null tests
+pass, including both real emitter paths; existing type/read tests pass.
+
+Fresh paired matching **992-root c850dcfc0** builds both emit **769**; stock
+KVM accepts **22** in both, classes **193/42/512**, with identical verdicts
+and diagnostics. These new rules recover **zero eligible pointer origins**
+in the actual cohort. The existing optional read consumer rewrites 131 reads
+in 51 cuts in both arms. KVM binds 22, exercises/runs **20 clean functions**,
+1,823 compiled calls, zero fallbacks, native-equal BusyBox output: **V gain 0**.
+The original 1,031-root cohort is not rerun; last verified **784/9**, classes
+**24/17/734**. [Report](KOPERATION-RESULT-TYPES.md),
+[all paired rows](koperation-result-types-20261006.tsv).
+
+Both 769-object form audits are clean with the actual registered no-return
+flag. BTF-ID set entries are sorted after resolution: reading a function's
+old label address incorrectly gave flags zero in earlier reports. Actual
+FUNC-ID matching finds `KF_NORETURN` on the fatal call in both this and the
+prior cited runtime image. Prior invalid-terminal/flags-zero claims are
+corrected; admission and composition counts remain unchanged.
+
+Raw: `results/v-koperation-types-20261006.tar.gz`; complete objects, compiler
+snapshots, focused binary IR, raw KVM transcripts and corrected audits.
+All guests use the shared lock and 2 GiB, at most four compiler workers;
+no kernel build/LTO link. Completed build/results are removed after content
+and gzip archive verification.
+**End counts: matching 769/22, (a)/(b)/(c) 193/42/512; 20 clean composed;
+V gain 0. Original last verified 784/9, classes 24/17/734, not rerun.**
+
 ## Native aggregate storage types (2026-10-06)
 
 The C++ LLVM/libbpf pass now recovers physically matching native array/record
@@ -1752,9 +1785,10 @@ matching image admits **21/791**, classes **205/46/519**, with no verdict change
 21 bind, 18 run clean, **6,324 compiled calls / zero fallbacks**, output equal
 to native. None of the admitted objects has a rewritten read. Original
 1,031-cohort exact-object reload remains **9/784**, classes **24/17/734**.
-The original form audit is clean; the older frozen matching recipe retains
-one private invalid terminal also present in its recorded control, with no
-`KF_NORETURN` exemption. See [the report](BTF-STORAGE-READS.md) and
+The original form audit is clean. Correction: the older matching audit
+looked up the fatal-call flags through a stale function label; actual BTF-ID
+matching finds `KF_NORETURN`, so its private terminal is valid. See the
+[native-result report](KOPERATION-RESULT-TYPES.md). See [the report](BTF-STORAGE-READS.md) and
 [complete comparison](btf-storage-reads-20261006.tsv).
 Raw: `results/v-btf-storage-reads-20261006.tar.gz`.
 **End counts: original 9 accepted (24/17/734); frozen matching 21 accepted
@@ -1770,8 +1804,9 @@ runs 19 cleanly, with **5,140 compiled calls / zero fallbacks** and native
 BusyBox equality. Both already-admitted rewritten providers run. The extra
 exercised provider has unchanged executable bytes; **V gain 0**. The initial
 wrong-runtime-address-table variant is excluded and retained as a diagnostic.
-The old recipe's private invalid terminal still matches its control; zero
-new indirect-call forms or reserved-register operands occur. The original
+Correction: actual BTF-ID matching finds `KF_NORETURN` on the old recipe's
+private fatal-call terminal, so it is valid. Zero new indirect-call forms or
+reserved-register operands occur. The original
 1,031 cohort is not rerun and remains last verified **9/784**, **24/17/734**.
 See [the report](BTF-POINTER-READS.md), its native KOperation return-type
 handoff, and [the complete comparison](btf-pointer-reads-20261006.tsv).

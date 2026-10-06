@@ -92,10 +92,13 @@ from the comparison.
 The original form audit is clean: **784 objects / 2,893 functions / 784 published
 exits / 80 KOperation sidecars**. The matching frozen recipe has **791 objects /
 2,247 functions / 791 published exits / 83 sidecars**, with zero callx or
-reserved-register operands, but one private `__get_user_pages` terminal is
-invalid. Its recorded control has the same failure. The actual native ELF
-registers `bpf_ebpfos_effect_fatal_bug` with flags **0**, so this audit does not
-exempt that terminal as `KF_NORETURN`. Earlier current compiler repairs of the
+reserved-register operands. The initial audit reports one private
+`__get_user_pages` terminal, identical to its recorded control.
+**Correction (2026-10-06):** actual BTF-ID matching in the sorted registration
+set finds `KF_NORETURN` on the fatal call. The previous flags-zero claim read
+the stale function-label position and is withdrawn; this terminal is valid.
+See [the actual-image diagnostic](KOPERATION-RESULT-TYPES.md). Earlier current
+compiler repairs of the
 30 targeted invalid forms remain at their LLVM IR origins; this old frozen
 recipe is not claimed to have every later repair.
 
