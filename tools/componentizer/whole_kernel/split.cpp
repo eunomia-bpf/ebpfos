@@ -57,7 +57,8 @@ static cl::opt<std::string> NativeAuthorityReport("native-authority-report", cl:
 static cl::opt<std::string> NonSleepingFunctions("non-sleeping-functions", cl::init(""));
 
 // BTF carries types, not sleepability. Restrict non-sleepable native imports
-// to matching-image bodies with no runtime calls or visible effects.
+// to matching-image bodies with no native calls or visible effects. LLVM's
+// memory and side-effect attributes also prove pure value intrinsics safe.
 static bool pureNativeLeaf(const Function &function) {
   if (function.isDeclaration() || function.isVarArg()) return false;
   for (const Instruction &instruction : instructions(function)) {
@@ -67,7 +68,8 @@ static bool pureNativeLeaf(const Function &function) {
           !(callee->getName().starts_with("llvm.dbg.") ||
             callee->getName().starts_with("llvm.lifetime.") ||
             callee->getName() == "llvm.assume" ||
-            callee->getName() == "llvm.experimental.noalias.scope.decl"))
+            callee->getName() == "llvm.experimental.noalias.scope.decl" ||
+            (call->doesNotAccessMemory() && !call->mayHaveSideEffects())))
         return false;
     }
     if (isa<StoreInst>(instruction) || isa<AtomicRMWInst>(instruction) ||

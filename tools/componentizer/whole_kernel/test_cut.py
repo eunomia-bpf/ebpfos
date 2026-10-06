@@ -440,18 +440,26 @@ int sleep_candidate(int x) { return x + 1; }
 int calls_unknown(int x) { return unknown(x); }
 int reads_volatile(void) { return state; }
 int writes_global(int x) { state = x; return x; }
+int counts_bits(unsigned *x) { return __builtin_popcount(*x); }
+int counts_zeros(unsigned x) { return __builtin_clz(x); }
+unsigned swaps_bytes(unsigned x) { return __builtin_bswap32(x); }
+void traps(void) { __builtin_trap(); }
+unsigned long reads_clock(void) { return __builtin_readcyclecounter(); }
+int reads_atomic(void) { return __atomic_load_n(&state, __ATOMIC_RELAXED); }
 ''')
         run("clang", "-O1", "-g", "-fshort-wchar", "-emit-llvm", "-c",
             source, "-o", ir)
-        addresses.write_text(''.join(
-            name + " ffffffff81001000\n" for name in
-            ("sleep_candidate", "calls_unknown", "reads_volatile", "writes_global")))
-        btf.write_text("sleep_candidate\ncalls_unknown\nreads_volatile\nwrites_global\n")
+        names = ("sleep_candidate", "calls_unknown", "reads_volatile", "writes_global",
+                 "counts_bits", "counts_zeros", "swaps_bytes", "traps", "reads_clock",
+                 "reads_atomic")
+        addresses.write_text(''.join(name + " ffffffff81001000\n" for name in names))
+        btf.write_text(''.join(name + "\n" for name in names))
         proof = out / "non-sleeping.txt"
         run(split, "--input", ir, "--out", out / "non-sleeping-cut",
             "--count=0", "--cut-native-callees", "--native-addresses", addresses,
             "--native-btf-functions", btf, "--non-sleeping-functions", proof)
-        assert proof.read_text().splitlines() == ["sleep_candidate"]
+        assert proof.read_text().splitlines() == [
+            "sleep_candidate", "counts_bits", "counts_zeros", "swaps_bytes"]
         source.write_text('''
 static __attribute__((noinline)) int callback(int x) __asm__("callback.1");
 static __attribute__((noinline)) int callback(int x) { return x + 1; }

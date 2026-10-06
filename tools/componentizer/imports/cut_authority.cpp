@@ -147,8 +147,8 @@ static const char *classify(const struct btf *btf, const struct btf_type *proto,
 			if (!pointee || is_foreign ||
 			    (pointer_rcu && !btf_is_struct(pointee)))
 				return "foreign_pointer";
-			/* The split pass proves this exact native body has no calls,
-			 * stores, atomics or volatile accesses. Only then can a
+			/* The split pass proves this exact native body has no native
+			 * calls, stores, atomics or volatile accesses. Only then can a
 			 * mutable argument be treated as a read-only input. */
 			if (!is_const && !read_only_body)
 				return "mutable_pointer_needs_effect";

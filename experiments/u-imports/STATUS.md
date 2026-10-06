@@ -18,9 +18,7 @@
   next fail typed/trusted arguments; no admission gain is claimed. Raw
   `results/u-common-registration-20261006.tar.gz`; details in
   `REGISTRATION-COMMON.md`.
-- The 19-to-20 composed variation is not attributed to the registration:
-  admitted names are identical, and the original image also ran 20 in an
-  earlier guest. No verifier rule or limit changed.
+- The 19-to-20 running variation is not a registration gain; no limit changed.
 - The C++ provider cut now follows admitted dependencies of selected
   providers, promoting earlier native visits and retaining rejected imports.
   Host traversal-order/rejected-dependency regressions pass.
@@ -32,5 +30,11 @@
   decrease by 54; measured D_L remains unavailable. The deeper rule adds no
   extra edge here; admission gains come from activating provider binding.
   Raw `results/u-provider-bind-20261006.tar.gz`; `PROVIDER-DEPENDENCIES.md`.
-- Next: typed/trusted arguments and native lifetime/effect contracts, then
-  typed container provenance. Newer 992-root canonical counts are separate.
+- Pure value intrinsics now use LLVM effect attributes in the body proof.
+  Current 6531/1,006 host cut: 164->167 eligible native IDs, four edges in
+  three roots; COMMON capacity 77+171=248 within the unchanged 256 bound.
+  Regression passes; `PURE-VALUE-IMPORTS.md`; raw
+  `results/u-intrinsic-authority-20261006.tar.gz`. Guest gain unmeasured.
+- Latest complete canonical oracle remains 768 compiled /22 admitted /
+  21 running on 992 roots; R's matching 1,006-root round is active.
+- Next: R image measurement; native lifetime/effect and container contracts.

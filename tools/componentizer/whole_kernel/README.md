@@ -48,6 +48,11 @@ the final linked importer still needs its own stock-verifier admission.
 The C++ cut authority tool emits the exact-image BTF FUNC inventory with
 `cut-authority --btf-functions vmlinux names.txt`. The Python runner only
 orchestrates that tool; it does not inspect BTF or source text itself.
+The splitter's non-sleeping body inventory excludes native calls, stores,
+atomics and volatile accesses. Pure value intrinsics are admitted using
+LLVM's memory and side-effect attributes; effectful intrinsics stay excluded.
+This body proof supplies the authority generator's read-only argument rule;
+it does not supply a returned pointer's lifetime or a buffer size contract.
 After the C++ authority tool classifies a first cut, a second split may use
 `--native-authority-report report.tsv` directly. A source-backed import that
 the generated kfunc set cannot register stays in the compiled unit; a
