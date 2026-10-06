@@ -34,5 +34,5 @@ Unchanged e8e/5bc objects on the new minimal pin: 839 attempted/25 admitted/107 
 
 Raw pin/control: `results/m2-repin-2d3e88d-20261006.tar.gz`; all 839 cases parsed, QEMU0/F_GUEST_END, recovery[]. Twelve retained assets match the manifest; raw archive compared/read back. Reload now reads the exact ELF archive directly into guest staging; no extra expanded object copy.
 
-Active matching round: frozen C++3206638d plus previous26 admitted-name hints, `results/m2-unified-2d3e88d-3206-20261006/`; fresh baseline/composed count pending. One owned Kbuild tree; shared locks, four workers, guests≤2GiB. [New lane handoff](REPIN.md).
+Active matching round: frozen C++3206638d with U scalar-write contracts plus previous26 admitted-name hints, `results/m2-unified-2d3e88d-3206-20261006/`; SDK preparation passed; authority bootstrap queued on the shared build lock, fresh baseline/composed count pending. One owned Kbuild tree; shared locks, four workers, guests≤2GiB. [New lane handoff](REPIN.md).
 <!-- UNIFIED_ROUND_END -->

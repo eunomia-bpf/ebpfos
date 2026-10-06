@@ -46,6 +46,8 @@ def prepare(args):
                      '--native-var-revision', revision,
                      *(['--pahole', str(encoder)] if encoder.is_file() else []),
                      '--build-cut-authority', '--keep-native-cut',
+                     *(['--argument-write-contracts']
+                       if getattr(args, 'argument_write_contracts', False) else []),
                      '--entry-mode', 'typed-export', '--program-type', 'TRACING',
                      '--jobs', '4']],
         ['round', ['python3', str(ROOT / 'runtime/run_native_round.py'),
@@ -74,4 +76,6 @@ if __name__ == '__main__':
     parser.add_argument('--native-work', type=Path, required=True)
     parser.add_argument('--canonical-manifest', type=Path,
                         default=ROOT / 'experiments/m2-busybox-set/canonical.json')
+    parser.add_argument('--argument-write-contracts', action='store_true',
+                        help='measure U bounded scalar native-import contracts')
     print(json.dumps(prepare(parser.parse_args())))

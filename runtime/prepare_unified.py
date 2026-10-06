@@ -263,6 +263,8 @@ def prepare(args):
         cfg['btf_tool'] = str(authority)
     if args.build_cut_authority:
         cfg.update(cut_authority=str(authority), program_type=program_type)
+        if getattr(args, 'argument_write_contracts', False):
+            cfg['argument_write_contracts'] = True
         if args.keep_native_cut:
             cfg['filter_native_authority'] = False
         if args.field_ownership:
@@ -308,6 +310,8 @@ if __name__ == '__main__':
                         help='typed export with tracing load entry (default), native ABI diagnostic, or narrow scalar slot')
     parser.add_argument('--jobs', type=int, default=4, choices=range(1, 5))
     parser.add_argument('--build-cut-authority', action='store_true')
+    parser.add_argument('--argument-write-contracts', action='store_true',
+                        help='include C++ bounded scalar-store contracts in native authority')
     parser.add_argument('--keep-native-cut', action='store_true',
                         help='emit authority while keeping full-cut units for stock verification')
     parser.add_argument('--build-btf-tools', action='store_true',

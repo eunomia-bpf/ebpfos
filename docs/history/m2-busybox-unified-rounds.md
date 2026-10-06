@@ -3646,3 +3646,17 @@ Raw **results/m2-unified-2d3e88d-3206-20261006/**. One owned Kbuild variant
 .build/m2-canonical-de109/build,shared build/KVM locks,≤4 workers/2GiB guests.
 First fresh baseline and composed counts remain pending. Latest completed
 headline is23/1,020 on e8e;previous cohort is historical,not new-pin evidence.
+
+### U contracts in canonical preparation
+
+Added --argument-write-contracts to runtime/prepare_unified.py and the M2
+preparation wrapper. Actual frozen3206638d SDK preparation succeeds and records
+argument_write_contracts=true; C++ alone derives/emits the contracts. Restarted
+the waiting round before extraction, retaining its earlier phase state.
+Authority bootstrap is queued under the shared kernel-build lock. The running
+job remains results/m2-unified-2d3e88d-3206-20261006/, with all objects checked
+in their real form and accepted objects composed together. No fresh counts yet.
+Latest completed running remains23/1,020 on e8e; new1,012 cohort baseline
+pending. The completed new-pin diagnostic remains839 old objects/25 admissions/
+107 resolution/707 verifier failures,zero missing component_fault.
+Existing preparation regression test passes (1 case); no new test or gate.

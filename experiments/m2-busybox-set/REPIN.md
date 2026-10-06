@@ -38,6 +38,11 @@ Python restoration0/82;arena compat isolates,not verifies.
 
 ## Matching unified round in progress
 
+The preparation CLI now exposes **--argument-write-contracts** for U's C++
+bounded scalar native-import contracts. The canonical SDK preparation succeeded
+and config records argument_write_contracts=true. Authority bootstrap remains
+queued under the shared build lock; no fresh admission or composed result yet.
+
 Frozen C++3206638dcbc0d9df33a1fd5560e020b30b8b494e,previous26 admission
 names as provider hints;fresh code and stock admission for every new root.
 Raw **results/m2-unified-2d3e88d-3206-20261006/**. One owned Kbuild variant
