@@ -36,20 +36,22 @@ migration or a kernel-wide reversible effect ledger.
 
 ### VINO
 
-**Capability, safety and granularity.** VINO admits native extensions using
-software fault isolation and lightweight transactions. Fine-grained extension
-calls are bounded by runtime resource controls; transactions recover from
-misbehaving extensions, including resource hoarding. Its safety basis includes
-runtime enforcement and recovery, rather than static proof of every kernel
-function.
-[Seltzer et al., *Dealing With Disaster: Surviving Misbehaved Kernel Extensions*, OSDI 1996](https://www.usenix.org/conference/osdi-96/dealing-disaster-surviving-misbehaved-kernel-extensions).
+**Capability, safety and granularity.** VINO admits native grafts at
+object/function extension points using software fault isolation and lightweight
+transactions. Permanent kernel-state changes use accessor functions paired
+with undo functions; calls are recorded on a per-transaction undo stack.
+Two-phase locking and resource limits support abort/recovery from misbehaving
+grafts. Safety depends on runtime confinement, mediation and recovery, rather
+than static proof of every kernel function.
+[Seltzer et al., *Dealing With Disaster: Surviving Misbehaved Kernel Extensions*, OSDI 1996](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm).
 
-**Performance and limits.** The authors report protection overhead high
-relative to extension execution, but low relative to the demonstrated benefits
-of specialization. Instrumentation and transaction management remain costs.
-Recovery of a failed extension transaction does not establish arbitrary
-concurrent function/type replacement with migration and effect rebinding.
-[VINO paper, OSDI 1996](https://www.usenix.org/conference/osdi-96/dealing-disaster-surviving-misbehaved-kernel-extensions).
+**Performance and limits.** On a 120 MHz Pentium, the protected read-ahead
+graft takes 107 µs, including 3 µs of SFI overhead (Table 3); SFI adds 187 µs
+to the encryption graft (Table 6). These are historical graft measurements,
+not whole-kernel results. Trusted accessor/undo implementations and supported
+graft points constrain coverage. Transaction abort does not establish
+arbitrary concurrent function/type replacement with persistent effect rebinding.
+[VINO paper, §§3–4, OSDI 1996](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm).
 
 ### Exokernel
 
@@ -363,13 +365,16 @@ live function/type migration.
 source to discover shared fields and synchronization requirements, then
 generates isolation interfaces. It applies analysis to 354 drivers and validates
 isolation for 10. Ixgbe still needs 53 lines of manual interface changes and
-19 driver-code changes. Safety depends on the isolation substrate and correctly
-mediated interfaces, not proof of every driver's internal memory behavior.
+19 lines changed in driver code. Safety depends on the isolation substrate
+and correctly mediated interfaces, not proof of every driver's internal memory behavior.
 [Huang et al., *KSplit: Automating Device Driver Isolation*, OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe).
 
-**Performance and limits.** Field-sensitive synchronization reduces data
-transfer work; domain crossings still consume CPU, including when the measured
-network link saturates (§7). Ambiguous pointers require manual intervention.
+**Performance and limits.** Its isolated-ixgbe Memcached experiment reports
+a 5.4–18.7% performance gap from native with 1–4 single-threaded server
+processes. With 10, both saturate the 10 Gb/s link, but isolation uses more
+CPU (§7, Figure 5).
+Field-sensitive synchronization reduces transfer work; domain crossings remain
+costs. Ambiguous pointers require manual intervention.
 Its field analysis is a relevant precedent for discovering sharing, but driver
 compartment construction does not establish per-function write authority,
 automatic type-version migration or a universal switching ledger.
@@ -641,6 +646,6 @@ identify the closest demonstrated pieces and their scopes.
 | Static safety before execution throughout the kernel, with unchanged stock-verifier rules/budgets (P3, P7) | [PREVAIL, PLDI 2019](https://doi.org/10.1145/3314221.3314590) verifies BPF programs; [Agni, CAV 2023](https://link.springer.com/chapter/10.1007/978-3-031-37709-9_12) checks selected verifier analyses; [CertrBPF, CAV 2022](https://link.springer.com/chapter/10.1007/978-3-031-13188-2_15) verifies a defensive VM; [BCF, SOSP 2025](https://haosun.info/assets/pdf/BCF.pdf) checks refinement proofs. | Stock admission of all automatically compiled kernel code and its contexts. Alternative analysis, verifier augmentation and verified runtime checking establish narrower properties. |
 | Replace any function while preserving whole-call versions, restarting sleeping calls, quiescing callers and rolling back (P5) | [SPIN, SOSP 1995](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf) loads handlers; [Tempo/toolkit, report 1997](https://web.cecs.pdx.edu/~black/publications/97-004.pdf) replugs specialized functions; [sched_ext, Linux 2024](https://docs.kernel.org/6.12/scheduler/sched-ext.html) switches scheduling policy. | One automatic protocol covering arbitrary original kernel functions, in-flight execution/waits and replacement of the switching machinery itself. |
 | Replace any type layout in a coordinated epoch, migrate live objects preserving abstract state, update all layout users and roll back (P5) | [Singularity, OSR 2007](https://pdos.csail.mit.edu/6.828/2008/readings/hunt07singularity.pdf) separates object spaces; [Drawbridge, ASPLOS 2011](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/asplos2011-drawbridge.pdf) migrates instances. | Automatic live shared-kernel type migration with a single version per epoch and coordinated publication of every affected function. |
-| Compile registrations and their inverses into an effect ledger that rebinds callbacks/timers/work/handlers and leaves no retired code references | [VINO, OSDI 1996](https://www.usenix.org/conference/osdi-96/dealing-disaster-surviving-misbehaved-kernel-extensions) recovers transactions; [struct_ops, Linux 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/bpf_struct_ops.c) manages supported registrations. | Automatic, kernel-wide ownership and reversal of persistent effects integrated with function/type epochs; transaction recovery and supported-table lifetimes have narrower scope. |
+| Compile registrations and their inverses into an effect ledger that rebinds callbacks/timers/work/handlers and leaves no retired code references | [VINO, OSDI 1996](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm) records paired accessor/undo calls; [struct_ops, Linux 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/bpf_struct_ops.c) manages supported registrations. | Automatic, kernel-wide ownership and reversal of persistent effects integrated with function/type epochs; transaction-scoped undo does not establish version-lifetime tracking and rebinding after commit. |
 | Publish and retire verified per-application implementation variants inside one live shared Linux-compatible kernel | [Synthesis, Computing Systems 1988](https://www.usenix.org/publications/compsystems/1988/win_pu.pdf) synthesizes operations; [FACE-CHANGE, DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf) switches per-application code views; [Unikraft, EuroSys 2021](https://arxiv.org/abs/2104.12721) builds specialized images. | Specialization together with automatic whole-kernel static verification, arbitrary function/type switching and complete effect cleanup, rather than generated trusted code, restricted views or new images. |
 | Establish near-native performance for that complete kernel and switching protocol (P6) | [LVDs, VEE 2020](https://www.cs.ucr.edu/~trentj/papers/vee20.pdf), [KFlex, SOSP 2024](https://rs3lab.github.io/assets/papers/2024/dwivedi:kflex.pdf) and [bpftime, OSDI 2025](https://www.usenix.org/system/files/osdi25-zheng-yusheng.pdf) quantify scoped costs/benefits. | Same-source native-versus-eBPF whole-kernel measurements with all required guarantees active; published domain/extension/application results cannot establish this target. |
