@@ -72,6 +72,9 @@ def main():
         if (not args.native_build and cfg.get('cut_authority') and
                 cfg.get('program_type') in ('SYSCALL', 'TRACING')):
             include = work / 'authority-bootstrap.inc'
+            if cfg.get('lowering', {}).get('context_pairs') and cfg['program_type'] == 'TRACING':
+                context_defs = work / 'context-bootstrap-defs.inc'
+                context_ids = work / 'context-bootstrap-ids.inc'
             if not args.reuse_native_build:
                 bootstrap = work / 'authority-bootstrap'
                 bootstrap_out = out / 'authority-bootstrap'
@@ -81,9 +84,7 @@ def main():
                 shutil.copyfile(bootstrap / 'native-imports.inc', include)
                 shutil.copyfile(bootstrap / 'native-authority.tsv',
                                 bootstrap_out / 'native-authority.tsv')
-                if cfg.get('lowering', {}).get('context_pairs') and cfg['program_type'] == 'TRACING':
-                    context_defs = work / 'context-bootstrap-defs.inc'
-                    context_ids = work / 'context-bootstrap-ids.inc'
+                if context_defs:
                     shutil.copyfile(bootstrap / 'context-defs.inc', context_defs)
                     shutil.copyfile(bootstrap / 'context-ids.inc', context_ids)
                 shutil.rmtree(bootstrap)
