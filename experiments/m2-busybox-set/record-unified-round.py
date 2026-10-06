@@ -587,7 +587,8 @@ def status_text(summary, revision, raw, existing):
     before = existing.split("<!-- UNIFIED_ROUND_BEGIN -->", 1)[0]
     if summary["running"] is None:
         headline = next((line for line in existing.splitlines()
-                         if line.startswith("**End-to-end running:") and
+                         if line.startswith(("**End-to-end running:",
+                                             "**Latest completed end-to-end running:")) and
                          "not yet measured" not in line),
                         "**End-to-end running: not yet measured.**")
         scope = "Checkpoint; execution unmeasured. Latest completed details are in history."

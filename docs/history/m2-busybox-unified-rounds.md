@@ -3660,3 +3660,15 @@ Latest completed running remains23/1,020 on e8e; new1,012 cohort baseline
 pending. The completed new-pin diagnostic remains839 old objects/25 admissions/
 107 resolution/707 verifier failures,zero missing component_fault.
 Existing preparation regression test passes (1 case); no new test or gate.
+
+### Preserve the completed headline during a re-pin checkpoint
+
+The current STATUS headline labels23/1,020 as the previous e8e cohort. The
+checkpoint reporter recognized only its older headline spelling and replaced
+this measured result with "not yet measured". Reproduced that failure with the
+actual current headline; the generic reporter now retains either spelling and
+its cohort qualifier. All58 host reporting tests pass. Raw before/after output:
+results/m2-unified-2d3e88d-3206-20261006/checkpoint-headline-{before,after}.log.
+This reporting correction changes no compiled/admitted/running count:
+latest completed839/26/23 on1,020/e8e;1,012/2d fresh baseline remains queued.
+Removed Python filesystem snapshot is0/82. No new KVM execution is claimed.

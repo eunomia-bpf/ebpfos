@@ -84,13 +84,16 @@ class UnifiedReportTest(unittest.TestCase):
     def test_published_checkpoint_preserves_completed_execution_headline(self):
         _, summary = REPORT["checkpoint"]([], ["new_root"])
         summary.update(canonical_cohort="new-pin", first_stage_counts={"pending_build": 1})
-        existing = "# Measurement\n\nCanonical new-pin\n\n<!-- UNIFIED_ROUND_BEGIN -->\n" \
-                   "**End-to-end running: 18/991**\n<!-- UNIFIED_ROUND_END -->\nOld details\n"
-        text = REPORT["status_text"](summary, "snapshot", "raw", existing)
-        self.assertIn("**End-to-end running: 18/991**", text)
-        self.assertIn("Checkpoint; execution unmeasured", text)
-        self.assertIn("Latest table: `new-pin`", text)
-        self.assertNotIn("Old details", text)
+        for headline in ("**End-to-end running: 18/991**",
+                         "**Latest completed end-to-end running: 23/1,020 (previous e8e cohort)**"):
+            with self.subTest(headline=headline):
+                existing = "# Measurement\n\nCanonical new-pin\n\n<!-- UNIFIED_ROUND_BEGIN -->\n" \
+                           + headline + "\n<!-- UNIFIED_ROUND_END -->\nOld details\n"
+                text = REPORT["status_text"](summary, "snapshot", "raw", existing)
+                self.assertIn(headline, text)
+                self.assertIn("Checkpoint; execution unmeasured", text)
+                self.assertIn("Latest table: `new-pin`", text)
+                self.assertNotIn("Old details", text)
 
     def test_published_status_keeps_all_stages_under_forty_lines(self):
         _, summary = REPORT["summarize"]([row("running"), row("load_failed")],
