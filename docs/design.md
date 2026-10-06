@@ -25,7 +25,7 @@ the property, the hard part, and the decision that answers it.
 | P2 | **Automatic** | Kernel C was not written for a verifier | Only generic compiler rules keyed by IR, BTF and kernel idioms; no per-function cases, no hand or AI rewriting, no generator scripts on the product path |
 | P3 | **Statically verified** | Kernel idioms the verifier cannot follow (locks, allocation and ownership, lists and container-of, per-CPU, RCU, user copies, tagged pointers, unbounded loops, field writes) | Each idiom is lowered to a form the stock verifier already understands, with a written soundness argument and pilots (`docs/idioms/`); no runtime checks as a path to admission; verifier rules and limits unchanged |
 | P4 | **Semantically equal to the Linux it came from** | Lifted instruction semantics, idiom lowerings, the memory model (atomics, barriers, RCU ordering) | Every lowering preserves the source's observable behavior and ordering; differential tests compare against the same Linux built natively, run separately as an oracle |
-| P5 | **Components: discovered, composed, replaceable at run time** | Shared types across components, live state, many versions | Components by field ownership and ops tables; linking by BTF type and type version; atomic epoch replacement with migration and rollback (below) |
+| P5 | **Components: discovered, composed, safely replaceable at run time** | Shared types across components, live state, many versions, calls and waits in flight, references to old code, switching the components the switch itself uses | Components by field ownership and ops tables; linking by BTF type and type version; the switching rules in "Safety" (verified before switch, abstract state preserved, whole-call epochs, rebound entries, restartable waits, rollback) |
 | P6 | **Performance close to native** | Cross-component calls, lost cross-component inlining, verification and load time at kernel scale, memory | Calls inside a component are direct BPF calls; calls across components are bound at publication to direct calls; inlining and linking happen inside components; verification is per component and cached by content |
 | P7 | **Correct execution contexts** | SMP, preemption, interrupts, softirq, NMI, sleeping rules | Each entry is typed with its context; the verifier's existing context rules (sleepable versus not, IRQ and RCU state, lock state) apply; a component's allowed operations follow from its context type |
 | P8 | **Hardware and bootstrap** | Boot, exception/interrupt/syscall entry, page tables, MMIO, DMA; verifying the verifier | Boot hands off to the eBPF kernel once; entries are KOperations plus compiled code; page-table and device accesses are typed fields and KOperations; the verifier and JIT are themselves compiled components after handoff |
@@ -90,6 +90,50 @@ and each kernel idiom has a lowering whose soundness is argued in
 `docs/idioms/<idiom>.md` and shown on real functions. Pointers that enter a
 component's entry are typed by the entry's context and BTF signature, and the
 callers that supply them are verified components or hardware entries.
+
+## Safety
+
+Safety here means the kernel cannot crash, corrupt memory or hang because of
+any component's code, nor because a component is switched while the system
+runs. Four properties, all established before a component runs:
+
+1. **Memory safety.** Every access stays within a known type and bounds; the
+   stock verifier proves it per component.
+2. **Termination.** Every loop is proven to finish; loops without a provable
+   bound run as bounded steps the runtime re-enters.
+3. **Component boundaries.** A component writes only the fields its
+   component owns; it calls other components only through their typed,
+   declared exports.
+4. **Safe switching of any component at run time.** Replacing component `M`
+   by `M'` (implementing contract `C`, with concrete state `x`, abstraction
+   `\alpha`, migration `\mu`) is admitted only if:
+   - `M'` is verified and links against the current type versions before
+     anything changes;
+   - `\alpha_M(x) = \alpha_{M'}(\mu(x))` at the switch: the migration
+     preserves the abstract state, and the migration itself is a verified,
+     BTF-generated component;
+   - every call runs entirely in the old or entirely in the new version:
+     new calls enter `M'` after the publishing epoch, calls already inside
+     `M` finish there, and `M` is retired only after it has drained;
+   - nothing keeps a raw address of `M`'s code: ops tables, callbacks,
+     timers and work items point to `M`'s published entries, which the
+     switch rebinds, so they follow the new version;
+   - a call that sleeps inside `M` (a wait) resumes at a defined restart
+     point: waits are entry-level restart points, so a long wait does not pin
+     the old version indefinitely;
+   - type layouts change only together with every component compiled against
+     them (one version per type per epoch);
+   - any failure before the epoch commits restores `M` unchanged.
+
+   Components the switch itself relies on (the runtime, the scheduler, the
+   allocator, the verifier and JIT) switch through the same protocol at a
+   quiescent point where the switching code does not depend on the component
+   being replaced; their protocol is designed and tested like any other
+   idiom.
+
+What the verifier does not prove is functional correctness: that the
+compiled kernel behaves like the Linux it came from. That rests on faithful
+lowering (P4) and on differential tests against native Linux run separately.
 
 ### Execution
 
