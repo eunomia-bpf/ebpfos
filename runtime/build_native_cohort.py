@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+from resource_lock import shared_lock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -104,9 +105,10 @@ def main():
                         'KBUILD_VMLINUX_OBJS=built-in.a lib/lib.a arch/x86/lib/lib.a ' +
                         str(owner / 'cohort_bindings.o'), 'bzImage']]
     (out / 'native-build-command.json').write_text(json.dumps(commands, indent=2) + '\n')
-    for index, command in enumerate(commands):
-        with (out / ('native-build-' + str(index) + '.log')).open('w') as log:
-            subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+    with shared_lock('kernel-build'):
+        for index, command in enumerate(commands):
+            with (out / ('native-build-' + str(index) + '.log')).open('w') as log:
+                subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
     print(output / 'arch/x86/boot/bzImage', flush=True)
 
 

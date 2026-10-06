@@ -35,5 +35,6 @@
   archived with payload hashes checked; other lanes' inputs preserved.
 - Raw results/r-unified-636e-providers-20261005.tar.gz contains commands,
   guests, counters, failures, frozen recipe, comparisons and storage checks.
-- Next: native import authority/effects remains the largest failure class.
-  Use latest C++ assembly/import passes and compose all accepted outputs.
+- Memory: shared KVM/Kbuild flock locks; guests now 2 GiB. Host lock
+  exclusion/exception-release test passes. Frozen 981-root round resumed
+  after container interruptions before codegen; no new running count yet.

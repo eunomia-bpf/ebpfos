@@ -11,6 +11,8 @@ import shutil
 import subprocess
 import sys
 
+from resource_lock import shared_lock
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -113,8 +115,9 @@ def main():
                           'init=/init panic=-1 loglevel=4 nokaslr',
                '-nographic', '-no-reboot']
     (out / 'guest-command.json').write_text(json.dumps(command, indent=2) + '\n')
-    with (out / 'guest-wire.log').open('w') as log:
-        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=900)
+    with shared_lock('kvm'):
+        with (out / 'guest-wire.log').open('w') as log:
+            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=900)
     (out / 'qemu-exit.txt').write_text(str(result.returncode) + '\n')
     record_guest(args, rows, built, candidates, work, out)
 
