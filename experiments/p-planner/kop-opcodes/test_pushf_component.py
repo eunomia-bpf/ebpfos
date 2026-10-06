@@ -6,11 +6,8 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / 'runtime'))
-from resource_lock import shared_lock
 
 
 def main():
@@ -65,7 +62,7 @@ def main():
                'console=ttyS0 init=/init panic=-1', '-nographic', '-no-reboot']
     (out / 'commands.json').write_text(json.dumps([compile_command, command], indent=2)+'\n')
     (out / 'image.sha256').write_text(hashlib.file_digest(image.open('rb'), 'sha256').hexdigest()+'\n')
-    with shared_lock('kvm'), (out / 'guest.log').open('w') as log:
+    with (out / 'guest.log').open('w') as log:
         result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
     text = (out / 'guest.log').read_text()
     (out / 'qemu-exit-code.txt').write_text(str(result.returncode)+'\n')
