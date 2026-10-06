@@ -19,6 +19,11 @@
   need a lifetime contract. Calling those opaque effects without a contract
   would lose verifier-visible pairing. The two generated raw-spinlock pairs
   are installed in the current image; their guest effect is pending.
+- The instrumented image dropped the source FUNC effect tags during BTF
+  encoding. C++ now checks the pinned source tags against the runtime BTF
+  prototype and struct layout: final-image pairs **0→2**, four kfunc IDs.
+  Raw `results/u-tagged-btf-fix-20261006.tar.gz`; see
+  `EFFECT-BTF-RECONCILIATION.md`. Admission is still pending.
 - Whole-IR extraction now takes the shared kernel-build lock to prevent
   concurrent memory-heavy splits. The native builder and KVM runner also
   hold their shared locks; guests use 2 GiB and builds use at most four jobs.

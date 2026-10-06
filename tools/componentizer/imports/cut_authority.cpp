@@ -12,6 +12,7 @@
 #include <filesystem>
 #include <fstream>
 #include <map>
+#include <memory>
 #include <set>
 #include <string>
 #include <tuple>
@@ -199,13 +200,15 @@ struct context_effect {
 };
 
 static bool context_pointer(const struct btf *btf, const struct btf_type *function,
-			    const std::string &argument, context_effect *effect)
+			    const std::string &argument, context_effect *effect,
+			    bool require_name = true)
 {
 	const struct btf_type *proto = btf__type_by_id(btf, function->type);
 	bool is_const = false, is_rcu = false, is_foreign = false;
 	if (!proto || !btf_is_func_proto(proto) || proto->type ||
 	    btf_vlen(proto) != 1 ||
-	    argument != btf__name_by_offset(btf, btf_params(proto)[0].name_off))
+	    (require_name &&
+	     argument != btf__name_by_offset(btf, btf_params(proto)[0].name_off)))
 		return false;
 	const struct btf_type *pointer = qualified(btf, btf_params(proto)[0].type,
 						 &is_const, &is_rcu, &is_foreign);
@@ -227,7 +230,7 @@ static bool context_pointer(const struct btf *btf, const struct btf_type *functi
  */
 static int emit_context_pairs(const char *image, const char *bindings_path,
 			      const char *definitions_path, const char *ids_path,
-			      const char *report_path)
+			      const char *report_path, const char *effect_image)
 {
 	std::ifstream bindings(bindings_path);
 	std::string line;
@@ -245,24 +248,48 @@ static int emit_context_pairs(const char *image, const char *bindings_path,
 	if (bindings.bad()) return 1;
 	struct btf *btf = btf__parse_elf(image, NULL);
 	if (libbpf_get_error(btf)) return 1;
-	std::map<std::string, context_effect> acquires, releases;
+	struct btf *effects = effect_image ? btf__parse_elf(effect_image, NULL) : btf;
+	if (libbpf_get_error(effects)) return 1;
+	std::map<std::string, std::vector<const struct btf_type *>> runtime_functions;
 	for (unsigned id = 1; id < btf__type_cnt(btf); ++id) {
-		const struct btf_type *tag = btf__type_by_id(btf, id);
+		const struct btf_type *function = btf__type_by_id(btf, id);
+		if (function && btf_is_func(function))
+			runtime_functions[btf__name_by_offset(btf, function->name_off)].push_back(function);
+	}
+	/* pahole can select an untagged declaration for an instrumented image.
+	 * Its native prototype must still match the tagged source image. */
+	std::unique_ptr<e2::BtfModel> source_model, runtime_model;
+	if (effect_image) {
+		source_model = std::make_unique<e2::BtfModel>(effect_image);
+		runtime_model = std::make_unique<e2::BtfModel>(image);
+	}
+	std::map<std::string, context_effect> acquires, releases;
+	for (unsigned id = 1; id < btf__type_cnt(effects); ++id) {
+		const struct btf_type *tag = btf__type_by_id(effects, id);
 		if (!tag || !btf_is_decl_tag(tag) ||
 		    btf_decl_tag(tag)->component_idx != -1) continue;
-		const char *spelling = btf__name_by_offset(btf, tag->name_off);
+		const char *spelling = btf__name_by_offset(effects, tag->name_off);
 		const char *role = NULL;
 		if (!strncmp(spelling, "context_acquire:", 16))
 			role = "context_acquire:";
 		else if (!strncmp(spelling, "context_release:", 16))
 			role = "context_release:";
 		if (!role) continue;
-		const struct btf_type *function = btf__type_by_id(btf, tag->type);
+		const struct btf_type *function = btf__type_by_id(effects, tag->type);
 		if (!function || !btf_is_func(function)) continue;
-		const char *name = btf__name_by_offset(btf, function->name_off);
+		const char *name = btf__name_by_offset(effects, function->name_off);
 		if (!identifier(name) || !imported.count(name)) continue;
 		context_effect effect = {name, spelling + strlen(role), NULL};
-		if (!context_pointer(btf, function, effect.argument, &effect)) continue;
+		if (!context_pointer(effects, function, effect.argument, &effect)) continue;
+		auto runtime = runtime_functions.find(name);
+		if (runtime == runtime_functions.end() || runtime->second.size() != 1) continue;
+		const struct btf_type *runtime_function = runtime->second.front();
+		context_effect runtime_effect = {name, effect.argument, NULL};
+		if (!context_pointer(btf, runtime_function, effect.argument,
+				     &runtime_effect, false) ||
+		    (effect_image && source_model->shape(function->type) !=
+				    runtime_model->shape(runtime_function->type))) continue;
+		effect.pointee = runtime_effect.pointee;
 		(role[8] == 'a' ? acquires : releases)[name] = effect;
 	}
 	std::ofstream definitions(definitions_path), ids(ids_path), report(report_path);
@@ -283,10 +310,27 @@ static int emit_context_pairs(const char *image, const char *bindings_path,
 		 * pinned kernel's raw spinlock type has non-sleeping operations;
 		 * other annotated context types need a separate sleepability proof. */
 		if (strcmp(type, "raw_spinlock")) continue;
+		if (effect_image) {
+			auto source_layout = source_model->layouts.find(type);
+			auto runtime_layout = runtime_model->layouts.find(type);
+			if (source_layout == source_model->layouts.end() ||
+			    runtime_layout == runtime_model->layouts.end() ||
+			    source_layout->second.size() != 1 ||
+			    runtime_layout->second.size() != 1 ||
+			    source_layout->second.front().version !=
+			    runtime_layout->second.front().version) continue;
+		}
 		std::string getter = "bpf_ebpfos_import_acquire_" + name;
 		std::string putter = "bpf_ebpfos_import_release_" + release_name;
-		definitions << "extern void " << name << "(struct " << type << " *);\n"
-			    << "extern void " << release_name << "(struct " << type << " *);\n"
+		/* The generated TU declares both native functions again. Carry the
+		 * source BTF effect tags onto those declarations so pahole cannot
+		 * choose an untagged declaration for the final FUNC record. */
+		definitions << "extern void " << name << "(struct " << type
+			    << " *) __attribute__((btf_decl_tag(\"context_acquire:"
+			    << acquire.argument << "\")));\n"
+			    << "extern void " << release_name << "(struct " << type
+			    << " *) __attribute__((btf_decl_tag(\"context_release:"
+			    << found->second.argument << "\")));\n"
 			    << "__bpf_kfunc struct " << type << " *" << getter
 			    << "(struct " << type << " *object)\n{\n\t" << name
 			    << "(object);\n\treturn object;\n}\n"
@@ -298,6 +342,7 @@ static int emit_context_pairs(const char *image, const char *bindings_path,
 		++emitted;
 	}
 	fprintf(stderr, "btf_context_pairs=%u\n", emitted);
+	if (effect_image) btf__free(effects);
 	btf__free(btf);
 	return definitions && ids && report ? 0 : 1;
 }
@@ -623,8 +668,10 @@ static int emit_btf_functions(const char *image, const char *path)
 
 int main(int argc, char **argv)
 {
-	if (argc == 7 && !strcmp(argv[1], "--context-pairs"))
-		return emit_context_pairs(argv[2], argv[3], argv[4], argv[5], argv[6]);
+	if ((argc == 7 || (argc == 9 && !strcmp(argv[7], "--effect-btf"))) &&
+	    !strcmp(argv[1], "--context-pairs"))
+		return emit_context_pairs(argv[2], argv[3], argv[4], argv[5], argv[6],
+					  argc == 9 ? argv[8] : NULL);
 	if (argc == 4 && !strcmp(argv[1], "--btf-functions"))
 		return emit_btf_functions(argv[2], argv[3]);
 	if ((argc == 5 || argc == 6) && !strcmp(argv[1], "--provider-targets"))

@@ -198,7 +198,10 @@ def extract(cfg, work, out):
                 execute([cfg['cut_authority'], '--context-pairs',
                          cfg.get('runtime_btf', cfg['btf']), units / 'bindings.tsv',
                          work / 'context-defs.inc', work / 'context-ids.inc',
-                         work / 'context-pairs.tsv'], out / 'context-pairs.log')
+                         work / 'context-pairs.tsv',
+                         *(['--effect-btf', cfg['btf']]
+                           if cfg.get('runtime_btf', cfg['btf']) != cfg['btf'] else [])],
+                        out / 'context-pairs.log')
             if cfg.get('field_ownership'):
                 execute([cfg['cut_authority'], '--field-declarations', cfg.get('runtime_btf', cfg['btf']),
                          units / 'functions.tsv', cfg['field_ownership'],
