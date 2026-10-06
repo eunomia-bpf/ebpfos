@@ -84,54 +84,30 @@ def prepare(args):
     def copy(source, name):
         (build / name).parent.mkdir(parents=True, exist_ok=True)
         (build / name).write_bytes(subprocess.check_output(['git', 'show', revision + ':' + source], cwd=ROOT))
-    for source in ('plan/asm_lifter.h', 'plan/koperation_data.h',
-                   'plan/loop_iterators.h', 'function_route/route_btf.h',
-                   'function_route/route_result_types.h', 'component_link/subprograms.h'):
-        copy('tools/componentizer/' + source, Path(source).name)
-    graph_header = 'tools/componentizer/plan/loop_graph_steps.h'
-    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + graph_header],
-                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-        copy(graph_header, 'loop_graph_steps.h')
-    debug_header = 'tools/componentizer/function_route/route_debug.h'
-    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + debug_header],
-                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-        copy(debug_header, 'route_debug.h')
-    result_header = 'tools/componentizer/plan/koperation_result.h'
-    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + result_header],
-                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-        copy(result_header, 'koperation_result.h')
-        copy(result_header, 'plan/koperation_result.h')
-    section_header = 'tools/componentizer/imports/native_section.h'
-    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + section_header],
-                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-        copy(section_header, 'native_section.h')
-    copy('tools/componentizer/function_route/route_btf.h', 'function_route/route_btf.h')
-    parameter_header = 'tools/componentizer/component_link/parameter_debug.h'
-    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + parameter_header],
-                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-        copy(parameter_header, 'component_link/parameter_debug.h')
-        copy(parameter_header, 'parameter_debug.h')
-    btf_storage_header = 'tools/componentizer/btf_storage_types.h'
-    if subprocess.run(['git', 'cat-file', '-e', revision + ':' + btf_storage_header],
-                      cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-        copy(btf_storage_header, 'btf_storage_types.h')
-    storage_header = 'tools/componentizer/whole_kernel/native_storage_debug.h'
-    # Earlier committed recipes predate this compiler include. Keep them
-    # reproducible without interpreting the contents of any source file.
-    def copy_storage_header(source_revision, destination):
-        result = subprocess.run(['git', 'cat-file', '-e', source_revision + ':' + storage_header],
-                                cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        if result.returncode == 0:
-            (build / destination).parent.mkdir(parents=True, exist_ok=True)
-            (build / destination).write_bytes(subprocess.check_output(
-                ['git', 'show', source_revision + ':' + storage_header], cwd=ROOT))
-    copy_storage_header(revision, 'whole_kernel/native_storage_debug.h')
+    def headers(source_revision, destination):
+        # Preserve relative includes. Flattening subprograms.h broke its
+        # ../debug_linkage.h include; explicit lists also missed new P headers.
+        # Copy committed files only; the C++ preprocessor resolves dependencies.
+        if destination.exists():
+            shutil.rmtree(destination)
+        paths = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only',
+            source_revision, '--', 'tools/componentizer'], cwd=ROOT, text=True).splitlines()
+        for source in paths:
+            if not source.endswith('.h'):
+                continue
+            output = destination / Path(source).relative_to('tools/componentizer')
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_bytes(subprocess.check_output(
+                ['git', 'show', source_revision + ':' + source], cwd=ROOT))
+        return destination
+    compiler_headers = headers(revision, build / 'headers')
     native_revision = subprocess.check_output(['git', 'rev-parse',
         getattr(args, 'native_var_revision', None) or revision], cwd=ROOT, text=True).strip()
     # Keep the subsequent native CPP copy on the same revision even when HEAD
     # advances during the component plugin builds in this shared checkout.
     args.native_var_revision = native_revision
-    copy_storage_header(native_revision, 'native_storage_debug.h')
+    native_headers = (compiler_headers if native_revision == revision else
+                      headers(native_revision, build / 'native-headers'))
     flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
                                      'core', 'passes', 'mc', 'mcparser', 'mcdisassembler',
                                      'object', '--system-libs'], text=True).split()
@@ -143,6 +119,11 @@ def prepare(args):
         if name == 'module_asm' and not module_assembly:
             continue
         copy('tools/componentizer/' + source, name + '.cpp')
+        # Compile from a distinct source directory so stale flattened headers
+        # in a reused build cannot shadow this revision's include tree.
+        cpp = build / 'sources' / source
+        cpp.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(build / (name + '.cpp'), cpp)
         extra = []
         if name.startswith('route_') or name == 'btf_types':
             library = args.libbpf.resolve()
@@ -150,16 +131,23 @@ def prepare(args):
                      '-Wl,-rpath,' + str(library)]
         with (build / (name + '-build.log')).open('w') as log:
             subprocess.run(['nice', '-n', '10', 'clang++', '-O2', '-shared', '-fPIC',
-                            build / (name + '.cpp'), '-o', build / (name + '.so'),
+                            cpp, '-I', compiler_headers / Path(source).parent,
+                            '-I', compiler_headers,
+                            '-o', build / (name + '.so'),
                             *flags, *extra, '-Wl,-z,defs'], stdout=log, stderr=log, check=True)
     # M2 observed the shared metadata plugin changing between native links.
     # Build a private committed copy, like the other production passes.
     (build / 'native_var_debug.cpp').write_bytes(subprocess.check_output(
         ['git', 'show', native_revision + ':tools/componentizer/whole_kernel/native_var_debug.cpp'],
         cwd=ROOT))
+    native_cpp = build / 'sources' / 'whole_kernel/native_var_debug.cpp'
+    native_cpp.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(build / 'native_var_debug.cpp', native_cpp)
     with (build / 'native-var-build.log').open('w') as log:
         subprocess.run(['nice', '-n', '10', 'clang++', '-O2', '-shared', '-fPIC',
-                        build / 'native_var_debug.cpp', '-o', build / 'native_var_debug.so',
+                        native_cpp, '-I', native_headers / 'whole_kernel',
+                        '-I', native_headers,
+                        '-o', build / 'native_var_debug.so',
                         *flags, '-Wl,-z,defs'], stdout=log, stderr=log, check=True)
     (build / 'native-var-revision.txt').write_text(native_revision + '\n')
     plugin = lambda name: str(build / (name + '.so'))

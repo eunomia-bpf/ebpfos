@@ -30,3 +30,11 @@
 - Next: remaining opcode failures and genuine bounded-step admission;
   caller-held resource scopes and writable state need their L1 contracts.
 - Own completed IR copies retired; raw compressed; no removed generators used.
+- Snapshot repair: cold lifter/probe and all18 unified plugins/two metadata
+  tools build; committed header hierarchy replaces fragile flattened lists.
+- Fresh lifters pass90,009 native comparisons. Latest P measured791/22/21;
+  no new cohort execution or gain claimed for this preparation-only repair.
+- Raw results/p-frontier-20261006.tar.gz; SNAPSHOT-HEADERS.md. CX14 includes
+  U exception conventions; sampled SP8 needs native scheduling-thunk ABI.
+- M2 pre-STOS recipe8e9a rerun:790/22/21; no composed-running gain.
+  Raw results/m2-unified-8e9a-20261006/report/summary.json.

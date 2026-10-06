@@ -41,25 +41,26 @@ def command(argv, log, env=None, timeout=120):
             return 124
 
 
+def snapshot_header(revision, source, destination):
+    if subprocess.check_output(
+            ["git", "ls-tree", "--name-only", revision, "--", source], cwd=ROOT).strip():
+        destination.write_bytes(subprocess.check_output(
+            ["git", "show", f"{revision}:{source}"], cwd=ROOT))
+    else:
+        destination.unlink(missing_ok=True)
+
+
 def snapshot_plugin(revision, source, output, log, extra_libraries=()):
     path = output.with_suffix(".cpp")
     path.write_bytes(subprocess.check_output(
         ["git", "show", f"{revision}:{source}"], cwd=ROOT))
     if source == "tools/componentizer/plan/x86_ir_pass.cpp":
-        (output.parent / "asm_lifter.h").write_bytes(subprocess.check_output(
-            ["git", "show", f"{revision}:tools/componentizer/plan/asm_lifter.h"],
-            cwd=ROOT))
         # Reused snapshot directories must take headers from the same revision
         # as the pass, including revisions before C++ KOperation generation.
-        header = "tools/componentizer/plan/koperation_data.h"
-        destination = output.parent / Path(header).name
-        if subprocess.check_output(
-                ["git", "ls-tree", "--name-only", revision, "--", header],
-                cwd=ROOT).strip():
-            destination.write_bytes(subprocess.check_output(
-                ["git", "show", f"{revision}:{header}"], cwd=ROOT))
-        else:
-            destination.unlink(missing_ok=True)
+        for name in ("asm_lifter.h", "asm_string_store.h", "koperation_data.h",
+                     "koperation_result.h"):
+            snapshot_header(revision, "tools/componentizer/plan/" + name,
+                            output.parent / name)
         extra_libraries = (*extra_libraries, "mc", "mcparser")
     flags = subprocess.check_output(
         ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes",
@@ -75,9 +76,9 @@ def snapshot_mc_probe(revision, output, log):
     source.write_bytes(subprocess.check_output(
         ["git", "show", f"{revision}:tools/componentizer/plan/mc_form_probe.cpp"],
         cwd=ROOT))
-    (output.parent / "asm_lifter.h").write_bytes(subprocess.check_output(
-        ["git", "show", f"{revision}:tools/componentizer/plan/asm_lifter.h"],
-        cwd=ROOT))
+    for name in ("asm_lifter.h", "asm_string_store.h"):
+        snapshot_header(revision, "tools/componentizer/plan/" + name,
+                        output.parent / name)
     flags = subprocess.check_output(
         ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "mc",
          "mcparser"], text=True).split()
