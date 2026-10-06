@@ -1,5 +1,24 @@
 # Verifier rejection lane, 2026-10-06
 
+## Inlined parameter container views on 6531 (2026-10-06)
+
+`e0b6ed10` considers an inlined callee's source parameter as a local enclosing
+view, while excluding the definition's own parameters and retaining all native
+layout/embedding checks. Host address/guard/exclusion checks and 2,000 native
+differentials pass. All 41 container targets compile in both paired arms;
+four additional reads change three executables. Two first container errors
+clear, but **zero additional functions pass load or run composed**.
+Stock KVM: **790 built / 22 accepted**, candidate classes **69/45/654**,
+control **71/45/652**; residual container/scalar first failures **39/24**.
+The two mount functions next lack per-CPU provenance/authority; the RCU-table
+function reaches a later container offset. Composition: unchanged **22 bound /
+21 clean running / 4,234 compiled calls / zero fallbacks**, native-equal BusyBox
+output. Both full instruction-form audits are clean. Default recipe unchanged.
+[Report](BTF-INLINED-CONTAINERS.md),
+[complete table](btf-inline-containers-6531-20261006.tsv).
+Raw: `results/v-inline-containers-6531-20261006.tar.gz`.
+**End counts: 22 accepted, classes 69/45/654; 21 clean composed; V gain 0.**
+
 ## Native definition parameters on 6531 (2026-10-06)
 
 `7895b485` preserves native parameter BTF facts across internal return/status
