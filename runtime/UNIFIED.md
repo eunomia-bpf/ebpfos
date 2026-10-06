@@ -781,6 +781,8 @@ Choose a different `--out` directory to retain the earlier guest diagnostics.
 `--work` still names the original variant, including its objects or object
 archive and cut tables. A partial or duplicate-root build table is rejected;
 it cannot stand in for a completed cohort after a container interruption.
+Reused guest scratch lives beside that variant in `reuse-<out-name>/`, so
+retiring the source variant preserves the new guest's initramfs and files.
 
 The KVM runner holds `/workspaces/.agent-state/locks/kvm.lock` through
 `flock(2)` during each four-vCPU, 2 GiB guest. The native builder holds

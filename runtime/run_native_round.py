@@ -64,6 +64,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     units = work / 'unified'
     units.mkdir(exist_ok=True)
+    guest_work = work.parent / ('reuse-' + out.name) if args.reuse_build else work
     source_config = work / 'source-config.json'
     config = (out / 'compiler-config.json' if args.report_only else
               args.reuse_build / 'compiler-config.json' if args.reuse_build else
@@ -71,7 +72,13 @@ def main():
     cfg = json.loads(config.read_text())
     if args.reuse_build:
         require_completed_build(cfg, args.reuse_build)
-        shutil.copyfile(config, out / 'compiler-config.json')
+        # Keep the source round's guest files too. Only the scratch directory
+        # changes; compiled objects, image and entry metadata stay unchanged.
+        cfg = {**cfg, 'load_command': list(cfg['load_command'])}
+        if '--work' in cfg['load_command']:
+            cfg['load_command'][cfg['load_command'].index('--work') + 1] = str(
+                guest_work / 'admission')
+        (out / 'compiler-config.json').write_text(json.dumps(cfg, indent=2) + '\n')
         shutil.copyfile(args.reuse_build / 'build.tsv', out / 'build.tsv')
         for report in args.reuse_build.glob('*-program-entry.json'):
             shutil.copyfile(report, out / report.name)
@@ -167,10 +174,12 @@ def main():
     libbpf = load[load.index('--libbpf') + 1]
     composed = out / 'composed'
     if not args.report_only:
+        composition_work = (guest_work / 'composition'
+                            if args.reuse_build else work / 'composition')
         run('runtime/run_unified_load.py',
             ['--image', image, '--libbpf', libbpf, '--component',
              '--guest-timeout', effective.get('guest_timeout', 900),
-             '--work', work / 'composition', '--build', out / 'build.tsv',
+             '--work', composition_work, '--build', out / 'build.tsv',
              '--out', composed, '--admitted', out / 'stock-loads.tsv',
              '--entry-reports', out], 'composition-driver.log')
     revision = (compiler / 'revision.txt').read_text().strip()

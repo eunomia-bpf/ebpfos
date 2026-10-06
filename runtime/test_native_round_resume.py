@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -13,7 +14,8 @@ import run_native_round as driver
 class NativeRoundResumeTest(unittest.TestCase):
     def test_completed_build_is_freshly_admitted_without_compiling_again(self):
         with tempfile.TemporaryDirectory() as directory:
-            work = Path(directory)
+            work = Path(directory) / 'variant'
+            work.mkdir()
             out = work / 'results'
             out.mkdir()
             compiler = work / 'compiler'
@@ -24,7 +26,7 @@ class NativeRoundResumeTest(unittest.TestCase):
             cfg = dict(cohort=str(cohort), canonical_manifest='frozen-manifest',
                        entry_plugin=str(compiler / 'entry.so'),
                        load_command=['loader', '--image', 'frozen-image',
-                                     '--libbpf', 'frozen-library'])
+                                     '--libbpf', 'frozen-library', '--work', 'source-guest-work'])
             previous = work / 'previous'
             previous.mkdir()
             (previous / 'compiler-config.json').write_text(json.dumps(cfg))
@@ -40,6 +42,10 @@ class NativeRoundResumeTest(unittest.TestCase):
                     self.assertEqual(command[-1], 'admit')
                     self.assertEqual(command[command.index('--config') + 1],
                                      str(out / 'compiler-config.json'))
+                    effective = json.loads((out / 'compiler-config.json').read_text())
+                    load = effective['load_command']
+                    self.assertEqual(load[load.index('--work') + 1],
+                                     str(work.parent / 'reuse-results/admission'))
                     (out / 'load-summary.json').write_text('{"accepted": 1, "load_attempted": 1}')
                 elif script == 'run_unified_load.py':
                     composed = out / 'composed'
@@ -47,6 +53,8 @@ class NativeRoundResumeTest(unittest.TestCase):
                     (composed / 'load-summary.json').write_text('{"running": 1}')
                     self.assertIn('--admitted', command)
                     self.assertEqual(command[command.index('--image') + 1], 'frozen-image')
+                    self.assertEqual(command[command.index('--work') + 1],
+                                     str(work.parent / 'reuse-results/composition'))
                 elif script == 'record-unified-round.py':
                     report = out / 'report'
                     report.mkdir()
@@ -66,6 +74,13 @@ class NativeRoundResumeTest(unittest.TestCase):
             self.assertEqual((previous / 'guest.log').read_text(), 'previous failed guest diagnostic\n')
             self.assertEqual((out / '1-program-entry.json').read_bytes(),
                              (previous / '1-program-entry.json').read_bytes())
+            # The source lane can retire its variant while we retain our
+            # own guest diagnostics and initramfs.
+            scratch = work.parent / 'reuse-results'
+            scratch.mkdir()
+            (scratch / 'initramfs').write_bytes(b'host diagnostic')
+            shutil.rmtree(work)
+            self.assertEqual((scratch / 'initramfs').read_bytes(), b'host diagnostic')
 
     def test_partial_build_cannot_be_reused_as_a_complete_round(self):
         with tempfile.TemporaryDirectory() as directory:

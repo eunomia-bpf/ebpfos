@@ -1235,3 +1235,77 @@ No new execution is inferred from this host step: latest measured755 built /
 23 admitted /21 clean running is the preceding matching9ac KVM control above;
 compiled/admitted/composed movement from the resume API is unmeasured, not a gain.
 The current matching992 M2 round remains in progress.
+
+## Matching c850 completed-build replay, 2026-10-06
+
+M2's matching992-root C++4b8b168e batch completed:768 final objects,
+145 codegen/65 entry/11 extraction/three lowering failures. The source round
+measured22 admissions and bindings,21 clean exercised roots,4,973 calls,
+zero counted native fallbacks and identical BusyBox output. R reused this
+completed batch directly through the new API without native/BPF compilation.
+
+R's fresh real four-vCPU/2GiB KVM result: **768 built objects /768 stock attempts /
+22 admitted /22 reloaded,published,bound /20 exercised and clean running /
+1,871 compiled calls /zero counted native fallbacks /identical BusyBox stdout**.
+Both QEMU exits0,F_GUEST_END present,zero console recovery,divergence-1.
+Build table,image and all stock admission classes match the source round.
+Frozen source kernelc850dcfc0,LLVM18.1.3,native metadata498d8caf;executed image SHA
+`45921f40df156573e8299f4c3b81ba141231c668b97e2c9bfb32758405a2e13d`.
+Native variant retained at `/workspaces/canonical/20261006-c850dcfc0/unified-4b8b168e/`.
+
+| Function | Compiled calls |
+| --- | ---: |
+| `__accumulate_pelt_segments` | 8 |
+| `__x64_sys_rseq` | 4 |
+| `arch_cpu_idle_exit` | 37 |
+| `choose_idle_cpu` | 16 |
+| `choose_new_asid` | 10 |
+| `d_op_flags` | 4 |
+| `fault_in_kernel_space` | 230 |
+| `inode_just_drop` | 4 |
+| `io_serial_in` | 182 |
+| `io_serial_out` | 729 |
+| `irq_fpu_usable` | 2 |
+| `is_mergeable_anon_vma` | 5 |
+| `kernfs_active` | 0 |
+| `mm_free_global_asid` | 5 |
+| `name_to_int` | 2 |
+| `rcu_is_cpu_rrupt_from_idle` | 444 |
+| `reusable_anon_vma` | 14 |
+| `sigaction_compat_abi` | 19 |
+| `special_mapping_close` | 18 |
+| `timestamp_truncate` | 54 |
+| `tracefs_d_revalidate` | 0 |
+| `vruntime_eligible` | 84 |
+
+Every listed root has zero counted fallbacks. `kernfs_active` and
+`tracefs_d_revalidate` are uncalled and excluded from20. `kernfs_active` had32
+calls in the source round; no compiler/body change or causal regression is
+claimed for its zero here. Counters include background/control; native imports,
+private compiled exports and trace call share are unmeasured. This is workload
+stdout equality, not a general semantic or rollback proof.
+
+First stages:load746/codegen145/entry65/extract11/lower3/running20/workload2.
+No link/open/resolve/bind rejection. Largest load classes:native permission256,
+typed container118,terminal instruction118 (incompletely classified),scalar74.
+
+Paired movement: **compiled+0/admitted+0/bound+0/clean running-1**, final768/22/22/20.
+Against R's previous9ac control755/23/21, absolute counts are+13/-1/-1;
+source cohort,image and compiler recipe changed, so these are not isolated
+compiler effects. No admission gain is assigned to the resume API.
+Twenty-one host diagnostics pass. The API gives reused guests separate scratch;
+M2 retired its variant after both R guests completed, revealing that scratch
+inside a source variant is also removed. Scratch now lives beside the variant,
+with a regression checking that source cleanup preserves the guest artifact.
+Earlier raw diagnostics are retained in separate result directories.
+
+Raw `results/r-unified-c850-reuse-20261006.tar.gz`; full verdicts,entry reports,
+paired comparison,commands and both guest consoles. Source comparison tables
+were recovered as data only from `results/m2-unified-c850-20261006.tar.gz`.
+No removed generator was extracted or called. Source native/IR/object archives
+stay outside R results; the source variant's completed scratch was retired by M2.
+Next integrate generic compiler landings on this matching992 baseline and
+freshly load all final forms, then compose all admissions together again.
+
+Archive validation: 813 payloads, 1179604 bytes,
+SHA256 `34f9854bf0d0e8c281841d746e94152f590c32d82223749d9545e2d9d3913fe1`; complete gzip verified before retiring expanded output.
