@@ -165,6 +165,8 @@ static bool lower(CallInst *call) {
        !(global->getValueType()->isPointerTy() || global->getValueType()->isIntegerTy(64)))) return false;
   IRBuilder<> builder(call);
   builder.SetCurrentDebugLocation(call->getDebugLoc());
+  call->getFunction()->setMemoryEffects(call->getFunction()->getMemoryEffects() |
+                                      MemoryEffects::readOnly());
   Value *value = builder.CreateLoad(global->getValueType(), global, "runtime.constant");
   if (shift) {
     value = builder.CreateAnd(builder.CreateZExtOrTrunc(value, builder.getInt32Ty()), builder.getInt32(31));
@@ -189,7 +191,37 @@ static unsigned lower(Module &module) {
       if (auto *call = dyn_cast<CallInst>(&inst))
         if (isa<InlineAsm>(call->getCalledOperand())) calls.push_back(call);
   unsigned count = 0;
-  for (CallInst *call : calls) count += lower(call);
+  std::set<Function *> readers;
+  for (CallInst *call : calls) {
+    Function *function = call->getFunction();
+    if (lower(call)) { ++count; readers.insert(function); }
+  }
+  if (count) {
+    // Previously pure assembly now reads a native global. Widen restrictive
+    // call-site and caller effects as well; leave inference to later passes.
+    // This also covers aliases and indirect calls whose target is unknown.
+    bool changed;
+    do {
+      changed = false;
+      bool indirectReader = llvm::any_of(readers, [](Function *function) {
+        return function->hasAddressTaken();
+      });
+      for (Function &function : module)
+        for (Instruction &inst : instructions(function))
+          if (auto *call = dyn_cast<CallBase>(&inst)) {
+            if (isa<InlineAsm>(call->getCalledOperand())) continue;
+            auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+            if (callee && callee->isIntrinsic()) continue;
+            if ((callee && readers.count(callee)) || (!callee && indirectReader)) {
+              call->setMemoryEffects(call->getMemoryEffects() | MemoryEffects::readOnly());
+              auto before = function.getMemoryEffects();
+              auto after = before | MemoryEffects::readOnly();
+              if (before != after) function.setMemoryEffects(after);
+              changed |= readers.insert(&function).second;
+            }
+          }
+    } while (changed);
+  }
   return count;
 }
 } // namespace runtime_constants

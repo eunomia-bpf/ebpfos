@@ -16,15 +16,24 @@ def fixture(prefix):
     text += '@shift_global = external global i32, section ".data..ro_after_init"\n'
     text += '@pointer_global = external global ptr, section ".data..ro_after_init"\n'
     for bits in (32, 64):
-        text += f'''define i{bits} @{prefix}shift{bits}(i{bits} %x) {{
+        text += f'''define i{bits} @{prefix}shift{bits}(i{bits} %x) memory(none) {{
   %r = call i{bits} asm "{SHIFT}", "=r,0,~{{dirflag}},~{{fpsr}},~{{flags}}"(i{bits} %x)
   ret i{bits} %r
 }}
 '''
     for name, kind in (('pointer', 'ptr'), ('integer_pointer', 'i64')):
-        text += f'''define {kind} @{prefix}{name}() {{
+        text += f'''define {kind} @{prefix}{name}() memory(none) {{
   %r = call {kind} asm "{POINTER}", "=r,i,i,~{{dirflag}},~{{fpsr}},~{{flags}}"(i64 81985529216486895, i64 8)
   ret {kind} %r
+}}
+'''
+    text += f'''define i64 @{prefix}wrapper(i64 %x) memory(none) {{
+  %r = call i64 @{prefix}shift64(i64 %x) memory(none)
+  ret i64 %r
+}}
+define i64 @{prefix}outer(i64 %x) memory(none) {{
+  %r = call i64 @{prefix}wrapper(i64 %x) memory(none)
+  ret i64 %r
 }}
 '''
     return text + '!ebpfos.static.calls = !{}\n'
@@ -99,6 +108,7 @@ def main():
         assert ' asm ' not in lowered
         assert 'load i32, ptr @shift_global' in lowered
         assert 'load ptr, ptr @pointer_global' in lowered
+        assert 'memory(none)' not in lowered # Including both transitive callers and call sites.
         for name in ('native', 'lowered'):
             run('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out/(name+'.ll'), '-o', out/(name+'.o'))
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out/'lowered.ll', '-o', out/'bpf.o')

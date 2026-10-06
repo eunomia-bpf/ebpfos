@@ -2988,7 +2988,10 @@ section and PC-relative patch relocation, and replaces it with a typed load
 of the named LLVM global. This runs before closure extraction, so the global
 participates in the existing native-global import path. Shift lowering
 truncates the operand to 32 bits, masks the loaded count to five bits, and
-zero-extends the result when the original result is 64 bits. No initial
+zero-extends the result when the original result is 64 bits. Introducing a
+global read widens restrictive memory effects on the function, call sites
+and transitive callers; the regression includes two `memory(none)` callers.
+No initial
 placeholder immediate is treated as the running value.
 
 The rule accepts only globals in Linux's `.ro_after_init` storage. It leaves
