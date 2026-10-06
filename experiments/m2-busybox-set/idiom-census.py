@@ -57,12 +57,14 @@ def crosscheck(record, outcome):
             'reason': 'structural family association, not a causal proof'}
 
 
-def greedy(records):
+def greedy(records, covered_by_function=None):
     """Cover observed candidate sets; use bundles so zero single-idiom gains do not stall."""
     eligible = [r for r in records if r['outcome'].get('first_failure_stage') == 'load'
                 and r['idioms']]
-    requirements = {r['function']: frozenset(r['idioms']) for r in eligible}
-    handled, covered, steps = set(), set(), []
+    covered_by_function = covered_by_function or {}
+    requirements = {r['function']: frozenset(r['idioms']) -
+                    set(covered_by_function.get(r['function'], [])) for r in eligible}
+    handled, covered, steps = set(), {name for name, ids in requirements.items() if not ids}, []
     while len(covered) < len(requirements):
         bundles = {ids - handled for name, ids in requirements.items() if name not in covered}
         choices = []
@@ -82,6 +84,26 @@ def greedy(records):
     return steps
 
 
+def design_coverage(records, designs):
+    covered = {}
+    rows = []
+    by_name = {record['function']: record for record in records}
+    for design in designs['designs']:
+        functions = []
+        for name in design['functions']:
+            if name not in by_name:
+                continue
+            functions.append(name)
+            covered.setdefault(name, set()).update(set(design['idioms']) &
+                                                   set(by_name[name]['idioms']))
+        rows.append({**design, 'current_functions': functions})
+    complete = [r['function'] for r in records if r['idioms'] and
+                set(r['idioms']) <= covered.get(r['function'], set())]
+    prior_loads = [r['function'] for r in records if r['function'] in complete and
+                   r['outcome'].get('first_failure_stage') == 'load']
+    return covered, rows, complete, prior_loads
+
+
 def report(census, manifest, names, outcomes, prior, raw):
     by_name = {r['function']: r for r in census['functions']}
     old = {r['function']: r for r in outcomes}
@@ -97,7 +119,9 @@ def report(census, manifest, names, outcomes, prior, raw):
     unknown = [r['function'] for r in records if not r['outcome']]
     supported = Counter(r['crosscheck']['status'] for r in loads)
     classes = Counter((r['outcome']['first_failure'], r['crosscheck']['status']) for r in loads)
-    steps = greedy(records)
+    designs = json.loads(Path(__file__).with_name('design-coverage.json').read_text())
+    covered, design_rows, complete, prior_loads = design_coverage(records, designs)
+    steps = greedy(records, covered)
     summary = {'cohort': manifest['cohort'], 'cohort_functions': len(names),
                'census_functions': len(by_name), 'missing_ir': census['missing'],
                'outcome_cohort': prior['canonical_cohort'], 'outcome_revision': prior['revision'],
@@ -108,6 +132,9 @@ def report(census, manifest, names, outcomes, prior, raw):
                'coverage_model_functions': sum(bool(r['idioms']) for r in loads),
                'coverage_model': 'All observed idioms of a load-rejected function are candidate blockers. No idiom is assumed generally handled. Coverage is not an admission forecast.',
                'latest_completed': {k: prior[k] for k in ['compiler_emitted', 'stock_loaded', 'running']}}
+    summary['proven_design_coverage'] = {'functions': complete,
+                                       'previous_load_rejections': prior_loads}
+    (raw / 'design-coverage.json').write_text(json.dumps(designs, indent=2) + '\n')
     (raw / 'joined-idioms.json').write_text(json.dumps(records, indent=2) + '\n')
     (raw / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     (raw / 'greedy.json').write_text(json.dumps(steps, indent=2) + '\n')
@@ -150,9 +177,16 @@ def report(census, manifest, names, outcomes, prior, raw):
     for failure in sorted({r['outcome']['first_failure'] for r in loads if r['crosscheck']['status'] == 'disagreement'}):
         mismatches = [r['function'] for r in loads if r['outcome']['first_failure'] == failure and r['crosscheck']['status'] == 'disagreement']
         lines.append(f"| `{failure}` | {', '.join('`' + name + '`' for name in mismatches)} |")
-    lines += ['', '## Greedy design coverage', '',
+    lines += ['', '## Designs with completed paired pilots', '',
+        'Coverage is scoped to the source bodies actually admitted and exercised. A narrow read/predicate design does not handle an entire census family. These separate pilot runs do not change the whole-cohort headline.', '',
+        '| Proven subset | Current functions with all observed idioms covered | Scope / evidence |',
+        '| --- | --- | --- |']
+    for design in design_rows:
+        lines.append(f"| {design['design']} | {', '.join('`' + n + '`' for n in design['current_functions'] if n in complete)} | {design['scope']} [{Path(design['evidence']).stem}](../../{design['evidence']}) |")
+    lines += ['', f"Recomputed complete observed-set coverage: **{len(complete)} current functions**, including **{len(prior_loads)} recorded prior load rejections**. The latter are separate pilot outcomes, not a rerun of the whole cohort.", '',
+        *designs['unproven'], '', '## Greedy design coverage', '',
         f"Eligible: **{summary['coverage_model_functions']}** current-name roots with a recorded load rejection and at least one observed idiom. Compilation barriers and unmeasured roots are excluded. Each function requires its entire observed candidate set; no universally handled set is inferred from admitted examples.", '',
-        'Conditional model: **handle idiom set S → N more functions have every recorded candidate idiom handled**. S is the cumulative union of the added idioms through that row. This ranks coverage, **not predicted passes**: missing idioms, authority, signature constraints and other verifier obligations can still block a function. Bundles maximize additional covered functions per added idiom (unit design cost); a real design may cost more. The raw greedy table retains each newly covered function.', '',
+        'Conditional model: **handle idiom set S → N more functions have every recorded candidate idiom handled**. Start with only the scoped pilot coverage above; S is the cumulative union of the added idioms through that row. This ranks coverage, **not predicted passes**: missing idioms, authority, signature constraints and other verifier obligations can still block a function. Bundles maximize additional covered functions per added idiom (unit design cost); a real design may cost more. The raw greedy table retains each newly covered function.', '',
         '| Round | Added idiom set | More functions | Cumulative covered | Covered with first-failure support |',
         '| --- | --- | ---: | ---: | ---: |']
     for index, step in enumerate(steps, 1):

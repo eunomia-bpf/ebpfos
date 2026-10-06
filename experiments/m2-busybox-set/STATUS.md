@@ -32,5 +32,5 @@ First-failure cross-check:339/367 comparable load rejections agree (92.4%);28 di
 
 Value-flow census now excludes select conditions and GEP indexes from allocation ancestry, and select conditions from pointer ancestry. Three fixture false positives reproduced and corrected; full-cohort sets/sinks/greedy unchanged. Native effects retain immediate-body inlined API scopes; no scope pairing or admission inferred.
 
-Next: U/V use the census to select designs and two or three real pilots. Main measured counts unchanged:839 emitted/26 admitted/23 running on previous cohort. Arena compat isolates, not verifies. [Pin handoff](REPIN.md); [history](../../docs/history/m2-busybox-unified-rounds.md).
+Write design: [kernel-writes.md](../../docs/idioms/kernel-writes.md); two field-only source pilots in progress, globals/per-CPU writes unproven. Updated scoped U/V coverage:4 current sets complete,0 prior load rejections; no family-wide claim. Raw `results/m2-write-design-coverage-20261006.tar.gz`; five report tests pass. Main counts unchanged:839 emitted/26 admitted/23 running on previous cohort. Arena compat isolates, not verifies. [Pin handoff](REPIN.md); [history](../../docs/history/m2-busybox-unified-rounds.md).
 <!-- UNIFIED_ROUND_END -->

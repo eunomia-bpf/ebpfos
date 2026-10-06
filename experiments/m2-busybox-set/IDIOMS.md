@@ -4,7 +4,7 @@ Current canonical cohort: **1012 functions**, `20261006-2d3e88d9f`; LLVM 18.1.3,
 
 Latest completed KVM oracle: **23 running /1020**, 839 emitted /26 admitted, `5bc8fbaec7119abf94b4d91239f1aa1e0ae0b846`. Its previous-cohort outcomes join **1008/1012** current names; 4 new roots are unmeasured, 12 old roots excluded. This is a name projection across kernel/cohort changes, not a new admission result.
 
-Raw: `results/m2-idiom-value-flow-20261006.tar.gz` (`census.json`, `joined-idioms.json`, `per-function.tsv`, `greedy.json`, recorded KVM outcomes). The interrupted broad round was stopped for the design phase; no fresh composed count is inferred.
+Raw: `results/m2-write-design-coverage-20261006.tar.gz` (`census.json`, `joined-idioms.json`, `per-function.tsv`, `greedy.json`, recorded KVM outcomes). The interrupted broad round was stopped for the design phase; no fresh composed count is inferred.
 
 ## Detection and limits
 
@@ -93,11 +93,26 @@ All mismatches are retained here. The existing `typed_container_offset` group al
 | `pointer_integer_operation` | `__uart_start`, `inode_wait_for_writeback`, `simple_offset_add` |
 | `typed_container_offset` | `__legitimize_mnt`, `do_dec_rlimit_put_ucounts`, `get_old_pud`, `get_pid_task`, `inc_rlimit_get_ucounts`, `invoke_rcu_core`, `mnt_get_write_access`, `mnt_put_write_access`, `pid_child_should_wake`, `put_pid`, `sched_balance_trigger`, `set_task_cpu`, `set_task_max_allowed_capacity`, `set_tracefs_inode_owner`, `splice_folio_into_pipe`, `tracefs_setattr`, `ttwu_queue_wakelist` |
 
+## Designs with completed paired pilots
+
+Coverage is scoped to the source bodies actually admitted and exercised. A narrow read/predicate design does not handle an entire census family. These separate pilot runs do not change the whole-cohort headline.
+
+| Proven subset | Current functions with all observed idioms covered | Scope / evidence |
+| --- | --- | --- |
+| named current-CPU reads | `irq_fpu_usable`, `rcu_is_cpu_rrupt_from_idle` | Two complete source-body pilots; no writable per-CPU or arbitrary projection claim. [TYPE-IDIOM-PILOTS](../../experiments/v-verifier/TYPE-IDIOM-PILOTS.md) |
+| native-list singularity predicates | `is_mergeable_anon_vma`, `reusable_anon_vma` | Two complete source-body pilots; no traversal, container conversion or writable link claim. [LIST-PREDICATE-PILOTS](../../experiments/v-verifier/LIST-PREDICATE-PILOTS.md) |
+
+Recomputed complete observed-set coverage: **4 current functions**, including **0 recorded prior load rejections**. The latter are separate pilot outcomes, not a rerun of the whole cohort.
+
+U plain-spin guards: 0/2 source pilots admitted; borrowed-pointer trust barrier remains.
+V bitfield reader: one complete pilot, below the paired pilot threshold.
+General RCU, user copies, tagged pointers, container conversion and allocation remain unproven.
+
 ## Greedy design coverage
 
 Eligible: **792** current-name roots with a recorded load rejection and at least one observed idiom. Compilation barriers and unmeasured roots are excluded. Each function requires its entire observed candidate set; no universally handled set is inferred from admitted examples.
 
-Conditional model: **handle idiom set S → N more functions have every recorded candidate idiom handled**. S is the cumulative union of the added idioms through that row. This ranks coverage, **not predicted passes**: missing idioms, authority, signature constraints and other verifier obligations can still block a function. Bundles maximize additional covered functions per added idiom (unit design cost); a real design may cost more. The raw greedy table retains each newly covered function.
+Conditional model: **handle idiom set S → N more functions have every recorded candidate idiom handled**. Start with only the scoped pilot coverage above; S is the cumulative union of the added idioms through that row. This ranks coverage, **not predicted passes**: missing idioms, authority, signature constraints and other verifier obligations can still block a function. Bundles maximize additional covered functions per added idiom (unit design cost); a real design may cost more. The raw greedy table retains each newly covered function.
 
 | Round | Added idiom set | More functions | Cumulative covered | Covered with first-failure support |
 | --- | --- | ---: | ---: | ---: |

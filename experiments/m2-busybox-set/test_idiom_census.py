@@ -39,6 +39,18 @@ class Coverage(unittest.TestCase):
         self.assertEqual(steps[0]['added'], ['lock', 'write'])
         self.assertEqual(steps[0]['more_functions'], 1)
 
+    def test_pilot_coverage_does_not_handle_whole_family(self):
+        records = [root('pilot', ['list']), root('different_list', ['list']),
+                   root('partly_proven', ['list', 'write'])]
+        designs = {'designs': [{'functions': ['pilot', 'partly_proven'], 'idioms': ['list']}]}
+        covered, _, complete, prior_loads = census.design_coverage(records, designs)
+        self.assertEqual(complete, ['pilot'])
+        self.assertEqual(prior_loads, ['pilot'])
+        steps = census.greedy(records, covered)
+        self.assertEqual(sum(step['more_functions'] for step in steps), 2)
+        self.assertEqual(steps[-1]['covered'], 3)
+        self.assertNotIn('pilot', {name for step in steps for name in step['functions']})
+
     def test_permission_requires_exact_native_callee(self):
         outcome = {'first_failure_stage': 'load', 'first_failure': 'native_kfunc_permission',
                    'detail': 'calling kernel function mutex_lock is not allowed'}

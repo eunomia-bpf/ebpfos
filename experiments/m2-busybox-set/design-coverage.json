@@ -1,0 +1,23 @@
+{
+  "designs": [
+    {
+      "design": "named current-CPU reads",
+      "idioms": ["per_cpu"],
+      "functions": ["irq_fpu_usable", "rcu_is_cpu_rrupt_from_idle"],
+      "evidence": "experiments/v-verifier/TYPE-IDIOM-PILOTS.md",
+      "scope": "Two complete source-body pilots; no writable per-CPU or arbitrary projection claim."
+    },
+    {
+      "design": "native-list singularity predicates",
+      "idioms": ["list_or_tree"],
+      "functions": ["is_mergeable_anon_vma", "reusable_anon_vma"],
+      "evidence": "experiments/v-verifier/LIST-PREDICATE-PILOTS.md",
+      "scope": "Two complete source-body pilots; no traversal, container conversion or writable link claim."
+    }
+  ],
+  "unproven": [
+    "U plain-spin guards: 0/2 source pilots admitted; borrowed-pointer trust barrier remains.",
+    "V bitfield reader: one complete pilot, below the paired pilot threshold.",
+    "General RCU, user copies, tagged pointers, container conversion and allocation remain unproven."
+  ]
+}
