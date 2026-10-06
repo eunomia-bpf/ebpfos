@@ -2,6 +2,7 @@
 """Compile normal native entries with the C++ passes; emit no source or IR."""
 import argparse
 import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -70,6 +71,18 @@ def main():
     plugins = [cfg['entry_plugin'], str(Path(cfg['entry_plugin']).parent / 'route_binding.so'),
                str(args.registry_plugin.resolve())]
     flags = ' '.join('-fpass-plugin=' + plugin for plugin in plugins)
+    # These pass inputs are read through the environment, outside clang's
+    # dependency file. Changing a cohort on reused output previously retained
+    # the old binding records. Put their content key in Kbuild's .cmd so the
+    # ordinary command-change rule recompiles the affected native objects.
+    inputs = [cohort, Path(cfg['btf']), Path(cfg['native_abi']),
+              *(Path(plugin) for plugin in plugins)]
+    inputs.extend(path.resolve() for path in
+                  (args.imports_include, args.context_defs, args.context_ids) if path)
+    key = hashlib.sha256()
+    for path in inputs:
+        key.update(hashlib.sha256(path.read_bytes()).digest())
+    flags += ' -DEBPFOS_NATIVE_PASS_INPUTS=' + key.hexdigest()
     env = {**native_metadata_environment(cfg),
            'EBPFOS_ROUTE_EMIT': '1', 'EBPFOS_ROUTE_TYPED_NATIVE': '1',
            'EBPFOS_ROUTE_COHORT': str(cohort), 'EBPFOS_ROUTE_BTF': cfg['btf'],

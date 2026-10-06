@@ -66,3 +66,14 @@ prove the two union/container cases. Results: [pilot status](README.md).
 **Pilot result: 3 built / 1 admitted / 0 running.** The admitted bitfield
 reader is unbound; the union/container cases retain enclosing-access failures.
 No complete union/bitfield pilot has passed.
+
+## First in-place bitfield reader
+
+The same original `tracefs_d_revalidate` body is now freshly admitted and
+bound on an isolated matching-source image. It receives **3,552** compiled
+calls in the focused tracefs workload, with zero fallbacks and native-equal
+output in four-vCPU KVM. The default BusyBox workload leaves it uncalled.
+This is **one** successful bitfield reader, below the required two or three
+real pilots. The two union/container cases remain unproven; there is no
+union pointer, bitfield write or general rollout claim.
+[Execution evidence](../../experiments/v-verifier/LIST-PREDICATE-PILOTS.md).

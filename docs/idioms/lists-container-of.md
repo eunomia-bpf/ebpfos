@@ -34,6 +34,12 @@ Finishing one step is not permission to drop a caller's lock or RCU scope.
 No iteration is silently truncated and no source mutation is moved across
 an iterator advance.
 
+The smaller native-list predicate subset needs no iterator. Preserve
+`list_empty`/`list_is_singular` as the original typed `next`/`prev` loads and
+pointer comparisons against the embedded head. Keep the empty-list branch
+before the singularity comparison and preserve any source `READ_ONCE` load.
+This establishes neither traversal termination nor an enclosing allocation.
+
 ## Compiler and L1
 
 The C++ compiler produces typed addresses, sentinel branches, loop/cursor
@@ -74,3 +80,18 @@ approval.
 **Pilot result: 3 built / 1 admitted / 0 running.** The admitted list
 predicate is not a traversal or enclosing-conversion proof. The complete
 list/container design remains unproven.
+
+## Completed native-list predicate pilots
+
+`is_mergeable_anon_vma` and `reusable_anon_vma` run their original bodies in
+the isolated matching-source 2d3e88d9f image. Both are freshly stock admitted
+and bound. The default BusyBox workload receives **5 / 14** compiled calls;
+the focused split/merge/fork/fault workload receives **425 / 250**, with zero
+fallbacks and native-equal output in four-vCPU KVM. This proves the typed
+native-list predicate subset on two real functions. There is no traversal,
+negative-offset conversion or writable-list proof here.
+
+The [report](../../experiments/v-verifier/LIST-PREDICATE-PILOTS.md) retains
+the initial failed bindings, the generic Kbuild cache repair and both
+workloads. `pid_delete_dentry` and `insert_vmap_area` remain failed container
+diagnostics from the preceding step; their full design is still unproven.

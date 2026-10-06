@@ -39,6 +39,10 @@ def main():
     parser.add_argument('--admitted', type=Path,
                         help='compose every accepted row from a completed matching-source load round')
     parser.add_argument('--entry-reports', type=Path, default=os.environ.get('UNIFIED_ENTRY_REPORTS'))
+    parser.add_argument('--workload-script', type=Path,
+                        help='shell workload run identically before and after composition')
+    parser.add_argument('--guest-program', type=Path, action='append', default=[],
+                        help='static workload executable copied into /bin (repeatable)')
     args = parser.parse_args()
     if args.build is None or args.out is None:
         parser.error('--build and --out (or unified environment) are required')
@@ -83,6 +87,13 @@ def main():
     shutil.copy2('/bin/busybox', root / 'bin/busybox')
     (root / 'bin/sh').symlink_to('busybox')
     (root / 'hello').write_text('hello from the initramfs\n')
+    if args.workload_script:
+        shutil.copy2(args.workload_script, root / 'workload')
+        shutil.copy2(args.workload_script, out / 'workload.sh')
+    for program in args.guest_program:
+        target = root / 'bin' / program.name
+        shutil.copy2(program, target)
+        target.chmod(0o755)
     if args.component:
         (root / 'component-load').touch()
     shutil.copy2(ROOT / 'runtime/unified-load-init.sh', root / 'init')

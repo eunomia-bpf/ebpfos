@@ -1,5 +1,9 @@
 # Type idiom designs and first pilots, 2026-10-06
 
+The [second pilot step](LIST-PREDICATE-PILOTS.md) subsequently proves two
+native-list predicates in place and exercises the bitfield reader. Counts
+below are the retained first-step results.
+
 Design step `4d4a6c11` writes the six [type idiom designs](../../docs/idioms/README.md).
 Broad error-message retries are stopped. An unverified scalar-union draft was
 reverted, its two untracked fixtures removed, and the old owned 6531 build

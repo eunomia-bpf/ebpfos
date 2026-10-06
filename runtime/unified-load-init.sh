@@ -8,7 +8,7 @@ echo F_GUEST_BEGIN
 busybox uname -a
 busybox dmesg | busybox grep 'smp: Brought up'
 if [ -e /component-load ]; then export E1_COMPONENT=1; fi
-busybox sh -c 'echo EBPFOS | busybox cat; busybox cat /hello' > /tmp/native.out
+busybox sh -c 'echo EBPFOS | busybox cat; busybox cat /hello' > /tmp/load-control-before.out
 native_status=$?
 if busybox grep -q ' ebpfos_component_typed_enter$' /proc/kallsyms; then
     echo UNIFIED_TYPED_LEASE present
@@ -32,9 +32,9 @@ done < /cases
 fi
 # This load-only runner installs no native bindings. This control is useful
 # output evidence but establishes no execution of the admitted exports.
-busybox sh -c 'echo EBPFOS | busybox cat; busybox cat /hello' > /tmp/after.out
+busybox sh -c 'echo EBPFOS | busybox cat; busybox cat /hello' > /tmp/load-control-after.out
 after_status=$?
-busybox cmp /tmp/native.out /tmp/after.out
+busybox cmp /tmp/load-control-before.out /tmp/load-control-after.out
 equal_status=$?
 echo "UNIFIED_NATIVE_CONTROL before=$native_status after=$after_status equality=$equal_status bound=0"
 echo F_GUEST_END

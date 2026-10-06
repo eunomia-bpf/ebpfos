@@ -1,0 +1,4 @@
+function	idiom	built	accepted	default_calls	focused_calls	running_focused	fallbacks	class	proof_scope
+is_mergeable_anon_vma	lists-container-of	1	1	5	425	1	0		native-list predicate only
+reusable_anon_vma	lists-container-of	1	1	14	250	1	0		native-list predicate only
+tracefs_d_revalidate	unions-bitfields	1	1	0	3552	1	0		one bitfield reader; needs second pilot

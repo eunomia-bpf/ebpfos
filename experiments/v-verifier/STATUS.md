@@ -1,5 +1,28 @@
 # Verifier rejection lane, 2026-10-06
 
+## Design phase: native-list predicate pilots (2026-10-06)
+
+`is_mergeable_anon_vma` and `reusable_anon_vma` pass their complete read/list
+predicate pilots: **2 fresh stock admissions / 2 running**, **675 compiled
+calls / zero fallbacks** in the focused workload, native-equal output in
+four-vCPU KVM. The default BusyBox workload also runs both (19 calls).
+`tracefs_d_revalidate` is freshly admitted and receives 3,552 focused calls;
+it stays uncalled in the default workload. One bitfield reader is below the
+paired pilot threshold. Traversal, container conversion, writable lists,
+RCU lifetime, user-copy and tagged/union designs remain unproven.
+
+The first image admits all three but binds zero: Kbuild retained the previous
+cohort because its command did not track LLVM pass inputs read from the
+environment. The generic builder now keys its command on those actual inputs.
+The rebuilt image has the requested records and binds all three fresh objects.
+Optional workload/program inputs enable identical native/composed workloads;
+all failed guests remain reported. Product code stays C++ and the stock
+verifier/classifier is unchanged. [Report](LIST-PREDICATE-PILOTS.md),
+[outcomes](list-predicate-pilots-2d3e88d-20261006.tsv).
+
+**End counts: 3 accepted / 3 running focused / 2 running default;
+classes (a)/(b)/(c) 0/0/0. No whole-cohort gain or broad rollout.**
+
 ## Design phase: first type idiom pilots (2026-10-06)
 
 The broad retry rollout is stopped. `4d4a6c11` writes all six

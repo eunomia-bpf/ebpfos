@@ -119,7 +119,8 @@ int main(int argc, char **argv)
     unsigned long long role;
     char function[128];
     uint64_t calls = 0, fallbacks = 0;
-    const char *workload = "/bin/busybox sh -c 'echo EBPFOS | /bin/busybox cat; /bin/busybox cat /hello'";
+    const char *workload = access("/workload", R_OK) == 0 ? "/bin/busybox sh /workload" :
+        "/bin/busybox sh -c 'echo EBPFOS | /bin/busybox cat; /bin/busybox cat /hello'";
     char command[256];
     if (argc != 2) return 2;
     setbuf(stdout, NULL);
