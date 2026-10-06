@@ -3167,3 +3167,49 @@ results/m2-unified-c850-20261006.tar.gz;exact768 final objects retained as
 .build/m2-unified-c850/unified/objects.tar.gz. Completed3.1GiB extracted
 bitcode retired,one active owned Kbuild retained. Arena compat isolates,
 not verifies. Next round must freeze the newly landed kernel/compiler.
+
+
+## 2026-10-06 — latest L1 re-pin6531fb1b5,1,006-root cohort
+
+Persistent pin /workspaces/canonical/20261006-6531fb1b5/ retains matching
+image/optimized linked IR/accurate linker map/native ELF/BTF/config plus
+System.map,trace/features,symbols,services/KOperation IDs and frozen native
+encoder/plugin dependencies. Linux7.1.8/6531fb1b5,LLVM18.1.3,metadata498d8caf.
+Image SHA78022a1d0a3e053fdbf2e5e2dfcb3e77e7bba8416b62164cbdc75596077ccf89.
+Lossless four-vCPU/2GiB KVM trace:1,006 roots/106,793 events,CPU
+25,266/57,500/7,345/16,682;zero unmatched/drop/overrun. All12 asset hashes
+and1,006 exact rows verified;previous992/c850 archived. Native/measure0;
+map replay matches System.map. Kernel build/LTO under shared lock,make2,
+link workers4;real five-thread M2 linker sample includes its main thread.
+This verifies the earlier thread cap against the actual new pin. KVM
+under shared lock at2GiB;one owned Kbuild reused,no submodule changes.
+
+Unchanged current768 exact objects/source992/C++4b8b168e on minimal pin:
+22 admitted/1 BTF-resolution/745 verifier-load;768 complete cases,QEMU0,
+F_GUEST_END,no console recovery,missing component_fault0. Missing native
+pcpu_block_refresh_hint blocks pcpu_block_update_hint_alloc. Load permission
+241/container113/scalar67/terminal instruction111/BTF ID not FUNC35;
+KOperation permission17. First terminal instruction diagnosis is incomplete.
+Same768 objects compared with previous instrumented c850 image:compiled
+768→768/admitted22→22,72 first outcomes change,zero pending comparisons;
+composed movement unmeasured. Authority/context wrappers differ between
+minimal and generated images;no isolated import-registration gain claimed.
+
+New1,006 projection selects979/992,excludes13,missing27;758 emitted/22
+admitted. load735/codegen145/entry62/extract11/lower3/resolve1,pending_build27,
+pending_substitution22;permission239. Hubs:_raw_spin_lock23,
+kmem_cache_alloc_noprof10,_raw_spin_lock_irqsave6. Full per-root first failure
+and excluded/missing lists are retained. Projection is not a fresh rebuild.
+Latest completed running remains21/992,768 compiled/22 admitted/gap1,4,973
+calls/zero fallbacks/identical stdout/-1 divergence;no new composition claim.
+
+Fixed observed publication lag:canonical.json/table advanced to1,006 while
+STATUS still named992 until manually updated. repin-cohort now publishes
+the input paragraph with the input files and preserves measured execution;
+57 host report tests pass,including new-input/old-execution regression.
+Actual new manifest used through the helper;resulting STATUS names1,006
+inputs and21/992 previous execution. Reporting changes counts by0/0/0.
+Removed-Python snapshot0/82;none restored/copied/called. Raw compressed as
+results/m2-repin-6531-20261006.tar.gz;completed temporary objects and guest
+copies retired. Large assets remain PVC. Next:current C++ new1,006 full
+unified build and all-admitted composition. Arena compat isolates,not verifies.

@@ -20,6 +20,26 @@ def archive_previous(lane, previous):
         shutil.copyfile(lane / filename, archive / filename)
 
 
+def publish_status(lane, manifest):
+    """Update the input paragraph without changing measured execution results."""
+    status = lane / 'STATUS.md'
+    if not status.exists():
+        return
+    lines = status.read_text().splitlines()
+    intro = (f"**Canonical cohort:** {manifest['count']:,} executed functions /"
+             f"{manifest['trace_events']:,} events; committed Linux "
+             f"`{manifest['kernel_gitlink'][:9]}`. [Table](canonical-executed.tsv), "
+             "[inputs](canonical.json): "
+             f"`{Path(manifest['image']).parent}/` retains matching image/IR/map/ELF/BTF/config "
+             "and lossless four-vCPU/2GiB trace. Previous cohorts are historical; "
+             "the latest completed execution below may use a previous cohort.")
+    for index, line in enumerate(lines):
+        if line.startswith('**Canonical cohort:**'):
+            lines[index] = intro
+            status.write_text('\n'.join(lines) + '\n')
+            return
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pin', type=Path, required=True)
@@ -87,6 +107,7 @@ def main():
             archive_previous(LANE, previous)
         for filename in ('canonical.json', 'canonical-executed.tsv'):
             shutil.copyfile(args.out / filename, LANE / filename)
+        publish_status(LANE, manifest)
     print(f"cohort={len(counts)} calls={sum(counts.values())} pin={pin}")
 
 

@@ -1,3 +1,69 @@
+# Current canonical input handoff: 6531fb1b5 /1,006 executed roots
+
+R/I/S/P/U/Q/V/LK: use **`/workspaces/canonical/20261006-6531fb1b5/`**.
+Committed kernel6531fb1b5a5d05af874986070e246a074121fd6d,stock Linux7.1.8,
+LLVM18.1.3;native metadata498d8caf. Image SHA
+`78022a1d0a3e053fdbf2e5e2dfcb3e77e7bba8416b62164cbdc75596077ccf89`.
+**1,006 exact roots /106,793 events**,CPU25,266/57,500/7,345/16,682,
+zero unmatched/drop/overrun. Real four-vCPU/2GiB KVM under shared lock.
+All twelve asset hashes and1,006 exact rows checked. The canonical.json/table
+now refer to this pin;previous992/c850 cohort is archived in cohorts/.
+
+PVC retains image,optimized linked IR,accurate native linker map,ELF/BTF,
+config,System.map,trace,feature bits,native symbols,BTF functions,service
+and KOperation IDs,compiler table,libbpf,and native encoder/plugin dependencies.
+The native final-map replay matches System.map. Four linker workers observed
+as five total threads including main;make2 jobs. Native BTF9,517 VAR/ten
+DATASEC/20,540 FUNC/376 DECL_TAG. Metadata ten scalar declarations/122
+aggregate declarations/58 narrowed definitions. Current L1 includes fault,
+lease,context,pointer/two-register result,common tracing import registration,
+and retained NULL contracts. Actual service IDs: fault32990,typed enter38868/
+exit38873,context export38851/free38852,pointer result32991. IDs/addresses
+change with images;use each generated composed variant's own metadata.
+
+## Unchanged-object stock control and current-cohort projection
+
+Reloaded M2's exact **768 final real-entry objects**,C++4b8b168e/source992/
+old c850 generated native image. All768 load cases parsed;QEMU0,F_GUEST_END,
+no console recovery,missing component_fault0. **22 admitted /1 BTF-resolution /
+745 verifier-load**. The remaining missing FUNC is pcpu_block_refresh_hint
+(blocking pcpu_block_update_hint_alloc). No old Python generator was invoked.
+Load clusters:permission241/container113/scalar67/terminal instruction111;
+terminal instruction is not a precise cause. Old numeric BTF ID not FUNC35
+and KOperation permission17 remain frozen-object/current-image failures.
+
+Same768 objects versusprevious c850 variant:compiled768→768/admitted22→22,
+72 first outcomes change,no pending comparisons;composition unmeasured.
+This is a minimal source pin without cohort-generated import authority and
+context wrappers;it is not the old instrumented image with only an L1 patch.
+No isolated import-registration or NULL-contract gain is assigned to it.
+
+Current1,006 projection selects979/992,excludes13 and leaves27 unbuilt:
+758 emitted/22 admitted;load735/codegen145/entry62/extract11/lower3/resolve1/
+pending_build27/pending_substitute22. Permission239;spinlock23,kmemcache10,
+irqsave6. Full names and failures are in projection/report. This projection
+is not a matching-source rebuild. Use linked-ir.bc/current canonical.json
+through the C++ real-entry pipeline and generate its native variant before
+claiming new-cohort composed progress.
+
+Latest completed composition remains **21/992**,768 compiled/22 admitted+
+bound,4,973 calls/zero fallbacks/identical BusyBox stdout/divergence-1.
+Uncalled tracefs_d_revalidate is excluded,gap1;call share unmeasured.
+Raw **results/m2-repin-6531-20261006.tar.gz** contains native/trace/features,
+cohort/stock load,paired first-outcome comparison and projection reports.
+Both native and measure phases exit0. Completed temporary objects/guest
+copies retired;one owned Kbuild retained. All build/LTO hold kernel-build.lock;
+all KVM hold kvm.lock with2GiB,four CPUs. No M2 submodule/verifier changes.
+Removed-Python snapshot0/82;Python only orchestration/reports/tests.
+Arena compat provides isolation,not verification.
+
+Cohort publication now updates the STATUS input paragraph during
+the publication step while keeping the old execution headline. A regression
+checks1,006-input publication preserves21/992 execution;57 report tests pass.
+The full new1,006 build/substitution round is next.
+
+---
+
 # Completed canonical unified round: 21/992
 
 R/I/S/P/U/Q/V/LK: current source pin remains

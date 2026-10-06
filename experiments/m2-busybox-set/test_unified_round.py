@@ -28,6 +28,22 @@ def row(name, stage="", failure=""):
 
 
 class UnifiedReportTest(unittest.TestCase):
+    def test_repin_updates_input_cohort_without_promoting_execution(self):
+        publish = runpy.run_path(str(Path(__file__).with_name('repin-cohort.py')))['publish_status']
+        with tempfile.TemporaryDirectory() as directory:
+            lane = Path(directory)
+            status = lane / 'STATUS.md'
+            status.write_text('# Measurement\n\n**Canonical cohort:** old\n\n'
+                              '**End-to-end running: 21/992**\n')
+            publish(lane, {'count': 1006, 'trace_events': 106793,
+                           'kernel_gitlink': '6531fb1b5a5d05af',
+                           'image': '/workspaces/canonical/new/image.bzImage'})
+            text = status.read_text()
+            self.assertIn('1,006 executed functions /106,793 events', text)
+            self.assertIn('`6531fb1b5`', text)
+            self.assertIn('`/workspaces/canonical/new/`', text)
+            self.assertIn('**End-to-end running: 21/992**', text)
+
     def test_prototype_mismatch_hubs_count_first_failure_roots(self):
         detail = ("libbpf: extern (func ksym) 'acpi_thermal_zone_device_hot': "
                   "func_proto [801] incompatible with vmlinux [15615]")
