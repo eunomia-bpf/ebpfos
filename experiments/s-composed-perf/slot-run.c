@@ -275,11 +275,14 @@ static void pointer_channel_calls(void)
     require(counted.invocation_entries == 2000 && !counted.active_invocations,
             "old pointer route remains live");
     puts("S_SLOT_POINTER_CHANNEL_PASS calls=2000 borrowed_identity=1 null_result=1 wrong_channel=EPROTOTYPE active=0 fallbacks=0");
-    require(!ioctl(device, S_SLOT_LEASE_POINTER_RETURN_CHECK), "native lease returns checked borrowed pointer or NULL");
+    int pointer_lease_error = ioctl(device, S_SLOT_LEASE_POINTER_RETURN_CHECK);
+    printf("S_SLOT_CONTEXT_NULL_OBSERVE calls=1000 null_input=500 null_bitmap=1 error=%d\n",
+           pointer_lease_error ? errno : 0);
+    require(!pointer_lease_error, "native lease returns checked borrowed pointer or NULL");
     counted = info(&pointer);
     require(counted.invocation_entries == 3000 && !counted.active_invocations,
             "native pointer-result lease accounting");
-    puts("S_SLOT_CONTEXT_LEASE_PASS aggregate_calls=1000 pointer_arg_calls=1000 pointer_result_calls=1000 null_result=1 active=0 fallbacks=0");
+    puts("S_SLOT_CONTEXT_LEASE_PASS aggregate_calls=1000 pointer_arg_calls=1000 pointer_result_calls=1000 null_inputs=500 scalar_mask_rejects=1000 nonnullable_rejects=1000 null_result=1 active=0 fallbacks=0");
     const char *selection_failures[]={"/pointer-channel-wrong.o", "/pointer-channel-ambiguous.o",
                                       "/pointer-channel-undeclared.o"};
     for (unsigned i=0;i<3;i++) {

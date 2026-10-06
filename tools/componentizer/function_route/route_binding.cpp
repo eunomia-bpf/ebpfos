@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Native call-site binding. L1 owns the lease, not argument/result conversion.
 #include "route_btf.h"
+#include "route_debug.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -24,16 +25,15 @@ static void renameDebug(Function &function) {
   if (auto *nodes=old->getRawRetainedNodes())
     fresh->replaceRetainedNodes(cast<MDTuple>(MapMetadata(nodes,values,RF_IgnoreMissingLocals)));
 }
-static void bridgeDebug(Module &module,Function &bridge,DISubprogram *source) {
+static void bridgeDebug(Module &module,Function &bridge,Function &entry) {
+  auto *source=entry.getSubprogram();
   if (!source) return;
   DIBuilder debug(module,true);
   auto *sp=debug.createFunction(source->getScope(),bridge.getName(),bridge.getName(),source->getFile(),
     source->getLine(),source->getType(),source->getScopeLine(),source->getFlags(),
     DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized);
   sp->replaceUnit(source->getUnit());bridge.setSubprogram(sp);
-  auto types=source->getType()->getTypeArray();
-  for (unsigned i=1;i<types.size();i++) if (auto *type=dyn_cast_or_null<DIType>(types[i]))
-    debug.createParameterVariable(sp,"arg"+std::to_string(i-1),i,source->getFile(),source->getLine(),type,true);
+  ebpfos::copyParameterDebug(debug,sp,entry);
   for (auto &instruction:instructions(bridge))
     instruction.setDebugLoc(DILocation::get(module.getContext(),source->getLine(),0,sp));
   debug.finalizeSubprogram(sp);debug.finalize();
@@ -216,7 +216,7 @@ struct NativeBinding : PassInfoMixin<NativeBinding> {
       // bridge's return PC instead. The native prototype is unchanged.
       if (needsCaller) native->setTailCallKind(CallInst::TCK_MustTail);
       if (bridge->getReturnType()->isVoidTy()) builder.CreateRetVoid();else builder.CreateRet(native);
-      bridgeDebug(module,*bridge,entry->getSubprogram());
+      bridgeDebug(module,*bridge,*entry);
       SmallVector<CallBase*> retained;
       for (auto *user:original->users()) if (auto *site=dyn_cast<CallBase>(user))
         if (site->getFunction()==bridge || site->getFunction()==entry) retained.push_back(site);

@@ -17,6 +17,103 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Retain the checked context's NULL contract (2026-10-06)
+
+Kernel **`6531fb1b5`** fixes a publication bug: checked context roots left
+their native NULL-permission bitmap empty. A valid nullable native pointer
+therefore missed the direct entry with `EINVAL`. Publication now asks the
+stock `btf_ctx_access()` decoder for each native pointer argument's permission,
+using the existing function model to advance past aggregate context words.
+Scalar words permit zero without gaining pointer authority; typed pointers
+require the decoder's `PTR_MAYBE_NULL`. No verifier analysis or budget changes.
+
+The reproducer also exposed a compiler defect: entry and binding passes
+replaced original parameter names with `argN`, dropping BTF's nullable name
+contract. The shared C++ `route_debug.h` copies parameter names, flags and
+annotations from structured LLVM metadata into both generated functions.
+It covers source argument indices, including aggregates, rather than inventing
+a signature-shape list. There is no source/IR text rewriting or Python generator.
+
+**R/I handoff:** rebuild native entries and bridges with the updated
+`route_entry.so` and `route_binding.so`, and use kernel `6531fb1b5` or later.
+The [binding recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot),
+224-byte matching-BTF storage, typed enter/exit fault API and publication
+ABI remain unchanged. NULL masks are checked against the selected epoch's
+immutable contract. Native arguments enter the published marshaller directly;
+no attach link or ftrace handler is on the path.
+
+**Real four-vCPU, 2-GiB KVM:** control #105 rejects the first valid NULL
+lease with errno 22. The kernel-only candidate #106 also fails because of the
+compiler's lost parameter name. Final #107 passes 50 stock positive loads,
+seven negative verifier cases, 1,000 pointer-result calls with 500 NULL inputs,
+1,000 scalar-bit and 1,000 non-null-pointer mask rejections, ownership/fault/
+step checks, three four-worker 262,144-call checks, drain and stale rollback.
+The compiler bridge guest passes three composed/exercised fixtures, 13,000
+ordinary compiled calls and zero ordinary fallbacks. The formerly fallback-only
+1,000-call NULL diagnostic now executes compiled; the 6,000 intentional
+unbound/closed-gate fallbacks retain identical native results. Concurrent
+replacement passes 128 replacements per path, **45,673,000 scalar +
+20,339,000 pointer calls**, exact counts, zero fallbacks and mismatches.
+Four aggregate-return fixtures pass 16,000 ordinary compiled calls, zero
+ordinary fallbacks, drain and rollback. These fixtures are not BusyBox roots.
+
+**Coverage stays 985/1,031** on both guest and original canonical BTF:
+18 absent FUNCs and 28 unsupported return models. The pointer-return subset
+remains **114/142**, with 18 `void *`, nine `char *` and one pointer-to-pointer
+return excluded by the stock typed struct-pointer channel; no pointer is
+scalarized. All nine eligible integer aggregate-return models remain covered.
+Model coverage is not stock program admission or a running-function count.
+
+**HPET ns/call, same #107 image:** 31 retained paired samples, eight checked
+sub-batches, alternating order, 16,384/32,768 calls. Complete bridge medians
+are scalar **30.344** (p10–p90 24.131–39.701), packed aggregate **54.297**
+(46.130–63.146), and pointer **55.768** (48.369–68.018). The prior recorded
+scalar/pointer medians were 30.317/59.203; distributions overlap and these
+publication/metadata fixes establish no speedup. Tiny-body controls are
+native **7.233**, linked **6.265**, global native lease **25.120**, context
+native lease **45.341**, and context slot **38.983**. The historic 13–14 ns
+linked body is a different benchmark. Isolated stages are **gate/lease 8.915,
+accounting 11.042, indirect/direct callbacks 2.937/3.515, result scope 4.787,
+JIT 4.095**; these diagnostics are not additive attribution of the full path.
+Argument-aware global/context lease medians are 25.747/46.146. Whole-path
+measurements include entry and return; no separate jump/return cost is inferred.
+HPET remains selected and its watchdog stays enabled; noisy negative control
+slopes are retained, not interpreted as negative execution cost.
+
+**Main metric movement: no gain demonstrated.** M2 completed the fresh
+[matching 992-function round](../m2-busybox-set/STATUS.md) during this S run:
+**768 built / 22 stock admitted, reloaded and bound / 21 clean exercised /
+4,973 compiled calls / zero counted native fallbacks / zero accepted
+reload-bind failures / identical stdout**. One uncalled binding is excluded
+from running. Actual native image SHA-256
+`45921f40df156573e8299f4c3b81ba141231c668b97e2c9bfb32758405a2e13d`,
+compiler `4b8b168ea50b`; it predates this S landing. The prior 981-function
+control was 755/23/21; these different cohorts/images establish no S gain or
+regression. I's 735-case snapshot is partial. This NULL fix requires rebuilt
+native bridges and another same-image round before an attributable main-metric
+claim. The final diagnostic NULL calls move **1,000 fallback -> 1,000 compiled**.
+
+Raw `results/s-context-null-contract-20261006.tar.gz` retains control and
+kernel-only failures, the first bridge run's obsolete fallback expectation,
+and passing final runs: **59 byte-verified files / 2,668,956 payload bytes /
+341,936 compressed bytes**, archive SHA-256
+`925daaa419c1d7adaa508bd327a8b95cf657ac972d7a4c04266212fcffa32a3f`.
+Final image SHA-256
+`0c8ef0520d1e9a62a2a71731524101c985391fcd288c47fdc65a24135f7e9eba`;
+LLVM 18.1.3, owned stock verifier SHA-256
+`575bb02afa1f519473af57342c48cd1b00021b5a01998f03f2df03642b7f5f18`,
+stock BTF decoder
+`db9c592319fb81eb2d3cce8401db165c5fdaa4ba45e0b3f7bc5b1edb7d06fce0`.
+The owned image reuses the prior S snapshot plus this fix; it does not include
+U's concurrently landed import-registration update or the shared checkout's
+newer verifier identity. Host diagnostics pass seven entry tests (four
+optional integrations skipped), ten binding tests including emitted binary
+BTF names, and five slot tests. The additional indirect-dispatch host case
+cannot run without its optional plugin; its raw failure is retained. Every
+kernel/LTO build and guest holds the respective shared lock, with four jobs
+and at most 2 GiB guest memory. One S kernel variant is retained; completed
+results are compressed, and images/IR stay in `.build/`.
+
 ### Skip scalar ownership work in the context slot (2026-10-06)
 
 Kernel **`b5b467fc5`** applies the typed context entry's existing scalar

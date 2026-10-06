@@ -47,10 +47,10 @@ noinline struct task_struct *s_slot_owned_return_body(struct task_struct *task, 
     if (!choose) return NULL;
     return refcount_inc_not_zero(&task->rcu_users) ? task : NULL;
 }
-struct s_native_object *s_slot_pointer_return_body(struct s_native_object *object, s32 choose);
-noinline struct s_native_object *s_slot_pointer_return_body(struct s_native_object *object, s32 choose)
+struct s_native_object *s_slot_pointer_return_body(struct s_native_object *object__nullable, s32 choose);
+noinline struct s_native_object *s_slot_pointer_return_body(struct s_native_object *object__nullable, s32 choose)
 {
-    return choose ? object : NULL;
+    return choose ? object__nullable : NULL;
 }
 u64 s_slot_pointer_body(struct s_native_object *object, s32 tag);
 noinline u64 s_slot_pointer_body(struct s_native_object *object, s32 tag)
@@ -200,11 +200,29 @@ static int lease_shape_check(unsigned cmd)
         struct s_native_object object = {.value = a};
         s32 tag = (s32)n - 500;
         s32 choose = n % 2;
-        struct s_native_object *input = choose ? &object : NULL;
+        /* Cross NULL/non-NULL input with both return choices. The suffix
+         * on the native parameter is the stock context's nullable contract.
+         */
+        struct s_native_object *input = n % 4 < 2 ? NULL : &object;
         void *entry;
         bool equal;
 
-        error = ebpfos_component_typed_enter(slot, S_SLOT_ROLE, id, call, &entry);
+        if (cmd == S_SLOT_LEASE_POINTER_RETURN_CHECK || cmd == S_SLOT_LEASE_POINTER_CHECK) {
+            u64 rejected_mask = cmd == S_SLOT_LEASE_POINTER_RETURN_CHECK ? 2 : 1;
+
+            /* Scalar bits and the non-null context pointer cannot claim
+             * NULL permission, even when a different root permits NULL.
+             */
+            error = ebpfos_component_typed_enter_args(slot, S_SLOT_ROLE, id, call,
+                                                     &entry, rejected_mask);
+            if (error != -EINVAL) {
+                if (!error) ebpfos_component_typed_exit(call);
+                error = -EILSEQ;
+                break;
+            }
+        }
+        error = ebpfos_component_typed_enter_args(slot, S_SLOT_ROLE, id, call, &entry,
+            cmd == S_SLOT_LEASE_POINTER_RETURN_CHECK && !input ? 1 : 0);
         if (error) break;
         if (cmd == S_SLOT_LEASE_AGGREGATE_CHECK)
             equal = ((u64 (*)(u64, u64, u64, u64, u64, struct s_native_pair, u64))entry)

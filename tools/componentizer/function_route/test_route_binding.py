@@ -35,7 +35,7 @@ long compiled_wide(long n) { if (fault_mode) bpf_ebpfos_component_fault(-14); re
 long observed;
 __attribute__((noinline)) void effect(long n) { observed = n; }
 void compiled_effect(long n) { observed = n; }
-__attribute__((noinline)) int *pointer(int *p) { return p; }
+__attribute__((noinline)) int *pointer(int *p__nullable) { return p__nullable; }
 int *compiled_pointer(int *p) { return p; }
 __attribute__((noinline)) long logical_caller(int *p) {
     return (p ? *p : 0) + (__builtin_return_address(0) != 0);
@@ -103,6 +103,38 @@ class BindingTest(unittest.TestCase):
 
     def bind(self, lib, info, callback):
         ctypes.c_void_p.in_dll(lib, info['slot']).value = ctypes.cast(getattr(lib, callback), ctypes.c_void_p).value
+
+    def test_native_and_entry_btf_retain_parameter_contract(self):
+        _, info = self.emit('pointer')
+        output = self.work / ('pointer-' + self._testMethodName + '.bc')
+        obj = output.with_suffix('.so')
+        run('pahole', '-J', obj)
+        check = self.work / 'parameter-btf.c'
+        check.write_text(r'''
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <string.h>
+int main(int argc, char **argv) {
+    if (argc != 4) return 1;
+    struct btf *btf = btf__parse(argv[1], 0);
+    if (libbpf_get_error(btf)) return 2;
+    for (int i = 2; i < argc; ++i) {
+        int id = btf__find_by_name_kind(btf, argv[i], BTF_KIND_FUNC);
+        if (id < 0) return 3;
+        const struct btf_type *fn = btf__type_by_id(btf, id);
+        const struct btf_type *proto = btf__type_by_id(btf, fn->type);
+        if (!btf_is_func_proto(proto) || btf_vlen(proto) != 1) return 4;
+        if (strcmp(btf__name_by_offset(btf, btf_params(proto)[0].name_off),
+                   "p__nullable")) return 5;
+    }
+    btf__free(btf);
+    return 0;
+}
+''')
+        library = ROOT / '.build/libbpf-syscall-probe/build'
+        run('clang', '-I', ROOT / 'kernel/tools/lib', check, '-L', library,
+            '-lbpf', '-Wl,-rpath,' + str(library), '-o', check.with_suffix(''))
+        run(check.with_suffix(''), obj, 'ebpfos_function_entry', 'pointer')
 
     def test_wide_values_direct_and_address_taken_calls_and_reentry(self):
         lib, info = self.emit('wide')

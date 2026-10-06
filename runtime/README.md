@@ -294,6 +294,22 @@ test-owner measurement, separate from R's actual cohort composition.
 
 ### Binding a native typed export to a slot
 
+Kernel **`6531fb1b5`** derives checked context roots' native NULL permissions
+from the stock BTF context decoder at publication. Rebuild native entries and
+bridges with the updated C++ entry/binding passes: they now preserve original
+parameter names, flags and annotations, including the native nullable
+contract. Kernel-only updates cannot repair metadata already dropped from
+native image BTF. There is no change to the lease/fault API, publication ABI
+or matching-BTF 224-byte storage below. Four-vCPU, 2-GiB KVM passes NULL and
+non-NULL pointer returns, rejection of scalar/nonnullable mask bits, ownership,
+faults, drain, rollback and 66,012,000 concurrent-rebind bridge calls with zero
+ordinary fallbacks. Complete scalar/pointer bridge medians are **30.344/55.768
+ns**; no speedup is established. Coverage remains **985/1,031** models. M2's
+latest full 992-function round (before this landing) has **768 built / 22
+admitted and bound / 21 exercised / zero counted fallbacks**, with no
+main-metric gain claimed for this fix. See
+[S's integration evidence](../experiments/s-composed-perf/README.md#retain-the-checked-contexts-null-contract-2026-10-06).
+
 Kernel `b5b467fc5` skips empty ownership reset/transfer in the scalar context
 slot loop, matching the typed context entry's existing rule. Pointer channels
 retain their cleanup and transfer protocol. The full-native lease/fault API,

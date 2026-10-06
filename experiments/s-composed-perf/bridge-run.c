@@ -250,12 +250,12 @@ int main(int argc, char **argv)
         counted=info(next[kind]);
         require(counted.invocation_entries==1000 && !counted.active_invocations, "new epoch accounting");
     }
-    /* A checked context root has no nullable input contract. Its NULL miss
-     * executes no BPF and returns the exact retained native pointer result.
+    /* The compiler preserves the native nullable parameter contract. A
+     * checked context root therefore handles NULL without native fallback.
      */
-    check(2, 0, 1000);
-    require(info(next[1]).invocation_entries==1000, "NULL pre-entry miss accounting");
-    puts("S_BRIDGE_PASS fixtures=3 composed=3 exercised=3 ordinary_compiled=12000 ordinary_fallbacks=0 intentional_fallbacks=7000 mismatches=0 drain=1 rebind=1 rollback=ESTALE active=0 attach_links=0 cohort_gain=0");
+    check(2, 1000, 0);
+    require(info(next[1]).invocation_entries==2000, "NULL compiled entry accounting");
+    puts("S_BRIDGE_PASS fixtures=3 composed=3 exercised=3 ordinary_compiled=13000 ordinary_fallbacks=0 intentional_fallbacks=6000 mismatches=0 drain=1 rebind=1 rollback=ESTALE active=0 attach_links=0 cohort_gain=0");
     timing(next[0],0);
     timing(next[2],2);
     timing(next[1],4);

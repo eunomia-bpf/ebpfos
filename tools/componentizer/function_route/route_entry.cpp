@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Emit typed entries in the source module; L1 supplies binding and lifetime.
 #include "route_btf.h"
+#include "route_debug.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -107,9 +108,7 @@ static Function *entry(Module &module,Function &source,Function &native,unsigned
       DISubprogram::SPFlagDefinition | DISubprogram::SPFlagOptimized);
     sp->replaceUnit(original->getUnit());
     result->setSubprogram(sp);
-    auto types=original->getType()->getTypeArray();
-    for(unsigned index=1;index<types.size();index++)if(auto *type=dyn_cast_or_null<DIType>(types[index]))
-      debug.createParameterVariable(sp,"arg"+std::to_string(index-1),index,original->getFile(),original->getLine(),type,true);
+    ebpfos::copyParameterDebug(debug,sp,source);
     builder.SetCurrentDebugLocation(DILocation::get(context,original->getLine(),0,sp));
   }
   SmallVector<Value*> args;

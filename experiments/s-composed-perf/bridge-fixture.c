@@ -63,7 +63,7 @@ static long bridge_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
                 u64 expected = S_BRIDGE_SCALAR_ORACLE(input, tag);
                 sample.mismatches += S_BRIDGE_SCALAR_CALL(input, tag) != expected;
             } else {
-                struct s_native_object *input = sample.kind == 2 ? NULL : &object;
+                struct s_native_object *input = sample.kind == 2 || i % 4 < 2 ? NULL : &object;
                 s32 choose = i % 2;
                 struct s_native_object *expected = S_BRIDGE_POINTER_ORACLE(input, choose);
                 sample.mismatches += S_BRIDGE_POINTER_CALL(input, choose) != expected;
