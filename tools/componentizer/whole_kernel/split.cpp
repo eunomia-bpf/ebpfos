@@ -47,7 +47,9 @@ static cl::opt<std::string> SelectionFile("selection-file", cl::init(""));
 static cl::opt<bool> ConstantCallbacks("constant-callbacks", cl::init(false));
 static cl::opt<std::string> NativeAddresses("native-addresses", cl::init(""));
 static cl::opt<bool> CutNativeCallees("cut-native-callees", cl::init(false));
-static cl::opt<bool> WideAbiFallback("wide-abi-fallback", cl::init(false));
+// A native import cannot carry a sixth BPF register argument. Keep its source
+// body by default so the typed-frame pass can lower both sides of that edge.
+static cl::opt<bool> WideAbiFallback("wide-abi-fallback", cl::init(true));
 static cl::opt<std::string> NativeBtfFunctions("native-btf-functions", cl::init(""));
 static cl::opt<std::string> ProviderCoverage("provider-coverage", cl::init(""));
 static cl::opt<std::string> ProviderTargets("provider-targets", cl::init(""));
@@ -696,7 +698,7 @@ int main(int argc, char **argv) {
     report_fatal_error("cut-native-callees requires matching-image native addresses");
   if (CutNativeCallees && NativeBtfFunctions.empty())
     report_fatal_error("cut-native-callees requires matching-image BTF functions");
-  if (WideAbiFallback && !CutNativeCallees)
+  if (WideAbiFallback.getNumOccurrences() && WideAbiFallback && !CutNativeCallees)
     report_fatal_error("wide-abi-fallback requires cut-native-callees");
   if (!CutNativeCallees && !ProviderCoverage.empty())
     report_fatal_error("provider-coverage requires cut-native-callees");

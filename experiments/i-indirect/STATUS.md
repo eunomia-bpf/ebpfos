@@ -2798,3 +2798,31 @@ Measured totals versus the completed **768 /22 /21** oracle move **compiled
 +22 /admitted +0 /clean running +0** on a different cohort/image/recipe;
 this validation adds **+0 /+0 /+0** attributable gain. Both assigned clusters
 are zero, and the new matching end-to-end count is **21/1,006**.
+
+## Step 51 — make wide-call source retention the compiler default
+
+New assignment: pre-object codegen failures in the **1,006-function** round.
+Its largest precise cluster is **38 `too many arguments` roots**. The BPF
+ABI packs available direct-call definitions into typed frames, but the cut
+previously imported native six-or-more-argument functions unless an optional
+flag was set. Those declarations cannot use the five-register BPF call ABI.
+The C++ cut now retains their available source bodies by default for the
+existing frame pass to lower both sides. No native wrapper hides pointer
+arguments or effects; the complete copied body stays visible to verification.
+Variadic calls remain a separate unsupported case. The explicit
+`--wide-abi-fallback=false` control still reproduces the old cut.
+
+Host cut regressions pass, including recursion and typed callback dispatch.
+The frame regression on the frozen **db39** ABI pass preserves scalar/pointer
+field types and real offsets, handles eliminated arguments and aggregate
+results, and matches **100,000 native differential inputs**. These checks
+are compiler diagnostics, not KVM admission or execution evidence.
+
+A paired **38-root** trial uses the frozen **db39** C++ recipe and its exact
+matching generated native image. Whole-program extraction is queued under
+the shared `kernel-build.lock` behind active M2/S builds. Raw ongoing
+diagnostics are `results/i-codegen-20261006/`; the single owned active variant
+is `.build/i-codegen`. No kernel build or KVM duplicates those lanes. The
+full unified compile/load measurement follows the trial; no result is claimed
+before it completes. Current measured totals stay **790 compiled /22 admitted
+/21 running**, movement so far **+0 /+0 /+0**.

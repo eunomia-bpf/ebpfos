@@ -49,7 +49,7 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         def extract(label, cut, btf_file=btf, provider_coverage=None,
                     provider_targets=None, denied_imports=None,
                     denied_targets=None, authority_report=None,
-                    wide_fallback=False):
+                    wide_fallback=None):
             folder = out / label
             args = [split, "--input", ir, "--out", folder, "--count=1"]
             if cut:
@@ -65,8 +65,8 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                 args += ["--denied-native-targets", denied_targets]
             if authority_report:
                 args += ["--native-authority-report", authority_report]
-            if wide_fallback:
-                args += ["--wide-abi-fallback"]
+            if wide_fallback is not None:
+                args += ["--wide-abi-fallback=" + str(wide_fallback).lower()]
             run(*args)
             rows = list(csv.DictReader((folder / "functions.tsv").open(), delimiter="\t"))
             text = run("llvm-dis", folder / "units/0.bc", "-o", "-").stdout
@@ -339,9 +339,9 @@ static __attribute__((noinline)) int native6(int a, int b, int c,
             source, "-o", ir)
         addresses.write_text("native6 ffffffff81001000\n")
         btf.write_text("native6\n")
-        wide_import, body, _ = extract("wide-import", True)
+        wide_import, body, _ = extract("wide-import", True, wide_fallback=False)
         assert wide_import["native_imports"] == "1" and "@native6" in body
-        wide, body, wide_folder = extract("wide", True, wide_fallback=True)
+        wide, body, wide_folder = extract("wide", True)
         assert wide["native_imports"] == "0"
         assert "define internal i32 @native6" in body
         assert "native6\tcompiled_abi_fallback" in (
