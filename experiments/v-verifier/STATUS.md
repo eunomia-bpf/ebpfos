@@ -1,5 +1,21 @@
 # Verifier rejection lane, 2026-10-06
 
+## Native definition parameters on 6531 (2026-10-06)
+
+`7895b485` preserves native parameter BTF facts across internal return/status
+packing after confirming the original source and physical argument ABI.
+Nine LLVM API cases and existing BTF regressions pass. Paired replay freshly
+builds all **41 container / 24 scalar** targets. Parameter metadata survives
+in the inspected definitions, but all 65 executable pairs are identical;
+**zero additional functions pass load or run composed**. Stock KVM remains
+**790 built / 22 accepted**, classes **71/45/652** in both arms. Composition:
+**22 bound / 21 clean running / 4,534 compiled calls / zero fallbacks**,
+native-equal BusyBox output. Both full instruction audits are clean.
+[Report](BTF-DEFINITION-PARAMETERS.md),
+[complete table](btf-definition-parameters-6531-20261006.tsv).
+Raw: `results/v-defined-args-6531-20261006.tar.gz`.
+**End counts: 22 accepted, classes 71/45/652; 21 clean composed; V gain 0.**
+
 ## Native per-CPU storage on 6531 (2026-10-06)
 
 `84583b2e` carries native VAR storage facts through the LLVM per-CPU helper
