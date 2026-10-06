@@ -36,4 +36,5 @@ Pin worker now detaches from the tool session and retains actual phase PIDs/exit
 Raw `results/m2-repin-c850-20261006.tar.gz`;12 asset hashes and992 exact rows verified. All builds/LTO replay hold shared kernel-build.lock,jobs2;all KVM guests hold shared kvm.lock,four-vCPU/2GiB. One active M2 kernel build;completed guest/object copies retired. Removed-generator snapshot0/82,no deleted Python restored/copied/called;Python orchestration/reports only. Arena compat isolates,not verifies.
 
 [Handoff](REPIN.md) tells R/I/S/P/U/Q/V/LK the new persistent path. Next:current C++ matching992 rebuild and all-admissions composition. [History](../../docs/history/m2-busybox-unified-rounds.md).
+Active matching992 round4b8b168e:18 tools prepared,974 native signatures/18 absent BTF;native authority converged first try,build active(two BPF workers),admission/composition pending. Variant `/workspaces/canonical/20261006-c850dcfc0/unified-4b8b168e/` retains image/ELF/BTF/config/map. Native final-link replay matches System.map with wrapper threads4;initial LTO had17 threads before the fix. Raw `results/m2-unified-c850-20261006/`.
 <!-- UNIFIED_ROUND_END -->

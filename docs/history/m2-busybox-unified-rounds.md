@@ -3068,3 +3068,30 @@ Raw results/m2-repin-c850-20261006.tar.gz retains actual commands/native links,
 trace/features/stock failures/reports/phase and paired evidence. Large native
 assets remain on PVC;completed guest/object copies retired;one active own
 kernel build. Arena compat provides isolation,not verification.
+
+
+## 2026-10-06 — current-cohort recipe and native linker thread limit
+
+Fresh992/c850 round is frozen at C++4b8b168e,metadata498d8caf. All18 compiler
+tools prepared;native ABI974 declared/18 unavailable BTF. Bootstrap and final
+native authority/context definitions match on the first image attempt. The
+existing owned Kbuild/source directories are reused via private symlinks,
+not duplicated. Native make uses4 jobs;BPF compile uses2 workers. Callback
+identities5232 resolved,69 addresses refreshed against generated native BTF,
+zero unavailable. No prior BPF objects reused;function build is still active
+at results/m2-unified-c850-20261006/,not a completed set/admission/oracle.
+
+The linker wrapper now defaults to --threads=4,matching the coordinator's
+memory rule. Initial native LTO already started before the fix and was
+observed with17 threads;that limitation is retained in linker-thread-limit.json.
+A subsequent five-thread process sample was from S's build,not M2 verification.
+M2's actual final-link replay through the new wrapper exits0 and its System.map
+matches the retained native image exactly;sh syntax check also exits0. New
+variant image SHA45921f40df156573e8299f4c3b81ba141231c668b97e2c9bfb32758405a2e13d.
+Image/ELF/BTF/config/System.map/linker.map and generated import/context inputs
+are on PVC at /workspaces/canonical/20261006-c850dcfc0/unified-4b8b168e/.
+The matching source IR stays at the minimal pin's linked-ir.bc. No new KVM
+result or count gain is assigned to preparation,partial compilation or the
+thread-limit fix. Latest complete stock control remains763/22/24 resolution/
+717 verifier-load;latest completed clean composed remains21/990. Subsequent
+U/V/I landings are outside this frozen C++ recipe. Removed-path snapshot0/82.
