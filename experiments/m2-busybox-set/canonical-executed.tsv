@@ -1,48 +1,48 @@
 function	events	source	subsystem	first_failure	join
 ____fput	13	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
 ___d_drop	12	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
-___free_pages	53	kernel-src/mm/page_alloc.c	mm		exact
-___slab_alloc	2378	kernel-src/mm/slub.c	mm		exact
+___free_pages	26	kernel-src/mm/page_alloc.c	mm		exact
+___slab_alloc	2376	kernel-src/mm/slub.c	mm		exact
 ___task_rq_lock	7	kernel-src/kernel/sched/core.c	sched/time		exact
-__accumulate_pelt_segments	29	kernel-src/kernel/sched/pelt.c	sched/time		exact
-__alloc_frozen_pages_noprof	447	kernel-src/mm/page_alloc.c	mm		exact
-__anon_vma_interval_tree_augment_rotate	16	kernel-src/mm/interval_tree.c	mm		exact
+__accumulate_pelt_segments	34	kernel-src/kernel/sched/pelt.c	sched/time		exact
+__alloc_frozen_pages_noprof	452	kernel-src/mm/page_alloc.c	mm		exact
+__anon_vma_interval_tree_augment_rotate	15	kernel-src/mm/interval_tree.c	mm		exact
 __anon_vma_prepare	31	kernel-src/mm/rmap.c	mm		exact
 __cleanup_sighand	7	kernel-src/kernel/fork.c	process/exec		exact
-__common_interrupt	13	kernel-src/arch/x86/kernel/irq.c	other		exact
+__common_interrupt	9	kernel-src/arch/x86/kernel/irq.c	other		exact
 __d_alloc	285	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 __d_free	2	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 __d_instantiate	273	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
-__d_lookup	290	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
-__d_lookup_rcu	340	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
+__d_lookup	291	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
+__d_lookup_rcu	339	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 __d_lookup_unhash	12	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 __d_rehash	282	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
-__default_send_IPI_dest_field	18	kernel-src/arch/x86/kernel/apic/ipi.c	irq		exact
+__default_send_IPI_dest_field	17	kernel-src/arch/x86/kernel/apic/ipi.c	irq		exact
 __dentry_kill	15	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 __dequeue_entity	19	kernel-src/kernel/sched/fair.c	sched/time		exact
 __dequeue_signal	14	kernel-src/kernel/signal.c	process/exec		exact
 __do_fault	21	kernel-src/mm/memory.c	mm		exact
 __do_pipe_flags	3	kernel-src/fs/pipe.c	pipe		exact
-__do_wait	18	kernel-src/kernel/exit.c	process/exec		exact
+__do_wait	17	kernel-src/kernel/exit.c	process/exec		exact
 __enqueue_entity	19	kernel-src/kernel/sched/fair.c	sched/time		exact
 __file_ref_put	7	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
 __filename_parentat	272	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-__flush_smp_call_function_queue	11	kernel-src/kernel/smp.c	other		exact
-__folio_batch_add_and_move	221	kernel-src/mm/swap.c	mm		exact
+__flush_smp_call_function_queue	9	kernel-src/kernel/smp.c	other		exact
+__folio_batch_add_and_move	246	kernel-src/mm/swap.c	mm		exact
 __follow_mount_rcu	15	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 __fput	18	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
 __fput_deferred	13	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
-__free_frozen_pages	77	kernel-src/mm/page_alloc.c	mm		exact
-__free_slab	17	kernel-src/mm/slub.c	mm		exact
+__free_frozen_pages	45	kernel-src/mm/page_alloc.c	mm		exact
+__free_slab	16	kernel-src/mm/slub.c	mm		exact
 __fs_parse	1	kernel-src/fs/fs_parser.c	vfs + ramfs/tmpfs		exact
 __get_file_rcu	19	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
-__get_pfnblock_flags_mask	217	kernel-src/mm/page_alloc.c	mm		exact
+__get_pfnblock_flags_mask	186	kernel-src/mm/page_alloc.c	mm		exact
 __get_unmapped_area	59	kernel-src/mm/mmap.c	mm		exact
 __get_user_pages	21	kernel-src/mm/gup.c	mm		exact
 __get_vm_area_node	5	kernel-src/mm/vmalloc.c	mm		exact
-__handle_irq_event_percpu	13	kernel-src/kernel/irq/handle.c	irq		exact
+__handle_irq_event_percpu	9	kernel-src/kernel/irq/handle.c	irq		exact
 __hrtimer_get_next_event	4	kernel-src/kernel/time/hrtimer.c	sched/time		exact
-__hrtimer_run_queues	16	kernel-src/kernel/time/hrtimer.c	sched/time		exact
+__hrtimer_run_queues	27	kernel-src/kernel/time/hrtimer.c	sched/time		exact
 __hrtimer_setup	14	kernel-src/kernel/time/hrtimer.c	sched/time		exact
 __kernel_read	14	kernel-src/fs/read_write.c	vfs + ramfs/tmpfs		exact
 __kmalloc_cache_node_noprof	5	kernel-src/mm/slub.c	mm		exact
@@ -57,49 +57,48 @@ __legitimize_path	313	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 __local_bh_enable_ip	35	kernel-src/kernel/softirq.c	irq		exact
 __lookup_mnt	21	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 __lookup_slow	9	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-__mark_inode_dirty	9	kernel-src/fs/fs-writeback.c	vfs + ramfs/tmpfs		exact
+__mark_inode_dirty	10	kernel-src/fs/fs-writeback.c	vfs + ramfs/tmpfs		exact
 __mmap_complete	31	kernel-src/mm/vma.c	mm		exact
-__mmdrop	13	kernel-src/kernel/fork.c	process/exec		exact
-__mod_zone_page_state	584	kernel-src/mm/vmstat.c	mm		exact
-__note_gp_changes	11	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+__mmdrop	12	kernel-src/kernel/fork.c	process/exec		exact
+__mod_zone_page_state	625	kernel-src/mm/vmstat.c	mm		exact
+__note_gp_changes	14	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
 __ns_ref_active_get	14	kernel-src/kernel/nscommon.c	other		exact
 __ns_ref_active_put	14	kernel-src/kernel/nscommon.c	other		exact
-__page_cache_release	140	kernel-src/mm/swap.c	mm		exact
-__pmd_alloc	48	kernel-src/mm/memory.c	mm		exact
+__page_cache_release	141	kernel-src/mm/swap.c	mm		exact
+__pmd_alloc	49	kernel-src/mm/memory.c	mm		exact
 __pte_alloc	56	kernel-src/mm/memory.c	mm		exact
-__pte_offset_map	1246	kernel-src/mm/pgtable-generic.c	mm		exact
+__pte_offset_map	1257	kernel-src/mm/pgtable-generic.c	mm		exact
 __ptrace_may_access	12	kernel-src/kernel/ptrace.c	other		exact
-__pud_alloc	31	kernel-src/mm/memory.c	mm		exact
+__pud_alloc	34	kernel-src/mm/memory.c	mm		exact
 __put_anon_vma	66	kernel-src/mm/rmap.c	mm		exact
 __put_cred	7	kernel-src/kernel/cred.c	process/exec		exact
 __put_unused_fd	26	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
-__queue_work	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
-__remove_hrtimer	2	kernel-src/kernel/time/hrtimer.c	sched/time		exact
+__remove_hrtimer	3	kernel-src/kernel/time/hrtimer.c	sched/time		exact
 __remove_shared_vm_struct	70	kernel-src/mm/vma.c	mm		exact
-__resched_curr	37	kernel-src/kernel/sched/core.c	sched/time		exact
-__sched_balance_update_blocked_averages	12	kernel-src/kernel/sched/fair.c	sched/time		exact
+__resched_curr	38	kernel-src/kernel/sched/core.c	sched/time		exact
+__sched_balance_update_blocked_averages	11	kernel-src/kernel/sched/fair.c	sched/time		exact
 __sched_fork	7	kernel-src/kernel/sched/core.c	sched/time		exact
 __send_signal_locked	7	kernel-src/kernel/signal.c	process/exec		exact
 __set_current_blocked	14	kernel-src/kernel/signal.c	process/exec		exact
 __set_task_blocked	14	kernel-src/kernel/signal.c	process/exec		exact
 __set_task_comm	11	kernel-src/fs/exec.c	process/exec		exact
 __sigqueue_free	7	kernel-src/kernel/signal.c	process/exec		exact
-__smp_call_single_queue	11	kernel-src/kernel/smp.c	other		exact
+__smp_call_single_queue	9	kernel-src/kernel/smp.c	other		exact
 __split_vma	7	kernel-src/mm/vma.c	mm		exact
 __start_dirop	272	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-__sysvec_apic_timer_interrupt	16	kernel-src/arch/x86/kernel/apic/apic.c	irq		exact
-__sysvec_call_function_single	11	kernel-src/arch/x86/kernel/smp.c	other		exact
+__sysvec_apic_timer_interrupt	27	kernel-src/arch/x86/kernel/apic/apic.c	irq		exact
+__sysvec_call_function_single	9	kernel-src/arch/x86/kernel/smp.c	other		exact
 __task_pid_nr_ns	49	kernel-src/kernel/pid.c	process/exec		exact
-__timekeeping_advance	4	kernel-src/kernel/time/timekeeping.c	sched/time		exact
+__timekeeping_advance	6	kernel-src/kernel/time/timekeeping.c	sched/time		exact
 __tlb_gather_mmu	24	kernel-src/mm/mmu_gather.c	mm		exact
-__tlb_remove_folio_pages_size	4235	kernel-src/mm/mmu_gather.c	mm		exact
+__tlb_remove_folio_pages_size	4230	kernel-src/mm/mmu_gather.c	mm		exact
 __traverse_mounts	3	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-__try_to_del_timer_sync	1	kernel-src/kernel/time/timer.c	sched/time		exact
+__try_to_del_timer_sync	3	kernel-src/kernel/time/timer.c	sched/time		exact
 __uart_start	18	kernel-src/drivers/tty/serial/serial_core.c	tty/serial		exact
 __unlock_mount	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
-__update_load_avg_blocked_se	15	kernel-src/kernel/sched/pelt.c	sched/time		exact
-__update_load_avg_cfs_rq	73	kernel-src/kernel/sched/pelt.c	sched/time		exact
-__update_load_avg_se	53	kernel-src/kernel/sched/pelt.c	sched/time		exact
+__update_load_avg_blocked_se	18	kernel-src/kernel/sched/pelt.c	sched/time		exact
+__update_load_avg_cfs_rq	74	kernel-src/kernel/sched/pelt.c	sched/time		exact
+__update_load_avg_se	52	kernel-src/kernel/sched/pelt.c	sched/time		exact
 __vfs_getxattr	8	kernel-src/fs/xattr.c	vfs + ramfs/tmpfs		exact
 __vm_enough_memory	80	kernel-src/mm/util.c	mm		exact
 __vm_munmap	3	kernel-src/mm/vma.c	mm		exact
@@ -109,11 +108,10 @@ __vma_start_write	412	kernel-src/mm/mmap_lock.c	mm		exact
 __vmalloc_node_noprof	5	kernel-src/mm/vmalloc.c	mm		exact
 __vmalloc_node_range_noprof	5	kernel-src/mm/vmalloc.c	mm		exact
 __vmap_pages_range_noflush	5	kernel-src/mm/vmalloc.c	mm		exact
-__vmf_anon_prepare	161	kernel-src/mm/memory.c	mm		exact
-__vunmap_range_noflush	1	kernel-src/mm/vmalloc.c	mm		exact
+__vmf_anon_prepare	163	kernel-src/mm/memory.c	mm		exact
 __wake_up_bit	16	kernel-src/kernel/sched/wait_bit.c	sched/time		exact
-__wake_up_common	46	kernel-src/kernel/sched/wait.c	sched/time		exact
-__wake_up_common_lock	46	kernel-src/kernel/sched/wait.c	sched/time		exact
+__wake_up_common	44	kernel-src/kernel/sched/wait.c	sched/time		exact
+__wake_up_common_lock	44	kernel-src/kernel/sched/wait.c	sched/time		exact
 __x64_sys_arch_prctl	7	kernel-src/arch/x86/kernel/process.c	other		exact
 __x64_sys_brk	35	kernel-src/mm/mmap.c	mm		exact
 __x64_sys_clone	7	kernel-src/kernel/fork.c	process/exec		exact
@@ -138,26 +136,26 @@ __x64_sys_sendfile64	5	kernel-src/fs/read_write.c	vfs + ramfs/tmpfs		exact
 __x64_sys_symlink	272	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 __x64_sys_wait4	13	kernel-src/kernel/exit.c	process/exec		exact
 __zap_vma_range	157	kernel-src/mm/memory.c	mm		exact
-__zone_watermark_ok	41	kernel-src/mm/page_alloc.c	mm		exact
-_get_random_bytes	15	kernel-src/drivers/char/random.c	other		exact
+__zone_watermark_ok	39	kernel-src/mm/page_alloc.c	mm		exact
+_get_random_bytes	18	kernel-src/drivers/char/random.c	other		exact
 _install_special_mapping	21	kernel-src/mm/mmap.c	mm		exact
-_raw_read_lock	40	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
-_raw_read_unlock	40	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
-_raw_spin_lock	3675	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
-_raw_spin_lock_irq	132	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
-_raw_spin_lock_irqsave	4106	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
-_raw_spin_trylock	561	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
-_raw_spin_unlock	4227	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
-_raw_spin_unlock_irq	134	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
-_raw_spin_unlock_irqrestore	4111	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
+_raw_read_lock	39	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
+_raw_read_unlock	39	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
+_raw_spin_lock	3693	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
+_raw_spin_lock_irq	134	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
+_raw_spin_lock_irqsave	4113	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
+_raw_spin_trylock	535	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
+_raw_spin_unlock	4218	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
+_raw_spin_unlock_irq	137	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
+_raw_spin_unlock_irqrestore	4118	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
 _raw_write_lock_irq	21	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
 _raw_write_unlock_irq	21	kernel-src/kernel/locking/spinlock.c	locking/rcu/workqueue		exact
-account_process_tick	16	kernel-src/kernel/sched/cputime.c	sched/time		exact
-account_system_time	3	kernel-src/kernel/sched/cputime.c	sched/time		exact
+account_process_tick	27	kernel-src/kernel/sched/cputime.c	sched/time		exact
+account_system_time	6	kernel-src/kernel/sched/cputime.c	sched/time		exact
 acct_arg_size	28	kernel-src/fs/exec.c	process/exec		exact
 activate_task	19	kernel-src/kernel/sched/core.c	sched/time		exact
 add_device_randomness	14	kernel-src/drivers/char/random.c	other		exact
-add_interrupt_randomness	12	kernel-src/drivers/char/random.c	other		exact
+add_interrupt_randomness	8	kernel-src/drivers/char/random.c	other		exact
 add_wait_queue	19	kernel-src/kernel/sched/wait.c	sched/time		exact
 alloc_bprm	7	kernel-src/fs/exec.c	process/exec		exact
 alloc_empty_file	18	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
@@ -165,7 +163,7 @@ alloc_fd	13	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
 alloc_file	6	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
 alloc_file_clone	3	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
 alloc_file_pseudo	3	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
-alloc_from_pcs	2063	kernel-src/mm/slub.c	mm		exact
+alloc_from_pcs	2061	kernel-src/mm/slub.c	mm		exact
 alloc_fs_context	1	kernel-src/fs/fs_context.c	vfs + ramfs/tmpfs		exact
 alloc_inode	285	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 alloc_new_pud	14	kernel-src/mm/mremap.c	mm		exact
@@ -181,53 +179,51 @@ anon_vma_clone	42	kernel-src/mm/rmap.c	mm		exact
 anon_vma_fork	77	kernel-src/mm/rmap.c	mm		exact
 anon_vma_interval_tree_insert	143	kernel-src/mm/interval_tree.c	mm		exact
 anon_vma_interval_tree_remove	143	kernel-src/mm/interval_tree.c	mm		exact
-apic_ack_edge	13	kernel-src/arch/x86/kernel/apic/vector.c	irq		exact
-apic_ack_irq	13	kernel-src/arch/x86/kernel/apic/vector.c	irq		exact
+apic_ack_edge	9	kernel-src/arch/x86/kernel/apic/vector.c	irq		exact
+apic_ack_irq	9	kernel-src/arch/x86/kernel/apic/vector.c	irq		exact
 arch_align_stack	14	kernel-src/arch/x86/kernel/process.c	other		exact
-arch_cpu_idle_exit	30	kernel-src/kernel/sched/idle.c	sched/time		exact
+arch_cpu_idle_exit	39	kernel-src/kernel/sched/idle.c	sched/time		exact
 arch_do_signal_or_restart	7	kernel-src/arch/x86/kernel/signal.c	other		exact
 arch_get_unmapped_area_topdown	59	kernel-src/arch/x86/kernel/sys_x86_64.c	other		exact
 arch_pick_mmap_layout	7	kernel-src/arch/x86/mm/mmap.c	mm		exact
-arch_scale_freq_tick	16	kernel-src/arch/x86/kernel/cpu/aperfmperf.c	other		exact
+arch_scale_freq_tick	27	kernel-src/arch/x86/kernel/cpu/aperfmperf.c	other		exact
 arch_setup_new_exec	7	kernel-src/arch/x86/kernel/process.c	other		exact
 arch_uprobe_clear_state	14	kernel-src/arch/x86/kernel/uprobes.c	other		exact
-assign_work	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
 atime_needs_update	72	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
-attach_entity_load_avg	8	kernel-src/kernel/sched/fair.c	sched/time		exact
+attach_entity_load_avg	11	kernel-src/kernel/sched/fair.c	sched/time		exact
 attach_recursive_mnt	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 autoremove_wake_function	4	kernel-src/kernel/sched/wait.c	sched/time		exact
-avg_vruntime	46	kernel-src/kernel/sched/fair.c	sched/time		exact
+avg_vruntime	45	kernel-src/kernel/sched/fair.c	sched/time		exact
 begin_new_exec	7	kernel-src/fs/exec.c	process/exec		exact
-blake2s_compress	2	kernel-src/lib/crypto/x86/blake2s.h	other		exact
+blake2s_compress	3	kernel-src/lib/crypto/x86/blake2s.h	other		exact
 blake2s_update	28	kernel-src/lib/crypto/blake2s.c	other		exact
 bprm_execve	7	kernel-src/fs/exec.c	process/exec		exact
 bprm_stack_limits	7	kernel-src/fs/exec.c	process/exec		exact
-calc_global_load	4	kernel-src/kernel/sched/loadavg.c	sched/time		exact
-calc_global_load_tick	16	kernel-src/kernel/sched/loadavg.c	sched/time		exact
-calc_wheel_index	2	kernel-src/kernel/time/timer.c	sched/time		exact
+calc_global_load	6	kernel-src/kernel/sched/loadavg.c	sched/time		exact
+calc_global_load_tick	27	kernel-src/kernel/sched/loadavg.c	sched/time		exact
+calc_wheel_index	4	kernel-src/kernel/time/timer.c	sched/time		exact
 calculate_sigpending	7	kernel-src/kernel/signal.c	process/exec		exact
-call_function_single_prep_ipi	11	kernel-src/kernel/sched/core.c	sched/time		exact
+call_function_single_prep_ipi	9	kernel-src/kernel/sched/core.c	sched/time		exact
 call_proc_get_link	12	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
 call_rcu	306	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
 call_timer_fn	1	kernel-src/kernel/time/timer.c	sched/time		exact
-can_migrate_task	2	kernel-src/kernel/sched/fair.c	sched/time		exact
 can_vma_merge_left	52	kernel-src/mm/vma.c	mm		exact
 can_vma_merge_right	31	kernel-src/mm/vma.c	mm		exact
 cap_bprm_creds_from_file	7	kernel-src/security/commoncap.c	other		exact
 cap_capable	82	kernel-src/security/commoncap.c	other		exact
 cap_mmap_addr	59	kernel-src/security/commoncap.c	other		exact
 cap_task_prctl	11	kernel-src/security/commoncap.c	other		exact
-chacha_block_generic	44	kernel-src/lib/crypto/chacha-block-generic.c	other		exact
-chacha_permute	44	kernel-src/lib/crypto/chacha-block-generic.c	other		exact
+chacha_block_generic	53	kernel-src/lib/crypto/chacha-block-generic.c	other		exact
+chacha_permute	53	kernel-src/lib/crypto/chacha-block-generic.c	other		exact
 change_protection	7	kernel-src/mm/mprotect.c	mm		exact
 check_brk_limits	21	kernel-src/mm/mmap.c	mm		exact
 check_vma_flags	21	kernel-src/mm/gup.c	mm		exact
-child_wait_callback	5	kernel-src/kernel/exit.c	process/exec		exact
-choose_idle_cpu	14	kernel-src/kernel/sched/fair.c	sched/time		exact
+child_wait_callback	4	kernel-src/kernel/exit.c	process/exec		exact
+choose_idle_cpu	15	kernel-src/kernel/sched/fair.c	sched/time		exact
 choose_new_asid	21	kernel-src/arch/x86/mm/tlb.c	mm		exact
 chrdev_open	1	kernel-src/fs/char_dev.c	vfs + ramfs/tmpfs		exact
 clear_inode	15	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
-clockevents_program_event	16	kernel-src/kernel/time/clockevents.c	sched/time		exact
+clockevents_program_event	28	kernel-src/kernel/time/clockevents.c	sched/time		exact
 commit_creds	7	kernel-src/kernel/cred.c	process/exec		exact
 commit_merge	14	kernel-src/mm/vma.c	mm		exact
 complete_walk	296	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
@@ -251,14 +247,15 @@ copy_thread	7	kernel-src/arch/x86/kernel/process.c	other		exact
 count	14	kernel-src/fs/exec.c	process/exec		exact
 count_mounts	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 cp_new_stat	3	kernel-src/fs/stat.c	vfs + ramfs/tmpfs		exact
-cpu_util	84	kernel-src/kernel/sched/fair.c	sched/time		exact
+cpu_util	92	kernel-src/kernel/sched/fair.c	sched/time		exact
 cputime_adjust	7	kernel-src/kernel/sched/cputime.c	sched/time		exact
 create_elf_tables	7	kernel-src/fs/binfmt_elf.c	vfs + ramfs/tmpfs		exact
 create_init_stack_vma	7	kernel-src/mm/vma_exec.c	mm		exact
 create_pipe_files	3	kernel-src/fs/pipe.c	pipe		exact
-crng_make_state	29	kernel-src/drivers/char/random.c	other		exact
+crng_fast_key_erasure	3	kernel-src/drivers/char/random.c	other		exact
+crng_make_state	32	kernel-src/drivers/char/random.c	other		exact
 current_save_fsgs	7	kernel-src/arch/x86/kernel/process_64.c	other		exact
-current_time	81	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
+current_time	82	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 d_add	270	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 d_alloc	270	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 d_alloc_parallel	12	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
@@ -277,11 +274,10 @@ d_set_mounted	2	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 d_splice_alias_ops	12	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 d_walk	18	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 deactivate_super	7	kernel-src/fs/super.c	vfs + ramfs/tmpfs		exact
-default_send_IPI_single_phys	18	kernel-src/arch/x86/kernel/apic/ipi.c	irq		exact
+default_send_IPI_single_phys	17	kernel-src/arch/x86/kernel/apic/ipi.c	irq		exact
 delayed_put_pid	1	kernel-src/kernel/pid.c	process/exec		exact
 delayed_put_task_struct	1	kernel-src/kernel/exit.c	process/exec		exact
 delayed_uprobe_remove	14	kernel-src/kernel/events/uprobes.c	other		exact
-delayed_vfree_work	1	kernel-src/mm/vmalloc.c	mm		exact
 dentry_free	15	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 dentry_needs_remove_privs	1	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 dentry_unlink_inode	15	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
@@ -289,15 +285,15 @@ dequeue_entities	19	kernel-src/kernel/sched/fair.c	sched/time		exact
 dequeue_signal	7	kernel-src/kernel/signal.c	process/exec		exact
 dequeue_task_fair	19	kernel-src/kernel/sched/fair.c	sched/time		exact
 destroy_inode	15	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
-detach_if_pending	3	kernel-src/kernel/time/timer.c	sched/time		exact
+detach_if_pending	7	kernel-src/kernel/time/timer.c	sched/time		exact
 detach_task_ctx_data	7	kernel-src/kernel/events/core.c	other		exact
 devtmpfs_get_tree	1	kernel-src/drivers/base/devtmpfs.c	other		exact
 devtmpfs_init_fs_context	1	kernel-src/drivers/base/devtmpfs.c	other		exact
 direct_file_splice_eof	1	kernel-src/fs/splice.c	vfs + ramfs/tmpfs		exact
 direct_splice_actor	1	kernel-src/fs/splice.c	vfs + ramfs/tmpfs		exact
 disassociate_ctty	7	kernel-src/drivers/tty/tty_jobctrl.c	tty/serial		exact
-dl_server_start	18	kernel-src/kernel/sched/deadline.c	sched/time		exact
-dl_server_update_idle	30	kernel-src/kernel/sched/deadline.c	sched/time		exact
+dl_server_start	19	kernel-src/kernel/sched/deadline.c	sched/time		exact
+dl_server_update_idle	40	kernel-src/kernel/sched/deadline.c	sched/time		exact
 do_add_mount	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 do_arch_prctl_64	7	kernel-src/arch/x86/kernel/process_64.c	other		exact
 do_brk_flags	21	kernel-src/mm/vma.c	mm		exact
@@ -310,7 +306,7 @@ do_exit	7	kernel-src/kernel/exit.c	process/exec		exact
 do_file_open	12	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 do_getname	568	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 do_group_exit	7	kernel-src/kernel/exit.c	process/exec		exact
-do_idle	18	kernel-src/kernel/sched/idle.c	sched/time		exact
+do_idle	19	kernel-src/kernel/sched/idle.c	sched/time		exact
 do_lock_mount	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 do_mmap	31	kernel-src/mm/mmap.c	mm		exact
 do_mount	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
@@ -336,7 +332,7 @@ do_vmi_munmap	10	kernel-src/mm/vma.c	mm		exact
 do_wait	13	kernel-src/kernel/exit.c	process/exec		exact
 down_read	75	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
 down_read_killable	19	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
-down_read_trylock	49	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
+down_read_trylock	55	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
 down_write	596	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
 down_write_killable	126	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
 downgrade_write	3	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
@@ -351,7 +347,7 @@ elf_load	28	kernel-src/fs/binfmt_elf.c	vfs + ramfs/tmpfs		exact
 end_creating_path	270	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 end_dirop	270	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 enqueue_task_fair	19	kernel-src/kernel/sched/fair.c	sched/time		exact
-enqueue_timer	2	kernel-src/kernel/time/timer.c	sched/time		exact
+enqueue_timer	4	kernel-src/kernel/time/timer.c	sched/time		exact
 entity_lag	19	kernel-src/kernel/sched/fair.c	sched/time		exact
 evict	15	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 exact_lock	1	kernel-src/fs/char_dev.c	vfs + ramfs/tmpfs		exact
@@ -368,8 +364,8 @@ exit_tasks_rcu_start	7	kernel-src/kernel/rcu/tasks.h	locking/rcu/workqueue		exac
 expand_downwards	7	kernel-src/mm/vma.c	mm		exact
 expand_files	8	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
 f_dupfd	2	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
-fast_mix	12	kernel-src/drivers/char/random.c	other		exact
-fault_in_kernel_space	490	kernel-src/arch/x86/mm/fault.c	mm		exact
+fast_mix	8	kernel-src/drivers/char/random.c	other		exact
+fault_in_kernel_space	499	kernel-src/arch/x86/mm/fault.c	mm		exact
 fc_mount	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 fd_install	13	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
 fdget	29	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
@@ -392,30 +388,29 @@ find_filesystem	1	kernel-src/fs/filesystems.c	vfs + ramfs/tmpfs		exact
 find_mergeable_anon_vma	31	kernel-src/mm/vma.c	mm		exact
 find_submount	6	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 find_task_by_pid_ns	6	kernel-src/kernel/pid.c	process/exec		exact
-find_unlink_vmap_area	1	kernel-src/mm/vmalloc.c	mm		exact
 find_vmap_area	5	kernel-src/mm/vmalloc.c	mm		exact
 finish_dput	9	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 finish_fault	21	kernel-src/mm/memory.c	mm		exact
 finish_rcuwait	255	kernel-src/kernel/rcu/update.c	locking/rcu/workqueue		exact
-finish_swait	2	kernel-src/kernel/sched/swait.c	sched/time		exact
-finish_task_switch	37	kernel-src/kernel/sched/core.c	sched/time		exact
+finish_swait	4	kernel-src/kernel/sched/swait.c	sched/time		exact
+finish_task_switch	38	kernel-src/kernel/sched/core.c	sched/time		exact
 finish_wait	4	kernel-src/kernel/sched/wait.c	sched/time		exact
 flush_sigqueue	14	kernel-src/kernel/signal.c	process/exec		exact
 flush_sigqueue_mask	2	kernel-src/kernel/signal.c	process/exec		exact
-flush_smp_call_function_queue	18	kernel-src/kernel/smp.c	other		exact
+flush_smp_call_function_queue	19	kernel-src/kernel/smp.c	other		exact
 flush_thread	7	kernel-src/arch/x86/kernel/process.c	other		exact
 flush_tlb_batched_pending	192	kernel-src/mm/rmap.c	mm		exact
-flush_tlb_func	122	kernel-src/arch/x86/mm/tlb.c	mm		exact
-flush_tlb_mm_range	129	kernel-src/arch/x86/mm/tlb.c	mm		exact
-flush_tlb_one_user	109	kernel-src/arch/x86/mm/tlb.c	mm		exact
-folio_activate	60	kernel-src/mm/swap.c	mm		exact
+flush_tlb_func	124	kernel-src/arch/x86/mm/tlb.c	mm		exact
+flush_tlb_mm_range	131	kernel-src/arch/x86/mm/tlb.c	mm		exact
+flush_tlb_one_user	110	kernel-src/arch/x86/mm/tlb.c	mm		exact
+folio_activate	83	kernel-src/mm/swap.c	mm		exact
 folio_add_file_rmap_ptes	4008	kernel-src/mm/rmap.c	mm		exact
-folio_add_lru_vma	161	kernel-src/mm/swap.c	mm		exact
-folio_add_new_anon_rmap	161	kernel-src/mm/rmap.c	mm		exact
-folio_batch_move_lru	12	kernel-src/mm/swap.c	mm		exact
+folio_add_lru_vma	163	kernel-src/mm/swap.c	mm		exact
+folio_add_new_anon_rmap	163	kernel-src/mm/rmap.c	mm		exact
+folio_batch_move_lru	14	kernel-src/mm/swap.c	mm		exact
 folio_mark_accessed	4025	kernel-src/mm/swap.c	mm		exact
-folio_remove_rmap_ptes	4312	kernel-src/mm/rmap.c	mm		exact
-folios_put_refs	168	kernel-src/mm/swap.c	mm		exact
+folio_remove_rmap_ptes	4309	kernel-src/mm/rmap.c	mm		exact
+folios_put_refs	170	kernel-src/mm/swap.c	mm		exact
 fpregs_mark_activate	14	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
 fpstate_reset	14	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
 fpu__clear_user_states	7	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
@@ -427,22 +422,21 @@ fput	103	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
 fput_close	30	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
 fput_close_sync	25	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
 free_bprm	7	kernel-src/fs/exec.c	process/exec		exact
-free_frozen_page_commit	217	kernel-src/mm/page_alloc.c	mm		exact
+free_frozen_page_commit	186	kernel-src/mm/page_alloc.c	mm		exact
 free_fs_struct	7	kernel-src/fs/fs_struct.c	vfs + ramfs/tmpfs		exact
 free_inode_nonrcu	3	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
-free_pages	17	kernel-src/mm/page_alloc.c	mm		exact
-free_percpu	27	kernel-src/mm/percpu.c	mm		exact
+free_pages	14	kernel-src/mm/page_alloc.c	mm		exact
+free_percpu	26	kernel-src/mm/percpu.c	mm		exact
 free_pgd_range	66	kernel-src/mm/memory.c	mm		exact
 free_pgtables	17	kernel-src/mm/memory.c	mm		exact
 free_pid	7	kernel-src/kernel/pid.c	process/exec		exact
 free_pipe_info	4	kernel-src/fs/pipe.c	pipe		exact
 free_slab	23	kernel-src/mm/slub.c	mm		exact
 free_tail_page_prepare	8	kernel-src/mm/page_alloc.c	mm		exact
-free_to_partial_list	1178	kernel-src/mm/slub.c	mm		exact
-free_to_pcs	1104	kernel-src/mm/slub.c	mm		exact
-free_uid	5	kernel-src/kernel/user.c	other		exact
+free_to_partial_list	1162	kernel-src/mm/slub.c	mm		exact
+free_to_pcs	1086	kernel-src/mm/slub.c	mm		exact
+free_uid	4	kernel-src/kernel/user.c	other		exact
 free_unref_folios	14	kernel-src/mm/page_alloc.c	mm		exact
-free_vmap_area_noflush	1	kernel-src/mm/vmalloc.c	mm		exact
 free_vmap_area_rb_augment_cb_rotate	5	kernel-src/mm/vmalloc.c	mm		exact
 futex_cleanup	14	kernel-src/kernel/futex/core.c	other		exact
 futex_cleanup_begin	14	kernel-src/kernel/futex/core.c	other		exact
@@ -451,7 +445,7 @@ futex_exit_release	7	kernel-src/kernel/futex/core.c	other		exact
 futex_hash_free	14	kernel-src/kernel/futex/core.c	other		exact
 generic_fillattr	3	kernel-src/fs/stat.c	vfs + ramfs/tmpfs		exact
 generic_permission	310	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-generic_update_time	8	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
+generic_update_time	9	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 get_arg_page	21	kernel-src/fs/exec.c	process/exec		exact
 get_free_pages_noprof	35	kernel-src/mm/page_alloc.c	mm		exact
 get_fs_type	1	kernel-src/fs/filesystems.c	vfs + ramfs/tmpfs		exact
@@ -459,7 +453,7 @@ get_mm_exe_file	19	kernel-src/kernel/fork.c	process/exec		exact
 get_mountpoint	2	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 get_next_ino	15	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 get_old_pud	14	kernel-src/mm/mremap.c	mm		exact
-get_page_from_freelist	447	kernel-src/mm/page_alloc.c	mm		exact
+get_page_from_freelist	452	kernel-src/mm/page_alloc.c	mm		exact
 get_pid_task	30	kernel-src/kernel/pid.c	process/exec		exact
 get_random_bytes_user	7	kernel-src/drivers/char/random.c	other		exact
 get_random_u16	14	kernel-src/drivers/char/random.c	other		exact
@@ -471,22 +465,21 @@ get_task_exe_file	12	kernel-src/kernel/fork.c	process/exec		exact
 get_task_pid	19	kernel-src/kernel/pid.c	process/exec		exact
 get_user_pages_remote	21	kernel-src/mm/gup.c	mm		exact
 get_vfs_caps_from_disk	7	kernel-src/security/commoncap.c	other		exact
-get_work_pool	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
 graft_tree	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 gup_vma_lookup	21	kernel-src/mm/gup.c	mm		exact
 handle_dots	2	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-handle_edge_irq	13	kernel-src/kernel/irq/chip.c	irq		exact
-handle_irq_event	13	kernel-src/kernel/irq/handle.c	irq		exact
-handle_irq_event_percpu	13	kernel-src/kernel/irq/handle.c	irq		exact
-handle_mm_fault	504	kernel-src/mm/memory.c	mm		exact
-handle_softirqs	15	kernel-src/kernel/softirq.c	irq		exact
+handle_edge_irq	9	kernel-src/kernel/irq/chip.c	irq		exact
+handle_irq_event	9	kernel-src/kernel/irq/handle.c	irq		exact
+handle_irq_event_percpu	9	kernel-src/kernel/irq/handle.c	irq		exact
+handle_mm_fault	513	kernel-src/mm/memory.c	mm		exact
+handle_softirqs	20	kernel-src/kernel/softirq.c	irq		exact
 has_pid_permissions	12	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
-hrtimer_active	2	kernel-src/kernel/time/hrtimer.c	sched/time		exact
-hrtimer_reprogram	2	kernel-src/kernel/time/hrtimer.c	sched/time		exact
-hrtimer_run_queues	16	kernel-src/kernel/time/hrtimer.c	sched/time		exact
+hrtimer_active	3	kernel-src/kernel/time/hrtimer.c	sched/time		exact
+hrtimer_reprogram	3	kernel-src/kernel/time/hrtimer.c	sched/time		exact
+hrtimer_run_queues	27	kernel-src/kernel/time/hrtimer.c	sched/time		exact
 hrtimer_setup	14	kernel-src/kernel/time/hrtimer.c	sched/time		exact
-hrtimer_start_range_ns	2	kernel-src/kernel/time/hrtimer.c	sched/time		exact
-hrtimer_try_to_cancel	2	kernel-src/kernel/time/hrtimer.c	sched/time		exact
+hrtimer_start_range_ns	3	kernel-src/kernel/time/hrtimer.c	sched/time		exact
+hrtimer_try_to_cancel	3	kernel-src/kernel/time/hrtimer.c	sched/time		exact
 hrtimer_update_next_event	2	kernel-src/kernel/time/hrtimer.c	sched/time		exact
 i_callback	2	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 igrab	6	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
@@ -494,7 +487,6 @@ in_group_p	7	kernel-src/kernel/groups.c	other		exact
 inc_rlimit_get_ucounts	7	kernel-src/kernel/ucount.c	other		exact
 init_dl_entity	7	kernel-src/kernel/sched/deadline.c	sched/time		exact
 init_file	18	kernel-src/fs/file_table.c	vfs + ramfs/tmpfs		exact
-init_once.15496	14	kernel-src/fs/proc/inode.c	vfs + ramfs/tmpfs		exact
 inode_init_always_gfp	285	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 inode_init_owner	270	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 inode_io_list_del	15	kernel-src/fs/fs-writeback.c	vfs + ramfs/tmpfs		exact
@@ -503,45 +495,44 @@ inode_newsize_ok	1	kernel-src/fs/attr.c	vfs + ramfs/tmpfs		exact
 inode_permission	313	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 inode_set_ctime_current	555	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 inode_set_ctime_to_ts	556	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
-inode_update_time	8	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
+inode_update_time	9	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 inode_wait_for_writeback	15	kernel-src/fs/fs-writeback.c	vfs + ramfs/tmpfs		exact
 insert_vm_struct	28	kernel-src/mm/vma.c	mm		exact
-insert_vmap_area	6	kernel-src/mm/vmalloc.c	mm		exact
-insert_vmap_area_augment	5	kernel-src/mm/vmalloc.c	mm		exact
-internal_add_timer	2	kernel-src/kernel/time/timer.c	sched/time		exact
-invoke_rcu_core	12	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-io_serial_in	41	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
-io_serial_out	99	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
+insert_vmap_area	5	kernel-src/mm/vmalloc.c	mm		exact
+insert_vmap_area_augment	4	kernel-src/mm/vmalloc.c	mm		exact
+internal_add_timer	4	kernel-src/kernel/time/timer.c	sched/time		exact
+invoke_rcu_core	16	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+io_serial_in	31	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
+io_serial_out	85	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
 iput	21	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
-irq_can_handle_pm	13	kernel-src/kernel/irq/chip.c	irq		exact
-irq_chip_ack_parent	13	kernel-src/kernel/irq/chip.c	irq		exact
-irq_enter_rcu	40	kernel-src/kernel/softirq.c	irq		exact
-irq_exit_rcu	39	kernel-src/kernel/softirq.c	irq		exact
-irq_fpu_usable	2	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
+irq_can_handle_pm	9	kernel-src/kernel/irq/chip.c	irq		exact
+irq_chip_ack_parent	9	kernel-src/kernel/irq/chip.c	irq		exact
+irq_enter_rcu	45	kernel-src/kernel/softirq.c	irq		exact
+irq_exit_rcu	44	kernel-src/kernel/softirq.c	irq		exact
+irq_fpu_usable	3	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
 is_mergeable_anon_vma	7	kernel-src/mm/vma.c	mm		exact
 is_valid_gup_args	21	kernel-src/mm/gup.c	mm		exact
 iter_file_splice_write	1	kernel-src/fs/splice.c	vfs + ramfs/tmpfs		exact
 kernel_clone	7	kernel-src/kernel/fork.c	process/exec		exact
-kernel_fpu_begin_mask	2	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
-kernel_fpu_end	2	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
-kernel_init_pages	245	kernel-src/mm/page_alloc.c	mm		exact
+kernel_fpu_begin_mask	3	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
+kernel_fpu_end	3	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
+kernel_init_pages	249	kernel-src/mm/page_alloc.c	mm		exact
 kernel_read	14	kernel-src/fs/read_write.c	vfs + ramfs/tmpfs		exact
 kernel_wait4	13	kernel-src/kernel/exit.c	process/exec		exact
 kernfs_active	6	kernel-src/fs/kernfs/dir.c	vfs + ramfs/tmpfs		exact
 kernfs_dop_revalidate	6	kernel-src/fs/kernfs/dir.c	vfs + ramfs/tmpfs		exact
 kernfs_iop_permission	9	kernel-src/fs/kernfs/inode.c	vfs + ramfs/tmpfs		exact
 kernfs_refresh_inode	6	kernel-src/fs/kernfs/inode.c	vfs + ramfs/tmpfs		exact
-kfree	144	kernel-src/mm/slub.c	mm		exact
+kfree	142	kernel-src/mm/slub.c	mm		exact
 kfree_link	12	kernel-src/fs/libfs.c	vfs + ramfs/tmpfs		exact
-kick_pool	2	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
-kick_process	12	kernel-src/kernel/sched/core.c	sched/time		exact
+kick_process	13	kernel-src/kernel/sched/core.c	sched/time		exact
 kill_fasync	15	kernel-src/fs/fcntl.c	vfs + ramfs/tmpfs		exact
 kill_orphaned_pgrp	7	kernel-src/kernel/exit.c	process/exec		exact
 kmem_cache_alloc_from_sheaf_noprof	169	kernel-src/mm/slub.c	mm		exact
 kmem_cache_alloc_lru_noprof	570	kernel-src/mm/slub.c	mm		exact
-kmem_cache_alloc_node_noprof	17	kernel-src/mm/slub.c	mm		exact
+kmem_cache_alloc_node_noprof	15	kernel-src/mm/slub.c	mm		exact
 kmem_cache_alloc_noprof	1089	kernel-src/mm/slub.c	mm		exact
-kmem_cache_free	970	kernel-src/mm/slub.c	mm		exact
+kmem_cache_free	968	kernel-src/mm/slub.c	mm		exact
 kmem_cache_free_bulk	3	kernel-src/mm/slub.c	mm		exact
 kmem_cache_prefill_sheaf	55	kernel-src/mm/slub.c	mm		exact
 kmem_cache_return_sheaf	55	kernel-src/mm/slub.c	mm		exact
@@ -551,15 +542,14 @@ ksys_dup3	8	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
 ksys_mmap_pgoff	3	kernel-src/mm/mmap.c	mm		exact
 ksys_read	10	kernel-src/fs/read_write.c	vfs + ramfs/tmpfs		exact
 ksys_write	9	kernel-src/fs/read_write.c	vfs + ramfs/tmpfs		exact
-ktime_expiry_to_cycles	16	kernel-src/kernel/time/timekeeping.c	sched/time		exact
-ktime_get	25	kernel-src/kernel/time/timekeeping.c	sched/time		exact
-ktime_get_coarse_real_ts64_mg	636	kernel-src/kernel/time/timekeeping.c	sched/time		exact
-ktime_get_update_offsets_now	16	kernel-src/kernel/time/timekeeping.c	sched/time		exact
+ktime_expiry_to_cycles	28	kernel-src/kernel/time/timekeeping.c	sched/time		exact
+ktime_get	38	kernel-src/kernel/time/timekeeping.c	sched/time		exact
+ktime_get_coarse_real_ts64_mg	637	kernel-src/kernel/time/timekeeping.c	sched/time		exact
+ktime_get_update_offsets_now	27	kernel-src/kernel/time/timekeeping.c	sched/time		exact
 ktime_get_with_offset	7	kernel-src/kernel/time/timekeeping.c	sched/time		exact
-kvfree	16	kernel-src/mm/slub.c	mm		exact
+kvfree	15	kernel-src/mm/slub.c	mm		exact
 kvfree_call_rcu	229	kernel-src/mm/slab_common.c	mm		exact
-kvfree_rcu_cb	14	kernel-src/mm/slub.c	mm		exact
-lapic_next_deadline	16	kernel-src/arch/x86/kernel/apic/apic.c	irq		exact
+lapic_next_deadline	27	kernel-src/arch/x86/kernel/apic/apic.c	irq		exact
 ldsem_down_read	6	kernel-src/drivers/tty/tty_ldsem.c	tty/serial		exact
 legitimize_links	7	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 legitimize_root	296	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
@@ -570,10 +560,10 @@ load_elf_binary	7	kernel-src/fs/binfmt_elf.c	vfs + ramfs/tmpfs		exact
 load_elf_phdrs	7	kernel-src/fs/binfmt_elf.c	vfs + ramfs/tmpfs		exact
 load_script	7	kernel-src/fs/binfmt_script.c	vfs + ramfs/tmpfs		exact
 lock_for_kill	15	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
-lock_hrtimer_base	4	kernel-src/kernel/time/hrtimer.c	sched/time		exact
-lock_mm_and_find_vma	35	kernel-src/mm/mmap_lock.c	mm		exact
-lock_timer_base	3	kernel-src/kernel/time/timer.c	sched/time		exact
-lock_vma_under_rcu	462	kernel-src/mm/mmap_lock.c	mm		exact
+lock_hrtimer_base	6	kernel-src/kernel/time/hrtimer.c	sched/time		exact
+lock_mm_and_find_vma	41	kernel-src/mm/mmap_lock.c	mm		exact
+lock_timer_base	7	kernel-src/kernel/time/timer.c	sched/time		exact
+lock_vma_under_rcu	465	kernel-src/mm/mmap_lock.c	mm		exact
 lookup_constant	2	kernel-src/fs/fs_parser.c	vfs + ramfs/tmpfs		exact
 lookup_dcache	272	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 lookup_fast	343	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
@@ -581,8 +571,8 @@ lookup_mnt	3	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 lookup_one_qstr_excl	272	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 lookup_open	3	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 lookup_slow	9	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-lru_activate	46	kernel-src/mm/swap.c	mm		exact
-lru_add	140	kernel-src/mm/swap.c	mm		exact
+lru_activate	74	kernel-src/mm/swap.c	mm		exact
+lru_add	171	kernel-src/mm/swap.c	mm		exact
 lru_add_drain	7	kernel-src/mm/swap.c	mm		exact
 lru_add_drain_cpu	7	kernel-src/mm/swap.c	mm		exact
 make_visible	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
@@ -598,11 +588,11 @@ memalloc_apply_gfp_scope	5	kernel-src/mm/vmalloc.c	mm		exact
 memdup_user	2	kernel-src/mm/util.c	mm		exact
 memfd_check_seals_mmap	28	kernel-src/mm/memfd.c	mm		exact
 memory_open	1	kernel-src/drivers/char/mem.c	other		exact
-migrate_task_rq_fair	1	kernel-src/kernel/sched/fair.c	sched/time		exact
+migrate_task_rq_fair	4	kernel-src/kernel/sched/fair.c	sched/time		exact
 mlock_drain_local	7	kernel-src/mm/mlock.c	mm		exact
 mlock_future_ok	7	kernel-src/mm/mmap.c	mm		exact
 mm_alloc	7	kernel-src/kernel/fork.c	process/exec		exact
-mm_free_global_asid	13	kernel-src/arch/x86/mm/tlb.c	mm		exact
+mm_free_global_asid	12	kernel-src/arch/x86/mm/tlb.c	mm		exact
 mm_get_unmapped_area_vmflags	59	kernel-src/mm/mmap.c	mm		exact
 mm_init	14	kernel-src/kernel/fork.c	process/exec		exact
 mm_release	14	kernel-src/kernel/fork.c	process/exec		exact
@@ -612,15 +602,14 @@ mmap_read_lock_maybe_expand	21	kernel-src/mm/mmap.c	mm		exact
 mmap_region	31	kernel-src/mm/vma.c	mm		exact
 mnt_add_to_ns	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 mnt_drop_write	273	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
-mnt_get_write_access	282	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
-mnt_put_write_access	282	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
+mnt_get_write_access	283	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
+mnt_put_write_access	283	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 mnt_want_write	273	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 mnt_warn_timestamp_expiry	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 mntput_no_expire	363	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
-mod_node_page_state	1139	kernel-src/mm/vmstat.c	mm		exact
+mod_node_page_state	1189	kernel-src/mm/vmstat.c	mm		exact
 mount_capable	1	kernel-src/fs/super.c	vfs + ramfs/tmpfs		exact
 mount_too_revealing	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
-move_linked_works	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
 move_page_tables	7	kernel-src/mm/mremap.c	mm		exact
 mprotect_fixup	14	kernel-src/mm/mprotect.c	mm		exact
 mprotect_folio_pte_batch	56	kernel-src/mm/mprotect.c	mm		exact
@@ -628,17 +617,16 @@ mutex_trylock	6	kernel-src/kernel/locking/mutex.c	locking/rcu/workqueue		exact
 n_tty_write	6	kernel-src/drivers/tty/n_tty.c	tty/serial		exact
 name_to_int	6	kernel-src/fs/proc/util.c	vfs + ramfs/tmpfs		exact
 namespace_unlock	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
-native_send_call_func_single_ipi	11	kernel-src/arch/x86/kernel/apic/ipi.c	irq		exact
-native_smp_send_reschedule	7	kernel-src/arch/x86/kernel/apic/ipi.c	irq		exact
+native_send_call_func_single_ipi	9	kernel-src/arch/x86/kernel/apic/ipi.c	irq		exact
+native_smp_send_reschedule	8	kernel-src/arch/x86/kernel/apic/ipi.c	irq		exact
 nd_jump_link	4	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 nd_jump_root	294	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-need_active_balance	1	kernel-src/kernel/sched/fair.c	sched/time		exact
 new_inode	282	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
-new_slab	73	kernel-src/mm/slub.c	mm		exact
+new_slab	72	kernel-src/mm/slub.c	mm		exact
 next_uptodate_folio	4324	kernel-src/mm/filemap.c	mm		exact
-note_gp_changes	12	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-note_interrupt	12	kernel-src/kernel/irq/spurious.c	irq		exact
-notifier_call_chain	4	kernel-src/kernel/notifier.c	other		exact
+note_gp_changes	16	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+note_interrupt	8	kernel-src/kernel/irq/spurious.c	irq		exact
+notifier_call_chain	6	kernel-src/kernel/notifier.c	other		exact
 notify_change	1	kernel-src/fs/attr.c	vfs + ramfs/tmpfs		exact
 override_release	1	kernel-src/kernel/sys.c	other		exact
 page_cache_pipe_buf_confirm	1	kernel-src/fs/splice.c	vfs + ramfs/tmpfs		exact
@@ -652,16 +640,16 @@ path_parentat	272	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 path_put	34	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 pcpu_alloc_area	15	kernel-src/mm/percpu.c	mm		exact
 pcpu_alloc_noprof	15	kernel-src/mm/percpu.c	mm		exact
-pcpu_block_refresh_hint	9	kernel-src/mm/percpu.c	mm		exact
-pcpu_block_update	35	kernel-src/mm/percpu.c	mm		exact
+pcpu_block_refresh_hint	10	kernel-src/mm/percpu.c	mm		exact
+pcpu_block_update	34	kernel-src/mm/percpu.c	mm		exact
 pcpu_block_update_hint_alloc	15	kernel-src/mm/percpu.c	mm		exact
 pcpu_chunk_refresh_hint	3	kernel-src/mm/percpu.c	mm		exact
-pcpu_chunk_relocate	28	kernel-src/mm/percpu.c	mm		exact
+pcpu_chunk_relocate	27	kernel-src/mm/percpu.c	mm		exact
 pcpu_find_block_fit	15	kernel-src/mm/percpu.c	mm		exact
-pcpu_free_area	13	kernel-src/mm/percpu.c	mm		exact
+pcpu_free_area	12	kernel-src/mm/percpu.c	mm		exact
 pcpu_next_fit_region	15	kernel-src/mm/percpu.c	mm		exact
 pcpu_next_md_free_region	7	kernel-src/mm/percpu.c	mm		exact
-perf_adjust_freq_unthr_context	16	kernel-src/kernel/events/core.c	other		exact
+perf_adjust_freq_unthr_context	27	kernel-src/kernel/events/core.c	other		exact
 perf_event_comm	11	kernel-src/kernel/events/core.c	other		exact
 perf_event_exec	7	kernel-src/kernel/events/core.c	other		exact
 perf_event_exit_task	7	kernel-src/kernel/events/core.c	other		exact
@@ -671,16 +659,16 @@ perf_event_init_task	7	kernel-src/kernel/events/core.c	other		exact
 perf_event_mmap	87	kernel-src/kernel/events/core.c	other		exact
 perf_event_namespaces	7	kernel-src/kernel/events/core.c	other		exact
 perf_event_task	14	kernel-src/kernel/events/core.c	other		exact
-perf_event_task_tick	16	kernel-src/kernel/events/core.c	other		exact
+perf_event_task_tick	27	kernel-src/kernel/events/core.c	other		exact
 perf_lock_task_context	14	kernel-src/kernel/events/core.c	other		exact
 perf_pin_task_context	14	kernel-src/kernel/events/core.c	other		exact
 pgd_alloc	14	kernel-src/arch/x86/mm/pgtable.c	mm		exact
-pgd_free	13	kernel-src/arch/x86/mm/pgtable.c	mm		exact
+pgd_free	12	kernel-src/arch/x86/mm/pgtable.c	mm		exact
 pick_link	16	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-pick_next_entity	20	kernel-src/kernel/sched/fair.c	sched/time		exact
-pick_next_task_fair	37	kernel-src/kernel/sched/fair.c	sched/time		exact
-pick_task_fair	37	kernel-src/kernel/sched/fair.c	sched/time		exact
-pid_child_should_wake	5	kernel-src/kernel/exit.c	process/exec		exact
+pick_next_entity	19	kernel-src/kernel/sched/fair.c	sched/time		exact
+pick_next_task_fair	38	kernel-src/kernel/sched/fair.c	sched/time		exact
+pick_task_fair	38	kernel-src/kernel/sched/fair.c	sched/time		exact
+pid_child_should_wake	4	kernel-src/kernel/exit.c	process/exec		exact
 pid_delete_dentry	12	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
 pid_revalidate	12	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
 pid_vnr	7	kernel-src/kernel/pid.c	process/exec		exact
@@ -694,10 +682,10 @@ pipe_unlock	3	kernel-src/fs/pipe.c	pipe		exact
 place_entity	19	kernel-src/kernel/sched/fair.c	sched/time		exact
 pmd_install	77	kernel-src/mm/memory.c	mm		exact
 post_init_entity_util_avg	7	kernel-src/kernel/sched/fair.c	sched/time		exact
-prep_compound_page	36	kernel-src/mm/page_alloc.c	mm		exact
-prep_new_page	447	kernel-src/mm/page_alloc.c	mm		exact
+prep_compound_page	34	kernel-src/mm/page_alloc.c	mm		exact
+prep_new_page	452	kernel-src/mm/page_alloc.c	mm		exact
 prepare_creds	14	kernel-src/kernel/cred.c	process/exec		exact
-prepare_to_swait_event	4	kernel-src/kernel/sched/swait.c	sched/time		exact
+prepare_to_swait_event	8	kernel-src/kernel/sched/swait.c	sched/time		exact
 prepare_to_wait_event	4	kernel-src/kernel/sched/wait.c	sched/time		exact
 prepend	16	kernel-src/fs/d_path.c	vfs + ramfs/tmpfs		exact
 prepend_name	16	kernel-src/fs/d_path.c	vfs + ramfs/tmpfs		exact
@@ -708,7 +696,7 @@ proc_exe_link	12	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
 proc_free_inode	2	kernel-src/fs/proc/inode.c	vfs + ramfs/tmpfs		exact
 proc_invalidate_siblings_dcache	7	kernel-src/fs/proc/inode.c	vfs + ramfs/tmpfs		exact
 proc_pid_evict_inode	12	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
-proc_pid_get_link	4	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
+proc_pid_get_link	5	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
 proc_pid_instantiate	6	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
 proc_pid_lookup	6	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
 proc_pid_make_base_inode	6	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
@@ -721,105 +709,99 @@ proc_root_lookup	6	kernel-src/fs/proc/root.c	vfs + ramfs/tmpfs		exact
 proc_self_get_link	12	kernel-src/fs/proc/self.c	vfs + ramfs/tmpfs		exact
 proc_tgid_base_lookup	6	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
 process_echoes	6	kernel-src/drivers/tty/n_tty.c	tty/serial		exact
-process_scheduled_works	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
 process_timeout	1	kernel-src/kernel/time/sleep_timeout.c	sched/time		exact
 pte_alloc_one	77	kernel-src/arch/x86/mm/pgtable.c	mm		exact
-pte_offset_map_lock	721	kernel-src/mm/pgtable-generic.c	mm		exact
-pte_offset_map_rw_nolock	525	kernel-src/mm/pgtable-generic.c	mm		exact
-ptep_clear_flush	84	kernel-src/mm/pgtable-generic.c	mm		exact
+pte_offset_map_lock	723	kernel-src/mm/pgtable-generic.c	mm		exact
+pte_offset_map_rw_nolock	534	kernel-src/mm/pgtable-generic.c	mm		exact
+ptep_clear_flush	86	kernel-src/mm/pgtable-generic.c	mm		exact
 ptrace_may_access	12	kernel-src/kernel/ptrace.c	other		exact
 put_arg_page	21	kernel-src/fs/exec.c	process/exec		exact
-put_cred_rcu	1	kernel-src/kernel/cred.c	process/exec		exact
 put_files_struct	7	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
 put_fs_context	1	kernel-src/fs/fs_context.c	vfs + ramfs/tmpfs		exact
 put_pid	23	kernel-src/kernel/pid.c	process/exec		exact
 put_pipe_info	6	kernel-src/fs/pipe.c	pipe		exact
 put_prev_task_fair	19	kernel-src/kernel/sched/fair.c	sched/time		exact
-put_prev_task_idle	18	kernel-src/kernel/sched/idle.c	sched/time		exact
+put_prev_task_idle	19	kernel-src/kernel/sched/idle.c	sched/time		exact
 put_task_stack	7	kernel-src/kernel/fork.c	process/exec		exact
 put_task_struct_rcu_user	14	kernel-src/kernel/exit.c	process/exec		exact
-put_ucounts	8	kernel-src/kernel/ucount.c	other		exact
+put_ucounts	7	kernel-src/kernel/ucount.c	other		exact
 putname	568	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-pwq_activate_first_inactive	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
-pwq_dec_nr_in_flight	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
-pwq_tryinc_nr_active	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
-queue_work_on	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
-queued_spin_lock_slowpath	2	kernel-src/kernel/locking/qspinlock.c	locking/rcu/workqueue		exact
-raise_softirq	22	kernel-src/kernel/softirq.c	irq		exact
+queued_spin_lock_slowpath	1	kernel-src/kernel/locking/qspinlock.c	locking/rcu/workqueue		exact
+raise_softirq	27	kernel-src/kernel/softirq.c	irq		exact
 randomize_page	7	kernel-src/mm/util.c	mm		exact
 randomize_stack_top	7	kernel-src/mm/util.c	mm		exact
-raw_irqentry_exit_cond_resched	35	kernel-src/kernel/entry/common.c	syscall entry		exact
-rcu_accelerate_cbs	16	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_advance_cbs	7	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_core	12	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_core_si	12	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_free_slab	1	kernel-src/mm/slub.c	mm		exact
-rcu_gp_cleanup	1	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_gp_fqs_loop	2	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_gp_init	2	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_gp_kthread_wake	2	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_gp_slow	5	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_gpnum_ovf	11	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_is_cpu_rrupt_from_idle	45	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_note_context_switch	37	kernel-src/kernel/rcu/tree_plugin.h	locking/rcu/workqueue		exact
-rcu_qs	53	kernel-src/kernel/rcu/tree_plugin.h	locking/rcu/workqueue		exact
-rcu_report_qs_rdp	5	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_report_qs_rnp	5	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_sched_clock_irq	16	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
-rcu_segcblist_accelerate	14	kernel-src/kernel/rcu/rcu_segcblist.c	locking/rcu/workqueue		exact
-rcu_segcblist_advance	6	kernel-src/kernel/rcu/rcu_segcblist.c	locking/rcu/workqueue		exact
-rcu_segcblist_extract_done_cbs	3	kernel-src/kernel/rcu/rcu_segcblist.c	locking/rcu/workqueue		exact
-rcu_stall_kick_kthreads	13	kernel-src/kernel/rcu/tree_stall.h	locking/rcu/workqueue		exact
-rcu_start_this_gp	12	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+raw_irqentry_exit_cond_resched	41	kernel-src/kernel/entry/common.c	syscall entry		exact
+rcu_accelerate_cbs	22	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_accelerate_cbs_unlocked	1	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_advance_cbs	8	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_core	16	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_core_si	16	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_gp_cleanup	2	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_gp_fqs_loop	3	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_gp_init	3	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_gp_kthread_wake	3	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_gp_slow	8	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_gpnum_ovf	14	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_is_cpu_rrupt_from_idle	81	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_note_context_switch	38	kernel-src/kernel/rcu/tree_plugin.h	locking/rcu/workqueue		exact
+rcu_qs	66	kernel-src/kernel/rcu/tree_plugin.h	locking/rcu/workqueue		exact
+rcu_report_qs_rdp	9	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_report_qs_rnp	9	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_sched_clock_irq	27	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_segcblist_accelerate	17	kernel-src/kernel/rcu/rcu_segcblist.c	locking/rcu/workqueue		exact
+rcu_segcblist_advance	4	kernel-src/kernel/rcu/rcu_segcblist.c	locking/rcu/workqueue		exact
+rcu_segcblist_extract_done_cbs	1	kernel-src/kernel/rcu/rcu_segcblist.c	locking/rcu/workqueue		exact
+rcu_stall_kick_kthreads	16	kernel-src/kernel/rcu/tree_stall.h	locking/rcu/workqueue		exact
+rcu_start_this_gp	13	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
+rcu_watching_snap_save	1	kernel-src/kernel/rcu/tree.c	locking/rcu/workqueue		exact
 recalc_sigpending	35	kernel-src/kernel/signal.c	process/exec		exact
 recalc_sigpending_tsk	35	kernel-src/kernel/signal.c	process/exec		exact
 redirected_tty_write	6	kernel-src/drivers/tty/tty_io.c	tty/serial		exact
 release_pages	31	kernel-src/mm/swap.c	mm		exact
 release_task	7	kernel-src/kernel/exit.c	process/exec		exact
 relocate_vma_down	7	kernel-src/mm/vma_exec.c	mm		exact
-remove_entity_load_avg	8	kernel-src/kernel/sched/fair.c	sched/time		exact
-remove_vm_area	1	kernel-src/mm/vmalloc.c	mm		exact
+remove_entity_load_avg	11	kernel-src/kernel/sched/fair.c	sched/time		exact
 remove_vma	157	kernel-src/mm/vma.c	mm		exact
 restore_altstack	7	kernel-src/kernel/signal.c	process/exec		exact
-restore_fpregs_from_fpstate	16	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
+restore_fpregs_from_fpstate	17	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
 restore_nameidata	296	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 ret_from_fork	7	kernel-src/arch/x86/kernel/process.c	other		exact
 reusable_anon_vma	27	kernel-src/mm/vma.c	mm		exact
 run_timer_softirq	2	kernel-src/kernel/time/timer.c	sched/time		exact
 rw_verify_area	41	kernel-src/fs/read_write.c	vfs + ramfs/tmpfs		exact
 sane_fdtable_size	7	kernel-src/fs/file.c	vfs + ramfs/tmpfs		exact
-save_fpregs_to_fpstate	25	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
-sched_balance_rq	7	kernel-src/kernel/sched/fair.c	sched/time		exact
-sched_balance_softirq	10	kernel-src/kernel/sched/fair.c	sched/time		exact
-sched_balance_trigger	16	kernel-src/kernel/sched/fair.c	sched/time		exact
+save_fpregs_to_fpstate	24	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
+sched_balance_rq	9	kernel-src/kernel/sched/fair.c	sched/time		exact
+sched_balance_softirq	11	kernel-src/kernel/sched/fair.c	sched/time		exact
+sched_balance_trigger	27	kernel-src/kernel/sched/fair.c	sched/time		exact
 sched_cgroup_fork	7	kernel-src/kernel/sched/core.c	sched/time		exact
 sched_exec	7	kernel-src/kernel/sched/core.c	sched/time		exact
 sched_fork	7	kernel-src/kernel/sched/core.c	sched/time		exact
-sched_tick	16	kernel-src/kernel/sched/core.c	sched/time		exact
-sched_ttwu_pending	11	kernel-src/kernel/sched/core.c	sched/time		exact
-sched_use_asym_prio	9	kernel-src/kernel/sched/fair.c	sched/time		exact
+sched_tick	27	kernel-src/kernel/sched/core.c	sched/time		exact
+sched_ttwu_pending	9	kernel-src/kernel/sched/core.c	sched/time		exact
+sched_use_asym_prio	10	kernel-src/kernel/sched/fair.c	sched/time		exact
 schedule	12	kernel-src/kernel/sched/core.c	sched/time		exact
 schedule_tail	7	kernel-src/kernel/sched/core.c	sched/time		exact
-schedule_timeout	2	kernel-src/kernel/time/sleep_timeout.c	sched/time		exact
+schedule_timeout	4	kernel-src/kernel/time/sleep_timeout.c	sched/time		exact
 select_collect	18	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
-select_task_rq_fair	25	kernel-src/kernel/sched/fair.c	sched/time		exact
-serial8250_default_handle_irq	22	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
-serial8250_handle_irq	22	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
-serial8250_handle_irq_locked	10	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
-serial8250_interrupt	13	kernel-src/drivers/tty/serial/8250/8250_core.c	tty/serial		exact
-serial8250_modem_status	9	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
+select_task_rq_fair	26	kernel-src/kernel/sched/fair.c	sched/time		exact
+serial8250_default_handle_irq	16	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
+serial8250_handle_irq	16	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
+serial8250_handle_irq_locked	8	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
+serial8250_interrupt	9	kernel-src/drivers/tty/serial/8250/8250_core.c	tty/serial		exact
+serial8250_modem_status	7	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
 serial8250_start_tx	18	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
-serial8250_tx_chars	9	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
+serial8250_tx_chars	7	kernel-src/drivers/tty/serial/8250/8250_port.c	tty/serial		exact
 set_cred_ucounts	7	kernel-src/kernel/cred.c	process/exec		exact
 set_dumpable	7	kernel-src/fs/exec.c	process/exec		exact
 set_mm_exe_file	7	kernel-src/kernel/fork.c	process/exec		exact
 set_next_task_fair	19	kernel-src/kernel/sched/fair.c	sched/time		exact
-set_next_task_idle	18	kernel-src/kernel/sched/idle.c	sched/time		exact
+set_next_task_idle	19	kernel-src/kernel/sched/idle.c	sched/time		exact
 set_normalized_timespec64	556	kernel-src/kernel/time/time.c	sched/time		exact
 set_personality_64bit	7	kernel-src/arch/x86/kernel/process_64.c	other		exact
 set_pte_range	4022	kernel-src/mm/memory.c	mm		exact
 set_root.14225	294	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-set_task_cpu	1	kernel-src/kernel/sched/core.c	sched/time		exact
+set_task_cpu	4	kernel-src/kernel/sched/core.c	sched/time		exact
 set_task_max_allowed_capacity	7	kernel-src/kernel/sched/fair.c	sched/time		exact
 set_tracefs_inode_owner	3	kernel-src/fs/tracefs/inode.c	vfs + ramfs/tmpfs		exact
 setattr_copy	1	kernel-src/fs/attr.c	vfs + ramfs/tmpfs		exact
@@ -856,44 +838,43 @@ simple_lookup	270	kernel-src/fs/libfs.c	vfs + ramfs/tmpfs		exact
 simple_offset_add	270	kernel-src/fs/libfs.c	vfs + ramfs/tmpfs		exact
 simple_read_from_buffer	4	kernel-src/fs/libfs.c	vfs + ramfs/tmpfs		exact
 simple_setattr	1	kernel-src/fs/libfs.c	vfs + ramfs/tmpfs		exact
-slab_alloc_node	2063	kernel-src/mm/slub.c	mm		exact
-slab_free	1104	kernel-src/mm/slub.c	mm		exact
+slab_alloc_node	2061	kernel-src/mm/slub.c	mm		exact
+slab_free	1086	kernel-src/mm/slub.c	mm		exact
 special_mapping_close	42	kernel-src/mm/mmap.c	mm		exact
 special_mapping_fault	7	kernel-src/mm/mmap.c	mm		exact
 splice_direct_to_actor	3	kernel-src/fs/splice.c	vfs + ramfs/tmpfs		exact
 splice_file_to_pipe	2	kernel-src/fs/splice.c	vfs + ramfs/tmpfs		exact
 splice_folio_into_pipe	1	kernel-src/mm/filemap.c	mm		exact
 splice_from_pipe_next	1	kernel-src/fs/splice.c	vfs + ramfs/tmpfs		exact
-start_dl_timer	2	kernel-src/kernel/sched/deadline.c	sched/time		exact
+start_dl_timer	3	kernel-src/kernel/sched/deadline.c	sched/time		exact
 start_thread	7	kernel-src/arch/x86/kernel/process_64.c	other		exact
 step_into_slowpath	54	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 strndup_user	2	kernel-src/mm/util.c	mm		exact
-swake_up_locked	2	kernel-src/kernel/sched/swait.c	sched/time		exact
-swake_up_one	2	kernel-src/kernel/sched/swait.c	sched/time		exact
+swake_up_locked	3	kernel-src/kernel/sched/swait.c	sched/time		exact
+swake_up_one	3	kernel-src/kernel/sched/swait.c	sched/time		exact
 switch_fpu_return	19	kernel-src/arch/x86/kernel/fpu/core.c	other		exact
-switch_mm_irqs_off	30	kernel-src/arch/x86/mm/tlb.c	mm		exact
+switch_mm_irqs_off	29	kernel-src/arch/x86/mm/tlb.c	mm		exact
 switch_task_namespaces	7	kernel-src/kernel/nsproxy.c	other		exact
 sync_lazytime	15	kernel-src/fs/fs-writeback.c	vfs + ramfs/tmpfs		exact
 task_clear_jobctl_pending	7	kernel-src/kernel/signal.c	process/exec		exact
 task_dead_fair	7	kernel-src/kernel/sched/fair.c	sched/time		exact
 task_dump_owner	36	kernel-src/fs/proc/base.c	vfs + ramfs/tmpfs		exact
 task_fork_fair	7	kernel-src/kernel/sched/fair.c	sched/time		exact
-task_tick_fair	4	kernel-src/kernel/sched/fair.c	sched/time		exact
-task_tick_idle	12	kernel-src/kernel/sched/idle.c	sched/time		exact
+task_tick_fair	6	kernel-src/kernel/sched/fair.c	sched/time		exact
+task_tick_idle	21	kernel-src/kernel/sched/idle.c	sched/time		exact
 task_work_add	13	kernel-src/kernel/task_work.c	process/exec		exact
 task_work_run	10	kernel-src/kernel/task_work.c	process/exec		exact
 tear_down_vmas	14	kernel-src/mm/mmap.c	mm		exact
 terminate_walk	296	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
 thread_group_cputime	7	kernel-src/kernel/sched/cputime.c	sched/time		exact
-thread_stack_free_rcu	1	kernel-src/kernel/fork.c	process/exec		exact
-tick_handle_periodic	16	kernel-src/kernel/time/tick-common.c	sched/time		exact
-tick_periodic	16	kernel-src/kernel/time/tick-common.c	sched/time		exact
-timekeeping_update_from_shadow	4	kernel-src/kernel/time/timekeeping.c	sched/time		exact
-timestamp_truncate	636	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
+tick_handle_periodic	27	kernel-src/kernel/time/tick-common.c	sched/time		exact
+tick_periodic	27	kernel-src/kernel/time/tick-common.c	sched/time		exact
+timekeeping_update_from_shadow	6	kernel-src/kernel/time/timekeeping.c	sched/time		exact
+timekeeping_valid_for_hres	1	kernel-src/kernel/time/timekeeping.c	sched/time		exact
+timestamp_truncate	637	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
 tlb_finish_mmu	38	kernel-src/mm/mmu_gather.c	mm		exact
 tlb_flush_mmu	38	kernel-src/mm/mmu_gather.c	mm		exact
-tlb_remove_table	156	kernel-src/mm/mmu_gather.c	mm		exact
-tlb_remove_table_rcu	3	kernel-src/mm/mmu_gather.c	mm		exact
+tlb_remove_table	160	kernel-src/mm/mmu_gather.c	mm		exact
 tlb_table_flush	38	kernel-src/mm/mmu_gather.c	mm		exact
 to_shrink_list	6	kernel-src/fs/dcache.c	vfs + ramfs/tmpfs		exact
 touch_atime	56	kernel-src/fs/inode.c	vfs + ramfs/tmpfs		exact
@@ -905,18 +886,18 @@ truncate_inode_pages_range	16	kernel-src/mm/truncate.c	mm		exact
 truncate_pagecache	1	kernel-src/mm/truncate.c	mm		exact
 truncate_setsize	1	kernel-src/mm/truncate.c	mm		exact
 try_grab_folio	21	kernel-src/mm/gup.c	mm		exact
-try_release_thread_stack_to_cache	8	kernel-src/kernel/fork.c	process/exec		exact
+try_release_thread_stack_to_cache	7	kernel-src/kernel/fork.c	process/exec		exact
 try_to_unlazy	296	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-try_to_wake_up	23	kernel-src/kernel/sched/core.c	sched/time		exact
-tsc_verify_tsc_adjust	30	kernel-src/arch/x86/kernel/tsc_sync.c	sched/time		exact
+try_to_wake_up	20	kernel-src/kernel/sched/core.c	sched/time		exact
+tsc_verify_tsc_adjust	39	kernel-src/arch/x86/kernel/tsc_sync.c	sched/time		exact
 ttwu_do_activate	12	kernel-src/kernel/sched/core.c	sched/time		exact
 ttwu_queue_wakelist	12	kernel-src/kernel/sched/core.c	sched/time		exact
-tty_kref_put	16	kernel-src/drivers/tty/tty_io.c	tty/serial		exact
+tty_kref_put	14	kernel-src/drivers/tty/tty_io.c	tty/serial		exact
 tty_ldisc_ref_wait	6	kernel-src/drivers/tty/tty_ldisc.c	tty/serial		exact
-tty_port_default_wakeup	9	kernel-src/drivers/tty/tty_port.c	tty/serial		exact
-tty_port_tty_get	9	kernel-src/drivers/tty/tty_port.c	tty/serial		exact
+tty_port_default_wakeup	7	kernel-src/drivers/tty/tty_port.c	tty/serial		exact
+tty_port_tty_get	7	kernel-src/drivers/tty/tty_port.c	tty/serial		exact
 tty_update_time	6	kernel-src/drivers/tty/tty_io.c	tty/serial		exact
-tty_wakeup	9	kernel-src/drivers/tty/tty_io.c	tty/serial		exact
+tty_wakeup	7	kernel-src/drivers/tty/tty_io.c	tty/serial		exact
 tty_write_lock	6	kernel-src/drivers/tty/tty_io.c	tty/serial		exact
 uart_flush_chars	6	kernel-src/drivers/tty/serial/serial_core.c	tty/serial		exact
 uart_start	6	kernel-src/drivers/tty/serial/serial_core.c	tty/serial		exact
@@ -934,20 +915,20 @@ unshare_fd	7	kernel-src/kernel/fork.c	process/exec		exact
 unshare_files	7	kernel-src/kernel/fork.c	process/exec		exact
 unshare_sighand	7	kernel-src/fs/exec.c	process/exec		exact
 unwind_deferred_task_exit	7	kernel-src/kernel/unwind/deferred.c	other		exact
-up_read	146	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
+up_read	152	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
 up_write	719	kernel-src/kernel/locking/rwsem.c	locking/rcu/workqueue		exact
-update_curr	43	kernel-src/kernel/sched/fair.c	sched/time		exact
-update_curr_dl_se	54	kernel-src/kernel/sched/deadline.c	sched/time		exact
-update_deadline	24	kernel-src/kernel/sched/fair.c	sched/time		exact
-update_dl_rq_load_avg	12	kernel-src/kernel/sched/pelt.c	sched/time		exact
-update_group_capacity	7	kernel-src/kernel/sched/fair.c	sched/time		exact
-update_other_load_avgs	12	kernel-src/kernel/sched/pelt.c	sched/time		exact
-update_process_times	16	kernel-src/kernel/time/timer.c	sched/time		exact
-update_rq_clock	83	kernel-src/kernel/sched/core.c	sched/time		exact
-update_rt_rq_load_avg	12	kernel-src/kernel/sched/pelt.c	sched/time		exact
+update_curr	44	kernel-src/kernel/sched/fair.c	sched/time		exact
+update_curr_dl_se	65	kernel-src/kernel/sched/deadline.c	sched/time		exact
+update_deadline	25	kernel-src/kernel/sched/fair.c	sched/time		exact
+update_dl_rq_load_avg	11	kernel-src/kernel/sched/pelt.c	sched/time		exact
+update_group_capacity	9	kernel-src/kernel/sched/fair.c	sched/time		exact
+update_other_load_avgs	11	kernel-src/kernel/sched/pelt.c	sched/time		exact
+update_process_times	27	kernel-src/kernel/time/timer.c	sched/time		exact
+update_rq_clock	95	kernel-src/kernel/sched/core.c	sched/time		exact
+update_rt_rq_load_avg	11	kernel-src/kernel/sched/pelt.c	sched/time		exact
 update_se	25	kernel-src/kernel/sched/fair.c	sched/time		exact
-update_vsyscall	4	kernel-src/kernel/time/vsyscall.c	sched/time		exact
-update_wall_time	4	kernel-src/kernel/time/timekeeping.c	sched/time		exact
+update_vsyscall	6	kernel-src/kernel/time/vsyscall.c	sched/time		exact
+update_wall_time	6	kernel-src/kernel/time/timekeeping.c	sched/time		exact
 uprobe_clear_state	14	kernel-src/kernel/events/uprobes.c	other		exact
 uprobe_copy_process	7	kernel-src/kernel/events/uprobes.c	other		exact
 uprobe_deny_signal	7	kernel-src/kernel/events/uprobes.c	other		exact
@@ -958,10 +939,8 @@ uprobe_munmap	77	kernel-src/kernel/events/uprobes.c	other		exact
 uprobe_start_dup_mmap	7	kernel-src/kernel/events/uprobes.c	other		exact
 user_disable_single_step	7	kernel-src/arch/x86/kernel/step.c	other		exact
 user_path_at	1	kernel-src/fs/namei.c	vfs + ramfs/tmpfs		exact
-va_alloc	5	kernel-src/mm/vmalloc.c	mm		exact
+va_alloc	4	kernel-src/mm/vmalloc.c	mm		exact
 vdso_fault	7	kernel-src/arch/x86/entry/vdso/vma.c	syscall entry		exact
-vfree	2	kernel-src/mm/vmalloc.c	mm		exact
-vfree_atomic	1	kernel-src/mm/vmalloc.c	mm		exact
 vfs_create_mount	1	kernel-src/fs/namespace.c	vfs + ramfs/tmpfs		exact
 vfs_fstatat	3	kernel-src/fs/stat.c	vfs + ramfs/tmpfs		exact
 vfs_get_tree	1	kernel-src/fs/super.c	vfs + ramfs/tmpfs		exact
@@ -980,7 +959,7 @@ vm_area_dup	84	kernel-src/mm/vma_init.c	mm		exact
 vm_area_free	157	kernel-src/mm/vma_init.c	mm		exact
 vm_brk_flags	7	kernel-src/mm/mmap.c	mm		exact
 vm_mmap_pgoff	31	kernel-src/mm/util.c	mm		exact
-vm_normal_page	4584	kernel-src/mm/memory.c	mm		exact
+vm_normal_page	4583	kernel-src/mm/memory.c	mm		exact
 vm_stat_account	73	kernel-src/mm/mmap.c	mm		exact
 vm_unmapped_area	10	kernel-src/mm/mmap.c	mm		exact
 vma_complete	28	kernel-src/mm/vma.c	mm		exact
@@ -1000,19 +979,15 @@ vma_shrink	7	kernel-src/mm/vma.c	mm		exact
 vma_wants_writenotify	38	kernel-src/mm/vma.c	mm		exact
 vms_complete_munmap_vmas	34	kernel-src/mm/vma.c	mm		exact
 vms_gather_munmap_vmas	3	kernel-src/mm/vma.c	mm		exact
-vruntime_eligible	14	kernel-src/kernel/sched/fair.c	sched/time		exact
-wait_consider_task	13	kernel-src/kernel/exit.c	process/exec		exact
+vruntime_eligible	12	kernel-src/kernel/sched/fair.c	sched/time		exact
+wait_consider_task	11	kernel-src/kernel/exit.c	process/exec		exact
 wait_for_space	2	kernel-src/fs/splice.c	vfs + ramfs/tmpfs		exact
 wake_up_new_task	7	kernel-src/kernel/sched/core.c	sched/time		exact
 wakeup_preempt	19	kernel-src/kernel/sched/core.c	sched/time		exact
-wakeup_preempt_fair	1	kernel-src/kernel/sched/fair.c	sched/time		exact
-wakeup_preempt_idle	18	kernel-src/kernel/sched/idle.c	sched/time		exact
-woken_wake_function	3	kernel-src/kernel/sched/wait.c	sched/time		exact
-worker_enter_idle	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
-workingset_activation	71	kernel-src/mm/workingset.c	mm		exact
+wakeup_preempt_idle	19	kernel-src/kernel/sched/idle.c	sched/time		exact
+woken_wake_function	1	kernel-src/kernel/sched/wait.c	sched/time		exact
+workingset_activation	94	kernel-src/mm/workingset.c	mm		exact
 would_dump	7	kernel-src/fs/exec.c	process/exec		exact
-wq_worker_running	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
-wq_worker_sleeping	1	kernel-src/kernel/workqueue.c	locking/rcu/workqueue		exact
 x64_setup_rt_frame	7	kernel-src/arch/x86/kernel/signal_64.c	other		exact
 xattr_resolve_name	8	kernel-src/fs/xattr.c	vfs + ramfs/tmpfs		exact
 zap_other_threads	7	kernel-src/kernel/signal.c	process/exec		exact

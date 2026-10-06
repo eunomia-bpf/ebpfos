@@ -3019,3 +3019,52 @@ oracle remains764/23/21;latest current-pin stock control764/24/three BTF-
 resolution/737 verifier-load. The matching-source full native round is active
 with two BPF workers,shared build/KVM locks and2GiB guests;prior23 admission
 names are provider hints only,not old source/objects.
+
+
+## 2026-10-06 — c850 persistent pin and durable pin worker
+
+Reused the one active private Kbuild variant to refresh committed kernel
+c850dcfc0ae0d7b8fd99dda80897db45b29bb5e2 with native metadata498d8caf.
+Build and both link replays hold shared kernel-build.lock,make jobs2. Image,
+optimized IR,full matching linker map,ELF/BTF/config remain on PVC at
+/workspaces/canonical/20261006-c850dcfc0/. Real four-vCPU/2GiB trace and
+feature guests hold shared kvm.lock. Lossless exact join:992 functions /
+106,859 events,CPU69,689/8,748/7,586/20,836,zero unmatched/drop/overrun.
+Image SHAaf42ee9a2eb1ce0f47de0d82f51c7af3ca5b1224a5927b5d6192319a88172cf0.
+All12 manifest asset hashes and992 canonical rows checked. Previous1017/a402
+cohort archived. Current fault/lease/context/two-register services retained.
+
+The prior full1017/a402 worker disappeared while queued with no exit marker;
+cause unestablished,no function compilation or new guest claim. Its actual
+preparation diagnostics and interruption record are preserved in
+results/m2-unified-a402-20261006.tar.gz;unused own build removed. New small
+run-pin-round.py orchestrates recorded argv arrays with persistent phase
+PIDs/exit codes and resumes completed phases. Actual detached worker outlived
+the tool session;native and measurement both exit0. Host failure/resume check
+records7 then0 and skips the completed phase. It produces no source/IR/code.
+
+R's final764 object archive is unavailable;retained M2d3d7c33a/source990 final
+763 real-entry objects were recovered from the cold own archive. Full stock
+KVM on c850:22 admitted/24 BTF-resolution/717 verifier-load,763 complete cases,
+F_GUEST_END,QEMU0,zero console recovery. Missing component_fault0. Resolve:
+21 prototype-incompatible externs,two missing VAR,one missing FUNC. Largest
+load:permission232/container114/scalar65;terminal instruction diagnostics111
+are not fully classified. Old numeric kernel BTF ID not FUNC38 is retained
+as incompatibility,not success. Current992 projection selects982 source rows,
+excludes8,missing10:757 emitted/21 admitted;load712/codegen143/entry68/
+resolve24/extract11/lower3/pending_build10/pending_substitute21. This projection
+is not a current-source rebuild. Hubs:spinlock23/acpi thermal prototype12/
+kmemcache9/irqsave6. Removed Python filesystem snapshot0/82;none restored,
+copied or invoked. No M2 submodule/verifier/gitlink mutation.
+
+Paired same763 objects on9ac→c850:763→763 compiled,22→22 admitted;49 first
+outcomes change,no pending comparisons. Previous a402764/24 uses R's different
+recipe,so24→22 is not kernel regression evidence. New composition remains
+unmeasured;latest completed clean running21/990,compiler1b1817c1/kernel636e,
+764 emitted/23 admitted+bound,5,242 compiled calls,zero fallbacks,identical
+BusyBox output/divergence-1,two uncalled excluded. This pin/orchestration round
+adds no running credit. R/I/S/P/U/Q/V/LK handoff is REPIN.md.
+Raw results/m2-repin-c850-20261006.tar.gz retains actual commands/native links,
+trace/features/stock failures/reports/phase and paired evidence. Large native
+assets remain on PVC;completed guest/object copies retired;one active own
+kernel build. Arena compat provides isolation,not verification.

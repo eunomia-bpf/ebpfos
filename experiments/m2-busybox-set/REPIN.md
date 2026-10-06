@@ -1,4 +1,76 @@
-# Current canonical input handoff: a40256544 / two-register native results
+# Current canonical input handoff: c850dcfc0 / empty-pointer-channel cleanup
+
+R/I/S/P/U/Q/V/LK: use **`/workspaces/canonical/20261006-c850dcfc0/`**.
+Committed kernel `c850dcfc0ae0d7b8fd99dda80897db45b29bb5e2`, stock Linux7.1.8,
+LLVM18.1.3. **992 exact executed roots /106,859 events**, real four-vCPU/2GiB
+KVM under the shared lock. CPU events69,689/8,748/7,586/20,836;zero unmatched,
+dropped or overrun events. Image SHA
+`af42ee9a2eb1ce0f47de0d82f51c7af3ca5b1224a5927b5d6192319a88172cf0`.
+The current canonical.json/table refer to this pin;all twelve asset hashes and
+992 exact rows were checked. Previous1,017/a402 cohort is archived in cohorts/.
+
+Image,optimized linked IR,full native linker map,ELF/BTF/config,System.map,
+trace,actual features,native symbols,BTF functions,service/operation IDs,
+compiler rule table,libbpf and encoder dependencies are retained on the PVC.
+Native BTF9,517 VAR/ten DATASEC/20,539 FUNC/376 DECL_TAG. The image and retained
+IR both use native metadata498d8caf:ten scalar declarations,122 aggregate
+and58 narrowed definitions. c850 adds the empty-pointer-channel L1 fast path
+without changing fault/lease/context/pointer/two-register-result services.
+Actual minimal-pin IDs:fault32989,typed enter38866/exit38871,context export38850/
+free38851,pointer result32990. Read each composed variant's own IDs/addresses;
+old numeric KOperation BTF IDs are not portable across native images.
+
+## Full stock control and current-cohort projection
+
+R's latest764 object archive is no longer available. This round explicitly
+uses the retained M2 **763 final real-entry objects**,C++d3d7c33a/source990/
+kernel636e. All763 cases complete in one four-vCPU/2GiB stock-verifier KVM:
+**22 admitted /24 BTF-resolution /717 verifier-load**,QEMU0,F_GUEST_END,
+zero console recovery. Missing component_fault0;resolution consists of21
+prototype-incompatible externs,two missing VARs(__end_rodata,__per_cpu_start),
+one missing FUNC(pcpu_block_refresh_hint). Permission232/container114/scalar65;
+111 terminal instruction diagnostics remain incompletely classified.
+Kernel BTF ID not FUNC38 reflects frozen-object/current-image incompatibility.
+
+Identical763 objects previously loaded on9ac:763→763 compiled,22→22 admitted,
+49 first outcomes change,no pending comparison. New composition is unmeasured.
+The previous a40224 admissions used a different R764 compiler recipe;24→22
+is not an isolated kernel regression. No old deleted generator was invoked.
+
+Current992 projection selects982/990,excludes8 and leaves10 unbuilt:
+757 emitted/21 admitted;load712/codegen143/entry68/resolve24/extract11/lower3/
+pending_build10/pending_substitute21. Full excluded/missing lists and raw
+first failures are in projection/report. Permission232;hubs spinlock23,
+acpi_thermal_zone_device_hot prototype12,kmemcache9,irqsave6. This is a retained
+object projection,not a fresh matching-image build. Rebuild from current
+canonical.json/linked-ir.bc through C++ before claiming992 composed progress.
+The minimal pin has no cohort-specific native import authority/context wrapper;
+generate the native composed variant from the same frozen C++ source recipe.
+
+## Durable orchestration and latest completed oracle
+
+run-pin-round.py runs recorded command arrays and preserves each phase's
+actual child PID/exit. It was launched detached;native and measure phases
+both exit0. A failing phase records7;resume records0 and does not rerun the
+completed phase. This addresses the previous unrecorded worker disappearance,
+whose cause is unestablished. The interrupted a402 matching1,017 attempt
+never produced function or guest evidence;raw is compressed and its unused
+own build removed. No compiler/admission/running gain from orchestration.
+
+Latest completed composed oracle remains **21/990**,C++1b1817c1/kernel636e:
+764 compiled/23 admitted+bound,5,242 compiled calls,zero fallbacks,identical
+BusyBox stdout,divergence-1;two uncalled bindings excluded. No new pin running
+count or call share is claimed. Arena compat isolates,not verifies.
+Raw `results/m2-repin-c850-20261006.tar.gz` contains native/trace/features/load,
+first-stage reports,paired same-object comparison,phase records and resume
+check. Images/IR remain on PVC;one active private kernel build. Kernel build
+and LTO replay hold kernel-build.lock,jobs2;all KVM hold kvm.lock at2GiB.
+Filesystem snapshot0/82 deleted Python paths;no restoration,copies or calls.
+No M2 kernel/verifier/gitlink changes. Rebuild/compose on this pin next.
+
+---
+
+# Previous canonical input handoff: a40256544 / two-register native results
 
 R/I/S/P/U/Q/V/LK: use **`/workspaces/canonical/20261005-a40256544/`**.
 Committed kernel `a402565446f4d06a38165f0a8487f0b2f9a56fc5`, stock Linux7.1.8,
