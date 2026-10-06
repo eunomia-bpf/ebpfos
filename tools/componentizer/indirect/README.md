@@ -82,9 +82,12 @@ status before using the result or executing later effects. Existing ABI packing
 lowers these private returns to caller frames. A compiler-marked native typed
 entry preserves its original result type and calls the ordinary L1 kfunc
 `void bpf_ebpfos_component_fault(s32 error)` before returning a zero placeholder
-or void. L1 must record that invocation as failed and take the fault fallback;
-the placeholder is never a successful result. Until S registers that service,
-these objects fail BTF/import admission explicitly. Legacy integer-status BPF
+or void. L1 records the first fault separately in the active typed lease; its
+exit reports failure independently of the native result, and the native bridge
+takes counted fallback. The placeholder is never a successful result. The
+implemented [native lease and fault interface](../../../runtime/README.md#native-typed-export-interface-i--s)
+must be present in the matching runtime image; a missing service remains an
+explicit BTF/import admission failure. Legacy integer-status BPF
 entries still return the fault status directly. No made-up callback result
 reaches the source continuation. ELF code sections such as `.init.text` are
 private callees, not program entries. Native references, including copied initializer pointers

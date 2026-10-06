@@ -79,12 +79,12 @@ and S's full native typed lease described below.
 `ebpfos-route-slot-program` consumes the native entry and emits a
 `raw_tracepoint` context entry with the same export name. It decodes scalar
 arguments, calls the unchanged source definition with its original calling
-convention and returns its result bits. This is the actual published program
-entry, rather than an attach-only probe. Keep `ebpfos_slot_license` in the
+convention and returns its result bits. Keep `ebpfos_slot_license` in the
 internalization public API list. Context-entry metadata retains the original
 native contract; indirect dispatch recognizes it and reports faults separately
-from successful negative function results. The separate fault service still
-requires L1 integration for programs containing a possible dispatch miss.
+from successful negative function results. This legacy scalar diagnostic does
+not establish the product's typed-lease fault integration. Product entries use
+`route_publish.cpp` and the native lease interface below.
 
 `ebpfos-route-slot-native` emits the corresponding native bridge. It keeps the
 logical function symbol at the bridge, rewrites direct and address-taken uses,
@@ -144,17 +144,26 @@ execution.
 `route_globals.cpp` / `ebpfos-native-globals` imports live native globals
 through standard `.ksyms` declarations. Run it after machine/indirect lowering
 and before constant-table lowering, internalization and final codegen, followed
-by `globaldce`. Supply the matching binary BTF with `EBPFOS_ROUTE_BTF` (or
-`EBPFOS_TYPE_BTF`) and the matching image's symbol/address table with
-`EBPFOS_NATIVE_ADDRESSES`. The pass uses symbol membership to distinguish
-native storage from compiler-owned maps, counters and constants; it emits no
-integer addresses. It discards copied native initializers and native data
-section names, retains source debug types, emits extern debug records and
+by `globaldce`. Supply the instrumented runtime image with
+`EBPFOS_ROUTE_RUNTIME_BTF`; without it the pass uses `EBPFOS_ROUTE_BTF`, then
+`EBPFOS_TYPE_BTF`. Supply that image's symbol/address table with
+`EBPFOS_NATIVE_ADDRESSES`. Actual storage uses typed `.ksyms` imports;
+non-object ELF address symbols use the scalar binding described below. The
+pass uses symbol membership to distinguish native storage from compiler-owned
+maps, counters and constants. It discards copied native initializers and native
+data section names, retains source debug types, emits extern debug records and
 removes their stale definition records. Assembler/linker storage lacking
 debug information is described from its LLVM storage type. An opaque pointer
 without a source type fails explicitly. Available native BTF VAR storage
 sizes are checked against LLVM. This repairs object opening; actual kernel
 BTF resolution, authority and verification are still loader/verifier work.
+
+Canonical and instrumented native image builds use
+`scripts/pahole-globals.sh` to add upstream pahole's `global_var` feature to
+normal Kbuild BTF flags. This supplies the VAR records needed by live typed
+imports; an import without a matching VAR still fails normal resolution.
+[Encoder and matching-image evidence](../../../experiments/i-indirect/GLOBAL-VAR-BTF.md)
+records the metadata recovery and remaining verifier barriers.
 
 Immutable integer scalars/arrays are retained as ordinary `.rodata` when
 their addresses are used exclusively for nonvolatile, nonatomic integer
@@ -192,9 +201,13 @@ differential is recorded in `experiments/i-indirect/typed-entry/README.md`.
 the opaque lease layout and service prototypes. `EBPFOS_ROUTE_BTF` continues
 to supply source contracts; the published JSON `role` stays the source's BTF
 FUNC identity in both native binding and admission compilation. The final
-live native FUNC ID is resolved separately in `.BTF_ids`. Native NULL pointer
-arguments take counted fallback before acquiring a lease, because stock
-global-function verification assumes non-null unannotated pointer arguments.
+live native FUNC ID is resolved separately in `.BTF_ids`. When runtime BTF
+provides `ebpfos_component_typed_enter_args`, the bridge passes a NULL-argument
+mask and L1 checks it against the selected checked export's stock nullable
+contract. Unsupported NULL arguments take counted pre-entry fallback. Older
+runtime BTF retains the conservative non-null guard; prototype matching alone
+does not grant NULL permission. See the runtime README for the lease's argument
+and fault contracts.
 
 Borrowed struct-pointer returns now select `typed-pointer-context` in
 `ebpfos-route-publish-entry`. The native bridge keeps the original C prototype;
@@ -250,7 +263,8 @@ in the separately compiled native binding.
 `ebpfos-native-globals` distinguishes object imports from ELF address symbols.
 An external unsized LLVM array backed by a global, zero-sized `STT_NOTYPE`
 symbol in an allocated section of the matching executable image, with no BTF
-VAR, binds to its exact scalar address. The address table must agree with ELF.
+VAR, binds to its exact scalar address. This requires an executable ELF input,
+not detached BTF alone. The address table must agree with ELF.
 Real objects, undefined symbols and mismatched images retain typed imports.
 Loads and stores remain ordinary instructions: a scalar address grants no
 BTF pointer authority. The stock verifier rejects a raw dereference.
