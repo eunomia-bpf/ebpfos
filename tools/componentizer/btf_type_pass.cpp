@@ -2,6 +2,7 @@
 // Recover source type descriptions from matching-image BTF. These descriptions
 // are not verifier provenance, allocation bounds, ownership or pointer trust.
 #include "function_route/route_btf.h"
+#include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/BinaryFormat/Dwarf.h"
@@ -378,6 +379,48 @@ public:
   }
 };
 
+// Result of the producer's native KOperation FUNC, not a debug-type guess.
+// Only r0 (including extractvalue 0 from tied-register outputs) carries it.
+static std::optional<Address> koperationResult(ImageTypes &types, Instruction &value) {
+  unsigned id=ebpfos::koperationFunction(value);
+  auto *function=types.image.type(id);
+  if (!id || !function || !btf_is_func(function) ||
+      types.functionSignatureTags.count(id))return std::nullopt;
+  auto *signature=types.image.type(function->type);
+  if (!signature || !btf_is_func_proto(signature))return std::nullopt;
+  auto *result=types.image.type(types.image.strip(signature->type,false));
+  if (!result || !btf_is_ptr(result))return std::nullopt;
+  // Preserve contracts we cannot interpret instead of erasing TYPE_TAGs.
+  unsigned target=types.image.strip(result->type,false);
+  auto *record=types.image.type(target);
+  if (!record || btf_is_type_tag(record) || btf_is_fwd(record) ||
+      types.declarationTags.count(target) || !types.addressValue(value.getType()))return std::nullopt;
+  return Address{result->type,0};
+}
+
+static std::optional<Address> nativeVariableResult(ImageTypes &types, Instruction &value) {
+  auto *call=dyn_cast<CallInst>(&value);
+  auto *record=call ? call->getMetadata("ebpfos.btf.native-var-result") : nullptr;
+  auto *name=record && record->getNumOperands()==1 ? dyn_cast<MDString>(record->getOperand(0)) : nullptr;
+  // Only the actual typed pointer result is seeded. Derivations retain it
+  // through full-width conversions; a numeric address helper is not seeded.
+  if (!name || !call->getType()->isPointerTy() || !types.addressValue(call->getType()))return std::nullopt;
+  auto ids=types.image.find(BTF_KIND_VAR,name->getString());
+  if (ids.size()!=1 || types.declarationTags.count(ids[0]))return std::nullopt;
+  unsigned id=types.image.type(ids[0])->type;
+  auto *pointer=types.image.type(types.image.strip(id,false));
+  if (!pointer || !btf_is_ptr(pointer))return std::nullopt;
+  unsigned target=types.image.strip(pointer->type,false);
+  auto *type=types.image.type(target);
+  if (!type || btf_is_type_tag(type) || btf_is_fwd(type) || types.declarationTags.count(target))return std::nullopt;
+  return Address{pointer->type,0};
+}
+
+static std::optional<Address> nativeProducedPointer(ImageTypes &types, Instruction &value) {
+  if (auto fact=koperationResult(types,value))return fact;
+  return nativeVariableResult(types,value);
+}
+
 // Use normal LLVM debug nodes so recovered prototypes reach LLVM's BTF
 // emitter. Recursive records are cached before their members are imported.
 class DebugTypes {
@@ -660,7 +703,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
-    DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,globals=0,values=0,fields=0,containers=0,integerPointers=0;
+    DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,globals=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0,variableResults=0;
     bool changed=false;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
@@ -833,6 +876,12 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
       if (function.isDeclaration())continue;
       DenseMap<Value *,Address> facts;DenseMap<Value *,Address> expected;
       for (auto &global:globalFacts)facts[global.first]=global.second;
+      for (Instruction &instruction:instructions(function))
+        if (auto fact=koperationResult(types,instruction)) {
+          facts[&instruction]=*fact;++koperationReturns;
+        } else if (auto fact=nativeVariableResult(types,instruction)) {
+          facts[&instruction]=*fact;++variableResults;
+        }
       DenseMap<Value *,Address> descriptions;
       SmallPtrSet<Value *,16> ambiguous;
       auto describe=[&](Value *value,Address fact) {
@@ -980,7 +1029,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
     outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_import_types",globals},{"global_storage_roots",storageRoots},{"pointer_values",values},
         {"integer_pointer_values",integerPointers},{"field_accesses",fields},{"container_relations",containers},
-        {"call_parameters",callTypes},{"unused_pointer_operands",unused}})<<'\n';
+        {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
+        {"native_variable_pointer_results",variableResults}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };

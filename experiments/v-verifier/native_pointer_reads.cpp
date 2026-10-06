@@ -105,6 +105,8 @@ struct NativePointerReads : PassInfoMixin<NativePointerReads> {
       if(function.isDeclaration())continue;
       DenseMap<Value *,Address> facts;
       for(auto &global:globals)facts[global.first]=global.second;
+      for(Instruction &instruction:instructions(function))
+        if(auto fact=nativeProducedPointer(types,instruction))facts[&instruction]=*fact;
       // A compiler adapter's inherited scope does not identify its native ABI.
       auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
       auto *native=ids.size()==1 ? types.image.type(types.image.type(ids[0])->type) : nullptr;

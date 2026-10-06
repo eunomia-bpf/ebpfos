@@ -27,7 +27,7 @@ struct child *atomic(struct bank *p) { return __atomic_load_n(&p->p,__ATOMIC_ACQ
 '''
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);a=p.parse_args()
- with tempfile.TemporaryDirectory(prefix='pointer-reads-',dir=ROOT/'.build/v-btf-pointer-reads') as tmp:
+ with tempfile.TemporaryDirectory(prefix='pointer-reads-',dir=a.plugin.resolve().parent) as tmp:
   w=Path(tmp);(w/'fixture.c').write_text(SOURCE+EXTRA)
   run('clang','-O1','-g','-target','bpf','-DNATIVE_BTF','-c',w/'fixture.c','-o',w/'native.o')
   flags=run('llvm-config','--cxxflags','--ldflags','--system-libs','--libs','core','passes','irreader','bitwriter').stdout.split();lib=ROOT/'.build/libbpf-syscall-probe/build'
