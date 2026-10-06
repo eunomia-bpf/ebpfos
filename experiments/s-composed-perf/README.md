@@ -17,6 +17,109 @@ and zero ordinary native fallbacks. The earlier obsolete performance build
 was deleted; current entry work reuses `.build/kernel-s-entry` and its owned
 source snapshot. Images and IR remain outside `results/`.
 
+### Bind pointer-result ownership at publication (2026-10-06)
+
+Kernel **`2d3e88d9f`** binds the result channel's immutable stock kptr
+ownership class alongside its per-CPU storage anchor. Each selected call
+copies that fact into its own result scope. Pointer capture and cleanup no
+longer follow `map ->record ->field.type` to rediscover it. Map identity,
+exact native pointee type, atomic channel consumption and stock destructor
+calls remain mandatory. NULL, discarded, faulted and retained results keep
+the same transfer/release behavior. The old scope keeps its own classification
+through rebind and drain; publication does not mutate live scopes.
+
+The bit uses previous padding: call/scope/role sizes remain **192/128/88 bytes**,
+and existing member offsets are unchanged. R/I's
+[binding, lease and fault recipe](../../runtime/README.md#binding-a-native-typed-export-to-a-slot)
+and compiler entry format need no change. The native capture path sheds two
+dependent metadata loads and one saved register. Typed entry grows
+**803 ->807 bytes**; exit remains **252 bytes**. Verification and pointer
+authority are unchanged; the selected binding and its RCU epoch keep the
+checked map/type/destructor live.
+
+Seven sequential locked four-vCPU/2-GiB KVM guests completed. The candidate
+**#123**, LLVM18.1.3/Linux7.1.8, passes the stock borrowed/owned/
+NULL pointer, omitted capture/store, recapture, wrong-channel/first-fault,
+retained-step, recursion, enabled statistics, drain, rollback and rejection
+suite. Owned cases check both native task reference counters, including
+an old held call with a live reference during replacement. **524,288**
+accounting boundary cases and three four-worker **262,144-call** checks pass.
+Model coverage stays **985/1,031 /18 missing FUNCs /28 unsupported nonstruct
+pointer returns**, including **114/142 struct-pointer returns and nine eligible
+aggregate returns**. This is model coverage, not newly admitted functions.
+
+Each generated-bridge guest has **four composed/exercised diagnostic providers /
+17,000 ordinary compiled calls /zero ordinary fallback /zero load-bind failure /
+zero mismatch /8,000 intentional closed-unbound fallbacks /zero attach links**.
+Each timed backend has **12,976,128 exact entries**. Drain/resume and stale
+rollback pass. Candidate scalar/pointer concurrent replacement tests first
+total **51,492,000 +23,701,000 =75,193,000 calls**, with exact counts and zero
+fallback/mismatch or remaining active call. The repeat adds
+**47,723,000 +23,678,000 =71,401,000**, for **146,594,000** exact candidate
+concurrent replacement calls.
+These bounded checks do not prove every schedule or general effect rollback.
+
+| Complete compiler bridge, HPET ns | Control #122 | Candidate #123 | Control repeat | Candidate repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Scalar | 28.644 | 27.679 | 27.668 | 27.303 |
+| Packed aggregate | 52.895 | 53.101 | 53.077 | 51.729 |
+| Struct-pointer return | 51.502 | 52.193 | 51.409 | 51.394 |
+
+First movements are **-0.965/+0.206/+0.691 ns**. Pointer p10–p90 overlaps:
+**49.088–54.692 ->49.668–56.725 ns**. The structural metadata removal is
+visible in native disassembly, but no speedup is established. The repeat
+moves medians **-0.365/-1.348/-0.015 ns**, with broad overlapping ranges;
+pointer p10–p90 **48.482–65.898 ->35.523–71.200**, including one retained
+negative pair. Its absolute medians are **34.640/59.696/58.088 ->
+35.001/59.394/57.328 ns**. Absolute
+large-batch medians move **34.960/59.498/57.875 ->34.881/59.494/57.960 ns**.
+Reports retain every raw sub-batch, negative pair and clock warning; HPET
+remains selected. Compiler bridges still exceed the historical **13–14 ns**
+in-program target. The tiny linked diagnostic below uses a different body.
+
+| Isolated operation, HPET ns | Control | Candidate |
+| --- | ---: | ---: |
+| Gate and lease | 8.651 | 9.429 |
+| Public accounting helper | 10.884 | 11.488 |
+| Indirect/direct stock callbacks | 4.637/4.952 | 4.015/5.445 |
+| Step scope | 5.038 | 5.572 |
+| JIT entry/body/return | 4.007 | 4.709 |
+| Complete global/context native lease | 24.139/39.438 | 24.173/38.727 |
+| Global/context lease with argument API | 23.415/39.615 | 23.697/40.010 |
+| Native raw/checked-context slot | 28.708/40.265 | 27.455/40.455 |
+| Tiny native/linked diagnostic | 6.394/3.398 | 6.697/5.660 |
+
+These isolated operations are nonadditive. Accounting includes its public
+out-of-line helper; pointer capture is included in its full bridge cost,
+not isolated in the scalar JIT row. Jump, argument marshalling and return
+are included in whole calls, not separately timed.
+
+Latest matching BusyBox remains M2 **`1636463a`**, **1,020 roots /e8e943776 /
+5d58047e028a**: **825 built /24 stock-admitted, reloaded and bound /23 exercised /
+5,608 compiled calls /zero accepted reload-bind failure /zero counted native
+fallback /identical stdout /divergence -1**. The one uncalled accepted root is
+`tracefs_d_revalidate`. Evidence is
+`results/m2-unified-e8e-5d580-20261006.tar.gz`, matching inputs under
+`/workspaces/canonical/20261006-e8e943776/unified-5d58047e/`.
+R's separate completed 1,006-root result remains 824/25/23/7,090/0;
+its next matching-image round is pending. This S runtime step's
+compiled/admitted/running gain is **0/0/0**; no new BusyBox run is claimed.
+
+Raw **`results/s-pointer-kind-20261006.tar.gz`**: **69 files /3,542,943 payload
+bytes /759,456 compressed bytes**, fully read back and byte-compared.
+SHA-256 **`8e5588420277564b5da445f3ec475765104af67c02594cdf54c6d5ccda189643`**.
+Control **#122** image:
+`52a76f9084ef3a78aefa7e11e8ffabe6fc80e56269e8a7dbe36ab42c74518177`;
+candidate **#123**:
+`667ee563c544f0d210bdcee58721b0b549857eef956891f061ded87b7764398a`.
+Only these six L1 source changes were applied to the owned matching source
+snapshot. Verifier/BTF decoder hashes, provider ELFs, C++ passes and native
+BTF/IR are identical across comparisons. Native disassembly, layouts,
+configuration, build warnings, complete logs and `validation.json` are retained.
+The active build is reused; large images/IR stay outside results and temporary
+image copies/expanded results are removed after verification. Reproduction
+uses the same stock-image, guest-only bridge and stage commands below.
+
 ### Reuse the caller's RCU epoch in stock callbacks (2026-10-06)
 
 Kernel **`442342d8a`** shares the existing stock recursion, run-context

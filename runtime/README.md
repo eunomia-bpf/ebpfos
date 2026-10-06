@@ -7,6 +7,25 @@ in [NATIVE-COHORT.md](NATIVE-COHORT.md).
 
 ## Native typed-export interface (I / S)
 
+Kernel **`2d3e88d9f`** binds the checked result channel's immutable kptr
+ownership class at publication and copies it into each selected call scope.
+Capture and cleanup avoid repeated map-record type reads while retaining
+exact pointee/map checks, atomic consumption, stock destructors, retained
+steps, faults, reference transfer, epochs, drain and rollback. The new bit
+uses existing padding; call/scope/role sizes stay **192/128/88 bytes** and
+existing member offsets are unchanged. R/I's compiler entry format and the
+binding/fault recipe below need no change.
+
+Seven locked four-vCPU/2-GiB guests pass stock ownership/lifecycle regressions
+and **146,594,000** exact concurrent replacement calls with zero ordinary
+fallback/mismatch. Coverage remains **985/1,031** models, including 114/142
+struct-pointer and nine eligible aggregate returns. Repeated scalar/packed/
+pointer medians move **27.668/53.077/51.409 ->27.303/51.729/51.394 ns**;
+overlapping ranges establish no speedup. The 13–14 ns target remains unmet.
+Latest matching BusyBox stays **825 built /24 admitted and bound /23 exercised /
+5,608 compiled calls /zero accepted reload-bind failure /zero counted fallback**;
+this step's gain is **0/0/0**. [Full results and limits](../experiments/s-composed-perf/README.md#bind-pointer-result-ownership-at-publication-2026-10-06).
+
 Kernel **`442342d8a`** lets the direct native typed lease and context slot
 reuse their existing non-sleepable RCU epoch inside the stock recursion,
 run-context and statistics callbacks. The borrowed pair keeps migration
