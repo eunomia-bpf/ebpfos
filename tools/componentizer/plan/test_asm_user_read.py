@@ -98,6 +98,12 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config-18", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser", "native"], text=True).split()
+        # The parser's MCContext owns symbolic operands. This actual lifter
+        # call previously read a freed symbol, despite release builds passing.
+        run("g++", "-O1", "-g", "-fsanitize=address", "-fno-omit-frame-pointer",
+            ROOT / "tools/componentizer/plan/test_asm_mc_lifetime.cpp",
+            "-o", out / "lifetime", *flags)
+        run(out / "lifetime", env={**os.environ, "ASAN_OPTIONS": "detect_leaks=0"})
         run("clang++", "-fPIC", "-shared",
             ROOT / "tools/componentizer/plan/x86_ir_pass.cpp",
             "-o", out / "pass.so", *flags, "-Wl,-z,defs")

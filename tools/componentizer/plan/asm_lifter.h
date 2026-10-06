@@ -233,6 +233,9 @@ static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
                   std::unique_ptr<MCRegisterInfo> &registerInfo,
                   std::unique_ptr<MCInstrInfo> &instructionInfo,
                   ParsedInstructionObserver inspect = {}, bool instructionsOnly = false) {
+  // Symbolic MC operands belong to the local MCContext. Inspect/copy their
+  // meaning in the observer; returned instructions are safe only for numeric
+  // operands, register IDs and opcode inspection.
   static const bool initialized = [] {
     InitializeAllTargetInfos();
     InitializeAllTargetMCs();
@@ -325,16 +328,19 @@ static bool liftUserRead(CallBase *call, InlineAsm *assembly) {
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registerInfo;
   std::unique_ptr<MCInstrInfo> instructionInfo;
-  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+  std::string target;
+  auto inspect = [&](const MCInst &inst, const MCInstrInfo &info,
+                     const MCRegisterInfo &, MCContext &,
+                     const MCSubtargetInfo &, const Target &) {
+    if (info.getName(inst.getOpcode()) != "CALL64pcrel32" || inst.getFlags() ||
+        inst.getNumOperands() != 1 || !inst.getOperand(0).isExpr()) return;
+    auto *symbol = dyn_cast<MCSymbolRefExpr>(inst.getOperand(0).getExpr());
+    if (symbol && symbol->getKind() == MCSymbolRefExpr::VK_None)
+      target = symbol->getSymbol().getName().str();
+  };
+  if (!parse(expanded, instructions, registerInfo, instructionInfo, inspect, true) ||
       instructions.size() != 1 ||
-      instructions[0].getFlags() != 0 ||
-      instructionInfo->getName(instructions[0].getOpcode()) != "CALL64pcrel32" ||
-      instructions[0].getNumOperands() != 1 ||
-      !instructions[0].getOperand(0).isExpr()) return false;
-  auto *target = dyn_cast<MCSymbolRefExpr>(instructions[0].getOperand(0).getExpr());
-  if (!target || target->getKind() != MCSymbolRefExpr::VK_None ||
-      target->getSymbol().getName() !=
-      "__get_user_nocheck_" + std::to_string(bits / 8)) return false;
+      target != "__get_user_nocheck_" + std::to_string(bits / 8)) return false;
 
   IRBuilder<> builder(call);
   IRBuilder<> entry(&*call->getFunction()->getEntryBlock().getFirstInsertionPt());

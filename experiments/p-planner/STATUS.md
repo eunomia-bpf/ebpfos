@@ -1,37 +1,39 @@
 # P status (2026-10-06)
 
 - Lane: C++ LLVM MC opcode lifting and resumable loop splitting.
-- New: constraint-bound CALL64pcrel32 with MC-decoded native wrapper ABI.
-- Symbolically check PUSH/MOV/CALL/POP/RET, all GPR restoration and stack balance.
-- Preserve original wrapper target and exactly one effect, including observed
-  return site/frame. Only closed read-SP/CALL/write-SP identity is removed.
-- Live numeric SP, incompatible ABI, mutable targets and unknown effects stay.
-- Native differential:20,000 comparisons;13 unsupported wrappers retained;
-  module relocations, linked ELF, cut metadata and BPF codegen pass.
-- Current product integration passes; return-only regressions retained;
-  I runtime constants524,288 native comparisons pass with empty module assembly.
-- Matching1,006-root cut cohort, pin6531 / native db39f5fc recipe:
-  **791/22/21 -> 798/22/21** compiled / stock admitted / composed running.
-- Six SP CALL roots newly compile; all six lack native BTF for the preserved
-  preempt_schedule_thunk. alloc_pid reader failure also clears, then allocation
-  permission denied. No newly admitted/running root, no compilation regression.
-- All22 admitted objects identical; bound22, exercised21,5,165 compiled calls,
-  zero fallback, BusyBox native equal. Both KVM guests exit0; no console recovery.
-- Four-vCPU/2-GiB guests hold shared lock.139 affected roots recompiled,
- 867 unchanged objects reused from frozen control; no deleted generators used.
+- New: user-read CALL target copied while its MCContext is alive.
+- Original reproducer:ASan heap-use-after-free in MCExpr::getKind; fixed exits0.
+- Committed regression:28 ASan cases (8 accepted/20 unsupported),400,000 native
+  comparisons across8/16/32/64-bit reads; preflight/LLVM/BPF codegen pass.
+- Section/data forms remain U's; no verifier/kernel/ELF change.
+- Whole-source LLVM inventory:1006 roots scanned,zero missing;5 sites in
+  __x64_sys_rt_sigreturn,copy_fpstate_to_sigframe,fpu__restore_sig.
+- Recorded blockers:entry BTF,stack limit,CX; no admission gain established.
+- Latest completed R unified measurement:824/25/23 compiled/admitted/running,
+  1006/6531,625204a4/db39.25 bound,7090 calls,zero fallback,BusyBox equal.
+- No new cohort KVM or count gain claimed for this correctness repair.
+- Raw results/p-loop-frontier-20261006.tar.gz; PARSER-LIFETIME.md.
+- R terminal audit:zero missing-EXIT messages; store/atomic log endpoints
+  do not prove malformed terminal instructions. No synthetic returns added.
+- R bounds/loop13:3 explicit infinite tree loops;10 pointer-bound diagnoses.
+- Tree steps need retained writable pointer authority through L1 re-entry;
+  readonly saved-pointer casts cannot authorize writes. This admission is blocked.
+- Printed residue:CLI24sites/23roots,STI22/15,STAC1/1,LFENCE1/1,FNINIT1/1;
+  diagnostic counts overlap/are incomplete. Q owns caller-held IRQ scopes.
+- Prior CALL461f4965:preserve original MC-decoded wrapper target/effect/frame;
+  native20000 comparisons,13 unsupported; closed SP identity only.
+- Matching P1006/6531 frozen control:791/22/21 ->798/22/21 (+7/0/0).
+- Six CALL roots newly compiled but original preempt_schedule_thunk lacks BTF;
+  alloc_pid reader also clears then allocation permission denial.
+- All22 admitted objects identical;22 bound/21 exercised;5165 calls;
+  zero fallback,BusyBox equal,both KVMs exit0.139 roots rebuilt/867 unchanged.
 - Raw results/p-stack-calls-20261006.tar.gz; STACK-CALLS.md.
-- CALL13 sites/8 units; sched_balance_softirq now reaches caller-held CLI/STI.
-- Residue: invalid register/token29, CX-output14, SP-output1 (Q), bounds/loop12.
-- Assigned terminal109:39atomic/70store endpoints, zero missing-exit logs;
-  dd57ab6c, TERMINAL-ENDPOINTS.md, results/p-terminal-20261006.tar.gz.
-- Current log75store/44atomic endpoints; no fake returns or verifier changes.
-- Next: real admission for preserved assembly calls and genuine loop steps;
-  persistent writable typed state and caller-held scopes need L1 contracts.
-- Prior STOS c6a431dc:790/22/21 ->791/22/21,90,009 native comparisons;
-  STRING-STORES.md, results/p-string-stores-20261006.tar.gz.
-- Earlier IRQ27eb1eba:768/22/21 ->778/22/21, results/p-next-20261006.tar.gz.
-- Earlier graph77dd9c18 attributable+1admitted/+1running;
-  results/p-loop-live-20261006.tar.gz. These use different matching cohorts.
-- Snapshot e4ce6417: hierarchy preserves relative headers, cold unified builds;
-  SNAPSHOT-HEADERS.md, results/p-frontier-20261006.tar.gz.
-- Own obsolete builds/IR retired; raw compressed; one active build variant.
+- Prior STOS c6a431dc:790/22/21 ->791/22/21,90009 native comparisons;
+  results/p-string-stores-20261006.tar.gz. Different recipe from latest R.
+- Terminal dd57ab6c:109 endpoints=39atomic/70store,zero missing exits;
+  TERMINAL-ENDPOINTS.md,results/p-terminal-20261006.tar.gz.
+- Snapshot e4ce6417:committed header hierarchy/cold builds;
+  SNAPSHOT-HEADERS.md,results/p-frontier-20261006.tar.gz.
+- Next:real loop-state authority and remaining opcode admission; consume the
+  R/M2 matching e8e cohort result when complete. No removed generators used.
+- Own obsolete builds/large IR retired; completed raw compressed.
