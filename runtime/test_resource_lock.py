@@ -10,14 +10,12 @@ import unified_cohort
 
 
 class ResourceLockTest(unittest.TestCase):
-    def test_whole_source_command_holds_the_shared_lock(self):
+    def test_whole_source_command_does_not_hold_a_global_lock(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             command = ['flock', '-n', str(path / 'kernel-build.lock'), 'true']
             with patch.object(resource_lock, 'LOCK_DIRECTORY', path):
-                with self.assertRaises(subprocess.CalledProcessError) as failure:
-                    unified_cohort.execute(command, path / 'compiler.log', memory_heavy=True)
-                self.assertEqual(failure.exception.returncode, 1)
+                unified_cohort.execute(command, path / 'compiler.log', memory_heavy=True)
                 self.assertEqual(subprocess.run(command).returncode, 0)
 
     def test_excludes_flock_and_releases_after_failure(self):

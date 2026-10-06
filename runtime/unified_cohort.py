@@ -7,7 +7,6 @@ are measured by the guest runner, never inferred from compiler outcomes.
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import nullcontext
 import csv
 import json
 import os
@@ -16,7 +15,6 @@ import resource
 import subprocess
 
 from completed_logs import compress_completed_logs
-from resource_lock import shared_lock
 
 
 def table(path):
@@ -33,10 +31,9 @@ def write_table(path, rows):
 
 
 def execute(argv, log, env=None, timeout=180, memory_heavy=False):
-    with shared_lock('kernel-build') if memory_heavy else nullcontext():
-        with log.open('w') as errors:
-            result = subprocess.run(list(map(str, argv)), stdout=subprocess.PIPE, stderr=errors,
-                                    text=True, env=env, timeout=timeout)
+    with log.open('w') as errors:
+        result = subprocess.run(list(map(str, argv)), stdout=subprocess.PIPE, stderr=errors,
+                                text=True, env=env, timeout=timeout)
     log.with_suffix('.stdout').write_text(result.stdout)
     result.check_returncode()
     return result.stdout
@@ -395,7 +392,7 @@ def build(cfg, work, out):
     (work / 'objects').mkdir(exist_ok=True)
     rows = cohort_rows(cfg, work / 'units')
     results = []
-    with ThreadPoolExecutor(max_workers=min(cfg.get('jobs', 4), 4)) as pool:
+    with ThreadPoolExecutor(max_workers=cfg.get('jobs')) as pool:
         for row in pool.map(lambda row: build_one(row, cfg, work, out), rows):
             results.append(row)
             write_table(out / 'build.tsv', results)
@@ -440,8 +437,7 @@ def run_guest(cfg, work, out, command_key='guest_command'):
     guest_error = None
     output = ''
     try:
-        # The driver owns the guest deadline after acquiring kvm.lock. An
-        # outer timeout would kill a queued driver, or orphan its running QEMU.
+        # The driver owns the guest deadline and reaps QEMU on failure.
         output = execute(cfg[command_key], out / 'guest-driver.log', env, timeout=None)
     except (subprocess.SubprocessError, OSError) as error:
         guest_error = error
