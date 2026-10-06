@@ -1,48 +1,64 @@
-# Kernel idiom census
+# Kernel idiom and closure census
 
-`census.cpp` is a read-only LLVM 18 module pass. It measures the original
-matching-image IR, before component lowering, and returns
-`PreservedAnalyses::all()`. It generates JSON measurements only.
-
-Run from the repository root:
+`census.cpp` is a read-only LLVM18 module pass. It measures the original
+matching-image IR and returns `PreservedAnalyses::all()`. It generates JSON
+measurements, never code, imports, permissions or runtime entries.
 
 ```sh
 python3 experiments/m2-busybox-set/idiom-census.py \
   --outcomes-archive results/m2-unified-e8e-5bc8-20261006.tar.gz \
-  --out "results/m2-idiom-$(date -u +%Y%m%dT%H%M%SZ)" --publish
+  --out results/m2-closure-census-20261006 --publish
 python3 tools/componentizer/idioms/test_census.py \
   --plugin .build/m2-idiom-census/census.so
 python3 experiments/m2-busybox-set/test_idiom_census.py
 ```
 
-The Python runner builds and invokes the C++ pass, joins structured records
-to recorded KVM outcomes, and renders reports. It neither parses source/IR
-text nor produces code. `--reuse-census` rerenders existing JSON.
+Python builds/invokes the pass and renders structured measurements. It
+neither parses source/IR text nor produces code. The archive above is used
+only for historical first-failure diagnostics; its native-coexistence loads
+cannot establish end-state closure admission. No retired generator or runtime
+is invoked. `--reuse-census` rerenders schema2 measurements.
 
-The pass uses `EBPFOS_IDIOM_COHORT` (one function per line),
-`EBPFOS_IDIOM_NATIVE_SYMBOLS` (matching native-symbol TSV) and
-`EBPFOS_IDIOM_OUT` (JSON destination). Invoke it through
-`opt-18 -load-pass-plugin=... -passes=ebpfos-idiom-census`.
+When a completed end-state admission run exists, supply `--closure-outcomes`
+with report JSON: `canonical_cohort` matching the manifest,
+`execution_form: "component_closure"`, and `results`. Each component result
+records `compiled_source_functions`, `admitted_source_functions`,
+`external_native_dependencies` (names), and `unresolved_indirect_calls`
+(count). These must come from the actual compiled/verified component in
+stock KVM, not a probe or native substitution entry. Source-body membership
+catches the observed map-only probe miscounts; external dependency lists
+include entry/argument helpers as well as body imports. The report requires
+every reachable source body in the same completed component closure result;
+independent admissions cannot be combined to infer linking. An omitted
+outcome input means no qualifying admission evidence, not measured failure.
 
-The current 1,012-function cohort and latest completed 1,020-function KVM
-cohort differ. The report labels their name projection and unmeasured roots;
-it does not infer new verifier admissions. Detection limits and conditional
-coverage assumptions are documented in
-[IDIOMS.md](../../../experiments/m2-busybox-set/IDIOMS.md).
+Pass inputs:
 
-Fixtures check pointer versus integer tagging, bounded versus unknown loops,
-stored-address tag tests/subtraction, negative select-predicate/index/constant
-cases, direct stack writes, allocation stores, IRQ locks, RCU read-side candidates,
-per-CPU/reference operations, and nested types along the actual GEP path.
-Assembly writes use LLVM's parsed indirect-output constraints; fixtures exclude
-input-only operands, stack outputs and undirected memory clobbers.
-Reference fixtures cover file, page/folio and namespace counters, with ordinary
-atomic counters excluded. Counter use does not imply acquired ownership.
-Native-call effect fixtures include API scopes in the callee's own inlined
-body and exclude propagation through another callee's body. Debug-scope
-evidence does not prove execution, scope pairing or a non-sleeping contract.
-Value-flow fixtures distinguish selected values from select conditions and
-GEP pointer bases from indexes, for pointer tagging and allocation sinks.
-Normalized IR is compared before/after the census. Report tests check that
-coverage requires the whole observed idiom set, excludes build failures and
-unmeasured roots, and preserves ambiguous verifier diagnoses.
+- `EBPFOS_IDIOM_COHORT`: traced function names, one per line.
+- `EBPFOS_IDIOM_NATIVE_SYMBOLS`: matching image symbol TSV, for descriptive
+  legacy call-effect classifications only.
+- `EBPFOS_IDIOM_OUT`: JSON destination.
+- `EBPFOS_IDIOM_WHOLE_KERNEL`: when set, measure idioms in all definitions.
+- `EBPFOS_IDIOM_ELF`: optional matching ELF; count defined function symbols
+  through LLVM Object APIs, excluding data and text labels.
+
+Invoke with `opt-18 -load-pass-plugin=... -passes=ebpfos-idiom-census`.
+Schema2 includes all direct-call edges (cast/alias resolved), unresolved
+indirect sites, assembly sites, intrinsic names, ELF function symbols and
+per-body idiom sites. File-assembly functions without IR are explicit gaps.
+
+[IDIOMS.md](../../../experiments/m2-busybox-set/IDIOMS.md) defines closure
+coverage: the root and every callee must have their own blocking idioms
+handled. `native_effect:*` describes callee effects; it is not a design target.
+Unresolved indirect targets and missing bodies cannot be covered by an empty
+observed idiom set. Conditional idiom coverage does not prove compilation,
+linking, contexts or stock admission. Independent native-caller pilots are
+history, not end-state evidence.
+
+Fixtures distinguish pointer/value ancestry from predicates and indexes,
+stack writes from object/global writes, allocation escape, reference APIs,
+lock/IRQ variants, RCU/per-CPU candidates, list/container operations, bounded
+loops and parsed assembly constraints. They also check alias resolution,
+unknown indirect targets and unchanged normalized IR. Report tests cover
+callee blockers, diamonds, cycles, open graphs, descriptive native effects
+and rejection of independent historical admission as closure evidence.

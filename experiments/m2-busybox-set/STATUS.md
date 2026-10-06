@@ -1,38 +1,34 @@
-# BusyBox end-to-end measurement
+# BusyBox kernel: closure-complete measurement
 
-**Canonical cohort:** 1,012 functions /107,384 events, committed Linux `2d3e88d9f`. [Table](canonical-executed.tsv), [inputs](canonical.json): `/workspaces/canonical/20261006-2d3e88d9f/` retains matching image/IR/map/ELF/BTF/config and lossless four-vCPU KVM trace. Previous cohorts are historical.
+**Headline: 0/21,462 configured-image functions confirmed closure-complete (0.0% established).** Actual admission share is unmeasured: no end-state closure admission run has completed. This does not mean 21,462 measured failures. All-eBPF boot/BusyBox is untested.
 
-<!-- UNIFIED_ROUND_BEGIN -->
-**Latest completed end-to-end running: 23/1,020 (previous e8e cohort)**
+**Canonical configuration:** Linux `2d3e88d9f`, LLVM18.1.3, minimal BusyBox matching image/config at `/workspaces/canonical/20261006-2d3e88d9f/`. [Inputs](canonical.json), [traced subset](canonical-executed.tsv):1,012 functions/107,384 trace events. The headline denominator is every defined ELF STT_FUNC symbol in this image, not just traced functions; labels/data excluded. All names unique here.
 
-C++ `5bc8fbaec711`: 26 substituted, 23 exercised, 5,296 compiled calls, zero fallback, equal output, divergence -1. Call share unmeasured. Raw `results/m2-unified-e8e-5bc8-20261006.tar.gz`.
+A function counts only when its full callee closure is compiled, linked and admitted with no external native implementation. Unresolved indirect targets cannot qualify. Native Linux is a separately run differential oracle; historical native-caller loads and in-place pilots are not end-state admission evidence. Design:`4fc6ead1` through `7a03732b`, P1–P9; functions/types are safety units, components are groups.
 
-| First stage | Functions | Leading failure classes |
+| First structural barrier (disjoint, not load verdicts) | Image functions |
+| --- | ---: |
+| No root IR body | 497 |
+| Closure reaches unavailable body | 13,767 |
+| Closure reaches unresolved indirect call | 1,271 |
+| Closed direct graph, unverified | 5,927 |
+
+**Full census:**20,965 LLVM bodies;497 ELF functions without an IR body. Read-only C++ pass, LLVM Object API image census, alias/cast-resolved call graph. [IDIOMS.md](IDIOMS.md) lists closure idioms, rejected-root dependencies, bottom-up leaf ranking and conditional design reach. Raw:`results/m2-closure-census-20261006.tar.gz`. No lowering or runtime built.
+
+**Smallest candidates, not certified almost-complete closures:** no qualifying admissions establish a one/two-function deficit. These closed graphs need one or two function proofs; every body still needs the end-state test. They are idiom-test candidates, not complete subsystem milestones.
+
+| Root / full closure | Missing function proofs | Blocks / historical diagnosis |
 | --- | ---: | --- |
-| load | 813 | native permission 293; scalar dereference 97 |
-| codegen | 101 | BPF stack 31; invalid asm register/token 28 |
-| entry | 66 | nonstruct pointer result 26; native BTF function count zero 18 |
-| extract | 11 | unavailable native import 11 |
-| lower | 3 | invalid no-CFI record 2; broken module 1 |
-| workload | 3 | not exercised 3 |
+| `bprm_stack_limits` | 1 | Scalar field writes; old store rejection; native-caller pilot retired |
+| `vm_stat_account` | 1 | Scalar field writes; old store rejection; native-caller pilot retired |
+| `chacha_permute` | 1 | No idiom detected; old store rejection, typed argument/link proof absent |
+| `can_vma_merge_left` → `is_mergeable_anon_vma` | 2 | List predicate; old independent loads cannot prove closure linking |
+| `can_vma_merge_right` → `is_mergeable_anon_vma` | 2 | Same list-predicate/context obligation |
+| `chacha_block_generic` → `chacha_permute` | 2 | No idiom detected; old scalar argument/store failures |
+| `__file_ref_put` → `__file_ref_put_badval` | 2 | Reference semantics; atomic rejection; callee unmeasured |
 
-839 emitted /26 stock admitted; admission-to-running gap 3; BTF-resolution failures 0. This is the latest completed oracle, not current-pin composition.
+**Closure-wide conditional coverage:**5,927 configured roots have closed direct graphs;2,670 have no detected idiom (not inferred admitted). Handling field writes everywhere would cover518 more observed whole-closure idiom sets; adding global writes/unknown constant loop bounds/per-CPU covers1,176 more. No native_effect:* class is a design target: compile the callee and every dependency. All missing/context/assembly/link obligations remain.
 
-**Current phase: design before rollout (`b186a217`).** Broad matching round stopped; its absent PIDs, partial logs and unchanged-object reload are archived in `results/m2-unified-2d3e88d-3206-20261006.tar.gz`. Retired own incomplete build scratch; canonical inputs retained.
+Traced subset:170 closed graphs,842 open; all1,012 measured. Historical first-failure association339/367 (92.4%),28 mismatches,438 unclassified, not new closure verdicts. Largest leaf reach:`_raw_spin_unlock`695 rejected callers, `_raw_spin_unlock_irqrestore`666, `_find_next_bit`621; confirmed callers unblocked0.
 
-**Idiom census:** read-only C++ LLVM18 pass covers all 1,012 definitions. [IDIOMS.md](IDIOMS.md) publishes counts, rejected-root sets, allocation sinks and greedy coverage; raw `results/m2-idiom-value-flow-20261006.tar.gz`.
-
-Latest completed outcomes project by name onto 1,008 current roots: load805/codegen99/entry65/extract11/lower2/workload3/running23; four current roots unmeasured. This cross-cohort projection establishes no new admissions.
-
-Largest own-body candidates: field writes597, global writes224, per-CPU460, lock release274/acquire258, unknown constant loop bound264, list/tree260, container122, reference131, tags99. Native effects: possible writes873, RCU305, references180, list/tree210, interrupt state181. Observed sets are not exhaustive blocking proofs.
-
-First-failure cross-check:339/367 comparable load rejections agree (92.4%);28 disagree;438 unclassified. All mismatches are listed. After scoped pilots cover2 prior load-rejected sets, the first conditional bundle {field writes, native possible writes} adds41 (43 cumulative)/792 eligible sets, with16 supported first failures; the next21-idiom bundle reaches447. Conditional coverage, not predicted passes.
-
-43 host idiom fixtures and unchanged normalized IR pass; five report tests pass. Removed Python paths present0/82 (snapshot). Census stays read-only; scoped field pilots below add load-time authority plumbing, no verifier change.
-
-Value-flow census now excludes select conditions and GEP indexes from allocation ancestry, and select conditions from pointer ancestry. Three fixture false positives reproduced and corrected; full-cohort sets/sinks/greedy unchanged. Native effects retain immediate-body inlined API scopes; no scope pairing or admission inferred.
-
-**Scalar-field pilot complete:** [design](../../docs/idioms/kernel-writes.md), [report](WRITE-PILOTS.md):2 emitted, admissions0→2, running0→2;4+42=46 compiled calls,zero fallback,equal BusyBox output,divergence−1 in four-vCPU KVM. No/wrong-width grants reject both. Existing L1; explicit reviewed pilot authority, not automatic ownership. Globals/per-CPU writes unproven. Raw `results/m2-write-pilots-20261006.tar.gz` (666 files /46,121,450 bytes, all archive payloads compared before scratch retirement).
-
-**Coverage refresh:**6 current observed sets complete (+2 former load rejections), scoped to paired proven pilots; U locking and V's single container/bitfield examples remain below the paired threshold. Raw `results/m2-write-design-final-20261006.tar.gz`; five report tests pass. No broad rollout. Latest whole-cohort counts unchanged:839 emitted/26 admitted/23 running on previous cohort. Arena compat isolates, not verifies. [Pin handoff](REPIN.md); [history](../../docs/history/m2-busybox-unified-rounds.md).
-<!-- UNIFIED_ROUND_END -->
+43 idiom fixtures plus alias/indirect/leaf and whole-module read-only checks;10 closure/report tests. [Retired running and D_L history](../../docs/history/m2-busybox-native-route-measurements.md). Next: admit and differentially test a complete small closure with an eBPF driver and a separate native oracle; update this metric from that result.

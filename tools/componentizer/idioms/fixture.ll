@@ -296,3 +296,17 @@ define void @allocation_value_select_to_field(ptr %object, ptr %existing, i1 %co
 !11 = !DILocation(line: 21, scope: !9)
 !12 = !DILocation(line: 31, scope: !10, inlinedAt: !11)
 !13 = !DILocation(line: 22, scope: !9)
+
+; The dependency census must resolve an alias and keep unknown targets open.
+@closure_alias = alias i32 (), ptr @closure_leaf
+define i32 @closure_leaf() {
+  ret i32 7
+}
+define i32 @closure_alias_caller() {
+  %result = call i32 @closure_alias()
+  ret i32 %result
+}
+define i32 @closure_indirect_caller(ptr %target) {
+  %result = call i32 %target()
+  ret i32 %result
+}

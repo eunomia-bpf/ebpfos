@@ -11,6 +11,7 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/Object/ObjectFile.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/JSON.h"
@@ -25,6 +26,10 @@
 using namespace llvm;
 namespace {
 using Names = std::set<std::string>;
+
+Function *directCallee(CallBase &call) {
+  return dyn_cast<Function>(call.getCalledOperand()->stripPointerCastsAndAliases());
+}
 
 bool starts(StringRef name, std::initializer_list<StringRef> prefixes) {
   for (StringRef prefix : prefixes)
@@ -201,7 +206,7 @@ Names nativeEffects(Function &function) {
     read |= i.mayReadFromMemory();
     write |= i.mayWriteToMemory();
     if (auto *call = dyn_cast<CallBase>(&i)) {
-      Function *callee = call->getCalledFunction();
+      Function *callee = directCallee(*call);
       if (callee) {
         Names ids = functionIdioms(*callee);
         result.insert(ids.begin(), ids.end());
@@ -283,7 +288,7 @@ void allocationUses(CallBase &allocation, Record &record) {
         work.push_back(cast<Value>(user));
     }
   }
-  record.allocations.push_back(json::Object{{"callee", allocation.getCalledFunction()->getName()},
+  record.allocations.push_back(json::Object{{"callee", directCallee(allocation)->getName()},
                                           {"sinks", strings(sinks)}});
 }
 
@@ -292,6 +297,7 @@ struct Census : PassInfoMixin<Census> {
     const char *selection = std::getenv("EBPFOS_IDIOM_COHORT");
     const char *output = std::getenv("EBPFOS_IDIOM_OUT");
     const char *symbols = std::getenv("EBPFOS_IDIOM_NATIVE_SYMBOLS");
+    const bool wholeKernel = std::getenv("EBPFOS_IDIOM_WHOLE_KERNEL");
     if (!selection || !output || !symbols) report_fatal_error("idiom census requires cohort/output/native-symbols paths");
     Names selected, native;
     std::string line;
@@ -302,11 +308,41 @@ struct Census : PassInfoMixin<Census> {
     auto &functions = manager.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
     std::map<std::string, Names> effects;
     for (Function &f : module) effects[f.getName().str()] = nativeEffects(f);
-    json::Array rows;
+    json::Array rows, graph, imageFunctions;
+    if (const char *image = std::getenv("EBPFOS_IDIOM_ELF")) {
+      auto object = object::ObjectFile::createObjectFile(image);
+      if (!object) report_fatal_error(Twine(toString(object.takeError())));
+      for (auto symbol : object->getBinary()->symbols()) {
+        auto type = symbol.getType();
+        auto name = symbol.getName();
+        auto flags = symbol.getFlags();
+        if (!type || !name || !flags) report_fatal_error("cannot read ELF symbol");
+        if (*type == object::SymbolRef::ST_Function &&
+            !(*flags & object::SymbolRef::SF_Undefined))
+          imageFunctions.push_back(name->str());
+      }
+    }
     Names found;
     for (Function &f : module) {
-      if (!selected.count(f.getName().str())) continue;
-      found.insert(f.getName().str());
+      if (f.isIntrinsic()) continue;
+      Names direct, intrinsic;
+      unsigned indirect = 0, assembly = 0;
+      for (Instruction &i : instructions(f))
+        if (auto *call = dyn_cast<CallBase>(&i)) {
+          // Aliases and pointer casts do not introduce an indirect target.
+          auto *callee = directCallee(*call);
+          if (callee) {
+            if (callee->isIntrinsic()) intrinsic.insert(callee->getName().str());
+            else direct.insert(callee->getName().str());
+          } else if (call->isInlineAsm()) ++assembly;
+          else ++indirect;
+        }
+      graph.push_back(json::Object{{"function", f.getName()},
+          {"declaration", f.isDeclaration()}, {"callees", strings(direct)},
+          {"intrinsics", strings(intrinsic)}, {"indirect_sites", indirect},
+          {"assembly_sites", assembly}});
+      if (!selected.count(f.getName().str()) && !(wholeKernel && !f.isDeclaration())) continue;
+      if (selected.count(f.getName().str())) found.insert(f.getName().str());
       Record record;
       unsigned position = 0;
       for (Instruction &i : instructions(f)) record.positions[&i] = ++position;
@@ -318,12 +354,12 @@ struct Census : PassInfoMixin<Census> {
           if (auto *scope = location->getScope())
             if (auto *subprogram = scope->getSubprogram()) rcuContext |= rcuRead(subprogram->getName());
         if (auto *call = dyn_cast<CallBase>(&i))
-          if (auto *callee = call->getCalledFunction()) rcuContext |= rcuRead(callee->getName());
+          if (auto *callee = directCallee(*call)) rcuContext |= rcuRead(callee->getName());
       }
       for (Instruction &i : instructions(f)) {
         for (const auto &id : scopeIdioms(i)) record.site(id, i, "inlined debug scope");
         if (auto *call = dyn_cast<CallBase>(&i)) {
-          if (Function *callee = call->getCalledFunction()) {
+          if (Function *callee = directCallee(*call)) {
             Names ids = functionIdioms(*callee);
             for (const auto &id : ids) record.site(id, i, callee->getName());
             if (ids.count("allocation")) allocationUses(*call, record);
@@ -409,8 +445,9 @@ struct Census : PassInfoMixin<Census> {
     std::error_code error;
     raw_fd_ostream file(output, error);
     if (error) report_fatal_error("cannot write idiom census");
-    file << formatv("{0:2}\n", json::Value(json::Object{{"schema", 1},
+    file << formatv("{0:2}\n", json::Value(json::Object{{"schema", 2},
         {"functions", std::move(rows)}, {"missing", strings(missing)},
+        {"call_graph", std::move(graph)}, {"image_functions", std::move(imageFunctions)},
         {"effect_scope", "native callee's own body, inlined debug scopes and immediate named API calls; no transitive closure proof"}}));
     return PreservedAnalyses::all();
   }

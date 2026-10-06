@@ -1,68 +1,104 @@
 #!/usr/bin/env python3
-"""Check coverage accounting and the boundary of verifier-log comparisons."""
+"""Closure coverage accounting and conservative unresolved dependencies."""
 import importlib.util
 from pathlib import Path
 import unittest
+from closure_analysis import admitted_closures, analyze, closure, conditional_greedy, dependency_order
 
 spec = importlib.util.spec_from_file_location('idiom_census', Path(__file__).with_name('idiom-census.py'))
 census = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(census)
 
 
-def root(name, ids, stage='load'):
-    return {'function': name, 'idioms': ids,
-            'outcome': {'first_failure_stage': stage},
-            'crosscheck': {'status': 'agreement'}}
+def node(name, callees=(), ids=(), declaration=False, indirect=0):
+    return {'function': name, 'callees': list(callees), 'idioms': list(ids),
+            'declaration': declaration, 'indirect_sites': indirect}
+
+
+def measured(nodes, roots, outcomes=None):
+    return analyze({'call_graph': nodes, 'functions': nodes,
+                    'image_functions': list(roots)}, list(roots), outcomes or {})
 
 
 class Coverage(unittest.TestCase):
-    def test_whole_sets_no_double_count_and_no_build_failures(self):
-        records = [root('pair1', ['lock', 'write']), root('pair2', ['lock', 'write']),
-                   root('ref', ['reference']), root('combined', ['lock', 'write', 'reference']),
-                   root('build_failure', ['lock', 'write'], 'entry'),
-                   root('unmeasured', ['reference'], None), root('no_evidence', [])]
-        steps = census.greedy(records)
-        handled, covered = set(), set()
-        self.assertEqual(sum(step['more_functions'] for step in steps), 4)
-        for step in steps:
-            handled.update(step['added'])
-            for name in step['functions']:
-                record = next(r for r in records if r['function'] == name)
-                self.assertTrue(set(record['idioms']) <= handled)
-                self.assertNotIn(name, covered)
-            covered.update(step['functions'])
-            self.assertEqual(step['covered'], len(covered))
-        self.assertEqual(covered, {'pair1', 'pair2', 'ref', 'combined'})
+    def test_complete_admission_requires_every_source_body_and_no_native_dependencies(self):
+        graph = {r['function']: r for r in [node('root', ['leaf']), node('leaf')]}
+        result = {'compiled_source_functions': ['root', 'leaf'],
+                  'admitted_source_functions': ['root', 'leaf'],
+                  'external_native_dependencies': [], 'unresolved_indirect_calls': 0}
+        self.assertEqual(admitted_closures(graph, [result]), {'root', 'leaf'})
+        result['admitted_source_functions'] = ['root']
+        self.assertEqual(admitted_closures(graph, [result]), set())
+        result['admitted_source_functions'] = ['root', 'leaf']
+        result['external_native_dependencies'] = ['native_argument_helper']
+        self.assertEqual(admitted_closures(graph, [result]), set())
 
-    def test_bundle_can_advance_when_no_single_idiom_covers_a_root(self):
-        steps = census.greedy([root('pair', ['lock', 'write'])])
-        self.assertEqual(steps[0]['added'], ['lock', 'write'])
-        self.assertEqual(steps[0]['more_functions'], 1)
+    def test_separate_independent_loads_do_not_prove_linked_closure(self):
+        graph = {r['function']: r for r in [node('root', ['leaf']), node('leaf')]}
+        results = [{'compiled_source_functions': [n], 'admitted_source_functions': [n],
+                    'external_native_dependencies': [], 'unresolved_indirect_calls': 0}
+                   for n in ['root', 'leaf']]
+        self.assertEqual(admitted_closures(graph, results), {'leaf'})
 
-    def test_pilot_coverage_does_not_handle_whole_family(self):
-        records = [root('pilot', ['list']), root('different_list', ['list']),
-                   root('partly_proven', ['list', 'write'])]
-        designs = {'designs': [{'functions': ['pilot', 'partly_proven'], 'idioms': ['list']}]}
-        covered, _, complete, prior_loads = census.design_coverage(records, designs)
-        self.assertEqual(complete, ['pilot'])
-        self.assertEqual(prior_loads, ['pilot'])
-        steps = census.greedy(records, covered)
-        self.assertEqual(sum(step['more_functions'] for step in steps), 2)
-        self.assertEqual(steps[-1]['covered'], 3)
-        self.assertNotIn('pilot', {name for step in steps for name in step['functions']})
+    def test_callee_idiom_blocks_idiom_free_caller(self):
+        result = measured([node('caller', ['leaf']), node('leaf', ids=['write'])], ['caller', 'leaf'])
+        self.assertEqual(result['cohort_closures'][0]['requirements'], ['write'])
+        steps = conditional_greedy(result['cohort_closures'])
+        self.assertEqual(steps['initial_idiom_free_closures'], [])
+        self.assertEqual(steps['steps'][0]['more_functions'], 2)
+        self.assertEqual(result['confirmed_closure_complete'], 0)
 
-    def test_permission_requires_exact_native_callee(self):
+    def test_external_and_unknown_indirect_cannot_be_empty_complete(self):
+        result = measured([node('external', ['decl']), node('decl', declaration=True),
+                           node('indirect', indirect=1)], ['external', 'indirect'])
+        self.assertEqual(conditional_greedy(result['cohort_closures'])['eligible'], 0)
+        self.assertFalse(any(r['observed_idioms_covered'] for r in result['cohort_closures']))
+
+    def test_diamond_counts_distinct_callers_not_paths(self):
+        nodes = [node('root', ['left', 'right']), node('left', ['leaf']),
+                 node('right', ['leaf']), node('leaf')]
+        outcomes = {'root': {'first_failure_stage': 'load', 'first_failure': 'write'}}
+        result = measured(nodes, ['root'], outcomes)
+        self.assertEqual(result['leaf_candidates'][0]['rejected_callers_reached'], 1)
+        self.assertEqual(result['leaf_candidates'][0]['confirmed_callers_unblocked'], 0)
+        self.assertEqual(result['cohort_closures'][0]['leaf_first'], [['leaf'], ['left', 'right'], ['root']])
+
+    def test_cycle_terminates_and_is_never_a_leaf(self):
+        graph = {r['function']: r for r in [node('a', ['b']), node('b', ['a', 'leaf']), node('leaf')]}
+        self.assertEqual(closure(graph, 'a'), {'a', 'b', 'leaf'})
+        self.assertEqual(dependency_order(graph, set(graph)), ([['leaf']], ['a', 'b']))
+
+    def test_effect_descriptions_are_not_design_targets(self):
+        result = measured([node('caller', ['leaf'], ['native_effect:may_write']),
+                           node('leaf', ids=['write'])], ['caller'])
+        self.assertEqual(result['cohort_closures'][0]['requirements'], ['write'])
+
+    def test_old_independent_admission_never_certifies_a_closure(self):
+        outcomes = {'root': {'first_failure_stage': '', 'first_failure': ''}}
+        result = measured([node('root')], ['root'], outcomes)
+        self.assertEqual(result['confirmed_closure_complete'], 0)
+        self.assertTrue(result['cohort_closures'][0]['observed_idioms_covered'])
+        self.assertIsNone(result['cohort_closures'][0]['closure_compiled_admitted'])
+
+    def test_whole_image_coverage_propagates_external_edges_and_callee_idioms(self):
+        result = measured([node('caller', ['leaf']), node('leaf', ids=['write']),
+                           node('bad', ['external']), node('external', declaration=True)],
+                          ['caller', 'leaf', 'bad'])
+        self.assertEqual(result['configured_first_structural_barrier'],
+                         {'closed_direct_graph_unverified': 2, 'closure_reaches_unavailable_body': 1})
+        coverage = result['configured_conditional_coverage']
+        self.assertEqual(coverage['eligible'], 2)
+        self.assertEqual(coverage['initial_idiom_free_closures'], [])
+        self.assertEqual(coverage['steps'][0]['more_functions'], 2)
+
+    def test_permission_requires_exact_callee_and_scalar_stays_ambiguous(self):
         outcome = {'first_failure_stage': 'load', 'first_failure': 'native_kfunc_permission',
                    'detail': 'calling kernel function mutex_lock is not allowed'}
         record = {'idioms': ['lock_acquire'], 'native_calls': []}
         self.assertEqual(census.crosscheck(record, outcome)['status'], 'disagreement')
         record['native_calls'] = [{'callee': 'mutex_lock', 'effects': ['lock_acquire']}]
         self.assertEqual(census.crosscheck(record, outcome)['status'], 'agreement')
-
-    def test_scalar_rejection_does_not_establish_a_unique_idiom(self):
-        outcome = {'first_failure_stage': 'load', 'first_failure': 'scalar_dereference',
-                   'detail': 'R0 invalid mem access scalar'}
-        record = {'idioms': ['allocation', 'list_or_tree'], 'native_calls': []}
+        outcome.update(first_failure='scalar_dereference', detail='invalid scalar access')
         self.assertEqual(census.crosscheck(record, outcome)['status'], 'unclassified')
 
 

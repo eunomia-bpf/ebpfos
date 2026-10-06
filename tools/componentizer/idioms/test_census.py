@@ -74,6 +74,13 @@ def main():
         assert (work / 'before.ll').read_bytes() == (work / 'after.ll').read_bytes(), 'census changed IR'
         census = json.loads((work / 'census.json').read_text())
         assert census['missing'] == []
+        graph = {r['function']: r for r in census['call_graph']}
+        assert graph['closure_alias_caller']['callees'] == ['closure_leaf']
+        assert graph['closure_alias_caller']['indirect_sites'] == 0
+        assert graph['closure_indirect_caller']['indirect_sites'] == 1
+        assert graph['closure_leaf']['callees'] == []
+        assert 'closure_leaf' not in {r['function'] for r in census['functions']}
+        assert census['image_functions'] == []
         records = {r['function']: r for r in census['functions']}
         for name, ids in expected.items():
             measured = set(records[name]['idioms'])
@@ -93,7 +100,16 @@ def main():
         assert records['allocation_condition_selects_existing']['allocation_sinks'][0]['sinks'] == []
         assert records['allocation_index_selects_existing']['allocation_sinks'][0]['sinks'] == []
         assert records['allocation_value_select_to_field']['allocation_sinks'][0]['sinks'] == ['field:struct.box[0,0]']
-    print(f'{len(expected)} idiom fixtures and unchanged normalized IR: pass')
+        env['EBPFOS_IDIOM_WHOLE_KERNEL'] = '1'
+        subprocess.run(['opt-18', '-S', '-load-pass-plugin=' + str(args.plugin.resolve()),
+                        '-passes=ebpfos-idiom-census,verify', fixture,
+                        '-o', work / 'whole.ll'], env=env, check=True)
+        assert (work / 'before.ll').read_bytes() == (work / 'whole.ll').read_bytes()
+        whole = json.loads((work / 'census.json').read_text())
+        all_records = {r['function']: r for r in whole['functions']}
+        assert all_records['closure_alias_caller']['idioms'] == []
+        assert all_records['closure_indirect_caller']['idioms'] == ['indirect_call']
+    print(f'{len(expected)} idiom fixtures, alias/indirect/leaf graph checks and unchanged normalized IR: pass')
 
 
 if __name__ == '__main__':
