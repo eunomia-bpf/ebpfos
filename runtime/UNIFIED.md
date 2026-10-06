@@ -55,6 +55,17 @@ A JSON configuration supplies:
   does not establish admission or execution of this form, even on the same
   image. `run_native_round.py --provider-coverage STOCK.tsv` runs this form
   through the same full stage report, all-object admission and composition.
+  After a complete native round, its all-object stock table is retained as
+  `previous-stock-loads.tsv` in the work directory. The next round with an
+  authority tool uses it by default, unless the recipe or command supplies
+  explicit coverage. The seed is copied into that round's raw output before
+  extraction. These names select current-source callee bodies only: every
+  final object is rebuilt, stock-checked and substituted on the matching image.
+  Generated snapshots set `provider_seed_snapshot`; subsequent fresh rounds
+  prefer the work directory's latest stock table for those recipes, even after
+  the raw seed directory is archived. Explicit command coverage wins.
+  New hints also reach the source recipe when resuming a native build. Cut
+  reuse keeps its original hints; changing coverage requires fresh extraction.
   The provider-round convenience driver delegates to that command; use its
   `--native-build DIR` to reuse an instrumented image/BTF read-only, or omit
   it to perform the normal native build. Its

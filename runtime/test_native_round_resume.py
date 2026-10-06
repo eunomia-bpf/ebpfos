@@ -12,6 +12,32 @@ import run_native_round as driver
 
 
 class NativeRoundResumeTest(unittest.TestCase):
+    def test_previous_admissions_are_frozen_hints_not_build_results(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            out = work / 'out'
+            out.mkdir()
+            previous = work / 'previous-stock-loads.tsv'
+            verdicts = 'function\taccepted\nfirst\t1\nsecond\t0\n'
+            previous.write_text(verdicts)
+            cfg = dict(cut_authority='C++ authority')
+            current = driver.prepare_provider_hints(cfg, None, work, out)
+            self.assertEqual(current['provider_coverage'], str(out / 'provider-seed.tsv'))
+            previous.write_text('new round verdicts')
+            self.assertEqual((out / 'provider-seed.tsv').read_text(), verdicts)
+            next_out = work / 'next-out'
+            next_out.mkdir()
+            (out / 'provider-seed.tsv').unlink()
+            next_cfg = driver.prepare_provider_hints(current, None, work, next_out)
+            self.assertEqual(Path(next_cfg['provider_coverage']).read_text(), 'new round verdicts')
+            self.assertNotIn('provider_coverage', cfg)
+            self.assertNotIn('reuse_build', current)
+            explicit = work / 'explicit.tsv'
+            explicit.write_text('explicit hint data')
+            driver.prepare_provider_hints(cfg, explicit, work, out)
+            self.assertEqual((out / 'provider-seed.tsv').read_text(), 'explicit hint data')
+            self.assertEqual(driver.prepare_provider_hints({}, None, work, out), {})
+
     def test_completed_build_is_freshly_admitted_without_compiling_again(self):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory) / 'variant'
@@ -101,7 +127,10 @@ class NativeRoundResumeTest(unittest.TestCase):
     def test_reuse_completed_cut_refreshes_context_without_extracting(self):
         self.resume(True)
 
-    def resume(self, reuse_extraction):
+    def test_resumed_native_build_extracts_new_provider_hints(self):
+        self.resume(False, provider_hints=True)
+
+    def resume(self, reuse_extraction, provider_hints=False):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
             out = work / 'results'
@@ -119,6 +148,8 @@ class NativeRoundResumeTest(unittest.TestCase):
             (work / 'authority-bootstrap.inc').write_text('unchanged imports\n')
             (work / 'context-bootstrap-defs.inc').write_text('previous definitions\n')
             (work / 'context-bootstrap-ids.inc').write_text('previous IDs\n')
+            coverage = work / 'new-admissions.tsv'
+            coverage.write_text('function\taccepted\nfirst\t1\n')
             builds = []
             phases = []
 
@@ -128,6 +159,10 @@ class NativeRoundResumeTest(unittest.TestCase):
             def completed(command, **kwargs):
                 script = Path(command[4]).name
                 if script == 'prepare_native_runtime.py':
+                    source = json.loads(option(command, '--config').read_text())
+                    if provider_hints:
+                        self.assertEqual(Path(source['provider_coverage']).read_bytes(),
+                                         coverage.read_bytes())
                     option(command, '--output').write_text(json.dumps(cfg))
                 elif script == 'unified_cohort.py':
                     phase = command[command.index('--phase') + 1]
@@ -139,6 +174,7 @@ class NativeRoundResumeTest(unittest.TestCase):
                         (units / 'context-ids.inc').write_text('current IDs\n')
                     elif phase == 'admit':
                         (out / 'compiler-config.json').write_text(json.dumps(cfg))
+                        (out / 'stock-loads.tsv').write_text('function\taccepted\nfirst\t1\n')
                         (out / 'load-summary.json').write_text(
                             '{"accepted": 1, "load_attempted": 1}')
                 elif script == 'build_native_cohort.py':
@@ -165,11 +201,15 @@ class NativeRoundResumeTest(unittest.TestCase):
                     '--out', str(out), '--reuse-native-build']
             if reuse_extraction:
                 argv.append('--reuse-extraction')
+            if provider_hints:
+                argv.extend(['--provider-coverage', str(coverage)])
             with patch('sys.argv', argv), patch.object(driver.subprocess, 'run',
                                                        side_effect=completed):
                 driver.main()
             self.assertEqual(len(builds), 1)
             self.assertEqual(phases[:2], ['context' if reuse_extraction else 'extract'] * 2)
+            self.assertEqual((work / 'previous-stock-loads.tsv').read_text(),
+                             'function\taccepted\nfirst\t1\n')
 
 
 if __name__ == '__main__':

@@ -1,40 +1,39 @@
 # Lane R status
 - Unified C++ LLVM/libbpf produces code; Python orchestration/reports/tests.
   No deleted generators, source/IR regex, verifier change/budget or ELF repair.
-- Current matching pin:1,006 roots /106,793 events, kernel6531fb1b5,
-  Linux7.1.8/LLVM18.1.3; frozen C++db39f5fc, native metadata498d8caf.
-- Fresh real-entry build790; every object stock-load attempted on matching
-  composed variant; admitted/reloaded/published/bound22/22/22/22.
-  Exercised/clean running21/21; compiled calls4,805; counted fallbacksZERO.
-  BusyBox stdout identical; first divergence-1; both QEMU exits0,
-  F_GUEST_END present; no console recovery; real four-vCPU/2GiB locked guests.
-- Only tracefs_d_revalidate uncalled, excluded from21.
-  Counters include background/control; imports/private exports/share unknown.
+- Matching pin:1,006 roots/106,793 events, kernel6531fb1b5/Linux7.1.8,
+  LLVM18.1.3; same frozen C++db39f5fc/native metadata498d8caf as control.
+- Full provider round:792 built, all792 stock-load attempted;24 admitted,
+  all24 reloaded/published/bound together.21 exercised/clean running.
+  Compiled calls6,778; counted native fallbackZERO; stdout identical.
+  Both real four-vCPU/2GiB locked guests exit0,F_GUEST_END,recovery[];
+  divergence-1. No accepted reload/bind failure.
+- can_vma_merge_left/right newly admitted/executed:30/18 calls.
+  Uncalled:is_mergeable_anon_vma,kernfs_active,tracefs_d_revalidate.
+  Private exports/native imports/call share unmeasured; background included.
   Workload equality is not a general semantic or rollback proof.
-- Previous complete992/c850:768 built/22 admitted/21 clean.
-  New1006/6531:790/22/21; nominal compiled+22/admitted0/composed0.
-  Cohort/image/recipe change together; no isolated compiler credit claimed.
-  The22 admitted names are unchanged.
-- First stages:load768/codegen137/entry64/extract11/lower4/running21/workload1.
-  No link/open/resolve/bind failure. Native permission234 leads, then
-  typed container120/scalar76/store-end75/atomic-end44 (incomplete reasons).
-  kmem_cache_alloc_noprof11,_raw_spin_lock_irqsave7,__alloc_frozen_pages_noprof5 lead hubs.
-- Matching executed variant (read-only):
+- Same-image control790/22/21 -> provider792/24/21:
+  measured compiled+2/admitted+2/composed+0; no old admission lost.
+  alloc_pid/current_time newly build but fail native permission.
+  754/790 control ELFs byte-identical;36 changed;2 new objects.
+- First stages:load768/codegen136/entry64/extract11/lower3/running21/workload3.
+  Leading native permission235,container120,scalar76,store-end75,atomic-end44;
+  endpoint groups lack complete reasons. No link/open/resolve failure.
+- Same executed immutable variant:
   /workspaces/canonical/20261006-6531fb1b5/unified-db39f5fc/.
-  Image SHA f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4.
-  One owned Kbuild .build/r-current-round/native/kernel-build,locked -j4.
-- Runtime snapshots image/ELF/map before producer reuse; S route_debug.h
-  and U/V koperation_result.h retained in both compiler include layouts.
-  All18 frozen C++ passes/tools build; initial missing-header failures retained.
-  START/DONE parent phase feedback; recorded compiler revision for replay.
-  Automatic archive/readback/retirement; reused extraction restores cut IR.
-  Six retention/resume diagnostics pass;790 actual ELFs compared and retired.
-- Raw results/r-unified-6531-20261006.tar.gz; every-root results/counters
-  in NATIVE-COHORT.md;35,610 raw payloads and790 objects checked.
-  Expanded raw/cuts/objects retired; compressed inputs outside results.
-  Image/IR outside results; prior owned R260/oldR9ac cut IR retired.
-- Snapshot control raw results/r-runtime-image-snapshot-20261006.tar.gz:
-  unchanged768/22/21; copied image survives source replacement; credit0.
-- Retention raw:results/r-build-retention-20261006.tar.gz; metric change0/0/0.
-- M2 owns next full1006/8e9a round already active; U pure contracts and S
-  aggregate NULL mapping included. Replay its completed guests. End count21.
+  SHA f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4.
+- Warm round snapshots22 admitted names; C++ selects63 provider edges;
+  only current-source bodies retained, every final form rebuilt/reverified.
+  Future fresh rounds default to retained previous-stock-loads.tsv (now24).
+  New coverage reaches native resume; cut reuse keeps old selection.
+  Generated snapshots prefer retained table after raw archival.
+  Ten host diagnostics pass; default/resume branches are host diagnostics.
+- Raw results/r-provider-6531-20261006.tar.gz; full per-root counts/stages
+  and limits in NATIVE-COHORT.md. Previous control:
+  results/r-unified-6531-20261006.tar.gz (790/22/21).
+- Automatic archive/readback/retirement completed for cut IR/all792 ELFs;
+  units1,890,190,745/objects214,657,750 bytes outside results.
+  Small report tables remain; reused extraction restores archived cut.
+  Unused R array/native producer retired; canonical variant/SDK retained.
+- Next: full matching round with24 admission hints plus landed C++ changes;
+  native permission235 remains largest. End composed count21.

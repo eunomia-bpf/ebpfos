@@ -1,7 +1,7 @@
 # Generic native cohort owner
 
-Latest measurement: [fresh unified 6531 round](#fresh-unified-6531-round-2026-10-06),
-**21 clean running / 22 bound / 21 exercised**, with zero counted fallbacks.
+Latest measurement: [full provider round](#full-provider-round-6531-2026-10-06),
+**21 clean running / 24 bound / 21 exercised**, with zero counted fallbacks.
 
 `route_registry.cpp` emits one 48-byte binding record from each native bridge's
 compiler metadata: source name, slot storage, compiled/fallback counters,
@@ -1490,3 +1490,104 @@ zero counted native fallback, identical BusyBox stdout. This change moves
 compiled/admitted/composed counts by **0/0/0**. M2's next full matching 1,006-root
 round is already active with frozen C++8e9a023f, including U's pure import proof
 and S's aggregate NULL mapping; its admission/execution gains remain unmeasured.
+
+## Full provider round: 6531 (2026-10-06)
+
+**End-to-end clean running:21/1,006.** Same106,793-event cohort, frozen
+C++db39f5fc, native metadata498d8caf, Linux7.1.8/LLVM18.1.3 and exact native
+variant as the 790-object control. Executed image SHA256
+`f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4`, retained
+at `/workspaces/canonical/20261006-6531fb1b5/unified-db39f5fc/`.
+
+The native-round orchestration now snapshots prior stock admissions as names
+for U's C++ provider cut. Here22 names select63 edges; current-source bodies
+are retained, with no prior ELF or admission transferred. All1,006 roots were
+processed, every final object was stock-loaded, and every admission was reloaded,
+published and bound together. All code production remains in C++/LLVM/libbpf;
+no removed Python generator, source/IR regex, verifier change or ELF repair.
+
+| Measured stage | Control | Provider cut |
+| --- | ---: | ---: |
+| BPF objects built / stock attempted | 790 | 792 |
+| Stock admitted / reloaded / published / bound | 22 | 24 |
+| Exercised / clean running | 21 | 21 |
+| Compiled root calls | 4,805 | 6,778 |
+| Counted native fallback | 0 | 0 |
+| BusyBox stdout identical | yes | yes |
+
+Both new guests are real four-vCPU/2GiB KVM under the shared lock; QEMU exits0,
+F_GUEST_END present, empty console recovery, divergence-1. No accepted reload
+or binding failure. Counters include background/control; call-total variation
+is not a compiler gain. Private compiled exports, native imports and call share
+remain unmeasured. Equality is a workload check, not a general semantic or
+rollback proof. Arena compat isolates, not verifies.
+
+`can_vma_merge_left` and `can_vma_merge_right` newly pass stock load and execute
+30 and18 root calls. Their previous failure was denied native import
+`is_mergeable_anon_vma`. Its separate entry is now uncalled; retained source
+linkage is not a measured call between independently loaded components.
+`kernfs_active` is also uncalled in this window, as is `tracefs_d_revalidate`.
+These three uncalled entries are excluded from21. No old admission was lost.
+The measured net change is **compiled+2 / admitted+2 / composed+0**; the two
+new executing names do not justify reporting a net running-count gain.
+
+| Admitted root | Compiled calls | Counted fallback |
+| --- | ---: | ---: |
+| `__accumulate_pelt_segments` | 8 | 0 |
+| `__x64_sys_rseq` | 4 | 0 |
+| `arch_cpu_idle_exit` | 144 | 0 |
+| `can_vma_merge_left` | 30 | 0 |
+| `can_vma_merge_right` | 18 | 0 |
+| `choose_idle_cpu` | 34 | 0 |
+| `choose_new_asid` | 69 | 0 |
+| `d_op_flags` | 4 | 0 |
+| `fault_in_kernel_space` | 229 | 0 |
+| `inode_just_drop` | 4 | 0 |
+| `io_serial_in` | 833 | 0 |
+| `io_serial_out` | 4395 | 0 |
+| `irq_fpu_usable` | 1 | 0 |
+| `is_mergeable_anon_vma` | 0 | 0 |
+| `kernfs_active` | 0 | 0 |
+| `mm_free_global_asid` | 5 | 0 |
+| `name_to_int` | 2 | 0 |
+| `rcu_is_cpu_rrupt_from_idle` | 709 | 0 |
+| `reusable_anon_vma` | 14 | 0 |
+| `sigaction_compat_abi` | 19 | 0 |
+| `special_mapping_close` | 18 | 0 |
+| `timestamp_truncate` | 54 | 0 |
+| `tracefs_d_revalidate` | 0 | 0 |
+| `vruntime_eligible` | 184 | 0 |
+
+`alloc_pid` gains emission from lowering; `current_time` gains emission from
+an aggregate-return codegen failure. Both still fail load on denied native
+calls (`kmem_cache_alloc_noprof`, `ktime_get_coarse_real_ts64_mg`). Of790
+control ELFs,754 are byte-identical and36 change;792 candidate ELFs are retained.
+The comparison records every changed name, with no control object lost.
+
+First stages:load768/codegen136/entry64/extract11/lower3/running21/workload3.
+No link/open/resolve failure. Largest stock class remains native permission235
+(control234): two merge roots pass, two newly emitted roots fail permission,
+and proc_pid_lookup moves from an unclassified verifier failure to denied
+find_task_by_pid_ns. Typed-container120, scalar76, store-end75, atomic-end44
+remain. Endpoint groups lack a complete explanatory diagnosis.
+
+Future fresh rounds use `previous-stock-loads.tsv` in the work directory,
+with explicit coverage taking precedence. Generated seed snapshots survive
+raw archival through that retained table. Native-build resume now writes the
+updated seed into its source recipe; cut reuse retains its original selection,
+so changing coverage requires fresh extraction. Ten host diagnostics pass,
+including real C++ source-body selection, failed readback preservation and
+archived-seed/native-resume cases. The measured KVM round used explicit seed
+coverage; resume/default selection branches are host diagnostics.
+
+Raw `results/r-provider-6531-20261006.tar.gz` retains complete build/stock
+outcomes, all entry reports and failures, both guests, counter table, control
+comparison, ELF comparison and seed. Images and IR remain outside results.
+Automatic retention compares archives before retiring expanded copies:
+`.build/r-current-round/unified/units.tar.gz` (1,890,190,745 bytes) and
+`objects.tar.gz` (214,657,750 bytes); report tables remain available.
+Unused R array and native producer trees were retired (2,879,897,806 logical
+bytes); matching canonical image/ELF/map/commands and active SDK remain.
+Next: use the24 admissions as C++ hints on the next matching full round and
+consume landed compiler improvements; native permission235 remains largest.
+This round ends with composed count21.

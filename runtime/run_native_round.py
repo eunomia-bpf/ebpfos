@@ -33,6 +33,21 @@ def require_completed_build(cfg, out):
         raise ValueError('incomplete build: cannot reuse a partial cohort')
 
 
+def prepare_provider_hints(cfg, explicit, work, out):
+    """Snapshot guest names for the C++ cut, without reusing code or verdicts."""
+    previous = work / 'previous-stock-loads.tsv'
+    source = explicit or cfg.get('provider_coverage')
+    if (not explicit and cfg.get('cut_authority') and previous.is_file() and
+            (not source or cfg.get('provider_seed_snapshot'))):
+        source = previous
+    if not source:
+        return cfg
+    retained = out / 'provider-seed.tsv'
+    if Path(source).resolve() != retained.resolve():
+        shutil.copyfile(source, retained)
+    return {**cfg, 'provider_coverage': str(retained), 'provider_seed_snapshot': True}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
@@ -51,13 +66,15 @@ def main():
     parser.add_argument('--reuse-extraction', action='store_true',
                         help='reuse the completed cut for the same source/image; refresh C++ context metadata')
     parser.add_argument('--provider-coverage', type=Path,
-                        help='prior guest verdicts as callee-name hints; rebuild and stock-check current source')
+                        help='callee-name hints; default is the previous completed admission in --work')
     args = parser.parse_args()
     if args.reuse_build and (args.report_only or args.reuse_native_build or
                             args.native_build or args.reuse_extraction or args.provider_coverage):
         parser.error('--reuse-build uses the recorded build recipe; omit build and report overrides')
     if args.reuse_extraction and not (args.native_build or args.reuse_native_build):
         parser.error('--reuse-extraction requires --native-build or --reuse-native-build')
+    if args.reuse_extraction and args.provider_coverage:
+        parser.error('--provider-coverage changes the cut; omit --reuse-extraction')
     work, out = args.work.resolve(), args.out.resolve()
     if args.reuse_build and args.reuse_build.resolve() == out:
         parser.error('--reuse-build and --out must differ to retain previous guest evidence')
@@ -83,14 +100,15 @@ def main():
         shutil.copyfile(args.reuse_build / 'build.tsv', out / 'build.tsv')
         for report in args.reuse_build.glob('*-program-entry.json'):
             shutil.copyfile(report, out / report.name)
-    if args.provider_coverage and not args.report_only:
-        cfg = {**cfg, 'provider_coverage': str(args.provider_coverage.resolve())}
+    if not args.report_only and not args.reuse_build and not args.reuse_extraction:
+        cfg = prepare_provider_hints(cfg, args.provider_coverage, work, out)
     btf_tool = args.btf_tool or cfg.get('btf_tool') or cfg.get('cut_authority')
     if not args.report_only and not args.reuse_build and not btf_tool:
         parser.error('the recipe needs btf_tool or --btf-tool')
     require_guest(cfg, 'load_command')
-    if not args.report_only and not args.reuse_build and not args.reuse_native_build:
-        cfg = prepare_abi(cfg, units, out)
+    if not args.report_only and not args.reuse_build:
+        if not args.reuse_native_build:
+            cfg = prepare_abi(cfg, units, out)
         source_config.write_text(json.dumps(cfg, indent=2) + '\n')
     compiler = Path(cfg['entry_plugin']).parent
 
@@ -202,6 +220,7 @@ def main():
     (out / 'round-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)
     if not args.report_only and not args.reuse_build:
+        shutil.copyfile(out / 'stock-loads.tsv', work / 'previous-stock-loads.tsv')
         print('START completed build retention', flush=True)
         retained = archive_completed_build(units)
         (out / 'build-retention.json').write_text(json.dumps(retained, indent=2) + '\n')
