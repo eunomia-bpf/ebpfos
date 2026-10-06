@@ -1028,6 +1028,10 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
           if (value->getExpression()->getNumElements() || value->getNumVariableLocationOps()!=1)continue;
           auto *location=value->getValue();if (!location)continue;
           if (auto fact=types.pointer(types.fromDebug(value->getVariable()->getType()),location->getType())) {
+            // A void* alias describes no pointee. Seeding it on a load or
+            // call would block the stronger field/return fact below, and it
+            // must not make a typed description of the same value ambiguous.
+            if (!fact->object)continue;
             if (isa<Argument>(location)) {
               if (value->getVariable()->getScope()==function.getSubprogram() && value->getVariable()->getArg())
                 describe(location,*fact);
