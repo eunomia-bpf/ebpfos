@@ -1,5 +1,26 @@
 # Verifier rejection lane, 2026-10-06
 
+## Enclosing BTF views through identical address aliases on 6531 (2026-10-06)
+
+`0332f676` retains an enclosing-record view across PHIs/selects only when all
+incoming addresses share the same SSA root and constant offset. LLVM API
+checks cover 11 alias cases, exclusions, guards, stores, atomic/volatile
+semantics and idempotence; 2,000 native differential pairs and existing
+regressions pass. All **32 container / 24 scalar** targets build in both arms;
+all 56 control objects exactly match the preceding census. One additional
+read clears `insert_vmap_area`'s offset-32 enclosing-type error; its next
+verifier log ends at a store. **Zero additional functions pass load or run
+composed.** Stock KVM: **790 built / 22 accepted**, candidate classes
+**61/45/662**, control **62/45/661**; residual container/scalar failures
+**31/24**. Composition: unchanged **22 bound / 20 clean running / 4,850
+compiled calls / zero fallbacks**, native-equal BusyBox output. Both full
+instruction-form audits are clean; the upstream classifier is unchanged.
+[Report](BTF-CONTAINER-ALIASES.md),
+[complete table](btf-container-aliases-6531-20261006.tsv).
+Raw: `results/v-container-aliases-6531-20261006.tar.gz` (content hashes and
+compression verified; completed variants removed).
+**End counts: 22 accepted, classes 61/45/662; 20 clean composed; new admissions 0.**
+
 ## Native pointer types through finite field choices on 6531 (2026-10-06)
 
 `71aa4d5e` recovers a loaded pointer type when every finite field-index choice
