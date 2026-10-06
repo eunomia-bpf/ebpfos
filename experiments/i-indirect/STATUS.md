@@ -21,10 +21,11 @@ pass gain or regression is attributed. Neither original failure cluster adds
 an admitted or running function after clearing its first barrier.
 
 **Latest paired codegen/load result:** the frozen **db39** recipe with the
-wide-call rule enabled emits **814 objects /22 stock admitted**, **+24 objects
-/zero losses /zero new admissions**. Its 22 admitted objects are byte-identical
-to the completed composition above; composition is not rerun. Step 52 records
-the paired counts and exact artifacts. The standing running oracle remains
+argument/result-frame cut rules emits **823 objects /22 stock admitted**.
+Relative to Step 52 this is **ten object gains /one loss /net +9 /zero new
+admissions**; relative to the 790-object full baseline, **compiled +33**.
+All 22 admitted objects remain byte-identical, so composition is not rerun.
+Step 54 records the exact artifacts. The standing running oracle remains
 **21/1,006**.
 
 ## Historical pipeline results
@@ -2916,3 +2917,62 @@ new cut. One owned build directory and four workers are used; heavy source
 passes and the load guest take their respective shared locks. Pending actual
 measurement, counts remain **814 objects /22 admitted /21 standing running**,
 movement from Step 52 **+0 /+0 /+0**.
+
+
+## Step 54 — all ten aggregate-return roots compile, zero new admissions
+
+The full paired **1,006-source** compile finishes at **823 built /104 codegen
+/64 entry /11 extract /four lower**, compared with Step 52's **814 /114 /64
+/11 /three**. All ten former `only small returns supported` roots now emit
+objects: `atime_needs_update`, `create_pipe_files`, `current_time`,
+`inode_set_ctime_current`, `inode_update_time`, `kernfs_refresh_inode`,
+`notify_change`, `proc_pid_make_inode`, `setattr_copy` and `shmem_get_inode`.
+The source cut retains **274 ABI fallback edges**, versus **245** previously.
+
+There is **one object loss**: `alloc_pid` returns to an `Invalid no_cfi record`
+failure before entry emission. That diagnostic also appears in M2's recorded
+**8e9** build for this root. It is reported in the joined table; no causal
+claim or successful codegen is substituted for the failure. The paired net
+object gain is **nine**, and the cumulative count against the original
+790-object full baseline is **+33**.
+
+One locked four-vCPU/**2-GiB KVM** load attempts all **823** actual objects:
+**22 admitted /801 stock-verifier rejected**, **zero ELF-open failures /zero
+BTF-resolution failures**. All 823 verdicts are verifier diagnostics. QEMU
+exits **0**, the raw transcript contains `F_GUEST_END`, and console recovery
+is empty. The same **6531/unified-db39** image SHA is
+`f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4`;
+actual Linux **7.1.8**, LLVM **18.1.3**, libbpf **v1.8**.
+
+**None of the ten new objects passes load.** Seven stop at native kfunc
+permissions (four at `ktime_get_coarse_real_ts64_mg`, plus `may_setattr`,
+`new_inode` and `shmem_reserve_inode`); one stops at a scalar dereference;
+two end their logs at stores. Those store endings are not precise root
+causes. The full load has **245** native-permission first diagnostics.
+
+The accepted names are unchanged and all **22** accepted object hashes match
+Step 52 exactly. Composition is not repeated: the load-only guest has
+**zero bound/running calls**, while the prior completed composition remains
+**21/1,006 running**. New running gain is **zero**.
+
+This isolates the aggregate-result rule in **6e83f223** on the frozen **db39**
+recipe, with the argument-frame rule already enabled. The measured splitter
+is the frozen **02945347** source plus this result rule; U's subsequent
+transitive read-only classification is excluded. The archive contains the
+actual measured C++ source, its difference from the committed version,
+effective configuration, joined 1,006-row comparison, exact source bindings,
+host regression, tool hashes and raw/decoded KVM evidence. The unchanged
+C++ KOperation catalog is reused from Step 52; no product Python generator
+or regex over source/IR is used.
+
+`results/i-codegen-result-20261006.tar.gz` retains **35,605 hash-verified
+files /18,002,759 compressed bytes**. All **823** exact ELF objects are
+separately hash-verified in
+`results/i-codegen-result-objects-20261006.tar.gz` (**216,797,328 bytes**).
+No image or large IR is copied to results. The owned build and unpacked
+results are deleted after verification; borrowed assets are untouched.
+
+Measured movement from Step 52: **compiled +9 /admitted +0 /new running +0**.
+Latest supporting counts are **823 /22**; the standing end-to-end running
+count is **21/1,006**. Argument-limit, unmatched IRQ/register forms and
+faultable-copy semantics remain explicit codegen barriers.
