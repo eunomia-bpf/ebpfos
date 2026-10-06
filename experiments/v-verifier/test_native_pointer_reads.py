@@ -13,6 +13,11 @@ void *bpf_rdonly_cast(const void *obj__ign,unsigned int btf_id__k) { return (voi
 #endif
 struct child *field(struct bank *p) { return p->p; }
 struct child *follow(struct bank *p) { struct child *q=p->p; return q ? q->next : q; }
+unsigned long chain(struct bank *p) { return p->p->next->value; }
+unsigned long guarded(struct bank *p) { struct child *q=p->p; return q ? q->value : 123; }
+unsigned long volatile_field(struct bank *p) { return *(volatile unsigned long *)&p->p->value; }
+unsigned long direct_global(void) { return native_single.p->value; }
+unsigned long bad_parent(struct bank *p) { return *(unsigned long *)((char *)p->p-8); }
 struct child *scalar(struct bank *p) { return (struct child *)(unsigned long)p->length; }
 struct child *variable(struct bank *p,unsigned int n) { return *(struct child **)((char *)p+n); }
 struct child *parent(struct child *p) { return *(struct child **)((char *)p-8); }
@@ -30,8 +35,8 @@ def main():
    run('clang++','-O1',source,'-I',ROOT/'kernel/tools/lib','-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',w/target,*flags)
   for mode in ['fastcall','parameter-tag','unknown-tag','missing-helper','wrong-helper']:
    run(w/'mutate','--mutate',w/'native.o',w/(mode+'.btf'),mode)
-  cases=[('precise',[],'precise','native.o',7),('missing',[],'missing','native.o',3),('wrong_source',['-DWRONG_SOURCE'],'precise','native.o',0)]
-  cases += [(mode,[],'precise',mode+'.btf',7 if mode=='fastcall' else 0) for mode in ['fastcall','parameter-tag','unknown-tag','missing-helper','wrong-helper']]
+  cases=[('precise',[],'precise','native.o',6),('missing',[],'missing','native.o',5),('wrong_source',['-DWRONG_SOURCE'],'precise','native.o',0)]
+  cases += [(mode,[],'precise',mode+'.btf',6 if mode=='fastcall' else 0) for mode in ['fastcall','parameter-tag','unknown-tag','missing-helper','wrong-helper']]
   for name,defines,mode,btf,expected in cases:
    run('clang','-O1','-g','-emit-llvm',*defines,'-c',w/'fixture.c','-o',w/'frontend.bc')
    run(w/'prepare','--prepare',w/'frontend.bc',w/'source.bc',mode)

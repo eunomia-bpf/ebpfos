@@ -26,18 +26,31 @@ static const btf_type *readonlyPrototype(ImageTypes &types) {
       integer && btf_is_int(integer) && integer->size==4 &&
       btf_int_bits(integer)==32 && !btf_int_offset(integer) && !btf_int_encoding(integer) ? proto : nullptr;
 }
-static bool alreadyCast(LoadInst &load,unsigned native) {
-  SmallVector<Value *,4> pending{&load};bool found=false;
-  while(!pending.empty())for(User *user:pending.pop_back_val()->users()) {
-    if(isa<DbgVariableIntrinsic>(user))continue;
-    if(auto *cast=dyn_cast<IntToPtrInst>(user)) {pending.push_back(cast);continue;}
-    auto *call=dyn_cast<CallInst>(user);
-    auto *id=call && call->arg_size()==2 ? dyn_cast<ConstantInt>(call->getArgOperand(1)) : nullptr;
-    if(!call || !call->getCalledFunction() || call->getCalledFunction()->getName()!="bpf_rdonly_cast" ||
-        !id || id->getZExtValue()!=native)return false;
-    found=true;
+struct PointerOrigin {LoadInst *load;int64_t offset;};
+static std::optional<PointerOrigin> pointerOrigin(ImageTypes &types,Value *value,
+    const DenseMap<LoadInst *,unsigned> &reads,SmallPtrSet<Value *,16> seen={}) {
+  if(!value || !types.addressValue(value->getType()) || !seen.insert(value).second)return std::nullopt;
+  if(auto *load=dyn_cast<LoadInst>(value)) {
+    if(reads.count(load))return PointerOrigin{load,0};
+    return std::nullopt;
   }
-  return found;
+  auto *operation=dyn_cast<Operator>(value);if(!operation)return std::nullopt;
+  auto origin=pointerOrigin(types,operation->getOperand(0),reads,seen);if(!origin)return std::nullopt;
+  int64_t next;
+  if(auto *gep=dyn_cast<GEPOperator>(value)) {
+    APInt offset(types.layout.getIndexSizeInBits(gep->getPointerAddressSpace()),0);
+    if(!gep->accumulateConstantOffset(types.layout,offset) || !offset.isSignedIntN(64) ||
+        __builtin_add_overflow(origin->offset,offset.getSExtValue(),&next))return std::nullopt;
+    origin->offset=next;return origin;
+  }
+  if(operation->getOpcode()==Instruction::PtrToInt || operation->getOpcode()==Instruction::IntToPtr ||
+      operation->getOpcode()==Instruction::BitCast)return origin;
+  auto *constant=operation->getNumOperands()==2 ? dyn_cast<ConstantInt>(operation->getOperand(1)) : nullptr;
+  if(!constant || !constant->getValue().isSignedIntN(64))return std::nullopt;
+  bool overflow=true;
+  if(operation->getOpcode()==Instruction::Add)overflow=__builtin_add_overflow(origin->offset,constant->getSExtValue(),&next);
+  if(operation->getOpcode()==Instruction::Sub)overflow=__builtin_sub_overflow(origin->offset,constant->getSExtValue(),&next);
+  if(overflow)return std::nullopt;origin->offset=next;return origin;
 }
 static std::optional<Address> derivedAddress(ImageTypes &types,Instruction &instruction,
                                              const DenseMap<Value *,Address> &facts) {
@@ -136,11 +149,19 @@ struct NativePointerReads : PassInfoMixin<NativePointerReads> {
           facts[&instruction]=*fact;progress=true;
         }
       }
-      for(auto [load,target]:candidates) {
-        if(alreadyCast(*load,target))continue;
-        SmallVector<Use *,8> uses;
-        for(Use &use:load->uses())if(!isa<DbgVariableIntrinsic>(use.getUser()))uses.push_back(&use);
-        if(uses.empty())continue;
+      DenseMap<LoadInst *,unsigned> pointerReads;
+      for(auto [load,target]:candidates)pointerReads[load]=target;
+      SmallVector<LoadInst *,16> accesses;
+      for(Instruction &instruction:instructions(function))
+        if(auto *load=dyn_cast<LoadInst>(&instruction))accesses.push_back(load);
+      for(LoadInst *load:accesses) {
+        if(load->isAtomic() || !(load->getType()->isIntegerTy() || load->getType()->isPointerTy()))continue;
+        auto origin=pointerOrigin(types,load->getPointerOperand(),pointerReads);
+        if(!origin || origin->offset<0)continue;
+        unsigned target=pointerReads[origin->load];
+        auto size=types.layout.getTypeStoreSize(load->getType());
+        if(size.isScalable() || !size.getFixedValue() || size.getFixedValue()>8 ||
+            !types.field(target,origin->offset,size.getFixedValue()))continue;
         if(!callee || !callee->getSubprogram()) {
           if(!callee) {callee=Function::Create(signature,GlobalValue::ExternalLinkage,"bpf_rdonly_cast",module);callee->setSection(".ksyms");}
           auto *file=debug.createFile("matching-image-btf",".");DebugTypes imported(types,debug,file);
@@ -150,11 +171,13 @@ struct NativePointerReads : PassInfoMixin<NativePointerReads> {
           callee->setSubprogram(debug.createFunction(file,callee->getName(),callee->getName(),file,0,
               debug.createSubroutineType(debug.getOrCreateTypeArray(args)),0,DINode::FlagPrototyped,DISubprogram::SPFlagOptimized));
         }
-        IRBuilder<> at(load->getNextNode());at.SetCurrentDebugLocation(load->getDebugLoc());
-        Value *input=load->getType()->isPointerTy() ? static_cast<Value *>(load) : at.CreateIntToPtr(load,pointer);
+        // Keep every original comparison, return and store of the raw value.
+        // PTR_UNTRUSTED is non-null in the checker; using it in a source null
+        // test could fold that test. Only this dereference address is typed.
+        IRBuilder<> at(load);at.SetCurrentDebugLocation(load->getDebugLoc());
+        Value *input=origin->load->getType()->isPointerTy() ? static_cast<Value *>(origin->load) : at.CreateIntToPtr(origin->load,pointer);
         Value *cast=at.CreateCall(callee,{input,at.getInt32(target)},"native.pointer");
-        Value *replacement=load->getType()->isPointerTy() ? cast : at.CreatePtrToInt(cast,load->getType());
-        for(Use *use:uses)use->set(replacement);
+        load->setOperand(0,at.CreateGEP(at.getInt8Ty(),cast,at.getInt64(origin->offset),"native.field"));
         ++reads;
       }
     }

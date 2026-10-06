@@ -27,11 +27,21 @@ int main(int argc,char **argv) {
       if(!load || load->isAtomic())return 1;
       StringRef name=function.getName();
       if(name=="load_union" || name=="load_negative" || name=="load_component" ||
-          name=="scalar" || name=="variable" || name=="parent" || name=="atomic")return 1;
+          name=="scalar" || name=="variable" || name=="parent" || name=="bad_parent" || name=="atomic")return 1;
       ++calls;
     }
   auto *atomic=module->getFunction("atomic");bool retained=false;
   if(!atomic)return 1;
   for(Instruction &instruction:instructions(atomic))if(auto *load=dyn_cast<LoadInst>(&instruction))retained |= load->isAtomic();
+  for(StringRef name:{"follow","guarded"}) {
+    auto *function=module->getFunction(name);bool comparison=false;
+    if(!function)return 1;
+    for(Instruction &instruction:instructions(function))if(auto *cmp=dyn_cast<ICmpInst>(&instruction)) {
+      auto *original=dyn_cast<LoadInst>(cmp->getOperand(0));
+      if(!original || !isa<ConstantPointerNull>(cmp->getOperand(1)))return 1;
+      comparison=true;
+    }
+    if(!comparison)return 1;
+  }
   return retained && calls==unsigned(std::atoi(argv[3])) ? 0 : 1;
 }
