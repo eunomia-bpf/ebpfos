@@ -131,14 +131,19 @@ Arnold and Kaashoek, *Ksplice: Automatic Rebootless Kernel Updates* (EuroSys,
 Sources: the project's *README* and *Patch Author Guide* (project documentation,
 accessed 2026), rather than a claimed research-paper evaluation.
 [README][kpatch]; [author guide][kpatch-guide].
+For the historical mechanism, see Lawrence and de Souza, *Kernel Livepatching:
+An Introduction* (Linux Foundation mentorship webinar, 2024).
+[Slides][livepatch-history].
 
 - **Unit/layout:** Build old/new kernels, extract changed function sections,
   and construct a native livepatch module. kpatch patches functions, not data
   layouts; structure changes need reworking, often with callbacks or shadow
   variables. Changes to static data are not directly supported.
   [kpatch documentation, 2026][kpatch]
-- **Consistency/safety/proof:** Current generated modules use upstream Linux
-  livepatch, so its per-task transition model applies. The guide requires
+- **Consistency/safety/proof:** The original kpatch used `stop_machine()` and
+  stack checks to switch tasks together, retrying if unsafe; current generated
+  modules use upstream Linux livepatch's per-task model.
+  [Historical mechanism, 2024, slides 16–17][livepatch-history]. The guide requires
   expert analysis of every patch and explicitly says build success is not
   evidence of safety. No static proof of a patch's semantics is supplied.
   [kpatch documentation, 2026][kpatch-guide]
@@ -196,10 +201,11 @@ Handover ABI* (Linux kernel documentation, accessed 2026).
   [LUO][luo], [KHO][kho], [ABI][kho-abi].
 - **Consistency/safety/proof:** Handlers preserve resources while workloads
   run, freeze them before transition, retrieve them in the new kernel, and
-  finish cleanup. Freeze failure invokes unfreeze callbacks and aborts the
-  reboot. This pre-handover rollback is not a promise of rollback after any
-  new-kernel failure. The documentation describes locking/lifecycles, not a
-  formal proof of arbitrary workload preservation. [LUO documentation, 2026][luo]
+  finish cleanup. Freeze failure aborts handover and unfreezes resources.
+  A new-kernel finish failure retains session resources for retry; unresolved
+  resources are discarded at the next update. These are stage-specific recovery
+  rules, not arbitrary post-handover rollback or a formal workload-preservation
+  proof. [LUO documentation, 2026][luo]
 - **Cost/limits:** Serialization, retained/scratch memory, freezing, and kernel
   boot are costs; these documents establish no universal downtime figure.
   Preservation requires explicit handlers and ABI compatibility. LUO is
@@ -486,9 +492,11 @@ Bhattacherjee et al., *BullFrog: Online Schema Evolution via Lazy Evaluation*
   and joins. [BullFrog, 2021][bullfrog]
 - **Consistency/safety/proof:** Concurrency control and migration tracking
   ensure exactly-once physical migration under concurrent access. The paper
-  supplies algorithms and invariant reasoning, not machine-checked verification
-  of arbitrary migration queries. Incompatible changes require front ends to
-  switch together; subsequent queries to the inactive schema are rejected.
+  gives invariant reasoning, not machine-checked verification of arbitrary
+  migration queries. New integrity constraints must be explicitly redeclared;
+  conflicting existing rows require synchronous validation or may fail to
+  migrate under pure lazy execution. Incompatible changes require front ends
+  to switch together; queries to the inactive schema are rejected.
   [BullFrog, 2021][bullfrog]
 - **Cost/limits:** Modified TPC-C experiments show little disturbance for some
   migrations but significant latency/throughput effects for heavier joins and
@@ -499,8 +507,9 @@ Bhattacherjee et al., *BullFrog: Online Schema Evolution via Lazy Evaluation*
 
 ### Online table-copy tools — gh-ost as a concrete example
 
-Source: GitHub's *gh-ost README* (project documentation, accessed 2026).
-[Source][ghost].
+Sources: GitHub's *gh-ost README*, *Requirements and limitations*, and
+*Command-line flags* (project documentation, accessed 2026).
+[README][ghost]; [requirements][ghost-limits]; [flags][ghost-flags].
 
 - **Unit/layout:** Create a shadow table with a changed MySQL schema, copy
   rows incrementally, apply ongoing changes from the binary log, then replace
@@ -510,12 +519,16 @@ Source: GitHub's *gh-ost README* (project documentation, accessed 2026).
   publication; test migrations on replicas can compare old and new tables.
   The project documentation provides operational safeguards, not a formal
   proof that any requested schema change preserves application meaning.
-  [gh-ost documentation, 2026][ghost]
+  Schema changes can discard rows violating new constraints; the documented
+  `--panic-on-warnings` option aborts on associated SQL warnings.
+  [gh-ost documentation, 2026][ghost], [flags][ghost-flags]
 - **Cost/limits:** Copying requires additional table space and write/I/O work;
   throttling pauses both copying and event application. The README supplies no
   universal overhead figure. Completion waits for copying/catch-up and a
   successful cutover, unlike immediate logical publication with lazy physical
-  conversion. [gh-ost documentation, 2026][ghost]
+  conversion. Both tables need a shared unique key with no NULL values;
+  foreign-key constraints are unsupported.
+  [gh-ost documentation, 2026][ghost], [requirements][ghost-limits]
 
 ## Comparison with the eBPFOS requirements
 
@@ -534,6 +547,7 @@ registration cannot undo an externally observed I/O effect.
 [ksplice]: https://pdos.csail.mit.edu/papers/ksplice%3Aeurosys.pdf
 [kpatch]: https://github.com/dynup/kpatch/blob/master/README.md
 [kpatch-guide]: https://github.com/dynup/kpatch/blob/master/doc/patch-author-guide.md
+[livepatch-history]: https://events.linuxfoundation.org/wp-content/uploads/2024/05/Linux-Livepatch_-Introduction-Mentorship-Webinar-5-22-24.pdf
 [livepatch]: https://docs.kernel.org/livepatch/livepatch.html
 [shadows]: https://docs.kernel.org/livepatch/shadow-vars.html
 [callbacks]: https://docs.kernel.org/livepatch/callbacks.html
@@ -557,6 +571,8 @@ registration cannot undo an externally observed I/O effect.
 [f1]: https://research.google.com/pubs/archive/41376.pdf
 [bullfrog]: https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf
 [ghost]: https://github.com/github/gh-ost/blob/master/README.md
+[ghost-limits]: https://github.com/github/gh-ost/blob/master/doc/requirements-and-limitations.md
+[ghost-flags]: https://github.com/github/gh-ost/blob/master/doc/command-line-flags.md
 
 ### what none of them can do
 
