@@ -18,6 +18,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/Local.h"
 #include "component_link/parameter_debug.h"
+#include "variadic_abi.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -28,6 +29,12 @@
 using namespace llvm;
 
 namespace {
+struct SpecializeVariadic : PassInfoMixin<SpecializeVariadic> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    return ebpfos::specializeVariadic(module) ? PreservedAnalyses::none()
+                                            : PreservedAnalyses::all();
+  }
+};
 // BPF cannot select llvm.memcpy or llvm.memset with a runtime length. Keep
 // the exact length and byte operations in a counted loop.
 class LowerDynamicMemory : public PassInfoMixin<LowerDynamicMemory> {
@@ -942,6 +949,10 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                    ArrayRef<PassBuilder::PipelineElement>) {
                   if (name == "ebpfos-pack-defined-abi") {
                     passes.addPass(PackDefinedABI());
+                    return true;
+                  }
+                  if (name == "ebpfos-specialize-variadic") {
+                    passes.addPass(SpecializeVariadic());
                     return true;
                   }
                   if (name == "ebpfos-lower-const-tables") {

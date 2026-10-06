@@ -17,6 +17,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
+#include "../variadic_abi.h"
 #include <algorithm>
 #include <cstdlib>
 #include <fstream>
@@ -403,6 +404,7 @@ struct Candidates : PassInfoMixin<Candidates> {
       key->setVisibility(GlobalValue::DefaultVisibility);
       key->setSection(".ksyms");
     }
+    ebpfos::specializeVariadic(module);
     return PreservedAnalyses::none();
   }
 };
