@@ -818,6 +818,101 @@ static void replaceParameterDebugTypes(Function &function,ArrayRef<Metadata *> s
   if (!replacements.empty())scope->replaceRetainedNodes(MDTuple::get(function.getContext(),retained));
 }
 
+// Prove a loop-carried address type by induction, without publishing the
+// hypothesis as a fact. A known incoming address anchors the proof; every
+// other incoming path must reproduce its exact native type and offset.
+static std::optional<Address> inductiveLoad(ImageTypes &types,Value *address,Type *result,
+    PHINode &anchor,Address hypothesis,const DenseMap<Value *,Address> &facts,
+    SmallPtrSet<Value *,16> seen);
+static std::optional<Address> inductiveAddress(ImageTypes &types,Value *value,
+    PHINode &anchor,Address hypothesis,const DenseMap<Value *,Address> &facts,
+    SmallPtrSet<Value *,16> seen={}) {
+  if(!value || !types.addressValue(value->getType()))return std::nullopt;
+  if(value==&anchor)return hypothesis;
+  if(auto known=constantAddress(types,value,facts))return known;
+  if(!seen.insert(value).second)return std::nullopt;
+  auto copy=[&](Value *input) {return inductiveAddress(types,input,anchor,hypothesis,facts,seen);};
+  if(auto *load=dyn_cast<LoadInst>(value)) {
+    if(load->isAtomic())return std::nullopt;
+    return inductiveLoad(types,load->getPointerOperand(),load->getType(),anchor,hypothesis,facts,seen);
+  }
+  if(isa<PHINode>(value) || isa<SelectInst>(value)) {
+    SmallVector<Value *,8> inputs;
+    if(auto *phi=dyn_cast<PHINode>(value))for(Value *input:phi->incoming_values())inputs.push_back(input);
+    else {auto *select=cast<SelectInst>(value);inputs={select->getTrueValue(),select->getFalseValue()};}
+    std::optional<Address> result;
+    for(Value *input:inputs) {
+      if(isa<ConstantPointerNull>(input))continue;
+      auto next=copy(input);
+      if(!next || (result && *result!=*next))return std::nullopt;
+      result=next;
+    }
+    return result;
+  }
+  auto *operation=dyn_cast<Operator>(value);if(!operation)return std::nullopt;
+  if(auto *gep=dyn_cast<GEPOperator>(value)) {
+    APInt bytes(types.layout.getIndexSizeInBits(gep->getPointerAddressSpace()),0);
+    if(!gep->accumulateConstantOffset(types.layout,bytes) || !bytes.isSignedIntN(64))return std::nullopt;
+    auto result=copy(gep->getPointerOperand());int64_t offset;
+    if(result && !__builtin_add_overflow(result->offset,bytes.getSExtValue(),&offset)) {
+      result->offset=offset;return result;
+    }
+  } else if(operation->getOpcode()==Instruction::PtrToInt ||
+            operation->getOpcode()==Instruction::IntToPtr ||
+            operation->getOpcode()==Instruction::BitCast) {
+    return copy(operation->getOperand(0));
+  } else if(operation->getOpcode()==Instruction::Add || operation->getOpcode()==Instruction::Sub) {
+    auto *constant=dyn_cast<ConstantInt>(operation->getOperand(1));
+    if(!constant || !constant->getValue().isSignedIntN(64))return std::nullopt;
+    auto result=copy(operation->getOperand(0));int64_t offset;
+    if(!result)return std::nullopt;
+    bool overflow=operation->getOpcode()==Instruction::Add ?
+        __builtin_add_overflow(result->offset,constant->getSExtValue(),&offset) :
+        __builtin_sub_overflow(result->offset,constant->getSExtValue(),&offset);
+    if(!overflow) {result->offset=offset;return result;}
+  }
+  return std::nullopt;
+}
+static std::optional<Address> inductiveLoad(ImageTypes &types,Value *address,Type *result,
+    PHINode &anchor,Address hypothesis,const DenseMap<Value *,Address> &facts,
+    SmallPtrSet<Value *,16> seen) {
+  if(auto location=inductiveAddress(types,address,anchor,hypothesis,facts,seen)) {
+    auto bytes=types.layout.getTypeStoreSize(result);
+    if(!bytes.isScalable())if(auto member=types.field(location->object,location->offset,
+        bytes.getFixedValue()))return types.pointer(*member,result);
+    return std::nullopt;
+  }
+  if(!address || !seen.insert(address).second)return std::nullopt;
+  // A selected load address can name different native fields. Their byte
+  // offsets need not agree, but every loaded pointee type must agree exactly.
+  SmallVector<Value *,8> inputs;
+  if(auto *phi=dyn_cast<PHINode>(address))for(Value *input:phi->incoming_values())inputs.push_back(input);
+  else if(auto *select=dyn_cast<SelectInst>(address))inputs={select->getTrueValue(),select->getFalseValue()};
+  else return std::nullopt;
+  std::optional<Address> fact;
+  for(Value *input:inputs) {
+    auto next=inductiveLoad(types,input,result,anchor,hypothesis,facts,seen);
+    if(!next || (fact && *fact!=*next))return std::nullopt;
+    fact=next;
+  }
+  return fact;
+}
+static std::optional<Address> inductivePhi(ImageTypes &types,PHINode &phi,
+                                          const DenseMap<Value *,Address> &facts) {
+  std::optional<Address> anchor;
+  for(Value *input:phi.incoming_values())if(auto known=constantAddress(types,input,facts)) {
+    if(anchor && *anchor!=*known)return std::nullopt;
+    anchor=known;
+  }
+  if(!anchor || !anchor->object || btf__resolve_size(types.image.data,anchor->object)<=0)return std::nullopt;
+  for(Value *input:phi.incoming_values()) {
+    if(isa<ConstantPointerNull>(input))continue;
+    auto next=inductiveAddress(types,input,phi,*anchor,facts);
+    if(!next || *next!=*anchor)return std::nullopt;
+  }
+  return anchor;
+}
+
 struct TypeRecovery : PassInfoMixin<TypeRecovery> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
@@ -827,7 +922,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
     DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,globals=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0,variableResults=0;
-    bool changed=false;
+    bool changed=false;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=nativeStorageRoots(module,types,globalFacts);
@@ -1096,7 +1191,13 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
               if (found==facts.end() || (fact && *fact!=found->second)) {complete=false;break;}
               fact=found->second;
             }
-            if (!complete)fact.reset();
+            if (!complete) {
+              fact.reset();
+              if(auto *phi=dyn_cast<PHINode>(&instruction)) {
+                fact=inductivePhi(types,*phi,facts);
+                if(fact)++loopPointers;
+              }
+            }
           }
           if (!fact)continue;
           auto destination=expected.find(&instruction);
@@ -1161,7 +1262,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
     outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_import_types",globals},{"global_storage_roots",storageRoots},{"pointer_values",values},
-        {"integer_pointer_values",integerPointers},{"field_accesses",fields},{"container_relations",containers},
+        {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
+        {"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
         {"native_variable_pointer_results",variableResults}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
