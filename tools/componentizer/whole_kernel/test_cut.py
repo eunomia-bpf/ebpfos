@@ -49,9 +49,10 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
         def extract(label, cut, btf_file=btf, provider_coverage=None,
                     provider_targets=None, denied_imports=None,
                     denied_targets=None, authority_report=None,
-                    wide_fallback=None):
+                    wide_fallback=None, start=0):
             folder = out / label
-            args = [split, "--input", ir, "--out", folder, "--count=1"]
+            args = [split, "--input", ir, "--out", folder,
+                    "--start=" + str(start), "--count=1"]
             if cut:
                 args += ["--cut-native-callees", "--native-addresses", addresses,
                          "--native-btf-functions", btf_file]
@@ -69,8 +70,9 @@ int root(int x) { return native(x) + native(x + 1) + local(x); }
                 args += ["--wide-abi-fallback=" + str(wide_fallback).lower()]
             run(*args)
             rows = list(csv.DictReader((folder / "functions.tsv").open(), delimiter="\t"))
-            text = run("llvm-dis", folder / "units/0.bc", "-o", "-").stdout
-            return rows[0], text, folder
+            text = run("llvm-dis", folder / ("units/" + str(start) + ".bc"),
+                       "-o", "-").stdout
+            return rows[start], text, folder
 
         closure, whole, _ = extract("closure", False)
         assert closure["closure_defs"] == "3" and "define internal i32 @native" in whole
@@ -299,6 +301,39 @@ int root(int x) { return deeper(x) + local(x) + native(x); }
             "--native-addresses", addresses, "--native-btf-functions", btf,
             "--provider-coverage", coverage, "--provider-targets", targets)
         assert "deeper\tnative_candidate" in (rejected_folder / "bindings.tsv").read_text()
+        # A call through a strong alias is still a direct import. Resolve its
+        # body before cloning, including when selecting an admitted provider.
+        source.write_text('''
+int root(int);
+int native(int);
+int native_alias(int) __attribute__((alias("native_second")));
+int native_second(int) __attribute__((alias("native")));
+int root(int x) { return native_alias(x); }
+__attribute__((noinline)) int native(int x) { return x + 1; }
+''')
+        run("clang", "-O0", "-g", "-fshort-wchar", "-emit-llvm", "-c",
+            source, "-o", ir)
+        addresses.write_text("native ffffffff81001000\n")
+        btf.write_text("native\n")
+        alias_inventory = out / "alias-inventory"
+        run(split, "--input", ir, "--out", alias_inventory, "--count=0")
+        alias_root = next(int(row["id"]) for row in csv.DictReader(
+            (alias_inventory / "functions.tsv").open(), delimiter="\t")
+            if row["function"] == "root")
+        aliased, body, folder = extract("aliased-native", True, start=alias_root)
+        assert aliased["native_imports"] == "1"
+        assert aliased["indirect_calls"] == "0"
+        assert "native\tnative_candidate" in (folder / "bindings.tsv").read_text()
+        coverage.write_text("function\taccepted\nnative\t1\n")
+        aliased_provider, body, folder = extract(
+            "aliased-provider", True, provider_coverage=coverage, start=alias_root)
+        assert aliased_provider["compiled_exports"] == "1"
+        assert any(line.startswith("define ") and "@native(" in line
+                   for line in body.splitlines())
+        local_alias, body, _ = extract("aliased-local", False, start=alias_root)
+        assert int(local_alias["closure_defs"]) >= 2
+        assert any(line.startswith("define ") and "@native(" in line
+                   for line in body.splitlines())
         # Restore the first fixture for the remaining ABI/metadata checks.
         source.write_text('''
 static __attribute__((noinline)) int native(int x) { return x + 1; }

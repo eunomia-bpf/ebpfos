@@ -45,6 +45,8 @@ table admits them, including calls through local helpers and callback
 inventories. Rejected or unmeasured dependencies retain the native cut.
 These bindings reduce native callees without changing verifier call limits;
 the final linked importer still needs its own stock-verifier admission.
+Calls through non-interposable LLVM aliases follow the same cut and provider
+decisions as direct calls. Alias chains resolve before the slice is cloned.
 The C++ cut authority tool emits the exact-image BTF FUNC inventory with
 `cut-authority --btf-functions vmlinux names.txt`. The Python runner only
 orchestrates that tool; it does not inspect BTF or source text itself.

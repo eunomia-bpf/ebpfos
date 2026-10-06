@@ -258,6 +258,16 @@ static std::map<unsigned, std::set<std::string>> readProviderTargets(
   return targets;
 }
 
+static Function *directCallee(const CallBase &call) {
+  Value *target = call.getCalledOperand()->stripPointerCasts();
+  while (auto *alias = dyn_cast<GlobalAlias>(target)) {
+    // An overridable alias does not identify its eventual callee.
+    if (alias->isInterposable()) return nullptr;
+    target = alias->getAliasee()->stripPointerCasts();
+  }
+  return dyn_cast<Function>(target);
+}
+
 struct Closure {
   DenseSet<const GlobalValue *> globals;
   DenseSet<const Function *> functions;
@@ -356,7 +366,7 @@ struct Closure {
     for (Instruction &instruction : instructions(function)) {
       if (!unavailableImports.empty()) return;
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
-        if (Function *callee = call->getCalledFunction())
+        if (Function *callee = directCallee(*call))
           visitFunction(callee, false, providerDependencies);
         if (nativeAddresses) {
           // Whole-LTO dispatch records names rather than IR operands. Retain
@@ -567,7 +577,8 @@ static std::unique_ptr<Module> slice(
   }
   for (const GlobalValue *global : orderedReferences)
     if (auto *alias = dyn_cast<GlobalAlias>(global)) {
-      auto *target = dyn_cast<GlobalValue>(alias->getAliasee()->stripPointerCasts());
+      auto *target = dyn_cast<GlobalValue>(
+          alias->getAliasee()->stripPointerCastsAndAliases());
       if (!target || !map.count(target)) {
         errs() << "unsupported alias " << alias->getName() << '\n';
         return nullptr;
@@ -792,7 +803,7 @@ int main(int argc, char **argv) {
     std::vector<unsigned> calleeIds;
     for (Instruction &instruction : instructions(function))
       if (auto *call = dyn_cast<CallBase>(&instruction)) {
-        if (Function *callee = call->getCalledFunction()) {
+        if (Function *callee = directCallee(*call)) {
           if (!callee->isIntrinsic()) {
             if (callee->isDeclaration()) ++donorCalls;
             else { ++internalCalls; calleeIds.push_back(indices.lookup(callee)); }

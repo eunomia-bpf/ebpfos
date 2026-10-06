@@ -2,30 +2,31 @@
 
 - Current canonical pin: 6531fb1b5, 1,006 BusyBox-executed functions,
   Clang/LLVM 18.1.3, per-function native cut and standard stock verifier.
-- Latest full KVM candidate: 790 compiled /22 admitted and bound /20 clean
-  exercised, versus R's matched control 790 /22 /21. All 790 stock verdicts
-  and first diagnostics are identical. kernfs_active was uncalled in the
-  candidate; tracefs_d_revalidate was uncalled in both. No gain claimed.
-- Native permission 234 unchanged; container offsets 120 unchanged;
-  distinct-kfunc limit 18 unchanged; KOperation permission 3 unchanged.
-  Composed: 1,829 compiled calls, zero fallbacks, equal BusyBox stdout,
-  no first divergence. Dynamic native-call D_L is still unavailable.
-- C++ read-only effect summaries now propagate through direct call closures.
-  Unknown calls, recursion, writes, atomics and volatile effects stay excluded.
-  Matching body summaries 2,027->2,169; five more eligible native IDs.
-  With previous pure-intrinsic work, generated IDs 164->172 plus four
-  context wrappers. COMMON total 77+176=253, below unchanged 256 bound.
-  Host call-graph regression passes; every object rebuilt against actual BTF.
-- Remaining first denied imports: 142 mutation/context contracts, 67 pointer
-  lifetimes, 12 buffer contracts; other classes total 13. Prototype-only
-  registration cannot supply the missing effects and lifetime constraints.
-  Details: READONLY-CLOSURE.md; raw
-  results/u-readonly-closure-20261006.tar.gz.
-- Earlier COMMON registration moved permission 250->221 on the old 981-root
-  pin, admission unchanged; REGISTRATION-COMMON.md. Earlier provider binding
-  gave 756 /23 /21 versus 756 /21 /20 on that pin; two can_vma_merge entries
-  newly ran. PROVIDER-DEPENDENCIES.md; raw u-provider-bind-20261006.tar.gz.
-- One own active kernel build remains; completed raw results and cut outputs
-  are compressed. Kernel/LTO and KVM use shared locks; four workers, 2 GiB.
-- Next: use current admitted providers to reduce native edges; generate
-  mutation/lifetime contracts for remaining denied calls, then containers.
+- Latest provider KVM round: 791 compiled /24 admitted and bound /21 clean
+  exercised, versus matched U control 790 /22 /20. Two can_vma_merge roots
+  move past load and run; their shared helper's separate entry is uncalled.
+  No admission lost. Concurrent I ABI fallback work contributes to this
+  recipe; the alias rule itself affects no calls in the canonical input.
+- Native permission 234 unchanged: two cleared rows offset by two new
+  permission diagnostics. Container offsets 120, distinct-kfunc limit 18,
+  KOperation permission 3 all unchanged. No verifier budgets raised.
+- Composed: 2,148 compiled calls, zero fallbacks, equal BusyBox stdout,
+  no first divergence. Dynamic native-call D_L remains unavailable.
+- Admitted providers bind 63 edges; static native candidates 43,025->42,972.
+  All 791 objects stock-loaded and all 24 admissions composed together;
+  59 affected roots rebuilt, 947 matching-image outcomes retained.
+- C++ cut/inventory now follows non-interposable LLVM alias chains.
+  Closure, native import and admitted-provider regression passes.
+- Raw: results/u-providers-6531-20261006.tar.gz; PROVIDERS-6531.md.
+  Initial raw-linker-name trial is excluded; corrected C++ identity input
+  restores all 18 call-limit failures hidden by that trial's extern errors.
+- Generated COMMON image remains 172 native +4 context +77 other =253 IDs.
+  get_symbol_offset is newly generated but not registered in this image;
+  it is not a first failure. Full native import coverage is not claimed.
+- Read-only closure registration previously gave no current-pin gain;
+  READONLY-CLOSURE.md, results/u-readonly-closure-20261006.tar.gz.
+  Earlier old-pin COMMON permission 250->221: REGISTRATION-COMMON.md.
+- One own active kernel build remains; completed results/IR are compressed.
+  Kernel/LTO and KVM use shared locks; four workers, guests at 2 GiB.
+- Next: generate missing mutation/context/lifetime import contracts;
+  then container ownership writes. Preserve the stock verifier and limits.
