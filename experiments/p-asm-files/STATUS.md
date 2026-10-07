@@ -1,5 +1,81 @@
 # File assembly compilation
 
+**Latest batch: module-assembly attribution and immediate stores.** The C++
+census now parses original module assembly through LLVM MC, including labels,
+weak attributes and single-symbol assignments. Of the original 54 decoded
+but unattributed extents, **47 are weak aliases of the existing C IR body
+`sys_ni_syscall`**. Each alias and target has exactly the same address and size
+in the saved image; the target's debug source is `kernel/sys_ni.c`. These are
+additional names for existing code, not 47 independent assembly bodies. They
+are attributed in the census and remain unqualified in the measurement;
+configured alias linking and entry ABI obligations remain.
+
+LLVM MC also finds four non-trampoline module-assembly labels. Reassembling
+the unchanged assembly from the `alternative.c` bitcode compilation unit
+produces **exact image-matching bytes** for `int3_selftest_asm`,
+`int3_selftest_callee` and `nop_func`. The census now has 69 matching object
+definitions, up from 66. The remaining four unattributed extents are the
+module label `__static_call_return` and the three `__pi_*startup_64*` boot
+functions. All original 120 lane rows and all 497 missing-body rows remain
+accounted for; `__SCT__*` stays with lane SC. The source-matching update is
+`22b2b2cc`; raw inputs, reconstructed object, MC reports and the complete
+census are in `results/p-asm-attribution-20261007/`. No source filename or
+register ABI is inferred from a symbol spelling.
+
+The normal whole-function lifter accepts the reconstructed ELF object.
+The new **per-opcode immediate-store rule** handles byte, word and dword
+constants and the sign-extended dword immediate in a qword store. Address
+calculation uses the decoded MC memory operands; stores preserve flags and
+registers. This implements `MOV8mi`, `MOV16mi`, `MOV32mi` and `MOV64mi32`,
+with no function cases or source-text matching. Twelve lifter diagnostics
+pass, including 256 native instruction comparisons with unaligned stores,
+guard bytes, sign extension, and carry/zero flags. Module-assembler tests
+also check emitted bytes, ELF relocations, alias reassignments, offset
+expressions and incomplete-parse reporting. Compiler/pilot commit: `4ce8299f`.
+
+**`int3_selftest_callee` is admitted and executed as an eBPF subprogram.**
+In `results/p-asm-module-store-20261007/`, **1,024 separate native/eBPF KVM
+pairs match all 32 bytes** of the private buffer, including all eight possible
+store positions and unchanged guard fields. The native oracle uses the
+image-matching original instruction bytes. Its local symbol is exposed for
+linking; unrelated export/initcall records are discarded, with code bytes
+unchanged. Native code generated from lifted IR also matches, as a separate
+diagnostic. Canonical stock admission is Linux 7.1.8 `#10`, four CPUs:
+**78 instructions processed at the unchanged 1,000,000 limit**, states
+0/2/2, 305 JIT bytes and two retained subprograms. The separately identified
+execution guest remains Linux `7.1.8-00269-gb809cfaaf37b-dirty #63`, four CPUs.
+
+`nop_func` also has a lifted IR definition, but LLVM removes its empty call
+from the private fixture. The retained missing-body-record control is in
+`results/p-asm-module-helper-immediate-20261007/`; it is not qualified.
+`int3_selftest_asm` still needs a one-opcode INT3 meaning, P7 exception context
+and its compiled exception notifier's register/stack edits. Executing its
+plain callee does not establish that exception path. The initial missing
+`MOV32mi` failure remains in `results/p-asm-module-helper-20261007/`.
+
+The re-emitted C++ source graph contains nine added assembly definitions,
+including both newly lifted module bodies. Joining the committed M2 ledger
+at `4ce8299fba8f5acbc4e611bb2f594029cf0d9cc0` gives this **lane-local
+original-graph measurement**:
+
+| First structural barrier | Original graph | With nine assembly definitions |
+| --- | ---: | ---: |
+| No root IR body | 497 | 488 |
+| Closure reaches unavailable body | 13,767 | 13,762 |
+| Closure reaches unresolved indirect call | 1,271 | 1,271 |
+| Closed direct graph, unverified | 5,846 | 5,855 |
+| Confirmed closure-complete | 81 | **86** |
+
+The saved headline is **86/21,462 (0.4007%)**. In this ledger snapshot the
+previous seven assembly definitions qualify 85 roots; this batch adds the
+one store-helper root. **Zero additional existing callers leave the
+unavailable-body barrier.** The same five cumulative caller transitions
+remain closed direct graph, unverified: the three Blake2s C wrappers,
+`fixup_bad_iret` and `folio_copy`. Neither the 47 attributed weak aliases nor
+the no-op body is counted as an admission. The raw graph, committed ledger,
+analysis, command and measurement are in the completed store run. The shared
+M2 graph/report is not overwritten.
+
 **Latest optimization batch: both Blake2s assembly bodies now generate BPF
 within the stock 512-byte stack limit.** A generic C++
 [constant-pointer-offset transformation](../../docs/idioms/constant-pointer-offsets.md)
