@@ -77,7 +77,11 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
             uint64_t address=cantFail(target->getAddress())-(*targetSection)->getAddress()+*addend+bias;
             item.branch=targetOffset(**targetSection,address);
             if (!item.branch) item.externalFunction=namedFunction(**targetSection,address);
-          }
+          } else if (desc.isCall() && *addend+bias==0)
+            // An undefined ELF symbol still names an entry, but only an
+            // existing IR prototype can establish its register ABI below.
+            // Do not bind transfers to a byte offset within that entry.
+            item.externalFunction=item.relocationTarget;
         } else if (relocation.getType()==2) {
           auto targetSection=target->getSection();if (!targetSection) return targetSection.takeError();
           auto addend=object::ELFRelocationRef(relocation).getAddend();if (!addend) return addend.takeError();
@@ -346,11 +350,25 @@ public:
       if (item.branch) boundaries.insert(*item.branch);
       if ((desc.isBranch() || desc.isReturn()) && i+1<instructions.size())
         boundaries.insert(instructions[i+1].offset);
-      if (desc.isCall()) return fail("call requires a linked register ABI");
+      if (desc.isCall()) {
+        auto *callee=function.getParent()->getFunction(item.externalFunction);
+        // Start with the register-free C argument/result ABI. A prototype
+        // supplied by the source is required; ELF names do not specify one.
+        // Calls with arguments, results or custom conventions still require
+        // their own register bindings, not a guessed declaration.
+        if (item.branch || decoder.opcodes->getName(item.inst.getOpcode())!="CALL64pcrel32" ||
+            item.externalFunction.empty() || !callee ||
+            callee->getCallingConv()!=CallingConv::C || callee->isVarArg() ||
+            callee->arg_size() || !callee->getReturnType()->isVoidTy() ||
+            callee->getAddressSpace() || callee->isIntrinsic() ||
+            callee->hasFnAttribute(Attribute::Naked) ||
+            callee->hasFnAttribute(Attribute::NoReturn))
+          return fail("call requires a linked nullary void C ABI");
+      }
       if (desc.isBranch() && !item.branch &&
           (desc.isConditionalBranch() || item.externalFunction.empty() || !abi.directionFlagClear))
         return fail(Twine("unresolved external/indirect branch: ")+item.relocationTarget);
-      if (item.hasRelocation && !desc.isBranch() && !item.data)
+      if (item.hasRelocation && !desc.isBranch() && !desc.isCall() && !item.data)
         return fail("symbolic data relocation requires typed data binding");
     }
     for (auto offset:boundaries) if (!indices.count(offset))
@@ -517,6 +535,23 @@ public:
             builder.CreateRet(result);
           } else return fail("unsupported result ABI");
           break;
+        }
+        if (desc.isCall()) {
+          // The callee's body is a normal closure dependency. Its memory,
+          // scheduling and other effects remain an ordinary LLVM call.
+          returnDirections.emplace_back(flag(5)); // SysV C requires DF=0.
+          builder.CreateCall(function.getParent()->getFunction(item.externalFunction));
+          // A C call does not define caller-saved registers or arithmetic
+          // flags for this ABI. Freeze them until a later instruction or
+          // saved-stack restore defines them; any live unknown is rejected.
+          for (StringRef name:{"RAX","RCX","RDX","RSI","RDI","R8","R9","R10","R11"})
+            write(registerNumber(name),builder.CreateFreeze(
+                PoisonValue::get(builder.getInt64Ty()),"unbound.call.register"));
+          for (unsigned n=0;n<5;++n)
+            flag(n,builder.CreateFreeze(PoisonValue::get(builder.getInt1Ty()),"unbound.call.flag"));
+          vectors.clobberCABI();
+          flag(5,builder.getFalse());
+          continue;
         }
         if (desc.isBranch()) {
           if (!item.branch) {
@@ -735,7 +770,7 @@ public:
             Twine("function reads incoming state not bound by its caller ABI: ")+inst.getName());
     for (auto &direction:returnDirections) {
       auto *constant=dyn_cast_or_null<ConstantInt>(direction);
-      if (!constant || !constant->isZero()) return fail("C ABI return does not restore the direction flag");
+      if (!constant || !constant->isZero()) return fail("C ABI call or return requires a clear direction flag");
     }
     if (verifyFunction(function,&errs())) return fail("invalid lifted IR");
     return true;

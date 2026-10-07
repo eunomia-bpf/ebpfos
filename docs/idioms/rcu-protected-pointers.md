@@ -123,3 +123,11 @@ RCU selection reports the missing scheduler-thunk body directly. The smaller
 SRCU group still requires current-CPU storage and owner construction; neither
 the successful dependency inventory nor the ordered-counter KVM regression
 completes that read-side implementation.
+
+The [nested file-assembly call lowering](../../experiments/v-verifier/TYPE-CLOSURE-RCU-CALLS.md)
+now retains a call when the source supplies its nullary void C prototype.
+Saved registers can restore caller state; live unbound call-clobbered values
+remain errors. The original scheduler thunk reaches an unbound direction-flag
+failure in its inline caller ABI. Its scheduler and execution context remain
+obligations. The successful compiler-fixture KVM comparison adds no Linux
+read-side protection, lifetime or closure coverage.

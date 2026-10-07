@@ -62,6 +62,13 @@ public:
   void allocas(SmallVectorImpl<AllocaInst *> &out) {
     for (auto &parts:slots) for (auto *part:parts) if (part) out.push_back(part);
   }
+  void clobberCABI() {
+    // SysV C gives no preserved SIMD registers. Initialize every lane at
+    // this program point, including lanes first accessed after the call.
+    for (unsigned r=0;r<32;++r) for (unsigned i=0;i<16;++i)
+      builder.CreateStore(builder.CreateFreeze(PoisonValue::get(builder.getInt32Ty()),
+          "unbound.call.vector"),slot(r,i));
+  }
   // Return 0 for another opcode, 1 for emitted, -1 for a malformed operand.
   int emit(const MCInst &inst,StringRef opcode,
       const std::function<Value *(unsigned)> &scalar,

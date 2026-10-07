@@ -34,6 +34,11 @@ The [assembly dependency repair](TYPE-CLOSURE-ASSEMBLY-DEPS.md) now discovers
 machine callees before LLVM extraction and retains literal callees through
 native optimization. The ordered-counter regression passes 2,048 repeated
 KVM pairs and exact-object canonical admission; totals remain unchanged.
+The [nested assembly-call lowering](TYPE-CLOSURE-RCU-CALLS.md) retains calls
+to source-supplied nullary void C bodies and invalidates caller-saved state.
+Its compiler fixture passes 100,000 host and 2,048 separate-guest KVM pairs,
+zero differences, under unchanged stock rules. The original RCU thunk now
+reaches an unbound direction-flag failure; no Linux pilot coverage is added.
 Earlier sections record totals at their respective completed steps.
 
 
