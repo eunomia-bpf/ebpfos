@@ -132,6 +132,13 @@ leaving parent layouts intact and synchronization to callers
 Its author-defined state identifiers/versions reject incompatible patches; callbacks
 and state changes can make return to older code unsafe
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/livepatch/system-state.html)).
+Livepatch checks sleeping stacks and switches tasks at kernel exits; a transition
+can remain incomplete indefinitely. Fake signals are sent every **15 seconds** to
+remaining blocking tasks. Administrative force permanently disables patch-module
+removal because old frames may remain
+([Linux 6.12 documentation, 2024, §3](https://docs.kernel.org/6.12/livepatch/livepatch.html)).
+Automatically retiring an implementation while an operation remains blocked therefore
+needs the proposed continuation protocol; publishing new entries alone is insufficient.
 Adding state to running native Linux therefore has a precedent; the distinction is
 automatic coordinated relayout and its admission/retirement contract.
 CO-RE already adapts BPF instruction offsets/immediates to target field/type/enum
@@ -158,6 +165,14 @@ all inlined owners, callbacks, parked continuations, cold objects and constructi
 races. Preserve pointer identity contracts, locks, references and operation progress.
 A sleeping source operation can cross versions at typed restart points; do not
 replay its committed prefix or claim that the entire syscall used one version.
+In Linux 6.12, a pipe writer carries its advanced iterator and positive byte count
+across waits; a pending signal returns that count when progress exists, rather than
+`-ERESTARTSYS`. Loss of readers sends `SIGPIPE`, with `-EPIPE` only when no bytes
+were written. A read can remove a zero-length buffer and wake writers before waiting
+without returning bytes ([Linux 6.12 source, 2024, `pipe_write`/`pipe_read`](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
+Thus byte count alone is not the continuation state: preserve iterator position,
+wait registration and owed notifications. An internal switch wakeup must not become
+an application-visible interruption or an early short return.
 Rollback before publication must preserve the old state; reverse updates after new
 work require a new migration and may refuse out-of-range values. Lazy migration
 additionally needs exactly-once conversion, compatible aliases and post-publication
@@ -212,6 +227,16 @@ lookup/storage cost and rollback behavior. A generated reorder is not a Linux-ve
 upgrade. A separate unchanged-layout control is `f6dd975583bd`, which changed
 mergeability from ops identity to a flag; it needs semantic transfer and every
 buffer producer/consumer ([Linux commit, 2020](https://github.com/torvalds/linux/commit/f6dd975583bd8ce088400648fd9819e4691c8958.patch)).
+
+Hold a reader blocked on an empty pipe and a writer whose request exceeds capacity,
+blocked after a positive prefix. Retire old code before supplying data/space; compare
+received bytes, final byte count and completion timing with fixed-version controls.
+On the minimal kernel, race real signal delivery and final-reader close with the
+switch, using the selected revision's native behavior as oracle. Include the
+zero-length-buffer cleanup case. Report wait duration and retirement time separately;
+a switch that waits for the application to complete the operation does not demonstrate
+retirement of blocked frames. The first closure driver needs admitted wait/scheduler
+exports and observable continuation progress; simulated host waits do not suffice.
 
 Use eager migration for the first milestone. Once a lazy conversion closure is
 admitted, compare eager/lazy variants while varying population and touched fraction.
