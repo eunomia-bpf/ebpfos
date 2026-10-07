@@ -965,8 +965,15 @@ group ([Workshop on Binary Translation 2001, §§2, 6.4](https://research.ac.upc
 Morpheus optimized/reverified running BPF IR
 ([ASPLOS 2022](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
 Linux AutoFDO samples then rebuilds ([Linux documentation, accessed 2026](https://docs.kernel.org/dev-tools/autofdo.html));
+Linux Propeller samples an already optimized kernel, then recompiles/relinks using
+block-layout profiles, including layout across functions. Its documented pipeline
+adds another training round on top of AutoFDO/ThinLTO or instrumented FDO
+([Linux documentation, accessed 2026](https://docs.kernel.org/dev-tools/propeller.html)).
 BOLT optimizes linked vmlinux and repackages the boot image
 ([LLVM documentation, accessed 2026](https://github.com/llvm/llvm-project/blob/main/bolt/docs/OptimizingLinux.md)).
+Propeller's compiler/linker approach already avoids binary disassembly and supports
+distributed preparation; source-level layout optimization is not itself the delta
+([ASPLOS 2023, §§3–4](https://snehasish.net/assets/pdf/shen-asplos23.pdf)).
 The proposed delta is **automatically compiled Linux closures with closed typed dispatch,
 fixed authority and live state/effect retirement**. Online native optimization and
 reverified BPF optimization have precedents; this should not define the paper.
@@ -980,6 +987,11 @@ Distinguish compiler placement from separate-image allocation. BOLT is a native 
 not a product path for rewriting admitted bytecode/JIT output. Optimize only resolved
 dispatch targets; hot-target frequency cannot remove legal cold targets. Separate
 CPU work from blocking latency and include collection's effect on the observed workload.
+Use both compilation-time and layout-training costs in the native comparison;
+the Propeller baseline is an optimized build followed by a further training/relink
+round, not a single generic `-O3` build. Report actual JIT image placement and
+instruction-cache/branch behavior where counters work; successful IR relayout does
+not prove the stock JIT reproduces a native linker's cross-function layout.
 
 **Benefit.** Adapt to phases. KernInst's ten concurrent wget clients, each fetching
 34 files/about 28 MB, completed in **36→33.6 s** on Solaris 7/440 MHz UltraSPARC-IIi.
@@ -992,12 +1004,26 @@ tests used Linux 5.10.9/dual Xeon Silver 4210R at 2.4 GHz, with single-core 64-b
 XDP traffic. Low-locality NAT lost **about 6% throughput** through invalidation;
 disabling conntrack-table optimization removed that degradation
 ([ASPLOS 2022, §§6, 6.3–6.5](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+LLVM's kernel BOLT guide reports **2% database TPS improvement** over PGO/LTO,
+with about **40% of execution time in the kernel**; hardware and full database
+configuration are unspecified. Its separate **up-to-5% kernel-performance** statement
+is an expectation, not a measured BusyBox gain
+([LLVM documentation, accessed 2026](https://github.com/llvm/llvm-project/blob/main/bolt/docs/OptimizingLinux.md)).
+Propeller reported **7.3% Clang wall-time improvement** and **1% mean MySQL
+transaction-latency improvement** across five sysbench workloads, over instrumented
+PGO/ThinLTO. The x86/Linux evaluation used identical hardware profiles for Propeller
+and BOLT; Clang profiles were collected on Skylake. These are userspace results
+([ASPLOS 2023, §§5–5.4, Table 3](https://snehasish.net/assets/pdf/shen-asplos23.pdf)).
 These results predict no kernel-wide gain or eBPFOS break-even interval.
 
 **Demonstration.** Alternate small pipe handoffs and bulk transfers, collect admitted
 counters or working KVM hardware samples, rebuild/switch and sweep phase length. Compare fixed generic,
 application-native PGO, pooled-native PGO, native BOLT and live eBPF. Report emitted
 code/cycles/text, net lifetime work, preparation interference and break-even.
+Include native AutoFDO/ThinLTO plus Propeller where the target toolchain/PMU supports
+it, using matched collection rounds and CPU budgets. Separate kernel CPU savings
+from total BusyBox completion time; vary the amount of userspace work between pipe
+operations. This resolves whether code-layout gains survive application-level costs.
 Use equal CPU budgets, including optimizer cores; add collection-only and separately
 trained phase-specific fixed variants. Report advance preparation separately from online learning.
 Change phase before compilation finishes and rapidly invalidate assumptions: measure
