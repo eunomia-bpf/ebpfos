@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "asm_direction_flag.h"
+#include "llvm/DebugInfo/DWARF/DWARFContext.h"
+#include "llvm/BinaryFormat/Dwarf.h"
+
+namespace asm_lifter {
+inline std::string fullRegister(StringRef constraint) {
+  if (!constraint.consume_front("{") || !constraint.consume_back("}")) return {};
+  std::string name=constraint.upper();
+  auto reg=machineRegister(name);if (!reg) return {};
+  static const char *base[]={"RAX","RCX","RDX","RBX","RSP","RBP","RSI","RDI"};
+  return reg->index<8?base[reg->index]:"R"+std::to_string(reg->index);
+}
+inline bool inlineABI(CallBase &call,FunctionRegisterABI &abi) {
+  auto *assembly=dyn_cast<InlineAsm>(call.getCalledOperand());
+  if (!assembly || !isa<CallInst>(call)) return false;
+  for (auto &constraint:assembly->ParseConstraints()) {
+    if (constraint.Type==InlineAsm::isClobber) continue;
+    if (constraint.isIndirect || constraint.isMultipleAlternative || constraint.Codes.size()!=1) return false;
+    StringRef code=constraint.Codes.front();std::string name=fullRegister(code);
+    if (constraint.Type==InlineAsm::isOutput) {
+      if (name.empty()) return false;abi.outputs.push_back(name);
+    } else {
+      if (name.empty()) {
+        unsigned index=0;if (code.getAsInteger(10,index) || index>=abi.outputs.size()) return false;
+        name=abi.outputs[index];
+      }
+      abi.inputs.push_back(name);
+    }
+  }
+  return abi.inputs.size()==call.arg_size();
+}
+inline bool cABI(Function &function,FunctionRegisterABI &abi) {
+  if (function.getCallingConv()!=CallingConv::C || function.isVarArg() || function.arg_size()>6 ||
+      function.hasFnAttribute("ebpfos.asm.register-abi")) return false;
+  static const char *arguments[]={"RDI","RSI","RDX","RCX","R8","R9"};
+  for (unsigned i=0;i<function.arg_size();++i) abi.inputs.push_back(arguments[i]);
+  if (!function.getReturnType()->isVoidTy()) abi.outputs.push_back("RAX");
+  abi.directionFlagClear=true;
+  return true;
+}
+inline void debugInfo(Function &function,const object::ObjectFile &object,object::SymbolRef symbol) {
+  auto dwarf=DWARFContext::create(object);
+  auto section=cantFail(symbol.getSection());
+  DILineInfo line=dwarf->getLineInfoForAddress({cantFail(symbol.getAddress()),section->getIndex()},
+      DILineInfoSpecifier(DILineInfoSpecifier::FileLineInfoKind::AbsoluteFilePath));
+  DIBuilder debug(*function.getParent());
+  auto *file=debug.createFile(line.FileName,"");
+  auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C,file,"eBPFOS LLVM MC assembly lifter",false,"",0);
+  SmallVector<Metadata *> types;
+  std::function<DIType *(Type *)> type=[&](Type *value)->DIType * {
+    if (value->isVoidTy()) return nullptr;
+    if (value->isIntegerTy()) return debug.createBasicType("unsigned register",value->getIntegerBitWidth(),dwarf::DW_ATE_unsigned);
+    if (value->isPointerTy()) return debug.createPointerType(nullptr,64);
+    if (auto *structure=dyn_cast<StructType>(value)) {
+      SmallVector<Metadata *> members;
+      auto *layout=function.getParent()->getDataLayout().getStructLayout(structure);
+      for (unsigned i=0;i<structure->getNumElements();++i) {
+        Type *element=structure->getElementType(i);
+        members.push_back(debug.createMemberType(file,"register"+std::to_string(i),file,line.Line,
+            function.getParent()->getDataLayout().getTypeSizeInBits(element),
+            function.getParent()->getDataLayout().getABITypeAlign(element).value()*8,
+            layout->getElementOffsetInBits(i),DINode::FlagZero,type(element)));
+      }
+      return debug.createStructType(file,"asm_register_results",file,line.Line,layout->getSizeInBits(),
+          layout->getAlignment().value()*8,DINode::FlagZero,nullptr,debug.getOrCreateArray(members));
+    }
+    return nullptr;
+  };
+  types.push_back(type(function.getReturnType()));
+  for (auto &arg:function.args()) types.push_back(type(arg.getType()));
+  auto *subroutine=debug.createSubroutineType(debug.getOrCreateTypeArray(types));
+  auto *subprogram=debug.createFunction(unit,function.getName(),function.getName(),file,line.Line,
+      subroutine,line.Line,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+  function.setSubprogram(subprogram);
+  for (auto &arg:function.args()) {
+    std::string name="arg"+std::to_string(arg.getArgNo());arg.setName(name);
+    auto *parameter=debug.createParameterVariable(subprogram,name,arg.getArgNo()+1,
+        file,line.Line,type(arg.getType()),true);
+    debug.insertDbgValueIntrinsic(&arg,parameter,debug.createExpression(),
+        DILocation::get(function.getContext(),line.Line,0,subprogram),
+        &*function.getEntryBlock().getFirstInsertionPt());
+  }
+  for (auto &block:function) for (auto &instruction:block)
+    instruction.setDebugLoc(DILocation::get(function.getContext(),line.Line,0,subprogram));
+  debug.finalize();
+}
+} // namespace asm_lifter

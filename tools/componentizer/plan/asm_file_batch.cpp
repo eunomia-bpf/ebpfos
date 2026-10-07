@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Standalone batch and a module-pass entry point for WK's preparation stage.
+#include "asm_file_batch.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include <cstdlib>
+using namespace llvm;
+using namespace asm_lifter;
+namespace {
+Expected<json::Value> readCatalog(StringRef path) {
+  auto buffer=MemoryBuffer::getFile(path);
+  if (!buffer) return errorCodeToError(buffer.getError());
+  return json::parse((*buffer)->getBuffer());
+}
+Expected<AssemblyBatchResult> run(Module &module,StringRef catalogPath,StringRef featuresPath,StringRef imagePath) {
+  auto catalog=readCatalog(catalogPath);if (!catalog) return catalog.takeError();
+  auto *root=catalog->getAsObject();auto *rows=root?root->getArray("functions"):nullptr;
+  if (!rows) return createStringError(inconvertibleErrorCode(),"catalog needs a functions array");
+  auto features=readMachineFeatures(featuresPath);if (!features) return features.takeError();
+  std::unique_ptr<MemoryBuffer> bytes;
+  std::unique_ptr<object::ObjectFile> image;
+  if (!imagePath.empty() && imagePath!="none") {
+    auto input=imagePath=="-"?MemoryBuffer::getSTDIN():MemoryBuffer::getFile(imagePath);
+    if (!input) return errorCodeToError(input.getError());
+    bytes=std::move(*input);
+    auto parsed=object::ObjectFile::createObjectFile(bytes->getMemBufferRef());
+    if (!parsed) return parsed.takeError();image=std::move(*parsed);
+  }
+  return liftAssemblyBatch(module,*rows,*features,image.get());
+}
+Error writeReport(AssemblyBatchResult &result,StringRef path) {
+  json::Array definitions,callers;json::Object failures;
+  for (auto *function:result.definitions) definitions.push_back(function->getName());
+  for (auto &name:result.reboundCallers) callers.push_back(name);
+  unsigned aliases=0,unavailable=0;
+  for (auto &value:result.functions) {
+    auto &row=*value.getAsObject();
+    if (row.getString("status")=="assembly alias") ++aliases;
+    if (row.getString("status")!="unavailable") continue;
+    ++unavailable;
+    StringRef failure=row.getString("failure").value_or("unknown");
+    failures[failure]=failures.getInteger(failure).value_or(0)+1;
+  }
+  std::error_code ec;raw_fd_ostream output(path,ec);if (ec) return errorCodeToError(ec);
+  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},
+      {"selected",int64_t(result.functions.size())},{"lifted",int64_t(result.definitions.size())},
+      {"assembly_aliases",aliases},{"unavailable",unavailable},
+      {"admission_measured",false},{"definitions",std::move(definitions)},
+      {"rebound_callers",std::move(callers)},{"failure_clusters",std::move(failures)},
+      {"functions",std::move(result.functions)}}));
+  return Error::success();
+}
+Error writeOverlay(Module &source,AssemblyBatchResult &result,StringRef path) {
+  auto overlay=assemblyOverlay(source,result.definitions);
+  if (verifyModule(*overlay,&errs())) return createStringError(inconvertibleErrorCode(),"invalid assembly overlay");
+  std::error_code ec;raw_fd_ostream output(path,ec);if (ec) return errorCodeToError(ec);
+  WriteBitcodeToFile(*overlay,output);return Error::success();
+}
+#ifdef EBPFOS_ASM_BATCH_PLUGIN
+StringRef env(const char *name) {const char *value=std::getenv(name);return value?value:"";}
+struct AssemblyFileBatch : PassInfoMixin<AssemblyFileBatch> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    StringRef catalog=env("EBPFOS_ASM_FILES_CATALOG");
+    if (catalog.empty()) report_fatal_error("assembly batch needs EBPFOS_ASM_FILES_CATALOG");
+    auto result=::run(module,catalog,env("EBPFOS_ASM_FILES_FEATURES"),env("EBPFOS_ASM_FILES_IMAGE"));
+    if (!result) report_fatal_error(Twine(toString(result.takeError())));
+    if (verifyModule(module,&errs())) report_fatal_error("invalid module after assembly batch");
+    if (auto path=env("EBPFOS_ASM_FILES_OVERLAY");!path.empty())
+      if (auto error=writeOverlay(module,*result,path)) report_fatal_error(Twine(toString(std::move(error))));
+    if (auto path=env("EBPFOS_ASM_FILES_REPORT");!path.empty())
+      if (auto error=writeReport(*result,path)) report_fatal_error(Twine(toString(std::move(error))));
+    return PreservedAnalyses::none();
+  }
+};
+#endif
+}
+#ifdef EBPFOS_ASM_BATCH_PLUGIN
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION,"assembly-file-batch",LLVM_VERSION_STRING,[](PassBuilder &builder) {
+    builder.registerPipelineParsingCallback([](StringRef name,ModulePassManager &passes,
+                                               ArrayRef<PassBuilder::PipelineElement>) {
+      if (name!="ebpfos-asm-file-batch") return false;
+      passes.addPass(AssemblyFileBatch());return true;
+    });
+  }};
+}
+#else
+int main(int argc,char **argv) {
+  if (argc!=7) {
+    errs()<<"usage: asm-file-batch INPUT.bc CATALOG.json FEATURES.tsv IMAGE.elf|-|none ASSEMBLY.bc REPORT.json\n";
+    return 2;
+  }
+  LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
+  if (!module) {diagnostic.print(argv[0],errs());return 1;}
+  auto result=run(*module,argv[2],argv[3],argv[4]);
+  if (!result) {errs()<<toString(result.takeError())<<'\n';return 1;}
+  if (verifyModule(*module,&errs())) return 1;
+  if (auto error=writeOverlay(*module,*result,argv[5])) {errs()<<toString(std::move(error));return 1;}
+  if (auto error=writeReport(*result,argv[6])) {errs()<<toString(std::move(error));return 1;}
+  // Body failures belong in the batch, rather than aborting the whole image.
+  return 0;
+}
+#endif

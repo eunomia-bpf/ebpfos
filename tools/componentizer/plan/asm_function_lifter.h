@@ -101,14 +101,12 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
   return instructions;
 }
 
-inline Expected<std::vector<FunctionInstruction>> decodeObjectFunction(
-    const object::ObjectFile &object,object::SymbolRef symbol,ObjectDecoder &decoder,
-    const MachineFeatures *features=nullptr) {
-  auto section=symbol.getSection();if (!section) return section.takeError();
-  if (*section==object.section_end())
-    return createStringError(inconvertibleErrorCode(),"undefined object symbol");
-  SectionLocation start{**section,cantFail(symbol.getAddress())-(*section)->getAddress()};
-  uint64_t length=object::ELFSymbolRef(symbol).getSize();
+// Both relocatable symbols and linked-image extents use Linux's section records.
+inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
+    const object::ObjectFile &object,SectionLocation start,uint64_t length,
+    ObjectDecoder &decoder,const MachineFeatures *features=nullptr) {
+  if (!isa<object::ELF64LEObjectFile>(object) || object.getArch()!=Triple::x86_64)
+    return createStringError(inconvertibleErrorCode(),"whole-function decoder requires x86-64 ELF");
   if (!length) return createStringError(inconvertibleErrorCode(),"missing function extent");
   auto records=readLinuxSections(object);if (!records) return records.takeError();
   for (const auto &record:*records) {
@@ -148,6 +146,17 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectFunction(
   }
   if (auto error=append({start.section,start.offset+cursor},length-cursor,cursor)) return std::move(error);
   return instructions;
+}
+
+inline Expected<std::vector<FunctionInstruction>> decodeObjectFunction(
+    const object::ObjectFile &object,object::SymbolRef symbol,ObjectDecoder &decoder,
+    const MachineFeatures *features=nullptr) {
+  auto section=symbol.getSection();if (!section) return section.takeError();
+  if (*section==object.section_end())
+    return createStringError(inconvertibleErrorCode(),"undefined object symbol");
+  return decodeObjectExtent(object,
+      {**section,cantFail(symbol.getAddress())-(*section)->getAddress()},
+      object::ELFSymbolRef(symbol).getSize(),decoder,features);
 }
 
 struct MachineRegister {unsigned index=0,bits=0,shift=0;};

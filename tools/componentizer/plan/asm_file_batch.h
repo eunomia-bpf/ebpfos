@@ -1,0 +1,255 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "asm_file_binding.h"
+#include "llvm/ADT/StringMap.h"
+#include "llvm/Support/JSON.h"
+#include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/ValueMapper.h"
+
+namespace asm_lifter {
+struct AssemblyBatchResult {
+  json::Array functions;
+  SmallVector<Function *,16> definitions;
+  SmallVector<std::string,16> reboundCallers;
+};
+
+// Parse each distinct template once. Symbolic operands are inspected while
+// the MCContext still owns them; no assembly spelling selects a translation.
+struct AssemblyCallIndex {
+  struct Template {std::set<std::string> targets;bool singleCall=false;};
+  StringMap<Template> templates;
+  std::map<std::string,std::vector<CallInst *>> calls;
+  std::set<CallInst *> singleCalls;
+  explicit AssemblyCallIndex(Module &module,const std::set<std::string> &selection) {
+    for (auto &owner:module) for (auto &block:owner) for (auto &instruction:block) {
+      auto *call=dyn_cast<CallInst>(&instruction);
+      auto *assembly=call?dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;
+      if (!assembly || assembly->getDialect()!=InlineAsm::AD_ATT) continue;
+      auto [it,inserted]=templates.try_emplace(assembly->getAsmString());
+      auto &item=it->second;
+      if (inserted) {
+        SmallVector<MCInst> instructions;
+        std::unique_ptr<MCRegisterInfo> registers;
+        std::unique_ptr<MCInstrInfo> opcodes;
+        auto inspect=[&](const MCInst &inst,const MCInstrInfo &info,const MCRegisterInfo &,
+                         MCContext &,const MCSubtargetInfo &,const Target &) {
+          if (!info.get(inst.getOpcode()).isCall() || inst.getNumOperands()!=1 || !inst.getOperand(0).isExpr()) return;
+          if (auto *target=dyn_cast<MCSymbolRefExpr>(inst.getOperand(0).getExpr()))
+            if (selection.count(target->getSymbol().getName().str()))
+              item.targets.insert(target->getSymbol().getName().str());
+        };
+        bool complete=parse(assembly->getAsmString(),instructions,registers,opcodes,inspect,true);
+        item.singleCall=complete && instructions.size()==1 &&
+            opcodes->getName(instructions.front().getOpcode())=="CALL64pcrel32" &&
+            !instructions.front().getFlags() && item.targets.size()==1;
+      }
+      for (auto &name:item.targets) calls[name].push_back(call);
+      if (item.singleCall) singleCalls.insert(call);
+    }
+  }
+};
+
+// Operates on WK's original module in memory, before per-function extraction.
+// Successful fixed-register calls are rebound here, where their original
+// pointer operands and globals still have the correct LLVM identity.
+inline Expected<AssemblyBatchResult> liftAssemblyBatch(
+    Module &module,const json::Array &catalog,const MachineFeatures &features,
+    const object::ObjectFile *image=nullptr) {
+  std::vector<const json::Object *> rows;
+  std::set<std::string> selection;
+  for (auto &value:catalog) {
+    auto *row=value.getAsObject();
+    if (!row) return createStringError(inconvertibleErrorCode(),"assembly catalog row is not an object");
+    auto name=row->getString("function");auto size=row->getInteger("size");
+    if (!name || !size || *size<=0 || name->starts_with("__SCT__") || row->getString("ir_alias_source")) continue;
+    if (!selection.insert(name->str()).second)
+      return createStringError(inconvertibleErrorCode(),"duplicate assembly catalog function");
+    rows.push_back(row);
+  }
+  std::stable_sort(rows.begin(),rows.end(),[](auto *a,auto *b) {
+    return a->getInteger("closures_blocked").value_or(0)>b->getInteger("closures_blocked").value_or(0);
+  });
+  AssemblyCallIndex index(module,selection);
+  SourceDirectionFlags directions;
+  struct Binding {
+    Function *function=nullptr;FunctionRegisterABI abi;
+    std::vector<CallInst *> calls;std::string failure;
+    unsigned unresolved=0;bool created=false;
+  };
+  std::map<std::string,Binding> bindings;
+  // Establish all prototypes before emitting anything, including callees
+  // referenced by another assembly function. Never guess a missing ABI.
+  for (auto *row:rows) {
+    std::string name=row->getString("function")->str();
+    auto &binding=bindings[name];binding.function=module.getFunction(name);
+    if (binding.function && !binding.function->isDeclaration()) continue;
+    if (binding.function && !cABI(*binding.function,binding.abi)) binding.failure="unsupported declared ABI";
+    for (auto *call:index.calls[name]) {
+      FunctionRegisterABI observed;
+      if (!index.singleCalls.count(call) || !inlineABI(*call,observed)) {++binding.unresolved;continue;}
+      observed.directionFlagClear=directions.clearBefore(*call);
+      auto *assembly=cast<InlineAsm>(call->getCalledOperand());
+      if (!binding.function) {
+        if (module.getNamedValue(name)) {binding.failure="name already bound to a non-function";continue;}
+        binding.abi=observed;
+        binding.function=Function::Create(assembly->getFunctionType(),GlobalValue::ExternalLinkage,name,module);
+        binding.function->addFnAttr("ebpfos.asm.register-abi");binding.created=true;
+      }
+      if (binding.function->getFunctionType()!=assembly->getFunctionType() ||
+          binding.abi.inputs!=observed.inputs || binding.abi.outputs!=observed.outputs) {
+        ++binding.unresolved;
+        if (binding.created) binding.failure="incompatible single-call register ABIs";
+        continue;
+      }
+      binding.abi.directionFlagClear&=observed.directionFlagClear;
+      binding.calls.push_back(call);
+    }
+    if (!binding.function && binding.failure.empty()) binding.failure="no observed caller ABI";
+  }
+  ObjectDecoder decoder;
+  std::map<std::string,object::OwningBinary<object::ObjectFile>> objects;
+  AssemblyBatchResult result;
+  std::set<std::string> reboundOwners;
+  for (auto *row:rows) {
+    std::string name=row->getString("function")->str();auto &binding=bindings[name];
+    json::Object outcome{{"function",name},{"closures_blocked",row->getInteger("closures_blocked").value_or(0)},
+      {"size",*row->getInteger("size")},{"lifted",false},
+      {"unresolved_inline_call_sites",binding.unresolved},{"rebound_single_call_sites",0}};
+    if (binding.function && !binding.function->isDeclaration()) {
+      outcome["status"]="existing IR body";result.functions.push_back(std::move(outcome));continue;
+    }
+    // Weak .set aliases are C definitions, not independent machine bodies.
+    // Preserve their target and prototype obligation for the normal linker.
+    if (auto target=row->getString("module_asm_alias_target")) {
+      outcome["alias_target"]=target->str();
+      outcome["status"]="assembly alias";
+      auto *definition=module.getFunction(*target);
+      outcome["target_has_ir_body"]=definition && !definition->isDeclaration();
+      outcome["failure"]="alias requires prototype-compatible linking to existing IR body";
+      result.functions.push_back(std::move(outcome));continue;
+    }
+    const object::ObjectFile *object=nullptr;
+    std::optional<object::SymbolRef> symbol;
+    std::string path,decodeFailure;
+    if (auto *sources=row->getArray("source_candidates")) for (auto &value:*sources) {
+      auto *source=value.getAsObject();
+      if (source && source->getBoolean("nonrelocated_bytes_match").value_or(false)) {
+        auto candidate=source->getString("object");if (candidate) {path=candidate->str();break;}
+      }
+    }
+    if (!path.empty()) {
+      outcome["object"]=path;
+      auto found=objects.find(path);
+      if (found==objects.end()) {
+        auto input=object::ObjectFile::createObjectFile(path);
+        if (!input) decodeFailure=toString(input.takeError());
+        else found=objects.emplace(path,std::move(*input)).first;
+      }
+      if (decodeFailure.empty()) {
+        object=found->second.getBinary();
+        for (auto candidate:object->symbols())
+          if (cantFail(candidate.getName())==name && cantFail(candidate.getType())==object::SymbolRef::ST_Function) {
+            symbol=candidate;break;
+          }
+        if (!symbol) decodeFailure="function missing from matched assembled object";
+      }
+    } else {object=image;outcome["object"]="linked image extent";}
+    std::vector<FunctionInstruction> instructions;
+    if (decodeFailure.empty() && object) {
+      Expected<std::vector<FunctionInstruction>> decoded=createStringError(inconvertibleErrorCode(),"image extent not in a code section");
+      if (symbol) {
+        consumeError(decoded.takeError());decoded=decodeObjectFunction(*object,*symbol,decoder,&features);
+      } else {
+        uint64_t address=0;auto text=row->getString("address");
+        if (text && !text->getAsInteger(16,address)) for (auto section:object->sections()) {
+          if (!section.isText() || address<section.getAddress() || address-section.getAddress()>=section.getSize()) continue;
+          consumeError(decoded.takeError());
+          decoded=decodeObjectExtent(*object,{section,address-section.getAddress()},*row->getInteger("size"),decoder,&features);break;
+        }
+      }
+      if (!decoded) decodeFailure=toString(decoded.takeError());else instructions=std::move(*decoded);
+    } else if (decodeFailure.empty()) decodeFailure="linked image extent requires original image bytes";
+    json::Object opcodes;
+    for (auto &item:instructions) {
+      StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
+      opcodes[opcode]=opcodes.getInteger(opcode).value_or(0)+1;
+    }
+    outcome["opcodes"]=std::move(opcodes);
+    outcome["decoded_instructions"]=int64_t(instructions.size());
+    outcome["decode_failure"]=decodeFailure;
+    outcome["abi_failure"]=binding.failure;
+    std::string failure=decodeFailure.empty()?binding.failure:decodeFailure;
+    bool success=false;
+    if (failure.empty()) {
+      auto *declarationDebug=binding.function->getSubprogram();binding.function->setSubprogram(nullptr);
+      FunctionEmitter emitter(*binding.function,decoder,*object);
+      success=emitter.emit(instructions,binding.abi,failure);
+      if (!success) binding.function->setSubprogram(declarationDebug);
+      else {
+        if (symbol) debugInfo(*binding.function,*object,*symbol);
+        result.definitions.push_back(binding.function);
+        for (auto *call:binding.calls) {
+          reboundOwners.insert(call->getFunction()->getName().str());
+          IRBuilder<> builder(call);
+          auto *direct=builder.CreateCall(binding.function,SmallVector<Value *>(call->args()));
+          direct->setDebugLoc(call->getDebugLoc());call->replaceAllUsesWith(direct);call->eraseFromParent();
+        }
+      }
+    }
+    outcome["lifted"]=success;outcome["failure"]=failure;
+    outcome["status"]=success?"lifted":"unavailable";
+    outcome["direction_flag_clear_on_entry"]=binding.abi.directionFlagClear;
+    outcome["rebound_single_call_sites"]=int64_t(success?binding.calls.size():0);
+    result.functions.push_back(std::move(outcome));
+  }
+  for (auto &[name,binding]:bindings)
+    if (binding.created && binding.function->isDeclaration() && binding.function->use_empty()) binding.function->eraseFromParent();
+  for (auto &name:reboundOwners) result.reboundCallers.push_back(name);
+  if (!result.definitions.empty() && !module.getModuleFlag("Debug Info Version"))
+    module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+  return result;
+}
+
+// Emit only assembly bodies and their referenced declarations/constants.
+// In-memory caller rebinding stays with WK's original module. Do not serialize
+// the canonical C bodies, data, or debug inventories into an overlay.
+inline std::unique_ptr<Module> assemblyOverlay(Module &source,ArrayRef<Function *> definitions) {
+  auto overlay=std::make_unique<Module>("assembly-file bodies",source.getContext());
+  overlay->setDataLayout(source.getDataLayout());overlay->setTargetTriple(source.getTargetTriple());
+  overlay->addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+  class References : public ValueMaterializer {
+    Module &output;
+  public:
+    explicit References(Module &module):output(module) {}
+    Value *materialize(Value *value) override {
+      if (auto *function=dyn_cast<Function>(value)) {
+        auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
+            function->getAddressSpace(),function->getName(),&output);
+        copy->copyAttributesFrom(function);copy->setLinkage(GlobalValue::ExternalLinkage);
+        copy->setComdat(nullptr);copy->setSection("");return copy;
+      }
+      if (auto *global=dyn_cast<GlobalVariable>(value)) {
+        auto *copy=new GlobalVariable(output,global->getValueType(),global->isConstant(),
+            GlobalValue::ExternalLinkage,nullptr,global->getName(),nullptr,
+            global->getThreadLocalMode(),global->getAddressSpace());
+        copy->setAlignment(global->getAlign());
+        if (global->getMetadata("ebpfos.asm.section") && global->hasInitializer()) {
+          copy->setLinkage(GlobalValue::PrivateLinkage);copy->setInitializer(global->getInitializer());
+        }
+        return copy;
+      }
+      return nullptr;
+    }
+  } references(*overlay);
+  ValueToValueMapTy mapping;
+  for (auto *function:definitions) mapping[function]=references.materialize(function);
+  for (auto *function:definitions) {
+    auto *copy=cast<Function>(mapping[function]);auto dest=copy->arg_begin();
+    for (auto &argument:function->args()) {dest->setName(argument.getName());mapping[&argument]=&*dest++;}
+    SmallVector<ReturnInst *,8> returns;
+    CloneFunctionInto(copy,function,mapping,CloneFunctionChangeType::DifferentModule,returns,
+        "",nullptr,nullptr,&references);
+  }
+  return overlay;
+}
+} // namespace asm_lifter
