@@ -137,7 +137,9 @@ Ksplice already generated rebootless Linux security updates from ordinary patche
 persistent-state semantic changes required programmer-supplied update code
 ([EuroSys 2009, §2](https://pdos.csail.mit.edu/papers/ksplice%3Aeurosys.pdf)).
 PROTEOS relocated typed allocations/interior pointers with ambiguity annotations and
-an event-loop update model ([ASPLOS 2013](https://download.vusec.net/papers/asplos-2013.pdf));
+an event-loop update model. Its unchanged-caller example shows that moving an operation
+between callees can execute it twice despite changed-function quiescence
+([ASPLOS 2013, §2.1, Figure 1](https://download.vusec.net/papers/asplos-2013.pdf));
 POLUS generated C server patches from changed types/globals/functions, warning about
 aliases/void casts requiring source edits or annotations
 ([ICSE 2007, §4.2](https://ipads.se.sjtu.edu.cn/_media/publications/chen-polus.pdf)).
@@ -160,7 +162,9 @@ update dependencies and lazy conversion individually have these precedents.
 **Needs.** Semantic migration preconditions, complete live-object/alias discovery and
 all accessors, inlined owners, callbacks, continuations and containing/stride/copy
 dependencies. BTF field matching cannot preserve changed meanings. Preserve locks,
-references, identity and committed operation progress. Include allocation/free sites,
+references, identity and committed operation progress. Include unchanged callers spanning
+changed callees; preserve source operation order and multiplicity, not just callee stacks.
+Include allocation/free sites,
 cache sizes, alignment, constructors and usercopy regions in the layout dependency set.
 Internal export/signature changes need coordinated caller/ops-table updates or rejection;
 BTF prototype matching supplies no semantic adapter. Preserve application-visible ABIs.
@@ -199,8 +203,11 @@ instances for lazy conversion. **170 objects** converted during the subsequent R
 run; these phases are not a single pause bound. Tests used dual 2 GHz G5/512 MB
 ([USENIX ATC 2007, §§5–5.2](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/)).
 PROTEOS added **10 bytes per allocation**, averaging **18%** metadata/state and **35%**
-overall footprint overhead across its MINIX-derived OS processes
-([ASPLOS 2013, §6.4](https://download.vusec.net/papers/asplos-2013.pdf)).
+overall footprint overhead across its MINIX-derived OS processes. Instrumented allocator
+microbenchmarks reported **2.30× median malloc time** and **1.06× maximum munmap time**
+over tested sizes, using 10,000 repeated operations on a 12-core 1.3 GHz Opteron/4 GB.
+Update time grew approximately linearly with state bytes, dominated by transfer/checking
+([ASPLOS 2013, §§6–6.4, Table 2/Figure 7](https://download.vusec.net/papers/asplos-2013.pdf)).
 These workloads predict no eBPFOS latency or slab cost.
 The proposed pipe patch reported **14.62→1.70 s** elapsed time and **11.25→1.21 million
 context switches** for a 64-process, million-token test; hardware was unspecified
@@ -219,7 +226,11 @@ Abort partway through migration, verify restored aliases/layouts, then reverse-u
 after committed new work. Exercise admitted signals, final-reader close and epoll
 relocation; allocation/free/address reuse must preserve cache ownership and native
 lifetime accounting. RCU identity tests apply only to closures using that idiom.
-Report preparation, pause, wait/retirement time, peak memory and unrelated stalls.
+Vary object count, retained bytes and alias count independently, including cold objects;
+report discovery, preparation, pause, wait/retirement, peak memory and unrelated stalls.
+Measure allocation/free cost with tracking enabled and no update running. Repeat
+updates after all obsolete holders are released to measure residual growth; legitimate
+retained-view memory is a separate result.
 Use §6's controls for per-view upgrades; retain BusyBox processes/descriptors on the
 minimal kernel. Identify actual revision differences and unsupported authority,
 semantic-migration or export changes; one supported pair does not establish arbitrary
@@ -1086,6 +1097,14 @@ live layout evolution and amortized preparation distinguish the specialization c
 from a constant-only speedup. App-owned fasync retention tests switching, whereas the
 third capability requires substantive version-owned effects. One subsystem does not
 establish arbitrary migration, recovery or a whole verified kernel.
+
+For specialization/PGO, report measured total CPU work as well as elapsed latency.
+An analytical budget is `k × (c_generic − c_variant) > C_transition`, where `k` is
+useful operations before invalidation, the `c` terms include steady tracking/dispatch
+cost, and `C_transition` includes collection, compilation, admission, migration,
+failed candidates and retirement over the same interval. This is a measurement
+criterion, not a predicted speedup: nonpositive savings cannot amortize preparation.
+Latency, pause, memory and other-application costs remain separate outcomes.
 
 The committed [M2 census at `484e7558`](../../experiments/m2-busybox-set/STATUS.md)
 records **63/21,462 configured-image functions** admitted in private-fixture caller
