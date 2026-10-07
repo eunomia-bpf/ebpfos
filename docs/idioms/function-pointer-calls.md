@@ -3,7 +3,8 @@
 The C++ LLVM pass in `tools/componentizer/indirect_calls/lower.h` implements
 closed-set dispatch using the nominal source BTF record/member and the value
 flow shared with static-call discovery. [Canonical discovery](../../experiments/sc-static-calls/INDIRECT.md)
-finds four closed non-field SSA flows. No canonical field set is closed yet.
+finds 23 closed non-field flows, including 19 private callback parameter calls.
+No canonical field set is closed yet.
 [The ops-table closure test](../../experiments/sc-static-calls/OPS-CLOSURE-TEST.md)
 is a synthetic compiler test with separate native/eBPF KVM runs.
 
@@ -23,6 +24,22 @@ call or equality test; opaque reads, address observations and unhandled
 escapes prevent field encoding. Atomic stores and partial encodings remain
 unsupported. For a non-field PHI/select, only the selector used by the call
 is encoded; other uses of the original pointer remain unchanged.
+
+A private helper with no address-taking has exactly its direct IR callers.
+Callback parameter sets therefore contain all actual arguments from those
+callers, including private forwarding helpers. Exported and address-taken
+helpers retain an externally supplied input. Defined call results use their
+own actual arguments when following return values; constant selects keep
+only their selected arm. Static-call update and registration destinations
+remain paired with their callbacks through private caller contexts.
+
+Parameter encoding requires every producer and parameter use to be supported:
+direct dispatch, private forwarding, a closed field store, or function/NULL
+equality. Address observations, escapes and raw-pointer ABI attributes refuse
+the entire channel. The representation induction extends across each actual
+argument and forwarding parameter, so a field writer reached through a
+private callback constructor stores the identity of the original function.
+Defined return effects are discovered but not yet encoded.
 
 The local preservation argument is by induction over the supported value
 flow. A function constant encodes to its unique identity, NULL to zero, a
@@ -54,3 +71,8 @@ ownership, per-process views, drained epochs and rollback must follow
 [the switching protocol](component-switching.md#function-pointer-dispatch-is-part-of-publication).
 The registry is compiler data; live runtime publication/rebinding is not
 implemented or tested by this pass.
+
+The typed parameter registry records producer functions and the receiving
+function/argument alongside its BTF prototype and target set. These source
+producer dependencies must participate in the same publication transaction
+as field writers and dispatch readers when a new target is stored.

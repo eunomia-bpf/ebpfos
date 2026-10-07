@@ -36,7 +36,7 @@ def main():
     assert {t['function'] for t in field['targets']} == {'target_add', 'target_xor'}
     assert field['nullable'] and all(t['btf_compatible'] and t['ir_compatible'] for t in field['targets'])
     record = next(r for r in data['fields'] if r['name']=='struct operations.run')
-    assert set(record['writers']) == {'get_mutable_operations', 'stack_ops_caller'}
+    assert set(record['writers']) == {'store_callback', 'stack_ops_caller'}
     stack = next(s for s in record['sources'] if s.get('function')=='stack_ops_caller')
     assert stack['value']['known_functions'] == ['target_xor'] and not stack['value']['unknown']
     assert calls['singleton_caller']['closed'] and len(calls['singleton_caller']['targets']) == 1
@@ -63,14 +63,23 @@ def main():
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-indirect-discovery,verify', out/'masked_fixture.bc', '-disable-output'], env=env)
     masked = json.loads((out/'masked_fixture.json').read_text())
-    assert all(not c['closed'] for c in masked['calls'])
+    assert all(not c['closed'] for c in masked['calls'] if c['fields'])
     assert any(r['reason']=='opaque_call_memory_effect' for r in masked['unattributed_writes'])
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-indirect-lower,verify', out/'masked_fixture.bc', '-o',
          out/'masked_fixture-lowered.bc'], env=env)
+    arguments=discover('argument_fixture')
+    assert len(arguments['calls'])==1 and arguments['calls'][0]['closed']
+    assert {r['function'] for r in arguments['calls'][0]['targets']}=={'target_add','target_xor'}
+    assert any(o.get('closed_caller_set') for o in arguments['calls'][0]['value_flow']['origins'])
+    taken=discover('argument_taken_fixture')
+    assert taken['calls'] and not taken['calls'][0]['closed']
+    escaping=discover('argument_escape_fixture')
+    assert escaping['calls'] and escaping['calls'][0]['closed']
     print('Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass')
     for stem in ('fixture', 'open_fixture', 'clobber_fixture', 'integer_fixture', 'escape_fixture',
-                 'opaque_fixture', 'indirect_effect_fixture'):
+                 'opaque_fixture', 'indirect_effect_fixture','argument_fixture','argument_taken_fixture',
+                 'argument_escape_fixture'):
         if stem == 'escape_fixture':
             escape = discover(stem)
             assert escape['calls'][0]['closed']
@@ -82,9 +91,15 @@ def main():
     entry = next(r for r in entries if r['field']=='struct operations.run')
     assert entry['closed'] and entry['encoded']
     assert set(entry['targets'])=={'target_add','target_xor'}
-    assert set(entry['writers'])=={'get_mutable_operations','stack_ops_caller'}
+    assert set(entry['writers'])=={'store_callback','stack_ops_caller'}
     assert set(entry['initializer_objects'])=={'add_operations','xor_operations','null_operations','mutable_operations'}
     assert entry['readers']==['ops_caller'] and entry['dispatchers']==['__ebpfos_dispatch_0']
+    channels=json.loads((out/'fixture-bindings.json').read_text())['parameters']
+    assert {r['function'] for r in channels}=={'store_callback','callback_relay','callback_invoke'}
+    assert all(set(r['targets'])=={'target_add','target_xor'} for r in channels)
+    parameters=json.loads((out/'argument_fixture-bindings.json').read_text())['parameters']
+    assert {r['function'] for r in parameters}=={'invoke','relay'}
+    assert all(set(r['targets'])=={'target_add','target_xor'} for r in parameters)
     if args.census:
         (out/'cohort').write_text('ops_caller\nsingleton_caller\nopen_caller\ncaller\n')
         (out/'symbols').write_text('')
@@ -121,6 +136,9 @@ def main():
         assert graph(out/'opaque_fixture-lowered.bc')['caller']['indirect_sites'] == 1
         assert graph(out/'indirect_effect_fixture-lowered.bc')['caller']['indirect_sites'] == 1
         assert graph(out/'masked_fixture-lowered.bc')['ops_caller']['indirect_sites'] == 1
+        assert not graph(out/'argument_fixture-lowered.bc')['invoke']['indirect_sites']
+        assert graph(out/'argument_taken_fixture-lowered.bc')['invoke']['indirect_sites']==1
+        assert graph(out/'argument_escape_fixture-lowered.bc')['invoke']['indirect_sites']==1
     print('Direct dispatch/singleton; both target closures; erased writes/address observation left unresolved: pass')
 
 

@@ -18,6 +18,13 @@ Unknown parameters, encoded addresses and incomplete registration effects
 also remain open. No set becomes closed merely because its observed members
 are finite. These obligations apply to tracepoint probe storage as well.
 
+Private helpers with no address-taking have exactly their direct IR callers.
+Their callback parameters collect those actual arguments, including forwarding
+through other private helpers. Defined return values use the actual arguments
+at each call; constant conditions choose the corresponding value. Exported
+or address-taken helper inputs remain open. [Source-effect discovery](../../../experiments/sc-static-calls/SOURCE-EFFECTS.md)
+now closes 23 canonical sites, including 19 private parameter calls.
+
 Compiler controls:
 
 ```sh
@@ -55,6 +62,17 @@ Unattributed reads and opaque call read effects prevent field encoding too.
 Atomic field updates are recorded by discovery but not encoded yet. Closed
 SSA PHI/select function values are encoded locally without changing their
 other uses. No function address relocation is needed by the dispatch.
+
+Closed private callback parameter channels use the same scalar identities.
+Every producer argument, private forwarding parameter, field store and reader
+must use a supported representation. Unsupported address observations,
+escapes, pointer ABI attributes and forwarding block the whole channel.
+The compiler adds `__ebpfos_parameter_binding_table` and
+`ebpfos.parameter.bindings`, recording reader function/argument, BTF prototype,
+target identities and producer functions. These dependencies retain which
+producer components must be published together with a changed target set.
+Return effects are discovered; return-value representation lowering remains
+unsupported.
 
 For this linked source image, distinct function symbols have distinct scalar
 identities; a collision is a compiler error. The source's function equality
