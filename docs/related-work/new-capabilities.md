@@ -100,8 +100,8 @@ is general source-function authority, not the existence of static field checks
 | 4 | Static least write privilege for each function | 4 | 2 | 8 | Stock field-policy precedent; general representation unresolved |
 | 5 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
 | 6 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
-| 7 | Instrumented implementation variants on demand | 1 | 5 | 5 | Context safety and observer effects |
-| 8 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; compile/admit cost versus phase duration |
+| 7 | Instrumented implementation variants on demand | 1 | 5 | 5 | Split Kernel/PartiSan precedents; context and diagnostic history |
+| 8 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; strong native PGO/BOLT baseline and break-even |
 | 9 | Compatible subsystem versions per tenant | 2 | 2 | 4 | vKernel/DynAMOS precedents; shared types and object transfer |
 | 10 | Live kernel data-layout diversification (added) | 2 | 2 | 4 | Generic relayout, fixed ABIs, and a residual threat model |
 | 11 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
@@ -887,141 +887,138 @@ This is an optional extension after the main switch demonstration.
 
 ## 8. Instrumented variants of any function on demand
 
-**Prior work and delta.** KernInst inserted generated code before almost any
-instruction of an unmodified running Solaris kernel; its implementation relied
-on privileged/trusted instrumentation, with broader safety checking discussed
-as future work ([OSDI 1999, abstract and §5](https://www.usenix.org/legacy/events/osdi99/full_papers/tamches/tamches_html/tamches.html)).
-DTrace already provided dynamic kernel/user
-instrumentation with **zero probe effect when disabled** and about **30,000
-kernel instrumentation points** even on small systems
+**Prior work and delta.** KernInst instrumented almost any instruction of an
+unmodified running Solaris kernel; instrumentation was privileged/trusted, with
+broader safety checking left as future work
+([OSDI 1999, §5](https://www.usenix.org/legacy/events/osdi99/full_papers/tamches/tamches_html/tamches.html)).
+DTrace provided dynamic kernel/user instrumentation, **zero disabled-probe
+effect** and about **30,000 kernel points** even on small systems
 ([USENIX ATC 2004](https://www.usenix.org/conference/2004-usenix-annual-technical-conference/dynamic-instrumentation-production-systems)).
-Linux Kprobes probes most kernel code but excludes blacklisted locations
-([kernel documentation, accessed 2026](https://docs.kernel.org/trace/kprobes.html)).
-KCOV already uses compiler instrumentation for per-task coverage and comparison
-operands; remote coverage requires annotated kernel-thread or softirq sections.
-It deliberately excludes some nondeterministic execution
+Linux Kprobes covers most kernel code with exclusions
+([kernel documentation, accessed 2026](https://docs.kernel.org/trace/kprobes.html));
+KCOV supplies compiler-inserted per-task coverage/comparison operands, with
+annotations for remote kernel-thread/softirq coverage
 ([kernel documentation, accessed 2026](https://docs.kernel.org/dev-tools/kcov.html)).
-Dynamic ftrace already selects eligible functions and patches out disabled
-profiler calls. Its `tracing_on=0` control only stops buffer recording and may
-leave tracing overhead
-([kernel documentation, accessed 2026, “set_ftrace_filter” and “tracing_on”](https://docs.kernel.org/trace/ftrace.html)).
-KCSAN already combines compile-time race instrumentation with runtime on/off
-controls and function-level report filtering
-([kernel documentation, accessed 2026, “Selective analysis” and “DebugFS interface”](https://docs.kernel.org/dev-tools/kcsan.html)).
-Runtime diagnostic selection is therefore also a precedent; filtering reports
-is distinct from replacing and retiring the instrumented implementation.
-Linux Runtime Verification already compares execution traces with formal models
-and provides monitor enable/disable controls and selectable reactions
-([kernel documentation, accessed 2026](https://docs.kernel.org/trace/rv/runtime-verification.html)).
-Runtime invariant checking is therefore also prior work.
-Bento also added provenance tracking by live-upgrading its safe Rust filesystem
+Dynamic ftrace selects functions and patches out disabled calls; `tracing_on=0`
+only stops recording and can retain overhead
+([kernel documentation, accessed 2026](https://docs.kernel.org/trace/ftrace.html)).
+KCSAN has runtime controls/report filtering, and Linux Runtime Verification
+has model-based monitors with enable/disable controls
+([kernel documentation, accessed 2026: KCSAN](https://docs.kernel.org/dev-tools/kcsan.html),
+[Runtime Verification](https://docs.kernel.org/trace/rv/runtime-verification.html)).
+
+Bento installed provenance tracking through safe Rust filesystem live upgrade
 ([FAST 2021, §§3.4, 5.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
-Installing a diagnostic implementation with language safety is also prior work.
-The incremental opportunity is to admit an instrumented Linux implementation
-under the original function's authority, then retire its code and effects under
-the same switching contract. Internal-state/branch instrumentation and on-demand
-observability themselves are not new.
+Split Kernel built hardened/unhardened Linux functions and selected a partition
+for trusted/untrusted processes at runtime
+([CCS 2014, authors' abstract](https://research.ibm.com/publications/a-tale-of-two-kernels-towards-ending-kernel-hardening-wars-with-split-kernel)).
+PartiSan generated Linux-application function variants at build time and selected
+sanitized execution using indirection/background policies; it did not switch
+within an active invocation
+([RAID 2018, §§3, 8](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+Runtime selection between instrumented implementations is therefore prior work.
+The incremental opportunity is **admitting an instrumented Linux implementation
+under fixed source-function authority, then retiring its code and effects through
+the common switching contract**. On-demand observability itself is not new.
 
-**Needs.** Compiler insertion, bounded telemetry, context-correct instrumentation,
-and epoch retirement. A proposed diagnostic helper must own its telemetry fields
-and be called through a typed, declared export; admit its complete closure too.
-Inserting counters cannot grant the instrumented function direct writes to
-diagnostic buffers or enlarge its original kernel-field authority. Authorizing
-the diagnostic call while preserving those rights is an implementation
-obligation. “Any function” is limited to admitted units, including inlined
-callees, in supported contexts. Entry/NMI paths and the verifier/runtime's own
-instrumentation require separate demonstrations.
-Semantic monitors need a specified observable invariant and a consistent snapshot
-under the source's synchronization. Linux's sample `wip` monitor documents
-inconsistencies when a preemption-state change and its trace event are separated
-by an interrupt ([kernel documentation, accessed 2026](https://docs.kernel.org/trace/rv/monitor_wip.html)).
-Memory-safe event recording alone does not justify the monitor's interpretation.
-A diagnostic must preserve context/locking
-rules and report failure without crashing the service. Removing the code must
-also drain its telemetry users and release version-owned diagnostic state.
+**Needs.** Generic compiler insertion, bounded telemetry, context-correct calls
+and epoch retirement. A diagnostic helper owns its buffers and is reached through
+a typed, declared export; admit its full closure. Instrumentation cannot grant
+the original function new direct kernel-field or telemetry-buffer write rights.
+“Any function” means admitted units, including inlined callees, in demonstrated
+contexts; NMI/entry and verifier/runtime instrumentation need separate evidence.
 
-**Benefit.** Diagnostics without permanently instrumenting every function.
-Measure enabled, recording-disabled, and fully retired variants separately;
-DTrace and dynamic ftrace prevent claiming negligible disabled-probe overhead
-as a new capability.
-Monitoring permitted-field state transitions can help diagnose logical faults
-that memory-safety admission does not reject. This is runtime detection with
-measured coverage, not additional static proof or automatic recovery.
+Specify the observable invariant, source-synchronized snapshot and required
+history. Linux's `wip` monitor documents an interrupt-induced inconsistency
+between a preemption-state change and its trace event
+([kernel documentation, accessed 2026](https://docs.kernel.org/trace/rv/monitor_wip.html)).
+PartiSan explicitly excludes effective selective ThreadSanitizer coverage when
+one conflicting access is uninstrumented
+([RAID 2018, §8](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+An observer installed after object creation cannot recover earlier allocation,
+initialization or access history from switchability alone. Include necessary
+producer/consumer instrumentation and valid metadata, or report coverage only
+since activation. Diagnostic checks supplement static admission; they cannot
+admit unsafe code. Removal drains observers and releases their state.
 
-**Demonstration.** Switch pipe read/write variants with counters for internal
-branches and ring occupancy, then remove them during workload execution.
-Compare stream semantics and poll/block behavior, count dropped telemetry, and
-measure enabled overhead plus performance after retirement. Claim the measured
-closure's coverage, not universal instrumentation.
-Once field authority is enforced, require the same unauthorized kernel-field
-store to fail admission in both ordinary and instrumented variants. Show that
-retirement releases observer buffers and callbacks after their last user drains;
-stopping recording alone does not demonstrate teardown.
-Optionally add a read-only monitor at a source-synchronized boundary for an
-explicit pipe invariant, such as occupancy not exceeding capacity. Compare
-counter-only and monitored variants, and test a separately labelled, statically
-admitted logical mutation that violates that invariant without an invalid
-memory access. Report detection and missed cases separately from admission;
-exercise concurrent valid execution to measure false alarms as well. Do not
-disable verifier checks to create the fault. Measure diagnostic-state
-retirement as well as restoration of the uninstrumented path's performance.
+**Benefit.** Diagnose internal behavior or permitted-field logical faults without
+permanent whole-kernel instrumentation. PartiSan's SPEC integer geometric-mean
+ASan overhead fell **103% → 33%**, UBSan **59% → 14%**, with matched PGO profiles
+and a **1% estimated sanitization budget**, using median reference runs of three
+trials. Partitioning alone cost **2%**; ASan bookkeeping without checks still
+cost **27%**. These sampled user-program results do not establish complete
+detection or eBPFOS overhead
+([RAID 2018, §6, Table 3](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+Measure enabled, recording-disabled and fully retired variants separately;
+zero disabled-probe cost already has precedents.
+
+**Demonstration.** Switch the complete pipe closure to read/write variants
+recording internal branches and occupancy, then retire them under load. Compare
+stream/poll/block semantics, dropped telemetry, enabled overhead and performance
+after retirement. Install on new and already-live partly filled pipes; test
+metadata initialization during concurrent writes and event counts against the
+driver's operation stream. Stop recording, disable execution and fully retire
+in separate controls; only the last demonstrates code/effect removal.
+Once authority is enforced, the same unauthorized store must fail admission in
+ordinary/instrumented variants. Optionally monitor a source-synchronized pipe
+invariant, with a separately labelled, admitted permitted-write logical mutation.
+Report detection, misses and false alarms under valid concurrency; verifier
+checks remain enabled. Scope coverage to the exercised closure, not every function.
 
 ## 9. Profile-guided re-optimization while code runs
 
-**Prior work and delta.** KernInst already profiled, repositioned, and replaced
-running Solaris 7 TCP code, and could instrument/re-optimize installed versions
-([Workshop on Binary Translation, 2001, §§2–3, 6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
-Online optimization of an existing commodity kernel is therefore demonstrated
-prior work. Morpheus adds automatic online LLVM specialization and verifier
-admission for Linux-hosted eBPF networking programs
-([ASPLOS 2022, §§4–6](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
-The remaining delta is the complete automatically compiled Linux implementation
-closure with fixed function/type authority and shared state/effect retirement.
-Online PGO alone should not define the paper.
-Linux also documents production profiling, profile merging, and rebuilding with
-AutoFDO ([kernel documentation, accessed 2026](https://docs.kernel.org/dev-tools/autofdo.html));
-profile collection and recompilation themselves are available mechanisms.
+**Prior work and delta.** KernInst profiled, repositioned and replaced running
+Solaris 7 TCP code, including re-optimization of installed versions
+([Workshop on Binary Translation 2001, §§2–3, 6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
+Morpheus automatically specialized Linux-hosted eBPF network IR with verifier
+admission ([ASPLOS 2022, §§4–6](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+Linux documents production profiling, profile merging and AutoFDO rebuilding
+([kernel documentation, accessed 2026](https://docs.kernel.org/dev-tools/autofdo.html)).
+BOLT optimizes linked `vmlinux`, updates code metadata including ORC unwind
+information, and requires repackaging/rebuilding the boot image
+([LLVM documentation, accessed 2026](https://github.com/llvm/llvm-project/blob/main/bolt/docs/OptimizingLinux.md)).
+Online commodity-kernel optimization and strong native offline optimization both
+exist. The delta is **a complete automatically compiled Linux closure with fixed
+function/type authority and safe publication/retirement**; PGO alone should not
+define the paper. Code-layout optimization does not migrate data layouts.
 
-**Needs.** Profiling, preserved LLVM IR, standard LLVM optimization, stock BPF
-codegen/verifier/JIT, and epoch publication. No project-specific JIT or code cache.
-Preserve function contracts; profile likelihood is not a valid correctness
-assumption. Discard stale profiles or unprofitable variants.
-An optimized phase must save more execution time than the measured preparation,
-publication, and interference costs. For equal completed work, report total
-elapsed time including those costs, alongside steady-state throughput. A profile
-shift that arrives before break-even should leave the generic version in place.
+**Needs.** Profiling, retained LLVM IR, standard LLVM optimizations, stock BPF
+codegen/verifier/JIT and epoch publication. No project-specific JIT or code cache.
+Preserve contracts: profile likelihood is not a correctness assumption. Confirm
+that the emitted stock-JIT code retains the intended optimization; profile
+metadata alone is not evidence of better native layout. Native BOLT is a baseline,
+not a route to rewriting admitted BPF or replacing the JIT. Discard stale profiles
+and unprofitable variants. For equal work, include profiling, compilation,
+admission, publication and interference costs in total elapsed time. A phase
+shorter than break-even should retain the generic implementation.
 
-**Benefit.** Adapt to workload phases without restarting the application.
-KernInst reported **36.0 s → 33.6 s** Web-client benchmark time and **6.6 μs →
-5.44 μs** per invocation of `tcp_rput_data` and its callees on UltraSPARC Solaris
-([WBT 2001, §6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
-Morpheus reported **2× Router throughput** with high-locality, single-core,
-64-byte traffic. Its Katran worst case took **569 ms** for analysis,
-instrumentation/optimization and map reading, **151 ms** for bytecode generation,
-and **6.1 ms** for injection
-([ASPLOS 2022, §§6.1, 6.3, Table 3](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
-These networking results separate preparation from publication; they do not
-predict BusyBox gains or whole-subsystem admission cost.
-A Meta developer also reported **2% improvement for one production application**
-after kernel BOLT optimization ([LLVM developer report, 2024; not peer reviewed](https://discourse.llvm.org/t/optimizing-the-linux-kernel-with-autofdo-including-thinlto-and-propeller/79108)).
-*One Profile Fits All* reported **8.02% average end-to-end speedup with a pooled
-profile versus 10.03% with application-specific profiles**, across eight data
-center applications on Linux 5.11/LLVM 13.0.0
-([ACM SIGOPS Operating Systems Review 56(1), 2022, §§2.1, 4](https://meugur.github.io/files/one-profile-fits-all-osr-22.pdf)).
-Those are code-layout optimizations, not live data-layout specialization or a
-measurement of online publication. The inference for eBPFOS is to include a
-strong pooled-profile baseline before attributing gains to per-application PGO.
-These measurements do not predict savings after profiling/build/publication costs.
+**Benefit.** Adapt to workload phases without restarting applications. Published
+results show opportunity and preparation costs, not BusyBox/eBPFOS predictions:
 
-**Demonstration.** Alternate small-message and bulk BusyBox pipe phases; collect
-profiles, rebuild the closure, and switch under load without a layout change.
-Compare generic, pooled-profile offline PGO, application-specific offline PGO,
-and online PGO with matched compiler settings. Report end-to-end cycles, pause,
-compiler/admission cost, and break-even phase length; a faster hot loop alone is
-insufficient.
-Charge profiling and background compilation CPU to the result, even when they
-run on a separate core. Test phase lengths both above and below measured
-break-even and retain the unoptimized execution as a control.
+| Prior measurement | Scope |
+|---|---|
+| KernInst: **36.0 → 33.6 s** Web-client benchmark; **6.6 → 5.44 μs** `tcp_rput_data` plus callees | UltraSPARC Solaris online optimization ([WBT 2001, §6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)). |
+| Morpheus: **2× Router throughput**; Katran preparation **569 ms analysis/instrumentation/optimization/map reading + 151 ms bytecode generation**, injection **6.1 ms** | Router: high-locality, single-core, 64-byte traffic; separate Katran worst-case preparation ([ASPLOS 2022, §§6.1, 6.3, Table 3](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)). |
+| Linux BOLT: **2% TAO QPS**, **2.5% RocksDB `db_bench fillseq`** gains on top of PGO; about **30% fewer retired near-taken kernel branches** | Developer measurements; counter reduction differs from application speedup ([Linux Plumbers Conference 2024, slide 14; not a peer-reviewed evaluation](https://lpc.events/event/18/contributions/1921/attachments/1465/3154/BOLT%20for%20Linux%20Kernel%20LPC%202024%20Final.pdf)). |
+| *One Profile Fits All*: **8.02% pooled-profile versus 10.03% application-specific average end-to-end speedup** | Eight data-center applications, Linux 5.11/LLVM 13; code layout, not live publication ([ACM SIGOPS OSR 56(1), 2022, §§2.1, 4](https://meugur.github.io/files/one-profile-fits-all-osr-22.pdf)). |
+
+The pooled-profile result motivates a strong shared baseline before attributing
+gains to application-specific profiles. Steady-state gains exclude online
+preparation/retirement costs unless those are explicitly measured.
+
+**Demonstration.** Alternate small-message/bulk pipe phases. Collect profiles,
+rebuild the complete closure and switch under load without changing layouts.
+Compare generic, pooled-profile offline PGO, application-specific offline PGO and
+online PGO with matched settings. Add fixed variants trained separately for each
+phase as an offline phase-informed control; run them on the opposite phase to
+expose regressions. Measure workload time, cycles, tail latency, text size,
+instruction-cache/branch behavior, pause, compile/admit cost and break-even.
+Charge profiling/background compilation CPU even on separate cores. Test phase
+lengths above/below break-even, with generic execution as a control; include
+old/new text coexistence and retirement costs. Use the closure driver at the
+first milestone. On the minimal BusyBox kernel repeat through actual pipelines
+and include separately booted native PGO/BOLT controls where supported; report
+unsupported configurations. A faster hot loop alone is insufficient.
 
 ## 10. Live kernel data-layout diversification (added)
 
