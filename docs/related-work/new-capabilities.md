@@ -509,8 +509,12 @@ static dependency analysis, including binary rewriting
 ([CCS 2023](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
 KASR restricted executable pages but retained code in memory
 ([RAID 2018](https://arxiv.org/pdf/1802.07062));
-SHARD specialized app/syscall views with a resident hardened fallback
+SHARD specialized app/syscall views with a resident hardened version for potentially
+reachable paths
 ([USENIX Security 2021](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
+Temporal specialization already tightened server syscall access after initialization
+using Seccomp BPF; it did not remove the shared kernel implementations
+([USENIX Security 2020, §5.3](https://www.usenix.org/system/files/sec20-ghavamnia.pdf)).
 The proposed delta is **loading/retiring complete admitted Linux closures with
 state/effect lifetimes**, not demand loading or application restriction itself.
 
@@ -519,13 +523,18 @@ boot, interrupts, errors and cleanup. Across six applications, Cozart found **6�
 statement coverage** with performance benchmarks and **29–73%** with test suites;
 even 100% does not cover
 all syscall arguments/kernel states ([POMACS 2020, §7.4](https://tianyin.github.io/pub/cozart.pdf)).
-Admit every reachable callee before publishing an entry. Demand loading needs a legal
+The loaded set is a conservative supported-input closure, not exactly the functions
+observed in one run. Admit every reachable callee before publishing an entry.
+Demand loading needs a legal
 preparation context and specified failure behavior: an unexpected interrupt cannot
 synchronously enter a sleeping preparation path. Preload those closures. Drain async
 roots and retain task/object/callback/default-view dependencies; task-view removal alone
 cannot retire an object-serving implementation. Distinguish physical removal from
-tenant reachability restrictions. Linux 6.12 packs JIT images in 64-byte chunks;
-backing memory is freed only when the pack becomes empty, so retiring one image may
+tenant reachability restrictions. View omission alone does not revoke authority obtained
+through a passed object's operations, or remove default-view work. Required closures
+span live view, object, callback and runtime dependencies ([design](../design.md)).
+Linux 6.12's `bpf_prog_pack` allocator places small images in 64-byte chunks;
+pack backing memory is freed only when the pack becomes empty, so retiring one image may
 only create reusable space ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/core.c)).
 Use the stock allocator, not a custom cache/compactor.
 
@@ -533,19 +542,27 @@ Use the stock allocator, not a custom cache/compactor.
 `vmlinux` file size **56% LAMP/52% NFS**, with similar HTTPERF/BONNIE++ performance
 on Ubuntu 12.04/Linux 3.2.0-26
 ([NDSS 2013, Table I](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
-SHARD's **181× average exposed-code reduction** excluded hardened fallback code;
+SHARD's **181× average exposed-code reduction** excluded the hardened code version;
 views/tables occupied **78.4–82 MB**, including 8 MB unrestricted text
 ([USENIX Security 2021, §§9–10](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
 Hacksaw removed **45% of module files/30% of kernel-image functions on average** across
 12 Linux images; these counts measure hardware-based reduction, not resident pages
 ([CCS 2023](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
 None measures freed eBPFOS runtime pages.
+Temporal specialization removed **53 versus 35 critical app/syscall pairs** across six
+servers, a **51% increase** over its library-specialization baseline. These are summed
+exclusions from 17 selected critical syscalls, not 53 distinct syscall implementations
+or a memory reduction ([USENIX Security 2020, §6.2, Table 4](https://www.usenix.org/system/files/sec20-ghavamnia.pdf)).
 
 **Demonstration.** On the minimal kernel load a conservative BusyBox/system-service
 union; admit new entries before publication. Prepare a view for another applet needing
 an absent closure; measure preparation/admission-to-publication latency and failed preparation
 without exposing missing calls. Exercise untrained errors/cleanup and preloaded IRQ
 paths; retire while another variant retains shared callees.
+For an access-reduction claim, exercise allowed syscall alternatives and transferred
+objects; test a genuinely prohibited entry separately from a legitimate cold path.
+The latter must be preloaded or admitted before a supported transition can expose it.
+Do not count denying required Linux behavior as successful debloating.
 Compare reachable/retained/resident code, JIT/BTF/ledger memory, physical pages and
 old/new overlap against matched native trimmed Linux. Keep another image in a shared
 JIT pack, retire one, then drain/retire the survivor; report reusable chunks versus
