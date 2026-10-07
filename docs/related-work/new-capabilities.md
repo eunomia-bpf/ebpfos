@@ -25,10 +25,11 @@ unchanged Linux remains the experiment to perform.
 
 ## Constraints that change the claims
 
-- **One layout per type per epoch.** Concurrent code variants may share that
-  layout. Incompatible layouts of the same type cannot coexist per tenant under
-  the present design. Distinct variant-private type identities would require an
-  explicit extension and a safe boundary for shared objects.
+- **One logical type version per epoch.** Code variants share the published
+  version. The design's lazy option may retain tagged old physical representations
+  behind a migration protocol; that temporary coexistence does not permit
+  independent incompatible layouts per tenant. Distinct variant-private type
+  identities require an extension and a safe boundary for shared objects.
 - **Direct calls require a coordinated publication.** Exposing new callees
   before draining old callers permits mixed-version calls; an entry-pointer
   store cannot publish every direct call, callback, and layout atomically.
@@ -114,6 +115,13 @@ Linux's Live Update Orchestrator (LUO) uses Kexec Handover (KHO) to preserve
 selected resources across a whole-kernel kexec, with subsystem handlers saving
 and reconstructing file state and versioned serialization formats
 ([Linux documentation, accessed 2026](https://docs.kernel.org/core-api/liveupdate.html)).
+BullFrog activates a new logical database schema while migrating rows on demand,
+with concurrency control for exactly-once conversion; incompatible front ends
+must switch together
+([SIGMOD 2021, §§2–3](https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf)).
+Logical publication followed by lazy physical migration is therefore a precedent,
+not a new mechanism; kernel aliases, execution contexts and code retirement
+remain additional obligations.
 The distinguishing combination is **automatically compiled unchanged Linux
 implementations, stock admission of their complete closures, and coordinated
 function/type replacement inside the continuing kernel, with preserved state
@@ -133,8 +141,11 @@ unchanged BTF for the wait-queue type does not preserve its address. Refuse
 unresolved interior/encoded pointers. A reverse update must transform current
 state, including work since publication; widening may have no inverse when
 values exceed the old range. Unsupported changes must be refused. Lazy conversion
-additionally needs aliases to agree on one logical type and eventual old-state
-reclamation.
+additionally needs aliases to agree on one logical type, exactly-once conversion
+under contention and eventual old-state reclamation. Every access context must
+support its migration work; a sleeping first-access converter cannot run in an
+interrupt context. Specify post-publication conversion failure separately from
+precommit rollback, preserving work already completed under the new version.
 
 **Benefit.** Preserve descriptors, buffered data and progress during maintenance.
 Bento measured **about 15 ms** filesystem unavailability when adding provenance
@@ -171,6 +182,12 @@ latency and progress during preparation, drain, migration and publication.
 Shared runtime resources may still cause stalls. Two pipe workloads do not
 provide this control when both use the changed type. A synthetic reorder
 supports migration, not a cross-Linux-version claim.
+
+Use eager conversion for the first result. A later lazy-conversion experiment
+should race two accessors to one object, retain untouched cold objects and aliases,
+and inject conversion failure after publication. Report first-access tail latency,
+pause, background completion time and peak/residual memory separately. Immediate
+publication does not establish completed migration or reclaimed old storage.
 
 Include a representation-compatible semantic change as a separate control:
 Linux `f6dd975583bd` moved pipe-buffer mergeability from ops-pointer identity
@@ -221,7 +238,7 @@ updates to constant-dependent machine state.
 relayout transformations; justified invariants and invalidation; semantic
 validation; fixed authority and complete admission. Guards may preserve variant
 semantics but cannot replace static safety admission. Respect mutable options,
-shared descriptors and external aliases. One layout per type means a shared
+shared descriptors and external aliases. One published type version means a shared
 relayout includes every application using that type. Variant-private layouts
 need distinct type identities and a design extension. Preserve source-function
 write provenance through fusion if retaining finer authority than the combined
