@@ -178,12 +178,53 @@ function or outside the closure: `do_wait` (`kernel/exit.c:1724`,
 registration is short-lived, but `struct dentry.d_wait` must stay alive until
 `finish_wait`.
 
+## 5. File descriptors, task work and wake lists
+
+None of these are `const ops` tables; they are pointer/handle stores into
+per-process or per-task storage whose inverse is a lifetime release.
+
+Register/inverse:
+
+* `fd_install` (`fs/file.c`) stores `file` into
+  `files_struct.fdt` -> `struct fdtable.fd[fd]` (`fdtable.fd`, BTF offset 8).
+  Inverse is `fput` (drop the install reference) whose final `__fput`
+  (`fs/file_table.c:515`) runs `fops_put`, `dput`, `mntput`. `fd_install` is
+  documented (`fs/file.c`) as consuming one reference, so install and `fput`
+  are the ledger pair; `alloc_fd` is the separate slot reservation whose
+  inverse is `put_unused_fd` -> `__put_unused_fd` (`fs/file.c:628`), clearing
+  `fdtable.open_fds` (offset 24) and `files_struct.next_fd`.
+* `task_work_add` (`kernel/task_work.c:59`) pushes `work` onto
+  `task_struct.task_works` via `callback_head.next` (offset 0). Its inverse for
+  a not-yet-run item is `task_work_cancel_match`.
+* `fasync_insert_entry` (`fs/fcntl.c:1049`) links a new `struct fasync_struct`
+  onto the `struct fasync_struct *` head (`fapp`, stored at `file.f_owner` /
+  inode `i_fasync`) through `fasync_struct.fa_next` (offset 16) with
+  `rcu_assign_pointer`. Inverse is `fasync_remove_entry` (`fs/fcntl.c:1001`).
+* `wake_q_add` (`kernel/sched/core.c:1112`) chains `task_struct.wake_q`
+  (`wake_q_node.next`, offset 0) onto a **caller-local** `wake_q_head`;
+  `wake_up_q` is the inverse. The head is not a global, so the ledger record
+  must name the caller frame, not an object field.
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `fd_install` | 5 / 7 | 5 / 7 | `fput` (final `__fput`) | 24 / 32 (2 / 2) | 37 / 47 (2 / 2) | `files_struct.fdt` -> `fdtable.fd[]` (8); `.open_fds` (24) | in closure | **yes** — `copy_process` (`kernel/fork.c:2519` install, `:2546` fput), `do_pipe2` (`fs/pipe.c:1047` install, `:1041` fput) |
+| `alloc_fd` | 4 / 5 | 5 / 6 | `put_unused_fd` -> `__put_unused_fd` | 4 / 5 (2 / 2) | 6 / 7 (3 / 3) | `fdtable.open_fds` (24), `files_struct.next_fd` | in closure | **yes** — `__do_pipe_flags` (`fs/pipe.c:1010`), `do_sys_openat2` (`fs/open.c`) |
+| `task_work_add` | 2 / 2 | 6 / 6 | `task_work_cancel_match` | 1 / 1 | 1 / 1 | `task_struct.task_works` -> `callback_head.next` (0) | in closure | no (`uprobe_copy_process`, `__fput_deferred` add; cancel is `unwind_deferred_task_exit`) |
+| `fasync_insert_entry` | 0 / 0 | 1 / 1 | `fasync_remove_entry` | 0 / 0 | 2 / 2 | `fasync_struct *` head -> `fasync_struct.fa_next` (16) | in closure | no cohort roots; closed by the in-closure `fasync_helper`/`fasync_free` path |
+| `wake_q_add` | 0 / 0 | 4 / 4 | `wake_up_q` | 1 / 1 | 9 / 14 | `task_struct.wake_q` -> `wake_q_node.next` (0); head is caller-local | in closure | no cohort roots; the one inverse root is `downgrade_write` (`kernel/locking/rwsem.c:615,1050`) |
+
+`fd_install`/`fput` and `alloc_fd`/`put_unused_fd` are the two fd-family pairs
+demonstrably closed inside single cohort callers. `do_open_execat` /
+`begin_new_exec` / `bprm_execve` install fds in one place and release them in
+`free_bprm` (`fs/exec.c:1387`), which is a different cohort caller; the ledger
+must therefore bind the descriptor and the `struct file` together rather than
+relying on caller identity.
+
 ## Not yet catalogued
 
-Collected but not yet written into tables: fd table / fasync /
-task_work / wake_q, ops-table (`f_op`, `i_op`, `i_fop`, `s_op`, `a_ops`,
-`d_op`, `tty_ops`) install sites, inlined callback stores (`__INIT_WORK` covered
-above; `init_irq_work` shares the work-item mechanism), irq_work, notifiers,
+Collected but not yet written into tables: ops-table (`f_op`, `i_op`,
+`i_fop`, `s_op`, `a_ops`, `d_op`, `tty_ops`) install sites, inlined callback
+stores, irq_work, notifiers,
 IRQ handlers, sysfs/kernfs/kobject, device/class/bus/driver, procfs/debugfs,
 rbtree/maple/xarray/list_lru/dcache, percpu_counter, rhashtable, idr/ida.
 Appendix A records the measured pairs and reachability for those families so the
