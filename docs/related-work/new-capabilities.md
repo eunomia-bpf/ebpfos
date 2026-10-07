@@ -185,6 +185,16 @@ runs. See the [reported scope and raw archive](../idioms/component-switching.md#
 This supports that generated body in that caller context; it adds no
 configured-image function, arbitrary-object migration, reverse migration or
 concurrent switch to the headline.
+Commit `4cb1698d` subsequently adds a generated reverse projection for supported
+additive changes: it copies current retained values back and reports omitted
+additions, rather than restoring a pre-update snapshot. The committed report and
+raw archive record stock admission and **768 matched native/eBPF return/full-state
+pairs**, including 320 valid projections after retained-state mutation and 448
+invalid reverse requests
+([scope and raw archive](../idioms/component-switching.md#remaining-protocol-proof-and-full-experiment)).
+This is a private-allocation prerequisite; discarding meaningful added state
+still requires a semantic argument. It establishes no concurrent publication,
+live-object/root migration, failed-switch rollback or subsystem admission.
 Start with eager migration. The design's optional first-access migration needs
 a separate compiler/runtime protocol: every accessor must select the correct
 physical representation, synchronize conversion, preserve identity/aliases and
@@ -399,6 +409,10 @@ recovery ([SOSP 2003, §§3–4](https://nooks.cs.washington.edu/nooks-sosp.pdf)
 VINO already recorded paired accessor/undo calls in an invocation's transaction;
 its outermost commit freed the undo stack
 ([OSDI 1996, §3.1](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm)).
+SafeDrive also tracked resource/registration updates in compensation stacks,
+released local locks in the failure context, and deferred other cleanup to a
+kernel thread; its API wrappers required manual changes
+([OSDI 2006, §§4–5](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
 Linux livepatch already provides state compatibility/restoration APIs, with
 callbacks responsible for cleanup ([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/system-state.html)).
 Linux devres already associates resources with a device and release function;
@@ -571,6 +585,10 @@ KASR already restricted execution by lifetime phase
 ([RAID 2018, §4](https://arxiv.org/pdf/1802.07062)).
 Compile-time Linux tailoring also predates this proposal
 ([NDSS 2013](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
+Chanet et al. already used whole-system link-time rewriting to remove unused
+Linux syscall handlers and specialize constants, without changing source. Their
+two embedded systems ran statically linked BusyBox/uClibc
+([LCTES 2005, §§3, 5; author-uploaded paper](https://www.researchgate.net/publication/221655229_System-wide_compaction_and_specialization_of_the_linux_kernel)).
 Cozart composed offline application/environment configurations and incrementally
 built kernels when requirements changed
 ([POMACS 4(1), 2020, §§4.4–4.5](https://tianyin.github.io/pub/cozart.pdf)).
@@ -609,6 +627,13 @@ Cozart's six server workloads saved **4,012–4,016 KB** of kernel-binary memory
 and reduced boot time **13.00–13.93%** against Ubuntu 18.10's Linux 4.18.0
 ([POMACS 2020, §5, Table 3](https://tianyin.github.io/pub/cozart.pdf)).
 These static-build savings do not predict a live loader's net memory benefit.
+The BusyBox compaction study reduced post-initialization kernel memory footprint
+**16.1% on i386 Linux 2.4.25 and 16.2% on ARM Linux 2.4.19**, including code and
+static data. Basic-block factoring degraded average LMbench performance
+**4.3% and 1.9%**, respectively; disabling it avoided degradation
+([LCTES 2005, §§5.2, 5.5](https://www.researchgate.net/publication/221655229_System-wide_compaction_and_specialization_of_the_linux_kernel)).
+These results motivate measuring resident memory and workload time separately;
+they are neither current-Linux forecasts nor live loading results.
 
 **Demonstration.** On the minimal kernel, contrast kernel closures for BusyBox
 `cat`, pipe pipelines, and a broader applet suite. Include error/cleanup tests
@@ -616,7 +641,9 @@ and interrupt/system closures. Remove a now-unneeded closure, then add a workloa
 needing it. Report text bytes, admission/first-use delay, remaining executable
 entry reachability, and behavior on paths not observed during training.
 Compare with a statically linked kernel built for the same requirements, as
-well as the generic admitted kernel. Account for JIT text, retained IR/bytecode,
+well as the generic admitted kernel. Static size reduction alone cannot establish
+the benefit of changing application requirements while running.
+Account for JIT text, retained IR/bytecode,
 BTF, ledger/runtime allocations, and overlapping old/new versions; report peak
 and steady-state total memory. A smaller function inventory may still consume
 more memory. Exercise a cold legitimate dependency without retiring another
@@ -887,6 +914,12 @@ recovery, and reconstructing class-specific driver state
 ([OSDI 2004, §§3–4](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
 Transparent recovery of existing Linux implementations is also a precedent;
 safe code replacement alone does not supply that recovery machinery.
+SafeDrive provided per-pointer checking for existing Linux C drivers using
+Deputy annotations, static analysis and inserted runtime checks, then unloaded
+and restarted failed drivers. Its prototype did not restore driver state or
+sessions ([OSDI 2006, §§2–4](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
+Fine-grained language-based Linux containment and compensation-based recovery
+are therefore also precedents.
 LXFI enforced API integrity, but its checked policy violations panicked the
 kernel ([SOSP 2011, §3](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
 That is an integrity-enforcement precedent, not a micro-reboot result.
@@ -921,6 +954,12 @@ network-send CPU utilization increased **28% → 57%** with isolation
 ([OSDI 2004, §5.1](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
 These costs exclude recovery events; preserved throughput does not establish
 negligible CPU overhead or an eBPFOS recovery-cost estimate.
+SafeDrive prevented **44 crashing runs out of 140 fault-injected e1000 runs**;
+**19 malfunctioning runs remained**. Across its six-driver evaluation, reported
+kernel CPU utilization increases were **4–23%**, without noticeable end-to-end
+performance degradation ([OSDI 2006, abstract; §5, Tables 3–6](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
+Its injection occurred before instrumentation, so these results do not establish
+protection against arbitrary post-admission machine-code corruption.
 
 **Demonstration.** First show unsafe function variants rejected before execution.
 Then test allocation failure and an explicit recoverable service error while
