@@ -348,8 +348,8 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Sixteen source functions now have scoped stock admissions through V’s list/union/
-container/bitfield/event-reader closures and U’s scalar/buffer/HChaCha/counter-write closures
+Twenty-one source functions now have scoped stock admissions through V’s list/union/
+container/bitfield/event/tagged-reader closures and U’s scalar/buffer/HChaCha/counter-write/minmax closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 814 member declarations written by multiple source groups,
@@ -380,3 +380,32 @@ writer functions, showing why a partial census cannot freeze a drain set.
 These are nominal declaration users, not proof of all object instances or
 verified pointer access. Raw: `results/m2-call-layout-census-20261007.tar.gz`.
 No additional source admission or concurrent switching proof follows.
+
+## Tagged-reader evidence and switching scope (2026-10-07)
+
+The configured-image closure headline is now 18 after the two private tagged
+readers in V `a80d659b`. The published ELF remains replaced; a replay of the
+archived C++ extractor against the matching saved raw BTF and linked IR
+reproduces the selected source bitcode, graph and fixture declarations byte
+for byte. A fresh canonical four-vCPU stock load retains all six program bodies,
+and the separate native/eBPF logs match 64 cases. The audit is in
+`results/m2-tagged-source-join-20261007.tar.gz`; this is a selected-input
+correction, not validation of the rest of the changed ELF.
+
+These admissions concern nonescaping private, read-only tagged producers.
+They supply no proof of concurrent publication, RCU/reference acquisition or
+reclamation, pointer escape tracking, complete layout-user drain or migration
+of live references. The candidate subsystem envelopes still have six scoped
+admitted members each, and no complete subsystem or concurrent switching proof.
+
+## Coalesced writes and switching scope (2026-10-07)
+
+U `01dadd73` adds two min/max roots and their shared callee: the scoped
+headline becomes 21/21,462. The original extraction from matching saved IR
+is byte-identical, with matching raw-BTF declarations; all four final bodies
+pass a fresh canonical four-vCPU stock load. Separate native/eBPF runs match
+1,024 cases, each with eight full source-state updates and returns. Raw:
+`results/m2-minmax-join-20261007.tar.gz`. This preserves private source layout
+and intact coalesced stores; it proves neither authority over live shared
+fields nor ownership transfer, layout migration or publication. Complete
+subsystem and concurrent switching proofs remain zero.

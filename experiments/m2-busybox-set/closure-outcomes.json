@@ -310,6 +310,96 @@
         "verifier_sha256_at_run": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
         "note": "Source/admission uses canonical image; separate producer execution testbed differs."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "folio_anon_vma",
+        "folio_mapping"
+      ],
+      "admitted_source_functions": [
+        "folio_anon_vma",
+        "folio_mapping"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "tagged_closure_driver",
+      "verified_program_functions": [
+        "__ebpfos_pointer_offset_index",
+        "anon_fixture",
+        "folio_anon_vma",
+        "folio_mapping",
+        "mapping_fixture",
+        "tagged_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Private read-only tagged mapping leaves: whole nonescaping folio, aligned persistent fixture targets, complete direct-call closure; no shared publication or standalone public export proof.",
+      "paired_cases": 64,
+      "paired_cases_per_function_index": {
+        "0": 32,
+        "1": 32
+      },
+      "differences": 0,
+      "source_evidence": "results/v-tagged-complete-btf-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-tagged-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "290806d9d0fe4c0cb66939186cdfd29a8f96a84b50eb5c695e00c7366a823c01",
+          "types.h": "b5a5c40fd1e84b49c63e5a06c1c35d84435c858b749638ae21d7784e15d5add4",
+          "source-closure.tsv": "a4bad9874544f48f75649599c66bfe36b92333014e61ca4d5fdb793184bf68ae"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
+        "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "minmax_running_max",
+        "minmax_running_min",
+        "minmax_subwin_update"
+      ],
+      "admitted_source_functions": [
+        "minmax_running_max",
+        "minmax_running_min",
+        "minmax_subwin_update"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "minmax_running_max",
+        "minmax_running_min",
+        "minmax_subwin_update",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "minmax_running_max",
+        "minmax_running_min"
+      ],
+      "paired_cases_per_function_index": {
+        "0": 512,
+        "1": 512
+      },
+      "differences": 0,
+      "source_evidence": "results/m2-minmax-source-evidence-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-minmax-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": ".build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-minmax-closures-20261007.tar.gz:final/",
+        "canonical_load_separate": true
+      }
     }
   ]
 }

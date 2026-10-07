@@ -59,8 +59,13 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inl
     source,source_edges=graph(source_graph)
     final,final_edges=graph(final_graph)
     roots=set(summary['functions'])
+    tested=summary.get('tested_functions',summary['functions'])
+    if not tested or len(set(tested))!=len(tested) or not set(tested)<=roots:
+        raise ValueError('invalid tested source roots')
     if not roots or not roots<=source:
         raise ValueError('measured roots absent from source graph')
+    if set().union(*(reachable(source_edges,name) for name in tested))!=source:
+        raise ValueError('tested roots omit a source closure body')
     if any(summary[key]!=len(roots) for key in ['compiled','admitted','running']):
         raise ValueError('incomplete source selection')
     external=summary.get('external_source_dependencies',summary.get('external_source_implementations'))
@@ -72,7 +77,7 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inl
     native,bpf=cases(native_log),cases(bpf_log)
     if len(native)!=summary['cases'] or native!=bpf:
         raise ValueError('missing/different paired KVM cases')
-    if {function for function,_ in native}!=set(range(len(roots))):
+    if {function for function,_ in native}!=set(range(len(tested))):
         raise ValueError('paired inputs omit a measured root')
     native_states,bpf_states=cases(native_log,'STATE',16),cases(bpf_log,'STATE',16)
     if native_states or bpf_states or summary.get('state_rows'):
@@ -104,14 +109,24 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inl
             'inlined_source_functions':sorted(source & embedded),
             'scope':summary.get('scope','Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.'),
             'paired_cases':len(native),
+            'tested_source_functions':tested,
             'paired_cases_per_function_index':{str(index):sum(function==index for function,_ in native)
-                                               for index in range(len(roots))},
+                                               for index in range(len(tested))},
             'differences':0})
         if native_states:
             accepted[-1].update({'state_rows':len(native_states),'state_words_per_row':width,
                                  'state_differences':0})
     if not accepted: raise ValueError('no verified program recorded')
     return accepted
+
+
+def source_btf_matches(identities,manifest):
+    # A fresh raw-BTF extraction must match that input, even if an ELF also matches.
+    if manifest['btf'] in identities:
+        if identities[manifest['btf']]!=manifest['btf_sha256']:
+            raise ValueError('source evidence does not match canonical raw BTF')
+        return True
+    return identities.get(manifest['vmlinux'])==manifest['vmlinux_sha256']
 
 
 def main():
@@ -127,14 +142,25 @@ def main():
                    help='retain previous independent component admissions without combining programs')
     p.add_argument('--cpu-marker',default='V_CPUS=4')
     p.add_argument('--completion-marker',default='V_CLOSURE_RC=0')
+    p.add_argument('--source-btf-recheck',type=Path,
+                   help='replay archived C++ extraction using saved raw BTF when source ELF differs')
     args=p.parse_args(); manifest,_=selection()
     selected=['source-closure.tsv','final-closure.tsv','summary.json','native-kvm.log',
               'bpf-kvm.log','input-identities.json','closure.o','test-image-source.json']
     inputs=archived_inputs(args.archive,selected,'summary.json')
     identities=json.loads(inputs['input-identities.json'])
-    for key in ['ir','vmlinux','image','config']:
+    for key in ['ir','image','config']:
         if identities[manifest[key]]!=manifest[key+'_sha256']:
             raise ValueError('source evidence does not match canonical '+key)
+    source_recheck=None
+    if not source_btf_matches(identities,manifest):
+        if not args.source_btf_recheck:
+            raise ValueError('source evidence does not match canonical vmlinux; saved-BTF projection recheck required')
+        from source_btf_recheck import recheck
+        projection=archived_inputs(args.archive,
+            ['commands.json','closure_tool.cpp','closure.bc','types.h','source-closure.tsv'],'summary.json')
+        source_recheck=recheck(manifest,projection,args.source_btf_recheck)
+        source_recheck['observed_source_vmlinux_sha256']=identities.get(manifest['vmlinux'])
     names=['canonical.json','closure.o','load-kvm.log','verified-bodies.json']
     loaded=archived_inputs(args.canonical_load_archive,names,'canonical.json') if args.canonical_load_archive else {
         name:(args.canonical_load/name).read_bytes() for name in names}
@@ -157,6 +183,8 @@ def main():
             'canonical_admission_evidence':str(args.canonical_load_archive) if args.canonical_load_archive else
                 'results/'+args.canonical_load.name+'.tar.gz',
             'execution_verifier':json.loads(inputs['test-image-source.json'])})
+        if source_recheck:
+            result['source_btf_recheck']=source_recheck
     output={'canonical_cohort':manifest['cohort'],'execution_form':'component_closure','results':results}
     if args.merge_existing:
         previous=json.loads(args.merge_existing.read_text())

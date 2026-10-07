@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reject observed accounting hazards: probes, missing edges and partial logs."""
 import unittest
-from closure_evidence import join
+from closure_evidence import join, source_btf_matches
 from closure_analysis import analyze
 
 SOURCE='caller\tcallee\tkind\nroot\t\tdefinition\nroot\tleaf\tdirect\nleaf\t\tdefinition\n'
@@ -81,6 +81,27 @@ class Evidence(unittest.TestCase):
         summary={**SUMMARY,'functions':['root','leaf'],'compiled':2,'admitted':2,'running':2}
         with self.assertRaisesRegex(ValueError,'omit a measured root'):
             join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,LOG,summary)
+
+    def test_selected_callee_is_verified_with_explicit_tested_roots(self):
+        summary={**SUMMARY,'functions':['root','leaf'],'tested_functions':['root'],
+                 'compiled':2,'admitted':2,'running':2}
+        result=join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,LOG,summary)
+        self.assertEqual(result[0]['admitted_source_functions'],['leaf','root'])
+        self.assertEqual(result[0]['tested_source_functions'],['root'])
+        for tested in [[],['unknown'],['root','root'],['root','leaf'],['leaf']]:
+            with self.assertRaises(ValueError):
+                join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,LOG,
+                     {**summary,'tested_functions':tested})
+        with self.assertRaises(ValueError):
+            join(SOURCE,FINAL,{'entry':['entry','root']},LOG,LOG,summary)
+
+    def test_raw_btf_identity_cannot_fall_back_to_matching_elf(self):
+        manifest={'btf':'saved.btf','btf_sha256':'raw','vmlinux':'elf','vmlinux_sha256':'elfhash'}
+        self.assertTrue(source_btf_matches({'saved.btf':'raw','elf':'replaced'},manifest))
+        self.assertTrue(source_btf_matches({'elf':'elfhash'},manifest))
+        self.assertFalse(source_btf_matches({'elf':'replaced'},manifest))
+        with self.assertRaisesRegex(ValueError,'raw BTF'):
+            source_btf_matches({'saved.btf':'wrong','elf':'elfhash'},manifest)
 
     def test_full_poststate_keeps_high_bits_and_requires_every_case(self):
         log=LOG+'STATE 0 0 8000000000000001 ffffffffffffffff\nSTATE 0 1 0000000000000003 0000000000000000\n'

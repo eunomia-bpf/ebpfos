@@ -82,6 +82,13 @@ audit control. `--canonical-load-archive` consumes completed compressed
 admission logs, and `--merge-existing` retains separate program results
 without inferring a caller from independently admitted callees.
 
+For a recorded pilot whose source ELF was replaced, the evidence join can use
+`--source-btf-recheck DIR`. The archived C++ extractor is rebuilt and replayed
+on the saved matching IR/raw BTF; selected source bitcode, graph and fixture
+declarations must match the producer's artifacts byte for byte. Changed
+declarations or source bodies cannot be counted. This scoped correction leaves
+the changed ELF untrusted and supplies no admission for untested callers.
+
 ## Source-BTF access census
 
 `field_census.cpp` reads original LLVM IR and source BTF (raw or ELF) through libbpf C.

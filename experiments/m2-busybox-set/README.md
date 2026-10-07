@@ -43,6 +43,14 @@ Python scripts orchestrate and report:
 - `closure_evidence.py` joins original/final graphs, actual verified-program
   bodies and paired four-vCPU guest logs. It excludes absent bodies and native
   dependencies; repeated controls are not additional source functions.
+  Explicit tested roots must reach every selected source body; shared callees
+  are checked in the same program and counted once. Fresh saved raw-BTF inputs
+  must match the published pin, even when an ELF identity is also present.
+  When a replaced source ELF blocks that join, `--source-btf-recheck DIR`
+  replays the archived C++ extractor against saved matching IR/raw BTF. It
+  requires byte-identical selected bitcode, graph and fixture declarations;
+  it does not validate or re-pin the rest of that ELF. The Python helper
+  only invokes LLVM/C++ and compares recorded artifacts.
 - `load-closure.py` replays an exact recorded object on the canonical guest.
   Admission alone is not execution: this CONFIG_NET=n image lacks syscall
   test-run support, so paired execution uses separately identified test images.
