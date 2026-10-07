@@ -360,7 +360,7 @@ public:
     VectorState vectors(builder,function,decoder);
     for (unsigned index=0;index<registers.size();++index) {
       registers[index]=builder.CreateAlloca(builder.getInt64Ty());
-      Value *unknown=builder.CreateFreeze(PoisonValue::get(builder.getInt64Ty()),"unbound.register");
+      Value *unknown=builder.CreateFreeze(PoisonValue::get(builder.getInt64Ty()),"unbound.register."+Twine(index));
       builder.CreateStore(unknown,registers[index]);
       for (unsigned part=0;part<4;++part) {
         unsigned bits=part==3?32:part==2?16:8;
@@ -451,7 +451,13 @@ public:
         const auto &desc=decoder.opcodes->get(inst.getOpcode());
         bool stringMove=opcode=="MOVSB" || opcode=="MOVSW" || opcode=="MOVSL" || opcode=="MOVSQ";
         bool stringStore=opcode=="STOSB" || opcode=="STOSW" || opcode=="STOSL" || opcode=="STOSQ";
-        if (inst.getFlags() && (!(stringMove || stringStore) || inst.getFlags()!=decoder.repeatPrefix))
+        // MC records operand-size overrides separately even when the typed
+        // opcode already represents them (including VEX MOVD). Address-size,
+        // LOCK and other semantic prefixes must still be handled explicitly.
+        unsigned prefixes=inst.getFlags();
+        if (opcode.contains("16") || opcode=="NOOPW" || opcode=="MOVSW" || opcode=="STOSW" || opcode.starts_with("V"))
+          prefixes&=~decoder.operandSizePrefix;
+        if (prefixes && (!(stringMove || stringStore) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
         if (opcode=="CLD" || opcode=="STD") {flag(5,builder.getInt1(opcode=="STD"));continue;}
         if (stringMove || stringStore) {
@@ -461,7 +467,7 @@ public:
                              !inst.getOperand(2).isReg() || inst.getOperand(2).getReg())))
             return fail("string instruction needs a 64-bit flat address context");
           unsigned bytes=opcode.ends_with("B")?1:opcode.ends_with("W")?2:opcode.ends_with("L")?4:8;
-          bool repeat=inst.getFlags()==decoder.repeatPrefix;
+          bool repeat=prefixes==decoder.repeatPrefix;
           BasicBlock *loop=nullptr,*next=nullptr;
           if (repeat) {
             loop=BasicBlock::Create(function.getContext(),"rep.test",&function);
@@ -701,11 +707,32 @@ public:
           if (isInstructionTriviallyDead(&inst)) {inst.eraseFromParent();deleted=true;}
         } else if (inst.use_empty()) {inst.eraseFromParent();deleted=true;}
     } while (deleted);
+    // Partial-register updates can leave pure SSA cycles for unused wider
+    // aliases. Mark from effects and every terminator, then delete dead
+    // cycles without choosing a frozen value or changing the source CFG.
+    SmallPtrSet<Instruction *,32> live;
+    SmallVector<Instruction *> worklist,dead;
+    auto mark=[&](Instruction *instruction) {
+      if (live.insert(instruction).second) worklist.push_back(instruction);
+    };
+    for (auto &block:function) for (auto &instruction:block)
+      if (instruction.isTerminator() || instruction.mayHaveSideEffects()) mark(&instruction);
+    for (auto &direction:returnDirections)
+      if (auto *instruction=dyn_cast_or_null<Instruction>(direction)) mark(instruction);
+    while (!worklist.empty()) {
+      auto *instruction=worklist.pop_back_val();
+      for (auto &operand:instruction->operands())
+        if (auto *dependency=dyn_cast<Instruction>(operand.get())) mark(dependency);
+    }
+    for (auto &block:function) for (auto &instruction:block)
+      if (!live.count(&instruction)) dead.push_back(&instruction);
+    for (auto *instruction:dead) instruction->dropAllReferences();
+    for (auto *instruction:dead) instruction->eraseFromParent();
     for (auto &block:function) for (auto &inst:block)
       if (isa<FreezeInst>(inst) && !inst.use_empty())
         return fail(inst.getName().starts_with("undefined.flag")?
             "function uses architecturally undefined flags":
-            "function reads incoming state not bound by its caller ABI");
+            Twine("function reads incoming state not bound by its caller ABI: ")+inst.getName());
     for (auto &direction:returnDirections) {
       auto *constant=dyn_cast_or_null<ConstantInt>(direction);
       if (!constant || !constant->isZero()) return fail("C ABI return does not restore the direction flag");

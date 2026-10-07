@@ -130,3 +130,18 @@ effects and leaves unknown/multiple-exit loops unchanged. The soundness
 argument and observed pointer-loop failure are in
 [constant-loop-counts.md](../../docs/idioms/constant-loop-counts.md).
 The compiler diagnostic is `python3 tools/componentizer/idioms/test_constant_loop_counts.py`.
+
+`--pilot blake --blake-symbol blake2s_compress_avx512` selects the other original
+ELF body. It uses the same private state/input fixtures and independent test
+review. The runner preserves native diagnostics even when BPF code generation
+fails, and never executes a stale object from that failure. The current KVM
+CPU rejects the original AVX512 oracle with an illegal instruction; this run
+is not qualified as a same-function differential result or admission.
+
+AVX/EVEX vector writes zero upper register lanes; the opcode emitter models
+rotations, byte extension, extraction, permutation indices and immediate
+ternary truth tables with scalar IR. Instruction definitions follow Intel's
+[instruction-set reference](https://www.intel.com/content/dam/develop/external/us/en/documents/319433-024-697869.pdf),
+including VPERMI2D (section 5-590) and VPTERNLOGD (section 5-883). Host EVEX
+checks compare the emitted IR to bounded mathematics; native AVX2 fixtures
+additionally check overlapping register writes and VZEROUPPER effects.

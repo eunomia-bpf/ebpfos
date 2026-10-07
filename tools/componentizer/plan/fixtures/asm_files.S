@@ -335,3 +335,96 @@ vector_unaligned_fact:
  movdqu %xmm0,(%rsi)
  ret
 .size vector_unaligned_fact,.-vector_unaligned_fact
+
+.globl avx_aliases
+.type avx_aliases,@function
+avx_aliases:
+ cmpl $7,%ecx
+ vmovdqu (%rdi),%ymm0
+ movd %ecx,%xmm0
+ vmovdqu %ymm0,(%rdx)
+ vmovd %ecx,%xmm0
+ vmovdqu %ymm0,32(%rdx)
+ vmovdqu (%rsi),%ymm1
+ vextracti128 $1,%ymm1,%xmm0
+ vmovdqu %ymm0,96(%rdx)
+ vzeroupper
+ vmovdqu %ymm1,64(%rdx)
+ je .Lavx_equal
+ mov $0,%eax
+ ret
+.Lavx_equal:
+ mov $1,%eax
+ ret
+.size avx_aliases,.-avx_aliases
+
+.globl evex_permute
+.type evex_permute,@function
+evex_permute:
+ vmovdqu (%rdi),%ymm6
+ vmovdqu (%rsi),%ymm7
+ vmovdqu (%rdx),%ymm8
+ vpermi2d %ymm7,%ymm6,%ymm8
+ vmovdqu %ymm8,(%rcx)
+ ret
+.size evex_permute,.-evex_permute
+
+.macro truth_case name,imm
+.globl \name
+.type \name,@function
+\name:
+ vmovdqu (%rdi),%ymm0
+ vmovdqu (%rsi),%xmm1
+ vmovdqu (%rdx),%xmm2
+ vpternlogd $\imm,%xmm2,%xmm1,%xmm0
+ vmovdqu %ymm0,(%rcx)
+ ret
+.size \name,.-\name
+.endm
+truth_case ternary_zero,0
+truth_case ternary_one,255
+truth_case ternary_xor,150
+truth_case ternary_select,202
+
+.globl evex_rotate_extend
+.type evex_rotate_extend,@function
+evex_rotate_extend:
+ vpmovzxbd (%rdi),%ymm0
+ vprord $0,%xmm0,%xmm1
+ vmovdqu %ymm1,(%rsi)
+ vprord $255,%xmm0,%xmm1
+ vmovdqu %ymm1,32(%rsi)
+ vmovdqu %ymm0,64(%rsi)
+ ret
+.size evex_rotate_extend,.-evex_rotate_extend
+.globl rep_word_copy
+.type rep_word_copy,@function
+rep_word_copy:
+ movq %rdi,%r9
+ movq %rdx,%rcx
+ rep movsw
+ movq %r9,%rax
+ ret
+.size rep_word_copy,.-rep_word_copy
+.globl locked_add
+.type locked_add,@function
+locked_add:
+ lock addq $1,(%rdi)
+ ret
+.size locked_add,.-locked_add
+.globl address_override
+.type address_override,@function
+address_override:
+ addr32 rep movsb
+ ret
+.size address_override,.-address_override
+.globl dead_partial_loop
+.type dead_partial_loop,@function
+dead_partial_loop:
+ mov $4,%cl
+.Ldead_partial_loop:
+ dec %cl
+ jne .Ldead_partial_loop
+ mov %edi,%eax
+ ret
+.size dead_partial_loop,.-dead_partial_loop

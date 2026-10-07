@@ -1,6 +1,63 @@
 # File assembly compilation
 
-**Latest batch: the real `blake2s_compress_ssse3` assembly body is admitted
+**Latest compiler batch: `blake2s_compress_avx512` now has a complete lifted
+IR body, but remains unadmitted.** AVX moves, byte-to-dword extension, packed
+arithmetic, dword rotation, extraction, two-table permutation and ternary
+Boolean operations use scalar IR lanes. VEX/EVEX writes clear upper lanes;
+legacy SSE writes retain them. Operand-size prefixes already represented by
+the MC opcode are consumed; address-size and LOCK remain unsupported. The
+lifter also removes unused SSA cycles from partial-register updates without
+changing control flow or selecting unknown register values. Eleven compiler
+diagnostics pass, including native AVX2 overlap/zeroing checks, REP word
+copies, live-unknown rejection and bounded mathematical EVEX tests.
+
+Two limitations are recorded in `results/p-asm-blake-avx-20261007/`:
+
+- LLVM BPF code generation exceeds the stock 512-byte stack limit for the
+  scalar permutation body. The limit is unchanged. Register allocation and
+  constant-table/permutation optimization remain compiler work.
+- The separate original AVX512 assembly oracle exits with `Illegal instruction`
+  (status 132) in the canonical four-CPU KVM guest. This CPU exposes AVX2 and
+  lacks AVX512. A same-function native/eBPF differential batch therefore cannot
+  complete on this CPU. The original caller's CPU-feature predicates and P7
+  FPU/preemption context remain part of its call contract; the unconditional
+  private AVX fixture is not credited as a valid native entry.
+
+Native code generated from the lifted IR executes in KVM and agrees with the
+independent compression review on 1,024 cases. This checks the mathematical
+instruction/CFG model, **not same-function native equivalence or BPF execution**.
+No AVX admission or differential result is claimed. Prefix, live-state and
+stack controls are retained separately under `results/p-asm-blake-avx-*-control-20261007/`.
+The SSE control is rerun after these shared emitter changes in
+`results/p-asm-blake-sse-regression-20261007/`: 1,024 native/eBPF KVM pairs,
+zero differences, retained source-body records and canonical stock admission.
+It is a repeated control, not additional coverage.
+
+The emitted original source graph now contains seven added assembly bodies.
+Using the committed M2 ledger at `fdaef268` and the four successful assembly
+admissions, the **lane-local** barriers are:
+
+| First structural barrier | Original graph | With seven assembly definitions |
+| --- | ---: | ---: |
+| No root IR body | 497 | 490 |
+| Closure reaches unavailable body | 13,767 | 13,762 |
+| Closure reaches unresolved indirect call | 1,271 | 1,271 |
+| Closed direct graph, unverified | 5,848 | 5,856 |
+| Confirmed closure-complete | 79 | **83** |
+
+This batch releases **three additional existing functions** from unavailable
+bodies: `blake2s_compress`, `blake2s_update` and `blake2s_final`. Each next reaches
+**closed direct graph, unverified** in this original-graph join; admission of
+both assembly branches and the original FPU/context/memory closure remains.
+Most of the 355 original roots also reach other unavailable bodies. Across
+all lane batches, five callers have made this transition, including the two
+page/copy callers below. The headline is **83/21,462 (0.3867%)** in this
+snapshot, with zero AVX admissions. Concurrent M2 commit `fdaef268` qualifies
+the SSE assembly root and two ALPS roots; it does not admit these three C
+callers. The emitted original-graph join and committed ledger snapshot are
+retained in the raw run; the shared report is not overwritten.
+
+**Completed SSE batch: the real `blake2s_compress_ssse3` assembly body is admitted
 and executed as a BPF subprogram.** Local read-only ELF sections become shared
 LLVM constants. SSE moves, packed integer arithmetic, shifts, unpacking and
 byte/dword shuffles become scalar IR over overlapping vector-register state;
@@ -239,7 +296,7 @@ failures and requirements are:
 | --- | --- |
 | `copy_mc_enhanced_fast_string` (8,643 original closures) | Exception type/data 14 and recovery PC; faultable source/destination authority and machine-check context. REP MOVSB itself now has an IR loop meaning. No admission or caller improvement. |
 | `memcpy` / `memset` / `memmove` | Configured alternative selection and C tail-transfer lowering are implemented; these families are not fully compiled. Pointer-byte comparisons/alignment, memory bounds, remaining register ABIs and whole-closure admission remain. REP MOVS/STOS use IR loops. Intrinsic callers remain separate obligations. |
-| `blake2s_compress_avx512` / `blake2s_compress_ssse3` (355 original closures each) | Local read-only ELF constants are LLVM globals and the SSE body is admitted in its private fixture. AVX/EVEX vector opcode semantics remain open; the current KVM CPU lacks AVX512 for a same-function native oracle. |
+| `blake2s_compress_avx512` / `blake2s_compress_ssse3` (355 original closures each) | Local read-only ELF constants are LLVM globals and the SSE body is admitted in its private fixture. Both bodies lift; SSE is admitted in its private fixture. AVX scalar register pressure exceeds the stock BPF stack limit, and the current KVM CPU lacks AVX512 for a same-function native oracle. |
 | `csum_partial_copy_generic` | Exception type/data 3 at PC 80 to fixup PC 460; faultable memory authority, carry/rotate opcodes and prefetch semantics remain. |
 | `copy_to_nontemporal` | Exception type/data 3 at PC 16; non-temporal stores, SFENCE and fault recovery semantics remain. |
 | `rdmsr_safe_regs` / `wrmsr_safe_regs` | Exception type/data 1 at PC 34; per-opcode RDMSR/WRMSR authority and execution context remain. |

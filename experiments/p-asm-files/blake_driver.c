@@ -3,7 +3,10 @@
 #include <stdio.h>
 #endif
 #define SEC(name) __attribute__((section(name),used))
-extern void blake2s_compress_ssse3(void *,const void *,unsigned long,unsigned int) __attribute__((noinline));
+#ifndef BLAKE_SYMBOL
+#define BLAKE_SYMBOL blake2s_compress_ssse3
+#endif
+extern void BLAKE_SYMBOL(void *,const void *,unsigned long,unsigned int) __attribute__((noinline));
 struct request {unsigned int function,seed;};
 struct answer {int result;unsigned int untouched;unsigned long values[48];};
 volatile struct answer closure_answer SEC(".bss.answer");
@@ -23,7 +26,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
   state.fields[11]=(seed&2)?0xffffffffU:0;
   unsigned int choice=(seed>>2)&3;
   unsigned int inc=choice==0?0:choice==1?1:choice==2?64:0xffffffffU;
-  blake2s_compress_ssse3(&state,source.bytes,1+(seed&3),inc);
+  BLAKE_SYMBOL(&state,source.bytes,1+(seed&3),inc);
   closure_answer.result=0;closure_answer.untouched=0;
 #pragma clang loop unroll(disable)
   for (unsigned int i=0;i<16;++i) closure_answer.values[i]=state.words[i];

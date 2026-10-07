@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--object', type=Path, required=True)
     parser.add_argument('--set-object', type=Path)
     parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake'),default='weights')
+    parser.add_argument('--blake-symbol',choices=('blake2s_compress_ssse3','blake2s_compress_avx512'),default='blake2s_compress_ssse3')
     parser.add_argument('--diagnose-native-lift',action='store_true',
                         help='also run LLVM-native output as an instruction-semantics diagnostic')
     parser.add_argument('--canonical', type=Path, required=True)
@@ -43,10 +44,11 @@ def main():
     page=args.pilot=='page'
     strings=args.pilot in ('strings','page')
     feature_options=['--features',args.canonical/'feature-bits.tsv'] if strings else []
-    functions={'blake2s_compress_ssse3'} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
+    functions={args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
     driver=HERE/('blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
-    (build/'selection.txt').write_text('blake2s_compress_ssse3\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
-    command('driver', ['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',driver,'-o',build/'driver.bc'])
+    (build/'selection.txt').write_text(args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
+    driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else []
+    command('driver', ['clang-18','-target','bpf','-O2','-g',*driver_options,'-emit-llvm','-c',driver,'-o',build/'driver.bc'])
     command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
     if memory or (strings and not page):
         if not args.set_object: raise ValueError('--set-object required for memory pilot')
@@ -64,8 +66,15 @@ def main():
         ROOT/'tools/componentizer/component_link/subprograms.cpp','-o',build/'subprograms.so'])
     command('subprograms',['opt-18','-load-pass-plugin='+str(build/'subprograms.so'),
         '-passes=ebpfos-component-subprograms,verify',build/'final.bc','-o',build/'final.bc'])
-    command('codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'final.bc','-o',build/'closure.o'])
-    command('native-driver', ['clang-18','-O2','-g','-DNATIVE_ORACLE','-c',driver,'-o',build/'native-driver.o'])
+    codegen_error=None
+    try:
+        command('codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'final.bc','-o',build/'closure.o'])
+    except subprocess.CalledProcessError as failure:
+        # Retain native diagnostics even when the BPF backend fails. Never
+        # execute or count a stale/partial object from the failed codegen.
+        codegen_error=failure
+    (run/'compile-status.json').write_text(json.dumps({'bpf_codegen':codegen_error is None},indent=2)+'\n')
+    command('native-driver', ['clang-18','-O2','-g','-DNATIVE_ORACLE',*driver_options,'-c',driver,'-o',build/'native-driver.o'])
     native_objects=[args.object]
     if memory:
         # Expose local ELF symbols for the oracle; instruction bytes unchanged.
@@ -89,7 +98,7 @@ def main():
         command('native-lift-link',['clang-18','-static',build/'native-driver.o',build/'lifted-native.o','-o',build/'lifted-oracle'])
     command('runner', ['clang++-18' if strings or blake else 'clang-18','-O2','-static',*(['-DASM_ANSWER_WORDS=48'] if blake else []),*(['-DWRITE_BITMAP_DRIVER'] if memory else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'string_runner.cpp' if strings or blake else ROOT/'experiments/u-imports/write_closure_runner.c',
         args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
-    for name in ('closure.o','lifted.bc','final.bc','selection.txt'):
+    for name in ('lifted.bc','final.bc','selection.txt',*(['closure.o'] if codegen_error is None else [])):
         shutil.copy2(build/name,run/name)
 
     def guest(mode, image):
@@ -158,13 +167,25 @@ while true; do /bin/busybox sleep 60; done
             (run/(mode+'-bodies.json')).write_text(json.dumps(sorted(bodies),indent=2)+'\n')
         return [line.strip() for line in execution.splitlines() if line.startswith('CASE ')]
 
-    native=guest('native',args.canonical/'image.bzImage')
+    diagnostic=None
     if args.diagnose_native_lift:
         diagnostic=guest('lifted-native',args.canonical/'image.bzImage')
+        if blake:
+            from blake_review import expected_case
+            for line in diagnostic:
+                _,function,seed,result,untouched,*values=line.split()
+                assert list(map(int,values))==expected_case(int(seed)+int(function)*512)
+                assert int(result)==int(untouched)==0
+            assert len(diagnostic)==1024
+            (run/'native-lift-numeric-review.json').write_text(json.dumps({
+                'cases':1024,'differences':0,'execution':'LLVM-native IR in KVM; not eBPF or same-function native differential evidence'},indent=2)+'\n')
+    native=guest('native',args.canonical/'image.bzImage')
+    if diagnostic is not None:
         if len(native)!=1024 or native!=diagnostic:
             raise RuntimeError('LLVM-native lifted-code diagnostic differs from the assembly oracle')
         (run/'native-lift-diagnostic.json').write_text(json.dumps({
             'paired_cases':1024,'differences':0,'execution':'native machine code in KVM; not eBPF admission'},indent=2)+'\n')
+    if codegen_error is not None: raise codegen_error
     bpf=guest('bpf',args.test_image)
     if len(native)!=1024 or native!=bpf:
         raise RuntimeError('native/lifted result mismatch; raw guest logs retained')

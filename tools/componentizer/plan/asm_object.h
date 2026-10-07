@@ -25,6 +25,7 @@ public:
   std::unique_ptr<MCInstrInfo> opcodes;
   std::unique_ptr<MCInstrAnalysis> analysis;
   unsigned repeatPrefix=0;
+  unsigned operandSizePrefix=0;
   ObjectDecoder() {
     InitializeAllTargetInfos(); InitializeAllTargetMCs();
     InitializeAllDisassemblers();
@@ -46,6 +47,10 @@ public:
     if (!decode(repMovs,0,prototype,size) || opcodes->getName(prototype.getOpcode())!="MOVSB" || !prototype.getFlags())
       report_fatal_error("missing x86 REP decoding");
     repeatPrefix=prototype.getFlags();
+    const uint8_t wordMove[]={0x66,0xb8,0x00,0x00};
+    if (!decode(wordMove,0,prototype,size) || opcodes->getName(prototype.getOpcode())!="MOV16ri" || !prototype.getFlags())
+      report_fatal_error("missing x86 operand-size decoding");
+    operandSizePrefix=prototype.getFlags();
   }
   bool decode(ArrayRef<uint8_t> bytes, uint64_t address, MCInst &inst,
               uint64_t &size) {

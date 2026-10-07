@@ -94,17 +94,17 @@ class AssemblyFiles(unittest.TestCase):
 
     def test_rep_strings_preserve_byte_order_and_direction(self):
         self.lift('declare ptr @rep_copy(ptr,ptr,i64)\ndeclare ptr @rep_set(ptr,i32,i64)\n'
-                  'declare ptr @rep_reverse(ptr,ptr,i64)\n', ['rep_copy','rep_set','rep_reverse'])
+                  'declare ptr @rep_reverse(ptr,ptr,i64)\ndeclare ptr @rep_word_copy(ptr,ptr,i64)\n', ['rep_copy','rep_set','rep_reverse','rep_word_copy'])
         (self.work/'external.c').write_text('void external_symbol(void) {}\n')
         subprocess.run(['clang-18','-shared','-fPIC',self.work/'fixture.o',self.work/'external.c','-o',self.work/'native.so'],check=True,capture_output=True)
         subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'strings.so'],check=True,capture_output=True)
         native=ctypes.CDLL(str(self.work/'native.so'));lifted=ctypes.CDLL(str(self.work/'strings.so'))
         for library in (native,lifted):
-            for name in ('rep_copy','rep_set','rep_reverse'):
+            for name in ('rep_copy','rep_set','rep_reverse','rep_word_copy'):
                 function=getattr(library,name);function.argtypes=[ctypes.c_void_p,ctypes.c_int if name=='rep_set' else ctypes.c_void_p,ctypes.c_uint64];function.restype=ctypes.c_void_p
         for length in range(0,33):
             for offset in (0,1,3,8):
-                for name in ('rep_copy','rep_set','rep_reverse'):
+                for name in ('rep_copy','rep_set','rep_reverse','rep_word_copy'):
                     arrays=[];returns=[]
                     for library in (native,lifted):
                         array=(ctypes.c_ubyte*512)(*[i%251 for i in range(512)])
@@ -119,6 +119,9 @@ class AssemblyFiles(unittest.TestCase):
                     self.assertEqual(returns,[0,0])
         record=self.lift('declare void @broken_direction()\n',['broken_direction'],False)[0]
         self.assertIn('direction flag',record['failure'])
+        records=self.lift('declare void @locked_add(ptr)\ndeclare void @address_override(ptr,ptr,i64)\n',
+                          ['locked_add','address_override'],False)
+        for record in records:self.assertIn('prefix',record['failure'].lower())
 
     def test_tail_transfer_uses_live_registers_and_links_real_body(self):
         records=self.lift('declare i64 @tail_forward(i64,i64)\n',['tail_forward','tail_leaf'])
@@ -199,6 +202,53 @@ class AssemblyFiles(unittest.TestCase):
         for value in range(256):self.assertEqual(library.defined_across_join(value),value)
         record=self.lift('declare i64 @partial_across_join(i8)\n',['partial_across_join'],False)[0]
         self.assertIn('incoming state',record['failure'])
+        self.lift('declare i32 @dead_partial_loop(i32)\n',['dead_partial_loop'])
+
+    def test_avx_upper_aliases_against_native_instructions(self):
+        self.lift('declare i32 @avx_aliases(ptr,ptr,ptr,i32)\n',['avx_aliases'])
+        (self.work/'external.c').write_text('void external_symbol(void) {}\n')
+        subprocess.run(['clang-18','-shared','-fPIC',self.work/'fixture.o',self.work/'external.c','-o',self.work/'native.so'],check=True,capture_output=True)
+        subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'avx.so'],check=True,capture_output=True)
+        libraries=[ctypes.CDLL(str(self.work/name)) for name in ('native.so','avx.so')]
+        for library in libraries:
+            library.avx_aliases.argtypes=[ctypes.c_void_p]*3+[ctypes.c_uint32]
+            library.avx_aliases.restype=ctypes.c_int
+        rng=random.Random(0x41565832)
+        for case in range(256):
+            inputs=[ctypes.create_string_buffer(rng.randbytes(32)) for _ in range(2)]
+            outputs=[ctypes.create_string_buffer(bytes([0xa5]*128)) for _ in libraries]
+            inc=7 if case==0 else rng.getrandbits(32)
+            returns=[library.avx_aliases(*inputs,output,inc) for library,output in zip(libraries,outputs)]
+            self.assertEqual(bytes(outputs[0]),bytes(outputs[1]))
+            self.assertEqual(returns,[int(inc==7)]*2)
+
+    def test_evex_scalar_semantics_against_bounded_mathematics(self):
+        # This CPU lacks AVX512. Do not call the assembled EVEX fixture and
+        # present it as native differential evidence; check scalar IR instead.
+        names=['evex_permute','evex_rotate_extend','ternary_zero','ternary_one','ternary_xor','ternary_select']
+        self.lift('declare void @evex_rotate_extend(ptr,ptr)\n'+''.join(
+            f'declare void @{name}(ptr,ptr,ptr,ptr)\n' for name in names if name!='evex_rotate_extend'),names)
+        subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'evex.so'],check=True,capture_output=True)
+        library=ctypes.CDLL(str(self.work/'evex.so'))
+        library.evex_rotate_extend.argtypes=[ctypes.c_void_p]*2
+        for name in names:
+            if name!='evex_rotate_extend':getattr(library,name).argtypes=[ctypes.c_void_p]*4
+        rng=random.Random(0x45564558)
+        for case in range(256):
+            a=[rng.getrandbits(32) for _ in range(8)];b=[rng.getrandbits(32) for _ in range(8)]
+            c=[rng.getrandbits(32) for _ in range(8)]
+            inputs=[(ctypes.c_uint32*8)(*v) for v in (a,b,c)]
+            out=(ctypes.c_uint32*8)()
+            library.evex_permute(*inputs,out)
+            self.assertEqual(list(out),[(a+b)[index&15] for index in c])
+            for name,table in [('ternary_zero',0),('ternary_one',255),('ternary_xor',150),('ternary_select',202)]:
+                getattr(library,name)(*inputs,out)
+                expected=[sum(((table>>((((a[i]>>bit)&1)<<2)|(((b[i]>>bit)&1)<<1)|((c[i]>>bit)&1)))&1)<<bit for bit in range(32)) for i in range(4)]
+                self.assertEqual(list(out),expected+[0]*4)
+            data=rng.randbytes(8);raw=ctypes.create_string_buffer(data);wide=(ctypes.c_uint32*24)()
+            library.evex_rotate_extend(raw,wide)
+            rotate=lambda x:((x>>31)|(x<<1))&0xffffffff
+            self.assertEqual(list(wide),list(data[:4])+[0]*4+[rotate(x) for x in data[:4]]+[0]*4+list(data))
 
 
 if __name__=='__main__':unittest.main()

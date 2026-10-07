@@ -26,7 +26,7 @@ class VectorState {
     if (!result) {
       IRBuilder<> entry(&function.getEntryBlock(),function.getEntryBlock().begin());
       result=entry.CreateAlloca(entry.getInt32Ty());
-      entry.CreateStore(entry.CreateFreeze(PoisonValue::get(entry.getInt32Ty()),"unbound.vector"),result);
+      entry.CreateStore(entry.CreateFreeze(PoisonValue::get(entry.getInt32Ty()),"unbound.vector."+Twine(index)+"."+Twine(lane)),result);
     }
     return result;
   }
@@ -70,6 +70,119 @@ public:
     auto finish=[&](ArrayRef<Value *> words,bool vex=false) {
       return write(inst.getOperand(0).getReg(),words,vex)?1:fail();
     };
+    if (opcode=="VZEROUPPER") {
+      if (inst.getNumOperands()) return fail();
+      for (unsigned r=0;r<16;++r) for (unsigned i=4;i<16;++i)
+        builder.CreateStore(builder.getInt32(0),slot(r,i));
+      return 1;
+    }
+    if (opcode=="VMOVDQArr" || opcode=="VMOVDQArr_REV" ||
+        opcode=="VMOVDQAYrr" || opcode=="VMOVDQAYrr_REV") {
+      if (inst.getNumOperands()!=2) return fail();
+      auto words=read(inst.getOperand(1).getReg());return finish(words,true);
+    }
+    if (opcode=="VMOVDQUrm" || opcode=="VMOVDQArm" ||
+        opcode=="VMOVDQUYrm" || opcode=="VMOVDQAYrm" || opcode=="VPMOVZXBDYrm") {
+      if (inst.getNumOperands()!=6) return fail();
+      auto r=reg(inst.getOperand(0).getReg());if (!r || (r->lanes!=4 && r->lanes!=8)) return fail();
+      Value *base=address(1);if (!base) return fail();
+      auto *pointer=builder.CreateIntToPtr(base,builder.getPtrTy());
+      Align alignment(1);
+      if (opcode=="VMOVDQArm" || opcode=="VMOVDQAYrm") {
+        alignment=Align(r->lanes*4);
+        if (getKnownAlignment(pointer,function.getParent()->getDataLayout())<alignment) {
+          error="aligned vector load requires a typed alignment fact";return -1;
+        }
+      }
+      SmallVector<Value *,16> words;
+      if (opcode=="VPMOVZXBDYrm") {
+        if (r->lanes!=8) return fail();
+        for (unsigned i=0;i<8;++i) {
+          auto *byte=builder.CreateGEP(builder.getInt8Ty(),pointer,builder.getInt64(i));
+          words.push_back(builder.CreateZExt(builder.CreateAlignedLoad(builder.getInt8Ty(),byte,Align(1)),builder.getInt32Ty()));
+        }
+      } else words=load(base,r->lanes,alignment);
+      return finish(words,true);
+    }
+    if (opcode=="VMOVDI2PDIrr") {
+      if (inst.getNumOperands()!=2) return fail();
+      Value *value=scalar(inst.getOperand(1).getReg());if (!value || !value->getType()->isIntegerTy(32)) return fail();
+      return finish({value,builder.getInt32(0),builder.getInt32(0),builder.getInt32(0)},true);
+    }
+    if (opcode=="VMOVDQUmr" || opcode=="VMOVDQUYmr" || opcode=="VMOVPQI2QImr") {
+      if (inst.getNumOperands()!=6) return fail();
+      auto words=read(inst.getOperand(5).getReg());
+      if (words.size()!=(opcode=="VMOVDQUYmr"?8U:4U)) return fail();
+      Value *base=address(0);if (!base) return fail();
+      if (opcode=="VMOVPQI2QImr")
+        builder.CreateAlignedStore(pair(words,0),builder.CreateIntToPtr(base,builder.getPtrTy()),Align(1));
+      else for (unsigned i=0;i<words.size();++i)
+        builder.CreateAlignedStore(words[i],builder.CreateGEP(builder.getInt8Ty(),builder.CreateIntToPtr(base,builder.getPtrTy()),builder.getInt64(i*4)),Align(1));
+      return 1;
+    }
+    if (opcode=="VEXTRACTI128rr") {
+      if (inst.getNumOperands()!=3 || !inst.getOperand(2).isImm()) return fail();
+      auto words=read(inst.getOperand(1).getReg());if (words.size()!=8) return fail();
+      unsigned first=(inst.getOperand(2).getImm()&1)*4;
+      return finish(ArrayRef<Value *>(words).slice(first,4),true);
+    }
+    if (opcode=="VPERMI2DZ256rr") {
+      if (inst.getNumOperands()!=4) return fail();
+      auto indices=read(inst.getOperand(1).getReg());
+      auto left=read(inst.getOperand(2).getReg()),right=read(inst.getOperand(3).getReg());
+      if (indices.size()!=8 || left.size()!=8 || right.size()!=8) return fail();
+      SmallVector<Value *,16> result;
+      for (unsigned i=0;i<8;++i) {
+        Value *index=builder.CreateAnd(indices[i],builder.getInt32(15));
+        Value *chosen=left[0];
+        for (unsigned n=1;n<16;++n)
+          chosen=builder.CreateSelect(builder.CreateICmpEQ(index,builder.getInt32(n)),n<8?left[n]:right[n-8],chosen);
+        result.push_back(chosen);
+      }
+      return finish(result,true);
+    }
+    if (opcode=="VPTERNLOGDZ128rri") {
+      if (inst.getNumOperands()!=5 || !inst.getOperand(4).isImm()) return fail();
+      auto a=read(inst.getOperand(1).getReg()),b=read(inst.getOperand(2).getReg()),c=read(inst.getOperand(3).getReg());
+      if (a.size()!=4 || b.size()!=4 || c.size()!=4) return fail();
+      unsigned table=inst.getOperand(4).getImm()&255;
+      SmallVector<Value *,16> result;
+      for (unsigned i=0;i<4;++i) {
+        Value *word=builder.getInt32(0);
+        for (unsigned bit=0;bit<8;++bit) if (table&(1U<<bit)) {
+          Value *term=builder.CreateAnd(bit&4?a[i]:builder.CreateNot(a[i]),bit&2?b[i]:builder.CreateNot(b[i]));
+          term=builder.CreateAnd(term,bit&1?c[i]:builder.CreateNot(c[i]));
+          word=builder.CreateOr(word,term);
+        }
+        result.push_back(word);
+      }
+      return finish(result,true);
+    }
+    if (opcode=="VPADDDrr" || opcode=="VPADDQrr" || opcode=="VPXORrr" ||
+        opcode=="VPSHUFDri" || opcode=="VPRORDZ128ri") {
+      if (inst.getNumOperands()!=3) return fail();
+      auto left=read(inst.getOperand(1).getReg());if (left.size()!=4) return fail();
+      SmallVector<Value *,16> right,result;
+      bool imm=opcode=="VPSHUFDri" || opcode=="VPRORDZ128ri";
+      if (imm) {if (!inst.getOperand(2).isImm()) return fail();}
+      else {right=read(inst.getOperand(2).getReg());if (right.size()!=4) return fail();}
+      if (opcode=="VPADDQrr") {
+        for (unsigned i=0;i<4;i+=2) {
+          Value *sum=builder.CreateAdd(pair(left,i),pair(right,i));
+          result.push_back(builder.CreateTrunc(sum,builder.getInt32Ty()));
+          result.push_back(builder.CreateTrunc(builder.CreateLShr(sum,32),builder.getInt32Ty()));
+        }
+      } else for (unsigned i=0;i<4;++i) {
+        if (opcode=="VPADDDrr") result.push_back(builder.CreateAdd(left[i],right[i]));
+        else if (opcode=="VPXORrr") result.push_back(builder.CreateXor(left[i],right[i]));
+        else if (opcode=="VPSHUFDri") result.push_back(left[(inst.getOperand(2).getImm()>>(i*2))&3]);
+        else {
+          unsigned shift=inst.getOperand(2).getImm()&31;
+          result.push_back(builder.CreateOr(builder.CreateLShr(left[i],shift),builder.CreateShl(left[i],(32-shift)&31)));
+        }
+      }
+      return finish(result,true);
+    }
     if (opcode=="MOVDQArr") {
       if (inst.getNumOperands()!=2) return fail();
       auto words=read(inst.getOperand(1).getReg());return finish(words);
