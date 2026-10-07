@@ -1550,3 +1550,28 @@ M2 headline at verification is 32/21,462; inode join remains pending. Complete
 subsystem/switching admissions stay zero and all-eBPF boot remains untested.
 The twelve foreign dirty performance recipes remain the external cleanup
 constraint; their removal is not claimed.
+
+## Remaining native enclosing-read replay regions — 2026-10-07
+
+Inventory before removal:
+
+- `experiments/v-verifier/test_container_aliases.py` — Frozen native-cast control/candidate plugins, cast stubs and cast-count assertions replay the retired enclosing-read adapter; retain source alias/guard/store diagnostics using the current read-only analysis.
+- `experiments/v-verifier/test_container_aliases.cpp`: cast inspection and count regions — Expect rewritten reads through native imports; replace with preservation checks while keeping the LLVM alias/CFG fixtures.
+- `experiments/v-verifier/test_union_containers.py` — Frozen native-cast replay and helper stubs; retain real union-layout exclusions and unchanged source behavior diagnostics.
+- `experiments/v-verifier/test_union_containers.cpp`: cast inspection and count regions — Describe the retired read adapter; keep the BTF embedded-layout and bitfield controls and preservation checks.
+- `experiments/v-verifier/test_loop_pointer_facts.py` — Runs old native-cast plugins and helper stubs after type analysis; retain anchored-loop, atomic/tag exclusions and source behavior diagnostics with current analysis only.
+- `experiments/v-verifier/test_loop_pointer_facts.cpp`: cast inspection/count regions — Requires native imports after source fact recovery; retain actual PHI facts and atomic/tag fixtures, requiring no cast insertion.
+- `experiments/v-verifier/test_member_pointer_facts.py` — Frozen native-cast control/candidate replay and stubs; retain finite-index source facts and differing branch-route host diagnostics.
+- `experiments/v-verifier/test_member_pointer_facts.cpp`: cast inspection/count regions — Expects native-cast calls for recovered fields; retain dynamic-load/PHI facts and the LLVM finite-index exclusions.
+- `experiments/v-verifier/test_void_pointer_facts.py` — Frozen native-cast replay and stub; retain source field/return type descriptions and separate host source behavior checks.
+- `experiments/v-verifier/test_void_pointer_facts.cpp`: cast inspection/count regions — Requires the retired native read adapter; keep exact source pointee and genuinely opaque-return exclusions.
+- `experiments/v-verifier/test_source_return_types.py`: cast stub, frozen consumer invocation and result assertions — Replays the native enclosing-read adapter after a valid source return-view carrier; retain the carrier, current read-only candidate analysis, unchanged source instructions and host null/behavior controls.
+- The six associated reports `BTF-CONTAINER-ALIASES.md`, `BTF-UNION-CONTAINERS.md`, `BTF-LOOP-POINTER-FACTS.md`, `BTF-MEMBER-POINTER-FACTS.md`, `BTF-VOID-POINTER-FACTS.md`, `SOURCE-RETURN-CONTAINER-PILOTS.md` — Archive unchanged as retired native-adapter measurements; current paths become historical pointers.
+
+Keep `btf_container_pass.cpp` as read-only candidate analysis, the source
+type/storage and return-view analyses, all original test C bodies, the LLVM
+alias/finite-index fixtures and BTF layout exclusions. No permission cast,
+native route or replacement helper is introduced. Keep the lifter, idiom
+passes, compiled linking/runtime algorithms, epochs, migration, rollback and
+KOperations. These are host diagnostics with no new closure-admission credit.
+The twelve foreign dirty performance recipes remain untouched.
