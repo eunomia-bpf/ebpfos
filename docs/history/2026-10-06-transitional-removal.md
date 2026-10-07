@@ -655,3 +655,62 @@ the earlier HChaCha pilot and V's event reader pair: 16/21,462 configured
 functions closure-complete, versus 13 before that join. That +3 belongs to
 those pilots, not this removal. Complete subsystem/switching admissions
 remain zero and all-eBPF boot/BusyBox remains untested.
+
+## Follow-up audit: obsolete native test entrypoints
+
+Inventory before removal, 2026-10-07:
+
+- `tests/component-function-route/run-kvm.sh` — Launches native function substitution and fallback-counter tests through the removed route ioctl.
+- `tests/component-function-route/runner.c` — Installs native function routes, invokes native Linux callers and counts native fallbacks.
+- `tests/component-native-drain/run-kvm.sh` — Launches pipe-object takeover/drain tests through the removed native file-operation route.
+- `tests/component-native-drain/runner.c` — Attaches native pipe objects to routes and tests native invocation counters and takeover gates.
+- `tests/component-entry-root/run-kvm.sh` — Combines native import/arena adapters, post-codegen repairs and the retired per-function loader.
+- `experiments/f-per-function/build.sh` — Builds the retired native-entry/arena/poll-route unit producer.
+- `experiments/f-per-function/unit_pass.cpp` — Emits native fentry argument adapters, arena tags and native poll effects; current complete-closure extraction uses the retained C++ splitter.
+- `experiments/f-per-function/load.c` — Loads manual native BTF field permissions, native fentry retries and arena compatibility maps.
+- `experiments/f-per-function/run.py` — Invokes deleted Python code producers and native import/poll routes rather than the current complete-closure pipeline.
+- `experiments/f-per-function/run-kvm.sh` — Launches that native-entry/field-permission/arena loader.
+- `experiments/f-per-function/typed_probe.c` — Fixtures target the retired native-entry/arena-tag producer.
+- `experiments/f-per-function/select-typed-retries.py` — Selects retries into that removed native fentry caller ABI.
+- `experiments/u-imports/check-lower.sh` — Invokes the deleted native import wrapper/rename and Python code-production recipe.
+- `experiments/u-imports/run.sh` — Builds generated native registrations and arena compatibility adapters through removed producers.
+- `experiments/u-imports/load_cut_set.py` — Post-processes BPF map exports and loads native-cut imports/manual permissions through the removed loader.
+- `experiments/u-imports/test_load_cut_set.py` — Tests that retired native-cut loader and imports its deleted ELF mutator.
+- `experiments/u-imports/test_argument_writes.py` — Tests native import registration from manually supplied argument-write permission facts.
+- `experiments/u-imports/test_argument_storage.cpp` — Includes the deleted native authority generator to test its native-caller permission storage.
+- `experiments/u-imports/test_field_authority.py` — Generates permissions for native BTF arguments through the removed native registration tool.
+- `experiments/u-imports/test_tracing_authority.py` — Tests native import registration/fallback for native tracing entries.
+- `experiments/u-imports/generated_kfunc_probe.bpf.c` — Calls a native kernel function to probe its generated registration.
+- `experiments/u-imports/generated_kfunc_load.c` — Loader exists solely to measure the retired generated native registration probe.
+- `experiments/u-imports/run-generated-kfunc-kvm.sh` — Builds and runs that native registration probe.
+- `experiments/u-imports/run-spin-pilot.py` — Builds native lock guards and caller routes using deleted or frozen native-cohort producers.
+- `experiments/u-imports/spin-guard-probe.bpf.c` — Calls native lock-guard wrappers on a native task object through fentry.
+- `experiments/u-imports/ref_probe.bpf.c` — Calls generated native fget/fput wrappers instead of compiled ownership producers.
+- `experiments/u-imports/tracing_generated_probe.bpf.c` — Probes generated native kfunc registration from fentry.
+- `experiments/u-imports/tracing_nonsleep_probe.bpf.c` — Probes a retired multi-instruction native memory-barrier effect from fentry.
+- `experiments/u-imports/tracing_tsc_probe.bpf.c` — Probes a retired tracing-entry effect interface; current MC/KOperation lowering stays.
+- `experiments/u-imports/tracing_atomic_probe.bpf.c` — Probes a retired native tracing-entry atomic effect interface.
+- `experiments/p-planner/loop-steps/run-kvm.py` — Rewrites a native function-route runner and launches compiled loops from native callers.
+- `experiments/p-planner/loop-steps/kvm-entry.c` — Binds native caller arguments through removed token accessors.
+- `experiments/p-planner/loop-steps/run-direct-slot.py` — Builds a native ioctl/slot dispatch testbed and native child-call registration.
+- `experiments/p-planner/loop-steps/direct-slot-kernel.c` — Implements native ioctl and kfunc calls into compiled slot providers.
+- `experiments/p-planner/loop-steps/direct-slot.h` — Defines the native slot-caller ioctl/transport ABI.
+- `experiments/p-planner/loop-steps/direct-slot.bpf.c` — Targets that native slot/child-call dispatch ABI.
+- `experiments/p-planner/loop-steps/direct-slot-runner.c` — Publishes providers for and invokes the native slot device.
+- `experiments/p-planner/loop-steps/run-published-slot.py` — Uses removed native entry/binding producers and the native slot testbed.
+- `experiments/p-planner/loop-steps/published-runner.c` — Invokes compiled providers from the retired native slot device.
+- `experiments/p-planner/loop-steps/published-raw-fixture.cpp` — Adapts the removed native route publication ABI to its native slot test context.
+- `experiments/p-planner/loop-steps/direct-entry-native.c` — Oracle stub consumes the retired native caller entry ABI and argument transport.
+- `experiments/p-planner/loop-steps/native-entry.c` — Emits removed native token argument accessors; replace its host-only test use with a typed fixture context.
+- `experiments/p-planner/source-caller/run-kvm.py` — Builds native source caller substitution, fallback binding and dispatch fixtures.
+- `experiments/p-planner/source-caller/fixture.c` — Implements the native ioctl/caller slot/fallback test device.
+- `experiments/p-planner/source-caller/run.c` — Publishes and calls that native caller substitution fixture.
+
+The old U/F, entry-root, loop-step slot and source-caller reports move to
+`docs/history/toolchain-before-end-state/`; their native admission/takeover
+counts are historical only. Current READMEs point at retained complete-closure
+work. The loop-step host regression keeps checkpoint, result-publication and
+resume checks, using typed host fixture storage without native token argument
+helpers. It is a host model, not a KVM or ownership claim. The MC lifter,
+source/BTF/idiom analyses, complete compiled linking, component runtime
+algorithms, epochs, migration and KOperations stay.
