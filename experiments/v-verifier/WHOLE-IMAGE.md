@@ -3,16 +3,14 @@
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
 | Full x86 barriers to system SC fences; late BPF exchange uses one initialized four-byte word per function (374 barriers in 223 functions) | Pending full-run comparison | Original `rcu_segcblist_init` / `rcu_segcblist_add_len`: 2,048 paired KVM cases, zero return or forty-word state differences |
-| Give global BPF exports default ELF visibility so libbpf retains independent argument checking | Pending full-run comparison; interrupted-prefix diagnostic: **+545 / 4,634**, zero losses | Original core `siginfo_layout`: **4,096** paired cases in separate four-vCPU KVM boots, **zero differences**, eleven layout results |
+| Give global BPF exports default ELF visibility so libbpf retains independent argument checking | Pending WK full-run comparison | Original core `siginfo_layout`: **4,096** paired cases in separate four-vCPU KVM boots, **zero differences**, eleven layout results |
 
-The visibility diagnostic uses WK's interrupted `20261007T222323Z` emitted
-units, core first. Its largest type rejection group was scalar pointer access
-(103 functions, ten core). Hidden exports became static in libbpf. All 4,634
-executable and call-relocation sections remain identical after the compiler
-fix. Native visibility and local helper linkage stay intact; read-only
-pointer writes still reject. Core gains: `siginfo_layout`,
-`nbcon_kthreads_wake`, `rcu_exp_jiffies_till_stall_check`,
-`ring_buffer_iter_empty`. **No whole-image increase is credited yet.**
+Hidden exports became static in libbpf; the compiler preserves their global
+BPF argument contract. Native visibility and local helper linkage stay intact.
+Admission counts and failure clusters come solely from WK's per-function
+table and full-run comparison. Earlier lane load-loop measurements remain
+archived as historical diagnostics; they are not WK admission counts.
+**No whole-image increase is credited yet.**
 
 Raw: `results/v-whole-fences-20261007.tar.gz` and
 `results/v-wk-type-diagnosis-20261007.tar.gz` (visibility comparison:
