@@ -1157,6 +1157,14 @@ heaps ([SOSP 2024, §3](https://rs3lab.github.io/assets/papers/2024/dwivedi:kfle
 heap isolation is not static verification of heap accesses. The proposed delta
 is source-derived per-function protection throughout Linux plus replacement of
 the affected closure, not the invention of kernel fault recovery.
+Verifier acceptance alone has failed to provide containment in existing eBPF:
+Jia et al. demonstrated a kernel crash through a `bpf_sys_bpf` helper argument
+whose nested NULL pointer was not checked, and ran nested `bpf_loop` calls for
+**800 seconds** while holding RCU, observing stalls
+([HotOS 2023, §2.2](https://sigops.org/s/conferences/hotos/2023/papers/jia.pdf)).
+These are historical examples, not claims of unfixed current vulnerabilities.
+Complete implementation admission addresses the native-helper gap; bounded
+execution steps still need a composition argument for system availability.
 
 **Needs.** Static rejection of unsafe code, and separately a fault detector,
 recoverable state, lock/reference repair, and defined client-visible recovery.
@@ -1167,6 +1175,12 @@ the failed function or named component alone. The recovery path must remain
 usable outside that set; waiting for a failed call to quiesce is not a recovery
 mechanism if the call cannot finish. An effect ledger cleans recorded resources,
 but does not make Linux's shared state a crash-only state store.
+State the remaining trusted KOperation contracts. A bounded step's termination
+does not bound total CPU time or the lifetime of a lock/RCU section carried across
+re-entries. Require a context-correct scheduling/quiescence argument for those
+continuations; yielding or releasing a source lock early must not alter Linux's
+ordering or protected-state semantics. Compiling the runtime itself does not
+automatically establish that argument.
 Identify the recoverable failure class. Shadow drivers required transient,
 fail-stop faults; deterministic bugs could recur on replay
 ([OSDI 2004, §3.1](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
@@ -1207,6 +1221,12 @@ detection, and restoration of the stated service invariant. Label the test
 injection separately; keep stock admission and fixed write authority. Measure
 lost/duplicated bytes, failed client operations, and recovery time while the
 unaffected pipe continues serving requests.
+For any admitted closure using resumable loops, also run a long legitimate
+operation across many steps while another pipe makes progress and an update is
+requested. Report re-entry count, competing-operation latency and time to
+quiescence, including carried lock/RCU state. This tests availability separately
+from verifier rejection and state recovery; a finite successful run is not a
+universal no-hang proof.
 
 ## 12. Architecture-portable kernel components
 
