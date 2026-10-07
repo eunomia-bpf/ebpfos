@@ -844,6 +844,11 @@ compiled Linux, rather than selectable OS modularity generally.
 and type contracts, and switch the resulting replacement closure. Inlining must
 carry constituent authority and expand invalidation dependencies; previous
 verification results cannot blindly be reused after code changes.
+The compiler must preserve which source function authorizes each write through
+inlining and optimization. Merging groups must not turn their combined write set
+into permission for every member. Splitting a static subprogram into an
+independently admitted entry also requires proving its actual caller/context
+contract; a previous caller-specific admission does not establish that entry.
 
 **Benefit.** Put frequently interacting functions in one optimization unit to
 recover inlining, or split cold functions for smaller future updates. There is
@@ -870,8 +875,11 @@ treating it as all-call frequency or a predicted optimization gain.
 favoring a measured hot edge and one allowing a smaller cold-path update.
 Switch under load with unchanged layouts. Report instructions/cycles, rebuilt
 functions, verification time, text bytes, and repeated unauthorized-write
-rejections. Compare fixed merged, fixed split, and live-regrouped closures under
-matched LLVM settings: faster merged code alone demonstrates inlining, while
+rejections. Include a write that only another group member may perform, checking
+rejection before and after inlining; ordinary out-of-bounds rejection does not
+demonstrate unchanged field authority. Compare fixed merged, fixed split, and
+live-regrouped closures under matched LLVM settings: faster merged code alone
+demonstrates inlining, while
 live regrouping must justify its preparation cost against the fixed choices.
 This is an optional extension after the main switch demonstration.
 
@@ -1178,9 +1186,17 @@ on the minimal all-eBPF kernel; keep native Linux as the separate oracle.
 
 ## 12. Architecture-portable kernel components
 
-**Prior work and delta.** SVA already proposed a typed virtual ISA for kernel
-and application execution with abstract privileged operations
-([SOSP 2007](https://llvm.org/pubs/2007-SOSP-SVA.html)).
+**Prior work and delta.** LLVA-OS already ported Linux 2.4.22 to a virtual ISA
+with abstract kernel operations. Its x86 prototype replaced assembly with C or
+LLVA-OS calls by hand; both GCC and LLVM versions booted to multi-user mode.
+Memory safety was outside its scope; its evaluation used only x86
+([WIOSCA 2006, §§I, IV–V](https://llvm.org/pubs/2006-06-18-WIOSCA-LLVAOS.pdf)).
+SVA added typed kernel/application execution and abstract privileged operations,
+combining static type checking with runtime bounds/indirect-call checks
+([SOSP 2007, §§3–5](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
+Virtual-ISA execution of an existing Linux kernel therefore has a direct
+precedent; the proposed delta requires automatic unchanged-source lowering,
+stock static admission and stateful replacement contracts together.
 BPF itself has a standardized ISA and named instruction conformance groups;
 implementations need not support every group, and instruction encoding depends
 on host endianness
@@ -1223,22 +1239,26 @@ changed lines in machine-independent kernel/driver code**, alongside treating
 SVA as a new architecture ([SOSP 2007, abstract](https://llvm.org/pubs/2007-SOSP-SVA.html)).
 That demonstrates a prior virtual-ISA port, not cross-architecture binary reuse
 or an eBPFOS engineering-effort estimate.
-The rump-kernel authors estimated **approximately 1,000 lines of C** to implement
-their host interface for an unsupported platform
-([USENIX ;login: 2014, p.12](https://www.usenix.org/system/files/login/articles/login_1410_03_kantee.pdf)).
-That is a framework-specific porting estimate, not a measured reduction in
-eBPFOS work or the cost of verified KOperations.
+LLVA-OS's 4 MB pipe-transfer test with 4 KB buffers fell from **264.17 to
+200.84 MB/s (23.97%)** on a 550 MHz Pentium III. This comparison used native
+and LLVA-ported Linux compiled with GCC, isolating the interface overhead;
+the LLVM virtual-ISA build was not performance-compared
+([WIOSCA 2006, §V, Table VI](https://llvm.org/pubs/2006-06-18-WIOSCA-LLVAOS.pdf)).
+It motivates measuring hardware abstraction and user-copy cost separately from
+bytecode/JIT cost, not predicting eBPFOS overhead or a portability speedup.
 
 **Demonstration.** Admit and exercise the same pipe-source closure under real
-x86-64 and arm64 KVM with the corresponding native oracles. Publish byte-identical
-objects only when layout/ABI/operations allow it; otherwise report both target
-builds. Distinguish bytecode reused unchanged, bytecode recompiled for the target,
-and target-specific KOperations/assembly dependencies. Repeat switching and
-atomics/ordering tests on each. A host cross-build
-or software-emulated boot is only a diagnostic, not execution evidence.
-Report the common component code and target-specific dependencies separately;
-running reusable logic atop two host adapters does not establish portability
-of hardware entry, privileged operations or the complete kernel.
+x86-64 and arm64 KVM with corresponding native oracles. Claim byte-identical
+reuse only after testing the same object on both targets with compatible
+layout/ABI/context contracts and instruction support; otherwise report target
+builds. Distinguish source reuse, target recompilation and unchanged bytecode,
+accounting separately for target-specific KOperations/assembly dependencies.
+Repeat switching and atomics/ordering tests on each. Use a 4 MB pipe workload
+with several buffer sizes to expose copy/entry costs; report per-target native
+ratios rather than interpreting different CPUs' absolute throughput as a compiler
+speedup. A host cross-build or software-emulated boot is a diagnostic. Reusable
+logic atop two adapters does not establish portability of hardware entry,
+privileged operations or the complete kernel.
 
 ## Recommended paper story and evidence
 
