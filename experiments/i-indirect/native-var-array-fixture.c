@@ -8,7 +8,7 @@ extern pageword assembly_fraction_words[];
 extern pageword assembly_zero_words[];
 extern void *assembly_pointer_array[2];
 
-__attribute__((noinline,used,section("fentry/fixture")))
+__attribute__((noinline,used))
 unsigned long read_word(const pageword *word) { return word->entry; }
 __attribute__((noinline,used)) pageword *zero_words(void) { return assembly_zero_words; }
 

@@ -5,9 +5,9 @@
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
-- Latest cleanup deletes native-cut binding selectors and obsolete AST launcher;
-  reports archived unchanged. Retired Python producers remain 0/82.
-  Raw: `results/u-cut-selector-removal-20261007.tar.gz`.
+- Latest cleanup deletes 19 arena/producer fixtures, launchers and suites;
+  reports archived; native image refresh uses upstream LLD/pahole.
+  Raw: `results/u-component-arena-removal-20261007.tar.gz`; producers 0/82.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
@@ -26,14 +26,14 @@
   loader records all four original bodies from actual admitted kernel BTF.
 - Separate four-vCPU execution bed `e5604910b` differs explicitly from
   canonical `2d3e88d9f`; source uses saved raw BTF. No kernel change.
-- All 62 U contract controls, 145 M2 host tests, ELF/entrypoint checks and
-  component-runtime transaction reference-model host tests pass.
-- Distinct U source pilots: compiled/admitted/running 14→17 (+3 each).
+- ELF/entrypoint, runtime model and 146 M2 host tests pass after cleanup.
+  Upstream BTF diagnostics: 3 passing controls, 2 explicit unsupported cases.
+- Distinct U source pilots: compiled/admitted/running 17 (+0 cleanup).
   NULL setter repeated, not counted again. [Result](BORROW-WRITE-CLOSURES.md).
 - Raw: `results/u-borrow-writes-closures-20261007.tar.gz`; large artifacts in
   `.build/u-borrow-writes-closures/`. No broad rollout.
 - Private caller contexts only; shared authority, ownership transfer, SMP
-  synchronization and boot remain unproven. M2's latest headline: 26/21,462;
-  the three new bodies await independent join. Subsystem/switching: 0.
+  synchronization and boot remain unproven. M2's latest headline: 29/21,462;
+  descriptor helpers independently joined (`c0c6ae4f`). Subsystem/switching: 0.
 - Next: ownership/locking producers and complete compiled caller protocols.
   Remaining cleanup: 12 foreign dirty performance recipes preserved.

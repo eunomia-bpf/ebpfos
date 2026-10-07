@@ -76,12 +76,10 @@ def main():
     parser.add_argument('--pin', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1)
-    parser.add_argument('--linker', default=str(ROOT / 'scripts/lld-native-vars.sh'),
-                        help='native linker command; use ld.lld to exclude the metadata plugin')
+    parser.add_argument('--linker', default='ld.lld',
+                        help='upstream native linker command')
     parser.add_argument('--pahole', type=Path,
                         help='use this encoder and regenerate native BTF, even on an unchanged kernel')
-    parser.add_argument('--native-var-plugin', type=Path,
-                        help='reuse this frozen LLVM plugin for both image and retained-IR links')
     parser.add_argument('--force-native-link', action='store_true',
                         help='regenerate native BTF after changing the pahole encoder')
     args = parser.parse_args()
@@ -105,11 +103,7 @@ def main():
         directory = str(args.pahole.resolve().parent)
         inherited = os.environ.get('LD_LIBRARY_PATH', '')
         os.environ['LD_LIBRARY_PATH'] = directory + (':' + inherited if inherited else '')
-    if args.native_var_plugin:
-        os.environ['EBPFOS_NATIVE_VAR_DEBUG_PLUGIN'] = str(args.native_var_plugin.resolve())
-        # Native metadata lives in the full-LTO object as well as final BTF.
-        (build / 'vmlinux.o').unlink(missing_ok=True)
-    if args.force_native_link or args.pahole or args.native_var_plugin:
+    if args.force_native_link or args.pahole:
         # Removing the stripped vmlinux only copies cached native BTF. Force
         # its upstream link target instead when the encoder has changed.
         (build / 'vmlinux.unstripped').unlink(missing_ok=True)

@@ -1362,3 +1362,49 @@ Keep the standalone flexible-array and static-storage BTF diagnostics,
 ordinary host source fixtures, upstream native differential-oracle builds and
 the current C++ source/BTF analyses. This supersedes the earlier intention to
 retain the array/narrow debug suites: their compiler implementation is absent.
+
+Delivery: nineteen compatibility fixture/launcher and deleted-producer test
+paths are removed. Three native-global import test regions are gone, including
+the flexible-array region in its retained suite. The four arena reports are
+archived unchanged under `toolchain-before-end-state/arena-compat-probes/`;
+the old `experiments/i-indirect/GLOBAL-VAR-BTF.md` native debug/import report
+is likewise archived under `toolchain-before-end-state/i-indirect-metadata/`,
+with historical pointers replacing current reproduction instructions.
+The array host fixture retains its ordinary source body without the obsolete
+fentry section. Native image refresh defaults to upstream `ld.lld`, with no
+frozen native storage plugin option. Pahole build/wrapping retains only
+upstream dwarves v1.31 and its `global_var` feature, without the removed patch.
+
+Verification: upstream dwarves commit `1f2805b6eef104df3125143c949b391f6122e5b9`
+builds successfully from an unmodified source checkout. The C/libbpf metadata
+probe builds, upstream wrapper/version and refresh CLI checks pass, and the
+remaining ELF/program-set and complete-entrypoint host checks pass. The runtime
+transaction reference-model host check passes 100,000 calls with zero mixed
+versions; all 146 current M2 host tests pass. No kernel source changed or new
+kernel build/KVM admission was performed.
+
+The upstream BTF diagnostic has three passing controls and two explicit
+expected failures: full flexible-array allocation extents and these
+function-local storage names remain unsupported in unmodified pahole v1.31.
+Their original assertions are retained, not weakened to grant bounds from
+incorrect or missing metadata. The passing controls independently check
+genuine source prefix/global types, ELF allocation sizes and original native
+fixture execution. The initial missing-producer build and missing-record
+failures, and the two unsupported metadata failures before annotation, remain
+raw evidence. No source-function admission follows from these host checks.
+
+Raw: `results/u-component-arena-removal-20261007.tar.gz`; small host fixtures
+stay in `.build/u-endstate-compiler/global-var-host/`, one upstream pahole build
+in `.build/pahole-globals-upstream/`. The post-removal audit finds zero code
+files in the four retired arena experiment paths, 0/82 restored Python
+producers, and obsolete producer/import dependency names only in the already
+inventoried foreign dirty bridge launcher. Those twelve shared performance
+recipes and their foreign runner environment remain untouched under AGENTS.
+
+U's distinct source pilots remain 17 compiled /17 admitted /17 running (+0
+this cleanup). Latest canonical M2 headline is 29/21,462 (`c0c6ae4f`, after its
+independent join of U's three descriptor helpers); this removal contributes
+zero additional admissions. Complete subsystem/switching admissions remain
+zero, and all-eBPF boot/BusyBox is untested. Latest U execution is still the
+four-body descriptor pilot: 1,024 paired four-vCPU KVM cases, zero differences,
+at `results/u-borrow-writes-closures-20261007.tar.gz`.
