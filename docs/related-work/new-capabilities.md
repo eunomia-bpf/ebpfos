@@ -142,7 +142,17 @@ retirement inside the continuing kernel**.
 **Needs.** Semantic migration preconditions, complete live-object/alias discovery and
 all accessors, inlined owners, callbacks, continuations and containing/stride/copy
 dependencies. BTF field matching cannot preserve changed meanings. Preserve locks,
-references, identity and committed operation progress. Linux pipe writers retain their
+references, identity and committed operation progress. Include allocation/free sites,
+cache sizes, alignment, constructors and usercopy regions in the layout dependency set.
+Linux slab frees use the originating cache, and constructors run when slab pages are
+populated rather than on every object reuse
+([Linux 6.12 memory API, 2024](https://docs.kernel.org/6.12/core-api/mm-api.html)).
+For caches using `SLAB_TYPESAFE_BY_RCU`, a grace period protects backing pages, not
+object identity: freed objects can be reused immediately, requiring the existing
+reference/identity validation protocol. Migration must preserve that protocol, including
+lock initialization; an RCU-protected address is not a stable-object proof
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/include/linux/slab.h)).
+Linux pipe writers retain their
 advanced iterator/positive byte count across waits; reads can clean up empty buffers
 and wake writers before returning bytes ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
 Restart points therefore preserve more than a byte count; a resumed syscall may cross
@@ -165,6 +175,10 @@ whole-kernel checkpoint/restart downtime
 ([USENIX ATC 2016](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
 DynAMOS's same-capacity pipe adaptation cost **3.23%**
 ([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+PROTEOS's tracking added **10 bytes per allocation**; measured metadata/state overhead
+averaged **18%**, and overall memory footprint overhead **35%** across its MINIX-derived
+OS processes. These are state-discovery costs, not Linux slab or eBPFOS estimates
+([ASPLOS 2013, §6.4](https://download.vusec.net/papers/asplos-2013.pdf)).
 These are different mechanisms/workloads, not eBPFOS latency predictions.
 The proposed pipe patch reported **14.62→1.70 s** elapsed time and **11.25→1.21 million
 context switches** for a 64-process, million-token test; hardware was unspecified
@@ -191,6 +205,10 @@ For independent per-view upgrades, apply §6's private-access and retained-objec
 On the minimal kernel keep the same BusyBox processes/descriptors. Generated field
 reordering alone does not establish a Linux-version upgrade. Later lazy tests must
 include cold objects and allocation failure, reporting completion separately from pause.
+Exercise allocation, close/free and address reuse before and after migration; preserve
+cache ownership and compare lifetime accounting with native Linux. RCU-cache identity
+tests belong to later closures that actually use that allocation idiom, not a pipe-only
+claim.
 
 ## 2. Specialize kernel paths and data for one application
 
@@ -242,6 +260,9 @@ neither that mechanism nor permission to skip required copies. Optimize
 alignment/read-write sharing as well as
 locality; padding can increase memory/TLB cost
 ([Linux 6.12 false-sharing guide, 2024](https://docs.kernel.org/6.12/kernel-hacking/false-sharing.html)).
+Measure allocation buckets as well as `sizeof`: Linux rounds general-purpose allocations
+to size classes, so fewer logical bytes need not reduce resident memory
+([Linux 6.12 memory API, 2024](https://docs.kernel.org/6.12/core-api/mm-api.html)).
 
 **Benefit.** Less work or footprint, if savings amortize preparation. The TCP/IP
 prototype reported **about 13% UDP throughput improvement** for “1Kb” packets,
