@@ -74,3 +74,6 @@ long singleton_caller(const struct one_operation *ops,long x) { return ops->run(
 struct unrelated_operation { long (*run)(long); };
 long unrelated_target(long x) { return x - 19; }
 const struct unrelated_operation unrelated = {unrelated_target};
+/* Read-only pointer-array slots have their own source BTF prototype. */
+static long (*const callback_table[])(long) = {target_add,target_xor,target_add};
+long table_caller(unsigned index,long x) { return callback_table[index%3](x); }

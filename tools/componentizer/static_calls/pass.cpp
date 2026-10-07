@@ -3,6 +3,7 @@
 #include "../btf_image.h"
 #include "binding.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "llvm/Transforms/Utils/GlobalStatus.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Analysis/ConstantFolding.h"
@@ -72,6 +73,8 @@ struct Analysis {
   std::map<Type *,std::vector<GlobalVariable *>> layoutObjects;
   std::map<Field,std::vector<FieldStore>> fieldStores;
   std::vector<CallBase *> updateSites;
+  struct CallbackTable { unsigned variable,prototype; Flow values; };
+  std::map<GlobalVariable *,CallbackTable> callbackTables;
   json::Array unassociated,registrationEffects;
   explicit Analysis(Module &mod,const char *path):m(mod),btf(path) {
     if(!btf.data)report_fatal_error(Twine(btf.error));
@@ -95,6 +98,36 @@ struct Analysis {
           fieldStores[field].push_back({s,dyn_cast<GlobalVariable>(base)});
         }
       }
+    for(auto &g:m.globals()) {
+      if(!g.hasDefinitiveInitializer() || g.isExternallyInitialized() || g.isThreadLocal())continue;
+      auto var=variable(&g);if(!var)continue;
+      unsigned source=btf.strip(btf.type(var)->type);Type *type=g.getValueType();
+      while(auto *array=dyn_cast<ArrayType>(type)) {
+        auto *record=btf.type(source);
+        if(!record || !btf_is_array(record) || btf_array(record)->nelems!=array->getNumElements())break;
+        source=btf.strip(btf_array(record)->type);type=array->getElementType();
+      }
+      auto *pointer=btf.type(source);
+      auto *proto=pointer && btf_is_ptr(pointer) ? btf.type(btf.strip(pointer->type)) : nullptr;
+      if(!type->isPointerTy() || type->getPointerAddressSpace()!=0 || !proto || !btf_is_func_proto(proto))continue;
+      GlobalStatus status;
+      if(!g.isConstant() && (!g.hasLocalLinkage() || GlobalStatus::analyzeGlobal(&g,status) ||
+                            status.StoredType!=GlobalStatus::NotStored))continue;
+      CallbackTable table{var,btf.strip(pointer->type),{}};
+      std::function<void(Constant *)> visit=[&](Constant *value) {
+        if(auto *array=dyn_cast<ArrayType>(value->getType())) {
+          // Zero arrays contribute NULL without enumerating identical leaves.
+          uint64_t count=isa<ConstantAggregateZero>(value) ? std::min<uint64_t>(1,array->getNumElements()) : array->getNumElements();
+          for(uint64_t i=0;i<count;++i)visit(value->getAggregateElement(i));
+        } else if(auto *target=function(value)) {
+          table.values.targets.insert(target);
+          std::set<std::pair<unsigned,unsigned>> seen;
+          if(!sameType(btf,table.prototype,prototype(target),seen))table.values.unknown.insert("btf_prototype_mismatch");
+        } else if(isa<ConstantPointerNull>(value))table.values.null=true;
+        else table.values.unknown.insert("unresolved_table_initializer");
+      };
+      visit(g.getInitializer());callbackTables.emplace(&g,std::move(table));
+    }
   }
   std::string operand(Value *v) {
     if(auto *i=dyn_cast<Instruction>(v))return i->getFunction()->getName().str()+":instruction:"+std::to_string(positions[i]);
@@ -104,6 +137,35 @@ struct Analysis {
     json::Object r{{"function",i->getFunction()->getName()},{"instruction",positions[i]}};
     if(auto loc=i->getDebugLoc()) {r["line"]=loc.getLine();r["file"]=loc->getFilename();r["directory"]=loc->getDirectory();}
     return r;
+  }
+  GlobalVariable *callbackTable(Value *address) {
+    // Pointer-array strides preserve slots. Byte arithmetic, records and
+    // merged pointers need a separate span/value-flow analysis.
+    std::set<Value *> active;
+    while(active.insert(address).second) {
+      address=address->stripPointerCastsAndAliases();
+      if(auto *g=dyn_cast<GlobalVariable>(address))return callbackTables.count(g) ? g : nullptr;
+      auto *gep=dyn_cast<GEPOperator>(address);if(!gep)return nullptr;
+      Type *type=gep->getSourceElementType();
+      while(auto *array=dyn_cast<ArrayType>(type))type=array->getElementType();
+      if(!type->isPointerTy())return nullptr;
+      address=gep->getPointerOperand();
+    }
+    return nullptr;
+  }
+  bool callbackTableFlow(LoadInst *load,Flow &out) {
+    auto *g=callbackTable(load->getPointerOperand());if(!g)return false;
+    auto &table=callbackTables.at(g);
+    auto origin=site(load);origin["kind"]="readonly_callback_table";
+    origin["object"]=g->getName();origin["btf_variable"]=table.variable;
+    origin["btf_prototype"]=table.prototype;out.origins.push_back(std::move(origin));
+    if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace()!=0 ||
+       m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
+      out.unknown.insert("partial_callback_table_load");return true;
+    }
+    out.targets.insert(table.values.targets.begin(),table.values.targets.end());
+    out.unknown.insert(table.values.unknown.begin(),table.values.unknown.end());out.null|=table.values.null;
+    return true;
   }
   unsigned variable(GlobalVariable *g) {
     auto ids=btf.find(BTF_KIND_VAR,g->getName());return ids.size()==1 ? ids[0] : 0;
@@ -391,6 +453,7 @@ struct Analysis {
         if(!returned)r.unknown.insert("no_return_effect");
       }
     } else if(auto *l=dyn_cast<LoadInst>(bare)) {
+      if(callbackTableFlow(l,r)){active.erase(v);return;}
       if(loads && (*loads)(l,r,context)){active.erase(v);return;}
       int64_t off=0;auto *base=GetPointerBaseWithConstantOffset(l->getPointerOperand(),off,m.getDataLayout());
       auto exact=constantAddress(l->getPointerOperand(),context);

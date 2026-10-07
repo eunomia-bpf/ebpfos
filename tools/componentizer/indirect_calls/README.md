@@ -71,6 +71,13 @@ for a singleton, or an LLVM switch whose cases call every target directly.
 Singleton calls preserve the original storage representation and its readers.
 A typed GEP through a record array retains the following constant member;
 variable byte or scalar offsets remain unresolved.
+Read-only callback pointer arrays use their BTF VAR/element prototype. LLVM
+constant globals qualify; private globals also qualify when LLVM's global-use
+analysis finds no stores or address escape. Every initializer is checked
+against that prototype. Encoding requires every reader to use a supported
+call, private callback parameter or equality comparison; an address observer
+keeps the source representation. The typed global binding registry retains
+the initializer owner, target code and readers for republication together.
 The source arguments, return value, calling convention and call attributes
 are preserved. Dispatch helpers have real debug/BTF parameters; they are
 ordinary compiled subprograms whose entire target closure needs stock

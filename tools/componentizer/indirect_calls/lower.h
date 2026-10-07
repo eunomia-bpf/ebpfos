@@ -7,6 +7,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
   std::set<Argument *> encodedArguments;
   std::map<Argument *,unsigned> argumentPrototypes;
   std::set<Field> encodedFields;
+  std::set<GlobalVariable *> encodedTables;
   IndirectAnalysis *sourceAnalysis=nullptr;
   bool representationABI(const AttributeSet &attributes) {
     for(auto kind:{Attribute::Alignment,Attribute::Dereferenceable,Attribute::DereferenceableOrNull,
@@ -32,6 +33,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     } else if(auto *select=dyn_cast<SelectInst>(bare)) {
       argumentSources(select->getTrueValue(),a,proto,path);argumentSources(select->getFalseValue(),a,proto,path);
     } else if(auto *phi=dyn_cast<PHINode>(bare))for(auto &value:phi->incoming_values())argumentSources(value,a,proto,path);
+    else if(auto *load=dyn_cast<LoadInst>(bare))if(auto *table=a.callbackTable(load->getPointerOperand()))
+      encodedTables.insert(table);
     path.erase(v);
   }
   uint64_t identity(Function *f) {
@@ -48,7 +51,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     if(function(bare) || isa<ConstantPointerNull>(bare))okay=true;
     else if(auto *arg=dyn_cast<Argument>(bare))okay=encodedArguments.count(arg);
     else if(auto *load=dyn_cast<LoadInst>(bare))okay=sourceAnalysis &&
-      encodedFields.count(sourceAnalysis->residence(load->getPointerOperand())) &&
+      (encodedFields.count(sourceAnalysis->residence(load->getPointerOperand())) ||
+       encodedTables.count(sourceAnalysis->a.callbackTable(load->getPointerOperand()))) &&
       (load->getType()->isPointerTy() || load->getType()->isIntegerTy(64));
     else if(auto *zero=dyn_cast<ConstantInt>(bare))okay=zero->isZero() && zero->getBitWidth()==64;
     else if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt &&
@@ -72,7 +76,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     if(auto *f=function(bare))return ConstantInt::get(type,identity(f));
     if(auto *arg=dyn_cast<Argument>(bare);arg && encodedArguments.count(arg))return builder.CreatePtrToInt(arg,type,"entry.identity");
     if(auto *load=dyn_cast<LoadInst>(bare);load && sourceAnalysis &&
-       encodedFields.count(sourceAnalysis->residence(load->getPointerOperand())))
+       (encodedFields.count(sourceAnalysis->residence(load->getPointerOperand())) ||
+        encodedTables.count(sourceAnalysis->a.callbackTable(load->getPointerOperand()))))
       return load->getType()->isIntegerTy(64) ? static_cast<Value *>(load) : builder.CreatePtrToInt(load,type,"entry.identity");
     if(isa<ConstantPointerNull>(bare))return ConstantInt::get(type,0);
     if(auto *zero=dyn_cast<ConstantInt>(bare);zero && zero->isZero())return ConstantInt::get(type,0);
@@ -98,6 +103,14 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     if(isa<ConstantPointerNull>(v))return v;
     auto *f=function(v);if(!f)report_fatal_error("initializer is not a closed function value");
     return ConstantExpr::getIntToPtr(ConstantInt::get(Type::getInt64Ty(v->getContext()),identity(f)),pointer);
+  }
+  Constant *encodedTable(Constant *value) {
+    if(auto *type=dyn_cast<ArrayType>(value->getType())) {
+      SmallVector<Constant *> values;
+      for(uint64_t i=0;i<type->getNumElements();++i)values.push_back(encodedTable(value->getAggregateElement(i)));
+      return ConstantArray::get(type,values);
+    }
+    return encoded(value);
   }
   Constant *replaceLeaf(Constant *v,Type *type,uint64_t offset,Constant *replacement,const DataLayout &layout) {
     if(auto *s=dyn_cast<StructType>(type)) {
@@ -201,6 +214,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         if(IndirectAnalysis::opaqueCall(call) && call->mayReadOrWriteMemory())selected.clear();
       }
       if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand()).first) {
+        if(a.callbackTable(load->getPointerOperand()))continue;
         auto raw=a.addressField(load->getPointerOperand());auto *root=a.btf.type(raw.first);
         unsigned leaf=a.addressType(load->getPointerOperand());auto *t=a.btf.type(a.btf.strip(leaf));
         bool known=root && btf_is_struct(root) && t && !btf_is_struct(t) && !btf_is_union(t) &&
@@ -214,7 +228,39 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     bool changed=true;
     while(changed) {
     encodedFields=selected;
-    size_t oldFields=selected.size(),oldArguments=encodedArguments.size();
+    size_t oldFields=selected.size(),oldArguments=encodedArguments.size(),oldTables=encodedTables.size();
+    for(auto it=encodedTables.begin();it!=encodedTables.end();) {
+      auto *g=*it;bool okay=g->hasLocalLinkage();
+      std::set<Value *> pending{g},seen;
+      while(!pending.empty()) {
+        auto *address=*pending.begin();pending.erase(pending.begin());if(!seen.insert(address).second)continue;
+        for(auto *user:address->users()) {
+          if(auto *gep=dyn_cast<GEPOperator>(user)) {
+            if(a.callbackTable(gep)!=g)okay=false;else pending.insert(gep);
+          } else if(auto *load=dyn_cast<LoadInst>(user)) {
+            okay &= a.callbackTable(load->getPointerOperand())==g && load->getType()->isPointerTy() &&
+              load->getType()->getPointerAddressSpace()==0;
+            for(auto *reader:load->users()) {
+              if(auto *call=dyn_cast<CallBase>(reader)) {
+                if(call->getCalledOperand()==load)okay &= calls.count(call) && calls[call]->closed &&
+                  isa<CallInst>(call) && !call->hasOperandBundles() && !cast<CallInst>(call)->isMustTailCall() &&
+                  !call->getFunctionType()->isVarArg() && scalarABI(*call) &&
+                  (calls[call]->values.targets.size()==1 || call->arg_size()<5);
+                for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==load) {
+                  auto *callee=function(call->getCalledOperand());
+                  okay &= callee && i<callee->arg_size() && encodedArguments.count(callee->getArg(i));
+                }
+              } else if(auto *compare=dyn_cast<ICmpInst>(reader)) {
+                auto *other=compare->getOperand(compare->getOperand(0)==load ? 1 : 0);
+                okay &= compare->isEquality() && (isa<ConstantPointerNull>(other) ||
+                  (function(other) && a.callbackTables.at(g).values.targets.count(function(other))));
+              } else okay=false;
+            }
+          } else okay=false;
+        }
+      }
+      if(okay)++it;else it=encodedTables.erase(it);
+    }
     for(auto it=selected.begin();it!=selected.end();) {
       auto field=*it;auto &r=analysis.fields[field];bool okay=true;
       for(auto &source:r.sources) {
@@ -265,8 +311,13 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       }
       if(okay)++it;else it=encodedArguments.erase(it);
     }
-    changed=oldFields!=selected.size() || oldArguments!=encodedArguments.size();
+    changed=oldFields!=selected.size() || oldArguments!=encodedArguments.size() || oldTables!=encodedTables.size();
     }
+    for(auto *g:encodedTables)g->setInitializer(encodedTable(g->getInitializer()));
+    for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
+      if(encodedTables.count(a.callbackTable(load->getPointerOperand())))
+        for(auto *user:load->users())if(auto *compare=dyn_cast<ICmpInst>(user))for(unsigned index=0;index<2;++index)
+          if(function(compare->getOperand(index)))compare->setOperand(index,encoded(cast<Constant>(compare->getOperand(index))));
     // Every actual callback producer and the private reader use the same
     // representation; passing/returning it through an unsupported path blocks
     // the whole parameter channel instead of partially rewriting it.
@@ -374,6 +425,37 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     auto *tableType=ArrayType::get(rowType,rows.size());auto *table=new GlobalVariable(m,tableType,true,GlobalValue::ExternalLinkage,
       ConstantArray::get(tableType,rows),"__ebpfos_field_binding_table");table->setSection(".ebpfos.bindings.fields");appendToCompilerUsed(m,{table});
     json::Array parameters;auto *parameterMetadata=m.getOrInsertNamedMetadata("ebpfos.parameter.bindings");
+    json::Array globalPublication;SmallVector<Constant *> globalRows;
+    auto *globalMetadata=m.getOrInsertNamedMetadata("ebpfos.global.bindings");
+    auto *globalRowType=StructType::create(c,{ptr,i32,i32,i32,ptr,i32,ptr,i32},"ebpfos.global.binding.entry");
+    for(auto &[g,source]:a.callbackTables) {
+      std::set<Function *> readerFunctions;
+      for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
+        if(a.callbackTable(load->getPointerOperand())==g)readerFunctions.insert(&f);
+      if(readerFunctions.empty())continue;
+      SmallVector<Constant *> targets,readerValues;SmallVector<Metadata *> readerMetadata;
+      std::set<std::string> targetNames,readerNames;
+      for(auto *f:source.values.targets) {
+        targets.push_back(ConstantStruct::get(targetType,{ConstantInt::get(i64,identity(f)),f}));
+        targetNames.insert(f->getName().str());
+      }
+      for(auto *f:readerFunctions) {
+        readerValues.push_back(f);readerMetadata.push_back(ValueAsMetadata::get(f));readerNames.insert(f->getName().str());
+      }
+      bool closed=source.values.unknown.empty() && !source.values.targets.empty();
+      auto *md=description(a,source.prototype,g->getName(),source.values.targets,closed);
+      globalMetadata->addOperand(MDNode::get(c,{md,ValueAsMetadata::get(g),MDNode::get(c,readerMetadata)}));
+      globalRows.push_back(ConstantStruct::get(globalRowType,{g,integer(source.variable),integer(source.prototype),
+        integer((closed?1:0)|(encodedTables.count(g)?2:0)),array(targets,targetType,"__ebpfos_global_targets"),integer(targets.size()),
+        array(readerValues,ptr,"__ebpfos_global_readers"),integer(readerValues.size())}));
+      globalPublication.push_back(json::Object{{"object",g->getName()},{"btf_variable",source.variable},
+        {"prototype",source.prototype},{"closed",closed},{"encoded",bool(encodedTables.count(g))},
+        {"targets",strings(targetNames)},{"readers",strings(readerNames)},{"unknown",strings(source.values.unknown)}});
+    }
+    auto *globalTableType=ArrayType::get(globalRowType,globalRows.size());
+    auto *globalTable=new GlobalVariable(m,globalTableType,true,GlobalValue::InternalLinkage,
+      ConstantArray::get(globalTableType,globalRows),"__ebpfos_global_binding_table");
+    globalTable->setSection(".ebpfos.bindings.globals");appendToCompilerUsed(m,{globalTable});
     auto *parameterType=StructType::create(c,{ptr,i32,i32,ptr,i32,ptr,i32},"ebpfos.parameter.binding.entry");
     SmallVector<Constant *> parameterRows;
     for(auto *arg:encodedArguments) {
@@ -399,10 +481,12 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     if(const char *report=std::getenv("EBPFOS_FIELD_BINDINGS_OUT")) {
       std::error_code error;raw_fd_ostream out(report,error);
       if(error)report_fatal_error("cannot write field publication report");
-      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"fields",std::move(publication)},{"parameters",std::move(parameters)}}));
+      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"fields",std::move(publication)},
+        {"parameters",std::move(parameters)},{"globals",std::move(globalPublication)}}));
     }
     errs()<<"indirect_calls_lowered="<<lowered<<" unresolved_or_unsupported="<<blocked<<" encoded_fields="<<selected.size()
-      <<" field_binding_entries="<<rows.size()<<" encoded_parameters="<<encodedArguments.size()<<"\n";
+      <<" field_binding_entries="<<rows.size()<<" encoded_parameters="<<encodedArguments.size()
+      <<" encoded_tables="<<encodedTables.size()<<"\n";
     return PreservedAnalyses::none();
   }
 };

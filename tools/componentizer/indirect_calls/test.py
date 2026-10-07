@@ -50,6 +50,9 @@ def main():
     stack = next(s for s in record['sources'] if s.get('function')=='stack_ops_caller')
     assert stack['value']['known_functions'] == ['target_xor'] and not stack['value']['unknown']
     assert calls['singleton_caller']['closed'] and len(calls['singleton_caller']['targets']) == 1
+    assert calls['table_caller']['closed'] and not calls['table_caller']['fields']
+    assert {r['function'] for r in calls['table_caller']['targets']}=={'target_add','target_xor'}
+    assert any(r['kind']=='readonly_callback_table' for r in calls['table_caller']['value_flow']['origins'])
     copies={r['name']:r for r in data['fields'] if r['name'] in ('struct copied_operations.run','struct relay_operations.invoke')}
     assert len(copies)==2
     assert all(r['closed'] and {t['function'] for t in r['targets']}=={'target_add','target_xor'} for r in copies.values())
@@ -83,6 +86,7 @@ def main():
     assert {r['function'] for r in indexed['calls'][0]['targets']}=={'second_target'}
     opened = discover('open_fixture')
     assert not opened['calls'][0]['closed'] and 'parameter_flow' in opened['calls'][0]['unknown']
+    assert not next(c for c in opened['calls'] if c['function']=='table_caller')['closed']
     erased = discover('clobber_fixture')
     assert not erased['calls'][0]['closed']
     assert 'unattributed_memory_writes' in erased['calls'][0]['unknown']
@@ -140,6 +144,13 @@ def main():
         run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
              '-passes=ebpfos-indirect-lower,verify', out/(stem+'.bc'), '-o', out/(stem+'-lowered.bc')], env=env)
     entries = json.loads((out/'fixture-bindings.json').read_text())['fields']
+    tables=json.loads((out/'fixture-bindings.json').read_text())['globals']
+    table=next(r for r in tables if r['object']=='callback_table')
+    assert table['closed'] and table['encoded'] and table['btf_variable'] and table['prototype']
+    assert set(table['targets'])=={'target_add','target_xor'} and table['readers']==['table_caller']
+    escaped_table=next(r for r in json.loads((out/'escape_fixture-bindings.json').read_text())['globals']
+                       if r['object']=='callback_table')
+    assert escaped_table['closed'] and not escaped_table['encoded']
     entry = next(r for r in entries if r['field']=='struct operations.run')
     assert entry['closed'] and entry['encoded']
     assert set(entry['targets'])=={'target_add','target_xor'}
@@ -171,6 +182,8 @@ def main():
             return {r['function']: r for r in json.loads((out/'graph.json').read_text())['call_graph']}
         g = graph(out/'fixture-lowered.bc')
         assert not g['ops_caller']['indirect_sites'] and not g['singleton_caller']['indirect_sites']
+        assert not g['table_caller']['indirect_sites']
+        assert graph(out/'escape_fixture-lowered.bc')['table_caller']['indirect_sites']==1
         assert graph(out/'open_fixture-lowered.bc')['open_caller']['indirect_sites'] == 1
         assert set(g['__ebpfos_dispatch_0']['callees']) == {'target_add', 'target_xor'}
         assert not g['__ebpfos_dispatch_0']['declaration']
