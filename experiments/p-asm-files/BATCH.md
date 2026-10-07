@@ -1,44 +1,43 @@
 # Assembly batch handoff
 
-| Rule / completed work | Functions newly admitted | Differential test |
+| Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Whole assembly batch and WK module pass: 120 rows, 11 IR definitions, 47 C-body alias obligations, 62 unavailable | WK admission pending | Existing 12 MC diagnostics and batch binding/overlay diagnostic pass; no new instruction semantics |
-| Address-byte proofs through private direct callers; preserve existing scalar count guards | `__memcpy` in its complete compiled tail-call path; WK count pending | 1,024 separate native/eBPF KVM pairs, zero differences; full copy/fill buffers and returns |
-| Address-loop count regression control | No new function; `sha256_ni_transform` admission retained | 1,024 separate native/eBPF KVM pairs, zero differences; independent compression review |
+| Whole-inventory MC batch, with an in-memory WK pass | WK pending; all 120 rows processed, initially 11 IR definitions | 12 existing MC host diagnostics plus batch binding/overlay diagnostic pass; no new opcode semantics |
+| Tail-transfer prototype worklist and identical ELF-extent ABI propagation | WK pending; 11→14 IR definitions (`memcpy_orig`, `memcpy`, `__pi_memcpy` added) | Full batch output feeds the copy-family test: 1,024 separate native/eBPF KVM pairs, zero differences; full buffers, guards and returns |
 
-Completed before the whole-image course correction: compiler commits
-`a3e3a191`, `a0d81b92`; copy batch `7506c82d`. Copy stock admission is Linux
-7.1.8 `#10`, 6,611 instructions at the unchanged 1M limit, states 4/144/77;
-four retained subprograms. The frozen original-graph join is 99→100/21,462,
-with zero additional unavailable-body releases; it is not a WK measurement.
-
-Raw: `results/p-asm-copy-scalar-20261007.tar.gz`,
-`results/p-asm-copy-chain-20261007.tar.gz` (scalar-bound rejection),
-`results/p-asm-copy-entry-20261007.tar.gz` (address-byte rejection), and
-`results/p-asm-sha-guard-regression-20261007.tar.gz`. The copy archive retains
-summaries, body membership, verifier and guest logs, commands, emitted source
-graph, same-ledger measurements and compiler diagnostics. These private test
-contexts do not admit original kernel callers.
-
-Whole-batch output: `results/p-asm-batch-20261007.tar.gz`, containing
-`assembly.bc` (47 KB), `report.json`, compact existing inventory, commands and
-diagnostics. Failures: exception recovery 24; ABI 22; architectural stack 4;
+Current output: **14 lifted, 47 weak C-body alias obligations, 59 unavailable**.
+Remaining failures: exception recovery 24; ABI 19; stack addressing 4;
 typed data relocations 4; call ABI 2; direction flag 2; external branches 2;
-opcodes 2. The first two core dependencies remain `copy_mc_enhanced_fast_string`
-(machine-check recovery type 14) and `__switch_to_asm` (task context).
+opcodes 2. Aliases to `sys_ni_syscall` require prototype-compatible linking;
+`__SCT__*` is excluded. Failed bodies remain declarations, with raw diagnostics.
+
+Core first: `copy_mc_enhanced_fast_string` needs Linux machine-check recovery
+(type 14); `__switch_to_asm` needs task-context bindings. Faultable instructions
+and entry operations need typed single-instruction KOperations and P7/P8
+contexts. Ordinary local stack frames in computational code still need compiler
+frame recovery. These are open obligations, not implemented substitutions.
+
+The copy-family program retains `__memcpy`, `memcpy_orig` and its test entry.
+Stock admission: canonical Linux 7.1.8 `#10`, 4,215 processed instructions at
+the unchanged 1M limit, states 4/45/45. Native oracle uses that Linux separately;
+eBPF execution uses Linux 7.1.8-00269-gb809cfaaf37b-dirty `#63`; all guests
+have four CPUs. The test uses actual 256-aligned private buffers, lengths 0–96,
+unaligned accesses and all post-state bytes. This does not admit kernel callers.
+No private closure measurement is used as a WK headline.
+
+Raw: `results/p-asm-batch-20261007.tar.gz` (baseline),
+`results/p-asm-abi-batch-20261007.tar.gz` (14-body IR, full report, commands,
+CLI/pass agreement, host diagnostics), and
+`results/p-asm-copy-family-20261007.tar.gz` (differential output and verifier logs).
 
 Rerun: `python3 experiments/p-asm-files/run-batch.py --out results/p-asm-batch-RUN --check-pass`.
-It references canonical inputs and streams the original image from its
-existing archive into memory; no canonical IR, BTF or image copy is written.
+It references canonical inputs and streams the existing archived image into
+memory. Outputs contain only small assembly IR, metadata and compressed logs.
 
-WK handoff: build `tools/componentizer/plan/asm_file_batch.cpp` as an LLVM 18
-pass plugin with `-DEBPFOS_ASM_BATCH_PLUGIN -shared -fPIC`; run
-`ebpfos-asm-file-batch` before per-function extraction. Set
-`EBPFOS_ASM_FILES_CATALOG` to the compact `catalog.json`,
-`EBPFOS_ASM_FILES_FEATURES` to canonical `feature-bits.tsv`,
-`EBPFOS_ASM_FILES_IMAGE=-` and pipe the archived original `image.elf` to stdin.
-`EBPFOS_ASM_FILES_REPORT` selects the report output. This edits the original
-module in memory, including constraint-bound direct calls; alternatively WK
-can call `asm_lifter::liftAssemblyBatch` from `asm_file_batch.h`. The standalone
-overlay contains only assembly definitions, constants and declarations.
-Aliases retain prototype-linking obligations. `__SCT__*` rows are excluded.
+WK now invokes `ebpfos-asm-file-batch` before extraction. Its C++ entry is
+`asm_lifter::liftAssemblyBatch` in `tools/componentizer/plan/asm_file_batch.h`;
+the plugin is `asm_file_batch.cpp`, built with `-DEBPFOS_ASM_BATCH_PLUGIN`.
+The pass preserves original caller/global identities when rebinding constraints.
+Its `EBPFOS_ASM_FILES_{CATALOG,FEATURES,IMAGE,REPORT}` inputs are wired in WK's
+runner. The standalone `assembly.bc` contains definitions, constants and
+referenced declarations only. Admission and closure-complete await WK's full run.

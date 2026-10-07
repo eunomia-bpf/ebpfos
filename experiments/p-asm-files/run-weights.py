@@ -21,6 +21,8 @@ def main():
     parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake','module','sha256'),default='weights')
     parser.add_argument('--blake-symbol',choices=('blake2s_compress_ssse3','blake2s_compress_avx512'),default='blake2s_compress_ssse3')
     parser.add_argument('--memory-set-only',action='store_true',help='test the original fill body on both input request series')
+    parser.add_argument('--memory-copy-only',action='store_true',help='one copy-family differential test on 1,024 distinct input requests')
+    parser.add_argument('--assembly-overlay',type=Path,help='consume the complete assembly batch instead of lifting selected objects')
     parser.add_argument('--memory-copy-symbol',choices=('memcpy_orig','__memcpy'),default='memcpy_orig',
                         help='original copy entry; __memcpy also links its configured assembly callee')
     parser.add_argument('--memory-alignment',type=int,choices=(8,256),default=8,
@@ -36,6 +38,7 @@ def main():
     parser.add_argument('--build', type=Path, required=True)
     args = parser.parse_args()
     if args.memory_set_only and args.pilot!='memory': parser.error('--memory-set-only requires --pilot memory')
+    if args.memory_copy_only and (args.pilot!='memory' or args.memory_set_only): parser.error('--memory-copy-only requires --pilot memory without --memory-set-only')
     build, run = args.build.resolve(), args.results.resolve()
     build.mkdir(parents=True, exist_ok=True)
     run.mkdir(parents=True, exist_ok=True)
@@ -62,11 +65,18 @@ def main():
     if memory and not args.memory_set_only and args.memory_copy_symbol=='__memcpy':
         functions.add('__memcpy')
         (build/'selection.txt').write_text('__memcpy\nmemcpy_orig\n')
+    if args.memory_copy_only: functions.discard('memset_orig')
     driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else ['-DMEMORY_SET_ONLY'] if args.memory_set_only else []
+    if args.memory_copy_only: driver_options+=['-DMEMORY_COPY_ONLY']
     if memory: driver_options+=['-DMEMORY_ALIGNMENT='+str(args.memory_alignment),'-DMEMORY_COPY_SYMBOL='+args.memory_copy_symbol]
     command('driver', ['clang-18','-target','bpf','-O2','-g',*driver_options,'-emit-llvm','-c',driver,'-o',build/'driver.bc'])
-    command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
-    second_object=(memory and not args.memory_set_only) or (strings and not page)
+    if args.assembly_overlay:
+        command('assembly-batch-link',['llvm-link-18',build/'driver.bc',args.assembly_overlay,'-o',build/'lifted.bc'])
+        command('retain-family-subprograms',['opt-18','-passes=forceattrs,verify',
+            *['-force-attribute='+f+':noinline' for f in sorted(functions)],build/'lifted.bc','-o',build/'lifted.bc'])
+    else:
+        command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
+    second_object=(memory and not args.memory_set_only and not args.memory_copy_only) or (strings and not page)
     if second_object:
         if not args.set_object: raise ValueError('--set-object required for memory pilot')
         (build/'set-selection.txt').write_text('copy_page\n' if strings else 'memset_orig\n')
@@ -137,8 +147,8 @@ def main():
             '--globalize-symbol=int3_selftest_callee',args.object,native_objects[0]])
     if memory:
         # Expose local ELF symbols for the oracle; instruction bytes unchanged.
-        native_objects=[build/'set-native.o'] if args.memory_set_only else [build/'copy-native.o',build/'set-native.o']
-        for source,dest,function in zip((args.object,) if args.memory_set_only else (args.object,args.set_object),native_objects,('memset_orig',) if args.memory_set_only else ('memcpy_orig','memset_orig')):
+        native_objects=[build/'set-native.o'] if args.memory_set_only else [build/'copy-native.o'] if args.memory_copy_only else [build/'copy-native.o',build/'set-native.o']
+        for source,dest,function in zip((args.object,) if args.memory_set_only or args.memory_copy_only else (args.object,args.set_object),native_objects,('memset_orig',) if args.memory_set_only else ('memcpy_orig',) if args.memory_copy_only else ('memcpy_orig','memset_orig')):
             command('oracle-symbol-'+function,['llvm-objcopy-18','--globalize-symbol='+function,source,dest])
     oracle_options=[]
     if alternatives:
@@ -286,10 +296,11 @@ while true; do /bin/busybox sleep 60; done
             assert observed==expected+source and int(result)==0 and int(untouched)==0
         elif memory:
             seed=int(seed);function=int(function)
+            if args.memory_copy_only: seed+=function*512
             expected=bytearray(((i*3+seed*7)^0xa5)&255 for i in range(128))
             source=bytes(((i*17+seed*11)^0x5a)&255 for i in range(128))
             dst=8+((seed>>4)&7);src=8+(seed&7);length=seed%97
-            expected[dst:dst+length]=bytes([seed&255])*length if function or args.memory_set_only else source[src:src+length]
+            expected[dst:dst+length]=bytes([seed&255])*length if args.memory_set_only or (function and not args.memory_copy_only) else source[src:src+length]
             observed=b''.join(int(v).to_bytes(8,'little') for v in values)
             assert observed==expected+source and int(result)==0 and int(untouched)==0
         else:
@@ -311,6 +322,7 @@ while true; do /bin/busybox sleep 60; done
              'functions':sorted(functions),'canonical_admission':True,
              **({'memory_alignment':args.memory_alignment,'memory_lengths':[0,96],
                  'memory_copy_symbol':args.memory_copy_symbol} if memory else {}),
+             **({'assembly_overlay':str(args.assembly_overlay)} if args.assembly_overlay else {}),
              'context':'private 128-byte state/guard and 128-byte source buffers; one/two full blocks; original caller contexts unmeasured' if sha256 else 'private 32-byte stack buffer for the plain module-assembly helper; INT3 exception caller unmeasured' if module else 'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary),flush=True)

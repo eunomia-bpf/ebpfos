@@ -17,7 +17,11 @@ struct answer closure_answer SEC(".bss.answer");
 union {unsigned char bytes[128];unsigned long words[16];}
   destination __attribute__((aligned(MEMORY_ALIGNMENT))),source __attribute__((aligned(MEMORY_ALIGNMENT)));
 SEC("syscall") int write_closure_driver(const struct request *request) {
-  unsigned int seed=request->seed&511,len=seed%97;
+  unsigned int seed=request->seed&511;
+#ifdef MEMORY_COPY_ONLY
+  seed+=(request->function&1)*512;
+#endif
+  unsigned int len=seed%97;
   unsigned int dst=8+((seed>>4)&7),src=8+(seed&7);
   for (unsigned int i=0;i<128;++i) {
     destination.bytes[i]=(i*3+seed*7)^0xa5;
@@ -26,6 +30,8 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
   void *result=
 #ifdef MEMORY_SET_ONLY
       memset_orig(destination.bytes+dst,seed,len);
+#elif defined(MEMORY_COPY_ONLY)
+      MEMORY_COPY_SYMBOL(destination.bytes+dst,source.bytes+src,len);
 #else
       request->function?memset_orig(destination.bytes+dst,seed,len):
       MEMORY_COPY_SYMBOL(destination.bytes+dst,source.bytes+src,len);

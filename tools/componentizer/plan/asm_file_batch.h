@@ -110,13 +110,23 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   std::map<std::string,object::OwningBinary<object::ObjectFile>> objects;
   AssemblyBatchResult result;
   std::set<std::string> reboundOwners;
+  std::map<std::string,size_t> reportSlots;
+  auto record=[&](const std::string &name,json::Object outcome) {
+    auto [it,inserted]=reportSlots.emplace(name,result.functions.size());
+    if (inserted) result.functions.push_back(std::move(outcome));
+    else result.functions[it->second]=std::move(outcome);
+  };
+  bool changedBindings;
+  do {
+  changedBindings=false;
+  std::vector<const json::Object *> deferred;
   for (auto *row:rows) {
     std::string name=row->getString("function")->str();auto &binding=bindings[name];
     json::Object outcome{{"function",name},{"closures_blocked",row->getInteger("closures_blocked").value_or(0)},
       {"size",*row->getInteger("size")},{"lifted",false},
       {"unresolved_inline_call_sites",binding.unresolved},{"rebound_single_call_sites",0}};
     if (binding.function && !binding.function->isDeclaration()) {
-      outcome["status"]="existing IR body";result.functions.push_back(std::move(outcome));continue;
+      outcome["status"]="existing IR body";record(name,std::move(outcome));continue;
     }
     // Weak .set aliases are C definitions, not independent machine bodies.
     // Preserve their target and prototype obligation for the normal linker.
@@ -126,7 +136,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       auto *definition=module.getFunction(*target);
       outcome["target_has_ir_body"]=definition && !definition->isDeclaration();
       outcome["failure"]="alias requires prototype-compatible linking to existing IR body";
-      result.functions.push_back(std::move(outcome));continue;
+      record(name,std::move(outcome));continue;
     }
     const object::ObjectFile *object=nullptr;
     std::optional<object::SymbolRef> symbol;
@@ -154,6 +164,56 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         if (!symbol) decodeFailure="function missing from matched assembled object";
       }
     } else {object=image;outcome["object"]="linked image extent";}
+    if (!binding.function && binding.failure=="no observed caller ABI") {
+      // A preceding lifted tail transfer can have established this ordinary
+      // prototype. Its body remains a separate compilation obligation.
+      if (auto *callee=module.getFunction(name)) {
+        FunctionRegisterABI observed;
+        if (cABI(*callee,observed)) {
+          binding.function=callee;binding.abi=std::move(observed);binding.failure.clear();
+          changedBindings=true;
+          outcome["abi_source"]="prototype established by assembly tail transfer";
+        }
+      }
+    }
+    if (!binding.function && symbol && binding.failure=="no observed caller ABI") {
+      // ELF aliases have the same entry, extent and register behavior. Reuse
+      // an observed prototype only when every available prototype agrees;
+      // neither a symbol spelling nor a nearby function establishes an ABI.
+      Function *prototype=nullptr;FunctionRegisterABI prototypeABI;bool conflict=false;
+      auto section=cantFail(symbol->getSection());
+      for (auto candidate:object->symbols()) {
+        if (cantFail(candidate.getType())!=object::SymbolRef::ST_Function ||
+            cantFail(candidate.getAddress())!=cantFail(symbol->getAddress()) ||
+            object::ELFSymbolRef(candidate).getSize()!=object::ELFSymbolRef(*symbol).getSize()) continue;
+        auto candidateSection=candidate.getSection();
+        if (!candidateSection) {consumeError(candidateSection.takeError());continue;}
+        if (*candidateSection!=section) continue;
+        StringRef candidateName=cantFail(candidate.getName());
+        auto *known=module.getFunction(candidateName);
+        FunctionRegisterABI observed;
+        if (!known) continue;
+        auto found=bindings.find(candidateName.str());
+        if (found!=bindings.end() && found->second.function==known && found->second.failure.empty())
+          observed=found->second.abi;
+        else if (!cABI(*known,observed)) continue;
+        if (prototype && (prototype->getFunctionType()!=known->getFunctionType() ||
+            prototypeABI.inputs!=observed.inputs || prototypeABI.outputs!=observed.outputs)) conflict=true;
+        else {
+          if (prototype) observed.directionFlagClear&=prototypeABI.directionFlagClear;
+          prototype=known;prototypeABI=std::move(observed);
+        }
+      }
+      if (conflict) binding.failure="ELF extent has incompatible observed prototypes";
+      else if (prototype && !module.getNamedValue(name)) {
+        binding.function=Function::Create(prototype->getFunctionType(),GlobalValue::ExternalLinkage,name,module);
+        if (prototype->hasFnAttribute("ebpfos.asm.register-abi"))
+          binding.function->addFnAttr("ebpfos.asm.register-abi");
+        binding.abi=std::move(prototypeABI);binding.created=true;binding.failure.clear();
+        changedBindings=true;
+        outcome["abi_source"]=json::Object{{"kind","same ELF entry and extent"},{"function",prototype->getName().str()}};
+      }
+    }
     std::vector<FunctionInstruction> instructions;
     if (decodeFailure.empty() && object) {
       Expected<std::vector<FunctionInstruction>> decoded=createStringError(inconvertibleErrorCode(),"image extent not in a code section");
@@ -188,6 +248,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       else {
         if (symbol) debugInfo(*binding.function,*object,*symbol);
         result.definitions.push_back(binding.function);
+        changedBindings=true;
         for (auto *call:binding.calls) {
           reboundOwners.insert(call->getFunction()->getName().str());
           IRBuilder<> builder(call);
@@ -200,8 +261,13 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     outcome["status"]=success?"lifted":"unavailable";
     outcome["direction_flag_clear_on_entry"]=binding.abi.directionFlagClear;
     outcome["rebound_single_call_sites"]=int64_t(success?binding.calls.size():0);
-    result.functions.push_back(std::move(outcome));
+    if (!binding.function && binding.failure=="no observed caller ABI") deferred.push_back(row);
+    record(name,std::move(outcome));
   }
+  // A finite prototype worklist, not a new image scan: retry only missing
+  // bindings when another body or exact ELF alias established a prototype.
+  rows=std::move(deferred);
+  } while (changedBindings && !rows.empty());
   for (auto &[name,binding]:bindings)
     if (binding.created && binding.function->isDeclaration() && binding.function->use_empty()) binding.function->eraseFromParent();
   for (auto &name:reboundOwners) result.reboundCallers.push_back(name);

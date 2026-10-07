@@ -34,10 +34,11 @@ Error writeReport(AssemblyBatchResult &result,StringRef path) {
   json::Array definitions,callers;json::Object failures;
   for (auto *function:result.definitions) definitions.push_back(function->getName());
   for (auto &name:result.reboundCallers) callers.push_back(name);
-  unsigned aliases=0,unavailable=0;
+  unsigned aliases=0,unavailable=0,existing=0;
   for (auto &value:result.functions) {
     auto &row=*value.getAsObject();
     if (row.getString("status")=="assembly alias") ++aliases;
+    if (row.getString("status")=="existing IR body") ++existing;
     if (row.getString("status")!="unavailable") continue;
     ++unavailable;
     StringRef failure=row.getString("failure").value_or("unknown");
@@ -47,6 +48,7 @@ Error writeReport(AssemblyBatchResult &result,StringRef path) {
   output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},
       {"selected",int64_t(result.functions.size())},{"lifted",int64_t(result.definitions.size())},
       {"assembly_aliases",aliases},{"unavailable",unavailable},
+      {"existing_ir_bodies",existing},
       {"admission_measured",false},{"definitions",std::move(definitions)},
       {"rebound_callers",std::move(callers)},{"failure_clusters",std::move(failures)},
       {"functions",std::move(result.functions)}}));

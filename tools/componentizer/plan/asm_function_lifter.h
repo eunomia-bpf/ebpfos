@@ -570,6 +570,9 @@ public:
             // Its body is a separate ordinary compilation/link obligation.
             auto *module=function.getParent();
             auto *callee=module->getFunction(item.externalFunction);
+            if (function.hasFnAttribute("ebpfos.asm.register-abi") ||
+                (callee && callee->hasFnAttribute("ebpfos.asm.register-abi")))
+              return fail("tail transfer requires an observed callee register ABI");
             if (callee && (callee->getFunctionType()!=function.getFunctionType() || callee->getCallingConv()!=CallingConv::C))
               return fail("tail transfer has an incompatible declared ABI");
             if (!callee) {
