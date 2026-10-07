@@ -419,6 +419,10 @@ MultiK already reduced kernel text at function/basic-block granularity
 ([arXiv preprint, 2019](https://arxiv.org/pdf/1903.06889)); SHARD combined static
 reachability, profiling and kernel execute views
 ([USENIX Security 2021, §§5–7](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
+KASR profiled native kernel code and changed executable-page permissions by
+execution phase through a trusted hypervisor. Incomplete profiles can cause EPT
+faults; the paper discusses stopping the guest or logging the violation
+([RAID 2018, §§4, 7](https://arxiv.org/pdf/1802.07062)).
 The delta is **runtime loading/retirement of complete statically admitted Linux
 implementation closures with state/effect lifetimes**. Demand loading, kernel
 subsetting and sharing are not new; a training trace is not complete reachability.
@@ -442,6 +446,13 @@ SHARD's **181× average exposed-code reduction** excludes potentially reachable
 CFI-hardened code; single-thread Linux 4.14 tests measured **6.83% average Redis
 cost and 22.21% average NGINX latency increase**
 ([USENIX Security 2021, §§9–10](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
+KASR reported **61–66% fewer executable kernel pages** across SPECint, httperf,
+bonnie++, LAMP and NFS on Xen 4.8.2/Linux 4.4.0-87. Average overhead was
+**0.23% / 0.90% / 0.49%** for the first three benchmarks, respectively;
+SPECint's maximum was **1.47%**, and httperf's range reached **1.94%**
+([RAID 2018, §§6.1, 6.3, Table 1](https://arxiv.org/pdf/1802.07062)).
+This is execution restriction over trained workloads, not physical text reclamation
+or static safety of retained code.
 These exposure/gadget counts establish neither freed pages nor eBPFOS savings.
 
 **Demonstration.** On the minimal BusyBox kernel, load the conservative union for
@@ -449,6 +460,9 @@ selected applets plus boot/system services, then add an entry absent from traini
 Delay/fail preparation: existing pipelines continue, and the unpublished entry
 cannot run. Publish only after full admission/linking. Remove one application's
 variant while another retains shared callees. Exercise cold errors/interrupts.
+Trigger an untrained allocation failure within an already published pipe entry;
+its reachable original error/cleanup callees must already be admitted and retained.
+That case must work without on-demand callee loading or stopping the kernel.
 Report exercised versus retained functions, reachable versus resident text,
 bytecode/JIT/BTF/ledger memory, physical pages freed and peak old/new overlap.
 Removing execute permission or an entry does not demonstrate reclaimed storage.
