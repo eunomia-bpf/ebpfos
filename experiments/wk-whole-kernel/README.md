@@ -22,8 +22,8 @@ The file-assembly pass streams P's archived original ELF into memory; the
 canonical IR/BTF/images are never copied. Its compact catalog and report are
 compressed with the run. The changed persistent ELF is not consumed.
 
-Each original IR body is compiled independently as an external global BPF
-function with the existing section, assembly, memory, loop, pointer and BTF
+Each original IR body receives independent code generation with external
+linkage and the existing section, assembly, memory, loop, pointer and BTF
 passes. Compiler-generated helpers are separate dependencies, excluded from
 the 20,965 denominator. The original M2 census supplies idiom candidates;
 they are observations, not claims that a failure has that cause.
@@ -45,6 +45,13 @@ The entry is never executed. The stock verifier checks the global body on its
 own with BTF argument types; storage values do not specialize its arguments.
 No pointer tags or privileges are invented. A successful load establishes
 admission in this program context, not execution or source equivalence.
+Admission requires the canonical stock verifier's message that the named root
+is safe for every argument matching its prototype. Successful loads that verify
+only the caller and other globals are `not_global`, owned by V: libbpf can turn
+hidden exports into static functions. Aggregate global counts alone cannot
+establish independent root admission. The KVM negative control loads a hidden
+root and another global successfully, then withholds root admission
+(`results/wk-global-root-controls-20261007/`).
 
 `per-function.jsonl.gz` records codegen success/failure and stage, global
 function instruction count, load result, the first terminating verifier

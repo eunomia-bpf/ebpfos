@@ -11,7 +11,7 @@ import tarfile
 import tempfile
 import unittest
 from report import complete_functions, recover_auxiliary, refresh_failure_diagnostics, cause, owner
-from run import verifier_failure, classify
+from run import verifier_failure, classify, global_root_verified, apply_verdict
 import run
 
 
@@ -37,12 +37,15 @@ class Results(unittest.TestCase):
                 data = json.dumps(dict(rc=0,global_functions=2,stage='load')).encode()
                 entry = tarfile.TarInfo('./1.json'); entry.size=len(data)
                 archive.addfile(entry,io.BytesIO(data))
+                data = b"Func#1 ('generated') is safe for any args that match its prototype\n"
+                entry = tarfile.TarInfo('./1.verifier'); entry.size=len(data)
+                archive.addfile(entry,io.BytesIO(data))
                 data = b"libbpf: bad relo against undefined symbol 'callee'\nlibbpf: failed to load object\n"
                 entry = tarfile.TarInfo('./0.libbpf'); entry.size=len(data)
                 archive.addfile(entry,io.BytesIO(data))
             aux = recover_auxiliary(tmp,original,list(graph.values()))
             self.assertEqual(complete_functions(original+aux,graph)&{'source'},{'source'})
-            failed = [dict(id=0,admitted=False,verifier_message='failed to load object')]
+            failed = [dict(id=0,function='source',rc=-2,admitted=False,verifier_message='failed to load object')]
             refresh_failure_diagnostics(tmp,failed)
             self.assertEqual(failed[0]['verifier_class'],'unresolved_symbol')
             self.assertIn("undefined symbol 'callee'",failed[0]['verifier_message'])
@@ -66,6 +69,16 @@ class Results(unittest.TestCase):
         failure, _ = verifier_failure(raw)
         self.assertIn("undefined symbol 'callee'", failure)
         self.assertEqual(classify(failure),'unresolved_symbol')
+
+    def test_named_global_root_is_required(self):
+        raw = "Func#1 ('other') is safe for any args that match its prototype\n"
+        row = dict(function='source')
+        apply_verdict(row,dict(rc=0,global_functions=2),raw,'')
+        self.assertFalse(row['admitted'])
+        self.assertEqual(row['verification'],'not_global')
+        raw = "Func#2 ('source') is safe for any args that match its prototype\n"
+        apply_verdict(row,dict(rc=0,global_functions=2),raw,'')
+        self.assertTrue(row['admitted'])
 
 
 def extraction(tool):
@@ -126,13 +139,32 @@ __attribute__((noinline)) void wk_empty(void) { }
     inventory = list(csv.DictReader((work/'units/functions-0.tsv').open(),delimiter='\t'))
     indices = run.assemble_all(build,out,work/'source.bc',inventory,rows,4)
     assert sorted(indices) == [0,1,2,3], rows
-    measured = run.guest(build,out,[0,1,2,3],999,4)
+    # Stock load succeeds for a hidden root using caller facts, with another
+    # global subprogram admitted independently. Aggregate global counts cannot
+    # establish independent admission of this named root.
+    hidden = work/'hidden'; hidden.mkdir(exist_ok=True)
+    (hidden/'source.c').write_text('''__attribute__((noinline)) long wk_control_global(long n) { return n + 1; }
+__attribute__((noinline,visibility("hidden"))) long wk_hidden(long n) { return wk_control_global(n); }
+''')
+    subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',hidden/'source.c','-o',hidden/'source.bc'],check=True)
+    subprocess.run([build/'driver','--input',hidden/'source.bc','--entry','wk_hidden',
+        '--btf',run.CANONICAL/'vmlinux.btf','--out',hidden/'driver.bc'],check=True)
+    subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',hidden/'driver.bc','-o',hidden/'test.o'],check=True)
+    run.packed(out/'load-objects/4.o.gz',(hidden/'test.o').read_bytes())
+    measured = run.guest(build,out,[0,1,2,3,4],999,4)
     assert measured[0]['rc'] == 0 and measured[0]['global_functions'] > 1, measured[0]
     assert measured[1]['rc'] != 0 and 'invalid' in measured[1]['verifier_log'], measured[1]
     assert measured[2]['rc'] != 0 and 'wk_missing_source' in measured[2]['libbpf_log'], measured[2]
     assert measured[3]['rc'] == 0 and measured[3]['global_functions'] > 1, measured[3]
+    assert global_root_verified(measured[0]['verifier_log'],'wk_good'), measured[0]
+    assert global_root_verified(measured[3]['verifier_log'],'wk_empty'), measured[3]
+    assert measured[4]['rc'] == 0 and measured[4]['global_functions'] > 1, measured[4]
+    verdict = dict(function='wk_hidden')
+    apply_verdict(verdict, {k:v for k,v in measured[4].items() if not k.endswith('_log')},
+        measured[4]['verifier_log'],measured[4]['libbpf_log'])
+    assert not verdict['admitted'] and verdict['verification'] == 'not_global', verdict
     run.packed(out/'controls.json.gz',json.dumps(measured).encode())
-    print('Canonical KVM controls: global admission, pointee bounds rejection, unresolved callee rejection, pure void export retained through O2.')
+    print('Canonical KVM controls: global admission, pointee bounds rejection, unresolved callee rejection, pure void export retained through O2, static root withheld despite successful load and other globals.')
 
 
 if __name__ == '__main__':

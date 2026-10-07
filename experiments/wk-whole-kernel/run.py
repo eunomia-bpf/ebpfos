@@ -360,18 +360,33 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
         for f in as_completed(futures):
             for index, measured in f.result().items():
                 raw = measured.pop('verifier_log'); libbpf = measured.pop('libbpf_log')
-                row = rows[index]; row.update(measured)
-                row['admitted'] = measured['rc'] == 0 and measured['global_functions'] > 1
-                program_rejected = bool(re.search(r"prog.*(?:BPF program load failed|failed to load|BPF_PROG_LOAD)", libbpf, re.I))
-                row['verification'] = 'admitted' if row['admitted'] else 'verifier_failure' if program_rejected else 'btf_failure' if raw else 'libbpf_failure'
-                row['stock_verifier_attempted'] = program_rejected or row['admitted']
-                failure, instruction = verifier_failure(raw or libbpf)
-                row['verifier_message'] = failure
-                # The last instruction printed before the first terminating
-                # diagnostic is retained alongside the full raw verifier log.
-                row['verifier_instruction'] = instruction
-                row['verifier_class'] = classify(failure)
+                apply_verdict(rows[index], measured, raw, libbpf)
             print(f'KVM batch complete; admitted {sum(r["admitted"] for r in rows.values())}', flush=True)
+
+
+def global_root_verified(raw, name):
+    # The canonical stock verifier prints this only for a global subprogram
+    # checked with its BTF prototype. ELF-hidden roots instead become static
+    # and can load using the measurement caller's specialized arguments.
+    return bool(re.search(r"Func#\d+ \('"+re.escape(name)+r"'\) is safe for any args that match its prototype", raw))
+
+
+def apply_verdict(row, measured, raw, libbpf):
+    row.update(measured)
+    row['global_root_verified'] = global_root_verified(raw, row['function'])
+    row['admitted'] = row['rc'] == 0 and row['global_root_verified']
+    program_rejected = bool(re.search(r"prog.*(?:BPF program load failed|failed to load|BPF_PROG_LOAD)", libbpf, re.I))
+    row['stock_verifier_attempted'] = program_rejected or row['rc'] == 0
+    if row['rc'] == 0 and not row['admitted']:
+        row.update(verification='not_global', verifier_class='global_linkage',
+                   verifier_message='load succeeded without independent global-root prototype verification',
+                   verifier_instruction=None)
+    elif row['admitted']:
+        row.update(verification='admitted', verifier_class=None, verifier_message='', verifier_instruction=None)
+    else:
+        failure, instruction = verifier_failure(raw or libbpf)
+        row.update(verification='verifier_failure' if program_rejected else 'btf_failure' if raw else 'libbpf_failure',
+                   verifier_message=failure, verifier_instruction=instruction, verifier_class=classify(failure))
 
 
 def classify(text):

@@ -13,8 +13,8 @@ HERE = Path(__file__).resolve().parent
 
 def refresh_failure_diagnostics(run, rows):
     """Reparse saved load logs so a report never keeps an older parser's error."""
-    from run import classify, verifier_failure
-    by_id = {int(row['id']): row for row in rows if not row['admitted']}
+    from run import apply_verdict
+    by_id = {int(row['id']): row for row in rows}
     for path in sorted((run/'kvm').glob('*.tar.gz')):
         with tarfile.open(path) as archive:
             logs = defaultdict(dict)
@@ -27,9 +27,7 @@ def refresh_failure_diagnostics(run, rows):
                 if index in by_id:
                     logs[index][kind] = archive.extractfile(member).read().decode(errors='replace')
             for index, saved in logs.items():
-                failure, instruction = verifier_failure(saved.get('verifier', '') or saved.get('libbpf', ''))
-                by_id[index].update(verifier_message=failure, verifier_instruction=instruction,
-                                    verifier_class=classify(failure))
+                apply_verdict(by_id[index], {}, saved.get('verifier', ''), saved.get('libbpf', ''))
 
 
 def recover_auxiliary(run, rows, inventory):
@@ -52,9 +50,10 @@ def recover_auxiliary(run, rows, inventory):
                 if index not in auxiliary: continue
                 measured = json.load(archive.extractfile(member)); row = auxiliary[index]
                 row.update(measured)
-                row['admitted'] = measured['rc'] == 0 and measured['global_functions'] > 1
-                row['verification'] = 'admitted' if row['admitted'] else 'load_rejected'
-    return list(auxiliary.values())
+                row['verification'] = 'load_unparsed'
+    values = list(auxiliary.values())
+    refresh_failure_diagnostics(run, values)
+    return values
 
 
 def idioms():
@@ -103,7 +102,7 @@ def owner(cause, candidates):
     if any(s in cause for s in ['assembly', 'inline asm', 'inline assembly', 'Cannot select', 'instruction']): return 'P'
     if any(s in cause for s in ['callee', 'body', 'indirect', 'symbol', 'call_structure', 'component_link']): return 'SC'
     if any(s in cause for s in ['ownership', 'lock_state', 'loop_bound', 'stack', 'verifier_limit']): return 'U'
-    if any(s in cause for s in ['types', 'btf_', 'pointer', 'bounds']): return 'V'
+    if any(s in cause for s in ['types', 'btf_', 'pointer', 'bounds', 'global_linkage']): return 'V'
     if any(re.search(r'write|lock|alloc|refcount|per.cpu|loop', c) for c in candidates): return 'U'
     return 'V'
 
@@ -147,7 +146,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         'All-eBPF boot/BusyBox untested.\n\n')
     if 'delta' in summary: header += 'Delta from previous full run: '+', '.join(f'{k} {v:+d}' for k,v in summary['delta'].items())+'.\n\n'
     header += ('Canonical LLVM 18.1.3 IR and saved BTF; stock canonical Linux `2d3e88d9f` KVM image, verifier limits unchanged. '
-        'Every source body is compiled as a global function. Loads include actual compiled callees; '
+        'Every source body receives independent code generation; admission requires the stock success message for its named global root. Loads include actual compiled callees; '
         'uncompiled/unavailable callees and open bindings are link failures, not verifier rejections. '
         'The stock interface requires callee bodies, so prototype-only independent admission is unavailable. '
         'The load test entry is never executed; globals use BTF entry typing, static helpers use caller context.\n\n')
