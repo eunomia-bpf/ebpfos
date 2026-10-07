@@ -1004,6 +1004,34 @@ Raw:`results/m2-rtc-write-source-20261007.tar.gz` and
 `results/m2-rtc-write-load-20261007.tar.gz`, with the combined joins in
 `results/m2-percpu-capacity-round-20261007.tar.gz`.
 
+### Corrected pointer-slot rule replay (2026-10-07)
+
+V `b982e099` fixes two observed recovery errors: a slot storing its own
+address is an escape, and GEP sign-extends a narrow direct index (for example,
+`i1 true` becomes`-1`). The final rule enumerates escaped addresses and proves
+nonnegativity plus the positive pointer-index range. Neither exclusion is a
+new runtime guard or a manufactured pointer kind.
+
+M2 builds the committed C++ rule, checks its source against V's final archived
+snapshot, and reapplies it to the archived whole-instance pilot before
+recovery. The emitted object is byte-identical to the separately executed
+native/eBPF pilot's paired object. Fresh four-vCPU canonical stock admission
+retains both `arch_scale_cpu_capacity` and its driver:169 analyzed instructions,
+unchanged1,000,000 limit, max/total/peak states0/2/2. The host regression matches
+256 inputs/3,328 observations, with ten excluded controls and idempotence.
+It executes the valid zero-index path of the narrow-index control; no invalid
+negative-index execution is claimed. These finite controls support the
+restricted recovery argument; they are not a general compiler proof.
+
+This is a recheck of an existing result: source closures50→50/21,462,
+twenty-four selections/46,912 recorded paired cases unchanged. No fresh paired
+execution, additional function, general per-CPU handling or switching credit
+is inferred. Full configured/cohort idiom and milestone summaries are unchanged;
+complete subsystems and KVM switches remain0. Raw:
+`results/m2-capacity-final-rule-20261007.tar.gz`,
+`results/m2-capacity-final-rule-load-20261007.tar.gz`,
+`results/m2-capacity-final-rule-round-20261007.tar.gz`.
+
 ## Declared integer widening and partial reverse projection
 
 The migration policy `--field-widen OLD_FIELD` declares retained integer
