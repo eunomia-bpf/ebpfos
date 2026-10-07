@@ -1,5 +1,31 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: open type producer contracts (2026-10-07)
+
+Refined the per-CPU, RCU and user-copy designs against pinned source/BTF and
+stock contracts; [audit report](TYPE-CONTRACT-AUDIT.md). Eight candidates
+were examined without rollout. A read-only C++ LLVM/libbpf audit corrects
+an observed function-extraction error: the original per-CPU/global storage
+definitions exist, although the function-only projection discarded them.
+The regression includes that control and passes.
+
+`irq_fpu_usable` and `rcu_is_cpu_rrupt_from_idle` retain their two defined
+storage objects and pass IR dependency selection; both stop at GS-relative
+MC lowering. `get_task_cred` and `_copy_from_user` contain assembly calls
+absent from the IR direct-call graph. User-access alternatives, faulting loads
+and fixups remain unlowered. The designs now distinguish selected per-CPU
+slots from pointee capabilities, special verifier RCU scopes from ordinary
+compiled calls, and Linux partial-copy results from helper whole-buffer zeroing.
+
+**End counts: zero new accepted/running; 12 distinct V configured-image
+accepted/running functions, seven BusyBox-traced functions and 23,360 paired
+cases remain the last KVM result.** Per-CPU, RCU and user-copy still have
+**0 admitted / 0 running**. This host audit makes no stock-load attempt or
+KVM execution claim; classes (a)/(b)/(c) are **not remeasured**, with the
+previous two record roots last measured **0/1/0**. All six type designs remain
+written in end-state form. Compressed raw source measurements and failures:
+`results/v-type-contract-audit-2d3e88d-20261007.tar.gz`.
+
 ## End state: bounded record lookup/copy (2026-10-07)
 
 `rb_iter_head_event` now passes with its original `rb_event_length` callee:

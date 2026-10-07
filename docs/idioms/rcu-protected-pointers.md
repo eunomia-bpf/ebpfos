@@ -9,6 +9,16 @@ Qualifying field loads in a stock-compatible RCU scope yield
 recognized field relations and context determine protected pointer kinds.
 An enclosing cast cannot recreate protection after unlock.
 
+This is a verifier-state contract, not a function-name convention. The
+pinned verifier recognizes special kfunc IDs, tracks `active_rcu_locks`,
+and at the outermost unlock changes protected register, spill and iterator
+states from `MEM_RCU` to `PTR_UNTRUSTED`. An ordinary direct BPF call to
+compiled Linux `rcu_read_lock` does not perform that verifier transition.
+Preserving `__rcu` tags is necessary but insufficient: qualifying field
+loads also depend on parent trust, NULL refinement and an active scope.
+The source BTF contains 107 distinct `rcu` TYPE_TAG records; missing tags
+are not the only obstacle.
+
 Escape requires a genuine acquired reference to the same object, with
 stock acquire/release semantics. Link successful source refcount operations
 to that reference; retain failures and retries. `READ_ONCE` does not acquire
@@ -28,6 +38,14 @@ runtime supplies context and epoch coordination. Code-version protection
 is not data protection. Existing RCU pointer kinds identify required stock
 contracts, not permission to omit the RCU implementation from the closure.
 U's ownership design must cover escape and reclamation.
+
+The open end-state obligation is a compiled protection implementation whose
+entry and field contracts establish the lifetime that stock admission can
+track. It must retain the source's real read-side state changes and ordering.
+Neither renaming a compiled call to a special kfunc nor invoking an opaque
+RCU wrapper discharges this obligation. A private fixture's own allocation
+may prove ordinary bounded access for its duration, but does not prove an
+RCU scope, acquired reference, grace period or concurrent reclamation.
 
 ## Soundness and limits
 
@@ -49,3 +67,14 @@ acquire success/failure and reclamation after readers finish, and compare
 with a separately run native Linux oracle. If these closures are too large,
 select smaller real users without cutting callees. No complete RCU closure
 has passed. [Status](../../experiments/v-verifier/STATUS.md).
+
+The [pinned-source audit](../../experiments/v-verifier/TYPE-CONTRACT-AUDIT.md)
+examines `get_task_cred`: its IR has one body,
+defined `__preempt_count` storage and seven assembly sites. Its original
+preemption updates, protected load, retry and reference increment all remain
+obligations. One assembly site calls `preempt_schedule_thunk`, whose body is
+absent from its LLVM direct-call graph; the apparent one-body closure is not
+machine-code complete. `__legitimize_mnt`'s source/storage expansion reaches
+many address-referenced functions and unresolved indirect sites; a small
+direct-call graph does not make that a completed closure. Neither is admitted
+or executed by this audit.

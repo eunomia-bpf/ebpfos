@@ -8,11 +8,28 @@ verifier-visible extents and write ownership. Stock `bpf_probe_read_user`
 and sleepable `bpf_copy_from_user` provide bounded contracts whose semantics
 must match the source before conversion.
 
+The pinned `bpf_copy_from_user` prototype accepts the user address as
+`ARG_ANYTHING`, not `ARG_PTR_TO_BTF_ID | MEM_USER`. A scalar address is legal
+for this operation; it still conveys no ordinary dereference authority.
+Conversely, a BTF-derived `MEM_USER` pointer cannot be directly dereferenced
+as kernel memory. Its tag must survive until an appropriate faulting access
+contract consumes it. The source BTF has 151 `user` TYPE_TAG records.
+
 These helpers return success or `-EFAULT` and zero the entire destination
 on partial failure. Linux `copy_from_user` returns an uncopied-byte count
 and can retain a copied prefix. Conversion requires proving that the source
 ignores that prefix and only observes success/failure. A name match is
 insufficient. Strings additionally differ in NUL, truncation and length.
+
+For `copy_from_user(dst, src, N)`, let `c` be the number of bytes copied.
+Its result is `N-c`, and on the normal short-copy path it retains the first
+`c` source bytes and zeros the uncopied tail. The raw-copy primitive does
+not supply that tail zeroing. In contrast, the stock helper's wrapper
+zeros all `N` destination bytes after any nonzero copy result and returns
+`-EFAULT`. Even a caller that converts the return to a Boolean may still
+observe the copied prefix or other state; prove all such uses before using
+the narrower contract. Zero-length and access-check failures retain their
+source-specific paths.
 
 General partial copies require bytes-copied/uncopied and fault results with
 source-equal prefix and zero fill. The copy loop is compiled code; each
@@ -27,6 +44,12 @@ semantics.
 C++ passes preserve address spaces, widths, bounds, success/partial/fault
 CFG edges, errors, zero fill and cleanup. LLVM MC interprets exception-table
 sections structurally. Fault results cannot become substitute success.
+
+The address-space and fault facts must follow the actual instruction, its
+exception-table entry and the fixup CFG. The compiler must also account for
+SMAP access-state transitions and alternative instruction sequences. A call
+inside inline assembly is part of the callee closure even when the LLVM
+direct-call graph contains no edge for it.
 
 The compiled runtime supplies context and genuine sleeping rules.
 Allocation/cleanup are compiled owner exports under U's ownership contract.
@@ -53,3 +76,11 @@ The eBPF driver obtains owned destinations through closure exports; the
 separate native oracle uses the same input bytes and page protections.
 A helper-only test proves neither function. Neither complete closure has
 passed. [Status](../../experiments/v-verifier/STATUS.md).
+
+The [pinned-source audit](../../experiments/v-verifier/TYPE-CONTRACT-AUDIT.md)
+also selects `check_zeroed_user` and `_copy_from_user`, each with one IR body
+and no referenced global storage. Their seven and five inline-assembly sites
+still stop MC lowering. The original assembly, including fault/alternative
+sections and the `_copy_from_user` alternative's `rep_movs_alternative`
+call, is retained in the audit; these are not
+complete machine-code closures and have no new stock admission or KVM result.

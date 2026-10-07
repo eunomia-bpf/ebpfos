@@ -135,3 +135,10 @@ after replaying the archived C++ extractor against pinned IR and raw BTF; the
 new record closure uses pinned raw BTF directly and its source/body/execution
 join succeeds. The changed ELF is not re-pinned. These scoped closures do not
 establish an eBPF boot.
+
+The [open producer-contract audit](../../experiments/v-verifier/TYPE-CONTRACT-AUDIT.md)
+refines per-CPU slot/pointee, RCU scope and user-copy fault semantics against
+pinned source/BTF. Corrected original-module dependency measurements identify
+two small per-CPU candidates; GS lowering and hidden assembly callees remain
+obligations. This host audit adds zero admitted/running functions and does
+not remeasure verifier classes.

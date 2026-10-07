@@ -7,15 +7,31 @@ A per-CPU object needs genuine per-CPU provenance, such as stock
 that kind. Storage type, extent and version belong to its owner.
 
 Stock `bpf_this_cpu_ptr` and `bpf_per_cpu_ptr` describe CPU-selection
-contracts. Selection returns one instance's read-only memory/BTF view;
-explicit selection retains nullability and source CPU-validity conditions.
-Load pointer-valued slots before using their pointees.
+contracts. Their input is `ARG_PTR_TO_PERCPU_BTF_ID`; explicit selection
+returns a nullable instance view. For a non-struct type, the pinned verifier
+returns `PTR_TO_MEM` with the type's resolved size and `MEM_RDONLY`. For a
+ordinary struct it returns `PTR_TO_BTF_ID` and folds away `MEM_RDONLY`;
+this does not grant field-write authority. Allocated per-CPU structs have
+separate `MEM_ALLOC | MEM_RCU` handling, grounded in their allocation contract.
+Preserve source CPU-validity conditions.
+
+Selection of a pointer-valued slot and loading its pointee are separate
+operations. The canonical `current_task` VAR is an eight-byte pointer slot
+in `.data..percpu`, pointing to `task_struct`. Selecting that slot gives a
+bounded memory view, not a `task_struct` capability. Reading the word from
+that view does not establish its pointee's BTF type or lifetime. A declared
+pointer or `percpu` tag cannot turn that scalar into trusted memory.
 
 End-state allocations and selection are compiled owner exports. Their
 representation must retain the same extent, CPU-instance and context facts.
 A Linux `.ksyms` object is not an implementation of component-owned storage.
 If an export cannot preserve the stock kind, the design is unresolved;
 an annotation or scalar conversion cannot supply the missing provenance.
+An alternative is a compiled owner returning an ordinary bounded instance
+capability after proving the CPU selection and lifetime in the same closure.
+This can cover scalar CPU-local state without claiming `MEM_PERCPU`.
+An array layout alone proves neither CPU identity nor migration exclusion;
+this alternative has no completed context pilot yet.
 
 ## Compiler and runtime responsibilities
 
@@ -24,6 +40,14 @@ access width, NULL branches and slot loads. Selection and accesses remain
 in the source context, preserving preemption/interrupt state, migration
 exclusion and atomicity. Re-entry cannot switch instance halfway through
 an operation.
+
+For a GS-relative read, the proof obligation is that the selected owner's
+instance base plus the source displacement names the same field as the
+original GS base plus that displacement, on the same CPU at that instruction.
+Preserve each individual read: caching repeated counter reads can change
+the result if the context changes between them. Defined per-CPU globals
+need their source initialization and compiled owning exports, not symbol
+resolution against the test bed's storage.
 
 The owner implements allocation, initialization and lifetime as compiled
 exports. The compiled runtime supplies context-typed entries, epochs and
@@ -50,4 +74,9 @@ Their complete closures need controlled context inputs from compiled
 exports, runs on each of four vCPUs, and a separate native oracle under
 equal context. The latter reads counters, not RCU pointer lifetime.
 No end-state closure proof is claimed yet.
+[The pinned-source audit](../../experiments/v-verifier/TYPE-CONTRACT-AUDIT.md)
+finds one source body and two defined storage objects for each, with three
+and two GS-relative assembly sites respectively. Retaining those definitions
+makes IR dependency selection succeed; MC lowering still rejects. The initial
+function-only extraction discarded the definitions and is superseded.
 [Status](../../experiments/v-verifier/STATUS.md).
