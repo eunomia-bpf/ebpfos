@@ -751,6 +751,44 @@ lifetime, carried across the call so the closure can be extended statically.
 Absent that, the call is an unresolved edge and any function containing it
 cannot be closure-complete.
 
+## Loops with no static bound, and unproven RCU pointer loads
+
+### Invariant
+
+Two census classifiers mark obligations the verifier meets by *assuming* a
+global property, rather than by a contract on a primitive:
+
+* **`loop_no_static_bound`** — 552 sites across 264 cohort roots, all labelled
+  "ScalarEvolution has no constant maximum backedge count". The top carriers
+  are the atomic `cmpxchg`/`try_cmpxchg` loops (`arch/x86/include/asm/atomic.h:107`,
+  18 sites; `atomic64_64.h:101`, 6 — the `__raw_cmpxchg` macro at
+  `arch/x86/include/asm/cmpxchg.h:85` retries until the compare succeeds),
+  `read_seqbegin` (`include/linux/seqlock.h:838`, 17 — the retry loop is in the
+  caller's `read_seqretry`), `_find_next_bit`/`find_next_bit`
+  (`include/linux/find.h:68`, 7) and `bit_spin_lock`
+  (`include/linux/bit_spinlock.h:41`, 6). The invariant is *termination*: the
+  lock word is released, the sequence changes, the bit is cleared, the object
+  is eventually free. A bound on the loop exists only in the kernel's
+  concurrency argument, never in the loop's own SSA form.
+* **`rcu_pointer_load_candidate`** — 119 sites across 51 cohort roots, each a
+  `READ_ONCE` pointer load "in a function containing RCU evidence; region not
+  proven": `READ_ONCE(head->next) == head` (`include/linux/list.h:404`),
+  `READ_ONCE(h->first)` (`:1021`), `READ_ONCE(ssp->srcu_ctrp)`
+  (`include/linux/srcutree.h:292`), `list_next_or_null_rcu`
+  (`include/linux/sched/signal.h:721`) in `release_task`/`__send_signal_locked`
+  (10 sites each). Here the census sees the *symptom* of an RCU read section
+  but cannot prove the region; the obligation is exactly the read-side
+  contract of the RCU section, so this class is where that contract is
+  actually consumed.
+
+### Smallest contract
+
+For a bounded loop: a termination/wait-freedom entry for the object it spins
+on (`(object, release event)`), replacing "the compare eventually succeeds".
+For an unproven RCU load: the typed reader entry of the RCU section, whose
+validity window must be stated for this particular load rather than inferred
+from a nearby RCU call.
+
 ## Index
 
 | Section | Operation | Global invariant (source) | Cohort exposure |
@@ -771,6 +809,8 @@ cannot be closure-complete.
 | Sequenced global state | `read_seqcount_begin/retry`, `mount_lock`, `or_softirq_pending`, `set_irq_regs` | published sequence + retry; per-CPU bitmask under local IRQ-off | `mount_lock` 3 roots; `timekeeper_data` 41 writes |
 | Lazy TLB / FPU ownership | `kthread_use_mm`, `fpregs_activate`, `fpregs_state_valid` | per-CPU owner word paired with a task field; switch path is sole writer | 7 cohort writes to `fpu_fpregs_owner_ctx` |
 | Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | installed target for `(object type, field)` during the object's lifetime | 211 sites in 138 roots; 1,271 functions blocked in STATUS |
+| Unbounded loops | `cmpxchg` retry, `read_seqretry`, `find_next_bit`, `bit_spin_lock` | termination: the competing writer/bit eventually releases | 552 sites in 264 roots |
+| Unproven RCU loads | `READ_ONCE` pointer loads flagged with RCU evidence | the read-side validity window for this load | 119 sites in 51 roots |
 
 ## Open / incomplete
 
