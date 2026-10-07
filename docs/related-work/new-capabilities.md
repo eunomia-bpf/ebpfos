@@ -296,6 +296,10 @@ analogs rather than measured on real PAC/MTE enforcement
 ([NDSS 2022, §6.A](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)).
 Low-cost kernel least privilege is therefore a prior goal; the claimed advance
 must be the static per-function field contract on automatically compiled Linux.
+BULKHEAD automated native Linux module isolation with PKS, switch gates, and
+monitor-validated zero-copy ownership transfer; its protection granularity is
+pages/compartments, not statically admitted per-function field access
+([NDSS 2025, §§V–VI](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
 
 **Needs.** Sound alias/effect analysis and immutable authority contracts; actual
 stock-verifier enforcement of field bounds, lifetime, access kind, and call
@@ -312,6 +316,12 @@ The PCC packet filters had **no runtime checking overhead**, with **1–3 ms
 one-time proof validation** on DEC Alpha
 ([OSDI 1996, abstract](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
 Those costs concern hand-written filters, not automatic Linux componentization.
+BULKHEAD reported **2.44% average overhead** across its Phoronix benchmarks
+with **160 isolated LKMs** on Linux 6.1; Table V includes **7.29%** for one
+nginx setting, so the mean is not a worst-case bound
+([NDSS 2025, §VII-B, Table V](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
+This supplies a closer low-cost native-isolation comparison, not an eBPFOS
+overhead forecast or evidence of identical protection scope.
 
 **Demonstration.** Within a complete pipe closure, grant a selected function its
 original field set and try mutations that write a neighboring valid field,
@@ -320,6 +330,12 @@ verifier rejection under the fixed contract and unchanged valid output in KVM.
 Measure added instructions and cycles relative to the same admitted closure
 without that authority restriction. A compiler diagnostic alone cannot support
 a verifier-enforced claim.
+Keep both fields inside the same live object and component: ordinary object
+bounds and component isolation should admit the valid comparison access, while
+the selected function's fixed field authority should reject it. Separate this
+from an out-of-bounds mutation that ordinary memory-safety admission already
+rejects. If inlining changes the safety unit, state the constituent authority
+and test the corresponding combined contract.
 
 ## 5. Per-application debloating: load only needed functions
 
@@ -615,6 +631,22 @@ Layout migration distinguishes the upgrade experiment; justified constants,
 removed features or fused code plus measured benefit distinguish specialization.
 Use a generic variant and native same-source Linux as separate performance
 baselines; a gain over generic eBPFOS alone does not establish a gain over Linux.
+
+Use the following comparisons to decide which claims the first result supports:
+
+| Proposed headline | Required comparison | What the result would establish |
+|---|---|---|
+| Stateful Linux-version upgrade | Separate native runs of each source revision; admitted eBPF revisions with and without a switch | Preserved live state/operation progress and measured switch cost; the new revision's own speedup is separate |
+| Application specialization | Matched generic and specialized admitted closures; native same-source workload; code-only and layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
+| Complete effect teardown | Matched steady-state registration workload and repeated replacement/removal with live subscriptions | Correct retained subscriptions, drained retired registrations, and cleanup cost |
+
+A generated field reorder alone supports layout migration, not a real
+cross-Linux-version upgrade. Code-only specialization supports that narrower
+claim; it does not demonstrate optimized live data layouts. If specialization
+does not repay preparation within the measured application lifetime, report the
+mechanism and cost rather than headline a net speedup. These distinctions matter
+because the close live-update and specialization precedents above already
+establish the individual mechanisms.
 
 The distinguishing claim should be scoped to **automatically compiled Linux
 closures that have actually been admitted and run**. A pipe result supports one
