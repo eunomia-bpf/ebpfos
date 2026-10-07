@@ -87,6 +87,8 @@ Upgrade's N=5 concerns the combined admitted-Linux contract; automatic semantic
 conversion alone has the synthesis precedents in [§1](#1-stateful-subsystem-upgrade-across-linux-versions).
 Immediate logical cutover with concurrent lazy physical migration is also established
 in databases; the score requires the Linux code, alias, authority and retirement contract.
+Active-stack/local-state reconstruction also has the UpStare precedent in §1;
+the upgrade score requires supported Linux continuation/effect preservation.
 Specialization's score concerns live admitted code/data evolution, rather than
 offline Kconfig reduction or running an application at kernel privilege.
 Code-only application-constant specialization would score N=1: Linux TCP/IP
@@ -160,6 +162,16 @@ between callees can execute it twice despite changed-function quiescence
 POLUS generated C server patches from changed types/globals/functions, warning about
 aliases/void casts requiring source edits or annotations
 ([ICSE 2007, §4.2](https://ipads.se.sjtu.edu.cn/_media/publications/chen-polus.pdf)).
+UpStare reconstructed active C stacks and local data at mapped continuations,
+coordinating threads/processes so only new code ran afterward. Its compiler inserted
+update points and wrapped blocking I/O. Developers could adjust generated mappings;
+the implementation lacked automatic semantic safety analysis, automatic pointer
+transformation, and shared-memory/in-transit-data updates
+([USENIX ATC 2009, §§1, 3–4](https://www.usenix.org/legacy/event/usenix09/tech/full_papers/makris/makris.pdf));
+see [RW1's comparison](live-update.md#upstare--reconstructing-active-stacks).
+Active-call transformation and preserving resumable application execution are therefore
+established. The proposed extension must preserve the kernel's own waits, queued input
+and committed effects within an admitted Linux closure.
 K42 supported lazy layout conversion and interface adapters with explicit state transfer
 ([USENIX ATC 2007](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/));
 Bento replaced Rust filesystems using filesystem-defined state transfer
@@ -206,6 +218,22 @@ all accessors, inlined owners, callbacks, continuations and containing/stride/co
 dependencies. BTF field matching cannot preserve changed meanings. Preserve locks,
 references, identity and committed operation progress. Include unchanged callers spanning
 changed callees; preserve source operation order and multiplicity, not just callee stacks.
+Reaching a certified transferable boundary is a separate progress obligation from
+correctly migrating its saved state. An active segment may await work that closing
+affected entry prevents; bounded verifier execution of individual steps supplies no
+bound on that dependency or on scheduling. Keep the old graph valid during drain,
+and support pre-commit cancellation that restores admission and preserves accepted
+input/progress when transfer cannot complete. State any claimed latency bound's
+scheduling, lock-holder and external-event assumptions
+([switching preservation](../idioms/switching-preservation.md#transition-system)).
+Frame absence needs complete accounting of runnable/suspended continuations and
+interrupt execution. Linux's livepatch stack contract reports all relevant return
+targets or rejects the trace; dynamic eBPF code and interrupt/trampoline states can
+require special handling
+([Linux 6.12 reliable stacktrace, §§2–4](https://docs.kernel.org/6.12/livepatch/reliable-stacktrace.html)).
+A best-effort empty trace cannot justify retirement. This comparison does not make
+native livepatch or a new unwinder a product mechanism; the compiled runtime must
+establish its own complete execution-state accounting within the allowed substrate.
 AOTES's constructor/setter example gives identical old state but different required
 new state
 ([ECOOP 2018, §7.1.1](https://drops.dagstuhl.de/storage/00lipics/lipics-vol109-ecoop2018/LIPIcs.ECOOP.2018.19/LIPIcs.ECOOP.2018.19.pdf)).
@@ -255,6 +283,12 @@ whole-kernel checkpoint/restart downtime
 ([USENIX ATC 2016](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
 DynAMOS's same-capacity pipe adaptation cost **3.23%**
 ([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+UpStare's best instrumented KissFFT configuration cost **38.2%** runtime and
+**260 KB / 53.7%** resident-memory overhead on a **1.3 GHz Pentium M**. This compared
+instrumented GCC 3.4 with the best native compiler configuration, GCC 4.1;
+the workload performed no update. It measures update-readiness cost, not migration
+pause or expected eBPFOS overhead
+([USENIX ATC 2009, §5.1/Figure 7](https://www.usenix.org/legacy/event/usenix09/tech/full_papers/makris/makris.pdf)).
 K42's queue-restructuring file-sync update used **53 lines of state-transfer code**:
 **241 ms module loading**, **7 ms factory conversion**, then **487 µs** to mark
 instances for lazy conversion. **170 objects** converted during the subsequent ReAIM
@@ -295,6 +329,14 @@ wait spanning both queues. Exercise exclusive handoff with multiple waiters and 
 configured changed accessor, including enabled splice/coredump. Retire old code before
 supplying data/space; compare bytes, wakeups, errors and progress with separate native
 oracles. Run the native token benchmark separately from switching.
+Compare ordinary return-based draining with transferable-wait capture while keeping
+the peer silent; returning early or discarding the blocked request is not equivalent.
+Request an update between transferable boundaries and, where the admitted source
+permits it, while progress needs a peer entry that would be closed. If that state cannot
+be transferred, exercise pre-commit cancellation and verify subsequent old-version
+progress without duplicated bytes, missing wakeups or changed errors. Report request
+to boundary/drain time separately from migration/publication pause and reclamation;
+stalled/cancelled attempts belong in the result, rather than only successful switches.
 Abort partway through migration, verify restored aliases/layouts, then reverse-update
 after committed new work. Exercise admitted signals, final-reader close and epoll
 relocation; allocation/free/address reuse must preserve cache ownership and native
