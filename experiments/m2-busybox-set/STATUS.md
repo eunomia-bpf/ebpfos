@@ -6,7 +6,7 @@ All-eBPF kernel boot/BusyBox remains untested.
 
 | Metric | Current result | Denominator / evidence |
 | --- | --- | --- |
-| Source IR functions compiled / stock-admitted | Pending WK full batch | 20,965 original canonical IR definitions; `experiments/wk-whole-kernel/STATUS.md` (not yet published) |
+| Source IR functions compiled / stock-admitted | Pending WK full batch | 20,965 original canonical IR definitions; [WK running baseline](../wk-whole-kernel/STATUS.md) |
 | Closure-complete | Pending join of that batch | Every reachable body admitted; no external native implementation or open target set |
 | All-eBPF boot and BusyBox | Untested | Requires the whole kernel and compiled runtime |
 
@@ -28,7 +28,7 @@ rejections or predicted admission gains.
 
 ## WK results join
 
-`join_wk.py --run results/wk-<UTC> --out results/m2-wk-join-20261007 --publish`
+`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-<UTC> --out results/m2-wk-join-20261007 --publish`
 recomputes closure conjunction from that batch's graph/verdicts, including
 cycles and missing/unadmitted helpers. It refuses a diagnostic/incomplete
 headline and a different source image. Six report controls pass. Historical
