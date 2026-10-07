@@ -1375,6 +1375,21 @@ addresses. An edit that cannot preserve the required observations is not
 justified by the graph argument. The host control below deliberately shows
 this case passing graph preservation while changing cross-selector equality.
 
+The read-only [original-IR observation census](../../experiments/m2-busybox-set/POINTER-OBSERVATIONS.md)
+records explicit comparisons and syntactic integer address flows in 10,821
+of 20,965 definitions. Excluding bodies with only syntactic NULL comparisons
+leaves 5,858 bodies, including 437 traced BusyBox functions. In the recorded
+3,066-name pipe dependency envelope, 1,058 bodies have records beyond NULL-only
+comparisons; 584 contain pointer equality and 275 pointer ordering. Shared
+core bodies are included. These are potential semantic-contract obligations,
+not identified changed-type observers, live roots or admission failures.
+The pass follows integer SSA data flow but stops at memory and callee returns;
+assembly results, stored encodings and externally published addresses can be
+missing. Absence of a record therefore cannot justify relocation. Eleven host
+controls exercise the observations and these deliberate analysis gaps; no
+product lowering, KVM execution or switching proof is added.
+Raw: `results/m2-pointer-observations-20261007.tar.gz`.
+
 A reference accepted into a parked input/effect after preparation must join
 the candidate's reference set before commit. This enrollment must serialize
 with publication through the existing closed rendezvous; no work may dispatch

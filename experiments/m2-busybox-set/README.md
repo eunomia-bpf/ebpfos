@@ -23,6 +23,9 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
   nominal BTF field readers/writers, address references and containing-layout users.
 - [Switching design](../../docs/idioms/component-switching.md): quiescence,
   migration, rebinding and rollback obligations; no KVM switching proof yet.
+- [POINTER-OBSERVATIONS.md](POINTER-OBSERVATIONS.md): explicit address
+  comparisons and integer encoding flows that migration contracts must account
+  for; partial semantic obligations, no live-holder or relocation proof.
 
 ## Tools
 
@@ -65,6 +68,11 @@ Python scripts orchestrate and report:
 - `milestone.py` measures source entry/callback envelopes and joins admissions.
 - `partition-check.py` analyzes the recorded trace and the C++ structure/field
   censuses; it reports unknowns rather than inferring exclusive ownership.
+- `pointer-observations.py` runs the read-only C++ LLVM observation pass on
+  pinned original IR and joins the recorded milestone dependency envelopes.
+  It records comparisons and syntactic integer address data flow; memory,
+  callee-return and opaque-assembly gaps remain explicit. It changes no code
+  and adds no admission, layout-user authority or switching credit.
 - `closure_evidence.py` joins original/final graphs, actual verified-program
   bodies and paired four-vCPU guest logs. It excludes absent bodies and native
   dependencies; repeated controls are not additional source functions.
