@@ -585,3 +585,17 @@ This cleanup moves no coverage count: U remains six distinct scoped source
 pilots compiled / admitted / running (+0 each). M2's latest joined headline
 is 13/21,462 configured functions, with arbitrary kernel entry contexts,
 full subsystem admission and all-eBPF boot still unproven.
+
+## Follow-up audit: orphaned native-entry field grants
+
+Inventory before removal, 2026-10-07:
+
+- `tools/componentizer/idioms/field_grants.cpp` — Generates per-root native-BTF field permissions from a manually supplied publisher table for the deleted native-entry write interface; it neither derives each function's source write set nor has a retained consumer.
+- `experiments/m2-busybox-set/run-write-pilots.py` — Builds grants and runs the deleted native-cohort binding/substitution pipeline; it is not a complete compiled closure test.
+- `experiments/m2-busybox-set/write-permissions.tsv` — Hand-selected permissions for that removed native-caller entry; archive as experimental input, not current field authority.
+- `experiments/m2-busybox-set/WRITE-PILOTS.md`, `write-pilots-2d3e88d-20261006.tsv` — Native-entry substitutions/counters and stale reproduction instructions; archive the historical result and retain no active route recipe.
+
+The retained C++ `write_contract.cpp` computes source scalar/range facts from
+original LLVM/BTF and grants no verifier authority. Its private-storage
+closure pilots, current measurement, MC lifter, idiom analyses, compiled
+linking/runtime algorithms, epochs, migration and KOperations stay.
