@@ -8,7 +8,7 @@ report = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(report)
 
 
-def records(round_trip=False,reorder=False):
+def records(round_trip=False,reorder=False,nonzero_default=False):
     lines = []
     for seed in range(768):
         mode = seed % 12
@@ -28,6 +28,26 @@ def records(round_trip=False,reorder=False):
             state[:30]=[int.from_bytes(data[i:i+8],'little') for i in range(0,240,8)]
             state[31:35]=[96,target,7 if mode==1 else 8,7 if mode==2 else 8] if phase else [16,96,8,8]
             state[39]=phase
+        else:
+            original=lambda byte: ((seed*37+byte*13)^(seed>>3))&255
+            count=240 if round_trip else 192
+            data=bytearray(original(byte) for byte in range(count))
+            if round_trip:
+                current=lambda byte: original(16+byte)^((0x5a+seed+byte*3)&255)
+                target={5:96,6:104,7:88,8:168,9:32,10:169,11:31}.get(mode,16)
+                data[96:160]=bytes(current(byte) for byte in range(64))
+                data[160:168]=bytes((0xa7+seed+byte*7)&255 for byte in range(160,168))
+                if not result:data[target:target+64]=bytes(current(byte) for byte in range(64))
+                state[31:35]=[96,target,71 if mode==1 else 72,63 if mode==2 else 64]
+            else:
+                target={5:16,6:24,7:8,8:80,9:16,10:81,11:16}.get(mode,96)
+                source={9:88,11:89}.get(mode,16)
+                if not result:
+                    data[target:target+64]=bytes(original(source+byte) for byte in range(64))
+                    default=0xfedcba9876543210 if nonzero_default else 0
+                    data[target+64:target+72]=default.to_bytes(8,'little')
+                state[25:29]=[source,target,63 if mode==1 else 64,71 if mode==2 else 72]
+            state[:count//8]=[int.from_bytes(data[i:i+8],'little') for i in range(0,count,8)]
         lines.extend([f"CASE 0 {seed} {result}",
             f"STATE 0 {seed} " + " ".join(f"{word:016x}" for word in state)])
     return "\n".join(lines)
@@ -56,12 +76,26 @@ class MigrationEvidence(unittest.TestCase):
 
     def test_reverse_projection_checks_current_state_and_forward_result(self):
         self.assertEqual(report.compare(records(True), records(True), True)["successful_projections"],320)
-        for position in (36,37):
+        for position in (36,37,38):
             changed=records(True).splitlines()
             words=changed[1].split()
             words[3+position]="0000000000000001"
             changed[1]=" ".join(words)
             with self.assertRaises(ValueError): report.compare("\n".join(changed),"\n".join(changed),True)
+    def test_nonzero_default_and_independent_byte_checks(self):
+        evidence=records(nonzero_default=True)
+        self.assertEqual(report.compare(evidence,evidence,nonzero_default=True)
+            ['declared_integer_default'],'18364758544493064720')
+        # Common-mode corruption or ignored default must still be caught.
+        for seed,position in [(0,20),(8,18),(9,0),(11,23),(3,0)]:
+            changed=evidence.splitlines()
+            words=changed[2*seed+1].split()
+            words[3+position]=f'{int(words[3+position],16)^1:016x}'
+            changed[2*seed+1]=' '.join(words)
+            with self.assertRaisesRegex(ValueError,'independent'):
+                report.compare('\n'.join(changed),'\n'.join(changed),nonzero_default=True)
+        with self.assertRaisesRegex(ValueError,'independent'):
+            report.compare(records(),records(),nonzero_default=True)
     def test_pure_reorder_requires_independent_forward_check(self):
         self.assertEqual(report.compare(records(True,True),records(True,True),True,True)
                          ['pure_reorder_full_forward_checks'],384)

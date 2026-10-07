@@ -2,9 +2,20 @@
 
 `version_pass.cpp` reads old/new BTF through libbpf and emits
 `gm_migrate_generated` as LLVM bitcode. It copies unchanged byte-aligned
-fields at their declared destination offsets and zeros added fields. Pure
+fields at their declared destination offsets and initializes added fields. Pure
 reorders need no added field; unchanged layouts and unsupported field changes
 are refused.
+
+An added full-width BTF integer can have a declared constant default:
+`--field-default NAME=DECIMAL` (repeat for different fields). The C++ compiler
+checks signedness, width (1/2/4/8 bytes), and boolean range before emitting an
+unaligned LLVM integer store at the BTF offset. Duplicate names, retained or
+missing fields, malformed/out-of-range values, pointers, arrays, records,
+enums and bitfields are refused. Unspecified additions and padding retain
+the prior zero initialization. The report records each explicit declaration.
+BTF cannot determine which default preserves a component's abstract state;
+that remains a contract obligation. Reverse projection omits additions as
+before and does not restore a default over a current retained field.
 
 For a supported addition or retained-field reorder, optional `--reverse-llvm-out OUTPUT.bc`
 also emits `gm_migrate_reverse_generated`: it projects the **current**
@@ -59,3 +70,14 @@ retained values (160 valid, 224 invalid). The report independently checks all
 `results/m2-reorder-migration-20261007.tar.gz`. The earlier additive forward
 and reverse bitcode remains byte-identical. This is a private migration
 prerequisite, not a source-function admission or a concurrent component switch.
+
+The declared-default prerequisite uses the same saved canonical `chacha_state`
+and adds `migration_epoch=18364758544493064720` (eight distinct nonzero bytes).
+Add `--nonzero-default`, with or without `--round-trip`. Both closed private
+callers pass canonical stock admission; separate four-vCPU native/eBPF guests
+match 768 cases per caller, including complete post-states and invalid requests.
+The round-trip caller checks the whole forward allocation before mutating it,
+so later writes cannot hide a wrong initialization. The report independently
+checks every final allocation byte. Raw:
+`results/m2-declared-default-forward-20261007.tar.gz` and
+`results/m2-declared-default-round-trip-20261007.tar.gz`.

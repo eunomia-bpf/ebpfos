@@ -14,6 +14,7 @@
 #include "llvm/Support/raw_ostream.h"
 #include <algorithm>
 #include <fstream>
+#include <set>
 using namespace llvm;
 static cl::opt<std::string> oldPath("old-btf",cl::Required),newPath("new-btf",cl::Required);
 static cl::opt<std::string> oldName("old-type",cl::Required),newName("new-type",cl::Required);
@@ -22,11 +23,15 @@ static cl::opt<std::string> irPath("llvm-out",cl::Required),bpfHeader("bpf-out")
 static cl::opt<std::string> reverseIrPath("reverse-llvm-out",
   cl::desc("Emit retained-field reverse projection; caller proves omitted fields unobservable"));
 static cl::opt<std::string> observedName("observe-field"),ownerName("owner-type"),manifestPath("component-manifest");
+static cl::list<std::string> fieldDefaults("field-default",
+  cl::desc("Declared added integer field default: NAME=DECIMAL (repeatable)"));
 struct Copy { e2::Field from,to; };
+struct Default { e2::Field field; APInt bits; std::string value; };
 struct Plan {
   const e2::Layout &from,&to;
   std::vector<Copy> copies;
   std::vector<e2::Field> added;
+  std::vector<Default> defaults;
 };
 static void fail(const std::string &message) { report_fatal_error(StringRef(message)); }
 static void ranges(const std::vector<e2::Field> &fields,unsigned bytes) {
@@ -40,7 +45,7 @@ static void ranges(const std::vector<e2::Field> &fields,unsigned bytes) {
   }
 }
 static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
-  Plan p{old.oneLayout(oldName),next.oneLayout(newName),{}, {}};
+  Plan p{old.oneLayout(oldName),next.oneLayout(newName),{}, {}, {}};
   ranges(p.from.fields,p.from.size); ranges(p.to.fields,p.to.size);
   std::map<std::string,e2::Field> before,after;
   for(auto &f:p.from.fields) if(!before.emplace(f.name,f).second) fail("duplicate old field: "+f.name);
@@ -57,6 +62,38 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
       [](const Copy &copy){return copy.from.bits!=copy.to.bits;});
   if(p.added.empty() && !moved)
     fail("migration requires a changed layout");
+  std::set<std::string> seen;
+  for(const auto &declaration:fieldDefaults) {
+    auto pair=StringRef(declaration).split('=');
+    auto name=pair.first.str();
+    auto found=std::find_if(p.added.begin(),p.added.end(),
+      [&](const e2::Field &field){return field.name==name;});
+    if(found==p.added.end()) fail("default requires an added field: "+name);
+    if(!seen.insert(name).second) fail("duplicate field default: "+name);
+    auto *type=next.type(next.resolve(found->id));
+    unsigned width=found->size;
+    if(!btf_is_int(type) || (width!=8 && width!=16 && width!=32 && width!=64) ||
+        btf_int_offset(type) || btf_int_bits(type)!=width)
+      fail("default requires a full-width 1/2/4/8-byte integer: "+name);
+    bool negative=pair.second.consume_front("-");
+    if(pair.second.empty() || !std::all_of(pair.second.begin(),pair.second.end(),
+          [](char c){return c>='0' && c<='9';}))
+      fail("default requires a decimal integer: "+name);
+    APInt magnitude;
+    if(pair.second.getAsInteger(10,magnitude)) fail("invalid default: "+name);
+    auto encoding=btf_int_encoding(type);
+    bool signedType=encoding & BTF_INT_SIGNED;
+    unsigned limit=signedType?width-1:width;
+    bool minimum=signedType && negative && magnitude.isPowerOf2() &&
+                 magnitude.getActiveBits()==width;
+    if((negative && !signedType) ||
+        (magnitude.getActiveBits()>limit && !minimum) ||
+        ((encoding & BTF_INT_BOOL) && magnitude.ugt(1)))
+      fail("default outside BTF integer range: "+name);
+    auto bits=magnitude.zextOrTrunc(width);
+    if(negative) bits=-bits;
+    p.defaults.push_back({*found,bits,declaration.substr(declaration.find('=')+1)});
+  }
   return p;
 }
 class VersionMigration : public PassInfoMixin<VersionMigration> {
@@ -97,6 +134,10 @@ public:
       auto *dst=b.CreateConstGEP1_64(b.getInt8Ty(),target,targetField.bits/8);
       b.CreateMemCpy(dst,MaybeAlign(1),src,MaybeAlign(1),field.from.size/8);
     }
+    if(!reverse) for(const auto &value:p.defaults) {
+      auto *dst=b.CreateConstGEP1_64(b.getInt8Ty(),target,value.field.bits/8);
+      b.CreateAlignedStore(ConstantInt::get(ctx,value.bits),dst,Align(1));
+    }
     b.CreateRet(b.getInt32(0));
     b.SetInsertPoint(invalid);b.CreateRet(b.getInt32(-22));
     return PreservedAnalyses::none();
@@ -112,6 +153,11 @@ int main(int argc,char **argv) {
   json::Object report{{"old_type",oldName.getValue()},{"new_type",newName.getValue()},
     {"from",p.from.version},{"to",p.to.version},{"old_size",p.from.size},{"new_size",p.to.size},
     {"copied",int64_t(p.copies.size())},{"added",std::move(added)},{"observed",nullptr},{"owner",nullptr}};
+  json::Array defaults;
+  for(const auto &value:p.defaults)
+    defaults.push_back(json::Object{{"field",value.field.name},{"value",value.value},
+      {"offset",value.field.bits/8},{"bytes",value.field.size/8}});
+  report["declared_defaults"]=std::move(defaults);
   if(!reverseIrPath.empty()) {
     json::Array omitted;
     for(auto &f:p.added) omitted.push_back(json::Array{f.name,f.bits/8,f.size/8});

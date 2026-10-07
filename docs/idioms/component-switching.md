@@ -198,7 +198,8 @@ valid widening rules and ownership/lifetime facts. Reorder/add/remove/rename
 cannot erase externally meaningful state. Removing meaningful state requires
 an abstraction/refinement argument, not just a generator flag. The current
 [BTF migration compiler](../../tools/componentizer/migrate/README.md) supports
-unchanged byte-aligned fields at moved offsets plus zeroed additions; it does not yet prove
+unchanged byte-aligned fields at moved offsets plus zeroed additions or declared
+constant integer defaults; it does not yet prove
 this protocol or all of the design's supported changes.
 
 Enumerate every live object, including per-CPU globals and objects reachable
@@ -454,8 +455,8 @@ with 34,366 recognized IR write sites unresolved. The access census adds
 49,624 exact read spans and known users of 1,388 containing layouts; 76,577
 read sites remain unresolved. These are declaration-level
 observations across possible object instances, not all readers, exact ownership
-or a complete object/migration-root inventory. In particular, pipes have 139 unavailable bodies and 423 functions with unresolved
-indirect calls in their measured callback envelope. The retained host runtime
+or a complete object/migration-root inventory. In particular, pipes have 145 unavailable bodies and 423 functions with unresolved
+indirect calls in their measured MC-expanded callback envelope. The retained host runtime
 uses pthread synchronization and per-call accounting; it is a reference model,
 not the compiled quiescent/direct-patched runtime required here. The component
 linker supplies host checks and the migration generator now has the private
@@ -713,3 +714,57 @@ idiom is marked generally handled. U's inventory-only `d8a84517` changes no
 admission. Full joins after both landings retain zero completed subsystem
 admissions and zero concurrent switching proofs. [V pilot](../../experiments/v-verifier/TYPE-CLOSURE-VMA-NOTIFY.md).
 Raw: `results/m2-vma-notify-round-20261007.tar.gz`.
+
+## Declared integer defaults: migration prerequisite (2026-10-07)
+
+The C++ LLVM generator now accepts repeated `--field-default NAME=DECIMAL`
+declarations for added, byte-aligned, full-width BTF integers of 1, 2, 4 or
+8 bytes. It checks the signed/unsigned range, including signed minima and
+unsigned 64-bit maxima, and restricts booleans to zero or one. Defaults cannot
+name retained fields, repeat a name, or initialize pointers, arrays, records,
+enums or bitfields. Unspecified additions and target padding still initialize
+to zero. The report records the declarations; no Python emits migration code.
+
+The field-value argument is local to this supported transformation. Validated
+member ranges are disjoint and within the target extent. Target initialization
+happens before copies, so each retained field receives exactly its current
+source bytes. Explicit stores then touch only added integer ranges, leaving
+retained values intact. Range-checked magnitudes fit their BTF integer width;
+signed negative values use the corresponding two's-complement bits. Invalid
+allocation intervals return before any target write. Reverse projection copies
+current retained fields without reapplying defaults or copying omitted fields.
+This is an argument for retained values and declared initialization, not a
+mechanized theorem over all layouts or a proof of `alpha_old = alpha_new`.
+The component contract must establish the semantic meaning of each default and
+whether additions can be omitted on reverse projection.
+
+For the saved canonical `chacha_state`, a test layout adds an unsigned 64-bit
+`migration_epoch` at offset 64, initialized to 18364758544493064720
+(`0xfedcba9876543210`). Original 64-byte state is retained; the target is 72 bytes.
+The forward-only caller tests disjoint and adjacent intervals, unaligned
+starts, overlap, NULL and insufficient extents. The round-trip caller checks
+**all forward allocation bytes before mutation**, then changes current retained
+state and the added field before reverse projection. This repairs a diagnostic
+gap: checking only after that mutation could conceal wrong defaults. The
+Python report independently reconstructs every final allocation byte and checks
+all return/interval metadata; common-mode corruption controls fail.
+
+Both generated migration closures compile and stock-admit in their private
+caller contexts in four-vCPU KVM: 111,363 analyzed instructions for forward-only
+and 220,616 for round-trip, under the unchanged 1,000,000 limit. Separate native
+and eBPF testbed guests match 768 cases/forty-word post-states per caller with
+zero differences (320 successful requests and 448 invalid requests each). All 768
+round-trip cases additionally check the forward state before mutation. The
+actual canonical image, separate testbed image and verifier source identities
+are recorded in the raw inputs. Native execution here is the generated
+migration algorithm, not a Linux subsystem oracle. No live object migration,
+layout-user drain, reference rebinding, publication, self-handover or concurrent
+switch is established. Omitting defaults reproduces the prior additive
+forward/reverse bitcode byte-for-byte. Scoped source compilation/admission stays
+43/21,462; complete subsystem and KVM switching proofs stay zero.
+
+Raw: `results/m2-declared-default-forward-20261007.tar.gz`,
+`results/m2-declared-default-round-trip-20261007.tar.gz`,
+`results/m2-declared-default-round-20261007.tar.gz`. Reuse the
+[migration orchestration](../../experiments/m2-busybox-set/run-migration-closure.py)
+with `--nonzero-default` and optional `--round-trip`.

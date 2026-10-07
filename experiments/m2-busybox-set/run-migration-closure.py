@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
-def compare(native, bpf, round_trip=False, reorder=False):
+def compare(native, bpf, round_trip=False, reorder=False, nonzero_default=False):
     """Match every return and full post-state, including the independent check."""
     def rows(output):
         return [line.strip() for line in output.splitlines()
@@ -46,7 +46,7 @@ def compare(native, bpf, round_trip=False, reorder=False):
         result = 0xffffffea if 1 <= mode <= 7 and (not reorder or seed>=384) else 0
         mode_word, result_word, differences_word = (30, 35, 36) if round_trip else (24, 29, 30)
         if (state[mode_word] != mode or state[result_word] != result or state[differences_word] or
-                (round_trip and state[37]) or
+                (round_trip and (state[37] or state[38])) or
                 cases[seed] != result):
             raise ValueError("independent retained-field/default/guard check failed")
         if reorder:
@@ -66,10 +66,36 @@ def compare(native, bpf, round_trip=False, reorder=False):
             actual_bytes = b''.join(word.to_bytes(8,'little') for word in state[:30])
             if actual_bytes != expected_bytes or state[31:35]!=positions or state[39]!=phase:
                 raise ValueError("independent reordered retained-field/guard check failed")
+        else:
+            def original(byte): return ((seed*37+byte*13)^(seed>>3)) & 255
+            count=240 if round_trip else 192
+            expected_bytes=bytearray(original(byte) for byte in range(count))
+            if round_trip:
+                current=lambda byte: original(16+byte)^((0x5a+seed+byte*3)&255)
+                target={5:96,6:104,7:88,8:168,9:32,10:169,11:31}.get(mode,16)
+                expected_bytes[96:160]=bytes(current(byte) for byte in range(64))
+                expected_bytes[160:168]=bytes((0xa7+seed+byte*7)&255 for byte in range(160,168))
+                if not result: expected_bytes[target:target+64]=bytes(current(byte) for byte in range(64))
+                positions=[96,target,71 if mode==1 else 72,63 if mode==2 else 64]
+            else:
+                target={5:16,6:24,7:8,8:80,9:16,10:81,11:16}.get(mode,96)
+                source={9:88,11:89}.get(mode,16)
+                if not result:
+                    expected_bytes[target:target+64]=bytes(original(source+byte) for byte in range(64))
+                    value=0xfedcba9876543210 if nonzero_default else 0
+                    expected_bytes[target+64:target+72]=value.to_bytes(8,'little')
+                positions=[source,target,63 if mode==1 else 64,71 if mode==2 else 72]
+            data_words=count//8
+            actual_bytes=b''.join(word.to_bytes(8,'little') for word in state[:data_words])
+            metadata=31 if round_trip else 25
+            if actual_bytes!=expected_bytes or state[metadata:metadata+4]!=positions:
+                raise ValueError("independent retained-field/default/guard byte check failed")
     summary = {"paired_cases": 768, "post_state_words": 40, "differences": 0,
         "successful_projections" if round_trip else "successful_migrations": 320,
         "invalid_input_cases": 448}
     if round_trip: summary["forward_migrations_then_retained_state_changes"] = 768
+    if round_trip and not reorder: summary["forward_full_allocation_checks_before_mutation"] = 768
+    if nonzero_default: summary["declared_integer_default"]="18364758544493064720"
     if reorder:
         summary.update(pure_reorder_full_forward_checks=384,
             forward_migrations_then_retained_state_changes=384,
@@ -89,8 +115,11 @@ def main():
         help="Test retained-field reverse projection after current-state changes; no switching")
     mode.add_argument("--reorder", action="store_true",
         help="Test a pure retained-field reorder of canonical minmax_sample, forward and back")
+    parser.add_argument("--nonzero-default",action="store_true",
+        help="Declare an added unsigned 64-bit default with distinct nonzero bytes")
     args = parser.parse_args()
     if args.reorder: args.round_trip = True
+    if args.reorder and args.nonzero_default: parser.error("reorder fixture has no added field")
     canonical, image, run, build = (value.resolve() for value in
         (args.canonical, args.test_image, args.out, args.build))
     run.mkdir(parents=True, exist_ok=True)
@@ -132,14 +161,16 @@ def main():
         target_type, "--elf", build / "version-pass", "--out",
         build / "layout.h", "--llvm-out", build / "migration.bc",
         *(["--reverse-llvm-out", build / "reverse.bc"] if args.round_trip else []),
-        *(["--observe-field", "t"] if args.reorder else [])])
+        *(["--observe-field", "t"] if args.reorder else []),
+        *(["--field-default", "migration_epoch=18364758544493064720"] if args.nonzero_default else [])])
     command("generated-closure-graph", [build / "closure-graph", "--graph", build / "migration.bc"])
     if args.round_trip:
         command("generated-reverse-graph", [build / "closure-graph", "--graph", build / "reverse.bc"])
     fixture = HERE / ("migration_reorder_driver.c" if args.reorder else
                       "migration_round_trip_driver.c" if args.round_trip else "migration_closure_driver.c")
     command("compile-driver", ["clang-18", "-target", "bpf", "-O2", "-g", "-emit-llvm",
-        "-c", "-I", build, fixture, "-o", build / "driver.bc"])
+        "-c", "-I", build, *(["-DNONZERO_DEFAULT"] if args.nonzero_default else []),
+        fixture, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "driver.bc", build / "migration.bc",
         *([build / "reverse.bc"] if args.round_trip else []),
         "-o", build / "linked.bc"])
@@ -165,6 +196,7 @@ def main():
         command("native-reverse", ["clang-18", "-O2", "-c", build / "reverse.bc",
             "-o", build / "native-reverse.o"])
     command("native-fixture", ["clang-18", "-O2", "-static", "-DNATIVE_ORACLE", "-I", build,
+        *(["-DNONZERO_DEFAULT"] if args.nonzero_default else []),
         fixture, build / "native-migration.o", *([build / "native-reverse.o"] if args.round_trip else []),
         "-o", build / "oracle"])
     command("build-runner", ["cc", "-O2", "-static", *includes,
@@ -261,7 +293,7 @@ while true; do /bin/busybox sleep 60; done
         "testbed_admission_and_execution": bpf_ok and "CLOSURE_EXECUTED" in bpf,
         "kernel_headline_gain": 0, "switching_proofs": 0}
     if native_ok and canonical_ok and bpf_ok:
-        summary.update(compare(native, bpf, args.round_trip, args.reorder))
+        summary.update(compare(native, bpf, args.round_trip, args.reorder,args.nonzero_default))
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)
     if not native_ok or not summary["canonical_admission"] or not summary["testbed_admission_and_execution"]:

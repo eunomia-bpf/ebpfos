@@ -7,7 +7,12 @@
 #define SEC(name) __attribute__((section(name), used))
 struct request { unsigned int function, seed; unsigned long long state[40]; };
 _Static_assert(GM_OLD_SIZE == 64 && GM_NEW_SIZE == 72, "canonical chacha_state fixture");
-_Static_assert(GM_ADDED_OFFSET == 64 && GM_ADDED_SIZE == 8, "zeroed addition");
+_Static_assert(GM_ADDED_OFFSET == 64 && GM_ADDED_SIZE == 8, "integer addition");
+#ifdef NONZERO_DEFAULT
+#define EXPECTED_DEFAULT 0xfedcba9876543210ULL
+#else
+#define EXPECTED_DEFAULT 0ULL
+#endif
 
 static unsigned char original(unsigned int seed, unsigned int byte) {
   return (unsigned char)((seed * 37u + byte * 13u) ^ (seed >> 3));
@@ -41,14 +46,15 @@ SEC("syscall") int migration_closure_driver(struct request *request) {
   default: result = gm_migrate_generated(bytes + 16, 64, bytes + 96, 72); break;
   }
   // Independent fixture specification: retain the sole 64-byte source field,
-  // default the addition to zero, leave all other bytes untouched. Bad input
+  // initialize the addition from the test's declaration, leave guards untouched. Bad input
   // is rejected without any write. This does not prove an arbitrary schema.
   int expected_result = mode >= 1 && mode <= 7 ? -22 : 0;
   unsigned int differences = result != expected_result;
   for (unsigned int i = 0; i < sizeof(storage); ++i) {
     unsigned char expected = original(seed, i);
     if (!expected_result && i >= to && i < to + GM_NEW_SIZE)
-      expected = i < to + GM_OLD_SIZE ? original(seed, from + i - to) : 0;
+      expected = i < to + GM_OLD_SIZE ? original(seed, from + i - to) :
+        (unsigned char)(EXPECTED_DEFAULT >> ((i - to - GM_OLD_SIZE) * 8));
     differences += bytes[i] != expected;
   }
   for (unsigned int i = 0; i < 40; ++i) request->state[i] = 0;

@@ -8,6 +8,11 @@
 struct request { unsigned int function, seed; unsigned long long state[40]; };
 _Static_assert(GM_OLD_SIZE == 64 && GM_NEW_SIZE == 72, "canonical source layout");
 _Static_assert(GM_ADDED_OFFSET == 64 && GM_ADDED_SIZE == 8, "unused addition");
+#ifdef NONZERO_DEFAULT
+#define EXPECTED_DEFAULT 0xfedcba9876543210ULL
+#else
+#define EXPECTED_DEFAULT 0ULL
+#endif
 static unsigned char original(unsigned int seed, unsigned int byte) {
   return (unsigned char)((seed * 37u + byte * 13u) ^ (seed >> 3));
 }
@@ -29,6 +34,16 @@ SEC("syscall") int migration_closure_driver(struct request *request) {
   unsigned long from_size = 72, to_size = 64;
   for (unsigned int i = 0; i < sizeof(storage); ++i) bytes[i] = original(seed, i);
   int forward = gm_migrate_generated(bytes + 16, 64, bytes + 96, 72);
+  // Observe every forward byte before changing retained or added state. The
+  // later mutations must not conceal a broken default or a source/guard write.
+  unsigned int forward_differences = forward != 0;
+  for (unsigned int i = 0; i < sizeof(storage); ++i) {
+    unsigned char expected = original(seed, i);
+    if (i >= 96 && i < 160) expected = original(seed, 16 + i - 96);
+    if (i >= 160 && i < 168)
+      expected = (unsigned char)(EXPECTED_DEFAULT >> ((i - 160) * 8));
+    forward_differences += bytes[i] != expected;
+  }
   // Modify the actual migrated retained state, rather than synthesizing its
   // replacement. This makes loss/duplication of the committed update visible.
   for (unsigned int i = 0; i < 64; ++i)
@@ -67,6 +82,7 @@ SEC("syscall") int migration_closure_driver(struct request *request) {
   request->state[35] = (unsigned int)expected_result;
   request->state[36] = differences;
   request->state[37] = (unsigned int)forward;
+  request->state[38] = forward_differences;
   return result;
 }
 #ifndef NATIVE_ORACLE
@@ -79,7 +95,7 @@ int main(void) {
     printf("STATE 0 %u", seed);
     for (unsigned int i = 0; i < 40; ++i) printf(" %016llx", request.state[i]);
     putchar('\n');
-    if (request.state[36]) return 1;
+    if (request.state[36] || request.state[38]) return 1;
   }
   return 0;
 }

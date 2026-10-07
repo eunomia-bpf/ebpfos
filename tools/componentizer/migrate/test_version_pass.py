@@ -19,7 +19,7 @@ def main():
             return obj
         old = fixture('old', 'unsigned value; unsigned long token;')
         new = fixture('new', 'unsigned value; unsigned epoch; unsigned long token; unsigned long added;')
-        def generate(target, *, manifest=None, before=old, reverse=False):
+        def generate(target, *, manifest=None, before=old, reverse=False, defaults=()):
             command = [binary, '--old-btf', before, '--new-btf', target, '--old-type', 'object',
                        '--new-type', 'object', '--elf', before, '--out', work/'layout.h',
                        '--llvm-out', work/'migration.bc', '--observe-field', 'value']
@@ -27,6 +27,8 @@ def main():
                 command += ['--component-manifest', manifest]
             if reverse:
                 command += ['--reverse-llvm-out', work/'reverse.bc']
+            for default in defaults:
+                command += ['--field-default', default]
             return subprocess.run(command, capture_output=True, text=True)
         result = generate(new, reverse=True)
         assert result.returncode == 0, result.stderr
@@ -133,6 +135,48 @@ def main():
             assert generate(rejected).returncode != 0, label
             assert generate(rejected,reverse=True).returncode != 0, label
         assert generate(old).returncode != 0
+        # Defaults are semantic declarations, not inferred from BTF. Exercise
+        # every supported integer width, signed minima and full unsigned range.
+        declared = fixture('declared', 'unsigned value; unsigned long token; '
+            'signed char small; unsigned short medium; signed int signed_value; '
+            'unsigned long wide; long wide_signed; _Bool ready;')
+        defaults = ['small=-128', 'medium=65535', 'signed_value=-2147483648',
+                    'wide=18446744073709551615', 'wide_signed=-9223372036854775808', 'ready=1']
+        result = generate(declared, reverse=True, defaults=defaults)
+        assert result.returncode == 0, result.stderr
+        declared_plan = json.loads(result.stdout)
+        assert {row['field']:row['value'] for row in declared_plan['declared_defaults']} == {
+            text.split('=')[0]:text.split('=')[1] for text in defaults}
+        subprocess.run(['llc','-relocation-model=pic','-filetype=obj',work/'migration.bc',
+                        '-o',work/'declared.o'],check=True)
+        subprocess.run(['cc','-shared',work/'declared.o','-o',work/'declared.so'],check=True)
+        declared_call=ctypes.CDLL(str(work/'declared.so')).gm_migrate_generated
+        declared_call.argtypes,declared_call.restype=migrate.argtypes,migrate.restype
+        class Declared(ctypes.Structure):
+            _fields_=[('value',ctypes.c_uint),('token',ctypes.c_ulong),
+                ('small',ctypes.c_byte),('medium',ctypes.c_ushort),
+                ('signed_value',ctypes.c_int),('wide',ctypes.c_ulong),
+                ('wide_signed',ctypes.c_long),('ready',ctypes.c_bool)]
+        defaults_state=Declared()
+        assert ctypes.sizeof(defaults_state)==declared_plan['new_size']
+        assert declared_call(source,16,ctypes.byref(defaults_state),ctypes.sizeof(defaults_state))==0
+        assert (defaults_state.small,defaults_state.medium,defaults_state.signed_value,
+                defaults_state.wide,defaults_state.wide_signed,defaults_state.ready)==(
+                    -128,65535,-2147483648,2**64-1,-2**63,True)
+        assert bytes(defaults_state)[:4]==source.raw[:4] and bytes(defaults_state)[8:16]==source.raw[8:]
+        for default in ['small=-129','small=128','medium=-1','medium=65536',
+                        'signed_value=2147483648','signed_value=-2147483649',
+                        'wide=18446744073709551616','wide=-1',
+                        'wide_signed=-9223372036854775809','wide_signed=9223372036854775808','ready=2',
+                        'ready=-1','ready=','ready=+1','ready=0x1','ready=1=2',
+                        'value=1','missing=0']:
+            refusal=generate(declared,defaults=[default])
+            assert refusal.returncode!=0,default
+        assert generate(declared,defaults=['ready=0','ready=1']).returncode!=0
+        not_integer=fixture('not-integer','unsigned value; unsigned long token; '
+                            'unsigned *pointer; unsigned array[2];')
+        for default in ['pointer=0','array=1']:
+            assert generate(not_integer,defaults=[default]).returncode!=0
         tagged_old = fixture('tagged-old',
             'unsigned value; unsigned long __attribute__((btf_type_tag("user"))) *token;')
         for tag in ('user', 'rcu'):
@@ -151,7 +195,7 @@ def main():
         component['owned_type_version'] = plan['to']
         manifest.write_text(json.dumps(dict(components=[component])))
         assert generate(new, manifest=manifest).returncode != 0
-    print('LLVM migration: retained-field forward/reverse, current-state projection, range checks, refused changes and version binding: OK')
+    print('LLVM migration: retained-field forward/reverse, current-state projection, range checks, declared integer defaults, refused changes and version binding: OK')
 
 
 if __name__ == '__main__':
