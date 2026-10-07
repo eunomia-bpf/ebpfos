@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: thirty-one complete private write/descriptor/consumer source bodies pass; general shared-object
+Status: thirty-seven complete private write/descriptor/consumer source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -43,6 +43,72 @@ shared authority or valid arbitrary stream-file states.
 [Result](../../experiments/u-imports/FILE-MODE-CLOSURES.md).
 
 ## Compiler and compiled runtime
+
+### Private self-pointer construction: pilot design
+
+Keep a source store of a pointer to a statically selected subobject of a
+typed argument. Require a chain of constant, in-bounds, default-address-space
+GEPs, a nonnegative offset inside the argument's exact BTF object, and a
+complete BTF subobject whose type matches the destination pointer field.
+Never recover an integer address, adjacent object, one-past pointer, dynamic
+index or ambiguous union projection. Record both the source argument and
+subobject offset; keep the actual pointer SSA value and store unchanged.
+The stock verifier follows the real allocation, offset and lifetime through
+the compiled call. These records give no ownership, escape or lifetime grant.
+Reports for modules with projections add `pointer_offset`; older contracts
+without projections keep their existing format.
+
+A separate initialization footprint may describe a complete numeric union
+representation written with constant zero. Every recursive union/record/array
+member must contain only numeric leaves, including numeric bitfields; pointer
+representations are excluded. The write must cover the entire union storage,
+be ordinary rather than atomic, and remain unchanged. Record that storage
+as `<zero-storage>`, not as overlapping independent field writes. This is
+only an all-zero representation write: it interprets no active union member,
+permits no subsequent union read and proves no lock state or exclusion.
+Nonzero, partial, pointer-bearing and atomic union writes remain unsupported.
+
+The first candidates are the complete original `__init_waitqueue_head` and
+`__init_swait_queue_head` closures. A compiled fixture owns their unpublished
+objects; each constructor initializes the lock word and both list links.
+Check each link against its actual self-address before reporting a normalized
+offset, then dereference it to test that the stock verifier retained pointer
+identity. Compare the lock word, untouched padding, all object bytes and
+guards against native source run separately in four-vCPU KVM. This establishes
+private construction only. L1 supplies no new primitive. Lock acquisition,
+release, IRQ context, shared publication and ownership transfer remain open;
+neither candidate counts until canonical admission and execution succeed.
+
+The first stock load rejects a self-pointer spill into the caller's stack
+frame even though the pointed-to allocation belongs to that caller. The
+compiler placement form for this subset therefore inlines the complete
+constructor at a direct call whose affected argument is an actual caller
+alloca. Select it structurally from a pointer store with source and destination
+derived from the same formal argument and an exact source-write borrow
+record. Use LLVM's ordinary IR inliner, without deleting source operations or
+changing bytecode. The stock verifier then checks the allocation, GEP, spill
+and dereference in one frame. No recursive or externally defined target is
+inlined by this rule. Source debug attribution records the surviving inlined
+body. LLVM inlining legality is checked. A `noinline` placement hint does not
+prevent this required placement: the component linker adds that hint to retain
+source members before idiom lowering. It grants no semantic or pointer contract.
+Admission evidence must show its containing function in loaded BTF.
+The inliner retains the original function's field declaration on its cloned
+writes, with explicit source-function identity and original parameter indices.
+This is caller-context admission, not an independent constructor signature
+proof or permission to return an escaping stack pointer.
+
+Result: both complete source constructors compile, pass stock canonical
+admission in their compiled allocating caller, and run in separate four-vCPU
+native/BPF guests on 1,024 paired cases with zero differences. Their original
+lock-zero stores and volatile self-pointer stores survive. Loaded BTF records
+the containing driver; surviving instruction attribution records both inlined
+source bodies. No separate constructor JIT subprogram is claimed. Canonical
+admission analyzes 6,430 instructions under unchanged stock limits. Eighteen
+subobject/zero-storage controls, eight placement controls, 76 prior write
+controls and eleven global-write controls pass. Lock acquisition, ownership
+transfer, shared authority and arbitrary entry-context admission remain open.
+[Evidence and reproduction](../../experiments/u-imports/QUEUE-INIT-CLOSURES.md).
 
 ### Defined source globals: pilot design
 
@@ -98,8 +164,9 @@ NULL stores, constant integer zero stores and zero memset spans may also cover
 complete BTF pointer leaves on the matching 64-bit Linux/BPF layout. Their
 report entries carry `pointer_clear=1`; the original operations remain intact.
 Partial pointer clears, memcpy of pointer representations and pointer atomics
-remain refused. Direct, prototype-compatible pointer arguments have the
-private-borrow form below; other nonzero pointer writes remain refused.
+remain refused. Direct, prototype-compatible pointer arguments and the bounded
+subobject pointers above have the private-borrow form; other nonzero pointer
+writes remain refused.
 Naturally aligned 32/64-bit
 integer atomic stores, RMWs and compare-and-exchanges retain their original
 IR memory orders and conditional results and record the same exact scalar
@@ -120,7 +187,8 @@ An ordinary integer store may span several adjacent integer fields when LLVM
 coalesces a source structure assignment. The analysis recursively enumerates
 exactly the complete BTF integer/enum leaves covered by that byte interval,
 including array indices and nested records. Every byte must belong to a
-complete leaf: padding, partial fields, uncontracted pointer writes, unions and bitfields remain
+complete leaf: padding, partial fields, uncontracted pointer writes and
+interpreted unions/bitfields remain
 refused. Fixed memcpy/memset intervals over records use the same rule. The
 original store or intrinsic, alignment, volatility and source order remain
 intact; only the source-write description gains multiple field entries.

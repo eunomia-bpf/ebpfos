@@ -10,6 +10,14 @@ For IR assembly use `--units functions.tsv --members MEMBERS --out OUTPUT.bc
 --graph CALLS.tsv`, or `--input INPUT.bc` with the same member selection.
 `--static-members` keeps selected helpers in caller context. `--entry` names
 component boundaries for placement; it creates no native caller adapter.
+The subprogram plugin also exposes `ebpfos-inline-stack-borrows`. After source
+write-contract analysis and internalization, it uses LLVM's ordinary inliner
+for nonrecursive private constructors that store a typed argument subobject
+pointer into that same argument, when the caller supplies actual stack storage.
+The complete source body stays in the allocating frame, where stock BPF can
+check the self-pointer spill. This grants no pointer lifetime or ownership.
+Surviving inlined source attribution and loaded containing-function BTF must
+be reported; no separate JIT function is claimed for an inlined constructor.
 `--data-symbols SYMBOLS.tsv` optionally resolves linker-declared data aliases:
 one initialized IR definition must have the exact same nonzero linker address
 and LLVM storage type/address space as the required declaration. Ambiguous or

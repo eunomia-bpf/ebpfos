@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "subprograms.h"
+#include "stack_borrows.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 
@@ -10,14 +11,21 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
       ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
   }
 };
+struct StackBorrows : llvm::PassInfoMixin<StackBorrows> {
+  llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
+    return component_link::inlineStackBorrows(module)
+      ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
+  }
+};
 }
 extern "C" LLVM_ATTRIBUTE_WEAK llvm::PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "ebpfos-component-subprograms", LLVM_VERSION_STRING,
     [](llvm::PassBuilder &builder) {
       builder.registerPipelineParsingCallback([](llvm::StringRef name, llvm::ModulePassManager &passes,
           llvm::ArrayRef<llvm::PassBuilder::PipelineElement>) {
-        if (name != "ebpfos-component-subprograms") return false;
-        passes.addPass(Subprograms());
+        if (name == "ebpfos-component-subprograms")passes.addPass(Subprograms());
+        else if (name == "ebpfos-inline-stack-borrows")passes.addPass(StackBorrows());
+        else return false;
         return true;
       });
     }};

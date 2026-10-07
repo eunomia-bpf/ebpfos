@@ -28,7 +28,7 @@ def main():
     parser.add_argument('--guest-memory', default='2048')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -50,6 +50,7 @@ def main():
     rtcreturn = args.pilot == 'rtcreturn'
     vmaprot = args.pilot == 'vmaprot'
     loadexports = args.pilot == 'loadexports'
+    queueinit = args.pilot == 'queueinit'
     loadtick = args.pilot in ('loadtick','loadexports')
     globalload = args.pilot in ('globalload','loadtick','loadexports')
     lifted = counters or timewrites or rtc or rtcreturn or vmaprot or loadtick
@@ -120,6 +121,10 @@ def main():
     if loadexports:
         functions+=('calc_load_fold_active','get_avenrun','calc_load_n')
         driver=HERE/'load_exports_closure_driver.c'
+    if queueinit:
+        functions=('__init_waitqueue_head','__init_swait_queue_head')
+        types=('wait_queue_head','swait_queue_head')
+        driver=HERE/'queue_init_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -206,6 +211,15 @@ def main():
             assert len(byte_writes)==1 and all(byte_writes[0][key]==value for key,value in
                 {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
         assert len([r for r in writes if r['type']=='stack'])==2
+    elif queueinit:
+        assert len(writes)==6 and {(r['function'],r['field'],r['bytes'],r['volatile'],
+            r['pointer_argument'],r['pointer_offset']) for r in writes}=={
+                ('__init_waitqueue_head','lock.<zero-storage>','4','0','-1','-1'),
+                ('__init_swait_queue_head','lock.raw_lock.<zero-storage>','4','0','-1','-1')} | {
+                (function,prefix+'.'+link,'8','1','0','8')
+                for function,prefix in (('__init_waitqueue_head','head'),
+                    ('__init_swait_queue_head','task_list')) for link in ('next','prev')}
+        assert all(r['atomic']=='0' and r['pointer_clear']=='0' and r['argument']=='0' for r in writes)
     elif borrows or clone:
         pointer_rows=[r for r in writes if r['function']!='bpf_dynptr_clone']
         assert {(r['function'],r['field'],r['bytes'],r['pointer_clear'],r['pointer_argument']) for r in pointer_rows}=={
@@ -315,12 +329,15 @@ def main():
         '-o', build / 'linked.bc'])
     # Keep the original signatures: no IPO argument specialization into globals.
     command('placement', ['opt-18', '-load-pass-plugin', build / 'subprograms.so',
-        '-passes=internalize,globaldce,ebpfos-component-subprograms,verify',
+        '-passes=internalize,globaldce,ebpfos-inline-stack-borrows,globaldce,ebpfos-component-subprograms,verify',
         '-internalize-public-api-list=write_closure_driver,closure_license',
         build / 'linked.bc', '-o', build / 'final.bc'])
     command('audit', [build / 'write-contract', '--audit-only', '--input',
         build / 'final.bc', '--out', build / 'audit.bc', '--report', run / 'audit.tsv'])
     command('final-closure', [build / 'body-report', '--graph', build / 'final.bc'])
+    command('inlined-bodies', [build / 'body-report',build / 'final.bc'])
+    with (run/'inlined-bodies.log').open() as stream:
+        inlined=list(csv.DictReader(stream,delimiter='\t'))
     command('codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         build / 'final.bc', '-o', build / 'closure.o'])
     command('disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
@@ -347,6 +364,9 @@ def main():
                  ROOT / 'tools/componentizer/idioms/write_contract.cpp',
                  ROOT / 'tools/componentizer/idioms/aggregate_returns.h',
                  ROOT / 'tools/componentizer/component_link/subprograms.h',
+                 ROOT / 'tools/componentizer/component_link/subprograms.cpp',
+                 ROOT / 'tools/componentizer/component_link/stack_borrows.h',
+                 build / 'subprograms.so', build / 'write-contract',
                  ROOT / 'tools/componentizer/debug_linkage.h',
                  ROOT / 'tools/componentizer/idioms/inlined_bodies.cpp',
                  driver, HERE / 'write_closure_runner.c', Path(__file__)):
@@ -439,10 +459,12 @@ while true; do /bin/busybox sleep 60; done
         if mode!='native':
             bodies=[line.strip().split('=',1)[1] for line in text.splitlines()
                     if line.startswith('WRITE_BODY name=')]
-            if not set(functions)<=set(bodies):
+            checked_inlines={row['inlined_source'] for row in inlined
+                if row['containing_function'] in bodies and int(row['instructions'])>0}
+            if not set(functions)<=set(bodies)|checked_inlines:
                 raise RuntimeError(f'{mode} program omitted source BTF function records: {bodies}')
             (run/('canonical-verified-bodies.json' if mode=='admission' else 'verified-bodies.json')).write_text(
-                json.dumps({'write_closure_driver':bodies},indent=2)+'\n')
+                json.dumps({'write_closure_driver':bodies,'inlined_source':sorted(checked_inlines)},indent=2)+'\n')
         return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
 
     native = guest('native')
@@ -458,11 +480,17 @@ while true; do /bin/busybox sleep 60; done
         'source_pointer_clears': len([r for r in writes if r['pointer_clear']=='1']),
         'source_pointer_arguments': len([r for r in writes if r['pointer_argument']!='-1']),
         'source_write_records': len(writes),
-        'scope': ('private source descriptor copy/clear; ownership/shared publication/destruction unproven' if clone else
+        'scope': ('private self-pointer construction; lock acquisition/shared publication/ownership unproven' if queueinit else
+            'private source descriptor copy/clear; ownership/shared publication/destruction unproven' if clone else
             'private pointer-argument borrowing; ownership/shared publication/destruction unproven' if borrows else
             'private initialization/borrow clearing; ownership/publication/destruction unproven' if nullwrites else
             'private counter protocol only; ownership/destruction/concurrency unproven' if counters else
             'private source-layout fixtures in caller context; shared-object authority unproven')}
+    if queueinit:
+        summary['source_numeric_zero_storage']=sum('<zero-storage>' in r['field'] for r in writes)
+        summary['source_scalar_fields']-=summary['source_numeric_zero_storage']
+        summary['source_pointer_projections']=sum(r.get('pointer_offset','-1')!='-1' for r in writes)
+        summary['inlined_source_functions']=sorted({r['inlined_source'] for r in inlined}&set(functions))
     if args.admission_image:
         summary['canonical_admission_image']=str(args.admission_image.resolve())
     (run / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')

@@ -42,14 +42,63 @@ struct Field {
   std::string name; uint64_t offset, bytes;
   bool pointerClear=false, pointerArgument=false;
 };
+// Zeroing a complete numeric representation does not interpret a union view.
+static bool numericStorage(const btf *image,unsigned id) {
+  auto *type=btf__type_by_id(image,strip(image,id));
+  if (!type)return false;
+  if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))return true;
+  if (btf_is_array(type))return numericStorage(image,btf_array(type)->type);
+  if (!btf_is_struct(type) && !btf_is_union(type))return false;
+  for (unsigned i=0;i<btf_vlen(type);++i)
+    if (!numericStorage(image,btf_members(type)[i].type))return false;
+  return true;
+}
+// Only by-value, complete subobjects. No union interpretation or pointer hop.
+static void subobjects(const btf *image,unsigned id,uint64_t offset,std::set<unsigned> &types) {
+  id=strip(image,id);
+  auto *type=btf__type_by_id(image,id);
+  auto size=btf__resolve_size(image,id);
+  if (!type || size<=0 || offset>=uint64_t(size))return;
+  if (!offset)types.insert(id);
+  if (btf_is_array(type)) {
+    unsigned element=btf_array(type)->type;
+    auto width=btf__resolve_size(image,element);
+    if (width>0)subobjects(image,element,offset%width,types);
+  } else if (btf_is_struct(type)) {
+    for (unsigned i=0;i<btf_vlen(type);++i) {
+      uint64_t start=btf_member_bit_offset(type,i)/8;
+      if (!btf_member_bitfield_size(type,i) && !(btf_member_bit_offset(type,i)%8) && offset>=start)
+        subobjects(image,btf_members(type)[i].type,offset-start,types);
+    }
+  }
+}
+struct Borrow { Argument *argument; uint64_t offset; };
+static std::optional<Borrow> borrow(Value *value,const DataLayout &layout) {
+  if (!value || !value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace()!=0)
+    return std::nullopt;
+  APInt offset(layout.getIndexSizeInBits(0),0);
+  while (auto *gep=dyn_cast<GEPOperator>(value)) {
+    APInt part(offset.getBitWidth(),0); bool overflow=false;
+    if (!gep->isInBounds() || gep->getPointerAddressSpace()!=0 ||
+        !gep->accumulateConstantOffset(layout,part))return std::nullopt;
+    offset=offset.sadd_ov(part,overflow);
+    if (overflow)return std::nullopt;
+    value=gep->getPointerOperand();
+  }
+  auto *argument=dyn_cast<Argument>(value);
+  if (!argument || argument->getType()->getPointerAddressSpace()!=0 || offset.isNegative() ||
+      offset.getActiveBits()>64)return std::nullopt;
+  return Borrow{argument,offset.getZExtValue()};
+}
 // LLVM may coalesce adjacent source fields into one ordinary integer store.
 // Describe complete leaves without changing the store. Pointer leaves need
-// a complete zero write or a matching pointer argument. Padding, partial
-// leaves, unions and bitfields fail. These records grant no pointer authority.
+// a complete zero write or a matching typed borrow. Padding, partial leaves
+// and interpreted unions/bitfields fail; complete numeric-zero representations
+// are recorded separately. These records grant no pointer authority.
 static std::optional<std::vector<Field>> fields(const btf *image, unsigned id,
                                                uint64_t offset, uint64_t width,
                                                bool zero=false,
-                                               std::optional<unsigned> pointee=std::nullopt) {
+                                               const std::set<unsigned> &pointees={},bool unionZero=false) {
   auto *record=btf__type_by_id(image,strip(image,id));
   if (!width) return std::vector<Field>{};
   if (record && (btf_is_int(record) || btf_is_enum(record) || btf_is_enum64(record)) &&
@@ -60,8 +109,11 @@ static std::optional<std::vector<Field>> fields(const btf *image, unsigned id,
   // transfer, publication synchronization or a different pointer kind.
   if (record && btf_is_ptr(record) && offset==0 &&
       width==uint64_t(btf__resolve_size(image,id)) &&
-      (zero || (pointee && *pointee==strip(image,record->type))))
+      (zero || pointees.count(strip(image,record->type))))
     return std::vector<Field>{{"",0,width,zero,!zero}};
+  if (record && btf_is_union(record) && unionZero && offset==0 && width==record->size &&
+      numericStorage(image,id))
+    return std::vector<Field>{{"<zero-storage>",0,width}};
   std::vector<Field> result;
   if (record && btf_is_array(record)) {
     auto *array=btf_array(record);
@@ -70,7 +122,7 @@ static std::optional<std::vector<Field>> fields(const btf *image, unsigned id,
     while (width) {
       uint64_t index=offset/size, start=index*size, count=std::min<uint64_t>(width,uint64_t(size)-offset%size);
       if (index>=array->nelems) return std::nullopt;
-      auto element=fields(image,array->type,offset%size,count,zero,pointee);
+      auto element=fields(image,array->type,offset%size,count,zero,pointees,unionZero);
       if (!element) return std::nullopt;
       for (auto leaf:*element)
         result.push_back({"["+std::to_string(index)+"]"+
@@ -91,7 +143,7 @@ static std::optional<std::vector<Field>> fields(const btf *image, unsigned id,
     if (offset<start || btf_member_bitfield_size(record,index) ||
         btf_member_bit_offset(record,index)%8) return std::nullopt;
     uint64_t count=std::min(width,uint64_t(size)-(offset-start));
-    auto nested=fields(image,member.type,offset-start,count,zero,pointee);
+    auto nested=fields(image,member.type,offset-start,count,zero,pointees,unionZero);
     if (!nested) return std::nullopt;
     std::string name=btf__name_by_offset(image,member.name_off);
     auto *type=btf__type_by_id(image,strip(image,member.type));
@@ -262,7 +314,21 @@ int main(int argc,char **argv) {
   };
   std::ofstream report(Report);
   if (!report) report_fatal_error("cannot write field contract");
-  report<<"function\targument\ttype\tfield\toffset\tbytes\tvolatile\tatomic\tstride\tcount\tpointer_clear\tpointer_argument\n";
+  bool projections=false;
+  for (Function &function:*module)
+    for (Instruction &instruction:instructions(function))
+      if (auto *store=dyn_cast<StoreInst>(&instruction)) {
+        Value *value=store->getValueOperand();
+        if (value->getType()->isPointerTy() && !isa<Argument>(value) && !isa<ConstantPointerNull>(value))
+          projections=true;
+      }
+  report<<"function\targument\ttype\tfield\toffset\tbytes\tvolatile\tatomic\tstride\tcount\tpointer_clear\tpointer_argument";
+  if (projections)report<<"\tpointer_offset";
+  report<<'\n';
+  auto rowEnd=[&](int64_t offset=-1) {
+    if (projections)report<<'\t'<<offset;
+    report<<'\n';
+  };
   unsigned definitions=0,writes=0,calls=0;
   FunctionAnalysisManager analyses;
   PassBuilder builder;
@@ -353,9 +419,8 @@ int main(int argc,char **argv) {
           exchange?exchange->getNewValOperand():nullptr;
       bool atomic=rmw || exchange || (store && store->isAtomic());
       auto *null=dyn_cast_or_null<ConstantPointerNull>(value);
-      auto *pointerArgument=dyn_cast_or_null<Argument>(value);
-      if (pointerArgument && (!pointerArgument->getType()->isPointerTy() ||
-          pointerArgument->getType()->getPointerAddressSpace()!=0)) pointerArgument=nullptr;
+      auto pointerBorrow=borrow(value,module->getDataLayout());
+      auto *pointerArgument=pointerBorrow?pointerBorrow->argument:nullptr;
       bool zero=null && null->getType()->getAddressSpace()==0;
       if (auto *integer=dyn_cast_or_null<ConstantInt>(value)) zero=integer->isZero();
       if (auto *set=dyn_cast_or_null<MemSetInst>(memory))
@@ -398,7 +463,8 @@ int main(int argc,char **argv) {
         if (pointerArgument) report_fatal_error("non-scalar write needs a separate contract");
         report<<function.getName().str()<<'\t'<<argumentIndex<<'\t'<<type.str()<<'\t'
               <<name.str()<<'\t'<<extent->start<<'\t'<<bytes<<'\t'<<isVolatile<<'\t'<<atomic<<'\t'
-              <<extent->step<<'\t'<<extent->count<<"\t0\t-1\n";
+              <<extent->step<<'\t'<<extent->count<<"\t0\t-1";
+        rowEnd();
         ranges.push_back(MDNode::get(context,{number(argumentIndex),MDString::get(context,type),
             number(extent->start),number(extent->step),number(extent->count),number(bytes)}));
         ++writes;
@@ -432,7 +498,8 @@ int main(int argc,char **argv) {
               (leaf.name.empty() || leaf.name.front()=='['?"":".")+leaf.name;
           report<<function.getName().str()<<"\t-1\tglobal\t"<<name<<'\t'
                 <<leaf.offset<<'\t'<<leaf.bytes<<'\t'<<isVolatile<<'\t'<<atomic
-                <<"\t0\t1\t0\t-1\n";
+                <<"\t0\t1\t0\t-1";
+          rowEnd();
           globals.push_back(MDNode::get(context,{ValueAsMetadata::get(global),
               MDString::get(context,leaf.name),number(leaf.offset),number(leaf.bytes)}));
           ++writes;
@@ -460,12 +527,15 @@ int main(int argc,char **argv) {
       bool pointerLayout=!atomic &&
           module->getDataLayout().getPointerSize(0)==8 && btf__pointer_size(image)==8 &&
           !module->getDataLayout().isNonIntegralAddressSpace(0);
-      std::optional<unsigned> pointee;
+      std::set<unsigned> pointees;
       if (pointerLayout && pointerArgument) {
         auto *source=sourceParameter(pointerArgument->getArgNo());
-        if (source && btf_is_ptr(source)) pointee=strip(image,source->type);
+        if (source && btf_is_ptr(source)) {
+          if (value==pointerArgument)pointees.insert(strip(image,source->type));
+          else subobjects(image,source->type,pointerBorrow->offset,pointees);
+        }
       }
-      auto selected=fields(image,typeId,extent->start,bytes,pointerLayout && zero,pointee);
+      auto selected=fields(image,typeId,extent->start,bytes,pointerLayout && zero,pointees,!atomic && zero);
       if (pointerArgument && (!selected || selected->size()!=1 ||
           !selected->front().pointerArgument))
         report_fatal_error("non-scalar write needs a separate contract");
@@ -489,10 +559,13 @@ int main(int argc,char **argv) {
         report<<function.getName().str()<<'\t'<<argument->getArgNo()<<'\t'<<typeName<<'\t'
               <<leaf.name<<'\t'<<leaf.offset<<'\t'<<leaf.bytes<<'\t'
               <<isVolatile<<'\t'<<atomic<<"\t0\t1\t"<<leaf.pointerClear<<'\t'
-              <<(leaf.pointerArgument?int(pointerArgument->getArgNo()):-1)<<'\n';
-        authority.push_back(MDNode::get(context,{number(argument->getArgNo()),MDString::get(context,typeName),
+              <<(leaf.pointerArgument?int(pointerArgument->getArgNo()):-1);
+        rowEnd(leaf.pointerArgument?int64_t(pointerBorrow->offset):-1);
+        SmallVector<Metadata *,8> description={number(argument->getArgNo()),MDString::get(context,typeName),
             MDString::get(context,leaf.name),number(leaf.offset),number(leaf.bytes),number(leaf.pointerClear),
-            number(leaf.pointerArgument?pointerArgument->getArgNo():uint64_t(-1))}));
+            number(leaf.pointerArgument?pointerArgument->getArgNo():uint64_t(-1))};
+        if (leaf.pointerArgument && value!=pointerArgument)description.push_back(number(pointerBorrow->offset));
+        authority.push_back(MDNode::get(context,description));
         ++writes;
       }
     }

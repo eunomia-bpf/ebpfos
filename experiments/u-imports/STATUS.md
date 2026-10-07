@@ -11,30 +11,30 @@
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
-| Private writes and source consumers | Written | bprm_stack_limits, vm_stat_account, chacha_permute, chacha_block_generic, hchacha_block_generic, minmax_running_max, minmax_running_min, minmax_subwin_update, pidfs_prepare_pid, bpf_dynptr_set_null, bpf_dynptr_init, bpf_dynptr_set_rdonly, __bpf_dynptr_is_rdonly, bpf_dynptr_clone, bpf_dynptr_is_null, bpf_dynptr_is_rdonly, inode_set_bytes, __inode_add_bytes, __inode_sub_bytes, nonseekable_open, stream_open, shmem_file_open, set_normalized_timespec64, time64_to_tm, rtc_time64_to_tm, rtc_tm_to_time64, rtc_valid_tm, rtc_ktime_to_tm, vma_set_page_prot, do_timer, calc_global_load, calc_global_load_tick, calc_load_fold_active, get_avenrun, calc_load_n | 35 | 35 |
+| Private writes and source consumers | Written | bprm_stack_limits, vm_stat_account, chacha_permute, chacha_block_generic, hchacha_block_generic, minmax_running_max, minmax_running_min, minmax_subwin_update, pidfs_prepare_pid, bpf_dynptr_set_null, bpf_dynptr_init, bpf_dynptr_set_rdonly, __bpf_dynptr_is_rdonly, bpf_dynptr_clone, bpf_dynptr_is_null, bpf_dynptr_is_rdonly, inode_set_bytes, __inode_add_bytes, __inode_sub_bytes, nonseekable_open, stream_open, shmem_file_open, set_normalized_timespec64, time64_to_tm, rtc_time64_to_tm, rtc_tm_to_time64, rtc_valid_tm, rtc_ktime_to_tm, vma_set_page_prot, do_timer, calc_global_load, calc_global_load_tick, calc_load_fold_active, get_avenrun, calc_load_n, __init_waitqueue_head, __init_swait_queue_head | 37 | 37 |
 | Private reference-counter protocol | Written; numeric subset only | __file_ref_put, __file_ref_put_badval, refcount_dec_if_one, refcount_warn_saturate | 4 | 4 |
 | Locking / IRQ / mutex | Draft; producer/context mapping open | None | 0 | 0 |
 | Allocation / ownership | Draft; compiled producers/slots open | None | 0 | 0 |
 | Reference counts | Draft; ownership handoff open | None | 0 | 0 |
 
-- Direct pointer arguments retain their original store into a complete,
-  compatible BTF field; the stock verifier tracks actual private borrows.
+- Typed arguments and bounded subobjects retain their original pointer store
+  into compatible BTF fields; stock verification tracks actual private borrows.
   Type records grant no lifetime or ownership; opaque copies stay private.
-- Latest original load-accounting closure: 6 compiled/6 admitted/6 running;
+- Latest original queue constructors: 2 compiled/2 admitted/2 running;
   1,024 paired cases identical in separate four-vCPU native/BPF guests.
-- Source folding constructs its active-count leaf; getter writes a bounded
-  24-byte output. All shifts and zero through 32 power iterations tested.
-- Fresh canonical stock load: 21,572 analyzed instructions/7 JIT subprograms;
-  actual BTF retains all six source bodies. Zero undefined object symbols.
+- Two lock-zero and four volatile self-pointer stores remain. Full private
+  state/guards match; stored links dereferenced in the allocating frame.
+- Fresh canonical stock load: 6,430 analyzed instructions/1 JIT subprogram;
+  both source bodies survive inlined in the loaded driver. No undefined symbol.
 - Execution bed `e5604910b` differs from canonical `2d3e88d9f`; saved IR/raw
   BTF/config/map used. No kernel change or native binding.
-- Host: 76 write contracts/219 M2 tests pass; prior 16-word driver still
-  matches its 1,024 recorded native guest cases (host regression only).
-- U source contributions: compiled/admitted/running 36→39 (+3 each).
-  [Result](LOAD-EXPORT-CLOSURES.md); writes subset 32→35. Prior bodies excluded.
-- Raw: `results/u-load-export-closures-20261007.tar.gz`; cited artifacts in
-  `.build/u-load-export-closures/`. Removed producers stay 0/82; no rollout.
+- Host: 76 prior/18 subobject/11 global-write/8 placement controls and
+  237 M2 tests pass; initial caller-frame spill refusals preserved.
+- U source contributions: compiled/admitted/running 39→41 (+2 each).
+  [Result](QUEUE-INIT-CLOSURES.md); writes subset 35→37. No new traced credit.
+- Raw: `results/u-queue-init-closures-20261007.tar.gz`; cited artifacts in
+  `.build/u-queue-init-closures/`. Removed producers stay 0/82; no rollout.
 - Private instances only; shared authority, ownership transfer, SMP and boot
-  remain unproven. M2: 55/21,462 (`bb364a4f`); the tick and these three bodies
-  await independent join. Complete subsystem/switching admissions: 0.
-- Next: compiled ownership/locking protocols and remaining global-write forms.
+  remain unproven. M2: 59/21,462 (`b9c45460`); its current join excludes
+  inlined roots. Complete subsystem/switching admissions: 0; boot untested.
+- Next: compiled locking/ownership protocols beyond private construction.
