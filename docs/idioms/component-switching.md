@@ -278,6 +278,22 @@ complete drain set. Unknown indirect/transitive suspension and callers parked
 above the observed frames remain obligations. No restart lowering, admission
 or concurrent switching execution is inferred from this inventory.
 
+The follow-up [caller census](../../experiments/m2-busybox-set/WAIT-CALLERS.md)
+records 275 call boundaries in 66 of 95 selected pipe/file-operation and
+switching-related source callers. Of these, 265 call helpers with a known
+direct path to a scheduling API, retaining 2,228 caller-local SSA occurrences
+and 1,683 pointers. `anon_pipe_write` retains 29 values/23 pointers across
+its page-allocation call; `anon_pipe_read` retains 20/17 at one mutex helper
+boundary. The future helper result is separate state. These caller frames
+cannot be excluded from drain merely because they do not name a scheduling
+API at that call site. Recorded paths include allocation/error/panic paths
+without feasibility or context analysis; none certifies actual suspension.
+Indirect/callback/assembly targets, live memory and source progress/effect
+semantics still require analysis. No generated continuation, admitted runtime
+or switching execution follows. The direct-only canonical JSON remains exactly
+identical to its prior 200-site inventory; nineteen host controls pass.
+Raw: `results/m2-wait-callers-20261007.tar.gz`.
+
 ## Abstract-state-preserving migration and one layout version
 
 For an admitted migration `mu`, establish

@@ -12,6 +12,12 @@ Constants/globals are not caller-local SSA values. Dominating allocas are listed
 
 No transitive/indirect suspension proof, live object graph, stack-byte liveness, register-frame ABI, lock/IRQ permission, pending event/effect inventory, progress abstraction, migration, waiter release or drain certificate is inferred. Absence from this selected inventory cannot establish a nonblocking function. The pass produces no executable code and changes no lowering or runtime.
 
+The [selected-caller follow-up](WAIT-CALLERS.md) now records local SSA at
+helper calls with known direct paths to these APIs, including caller frames
+above a scheduling function. It does not resolve indirect/assembly paths or
+establish that any source path actually suspends. The original direct-only
+canonical JSON is unchanged.
+
 ## Whole canonical IR
 
 | Selected callee | Static call sites |

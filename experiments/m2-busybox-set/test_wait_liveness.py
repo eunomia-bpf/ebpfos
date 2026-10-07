@@ -79,12 +79,65 @@ class LivenessTests(unittest.TestCase):
 
     def test_summary_counts_occurrences_not_unique_values(self):
         summary = analysis.summarize(self.data['functions'])
-        self.assertEqual(summary['sites'], 12)
+        self.assertEqual(summary['sites'], 13)
         self.assertEqual(summary['live_values'], self.data['live_value_occurrences'])
         self.assertEqual(summary['live_pointers'], self.data['live_pointer_occurrences'])
 
     def test_cleared_debug_location_is_not_a_value(self):
         self.assertEqual(self.live('debug_cleared'), set())
+
+
+class CallerLivenessTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory(prefix='m2-wait-caller-controls-')
+        cls.root = Path(cls.directory.name)
+        analysis.build(cls.root / 'build.log')
+        fixture = analysis.ROOT / 'tools/componentizer/idioms/wait-liveness-fixture.ll'
+        names = ['nested_caller', 'nested_alias', 'wait_cycle_a', 'wait_cycle_b',
+                 'closed_cycle', 'opaque_helper', 'unclassified', 'absent_root']
+        callers = cls.root / 'callers.txt'
+        callers.write_text('\n'.join(names) + '\n')
+        cls.data = analysis.census(fixture, cls.root / 'census.json', cls.root / 'opt.log',
+                                  cls.root / 'after.bc', callers=callers)
+        subprocess.run(['opt-18', str(fixture), '-o', str(cls.root / 'before.bc')], check=True)
+        cls.functions = {f['function']: f for f in cls.data['functions']}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.directory.cleanup()
+
+    def test_pass_does_not_change_ir(self):
+        self.assertEqual((self.root / 'before.bc').read_bytes(),
+                         (self.root / 'after.bc').read_bytes())
+
+    def test_nested_caller_retains_own_state_and_future_result(self):
+        call = self.functions['nested_caller']['calls'][0]
+        self.assertEqual({v['name'] for v in call['live_across']}, {'saved', 'out'})
+        self.assertTrue(call['result_live_after_return'])
+        self.assertEqual(call['selection'], 'transitive_direct')
+        self.assertEqual(call['direct_path_to_api'], ['result_only', 'schedule_timeout'])
+
+    def test_alias_resolves_to_helper_body(self):
+        call = self.functions['nested_alias']['calls'][0]
+        self.assertEqual(call['direct_path_to_api'], ['result_only', 'schedule_timeout'])
+        self.assertEqual({v['name'] for v in call['live_across']}, {'input'})
+
+    def test_cycle_with_wait_has_finite_shortest_witness(self):
+        call = self.functions['wait_cycle_a']['calls'][0]
+        self.assertEqual(call['direct_path_to_api'], ['wait_cycle_b', 'schedule'])
+        self.assertEqual({v['name'] for v in call['live_across']}, {'saved'})
+        kinds = {c['selection'] for c in self.functions['wait_cycle_b']['calls']}
+        self.assertEqual(kinds, {'transitive_direct', 'declared_api'})
+
+    def test_unknown_and_wait_free_cycles_are_not_invented_paths(self):
+        for name in ['closed_cycle', 'opaque_helper', 'unclassified', 'absent_root']:
+            self.assertNotIn(name, self.functions)
+        self.assertIn('absent_root', self.data['requested_callers'])
+
+    def test_unselected_waiting_helper_is_not_reported_as_a_caller(self):
+        self.assertNotIn('result_only', self.functions)
+        self.assertNotIn('straight', self.functions)
 
 
 if __name__ == '__main__':

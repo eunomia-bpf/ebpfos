@@ -9,8 +9,10 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/JSON.h"
+#include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 #include <cstdlib>
+#include <deque>
 #include <map>
 #include <set>
 #include <string>
@@ -103,16 +105,55 @@ json::Array describe(const Live &live, const Function &function,
   return result;
 }
 struct Census : PassInfoMixin<Census> {
+  bool callers;
+  explicit Census(bool callers = false) : callers(callers) {}
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    // A shortest known direct-call path to a selected API, not a sleep proof.
+    std::map<const Function *, const Function *> toward;
+    std::map<const Function *, std::set<const Function *>> parents;
+    std::deque<const Function *> work;
+    std::set<std::string> requested;
+    if (callers) {
+      const char *path = std::getenv("EBPFOS_WAIT_CALLERS");
+      if (!path) report_fatal_error("EBPFOS_WAIT_CALLERS required for caller census");
+      auto buffer = MemoryBuffer::getFile(path);
+      if (!buffer) report_fatal_error("cannot read caller selection");
+      SmallVector<StringRef> lines;
+      (*buffer)->getBuffer().split(lines, '\n');
+      for (StringRef line : lines) if (!line.trim().empty()) requested.insert(line.trim().str());
+      for (Function &function : module) {
+        if (!category(&function).empty()) {
+          toward[&function] = nullptr;
+          work.push_back(&function);
+        }
+        if (function.isDeclaration()) continue;
+        for (Instruction &instruction : instructions(function))
+          if (auto *call = dyn_cast<CallBase>(&instruction))
+            if (const Function *target = callee(*call)) parents[target].insert(&function);
+      }
+      while (!work.empty()) {
+        const Function *target = work.front(); work.pop_front();
+        // Name order makes ties independent of allocation/pointer order.
+        std::vector<const Function *> ordered(parents[target].begin(), parents[target].end());
+        llvm::sort(ordered, [](const Function *a, const Function *b) { return a->getName() < b->getName(); });
+        for (const Function *parent : ordered)
+          if (!toward.count(parent)) {
+            toward[parent] = target;
+            work.push_back(parent);
+          }
+      }
+    }
     json::Array functions;
     uint64_t sites = 0, pointers = 0, values = 0, unreachable = 0;
     for (Function &function : module) {
       if (function.isDeclaration()) continue;
+      if (callers && !requested.count(function.getName().str())) continue;
       std::set<const CallBase *> selected;
       unsigned indirect = 0, assembly = 0;
       for (Instruction &instruction : instructions(function)) {
         if (auto *call = dyn_cast<CallBase>(&instruction)) {
-          if (!category(callee(*call)).empty()) selected.insert(call);
+          const Function *target = callee(*call);
+          if (callers ? toward.count(target) : !category(target).empty()) selected.insert(call);
           if (call->isInlineAsm()) ++assembly;
           else if (!callee(*call)) ++indirect;
         }
@@ -121,10 +162,12 @@ struct Census : PassInfoMixin<Census> {
       DominatorTree dominators(function);
       std::map<const Value *, unsigned> ordinals;
       std::map<const Value *, std::set<std::string>> labels;
+      std::vector<const AllocaInst *> allocations;
       unsigned ordinal = 0;
       for (const Argument &argument : function.args()) ordinals[&argument] = ordinal++;
       for (const Instruction &instruction : instructions(function)) {
         ordinals[&instruction] = ordinal++;
+        if (auto *allocation = dyn_cast<AllocaInst>(&instruction)) allocations.push_back(allocation);
         if (auto *debug = dyn_cast<DbgVariableIntrinsic>(&instruction))
           for (unsigned i = 0; i < debug->getNumVariableLocationOps(); ++i) {
             const Value *value = debug->getVariableLocationOp(i);
@@ -170,15 +213,15 @@ struct Census : PassInfoMixin<Census> {
           if (auto *integer = dyn_cast<ConstantInt>(argument); integer && integer->getBitWidth() <= 64)
             constants.push_back(json::Object{{"argument", i}, {"signed_value", integer->getSExtValue()}});
         }
-        for (const Instruction &candidate : instructions(function))
-          if (isa<AllocaInst>(candidate) && dominators.dominates(&candidate, call)) allocas.insert(&candidate);
+        for (const AllocaInst *candidate : allocations)
+          if (dominators.dominates(candidate, call)) allocas.insert(candidate);
         bool reachable = dominators.isReachableFromEntry(call->getParent());
         ++sites;
         values += across.size();
         for (const Value *value : across) pointers += value->getType()->isPointerTy();
         unreachable += !reachable;
         auto *normal = dyn_cast<CallInst>(call);
-        calls.push_back(json::Object{{"instruction", ordinals.at(call)},
+        json::Object record{{"instruction", ordinals.at(call)},
             {"callee", callee(*call)->getName().str()}, {"category", category(callee(*call))},
             {"reachable", reachable}, {"invoke", isa<InvokeInst>(call)},
             {"tail_call", normal && normal->isTailCall()}, {"line", instruction.getDebugLoc() ? instruction.getDebugLoc().getLine() : 0},
@@ -186,7 +229,15 @@ struct Census : PassInfoMixin<Census> {
             {"result_live_after_return", result_live},
             {"local_argument_values", describe(arguments, function, ordinals, labels)},
             {"constant_integer_arguments", std::move(constants)},
-            {"dominating_allocas", describe(allocas, function, ordinals, labels)}});
+            {"dominating_allocas", describe(allocas, function, ordinals, labels)}};
+        if (callers) {
+          json::Array path;
+          const Function *target = callee(*call);
+          while (target) { path.push_back(target->getName().str()); target = toward.at(target); }
+          record["selection"] = category(callee(*call)).empty() ? "transitive_direct" : "declared_api";
+          record["direct_path_to_api"] = std::move(path);
+        }
+        calls.push_back(std::move(record));
       }
       functions.push_back(json::Object{{"function", function.getName().str()},
           {"file", file(function.getSubprogram())}, {"dataflow_rounds", rounds},
@@ -200,6 +251,13 @@ struct Census : PassInfoMixin<Census> {
         {"live_pointer_occurrences", pointers}, {"unreachable_sites", unreachable},
         {"scope", "Syntactic SSA liveness at selected declared scheduling calls. Not source-memory liveness, a continuation ABI, context/sleep permission, restart certification, drain completeness or stock admission."},
         {"functions", std::move(functions)}};
+    if (callers) {
+      json::Array names;
+      for (const auto &name : requested) names.push_back(name);
+      output["schema"] = 2;
+      output["requested_callers"] = std::move(names);
+      output["scope"] = "Selected caller-local SSA at direct calls with a known direct path to a declared scheduling API. Possible source reachability, not actual suspension, continuation generation, context/sleep permission, memory liveness, exhaustive target discovery, restart certification, drain completeness or stock admission.";
+    }
     const char *path = std::getenv("EBPFOS_WAIT_LIVENESS_OUT");
     if (!path) report_fatal_error("EBPFOS_WAIT_LIVENESS_OUT required");
     std::error_code error;
@@ -215,8 +273,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
       [](PassBuilder &builder) {
         builder.registerPipelineParsingCallback([](StringRef name, ModulePassManager &manager,
                                                    ArrayRef<PassBuilder::PipelineElement>) {
-          if (name != "ebpfos-wait-liveness") return false;
-          manager.addPass(Census());
+          if (name != "ebpfos-wait-liveness" && name != "ebpfos-wait-caller-liveness") return false;
+          manager.addPass(Census(name == "ebpfos-wait-caller-liveness"));
           return true;
         });
       }};

@@ -33,10 +33,13 @@ def build(log):
                        stderr=subprocess.STDOUT, check=True)
 
 
-def census(ir, output, log, bitcode=None):
+def census(ir, output, log, bitcode=None, callers=None):
     environment = dict(os.environ, EBPFOS_WAIT_LIVENESS_OUT=str(Path(output).resolve()))
+    if callers:
+        environment['EBPFOS_WAIT_CALLERS'] = str(Path(callers).resolve())
+    pipeline = 'ebpfos-wait-caller-liveness' if callers else 'ebpfos-wait-liveness'
     command = ['opt-18', '-load-pass-plugin=' + str(PLUGIN),
-               '-passes=ebpfos-wait-liveness', str(ir)]
+               '-passes=' + pipeline, str(ir)]
     command += ['-o', str(bitcode)] if bitcode else ['-disable-output']
     with Path(log).open('w') as stream:
         subprocess.run(command, env=environment, stdout=stream,
@@ -123,6 +126,10 @@ def markdown(data, summary):
         'abstraction, migration, waiter release or drain certificate is inferred. Absence '
         'from this selected inventory cannot establish a nonblocking function. The pass '
         'produces no executable code and changes no lowering or runtime.', '',
+        'The [selected-caller follow-up](WAIT-CALLERS.md) records local SSA at helper '
+        'calls with known direct paths to these APIs, including caller frames above a '
+        'scheduling function. Unknown paths and actual suspension remain unproven; the '
+        'original direct-only canonical JSON is unchanged.', '',
         '## Whole canonical IR', '',
         '| Selected callee | Static call sites |', '| --- | ---: |']
     for name, count in whole['callees'].items():

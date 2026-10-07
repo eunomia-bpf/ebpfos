@@ -114,3 +114,41 @@ define void @debug_cleared() !dbg !4 {
 !7 = !DILocalVariable(name: "cleared", scope: !4, file: !1, line: 1, type: !6)
 !8 = !DILocation(line: 1, column: 1, scope: !4)
 !9 = !{i32 2, !"Debug Info Version", i32 3}
+
+; The caller retains its own values while a nested helper reaches a wait.
+define i64 @nested_caller(i64 %input, ptr %out) {
+  %saved = add i64 %input, 9
+  %result = call i64 @result_only(i64 %input)
+  store i64 %saved, ptr %out
+  %sum = add i64 %saved, %result
+  ret i64 %sum
+}
+@wait_wrapper = alias i64 (i64), ptr @result_only
+define i64 @nested_alias(i64 %input) {
+  %result = call i64 @wait_wrapper(i64 %input)
+  %sum = add i64 %result, %input
+  ret i64 %sum
+}
+define void @wait_cycle_a(i1 %condition, ptr %saved) {
+  call void @wait_cycle_b(i1 %condition, ptr %saved)
+  call void @consume_ptr(ptr %saved)
+  ret void
+}
+define void @wait_cycle_b(i1 %condition, ptr %saved) {
+  br i1 %condition, label %wait, label %recurse
+wait:
+  call void @schedule()
+  ret void
+recurse:
+  call void @wait_cycle_a(i1 %condition, ptr %saved)
+  ret void
+}
+define void @closed_cycle() {
+  call void @closed_cycle()
+  ret void
+}
+declare void @unknown_helper()
+define void @opaque_helper() {
+  call void @unknown_helper()
+  ret void
+}

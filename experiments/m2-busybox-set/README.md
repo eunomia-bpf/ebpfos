@@ -148,6 +148,11 @@ Python scripts orchestrate and report:
   Admission alone is not execution: this CONFIG_NET=n image lacks syscall
   test-run support, so paired execution uses separately identified test images.
 
+- `wait_callers.py` runs the optional read-only C++ caller-liveness census
+  on pipe/file-operation entries and switching-related roots.
+  [WAIT-CALLERS.md](WAIT-CALLERS.md) retains helper paths and caller-local SSA
+  state; unknown targets, source-memory state and restart semantics stay open.
+
 - `switching_closures.py` reports twenty original source-operation direct
   envelopes relevant to switching duties from saved structured LLVM census
   output. [SWITCHING-CLOSURES.md](SWITCHING-CLOSURES.md) retains open targets,

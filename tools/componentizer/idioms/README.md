@@ -16,6 +16,19 @@ thirteen controls are `experiments/m2-busybox-set/wait_liveness.py` and
 `test_wait_liveness.py`; see
 [WAIT-CONTINUATIONS.md](../../../experiments/m2-busybox-set/WAIT-CONTINUATIONS.md).
 
+The optional read-only `ebpfos-wait-caller-liveness` pass follows known
+reverse direct-call paths to the same scheduling APIs, then records local SSA
+state at helper calls in the named caller selection. Set `EBPFOS_WAIT_CALLERS`
+to a newline-delimited file of original function names. Aliases and recursive
+paths are handled; a shortest witness ends at an API. Indirect calls, callback
+tables, assembly and missing bodies are not resolved. This is possible source
+reachability, not sleep permission or a restart certificate. The orchestration
+and report are `wait_callers.py` and
+[WAIT-CALLERS.md](../../../experiments/m2-busybox-set/WAIT-CALLERS.md).
+Six additional host controls cover nested caller values/results, alias paths,
+recursive witnesses, unresolved calls and selection scope; nineteen controls
+now cover both census modes. The original direct-only JSON stays unchanged.
+
 ## Known inline owners
 
 `inline_owners.cpp` is a read-only LLVM18 module pass. It records every level
