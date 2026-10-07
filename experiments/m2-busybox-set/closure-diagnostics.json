@@ -24,7 +24,65 @@
         "rb_left_deepest_node": 9
       },
       "verifier_statistics": "processed 4240 insns (limit 1000000) max_states_per_insn 25 total_states 352 peak_states 143 mark_read 0",
-      "headline_new_source_functions": 0
+      "headline_new_source_functions": 0,
+      "fresh_m2_canonical_admission_evidence": "results/m2-tree-first-inline-canonical-20261007.tar.gz",
+      "independent_reported_state_review": {
+        "paired_cases": 256,
+        "differences": 0,
+        "state_rows": 256,
+        "state_words_per_row": 40,
+        "logical_result_counts": {
+          "0": 128,
+          "1": 32,
+          "2": 32,
+          "3": 16,
+          "4": 48
+        },
+        "full_parent_word_preservation_flags_per_case": 4,
+        "unused_zero_words_per_case": 15,
+        "scope": "Reported logical identities, fixture relations, paired forty-word states and source-word equality flags. Not an independent traversal oracle, raw address snapshot, CFG coverage, concurrent lifetime or admission proof."
+      }
+    },
+    {
+      "function": "rb_next_postorder",
+      "paired_cases": 256,
+      "differences": 0,
+      "state_rows": 256,
+      "state_words_per_row": 40,
+      "reason": "measured source root absent from verified program",
+      "source_evidence": "results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-tree-next-private-slots-canonical-20261007.tar.gz",
+      "object_sha256": "6769955d3f82a632cc0ceda570a78be0e1549fa01741a461ba9202cf8f915e71",
+      "verified_program_bodies": {
+        "tree_closure_driver": [
+          "tree_closure_driver",
+          "tree_fixture",
+          "__ebpfos_pointer_offset_index"
+        ]
+      },
+      "scope": "Original postorder successor ordinarily inlined into its owning private whole-node fixture with private encoded-parent producer recovery. Eight acyclic graphs, two colors, logical input/result identities; no public decoder, balanced insertion, shared lifetime, RCU, concurrent publication or reclamation proof.",
+      "inlined_instruction_census": {
+        "rb_next_postorder": 21,
+        "rb_left_deepest_node": 9
+      },
+      "verifier_statistics": "processed 2935 insns (limit 1000000) max_states_per_insn 9 total_states 226 peak_states 125 mark_read 0",
+      "headline_new_source_functions": 0,
+      "fresh_m2_canonical_admission_evidence": "results/m2-tree-next-inline-canonical-20261007.tar.gz",
+      "independent_reported_state_review": {
+        "paired_cases": 256,
+        "differences": 0,
+        "state_rows": 256,
+        "state_words_per_row": 40,
+        "logical_result_counts": {
+          "0": 208,
+          "1": 20,
+          "2": 16,
+          "3": 12
+        },
+        "full_parent_word_preservation_flags_per_case": 4,
+        "unused_zero_words_per_case": 15,
+        "scope": "Reported logical identities, fixture relations, paired forty-word states and source-word equality flags. Not an independent traversal oracle, raw address snapshot, CFG coverage, concurrent lifetime or admission proof."
+      }
     }
   ]
 }

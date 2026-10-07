@@ -57,6 +57,17 @@ Let `G` be the update set. Start with the replaced functions, then include:
 - all compiled caller/callee links and registered entries that must rebind;
 - dependency cycles that require publication together.
 
+An inlined source function has no independent patchable entry or stack frame.
+Replacing its implementation also replaces every compiled owner containing
+that code, together with the affected owners' links and continuations. A task
+with no frame named after the source root may still run or resume its old
+implementation. Whole-call drain must therefore cover the owners, not only
+named root frames. The [inlined tree audit](../../experiments/m2-busybox-set/INLINE-ROOTS.md)
+observes this case in actual admitted fixture programs. Debug scopes are a
+partial attribution aid; absence of a scope cannot exclude an owner or layout
+user. The current census supplies neither a complete owner inventory nor a
+compiled quiescence implementation.
+
 A caller outside `G` may remain unchanged only if its ABI/layout assumptions
 are unchanged and its calls into `G` can be patched at a quiescent point.
 Indirect targets must be exhaustive. Address comparisons, code pointers

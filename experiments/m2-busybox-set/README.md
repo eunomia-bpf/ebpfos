@@ -26,6 +26,9 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
 - [POINTER-OBSERVATIONS.md](POINTER-OBSERVATIONS.md): explicit address
   comparisons and integer encoding flows that migration contracts must account
   for; partial semantic obligations, no live-holder or relocation proof.
+- [INLINE-ROOTS.md](INLINE-ROOTS.md): two admitted inlined tree algorithms
+  outside the headline, fresh exact-object KVM admissions and source replay
+  limits; inlined owners must be included in switching drain sets.
 
 ## Tools
 
@@ -52,6 +55,15 @@ not containment edges. This remains a partial nominal user set, with no
 live-object enumeration, exact edit-impact analysis or migration proof.
 
 Python scripts orchestrate and report:
+
+- `replay-inline-closure.py` replays archived C++/LLVM source selection and
+  optimization on private snapshots and reports original/rebuilt differences.
+  The read-only `compare_load_sections.cpp` keeps executable/data sections,
+  relocations, symbols and BTF as required inputs. It ignores only nonallocated
+  ordinary debug sections; no object is rewritten or certified equivalent.
+  `tree_state_review.py` checks recorded fixture relations and preservation
+  observations, not traversal, shared lifetime or admission. These diagnostics
+  are excluded from `closure-outcomes.json`.
 
 - `switch_model.py` and `switch_events.py` are finite host test models, never
   the component runtime. The event model enumerates arrivals during migration

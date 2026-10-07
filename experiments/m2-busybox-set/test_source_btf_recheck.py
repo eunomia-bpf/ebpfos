@@ -29,6 +29,12 @@ class Projection(unittest.TestCase):
         command['argv']+=['--type','actual_struct']
         self.assertEqual(source_options([command]),['--root','a','--type','actual_struct'])
 
+    def test_ordinary_inlining_option_preserves_recorded_source_selection(self):
+        command={'label':'closure-and-types','argv':['tool','--input','foreign.bc','--root','a',
+            '--allow-root-inlining','--out','out.bc','--graph','graph.tsv',
+            '--btf','saved.btf','--header','types.h']}
+        self.assertEqual(source_options([command]),['--root','a','--allow-root-inlining'])
+
     def test_explicit_global_definitions_survive_replay_without_foreign_output(self):
         command={'label':'extract-source','argv':['llvm-extract-18','--recursive','--func=a',
             '--glob=source_limit','canonical.bc','-o','foreign.bc']}

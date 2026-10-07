@@ -33,7 +33,7 @@ def source_options(commands):
     for arg in args:
         if arg in ('--root', '--type'):
             selection.extend((arg, next(args)))
-        elif arg == '--retain-members':
+        elif arg in ('--retain-members', '--allow-root-inlining'):
             selection.append(arg)
         elif arg in ('--input', '--out', '--graph', '--btf', '--header'):
             next(args)
