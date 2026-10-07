@@ -1174,3 +1174,19 @@ effects without replacing them or creating native services. Component linking,
 runtime reference algorithms, epochs/migration/rollback and KOperations stay.
 The twelve foreign dirty performance recipes remain a shared-checkout
 constraint and are not overwritten.
+
+Delivery: both orphaned launchers are removed, nine old reports are archived,
+and the retained M3 fixtures have a current README. No deleted generator was
+restored or executed. The dependency scan finds no remaining clean code caller
+of the deleted import generators or arena ABI pass. The remaining core scan
+finds no native-import, registration, substitution or arena-adapter definition.
+
+Verification: remaining ELF program-set and compiled closure-entrypoint host
+checks pass, including their expected mock rejection diagnostics. All 132
+current M2 host tests pass. Raw logs:
+`results/u-generator-recipe-removal-20261007.tar.gz`. No kernel change, rebuild
+or fresh KVM admission is claimed. U remains 10 compiled /10 admitted /10
+running (+0 this cleanup); latest M2 headline is 18/21,462 closure-complete,
+pending U's preceding three-body min/max join. Full subsystem/switching
+admissions remain zero; all-eBPF boot/BusyBox remains untested. The twelve
+previously listed foreign dirty recipes remain the removal constraint.

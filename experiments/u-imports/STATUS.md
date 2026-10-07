@@ -4,9 +4,9 @@
   adapters removed. [Inventory and results](../../docs/history/2026-10-06-transitional-removal.md).
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Raw: `results/u-fentry-removal-20261007/`.
-- Latest cleanup removes orphaned `raw_component_load.c`; remaining ELF and
-  entrypoint checks plus 130 M2 host tests pass. No new kernel change.
-  Raw: `results/u-raw-loader-removal-20261007.tar.gz`.
+- Latest cleanup removes U native-generator and M3 arena launchers; nine
+  reports archived. ELF/entrypoint checks and 132 M2 host tests pass.
+  Raw: `results/u-generator-recipe-removal-20261007.tar.gz`; no kernel change.
 - Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
 
@@ -26,14 +26,14 @@
   differs explicitly from canonical `2d3e88d9f`; source uses saved raw BTF.
 - All 41 host contract cases pass; original scalar pair control still has
   2 compiled/2 admitted/2 running and 1,024 identical cases.
-- Total distinct U source pilots: compiled/admitted/running 7->10 (+3 each).
+- Distinct U source pilots: 7->10 last pilot; 10->10 (+0 this cleanup).
 - [Min/max result](MINMAX-CLOSURES.md): `results/u-minmax-closures-20261007.tar.gz`.
   [HChaCha](HCHACHA-CLOSURES.md), [counters](COUNTER-CLOSURES.md),
   [scalar](WRITE-CLOSURES.md), [buffers](BUFFER-CLOSURES.md) retain prior evidence.
   Large IR/objects/images stay in the cited `.build/` directories.
 - Scope: private fixtures in checked caller contexts; shared-object authority,
   ownership transfer, SMP synchronization and all-eBPF boot remain unproven.
-- M2's [latest headline](../m2-busybox-set/STATUS.md): 16/21,462 pending this
+- M2's [latest headline](../m2-busybox-set/STATUS.md): 18/21,462 pending the
   independent three-body join. Full-subsystem/switching admissions remain 0.
 - Remaining cleanup: 12 foreign dirty performance recipes are inventoried
   and preserved. Next: compiled ownership/lock producer and shared writes.
