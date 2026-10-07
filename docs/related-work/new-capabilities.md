@@ -172,6 +172,16 @@ Shared runtime resources may still cause stalls. Two pipe workloads do not
 provide this control when both use the changed type. A synthetic reorder
 supports migration, not a cross-Linux-version claim.
 
+Include a representation-compatible semantic change as a separate control:
+Linux `f6dd975583bd` moved pipe-buffer mergeability from ops-pointer identity
+to `PIPE_BUF_FLAG_CAN_MERGE` without changing the `pipe_buffer` layout
+([Linux commit, 2020](https://github.com/torvalds/linux/commit/f6dd975583bd8ce088400648fd9819e4691c8958.patch)).
+An unchanged layout hash cannot identify that migration requirement. Preserve
+the abstract mergeability of live buffers and update every producer/consumer,
+or refuse the transition if no justified semantic transfer is available.
+This control needs splice's complete closure when file-backed buffers are used;
+it is additional to the supported layout-change experiment.
+
 ## 2. Specialize kernel paths and data for one application
 
 **Prior work and delta.** Synthetix specialized OS paths using guarded invariants
@@ -369,6 +379,12 @@ repeat with/without inlining and after regrouping/replacement. Test same-type
 object substitution and retained aliases if object-specific rights are claimed.
 A permitted-destination mutation producing a wrong byte stream is a functional
 failure, not authority failure. Use separate native TCP-BPF whitelist controls.
+Include recycled-buffer state in semantic testing: Dirty Pipe arose when missing
+flag initialization combined with the new mergeability flag, allowing writes
+through pipe buffers into file-backed pages
+([Kellermann's disclosure, 2022](https://dirtypipe.cm4all.com/)).
+In-bounds writes to authorized fields alone do not prove the backing page's
+ownership or valid flag state; do not infer prevention from a field-write set.
 Measure allowed function/field pairs versus component unions, unresolved aliases,
 added JIT instructions/cycles, admission time and memory with matched code.
 Only actual enforcement plus measured incremental cost supports the headline.
@@ -842,7 +858,7 @@ closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
 kernel; native Linux runs separately as the oracle.
 
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`995c0717`, reports **50/21,462 configured-image functions closure-complete**
+`2a8130ca`, reports **52/21,462 configured-image functions closure-complete**
 in checked private caller contexts, **zero complete subsystem admissions and
 no KVM switching result**. Its saved matching BTF/IR and recorded ELF denominator
 are not a fresh census of the changed persistent `vmlinux`. Private capacity/RTC
@@ -850,6 +866,13 @@ pilots and the [corrected pointer-slot recheck](../idioms/component-switching.md
 provide restricted admission/execution evidence, not general per-CPU handling,
 shared-state authority or admission in pipe callers. The recheck adds no fresh
 paired execution or source closure.
+
+The [VMA protection pilot](../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md)
+at `6f324cda` subsequently reports **1,024 paired KVM cases / zero differences**
+for the original writer and its two repeated helpers in private caller storage.
+Its one new writer awaits the census join. This is bounded-storage admission,
+not enforcement of the writer's field set, shared VMA lifetime/locking, hardware
+page-table updates or a live subsystem switch.
 
 [Default](../idioms/component-switching.md#declared-integer-defaults-migration-prerequisite-2026-10-07),
 [rename](../idioms/component-switching.md#declared-retained-field-identity-through-renaming)
