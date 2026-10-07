@@ -924,8 +924,9 @@ did not provide transparent offloading
 ([OSDI 2020, §§2.1, 2.4, 3–4](https://www.usenix.org/system/files/osdi20-brunella.pdf)).
 Popcorn migrated app threads using per-ISA binaries, excluding active kernel services/
 kernel threads ([ASPLOS 2017](https://popcornlinux.org/publications/asplos2017.pdf)).
-BPF has optional instruction groups/endian-dependent encoding
-([IETF RFC 9669, 2024](https://datatracker.ietf.org/doc/html/rfc9669)).
+BPF requires only the `base32` conformance group; `base64` and atomic groups are
+optional, and instruction immediates/offsets use host-dependent endianness
+([IETF RFC 9669, 2024, §§2.4, 3.1](https://www.rfc-editor.org/rfc/rfc9669.html)).
 The delta is **automatic unchanged-Linux lowering, stock admission and stateful
 replacement contracts**, not virtual-ISA or cross-ISA execution itself.
 
@@ -933,6 +934,14 @@ replacement contracts**, not virtual-ISA or cross-ISA execution itself.
 or target recompilation, memory ordering and target assembly/KOperation proofs. Linux
 arm64 supports 4/16/64 KiB page configurations; equal BTF cannot justify different
 compiled page assumptions ([Linux 6.12 Kconfig, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/arch/arm64/Kconfig)).
+Stock arm64 JIT emission selects LSE atomics or LL/SC according to CPU capability;
+its LL/SC fetch-add uses an exclusive-load/store retry loop followed by `DMB ISH`
+([Linux 6.12 JIT source, 2024](https://github.com/torvalds/linux/blob/v6.12/arch/arm64/net/bpf_jit_comp.c)).
+One BPF instruction therefore need not be one native instruction or have fixed
+latency. Bounds/admission and equal layouts do not establish Linux memory ordering.
+Preserve each source operation's ordering through lowering and target emission;
+acquire/release operations cannot generally substitute for a full barrier
+([Linux 6.12 memory-barrier documentation, 2024](https://docs.kernel.org/6.12/core-api/wrappers/memory-barriers.html)).
 Offloading additionally needs coherence, interrupts and execution-state handoff.
 Device-local packet/map execution does not establish compatible access to arbitrary
 shared Linux objects. hXDP's custom executor and bytecode transformations are a
@@ -957,8 +966,17 @@ component offload performance.
 **Demonstration.** Execute/switch the same pipe-source closure in real x86-64 and arm64
 KVM against each target's native oracle. Separate source reuse, target rebuilding and
 byte-identical object reuse; prove actual representation/context compatibility for the
-last. Vary supported page configurations and boundary-crossing transfers. Report target
-work, admission/JIT cost and native performance ratios. Cross-build/emulation is diagnostic;
+last. Vary supported page configurations and boundary-crossing transfers, place
+producer/consumer on different CPUs, and switch with queued payload and blocked calls.
+Inspect emitted synchronization and compare contention costs for available arm64
+atomic implementations; repeated stress is not an ordering proof.
+A later admitted watch-queue closure can exercise a specific source pairing:
+`post_one_notification` publishes the initialized buffer through a release store to
+`head`, read with acquire by `pipe_read`
+([Linux 6.12 producer, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/watch_queue.c),
+[consumer](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)). This is notification
+publication, not the ordinary pipe-write locking protocol.
+Report target work, admission/JIT cost and native performance ratios. Cross-build/emulation is diagnostic;
 two separate kernels do not demonstrate live cross-ISA migration or complete-kernel portability.
 Any later device-offload experiment must include host crossings and state synchronization;
 replaying a packet-only benchmark cannot demonstrate this stronger claim.
