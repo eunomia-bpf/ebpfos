@@ -180,35 +180,20 @@ host's pointer ABI. Its native fixture is a host algorithm diagnostic, not
 stock eBPF admission or an executed switch. This subset falls short of the
 design's add/remove/reorder/rename/widen generator theorem and the complete
 runtime migration obligations.
-There is now a narrower executed prerequisite: commit `06967e2a` records
-stock admission of the generated **64→72-byte `chacha_state`** copy/default
-body, inlined into a caller with statically known private allocation extents.
-Separate four-vCPU native/eBPF KVM guests matched **768 return/full-state pairs,
-zero differences** (320 valid migrations, 448 invalid inputs). Canonical stock
-admission and execution on a separately identified stock test kernel are distinct
-runs. See the [reported scope and raw archive](../idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07).
-This supports that generated body in that caller context; it adds no
-configured-image function, arbitrary-object migration, reverse migration or
-concurrent switch to the headline.
-Commit `4cb1698d` subsequently adds a generated reverse projection for supported
-additive changes: it copies current retained values back and reports omitted
-additions, rather than restoring a pre-update snapshot. The committed report and
-raw archive record stock admission and **768 matched native/eBPF return/full-state
-pairs**, including 320 valid projections after retained-state mutation and 448
-invalid reverse requests
-([scope and raw archive](../idioms/component-switching.md#remaining-protocol-proof-and-full-experiment)).
-This is a private-allocation prerequisite; discarding meaningful added state
-still requires a semantic argument. It establishes no concurrent publication,
-live-object/root migration, failed-switch rollback or subsystem admission.
-Commit `37ba26a7` adds a pure-reorder prerequisite: generated forward/reverse
-bodies exchange the offsets of canonical `minmax_sample.t` and `.v`, retaining
-both four-byte fields in an eight-byte layout. The reported canonical stock
-load analyzes 2,796 instructions; separate four-vCPU native/eBPF guests match
-**768 returns and forty-word post-states**, with zero differences. Of 384 reverse
-requests after changing retained values, 160 are valid and 224 invalid
-([scope and raw archives](../idioms/component-switching.md#pure-retained-field-reorder-prerequisite-2026-10-07)).
-This checks generated copying in one private allocation. It does not relayout
-kernel code, discover live roots, or publish updated accessors concurrently.
+Three documented prerequisites use generated bodies in statically known private
+allocations. Each reports canonical stock admission and separate four-vCPU
+native/eBPF execution on an identified stock test image, with zero differences:
+
+| Prerequisite and evidence | Checked cases and state |
+|---|---|
+| `06967e2a`: [64→72-byte `chacha_state` addition](../idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07) | 768 return/full-state pairs: 320 valid, 448 invalid |
+| `4cb1698d`: [reverse projection after retained-state changes](../idioms/component-switching.md#remaining-protocol-proof-and-full-experiment) | 768 return/full-state pairs: 320 valid, 448 invalid; omitted additions reported |
+| `37ba26a7`: [pure `minmax_sample.t`/`.v` reorder, eight-byte extent](../idioms/component-switching.md#pure-retained-field-reorder-prerequisite-2026-10-07) | 768 returns/forty-word post-states: 384 forward and 384 reverse requests, the latter 160 valid/224 invalid; 2,796 stock-verifier instructions |
+
+Reverse projection preserves current retained values rather than an old snapshot;
+discarding meaningful added state still needs a semantic argument. These pilots
+add no configured-image function and establish no live-root/alias migration,
+updated accessor publication, failed-switch rollback or concurrent switch.
 Start with eager migration. The design's optional first-access migration needs
 a separate compiler/runtime protocol: every accessor must select the correct
 physical representation, synchronize conversion, preserve identity/aliases and
@@ -607,22 +592,16 @@ verifier rejection under the fixed contract and unchanged valid output in KVM.
 Measure added instructions and cycles relative to the same admitted closure
 without that authority restriction. A compiler diagnostic alone cannot support
 a verifier-enforced claim.
-The [scalar-write pilots](../../experiments/u-imports/WRITE-CLOSURES.md), committed
-in `2a76506e`, admit `bprm_stack_limits` and `vm_stat_account` in private caller
-contexts. They establish source writes within known writable objects; their
-source-field reports do not enforce a narrower fixed field authority on shared
-objects. They therefore do not yet meet this capability's demonstration.
-The subsequent [array/buffer-write pilots](../idioms/kernel-writes.md), through
-`97749915`, also cover the compiled ChaCha closures with original copies/scrubs
-and source write footprints. Their known private destination extents establish
-caller-context admission, not shared-object per-field authority or rejection
-of an otherwise in-bounds unauthorized field write.
-The subsequent [min/max closures](../../experiments/u-imports/MINMAX-CLOSURES.md),
-committed in `01dadd73`, retain LLVM stores spanning adjacent sample fields and
-describe each complete BTF leaf. They report canonical stock admission and
-1,024 matched eight-update cases on separate native/BPF KVM test beds. This
-extends private-storage compilation; it still supplies neither shared-object
-permissions nor rejection of an in-bounds unauthorized field write.
+The [write pilots](../idioms/kernel-writes.md) retain original scalar, array,
+integer-buffer and coalesced stores in checked private allocations. The
+[min/max report](../../experiments/u-imports/MINMAX-CLOSURES.md), `01dadd73`, records
+stock admission and 1,024 matched eight-update cases. The
+[NULL-write report](../../experiments/u-imports/NULL-WRITE-CLOSURES.md), `912991c3`,
+records stock admission and 1,024 matched cases for private pointer clearing.
+Clearing those pointers neither releases their pointees nor proves ownership
+transfer. Source-write descriptions and successful private-context admission
+still do not enforce shared-object field authority or reject an otherwise
+in-bounds unauthorized store.
 The [BTF write census](../../experiments/m2-busybox-set/PARTITION.md), committed
 in `c740d21a`, maps **17,218/65,590** recognized IR write sites to declared
 members; **818 members** have writers in multiple source groups. Those are
@@ -903,6 +882,10 @@ controls and function-level report filtering
 ([kernel documentation, accessed 2026, “Selective analysis” and “DebugFS interface”](https://docs.kernel.org/dev-tools/kcsan.html)).
 Runtime diagnostic selection is therefore also a precedent; filtering reports
 is distinct from replacing and retiring the instrumented implementation.
+Linux Runtime Verification already compares execution traces with formal models
+and provides monitor enable/disable controls and selectable reactions
+([kernel documentation, accessed 2026](https://docs.kernel.org/trace/rv/runtime-verification.html)).
+Runtime invariant checking is therefore also prior work.
 Bento also added provenance tracking by live-upgrading its safe Rust filesystem
 ([FAST 2021, §§3.4, 5.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
 Installing a diagnostic implementation with language safety is also prior work.
@@ -921,7 +904,11 @@ obligation. “Any function” is limited to admitted units, including inlined
 callees, in supported contexts. Entry/NMI paths and the verifier/runtime's own
 instrumentation require separate demonstrations.
 Semantic monitors need a specified observable invariant and a consistent snapshot
-under the source's synchronization. A diagnostic must preserve context/locking
+under the source's synchronization. Linux's sample `wip` monitor documents
+inconsistencies when a preemption-state change and its trace event are separated
+by an interrupt ([kernel documentation, accessed 2026](https://docs.kernel.org/trace/rv/monitor_wip.html)).
+Memory-safe event recording alone does not justify the monitor's interpretation.
+A diagnostic must preserve context/locking
 rules and report failure without crashing the service. Removing the code must
 also drain its telemetry users and release version-owned diagnostic state.
 
@@ -947,7 +934,8 @@ explicit pipe invariant, such as occupancy not exceeding capacity. Compare
 counter-only and monitored variants, and test a separately labelled, statically
 admitted logical mutation that violates that invariant without an invalid
 memory access. Report detection and missed cases separately from admission;
-do not disable verifier checks to create the fault. Measure diagnostic-state
+exercise concurrent valid execution to measure false alarms as well. Do not
+disable verifier checks to create the fault. Measure diagnostic-state
 retirement as well as restoration of the uninstrumented path's performance.
 
 ## 9. Profile-guided re-optimization while code runs
