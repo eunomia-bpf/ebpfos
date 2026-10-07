@@ -1111,3 +1111,76 @@ effect-ledger/migration/handover runtime still block the requested concurrent
 switch test; this prerequisite supplies neither. Raw:
 `results/m2-widen-migration-20261007.tar.gz`, refreshed joins:
 `results/m2-widen-migration-round-20261007.tar.gz`.
+
+## Declared integer removal and reverse recreation
+
+`--field-remove OLD_FIELD` explicitly declares that an old full-width plain
+integer field is absent from the new layout. Unknown/duplicate declarations,
+a surviving destination spelling, simultaneous rename/widen, qualifiers,
+tags, character/boolean encodings, enums, pointers, arrays, records and
+bitfields are refused. Other retained fields still require their declared
+identity and supported type relation. No absence is interpreted as permission
+to discard state. Removal supports shrinking the extent and relocating the
+retained fields; source and target remain disjoint, live and stable throughout
+the migration.
+
+The generator copies only retained fields to their new BTF offsets and emits
+defaults for additions, with target padding zeroed. Because member intervals
+are disjoint and the source is unchanged, each retained field's final value
+equals its source value (or its value-preserving declared widening); omitting
+a removed field cannot alter another field's copy. This is a theorem about
+the declared retained-value projection, **not** the full abstraction relation
+between component implementations. A scalar can encode an owned handle,
+published reference, pending operation or progress count. Its integer BTF
+kind does not establish that it can be forgotten. The update contract must
+prove that every discarded value is unobservable or reconstructed elsewhere,
+and account for its effects and references before this policy is applicable.
+
+When reverse output is requested, every removed field requires exactly one
+`--reverse-field-default FIELD=DECIMAL`. C++ checks the old signedness and
+integer range, then creates that field at its old offset. A default on a
+retained or unrelated field, a missing default, malformed/out-of-range value,
+or a reverse declaration without reverse output is refused. Retained fields
+come from **current** new state, not the old snapshot. Recreated fields hold
+their declared defaults, not their obsolete values. Reverse recreation is
+therefore not a bytewise inverse. It needs its own abstraction-preservation
+argument; a value whose former progress remains observable cannot be replaced
+by a default. The generator supplies no destructor, ledger reversal, reference
+rebasing, live-object enumeration, quiescence or publication protocol.
+
+The private pilot uses the saved canonical `minmax_sample` geometry: retained
+unsigned32-bit `t`, removed unsigned32-bit `v`, extent8→4 bytes, and reverse
+default`v=2712847316`. It does not run or change the Linux minmax algorithm;
+no semantic claim about removing its actual measurement field follows.
+The exact closed private caller passes canonical and testbed stock admission
+in four-vCPU KVM:3,035 analyzed instructions, unchanged1,000,000 limit,
+max/total/peak states4/42/42. Separate native-generated-algorithm and eBPF
+guests match768 returns and forty-word post-states with zero differences:
+384 complete forward snapshots,160 successful reverse recreations after
+changing current retained state,224 rejected extent/null/overlap requests.
+An independent report reconstructs all240 allocation bytes; invalid requests
+leave the target unchanged. Host controls cover undeclared removal,
+conflicting field policies, missing/out-of-range defaults, unsupported types,
+adjacent disjoint extents and signed recreation. The earlier widening forward
+and reverse IR reproduce byte-for-byte. Raw:
+`results/m2-remove-migration-20261007.tar.gz`.
+This adds no kernel source admission, semantic minmax update or concurrent
+switch proof; complete subsystem admissions and switching tests remain zero.
+
+The same round joins U's caller-owned aggregate-return closure (`22a5d7f0`)
+and V's owned CPU-instance setter/query (`dc19d427`). Original source/BTF
+projections replay identically; fresh canonical four-vCPU stock loads retain
+both bodies and the driver for each selection. Their recorded separate
+native/BPF executions match1,024 and2,048 cases respectively; the instance
+pilot also compares forty-word states. V's committed final rule re-emits its
+executed object byte-for-byte. The new wrapper and setter move the scoped
+source count50→52/21,462 (0.2423%); their repeated callees are not counted
+again. No general aggregate, per-CPU concurrency, type-update or switching
+coverage follows. Full closure-wide idiom/milestone joins stay conditional;
+the candidate lifecycle envelopes and complete-subsystem count are unchanged.
+Raw joins:`results/m2-remove-migration-round-20261007.tar.gz`;
+RTC:`results/m2-rtc-return-source-20261007.tar.gz`,
+`results/m2-rtc-return-load-20261007.tar.gz`;
+instance:`results/m2-percpu-update-source-recheck-20261007.tar.gz`,
+`results/m2-percpu-update-final-rule-20261007.tar.gz`,
+`results/m2-percpu-update-load-20261007.tar.gz`.

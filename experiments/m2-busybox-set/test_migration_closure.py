@@ -77,7 +77,37 @@ def widening_records():
     return '\n'.join(lines)
 
 
+def removal_records():
+    lines=[]
+    for seed in range(768):
+        mode,phase=seed%12,seed//384
+        result=0xffffffea if phase and 1<=mode<=7 else 0
+        data=bytearray(((seed*37+i*13)^(seed>>3))&255 for i in range(240))
+        retained=bytes(data[16+i]^(((0x5a+seed+i*3)&255) if phase else 0) for i in range(4))
+        data[96:100]=retained
+        target={5:96,6:97,7:95,8:100,9:88,10:101,11:87}.get(mode,16)
+        if phase and not result:data[target:target+8]=retained+b'\xd4\xc3\xb2\xa1'
+        state=[int.from_bytes(data[i:i+8],'little') for i in range(0,240,8)]+[0]*10
+        state[30]=mode;state[35]=result;state[39]=phase
+        state[31:35]=[96,target,3 if mode==1 else 4,7 if mode==2 else 8] if phase else [16,96,8,4]
+        lines.extend([f'CASE 0 {seed} {result}',f'STATE 0 {seed} '+' '.join(f'{word:016x}' for word in state)])
+    return '\n'.join(lines)
+
+
 class MigrationEvidence(unittest.TestCase):
+    def test_removed_field_recreation_and_current_retained_values(self):
+        data=removal_records();summary=report.compare(data,data,True,remove=True)
+        self.assertEqual(summary['full_forward_remove_checks'],384)
+        self.assertEqual(summary['successful_projections'],160)
+        self.assertEqual(summary['declared_reverse_field_defaults'],{'v':'2712847316'})
+
+    def test_removed_field_common_mode_snapshot_default_and_guard_corruption(self):
+        data=removal_records()
+        for seed,word in [(0,12),(0,29),(384,2),(384,12),(385,2),(392,13),(767,32)]:
+            changed=data.splitlines();line=2*seed+1;words=changed[line].split()
+            words[3+word]=f'{int(words[3+word],16)^1:016x}';changed[line]=' '.join(words)
+            with self.assertRaisesRegex(ValueError,'independent'):
+                report.compare('\n'.join(changed),'\n'.join(changed),True,remove=True)
     def test_widen_full_width_and_current_state_range(self):
         evidence=widening_records()
         summary=report.compare(evidence,evidence,True,widen=True)

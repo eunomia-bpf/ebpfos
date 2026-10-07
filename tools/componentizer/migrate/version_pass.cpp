@@ -29,6 +29,10 @@ static cl::list<std::string> fieldRenames("field-rename",
   cl::desc("Declared retained field identity: OLD=NEW (repeatable, fresh destination spelling)"));
 static cl::list<std::string> fieldWidens("field-widen",
   cl::desc("Declared full-width integer widening: old field name (same signedness)"));
+static cl::list<std::string> fieldRemoves("field-remove",
+  cl::desc("Declared removal of a plain integer old field; contract proves it discardable"));
+static cl::list<std::string> reverseFieldDefaults("reverse-field-default",
+  cl::desc("Declared recreated removed integer default: NAME=DECIMAL (required for reverse)"));
 struct Copy { e2::Field from,to; bool widen=false,signedValue=false; };
 struct Default { e2::Field field; APInt bits; std::string value; };
 struct Plan {
@@ -36,6 +40,8 @@ struct Plan {
   std::vector<Copy> copies;
   std::vector<e2::Field> added;
   std::vector<Default> defaults;
+  std::vector<e2::Field> removed;
+  std::vector<Default> reverseDefaults;
 };
 static void fail(const std::string &message) { report_fatal_error(StringRef(message)); }
 static void ranges(const std::vector<e2::Field> &fields,unsigned bytes) {
@@ -60,8 +66,39 @@ static const btf_type *plainInteger(e2::BtfModel &model,const e2::Field &field) 
   }
   return nullptr;
 }
+static std::vector<Default> declaredDefaults(e2::BtfModel &model,
+    const std::vector<e2::Field> &fields,const cl::list<std::string> &declarations) {
+  std::vector<Default> result;std::set<std::string> seen;
+  for(const auto &declaration:declarations) {
+    auto pair=StringRef(declaration).split('=');auto name=pair.first.str();
+    auto found=std::find_if(fields.begin(),fields.end(),
+      [&](const e2::Field &field){return field.name==name;});
+    if(found==fields.end()) fail("default requires a field introduced in this direction: "+name);
+    if(!seen.insert(name).second) fail("duplicate field default: "+name);
+    auto *type=model.type(model.resolve(found->id));unsigned width=found->size;
+    if(!btf_is_int(type) || (width!=8 && width!=16 && width!=32 && width!=64) ||
+        btf_int_offset(type) || btf_int_bits(type)!=width)
+      fail("default requires a full-width 1/2/4/8-byte integer: "+name);
+    bool negative=pair.second.consume_front("-");
+    if(pair.second.empty() || !std::all_of(pair.second.begin(),pair.second.end(),
+          [](char c){return c>='0' && c<='9';}))
+      fail("default requires a decimal integer: "+name);
+    APInt magnitude;
+    if(pair.second.getAsInteger(10,magnitude)) fail("invalid default: "+name);
+    auto encoding=btf_int_encoding(type);bool signedType=encoding & BTF_INT_SIGNED;
+    unsigned limit=signedType?width-1:width;
+    bool minimum=signedType && negative && magnitude.isPowerOf2() &&
+                 magnitude.getActiveBits()==width;
+    if((negative && !signedType) || (magnitude.getActiveBits()>limit && !minimum) ||
+        ((encoding & BTF_INT_BOOL) && magnitude.ugt(1)))
+      fail("default outside BTF integer range: "+name);
+    auto bits=magnitude.zextOrTrunc(width);if(negative) bits=-bits;
+    result.push_back({*found,bits,declaration.substr(declaration.find('=')+1)});
+  }
+  return result;
+}
 static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
-  Plan p{old.oneLayout(oldName),next.oneLayout(newName),{}, {}, {}};
+  Plan p{old.oneLayout(oldName),next.oneLayout(newName),{}, {}, {}, {}, {}};
   ranges(p.from.fields,p.from.size); ranges(p.to.fields,p.to.size);
   std::map<std::string,e2::Field> before,after;
   for(auto &f:p.from.fields) if(!before.emplace(f.name,f).second) fail("duplicate old field: "+f.name);
@@ -85,7 +122,16 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
   for(const auto &name:fieldWidens)
     if(!before.count(name) || !widened.insert(name).second)
       fail("widen requires a unique old field: "+name);
+  std::set<std::string> removed;
+  for(const auto &name:fieldRemoves) {
+    auto found=before.find(name);
+    if(found==before.end() || !removed.insert(name).second || after.count(name) ||
+       renames.count(name) || widened.count(name))
+      fail("remove requires a unique absent old field, without rename or widen: "+name);
+    if(!plainInteger(old,found->second)) fail("remove requires a plain full-width integer: "+name);
+  }
   for(auto &entry:before) {
+    if(removed.count(entry.first)) {p.removed.push_back(entry.second);continue;}
     auto renamed=renames.find(entry.first);
     auto it=after.find(renamed==renames.end()?entry.first:renamed->second);
     if(it==after.end()) fail("removed field needs migration policy: "+entry.first);
@@ -103,40 +149,14 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
   for(auto &entry:after) if(!retainedTargets.count(entry.first)) p.added.push_back(entry.second);
   bool moved=std::any_of(p.copies.begin(),p.copies.end(),
       [](const Copy &copy){return copy.widen || copy.from.bits!=copy.to.bits || copy.from.name!=copy.to.name;});
-  if(p.added.empty() && !moved)
+  if(p.added.empty() && p.removed.empty() && !moved)
     fail("migration requires a changed layout");
-  std::set<std::string> seen;
-  for(const auto &declaration:fieldDefaults) {
-    auto pair=StringRef(declaration).split('=');
-    auto name=pair.first.str();
-    auto found=std::find_if(p.added.begin(),p.added.end(),
-      [&](const e2::Field &field){return field.name==name;});
-    if(found==p.added.end()) fail("default requires an added field: "+name);
-    if(!seen.insert(name).second) fail("duplicate field default: "+name);
-    auto *type=next.type(next.resolve(found->id));
-    unsigned width=found->size;
-    if(!btf_is_int(type) || (width!=8 && width!=16 && width!=32 && width!=64) ||
-        btf_int_offset(type) || btf_int_bits(type)!=width)
-      fail("default requires a full-width 1/2/4/8-byte integer: "+name);
-    bool negative=pair.second.consume_front("-");
-    if(pair.second.empty() || !std::all_of(pair.second.begin(),pair.second.end(),
-          [](char c){return c>='0' && c<='9';}))
-      fail("default requires a decimal integer: "+name);
-    APInt magnitude;
-    if(pair.second.getAsInteger(10,magnitude)) fail("invalid default: "+name);
-    auto encoding=btf_int_encoding(type);
-    bool signedType=encoding & BTF_INT_SIGNED;
-    unsigned limit=signedType?width-1:width;
-    bool minimum=signedType && negative && magnitude.isPowerOf2() &&
-                 magnitude.getActiveBits()==width;
-    if((negative && !signedType) ||
-        (magnitude.getActiveBits()>limit && !minimum) ||
-        ((encoding & BTF_INT_BOOL) && magnitude.ugt(1)))
-      fail("default outside BTF integer range: "+name);
-    auto bits=magnitude.zextOrTrunc(width);
-    if(negative) bits=-bits;
-    p.defaults.push_back({*found,bits,declaration.substr(declaration.find('=')+1)});
-  }
+  p.defaults=declaredDefaults(next,p.added,fieldDefaults);
+  if(!reverseFieldDefaults.empty() && reverseIrPath.empty())
+    fail("reverse defaults require reverse output");
+  p.reverseDefaults=declaredDefaults(old,p.removed,reverseFieldDefaults);
+  if(!reverseIrPath.empty() && p.reverseDefaults.size()!=p.removed.size())
+    fail("reverse requires a declared default for every removed field");
   return p;
 }
 class VersionMigration : public PassInfoMixin<VersionMigration> {
@@ -202,7 +222,7 @@ public:
         b.CreateAlignedStore(converted,dst,Align(1));
       } else b.CreateMemCpy(dst,MaybeAlign(1),src,MaybeAlign(1),field.from.size/8);
     }
-    if(!reverse) for(const auto &value:p.defaults) {
+    for(const auto &value:reverse?p.reverseDefaults:p.defaults) {
       auto *dst=b.CreateConstGEP1_64(b.getInt8Ty(),target,value.field.bits/8);
       b.CreateAlignedStore(ConstantInt::get(ctx,value.bits),dst,Align(1));
     }
@@ -226,6 +246,14 @@ int main(int argc,char **argv) {
     defaults.push_back(json::Object{{"field",value.field.name},{"value",value.value},
       {"offset",value.field.bits/8},{"bytes",value.field.size/8}});
   report["declared_defaults"]=std::move(defaults);
+  json::Array removed,reverseDefaults;
+  for(const auto &field:p.removed)
+    removed.push_back(json::Array{field.name,field.bits/8,field.size/8});
+  for(const auto &value:p.reverseDefaults)
+    reverseDefaults.push_back(json::Object{{"field",value.field.name},{"value",value.value},
+      {"offset",value.field.bits/8},{"bytes",value.field.size/8}});
+  report["declared_removals"]=std::move(removed);
+  report["declared_reverse_defaults"]=std::move(reverseDefaults);
   json::Array renamed;
   for(const auto &copy:p.copies) if(copy.from.name!=copy.to.name)
     renamed.push_back(json::Object{{"old_field",copy.from.name},{"new_field",copy.to.name},
@@ -261,6 +289,10 @@ int main(int argc,char **argv) {
     {"GM_OLD_SIZE",p.from.size},{"GM_NEW_SIZE",p.to.size}};
   if(p.added.size()==1) {
     constants["GM_ADDED_OFFSET"]=p.added[0].bits/8;constants["GM_ADDED_SIZE"]=p.added[0].size/8;
+  }
+  if(p.removed.size()==1) {
+    constants["GM_REMOVED_OFFSET"]=p.removed[0].bits/8;
+    constants["GM_REMOVED_SIZE"]=p.removed[0].size/8;
   }
   if(!observedName.empty()) {
     auto it=std::find_if(p.copies.begin(),p.copies.end(),[](auto &c){return c.from.name==observedName;});
@@ -305,8 +337,8 @@ int main(int argc,char **argv) {
     std::error_code error;raw_fd_ostream output(path,error,sys::fs::OF_None);
     if(error) fail(error.message());WriteBitcodeToFile(module,output);
   };
-  // Plan the original additive change first. Reverse output does not relax
-  // forward deletion/type/bitfield checks or authorize dropping semantic state.
+  // Every field change is planned explicitly. Reverse output alone never
+  // authorizes dropping semantic state or bypassing type/bitfield restrictions.
   if(!reverseIrPath.empty() && reverseIrPath.getValue()==irPath.getValue())
     fail("forward and reverse output paths coincide");
   emit(irPath,false);

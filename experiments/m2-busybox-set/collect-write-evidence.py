@@ -77,6 +77,15 @@ def main():
     if digest(source)!=identities[str(source)]:
         raise ValueError('recorded C++ write analysis changed before replay')
     shutil.copyfile(source,raw/source.name)
+    # Keep recorded local compiler headers beside the source snapshot. The
+    # aggregate-return rule now depends on one; compiling a lone .cpp would
+    # either fail or replay a different rule from the recorded object.
+    for recorded_path,expected in identities.items():
+        dependency=Path(recorded_path)
+        if dependency.parent==source.parent and dependency.suffix=='.h':
+            if digest(dependency)!=expected:
+                raise ValueError('recorded C++ header changed before replay: '+str(dependency))
+            shutil.copyfile(dependency,raw/dependency.name)
     (raw/'input-identities.json').write_text(json.dumps(identities,indent=2)+'\n')
     commands=[]
     def run(label,argv,output=None):

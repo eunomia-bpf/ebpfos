@@ -15,6 +15,17 @@ names, offsets and widths; reverse projection preserves the current renamed
 values. Undeclared width/type changes, tag changes, deletions and bitfields
 remain refused.
 
+`--field-remove OLD_FIELD` declares a removed full-width plain integer,
+absent from the destination. Qualifiers/tags, character/boolean encodings,
+enums, pointers, arrays, records and bitfields are refused; removal cannot be
+combined with rename/widen of the same member. The update contract must prove
+discardability; an integer may still encode an owned handle or pending progress.
+When reverse output is requested, each removed field needs exactly one
+`--reverse-field-default FIELD=DECIMAL`, checked against the old integer range.
+Reverse uses current retained values and recreates removed fields at their
+old offsets with those defaults; it does not restore obsolete snapshot values.
+This is not a bytewise inverse or a semantic deletion/rollback proof.
+
 `--field-widen OLD_FIELD` declares retained full-width integer identity with
 a strictly larger8/16/32/64-bit representation and unchanged signedness.
 Typedefs are permitted; qualifiers, tags, character/boolean encodings, enums,
@@ -44,7 +55,8 @@ retained field values from the new layout back to their old offsets, zeros
 target padding, and omits the additions. The report names every omitted field.
 This is not a bytewise inverse or a semantic deletion policy. Switching back
 still requires an abstraction argument for dropping those fields; all old
-forward deletion/type/bitfield restrictions remain in force.
+restrictions on undeclared deletion, unsupported types and bitfields remain
+in force. Declared removals use the reverse recreation policy above.
 
 Build with `build-version-pass.sh OUTPUT`. Test with
 `python3 test_version_pass.py OUTPUT`. Native execution in this test is a
@@ -128,3 +140,17 @@ and refusal cases. Prior non-widened rename forward/reverse bitcode reproduces
 byte-for-byte. Raw:`results/m2-widen-migration-20261007.tar.gz`.
 This is a generated migration prerequisite, not a source admission, native Linux
 subsystem equivalence or a concurrent switch.
+
+The declared-removal prerequisite retains canonical `minmax_sample.t`,
+removes `v`, and recreates `v=2712847316` during reverse projection. Add
+`--remove` with a fresh output directory. Its closed private caller passes
+canonical/testbed four-vCPU stock admission (3,035 analyzed instructions;
+unchanged1,000,000 limit). Separate native-generated-algorithm/eBPF guests
+match768 returns and forty-word post-states, zero differences:384 forward
+snapshots,160 valid reverse recreations using current retained values and224
+invalid requests with unchanged target. The report independently reconstructs
+all240 allocation bytes. Earlier widening forward/reverse IR are unchanged.
+Raw:`results/m2-remove-migration-20261007.tar.gz`. Removing the actual Linux
+minmax measurement field is not justified by this geometry test: the update
+contract must prove that discarding a field and recreating its default each
+preserve abstract state. No source admission or component-switching credit.

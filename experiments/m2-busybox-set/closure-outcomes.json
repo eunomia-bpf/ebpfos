@@ -1070,6 +1070,125 @@
         "evidence": "results/u-rtc-write-closures-20261007.tar.gz:u-rtc-write-closures-20261007/",
         "canonical_load_separate": true
       }
+    },
+    {
+      "compiled_source_functions": [
+        "rtc_ktime_to_tm",
+        "rtc_time64_to_tm"
+      ],
+      "admitted_source_functions": [
+        "rtc_ktime_to_tm",
+        "rtc_time64_to_tm"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "rtc_ktime_to_tm",
+        "rtc_time64_to_tm",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Closed caller-owned 36-byte RTC aggregate result; both original source bodies, explicit compiled ABI, all nine fields, guards/padding/tail and signed nanosecond/calendar extrema. No shared RTC authority, hardware/clock behavior, arbitrary caller, concurrency, subsystem or switching proof.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "rtc_ktime_to_tm",
+        "rtc_time64_to_tm"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "broad_calendar",
+        "boundary_calendar"
+      ],
+      "paired_cases_per_fixture_group": {
+        "broad_calendar": 512,
+        "boundary_calendar": 512
+      },
+      "source_evidence": "results/m2-rtc-return-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-rtc-return-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-rtc-return-closures-20261007.tar.gz:u-rtc-return-closures-20261007/",
+        "canonical_load_separate": true
+      },
+      "source_write_replay": {
+        "producer_archive": "results/u-rtc-return-closures-20261007.tar.gz",
+        "producer_prefix": "u-rtc-return-closures-20261007",
+        "final_artifacts_match_recorded_hashes": true,
+        "byte_identical_original_source_replay": {
+          "source.bc": "7c62bd0d7c93416f06c8f356711285dcbdec78410ed569f40ebbc9adea7f24a8",
+          "types.h": "f86073c038d79d6a1d8d8c71bab911731ffddaba30dbe2bd892a9af33e704ac5",
+          "writes.tsv": "ed630769d455f4334ce63bb593849f2ed2aa3541982697586da00077ea056519"
+        },
+        "producer_intermediate_IR_replayed": false,
+        "scope": "Selected original source and private fixture only; no caller/subsystem/switching coverage."
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "arch_scale_cpu_capacity",
+        "arch_set_cpu_capacity"
+      ],
+      "admitted_source_functions": [
+        "arch_scale_cpu_capacity",
+        "arch_set_cpu_capacity"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "percpu_update_driver",
+      "verified_program_functions": [
+        "arch_scale_cpu_capacity",
+        "arch_set_cpu_capacity",
+        "percpu_update_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Closed private explicit-index update/query: eight owned whole source-layout instances, initialization before every private call, original two volatile field stores and masked-divisor arithmetic, both key alternatives. No current-CPU, migration, public writer contract, shared publication, allocation or concurrent protocol proof.",
+      "paired_cases": 2048,
+      "tested_source_functions": [
+        "arch_set_cpu_capacity",
+        "arch_scale_cpu_capacity"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "capacity-low-half",
+        "capacity-high-half"
+      ],
+      "paired_cases_per_fixture_group": {
+        "capacity-low-half": 1024,
+        "capacity-high-half": 1024
+      },
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-percpu-update-initial-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-percpu-update-load-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "72a970e982353bed82f2afa78d8c82518cdf8e507ccf9dae644a6bc9a2176e6f",
+          "types.h": "276242e84c4a460e2de6cce3cfd2c7c1142ced50e4caf98f09c32b0756029358",
+          "source-closure.tsv": "2c0e34c03acfe57f0b4c123fcaaafe118401a0a1d02f8218317972b754598d89"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
+        "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b",
+        "evidence": "results/m2-percpu-update-source-recheck-20261007.tar.gz"
+      },
+      "corrected_compiler_replay": {
+        "compiler_commit": "dc19d427a0017dbad226ab93f862abbbee820c55",
+        "byte_identical_recorded_object_sha256": "026f6a6e439a8a2e86f488459c70273ad4dc9bef54e442b063cc3bb8be715880",
+        "committed_source_matches_final_archive": true,
+        "fresh_paired_execution": false,
+        "evidence": "results/m2-percpu-update-final-rule-20261007.tar.gz"
+      }
     }
   ]
 }

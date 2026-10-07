@@ -19,7 +19,7 @@ def main():
             return obj
         old = fixture('old', 'unsigned value; unsigned long token;')
         new = fixture('new', 'unsigned value; unsigned epoch; unsigned long token; unsigned long added;')
-        def generate(target, *, manifest=None, before=old, reverse=False, defaults=(), renames=(),widens=(),observe=True):
+        def generate(target, *, manifest=None, before=old, reverse=False, defaults=(), renames=(),widens=(),observe=True,removes=(),reverse_defaults=()):
             command = [binary, '--old-btf', before, '--new-btf', target, '--old-type', 'object',
                        '--new-type', 'object', '--elf', before, '--out', work/'layout.h',
                        '--llvm-out', work/'migration.bc']
@@ -34,6 +34,8 @@ def main():
                 command += ['--field-rename', rename]
             for name in widens:
                 command += ['--field-widen', name]
+            for name in removes:command += ['--field-remove',name]
+            for value in reverse_defaults:command += ['--reverse-field-default',value]
             return subprocess.run(command, capture_output=True, text=True)
         result = generate(new, reverse=True)
         assert result.returncode == 0, result.stderr
@@ -140,6 +142,62 @@ def main():
             assert generate(rejected).returncode != 0, label
             assert generate(rejected,reverse=True).returncode != 0, label
         assert generate(old).returncode != 0
+        # Removed scalar identity is declared separately from retained fields.
+        # Reverse recreates it with a declared default, never a stale snapshot.
+        reduced=fixture('reduced','unsigned long token;')
+        assert generate(reduced,observe=False).returncode!=0
+        assert generate(reduced,observe=False,removes=['value']).returncode==0
+        assert generate(reduced,observe=False,reverse=True,removes=['value']).returncode!=0
+        result=generate(reduced,observe=False,reverse=True,removes=['value'],
+                        reverse_defaults=['value=4294967295'])
+        assert result.returncode==0,result.stderr
+        removal=json.loads(result.stdout)
+        assert removal['declared_removals']==[['value',0,4]]
+        assert removal['declared_reverse_defaults']==[
+            dict(field='value',value='4294967295',offset=0,bytes=4)]
+        for mode in ['migration','reverse']:
+            subprocess.run(['llc','-relocation-model=pic','-filetype=obj',work/(mode+'.bc'),
+                            '-o',work/(mode+'-removed.o')],check=True)
+            subprocess.run(['cc','-shared',work/(mode+'-removed.o'),'-o',work/(mode+'-removed.so')],check=True)
+        shrink=ctypes.CDLL(str(work/'migration-removed.so')).gm_migrate_generated
+        recreate=ctypes.CDLL(str(work/'reverse-removed.so')).gm_migrate_reverse_generated
+        for call in [shrink,recreate]:call.argtypes,call.restype=migrate.argtypes,migrate.restype
+        removed_source=ctypes.create_string_buffer(bytes(range(16)),16)
+        reduced_state=ctypes.create_string_buffer(b'\xfe'*24,24)
+        assert shrink(removed_source,16,reduced_state,8)==0
+        assert reduced_state.raw==bytes(range(8,16))+b'\xfe'*16
+        # Change every retained byte before reverse, so a snapshot restore fails.
+        reduced_state.value=b'\x81'*8
+        recreated=ctypes.create_string_buffer(b'\xfe'*24,24)
+        assert recreate(reduced_state,8,recreated,16)==0
+        assert recreated.raw==b'\xff'*4+b'\0'*4+b'\x81'*8+b'\xfe'*8
+        for call,src,extent,target_extent in [(shrink,removed_source,16,8),(recreate,reduced_state,8,16)]:
+            target=ctypes.create_string_buffer(b'\xf7'*32,32);snapshot=target.raw
+            for a,an,b,bn in [(None,extent,target,target_extent),(src,extent-1,target,target_extent),
+                    (src,extent,target,target_extent-1),(src,extent,None,target_extent),
+                    (target,extent,target,target_extent),(target,extent,ctypes.addressof(target)+1,target_extent),
+                    (ctypes.addressof(target)+1,extent,target,target_extent)]:
+                assert call(a,an,b,bn)==-22 and target.raw==snapshot
+            for source_offset,target_offset in [(0,extent),(target_extent,0)]:
+                adjacent=ctypes.create_string_buffer(bytes(range(40)),40)
+                assert call(ctypes.addressof(adjacent)+source_offset,extent,
+                            ctypes.addressof(adjacent)+target_offset,target_extent)==0
+        for declarations in [['value','value'],['missing'],['token']]:
+            assert generate(reduced,observe=False,removes=declarations).returncode!=0
+        assert generate(old,removes=['value']).returncode!=0
+        assert generate(reduced,observe=False,removes=['value'],widens=['value']).returncode!=0
+        for defaults in [[],['token=0'],['value=0','value=1'],['value=-1'],['value=4294967296'],['value=0x1'],['value=']]:
+            assert generate(reduced,observe=False,reverse=True,removes=['value'],reverse_defaults=defaults).returncode!=0,defaults
+        assert generate(reduced,observe=False,removes=['value'],reverse_defaults=['value=0']).returncode!=0
+        for label,body in [('pointer','unsigned *value;'),('const','const unsigned value;'),
+                           ('bool','_Bool value;'),('array','unsigned value[2];')]:
+            unsupported=fixture('remove-'+label,body+' unsigned long token;')
+            assert generate(reduced,before=unsupported,observe=False,removes=['value']).returncode!=0,label
+        signed_old=fixture('remove-signed','int value; unsigned long token;')
+        assert generate(reduced,before=signed_old,observe=False,reverse=True,removes=['value'],
+                        reverse_defaults=['value=-2147483648']).returncode==0
+        assert generate(reduced,before=signed_old,observe=False,reverse=True,removes=['value'],
+                        reverse_defaults=['value=-2147483649']).returncode!=0
         # Widening is an explicit value-preserving policy. Reverse uses CURRENT
         # values and refuses all nonrepresentable fields before target writes.
         for signed,narrow_type,wide_type,width in [

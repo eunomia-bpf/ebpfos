@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 50/21,462 configured-image function symbols (0.2330% established; 24 end-state closure admission results supplied).** This is an evidence lower bound, not 21,412 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 52/21,462 configured-image function symbols (0.2423% established; 26 end-state closure admission results supplied).** This is an evidence lower bound, not 21,410 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-capacity-final-rule-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-remove-migration-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -32,9 +32,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5877 |
+| closed_direct_graph_unverified | 5875 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 50 |
+| closed_direct_graph_admitted | 52 |
 
 ## Completed source closure pilots
 
@@ -45,6 +45,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `__inode_add_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__inode_sub_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `arch_scale_cpu_capacity`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `arch_set_cpu_capacity`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_clone`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_init`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_is_null`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -74,6 +75,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `refcount_warn_saturate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `reusable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `ring_buffer_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `rtc_ktime_to_tm`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `rtc_time64_to_tm`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `rtc_tm_to_time64`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `rtc_valid_tm`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -110,7 +112,6 @@ Search covers every configured image function, including bodies outside the Busy
 
 | Root | Full closure | Missing function proofs | Own/closure idiom blockers | Fixture context / legacy outcome |
 | --- | --- | ---: | --- | --- |
-| `rtc_ktime_to_tm` | `rtc_ktime_to_tm`, `rtc_time64_to_tm` | 1 | kernel_field_write; missing `rtc_ktime_to_tm` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `check_vma_flags` | `check_vma_flags`, `vma_fs_can_writeback`, `vma_needs_dirty_tracking` | 1 | per_cpu; missing `check_vma_flags` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `vma_set_page_prot` | `vma_fs_can_writeback`, `vma_set_page_prot`, `vma_wants_writenotify` | 1 | kernel_field_write; missing `vma_set_page_prot` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `crng_fast_key_erasure` | `chacha_block_generic`, `chacha_permute`, `crng_fast_key_erasure` | 1 | kernel_global_write; missing `crng_fast_key_erasure` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
@@ -322,7 +323,6 @@ Smallest nontrivial closures (two bodies) for compiled-call pilots:
 | `reserve_mem_find_by_name_nolock` | strcmp | loop_no_static_bound |
 | `root_dev_setup` | sized_strscpy | user_copy_candidate |
 | `rq_online_rt` | cpupri_set | kernel_field_write |
-| `rtc_ktime_to_tm` | rtc_time64_to_tm | kernel_field_write |
 | `sched_cpu_util` | cpu_util | per_cpu |
 | `search_kernel_exception_table` | search_extable | loop_no_static_bound |
 | `serial8250_set_defaults` | set_io_from_upio | kernel_field_write |

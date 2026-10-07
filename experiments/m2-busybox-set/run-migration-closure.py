@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
-def compare(native, bpf, round_trip=False, reorder=False, nonzero_default=False,widen=False):
+def compare(native, bpf, round_trip=False, reorder=False, nonzero_default=False,widen=False,remove=False):
     """Match every return and full post-state, including the independent check."""
     def rows(output):
         return [line.strip() for line in output.splitlines()
@@ -46,12 +46,27 @@ def compare(native, bpf, round_trip=False, reorder=False, nonzero_default=False,
         result = 0xffffffea if 1 <= mode <= 7 and (not reorder or seed>=384) else 0
         if widen:
             result=0xffffffea if seed>=384 and (1<=mode<=7 or (seed//12)%4>=2) else 0
+        if remove:result=0xffffffea if seed>=384 and 1<=mode<=7 else 0
         mode_word, result_word, differences_word = (30, 35, 36) if round_trip else (24, 29, 30)
         if (state[mode_word] != mode or state[result_word] != result or state[differences_word] or
                 (round_trip and (state[37] or state[38])) or
                 cases[seed] != result):
             raise ValueError("independent retained-field/default/guard check failed")
-        if widen:
+        if remove:
+            def original(byte):return ((seed*37+byte*13)^(seed>>3))&255
+            phase=seed//384
+            target={5:96,6:97,7:95,8:100,9:88,10:101,11:87}.get(mode,16)
+            data=bytearray(original(byte) for byte in range(240))
+            retained=bytes(original(16+i)^(((0x5a+seed+i*3)&255) if phase else 0) for i in range(4))
+            data[96:100]=retained
+            positions=[16,96,8,4]
+            if phase:
+                positions=[96,target,3 if mode==1 else 4,7 if mode==2 else 8]
+                if not result:data[target:target+8]=retained+(0xa1b2c3d4).to_bytes(4,'little')
+            actual=b''.join(word.to_bytes(8,'little') for word in state[:30])
+            if actual!=data or state[31:35]!=positions or state[39]!=phase:
+                raise ValueError('independent removed-field/current-state/recreated-default/guard check failed')
+        elif widen:
             def original(byte):return ((seed*37+byte*13)^(seed>>3))&255
             phase=seed//384
             target={5:96,6:97,7:95,8:112,9:88,10:113,11:87}.get(mode,16)
@@ -133,6 +148,12 @@ def compare(native, bpf, round_trip=False, reorder=False, nonzero_default=False,
             nonrepresentable_current_value_cases_without_target_writes=80,
             declared_field_widens={'t':'unsigned32->unsigned64','v':'unsigned32->unsigned64'})
         summary.pop('forward_full_allocation_checks_before_mutation',None)
+    if remove:
+        summary.update(full_forward_remove_checks=384,
+            forward_migrations_then_retained_state_changes=384,
+            successful_projections=160,invalid_input_cases=224,
+            declared_removal_fields=['v'],declared_reverse_field_defaults={'v':'2712847316'})
+        summary.pop('forward_full_allocation_checks_before_mutation',None)
     return summary
 
 
@@ -152,12 +173,14 @@ def main():
         help="Test explicitly renamed and reordered canonical minmax_sample fields, forward and back")
     mode.add_argument('--widen',action='store_true',
         help='Test declared unsigned integer widening and representability-checked current-state reverse')
+    mode.add_argument('--remove',action='store_true',
+        help='Test declared integer removal and reverse recreation with a declared default')
     parser.add_argument("--nonzero-default",action="store_true",
         help="Declare an added unsigned 64-bit default with distinct nonzero bytes")
     args = parser.parse_args()
     if args.rename: args.reorder = True
-    if args.reorder or args.widen: args.round_trip = True
-    if (args.reorder or args.widen) and args.nonzero_default: parser.error("fixture has no added field")
+    if args.reorder or args.widen or args.remove: args.round_trip = True
+    if (args.reorder or args.widen or args.remove) and args.nonzero_default: parser.error("fixture has no added field")
     canonical, image, run, build = (value.resolve() for value in
         (args.canonical, args.test_image, args.out, args.build))
     run.mkdir(parents=True, exist_ok=True)
@@ -181,8 +204,8 @@ def main():
         *includes, ROOT / "tools/ownership/btf_model.cpp", migration / "version_pass.cpp",
         *flags("--ldflags", "--system-libs", "--libs", "core", "passes", "bitwriter", "support"),
         library, "-lelf", "-lz", "-lzstd", "-o", build / "version-pass"])
-    scalar=args.reorder or args.widen
-    schema = HERE / 'widen_btf_fields.cpp' if args.widen else HERE / "reorder_btf_fields.cpp" if args.reorder else migration / "add_btf_field.c"
+    scalar=args.reorder or args.widen or args.remove
+    schema = HERE / 'remove_btf_field.cpp' if args.remove else HERE / 'widen_btf_fields.cpp' if args.widen else HERE / "reorder_btf_fields.cpp" if args.reorder else migration / "add_btf_field.c"
     command("build-btf-addition", ["clang++-18" if scalar else "cc", "-O2", *includes, schema,
         library, "-lelf", "-lz", "-lzstd", "-o", build / "add-btf-field"])
     command("build-graph-reader", ["clang++-18", "-O2", *flags("--cxxflags"), "-std=c++17",
@@ -192,7 +215,7 @@ def main():
     source_type = "minmax_sample" if scalar else "chacha_state"
     target_type = source_type + "_migration_pilot"
     command("new-layout", [build / "add-btf-field", canonical / "vmlinux.btf",
-        source_type, target_type, *([] if scalar else ["migration_epoch", "8"]), build / "new.btf",
+        source_type, target_type, *(['v'] if args.remove else []), *([] if scalar else ["migration_epoch", "8"]), build / "new.btf",
         *(["t=ticks", "v=value"] if args.rename else [])])
     # Read pointer ABI from the native generator ELF, not the replaced source ELF.
     # Field identities/layouts come exclusively from saved canonical raw BTF.
@@ -203,12 +226,13 @@ def main():
         *(["--reverse-llvm-out", build / "reverse.bc"] if args.round_trip else []),
         *(["--observe-field", "t"] if scalar else []),
         *(['--field-widen','t','--field-widen','v'] if args.widen else []),
+        *(['--field-remove','v','--reverse-field-default','v=2712847316'] if args.remove else []),
         *(["--field-rename", "t=ticks", "--field-rename", "v=value"] if args.rename else []),
         *(["--field-default", "migration_epoch=18364758544493064720"] if args.nonzero_default else [])])
     command("generated-closure-graph", [build / "closure-graph", "--graph", build / "migration.bc"])
     if args.round_trip:
         command("generated-reverse-graph", [build / "closure-graph", "--graph", build / "reverse.bc"])
-    fixture = HERE / ('migration_widen_driver.c' if args.widen else "migration_reorder_driver.c" if args.reorder else
+    fixture = HERE / ('migration_remove_driver.c' if args.remove else 'migration_widen_driver.c' if args.widen else "migration_reorder_driver.c" if args.reorder else
                       "migration_round_trip_driver.c" if args.round_trip else "migration_closure_driver.c")
     command("compile-driver", ["clang-18", "-target", "bpf", "-O2", "-g", "-emit-llvm",
         "-c", "-I", build, *(["-DNONZERO_DEFAULT"] if args.nonzero_default else []),
@@ -329,13 +353,13 @@ while true; do /bin/busybox sleep 60; done
     native, native_ok = guest("native")
     canonical_output, canonical_ok = guest("canonical")
     bpf, bpf_ok = guest("bpf")
-    summary = {"kind": "private-allocation BTF " + ('integer widening/current-state/partial reverse' if args.widen else "pure reorder/current-state/reverse" if args.reorder else "forward/current-state/reverse projection" if args.round_trip else "migration")
+    summary = {"kind": "private-allocation BTF " + ('declared removal/current-state/recreated default' if args.remove else 'integer widening/current-state/partial reverse' if args.widen else "pure reorder/current-state/reverse" if args.reorder else "forward/current-state/reverse projection" if args.round_trip else "migration")
         + " prerequisite, not a component switch",
         "canonical_admission": canonical_ok and "LOAD_COMPLETE" in canonical_output,
         "testbed_admission_and_execution": bpf_ok and "CLOSURE_EXECUTED" in bpf,
         "kernel_headline_gain": 0, "switching_proofs": 0}
     if native_ok and canonical_ok and bpf_ok:
-        summary.update(compare(native, bpf, args.round_trip, args.reorder,args.nonzero_default,args.widen))
+        summary.update(compare(native, bpf, args.round_trip, args.reorder,args.nonzero_default,args.widen,args.remove))
         if args.rename: summary["declared_field_renames"] = {"t": "ticks", "v": "value"}
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)
