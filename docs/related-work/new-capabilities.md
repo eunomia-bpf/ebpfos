@@ -316,6 +316,12 @@ parameters using application benchmarks; it targets configurations, rather than
 generating verified implementation/layout replacements
 ([EuroSys 2026, §§2–3](https://arxiv.org/pdf/2603.23425)).
 
+Cassyopia proposed profile-guided compiler restructuring to cluster system calls,
+including looped multi-calls. Its Linux module invoked existing syscall handlers
+and returned to the application on errors; compiler-tool integration remained
+future work. The experiments demonstrate aggregation, not automatic replacement
+of verified kernel implementation closures
+([HotOS 2003, §§2, 4](https://www.usenix.org/events/hotos03/tech/full_papers/rajagopalan/rajagopalan.pdf)).
 AnyCall aggregates application control logic in eBPF using native syscall helpers
 ([PLOS 2021, §§3–4](https://arxiv.org/pdf/2201.13160)); XRP avoids repeated storage
 traversal through application continuations in the NVMe interrupt handler
@@ -384,6 +390,7 @@ limits; none predicts BusyBox/eBPFOS benefit.
 | Lupine: NGINX connection throughput **1.33×** microVM for the application build, **1.29×** for the common build | One-vCPU tests; 19 added Kconfig options supported 20 tested applications. Authors attribute much of the gain over microVM to disabled security enhancements ([EuroSys 2020, §§4.1, 4.6, Table 4](https://people.cs.vt.edu/djwillia/papers/eurosys20-lupine.pdf)). |
 | UKL: **26%** higher Redis throughput, **22%** lower 99th-percentile latency | Bare-metal memtier test on Linux 5.14; optimized return/bypass mode plus a TCP shortcut requiring 10 Redis lines changed. Base UKL improved throughput **1.6%** ([EuroSys 2023, §5.5, Table 6](https://arxiv.org/pdf/2206.00789v2)). |
 | Wayfinder: Nginx **1.24×**, Redis **1.14×**, SQLite **1.00×**, NPB **1.02×** | Linux 4.19 runtime-parameter search, 250 iterations over **3.5–5.2 hours**, relative to Lupine's common configuration. A separate three-hour compile-time search reduced QEMU-emulated RISC-V Linux memory **210 → 192 MB (8.5%, smoothed)**; these are configuration results ([EuroSys 2026, §§4.1, 4.4, Table 2](https://arxiv.org/pdf/2603.23425)). |
+| Cassyopia: **2.6–4%** fewer copy cycles with multi-calls, **5.2–7.8%** with looped multi-calls | Linux 2.4.4-2 on a 266 MHz Pentium II; 4 KiB blocks, three file sizes (80K–2.28M), ten-run averages. This measures reduced crossings, not internal kernel-path fusion ([HotOS 2003, §2, Table 2](https://www.usenix.org/events/hotos03/tech/full_papers/rajagopalan/rajagopalan.pdf)). |
 | AnyCall: **24%** faster shebang search; XRP: **up to 1.25×** WiredTiger throughput | Aggregation/storage offload, respectively; XRP's YCSB D/E showed little benefit ([PLOS 2021, §5](https://arxiv.org/pdf/2201.13160); [OSDI 2022, §6.4](https://www.cs.columbia.edu/~junfeng/papers/xrp-osdi22.pdf)). |
 | Xkernel: **1.2×** RocksDB throughput | Changed native block-request batching from 32 to 1 on a 32 GB multiread-random workload; tuning benefit rather than partial evaluation ([OSDI 2026, §§2.1, 6.3](https://tianyin.github.io/pub/xkernel.pdf)). |
 | J9 layout auditing: **0.0–0.5%** per-platform average slowdown versus the best tested execution mode; **4.3%** maximum reported slowdown | Twenty Java benchmarks, four platforms, heaps 4× each minimum, nine runs; statistically indistinguishable differences reported as zero. A separate `db/mtrt/db` experiment settled in **15–125 s**. These are placement/selection results, not field-migration costs ([ECOOP 2008, §§6–7.3, Table 3](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)). |
@@ -408,6 +415,10 @@ Measure feature removal, fusion and data relayout separately. For fusion hold
 the application's syscall interface and completed work fixed; count internal
 calls separately from user/kernel transitions. Application batching or custom
 shortcuts require their own native comparison with the same interface changes.
+Compare fused and unfused closures after the same ordinary LTO/inlining, retaining
+source-function authority and whole-call version rules. Report whether gains
+come from eliminated dispatch, repeated checks or data accesses; fewer internal
+calls alone do not establish net benefit.
 For relayout compare fixed generic, fixed optimized and live-switched execution,
 updating every accessor; report object bytes, touched cache lines, pause/peak
 memory and workload time. Run producer/consumer tests on one and separate vCPUs
