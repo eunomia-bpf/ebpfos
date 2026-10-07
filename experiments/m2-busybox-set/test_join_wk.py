@@ -7,6 +7,7 @@ from join_wk import closure_complete, measure, status
 
 def row(name, admitted=True):
     return dict(function=name, compiled=True, admitted=admitted,
+                global_root_verified=admitted, rc=0 if admitted else -1,
                 verification='admitted' if admitted else 'verifier_failure', compiler_stage='compiled')
 
 
@@ -15,6 +16,19 @@ def node(name, callees='', indirect=0):
 
 
 class JoinTests(unittest.TestCase):
+    def test_program_load_without_named_root_verification_is_not_admission(self):
+        hidden=row('hidden',False)
+        hidden.update(rc=0,global_functions=2,verification='not_global')
+        self.assertEqual(closure_complete([hidden],{'hidden':node('hidden')}),set())
+        hidden['admitted']=True
+        with self.assertRaisesRegex(ValueError,'named global-root verification'):
+            closure_complete([hidden],{'hidden':node('hidden')})
+
+    def test_legacy_admission_without_named_root_evidence_cannot_be_published(self):
+        legacy=row('leaf'); del legacy['global_root_verified']
+        with self.assertRaisesRegex(ValueError,'named global-root verification'):
+            measure([legacy],[node('leaf')],dict(denominator=1,measured=1,diagnostic=False,closure_complete=1),set())
+
     def test_admitted_cycle_and_bad_callee_propagation(self):
         inventory = [node('caller','a'),node('a','b'),node('b','a')]
         graph = {r['function']:r for r in inventory}

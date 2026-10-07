@@ -36,21 +36,22 @@ rejections or predicted admission gains.
 recomputes closure conjunction from source and auxiliary verdicts; only source
 bodies enter the IR denominator. Missing/unadmitted helpers and open edges
 block callers. It refuses diagnostic/incomplete headlines and a different
-source image. Ten report controls pass. Historical fixtures are excluded.
+source image. Twelve report controls pass, including WK's observed hidden-root
+hazard: only named global-root verification counts as admission. Historical fixtures are excluded.
 Keep dependency/link barriers separate
 from actual stock-verifier rejections.
 
 **Compiler-stage join:** `results/wk-20261007T223250Z/rows/*.json.gz` contains
 one compiler outcome for each original source function. The snapshot separates
-source and auxiliary names using the saved census; its rows retain compilation
-outcomes only. Admission and closure-complete are unknown until KVM loading
+source and auxiliary compiler outcomes using saved names.
+Admission and closure-complete are unknown until KVM loading
 finishes. Raw: `results/m2-wk-compiler-join-20261007.tar.gz`.
 The earlier failed runner diagnostic is retained in
 `results/m2-wk-join-checks-20261007.tar.gz`.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| M2 source/auxiliary verdict join; no compiler change | 0 | Ten accounting controls; raw `results/m2-wk-auxiliary-join-20261007.tar.gz`; no execution claimed |
+| M2 source/auxiliary verdict join; no compiler change | 0 | Twelve accounting controls and WK saved hidden-root verdicts; raw `results/m2-wk-root-join-20261007.tar.gz`; no execution claimed |
 | WK compiler batch | Full-rerun admission delta pending | Stock-load preparation ongoing; no differential execution claimed |
 
 ## History and deferred work

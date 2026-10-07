@@ -13,8 +13,21 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 
+def admitted_functions(rows):
+    admitted = set()
+    for row in rows:
+        if not row['admitted']: continue
+        # WK's real hidden-root control loaded alongside another global without
+        # independently verifying the named root. Program success alone is not
+        # evidence for the image's per-function admission metric.
+        if row.get('global_root_verified') is not True or row.get('rc') != 0:
+            raise ValueError('admitted function lacks successful named global-root verification: '+row['function'])
+        admitted.add(row['function'])
+    return admitted
+
+
 def closure_complete(rows, graph):
-    admitted = {r['function'] for r in rows if r['admitted']}
+    admitted = admitted_functions(rows)
     reverse = defaultdict(set)
     blocked = set(graph) - admitted
     for name, record in graph.items():
@@ -41,7 +54,7 @@ def measure(rows, inventory, summary, core_names, auxiliary=(), image_names=None
     full = (not summary['diagnostic'] and len(rows) == summary['denominator']
             and summary['measured'] == len(rows))
     compiled = {r['function'] for r in all_rows if r['compiled']}
-    admitted = {r['function'] for r in all_rows if r['admitted']}
+    admitted = admitted_functions(all_rows)
     if not admitted <= compiled: raise ValueError('admitted function has no compiled body')
     all_complete = closure_complete(all_rows, graph)
     complete = all_complete & set(names)
@@ -139,7 +152,8 @@ The confirmed configured-image share, including measured auxiliary image bodies,
 Counts come from this batch's function rows. Compiler failures, dependency/link
 barriers and actual stock-verifier rejections remain separate. Stock loads need
 callee bodies; this is not prototype-only admission for open callers. Individual
-admission is in the recorded load context, not source execution equivalence.
+admission requires successful named global-root prototype verification;
+source execution equivalence remains untested.
 
 ## Core and closure join
 
