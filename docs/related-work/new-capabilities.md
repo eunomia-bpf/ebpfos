@@ -91,6 +91,9 @@ specializations; the N=4 combination requires demonstrated
 live layout/accessor evolution and the stated safety/retirement contract
 ([LCN 2004, §§II–IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf),
 [SOSP 1995, §3](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
+Adaptive layout optimization alone also scores N=1: runtime structure splitting and
+online object-placement selection already exist;
+[§2](#2-specialize-kernel-paths-and-data-for-one-application) distinguishes their mechanisms.
 The first layout experiment can change a shared representation globally or a
 view-private representation with proven access boundaries. Tenant variants score
 N=3/F=3 for the design's first two levels; shared-global interleaving remains F=1
@@ -271,6 +274,12 @@ rejecting certain socket-option changes
 ([LCN 2004, §§II–III](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
 Pistachio reordered kernel fields offline ([MIKES 2007](https://os.itec.kit.edu/729.php));
 PacketMill reordered FastClick metadata ([ASPLOS 2021](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
+On-the-fly structure splitting already optimized heap layouts at runtime,
+using page-protection address checks; its study focused on single-threaded programs
+([ACM TACO 2012, authors' institutional abstract](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)).
+Layout auditing selected object-placement orders online in IBM J9 through copying
+garbage collection, adapting to workload phases. That changes placement rather than
+Linux structure field layouts ([ECOOP 2008, §§2, 5](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
 Morpheus reverified specialized eBPF IR and selected table representations; mutable-map
 guards did not protect downstream constant propagation/dead-code elimination, so those
 passes were suppressed ([ASPLOS 2022, §4.3](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
@@ -331,6 +340,13 @@ this was neither warm-cache speedup nor live migration
 PacketMill gained **up to 6.8%** from LTO plus reordering, one third from reordering,
 on a single-core 3 GHz Xeon Gold 6140/DPDK campus-trace test
 ([ASPLOS 2021, §4.1](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
+J9 layout auditing reported **0–0.5% average slowdown versus the best fixed layout**
+across 20 Java benchmarks on each of four Linux platforms; its worst case was **4.3%**.
+Runs used nine JVM invocations, heaps four times minimum, 3.2 GHz Pentium 4 or
+2 GHz Opteron 270 processors; insignificant differences were reported as zero.
+A separate `db→mtrt→db` experiment on the two-processor AMD platform/44.8 MB heap
+took **15–125 s** to settle with decay 0.9/0.95
+([ECOOP 2008, §§6–7.3, Table 3/Figure 4](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
 Wayfinder's configuration search raised Nginx **15,731→19,593 req/s (1.24×)** over
 default Lupine Linux, using wrk on Linux 4.19/dual 2.7 GHz Xeon E5-2697 v2/128 GB,
 16-core Nginx restricted to one NUMA node, hyperthreading/ASLR disabled.
@@ -367,7 +383,12 @@ old call that needs the invalidator to make progress. If this dependency cannot
 be resolved, retain generic synchronization and report unsupported specialization.
 Test cold operations needing removed state, wrapped arrays and size/stride-only users.
 Measure net lifetime cost, other-app impact, cache traffic, actual allocation, phases
-and negative gains. Run specialized/default views concurrently; change task view while
+and negative gains. Separate field relayout from object placement. Alternate workload
+phases with dwell times above/below measured adaptation break-even; report decisions,
+migrations and exploration losses against each phase's best fixed variant.
+Runtime page-fault checking and JVM garbage collection are prior mechanisms; this
+experiment must preserve the stock-admission and Linux lifetime contracts.
+Run specialized/default views concurrently; change task view while
 retaining old objects and transfer a specialized object to the default caller. Retain
 its originating operations; reject unproven raw access. Separate task-entry,
 object-dispatch and retained-view costs.
