@@ -77,6 +77,17 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
   entry, members as subprograms (global where they verify on their own,
   otherwise static in caller context). Calls across components bind at
   publication by symbol, BTF type and type version.
+- **Linux's own mutable call bindings are bindings of the runtime.** Static
+  calls (including the tracepoint call sites built on them) are direct calls
+  whose target Linux changes at run time. They compile to the same bound
+  direct calls as calls across components: the binding's prototype is the
+  BTF type of its definition; its target set comes from the IR (the
+  initializer and every update site, and for registration interfaces the
+  registered functions recorded in the effect ledger); every target is a
+  verified function of that prototype; an update is published like a switch
+  (verified target, rebinding at a quiescent point, rollback). The 8-byte
+  trampolines Linux emits for them are not compiled; their meaning is the
+  binding.
 - **Data stays where it is, in one memory, typed by BTF.** Code accesses
   objects through typed pointers; nothing is copied per call.
 - **Versions.** A type's version is the hash of its BTF layout. At any epoch,
