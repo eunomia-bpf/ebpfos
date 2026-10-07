@@ -8,7 +8,14 @@
 #include <unistd.h>
 struct request { unsigned int function, seed; };
 static char log_buffer[4 * 1024 * 1024];
-int main(void) {
+int main(int argc, char **argv) {
+  const char *entry = argc == 4 ? argv[1] : "list_closure_driver";
+  unsigned int cases[2] = {256, 512};
+  if (argc != 1 && argc != 4) return 2;
+  if (argc == 4) {
+    cases[0] = strtoul(argv[2], NULL, 10);
+    cases[1] = strtoul(argv[3], NULL, 10);
+  }
   LIBBPF_OPTS(bpf_object_open_opts, options,
     .kernel_log_buf = log_buffer, .kernel_log_size = sizeof(log_buffer),
     .kernel_log_level = 1);
@@ -21,7 +28,7 @@ int main(void) {
   // megabytes of verifier state directly can exhaust the guest deadline.
   printf("VERIFIER_SAVED bytes=%zu\n", strlen(log_buffer));
   if (status) { printf("CLOSURE_REJECT status=%d errno=%d\n", status, errno); return 1; }
-  struct bpf_program *program = bpf_object__find_program_by_name(object, "list_closure_driver");
+  struct bpf_program *program = bpf_object__find_program_by_name(object, entry);
   if (!program) return 1;
   int fd = bpf_program__fd(program);
   struct bpf_prog_info info = {};
@@ -30,7 +37,7 @@ int main(void) {
   printf("CLOSURE_ADMITTED jited_len=%u subprograms=%u\n",
     info.jited_prog_len, info.nr_jited_func_lens);
   for (unsigned int function = 0; function < 2; ++function)
-    for (unsigned int seed = 0; seed < (function ? 512u : 256u); ++seed) {
+    for (unsigned int seed = 0; seed < cases[function]; ++seed) {
       struct request request = {function, seed};
       LIBBPF_OPTS(bpf_test_run_opts, run,
         .ctx_in = &request, .ctx_size_in = sizeof(request));
@@ -40,6 +47,6 @@ int main(void) {
       printf("CASE %u %u %u\n", function, seed, run.retval);
     }
   bpf_object__close(object);
-  puts("CLOSURE_EXECUTED functions=2 cases=768");
+  printf("CLOSURE_EXECUTED functions=2 cases=%u\n", cases[0] + cases[1]);
   return 0;
 }

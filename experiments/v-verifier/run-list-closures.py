@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
+    parser.add_argument("--fixture", choices=("lists", "flags"), default="lists")
     parser.add_argument("--image", type=Path,
                         help="KVM test bed with CONFIG_NET and syscall test_run")
     args = parser.parse_args()
@@ -29,6 +30,12 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     commands = []
     image = args.image.resolve() if args.image else canonical / "image.bzImage"
+    if args.fixture == "lists":
+        roots = ["is_mergeable_anon_vma", "reusable_anon_vma"]
+        driver, entry, cases = "list_closure_driver.c", "list_closure_driver", [256, 512]
+    else:
+        roots = ["can_vma_merge_left", "can_vma_merge_right"]
+        driver, entry, cases = "flags_closure_driver.c", "flags_closure_driver", [1024, 1024]
 
     def command(label, argv, success=0):
         argv = [str(value) for value in argv]
@@ -58,11 +65,11 @@ def main():
     # LLVM's standard function extraction removes unrelated file assembly.
     # Source instructions, including the btsq inside the selected body, remain.
     command("extract-source", ["llvm-extract-18", "--recursive",
-        "--func=is_mergeable_anon_vma", "--func=reusable_anon_vma",
+        *("--func=" + name for name in roots),
         canonical / "linked-ir.bc", "-o", build / "extracted.bc"])
     command("closure-and-types", [build / "closure-tool", "--input",
-        build / "extracted.bc", "--root", "is_mergeable_anon_vma", "--root",
-        "reusable_anon_vma", "--out", build / "closure.bc", "--graph",
+        build / "extracted.bc", *(value for name in roots for value in ("--root", name)),
+        "--out", build / "closure.bc", "--graph",
         run / "source-closure.tsv", "--btf", canonical / "vmlinux", "--header",
         build / "types.h", "--type", "vm_area_struct", "--type", "vma_merge_struct",
         "--type", "anon_vma", "--type", "file"])
@@ -71,20 +78,20 @@ def main():
         build / "closure-bpf.bc"])
     command("build-driver", ["clang-18", "-target", "bpf", "-O2", "-g",
         "-fshort-wchar", "-emit-llvm", "-c", "-I", build,
-        HERE / "list_closure_driver.c", "-o", build / "driver.bc"])
+        HERE / driver, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "closure-bpf.bc",
         build / "driver.bc", "-o", build / "linked.bc"])
     command("optimize", ["opt-18", "-passes=internalize,globaldce,default<O2>,verify",
-        "-internalize-public-api-list=list_closure_driver,closure_license",
+        "-internalize-public-api-list=" + entry + ",closure_license",
         build / "linked.bc", "-o", build / "final.bc"])
     command("audit-final-closure", [build / "closure-tool", "--input", build / "final.bc",
-        "--root", "list_closure_driver", "--out", build / "audit.bc", "--graph",
+        "--root", entry, "--out", build / "audit.bc", "--graph",
         run / "final-closure.tsv"])
     command("emit-bpf", ["llc-18", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
         build / "final.bc", "-o", build / "closure.o"])
     command("disassemble", ["llvm-objdump-18", "-dr", build / "closure.o"])
     command("build-native-driver", ["clang-18", "-O2", "-g", "-fshort-wchar",
-        "-DNATIVE_ORACLE", "-I", build, "-c", HERE / "list_closure_driver.c",
+        "-DNATIVE_ORACLE", "-I", build, "-c", HERE / driver,
         "-o", build / "oracle-driver.o"])
     # This is the original x86 IR, with original inline assembly, not the BPF lowering.
     command("build-native-closure", ["clang-18", "-O2", "-c", build / "closure.bc",
@@ -98,7 +105,7 @@ def main():
                  "oracle", "runner", "closure-tool", "closure_asm.so"):
         shutil.copy2(build / name, run / name)
     for source in (HERE / "closure_tool.cpp", HERE / "closure_asm_pass.cpp",
-                   HERE / "list_closure_driver.c", HERE / "list_closure_runner.c",
+                   HERE / driver, HERE / "list_closure_runner.c",
                    Path(__file__), ROOT / "tools/componentizer/plan/asm_lifter.h"):
         shutil.copy2(source, run / source.name)
     shutil.copy2(ROOT / "tools/componentizer/plan/mc_bit_update.h", run / "mc_bit_update.h")
@@ -123,13 +130,14 @@ def main():
         if mode == "bpf":
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
+        invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox uname -a
 echo V_CPUS=$(/bin/busybox nproc)
-/run
+""" + invocation + """
 status=$?
 if [ -f /verifier.log ]; then
   echo VERIFIER_GZIP_BASE64_BEGIN
@@ -190,10 +198,19 @@ while true; do /bin/busybox sleep 60; done
 
     native = guest("native")
     bpf = guest("bpf")
-    if len(native) != 768 or bpf != native:
+    if len(native) != sum(cases) or bpf != native:
         raise RuntimeError("closure differential mismatch or missing cases")
-    summary = {"functions": ["is_mergeable_anon_vma", "reusable_anon_vma"],
-        "compiled": 2, "admitted": 2, "running": 2, "cases": 768,
+    per_function = []
+    for index, name in enumerate(roots):
+        rows = [line.split() for line in native if int(line.split()[1]) == index]
+        if sorted(int(row[2]) for row in rows) != list(range(cases[index])):
+            raise RuntimeError("missing or duplicate fixture input")
+        per_function.append({"function": name, "cases": len(rows),
+            "true_results": sum(int(row[3]) != 0 for row in rows),
+            "differences": 0, "admitted": True, "running": True})
+    (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
+    summary = {"functions": roots,
+        "compiled": 2, "admitted": 2, "running": 2, "cases": sum(cases),
         "differences": 0, "external_source_dependencies": 0,
         "classes_a_b_c": [0, 0, 0]}
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

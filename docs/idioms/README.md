@@ -66,7 +66,10 @@ All six type designs are written in end-state form. The
 [list-predicate closure test](../../experiments/v-verifier/TYPE-CLOSURE-LISTS.md)
 executes `is_mergeable_anon_vma` and `reusable_anon_vma`: **2 admitted / 2
 running, 768 paired cases, zero differences**. It covers list predicates;
-traversal and container conversions are still unproven. Per-CPU, RCU,
-user-copy, tagged-pointer and union/bitfield designs have no completed
-end-state closure pilots yet. Historical substitution results do not fill
-that gap.
+traversal and container conversions are still unproven. The
+[integer-union closure test](../../experiments/v-verifier/TYPE-CLOSURE-UNIONS.md)
+executes `can_vma_merge_left/right`, including their shared source callee:
+**2 admitted / 2 running, 2,048 paired cases, zero differences**. Pointer
+unions and bitfields remain unproven. Per-CPU, RCU, user-copy and
+tagged-pointer designs have no completed end-state closure pilots yet.
+Historical substitution results do not fill that gap.

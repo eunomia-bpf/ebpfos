@@ -43,11 +43,22 @@ clearing one verifier error does not prove a closure.
 
 `tracefs_d_revalidate` is a real bitfield-read candidate needing its full
 closure and valid eventfs fixture. Select a second small real bitfield
-reader. `can_vma_merge_left`/`can_vma_merge_right` are potential integer-union
-candidates, subject to checking actual fields and complete helper closures.
+reader. `can_vma_merge_left`/`can_vma_merge_right` are the integer-union
+pilots reported below, with actual fields and complete helper closures.
 Containing a union/bitfield that a function never reads does not count.
 
 `free_vmap_area_rb_augment_cb_rotate` and `free_tail_page_prepare` remain
 larger union/container candidates with additional effects. Compare bytes,
-identities and state with the separate native oracle. No paired closure
-proof exists yet. [Status](../../experiments/v-verifier/STATUS.md).
+identities and state with the separate native oracle. Neither larger
+candidate has a paired closure proof yet.
+[Status](../../experiments/v-verifier/STATUS.md).
+
+The [integer-union closure test](../../experiments/v-verifier/TYPE-CLOSURE-UNIONS.md)
+now compiles both `can_vma_merge_left` and `can_vma_merge_right`, including
+their shared `is_mergeable_anon_vma` callee: **2 admitted / 2 running,
+2,048 paired cases / zero differences** in four-vCPU KVM. The fixture
+writes the integer alternative and the original bodies read its flag-struct
+view, preserving all storage bits. It supplies private live objects through
+direct calls; it requires no additional type rule. This proves the tested
+integer-storage subset. Pointer-union provenance and bitfields remain
+unproven by paired closure tests.

@@ -1,5 +1,37 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: integer-union closures (2026-10-07)
+
+`can_vma_merge_left/right` compile with their shared original
+`is_mergeable_anon_vma` callee, pass stock admission and execute in
+four-vCPU KVM: **2 accepted / 2 running, 2,048 paired cases / zero
+differences** against the same original source closures in a separate
+native guest. Integer and flag-struct alternatives retain the same 64-bit
+storage. The final object contains both roots and no external source
+dependency. No new compiler rule or broad rollout is needed for this
+private-object subset. The default list pair also passes again after the
+test-harness generalization. [Report](TYPE-CLOSURE-UNIONS.md),
+[closure outcomes for M2](type-closure-outcomes.json).
+
+| Type idiom | Design written | End-state pilot functions | Admitted | Running |
+| --- | --- | --- | ---: | ---: |
+| Lists/container-of | Yes | `is_mergeable_anon_vma`, `reusable_anon_vma` (predicates) | 2 | 2 |
+| Per-CPU | Yes | None completed | 0 | 0 |
+| RCU | Yes | None completed | 0 | 0 |
+| User copies | Yes | None completed | 0 | 0 |
+| Tagged pointers | Yes | None completed | 0 | 0 |
+| Unions/bitfields | Yes | `can_vma_merge_left`, `can_vma_merge_right` (integer unions) | 2 | 2 |
+
+The two per-CPU candidates are leaves but depend on actual GS-backed global
+state; scalar fixtures cannot prove CPU provenance/context. No per-CPU
+closure is claimed. Container conversion, traversal, pointer unions,
+bitfields, RCU and user-copy lifetime/fault contracts remain open. The
+earlier sections are historical incremental records.
+
+**End counts: four distinct compiled / accepted / running roots, classes
+(a)/(b)/(c) 0/0/0; 2,816 paired cases / zero differences.** Counts exclude
+the repeated list regression and all historical substitution experiments.
+
 ## End state: complete list-predicate source closures (2026-10-07)
 
 The end-state [design](../../docs/design.md) supersedes the earlier native
