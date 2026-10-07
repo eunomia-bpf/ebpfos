@@ -84,13 +84,16 @@ first fine-grained recovery of an existing monolithic kernel
 vKernel's demonstrated per-container private code/data and instance replacement
 also lower tenant versions' novelty to 2
 ([IEEE Transactions on Computers 73(7), 2024, §III-C](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
+Stock TCP BPF field policies lower least-write novelty to 4: the proposed delta
+is general source-function authority, not the existence of static field checks
+([Linux v6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
 | 1 | Stateful subsystem upgrade, including layout changes | 5 | 3 | 15 | Semantic migration and complete accessor closure |
 | 2 | Application specialization, including data layouts | 4 | 3 | 12 | Valid constants; shared-layout migration |
 | 3 | Temporary kernel capabilities with complete teardown (added) | 3 | 4 | 12 | Complete effect discovery and cancellation |
-| 4 | Static least write privilege for each function | 5 | 2 | 10 | Verifier-enforced representation is unresolved |
+| 4 | Static least write privilege for each function | 4 | 2 | 8 | Stock field-policy precedent; general representation unresolved |
 | 5 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
 | 6 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
 | 7 | Instrumented implementation variants on demand | 1 | 5 | 5 | Context safety and observer effects |
@@ -385,6 +388,10 @@ final release invokes the link-specific cleanup and drops its program reference.
 ([Linux v6.12 source, 2024, `bpf_link_free` and `link_update`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/syscall.c)).
 Cgroup links replace their attached program without detaching/recreating the link
 ([Linux v6.12 source, 2024, `cgroup_bpf_replace`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/cgroup.c)).
+TCP BPF also denies `setsockopt` to a congestion-control `release` callback to
+avoid resource allocation during retirement
+([Linux v6.12 source, 2024, `bpf_tcp_ca_get_func_proto`](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
+Lifetime-role restrictions at admission are therefore a precedent too.
 Pins retain references independently of a loader's file descriptors
 ([Linux v6.12 source, 2024, `bpf_any_get`/`bpf_mklink`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/inode.c)).
 Thus scoped attachment cleanup and replacement are already available within BPF;
@@ -459,174 +466,124 @@ cover the subsystem's discovered effects, not only a supported hook attachment.
 
 ## 4. Static least write privilege per function
 
-**Prior work and delta.** Proof-carrying kernel extensions already restricted
-packet-filter writes to scratch memory and enforced the policy before execution
+**Prior work and delta.** Proof-carrying packet filters restricted writes to
+scratch memory before execution
 ([OSDI 1996, §3](https://www.usenix.org/legacy/publications/library/proceedings/osdi96/full_papers/necula/html/node11.html)).
-Static access restrictions without per-access checks are therefore a direct
-precedent. SPIN also enforced opaque interfaces at compile time and used
-unforgeable typed pointers as capabilities; safe extensions were written in
-Modula-3, while array bounds used a combination of static and runtime checks
-([SOSP 1995, §3.1](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
-Language-enforced sharing inside one address space is therefore also a precedent;
-it is distinct from deriving fixed field authority for original Linux C functions.
-WIT automatically derived writable object sets **per instruction** from
-interprocedural points-to analysis of unmodified C/C++. It enforced colors at
-runtime for unsafe writes and elided checks for statically safe writes. Its
-implemented analysis was field-insensitive; write checks did not detect
-overwriting another field inside the same object
-([IEEE S&P 2008, §§1, 3, 6](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
-Automatic fine-grained writable-set inference and static check elimination are
-therefore also precedents; complete static field enforcement on Linux is the
-proposed advance.
-XFI supports byte-level memory permissions and different rights within one
-module, combining static binary verification with inline guards. Its interface
-restrictions do not prevent unsafe ordering of otherwise permitted calls
+SPIN enforced opaque interfaces and unforgeable typed pointers for Modula-3
+extensions ([SOSP 1995, §3.1](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
+Static access control within one address space is therefore a precedent.
+
+Stock Linux also already enforces selected field-write policies at admission.
+Linux 6.12's `bpf_tcp_ca_btf_struct_access` permits TCP congestion-control writes
+to a fixed set of offsets/ranges, including `snd_cwnd`, and rejects other fields
+or writes crossing an allowed member's end
+([Linux v6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
+`check_ptr_to_btf_access` invokes this interface policy during verification;
+it is not a runtime check on each store
+([Linux v6.12 verifier source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/verifier.c)).
+Static field restriction on live kernel objects is thus already possible for
+supported BPF interfaces. That policy is hand-defined for an interface, rather
+than inferred separately from every original Linux function's stores.
+
+WIT inferred writable object sets per instruction in unchanged C/C++, checked
+unsafe writes dynamically and elided statically safe checks; its implemented
+points-to analysis did not distinguish fields within one object
+([IEEE S&P 2008, §§3, 6](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
+DFI inferred reaching definitions for uses and tracked last writers at runtime
+([OSDI 2006, §§1–2](https://www.usenix.org/event/osdi06/tech/full_papers/castro/castro.pdf)).
+Automatic source-derived access/flow restrictions are precedents. DFI's
+last-writer relation is a different property from a field-write set; the latter
+alone does not establish data-flow integrity.
+XFI combined static binary verification with inline guards and byte permissions
 ([OSDI 2006, §§2–3](https://www.usenix.org/legacy/event/osdi06/tech/full_papers/erlingsson/erlingsson.pdf)).
-BGI instruments unchanged Windows drivers and interposes on their interfaces.
-Its dynamic byte permissions allow direct writes to selected object fields and
-reserve other fields for kernel operations; it also checks indirect calls and
-object types, but does not restrict reads
+BGI allowed unchanged Windows drivers direct writes to selected object fields
+and delegated other writes through kernel operations, with dynamic checks
 ([SOSP 2009, §§3–5](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BGI-SOSP.pdf)).
-In-object permissions and delegated kernel writes therefore have direct
-precedents. The proposed delta requires static function-level enforcement,
-rather than replacing a coarse module boundary with finer runtime checks.
-Mondrix enforced word-granularity permissions between Linux modules
-with modeled MMP hardware checking every access
-([SOSP 2005, §§1–2](https://www.cs.utexas.edu/~witchel/pubs/witchel05sosp-mondrix.pdf)).
-Fine-grained protection of legacy Linux is also a precedent; it does not establish
-static, source-derived authority for each function. SVA compiled Linux to a typed
-virtual instruction set
-and combined analysis with runtime checks
-([SOSP 2007, §§3–4](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
-LXFI enforced write/call capabilities, inferred initial call privileges from
-module imports, and partitioned a shared module into object-associated
-principals. Annotated interfaces and inserted runtime checks enforced its policy
+LXFI enforced write/call capabilities and object-associated principals inside
+shared Linux modules using annotations and runtime checks
 ([SOSP 2011, §§2–5](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
-Source-derived privileges and finer-than-module principals are therefore
-precedents; static field authority for every compiled Linux function remains
-the proposed distinction.
-KSplit analyzed field sharing and synchronization for driver isolation
-([OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe)).
-µSCOPE profiled Linux instruction/object privileges and explored source-based
-and automatically clustered compartments. Its privilege metrics and enforcement
-costs are an analysis/model, with dynamic-coverage limitations, rather than an
-implemented static permission boundary
+Fine-grained in-object permissions and delegated writes are therefore not new.
+
+KSplit analyzed field sharing/synchronization for driver isolation
+([OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe));
+µSCOPE modeled privilege/performance tradeoffs from Linux instruction/object
+profiles, rather than implementing static enforcement
 ([RAID 2021, §§5–8, 11](https://www.seas.upenn.edu/~andre/pdf/uscope_raid2021.pdf)).
-Automatic fine-grained privilege analysis is therefore also prior work; an
-observed-access profile cannot supply the sound authority contract required here.
-PerspicuOS mediated privileged writes in a nested kernel
-([ASPLOS 2015](https://nathandautenhahn.com/downloads/publications/asplos200-dautenhahn.pdf)).
-The proposed distinguishing property is an enforced, source-derived field write
-set **for every function**, independent of its component grouping, with static
-admission instead of dynamic write mediation.
-HAKC also enforced native-kernel compartment policies using runtime pointer
-authentication/tagging; its reported overhead was estimated with instruction
-analogs rather than measured on real PAC/MTE enforcement
-([NDSS 2022, §6.A](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)).
-Low-cost kernel least privilege is therefore a prior goal; the claimed advance
-must be the static per-function field contract on automatically compiled Linux.
-BULKHEAD automated native Linux module isolation with PKS, switch gates, and
-monitor-validated zero-copy ownership transfer; its protection granularity is
-pages/compartments, not statically admitted per-function field access
-([NDSS 2025, §§V–VI](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
+Native kernel protection also includes modeled word-level MMP in Mondrix
+([SOSP 2005](https://www.cs.utexas.edu/~witchel/pubs/witchel05sosp-mondrix.pdf)),
+nested-kernel privileged-write mediation in PerspicuOS
+([ASPLOS 2015](https://nathandautenhahn.com/downloads/publications/asplos200-dautenhahn.pdf)),
+ARM pointer authentication/tagging in HAKC
+([NDSS 2022](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)),
+and automated module isolation with PKS/ownership transfer in BULKHEAD
+([NDSS 2025](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
+The proposed delta is **fixed source-derived authority for each automatically
+compiled Linux function, enforced statically independently of grouping**, rather
+than new field protection or least privilege generally.
 
-**Needs.** Sound alias/effect analysis and immutable authority contracts; actual
-stock-verifier enforcement of field bounds, lifetime, access kind, and call
-authority. Casts, helpers and regrouping must preserve fixed contracts;
-inlining must retain the stated constituent contract.
-Computing permissions from trusted source limits accidental code behavior; it
-does not establish that the source has semantically minimal privilege.
-Distinguish a function's own stores from effects reachable through approved
-callees. An authorized callee may write a field its caller cannot directly
-modify; target, argument and object-authority contracts must constrain that
-delegation. A local write set alone does not bound all effects of invoking the
-function or prove correct sequencing of permitted operations.
-Inlining combines constituent authority under the design's safety unit. A union
-of their field sets does not retain each original body's separate permissions
-unless the representation also preserves and enforces store origin.
-Field authority alone does not establish tenant/object isolation: restricting
-field names does not determine which tenant's correctly typed object may be
-supplied. Object authority and valid call arguments are separate obligations.
-Report the precision of authority discovery: a whole-object or whole-type
-permission inferred because aliases remain unresolved is weaker than an exact
-field contract. Reject unsupported authority rather than silently broadening it.
+**Needs.** Sound alias/effect analysis and a stock-verifier-compatible writable
+representation enforcing field, object, bounds, lifetime and call contracts.
+The [write analysis](../idioms/kernel-writes.md) records exact original stores;
+these reports grant no verifier authority. Existing pilots use checked private
+storage, not general shared-object field permissions. A supported representation
+remains unresolved. Adding function-specific checker policies or hand-written
+field whitelists would not satisfy the automatic, policy-free design.
 
-**Benefit.** Restrict memory corruption's reach without a check on each write.
-“Near-zero overhead” is a hypothesis about incremental authority enforcement,
-not total eBPFOS cost. PerspicuOS reported **<1% average Apache overhead and
-2.7% kernel-compile overhead** for its different enforcement architecture
-([ASPLOS 2015, abstract](https://nathandautenhahn.com/downloads/publications/asplos200-dautenhahn.pdf)).
-The PCC packet filters had **no runtime checking overhead**, with **1–3 ms
-one-time proof validation** on DEC Alpha
-([OSDI 1996, abstract](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
-Those costs concern hand-written filters, not automatic Linux componentization.
-µSCOPE modeled up to **500× (99.8%) aggregate privilege reduction at 15%
-kernel-time overhead** under its PageTable+EPT cost profile. This is neither
-measured enforcement overhead nor a write-only field-authority result
-([RAID 2021, §8.3, Figure 6](https://www.seas.upenn.edu/~andre/pdf/uscope_raid2021.pdf)).
-WIT's Windows/Phoenix evaluation reported **10% mean / 25% maximum runtime
-overhead** on nine SPEC CPU2000 programs, and **4% / 13%** on nine Olden programs
-([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
-These application instrumentation costs are not kernel measurements or a
-matched estimate of eBPFOS's incremental field-authority cost.
-BGI reported **6.4% mean CPU overhead**, summarized as **0–16%**, for its
-16-extension Windows Vista evaluation. Tests used a 2.66 GHz Core2 Duo and
-4 GB RAM; recovery was normally disabled. Its Xframe UDP-send result had
-**16.06% additional kernel CPU time and 10.26% lower throughput**
-([SOSP 2009, §§1, 8, Table 6](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BGI-SOSP.pdf)).
-These are dynamic isolation costs with different protection scope, not static
-permission overhead or a BusyBox prediction.
-Mondrix's full-system simulations reported **3.3–14.8% extra modeled cycles**
-in Table 5 and **1.1–10.2% less free kernel memory** in Table 7; stricter network
-buffer permission revocation increased the web-server cost to **19.1%**
-([SOSP 2005, §5.2](https://www.cs.utexas.edu/~witchel/pubs/witchel05sosp-mondrix.pdf)).
-These are modeled hardware/software costs, not real-hardware or eBPFOS results.
-BULKHEAD reported **2.44% average overhead** across its Phoronix benchmarks
-with **160 isolated LKMs** on Linux 6.1; Table V includes **7.29%** for one
-nginx setting, so the mean is not a worst-case bound
-([NDSS 2025, §VII-B, Table V](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
-This supplies a closer low-cost native-isolation comparison, not an eBPFOS
-overhead forecast or evidence of identical protection scope.
-LXFI's stressed network-driver test preserved TCP throughput but reduced UDP
-throughput by **35%** and increased CPU utilization **2.2–3.7×**
-([SOSP 2011, abstract and §8.4](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
-This illustrates why throughput, CPU cost, and enforcement scope must be reported
-together rather than treating unchanged throughput as zero overhead.
+Source-derived means the source's possible stores, not semantically minimal
+privilege. Unsupported aliases must fail rather than expand to whole-object
+permission silently. Field restrictions do not identify which tenant's object
+may be supplied, establish ownership or acquire a lock. Approved callees may
+write fields their caller cannot directly modify: constrain target, arguments
+and object authority separately. A local set does not bound all delegated effects
+or prove valid sequencing of otherwise permitted operations.
+Inlining combines constituents under the design's safety unit; unioning sets
+alone cannot preserve each original body's separate permissions. Preserve store
+origin if claiming those finer contracts. Replacement and regrouping must retain
+fixed authority; a candidate must not authorize itself by reporting new writes.
 
-**Demonstration.** Within a complete pipe closure, grant a selected function its
-original field set and try mutations that write a neighboring valid field,
-reach it through an alias, invoke an unauthorized export, or publish an
-unauthorized pointer. Show actual verifier rejection under the fixed contract
-and unchanged valid output in KVM.
-Include a positive control in which an approved callee performs its permitted
-field write although its caller cannot directly write that field. Repeat with
-and without inlining, identifying the resulting safety unit and enforced
-contract. Rejecting the valid delegated operation would fail the source-semantics
-requirement; accepting an unauthorized direct store after unioning permissions
-supports only the explicitly combined unit, not separate source-body privilege.
-Measure added instructions and cycles relative to the same admitted closure
-without that authority restriction. A compiler diagnostic alone cannot support
-a verifier-enforced claim.
-For the admitted closure, report permitted function/field-write pairs under the
-enforced contracts and under a component-wide union of those contracts. Separate
-direct-store permission from approved-callee effects, and list unresolved alias
-sites rather than counting them as narrowed authority. This quantifies the
-granularity benefit; it is not an exploit-prevention percentage or a proof of
-semantically minimal privilege. Workload-observed writes are a coverage
-diagnostic, never the basis for denying an unobserved but valid Linux operation.
-The [write pilots](../idioms/kernel-writes.md) establish selected original
-stores in checked private fixtures; descriptor read-only bits remain source
-metadata, not enforced verifier permissions. They do not establish shared-object
-field authority, ownership transfer or migration-root repair. The partial
-[BTF write census](../../experiments/m2-busybox-set/PARTITION.md) maps declared
-members, not object ownership; unresolved writes prevent complete authority
-claims. A nominal type alone grants no bounds or lifetime.
-Keep both fields inside the same live object and component: ordinary object
-bounds and component isolation should admit the valid comparison access, while
-the selected function's fixed field authority should reject it. Separate this
-from an out-of-bounds mutation that ordinary memory-safety admission already
-rejects. If inlining changes the safety unit, state the constituent authority
-and test the corresponding combined contract.
+**Benefit.** Reduce the reach of unauthorized writes while avoiding dynamic
+permission checks. “Near-zero” concerns incremental authority cost, not total
+compilation/JIT/kernel cost. Different enforcement scopes prevent a direct
+performance prediction.
+
+| Prior measurement | Scope |
+|---|---|
+| PCC: **no runtime checking**, **1–3 ms** proof validation | Hand-written DEC Alpha packet filters, not unchanged Linux ([OSDI 1996](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)). |
+| WIT: **10% mean / 25% maximum** overhead | Nine SPEC CPU2000 programs on Windows/Phoenix; field-insensitive analysis ([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)). |
+| DFI: **43% intraprocedural / 104% interprocedural** mean overhead | Nine SPEC CPU2000 programs on Windows XP/Phoenix; §4.1.1 values, different data-flow contracts ([OSDI 2006, §4.1.1](https://www.usenix.org/event/osdi06/tech/full_papers/castro/castro.pdf)). |
+| BGI: **6.4% mean CPU overhead** | 16 Windows Vista extensions, normally without recovery; Xframe UDP-send throughput fell **10.26%** ([SOSP 2009, §8, Table 6](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BGI-SOSP.pdf)). |
+| LXFI: TCP throughput retained; UDP **35%** lower, CPU **2.2–3.7×** | Stressed network-driver test; unchanged throughput is not zero cost ([SOSP 2011, §8.4](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)). |
+| µSCOPE: up to **500× (99.8%)** aggregate privilege reduction at **15%** kernel-time cost | Modeled PageTable+EPT profile, neither implemented overhead nor write-only privilege ([RAID 2021, §8.3](https://www.seas.upenn.edu/~andre/pdf/uscope_raid2021.pdf)). |
+| BULKHEAD: **2.44%** average overhead; one NGINX setting **7.29%** | Phoronix tests with 160 isolated Linux 6.1 modules; mean is not a bound ([NDSS 2025, §VII-B, Table V](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)). |
+
+**Demonstration.** Use a complete admitted pipe closure and a fixed original
+function contract. Mutate a store to a neighboring valid field in the same live
+object/component, then through an alias; require actual stock rejection.
+Keep the original contract fixed during mutation. Recomputing authority from the
+candidate would authorize the very write the experiment intends to exclude.
+An out-of-bounds failure demonstrates ordinary memory safety, not field authority.
+
+As a separate native-host API control, load TCP `struct_ops` probes that write
+one allowed member and one disallowed member, retaining the raw stock verdicts.
+This establishes the existing interface restriction. The eBPFOS result must
+also reject a write allowed by the containing component/interface but absent
+from the selected original function's contract. No native API supplies the
+implementation behind the eBPFOS closure test.
+
+Include a valid delegated callee write that the caller cannot perform directly;
+repeat with and without inlining and state the resulting safety unit. Test
+unauthorized exports, pointer publication, regrouping and replacement with the
+same fixed rights. Rejecting a valid delegated operation violates source behavior;
+accepting a direct store after set union supports only the combined unit.
+
+Measure permitted function/field pairs against a component-wide union, separate
+direct and delegated effects, and list unresolved aliases. This is granularity,
+not an exploit-prevention percentage. Compare identical admitted implementations
+with and without the restriction: count added JIT instructions, steady-state
+cycles, load/verification time and memory. A compiler refusal or emitted report
+alone cannot establish static enforcement or near-zero overhead. Run valid source
+cases against the separate native oracle; descriptor read-only flags and nominal
+BTF names do not confer verifier permissions, object bounds or lifetime.
 
 ## 5. Per-application debloating: load only needed functions
 
