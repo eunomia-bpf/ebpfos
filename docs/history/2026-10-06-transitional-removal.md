@@ -1228,3 +1228,18 @@ calling the already deleted `package/x86_frontend.py`, and a separate kfifo
 BSR experiment still rewriting textual IR in Python. These are not executed;
 the next cleanup must retire or replace their generation recipes. Retaining
 scalar fixtures does not claim those old launchers are working.
+
+## Kfifo compiler recipe replacement — 2026-10-07
+
+Inventory before replacement/removal:
+
+- `experiments/kfifo-source-closure/run.sh` — Calls the deleted Python x86 frontend and removed aggregate native-import pass; replace it with extraction from pinned LTO IR and the current C++ section/MC passes.
+- `experiments/kfifo-source-closure/run-kvm.sh` — Consumes the old frontend's result layout; update it to consume the new build directory, keeping its private scalar fixture and separate oracle.
+- `experiments/kfifo-bsr-lowering/lower_bsr.py` — Produces code by matching/replacing textual LLVM IR; remove it in favor of the existing generic LLVM MC instruction lifter.
+- `experiments/kfifo-bsr-lowering/run.sh` — Executes the textual-IR generator; replace the hand substitution with the current C++ compiler probe.
+- `experiments/kfifo-bsr-lowering/run-native-kvm.sh` — Its original arm must read the retained original source IR, rather than a transformed compiler artifact.
+- The two kfifo READMEs — Archive retired frontend/textual-rewrite instructions and label current compiler diagnostics separately from old execution reports.
+
+Keep the original source bodies, independent scalar/native fixture inputs,
+stock-verifier test support, and the current C++ lifter. This is compiler
+orchestration repair, not a native import fallback or new admission evidence.
