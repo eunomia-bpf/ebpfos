@@ -29,13 +29,18 @@ precedents below; literature comparison does not establish an unrestricted
   view. Registered callbacks retain their registering version; unbound interrupt/
   kernel-thread work uses the default view. Creator exit or a task-view change
   alone cannot retire objects, callbacks or their implementation.
-- **Direct calls require a coordinated publication.** Exposing new callees
+- **Calls and target sets require coordinated publication.** Exposing new callees
   before draining old callers permits mixed-version calls; an entry-pointer
   store cannot publish every direct call, callback, and layout atomically.
   The [switching protocol](../idioms/component-switching.md) closes affected
   admission, drains old execution, then publishes the complete graph. Abort
   before commit restores old state; switching back after commit is a new update
   that must preserve work completed since commit.
+  Function-pointer calls compile to closed, BTF-typed target sets derived from
+  initializers, IR stores and ledger registrations. Adding an ops-table/callback
+  target republishes affected dispatchers; one member permits a bound direct call.
+  Unresolved target sets are not admitted. Retained objects/callbacks can keep old
+  targets live even when future task entries use the new implementation.
 - **Specialization needs a compiler, not just switchability.** Partial evaluation,
   aggregate relayout, and fused-path generation need generic LLVM transformations
   and semantic validation. The baseline compiler preserves source layouts;
@@ -95,7 +100,7 @@ every function or diagnostic.
 | 1 | Stateful subsystem upgrade, including layout changes | 5 | 3 | 15 | Semantic migration and complete accessor closure |
 | 2 | Application specialization, including data layouts | 4 | 3 | 12 | Valid constants; shared/private accessor closure |
 | 3 | Temporary kernel capabilities with complete teardown (added) | 3 | 4 | 12 | Complete effect discovery and cancellation |
-| 4 | Per-process implementation versions and private layouts | 3 | 3 | 9 | Prior kernel views; ownership and task/object/callback binding |
+| 4 | Per-process implementation versions and private layouts | 3 | 3 | 9 | DynAMOS/K42 precedents; private access and coherent dispatch |
 | 5 | Static least write privilege for each function | 4 | 2 | 8 | Stock field-policy precedent; general representation unresolved |
 | 6 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
 | 7 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
@@ -109,10 +114,10 @@ every function or diagnostic.
 **Paper recommendation:** state-preserving replacement of a complete Linux
 subsystem with a supported layout change, and live application specialization
 with measured end-to-end benefit, both exercised in concurrent kernel views.
-Per-view implementation/layout evolution supplies the distinguishing evidence
-for these claims; a task-entry table alone does not. Complete effect teardown is
-the third capability only if the closure has substantive version-owned effects; otherwise
-it is part of safe replacement. Static field authority is a foundation once
+Per-view implementation/layout evolution must accompany automatic compilation,
+stock admission and retirement; a task-entry table alone does not. Complete effect
+teardown is the third capability only if the closure has substantive version-owned
+effects; otherwise it is part of safe replacement. Static field authority is a foundation once
 enforcement works. The [evidence plan](#recommended-paper-story-and-evidence)
 separates these claims from narrower demonstrations.
 
@@ -531,8 +536,13 @@ savings. Execute-permission revocation and fewer reachable functions are separat
 
 ## 6. Different subsystem versions and private layouts per process or tenant
 
-**Prior work and delta.** K42 replaced per-resource implementations
-([USENIX ATC 2005](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+**Prior work and delta.** K42 supported concurrent replicated/shared process-object
+implementations and hot-swapped individual resource objects
+([USENIX ATC 2005, §§3.1–3.3](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+DynAMOS exposed a user-supplied context selector, explicitly proposing different
+function editions for different processes. Its pipe experiment
+adapted buffers per inode using shadow fields and preserved buffered data
+([EuroSys 2007, §§3, 4.1, 5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
 LUCOS's transient coexistence synchronized two representations of the same logical
 Linux state while old activations drained
 ([VEE 2006, §4.2](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf)).
@@ -548,13 +558,15 @@ vBPF supplied tenant-specific eBPF dispatch/state
 ([OSDI 2026](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
 Native Linux selects TCP congestion control per socket/netns
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_cong.c)).
-The proposed delta is **independently admitted unchanged-Linux implementation closures
-with per-view stateful evolution and private layouts over shared kernel services**.
+The proposed delta is **automatically compiled, independently admitted unchanged-Linux
+closures with fixed function authority, coordinated dispatch/layout evolution and
+version-owned effect retirement**. Per-process edition selection and per-object
+implementation/state adaptation already have these precedents.
 Actual release versions require actual revisions and supported semantic migrations.
 Shared global types retain one layout; incompatible private layouts require the
 design's ownership/reachability condition, not merely different task-entry tables.
-The proposed per-view capability preserves independently evolving object families,
-rather than keeping two representations coherent until one update completes.
+Unlike LUCOS's transitional duplicate representations, the proposal permits independently
+evolving object families; that property alone is not the distinction from K42.
 
 **Needs.** Implement task-entry views, inherited `fork`/selected `exec` views, object
 operation binding and callback-version retention. A view switch changes future task
@@ -571,8 +583,17 @@ Splice/tee carry page references/buffer ops into another pipe
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/splice.c)).
 Creator exit cannot cancel app-owned transfers or authorize retirement. A canary is
 not a fault domain: permitted writes/shared callees can affect other cohorts.
+Close function-pointer target sets across both views, including retained-object and
+buffer-release methods. A new target can enlarge the dispatcher replacement closure
+beyond the changed view; sharing unchanged dispatch/code does not make that update local.
+Report the configured target population, including methods outside the nominal component.
+Prototype matching alone proves neither object ownership nor layout compatibility.
 
 **Benefit.** Independent updates and specialization while other views continue.
+K42 factory tracking increased file-cache-manager/process object creation costs
+**5.6%/0.73%**, respectively, over 10,000 creations on four 1.2 GHz POWER4+/8 GB.
+These are creation costs, not steady-state dispatch overhead
+([USENIX ATC 2005, §5.1](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
 MultiK retained **about 8 MB additional text per specialized kernel**; its million-pipe-
 operation test changed **10.37→10.35–10.38 s** across three profiles on Linux 4.4.1,
 two-vCPU/8 GB KVM and a 4 GHz Core i7-8086K
@@ -599,6 +620,11 @@ MSG_PEEK alias. Reverse-update after candidate work; preserve bytes/EOF/notifica
 and unaffected-view tail latency. Reject an unproven shared-global variant and raw
 access to another layout. Two cohorts do not establish container isolation; same-layout
 views do not establish private-layout evolution.
+Add a same-prototype ops target through an admitted initializer/store/registration:
+exercise retained old targets and new objects through the republished dispatchers.
+Failed preparation must leave old bindings usable and new targets unreachable.
+Measure unaffected-view pause and dispatch cost as the live target set grows;
+a one-target direct-call result does not establish multi-version routing cost.
 
 ## 7. Live component regrouping without changing authority (added)
 
@@ -922,8 +948,12 @@ per-process/file specialization and drains execution before rebinding
 [SOSP 1995](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
 The distinguishing evidence must cover automatic compilation, stock admission,
 state/accessor coordination and retirement together.
-Per-view claims additionally require private-access evidence and cross-view object
-tests; kernel-view selection alone is established by FACE-CHANGE and MultiK
+Per-view claims additionally require private-access evidence, cross-view object tests
+and coordinated closed-target dispatch. Selection alone has precedents: DynAMOS's
+per-context editions and K42's per-resource implementations
+([EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf),
+[USENIX ATC 2005](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)), as well as
+FACE-CHANGE/MultiK's native views
 ([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf),
 [arXiv preprint 2019](https://sibin.github.io/papers/2019_ArXiv_MultiK_AustinKuo.pdf)).
 
@@ -931,7 +961,7 @@ tests; kernel-view selection alone is established by FACE-CHANGE and MultiK
 |---|---|---|
 | Stateful version upgrade | Native runs of both actual revisions; fixed eBPF revisions and live switch; unrelated workload | Preserved state/progress, pause, preparation, retirement and remote stalls |
 | Application specialization | Same BusyBox binary; matched native minimal configuration/privilege/LTO/PGO; constant-only, intra-invocation fusion and relayout controls; second app | Net lifetime benefit, transitions/copy bytes, transformation contributions, memory and invalidation costs |
-| Per-process evolution, within both claims | Concurrent default/specialized views; one task switched with old objects retained; cross-view fd transfer; unproven shared-global variant rejected | Task/object/callback routing, private-access evidence, retained-view memory and unaffected-view latency |
+| Per-process evolution, within both claims | Concurrent views; one task switched with old objects retained; cross-view fd transfer; new ops target with old targets retained; unproven shared-global variant rejected | Task/object/callback routing, private-access evidence, dispatcher closure, retained-view memory and unaffected-view latency |
 | Effect teardown, conditional | Genuine version-owned registrations persisting after creating calls; native cleanup; repeated abort/removal | Owed work, retained subscriptions, stale-target absence and deferred drain/memory |
 
 The first milestone is a **KVM closure test with an eBPF driver constructing objects
