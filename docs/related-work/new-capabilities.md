@@ -56,6 +56,9 @@ precedents below; literature comparison does not establish an unrestricted
   alone do not enforce access restrictions. See the unresolved writable-object
   representation in [kernel-writes.md](../idioms/kernel-writes.md). Replacement
   must not grant itself new rights merely by declaring a larger write set.
+  A release/security patch adding field writes must satisfy the fixed original
+  authority contract; report unsupported authority changes separately from
+  compilation, migration and admission failures.
 - **Stock admission is part of the claim.** VEP verifies annotated C/bytecode
   with a separate checker ([NSDI 2025](https://www.usenix.org/conference/nsdi25/presentation/wu-xiwei));
   BCF adds proof-guided refinement to Linux's verifier
@@ -124,6 +127,9 @@ LUCOS changed IRQ data and thirteen accessors using manual patches/converters an
 VMM traps ([VEE 2006](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf));
 DynAMOS adapted live pipefs with a manual handler and no SMP support
 ([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+Ksplice already generated rebootless Linux security updates from ordinary patches;
+persistent-state semantic changes required programmer-supplied update code
+([EuroSys 2009, §2](https://pdos.csail.mit.edu/papers/ksplice%3Aeurosys.pdf)).
 PROTEOS relocated typed allocations/interior pointers with ambiguity annotations and
 an event-loop update model ([ASPLOS 2013](https://download.vusec.net/papers/asplos-2013.pdf));
 Bento replaced Rust filesystems using filesystem-defined state transfer
@@ -168,6 +174,10 @@ continuations, rather than copy a queue head or infer routing from field names.
 Generic lowering must establish that routing; reject an unsupported split.
 
 **Benefit.** Maintenance without losing descriptors, queued data or client progress.
+Ksplice applied **56/64** significant x86-32 security patches from May 2005–May 2008
+without new programmer code; the remaining eight needed custom code, averaging
+**17 lines per patch**. This historical set establishes rebootless repair as prior work
+([EuroSys 2009](https://pdos.csail.mit.edu/papers/ksplice%3Aeurosys.pdf)).
 Bento reported **about 15 ms** filesystem unavailability when adding provenance
 ([FAST 2021, §5.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
 KUP preserved **32 GB** memcached state across Linux **3.17-rc7→4.1** with **3 s**
@@ -209,6 +219,21 @@ Exercise allocation, close/free and address reuse before and after migration; pr
 cache ownership and compare lifetime accounting with native Linux. RCU-cache identity
 tests belong to later closures that actually use that allocation idiom, not a pipe-only
 claim.
+An optional security-repair extension is the actual Dirty Pipe revision pair:
+`9d2231c5d74e` initializes `pipe_buffer.flags` in `copy_page_to_iter_pipe` and
+`push_pipe` ([Linux fix, 2022](https://github.com/torvalds/linux/commit/9d2231c5d74e13b2a0546fee6737ee4446017903.patch)).
+First establish whether both complete affected pipe/iov_iter closures fit the fixed
+authority contract, including the added writes. Otherwise this repair is unsupported;
+do not widen rights to obtain admission.
+Retain pre-update buffers and validate their flags/page ownership under the new
+contract: future initialization alone does not establish repair of retained state.
+Use test-owned files to compare file/pipe bytes and permissions with separate native
+revisions. Report rejection of the pre-fix closure as prevention, not an executed
+live repair. Include every object/view still serving the affected implementation;
+changing one task view is not host-wide remediation, and previously corrupted data
+requires a separate recovery source. The vulnerability involved writes to read-only
+file data through pipe/page-cache state
+([discoverer's report, 2022](https://dirtypipe.cm4all.com/)).
 
 ## 2. Specialize kernel paths and data for one application
 
