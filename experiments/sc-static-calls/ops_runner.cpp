@@ -35,11 +35,13 @@ int main(int argc,char **argv) {
     std::string name=btf__name_by_offset(types,type->name_off);names.insert(name);
     std::printf("OPS_BODY function=%s\n",name.c_str());
   }
+  // Source bodies are the closure contract. Dispatcher names are
+  // compiler-generated and renumber as fixture call sites change; a dropped
+  // dispatcher still fails because its caller references it at load.
   for(auto name:{"ops_driver","ops_caller","stack_ops_caller","get_operations","get_mutable_operations",
                  "store_callback","callback_caller","callback_relay","callback_invoke",
                  "get_copied_operations","copy_forward","copy_back","copy_ops_caller",
-                 "copy_object","object_copy_caller",
-                 "target_add","target_xor","__ebpfos_dispatch_0","__ebpfos_dispatch_1","__ebpfos_dispatch_2"})
+                 "copy_object","object_copy_caller","target_add","target_xor"})
     if(!names.count(name)){std::printf("OPS_MISSING_BODY function=%s\n",name);return 1;}
   btf__free(types);std::printf("OPS_ADMITTED functions=%u jited=%u\n",bodies.nr_func_info,info.jited_prog_len);
   if(!loadOnly) {
