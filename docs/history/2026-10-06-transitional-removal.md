@@ -631,3 +631,27 @@ The same dependency audit identifies these retired caller/recipe paths:
 - `experiments/u-imports/ARGUMENT-WRITES-6531.md` — Advertises native argument-write admission and helpers; archive rather than retain the old route recipe.
 - `experiments/lk-component-linker/run-cycle-kvm.sh` — Driver imports the removed native-bridge generator and retired publication-package planner; retain its eBPF-to-eBPF fixture/model sources, not this obsolete recipe.
 - `experiments/lk-component-linker/test-imports.py` — Compatibility launcher for the removed native-era package test; retained compiled-link tests live in `tools/componentizer/component_link/`.
+
+Delivery: 25 orphaned code/driver/test paths are deleted, including the C++
+field-grant generator. Nine old inputs or reports move to history; LK's
+current README/status describe retained compiled-link diagnostics. The
+eBPF-to-eBPF cycle sources and source-derived write contracts remain. No
+native argument helper, manual grant generator or frozen native-cohort
+pipeline is rebuilt or used for comparison.
+
+The retained C++ linker rebuild and host regression pass (20,000 compiled
+calls and BPF codegen), as do runtime transaction controls (100,000 calls),
+ELF program-set controls and compiled closure-entrypoint checks. The ELF
+test intentionally checks a mock load rejection; it is not stock admission.
+All 122 remaining M2 host tests pass in the shared checkout, including
+concurrent M2 edits not included in this removal commit. Raw logs are in
+`results/u-field-route-removal-20261007.tar.gz`. This step changes no kernel
+code or image; the retained `e5604910b` full LLVM 18 image build is recorded
+above. No new KVM execution is claimed for this removal.
+
+This step adds zero compiled/admitted/running source pilots: U remains seven
+distinct scoped functions (7 -> 7). M2's latest evidence join now includes
+the earlier HChaCha pilot and V's event reader pair: 16/21,462 configured
+functions closure-complete, versus 13 before that join. That +3 belongs to
+those pilots, not this removal. Complete subsystem/switching admissions
+remain zero and all-eBPF boot/BusyBox remains untested.
