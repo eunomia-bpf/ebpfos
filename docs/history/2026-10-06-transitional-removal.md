@@ -1148,7 +1148,7 @@ lifter/idiom/linking passes and separate native oracle. Read-only reports do
 not load or bind their old native-cut objects.
 
 Delivery: the orphaned raw loader is removed. Current ELF/closure-entrypoint
-host checks and all 128 current M2 host tests pass; raw logs are
+host checks and all 130 current M2 host tests pass; raw logs are
 `results/u-raw-loader-removal-20261007.tar.gz`. No kernel change or KVM run.
 U remains 7 compiled/admitted/running and M2 remains 16/21,462 closure-complete
 (+0 this cleanup). The previously listed foreign dirty recipes are preserved.

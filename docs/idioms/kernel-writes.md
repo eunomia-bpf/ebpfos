@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: five complete scalar/array/buffer-write closure pilots pass; general shared-object
+Status: eight complete scalar/array/buffer-write source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -26,7 +26,7 @@ derives each function's scalar write set from LLVM stores and matching source
 BTF. It records argument, enclosing type, member, byte offset and width in
 `ebpfos.source.write.fields` and a build report. Layouts come from each
 function's exact BTF prototype, not a first matching record name. It refuses
-ambiguous function names or conflicting accessed layouts, partial/cross-field/
+ambiguous function names or conflicting accessed layouts, partial-field or
 unproved dynamic stores and pointer publication. Naturally aligned 32/64-bit
 integer atomic stores, RMWs and compare-and-exchanges retain their original
 IR memory orders and conditional results and record the same exact scalar
@@ -34,6 +34,19 @@ field footprint. Narrow/unaligned atomics and directly pointer-derived atomic
 values are refused. Atomic writes create no owned references or synchronization
 guards. The report is a source contract, **not** a
 stock-verifier permission grant or an implemented shared-object authority table.
+
+An ordinary integer store may span several adjacent integer fields when LLVM
+coalesces a source structure assignment. The analysis recursively enumerates
+exactly the complete BTF integer/enum leaves covered by that byte interval,
+including array indices and nested records. Every byte must belong to a
+complete leaf: padding, partial fields, pointers, unions and bitfields remain
+refused. Fixed memcpy/memset intervals over records use the same rule. The
+original store or intrinsic, alignment, volatility and source order remain
+intact; only the source-write description gains multiple field entries.
+Zero-length BTF layout markers cover no bytes and are skipped.
+An atomic write must still cover one field, since it is one indivisible source
+operation. No wider pointer permissions or ownership follow from enumerating
+the constituent fields.
 
 Array elements retain their BTF member and index. For integer-buffer arguments
 (including bytes and wider integer elements),
@@ -110,6 +123,9 @@ Arbitrary loop inputs and shared/escaping buffers remain unproven.
 | `chacha_permute` / singleton | All 16 `chacha_state.x` elements | 1 | 1 |
 | `chacha_block_generic` → `chacha_permute` | State counter, 64-byte output; private copy/scrub | 1 | 1 |
 | `hchacha_block_generic` → `chacha_permute` | Two 16-byte copies to `u32 *` output; private copy/scrub | 1 | 1 |
+| `minmax_running_max` → `minmax_subwin_update` | Complete `minmax.s[0..2]` sample fields | 1 | 1 |
+| `minmax_running_min` → `minmax_subwin_update` | Complete `minmax.s[0..2]` sample fields | 1 | 1 |
+| `minmax_subwin_update` / singleton | Complete `minmax.s[0..2]` sample fields | 1 | 1 |
 
 The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two
@@ -161,3 +177,16 @@ cases pass, including wider integer elements, gapped strides, fixed copies,
 unknown extents and void-buffer refusal. This is one additional scoped source
 function, not general shared-field authority or a rollout.
 [HChaCha evidence and reproducer](../../experiments/u-imports/HCHACHA-CLOSURES.md).
+
+The min/max pilot links three intact source bodies and the compiled fixture
+entry, with no external implementation. Ordinary LLVM integer stores that
+cover two adjacent `u32` sample fields remain unchanged; the C++ report now
+records both complete leaves. Separate four-vCPU native/BPF guests match all
+returns and six-word state after each of eight updates in **1,024 cases,
+zero differences**. The exact object also passes a fresh stock load in the
+canonical image: 3,868 verifier instructions, four JIT subprograms.
+Execution uses the separate `e5604910b` test bed. All 41 host contract cases
+pass; the original two scalar writers still match their 1,024 cases. Partial
+leaves, padding, pointers, unions, bitfields and multi-field atomics remain
+refused. This adds three scoped source bodies, not shared-object authority.
+[Min/max evidence and reproducer](../../experiments/u-imports/MINMAX-CLOSURES.md).

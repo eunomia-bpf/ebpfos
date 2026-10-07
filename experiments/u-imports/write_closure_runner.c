@@ -8,12 +8,16 @@ struct request { unsigned int function,seed; };
 struct answer { int result; unsigned int untouched;
 #ifdef WRITE_BUFFER_DRIVER
   unsigned int state[16]; unsigned char output[64];
+#elif defined(WRITE_MINMAX_DRIVER)
+  unsigned int states[8][7];
 #else
   unsigned long values[4];
 #endif
 };
 static char log_buffer[4*1024*1024];
-int main(void) {
+int main(int argc, char **argv) {
+  int load_only=argc==2 && !strcmp(argv[1],"--load-only");
+  if (argc!=1 && !load_only) return 2;
   LIBBPF_OPTS(bpf_object_open_opts, options,
     .kernel_log_buf=log_buffer,.kernel_log_size=sizeof(log_buffer),.kernel_log_level=1);
   struct bpf_object *object=bpf_object__open_file("/closure.o",&options);
@@ -32,6 +36,7 @@ int main(void) {
   struct bpf_prog_info info={}; unsigned int size=sizeof(info);
   if (bpf_obj_get_info_by_fd(fd,&info,&size)) return 1;
   printf("WRITE_ADMITTED jited_len=%u subprograms=%u\n",info.jited_prog_len,info.nr_jited_func_lens);
+  if (load_only) { bpf_object__close(object); return 0; }
   for (unsigned int function=0;function<2;++function)
     for (unsigned int seed=0;seed<512;++seed) {
       struct request request={function,seed};
@@ -47,6 +52,9 @@ int main(void) {
 #ifdef WRITE_BUFFER_DRIVER
       for (unsigned int i=0;i<16;++i) printf(" %u",answer.state[i]);
       for (unsigned int i=0;i<64;++i) printf(" %u",answer.output[i]);
+#elif defined(WRITE_MINMAX_DRIVER)
+      for (unsigned int step=0;step<8;++step)
+        for (unsigned int i=0;i<7;++i) printf(" %u",answer.states[step][i]);
 #else
       printf(" %lu %lu %lu %lu",
           answer.values[0],answer.values[1],answer.values[2],answer.values[3]);

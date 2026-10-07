@@ -1,40 +1,39 @@
 # U status — 2026-10-07
 
-- Transitional removal: parent `de120ad5`, kernel `29b9b93fd` pushed first;
-  follow-ups remove native storage, takeover routes and native caller helpers.
-- Kernel `e5604910b`: FENTRY admission/permission removed; full LLVM18 build passes.
-  Raw: `results/u-fentry-removal-20261007/` (compressed build log, host logs).
-- Latest: 23 obsolete binding/package/slot/ELF paths removed; seven reports
-  archived. C++ linking/export/type-version and caller-context controls,
-  runtime/ELF/entrypoint and 127 M2 host tests pass; no new KVM. Raw:
-  `results/u-frozen-binding-removal-20261007.tar.gz`.
-- [Removal record and earlier raw evidence](../../docs/history/2026-10-06-transitional-removal.md).
+- Native imports/registrations, helpers, substitution/takeover and arena
+  adapters removed. [Inventory and results](../../docs/history/2026-10-06-transitional-removal.md).
+- Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
+  Raw: `results/u-fentry-removal-20261007/`.
+- Latest cleanup removes orphaned `raw_component_load.c`; remaining ELF and
+  entrypoint checks plus 130 M2 host tests pass. No new kernel change.
+  Raw: `results/u-raw-loader-removal-20261007.tar.gz`.
 - Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
-  KOperations remain. Runtime still needs eBPF compilation; native helper dropped.
+  KOperations stay. The reference runtime still needs eBPF compilation.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
-| Private scalar/array/buffer writes | Written | bprm_stack_limits, vm_stat_account, chacha_permute, chacha_block_generic, hchacha_block_generic | 5 | 5 |
+| Private scalar/array/buffer writes | Written | bprm_stack_limits, vm_stat_account, chacha_permute, chacha_block_generic, hchacha_block_generic, minmax_running_max, minmax_running_min, minmax_subwin_update | 8 | 8 |
 | Private reference-counter protocol | Written; numeric subset only | __file_ref_put, __file_ref_put_badval | 2 | 2 |
 | Locking / IRQ / mutex | Draft; producer/context mapping open | None | 0 | 0 |
 | Allocation / ownership | Draft; compiled producers/slots open | None | 0 | 0 |
 | Reference counts | Draft; ownership handoff open | None | 0 | 0 |
 
-- Integer-buffer rule: HChaCha pair 2 compiled/2 admitted/2 running,
-  1,024 identical cases in separate four-vCPU BPF/native KVM guests; 13,118 stock
-  verifier instructions. Fresh exact-object load in canonical `2d3e88d9f` passes;
-  execution test bed `e5604910b` differs explicitly. Earlier buffer pair rerun passes.
-- Thirty-one host contract cases pass, including integer elements, gaps, fixed
-  extents, atomic memory-order retention and void/unknown-extent refusal.
-  C++ source facts grant no authority or reference ownership.
-- Total distinct U source pilots: compiled/admitted/running 7->7, +0 this cleanup.
-- [HChaCha result](HCHACHA-CLOSURES.md): `results/u-hchacha-closures-20261007.tar.gz`.
-  [Counter result](COUNTER-CLOSURES.md): `results/u-reference-closures-20261007/`; IR/images `.build/`.
-- Prior: [scalar](WRITE-CLOSURES.md), [buffers](BUFFER-CLOSURES.md).
-  Raw: `results/u-field-closures-20261007/`, `results/u-buffer-closures-20261007/`.
-- Scope: private fixtures in checked caller contexts. Shared-object authority,
-  ownership transfer, SMP synchronization, migration and all-eBPF boot unproven.
-- M2's [canonical headline/join](../m2-busybox-set/STATUS.md): 16/21,462 after the
-  HChaCha/event-reader join; +0 this cleanup. Subsystem/switching admissions 0.
-- Remaining: 12 obsolete performance launchers/documents have foreign dirty edits
-  (shared-checkout constraint). Next: compiled ownership/lock and shared writes.
+- Coalesced-field rule: original stores/copies retained, exact BTF leaves
+  enumerated. Min/max closure 3 compiled/3 admitted/3 running; four subprograms,
+  3,868 stock-verifier instructions. Fresh exact-object canonical load passes.
+- Separate four-vCPU native/BPF guests match 1,024 eight-update cases including
+  every return, six-word state and guards. Execution test bed `e5604910b`
+  differs explicitly from canonical `2d3e88d9f`; source uses saved raw BTF.
+- All 41 host contract cases pass; original scalar pair control still has
+  2 compiled/2 admitted/2 running and 1,024 identical cases.
+- Total distinct U source pilots: compiled/admitted/running 7->10 (+3 each).
+- [Min/max result](MINMAX-CLOSURES.md): `results/u-minmax-closures-20261007.tar.gz`.
+  [HChaCha](HCHACHA-CLOSURES.md), [counters](COUNTER-CLOSURES.md),
+  [scalar](WRITE-CLOSURES.md), [buffers](BUFFER-CLOSURES.md) retain prior evidence.
+  Large IR/objects/images stay in the cited `.build/` directories.
+- Scope: private fixtures in checked caller contexts; shared-object authority,
+  ownership transfer, SMP synchronization and all-eBPF boot remain unproven.
+- M2's [latest headline](../m2-busybox-set/STATUS.md): 16/21,462 pending this
+  independent three-body join. Full-subsystem/switching admissions remain 0.
+- Remaining cleanup: 12 foreign dirty performance recipes are inventoried
+  and preserved. Next: compiled ownership/lock producer and shared writes.

@@ -11,7 +11,7 @@ PREFIX = 'struct record { unsigned long value, other, items[4]; unsigned int wor
 CASES = {
     'scalar': ('r->value=x;', None),
     'partial': ('*(unsigned int *)&r->value=x;', 'write is not an exact scalar BTF field'),
-    'span': ('*(__int128 *)r=x;', 'write is not an exact scalar BTF field'),
+    'span': ('*(__int128 *)((char *)r+4)=x;', 'write is not an exact scalar BTF field'),
     'dynamic': ('((unsigned long *)r)[x]=x;', 'write has no exact argument/extent contract'),
     'pointer': ('*(void **)&r->value=r;', 'non-scalar write needs a separate contract'),
     'atomic': ('__atomic_store_n(&r->value,x,__ATOMIC_RELEASE);', None),
@@ -129,6 +129,62 @@ def main():
             '--btf',str(build/'reference.o')],capture_output=True,text=True)
         assert result.returncode and 'atomic write lacks natural alignment' in result.stderr
         print('atomic_alignment PASS',flush=True)
+        # Source structure copies often become wider integer stores. Describe
+        # complete adjacent leaves, but never padding or a partial/pointer leaf.
+        aggregate_cases = {
+            'coalesced': ('unsigned int a,b;', '__builtin_memcpy(r,&x,8);', [('a',0,4),('b',4,4)]),
+            'nested_copy': ('struct { unsigned int a,b; } s[3];', '__builtin_memcpy(r->s+1,&x,8);', [('s[1].a',8,4),('s[1].b',12,4)]),
+            'layout_marker': ('char marker[0]; unsigned int a,b;', '__builtin_memcpy(r,&x,8);', [('a',0,4),('b',4,4)]),
+            'padding': ('unsigned int a; unsigned long b;', '__builtin_memcpy(r,&x,8);', None),
+            'partial_leaf': ('unsigned int a,b;', '__builtin_memcpy((char *)r+1,&x,4);', None),
+            'pointer_leaf': ('void *a;', '__builtin_memcpy(r,&x,8);', None),
+            'union_leaf': ('union { unsigned long a,b; } u;', '__builtin_memcpy(r,&x,8);', None),
+            'bitfields': ('unsigned int a:16,b:16;', '__builtin_memcpy(r,&x,4);', None),
+            'atomic_pair': ('unsigned int a,b;', '__atomic_store_n((unsigned long *)r,x,__ATOMIC_RELEASE);', None),
+        }
+        for name,(members,body,expected) in aggregate_cases.items():
+            source=build/(name+'.c')
+            source.write_text('struct record {'+members+'};\n'
+                'void write(struct record *r,unsigned long x){'+body+'}\n')
+            reference=build/'aggregate-reference.c'
+            reference.write_text('struct record {'+members+'};\n'
+                'void write(struct record *r,unsigned long x){}\n')
+            subprocess.run(['clang-18','-target','bpf','-O1','-g','-c',reference,
+                '-o',build/'aggregate.o'],check=True)
+            subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,
+                '-o',build/'input.bc'],check=True)
+            result=subprocess.run([args.tool.resolve(),'--input',build/'input.bc',
+                '--out',build/'output.bc','--report',build/'fields.tsv',
+                '--btf',build/'aggregate.o'],capture_output=True,text=True)
+            if expected is None:
+                assert result.returncode and 'write is not an exact scalar BTF field' in result.stderr,(name,result)
+            else:
+                assert result.returncode==0,(name,result.stderr)
+                rows=list(csv.DictReader((build/'fields.tsv').read_text().splitlines(),delimiter='\t'))
+                assert [(r['field'],int(r['offset']),int(r['bytes'])) for r in rows]==expected,(name,rows)
+                operations=[]
+                for path in ('input.bc','output.bc'):
+                    ir=subprocess.check_output(['llvm-dis-18',build/path,'-o','-'],text=True)
+                    operations.append([line.strip().split(', !dbg')[0] for line in ir.splitlines()
+                        if line.lstrip().startswith('store ')])
+                assert operations[0]==operations[1],(name,operations)
+            print(name,'PASS',flush=True)
+        copy=build/'record-copy.ll'
+        copy.write_text('declare void @llvm.memcpy.p0.p0.i64(ptr,ptr,i64,i1)\n'
+            'define void @write(ptr %r,i64 %x) {\n%local=alloca i64,align 8\n'
+            'store i64 %x,ptr %local,align 8\n'
+            'call void @llvm.memcpy.p0.p0.i64(ptr align 4 %r,ptr align 8 %local,i64 8,i1 false)\n'
+            'ret void\n}\n')
+        result=subprocess.run([args.tool.resolve(),'--input',copy,
+            '--out',build/'output.bc','--report',build/'fields.tsv',
+            '--btf',build/'aggregate.o'],capture_output=True,text=True)
+        assert result.returncode==0,result.stderr
+        rows=list(csv.DictReader((build/'fields.tsv').read_text().splitlines(),delimiter='\t'))
+        assert [(r['field'],r['offset'],r['bytes']) for r in rows if r['type']=='record']==[
+            ('a','0','4'),('b','4','4')],rows
+        output=subprocess.check_output(['llvm-dis-18',build/'output.bc','-o','-'],text=True)
+        assert 'call void @llvm.memcpy.p0.p0.i64(ptr align 4 %r, ptr align 8 %local, i64 8, i1 false)' in output
+        print('record_memcpy PASS',flush=True)
         oracle=build/'oracle.c'
         oracle.write_text(PREFIX+'void write(struct record *r,unsigned long x){'
             'asm volatile("pause":::"memory"); r->value=x;}\n')

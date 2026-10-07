@@ -37,38 +37,55 @@ static unsigned strip(const btf *image, unsigned id) {
   }
   return id;
 }
-struct Field { std::string name; unsigned type; };
-static std::optional<Field> field(const btf *image, unsigned id,
-                                  uint64_t offset, uint64_t width) {
+struct Field { std::string name; uint64_t offset, bytes; };
+// LLVM may coalesce adjacent source fields into one ordinary integer store.
+// Describe exactly the complete integer leaves it covers, retaining that
+// store. Padding, partial leaves, pointers, unions and bitfields are refused.
+static std::optional<std::vector<Field>> fields(const btf *image, unsigned id,
+                                               uint64_t offset, uint64_t width) {
   auto *record=btf__type_by_id(image,strip(image,id));
+  if (!width) return std::vector<Field>{};
+  if (record && (btf_is_int(record) || btf_is_enum(record) || btf_is_enum64(record)) &&
+      offset==0 && width==uint64_t(btf__resolve_size(image,id)))
+    return std::vector<Field>{{"",0,width}};
+  std::vector<Field> result;
   if (record && btf_is_array(record)) {
     auto *array=btf_array(record);
     auto size=btf__resolve_size(image,array->type);
-    if (size<=0 || offset/size>=array->nelems || width>uint64_t(size)-offset%size)
-      return std::nullopt;
-    auto element=field(image,array->type,offset%size,width);
-    if (element) return Field{"["+std::to_string(offset/size)+"]"+element->name,element->type};
-    return std::nullopt;
+    if (size<=0) return std::nullopt;
+    while (width) {
+      uint64_t index=offset/size, start=index*size, count=std::min<uint64_t>(width,uint64_t(size)-offset%size);
+      if (index>=array->nelems) return std::nullopt;
+      auto element=fields(image,array->type,offset%size,count);
+      if (!element) return std::nullopt;
+      for (auto leaf:*element)
+        result.push_back({"["+std::to_string(index)+"]"+
+            (leaf.name.empty() || leaf.name.front()=='['?"":".")+leaf.name,
+            start+leaf.offset,leaf.bytes});
+      offset+=count; width-=count;
+    }
+    return result;
   }
-  if (record && (btf_is_int(record) || btf_is_enum(record) || btf_is_enum64(record)) &&
-      offset==0 && width==uint64_t(btf__resolve_size(image,id))) return Field{"",id};
   if (!record || !btf_is_struct(record)) return std::nullopt;
   for (unsigned index=0; index<btf_vlen(record); ++index) {
-    if (btf_member_bitfield_size(record,index) || btf_member_bit_offset(record,index)%8) continue;
     auto member=btf_members(record)[index];
     uint64_t start=btf_member_bit_offset(record,index)/8;
     auto size=btf__resolve_size(image,member.type);
-    if (size<0 || offset<start || offset-start>uint64_t(size) ||
-        width>uint64_t(size)-(offset-start)) continue;
+    if (size<0) return std::nullopt;
+    if (!size) continue; // Zero-length layout markers cover no bytes.
+    if (offset>=start && offset-start>=uint64_t(size)) continue;
+    if (offset<start || btf_member_bitfield_size(record,index) ||
+        btf_member_bit_offset(record,index)%8) return std::nullopt;
+    uint64_t count=std::min(width,uint64_t(size)-(offset-start));
+    auto nested=fields(image,member.type,offset-start,count);
+    if (!nested) return std::nullopt;
     std::string name=btf__name_by_offset(image,member.name_off);
     auto *type=btf__type_by_id(image,strip(image,member.type));
-    if (type && (btf_is_struct(type) || btf_is_array(type))) {
-      auto nested=field(image,member.type,offset-start,width);
-      if (nested) return Field{name.empty()?nested->name:name+
-          (btf_is_array(type)?"":".")+nested->name,nested->type};
-    } else if (offset==start && width==uint64_t(size) && type &&
-               (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type)))
-      return Field{name,member.type};
+    for (auto leaf:*nested)
+      result.push_back({name.empty()?leaf.name:name+(leaf.name.empty() ||
+          btf_is_array(type)?"":".")+leaf.name,start+leaf.offset,leaf.bytes});
+    offset+=count; width-=count;
+    if (!width) return result;
   }
   return std::nullopt;
 }
@@ -260,9 +277,10 @@ int main(int argc,char **argv) {
         recordRange("bytes","buffer",argument->getArgNo());
         continue;
       }
-      if (memory || extent->count!=1) report_fatal_error("write is not an exact scalar BTF field");
-      auto selected=field(image,typeId,extent->start,bytes);
-      if (!selected) report_fatal_error("write is not an exact scalar BTF field");
+      if (extent->count!=1) report_fatal_error("write is not an exact scalar BTF field");
+      auto selected=fields(image,typeId,extent->start,bytes);
+      if (!selected || (atomic && selected->size()!=1))
+        report_fatal_error("write is not an exact scalar BTF field");
       std::string typeName=btf__name_by_offset(image,btf__type_by_id(image,typeId)->name_off);
       unsigned namedId=typeId;
       // Anonymous records obtain their public name from this exact prototype's
@@ -277,12 +295,14 @@ int main(int argc,char **argv) {
         }
       }
       accessedTypes[typeName].insert(namedId);
-      report<<function.getName().str()<<'\t'<<argument->getArgNo()<<'\t'<<typeName<<'\t'
-            <<selected->name<<'\t'<<extent->start<<'\t'<<bytes<<'\t'
-            <<isVolatile<<'\t'<<atomic<<"\t0\t1\n";
-      authority.push_back(MDNode::get(context,{number(argument->getArgNo()),MDString::get(context,typeName),
-          MDString::get(context,selected->name),number(extent->start),number(bytes)}));
-      ++writes;
+      for (auto leaf:*selected) {
+        report<<function.getName().str()<<'\t'<<argument->getArgNo()<<'\t'<<typeName<<'\t'
+              <<leaf.name<<'\t'<<leaf.offset<<'\t'<<leaf.bytes<<'\t'
+              <<isVolatile<<'\t'<<atomic<<"\t0\t1\n";
+        authority.push_back(MDNode::get(context,{number(argument->getArgNo()),MDString::get(context,typeName),
+            MDString::get(context,leaf.name),number(leaf.offset),number(leaf.bytes)}));
+        ++writes;
+      }
     }
     if (!AuditOnly && !OracleABI) {
       function.setMetadata("ebpfos.source.write.fields",MDNode::get(context,authority));

@@ -21,10 +21,12 @@ def main():
     parser.add_argument('--canonical', type=Path, required=True)
     parser.add_argument('--image', type=Path, required=True,
                         help='stock-verifier KVM test bed with CONFIG_NET/test_run')
+    parser.add_argument('--admission-image', type=Path,
+                        help='add a fresh stock load of the exact object in this canonical image')
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','minmax'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -34,6 +36,7 @@ def main():
     buffers = args.pilot in ('buffers','hchacha')
     hchacha = args.pilot == 'hchacha'
     counters = args.pilot == 'counters'
+    minmax = args.pilot == 'minmax'
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
@@ -43,6 +46,10 @@ def main():
         functions=('__file_ref_put','__file_ref_put_badval')
         types=('file_ref_t',)
         driver=HERE/'reference_closure_driver.c'
+    if minmax:
+        functions=('minmax_running_max','minmax_running_min','minmax_subwin_update')
+        types=('minmax',)
+        driver=HERE/'minmax_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -81,7 +88,7 @@ def main():
             '--out',oracle_input,'--report',run/'oracle-abi.tsv'])
     command('write-contract', [build / 'write-contract', '--input', contract_input,
         '--out', build / 'closure.bc', '--report', run / 'writes.tsv', '--btf',
-        source / 'vmlinux', '--header', build / 'types.h',
+        source / 'vmlinux.btf', '--header', build / 'types.h',
         *[item for name in types for item in ('--type',name)]])
     with (run / 'writes.tsv').open() as stream:
         writes = list(csv.DictReader(stream, delimiter='\t'))
@@ -103,6 +110,11 @@ def main():
         assert {(r['function'],r['field'],r['bytes'],r['atomic']) for r in writes}=={
             ('__file_ref_put','refcnt.counter','8','1'),
             ('__file_ref_put_badval','refcnt.counter','8','0')}
+    elif minmax:
+        fields=[r for r in writes if r['type']=='minmax']
+        assert {r['function'] for r in fields}==set(functions)
+        assert {r['field'] for r in fields}=={'s['+str(i)+'].'+name for i in range(3) for name in ('t','v')}
+        assert all(r['bytes']=='4' and r['atomic']=='0' for r in fields)
     else:
         assert {(r['function'], r['field'], r['bytes']) for r in writes} == {
             ('bprm_stack_limits', 'argmin', '8'), ('vm_stat_account', 'total_vm', '8'),
@@ -136,14 +148,15 @@ def main():
         '-o', build / 'oracle-closure.o'])
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
-    command('loader', ['cc', '-O2', '-static', *(['-DWRITE_BUFFER_DRIVER'] if buffers else []),
+    command('loader', ['cc', '-O2', '-static',
+        *(['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else []),
         *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])
     command('kernel-pin', ['git', '-C', ROOT / 'kernel', 'rev-parse', 'HEAD'])
     command('toolchain-pin', ['git', 'rev-parse', 'HEAD'])
     identities = {}
-    for path in (source / 'linked-ir.bc', source / 'vmlinux', source / 'kernel.config',
+    for path in (source / 'linked-ir.bc', source / 'vmlinux.btf', source / 'kernel.config',
                  library, image, build / 'closure.o', build / 'final.bc', build / 'types.h',
                  ROOT / 'kernel/kernel/bpf/verifier.c',
                  ROOT / 'tools/componentizer/idioms/write_contract.cpp',
@@ -152,13 +165,16 @@ def main():
                  driver, HERE / 'write_closure_runner.c', Path(__file__)):
         with path.open('rb') as stream:
             identities[str(path)] = hashlib.file_digest(stream, 'sha256').hexdigest()
+    if args.admission_image:
+        path=args.admission_image.resolve()
+        identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     if counters:
         for relative in ('plan/x86_ir_pass.cpp','plan/asm_lifter.h','sections/pass.cpp'):
             path=ROOT/'tools/componentizer'/relative
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     (run / 'identities.json').write_text(json.dumps(identities, indent=2) + '\n')
 
-    def guest(mode):
+    def guest(mode, guest_image=image):
         fs = build / 'rootfs'
         if fs.exists():
             shutil.rmtree(fs)
@@ -166,7 +182,7 @@ def main():
             (fs / directory).mkdir(parents=True, exist_ok=True)
         shutil.copy2('/bin/busybox', fs / 'bin/busybox')
         shutil.copy2(build / ('oracle' if mode == 'native' else 'runner'), fs / 'run')
-        if mode == 'bpf':
+        if mode != 'native':
             shutil.copy2(build / 'closure.o', fs / 'closure.o')
         init = fs / 'init'
         init.write_text('''#!/bin/busybox sh
@@ -184,7 +200,7 @@ if [ -f /verifier.log ]; then
 fi
 echo U_WRITE_RC=$status
 while true; do /bin/busybox sleep 60; done
-''')
+'''.replace('/run\n','/run --load-only\n' if mode=='admission' else '/run\n'))
         init.chmod(0o755)
         listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
         archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
@@ -192,7 +208,7 @@ while true; do /bin/busybox sleep 60; done
         with (build / 'initramfs.gz').open('wb') as output:
             subprocess.run(['gzip', '-1'], input=archive, stdout=output, check=True)
         argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host',
-            '-smp', '4', '-m', args.guest_memory, '-kernel', image, '-initrd',
+            '-smp', '4', '-m', args.guest_memory, '-kernel', guest_image, '-initrd',
             build / 'initramfs.gz', '-append',
             'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
             '-nographic', '-no-reboot']))
@@ -218,7 +234,7 @@ while true; do /bin/busybox sleep 60; done
         text = path.read_text()
         if 'VERIFIER_BEGIN' in text:
             encoded = text.split('VERIFIER_BEGIN', 1)[1].split('VERIFIER_END', 1)[0]
-            (run / 'stock-verifier.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))
+            (run / ('canonical-stock-verifier.log' if mode=='admission' else 'stock-verifier.log')).write_bytes(gzip.decompress(base64.b64decode(encoded)))
         if 'U_WRITE_CPUS=4' not in text or 'U_WRITE_RC=0' not in text:
             raise RuntimeError(f'{mode} guest did not complete successfully; raw failure in {path}')
         return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
@@ -227,12 +243,16 @@ while true; do /bin/busybox sleep 60; done
     bpf = guest('bpf')
     if len(native) != 1024 or bpf != native:
         raise RuntimeError('source closure differential mismatch or missing cases')
-    summary = {'functions': list(functions), 'pilot': args.pilot, 'compiled': 2,
-        'admitted': 2, 'running': 2, 'cases': 1024, 'differences': 0,
+    if args.admission_image:
+        guest('admission',args.admission_image.resolve())
+    summary = {'functions': list(functions), 'pilot': args.pilot, 'compiled': len(functions),
+        'admitted': len(functions), 'running': len(functions), 'cases': 1024, 'differences': 0,
         'external_source_implementations': 0, 'source_scalar_fields': len([r for r in writes if r['type'] not in ('bytes','stack')]),
-        'source_write_operations': len(writes),
+        'source_write_records': len(writes),
         'scope': ('private counter protocol only; ownership/destruction/concurrency unproven' if counters else
             'private source-layout fixtures in caller context; shared-object authority unproven')}
+    if args.admission_image:
+        summary['canonical_admission_image']=str(args.admission_image.resolve())
     (run / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)
     shutil.rmtree(build / 'rootfs')
