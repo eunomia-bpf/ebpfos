@@ -324,6 +324,24 @@
       "native_cases": 1024,
       "bpf_cases": 0,
       "scope": "Original normalization loop remains; stack arithmetic success is a different caller context, not general shared-field range handling."
+    },
+    {
+      "function": "__memcpy + memcpy_orig (source tail-call closure)",
+      "functions": [
+        "__memcpy",
+        "memcpy_orig"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "assembly_low_byte_pointer_arithmetic",
+      "detail": "R1 32-bit pointer arithmetic prohibited",
+      "verifier_statistics": "processed 20021 insns (limit 1000000) max_states_per_insn 4 total_states 196 peak_states 195 mark_read 0",
+      "source_evidence": "results/p-asm-copy-tail-20261007",
+      "canonical_admission_evidence": "results/m2-population-page-round-20261007.tar.gz",
+      "evidence_member": "m2-population-page-round-20261007/copy-tail-control",
+      "object_sha256": "6680cc00f1b435b6ca9c41a086584ad9c572093206d9ee317a175806c0ed8174",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "scope": "Lifted native IR matches original assembly oracle in 1024 host-independent KVM pairs, but stock BPF rejects low-byte address CMP8rr. No admission from diagnostic or admitted page-copy leaf."
     }
   ]
 }

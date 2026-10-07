@@ -1,16 +1,16 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 77/21,462 configured-image function symbols (0.3588% established; 40 end-state closure admission results supplied).** This is an evidence lower bound, not 21,385 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 80/21,462 configured-image function symbols (0.3728% established; 42 end-state closure admission results supplied).** This is an evidence lower bound, not 21,382 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-inline-source-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-population-page-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md), [partition diagnostic](PARTITION.md), [known-target census](CALL-TARGETS.md), [MC assembly census](ASSEMBLY-CALLS.md) and [file-assembly frontier](FILE-ASSEMBLY.md) retain their measured scopes. Matching assembly bytes and known target symbols alone earn no admission credit. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
 ## Recorded compiler graph
 
-The original source census has 20,965 IR definitions and 497 image names without original IR. This measurement joins 374 typed compiler binding nodes and read-only lifted-body idioms for `__sw_hweight32`, `__sw_hweight64`. Binding nodes are graph obligations, not source-function admissions or denominator entries. Every unresolved target remains open. Original source idiom rows are unchanged; no caller gains admission from a leaf or binding. The graph has 20,967 available source bodies and 495 image names still without an available body.
+The original source census has 20,965 IR definitions and 497 image names without original IR. This measurement joins 374 typed compiler binding nodes and read-only lifted-body idioms for `__memcpy`, `__sw_hweight32`, `__sw_hweight64`, `copy_page`, `memcpy_orig`. Binding nodes are graph obligations, not source-function admissions or denominator entries. Every unresolved target remains open. Original source idiom rows are unchanged; no caller gains admission from a leaf or binding. The graph has 20,970 available source bodies and 492 image names still without an available body.
 
 The original-IR candidate, partition and view inventories retain their stated scopes; [MILESTONE.md](MILESTONE.md) additionally reports the compiler graph envelope. Known-target/MC supplements preserve incomplete target and assembly obligations. The changed persistent ELF is not recounted.
 
@@ -40,11 +40,11 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 
 | First structural barrier | Function symbols |
 | --- | ---: |
-| no_root_ir_body | 495 |
-| closure_reaches_unavailable_body | 13714 |
-| closed_direct_graph_unverified | 5852 |
+| no_root_ir_body | 492 |
+| closed_direct_graph_unverified | 5854 |
+| closure_reaches_unavailable_body | 13712 |
 | closure_reaches_unresolved_indirect_call | 1324 |
-| closed_direct_graph_admitted | 77 |
+| closed_direct_graph_admitted | 80 |
 
 ## Completed source closure pilots
 
@@ -86,6 +86,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `can_vma_merge_right`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `chacha_block_generic`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `chacha_permute`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `copy_page`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `do_timer`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `folio_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `folio_mapping`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -101,6 +102,8 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `nonseekable_open`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `ns_to_timespec64`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `page_address_in_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `pcpu_chunk_depopulated`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `pcpu_chunk_populated`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `pidfs_prepare_pid`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `rb_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `rb_iter_head_event`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -182,6 +185,7 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `bitmap_from_arr32 + bitmap_to_arr32 + __bitmap_complement (signed-control)` | load/rounded_tail_index_range_lost | One composed private mixed-width conversion program; original narrow tail or discarded signed-index prototype. Native 1024 cases, zero BPF cases. Successful widened unsigned count is a separate object/context selection.; `math between map_value pointer and register with unbounded min value is not allowed` | `results/u-bitmap-array-closures-20261007.tar.gz` |
 | `memory_read_from_buffer (variable available window)` | load/copy_cursor_remaining_extent_relation_lost | Earlier composed private ChaCha/copy caller with available=(seed>>3)&63. Native 1024 cases, zero BPF cases; successful constant-window caller is a different context and not a general repair of this rejection.; `invalid access to map value, value_size=264 off=264 size=1` | `results/u-byte-read-closures-20261007.tar.gz` |
 | `time arithmetic (map-backed operands)` | load/normalized_nanosecond_reload_range_lost | Original normalization loop remains; stack arithmetic success is a different caller context, not general shared-field range handling.; `BPF program is too large. Processed 1000001 insn` | `results/u-timespec-arithmetic-closures-20261007.tar.gz` |
+| `__memcpy + memcpy_orig (source tail-call closure)` | load/assembly_low_byte_pointer_arithmetic | Lifted native IR matches original assembly oracle in 1024 host-independent KVM pairs, but stock BPF rejects low-byte address CMP8rr. No admission from diagnostic or admitted page-copy leaf.; `R1 32-bit pointer arithmetic prohibited` | `results/p-asm-copy-tail-20261007` |
 
 ## Smallest closures missing one or two function proofs
 
@@ -189,14 +193,13 @@ Search covers every configured image function, including bodies outside the Busy
 
 | Root | Full closure | Missing function proofs | Own/closure idiom blockers | Fixture context / legacy outcome |
 | --- | --- | ---: | --- | --- |
+| `folio_copy` | `copy_page`, `folio_copy` | 1 | None detected; missing `folio_copy` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `alps_decode_dolphin` | `alps_decode_buttons_v3`, `alps_decode_dolphin` | 1 | kernel_field_write; missing `alps_decode_dolphin` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `alps_decode_pinnacle` | `alps_decode_buttons_v3`, `alps_decode_pinnacle` | 1 | kernel_field_write; missing `alps_decode_pinnacle` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `alps_decode_rushmore` | `alps_decode_buttons_v3`, `alps_decode_rushmore` | 1 | kernel_field_write; missing `alps_decode_rushmore` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `check_vma_flags` | `check_vma_flags`, `vma_fs_can_writeback`, `vma_needs_dirty_tracking` | 1 | per_cpu; missing `check_vma_flags` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `crng_fast_key_erasure` | `chacha_block_generic`, `chacha_permute`, `crng_fast_key_erasure` | 1 | kernel_global_write; missing `crng_fast_key_erasure` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `ktime_get_coarse_ts64` | `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 1 | kernel_field_write, loop_no_static_bound; missing `ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
-| `pcpu_chunk_depopulated` | `__bitmap_clear`, `pcpu_chunk_depopulated` | 1 | kernel_field_write, kernel_global_write; missing `pcpu_chunk_depopulated` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
-| `pcpu_chunk_populated` | `__bitmap_set`, `pcpu_chunk_populated` | 1 | kernel_field_write, kernel_global_write; missing `pcpu_chunk_populated` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `rb_validate_buffer` | `rb_event_length`, `rb_validate_buffer` | 1 | loop_no_static_bound, reference_count; missing `rb_validate_buffer` and its caller-context/compiled-link proof | load/record_cursor_alignment in private 64-byte record tail; cursor alignment unresolved |
 | `sparse_init_subsection_map` | `__bitmap_set`, `sparse_init_subsection_map` | 1 | loop_no_static_bound, pointer_traversal_candidate; missing `sparse_init_subsection_map` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `vrm_stat_account` | `vm_stat_account`, `vrm_stat_account` | 1 | kernel_field_write, per_cpu; missing `vrm_stat_account` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
@@ -257,6 +260,7 @@ Smallest nontrivial closures (two bodies) for compiled-call pilots:
 | `env_type_is_resolve_sink` | btf_type_needs_resolve | None detected; compilation/link/typed-entry admission unmeasured |
 | `fd_array_map_alloc_check` | array_map_alloc_check | None detected; compilation/link/typed-entry admission unmeasured |
 | `filter_parse_regex` | memchr | None detected; compilation/link/typed-entry admission unmeasured |
+| `folio_copy` | copy_page | None detected; compilation/link/typed-entry admission unmeasured |
 | `func_ptr_is_kernel_text` | core_kernel_text | None detected; compilation/link/typed-entry admission unmeasured |
 | `fw_devlink_strict_setup` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
 | `get_topology_cpu_type_name` | get_topology_cpu_type | None detected; compilation/link/typed-entry admission unmeasured |
@@ -484,28 +488,28 @@ These remain own-body counts. Closure coverage below unions every callee body, i
 
 ## Closure-complete conditional idiom coverage
 
-The whole configured image has 5929 unique function names with closed direct graphs. 2672 of those closures have no detected idiom. They are **not** inferred compiled/admitted. Separately, 170/1012 traced roots have closed direct graphs; 842 reach missing/external bodies or unresolved indirect targets. Previously scoped native-caller pilots contribute zero end-state coverage.
+The whole configured image has 5934 unique function names with closed direct graphs. 2674 of those closures have no detected idiom. They are **not** inferred compiled/admitted. Separately, 170/1012 traced roots have closed direct graphs; 842 reach missing/external bodies or unresolved indirect targets. Previously scoped native-caller pilots contribute zero end-state coverage.
 
 Conditional model: handle S → N additional roots have all observed idioms handled in every member of their full direct closure. Requirements exclude native_effect:* descriptions and include the callee idioms themselves. This is a closure-wide design-work ranking, not predicted verifier admission: assembly/intrinsic lowerings, entries, linking, context types, recursion, hidden idioms and compilation failures remain obligations. No coverage is claimed for an unresolved graph. Empty observed sets never count as admitted.
 
 | Round | Added idiom set | More whole closures covered by S | Cumulative |
 | --- | --- | ---: | ---: |
-| 0 | No detected idioms (unverified) | 2672 | 2672 |
-| 1 | `kernel_field_write` | 518 | 3190 |
-| 2 | `kernel_global_write`, `loop_no_static_bound`, `per_cpu` | 1176 | 4366 |
-| 3 | `pointer_traversal_candidate` | 262 | 4628 |
-| 4 | `container_of_candidate`, `list_or_tree`, `tagged_pointer_candidate` | 698 | 5326 |
-| 5 | `reference_count` | 110 | 5436 |
-| 6 | `user_copy`, `user_copy_candidate` | 217 | 5653 |
-| 7 | `rcu` | 97 | 5750 |
-| 8 | `rcu_pointer_load_candidate` | 82 | 5832 |
-| 9 | `interrupt_state` | 43 | 5875 |
-| 10 | `lock_release` | 22 | 5897 |
-| 11 | `lock_interrupt_state` | 12 | 5909 |
-| 12 | `lock_acquire` | 10 | 5919 |
-| 13 | `allocation` | 5 | 5924 |
-| 14 | `lock_bottom_half` | 4 | 5928 |
-| 15 | `free` | 1 | 5929 |
+| 0 | No detected idioms (unverified) | 2674 | 2674 |
+| 1 | `kernel_field_write` | 518 | 3192 |
+| 2 | `kernel_global_write`, `loop_no_static_bound`, `per_cpu` | 1176 | 4368 |
+| 3 | `pointer_traversal_candidate` | 262 | 4630 |
+| 4 | `container_of_candidate`, `list_or_tree`, `tagged_pointer_candidate` | 701 | 5331 |
+| 5 | `reference_count` | 110 | 5441 |
+| 6 | `user_copy`, `user_copy_candidate` | 217 | 5658 |
+| 7 | `rcu` | 97 | 5755 |
+| 8 | `rcu_pointer_load_candidate` | 82 | 5837 |
+| 9 | `interrupt_state` | 43 | 5880 |
+| 10 | `lock_release` | 22 | 5902 |
+| 11 | `lock_interrupt_state` | 12 | 5914 |
+| 12 | `lock_acquire` | 10 | 5924 |
+| 13 | `allocation` | 5 | 5929 |
+| 14 | `lock_bottom_half` | 4 | 5933 |
+| 15 | `free` | 1 | 5934 |
 
 ## Bottom-up dependency ranking
 

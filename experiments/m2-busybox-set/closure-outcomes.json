@@ -2256,6 +2256,138 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
       }
+    },
+    {
+      "compiled_source_functions": [
+        "__bitmap_clear",
+        "__bitmap_set",
+        "pcpu_chunk_depopulated",
+        "pcpu_chunk_populated"
+      ],
+      "admitted_source_functions": [
+        "__bitmap_clear",
+        "__bitmap_set",
+        "pcpu_chunk_depopulated",
+        "pcpu_chunk_populated"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__bitmap_clear",
+        "__bitmap_set",
+        "pcpu_chunk_depopulated",
+        "pcpu_chunk_populated",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private unreserved chunk accounting, isolated and ordinary branches; allocation/page population/shared synchronization unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "pcpu_chunk_populated",
+        "pcpu_chunk_depopulated"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "populate-then-depopulate",
+        "depopulate-then-populate"
+      ],
+      "paired_cases_per_fixture_group": {
+        "populate-then-depopulate": 512,
+        "depopulate-then-populate": 512
+      },
+      "source_evidence": "results/u-population-closures-20261007.tar.gz",
+      "producer_revision": "ed23fec2",
+      "canonical_admission_evidence": "results/m2-population-page-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-population-page-round-20261007/population/canonical-load",
+      "object_sha256": "6c28ca2b7bcaba4f81c9eca80e2155575b2c3ed2ac4297bce679ccd54a27b916",
+      "source_replay": {
+        "byte_identical": true,
+        "source_sha256": "c8468e2b8106d4c01674580f19b94c9ac57b2990ad4a25d3f2132e78a06f4ffe",
+        "recorded_linker_sha256": "72fada9c83c28789186785fd8211519107beb01135054589ab125fe438b83dd7"
+      },
+      "numeric_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "reported_words_per_case": 42,
+        "zero_length_cases": 8,
+        "word_crossing_cases": 760,
+        "scope": "Reported intermediate bitmap/counters, all final160 storage bytes, three guard outputs, linked private globals and input words. Original unreserved chunk, two sequential operation orders, isolated/ordinary branches; no page allocation, reserved-chunk equality branch, concurrent accounting, ownership or switching proof."
+      },
+      "execution_verifier": {
+        "source_revision": "e5604910b",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "copy_page"
+      ],
+      "admitted_source_functions": [
+        "copy_page"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "copy_page",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Every reported destination and unchanged source byte for two private 4KiB buffers, DF=0 and selected REP_GOOD alternative. Fault recovery, arbitrary caller contexts, shared state and switching unproven.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "copy_page"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "page-seeds0-511",
+        "page-seeds512-1023"
+      ],
+      "paired_cases_per_fixture_group": {
+        "page-seeds0-511": 512,
+        "page-seeds512-1023": 512
+      },
+      "source_evidence": "results/p-asm-page-20261007",
+      "producer_revision": "277c14c5",
+      "canonical_admission_evidence": "results/m2-population-page-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-population-page-round-20261007/page/canonical-load",
+      "object_sha256": "1c3b5034fb6138af9ec4af945e9f5b50e611da17ce150fb90ab00e69cb192a7a",
+      "source_replay": {
+        "driver.bc": {
+          "byte_identical": true,
+          "sha256": "0fef68306848295fe298885b794572f5f53329221979126b11f97afb953a9e75"
+        },
+        "lifted.bc": {
+          "byte_identical": true,
+          "sha256": "627d7a02619604bac80fd184f9fa8a8e4ec57117b366a71c77ecfc133e1acbf1"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "c5a152ca4911d10af4d504440d9e66b7f1bb8d45d305d81477aa3184e19532f2"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "1c3b5034fb6138af9ec4af945e9f5b50e611da17ce150fb90ab00e69cb192a7a"
+        },
+        "lift.json": {
+          "byte_identical": true,
+          "sha256": "05cfce85a26d7f96a57c07cca54a7887b82c224cce1ea6ce4db18116f6173694"
+        }
+      },
+      "numeric_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "reported_words_per_case": 1026,
+        "source_bytes_per_case": 4096,
+        "destination_bytes_per_case": 4096,
+        "scope": "Every reported destination and unchanged source byte for two private 4KiB buffers, DF=0 and selected REP_GOOD alternative. Fault recovery, arbitrary caller contexts, shared state and switching unproven."
+      },
+      "execution_verifier": {
+        "reported_identity": "7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct 3 23:25:12 UTC 2026",
+        "note": "Separate producer native/BPF four-vCPU KVM. Historical BPF execution image hash unrecorded; current file hash not substituted. Fresh exact-object admission uses saved canonical image."
+      }
     }
   ]
 }
