@@ -1,5 +1,90 @@
 # File assembly compilation
 
+**Latest batch: `memcpy_orig` now passes stock admission and separate
+native/eBPF KVM differential tests alongside `memset_orig`.** The complete
+MC-decoded bodies remain ordinary compiled subprograms. Generic C++ LLVM
+rules preserve the original arithmetic and pointer relations:
+
+- Byte-width address projections use the same private-call argument rule as
+  alignment masks; copy's two pointers consume two additional scalar arguments.
+- [Guarded integer round trips](../../docs/idioms/guarded-integer-roundtrips.md)
+  share the restored narrow count with its original full-width count, using
+  existing source guards and constant cancellation modulo the narrow width.
+- [Pointer identities](../../docs/idioms/pointer-identities.md) eliminate an
+  address calculation only when ScalarEvolution proves it equals a dominating
+  pointer with the same origin.
+- [Coupled cursor induction](../../docs/idioms/pointer-induction.md) computes a
+  loop cursor from its original buffer pointer and an existing count with the
+  same recurrence step. It preserves every access and the original loop test.
+  Late LLVM loop strength reduction is disabled for recovered pointer state
+  so code generation retains these scalar-derived addresses.
+
+Compiler commits are `2fb707fd` and `9bb5a9c9`; the pilot is `48e6f072`.
+Host diagnostics pass for these rules, including 1,024 forward/backward buffer
+cases with guard bytes and narrowing boundaries around `2^32`. They are
+bounded compiler diagnostics, not execution or whole-kernel proofs.
+
+Raw success is `results/p-asm-memory-narrow-count-20261007/`: **1,024 separate
+original native/eBPF pairs, zero differences**, comprising 512 copy requests
+and 512 fill requests. Lengths are 0–96 and source/destination offsets are
+8–15. Each comparison includes the complete 128-byte destination, unchanged
+128-byte source and return value. Independent numerical review also matches
+all 1,024 cases; LLVM-native lifted code matches separately as an instruction
+semantics diagnostic. Original `.S` object bytes are unchanged; the oracle
+only exposes the local ELF symbols for linking.
+
+Both fixtures actually allocate 256-byte-aligned buffers. LLVM global
+alignment alone was insufficient: libbpf's static data map in the retained
+negative controls has an address ending in `0x58`. The fixture now retains
+its buffers' global BTF linkage, which selects a mmapable array with
+page-aligned storage. A C++ libbpf observer records the actual map flags and
+rejects a missing allocation guarantee when more than eight-byte alignment
+is requested. Both successful guests record `flags=1024` (`BPF_F_MMAPABLE`)
+and `requested_alignment=256`. This corrects an observed fixture allocation
+bug; it adds no source predicate, assumed address bits or native binding.
+
+Canonical stock admission is the original Linux 7.1.8 `#10` four-CPU KVM
+guest, LLVM 18.1.3 BPF v3: **6,350 instructions processed at the unchanged
+1,000,000 limit**, max/total/peak states 4/143/76, 3,367 JIT bytes and three
+retained subprograms, including both original bodies. Separate eBPF execution
+uses Linux `7.1.8-00269-gb809cfaaf37b-dirty #63`, four CPUs, with 3,379 JIT
+bytes. Original kernel callers, larger lengths, overlapping buffers and
+callers without the required address projection facts remain unmeasured.
+The local entry declarations are explicit C ABI test boundaries; they do not
+invent constraints for unobserved original callers.
+
+The compiler failures remain raw negative controls:
+`p-asm-memory-projections-20261007` rejects the restored narrow/full-width
+count difference; `p-asm-memory-roundtrips-20261007` rejects independent
+pointer/count cancellation; `p-asm-memory-identities-20261007` and
+`p-asm-memory-induction-20261007` reject the backward-loop store;
+`p-asm-memory-count-addresses-20261007` gets past that loop but rejects the
+separately reconstructed narrow tail count. None qualifies an eBPF execution
+or the incorrectly aligned allocation.
+
+The C++ source graph was re-emitted from the same canonical module with ten
+lifted definitions. A frozen committed M2 ledger and analysis at
+`48e6f0721328f6008ed6bdfedc92890cae1e968b` give this **lane-local original-graph
+measurement**, with both joins using that same snapshot:
+
+| First structural barrier | Previous admissions | With copy admission |
+| --- | ---: | ---: |
+| No root IR body | 487 | 487 |
+| Closure reaches unavailable body | 13,762 | 13,762 |
+| Closure reaches unresolved indirect call | 1,271 | 1,271 |
+| Closed direct graph, unverified | 5,855 | 5,854 |
+| Confirmed closure-complete | 87 | **88** |
+
+The headline is **88/21,462 (0.4100%)**. This batch qualifies one additional
+private copy root; **zero additional existing callers leave the unavailable
+body barrier**. The five cumulative original caller transitions remain closed
+direct graph, unverified: the three Blake2s wrappers, `fixup_bad_iret` and
+`folio_copy`. `__memcpy` is not credited from its callee's private fixture.
+The shared M2 report is not overwritten; the raw run retains both joins,
+source graph, ledger/analysis snapshot, commands, compiler binary identity,
+source objects, guest output and stock logs. `__SCT__*` stays in lane SC.
+Entry, context switch and fault recovery remain the P7/P8 obligations below.
+
 **Latest batch: the original `memset_orig` body passes stock admission and
 separate native/eBPF KVM differential tests.** Three generic C++ compiler rules
 preserve pointer structure through its decoded register arithmetic:

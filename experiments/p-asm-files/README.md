@@ -176,16 +176,44 @@ its diagnostic is `python3 tools/componentizer/idioms/test_constant_pointer_offs
 The successful SSE regression with this pipeline is
 `results/p-asm-blake-sse-folded-20261007/`.
 
-`--pointer-state` enables the generic pointer-register SSA recovery, private
-compiled-call address projections and scaled nonzero-guard rules. It also uses
-the existing dynamic memory-loop expansion after optimization. Each rule has
-a soundness argument in `docs/idioms/`; the compiler diagnostics are:
+`--pointer-state` enables pointer-register SSA recovery, exact private-call
+address projections, scaled nonzero guards, guarded narrowing identities,
+pointer identities and coupled pointer/count induction. The pipeline retains
+scalar-derived loop addresses with `llc -disable-lsr` and uses the existing
+dynamic memory-loop expansion after optimization. Each rule has a soundness
+argument in `docs/idioms/`; the compiler diagnostics are:
 
 ```sh
 python3 tools/componentizer/idioms/test_pointer_register_state.py
 python3 tools/componentizer/idioms/test_pointer_argument_bits.py
 python3 tools/componentizer/idioms/test_scaled_nonzero_guards.py
+python3 tools/componentizer/idioms/test_guarded_integer_roundtrips.py
+python3 tools/componentizer/idioms/test_pointer_identities.py
+python3 tools/componentizer/idioms/test_pointer_induction.py
 ```
+
+The completed original copy/fill batch is reproducible with:
+
+```sh
+python3 experiments/p-asm-files/run-weights.py --pilot memory \
+  --memory-alignment 256 --pointer-state --diagnose-native-lift \
+  --lifter .build/p-asm-files/lift-immediate \
+  --object .build/u-endstate-kernel/arch/x86/lib/memcpy_64.o \
+  --set-object .build/u-endstate-kernel/arch/x86/lib/memset_64.o \
+  --canonical /workspaces/canonical/20261006-2d3e88d9f \
+  --test-image .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage \
+  --build .build/p-asm-memory-narrow-count \
+  --results results/p-asm-memory-narrow-count-20261007
+```
+
+Both native and eBPF fixtures use actual aligned allocations. The data globals
+retain their BTF linkage so libbpf selects a page-aligned mmapable map; the C++
+allocation observer records the actual flags and rejects a missing allocation
+guarantee for the requested alignment. This catches the observed static-map
+allocation bug without changing the assembly body. The batch compares 512
+copy and 512 fill cases, full buffers and return values, and separately loads
+the BPF program in the original canonical guest. See [STATUS.md](STATUS.md)
+for its scope, retained negative controls and closure remeasurement.
 
 The original local fill entry is isolated by `--memory-set-only`. Both request
 tags test it on the same 512-seed input series, retaining every destination and
