@@ -38,6 +38,32 @@ cannot establish an exhaustive closure or a switching proof. The full subsystem
 experiment still requires the compiled scheduler, wait/restart and publication
 dependencies.
 
+The [file-assembly frontier](../../experiments/m2-busybox-set/FILE-ASSEMBLY.md)
+joins all 497 original-image missing-IR names with P-ASM's pinned-image
+decoding and assembled-source attribution. Of the pipe envelope's 145
+unavailable names, 134 are Linux mutable static-call entries and eleven have
+matching assembled object sources. The original image-wide split is 374
+static-call entries, 66 assembled-source matches, two IR aliases with bodies,
+54 decoded but unattributed extents and one missing sized extent. These are
+source/byte observations, not compiled bodies, exhaustive targets or admissions;
+the missing-body barriers and the exact-closure uncertainty remain.
+
+A source static-call binding is a code reference even when ordinary calls
+compile to directly patched instructions. Discovery must include its source
+key/target state, every permitted compiled target, caller site and source
+updater. Register/unregister pairs alone cannot enumerate mutable bindings.
+An updater outside the closed/drained update set could republish an old
+target after the switch; an old frame could also call a newly patched target
+and tear its whole-call epoch. The affected updaters and callers therefore
+belong to the publication/drain obligations, or their outstanding source
+updates must be parked with their source ordering and progress preserved.
+Patching follows drain; rollback restores bindings from the post-drain
+checkpoint, retaining source progress and notifications. Boot-time jump bytes
+and an expected private counter cannot exclude scheduler, user-copy fault or
+runtime-selected targets. This requires compiled discovery/publication and
+independent handover, with no per-call lookup or switch counter. It is not an
+implemented static-call lowering or a KVM switching result.
+
 ## Measured source operations for runtime duties (2026-10-07)
 
 [SWITCHING-CLOSURES.md](../../experiments/m2-busybox-set/SWITCHING-CLOSURES.md)

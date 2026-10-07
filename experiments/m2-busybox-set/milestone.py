@@ -232,7 +232,7 @@ def measure(candidate, census, structure, outcomes, proofs=(), targets=None, ass
             'entry_frontiers': frontiers, 'structural_hubs': hubs}
 
 
-def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
+def markdown(rows, manifest, raw, confirmed=0, denominator=21462, file_assembly=None):
     available = [r for r in rows if r['configured']]
     envelope_size = lambda r: len(r['assembly_dependency_expansion']['members']) if r.get('assembly_dependency_expansion') is not None else r['known_callback_envelope_functions']
     smallest = min([r for r in available if r.get('milestone_boundary')], key=lambda r: (envelope_size(r), r['known_direct_functions']))
@@ -320,6 +320,13 @@ def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
         lines.append(f"| {r['name']} | {', '.join(r['unavailable'][:20])} | {', '.join(r['indirect_functions'][:20])} | {len(r['assembly_functions'])} |")
     lines += ['',
         'The [known inline-owner census](INLINE-OWNERS.md) adds positive containing-function obligations when replacing inlined source implementations. It is partial original-IR attribution, not additional callees, admitted bodies, live frames or measured calls. Candidate counts remain unchanged; later compiler inlining needs retained lineage too.', '',
+        'The supplementary [file-assembly frontier](FILE-ASSEMBLY.md) attributes unavailable image bodies without granting compilation or admission credit. Linux mutable static-call entries require exhaustive compiled targets and source updater/publication semantics; their initial decoded jumps do not resolve runtime target sets.', '']
+    if file_assembly is not None:
+        from file_assembly_frontier import candidate_table
+        lines += ['## File-assembly attribution of unavailable names', '',
+                  candidate_table(file_assembly['candidates']), '',
+                  'Counts use the supplementary MC dependency envelopes. Categories partition unavailable names, not all blocking functions. A matching assembled object is still uncompiled/unadmitted in these candidate contexts. None of these measurements removes a structural barrier or establishes a complete closure.', '']
+    lines += [
         f"Raw: `results/{raw.name}.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.", '']
     return '\n'.join(lines)
 
@@ -333,6 +340,8 @@ def main():
     parser.add_argument('--reuse-assembly', action='store_true')
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--closure-outcomes', type=Path, default=Path(__file__).with_name('closure-outcomes.json'))
+    parser.add_argument('--file-assembly-census', type=Path,
+                        help='optional structured P-ASM census; attribution only, no admission credit')
     args = parser.parse_args()
     raw = args.out.resolve(); raw.mkdir(parents=True, exist_ok=True)
     manifest, _ = selection()
@@ -373,7 +382,14 @@ def main():
     qualified=admitted_closures({r['function']:r for r in census['call_graph']},proofs)
     rows = [measure(c, census, structure, outcomes, proofs, targets, assembly) for c in CANDIDATES]
     (raw/'milestone.json').write_text(json.dumps(rows,indent=2)+'\n')
-    report = markdown(rows, manifest, raw, sum(n in qualified for n in census['image_functions']), len(census['image_functions']))
+    file_assembly=None
+    if args.file_assembly_census:
+        from file_assembly_frontier import measure as measure_file_assembly
+        payload=args.file_assembly_census.read_bytes()
+        file_assembly=measure_file_assembly(census,json.loads(payload),rows)
+        (raw/'assembly-census.json').write_bytes(payload)
+        (raw/'file-assembly-frontier.json').write_text(json.dumps(file_assembly,indent=2)+'\n')
+    report = markdown(rows, manifest, raw, sum(n in qualified for n in census['image_functions']), len(census['image_functions']), file_assembly)
     (raw/'MILESTONE.md').write_text(report)
     if args.publish:
         Path(__file__).with_name('MILESTONE.md').write_text(report)

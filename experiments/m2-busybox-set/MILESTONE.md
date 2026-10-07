@@ -269,4 +269,21 @@ API/debug-scope classifications come from IDIOMS.md's C++ census. Scheduling and
 
 The [known inline-owner census](INLINE-OWNERS.md) adds positive containing-function obligations when replacing inlined source implementations. It is partial original-IR attribution, not additional callees, admitted bodies, live frames or measured calls. Candidate counts remain unchanged; later compiler inlining needs retained lineage too.
 
-Raw: `results/m2-bitmap-arrays-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
+The supplementary [file-assembly frontier](FILE-ASSEMBLY.md) attributes unavailable image bodies without granting compilation or admission credit. Linux mutable static-call entries require exhaustive compiled targets and source updater/publication semantics; their initial decoded jumps do not resolve runtime target sets.
+
+## File-assembly attribution of unavailable names
+
+| Candidate | MC envelope names | Unavailable | Static-call entries | Matched object sources | IR aliases | Decoded, source unresolved | No extent | Outside image set |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| pipes | 3066 | 145 | 134 | 11 | 0 | 0 | 0 | 0 |
+| ramfs file operations | 2686 | 150 | 139 | 11 | 0 | 0 | 0 | 0 |
+| tmpfs file operations | 2637 | 145 | 133 | 12 | 0 | 0 | 0 | 0 |
+| tty line discipline + console write | 3207 | 144 | 133 | 11 | 0 | 0 | 0 | 0 |
+| ramfs construction + lifecycle | 3149 | 152 | 141 | 11 | 0 | 0 | 0 | 0 |
+| tmpfs construction + lifecycle | 3192 | 147 | 135 | 12 | 0 | 0 | 0 | 0 |
+| tty + console construction + lifecycle | 4173 | 145 | 134 | 11 | 0 | 0 | 0 | 0 |
+| eventfd | N/A: disabled | — | — | — | — | — | — | — |
+
+Counts use the supplementary MC dependency envelopes. Categories partition unavailable names, not all blocking functions. A matching assembled object is still uncompiled/unadmitted in these candidate contexts. None of these measurements removes a structural barrier or establishes a complete closure.
+
+Raw: `results/m2-file-assembly-frontier-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
