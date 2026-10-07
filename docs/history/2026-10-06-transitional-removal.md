@@ -545,6 +545,9 @@ Inventory before removal, 2026-10-07:
 - `tools/component-gen/elf_audit.py` — Orphaned retired generator/admission library: produces code through Python with regex inspection of IR and a synthetic ELF/map/tool identity contract; current code production and type analysis are C++ LLVM/libbpf.
 - `tools/componentizer/plan/x86_report_round.py` — Orphaned report for the deleted partial-import/native-entry codegen round; retains the takeover metric and cannot supply complete-closure evidence. Current closure accounting stays in lane M2.
 - `tools/componentizer/FOREIGN_HANDLES.md` — Advertises the deleted opaque native-handle lowering, arena compatibility and native network effect route; archive the report instead of presenting it as a current compiler interface.
+- `tools/componentizer/indirect/README.md` — Documents deleted native identity/import dispatch, ABI packaging and arena runtime fallbacks; archive the historical report and describe only retained assembly/stack diagnostics.
+- `tools/componentizer/compose/README.md: native boundary and arena workflow` — Sends unresolved linked declarations into a deleted native-import boundary; replace that recipe with complete compiled-closure requirements.
+- `tools/componentizer/BTF-TYPES.md: native import and FENTRY argument contracts` — Describes deleted native exports and native-caller admission as consumers of type recovery; retain source/BTF recovery and ordinary compiled-call typing, which grant no pointer trust or ownership.
 
 The generic compiled-component publication, type/layout compatibility,
 epochs, migration, rollback and single-instruction KOperations stay. These
