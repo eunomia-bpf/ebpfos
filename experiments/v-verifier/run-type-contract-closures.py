@@ -55,6 +55,14 @@ def main():
         '-std=c++17', HERE / 'closure_asm_pass.cpp', *flags('--ldflags', '--system-libs',
         '--libs', 'core', 'passes', 'mc', 'mcparser', 'x86'), '-Wl,-z,defs',
         '-o', build / 'closure_asm.so'])
+    command('build-sections', ['clang++-18', '-O2', '-shared', '-fPIC',
+        *flags('--cxxflags'), '-std=c++17', ROOT / 'tools/componentizer/sections/pass.cpp',
+        *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
+        '-Wl,-z,defs', '-o', build / 'sections.so'])
+    command('build-assembly-dependencies', ['clang++-18', '-O2', *flags('--cxxflags'),
+        '-std=c++17', ROOT / 'tools/componentizer/idioms/assembly_calls.cpp',
+        *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader', 'mc', 'mcparser', 'x86'),
+        '-o', build / 'assembly-calls'])
     command('extract-source', ['llvm-extract-18', '--recursive',
         *('--func=' + name for name in roots), *('--glob=' + name for name in globals_),
         canonical / 'linked-ir.bc', '-o', out / 'extracted.bc'])
@@ -64,8 +72,22 @@ def main():
         '--btf', canonical / 'vmlinux.btf', '--header', out / 'types.h',
         *(v for name in types for v in ('--type', name))])
     command('original-ir', ['llvm-dis-18', out / 'closure.bc', '-o', out / 'closure.ll'])
+    # Collect assembly edges before section interpretation/CPU specialization.
+    # An alternative's callee is a source dependency even when it is absent
+    # from LLVM's ordinary C call graph. This inventory is conservative when
+    # an operand template cannot be completely decoded.
+    command('assembly-dependencies', [build / 'assembly-calls', out / 'closure.bc',
+        out / 'assembly-dependencies.json'])
+    # The production section pass already interprets .smp_locks metadata.
+    # Running MC directly on the source incorrectly rejected otherwise
+    # supported LOCK CMPXCHG instructions with their boot-time patch records.
+    # No feature vector is supplied: unresolved alternatives/faults remain.
+    command('interpret-sections', ['opt-18', '-load-pass-plugin', build / 'sections.so',
+        '-passes=u-section-conventions,verify', out / 'closure.bc',
+        '-o', out / 'sections.bc'])
+    command('section-ir', ['llvm-dis-18', out / 'sections.bc', '-o', out / 'sections.ll'])
     lowered = command('lower-mc', ['opt-18', '-load-pass-plugin', build / 'closure_asm.so',
-        '-passes=v-closure-asm,verify', out / 'closure.bc', '-o', out / 'closure-bpf.bc'], True)
+        '-passes=v-closure-asm,verify', out / 'sections.bc', '-o', out / 'closure-bpf.bc'], True)
     # Native code generation is diagnostic only. It exposes assembly callees
     # that LLVM's C-level call graph does not contain; it is never executed.
     command('native-codegen', ['clang-18', '-O2', '-c', out / 'closure.bc',
@@ -92,15 +114,25 @@ def main():
     command('source-revision', ['git', 'rev-parse', 'HEAD'])
     for source in (Path(__file__), HERE / 'closure_tool.cpp', HERE / 'closure_asm_pass.cpp',
                    ROOT / 'tools/componentizer/plan/asm_lifter.h',
-                   ROOT / 'tools/componentizer/plan/mc_bit_update.h'):
+                   ROOT / 'tools/componentizer/plan/mc_bit_update.h',
+                   ROOT / 'tools/componentizer/sections/pass.cpp',
+                   ROOT / 'tools/componentizer/idioms/assembly_calls.cpp'):
         shutil.copy2(source, out / source.name)
     missing = [line.split()[-1] for line in (out / 'native-external-symbols.log').read_text().splitlines()
                if line.split()]
     after_loops = ([line.split()[-1] for line in (out / 'native-loops-external-symbols.log').read_text().splitlines()
                     if line.split()] if args.fixture == 'user-memory' else missing)
+    assembly = json.loads((out / 'assembly-dependencies.json').read_text())
+    edges = sorted({(site['function'], transfer['symbol'])
+        for site in assembly['inline_sites']
+        for kind in ('calls', 'branches') for transfer in site[kind]
+        if transfer['symbol'] and not transfer['local_label'] and not transfer['temporary_symbol']})
+    unsupported = (out / 'lower-mc.log').read_text().count('CLOSURE_ASM_UNSUPPORTED function=')
     (out / 'summary.json').write_text(json.dumps({
         'roots': roots, 'llvm_selection_completed': True, 'mc_lowering_completed': lowered == 0,
         'external_machine_symbols': missing, 'external_symbols_after_intrinsic_loops': after_loops,
+        'original_assembly_edges': [{'caller': caller, 'callee': callee} for caller, callee in edges],
+        'section_interpretation_completed': True, 'remaining_unsupported_assembly_sites': unsupported,
         'complete_machine_closure_established': False,
         'stock_admission_attempted': False, 'kvm_execution_attempted': False,
         'new_admitted_functions': 0, 'paired_cases': 0,

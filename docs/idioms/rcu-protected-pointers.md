@@ -81,7 +81,14 @@ or executed by this audit.
 
 The [read-side compilation attempt](../../experiments/v-verifier/TYPE-CLOSURE-RCU-READ-SIDE.md)
 selects original enter/read/exit bodies together. All eight unsupported
-assembly sites are now reported, and native code generation confirms live
+assembly sites in the initial attempt are reported, and native code generation confirms live
 scheduler-thunk relocations missing from the IR call graph. This remains a
 compiler failure before admission or KVM execution; no complete RCU pilot
 is claimed.
+
+The retry puts the existing section interpreter before MC. Its source
+`.smp_locks` metadata no longer blocks the supported reference compare-and-swap;
+both the old value and success flag remain. Seven assembly sites still stop
+the complete enter/read/exit group. The original MC dependency census records
+both scheduler-thunk edges. The 600,000 host atomic comparisons are compiler
+diagnostics, not RCU execution or stock-admission evidence.
