@@ -34,3 +34,11 @@ Raw evidence: `results/sc-object-effects-20261007/`: `discovery-final.json`,
 [Compiler argument](../../docs/idioms/function-pointer-calls.md).
 Live runtime publication, saved callable identities across versions,
 object/view ownership, drained epochs and rollback remain unimplemented.
+
+M2's existing closure analysis reports **zero additional barrier exits**
+for this step. The cumulative indirect-call result remains eight: seven
+reach unavailable bodies and one reaches a closed graph awaiting admission.
+The frozen comparison remains 73/21,462 admitted (0.3401%); it does not
+replace the separately advancing shared M2 headline. Raw incremental and
+cumulative measurements are `measurement-step/measurement.json` and
+`measurement-total/measurement.json` in the run above.
