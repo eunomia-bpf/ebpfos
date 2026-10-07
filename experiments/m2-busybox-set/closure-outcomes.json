@@ -1822,6 +1822,70 @@
         "returned_views_dereferenced": false,
         "scope": "Private LOCAL descriptor transitions, pointer identities and original backing bytes; adjusted-view access, other kinds, authority and concurrency unproven."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "__bitmap_complement",
+        "__bitmap_shift_left",
+        "__bitmap_shift_right"
+      ],
+      "admitted_source_functions": [
+        "__bitmap_complement",
+        "__bitmap_shift_left",
+        "__bitmap_shift_right"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__bitmap_complement",
+        "__bitmap_shift_left",
+        "__bitmap_shift_right",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private integer-buffer loops and tail writes; shared authority and arbitrary sizes unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "__bitmap_shift_left",
+        "__bitmap_shift_right",
+        "__bitmap_complement"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "left-then-right",
+        "right-then-left"
+      ],
+      "paired_cases_per_fixture_group": {
+        "left-then-right": 512,
+        "right-then-left": 512
+      },
+      "source_evidence": "results/u-coupled-bounds-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-coupled-shift-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-coupled-shift-round-20261007/canonical-load",
+      "object_sha256": "ff64b4754a8e3c41d608f9b3a533d1752b77190388f12b5a4652ee968edfb2d0",
+      "source_replay": {
+        "original_source_byte_identical": "83726a406806123d92a1d19e738e33b2788525794b650393cdffa6e8a8a555af",
+        "five_write_records_byte_identical": "48ac38b6de41896687a9014e9ee456eeaa6859707083d25ba6a601484e61173a",
+        "fixture_header_byte_identical": "2734a2cf91b3d927cd111bf03cb9b48621f4de5736efcca85404ce572e126b78",
+        "source_and_final_graphs_byte_identical": true,
+        "scope": "Selected source/LLVM pre-contract rule chain and declarations; no translation or arbitrary caller proof."
+      },
+      "numeric_state_review": {
+        "paired_case_rows_reviewed": 1024,
+        "expected_numeric_words_per_case": 34,
+        "state_differences": 0,
+        "distinct_shift_values": 256,
+        "separate_source_cases": 512,
+        "in_place_source_cases": 512,
+        "scope": "Private 256-bit arithmetic, complement/intermediate/final words, original source/spare and guards; no general sizes, authority or concurrency proof."
+      },
+      "execution_verifier": {
+        "source_revision": "e5604910b",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Paired execution uses the separately identified producer image; fresh admission uses saved canonical image, both four-vCPU KVM."
+      }
     }
   ]
 }

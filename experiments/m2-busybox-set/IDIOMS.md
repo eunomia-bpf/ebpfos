@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 67/21,462 configured-image function symbols (0.3122% established; 34 end-state closure admission results supplied).** This is an evidence lower bound, not 21,395 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 70/21,462 configured-image function symbols (0.3262% established; 35 end-state closure admission results supplied).** This is an evidence lower bound, not 21,392 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-shift-rejection-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-coupled-shift-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -34,17 +34,20 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5860 |
+| closed_direct_graph_unverified | 5857 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 67 |
+| closed_direct_graph_admitted | 70 |
 
 ## Completed source closure pilots
 
 - `__anon_vma_interval_tree_augment_rotate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bitmap_and`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bitmap_clear`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__bitmap_complement`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bitmap_or`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bitmap_set`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__bitmap_shift_left`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__bitmap_shift_right`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bitmap_xor`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bpf_dynptr_is_rdonly`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__file_ref_put`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -144,6 +147,7 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `bpf_dynptr_init + bpf_dynptr_set_rdonly + bpf_dynptr_adjust + bpf_dynptr_data (one returned-view access fixture)` | load/returned_view_offset_relation_lost | One source-created private LOCAL descriptor program; pointer identity/transition fixture passes separately. Adjusted returned-byte access is not admitted. Native 2048 cases; no BPF execution. Not four independent source-root failures.; `R0 unbounded memory access, make sure to bounds check any such access` | `results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz` |
 | `__bitmap_shift_left + __bitmap_shift_right + __bitmap_complement (canonical-default fixture)` | load/source_word_loop_allocation_bound | One private three-root fixture; object variant canonical-default. Standard dynamic memset expansion emits all bodies, but source shift-right word read fails stock. Default repeats on execution and canonical images; counted once. Diagnostic no-LSR is a separate rejected object variant. Native 1024 cases, zero BPF cases; no paired differences measured.; `invalid access to map value, value_size=144 off=144 size=8; R7 max value is outside of the allowed memory range` | `results/u-bitmap-shift-closures-20261007.tar.gz` |
 | `__bitmap_shift_left + __bitmap_shift_right + __bitmap_complement (lsr-control fixture)` | load/source_word_loop_allocation_bound | One private three-root fixture; object variant lsr-control. Standard dynamic memset expansion emits all bodies, but source shift-right word read fails stock. Default repeats on execution and canonical images; counted once. Diagnostic no-LSR is a separate rejected object variant. Native 1024 cases, zero BPF cases; no paired differences measured.; `invalid access to map value, value_size=144 off=144 size=8; R2 min value is outside of the allowed memory range` | `results/u-bitmap-shift-closures-20261007.tar.gz` |
+| `__bitmap_shift_left + __bitmap_shift_right + __bitmap_complement (coupled default fixture)` | load/source_word_loop_allocation_bound | One private composed program with coupled exit rewrite and default llc optimization. Admission-only control; no BPF execution. Accepted full-object -disable-lsr variant is a separate caller/object selection, not this failed object.; `invalid access to map value, value_size=144 off=144 size=8; R4 max value is outside of the allowed memory range` | `results/u-coupled-bounds-20261007.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 

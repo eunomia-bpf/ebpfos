@@ -211,6 +211,25 @@
       "native_cases": 0,
       "bpf_cases": 0,
       "fixture_case_scope": "The 1024 native cases are shared by this attempted selection; no-LSR was admission-only."
+    },
+    {
+      "function": "__bitmap_shift_left + __bitmap_shift_right + __bitmap_complement (coupled default fixture)",
+      "functions": [
+        "__bitmap_shift_left",
+        "__bitmap_shift_right",
+        "__bitmap_complement"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "source_word_loop_allocation_bound",
+      "scope": "One private composed program with coupled exit rewrite and default llc optimization. Admission-only control; no BPF execution. Accepted full-object -disable-lsr variant is a separate caller/object selection, not this failed object.",
+      "detail": "invalid access to map value, value_size=144 off=144 size=8; R4 max value is outside of the allowed memory range",
+      "verifier_statistics": "processed 3463 insns (limit 1000000) max_states_per_insn 6 total_states 169 peak_states 146 mark_read 0",
+      "source_evidence": "results/u-coupled-bounds-20261007.tar.gz",
+      "evidence_member": "u-coupled-bounds-20261007/first-canonical",
+      "object_sha256": "11c66a7b953b98433a6d1c24c78a27645d8fc9acc9ab8fb74814f0d041841c6d",
+      "execution_image_sha256": "b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3",
+      "native_cases": 0,
+      "bpf_cases": 0
     }
   ]
 }

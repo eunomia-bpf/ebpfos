@@ -5,6 +5,10 @@ original source bodies in one private fixture; zero are admitted or running
 in that fixture. No generally handled idiom or complete subsystem follows.
 The 34 successful selections/62,528 paired cases remain unchanged.
 
+Later evidence: [COUPLED-SHIFTS.md](COUPLED-SHIFTS.md) joins a newly admitted
+variant with a guarded coupled-exit rewrite and standard no-LSR codegen. The
+counts and failures below remain historical evidence for the earlier variants.
+
 ## Stages and counting
 
 | Object variant | Source bodies emitted | Stock admission | BPF cases | First failure |

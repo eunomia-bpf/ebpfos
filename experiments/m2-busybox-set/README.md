@@ -42,6 +42,10 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
   fixture, two rejected objects and corrected first compiler-stage attribution;
   zero admission or differential-pair credit.
 
+- [COUPLED-SHIFTS.md](COUPLED-SHIFTS.md): three original shift/complement bodies
+  joined with fresh stock admission, independent numeric state review and
+  retained failed object variants; no complete subsystem credited.
+
 ## Tools
 
 C++ LLVM/libbpf analyses in `tools/componentizer/idioms/` inspect original IR
