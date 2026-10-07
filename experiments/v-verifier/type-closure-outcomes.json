@@ -488,6 +488,66 @@
         "tag_bits",
         "byte_base"
       ]
+    },
+    {
+      "compiled_source_functions": [
+        "arch_scale_cpu_capacity"
+      ],
+      "admitted_source_functions": [
+        "arch_scale_cpu_capacity"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "percpu_capacity_driver",
+      "verified_program_functions": [
+        "arch_scale_cpu_capacity",
+        "percpu_capacity_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Closed private read-only leaf; eight owned whole 16-byte source arch_hybrid_cpu_scale instances, complete initialized offset table and pointer slot, all storage indices, source volatile key/payload reads, both input fields and complete 64-bit results. No current-CPU kind, migration exclusion, GS/context state, live Linux storage, concurrent publication or independent public caller proof.",
+      "paired_cases": 2048,
+      "tested_source_functions": [
+        "arch_scale_cpu_capacity"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 2048
+      },
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-percpu-capacity-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-percpu-capacity-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "running_source_functions": [
+        "arch_scale_cpu_capacity"
+      ],
+      "report": "experiments/v-verifier/TYPE-CLOSURE-PERCPU-CAPACITY.md",
+      "native_oracle": "Original Linux x86 source closure, run separately in four-vCPU KVM on identical whole source-layout instances.",
+      "vcpus": 4,
+      "configured_image_members": true,
+      "busybox_traced_members": false,
+      "busybox_traced_functions": [],
+      "busybox_traced_admission_gain": 0,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "default_capacity_results": 1024,
+      "selected_instance_results": 1024,
+      "owned_instance_count": 8,
+      "owned_instance_type": "arch_hybrid_cpu_scale",
+      "owned_instance_size": 16,
+      "owned_fields_observed": [
+        "capacity",
+        "freq_ratio"
+      ],
+      "source_abi_changed": false
     }
   ],
   "pending_identity_joins": [],

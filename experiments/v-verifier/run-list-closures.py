@@ -68,7 +68,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity"), default="lists")
     parser.add_argument("--source-global", action="append", default=[],
                         help="Retain a source storage definition in LLVM extraction")
     parser.add_argument("--btf", type=Path,
@@ -81,6 +81,8 @@ def main():
                         help="Pilot scalar tag facts across proven private read-only calls")
     parser.add_argument("--private-argument-equalities", action="store_true",
                         help="Retain exact SSA pointer equality established by every private caller")
+    parser.add_argument("--private-global-facts", action="store_true",
+                        help="Recover fully initialized constant slots in closed read-only leaves")
     parser.add_argument("--memory-loops", action="store_true",
                         help="Expand dynamic nonvolatile memcpy with LLVM's scalar loop utility")
     parser.add_argument("--image", type=Path,
@@ -123,6 +125,9 @@ def main():
     elif args.fixture == "page-address":
         roots = ["page_address_in_vma"]
         driver, entry, cases = "page_address_driver.c", "page_address_driver", [2048, 0]
+    elif args.fixture == "percpu-capacity":
+        roots = ["arch_scale_cpu_capacity"]
+        driver, entry, cases = "percpu_capacity_driver.c", "percpu_capacity_driver", [2048, 0]
     else:
         roots = ["folio_anon_vma", "folio_mapping"]
         driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
@@ -136,6 +141,8 @@ def main():
         types = ["folio", "anon_vma", "address_space"]
     elif args.fixture == "page-address":
         types = ["folio", "anon_vma", "vm_area_struct"]
+    elif args.fixture == "percpu-capacity":
+        types = ["static_key_false", "arch_hybrid_cpu_scale"]
     elif args.fixture == "record-validation":
         types = ["buffer_data_page", "ring_buffer_event"]
     elif args.fixture == "record-iterator":
@@ -217,6 +224,16 @@ def main():
     command("describe-final-abi", ["opt-18", "-load-pass-plugin", build / "abi_debug.so",
         "-passes=ebpfos-abi-debug,verify", build / "optimized.bc",
         "-o", build / "final.bc"])
+    if args.private_global_facts:
+        command("build-private-global-facts", ["clang++-18", "-O2", "-shared", "-fPIC",
+            *llvm_flags("--cxxflags"), "-std=c++17",
+            ROOT / "tools/componentizer/idioms/private_global_facts.cpp",
+            *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "analysis", "transformutils"),
+            "-Wl,-z,defs", "-o", build / "private_global_facts.so"])
+        shutil.copy2(build / "final.bc", build / "before-private-global-facts.bc")
+        command("recover-private-global-facts", ["opt-18", "-load-pass-plugin",
+            build / "private_global_facts.so", "-passes=ebpfos-private-global-facts,instcombine,dce,verify",
+            build / "before-private-global-facts.bc", "-o", build / "final.bc"])
     if args.private_tag_facts:
         shutil.copy2(build / "final.bc", build / "before-private-tag-facts.bc")
         command("transfer-private-tag-facts", ["opt-18", "-load-pass-plugin",
@@ -276,6 +293,10 @@ def main():
         shutil.copy2(build / "before-private-tag-facts.bc", run / "before-private-tag-facts.bc")
     if args.private_argument_equalities:
         shutil.copy2(build / "equal-arguments.bc", run / "equal-arguments.bc")
+    if args.private_global_facts:
+        for name in ("private_global_facts.so", "before-private-global-facts.bc"):
+            shutil.copy2(build / name, run / name)
+        shutil.copy2(ROOT / "tools/componentizer/idioms/private_global_facts.cpp", run / "private_global_facts.cpp")
     if args.memory_loops:
         for name in ("before-memory-loops.bc", "memory_loops.so"):
             shutil.copy2(build / name, run / name)
@@ -303,7 +324,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address"):
+        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -374,7 +395,7 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address"),
+                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity"),
                                         "unsigned32" if args.fixture in ("events", "tagged") else "boolean")
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

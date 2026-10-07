@@ -31,7 +31,8 @@ An alternative is a compiled owner returning an ordinary bounded instance
 capability after proving the CPU selection and lifetime in the same closure.
 This can cover scalar CPU-local state without claiming `MEM_PERCPU`.
 An array layout alone proves neither CPU identity nor migration exclusion;
-this alternative has no completed context pilot yet.
+the explicit-index read-only subset has the scoped pilot below. Current-CPU
+context and migration exclusion still have no completed pilot.
 
 ## Compiler and runtime responsibilities
 
@@ -104,3 +105,31 @@ address-referenced functions; those conservative dependency totals are
 not four small completed callee closures. This is source evidence only:
 no CPU-selection export, `MEM_PERCPU` producer, KVM admission or new per-CPU
 pilot is established.
+
+
+## Closed explicit-index read-only pilot
+
+The [capacity closure](../../experiments/v-verifier/TYPE-CLOSURE-PERCPU-CAPACITY.md)
+selects the complete original `arch_scale_cpu_capacity` leaf. Its pointer slot
+is ordinary `.bss`; the pointee has the source `percpu` tag and is a whole
+16-byte `arch_hybrid_cpu_scale`, with capacity and frequency-ratio fields.
+The driver constructs eight whole instances from saved source BTF, sets
+all eight offsets to their actual stride, and retains the same pointer slot.
+
+The opt-in C++ `ebpfos-private-global-facts` rule proves every cell's actual
+constant reaching store before every closed private call. It enumerates all
+writers and rejects escapes, volatile/atomic slot observations, unknown
+aliases, conflicting values and missing initialization. A complete affine
+table becomes the same scalar offset only after every actual index is proved
+nonnegative, within the positive pointer-index range and valid for the table.
+A pointer slot becomes its real stored capability; pointer-width
+addition becomes a non-inbounds byte GEP on it. No check, index mask or
+trusted selection wrapper is added. The source key and capacity READ_ONCE
+loads, branch and full return remain; BTF describes the unchanged source ABI.
+
+The proof is of explicit selection in an owned region. It adds no L1 service
+and creates no `MEM_PERCPU` kind. The initial scalar-field-only fixture is
+superseded by the whole-object fixture and excluded from the final totals.
+Current-CPU/GS contexts, preemption, migration, public caller contracts,
+shared publication, writes and the source owner/allocator remain unfinished.
+The related original setter's two-field writes require a separate closure.

@@ -129,8 +129,8 @@ post-states, zero differences**. This uses a real 96-byte private source tail
 and 64-byte persistent output; the 64-byte source control rejects. The
 validator `rb_validate_buffer` remains rejected at cursor alignment. This
 proves neither general record validation nor Linux linked-list traversal.
-Across V's type pilots there are **16 distinct configured-image source functions,
-eight BusyBox-traced functions and 29,504 paired cases**. M2 joined the tagged pair
+Across V's type pilots there are **17 distinct configured-image source functions,
+eight BusyBox-traced functions and 31,552 paired cases**. M2 joined the tagged pair
 after replaying the archived C++ extractor against pinned IR and raw BTF; the
 new record closure uses pinned raw BTF directly and its source/body/execution
 join succeeds. The changed ELF is not re-pinned. These scoped closures do not
@@ -170,6 +170,20 @@ the head-page equality and a complete bounded tagged producer; the compiler
 retains its real decoded base under the source tag condition. Exact-object
 canonical admission and source/BTF/body/execution joining succeed. Files are
 absent; tail pages, independent public decoding, RCU/refcount protocols and
-concurrent MM lifetime remain open. V totals **16 configured-image source
+concurrent MM lifetime remain open. At that step V totaled **16 configured-image source
 functions, eight BusyBox-traced functions and 29,504 paired cases**. This adds
 zero traced coverage and does not resolve the earlier tree failures.
+
+
+The [explicit CPU-instance closure](../../experiments/v-verifier/TYPE-CLOSURE-PERCPU-CAPACITY.md)
+adds `arch_scale_cpu_capacity`: **one new admitted/running source function,
+2,048 paired returns and forty-word states, zero differences**. The final
+fixture owns eight whole source-BTF objects and observes both fields and all
+offsets. C++ proves all pointer/table stores and valid actual indices; the
+source's volatile loads, branch and original prototype remain. Exact-object
+canonical admission and the source/BTF/body/execution join succeed. This is
+one scoped read-only explicit-index pilot, not a current-CPU/context,
+`MEM_PERCPU`, source-setter or concurrency proof. Superseded scalar-view
+fixtures are excluded. V totals **17 configured-image admitted/running source
+functions, eight BusyBox-traced functions and 31,552 paired cases**. RCU and
+user copies remain zero; more complete per-CPU pilots remain unfinished.

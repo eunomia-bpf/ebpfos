@@ -1,5 +1,48 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: explicit CPU-instance capacity (2026-10-07)
+
+The complete original `arch_scale_cpu_capacity` leaf passes in a closed
+explicit-index context: **one new admitted/running configured-image source
+function, 2,048 paired returns and forty-word states, zero differences**.
+Both execution guests have four vCPUs; the exact object passes canonical
+stock admission with both bodies retained, and M2's evidence join succeeds.
+[Report and source-layout correction](TYPE-CLOSURE-PERCPU-CAPACITY.md).
+
+An opt-in generic C++ rule carries an actual initialized pointer-slot
+capability and a fully initialized affine offset table. Every closed caller
+must establish all cell values and a valid index; unknown writers, aliases,
+escapes and missing initialization remain excluded. The original volatile
+key/payload loads, branch, source ABI and full return remain. Host diagnostics
+compare 3,328 observations and ten excluded controls, zero differences.
+Self-stored address escapes and narrow signed indices are excluded;
+the final compiler re-emits the
+byte-identical object admitted and exercised in KVM.
+
+The final driver owns eight whole 16-byte source-BTF objects, both fields
+and the proper stride. Earlier scalar-field-only runs are superseded
+and excluded from the totals. The related source setter is not admitted;
+its two-field writes require a separate closure. Current-CPU/GS contexts,
+migration, `MEM_PERCPU` production, live Linux storage, shared publication
+and independent public contracts remain unproved. This adds zero traced
+coverage; RCU and user-copy still have no completed closure pilot.
+
+| Type idiom | Design written | Admitted source functions | Running |
+| --- | --- | ---: | ---: |
+| Lists/container/record | Yes | 5 | 5 |
+| Per-CPU, scoped explicit-index reads | Yes | 1 | 1 |
+| RCU | Yes | 0 | 0 |
+| User copies | Yes | 0 | 0 |
+| Tagged pointers | Yes | 3 | 3 |
+| Unions/bitfields; flag/callable predicates | Yes | 8 | 8 |
+
+**End counts: 17 distinct V accepted/running configured-image functions,
+eight BusyBox-traced functions, 31,552 paired cases. Final selected closure
+classes (a)/(b)/(c): 0/0/0; corrected whole-object baseline: 1/0/0.**
+Superseded scalar-view diagnostics are excluded. Earlier failed pilots
+remain; no full cohort recount or all-eBPF boot is claimed.
+
+
 ## End state: head-page decoded mapping (2026-10-07)
 
 The complete original `page_address_in_vma` body now passes in a private
