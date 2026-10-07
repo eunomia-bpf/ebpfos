@@ -106,6 +106,12 @@ component evolution in Theseus
 LUCOS already updated **Linux code and data** on Xen using programmer-supplied
 state transfers and trapping writes to synchronize old/new representations
 ([VEE 2006, §§3–4](https://agassiz.cs.umn.edu/Paper/chen.haibo.vee06.pdf)).
+Bento already live-upgraded safe Rust filesystems inside Linux. Its framework
+paused new calls, drained operations through a per-call read/write lock, and
+passed filesystem-defined state between versions
+([FAST 2021, §3.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
+Safe subsystem replacement in Linux is therefore a precedent; compiling the
+original Linux C closure automatically is the proposed distinction.
 Linux's Live Update Orchestrator also preserves selected resources across a
 whole-kernel kexec through explicit handlers
 ([kernel documentation, accessed 2026](https://docs.kernel.org/core-api/liveupdate.html)).
@@ -154,6 +160,10 @@ KUP reported **3 s total downtime**, preserving **32 GB of memcached data**
 across Linux **3.17-rc7 → 4.1**
 ([USENIX ATC 2016, abstract](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
 This is a whole-kernel application-preservation result, not a subsystem-switch cost.
+Bento reported **about 15 ms of filesystem unavailability** when adding
+provenance tracking, in create/delete and ten-thread synced-write tests
+([FAST 2021, §5.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
+This is a framework-specific filesystem upgrade, not an unchanged-source result.
 An upstream pipe improvement reported **14.62 s → 1.70 s elapsed time** and
 **11.25 million → 1.21 million context switches** for a 64-process token-passing
 test ([Linux commit report, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
@@ -538,6 +548,9 @@ controls and function-level report filtering
 ([kernel documentation, accessed 2026, “Selective analysis” and “DebugFS interface”](https://docs.kernel.org/dev-tools/kcsan.html)).
 Runtime diagnostic selection is therefore also a precedent; filtering reports
 is distinct from replacing and retiring the instrumented implementation.
+Bento also added provenance tracking by live-upgrading its safe Rust filesystem
+([FAST 2021, §§3.4, 5.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
+Installing a diagnostic implementation with language safety is also prior work.
 The incremental opportunity is to admit an instrumented Linux implementation
 under the original function's authority, then retire its code and effects under
 the same switching contract. Internal-state/branch instrumentation and on-demand
