@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Bounded per-function extraction for the whole-image measurement.
+#include "../debug_linkage.h"
+#include "../static_calls/binding.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IR/DebugInfo.h"
+#include "llvm/IR/GlobalAlias.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/CommandLine.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/SourceMgr.h"
+#include "llvm/Transforms/IPO/GlobalDCE.h"
+#include "llvm/Transforms/IPO/StripSymbols.h"
+#include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/ValueMapper.h"
+#include <set>
+using namespace llvm;
+static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
+static cl::opt<unsigned> Shard("shard", cl::init(0)), Shards("shards", cl::init(1));
+static cl::opt<unsigned> Limit("limit", cl::init(0));
+static cl::opt<bool> Inventory("inventory", cl::init(false));
+static cl::opt<bool> Prepare("prepare", cl::init(false));
+
+class References : public ValueMaterializer {
+  Module &unit;
+public:
+  SmallVector<std::pair<GlobalVariable *, GlobalVariable *>, 16> globals;
+  explicit References(Module &m) : unit(m) {}
+  Value *materialize(Value *value) override {
+    if (auto *f = dyn_cast<Function>(value)) {
+      auto *copy = Function::Create(f->getFunctionType(), GlobalValue::ExternalLinkage,
+          f->getAddressSpace(), f->getName(), &unit);
+      copy->copyAttributesFrom(f); copy->setLinkage(GlobalValue::ExternalLinkage);
+      copy->setComdat(nullptr); copy->setSection("");
+      return copy;
+    }
+    if (auto *g = dyn_cast<GlobalVariable>(value)) {
+      auto *copy = new GlobalVariable(unit, g->getValueType(), g->isConstant(),
+          g->isDeclaration() ? GlobalValue::ExternalLinkage : GlobalValue::InternalLinkage,
+          nullptr, g->getName(), nullptr, g->getThreadLocalMode(), g->getAddressSpace());
+      copy->copyAttributesFrom(g); copy->setComdat(nullptr);
+      copy->setLinkage(g->isDeclaration() ? GlobalValue::ExternalLinkage : GlobalValue::InternalLinkage);
+      if (g->hasInitializer()) globals.emplace_back(g, copy);
+      return copy;
+    }
+    if (auto *a = dyn_cast<GlobalAlias>(value)) {
+      // Function aliases are canonicalized before cloning; data aliases remain
+      // genuine unresolved symbols for the existing component linker to bind.
+      return new GlobalVariable(unit, a->getValueType(), false,
+          GlobalValue::ExternalLinkage, nullptr, a->getName(), nullptr,
+          GlobalVariable::NotThreadLocal, a->getAddressSpace());
+    }
+    return nullptr;
+  }
+};
+
+int main(int argc, char **argv) {
+  cl::ParseCommandLineOptions(argc, argv);
+  if (!Shards || Shard >= Shards) return 2;
+  LLVMContext context; SMDiagnostic error;
+  auto source = parseIRFile(Input, error, context);
+  if (!source) { error.print(argv[0], errs()); return 1; }
+  // LTO compile units retain hundreds of thousands of unrelated type nodes.
+  // Drop only debug inventories; types reachable from signatures, source
+  // variables, locations and live globals remain intact.
+  if (auto *units = source->getNamedMetadata("llvm.dbg.cu"))
+    for (MDNode *node : units->operands()) if (auto *cu = dyn_cast<DICompileUnit>(node)) {
+      cu->replaceEnumTypes(nullptr); cu->replaceRetainedTypes(nullptr);
+      cu->replaceGlobalVariables(nullptr); cu->replaceImportedEntities(nullptr);
+      cu->replaceMacros(nullptr);
+    }
+  SmallVector<GlobalAlias *, 16> aliases;
+  for (GlobalAlias &a : source->aliases()) if (isa<Function>(a.getAliaseeObject())) aliases.push_back(&a);
+  for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }
+  std::error_code ec = sys::fs::create_directories(Out);
+  if (Prepare) {
+    source->setModuleInlineAsm("");
+    raw_fd_ostream stream(Out + "/linked.bc", ec);
+    if (ec) return 1;
+    WriteBitcodeToFile(*source, stream); return 0;
+  }
+  raw_fd_ostream manifest(Out + "/functions-" + std::to_string(Shard) + ".tsv", ec);
+  if (ec) { errs() << ec.message(); return 1; }
+  manifest << "id\tfunction\tcallees\tindirect\tassembly\n";
+  unsigned id = 0;
+  for (Function &root : *source) {
+    if (root.isDeclaration() || root.isIntrinsic()) continue;
+    unsigned index = id++;
+    if ((Limit && index >= Limit) || index % Shards != Shard) continue;
+    std::set<std::string> calls; unsigned indirect = 0, assembly = 0;
+    for (Instruction &i : instructions(root)) if (auto *c = dyn_cast<CallBase>(&i)) {
+      if (c->isInlineAsm()) { ++assembly; continue; }
+      auto *f = dyn_cast<Function>(c->getCalledOperand()->stripPointerCastsAndAliases());
+      if (f && !f->isIntrinsic()) calls.insert(f->getName().str());
+      else if (!f) ++indirect;
+      if (auto *binding = c->getMetadata("ebpfos.binding")) {
+        for (auto *target : ebpfos::bindingTargets(*binding)) calls.insert(target->getName().str());
+        if (!ebpfos::bindingComplete(*binding)) ++indirect;
+      }
+    }
+    manifest << index << '\t' << root.getName() << '\t';
+    bool first = true;
+    for (auto &name : calls) { if (!first) manifest << ','; manifest << name; first = false; }
+    manifest << '\t' << indirect << '\t' << assembly << '\n'; manifest.flush();
+    if (Inventory) continue;
+    auto unit = std::make_unique<Module>(source->getModuleIdentifier(), context);
+    unit->setDataLayout(source->getDataLayout()); unit->setTargetTriple(source->getTargetTriple());
+    unit->setSourceFileName(source->getSourceFileName());
+    if (auto *flags = source->getModuleFlagsMetadata())
+      for (MDNode *node : flags->operands()) unit->getOrInsertNamedMetadata("llvm.module.flags")->addOperand(node);
+    ValueToValueMapTy mapping; References references(*unit);
+    auto *copy = cast<Function>(references.materialize(&root)); mapping[&root] = copy;
+    auto dest = copy->arg_begin();
+    for (const Argument &arg : root.args()) { dest->setName(arg.getName()); mapping[&arg] = &*dest++; }
+    SmallVector<ReturnInst *, 8> returns;
+    CloneFunctionInto(copy, &root, mapping, CloneFunctionChangeType::DifferentModule,
+        returns, "", nullptr, nullptr, &references);
+    for (size_t n = 0; n < references.globals.size(); ++n) {
+      auto [original, global] = references.globals[n];
+      global->setInitializer(cast<Constant>(MapValue(original->getInitializer(), mapping, RF_None, nullptr, &references)));
+      SmallVector<MDNode *, 2> debug; original->getMetadata(LLVMContext::MD_dbg, debug);
+      for (MDNode *node : debug) global->addMetadata(LLVMContext::MD_dbg,
+          *MapMetadata(node, mapping, RF_None, nullptr, &references));
+    }
+    copy->removeFnAttr(Attribute::AlwaysInline); copy->addFnAttr(Attribute::NoInline);
+    ebpfos::normalizeDebugLinkage(*copy);
+    ModuleAnalysisManager analyses;
+    // GlobalDCE itself needs no registered analyses.
+    GlobalDCEPass().run(*unit, analyses);
+    StripDeadDebugInfoPass().run(*unit, analyses);
+    if (verifyModule(*unit, &errs())) return 1;
+    raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);
+    if (ec) return 1;
+    WriteBitcodeToFile(*unit, stream); stream.close();
+    outs() << index << '\n'; outs().flush();
+  }
+}

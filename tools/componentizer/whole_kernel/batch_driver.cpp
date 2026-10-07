@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Never executed: a stock-load test entry that makes a compiled global reachable.
+// The verifier checks its body independently using the emitted BTF prototype.
+#include "../btf_image.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/CommandLine.h"
+#include "llvm/Support/SourceMgr.h"
+using namespace llvm;
+static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
+static cl::opt<std::string> Entry("entry", cl::Required), Btf("btf", cl::Required);
+static cl::opt<bool> Inspect("inspect", cl::init(false));
+int main(int argc, char **argv) {
+  cl::ParseCommandLineOptions(argc, argv);
+  LLVMContext c; SMDiagnostic diagnostic;
+  auto m = parseIRFile(Input, diagnostic, c);
+  if (!m) { diagnostic.print(argv[0], errs()); return 1; }
+  if (Inspect) {
+    for (Function &f : *m) if (!f.isIntrinsic())
+      outs() << (f.isDeclaration() ? "U" : "T") << '\t' << f.getName() << '\n';
+    for (GlobalVariable &g : m->globals()) if (g.isDeclaration()) outs() << "D\t" << g.getName() << '\n';
+    return 0;
+  }
+  auto *root = m->getFunction(Entry);
+  if (!root || root->isDeclaration()) { errs() << "missing compiled root\n"; return 1; }
+  ebpfos::BTF btf(Btf.c_str());
+  if (!btf.data) { errs() << btf.error; return 1; }
+  auto records = btf.find(BTF_KIND_FUNC, Entry);
+  const btf_type *prototype = records.size() == 1 ? btf.type(btf.type(records[0])->type) : nullptr;
+  if (prototype && btf_vlen(prototype) != root->arg_size()) prototype = nullptr;
+  auto *entry = Function::Create(FunctionType::get(Type::getInt32Ty(c), {PointerType::get(c, 0)}, false),
+      GlobalValue::ExternalLinkage, "__wk_load_test", *m);
+  entry->setSection("syscall");
+  IRBuilder<> builder(BasicBlock::Create(c, "entry", entry));
+  SmallVector<Value *, 8> args;
+  for (Argument &arg : root->args()) {
+    Type *type = arg.getType();
+    if (type->isPointerTy()) {
+      int64_t size = -1;
+      if (prototype) {
+        auto *p = btf.type(btf.strip(btf_params(prototype)[arg.getArgNo()].type));
+        if (p && btf_is_ptr(p)) size = btf__resolve_size(btf.data, p->type);
+      }
+      // Retained source debug types cover LTO-local signatures that have no
+      // image FUNC record. This supplies storage size, never a pointer tag.
+      if (size <= 0 && root->getSubprogram() && root->getSubprogram()->getType()) {
+        auto types = root->getSubprogram()->getType()->getTypeArray();
+        if (types.size() == root->arg_size() + 1) {
+          auto *d = dyn_cast_or_null<DIType>(types[arg.getArgNo() + 1]);
+          while (auto *derived = dyn_cast_or_null<DIDerivedType>(d)) {
+            if (derived->getTag() == dwarf::DW_TAG_pointer_type) {
+              auto *base = derived->getBaseType();
+              if (base && base->getSizeInBits()) size = (base->getSizeInBits() + 7) / 8;
+              break;
+            }
+            d = derived->getBaseType();
+          }
+        }
+      }
+      // A void/incomplete pointee still reaches the stock prototype diagnostic.
+      if (size <= 0) size = 1;
+      auto *storage = ArrayType::get(Type::getInt8Ty(c), size);
+      auto *global = new GlobalVariable(*m, storage, false, GlobalValue::InternalLinkage,
+          ConstantAggregateZero::get(storage), "__wk_arg_" + std::to_string(arg.getArgNo()));
+      global->setAlignment(Align(8));
+      args.push_back(builder.CreatePointerCast(global, type));
+    } else if (type->isIntegerTy()) args.push_back(ConstantInt::get(type, 0));
+    else { errs() << "load test cannot construct aggregate/vector argument\n"; return 1; }
+  }
+  auto *call = builder.CreateCall(root, args); call->setCallingConv(root->getCallingConv());
+  builder.CreateRet(builder.getInt32(0));
+  auto *licenseType = ArrayType::get(builder.getInt8Ty(), 4);
+  auto *license = new GlobalVariable(*m, licenseType, true, GlobalValue::ExternalLinkage,
+      ConstantDataArray::getString(c, "GPL"), "__wk_license");
+  license->setSection("license");
+  DIBuilder debug(*m, true);
+  auto *file = debug.createFile("whole-image-load-test", ".");
+  auto *unit = debug.createCompileUnit(dwarf::DW_LANG_C, file, "WK measurement", true, "", 0);
+  auto *i32 = debug.createBasicType("int", 32, dwarf::DW_ATE_signed);
+  auto *ptr = debug.createPointerType(nullptr, 64);
+  auto *signature = debug.createSubroutineType(debug.getOrCreateTypeArray({i32, ptr}));
+  auto *scope = debug.createFunction(file, entry->getName(), entry->getName(), file, 1, signature,
+      1, DINode::FlagPrototyped, DISubprogram::SPFlagDefinition);
+  scope->replaceUnit(unit); entry->setSubprogram(scope);
+  debug.createParameterVariable(scope, "ctx", 1, file, 1, ptr, true);
+  for (Instruction &i : entry->getEntryBlock()) i.setDebugLoc(DILocation::get(c, 1, 0, scope));
+  debug.finalize();
+  if (verifyModule(*m, &errs())) return 1;
+  std::error_code ec; raw_fd_ostream out(Out, ec);
+  if (ec) return 1;
+  WriteBitcodeToFile(*m, out);
+}

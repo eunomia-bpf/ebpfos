@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Observed batch hazards: closure propagation, diagnostic attribution, extraction."""
+import argparse
+import gzip
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from report import complete_functions
+from run import verifier_failure, classify
+import run
+
+
+class Results(unittest.TestCase):
+    def test_cycles_external_edges_and_indirect(self):
+        graph = {n: dict(callees=c, indirect=i) for n,c,i in [
+            ('leaf','',0), ('a','b,leaf',0), ('b','a',0), ('missing','outside',0),
+            ('unknown','leaf',1), ('upstream','unknown',0), ('caller','rejected',0), ('rejected','',0)]}
+        rows = [dict(function=n, admitted=n!='rejected') for n in graph]
+        self.assertEqual(complete_functions(rows, graph), {'leaf','a','b'})
+        rows = [r for r in rows if r['function']!='leaf']
+        self.assertEqual(complete_functions(rows, graph), set())
+
+    def test_first_failure_precedes_statistics(self):
+        raw = "Validating f() func#1...\n8: (79) r2 = *(u64 *)(r1 +0)\nR2 invalid mem access 'scalar'\nprocessed 10 insns (limit 1000000)\n"
+        failure, instruction = verifier_failure(raw)
+        self.assertEqual(instruction, 8)
+        self.assertEqual(classify(failure), 'pointer_provenance')
+        self.assertEqual(verifier_failure('R1 type=scalar expected=fp\n')[0], 'R1 type=scalar expected=fp')
+
+
+def extraction(tool):
+    with tempfile.TemporaryDirectory(prefix='wk-extract-') as tmp:
+        tmp = Path(tmp)
+        source = tmp/'source.c'
+        source.write_text('''struct item { long value; }; long shared = 11;
+__attribute__((noinline)) long leaf(struct item *p, long n) { return p->value + n + shared; }
+extern long alias(struct item *, long) __attribute__((alias("leaf")));
+long caller(struct item *p) { return alias(p, 7); }
+long unrelated(long x) { return x * 2; }
+''')
+        subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',source,'-o',tmp/'source.bc'],check=True)
+        subprocess.run([tool,'--input',tmp/'source.bc','--out',tmp/'units'],check=True,stdout=subprocess.DEVNULL)
+        table = (tmp/'units/functions-0.tsv').read_text()
+        assert 'caller\tleaf\t' in table, table
+        for unit in (tmp/'units').glob('*.bc'):
+            symbols = subprocess.check_output(['llvm-nm-18',unit],text=True)
+            assert sum(' T ' in line for line in symbols.splitlines()) == 1, symbols
+            assert unit.stat().st_size < 100000, unit.stat().st_size
+        text = subprocess.check_output(['llvm-dis-18',tmp/'units/0.bc','-o','-'],text=True)
+        assert 'i64 11' in text and 'noinline' in text
+        assert '!DISubroutineType' in text and 'DW_TAG_pointer_type' in text
+        # Standalone diagnostics retain original initialized data; actual
+        # multi-function loads use the existing linker on one shared source.
+        subprocess.run(['opt-18','-passes=verify',tmp/'units/0.bc','-disable-output'],check=True)
+
+
+def guest_controls(build, out):
+    """Real admission/rejection controls; no program execution claim."""
+    build = build.resolve(); out = out.resolve(); out.mkdir(parents=True, exist_ok=True)
+    work = build/'controls'; work.mkdir(exist_ok=True)
+    source = work/'controls.c'
+    source.write_text('''struct wk_item { long value; };
+__attribute__((noinline)) long wk_good(struct wk_item *p, long n) { return p ? p->value + n : 0; }
+__attribute__((noinline)) long wk_bad(struct wk_item *p) { return p ? p[1].value : 0; }
+extern long wk_missing_source(long);
+__attribute__((noinline)) long wk_open(long n) { return wk_missing_source(n) + 1; }
+''')
+    subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',source,'-o',work/'source.bc'],check=True)
+    subprocess.run([build/'units','--input',work/'source.bc','--out',work/'units'],check=True,stdout=subprocess.DEVNULL)
+    for index, name in enumerate(['wk_good','wk_bad','wk_open']):
+        folder = work/str(index); folder.mkdir(exist_ok=True)
+        subprocess.run([build/'driver','--input',work/'units'/f'{index}.bc','--entry',name,
+            '--btf',run.CANONICAL/'vmlinux.btf','--out',folder/'driver.bc'],check=True)
+        subprocess.run(['opt-18','-load-pass-plugin='+str(build/'assembly.so'),
+            '-load-pass-plugin='+str(build/'abi.so'),'-passes=p-x86-lower,ebpfos-abi-debug,verify',
+            folder/'driver.bc','-o',folder/'final.bc'],check=True,stdout=subprocess.DEVNULL,env=run.environment())
+        subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',folder/'final.bc','-o',folder/'test.o'],check=True)
+        run.packed(out/'load-objects'/f'{index}.o.gz',(folder/'test.o').read_bytes())
+    measured = run.guest(build,out,[0,1,2],999,4)
+    assert measured[0]['rc'] == 0 and measured[0]['global_functions'] > 1, measured[0]
+    assert measured[1]['rc'] != 0 and 'invalid' in measured[1]['verifier_log'], measured[1]
+    assert measured[2]['rc'] != 0 and 'wk_missing_source' in measured[2]['libbpf_log'], measured[2]
+    run.packed(out/'controls.json.gz',json.dumps(measured).encode())
+    print('Canonical KVM controls: global admission, pointee bounds rejection, unresolved callee rejection.')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(); parser.add_argument('--units',type=Path,required=True)
+    parser.add_argument('--guest-build',type=Path); parser.add_argument('--out',type=Path)
+    args = parser.parse_args(); extraction(args.units.resolve())
+    if args.guest_build:
+        if not args.out: parser.error('--out required with --guest-build')
+        guest_controls(args.guest_build,args.out)
+    unittest.main(argv=['test_batch.py'])

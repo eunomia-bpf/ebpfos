@@ -1,0 +1,67 @@
+# Whole-image compiler batch
+
+Run from the repository:
+
+```sh
+python3 experiments/wk-whole-kernel/run.py --watch
+```
+
+The default uses every CPU. Four persistent C++ readers extract referenced
+IR into bounded units; compiler processes use all cores. Up to four canonical
+KVM guests load batches, using all cores between them. `--jobs N` controls
+parallelism; `--limit N` is a diagnostic prefix that never publishes a
+whole-image headline. `--batch-size N` changes only guest packing.
+
+Inputs stay at `/workspaces/canonical/20261006-2d3e88d9f/`; the runner does not
+use the changed persistent `vmlinux`. It records the actual LLVM version,
+compiler binaries and saved IR/BTF/image. Canonical inputs are never copied.
+Derived IR is temporary under `.build/wk-whole-kernel/`; source units,
+objects, compiler output, load diagnostics and guest output are compressed
+under `results/wk-<UTC>/`. Successful runs remove their temporary build.
+
+Each original IR body is compiled independently as an external global BPF
+function with the existing section, assembly, memory, loop, pointer and BTF
+passes. Compiler-generated helpers are separate dependencies, excluded from
+the 20,965 denominator. The original M2 census supplies idiom candidates;
+they are observations, not claims that a failure has that cause.
+
+The stock load interface requires callee bodies, not just BTF prototypes.
+For closed compiled graphs the existing component linker assembles actual
+source bodies and shared data before loading. It keeps helpers static when
+their effects require caller context. Open graphs receive a real single-unit
+load attempt with unresolved symbols: the resulting libbpf/link error is
+recorded separately from a stock-verifier rejection. No stand-in callee body
+or native Linux implementation is installed. Thus the current batch cannot
+provide prototype-only independent admission for callers with rejected or
+unavailable callees. This limitation is explicit in STATUS.
+
+The C++ load-test entry calls the real global root using zero scalar values
+and test storage sized from its saved BTF or retained source debug signature.
+The entry is never executed. The stock verifier checks the global body on its
+own with BTF argument types; storage values do not specialize its arguments.
+No pointer tags or privileges are invented. A successful load establishes
+admission in this program context, not execution or source equivalence.
+
+`per-function.jsonl.gz` records codegen success/failure and stage, global
+function instruction count, load result, the first terminating verifier
+diagnostic and instruction, error class, candidate idioms and closure-complete.
+Instruction count is null if codegen failed. `load_instructions` includes the
+test entry and linked helpers. Closure-complete is a fixed point over current
+admissions with every external or unresolved indirect edge blocking it;
+historical fixture admissions are not mixed in.
+
+`--watch` finishes the current full run, then reruns if compiler sources or
+batch orchestration changed. Reports include the admission delta from the
+preceding full run. Compiler pass wiring is in `PLUGINS` and `stages()` in
+`run.py`; owner lanes can add their established generic pass there. New idiom
+fixes and their differential evidence belong to those lanes.
+
+Batch regression checks:
+
+```sh
+python3 experiments/wk-whole-kernel/test_batch.py --units PATH_TO_BUILT_UNITS
+```
+
+They cover loss of alias edges, extraction of the wrong body, retained source
+data and parameter debug types, first-error attribution and closure cycles
+with rejected, missing and indirect dependencies. They are host diagnostics.

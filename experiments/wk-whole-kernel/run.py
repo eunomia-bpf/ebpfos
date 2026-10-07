@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""Whole-image compilation and stock-KVM admission; Python only orchestrates."""
+import argparse
+import base64
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import csv
+from datetime import datetime, timezone
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tarfile
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+TOOLS = ROOT / 'tools/componentizer'
+CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
+TOTAL = 20965
+PLUGINS = [
+    ('bindings', 'static_calls/pass.cpp', 'core analysis passes transformutils'),
+    ('sections', 'sections/pass.cpp', 'core analysis passes mc mcparser x86'),
+    ('clamp', 'idioms/user_pointer_clamp.cpp', 'core passes mc mcparser x86'),
+    ('fences', 'idioms/hardware_fences.cpp', 'core passes mc mcparser x86'),
+    ('assembly', 'plan/x86_ir_pass.cpp', 'core analysis passes mc mcparser x86 transformutils'),
+    ('memory', 'idioms/memory_loops.cpp', 'core analysis passes transformutils'),
+    ('bounds', 'idioms/coupled_bounds.cpp', 'core analysis passes'),
+    ('cttz', 'whole_kernel/lower_cttz.cpp', 'core passes'),
+    ('types', 'btf_type_pass.cpp', 'core analysis passes'),
+    ('abi', 'abi_debug_pass.cpp', 'core passes'),
+    ('subprograms', 'component_link/subprograms.cpp', 'core analysis passes transformutils ipo'),
+    ('returns', 'source_return_types.cpp', 'core passes'),
+    ('induction', 'idioms/pointer_induction.cpp', 'core analysis passes'),
+    ('loop-counts', 'idioms/constant_loop_counts.cpp', 'core analysis passes transformutils'),
+    ('offsets', 'idioms/constant_pointer_offsets.cpp', 'core analysis passes'),
+    ('scaled', 'idioms/scaled_nonzero_guards.cpp', 'core analysis passes'),
+    ('rounded', 'idioms/rounded_indices.cpp', 'core analysis passes'),
+    ('identities', 'idioms/pointer_identities.cpp', 'core analysis passes'),
+    ('roundtrips', 'idioms/guarded_integer_roundtrips.cpp', 'core analysis passes'),
+]
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda: stream.read(1 << 20), b''): h.update(block)
+    return h.hexdigest()
+
+
+def source_key():
+    h = hashlib.sha256()
+    for p in sorted(TOOLS.rglob('*')):
+        if p.suffix in {'.cpp', '.h'}:
+            h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
+    for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
+    return h.hexdigest()
+
+
+def packed(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, 'wb', compresslevel=6) as stream: stream.write(data)
+
+
+def invoke(argv, log, env=None, timeout=180):
+    argv = list(map(str, argv))
+    try:
+        p = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           env=env, timeout=timeout)
+        output, rc = p.stdout, p.returncode
+    except subprocess.TimeoutExpired as e:
+        output, rc = (e.stdout or b'') + b'\nBATCH_TIMEOUT\n', 124
+    packed(log, (json.dumps({'argv': argv, 'rc': rc}) + '\n').encode() + output)
+    return rc, output.decode(errors='replace')
+
+
+def flags(libs):
+    return shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
+        '--system-libs', '--libs', *libs.split()], text=True))
+
+
+def build_all(build, run, jobs):
+    library = CANONICAL / 'libbpf-current-cc0b.a'
+    includes = ['-I', ROOT/'kernel/tools/lib', '-I', ROOT/'kernel/tools/include']
+    def build_one(name, source, libs, plugin=False, static=False):
+        argv = ['clang++-18', '-O2', *(flags(libs) if libs else []), '-std=c++17', *includes]
+        if plugin: argv += ['-shared', '-fPIC', '-Wl,-z,defs']
+        if static: argv += ['-static']
+        argv += [source]
+        argv += ['-l:libbpf.so.1'] if plugin else [library]
+        argv += ['-lelf', '-lz', '-lzstd', '-o', build/name]
+        rc, text = invoke(argv, run/'build'/f'{name}.gz', timeout=600)
+        if rc: raise RuntimeError(f'build {name}: {text[-2000:]}')
+    tasks = [(n+'.so', TOOLS/s, libs, True, False) for n, s, libs in PLUGINS]
+    tasks += [
+        ('units', TOOLS/'whole_kernel/batch_units.cpp', 'core irreader bitwriter transformutils ipo', False, False),
+        ('driver', TOOLS/'whole_kernel/batch_driver.cpp', 'core irreader bitwriter', False, False),
+        ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
+        ('linker', TOOLS/'component_link/link.cpp', 'core irreader bitwriter transformutils ipo linker passes', False, False),
+    ]
+    # The existing linker includes the ownership BTF implementation separately.
+    tasks = [t for t in tasks if t[0] != 'linker']
+    with ThreadPoolExecutor(max_workers=min(jobs, 4)) as pool:
+        futures = [pool.submit(build_one, *t) for t in tasks]
+        for f in as_completed(futures): f.result()
+    argv = ['clang++-18', '-O2', *flags('core irreader bitwriter transformutils ipo linker passes'),
+        '-std=c++17', *includes, TOOLS/'component_link/link.cpp', ROOT/'tools/ownership/btf_model.cpp',
+        library, '-lelf', '-lz', '-lzstd', '-o', build/'linker']
+    rc, text = invoke(argv, run/'build/linker.gz', timeout=600)
+    if rc: raise RuntimeError(text[-2000:])
+
+
+def environment():
+    return dict(os.environ, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
+                EBPFOS_TYPE_BTF=str(CANONICAL/'vmlinux.btf'),
+                P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
+
+
+def stages(build, source, work):
+    early = ['sections', 'clamp', 'fences']
+    return [
+        ('idioms', early, 'u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
+        ('assembly', ['assembly'], 'p-x86-lower,verify'),
+        ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'induction', 'loop-counts', 'offsets', 'scaled', 'rounded', 'identities', 'roundtrips'],
+            'ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,'
+            'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts),ebpfos-rounded-indices,verify'),
+        ('types', ['types', 'abi', 'subprograms', 'fences'], 'ebpfos-bpf-fences,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-component-subprograms,verify'),
+    ]
+
+
+def lower(build, source, work, logdir):
+    current = source
+    for stage, plugins, passes in stages(build, source, work):
+        output = work/(stage+'.bc')
+        rc, text = invoke(['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
+            '-passes='+passes, current, '-o', output], logdir/(stage+'.gz'), environment())
+        if rc: return stage, text, None
+        current = output
+    output = work/'program.o'
+    rc, text = invoke(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', current,
+        '-o', output], logdir/'codegen.gz')
+    return ('codegen', text, None) if rc else ('compiled', '', output)
+
+
+def instruction_count(obj, function):
+    symbols = subprocess.check_output(['llvm-readelf-18', '--symbols', '--wide', obj], text=True)
+    for line in symbols.splitlines():
+        fields = line.split()
+        if len(fields) >= 8 and fields[3] == 'FUNC' and fields[-1] == function:
+            return int(fields[2]) // 8
+    return None
+
+
+def message(text):
+    lines = text.splitlines()
+    for line in lines:
+        if re.search(r'LLVM ERROR:|error:|BATCH_TIMEOUT|Cannot select|unsupported|too many args', line, re.I):
+            return line.strip()[:1000]
+    return next((l.strip()[:1000] for l in reversed(lines) if l.strip()), '')
+
+
+def compile_all(build, run, prepared, inventory, jobs, limit):
+    rows = {}; lock = threading.Lock()
+    work = build/'source-units'; work.mkdir(exist_ok=True)
+    names = {int(r['id']): r['function'] for r in inventory}
+    def compile_one(index):
+        folder = work/str(index); folder.mkdir(exist_ok=True)
+        logdir = run/'compile'/str(index)
+        try:
+            stage, text, obj = lower(build, work/f'{index}.bc', folder, logdir)
+            row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
+                       compiler_message=message(text), instructions=None, admitted=False, verification='pending')
+            if obj:
+                row['instructions'] = instruction_count(obj, names[index])
+                packed(run/'objects'/f'{index}.o.gz', obj.read_bytes())
+                packed(run/'units'/f'{index}.bc.gz', (folder/'types.bc').read_bytes())
+            with lock:
+                rows[index] = row
+                if len(rows) % 100 == 0: print(f'compiled attempts {len(rows)}/{len(inventory)}; emitted {sum(r["compiled"] for r in rows.values())}', flush=True)
+            packed(run/'rows'/f'{index}.json.gz', json.dumps(row).encode())
+        finally:
+            (work/f'{index}.bc').unlink(missing_ok=True); shutil.rmtree(folder)
+    # Four image readers retain the IR in memory; all cores run independent
+    # compiler invocations. The pipe provides extraction back pressure.
+    shards = min(4, jobs)
+    semaphore = threading.Semaphore(jobs * 2)
+    with ThreadPoolExecutor(max_workers=jobs) as compilers:
+        futures = []
+        def shard(index):
+            argv = [build/'units', '--input', prepared, '--out', work, '--shard', str(index), '--shards', str(shards)]
+            if limit: argv += ['--limit', str(limit)]
+            with (work/f'extract-{index}.log').open('wb') as log:
+                p = subprocess.Popen(list(map(str, argv)), stdout=subprocess.PIPE, stderr=log, text=True)
+                for line in p.stdout:
+                    semaphore.acquire()
+                    f = compilers.submit(compile_one, int(line.strip()))
+                    f.add_done_callback(lambda _: semaphore.release())
+                    with lock: futures.append(f)
+                rc = p.wait()
+            packed(run/'extraction'/f'{index}.gz', (work/f'extract-{index}.log').read_bytes())
+            (work/f'extract-{index}.log').unlink()
+            if rc: raise RuntimeError(f'extractor shard {index} exited {rc}')
+        with ThreadPoolExecutor(max_workers=shards) as extractors:
+            for f in as_completed([extractors.submit(shard, i) for i in range(shards)]): f.result()
+        for f in as_completed(futures): f.result()
+    return rows
+
+
+def reachable(root, graph):
+    pending = [root]; seen = set(); external = set(); indirect = False
+    while pending:
+        name = pending.pop()
+        if name in seen: continue
+        if name not in graph: external.add(name); continue
+        seen.add(name); row = graph[name]; indirect |= bool(int(row['indirect']))
+        pending.extend(filter(None, row['callees'].split(',')))
+    return seen, external, indirect
+
+
+def assemble_all(build, run, prepared, inventory, rows, jobs):
+    graph = {r['function']: r for r in inventory}; ids = {r['function']: int(r['id']) for r in inventory}
+    out = build/'loads'; out.mkdir(exist_ok=True)
+    def assemble(index):
+        row = rows[index]
+        if not row['compiled']:
+            row['verification'] = 'not_compiled'; return
+        members, externals, indirect = reachable(row['function'], graph)
+        missing = sorted(n for n in members if not rows[ids[n]]['compiled'])
+        if missing or externals or indirect:
+            row['closure_blocker'] = 'uncompiled_callee' if missing else 'unavailable_body' if externals else 'unresolved_indirect_call'
+        folder = out/str(index); folder.mkdir(exist_ok=True)
+        logs = run/'link'/str(index)
+        memberfile = folder/'members'; memberfile.write_text('\n'.join(sorted(members))+'\n')
+        if row.get('closure_blocker'):
+            # Try the real unit as emitted, with ordinary unresolved symbols.
+            # Libbpf's actual link rejection is measured in KVM, never relabeled
+            # as a stock-verifier rejection or replaced by a generated callee.
+            (folder/'source.bc').write_bytes(gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes()))
+            rc, text = 0, ''
+        else:
+            rc, text = invoke([build/'linker', '--input', prepared, '--members', memberfile,
+                '--entry', row['function'], '--out', folder/'source.bc', '--graph', folder/'graph.tsv'], logs/'source.gz')
+        if not rc:
+            # All source members are global except helpers the existing compiler
+            # keeps static. The driver only supplies test storage; never runs.
+            rc, text = invoke([build/'driver', '--input', folder/'source.bc', '--entry', row['function'],
+                '--btf', CANONICAL/'vmlinux.btf', '--out', folder/'driver.bc'], logs/'driver.gz')
+        if rc:
+            row.update(verification='link_failure', verifier_class='component_link', verifier_message=message(text))
+        else:
+            if row.get('closure_blocker'):
+                obj = folder/'program.o'
+                rc, text = invoke(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', folder/'driver.bc', '-o', obj], logs/'codegen.gz')
+                stage = 'codegen'
+                if rc: obj = None
+            else: stage, text, obj = lower(build, folder/'driver.bc', folder, logs)
+            if obj:
+                packed(run/'load-objects'/f'{index}.o.gz', obj.read_bytes())
+                row['verification'] = 'ready'
+            else: row.update(verification='link_failure', verifier_class='linked_'+stage, verifier_message=message(text))
+        shutil.rmtree(folder)
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for f in as_completed([pool.submit(assemble, i) for i in rows]): f.result()
+    return [i for i, r in rows.items() if r['verification'] == 'ready']
+
+
+def guest(build, run, indices, number, cpus):
+    folder = build/f'guest-{number}'; fs = folder/'fs'; fs.mkdir(parents=True, exist_ok=True)
+    for name in ['bin', 'proc', 'dev', 'sys', 'objects', 'output']: (fs/name).mkdir(exist_ok=True)
+    shutil.copyfile('/bin/busybox', fs/'bin/busybox'); (fs/'bin/busybox').chmod(0o755)
+    shutil.copyfile(build/'loader', fs/'loader'); (fs/'loader').chmod(0o755)
+    for index in indices:
+        (fs/'objects'/f'{index}.o').write_bytes(gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes()))
+    (fs/'ids').write_text('\n'.join(map(str, indices))+'\n')
+    (fs/'one').write_text('''#!/bin/busybox sh
+/loader /objects/$1.o /output/$1 > /output/$1.libbpf 2>&1
+'''); (fs/'one').chmod(0o755)
+    (fs/'init').write_text(f'''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox uname -a
+echo WK_CPUS=$(/bin/busybox nproc)
+/bin/busybox xargs -P {cpus} -n 1 /one < /ids
+echo WK_RESULTS_BEGIN
+/bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64
+echo WK_RESULTS_END
+echo WK_COMPLETE
+/bin/busybox poweroff -f
+'''); (fs/'init').chmod(0o755)
+    listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+    cpio = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'], cwd=fs,
+        input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
+    with (folder/'initramfs.gz').open('wb') as stream: stream.write(gzip.compress(cpio, compresslevel=1))
+    argv = ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', str(cpus), '-m', '2048',
+        '-kernel', CANONICAL/'image.bzImage', '-initrd', folder/'initramfs.gz', '-append',
+        'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']
+    serial = folder/'serial.log'
+    with serial.open('wb') as stream:
+        process = subprocess.Popen(list(map(str,argv)), stdout=stream, stderr=subprocess.STDOUT)
+        deadline = time.monotonic()+1800
+        while process.poll() is None and time.monotonic() < deadline:
+            with serial.open('rb') as reader:
+                reader.seek(max(0, serial.stat().st_size-8192)); tail = reader.read()
+            if b'WK_COMPLETE' in tail: break
+            time.sleep(.5)
+        if process.poll() is None:
+            process.terminate()
+            try: process.wait(timeout=10)
+            except subprocess.TimeoutExpired: process.kill(); process.wait()
+    rc = process.returncode; text = serial.read_text(errors='replace')
+    packed(run/'kvm'/f'{number}.serial.gz', (json.dumps({'argv':list(map(str,argv)), 'rc':rc})+'\n').encode()+text.encode())
+    if 'WK_COMPLETE' not in text:
+        shutil.rmtree(folder); raise RuntimeError(f'KVM batch {number} incomplete, rc={rc}')
+    encoded = text.split('WK_RESULTS_BEGIN', 1)[1].split('WK_RESULTS_END', 1)[0]
+    data = base64.b64decode(encoded)
+    (run/'kvm'/f'{number}.tar.gz').write_bytes(data)
+    results = {}
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
+        contents = {m.name.removeprefix('./'): archive.extractfile(m).read() for m in archive if m.isfile()}
+        for index in indices:
+            raw = contents[f'{index}.verifier'].decode(errors='replace')
+            libbpf = contents[f'{index}.libbpf'].decode(errors='replace')
+            row = json.loads(contents[f'{index}.json'])
+            row.update(verifier_log=raw, libbpf_log=libbpf)
+            results[index] = row
+    shutil.rmtree(folder)
+    return results
+
+
+def verify_all(build, run, indices, rows, jobs, batch_size):
+    batches = [indices[i:i+batch_size] for i in range(0, len(indices), batch_size)]
+    guests = min(4, jobs); cpus = max(1, jobs//guests)
+    with ThreadPoolExecutor(max_workers=guests) as pool:
+        futures = [pool.submit(guest, build, run, b, n, cpus) for n, b in enumerate(batches)]
+        for f in as_completed(futures):
+            for index, measured in f.result().items():
+                raw = measured.pop('verifier_log'); libbpf = measured.pop('libbpf_log')
+                row = rows[index]; row.update(measured)
+                row['admitted'] = measured['rc'] == 0 and measured['global_functions'] > 1
+                program_rejected = bool(re.search(r"prog.*(?:BPF program load failed|failed to load|BPF_PROG_LOAD)", libbpf, re.I))
+                row['verification'] = 'admitted' if row['admitted'] else 'verifier_failure' if program_rejected else 'btf_failure' if raw else 'libbpf_failure'
+                row['stock_verifier_attempted'] = program_rejected or row['admitted']
+                failure, instruction = verifier_failure(raw or libbpf)
+                row['verifier_message'] = failure
+                # The last instruction printed before the first terminating
+                # diagnostic is retained alongside the full raw verifier log.
+                row['verifier_instruction'] = instruction
+                row['verifier_class'] = classify(failure)
+            print(f'KVM batch complete; admitted {sum(r["admitted"] for r in rows.values())}', flush=True)
+
+
+def classify(text):
+    for pattern, category in [
+        ('invalid mem access', 'pointer_provenance'), ('invalid access to', 'memory_bounds'),
+        ('unbounded|min value is negative|max value is outside', 'offset_bounds'),
+        ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
+        ('too large|too many|complexity|processed.*limit', 'verifier_limit'),
+        ('arg#|argument|prototype|return type|btf.*func', 'btf_prototype'),
+        ('unreleased|reference|ref_obj', 'ownership'), ('lock', 'lock_state'),
+        ('subprog|call stack|call depth|recursive', 'call_structure'),
+        ('extern|reloc|resolve', 'unresolved_symbol'), ('BTF', 'btf_metadata'),
+        ('stack', 'stack'), ('invalid.*insn|unknown opcode', 'instruction'),
+    ]:
+        if re.search(pattern, text, re.I): return category
+    return 'other'
+
+
+def verifier_failure(text):
+    """Find the terminating diagnostic, before verifier statistics."""
+    lines = text.splitlines()
+    pattern = re.compile(r"invalid mem access|invalid access to|type=.*expected=|invalid bpf_context|"
+        r"not allowed|unsupported|unreleased reference|infinite loop|back-edge|"
+        r"too (?:many|large)|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
+        r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid", re.I)
+    for n, line in enumerate(lines):
+        if pattern.search(line) and not re.match(r'^\s*\d+:', line):
+            preceding = '\n'.join(lines[:n])
+            insns = re.findall(r'^\s*(\d+): \([0-9a-f]+\)', preceding, re.M)
+            return line.strip(), int(insns[-1]) if insns else None
+    return message(text), None
+
+
+def run_once(args):
+    key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
+    build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
+    print(f'run {run}; compiler source {key[:12]}', flush=True)
+    build_all(build, run, args.jobs)
+    identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage', 'p-source-table.tsv']}
+    compiler = {p.name: digest(p) for p in build.iterdir() if p.is_file()}
+    for p in build.iterdir():
+        if p.is_file(): packed(run/'compiler'/(p.name+'.gz'), p.read_bytes())
+    packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities, compiler=compiler,
+        llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip())).encode())
+    # Inventory before compiler-generated binding/dispatch helpers: denominator.
+    rc, text = invoke([build/'units', '--input', CANONICAL/'linked-ir.bc', '--out', build/'original', '--inventory'], run/'inventory.gz')
+    if rc: raise RuntimeError(text)
+    original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
+    if len(original) != TOTAL: raise RuntimeError(f'canonical body count {len(original)}, expected {TOTAL}')
+    prepared = build/'bindings.bc'
+    rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
+        '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify', CANONICAL/'linked-ir.bc', '-o', prepared],
+        run/'bindings.gz', environment(), timeout=1800)
+    if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
+    rc, text = invoke([build/'units', '--input', prepared, '--out', build/'prepared', '--prepare'], run/'prepare.gz')
+    if rc: raise RuntimeError(text)
+    prepared.unlink(); prepared = build/'prepared/linked.bc'
+    rc, text = invoke([build/'units', '--input', prepared, '--out', build/'inventory', '--inventory'], run/'prepared-inventory.gz')
+    if rc: raise RuntimeError(text)
+    inventory = list(csv.DictReader((build/'inventory/functions-0.tsv').open(), delimiter='\t'))
+    if args.limit: inventory = inventory[:args.limit]
+    packed(run/'functions.tsv.gz', (build/'inventory/functions-0.tsv').read_bytes())
+    rows = compile_all(build, run, prepared, inventory, args.jobs, args.limit)
+    indices = assemble_all(build, run, prepared, inventory, rows, args.jobs)
+    print(f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(indices)}', flush=True)
+    verify_all(build, run, indices, rows, args.jobs, args.batch_size)
+    original_names = {r['function'] for r in original}
+    final = [r for r in rows.values() if r['function'] in original_names]
+    packed(run/'per-function.jsonl.gz', ''.join(json.dumps(r, sort_keys=True)+'\n' for r in sorted(final, key=lambda r:r['id'])).encode())
+    from report import publish
+    publish(run, final, inventory, args.limit)
+    print(f'complete {run}', flush=True)
+    shutil.rmtree(build)
+    return key
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--jobs', type=int, default=os.cpu_count())
+    p.add_argument('--batch-size', type=int, default=128)
+    p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
+    p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
+    args = p.parse_args()
+    if args.jobs < 1 or args.batch_size < 1: p.error('positive jobs and batch size required')
+    os.chdir(ROOT)
+    while True:
+        key = run_once(args)
+        if not args.watch: break
+        print('watching for compiler changes', flush=True)
+        while source_key() == key: time.sleep(30)
+        # Reload pass wiring and orchestration changes as well as C++ sources.
+        os.execv(sys.executable, [sys.executable, *sys.argv])
+
+
+if __name__ == '__main__': main()
