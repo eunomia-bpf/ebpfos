@@ -4,7 +4,11 @@
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/Analysis/ValueTracking.h"
+#include "llvm/Analysis/ScalarEvolutionExpressions.h"
+#include "llvm/Passes/PassBuilder.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
@@ -34,6 +38,17 @@ struct Field { std::string name; unsigned type; };
 static std::optional<Field> field(const btf *image, unsigned id,
                                   uint64_t offset, uint64_t width) {
   auto *record=btf__type_by_id(image,strip(image,id));
+  if (record && btf_is_array(record)) {
+    auto *array=btf_array(record);
+    auto size=btf__resolve_size(image,array->type);
+    if (size<=0 || offset/size>=array->nelems || width>uint64_t(size)-offset%size)
+      return std::nullopt;
+    auto element=field(image,array->type,offset%size,width);
+    if (element) return Field{"["+std::to_string(offset/size)+"]"+element->name,element->type};
+    return std::nullopt;
+  }
+  if (record && (btf_is_int(record) || btf_is_enum(record) || btf_is_enum64(record)) &&
+      offset==0 && width==uint64_t(btf__resolve_size(image,id))) return Field{"",id};
   if (!record || !btf_is_struct(record)) return std::nullopt;
   for (unsigned index=0; index<btf_vlen(record); ++index) {
     if (btf_member_bitfield_size(record,index) || btf_member_bit_offset(record,index)%8) continue;
@@ -44,9 +59,10 @@ static std::optional<Field> field(const btf *image, unsigned id,
         width>uint64_t(size)-(offset-start)) continue;
     std::string name=btf__name_by_offset(image,member.name_off);
     auto *type=btf__type_by_id(image,strip(image,member.type));
-    if (type && btf_is_struct(type)) {
+    if (type && (btf_is_struct(type) || btf_is_array(type))) {
       auto nested=field(image,member.type,offset-start,width);
-      if (nested) return Field{name.empty()?nested->name:name+"."+nested->name,nested->type};
+      if (nested) return Field{name.empty()?nested->name:name+
+          (btf_is_array(type)?"":".")+nested->name,nested->type};
     } else if (offset==start && width==uint64_t(size) && type &&
                (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type)))
       return Field{name,member.type};
@@ -69,6 +85,31 @@ static void offsets(const btf *image, unsigned id, FILE *header,
 }
 static void dump(void *context, const char *format, va_list args) {
   vfprintf(static_cast<FILE *>(context),format,args);
+}
+struct Footprint { uint64_t start,step,count,width; };
+static std::optional<Footprint> footprint(Value *pointer, Value *base,
+                                          uint64_t width, ScalarEvolution &evolution) {
+  auto *offset=evolution.getMinusSCEV(evolution.getSCEV(pointer),evolution.getSCEV(base));
+  auto constant=[](const SCEV *value) -> std::optional<uint64_t> {
+    auto *number=dyn_cast<SCEVConstant>(value);
+    if (!number || !number->getAPInt().isSignedIntN(64) || number->getAPInt().isNegative())
+      return std::nullopt;
+    return number->getAPInt().getZExtValue();
+  };
+  if (auto start=constant(offset)) return Footprint{*start,0,1,width};
+  auto *recurrence=dyn_cast<SCEVAddRecExpr>(offset);
+  if (!recurrence || !recurrence->isAffine()) return std::nullopt;
+  auto start=constant(recurrence->getStart());
+  auto step=constant(recurrence->getStepRecurrence(evolution));
+  auto trips=constant(evolution.getBackedgeTakenCount(recurrence->getLoop()));
+  if (!start || !step || !trips || *trips==UINT64_MAX ||
+      (*step && *trips>(UINT64_MAX-*start)/ *step)) return std::nullopt;
+  // The source loop itself establishes the finite set. Reject wraparound;
+  // the stock verifier still checks every execution-time access and bound.
+  auto end=evolution.getUnsignedRange(offset).getUnsignedMax();
+  if (end.getActiveBits()>64 || end.getZExtValue()>*start+*step* *trips)
+    return std::nullopt;
+  return Footprint{*start,*step,*trips+1,width};
 }
 int main(int argc,char **argv) {
   cl::ParseCommandLineOptions(argc,argv);
@@ -94,8 +135,11 @@ int main(int argc,char **argv) {
   };
   std::ofstream report(Report);
   if (!report) report_fatal_error("cannot write field contract");
-  report<<"function\targument\ttype\tfield\toffset\tbytes\tvolatile\tatomic\n";
+  report<<"function\targument\ttype\tfield\toffset\tbytes\tvolatile\tatomic\tstride\tcount\n";
   unsigned definitions=0,writes=0,calls=0;
+  FunctionAnalysisManager analyses;
+  PassBuilder builder;
+  builder.registerFunctionAnalyses(analyses);
   std::map<std::string,std::set<unsigned>> accessedTypes;
   for (Function &function:*module) {
     if (function.isDeclaration()) continue;
@@ -103,19 +147,25 @@ int main(int argc,char **argv) {
     // Normalize the compiled ABI and remove source profiling instrumentation
     // in both test arms. No source instruction is erased or substituted.
     if (!AuditOnly) {
-    function.setCallingConv(CallingConv::C);
-    function.setVisibility(GlobalValue::DefaultVisibility);
-    function.setSection(".text");
-    for (auto name:{"target-cpu","target-features","tune-cpu","fentry-call",
-                   "fentry-record","patchable-function-entry","patchable-function-prefix"})
-      function.removeFnAttr(name);
+      function.setCallingConv(CallingConv::C);
+      function.setVisibility(GlobalValue::DefaultVisibility);
+      function.setSection(".text");
+      for (auto name:{"target-cpu","target-features","tune-cpu","fentry-call",
+                     "fentry-record","patchable-function-entry","patchable-function-prefix"})
+        function.removeFnAttr(name);
     }
     SmallVector<Metadata *,8> authority;
+    SmallVector<Metadata *,8> ranges;
     int id=AuditOnly?-1:unique(BTF_KIND_FUNC,function.getName().str());
     auto *signature=id>0?btf__type_by_id(image,btf__type_by_id(image,id)->type):nullptr;
     for (Instruction &instruction:instructions(function)) {
       if (auto *call=dyn_cast<CallBase>(&instruction)) {
-        if (call->isInlineAsm()) report_fatal_error("closure has an unlifted instruction");
+        if (call->isInlineAsm()) {
+          // Empty templates retain operand/clobber semantics in LLVM/BPF.
+          if (!cast<InlineAsm>(call->getCalledOperand())->getAsmString().empty())
+            report_fatal_error("closure has an unlifted instruction");
+          continue;
+        }
         auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
         if (!callee) report_fatal_error("closure has an unresolved indirect target");
         if (!callee->isIntrinsic()) {
@@ -123,41 +173,90 @@ int main(int argc,char **argv) {
           if (!AuditOnly) call->setCallingConv(CallingConv::C);
           ++calls;
         }
-        if (!AuditOnly && isa<MemIntrinsic>(instruction))
-          report_fatal_error("memory intrinsic needs its own write contract");
+        if (!AuditOnly && call->mayWriteToMemory() && callee->isIntrinsic() &&
+            !isa<MemIntrinsic>(call) && !isa<DbgInfoIntrinsic>(call) &&
+            callee->getIntrinsicID()!=Intrinsic::lifetime_start &&
+            callee->getIntrinsicID()!=Intrinsic::lifetime_end)
+          report_fatal_error("effectful intrinsic needs its own write contract");
       }
       if (AuditOnly) continue;
       auto *store=dyn_cast<StoreInst>(&instruction);
+      auto *memory=dyn_cast<MemIntrinsic>(&instruction);
       if (isa<AtomicRMWInst>(instruction) || isa<AtomicCmpXchgInst>(instruction))
         report_fatal_error("atomic effect needs its own write contract");
-      if (!store) continue;
-      if (!store->getValueOperand()->getType()->isIntegerTy() || store->isAtomic())
+      if (!store && !memory) continue;
+      if (store && (!store->getValueOperand()->getType()->isIntegerTy() || store->isAtomic()))
         report_fatal_error("non-scalar or atomic store needs a separate contract");
-      APInt offset(module->getDataLayout().getIndexSizeInBits(store->getPointerAddressSpace()),0);
-      auto *base=store->getPointerOperand()->stripAndAccumulateConstantOffsets(
-          module->getDataLayout(),offset,true);
+      Value *destination=store?store->getPointerOperand():memory->getDest();
+      uint64_t bytes;
+      if (memory) {
+        auto *length=dyn_cast<ConstantInt>(memory->getLength());
+        if (!length || length->getValue().getActiveBits()>64)
+          report_fatal_error("memory intrinsic needs a constant extent contract");
+        bytes=length->getZExtValue();
+      } else {
+        auto size=module->getDataLayout().getTypeStoreSize(store->getValueOperand()->getType());
+        if (size.isScalable()) report_fatal_error("scalable write needs a separate contract");
+        bytes=size.getFixedValue();
+      }
+      Value *base=getUnderlyingObject(destination);
+      auto &evolution=analyses.getResult<ScalarEvolutionAnalysis>(function);
+      auto extent=footprint(destination,base,bytes,evolution);
+      if (extent && bytes>UINT64_MAX-(extent->start+extent->step*(extent->count-1)))
+        report_fatal_error("write extent wraps the address space");
       auto *argument=dyn_cast<Argument>(base);
-      auto width=module->getDataLayout().getTypeStoreSize(store->getValueOperand()->getType());
+      auto number=[&](uint64_t value){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
+      auto recordRange=[&](StringRef type, StringRef name, uint64_t argumentIndex) {
+        bool isVolatile=store?store->isVolatile():memory->isVolatile();
+        report<<function.getName().str()<<'\t'<<argumentIndex<<'\t'<<type.str()<<'\t'
+              <<name.str()<<'\t'<<extent->start<<'\t'<<bytes<<'\t'<<isVolatile<<"\t0\t"
+              <<extent->step<<'\t'<<extent->count<<'\n';
+        ranges.push_back(MDNode::get(context,{number(argumentIndex),MDString::get(context,type),
+            number(extent->start),number(extent->step),number(extent->count),number(bytes)}));
+        ++writes;
+      };
+      if (auto *allocation=dyn_cast<AllocaInst>(base)) {
+        auto *count=dyn_cast<ConstantInt>(allocation->getArraySize());
+        auto size=module->getDataLayout().getTypeAllocSize(allocation->getAllocatedType());
+        if (!extent || !count || count->getValue().getActiveBits()>64 || size.isScalable() ||
+            (count->getZExtValue() && size.getFixedValue()>UINT64_MAX/count->getZExtValue()))
+          report_fatal_error("stack write has no fixed allocation contract");
+        uint64_t limit=size.getFixedValue()*count->getZExtValue();
+        uint64_t end=extent->start+extent->step*(extent->count-1);
+        if (end>limit || bytes>limit-end) report_fatal_error("stack write exceeds allocation");
+        recordRange("stack","allocation",UINT64_MAX);
+        continue;
+      }
       if (!argument || argument->getParent()!=&function || !signature ||
           !btf_is_func_proto(signature) || btf_vlen(signature)!=function.arg_size() ||
-          !offset.isSignedIntN(64) || offset.isNegative() || width.isScalable())
+          !extent)
         report_fatal_error("write has no exact argument/extent contract");
       auto *pointer=btf__type_by_id(image,strip(image,btf_params(signature)[argument->getArgNo()].type));
       if (!pointer || !btf_is_ptr(pointer)) report_fatal_error("write argument is not a source pointer");
       unsigned typeId=strip(image,pointer->type);
-      auto selected=field(image,typeId,offset.getZExtValue(),width.getFixedValue());
+      auto *sourceType=btf__type_by_id(image,typeId);
+      // A byte buffer has no enclosing record layout. Carry the exact source
+      // footprint; the caller must provide its actual allocation and lifetime.
+      if (sourceType && btf_is_int(sourceType) && btf__resolve_size(image,typeId)==1) {
+        recordRange("bytes","buffer",argument->getArgNo());
+        continue;
+      }
+      if (memory || extent->count!=1) report_fatal_error("write is not an exact scalar BTF field");
+      auto selected=field(image,typeId,extent->start,bytes);
       if (!selected) report_fatal_error("write is not an exact scalar BTF field");
       auto typeName=btf__name_by_offset(image,btf__type_by_id(image,typeId)->name_off);
       accessedTypes[typeName].insert(typeId);
       report<<function.getName().str()<<'\t'<<argument->getArgNo()<<'\t'<<typeName<<'\t'
-            <<selected->name<<'\t'<<offset.getZExtValue()<<'\t'<<width.getFixedValue()<<'\t'
-            <<store->isVolatile()<<'\t'<<store->isAtomic()<<'\n';
-      auto number=[&](uint64_t value){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
+            <<selected->name<<'\t'<<extent->start<<'\t'<<bytes<<'\t'
+            <<store->isVolatile()<<'\t'<<store->isAtomic()<<"\t0\t1\n";
       authority.push_back(MDNode::get(context,{number(argument->getArgNo()),MDString::get(context,typeName),
-          MDString::get(context,selected->name),number(offset.getZExtValue()),number(width.getFixedValue())}));
+          MDString::get(context,selected->name),number(extent->start),number(bytes)}));
       ++writes;
     }
-    if (!AuditOnly) function.setMetadata("ebpfos.source.write.fields",MDNode::get(context,authority));
+    if (!AuditOnly) {
+      function.setMetadata("ebpfos.source.write.fields",MDNode::get(context,authority));
+      function.setMetadata("ebpfos.source.write.ranges",MDNode::get(context,ranges));
+    }
   }
   if (!Header.empty()) {
     FILE *header=fopen(Header.c_str(),"w");

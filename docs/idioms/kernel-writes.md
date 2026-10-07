@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: two complete scalar-write closure pilots pass; general shared-object
+Status: four complete scalar/array/buffer-write closure pilots pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -27,9 +27,22 @@ BTF. It records argument, enclosing type, member, byte offset and width in
 `ebpfos.source.write.fields` and a build report. Layouts come from each
 function's exact BTF prototype, not a first matching record name. It refuses
 ambiguous function names or conflicting accessed layouts, partial/cross-field/
-dynamic stores, pointer publication and atomics;
+unproved dynamic stores, pointer publication and atomics;
 those need their own designs. The report is a source contract, **not** a
 stock-verifier permission grant or an implemented shared-object authority table.
+
+Array elements retain their BTF member and index. For byte-buffer arguments,
+LLVM ScalarEvolution supplies a finite affine source footprint (start, stride,
+count and store width); unknown recurrence counts and wrapping extents are
+refused. A strided footprint does not grant every byte between its endpoints.
+Conditional execution can reduce the set of actual writes. These are source
+analysis facts, not additional permission for the caller's pointer.
+
+Fixed-size local memcpy/memset operations must fit their actual LLVM alloca.
+They remain intrinsics until ordinary backend lowering. Empty assembly keeps
+its LLVM operands and memory clobbers; nonempty unlifted instructions and
+other effectful intrinsics remain explicit failures. The source scrub and
+compiler barrier in the buffer pilot are retained.
 
 The existing component subprogram pass makes LLVM linkage and emitted BTF
 linkage agree, so caller-context verification actually occurs. Its private
@@ -68,14 +81,22 @@ concurrent synchronization nor arbitrary allocation, ownership transfer,
 pointer publication, bitfield read-modify-write, migration or replacement.
 It is not a proof for every possible source calling context.
 
+For the buffer subset, caller-context verification must also establish the
+full allocation extent and the round/loop bounds. The footprint report does
+not bound a source parameter at runtime: the fixture supplies source-valid
+round counts and the stock verifier propagates them through compiled calls.
+Arbitrary loop inputs and shared/escaping buffers remain unproven.
+
 ## Closure pilots — 2026-10-07
 
 | Source function / complete closure | Scalar writes | Admitted | Running |
 | --- | --- | ---: | ---: |
 | `bprm_stack_limits` / singleton | `linux_binprm.argmin` | 1 | 1 |
 | `vm_stat_account` / singleton | `mm_struct.total_vm`, `exec_vm`, `stack_vm`, `data_vm` | 1 | 1 |
+| `chacha_permute` / singleton | All 16 `chacha_state.x` elements | 1 | 1 |
+| `chacha_block_generic` → `chacha_permute` | State counter, 64-byte output; private copy/scrub | 1 | 1 |
 
-Both are real BusyBox-traced cohort functions. One eBPF fixture entry links
+The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two
 compiled calls, zero external source implementations. Two separate four-vCPU
 KVM guests execute the BPF arm and native oracle. **1,024 cases, zero output
@@ -89,10 +110,21 @@ LLVM internalization left its debug linkage global. Applying the retained
 subprogram finalizer fixes the emitted linkage; the pointer checks remain.
 Seven host diagnostics cover the scalar contract and six refusals.
 
+The buffer pilot is a second compiled fixture entry with both original source
+bodies and their direct call: three JIT subprograms, zero external source
+implementations. Separate four-vCPU native/BPF KVM guests compare all 16 state
+words, all 64 output bytes and surrounding guards on **1,024 cases with zero
+differences**. Tested rounds are 8, 12 and 20; cases include zero state words
+and counter wraparound. A repeat of the first two pilots still matches all
+1,024 cases. Sixteen host cases cover scalar/array/range acceptance and
+unsupported writes, including gapped strides, unknown extents and stack overflow.
+
 Source: canonical `20261006-2d3e88d9f`, Linux 7.1.8/LLVM 18.1.3. Test bed:
 post-removal kernel `29b9b93fd`, with `CONFIG_NET=y` for syscall test-run;
 source layouts come from the canonical image, not the test-bed ABI.
 Raw: `results/u-field-closures-20261007/` (initial rejection), `final/`
 (successful final-artifact run). Images and IR stay in `.build/`.
 [Reproducer and limits](../../experiments/u-imports/WRITE-CLOSURES.md).
+[Buffer closure evidence](../../experiments/u-imports/BUFFER-CLOSURES.md)
+is in `results/u-buffer-closures-20261007/`.
 All-eBPF boot, broad rollout and shared-object authority remain untested.

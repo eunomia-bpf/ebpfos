@@ -5,7 +5,13 @@
 #include <stdio.h>
 #include <string.h>
 struct request { unsigned int function,seed; };
-struct answer { int result; unsigned int untouched; unsigned long values[4]; };
+struct answer { int result; unsigned int untouched;
+#ifdef WRITE_BUFFER_DRIVER
+  unsigned int state[16]; unsigned char output[64];
+#else
+  unsigned long values[4];
+#endif
+};
 static char log_buffer[4*1024*1024];
 int main(void) {
   LIBBPF_OPTS(bpf_object_open_opts, options,
@@ -37,8 +43,15 @@ int main(void) {
       }
       unsigned int key=0; struct answer answer;
       if (bpf_map_lookup_elem(bpf_map__fd(answer_map),&key,&answer)) return 1;
-      printf("CASE %u %u %d %u %lu %lu %lu %lu\n",function,seed,answer.result,
-          answer.untouched,answer.values[0],answer.values[1],answer.values[2],answer.values[3]);
+      printf("CASE %u %u %d %u",function,seed,answer.result,answer.untouched);
+#ifdef WRITE_BUFFER_DRIVER
+      for (unsigned int i=0;i<16;++i) printf(" %u",answer.state[i]);
+      for (unsigned int i=0;i<64;++i) printf(" %u",answer.output[i]);
+#else
+      printf(" %lu %lu %lu %lu",
+          answer.values[0],answer.values[1],answer.values[2],answer.values[3]);
+#endif
+      puts("");
     }
   bpf_object__close(object);
   puts("WRITE_EXECUTED functions=2 cases=1024");

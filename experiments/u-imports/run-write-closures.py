@@ -23,12 +23,17 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
+    parser.add_argument('--pilot', choices=('fields','buffers'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
     run.mkdir(parents=True, exist_ok=True)
     build.mkdir(parents=True, exist_ok=True)
     commands = []
+    buffers = args.pilot == 'buffers'
+    functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
+    types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
+    driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
 
     def command(label, argv):
         argv = list(map(str, argv))
@@ -44,28 +49,36 @@ def main():
     includes = ['-I', ROOT / 'kernel/tools/lib', '-I', ROOT / 'kernel/tools/include']
     command('build-contract', ['clang++-18', '-O2', *flags('--cxxflags'), '-std=c++17',
         *includes, ROOT / 'tools/componentizer/idioms/write_contract.cpp',
-        *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader', 'bitwriter'),
+        *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader', 'bitwriter', 'analysis', 'passes'),
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'write-contract'])
-    command('extract', ['llvm-extract-18', '--recursive', '--func=bprm_stack_limits',
-        '--func=vm_stat_account', source / 'linked-ir.bc', '-o', build / 'source.bc'])
+    command('extract', ['llvm-extract-18', '--recursive',
+        *['--func='+function for function in functions], source / 'linked-ir.bc', '-o', build / 'source.bc'])
     command('write-contract', [build / 'write-contract', '--input', build / 'source.bc',
         '--out', build / 'closure.bc', '--report', run / 'writes.tsv', '--btf',
-        source / 'vmlinux', '--header', build / 'types.h', '--type', 'linux_binprm',
-        '--type', 'mm_struct'])
+        source / 'vmlinux', '--header', build / 'types.h',
+        *[item for name in types for item in ('--type',name)]])
     with (run / 'writes.tsv').open() as stream:
         writes = list(csv.DictReader(stream, delimiter='\t'))
-    assert {(r['function'], r['field'], r['bytes']) for r in writes} == {
-        ('bprm_stack_limits', 'argmin', '8'), ('vm_stat_account', 'total_vm', '8'),
-        ('vm_stat_account', 'data_vm', '8'), ('vm_stat_account', 'stack_vm', '8'),
-        ('vm_stat_account', 'exec_vm', '8')}
-    assert next(r for r in writes if r['field'] == 'total_vm')['volatile'] == '1'
+    if buffers:
+        fields = [r for r in writes if r['type']=='chacha_state']
+        assert len(fields)==17 and {r['field'] for r in fields}=={'x['+str(i)+']' for i in range(16)}
+        byte_writes = [r for r in writes if r['type']=='bytes']
+        assert len(byte_writes)==1 and all(byte_writes[0][key]==value for key,value in
+            {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
+        assert len([r for r in writes if r['type']=='stack'])==2
+    else:
+        assert {(r['function'], r['field'], r['bytes']) for r in writes} == {
+            ('bprm_stack_limits', 'argmin', '8'), ('vm_stat_account', 'total_vm', '8'),
+            ('vm_stat_account', 'data_vm', '8'), ('vm_stat_account', 'stack_vm', '8'),
+            ('vm_stat_account', 'exec_vm', '8')}
+        assert next(r for r in writes if r['field'] == 'total_vm')['volatile'] == '1'
     command('build-subprograms', ['clang++-18', '-O2', '-shared', '-fPIC',
         *flags('--cxxflags'), '-std=c++17',
         ROOT / 'tools/componentizer/component_link/subprograms.cpp',
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
     command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar',
-        '-emit-llvm', '-I', build, '-c', HERE / 'write_closure_driver.c',
+        '-emit-llvm', '-I', build, '-c', driver,
         '-o', build / 'driver.bc'])
     command('link', ['llvm-link-18', build / 'closure.bc', build / 'driver.bc',
         '-o', build / 'linked.bc'])
@@ -80,12 +93,13 @@ def main():
         build / 'final.bc', '-o', build / 'closure.o'])
     command('disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
     command('native-driver', ['clang-18', '-O2', '-g', '-fshort-wchar', '-DNATIVE_ORACLE',
-        '-I', build, '-c', HERE / 'write_closure_driver.c', '-o', build / 'oracle-driver.o'])
+        '-I', build, '-c', driver, '-o', build / 'oracle-driver.o'])
     command('native-source', ['clang-18', '-O2', '-c', build / 'closure.bc',
         '-o', build / 'oracle-closure.o'])
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
-    command('loader', ['cc', '-O2', '-static', *includes, HERE / 'write_closure_runner.c',
+    command('loader', ['cc', '-O2', '-static', *(['-DWRITE_BUFFER_DRIVER'] if buffers else []),
+        *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])
     command('kernel-pin', ['git', '-C', ROOT / 'kernel', 'rev-parse', 'HEAD'])
@@ -97,7 +111,7 @@ def main():
                  ROOT / 'tools/componentizer/idioms/write_contract.cpp',
                  ROOT / 'tools/componentizer/component_link/subprograms.h',
                  ROOT / 'tools/componentizer/debug_linkage.h',
-                 HERE / 'write_closure_driver.c', HERE / 'write_closure_runner.c', Path(__file__)):
+                 driver, HERE / 'write_closure_runner.c', Path(__file__)):
         with path.open('rb') as stream:
             identities[str(path)] = hashlib.file_digest(stream, 'sha256').hexdigest()
     (run / 'identities.json').write_text(json.dumps(identities, indent=2) + '\n')
@@ -171,9 +185,10 @@ while true; do /bin/busybox sleep 60; done
     bpf = guest('bpf')
     if len(native) != 1024 or bpf != native:
         raise RuntimeError('field-write closure differential mismatch or missing cases')
-    summary = {'functions': ['bprm_stack_limits', 'vm_stat_account'], 'compiled': 2,
+    summary = {'functions': list(functions), 'pilot': args.pilot, 'compiled': 2,
         'admitted': 2, 'running': 2, 'cases': 1024, 'differences': 0,
-        'external_source_implementations': 0, 'source_scalar_fields': len(writes),
+        'external_source_implementations': 0, 'source_scalar_fields': len([r for r in writes if r['type'] not in ('bytes','stack')]),
+        'source_write_operations': len(writes),
         'scope': 'private source-layout fixtures in caller context; shared-object authority unproven'}
     (run / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)
