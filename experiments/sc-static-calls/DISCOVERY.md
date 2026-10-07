@@ -27,7 +27,7 @@ Unassociated update sites: 2. These remain a global uncertainty rather than bein
 | `parameter_flow` | 310 |
 | `unassociated_update_sites` | 374 |
 
-Every key is listed below. Long candidate lists show the first twelve; every candidate is retained in the raw JSON. Full instruction positions, debug locations, initializers, update operand provenance, direct stores, caller sites and probe registration operands are in `results/sc-registration-effects-20261007/discovery.json`. The pass preserves the module; host controls compare bitcode before/after. This discovery establishes no compiler admission or KVM execution.
+Every key is listed below. Long candidate lists show the first twelve; every candidate is retained in the raw JSON. Full instruction positions, debug locations, initializers, update operand provenance, direct stores, caller sites and probe registration operands are in `results/sc-registration-effects-20261007.tar.gz` (member `sc-registration-effects-20261007/discovery.json`). The pass preserves the module; host controls compare bitcode before/after. This discovery establishes no compiler admission or KVM execution.
 
 | Key | BTF VAR / prototype | Initial | Known candidate functions | Updates (containing functions) | Call sites | Tracepoint / iterator |
 | --- | --- | --- | --- | --- | ---: | --- |

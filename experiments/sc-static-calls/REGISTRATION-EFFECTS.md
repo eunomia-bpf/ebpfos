@@ -39,7 +39,7 @@ An incompatible target is retained as an unresolved dependency and cannot
 be selected. The lowering still emits 374 typed entries and replaces 602
 trampoline calls without reading their bytes.
 
-Raw compiler evidence: `results/sc-registration-effects-20261007/`:
+Raw compiler evidence: `results/sc-registration-effects-20261007.tar.gz` (members under `sc-registration-effects-20261007/`):
 `discovery.json`, `summary.json`, `target-changes.json`, `static-controls.log`,
 `indirect-controls.log`, `static-controls/constant_effect_fixture.json`,
 `static-controls/mutable_effect_fixture.json`, `static-controls/paired.json`,
