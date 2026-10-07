@@ -85,6 +85,8 @@ Scores are conditional on that milestone, not estimates of current readiness.
 Ties favor a clearer BusyBox demonstration.
 Upgrade's N=5 concerns the combined admitted-Linux contract; automatic semantic
 conversion alone has the synthesis precedents in [§1](#1-stateful-subsystem-upgrade-across-linux-versions).
+Immediate logical cutover with concurrent lazy physical migration is also established
+in databases; the score requires the Linux code, alias, authority and retirement contract.
 Specialization's score concerns live admitted code/data evolution, rather than
 offline Kconfig reduction or running an application at kernel privilege.
 Code-only application-constant specialization would score N=1: Linux TCP/IP
@@ -156,6 +158,13 @@ K42 supported lazy layout conversion and interface adapters with explicit state 
 ([USENIX ATC 2007](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/));
 Bento replaced Rust filesystems using filesystem-defined state transfer
 ([FAST 2021](https://www.usenix.org/system/files/fast21-miller.pdf)).
+BullFrog immediately activates a new logical database schema while migrating records
+concurrently and exactly once. Incompatible changes reject subsequent old-schema
+queries; stale physical copies are not concurrently usable replicas. This establishes
+logical cutover with lazy representation changes, without raw kernel aliases or
+running-code retirement
+([SIGMOD 2021, §§2–3](https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf));
+see [RW1's comparison](live-update.md#bullfrog--one-logical-schema-switch-lazy-physical-migration).
 Plugsched extracts and live-replaces the complete native Linux scheduler, rebuilding
 state and inspecting stacks ([ASPLOS 2023, paper abstract](https://www.sigplan.org/OpenTOC/asplos23-3.html)).
 The README describes manually adjusted global boundaries, cautions against arbitrary
@@ -213,6 +222,10 @@ clean empty buffers and wake writers before returning bytes
 Preserve this committed prefix at restart, including work beyond byte delivery.
 Lazy conversion requires exactly-once alias handling and resources compatible with
 non-sleepable/infallible access; untouched objects retain conversion code.
+Any later tagged lazy representation must still expose one logical version to admitted
+accessors. Migration units must cover related objects needed to preserve invariants;
+one object per conversion is not automatically sufficient. A failed first-access
+conversion must preserve a valid published state or use a defined failure contract.
 Cornucopia Reloaded quarantines freed addresses and explicitly handles kernel-hoarded
 user pointers/saved registers
 ([ASPLOS 2024, §§2.2, 4.4](https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/202404asplos-cornucopia-reloaded.pdf)).
@@ -248,6 +261,14 @@ over tested sizes, using 10,000 repeated operations on a 12-core 1.3 GHz Opteron
 Update time grew approximately linearly with state bytes, dominated by transfer/checking
 ([ASPLOS 2013, §§6–6.4, Table 2/Figure 7](https://download.vusec.net/papers/asplos-2013.pdf)).
 These workloads predict no eBPFOS latency or slab cost.
+BullFrog's PostgreSQL 11/TPC-C table split migrated **1.5 million customer records**:
+the eager comparator blocked affected requests for **about 80 s**, while lazy migration
+maintained throughput at **450 transactions/s** using spare capacity. At the maximum
+**700 transactions/s**, lazy migration also fell behind. Tests used eight-core
+2.5 GHz Core i7/16 GB, with ten-run throughput means
+([SIGMOD 2021, §§4–4.1](https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf)).
+These are database measurements, not kernel pause estimates; low-load throughput
+alone cannot establish negligible migration work or tail latency.
 AOTES passed **51/61 tests across 21 changed classes** in four Apache projects,
 measuring test cases, not patches. Selection excluded unsupported native calls and
 known information-deficient updates; tests were augmented. The setup was 3.4 GHz
@@ -282,6 +303,14 @@ minimal kernel. Identify actual revision differences and unsupported authority,
 semantic-migration or export changes; one supported pair does not establish arbitrary
 release compatibility. Field reordering alone is not a release upgrade. Later lazy tests add
 cold-object conversion and allocation failure, separating pause from completion.
+Sweep offered work from spare capacity through saturation, measuring latency from
+request submission and backlog recovery after the switch. In later lazy experiments,
+vary the hot-object fraction and concurrent accesses to the same object; verify one
+logical conversion despite aliases and retries. Retain cold pipes untouched, then
+compare demand-only conversion with supported background completion and final close.
+Record logical publication, physical conversion and code/data reclamation as separate
+events. Cold objects may legitimately retain migration code; do not report publication
+as complete retirement or background conversion as free work.
 Document changed containing sizes/offsets and allocation dependencies; consuming
 reserved fields alone does not demonstrate that representation change.
 State the wait-queue relation and waiter-routing information.
