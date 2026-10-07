@@ -84,3 +84,44 @@ codes, source IR, all compiler failures, native disassembly/symbols/sections,
 original assembly source, intrinsic-loop IR, retention accounting and tool
 sources are preserved under these untracked archives. There is no new
 verifier/kernel change or claim of all-eBPF boot.
+
+## Unsigned pointer-clamp lowering retry
+
+The C++ LLVM pass
+[`user_pointer_clamp.cpp`](../../tools/componentizer/idioms/user_pointer_clamp.cpp)
+lifts a two-instruction x86 `cmp`/`cmova` sequence by its LLVM constraints and
+MC opcodes. It compares the original 64-bit address and limit as unsigned
+words and retains the original pointer on equality or below the limit;
+otherwise it returns the limit's bits. It supports pointer and integer
+operands without selecting a Linux function by name. Result width, address
+space, register ties, condition code and clobbers must match the lifted form.
+
+This is scalar arithmetic lowering. The emitted pointer-bit conversions and
+select reproduce the source assembly result; they supply no `MEM_USER`,
+kernel-object authority, fault suppression or memory-access permission.
+Memory-clobber/side-effect forms, other address spaces, signed comparisons,
+other conditions, reversed operands and extra instructions remain untouched.
+
+The complete original `_copy_from_user`/`check_zeroed_user` source selection
+is rerun through the production section interpreter, then the clamp pass
+and MC. Exactly the `_copy_from_user` clamp lowers. **Eleven unsupported
+assembly sites remain**, and compilation still stops before BPF output.
+Original MC dependency collection now records the alternative's
+`_copy_from_user -> rep_movs_alternative` edge; native emission agrees.
+Intrinsic-loop code generation still leaves that callee unresolved.
+
+Host checks compare original assembly, lowered IR and the unsigned scalar
+formula on **263,588 pointer/word cases with zero differences**, including
+equality, high-bit addresses and limit boundaries. Four operand/result type
+combinations generate BPF; nine unsupported controls remain assembly and the
+pass is idempotent. No returned address is dereferenced in these diagnostics.
+They prove neither user transfers nor fault recovery and add no admission
+or KVM cases. RCU and user-memory pilots remain incomplete.
+
+Raw evidence is in `results/v-user-memory-clamp-closure-20261007/` and
+`results/v-user-pointer-clamp-tests-20261007/` (or their matching archives),
+including source/section/clamped IR, commands, compiler failures, original
+assembly dependencies, native diagnostics, BPF diagnostic object and host
+comparison output. Reproduction uses the same closure runner with
+`--fixture user-memory`; the host test is
+`tools/componentizer/idioms/test_user_pointer_clamp.py`.

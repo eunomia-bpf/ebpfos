@@ -86,8 +86,19 @@ def main():
         '-passes=u-section-conventions,verify', out / 'closure.bc',
         '-o', out / 'sections.bc'])
     command('section-ir', ['llvm-dis-18', out / 'sections.bc', '-o', out / 'sections.ll'])
+    mc_input = out / 'sections.bc'
+    if args.fixture == 'user-memory':
+        command('build-pointer-clamp', ['clang++-18', '-O2', '-shared', '-fPIC',
+            *flags('--cxxflags'), '-std=c++17',
+            ROOT / 'tools/componentizer/idioms/user_pointer_clamp.cpp',
+            *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes', 'mc', 'mcparser', 'x86'),
+            '-Wl,-z,defs', '-o', build / 'user_pointer_clamp.so'])
+        command('lower-pointer-clamp', ['opt-18', '-load-pass-plugin', build / 'user_pointer_clamp.so',
+            '-passes=ebpfos-user-pointer-clamp,verify', mc_input, '-o', out / 'clamped.bc'])
+        command('clamped-ir', ['llvm-dis-18', out / 'clamped.bc', '-o', out / 'clamped.ll'])
+        mc_input = out / 'clamped.bc'
     lowered = command('lower-mc', ['opt-18', '-load-pass-plugin', build / 'closure_asm.so',
-        '-passes=v-closure-asm,verify', out / 'sections.bc', '-o', out / 'closure-bpf.bc'], True)
+        '-passes=v-closure-asm,verify', mc_input, '-o', out / 'closure-bpf.bc'], True)
     # Native code generation is diagnostic only. It exposes assembly callees
     # that LLVM's C-level call graph does not contain; it is never executed.
     command('native-codegen', ['clang-18', '-O2', '-c', out / 'closure.bc',
@@ -110,6 +121,7 @@ def main():
         command('native-loops-external-symbols', ['llvm-nm-18', '--undefined-only', out / 'native-loops.o'])
         command('native-loops-disassembly', ['llvm-objdump-18', '-dr', out / 'native-loops.o'])
         shutil.copy2(ROOT / 'tools/componentizer/idioms/memory_loops.cpp', out / 'memory_loops.cpp')
+        shutil.copy2(ROOT / 'tools/componentizer/idioms/user_pointer_clamp.cpp', out / 'user_pointer_clamp.cpp')
     command('compiler', ['clang-18', '--version'])
     command('source-revision', ['git', 'rev-parse', 'HEAD'])
     for source in (Path(__file__), HERE / 'closure_tool.cpp', HERE / 'closure_asm_pass.cpp',

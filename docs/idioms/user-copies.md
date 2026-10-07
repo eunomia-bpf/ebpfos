@@ -92,3 +92,12 @@ alternative/fault sections and `rep_movs_alternative` relocation. The existing
 generic dynamic-memset loop removes the generated zero-fill libcall while
 retaining all source assembly and constraints. User/fault contracts still
 stop BPF lowering; no stock admission or KVM result is claimed.
+
+The retry lifts the source's unsigned pointer clipping with the generic
+C++ `ebpfos-user-pointer-clamp` pass. MC decodes `cmp`/`cmova`; LLVM retains
+the same unsigned comparison, equality behavior and selected address bits.
+The select and pointer-bit conversions grant no ordinary dereference
+permission or user-memory capability. Eleven source assembly sites still
+block the original two-body group, including all faulting accesses and
+their fixups. The 263,588 host comparisons are compiler diagnostics only;
+no user-memory closure is admitted or executed.

@@ -1,5 +1,24 @@
 # Kernel idiom and closure census
 
+## Unsigned pointer clipping
+
+`user_pointer_clamp.cpp` provides `ebpfos-user-pointer-clamp`. LLVM operand
+constraints and LLVM MC identify an x86-64 `CMP64rr` followed by `CMOV64rr`
+with the unsigned-above condition, the same tied destination and one limit.
+The emitted unsigned comparison and select retain the source address bits,
+including equality. Pointer/integer conversions reproduce those bits; they
+do not establish memory provenance, a user-memory kind or fault handling.
+Other conditions, widths, address spaces, memory clobbers, side effects and
+additional instructions remain unchanged. No function-name rule is used.
+
+`test_user_pointer_clamp.py --plugin PASS.so --out RESULTS` compares original
+x86 assembly with lowered IR and the scalar formula on 263,588 host inputs,
+with nine exclusion controls and repeat-pass checks. These tests do not
+dereference the resulting addresses. The
+[user-memory attempt](../../../experiments/v-verifier/TYPE-CLOSURE-USER-MEMORY.md)
+applies the pass to original `_copy_from_user`; its remaining fault and
+runtime operations prevent BPF emission, so no stock/KVM claim is made.
+
 ## Scheduling-call SSA liveness
 
 `wait_liveness.cpp` is the read-only LLVM18 module pass
