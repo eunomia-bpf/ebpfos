@@ -1020,6 +1020,12 @@ Linux 6.12's `bpf_prog_pack` allocator places small images in 64-byte chunks;
 pack backing memory is freed only when the pack becomes empty, so retiring one image may
 only create reusable space ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/core.c)).
 Use the stock allocator, not a custom cache/compactor.
+For a security claim, define the attacker and enforced entry/target restrictions.
+A conservative legitimate-call closure can retain a vulnerable function and its
+triggering inputs. Admitted field access alone does not exclude incorrect values
+or privilege decisions within that closure ([§4](#4-static-least-write-privilege-per-function)).
+Count removed code, prevented bug triggers and blocked exploit effects separately;
+the proposed loading/retirement mechanism establishes none of the latter two by itself.
 
 **Benefit.** Less resident text or exposure, measured separately. Tailoring reduced
 `vmlinux` file size **56% LAMP/52% NFS**, with similar HTTPERF/BONNIE++ performance
@@ -1038,6 +1044,17 @@ host. These page-permission reductions do not free text or prove coverage
 SHARD's **181× average exposed-code reduction** excluded the hardened code version;
 views/tables occupied **78.4–82 MB**, including 8 MB unrestricted text
 ([USENIX Security 2021, §§9–10](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
+Its **90% attack result** was an analysis of **45/50 combinations** of ten selected
+vulnerabilities and five payloads, with **six executed control-flow hijacks** validating
+one payload and three vulnerabilities through two overwrite methods. Only **5/10
+vulnerable functions** were unreachable; retained vulnerable paths could still be
+triggered, and exploit prevention also used hardening. The paper explicitly separates
+gadget reduction from attack prevention
+([USENIX Security 2021, §§9.2–9.3, Tables 6–7](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
+These counts support that particular defense/configuration, not an expected percentage
+of vulnerabilities eliminated by eBPFOS. Kernel tailoring likewise treats historical
+CVE counts as a biased sample rather than a predictor of future defects
+([NDSS 2013, §II-C](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
 Hacksaw removed **45% of module files/30% of kernel-image functions on average** across
 12 Linux images; these counts measure hardware-based reduction, not resident pages
 ([CCS 2023](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
@@ -1069,6 +1086,14 @@ old/new overlap against matched native trimmed Linux. Keep another image in a sh
 JIT pack, retire one, then drain/retire the survivor; report reusable chunks versus
 released backing memory. The first pipe closure establishes retirement, not whole-kernel
 savings. Execute-permission revocation and fewer reachable functions are separate metrics.
+For a later security evaluation, identify the source revision and triggering input for
+each selected bug, reproduce it in the matching native oracle, and report separately
+whether the vulnerable path is omitted, its trigger is rejected, or a subsequent effect
+is prevented. Include a retained path; do not extrapolate a removed-function count to
+protection of that path. Keep compilation/admission rejection, already-patched source,
+unsupported closures and actually executed negative cases in distinct result categories.
+An initial BusyBox closure and prohibited-entry test demonstrate reachability enforcement
+only; they do not reproduce SHARD's attack evaluation or establish a vulnerability rate.
 
 ## 6. Different subsystem versions and private layouts per process or tenant
 
