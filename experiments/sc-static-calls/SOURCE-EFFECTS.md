@@ -33,3 +33,20 @@ Raw evidence is under `results/sc-source-effects-20261007/`:
 call's source location, nominal field or value flow, target compatibility,
 and outstanding obligations. Discovery passes LLVM verification and does
 not mutate the module; this is compiler analysis, not admission evidence.
+
+The C++ lowering resolves 17 of the 19 newly closed calls, for 21 lowered
+sites in total and 3,447 remaining indirect sites. It encodes 14 private
+callback parameters and records their producer/reader dependencies in the
+typed parameter binding table. The two closed calls still left unresolved
+use their callback through unsupported additional operations; discovery of
+a finite set does not make those representation changes safe.
+
+Using M2's existing closure analysis with the same frozen admission input,
+**8 configured functions leave the indirect-call barrier**: 7 next reach an
+unavailable body in a known target's closure, and 1 has a closed direct graph
+awaiting compilation/admission. The frozen headline remains 73/21,462
+(0.3401%); the compiler transformation supplies no admission evidence.
+The cumulative [indirect-call measurement](INDIRECT-MEASUREMENT.md) includes
+the original four sites. Raw incremental comparison:
+`results/sc-source-effects-20261007/measurement/measurement.json`;
+cumulative comparison: `measurement-total/measurement.json` in the same run.

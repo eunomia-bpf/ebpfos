@@ -56,13 +56,14 @@ def main():
              'saved canonical image denominator and one frozen admission input are used '
              'for both. No new source admission is inferred from a direct call or dispatch.', '',
              f"The pass lowers {summary['direct_source_indirect_sites_before']-summary['direct_source_indirect_sites_after']} "
-             'closed SSA target flows. Their dispatch bodies retain '
+             'closed target flows in this comparison. Their dispatch bodies retain '
              'every candidate as an actual direct call; source call metadata also retains '
              'the whole set. Canonical field sets remain open because unattributed '
              'writes (including integer representations), copies, opaque call effects and '
              'incomplete registration effects still need to be resolved. No source field '
-             'is encoded in the canonical image. The four resolved calls do not close '
-             'their callers’ transitive dependencies.', '',
+             'is encoded in the canonical image. Resolving a call still retains all '
+             'of its targets’ transitive dependencies. Private callback parameter '
+             'producers and readers use the same encoded representation.', '',
              '| First structural barrier | Before indirect lowering | After |','| --- | ---: | ---: |']
     for name in ('no_root_ir_body','closure_reaches_unavailable_body','closure_reaches_unresolved_indirect_call',
                  'closed_direct_graph_unverified','closed_direct_graph_admitted'):
