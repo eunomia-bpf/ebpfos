@@ -7,6 +7,15 @@ KOperations are the only machine-code exception. Native Linux runs separately
 as the differential oracle. [Milestone measurements](../../experiments/m2-busybox-set/MILESTONE.md)
 recommend resolving pipes first; none of those subsystem closures is admitted.
 
+The milestone frontier now attributes blockers to each selected entry and
+records shortest paths with direct-call versus possible callback-table edges.
+For pipes, the capability tracepoint hub appears in 27 of 33 entry envelopes;
+two individual one-body graphs have no recorded structural barrier but remain
+unadmitted. These are static attribution facts, not exercised-call counts or
+proof that fixing one hub completes a subsystem. Conservative table expansion
+also reaches error/boot paths; choosing a smaller update group cannot justify
+omitting a possible dependency or an unresolved target.
+
 ## Units, authority and dependency set
 
 A component names a functional group: configured build objects, exported

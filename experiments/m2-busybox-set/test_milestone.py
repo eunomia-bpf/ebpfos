@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Report accounting tests; no kernel execution claims."""
 import unittest
-from milestone import entries, envelope, measure
+from milestone import entries, envelope, measure, entry_frontiers
 
 
 def function(name, callees=(), declaration=False, indirect=0, asm=0):
@@ -51,6 +51,40 @@ class Milestone(unittest.TestCase):
                       {'call_graph':nodes,'functions':nodes},
                       {'interfaces':[{'global':'ops','entries':['root']}],'functions':[]},{})
             self.assertIsNone(r['complete_closure_size'])
+
+    def test_missing_interface_does_not_establish_complete_entry_set(self):
+        nodes=[function('root')]
+        r=measure({'name':'partial','tables':['present','absent'],'public_files':[]},
+                  {'call_graph':nodes,'functions':nodes},
+                  {'interfaces':[{'global':'present','entries':['root']}],'functions':[]},{})
+        self.assertTrue(r['configured'])
+        self.assertEqual(r['missing_tables'],['absent'])
+        self.assertIsNone(r['complete_closure_size'])
+
+    def test_shared_hub_counts_roots_once_across_cycles_and_callback_edges(self):
+        nodes=[function('a',['loop']),function('b',['loop','loop']),
+               function('loop',['b','hub']),function('hub',indirect=1)]
+        graph={n['function']:n for n in nodes}
+        structure={'interfaces':[{'global':'ops','entries':['hub']}],
+                   'functions':[{'function':'a','referenced_globals':['ops']}]}
+        rows,hubs=entry_frontiers(graph,structure,['a','b'],{},set())
+        self.assertEqual(len(hubs),1)
+        self.assertEqual(hubs[0]['entries_blocked'],['a','b'])
+        self.assertEqual(hubs[0]['witness'],['a','hub'])
+        self.assertEqual(hubs[0]['witness_edges'],[{'caller':'a','callee':'hub',
+                                                   'kind':'callback_envelope','tables':['ops']}])
+        self.assertEqual(hubs[0]['classes'],['unresolved_indirect'])
+        self.assertEqual([r['known_callback_envelope_functions'] for r in rows],[4,3])
+        self.assertFalse(any(r['structurally_closed'] for r in rows))
+
+    def test_missing_callee_barrier_is_inherited_by_otherwise_simple_entry(self):
+        graph={n['function']:n for n in [function('root',['missing']),
+                                         function('missing',declaration=True)]}
+        rows,hubs=entry_frontiers(graph,{'interfaces':[],'functions':[]},['root'],{},set())
+        self.assertEqual(rows[0]['own_idiom_candidates'],[])
+        self.assertEqual(rows[0]['unavailable'],['missing'])
+        self.assertFalse(rows[0]['structurally_closed'])
+        self.assertEqual(hubs[0]['witness'],['root','missing'])
 
 
 if __name__=='__main__': unittest.main()

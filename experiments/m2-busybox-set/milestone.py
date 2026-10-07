@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Report subsystem candidates from read-only LLVM structure/call censuses."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict, deque
 import csv
 import json
 import os
@@ -107,6 +107,74 @@ def shared_core(members, records, functions):
     return result
 
 
+def entry_frontiers(graph, structure, roots, records, qualified):
+    """Attribute structural barriers to each entry; overlapping hubs are not gains."""
+    functions = {f['function']: f for f in structure['functions']}
+    tables = {t['global']: t for t in structure['interfaces']}
+    adjacency = {name: set(node.get('callees', [])) for name, node in graph.items()}
+    for name, function in functions.items():
+        for global_name in function.get('referenced_globals', []):
+            adjacency.setdefault(name, set()).update(tables.get(global_name, {}).get('entries', []))
+    reached_by = defaultdict(set)
+    entries = []
+    parents = {}
+    for root in roots:
+        # Record the shortest witness, including callback-envelope edges.
+        parent = {root: None}
+        work = deque([root])
+        while work:
+            name = work.popleft()
+            for callee in sorted(adjacency.get(name, [])):
+                if callee not in parent:
+                    parent[callee] = name
+                    work.append(callee)
+        members = set(parent)
+        for name in members:
+            reached_by[name].add(root)
+        parents[root] = parent
+        unavailable = sorted(n for n in members if n not in graph or graph[n]['declaration'])
+        indirect = sorted(n for n in members if graph.get(n, {}).get('indirect_sites'))
+        assembly = sorted(n for n in members if graph.get(n, {}).get('assembly_sites'))
+        entries.append({'entry': root, 'known_direct_functions': len(closure(graph, root)),
+                        'known_callback_envelope_functions': len(members),
+                        'unavailable': unavailable, 'indirect_functions': indirect,
+                        'assembly_functions': assembly,
+                        'scoped_admitted_members': sorted(members & qualified),
+                        'unproved_member_count': len(members - qualified),
+                        'own_idiom_candidates': records.get(root, {}).get('idioms', []),
+                        'structurally_closed': not (unavailable or indirect or assembly)})
+    hubs = []
+    for name, affected in reached_by.items():
+        node = graph.get(name, {})
+        classes = []
+        if name not in graph or node['declaration']:
+            classes.append('unavailable_body')
+        if node.get('indirect_sites'):
+            classes.append('unresolved_indirect')
+        if node.get('assembly_sites'):
+            classes.append('unclassified_inline_assembly')
+        if not classes:
+            continue
+        root = min(affected)
+        witness = [name]
+        while parents[root][witness[-1]] is not None:
+            witness.append(parents[root][witness[-1]])
+        witness.reverse()
+        witness_edges=[]
+        for caller, callee in zip(witness, witness[1:]):
+            direct=callee in graph.get(caller, {}).get('callees', [])
+            callback_tables=[g for g in functions.get(caller, {}).get('referenced_globals', [])
+                             if callee in tables.get(g, {}).get('entries', [])]
+            witness_edges.append({'caller':caller, 'callee':callee,
+                                  'kind':'direct' if direct else 'callback_envelope',
+                                  'tables':[] if direct else sorted(callback_tables)})
+        hubs.append({'function': name, 'classes': classes, 'entries_blocked': sorted(affected),
+                     'witness': witness, 'witness_edges': witness_edges,
+                     'own_idiom_candidates': [i for i in records.get(name, {}).get('idioms', [])
+                                              if not i.startswith('native_effect:')]})
+    return entries, sorted(hubs, key=lambda h: (-len(h['entries_blocked']), h['function']))
+
+
 def measure(candidate, census, structure, outcomes, proofs=()):
     graph = {r['function']: r for r in census['call_graph']}
     records = {r['function']: r for r in census['functions']}
@@ -120,17 +188,19 @@ def measure(candidate, census, structure, outcomes, proofs=()):
     unmeasured = sorted(n for n in members if n not in outcomes)
     idioms = Counter(i for n in members - qualified for i in records.get(n, {}).get('idioms', [])
                      if not i.startswith('native_effect:'))
+    frontiers, hubs = entry_frontiers(graph, structure, roots, records, qualified)
     return {**candidate, 'entries': roots, 'entry_tables': tables, 'missing_tables': missing,
             'configured': bool(roots), 'known_direct_functions': len(direct),
             'known_callback_envelope_functions': len(members), 'members': sorted(members),
             'referenced_callback_tables': callbacks,
-            'complete_closure_size': None if not roots or unavailable or indirect or any(graph.get(n, {}).get('assembly_sites') for n in members) else len(members),
+            'complete_closure_size': None if not roots or missing or unavailable or indirect or any(graph.get(n, {}).get('assembly_sites') for n in members) else len(members),
             'closure_complete_admitted': sorted(members & qualified),
             'legacy_compiled': sorted(n for n in members if outcomes.get(n, {}).get('compiler_emitted') == '1'),
             'legacy_loaded': sorted(n for n in members if n in outcomes and outcomes[n]['first_failure_stage'] in ('', 'workload')),
             'legacy_unmeasured': unmeasured, 'unavailable': unavailable, 'indirect_functions': indirect,
             'assembly_functions': sorted(n for n in members if graph.get(n, {}).get('assembly_sites')),
-            'blocking_idiom_candidates': dict(idioms), 'shared_core': shared_core(members, records, functions)}
+            'blocking_idiom_candidates': dict(idioms), 'shared_core': shared_core(members, records, functions),
+            'entry_frontiers': frontiers, 'structural_hubs': hubs}
 
 
 def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
@@ -161,6 +231,27 @@ def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
             tables += f"; … ({len(r['entry_tables'])} tables, complete list in raw JSON)"
         table_entries = {f for t in r['entry_tables'] for f in t['entries']}
         lines.append(f"| {r['name']} | {tables or 'Absent'} | {', '.join([n for n in r['entries'] if n not in table_entries][:30]) or 'None'} |")
+    lines += ['', '## Smallest entry envelopes', '',
+        'Each row is one selected source entry, not the complete subsystem. Counts use the same original direct graph and static callback envelope as above. Scoped member admissions cannot be subtracted as caller-context proofs. Missing bodies, unresolved calls and opaque assembly overlap. The smallest eight entries per candidate are shown; every entry and barrier list is in the raw JSON.', '',
+        '| Candidate | Source entry | Direct / callback envelope | Scoped admitted members | Unavailable / indirect / assembly bodies | Own idiom candidates |',
+        '| --- | --- | ---: | ---: | ---: | --- |']
+    for r in available:
+        for entry in sorted(r['entry_frontiers'], key=lambda e: (e['known_callback_envelope_functions'], e['entry']))[:8]:
+            ids=[i for i in entry['own_idiom_candidates'] if not i.startswith('native_effect:')]
+            lines.append(f"| {r['name']} | `{entry['entry']}` | {entry['known_direct_functions']} / {entry['known_callback_envelope_functions']} | {len(entry['scoped_admitted_members'])} | {len(entry['unavailable'])} / {len(entry['indirect_functions'])} / {len(entry['assembly_functions'])} | {', '.join(ids) or 'None detected; entry proof unmeasured'} |")
+    lines += ['', '## Structural blocker hubs by entries affected', '',
+        'A root is affected if its known callback envelope reaches the named barrier, including through a cycle. These counts rank attribution, not functions newly admitted by fixing one hub: other barriers and the entire caller-context proof remain. Witnesses are shortest paths in the direct-plus-static-callback graph; a callback edge records a possible referenced registration, not an observed invocation. Assembly counts include all inline assembly recorded by the census, which does not classify its semantics or already-supported compiler barriers; they are not verifier rejection counts. Top three hubs in each class per candidate are shown; complete counts, affected entry names and full witnesses are in raw JSON.', '',
+        '| Candidate | Structural barrier class | Blocking function | Entries affected / selected | Witness |',
+        '| --- | --- | --- | ---: | --- |']
+    for r in available:
+        for kind in ['unavailable_body', 'unresolved_indirect', 'unclassified_inline_assembly']:
+            for hub in [h for h in r['structural_hubs'] if kind in h['classes']][:3]:
+                path=hub['witness']
+                witness=' → '.join(path if len(path)<=8 else path[:3]+['…']+path[-3:])
+                expansions=[edge for edge in hub['witness_edges'] if edge['kind']=='callback_envelope']
+                if expansions:
+                    witness+='; possible table edges: '+', '.join(edge['caller']+' → '+edge['callee']+' via '+','.join(edge['tables']) for edge in expansions)
+                lines.append(f"| {r['name']} | {kind} | `{hub['function']}` | {len(hub['entries_blocked'])} / {len(r['entries'])} | {witness} |")
     lines += ['', '## Blocking idiom candidates in the remaining envelope', '',
         'Counts include every body in the static envelope, not merely BusyBox-traced roots. Native_effect:* descriptions are excluded: actual callee code must compile. These are observed idiom candidates, not exhaustive causal proofs of every rejection.', '',
         '| Candidate | Idiom → number of bodies |', '| --- | --- |']
