@@ -412,6 +412,8 @@ knows its extent, cache/type, alignment and lifetime. Concretely:
   and is a head folio of the requested order — the order is an argument, not a
   property of the pointer.
 
+### Cohort call sites
+
 Census `allocation_sinks` (67 cohort roots have sinks) show what relies on
 this: `alloc_pid` (`kernel/pid.c`, cache alloc), `prepare_creds`
 (`kernel/cred.c`, copy + cache alloc), `dup_task_struct` (`kernel/fork.c`,
@@ -991,21 +993,21 @@ Not yet measured to closure-completeness:
 
 ## Admitted closure pilots as evidence
 
-`experiments/m2-busybox-set/closure-outcomes.json` (50 component-closure
-results, 92 admitted source functions at the time of writing; the census below
+`experiments/m2-busybox-set/closure-outcomes.json` (52 component-closure
+results, 98 admitted source functions at the time of writing; the census below
 is over the admitted bodies in `census.json`) discharges the contract of a
 section only where an admitted closure actually contains the operations of
-that section. The two sizes differ on purpose: [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md)
-reports 91 confirmed closure-complete *ELF function symbols* of the 21,462
-denominator, while `closure-outcomes.json` names 92 admitted source functions
-across its 50 results; the extra bodies are the IR-only helpers
-(`__sw_hweight32`, `__sw_hweight64`, `memset_orig`, `copy_page`, …) that are
-closure dependencies but not symbols in the denominator. Grouping the 92
-admitted bodies by census class gives:
+that section. The two sizes agree on purpose: [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md)
+reports 98 confirmed closure-complete *ELF function symbols* of the 21,462
+denominator, while `closure-outcomes.json` names 98 admitted source functions
+across its 52 results; the difference in what is counted is the IR-only helpers
+(`__sw_hweight32`, `__sw_hweight64`, `memcpy_orig`, `memset_orig`, `copy_page`,
+…) that are closure dependencies but not symbols in the denominator. Grouping
+the 98 admitted bodies by census class gives:
 
 | Census class | Sites / roots in cohort | Admitted pilots carrying it |
 | --- | --- | ---: |
-| `kernel_field_write` | 3,579 / 597 | 29 |
+| `kernel_field_write` | 3,579 / 597 | 31 |
 | `reference_count` | 5,169 / 131 | 6 |
 | `kernel_global_write` | 630 / 224 | 6 |
 | `container_of_candidate` | 318 / 122 | 3 |
@@ -1033,24 +1035,25 @@ The pilots that do carry a class are named in `closure-outcomes.json`; e.g.
 `folio_anon_vma`/`folio_mapping`/`page_address_in_vma` for tagged pointers,
 `arch_scale_cpu_capacity`/`arch_set_cpu_capacity` for per-CPU addressing, and
 `__anon_vma_interval_tree_augment_rotate` / `free_vmap_area_rb_augment_cb_rotate`
-for `container_of` recovery. Six admitted bodies (`__sw_hweight32`,
+for `container_of` recovery. Seven admitted bodies (`__sw_hweight32`,
 `__sw_hweight64`, `blake2s_compress_ssse3`, `copy_page`, `int3_selftest_callee`,
-`memset_orig`) are IR-only helpers with no census row and carry no class here.
+`memcpy_orig`, `memset_orig`) are IR-only lifted helpers with no census row and
+carry no class here.
 
-Neither column is a cohort-root admission. Only 18 of the 92 admitted bodies
+Neither column is a cohort-root admission. Only 18 of the 98 admitted bodies
 are roots of the 1,012-function cohort; re-grouping by the union closure of
 those 18 roots gives the reachable set that a cohort caller could actually be
 relieved by:
 
 | Census class | Admitted bodies carrying it | Of which reachable from an admitted cohort root |
 | --- | ---: | ---: |
-| `kernel_field_write` | 29 | 6 |
+| `kernel_field_write` | 31 | 6 |
 | `reference_count` | 6 | 2 (`__file_ref_put`, `__file_ref_put_badval`) |
 | `kernel_global_write` | 6 | 2 (`calc_global_load`, `calc_global_load_tick`) |
 | `container_of_candidate` | 3 | 2 (rbtree augment callbacks) |
 | `list_or_tree` | 2 | 2 (`is_mergeable_anon_vma`, `reusable_anon_vma`) |
 | `loop_no_static_bound` | 1 | 1 (`set_normalized_timespec64`) |
-| `per_cpu`, `tagged_pointer_candidate` | 2, 3 | 0 (no admitted cohort root reaches them in this graph) |
+| `per_cpu`, `tagged_pointer_candidate` | 2, 3 | 0 (admitted bodies, but no admitted cohort root reaches them in this graph) |
 
 So `per_cpu` and `tagged_pointer_candidate` have admitted bodies but no
 admitted cohort-root path in the current graph, and `reference_count` reduces
