@@ -288,7 +288,91 @@
       },
       "source_btf_recheck_evidence": "results/v-tagged-source-join-20261007.tar.gz",
       "caller_context_restrictions": "Private nonescaping full-layout folios, aligned persistent fixture targets, ordinary read-only tagged fields and complete direct callers. Shared or atomic publication, unknown producers, ownership escape and standalone decoded-pointer exports remain outside coverage."
+    },
+    {
+      "compiled_source_functions": [
+        "rb_event_length",
+        "rb_iter_head_event"
+      ],
+      "admitted_source_functions": [
+        "rb_event_length",
+        "rb_iter_head_event"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "record_iterator_driver",
+      "verified_program_functions": [
+        "iterator_fixture",
+        "rb_event_length",
+        "rb_iter_head_event",
+        "record_iterator_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Private record iterator with exact BTF layouts, real 96-byte source backing, 64-byte persistent destination, original source checks and three compiler memory barriers; no live producer or independent public export proof.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "rb_iter_head_event"
+      ],
+      "paired_cases_per_function_index": {
+        "0": 1024
+      },
+      "differences": 0,
+      "state_rows": 1024,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-record-iterator-extent-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-record-iterator-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "running_source_functions": [
+        "rb_event_length",
+        "rb_iter_head_event"
+      ],
+      "report": "experiments/v-verifier/TYPE-CLOSURE-RECORDS.md",
+      "vcpus": 4,
+      "native_oracle": "Original Linux x86 source closure and identical fixtures, executed as a process in a separate four-vCPU KVM guest.",
+      "caller_context_restrictions": "Complete known direct callers, whole private source layouts and initialized 96-byte flexible backing; persistent 64-byte test-owned output. Cache-hit, bounded-copy and reset behavior only. Shared publication, concurrent replacement/reclamation, other allocation extents and standalone public exports remain outside coverage.",
+      "configured_image_members": true,
+      "busybox_traced_members": false,
+      "busybox_traced_admission_gain": 0,
+      "new_configured_image_functions": [
+        "rb_iter_head_event"
+      ],
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "source_backing_bytes": 96,
+      "destination_backing_bytes": 64
     }
   ],
-  "pending_identity_joins": []
+  "pending_identity_joins": [],
+  "failed_pilots": [
+    {
+      "functions": [
+        "rb_validate_buffer"
+      ],
+      "source_closure_members": [
+        "rb_validate_buffer",
+        "rb_event_length"
+      ],
+      "compiled": 1,
+      "admitted": 0,
+      "running": 0,
+      "native_cases": 1024,
+      "paired_cases": 0,
+      "classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "failure": "misaligned stack access off (0xffffffffffffffc0; 0x7)+0 size 4",
+      "evidence": "results/v-record-validation-2d3e88d-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-RECORDS.md"
+    }
+  ]
 }

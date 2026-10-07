@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Keep dynamic memory transfers as visible loops, without a native libcall.
+#include "llvm/Analysis/TargetTransformInfo.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
+using namespace llvm;
+struct MemoryLoops : PassInfoMixin<MemoryLoops> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    SmallVector<MemCpyInst *, 8> copies;
+    for (Function &function : module)
+      for (Instruction &instruction : instructions(function))
+        if (auto *copy = dyn_cast<MemCpyInst>(&instruction))
+          if (!copy->isVolatile() && !isa<ConstantInt>(copy->getLength()))
+            copies.push_back(copy);
+    // The baseline TTI chooses scalar byte transfers. Do not use the source
+    // x86 TTI, which could introduce vectors unsupported by the BPF target.
+    TargetTransformInfo tti(module.getDataLayout());
+    for (MemCpyInst *copy : copies) {
+      expandMemCpyAsLoop(copy, tti);
+      copy->eraseFromParent();
+    }
+    errs() << "MEMORY_LOOPS dynamic_memcpy=" << copies.size() << '\n';
+    return copies.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+  }
+};
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION, "memory-loops", LLVM_VERSION_STRING,
+    [](PassBuilder &builder) {
+      builder.registerPipelineParsingCallback([](StringRef name,
+          ModulePassManager &manager, ArrayRef<PassBuilder::PipelineElement>) {
+        if (name != "ebpfos-memory-loops") return false;
+        manager.addPass(MemoryLoops()); return true;
+      });
+    }};
+}

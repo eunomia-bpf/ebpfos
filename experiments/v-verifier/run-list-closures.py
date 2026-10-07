@@ -30,14 +30,14 @@ def compare_runs(native, bpf, roots, cases, require_state=False, result_kind="bo
         for line in native_states:
             row = line.split()
             if len(row) != 43:
-                raise RuntimeError("incomplete container post-state")
+                raise RuntimeError("incomplete closure post-state")
             state_inputs.append((int(row[1]), int(row[2])))
             for word in row[3:]:
                 if len(word) != 16 or not 0 <= int(word, 16) <= 0xffffffffffffffff:
                     raise RuntimeError("invalid full-width state word")
         if (len(set(state_inputs)) != len(state_inputs) or
                 set(state_inputs) != expected_inputs):
-            raise RuntimeError("missing or duplicate container post-state")
+            raise RuntimeError("missing or duplicate closure post-state")
     for index, name in enumerate(roots):
         rows = [line.split() for line in native_cases if int(line.split()[1]) == index]
         outcome = {"function": name, "cases": len(rows), "differences": 0,
@@ -68,13 +68,17 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator"), default="lists")
+    parser.add_argument("--btf", type=Path,
+                        help="Source BTF input; default is canonical/vmlinux")
     parser.add_argument("--retain-members", action="store_true",
                         help="Preserve named source members for BTF body accounting")
     parser.add_argument("--pointer-low-bits", action="store_true",
                         help="Pilot the C++ alignment/offset tag recovery pass")
     parser.add_argument("--private-tag-facts", action="store_true",
                         help="Pilot scalar tag facts across proven private read-only calls")
+    parser.add_argument("--memory-loops", action="store_true",
+                        help="Expand dynamic nonvolatile memcpy with LLVM's scalar loop utility")
     parser.add_argument("--image", type=Path,
                         help="KVM test bed with CONFIG_NET and syscall test_run")
     args = parser.parse_args()
@@ -84,6 +88,7 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     commands = []
     image = args.image.resolve() if args.image else canonical / "image.bzImage"
+    btf = args.btf.resolve() if args.btf else canonical / "vmlinux"
     if args.fixture == "lists":
         roots = ["is_mergeable_anon_vma", "reusable_anon_vma"]
         driver, entry, cases = "list_closure_driver.c", "list_closure_driver", [256, 512]
@@ -99,6 +104,12 @@ def main():
     elif args.fixture == "events":
         roots = ["rb_event_length", "ring_buffer_event_length"]
         driver, entry, cases = "event_bitfield_driver.c", "event_bitfield_driver", [8192, 8192]
+    elif args.fixture == "record-validation":
+        roots = ["rb_validate_buffer"]
+        driver, entry, cases = "record_validation_driver.c", "record_validation_driver", [1024, 0]
+    elif args.fixture == "record-iterator":
+        roots = ["rb_iter_head_event"]
+        driver, entry, cases = "record_iterator_driver.c", "record_iterator_driver", [1024, 0]
     else:
         roots = ["folio_anon_vma", "folio_mapping"]
         driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
@@ -110,6 +121,10 @@ def main():
         types = ["ring_buffer_event"]
     elif args.fixture == "tagged":
         types = ["folio", "anon_vma", "address_space"]
+    elif args.fixture == "record-validation":
+        types = ["buffer_data_page", "ring_buffer_event"]
+    elif args.fixture == "record-iterator":
+        types = ["buffer_data_page", "buffer_page", "ring_buffer_iter", "ring_buffer_event"]
     else:
         types = ["vm_area_struct", "vma_merge_struct", "anon_vma", "file"]
 
@@ -152,7 +167,7 @@ def main():
         build / "extracted.bc", *(value for name in roots for value in ("--root", name)),
         *( ["--retain-members"] if args.retain_members else [] ),
         "--out", build / "closure.bc", "--graph",
-        run / "source-closure.tsv", "--btf", canonical / "vmlinux", "--header",
+        run / "source-closure.tsv", "--btf", btf, "--header",
         build / "types.h", *(value for name in types for value in ("--type", name))])
     command("lower-mc", ["opt-18", "-load-pass-plugin", build / "closure_asm.so",
         "-passes=v-closure-asm,verify", build / "closure.bc", "-o",
@@ -184,6 +199,16 @@ def main():
         command("transfer-private-tag-facts", ["opt-18", "-load-pass-plugin",
             build / "pointer_low_bits.so", "-passes=ebpfos-private-tag-facts,dce,verify",
             build / "before-private-tag-facts.bc", "-o", build / "final.bc"])
+    if args.memory_loops:
+        command("build-memory-loops", ["clang++-18", "-O2", "-shared", "-fPIC",
+            *llvm_flags("--cxxflags"), "-std=c++17",
+            ROOT / "tools/componentizer/idioms/memory_loops.cpp",
+            *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "analysis", "transformutils"),
+            "-Wl,-z,defs", "-o", build / "memory_loops.so"])
+        shutil.copy2(build / "final.bc", build / "before-memory-loops.bc")
+        command("lower-memory-loops", ["opt-18", "-load-pass-plugin",
+            build / "memory_loops.so", "-passes=ebpfos-memory-loops,verify",
+            build / "before-memory-loops.bc", "-o", build / "final.bc"])
     command("audit-final-closure", [build / "closure-tool", "--input", build / "final.bc",
         "--root", entry, "--out", build / "audit.bc", "--graph",
         run / "final-closure.tsv"])
@@ -220,6 +245,10 @@ def main():
         shutil.copy2(build / "before-pointer-low-bits.bc", run / "before-pointer-low-bits.bc")
     if args.private_tag_facts:
         shutil.copy2(build / "before-private-tag-facts.bc", run / "before-private-tag-facts.bc")
+    if args.memory_loops:
+        for name in ("before-memory-loops.bc", "memory_loops.so"):
+            shutil.copy2(build / name, run / name)
+        shutil.copy2(ROOT / "tools/componentizer/idioms/memory_loops.cpp", run / "memory_loops.cpp")
     command("compiler", ["clang-18", "--version"])
     command("source-revision", ["git", "rev-parse", "HEAD"])
     identities = {}
@@ -228,6 +257,7 @@ def main():
                  ROOT / "kernel/kernel/bpf/verifier.c"):
         identities[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
     identities[str(image)] = hashlib.sha256(image.read_bytes()).hexdigest()
+    identities[str(btf)] = hashlib.sha256(btf.read_bytes()).hexdigest()
     (run / "input-identities.json").write_text(json.dumps(identities, indent=2) + "\n")
 
     def guest(mode):
@@ -242,7 +272,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture == "containers":
+        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -313,7 +343,7 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture == "containers",
+                                        args.fixture in ("containers", "record-validation", "record-iterator"),
                                         "unsigned32" if args.fixture in ("events", "tagged") else "boolean")
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

@@ -122,9 +122,16 @@ through private read-only calls while preserving actual encoded fields and
 pointer capabilities. Unknown aliases, shared publication and general
 decoding authority remain open. These configured-image leaves add zero
 BusyBox-traced coverage. Per-CPU, RCU and user-copy designs still have no
-completed end-state closure pilots. Across V's type pilots there are
-**11 distinct configured-image roots, seven BusyBox-traced roots and
-22,336 paired cases**. M2 joined the tagged pair after replaying the archived
-C++ extractor against pinned IR and raw BTF: the selected source bodies, graph
-and declarations are byte-identical. The changed ELF is not re-pinned. These
-scoped closures do not establish an eBPF boot.
+completed end-state closure pilots. The [bounded record lookup/copy closure](../../experiments/v-verifier/TYPE-CLOSURE-RECORDS.md)
+adds `rb_iter_head_event` with the already proved `rb_event_length` callee:
+**one new admitted / running function, 1,024 paired returns and forty-word
+post-states, zero differences**. This uses a real 96-byte private source tail
+and 64-byte persistent output; the 64-byte source control rejects. The
+validator `rb_validate_buffer` remains rejected at cursor alignment. This
+proves neither general record validation nor Linux linked-list traversal.
+Across V's type pilots there are **12 distinct configured-image roots,
+seven BusyBox-traced roots and 23,360 paired cases**. M2 joined the tagged pair
+after replaying the archived C++ extractor against pinned IR and raw BTF; the
+new record closure uses pinned raw BTF directly and its source/body/execution
+join succeeds. The changed ELF is not re-pinned. These scoped closures do not
+establish an eBPF boot.

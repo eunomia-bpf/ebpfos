@@ -1600,7 +1600,29 @@ static bool liftPause(CallBase *call, InlineAsm *assembly) {
   return true;
 }
 
+// An empty x86 statement has no hardware instruction. Preserve its compiler
+// side effects and memory clobber while discarding only unused CPU flag
+// clobbers, which have no counterpart in the target IR. No fence is removed.
+static bool liftEmptyBarrier(CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !call->getType()->isVoidTy() ||
+      !call->arg_empty() || !assembly->getAsmString().empty()) return false;
+  bool memory = false;
+  for (const auto &constraint : assembly->ParseConstraints()) {
+    if (constraint.Type != InlineAsm::isClobber || constraint.Codes.size() != 1)
+      return false;
+    StringRef code = constraint.Codes.front();
+    if (code == "{memory}") memory = true;
+    else if (code != "{dirflag}" && code != "{fpsr}" && code != "{flags}" &&
+             code != "{cc}") return false;
+  }
+  call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(), "",
+      memory ? "~{memory}" : "", assembly->hasSideEffects(),
+      assembly->isAlignStack(), assembly->getDialect(), assembly->canThrow()));
+  return true;
+}
+
 static bool lift(CallBase *call, InlineAsm *assembly) {
+  if (liftEmptyBarrier(call, assembly)) return true;
   if (liftPause(call, assembly)) return true;
 
   if (liftDeadLea(call, assembly)) return true;

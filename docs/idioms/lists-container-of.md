@@ -93,3 +93,55 @@ pass admission on the canonical image. This proves the known-region,
 private-metadata subset. General BTF-only casts, traversal, shared-object
 lifetime and concurrent MM reclamation remain unproven; no broad rollout
 is authorized.
+
+## Bounded record cursors and private copies
+
+A contiguous record cursor is a distinct traversal subset, not a Linux
+`list_head` iterator. Preserve the source buffer header and its actual
+flexible-tail allocation, cursor, length decoder, timestamp checks and
+termination conditions. A decoder's BTF header size does not establish the
+backing extent, nor does a four-byte C load make an arbitrary scalar cursor
+aligned in verifier state. Caller construction must retain the complete
+allocation through every source call. Replacing a cursor with a masked offset
+would change malformed-record behavior and is not this design.
+
+For private iterator output, retain the source's persistent buffer pointer,
+capacity check, copied bytes, cursor/cache state, errors and reset path.
+The nonvolatile LLVM `memcpy` intrinsic may become an explicit scalar loop
+using LLVM's standard memory-intrinsic expansion. The loop copies exactly the
+original length, including zero; it adds no length cap or admission check.
+Nonoverlap remains the source intrinsic's precondition. Volatile and atomic
+transfers are outside this pilot lowering. Every generated load, store and
+backedge remains visible to stock verification, with bounds supplied by the
+original source and complete caller. No opaque native copy service is used.
+
+The x86 source's empty inline-assembly barriers retain their compiler memory
+clobber and side effects. Only unused x86 flag clobbers are removed from that
+empty statement's target constraints. Hardware fences and nonempty assembly
+are separate operations and cannot use this rule. The x86 KVM pilot establishes
+no memory-order mapping for another architecture or a concurrent producer.
+
+`rb_validate_buffer` and `rb_iter_head_event` have small complete source
+closures sharing `rb_event_length`. Their fixtures use exact source BTF and
+private initialized record pages; the iterator output is persistent test-owned
+storage so returned pointers compare object identity. No owner-construction
+export exists in these selected closures. A separately run native source
+oracle uses the same logical objects and records. Test every accessed or mutable field,
+all input/output backing bytes, cache hits, copy/reset paths and fault-format
+returns. Live producer publication, page replacement, user-visible streams
+and shared lifetime remain separate obligations.
+
+The first validator closure compiles, but rejects at a variable-offset stack
+read: **0 newly admitted / 0 running**. Its native oracle completes 1,024
+cases; there is no paired execution. The verifier cannot retain the cursor's
+four-byte alignment from the variable decoder result. No source check is
+removed and no alignment fact is manufactured. This failure keeps general
+record traversal open. [Report](../../experiments/v-verifier/TYPE-CLOSURE-RECORDS.md).
+
+The iterator passes with its original decoder in the 96-byte source / 64-byte
+output caller context: **one new admitted/running function, 1,024 paired
+returns and forty-word post-states, zero differences**. The exact object also
+passes canonical stock admission with every body retained. A real smaller
+64-byte source allocation remains a rejected control; the compiler has not
+recovered that context's head/length/commit relation. This is bounded single
+record lookup/copy, not a complete traversal or concurrent ring-buffer proof.

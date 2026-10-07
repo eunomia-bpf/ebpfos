@@ -1,5 +1,44 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: bounded record lookup/copy (2026-10-07)
+
+`rb_iter_head_event` now passes with its original `rb_event_length` callee:
+**one new configured-image function admitted/running, 1,024 paired returns
+and forty-word post-states, zero differences**. Exact-object four-vCPU
+canonical stock admission retains all four compiled bodies; the pinned-raw-BTF
+source/body/execution join succeeds. Two separate four-vCPU execution guests
+supply the native source oracle and eBPF driver. [Report](TYPE-CLOSURE-RECORDS.md).
+
+The caller owns a real initialized 96-byte source tail and persistent 64-byte
+output. Original source checks and three compiler memory barriers remain.
+The C++ LLVM prototype expands dynamic nonvolatile memcpy into a visible byte
+loop; it adds no cap or admission check. Stock verification processes 1,334
+instructions and 40 total/peak states, with unchanged limits. Smaller 64-byte
+backing remains a rejected control. Live publication, reclamation, independent
+public exports and general linked-list traversal are outside coverage.
+
+`rb_validate_buffer` compiles with its whole decoder closure but rejects at
+cursor alignment: **0 admitted / 0 running**, 1,024 native cases, no paired
+execution. This is class (b), a source range/alignment obligation. Host original
+versus lowered iterator diagnostics match 1,024 cases; the assembly regression
+matches 12,096 bit-update pairs with four unsupported controls rejected.
+
+| Type idiom | Design written | Completed configured-image pilots | Admitted | Running |
+| --- | --- | --- | ---: | ---: |
+| Lists/container-of; bounded record lookup/copy | Yes | Two predicates, two augmentation callbacks, one record iterator | 5 | 5 |
+| Per-CPU | Yes | None completed | 0 | 0 |
+| RCU | Yes | None completed | 0 | 0 |
+| User copies | Yes | None completed | 0 | 0 |
+| Tagged pointers | Yes | Two private mapping readers | 2 | 2 |
+| Unions/bitfields | Yes | Two integer-union roots; three unsigned readers | 5 | 5 |
+
+The new root is outside the BusyBox trace. **End counts: one new accepted;
+12 distinct V configured-image accepted/running functions, seven BusyBox-traced
+functions unchanged; 23,360 paired cases. For the two newly selected roots,
+final classes (a)/(b)/(c): 0/1/0.** No whole-cohort recount or all-eBPF boot is
+claimed. Following sections are run history.
+
+
 ## End state: typed tagged-mapping closures (2026-10-07)
 
 `folio_anon_vma` and `folio_mapping` now pass as a complete typed closure:
