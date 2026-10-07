@@ -1066,3 +1066,33 @@ Those twelve launchers/documents and the untracked runner environment are
 preserved under the shared-checkout rule; their removal remains an external
 constraint. Current source/BTF analysis, MC/idiom passes, complete compiled
 linking, epochs, migration, runtime reference algorithms and KOperations stay.
+
+## Orphaned frozen compiler and binding recipes — 2026-10-07
+
+Inventory before deletion. These clean paths survived earlier implementation
+removals; none is an available end-state compilation or closure-test route.
+
+- `experiments/lk-component-linker/census.py` — Runs removed native import binding, arena ABI and post-codegen BTF rewriting; imports a deleted Python compiler driver.
+- `experiments/lk-component-linker/member_abi.py` — Parses LLVM IR and textual BTF with regular expressions to validate the retired native/member bridge ABI.
+- `experiments/lk-component-linker/run-kvm.sh` — Builds import stubs and the retired freplace binding loader rather than complete compiled component linking.
+- `experiments/lk-component-linker/probe.c` — Loads and substitutes generated import stubs with freplace exports using the deleted binding loader.
+- `experiments/lk-component-linker/export.bpf.c` — Export fixture for the retired freplace/stub binding experiment.
+- `experiments/lk-component-linker/target.bpf.c` — Caller fixture used only by the retired freplace/stub binding experiment.
+- `experiments/p-planner/entry-root/build-current.sh` — Builds the deleted map-root/native entry adapter over saved old IR.
+- `experiments/p-planner/entry-root/build-timer-current.sh` — Replays frozen native import binding and arena compatibility plugins before the deleted entry adapter.
+- `experiments/p-planner/entry-root/run-current-kvm.sh` — Loads the obsolete map-root/native entry experiment.
+- `experiments/p-planner/entry-root/run-timer-current.sh` — Loads the obsolete timer-root/native import and arena experiment.
+- `experiments/i-indirect/rerun.py` — Executes the deleted Python compiler driver from git history, including native calls, arena ABI and native binding snapshots.
+- `experiments/i-indirect/test_rerun_records.py` — Tests the obsolete frozen driver handoff rather than the retained C++ compiler.
+- `experiments/i-indirect/normalize-btf-parameters.py` — Rewrites ELF BTF names and linkage after code generation using deleted Python ELF parsers.
+- `experiments/i-indirect/normalize-cut-maps.py` — Rewrites map relocation instruction immediates and symbols in existing BPF objects after code generation.
+- `experiments/i-indirect/fixture.c` — Mixes compiled callback targets with native TSC/static-call targets through the removed dispatch mechanism.
+- `experiments/i-indirect/fixture-runner.c` — Resolves live native target addresses and checks counted native calls through the removed dispatch mechanism.
+- `experiments/i-indirect/run-fixture-kvm.sh` — Builds and loads the counted-native/static-call dispatch fixture.
+
+The old indirect-lane STATUS/compiler-interface reports and five entry-root
+reports move to history. Retain the C++ component linker and subprogram/scope
+passes, source/BTF global-variable diagnostics, read-only historical reports,
+private compiled-call fixtures and eBPF-to-eBPF runtime reference tests. The
+independent native oracle inputs remain; no saved native-import/arena plugin
+or deleted Python compiler driver may supply an implementation.
