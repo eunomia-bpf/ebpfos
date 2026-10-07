@@ -77,10 +77,14 @@ KernInst's demonstrated online kernel optimization
 re-optimization's novelty score; admission/retirement is the remaining distinction.
 Tenant layout divergence and general recovery need mechanisms outside the current
 switching contract, which lowers their feasibility.
-Akeso's Linux-core request rollback also lowers recovery's novelty to 3;
-static admission and component retirement supply a different contract, not the
-first fine-grained recovery of an existing monolithic kernel
-([ASPLOS 2009](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
+Akeso's Linux-core request rollback and Membrane's state-preserving Linux
+filesystem restart lower recovery's novelty to 3. Static admission and component
+retirement supply a different contract, not the first fine-grained recovery of
+an existing monolithic kernel
+([ASPLOS 2009](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf),
+[FAST 2010](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
+Recovery's feasibility score concerns restoring service after admitted code
+fails; rejecting an unsafe candidate before execution is a separate capability.
 vKernel's demonstrated per-container private code/data and instance replacement
 also lower tenant versions' novelty to 2
 ([IEEE Transactions on Computers 73(7), 2024, §III-C](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
@@ -101,7 +105,7 @@ is general source-function authority, not the existence of static field checks
 | 9 | Compatible subsystem versions per tenant | 2 | 2 | 4 | vKernel/DynAMOS precedents; shared types and object transfer |
 | 10 | Live kernel data-layout diversification (added) | 2 | 2 | 4 | Generic relayout, fixed ABIs, and a residual threat model |
 | 11 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
-| 12 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso precedent; recovery extends beyond admission/retirement |
+| 12 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso/Membrane precedents; recovery extends beyond admission/retirement |
 
 ## 1. Stateful subsystem upgrade across Linux versions
 
@@ -1068,142 +1072,122 @@ structure.
 
 ## 11. Function-granular fault containment and micro-reboot
 
-**Prior work and delta.** Microreboot already restarted individual JBoss
-application components or dependent groups, keeping important state in separate
-stores. Safe retries required idempotence, rollback, or compensation; restarting
-code did not repair arbitrary corrupted shared state
-([OSDI 2004, §§2, 3.2, 7](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/candea/candea_html/index.html)).
-Nooks isolated/recovered existing Linux extensions;
-in **2,000 fault-injection tests** it automatically recovered **99% of faults
-that otherwise crashed Linux** ([SOSP 2003, abstract and §5](https://nooks.cs.washington.edu/nooks-sosp.pdf)).
-Shadow drivers subsequently preserved application service through selected
-Linux driver failures by recording configuration, servicing requests during
-recovery, and reconstructing class-specific driver state
+**Prior work and delta.** Microreboot restarted JBoss components or dependent
+groups, keeping important state outside them; safe retries required idempotence,
+rollback or compensation ([OSDI 2004, §§2, 3.2, 7](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/candea/candea_html/index.html)).
+Nooks isolated/restarted Linux extensions
+([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.pdf)); shadow drivers
+preserved service using class-specific configuration recording, stand-in request
+handling and state reconstruction
 ([OSDI 2004, §§3–4](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
-Transparent recovery of existing Linux implementations is also a precedent;
-safe code replacement alone does not supply that recovery machinery.
-SafeDrive provided per-pointer checking for existing Linux C drivers using
-Deputy annotations, static analysis and inserted runtime checks, then unloaded
-and restarted failed drivers. Its prototype did not restore driver state or
-sessions ([OSDI 2006, §§2–4](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
-Fine-grained language-based Linux containment and compensation-based recovery
-are therefore also precedents.
-Akeso retrofitted request-level recovery into Linux using compiler-inserted
-state logging and cross-thread dependency tracking, with **132 changed/added
-source lines** in its port. Rollback includes dependent requests; it is not
-restricted to driver or extension code. Fault detection is supplied separately,
-and device/user-space consistency remain limitations
+SafeDrive used Deputy annotations, static analysis and inserted per-pointer
+checks for existing Linux C drivers, then restarted failed drivers without
+restoring their state or sessions
+([OSDI 2006, §§2–4](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
+Thus, language-based Linux containment and transparent restart both have precedents.
+
+Akeso added request-level rollback to Linux core code using compiler-inserted
+state logging and cross-thread dependency tracking. Its **132 changed/added
+source lines** exclude that compiler infrastructure; fault detection is supplied
+separately, and device/user-space consistency remains limited
 ([ASPLOS 2009, §§3, 5–7](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
-Recovery of existing Linux core code therefore has a direct precedent; the
-proposed distinction needs both static admission and safe implementation
-retirement, plus an actual state-recovery mechanism.
-LXFI enforced API integrity, but its checked policy violations panicked the
-kernel ([SOSP 2011, §3](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
-That is an integrity-enforcement precedent, not a micro-reboot result.
-Theseus recovered core-component faults in a system designed for state control
-([OSDI 2020, §7.2](https://www.usenix.org/system/files/osdi20-boos.pdf)).
-RedLeaf recovered failed safe-language driver domains through shadow drivers
-([OSDI 2020](https://users.cs.utah.edu/~aburtsev/doc/redleaf-osdi20.pdf)); Otherworld
-resurrected applications after rebooting a crashed Linux kernel, rather than
-restarting one subsystem ([EuroSys 2010](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
-Rex combines safe Rust with runtime stack, exception and timeout handling.
-On panic it removes the extension, its maps and other extensions sharing those
-maps; this is crash-stop containment, not state-preserving service restart.
-Its watchdog defers termination inside helpers and cannot interrupt extensions
-already running in hard-interrupt/NMI contexts
+Membrane restarted Linux 2.6.15 ext2/ext3/VFAT, retaining application sessions
+through checkpoints, operation replay and intertwined-stack unwinding. It favors
+transient fail-stop faults; wild writes can defeat recovery without stronger
+isolation. Repeated deterministic failures return `-EIO`. Filesystem changes
+were **1–5 added lines each**, plus **4 JBD lines**; the checkpoint-enabled
+kernel framework added **5,369 lines and modified 89**
+([FAST 2010, §§3.2, 4.4, Table 7](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
+These are direct stateful recovery precedents for existing monolithic Linux,
+not only recovery of extension policies.
+
+CuriOS kept client-specific server state in client-associated, client-inaccessible
+memory, granting write access during protected calls; server-supplied recovery
+methods reconstructed state after restart
+([OSDI 2008, §§3–4](https://www.usenix.org/events/osdi08/tech/full_papers/david/david.pdf)).
+VampOS reboots Unikraft components using message-passing calls, interaction
+logging/replay, checkpoints and Intel MPK isolation. Its fault model excludes
+deterministic bugs/permanent failures and does not recover root-cause components
+that caused another component to fail
+([DSN 2024, §§II-B, IV–V](https://dsn2024uq.github.io/Proceedings/pdfs/DSN2024-6rvE3SSpzFYmysif75Dkid/410500a015/410500a015.pdf)).
+State placement, recoverable interfaces and actual reconstruction are mechanisms
+that eBPFOS must supply; field ownership and an effect ledger alone do not supply them.
+
+Rex removes a panicking extension, its maps and extensions sharing those maps;
+this is crash-stop containment, not state-preserving restart. Its watchdog defers
+termination inside helpers and cannot interrupt extensions already running in
+hard-interrupt/NMI contexts
 ([USENIX ATC 2025, §§5.5–5.7](https://www.usenix.org/system/files/atc25-jia.pdf)).
-KFlex separates verified kernel-resource safety from runtime-isolated extension
-heaps ([SOSP 2024, §3](https://rs3lab.github.io/assets/papers/2024/dwivedi:kflex.pdf));
-heap isolation is not static verification of heap accesses. The proposed delta
-is source-derived per-function protection throughout Linux plus replacement of
-the affected closure, not the invention of kernel fault recovery.
-Verifier acceptance alone has failed to provide containment in existing eBPF:
-Jia et al. demonstrated a kernel crash through a `bpf_sys_bpf` helper argument
-whose nested NULL pointer was not checked, and ran nested `bpf_loop` calls for
-**800 seconds** while holding RCU, observing stalls
+Jia et al. demonstrated a crash through an unchecked nested NULL helper argument
+and **800-second** nested `bpf_loop` execution holding RCU
 ([HotOS 2023, §2.2](https://sigops.org/s/conferences/hotos/2023/papers/jia.pdf)).
-These are historical examples, not claims of unfixed current vulnerabilities.
-Complete implementation admission addresses the native-helper gap; bounded
-execution steps still need a composition argument for system availability.
+These historical examples do not establish current unfixed vulnerabilities.
+The proposed delta is automatically derived, fixed per-source-function authority
+and stock admission throughout a Linux closure, combined with safe retirement
+and a demonstrated recovery protocol. Do not claim the invention of kernel recovery.
 
-**Needs.** Static rejection of unsafe code, and separately a fault detector,
-recoverable state, lock/reference repair, and defined client-visible recovery.
-Valid writes can corrupt abstract state. Restarting code without recovering that
-state is not a micro-reboot; hardware faults are not prevented by verification.
-The recovery set follows shared-state and dependency obligations, rather than
-the failed function or named component alone. The recovery path must remain
-usable outside that set; waiting for a failed call to quiesce is not a recovery
-mechanism if the call cannot finish. An effect ledger cleans recorded resources,
-but does not make Linux's shared state a crash-only state store.
-Recovering a request after another thread consumed its writes requires a defined
-dependency/commit protocol. Registration inverses alone do not provide one;
-request undo logging would be an additional mechanism with its own measured cost.
-State the remaining trusted KOperation contracts. A bounded step's termination
-does not bound total CPU time or the lifetime of a lock/RCU section carried across
-re-entries. Require a context-correct scheduling/quiescence argument for those
-continuations; yielding or releasing a source lock early must not alter Linux's
-ordering or protected-state semantics. Compiling the runtime itself does not
-automatically establish that argument.
-Identify the recoverable failure class. Shadow drivers required transient,
-fail-stop faults; deterministic bugs could recur on replay
-([OSDI 2004, §3.1](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
+**Needs.** Static rejection of unsafe code, plus a separate detector, recoverable
+state, lock/reference repair and defined client-visible recovery. Valid writes
+can corrupt abstract state; hardware faults remain outside static prevention.
+The recovery set follows shared-state/dependency obligations, rather than the
+failed function or component name. Recovery code must remain usable outside
+that set. Waiting for a failed call to drain does not recover a call that cannot
+finish. Ledger cleanup does not restore buffered data or undo committed I/O;
+recovery after another thread consumed a write needs a dependency/commit protocol,
+logging or another justified reconstruction mechanism, with measured costs.
+Repeated deterministic failures require correction, request rejection or a stated
+failure outcome, rather than claiming that the same-version restart cured them.
 
-**Benefit.** Avoid system-wide disruption when a locally recoverable component
-fails. Microreboot's auction-server experiment measured **411–825 ms** to
-restart an individual EJB or its dependent group versus **19,083 ms** for the
-JVM/JBoss process, averaged over ten trials under 500 concurrent clients
+A bounded step does not bound total CPU time or a lock/RCU lifetime across
+re-entries. Require context-correct scheduling and quiescence that preserve
+source ordering; releasing a lock early is not a generic recovery transformation.
+State the remaining KOperation contracts. Compiling the runtime does not itself
+prove availability or restoration of service invariants.
+
+**Benefit.** Limit disruption when state and dependencies permit local recovery.
+Microreboot measured **411–825 ms** for an individual EJB/dependent group versus
+**19,083 ms** for JVM/JBoss, averaged over ten trials with 500 concurrent clients
 ([OSDI 2004, §5.2, Table 3](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/candea/candea_html/index.html)).
-This benefit depends on that application's state segregation and initialization;
-it does not predict Linux subsystem recovery time.
-Theseus recovered **69% of manifested faults** among **800,000 injected
-faults**, of which **0.083% manifested**; it also reported recovery failures
-([OSDI 2020, §7.2](https://www.usenix.org/system/files/osdi20-boos.pdf)).
-These conditional recovery percentages are not eBPFOS protection rates.
-The combined shadow-driver/isolation system retained **99% average native
-performance, never below 97%, across nine applications** in failure-free tests;
-network-send CPU utilization increased **28% → 57%** with isolation
-([OSDI 2004, §5.1](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
-These costs exclude recovery events; preserved throughput does not establish
-negligible CPU overhead or an eBPFOS recovery-cost estimate.
-SafeDrive prevented **44 crashing runs out of 140 fault-injected e1000 runs**;
-**19 malfunctioning runs remained**. Across its six-driver evaluation, reported
-kernel CPU utilization increases were **4–23%**, without noticeable end-to-end
-performance degradation ([OSDI 2006, abstract; §5, Tables 3–6](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
-Its injection occurred before instrumentation, so these results do not establish
-protection against arbitrary post-admission machine-code corruption.
-Akeso reported **over 97.2% survival of injected faults in logged execution**, averaging
-**35.4 faults before failure over five boot/login/Postmark runs**. Injection
-excluded unlogged regions; no cross-thread rollback was observed. Its Linux
-2.4.22 KVM benchmark runtime ratios versus SVA without recovery were **1.08×
-bzip2, 1.26× gcc, and 5.6× Postmark**, not ratios versus native Linux. Recovery
-latency was not reported
-([ASPLOS 2009, §6, Table 4](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
-These are recovery costs and conditional fault results, not eBPFOS predictions.
+Membrane preserved application operation and filesystem consistency/usability in
+**47 targeted fault tests**. Its controlled recovery experiment measured
+**8.6 ms** with empty tracked state, **22.0 ms** with 800 open sessions, and
+**25.2 ms** with 100,000 operation-log records. Failure-free VFAT sequential
+writes took **18.5 → 20.2 s** (**9.2%**, calculated from Table 4); the numerical
+table does not support a blanket claim of at most 2% overhead
+([FAST 2010, §5, Tables 3–6](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
 
-**Demonstration.** First show unsafe function variants rejected before execution.
-Then test allocation failure and an explicit recoverable service error while
-another pipe remains active; switch/reinitialize only state whose contract
-permits it. Check open descriptors, locks, references, and client errors. Losing
-buffered bytes must be reported. Treat broader micro-reboot as future work until
-the recovery mechanism exists.
-An allocation-failure return demonstrates error handling. A recovery claim also
-needs a declared transient fault that leaves permitted state inconsistent, its
-detection, and restoration of the stated service invariant. Label the test
-injection separately; keep stock admission and fixed write authority. Measure
-lost/duplicated bytes, failed client operations, and recovery time while the
-unaffected pipe continues serving requests.
-Include a second consumer of the affected shared state and report the full
-dependent recovery set, including a fault after that consumer has acted on a
-permitted write. If state recovery cannot restore the invariant, report that
-unsupported failure class rather than count successful code retirement as
-recovery. Removing dependents or discarding buffered data must
-count as interrupted service/lost state, even if the kernel continues running.
-For any admitted closure using resumable loops, also run a long legitimate
-operation across many steps while another pipe makes progress and an update is
-requested. Report re-entry count, competing-operation latency and time to
-quiescence, including carried lock/RCU state. This tests availability separately
-from verifier rejection and state recovery; a finite successful run is not a
-universal no-hang proof.
+VampOS measured component reboot times **up to 48 ms** after 1,000 Nginx GETs,
+over ten trials. Its Nginx rejuvenation test recorded **0/255 failed requests**
+versus **64/255** with full Unikraft reboot; this proactive test is not a random
+fault-recovery rate. Four application benchmarks reached **1.46× execution time**;
+its Redis full-reboot baseline enabled synchronous AOF/`fsync`, so its Redis
+speedup is not a matched durability-cost comparison
+([DSN 2024, §§VII-B–D](https://dsn2024uq.github.io/Proceedings/pdfs/DSN2024-6rvE3SSpzFYmysif75Dkid/410500a015/410500a015.pdf)).
+Akeso's Linux runtime ratios were **1.08× bzip2, 1.26× gcc and 5.6× Postmark**
+versus SVA without recovery, not native Linux; recovery latency was not reported
+([ASPLOS 2009, §6, Table 4](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
+These results motivate recovery while showing its state-dependent costs; none
+predict eBPFOS latency, overhead or protection rates.
+
+**Demonstration.** Separate three results: unsafe variants rejected before
+execution; allocation/service errors handled without restart; and actual
+post-failure state recovery. For the last, inject a declared transient fault
+leaving permitted pipe state inconsistent, detect it, and reconstruct the stated
+service invariant while another pipe serves requests. Keep stock admission and
+fixed authority. Measure open-descriptor preservation, lock/reference balance,
+lost/duplicated bytes, failed operations and recovery latency. Discarding buffered
+bytes or removing dependents counts as interrupted service/lost state.
+
+Include a second consumer that already acted on the affected write; report the
+full dependent recovery set and unsupported failures. Contrast same-version
+restart with a corrected replacement for a deterministic permitted-write bug.
+Successful code retirement alone is not recovery. Until reconstruction exists,
+label the milestone as prevention, error handling or replacement, as appropriate.
+For resumable closures, run a long legitimate operation while another pipe
+makes progress and an update is requested. Measure re-entries, competing-operation
+latency and quiescence with carried lock/RCU state. A finite successful run does
+not prove universal freedom from hangs. Repeat applicable tests through BusyBox
+on the minimal all-eBPF kernel; keep native Linux as the separate oracle.
 
 ## 12. Architecture-portable kernel components
 
@@ -1317,7 +1301,7 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`52be88ca`, reports **43/21,462 configured-image functions confirmed
+`11e60aa2`, reports **43/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
 These private contexts do not establish arbitrary callers, live-object ownership,
@@ -1328,10 +1312,16 @@ abort and reverse publication while assuming quiescence, typed continuations
 and stable parking storage; it adds no admitted functions or KVM switching result.
 The report uses saved matching BTF/IR and the recorded ELF denominator after
 the persistent `vmlinux` was replaced; it is not a fresh matching-image census.
-The new by-value BTF containment census includes arrays, unions and enclosing
+The by-value BTF containment census (`52be88ca`) includes arrays, unions and enclosing
 layouts, excluding pointer members. Known `wait_queue_head` type users expand
 **169 → 2,333**; this is a conservative update obligation, not actual edit impact,
 live-root discovery, write authority or a complete migration set.
+The declared-default prerequisite (`11e60aa2`) reports stock admission of private
+generated forward/round-trip migrations and **768 paired cases each, zero
+differences**, with forward state checked before mutation. Its native guest runs
+the generated algorithm, not a Linux subsystem oracle. This adds evidence for
+declared integer defaults; it establishes no complete source closure, concurrent
+switch, semantic cross-version migration or general recovery result.
 
 The [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
 pipes: **3,066 names** including supplementary assembly dependencies, the
