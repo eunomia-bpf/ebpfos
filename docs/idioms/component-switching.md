@@ -43,17 +43,17 @@ Unknown targets or untracked state block this update, not the source program's
 ordinary execution. A component grouping never proves these obligations.
 
 The current census exposes why writer ownership alone cannot choose `G`:
-1,190 written member declarations have known readers in a source group with no
+1,206 written member declarations have known readers in a source group with no
 known writer of that member. For `pipe_inode_info`, the resolved subset has
-24 reader functions in four groups and five writer functions in two groups.
+25 reader functions in four groups and five writer functions in two groups.
 Exact pointer-field loads and direct pointer-returning callees with unique,
 matching source declarations retain their nominal BTF target layouts without
 granting bounds, lifetime or verifier trust. Nested accesses also record the
 enclosing layouts, so moving an embedded
 member cannot omit functions accessing the containing object. These counts
-are partial access users, not a certified update set: 77,246 recognized read
+are partial access users, not a certified update set: 76,577 recognized read
 sites remain unresolved, and address-only/layout arithmetic, assembly,
-integer/PHI/indirect or ABI-erased call-result pointer flow, stack objects and
+integer/conflicting-or-cyclic-merge/indirect or ABI-erased call-result pointer flow, stack objects and
 escaped references are outside the resolved subset. No function may be excluded
 on the basis of those omissions.
 
@@ -348,13 +348,13 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Twenty-one source functions now have scoped stock admissions through V’s list/union/
-container/bitfield/event/tagged-reader closures and U’s scalar/buffer/HChaCha/counter-write/minmax closures
+Twenty-three source functions now have scoped stock admissions through V’s list/union/
+container/bitfield/event/tagged-reader closures and U’s scalar/buffer/HChaCha/counter-write/minmax/refcount32 closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
-census now identifies 814 member declarations written by multiple source groups,
-with 34,620 recognized IR write sites unresolved. The access census adds
-48,955 exact read spans and known users of 1,385 containing layouts; 77,246
+census now identifies 818 member declarations written by multiple source groups,
+with 34,366 recognized IR write sites unresolved. The access census adds
+49,624 exact read spans and known users of 1,388 containing layouts; 76,577
 read sites remain unresolved. These are declaration-level
 observations across possible object instances, not all readers, exact ownership
 or a complete object/migration-root inventory. In particular, pipes have 139 unavailable bodies and 423 functions with unresolved
@@ -409,3 +409,38 @@ pass a fresh canonical four-vCPU stock load. Separate native/eBPF runs match
 and intact coalesced stores; it proves neither authority over live shared
 fields nor ownership transfer, layout migration or publication. Complete
 subsystem and concurrent switching proofs remain zero.
+
+## Unanimous pointer merges and drain inventory (2026-10-07)
+
+The read-only C++ census now retains a nominal source-BTF layout through a
+PHI/select only when every incoming pointer resolves to the same declaration
+with zero incoming offset. This includes unrelated object instances of the
+same declared layout; it does not infer object identity, bounds, authority,
+lifetime or verifier trust. Conflicting folded source types, null/unknown
+alternatives, interior offsets and cyclic flow remain unresolved. Analysis
+also bounds recursion and visits; a flow beyond either bound stays unknown.
+No source instruction or program is changed.
+
+On the matching original IR/raw BTF, mapped reads increase by 669 and writes
+by 254 across 244 functions, retaining every previous member/layout fact.
+`pipe_inode_info` gains `put_pipe_info` as a known reader (25 total); its five
+known writers and four reader/two writer groups are unchanged. Known members
+with readers outside writer groups rise from 1,190 to 1,206. Such new users
+must be included before freezing an update plan; the remaining 76,577
+unresolved reads prevent a complete drain certificate. The 21 scoped source
+admissions, candidate subsystem admission count zero and concurrent switching
+proof count zero do not change. Raw:
+`results/m2-merge-layout-census-20261007.tar.gz`; 71 host controls pass.
+
+## Private counters and unchanged switching obligations (2026-10-07)
+
+U `4b1785df` contributes `refcount_dec_if_one` and `refcount_warn_saturate`;
+the scoped source headline becomes 23/21,462. Original source extraction from
+matching saved IR is byte-identical, raw BTF matches the pin, and all three
+source/driver bodies pass a fresh canonical four-vCPU stock load (84 analyzed
+instructions). Separate native/eBPF runs match 1,024 returns, counter
+post-states and full-width guards. These sequential private numeric fixtures
+do not prove live-object references, race-safe acquisition, destruction,
+quiescence or migration. The subsystem envelopes retain six scoped members
+each and no complete admission; concurrent switching remains untested. Raw:
+`results/m2-refcount32-join-20261007.tar.gz`.

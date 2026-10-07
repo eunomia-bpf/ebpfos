@@ -66,52 +66,52 @@ Group sizes: minimum 1, median 9, maximum 331 source functions. Size below is so
 
 ## Source-BTF field declarations
 
-Read-only LLVM/libbpf census: **16,964/65,590 recognized IR write sites map to exact declared BTF field spans**, 14,006 have alloca bases, and 34,620 remain unresolved. Across the mapped sites, 3,851 member declarations are written; **814 are written by more than one source group**. The known co-write graph has 26,501 group-pair edges; 0 functions lack a group.
+Read-only LLVM/libbpf census: **17,218/65,590 recognized IR write sites map to exact declared BTF field spans**, 14,006 have alloca bases, and 34,366 remain unresolved. Across the mapped sites, 3,872 member declarations are written; **818 are written by more than one source group**. The known co-write graph has 26,920 group-pair edges; 0 functions lack a group.
 
 Identity is the declaring BTF struct ID and member index in this pinned image, not the folded LLVM struct spelling. Nested/global views of the same member join; unrelated source structs with identical LLVM layouts stay separate. Counts describe writes to field declarations across possible object instances, not concurrent writes to the same object or a permission/ownership proof. Array-of-struct elements share their declared member identity; scalar-array writes remain unresolved.
 
-The census handles stores, atomics and constant-length memory intrinsics through unique BTF function-argument prototypes, directly named BTF globals, exact pointer-typed field loads and direct pointer-returning callees with matching source declarations, at constant nonnegative offsets and exact member widths. Loaded/returned pointers retain only their nominal BTF target layout; this establishes neither actual object type nor bounds, lifetime or verifier trust. Whole/spanning writes, partial fields, unions, bitfields, dynamic offsets, erased/ambiguous prototypes, integer-to-pointer conversions, PHIs, indirect call results and void-pointer payloads remain unresolved. Assembly-output writes are outside this census. Alloca classification is not an escape/lifetime proof. This partial set cannot establish exclusive ownership, all layout users, complete migration roots or a zero-conflict partition.
+The census handles stores, atomics and constant-length memory intrinsics through unique BTF function-argument prototypes, directly named BTF globals, exact pointer-typed field loads and direct pointer-returning callees with matching source declarations, with unanimous zero-offset acyclic PHI/select merges, at constant nonnegative offsets and exact member widths. Loaded/returned/merged pointers retain only their nominal BTF target layout; this establishes neither actual object type nor bounds, lifetime or verifier trust. Whole/spanning writes, partial fields, unions, bitfields, dynamic offsets, erased/ambiguous prototypes, integer-to-pointer conversions, conflicting/cyclic/interior-pointer merges, indirect call results and void-pointer payloads remain unresolved. Assembly-output writes are outside this census. Alloca classification is not an escape/lifetime proof. This partial set cannot establish exclusive ownership, all layout users, complete migration roots or a zero-conflict partition.
 
 | Known shared member (first 20) | Writer source groups | Source functions |
 | --- | ---: | ---: |
-| struct list_head.next (BTF 45461:0) | 166 | 478 |
-| struct list_head.prev (BTF 45461:1) | 166 | 476 |
-| struct .counter (BTF 54:0) | 156 | 398 |
+| struct list_head.next (BTF 45461:0) | 167 | 492 |
+| struct list_head.prev (BTF 45461:1) | 167 | 490 |
+| struct .counter (BTF 54:0) | 158 | 409 |
 | struct .counter (BTF 228:0) | 48 | 109 |
-| struct hlist_node.pprev (BTF 42497:1) | 33 | 80 |
+| struct hlist_node.pprev (BTF 42497:1) | 34 | 83 |
 | struct seq_file.count (BTF 52225:3) | 30 | 65 |
 | struct .val (BTF 120:0) | 27 | 44 |
 | struct .val (BTF 121:0) | 25 | 41 |
 | struct inode.i_mode (BTF 43314:0) | 21 | 33 |
 | struct seqcount.sequence (BTF 52271:0) | 20 | 63 |
-| struct hlist_node.next (BTF 42497:0) | 19 | 40 |
+| struct hlist_node.next (BTF 42497:0) | 19 | 41 |
 | struct callback_head.func (BTF 35487:1) | 18 | 23 |
 | struct inode.i_atime_sec (BTF 43314:12) | 18 | 23 |
 | struct inode.i_mtime_sec (BTF 43314:13) | 18 | 26 |
 | struct inode.i_atime_nsec (BTF 43314:15) | 18 | 23 |
 | struct inode.i_mtime_nsec (BTF 43314:16) | 18 | 26 |
 | struct inode.i_op (BTF 43314:5) | 18 | 26 |
-| struct inode.i_ino (BTF 43314:8) | 17 | 20 |
+| struct inode.i_ino (BTF 43314:8) | 17 | 21 |
 | struct mutex.first_waiter (BTF 46595:3) | 17 | 30 |
 | struct rb_node.__rb_parent_color (BTF 50719:0) | 17 | 42 |
 
 ## Known readers and containing layouts
 
-**48,955/133,359 recognized IR read sites map to exact BTF member spans**; 7,158 have alloca bases and 77,246 remain unresolved. The known access users cover 1,385 struct layouts, including enclosing structs for nested fields. **1,190 written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.
+**49,624/133,359 recognized IR read sites map to exact BTF member spans**; 7,158 have alloca bases and 76,577 remain unresolved. The known access users cover 1,388 struct layouts, including enclosing structs for nested fields. **1,206 written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.
 
 Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes use the same nominal field mapping. This is a partial access-user inventory, not the complete layout-user set required for switching: address-only uses, escaped addresses, ambiguous pointer loads, integer conversions, PHIs, indirect/ABI-erased call results, void-pointer payloads, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout reader/writer lists are in the raw JSON.
 
 | Milestone layout | BTF ID | Known reader / writer functions | Reader / writer source groups |
 | --- | ---: | ---: | ---: |
 | struct file | 40520 | 385 / 54 | 70 / 25 |
-| struct file | 40521 | 112 / 26 | 30 / 15 |
-| struct inode | 43313 | 199 / 23 | 38 / 8 |
-| struct inode | 43314 | 294 / 96 | 60 / 32 |
+| struct file | 40521 | 113 / 26 | 30 / 15 |
+| struct inode | 43313 | 200 / 24 | 38 / 8 |
+| struct inode | 43314 | 298 / 98 | 60 / 32 |
 | struct pipe_buffer | 48807 | 13 / 5 | 3 / 2 |
-| struct pipe_inode_info | 48815 | 24 / 5 | 4 / 2 |
+| struct pipe_inode_info | 48815 | 25 / 5 | 4 / 2 |
 | struct super_block | 53907 | 76 / 11 | 24 / 8 |
-| struct super_block | 53908 | 168 / 35 | 36 / 11 |
+| struct super_block | 53908 | 169 / 36 | 36 / 11 |
 | struct tty_ldisc | 57184 | 24 / 0 | 7 / 0 |
 | struct tty_struct | 57279 | 167 / 50 | 17 / 11 |
 
-Raw: `results/m2-call-layout-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).
+Raw: `results/m2-merge-layout-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).

@@ -181,3 +181,72 @@ define i32 @mismatched_call_reader() {
   %value = load i32, ptr %field
   ret i32 %value
 }
+
+define i32 @select_reader(ptr %p, ptr %q, i32 %which) {
+  %condition = icmp ne i32 %which, 0
+  %chosen = select i1 %condition, ptr %p, ptr %q
+  %field = getelementptr %folded, ptr %chosen, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define void @phi_writer(ptr %p, ptr %q, i32 %which) {
+  %condition = icmp ne i32 %which, 0
+  br i1 %condition, label %a, label %b
+ a: br label %merge
+ b: br label %merge
+ merge:
+  %chosen = phi ptr [ %p, %a ], [ %q, %b ]
+  %field = getelementptr %folded, ptr %chosen, i64 0, i32 1
+  store i32 1, ptr %field
+  ret void
+}
+define i32 @folded_merge_reader(ptr %p, ptr %q, i32 %which) {
+  %condition = icmp ne i32 %which, 0
+  %chosen = select i1 %condition, ptr %p, ptr %q
+  %field = getelementptr %folded, ptr %chosen, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @offset_merge_reader(ptr %p, ptr %q, i32 %which) {
+  %condition = icmp ne i32 %which, 0
+  %interior = getelementptr %folded, ptr %q, i64 1
+  %chosen = select i1 %condition, ptr %p, ptr %interior
+  %field = getelementptr %folded, ptr %chosen, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @cyclic_merge_reader(ptr %p, i32 %iterations) {
+  br label %loop
+ loop:
+  %chosen = phi ptr [ %p, %0 ], [ %next, %loop ]
+  %next = getelementptr %folded, ptr %chosen, i64 0
+  %condition = icmp ne i32 %iterations, 0
+  br i1 %condition, label %loop, label %done
+ done:
+  %field = getelementptr %folded, ptr %chosen, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @null_merge_reader(ptr %p, i32 %which) {
+  %condition = icmp ne i32 %which, 0
+  %chosen = select i1 %condition, ptr %p, ptr null
+  %field = getelementptr %folded, ptr %chosen, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @mixed_local_reader(ptr %p, i32 %which) {
+  %local = alloca %folded
+  %condition = icmp ne i32 %which, 0
+  %chosen = select i1 %condition, ptr %p, ptr %local
+  %field = getelementptr %folded, ptr %chosen, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @merged_link_reader(ptr %p, ptr %q, i32 %which) {
+  %condition = icmp ne i32 %which, 0
+  %chosen = select i1 %condition, ptr %p, ptr %q
+  %target = load ptr, ptr %chosen
+  %field = getelementptr %folded, ptr %target, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}

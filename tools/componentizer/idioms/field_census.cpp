@@ -48,8 +48,37 @@ public:
     auto *proto=fn && btf_is_func(fn) ? type(fn->type) : nullptr;
     return proto && btf_is_func_proto(proto) && btf_vlen(proto)==function.arg_size() ? proto : nullptr;
   }
-  unsigned object(const Value *base,const btf_type *proto,const DataLayout &layout,unsigned depth=0) const {
-    if (depth>16) return 0;
+  unsigned object(const Value *base,const btf_type *proto,const DataLayout &layout) const {
+    unsigned budget=64;
+    return objectFlow(base,proto,layout,0,budget);
+  }
+  unsigned objectFlow(const Value *base,const btf_type *proto,const DataLayout &layout,
+                      unsigned depth,unsigned &budget) const {
+    if (depth>16 || !budget) return 0;
+    --budget;
+    // Only a nominal declaration common to every incoming pointer survives.
+    // Interior offsets, cycles, null/undef and unknown alternatives stay unknown;
+    // common layout is not common object identity, bounds or pointer authority.
+    auto sameInputs=[&](ArrayRef<const Value *> inputs) -> unsigned {
+      unsigned common=0;
+      for (const Value *input:inputs) {
+        int64_t offset=0;
+        auto *origin=GetPointerBaseWithConstantOffset(input,offset,layout)
+                       ->stripPointerCastsAndAliases();
+        if (offset) return 0;
+        unsigned id=objectFlow(origin,proto,layout,depth+1,budget);
+        if (!id || (common && common!=id)) return 0;
+        common=id;
+      }
+      return common;
+    };
+    if (auto *select=dyn_cast<SelectInst>(base))
+      return sameInputs({select->getTrueValue(),select->getFalseValue()});
+    if (auto *phi=dyn_cast<PHINode>(base)) {
+      SmallVector<const Value *,4> inputs;
+      for (Value *input:phi->incoming_values()) inputs.push_back(input);
+      return sameInputs(inputs);
+    }
     if (auto *argument=dyn_cast<Argument>(base)) {
       auto *parameter=proto ? type(btf_params(proto)[argument->getArgNo()].type) : nullptr;
       return parameter && btf_is_ptr(parameter) ? strip(parameter->type) : 0;
@@ -74,7 +103,7 @@ public:
       int64_t offset=0;
       auto *origin=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,layout)
                      ->stripPointerCastsAndAliases();
-      unsigned container=object(origin,proto,layout,depth+1);
+      unsigned container=objectFlow(origin,proto,layout,depth+1,budget);
       auto member=offset>=0 ? field(container,offset,layout.getTypeStoreSize(load->getType()).getFixedValue())
                             : std::nullopt;
       if (member) {
@@ -220,6 +249,6 @@ int main(int argc,char **argv) {
     {"read_sites",(int64_t)totalReads.sites},{"mapped_read_sites",(int64_t)totalReads.mapped},
     {"stack_read_sites",(int64_t)totalReads.stack},
     {"unresolved_read_sites",(int64_t)(totalReads.sites-totalReads.mapped-totalReads.stack)},
-    {"scope","Nominal declared field spans and containing layouts through unique source-BTF arguments, named globals, direct-callee pointer returns with matching declarations and exact pointer-field loads; no union, bitfield, dynamic-offset, address-only, integer-pointer, PHI, indirect-result or void-pointer payload inference. Assembly accesses are outside this census; not pointer authority or a complete migration-user inventory."}}));
+    {"scope","Nominal declared field spans and containing layouts through unique source-BTF arguments, named globals, direct-callee pointer returns with matching declarations and exact pointer-field loads, with unanimous zero-offset acyclic PHI/select declarations; no union, bitfield, dynamic-offset, address-only, integer-pointer, conflicting/cyclic merge, indirect-result or void-pointer payload inference. Assembly accesses are outside this census; not pointer authority or a complete migration-user inventory."}}));
   btf__free(btf);
 }

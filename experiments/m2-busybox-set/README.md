@@ -28,10 +28,13 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
 
 C++ LLVM/libbpf analyses in `tools/componentizer/idioms/` inspect original IR
 and BTF without producing replacement code. `field_census.cpp` follows unique
-argument/global roots and exact pointer-typed field loads. Its nominal target
-layout is not pointer trust, bounds, lifetime, authority or a complete layout-user
+argument/global roots, exact pointer-typed field loads and direct pointer
+returns with matching source declarations. PHI/select merges preserve a
+nominal layout only when every input resolves to the same BTF declaration
+with zero offset; cyclic, conflicting or unknown input flow remains unknown. Its nominal target layout is not pointer trust, bounds, lifetime, authority or a complete layout-user
 inventory. Unions, bitfields, dynamic offsets, integer-to-pointer conversions,
-PHIs, call results, address-only uses and assembly remain unresolved.
+conflicting/cyclic/interior-pointer merges, erased/indirect call results,
+address-only uses and assembly remain unresolved.
 
 Python scripts orchestrate and report:
 

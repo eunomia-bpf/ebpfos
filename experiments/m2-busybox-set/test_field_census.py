@@ -88,6 +88,22 @@ class Fields(unittest.TestCase):
             self.assertEqual(self.functions[name]['read_fields'],[])
             self.assertEqual(sum(self.functions[name]['unresolved_reads'].values()),1)
 
+    def test_unanimous_merge_layouts_keep_readers_and_writers(self):
+        self.assertEqual(self.functions['select_reader']['read_fields'],
+                         self.functions['alpha_writer']['fields'])
+        self.assertEqual(self.functions['phi_writer']['fields'],
+                         self.functions['alpha_writer']['fields'])
+        linked=self.functions['merged_link_reader']
+        self.assertEqual(linked['mapped_read_sites'],2)
+        self.assertEqual({x['name'] for x in linked['read_layouts']},{'struct link','struct alpha'})
+
+    def test_merges_do_not_guess_conflicting_cyclic_or_interior_layouts(self):
+        for name in ['folded_merge_reader','offset_merge_reader','cyclic_merge_reader',
+                     'null_merge_reader','mixed_local_reader']:
+            row=self.functions[name]
+            self.assertEqual(row['read_fields'],[],name)
+            self.assertEqual(sum(row['unresolved_reads'].values()),1,name)
+
     def test_original_ir_unchanged(self): self.assertEqual(self.before,self.ir.read_bytes())
 
     def test_direct_returns_use_source_btf_not_folded_ir_spelling(self):

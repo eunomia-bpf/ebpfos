@@ -36,3 +36,12 @@ struct link *link_factory(struct link *p) { return p; }
 void *void_factory(void) { return &shared; }
 unsigned long integer_factory(void) { return (unsigned long)&shared; }
 struct alpha *erased_factory(struct alpha *p, long unused) { return p; }
+
+int select_reader(struct alpha *p, struct alpha *q, int which) { return (which?p:q)->alpha; }
+void phi_writer(struct alpha *p, struct alpha *q, int which) { (which?p:q)->alpha=1; }
+int folded_merge_reader(struct alpha *p, struct beta *q, int which) { return (which?p:(struct alpha *)q)->alpha; }
+int offset_merge_reader(struct alpha *p, struct alpha *q, int which) { return (which?p:q+1)->alpha; }
+int cyclic_merge_reader(struct alpha *p, int iterations) { while(iterations--) p++; return p->alpha; }
+int null_merge_reader(struct alpha *p, int which) { return (which?p:(struct alpha *)0)->alpha; }
+int mixed_local_reader(struct alpha *p, int which) { struct alpha local={0};return (which?p:&local)->alpha; }
+int merged_link_reader(struct link *p, struct link *q, int which) { return (which?p:q)->target->alpha; }

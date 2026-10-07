@@ -108,10 +108,15 @@ BTF declaration with matching parameter count. The callee's BTF return type,
 not its folded LLVM struct spelling, supplies the nominal pointee layout;
 indirect/erased results and `void *` payloads remain unknown. This does not
 establish actual object type, bounds, nullability, lifetime or verifier trust.
+PHI/select flow retains a nominal declaration only when all incoming pointers
+resolve to the same BTF type with zero interior offset. Cycles and null/undef,
+local/unknown, conflicting source types or offset inputs remain unknown; the
+depth/visit bound also leaves large flows unresolved. This does not equate
+object identities, authorize a dereference or change source instructions.
 Member identity is the BTF struct ID plus member index;
 unrelated C types folded into one LLVM type remain separate. Nested members
 and array-of-struct elements join the same declaration. Scalar arrays,
-spanning/partial accesses, unions, bitfields, dynamic offsets, PHIs and
+spanning/partial accesses, unions, bitfields, dynamic offsets, conflicting/cyclic/interior-pointer merges and
 integer-to-pointer conversions remain unresolved; assembly outputs are excluded.
 Alloca sites are counted separately without an escape/lifetime claim.
 

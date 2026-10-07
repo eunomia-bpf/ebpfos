@@ -400,6 +400,46 @@
         "evidence": "results/u-minmax-closures-20261007.tar.gz:final/",
         "canonical_load_separate": true
       }
+    },
+    {
+      "compiled_source_functions": [
+        "refcount_dec_if_one",
+        "refcount_warn_saturate"
+      ],
+      "admitted_source_functions": [
+        "refcount_dec_if_one",
+        "refcount_warn_saturate"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "refcount_dec_if_one",
+        "refcount_warn_saturate",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private counter protocol only; ownership/destruction/concurrency unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "refcount_dec_if_one",
+        "refcount_warn_saturate"
+      ],
+      "paired_cases_per_function_index": {
+        "0": 512,
+        "1": 512
+      },
+      "differences": 0,
+      "source_evidence": "results/m2-refcount32-source-evidence-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-refcount32-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": ".build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-refcount32-closures-20261007.tar.gz:final/",
+        "canonical_load_separate": true
+      }
     }
   ]
 }
