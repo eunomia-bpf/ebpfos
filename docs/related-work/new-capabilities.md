@@ -1474,6 +1474,14 @@ BOLT optimizes linked vmlinux and repackages the boot image
 Propeller's compiler/linker approach already avoids binary disassembly and supports
 distributed preparation; source-level layout optimization is not itself the delta
 ([ASPLOS 2023, §§3–4](https://snehasish.net/assets/pdf/shen-asplos23.pdf)).
+Alive2 already validates LLVM optimization refinement using SMT, including return
+values and memory. Its loop unrolling bounds coverage; a successful bounded check
+can miss failures requiring more iterations
+([PLDI 2021, §§5, 7](https://web.ist.utl.pt/nuno.lopes/pubs/alive2-pldi21.pdf)).
+The current project explicitly excludes interprocedural transformations
+([Alive2 README, accessed 2026](https://github.com/AliveToolkit/alive2)).
+Automatic optimization checking itself is therefore established. It supplies neither
+Linux wait/effect migration nor a general live-replacement correctness argument.
 The proposed delta is **automatically compiled Linux closures with closed typed dispatch,
 fixed authority and live state/effect retirement**. Online native optimization and
 reverified BPF optimization have precedents; this should not define the paper.
@@ -1492,6 +1500,22 @@ the Propeller baseline is an optimized build followed by a further training/reli
 round, not a single generic `-O3` build. Report actual JIT image placement and
 instruction-cache/branch behavior where counters work; successful IR relayout does
 not prove the stock JIT reproduces a native linker's cross-function layout.
+Separate stock memory/context/authority admission from semantic preservation of the
+optimization. Standard translation validation can diagnose supported intraprocedural
+IR changes; record the checked input domain, loop bound, modeled instructions and
+unsupported/timeout outcomes. Validate against IR from before the optimization;
+profile-derived assumptions inserted into both sides would merely assume the
+specialization condition that §2 still needs to justify. Source-valid guards or
+invariants must cover the candidate's actual use interval.
+Do not model kernel operations as pure to erase effects from the comparison.
+An LLVM refinement result covers its modeled IR semantics; source lowering,
+atomics/volatile accesses, stock JIT code and live migration remain separate
+obligations. Offline compiler diagnostics are not an alternative admission mechanism
+([architecture's correctness boundary](../design.md#what-is-proven-and-how)).
+Preparation and validation failures must leave the currently published graph valid.
+After a candidate runs, a performance fallback is a new update of current state,
+preserving its completed I/O and registrations; an old checkpoint is not a rollback
+of those externally visible effects. Per-view rollout has §6's shared-state limits.
 
 **Benefit.** Adapt to phases. KernInst's ten concurrent wget clients, each fetching
 34 files/about 28 MB, completed in **36→33.6 s** on Solaris 7/440 MHz UltraSPARC-IIi.
@@ -1515,6 +1539,11 @@ PGO/ThinLTO. The x86/Linux evaluation used identical hardware profiles for Prope
 and BOLT; Clang profiles were collected on Skylake. These are userspace results
 ([ASPLOS 2023, §§5–5.4, Table 3](https://snehasish.net/assets/pdf/shen-asplos23.pdf)).
 These results predict no kernel-wide gain or eBPFOS break-even interval.
+Alive2's 2021 LLVM-unit-test deployment reported **47 new miscompilation bugs**,
+with **28 fixed** by publication; running the suite took **about 2.5 h** on an
+eight-core Intel workstation. These are diagnostic counts and whole-suite cost,
+not a kernel coverage rate, execution speedup or per-candidate latency estimate
+([PLDI 2021, §8.2](https://web.ist.utl.pt/nuno.lopes/pubs/alive2-pldi21.pdf)).
 
 **Demonstration.** Alternate small pipe handoffs and bulk transfers, collect admitted
 counters or working KVM hardware samples, rebuild/switch and sweep phase length. Compare fixed generic,
@@ -1532,6 +1561,19 @@ for identical work from collection onset, plus application/optimizer CPU time an
 unaffected-view tail latency. Concurrent preparation time is not all stop time.
 Repeat with BusyBox on the minimal kernel. Admit cold errors before publication;
 a faster steady-state variant or branch-weight annotation alone is insufficient.
+For supported code-only transformations, retain pre/post-optimization IR and report
+standard translation-validation diagnostics separately from stock admission and KVM
+results. Add a memory/field-safe negative control changing a cold pipe error or byte
+count: admission alone may accept it, while a suitable semantic check or differential
+case should expose the mismatch. Include solver timeout/unsupported cases without
+calling them validated. Charge validation CPU/time to candidate preparation.
+Exercise a candidate that passes the configured checks but regresses on a later
+workload phase. Switch back after successful transfers and new registrations;
+verify current bytes, progress and retained callback lifetimes, not restoration of
+the pre-candidate snapshot. Compare variants on separate equivalent objects/runs:
+executing both against one live pipe consumes input and causes effects twice, so it
+cannot serve as a transparent oracle. Report detection delay, extra work and preserved
+progress during fallback alongside any steady-state gain.
 
 ## 10. Live kernel data-layout diversification (added)
 
