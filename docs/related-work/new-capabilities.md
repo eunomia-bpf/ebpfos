@@ -77,7 +77,8 @@ The detailed comparisons below explain why tracing, PGO and debloating have low
 novelty scores, while tenant layout divergence, recovery and replacement of the
 safety machinery have low feasibility.
 Instrumentation's F=5 covers bounded branch/occupancy recording in admitted
-contexts; provenance and race diagnostics require broader mechanisms.
+contexts with justified telemetry authority; provenance and race diagnostics
+require broader mechanisms.
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
@@ -499,7 +500,9 @@ functions and JIT bodies separately. No observed gain is a valid result.
 
 **Prior work and delta.** KernInst inserted running Solaris instrumentation
 ([OSDI 1999](https://www.usenix.org/legacy/events/osdi99/full_papers/tamches/tamches_html/tamches.html));
-DTrace supplied dynamic tracing ([USENIX ATC 2004](https://www.usenix.org/conference/2004-usenix-annual-technical-conference/dynamic-instrumentation-production-systems)).
+DTrace's probe framework was nonblocking, separated tracing-variable/buffer writes
+from arbitrary kernel-state writes, and counted records dropped for insufficient space
+([USENIX ATC 2004, §§3.1–3.3](https://www.usenix.org/legacy/events/usenix04/tech/general/full_papers/cantrill/cantrill.pdf)).
 Split Kernel selected hardened kernel functions per process
 ([CCS 2014](https://research.ibm.com/publications/a-tale-of-two-kernels-towards-ending-kernel-hardening-wars-with-split-kernel));
 PartiSan mixed instrumented/uninstrumented variants
@@ -508,7 +511,13 @@ The delta is **admitted Linux implementation variants under the same field/type 
 state/effect-retirement contract**. On-demand tracing and hardening are old capabilities.
 
 **Needs.** Generic admitted instrumentation and context-valid telemetry exports,
-including all sites needed by the diagnostic. Race/provenance claims need histories and
+including all sites needed by the diagnostic. Preserve original function authority:
+inserted global counters cannot grant themselves new field rights. Diagnostic storage
+needs separately admitted exports with justified call rights, or another supported
+static permission representation. Include every telemetry callee in the admitted
+closure and prevent recursive instrumentation of its dependencies. Bounded buffers
+need an explicit overflow policy that preserves kernel-operation semantics; telemetry
+must not introduce sleeping into non-sleepable contexts. Race/provenance claims need histories and
 metadata beyond branch recording. Pre-activation history is unknown; shared metadata
 outlives its last consumer. Full NMI/IRQ coverage cannot follow from task-only admission.
 
@@ -518,11 +527,17 @@ outlives its last consumer. Full NMI/IRQ coverage cannot follow from task-only a
 KFENCE's default pool is **2 MiB/255 objects with 4 KiB pages**, sampled rather than
 complete coverage ([Linux 6.12 documentation, 2024](https://www.kernel.org/doc/html/v6.12/dev-tools/kfence.html)).
 These are diagnostic-specific costs, not bounded telemetry or eBPFOS predictions.
+DTrace's FBT reported **over 25,000 entry/return probes** even on its smallest
+systems: broad function coverage is already a precedent, not a performance estimate
+([USENIX ATC 2004, §4.1](https://www.usenix.org/legacy/events/usenix04/tech/general/full_papers/cantrill/cantrill.pdf)).
 
 **Demonstration.** Switch the complete pipe closure to branch/occupancy recording and
 retire under load. Compare ordinary, recording-disabled, enabled and retired execution;
 report events/drops, semantic differences, cycles and reclaimed metadata. Retain a consumer
 holding buffered events through retirement. Unauthorized writes must still be rejected.
+Pause the consumer until the recording buffer fills, then confirm declared drop counts,
+pipeline progress and unchanged bytes/errors. Refuse publication if a telemetry callee
+is unadmitted; verify fixed original-field rejection still holds with recording enabled.
 For history-dependent diagnostics distinguish known postactivation from unavailable earlier
 history; race tests need all conflicting accessors. No report is not race freedom.
 
