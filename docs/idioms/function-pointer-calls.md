@@ -25,6 +25,17 @@ the cycle. Fields without any known function seed cannot supply an admitted
 call, and partial-width loads/stores remain unresolved. This source-value
 argument does not resolve unknown memory writes or registration effects.
 
+A named source object restricts a copy's input to that object's initializer
+and every store that can reach it. A store proven to address a different
+global cannot supply this read; an unresolved destination may address it and
+remains included. Private caller contexts preserve these address/value pairs.
+Instances within one global array remain combined. Missing or unmapped
+initializers and incompatible source prototypes remain unresolved and
+propagate through copies. This refines producing values; each field call
+still uses every function actually stored into its nominal record/member.
+Publication dependencies retain the source field even when a particular
+copy reads only one of its objects.
+
 For supported closed flows, the compiler gives each function a distinct
 nonzero scalar identity and reserves zero for NULL. It rewrites initializer
 leaves and complete-width stores in their original slots, keeping the

@@ -25,6 +25,15 @@ including cycles. Partial callback loads or stores remain unresolved.
 This removes recursive-load uncertainty for supported copies while retaining
 all unresolved alias, write and registration effects.
 
+For a copy from a known global object, the source summary includes only that
+object's initializer and stores that can reach it. Private caller arguments
+retain the source/destination pairing; an unresolved destination contributes
+to every matching object. Array instances within an object remain combined.
+Missing object initializers stay unresolved. Calls use the whole nominal
+field target set, including calls through mixed value flows. Object summaries
+and the actual copy origins are reported in `object_effects` and source rows.
+Prototype mismatches propagate through copy dependencies as unresolved inputs.
+
 Private helpers with no address-taking have exactly their direct IR callers.
 Their callback parameters collect those actual arguments, including forwarding
 through other private helpers. Defined return values use the actual arguments

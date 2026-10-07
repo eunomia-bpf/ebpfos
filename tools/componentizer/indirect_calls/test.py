@@ -57,6 +57,22 @@ def main():
     assert copies['struct relay_operations.invoke']['dependencies'][0]['name']=='struct copied_operations.run'
     copied_open=discover('copy_open_fixture')
     assert all(not r['closed'] and 'parameter_flow' in r['unknown'] for r in copied_open['fields'])
+    objects=discover('object_copy_fixture')
+    object_fields={r['name']:r for r in objects['fields']}
+    assert {r['function'] for r in object_fields['struct source_methods.run']['targets']}=={'add','xor_value'}
+    copied=object_fields['struct destination_methods.invoke']
+    assert copied['closed'] and {r['function'] for r in copied['targets']}=={'add'}
+    assert copied['dependencies'][0]['name']=='struct source_methods.run'
+    copied_store=next(r for r in copied['sources'] if r['kind']=='store')
+    assert copied_store['value']['known_functions']==['add']
+    assert any(r.get('source_object')=='source_add' for r in copied_store['value']['origins'])
+    scoped=next(r for r in objects['object_effects'] if r['source_object']=='source_add')
+    assert scoped['closed'] and {r['function'] for r in scoped['targets']}=={'add'}
+    assert {r['function'] for r in next(c for c in objects['calls'] if c['function']=='source_caller')['targets']}=={'add','xor_value'}
+    object_open=discover('object_copy_open_fixture')
+    assert all(not r['closed'] and 'parameter_flow' in r['unknown'] for r in object_open['fields'])
+    object_prototype=discover('object_copy_prototype_fixture')
+    assert all(not r['closed'] and 'btf_prototype_mismatch' in r['unknown'] for r in object_prototype['fields'])
     indexed=discover('indexed_fixture')
     assert indexed['calls'] and not indexed['calls'][0]['closed']
     assert not indexed['calls'][0]['fields']
@@ -109,7 +125,8 @@ def main():
     print('Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass')
     for stem in ('fixture', 'open_fixture', 'clobber_fixture', 'integer_fixture', 'escape_fixture',
                  'opaque_fixture', 'indirect_effect_fixture','argument_fixture','argument_taken_fixture',
-                 'argument_escape_fixture','copy_open_fixture','indexed_fixture'):
+                 'argument_escape_fixture','copy_open_fixture','indexed_fixture',
+                 'object_copy_fixture','object_copy_open_fixture','object_copy_prototype_fixture'):
         if stem == 'escape_fixture':
             escape = discover(stem)
             assert escape['calls'][0]['closed']
@@ -173,6 +190,11 @@ def main():
         assert graph(out/'partial_fixture-lowered.bc')['ops_caller']['indirect_sites']==1
         assert graph(out/'copy_open_fixture-lowered.bc')['caller']['indirect_sites']==1
         assert graph(out/'indexed_fixture-lowered.bc')['caller']['indirect_sites']==1
+        object_graph=graph(out/'object_copy_fixture-lowered.bc')
+        assert not object_graph['caller']['indirect_sites']
+        assert 'add' in object_graph['caller']['callees'] and 'xor_value' not in object_graph['caller']['callees']
+        assert graph(out/'object_copy_open_fixture-lowered.bc')['caller']['indirect_sites']==1
+        assert graph(out/'object_copy_prototype_fixture-lowered.bc')['caller']['indirect_sites']==1
         assert not g['copy_ops_caller']['indirect_sites']
         assert not graph(out/'argument_fixture-lowered.bc')['invoke']['indirect_sites']
         assert graph(out/'argument_taken_fixture-lowered.bc')['invoke']['indirect_sites']==1

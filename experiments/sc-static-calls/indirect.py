@@ -38,6 +38,12 @@ def main():
              'through those dependencies to a fixed point, including cycles. '
              'Partial callback loads/stores remain unresolved; field-copy '
              'analysis does not remove unattributed write or registration obligations.', '',
+             'A copy from one known global object uses that object’s initializer and '
+             'all stores that can reach it, following private caller arguments. '
+             'A store with an unresolved destination still contributes to every '
+             'matching object. Calls retain the whole nominal field target set. '
+             f"The report includes {len(data.get('object_effects', [])):,} object-specific source summaries. "
+             'They do not close unresolved writes or registrations.', '',
              'Completeness is conservative. Unknown stored operands, parameters, unsupported '
              'encodings, cycles and analysis limits stay open. Erased store destinations '
              'and memory intrinsics or opaque call effects can clobber callback storage: until their source field/span '

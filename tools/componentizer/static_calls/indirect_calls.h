@@ -21,6 +21,16 @@ struct IndirectAnalysis {
     bool closed=false;
   };
   std::map<Field,FieldInfo> fields;
+  // A source read may name one object. Calls still use the whole nominal
+  // field; object summaries only describe values actually copied from it.
+  using Residence=std::pair<Field,GlobalVariable *>;
+  struct Effects {
+    std::set<Function *> targets;
+    std::set<std::string> unknown;
+    std::set<Residence> dependencies;
+    bool nullable=false;
+  };
+  std::map<Residence,Effects> effects;
   std::vector<Site> sites;
   json::Array unattributedWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
@@ -101,38 +111,106 @@ struct IndirectAnalysis {
     return target->getFunctionType()==type && target->getCallingConv()==convention &&
       sameType(a.btf,proto,a.prototype(target),seen);
   }
-  Flow sourceFlow(Value *v,std::set<Field> *dependencies=nullptr) {
-    Analysis::LoadEffect loads=[&](LoadInst *load,Flow &flow,const Analysis::CallContext *) {
+  GlobalVariable *sourceObject(Value *address,const Analysis::CallContext *context,unsigned depth=0) {
+    if(depth>24)return nullptr;
+    address=address->stripPointerCastsAndAliases();
+    if(auto *global=dyn_cast<GlobalVariable>(address))return global;
+    if(auto *arg=dyn_cast<Argument>(address)) {
+      if(context && function(context->call->getCalledOperand())==arg->getParent() &&
+         arg->getArgNo()<context->call->arg_size())
+        return sourceObject(context->call->getArgOperand(arg->getArgNo()),context->parent,depth+1);
+    }
+    if(auto *gep=dyn_cast<GEPOperator>(address)) {
+      APInt offset(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
+      if(gep->accumulateConstantOffset(a.m.getDataLayout(),offset))
+        return sourceObject(gep->getPointerOperand(),context,depth+1);
+    }
+    return nullptr;
+  }
+  Flow sourceFlow(Value *v,std::set<Residence> *dependencies=nullptr,
+                  const Analysis::CallContext *context=nullptr,bool scoped=true) {
+    Analysis::LoadEffect loads=[&](LoadInst *load,Flow &flow,const Analysis::CallContext *frame) {
       auto field=residence(load->getPointerOperand());if(!field.first)return false;
+      auto *object=scoped ? sourceObject(load->getPointerOperand(),frame) : nullptr;
+      Residence input{field,object};
       auto source=a.site(load);source["kind"]="field_effect";
       source["record"]=field.first;source["member"]=field.second;source["name"]=name(field);
+      if(object)source["source_object"]=object->getName();
       flow.origins.push_back(std::move(source));
       if(a.m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
         flow.unknown.insert("partial_callback_load");return true;
       }
-      if(dependencies)dependencies->insert(field);
+      if(dependencies)dependencies->insert(input);
       else {
-        auto &r=info(field);flow.targets.insert(r.targets.begin(),r.targets.end());
+        auto found=effects.find(input);
+        // A report-only context not used by a producer keeps the conservative
+        // nominal summary. It cannot silently lose an initializer or writer.
+        auto &r=found==effects.end() ? effects.at({field,nullptr}) : found->second;
+        flow.targets.insert(r.targets.begin(),r.targets.end());
         flow.unknown.insert(r.unknown.begin(),r.unknown.end());flow.null|=r.nullable;
       }
       return true;
     };
-    return a.effectFlow(v,nullptr,&loads);
+    return a.effectFlow(v,context,&loads);
+  }
+  Flow sourceEffects(Source &source) {
+    if(!source.instruction)return sourceFlow(source.value);
+    Flow out;std::set<Function *> path;unsigned count=0;
+    a.contexts(source.instruction->getFunction(),path,count,[&](const Analysis::CallContext *context) {
+      auto values=sourceFlow(source.value,nullptr,context);
+      out.targets.insert(values.targets.begin(),values.targets.end());
+      out.unknown.insert(values.unknown.begin(),values.unknown.end());out.null|=values.null;
+      for(auto &origin:values.origins)out.origins.push_back(std::move(origin));
+    });
+    return out;
   }
   void solveFields() {
-    // A field copy is an edge, rather than a recursive load of mutable
-    // storage. Solve all initializer/store effects to their least fixed point.
-    for(auto &[field,r]:fields)for(auto &source:r.sources) {
-      auto values=sourceFlow(source.value,&r.dependencies);
-      r.targets.insert(values.targets.begin(),values.targets.end());
-      r.nullable|=values.null;r.unknown.insert(values.unknown.begin(),values.unknown.end());
+    // Discover object-scoped nodes before propagation. Unknown destinations
+    // contribute to every possibly affected object, never just one object.
+    std::set<Residence> pending,done;
+    for(auto &[field,r]:fields)pending.insert({field,nullptr});
+    // Call value flows and report rows can also read a concrete object.
+    for(auto &f:a.m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
+      auto field=residence(load->getPointerOperand());
+      if(field.first)pending.insert({field,sourceObject(load->getPointerOperand(),nullptr)});
     }
-    std::map<Field,std::set<Field>> users;std::set<Field> work;
-    for(auto &[field,r]:fields){work.insert(field);for(auto input:r.dependencies)users[input].insert(field);}
+    while(!pending.empty()) {
+      auto node=*pending.begin();pending.erase(pending.begin());if(!done.insert(node).second)continue;
+      auto &out=effects[node];auto &r=info(node.first);out.unknown=r.unknown;
+      if(node.second) {
+        bool initialized=false;
+        for(auto &source:r.sources)initialized |= !source.instruction && source.global==node.second;
+        if(!initialized)out.unknown.insert("unmapped_object_initializer");
+      }
+      for(auto &source:r.sources) {
+        auto seed=[&](const Analysis::CallContext *context) {
+          GlobalVariable *destination=source.global;
+          if(auto *store=dyn_cast_or_null<StoreInst>(source.instruction))
+            destination=sourceObject(store->getPointerOperand(),context);
+          // Atomic destinations stay conservative when not an initializer.
+          if(node.second && destination && node.second!=destination)return;
+          auto values=sourceFlow(source.value,&out.dependencies,context);
+          out.targets.insert(values.targets.begin(),values.targets.end());
+          out.nullable|=values.null;out.unknown.insert(values.unknown.begin(),values.unknown.end());
+        };
+        if(source.instruction) {
+          std::set<Function *> path;unsigned count=0;
+          a.contexts(source.instruction->getFunction(),path,count,seed);
+        } else seed(nullptr);
+      }
+      for(auto input:out.dependencies)if(!done.count(input))pending.insert(input);
+    }
+    std::map<Residence,std::set<Residence>> users;std::set<Residence> work;
+    for(auto &[node,r]:effects){work.insert(node);for(auto input:r.dependencies)users[input].insert(node);}
     while(!work.empty()) {
-      auto field=*work.begin();work.erase(work.begin());auto &input=info(field);
-      for(auto user:users[field]) {
-        auto &out=info(user);auto beforeTargets=out.targets.size(),beforeUnknown=out.unknown.size();
+      auto node=*work.begin();work.erase(work.begin());auto &input=effects.at(node);
+      for(auto *target:input.targets) {
+        std::set<std::pair<unsigned,unsigned>> seen;
+        if(!sameType(a.btf,info(node.first).prototype,a.prototype(target),seen))
+          input.unknown.insert("btf_prototype_mismatch");
+      }
+      for(auto user:users[node]) {
+        auto &out=effects.at(user);auto beforeTargets=out.targets.size(),beforeUnknown=out.unknown.size();
         bool beforeNull=out.nullable;
         out.targets.insert(input.targets.begin(),input.targets.end());
         out.unknown.insert(input.unknown.begin(),input.unknown.end());out.nullable|=input.nullable;
@@ -140,6 +218,9 @@ struct IndirectAnalysis {
       }
     }
     for(auto &[field,r]:fields) {
+      auto &whole=effects.at({field,nullptr});
+      r.targets=whole.targets;r.unknown=whole.unknown;r.nullable=whole.nullable;
+      for(auto input:whole.dependencies)r.dependencies.insert(input.first);
       if(r.targets.empty())r.unknown.insert("no_function_targets");
       for(auto *target:r.targets) {
         std::set<std::pair<unsigned,unsigned>> seen;
@@ -216,7 +297,7 @@ struct IndirectAnalysis {
     // An unresolved callee can itself read or write any escaped/global
     // callback slot. Its observed store sites are not an exhaustive effect.
     for(auto &s:sites) {
-      auto values=sourceFlow(s.call->getCalledOperand());
+      auto values=sourceFlow(s.call->getCalledOperand(),nullptr,nullptr,false);
       auto unknown=values.unknown;
       auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
       if(load && s.fields.size()==1) {
@@ -231,10 +312,13 @@ struct IndirectAnalysis {
         unattributedWrites.push_back(std::move(r));opaqueWrites=true;
       }
     }
-    if(opaqueWrites)for(auto &[field,r]:fields)r.unknown.insert("unattributed_memory_writes");
+    if(opaqueWrites) {
+      for(auto &[field,r]:fields)r.unknown.insert("unattributed_memory_writes");
+      for(auto &[node,r]:effects)r.unknown.insert("unattributed_memory_writes");
+    }
     for(auto &s:sites) {
       std::set<Value *> active;locate(s.call->getCalledOperand(),s.fields,active);
-      s.values=sourceFlow(s.call->getCalledOperand());
+      s.values=sourceFlow(s.call->getCalledOperand(),nullptr,nullptr,false);
       // A single direct field load uses the nominal field's whole target
       // set. Mixed PHI/select/value flows retain their own unresolved paths.
       auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
@@ -270,12 +354,12 @@ struct IndirectAnalysis {
     return rows;
   }
   json::Object report() {
-    json::Array fieldRows,callRows;
+    json::Array fieldRows,callRows,objectRows;
     for(auto &[field,r]:fields) {
       json::Array sources,dependencies;std::set<std::string> writers;
       for(auto &s:r.sources) {
         auto row=s.instruction ? a.site(s.instruction) : json::Object{{"global",s.global->getName()},{"byte_offset",s.offset}};
-        row["kind"]=s.instruction ? "store" : "initializer";row["value"]=a.flowJSON(s.value,sourceFlow(s.value));sources.push_back(std::move(row));
+        row["kind"]=s.instruction ? "store" : "initializer";row["value"]=a.flowJSON(s.value,sourceEffects(s));sources.push_back(std::move(row));
       }
       for(auto *writer:r.writers)writers.insert(writer->getName().str());
       for(auto input:r.dependencies)dependencies.push_back(json::Object{{"record",input.first},{"member",input.second},{"name",name(input)}});
@@ -283,6 +367,18 @@ struct IndirectAnalysis {
         {"prototype",a.protoJSON(r.prototype)},{"targets",targets(r.prototype,r.targets)},
         {"closed",r.unknown.empty()},{"nullable",r.nullable},{"unknown",strings(r.unknown)},
         {"sources",std::move(sources)},{"writers",strings(writers)},{"dependencies",std::move(dependencies)}});
+    }
+    for(auto &[node,r]:effects)if(node.second) {
+      json::Array dependencies;auto unknown=r.unknown;
+      if(opaqueWrites)unknown.insert("unattributed_memory_writes");
+      for(auto input:r.dependencies) {
+        json::Object row{{"record",input.first.first},{"member",input.first.second},{"name",name(input.first)}};
+        if(input.second)row["source_object"]=input.second->getName();dependencies.push_back(std::move(row));
+      }
+      objectRows.push_back(json::Object{{"record",node.first.first},{"member",node.first.second},
+        {"name",name(node.first)},{"source_object",node.second->getName()},
+        {"targets",targets(info(node.first).prototype,r.targets)},{"closed",unknown.empty()},
+        {"nullable",r.nullable},{"unknown",strings(unknown)},{"dependencies",std::move(dependencies)}});
     }
     for(auto &s:sites) {
       auto row=a.site(s.call);json::Array origins;
@@ -293,6 +389,7 @@ struct IndirectAnalysis {
       row["nullable"]=s.values.null;row["unknown"]=strings(s.unknown);callRows.push_back(std::move(row));
     }
     return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"fields",std::move(fieldRows)},
+      {"object_effects",std::move(objectRows)},
       {"calls",std::move(callRows)},{"callback_arguments",std::move(registrations)},
       {"unattributed_writes",std::move(unattributedWrites)}};
   }

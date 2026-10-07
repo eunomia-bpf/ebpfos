@@ -10,6 +10,8 @@ Private helpers whose address is not taken have a closed set of direct IR caller
 
 Callback field copies form explicit source-effect dependencies. Initializer/store targets, NULL and unresolved inputs propagate through those dependencies to a fixed point, including cycles. Partial callback loads/stores remain unresolved; field-copy analysis does not remove unattributed write or registration obligations.
 
+A copy from one known global object uses that object’s initializer and all stores that can reach it, following private caller arguments. A store with an unresolved destination still contributes to every matching object. Calls retain the whole nominal field target set. The report includes 124 object-specific source summaries. They do not close unresolved writes or registrations.
+
 Completeness is conservative. Unknown stored operands, parameters, unsupported encodings, cycles and analysis limits stay open. Erased store destinations and memory intrinsics or opaque call effects can clobber callback storage: until their source field/span effects are resolved, all field sets remain open. Direct callback arguments are recorded with their interface and producing value, but this is not a closed registration effect ledger. No observed target is granted permission by this report.
 
 1,557 nominal callback fields, 1,449 direct callback-argument sites, 79,009 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
@@ -22,12 +24,12 @@ Completeness is conservative. Unknown stored operands, parameters, unsupported e
 | `memory_flow` | 992 |
 | `missing_btf_prototype` | 1,067 |
 | `mutable_memory` | 119 |
-| `no_function_targets` | 1,555 |
+| `no_function_targets` | 1,554 |
 | `parameter_flow` | 386 |
 | `unattributed_memory_writes` | 2,263 |
 | `unresolved_value` | 101 |
 
-Full per-site locations, value flows, fields, target compatibility, initializer/store sources, writers and callback arguments: `results/sc-field-effects-20261007/producer-scope-discovery.json`. This is discovery, not admission.
+Full per-site locations, value flows, fields, target compatibility, initializer/store sources, writers and callback arguments: `results/sc-object-effects-20261007/discovery-final.json`. This is discovery, not admission.
 
 | Source function | Indirect sites | Field sites | Closed sites |
 | --- | ---: | ---: | ---: |
@@ -2231,12 +2233,12 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 Reproduce:
 
 ```sh
-sh tools/componentizer/static_calls/build.sh results/sc-field-effects-20261007/lower.so
+sh tools/componentizer/static_calls/build.sh results/sc-object-effects-20261007/lower.so
 EBPFOS_STATIC_CALL_BTF=/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf \
-EBPFOS_INDIRECT_OUT=results/sc-field-effects-20261007/producer-scope-discovery.json \
-opt -load-pass-plugin=results/sc-field-effects-20261007/lower.so \
+EBPFOS_INDIRECT_OUT=results/sc-object-effects-20261007/discovery-final.json \
+opt -load-pass-plugin=results/sc-object-effects-20261007/lower.so \
   -passes=ebpfos-indirect-discovery,verify -disable-output \
   /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
 python3 experiments/sc-static-calls/indirect.py \
-  --data results/sc-field-effects-20261007/producer-scope-discovery.json
+  --data results/sc-object-effects-20261007/discovery-final.json
 ```
