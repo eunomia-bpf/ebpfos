@@ -360,8 +360,10 @@ layout/accessor evolution ([EuroSys 2026](https://arxiv.org/pdf/2603.23425)).
 Xkernel tunes unchanged native Linux constants over dependent-work spans
 ([OSDI 2026](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
 AnyCall aggregates syscalls and intervening application logic in eBPF; automatic
-application transformation was future work
-([PLOS 2021, §§3, 6](https://arxiv.org/pdf/2201.13160)).
+application transformation was future work. It introduces a program type, invocation
+syscall and helpers for pinned user regions; this is not evidence of unchanged-stock
+admission of complete Linux implementations
+([PLOS 2021, §§3–4, 6](https://arxiv.org/pdf/2201.13160)).
 FlexSC batches independent calls through shared request pages and an interposed
 M-on-N threading library, preserving application binaries
 ([OSDI 2010, §4.2](https://www.usenix.org/events/osdi10/tech/full_papers/Soares.pdf)).
@@ -385,6 +387,14 @@ Apply the shared/private access and interleaving rules above; exclude fixed
 user/device/storage formats. Intra-invocation fusion removes internal overhead;
 cross-syscall aggregation additionally needs application/interposition support preserving
 intermediate returns, errors, signals, user-memory observations and required copies.
+Internal fusion alone cannot eliminate ordinary application syscall entries. For pipes,
+preserve each original write's atomicity and nonblocking result: Linux's `PIPE_BUF` is
+**4,096 bytes**, and nonblocking writes at or below it succeed completely or return
+`EAGAIN` when insufficient space remains. Combining two small writes into one larger
+write can change this contract and permit interleaving
+([Linux man-pages 6.19, 2026, pipe(7)](https://man7.org/linux/man-pages/man7/pipe.7.html)).
+Fusion must retain each original function's write authority, including after inlining;
+component membership does not enlarge it.
 Optimize alignment/sharing too: padding can increase memory/TLB cost
 ([Linux 6.12 false-sharing guide, 2024](https://docs.kernel.org/6.12/kernel-hacking/false-sharing.html)).
 Measure allocation buckets as well as `sizeof`: Linux rounds general-purpose allocations
@@ -431,6 +441,16 @@ traditional-syscall variant on Linux 5.11/1.8 GHz Core i5-6260U with KPTI enable
 including userspace directory traversal/input processing. That is an application-logic
 aggregation result, not unchanged-BusyBox kernel specialization
 ([PLOS 2021, §5.3](https://arxiv.org/pdf/2201.13160)).
+In the same setup, AnyCall's getpid microbenchmark needed **about 25,500 calls** to
+amortize **22.34 ms preparation/loading**
+([PLOS 2021, §5.1](https://arxiv.org/pdf/2201.13160)).
+FlexSC's unchanged Apache 2.2.15 binary gained **up to 86% throughput on one core**
+and **up to 116% with multicore execution**, versus Linux 2.6.33/NPTL. Maximum
+server threads differed: **200 baseline/1,000 FlexSC**. Five-run means used a
+four-core 2.3 GHz Nehalem Core i7 with hyperthreading/TurboBoost disabled and remote
+ApacheBench clients. These are batching/thread-interposition gains, not generated
+kernel-body or live-layout gains
+([OSDI 2010, §5, §5.2, Table 3](https://www.usenix.org/events/osdi10/tech/full_papers/Soares.pdf)).
 No live-layout gain is established for eBPFOS.
 
 **Demonstration.** Separate constant-only, feature-removal, fusion and relayout variants
@@ -468,6 +488,15 @@ try sendfile before read/write; its `tee` uses userspace copying rather than `te
 [tee](https://github.com/mirror/busybox/blob/1_36_1/coreutils/tee.c)).
 Record APIs/sizes/short returns, transitions, copied bytes and application time/CPU.
 Rewritten/interposed aggregation is a separate control from unchanged BusyBox fusion.
+Use an admitted syscall exerciser for sizes **4,095/4,096/4,097 bytes**, competing
+writers and nearly full nonblocking pipes; verify per-call byte counts and intact
+small-write records. Include two small writes whose combined size exceeds `PIPE_BUF`,
+and last-reader close between operations. Compare allowed results and progress with
+native oracles, rather than requiring identical nondeterministic interleavings.
+For internal fusion, verify ordinary entries/observable intermediate returns remain;
+attribute savings to internal calls, instructions or copies actually removed. An
+application aggregation control must charge its interposition, pinned buffers,
+preparation and any changed concurrency resources.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
