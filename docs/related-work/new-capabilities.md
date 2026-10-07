@@ -767,6 +767,10 @@ SVA ported Linux with static and dynamic checks
 ([SOSP 2007](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
 ARK executed unmodified Linux suspend/resume across ARMv7-A/M using DBT and native
 cold-path fallback ([USENIX ATC 2019](https://www.usenix.org/system/files/atc19-guo_0.pdf)).
+hXDP ran unmodified XDP programs on FPGA with a compiler translating BPF bytecode
+to its extended VLIW ISA and device implementations of maps/helpers; it explicitly
+did not provide transparent offloading
+([OSDI 2020, §§2.1, 2.4, 3–4](https://www.usenix.org/system/files/osdi20-brunella.pdf)).
 Popcorn migrated app threads using per-ISA binaries, excluding active kernel services/
 kernel threads ([ASPLOS 2017](https://popcornlinux.org/publications/asplos2017.pdf)).
 BPF has optional instruction groups/endian-dependent encoding
@@ -779,6 +783,9 @@ or target recompilation, memory ordering and target assembly/KOperation proofs. 
 arm64 supports 4/16/64 KiB page configurations; equal BTF cannot justify different
 compiled page assumptions ([Linux 6.12 Kconfig, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/arch/arm64/Kconfig)).
 Offloading additionally needs coherence, interrupts and execution-state handoff.
+Device-local packet/map execution does not establish compatible access to arbitrary
+shared Linux objects. hXDP's custom executor and bytecode transformations are a
+comparison, not a permitted implementation route here.
 
 **Benefit.** Reuse compiler rules/component logic rather than predict a speedup. SVA's
 port changed **288 architecture-independent/4,778 architecture-dependent lines**; its
@@ -788,6 +795,13 @@ with several kernel areas uninstrumented during execution
 UNIFICO's common x86-64/ARMv8 app representations cost **<6% average execution time/
 about 10% binary size** on NAS workloads, not kernel migration latency
 ([CC 2024](https://www.pure.ed.ac.uk/ws/portalfiles/portal/416254222/UNIFICO_MAVROGEORGIS_DOA23122023_AFV_CC_BY.pdf)).
+hXDP's 156.25 MHz NetFPGA firewall achieved **6.53 Mpps**, **12% below** one
+3.7 GHz Xeon E5-1630 v3 core/Linux 5.6.4; Katran was **38% below** that core,
+with default 64-byte, single-flow tests. Its approximately **10× lower forwarding
+latency** avoided PCIe crossings; tests sending packets to the host were excluded
+([OSDI 2020, §§4.3, 5.2](https://www.usenix.org/system/files/osdi20-brunella.pdf)).
+These packet-only results predict neither whole-kernel speedup nor shared-state
+component offload performance.
 
 **Demonstration.** Execute/switch the same pipe-source closure in real x86-64 and arm64
 KVM against each target's native oracle. Separate source reuse, target rebuilding and
@@ -795,6 +809,8 @@ byte-identical object reuse; prove actual representation/context compatibility f
 last. Vary supported page configurations and boundary-crossing transfers. Report target
 work, admission/JIT cost and native performance ratios. Cross-build/emulation is diagnostic;
 two separate kernels do not demonstrate live cross-ISA migration or complete-kernel portability.
+Any later device-offload experiment must include host crossings and state synchronization;
+replaying a packet-only benchmark cannot demonstrate this stronger claim.
 
 ## 13. Replace the switching and admission machinery itself (added)
 
