@@ -622,6 +622,10 @@ insufficient.
 **Prior work and delta.** A MINIX-based system already permuted structure
 members and migrated live state between differently randomized OS-process
 variants ([USENIX Security 2012, §§5–6](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final181.pdf)).
+Its transformation applied the same new layout to all static/dynamic objects
+of a structure type; uniform per-type relayout is also a precedent. It excluded
+packed structures and could decline types used through unsafe layout-dependent
+casts ([USENIX Security 2012, §5](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final181.pdf)).
 Adelie also continuously re-randomized native Linux modules, including stack
 and code-address protections ([ASPLOS 2022](https://www.ssrg.ece.vt.edu/papers/asplos22.pdf)).
 Live OS diversification is therefore prior work. The narrower opportunity is
@@ -634,6 +638,10 @@ discovery, and regenerated accessors/migrations. Preserve semantic field identit
 and authority. Exclude hardware/wire/userspace ABIs and layout-dependent idioms
 unless their representation contract is preserved. The shared type changes for
 all tenants; this does not provide concurrent per-tenant layouts.
+The relayout pass must identify source layout assumptions, including raw-offset
+casts and cross-field accesses, and preserve them or decline the transformation.
+Stock bounds admission of the transformed code does not establish that its new
+offsets preserve the source's abstract behavior.
 
 **Benefit.** Refresh representations without reboot or lost buffered state.
 The 2012 ASR system reported **<5% average runtime overhead** on SPEC and
@@ -651,6 +659,10 @@ behavior and retained field values with the native oracle, not raw bytes between
 different layouts. Report changed offsets, migration/pause distributions, text
 and object bytes, and retained aliases. This demonstrates diversification's
 mechanism; it does not establish an attack-prevention rate.
+Include a compiler control with an unsupported layout-dependent access and
+confirm that the original layout remains selected. Report which types and
+accessors can actually change; do not infer universal relayout from one movable
+structure.
 
 ## 11. Function-granular fault containment and micro-reboot
 
