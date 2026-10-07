@@ -932,3 +932,13 @@ Not yet measured to closure-completeness:
    tagged/encoded pointers section; its top file
    `include/linux/page-flags.h:231` (33 sites) is the bit-0 tail decode of
    `_compound_head`, the same carrier recorded there.
+5. `kernel_global_write` is 630 sites over 84 distinct globals. It is not a
+   separate primitive: 433 sites are `__preempt_count` (the preemption
+   section), and the named non-per-CPU remainder is already placed —
+   `timekeeper_data` 41 and `mount_lock` 11 (sequenced global state),
+   `fpu_fpregs_owner_ctx` 7 (lazy TLB/FPU), `__softirq_pending` 6 and
+   `__irq_regs` 4 (sequenced state / interrupt state). The residual is a long
+   tail: 78 globals with at most 4 sites each (127 sites), 47 of them with one
+   site. Each is a plain scalar or lock write whose invariant is the aliasing
+   and persistence of that named global, i.e. the same "one live writer set
+   per epoch" obligation as the sequenced section rather than a new entry.
