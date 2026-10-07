@@ -68,7 +68,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next"), default="lists")
     parser.add_argument("--btf", type=Path,
                         help="Source BTF input; default is canonical/vmlinux")
     parser.add_argument("--retain-members", action="store_true",
@@ -110,6 +110,9 @@ def main():
     elif args.fixture == "record-iterator":
         roots = ["rb_iter_head_event"]
         driver, entry, cases = "record_iterator_driver.c", "record_iterator_driver", [1024, 0]
+    elif args.fixture in ("tree-first", "tree-next"):
+        roots = ["rb_next_postorder" if args.fixture == "tree-next" else "rb_first_postorder"]
+        driver, entry, cases = "tree_closure_driver.c", "tree_closure_driver", [256, 0]
     else:
         roots = ["folio_anon_vma", "folio_mapping"]
         driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
@@ -125,6 +128,8 @@ def main():
         types = ["buffer_data_page", "ring_buffer_event"]
     elif args.fixture == "record-iterator":
         types = ["buffer_data_page", "buffer_page", "ring_buffer_iter", "ring_buffer_event"]
+    elif args.fixture in ("tree-first", "tree-next"):
+        types = ["rb_root", "rb_node"]
     else:
         types = ["vm_area_struct", "vma_merge_struct", "anon_vma", "file"]
 
@@ -174,6 +179,7 @@ def main():
         build / "closure-bpf.bc"])
     command("build-driver", ["clang-18", "-target", "bpf", "-O2", "-g",
         "-fshort-wchar", "-emit-llvm", "-c", "-I", build,
+        *(["-DTREE_NEXT"] if args.fixture == "tree-next" else []),
         HERE / driver, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "closure-bpf.bc",
         build / "driver.bc", "-o", build / "linked.bc"])
@@ -217,6 +223,7 @@ def main():
     command("disassemble", ["llvm-objdump-18", "-dr", build / "closure.o"])
     command("build-native-driver", ["clang-18", "-O2", "-g", "-fshort-wchar",
         "-DNATIVE_ORACLE", "-I", build, "-c", HERE / driver,
+        *(["-DTREE_NEXT"] if args.fixture == "tree-next" else []),
         "-o", build / "oracle-driver.o"])
     # This is the original x86 IR, with original inline assembly, not the BPF lowering.
     command("build-native-closure", ["clang-18", "-O2", "-c", build / "closure.bc",
@@ -272,7 +279,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator"):
+        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -343,7 +350,7 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture in ("containers", "record-validation", "record-iterator"),
+                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next"),
                                         "unsigned32" if args.fixture in ("events", "tagged") else "boolean")
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

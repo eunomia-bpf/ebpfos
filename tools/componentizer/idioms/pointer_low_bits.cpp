@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Recover scalar tag bits from an existing LLVM alignment/offset proof.
+// Preserve aligned pointer encodings and recover their scalar tag bits.
 #include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
@@ -49,6 +49,44 @@ struct PointerLowBits : PassInfoMixin<PointerLowBits> {
       cast->replaceAllUsesWith(pointer);
       cast->eraseFromParent();
       ++encoded;
+    }
+    // C also stores tagged pointers in integer fields (e.g. parent/color
+    // words). Keep the source integer type and bytes, but express the
+    // encoding via the existing pointer capability. With aligned base p and
+    // 0 <= tag < alignment, p|tag == p+tag. This does not type an unknown
+    // integer load or grant authority to a later decoder.
+    SmallVector<BinaryOperator *, 16> integerEncodings;
+    for (Function &function : module)
+      for (Instruction &instruction : instructions(function))
+        if (auto *bits = dyn_cast<BinaryOperator>(&instruction))
+          if (!bits->use_empty() && (bits->getOpcode() == Instruction::Or ||
+                                     bits->getOpcode() == Instruction::Add))
+            integerEncodings.push_back(bits);
+    unsigned integerEncoded = 0;
+    for (BinaryOperator *bits : integerEncodings) {
+      auto *base = dyn_cast<PtrToIntInst>(bits->getOperand(0));
+      Value *tag = bits->getOperand(1);
+      if (!base) {
+        base = dyn_cast<PtrToIntInst>(bits->getOperand(1));
+        tag = bits->getOperand(0);
+      }
+      if (!base || !bits->getType()->isIntegerTy(64) ||
+          layout.isNonIntegralPointerType(base->getPointerOperand()->getType()) ||
+          layout.getPointerTypeSizeInBits(base->getPointerOperand()->getType()) != 64 ||
+          layout.getIndexTypeSizeInBits(base->getPointerOperand()->getType()) != 64 ||
+          base->getPointerAddressSpace() != 0) continue;
+      Align alignment = getKnownAlignment(base->getPointerOperand(), layout, bits);
+      KnownBits known = computeKnownBits(tag, layout, 0, nullptr, bits);
+      if (!(known.Zero | APInt(64, alignment.value() - 1)).isAllOnes()) continue;
+      IRBuilder<> builder(bits);
+      builder.SetCurrentDebugLocation(bits->getDebugLoc());
+      Value *pointer = builder.CreateGEP(builder.getInt8Ty(), base->getPointerOperand(), tag);
+      Value *integer = builder.CreatePtrToInt(pointer, bits->getType());
+      errs() << "pointer_integer_encoding " << bits->getFunction()->getName()
+             << " base_alignment=" << alignment.value() << '\n';
+      bits->replaceAllUsesWith(integer);
+      bits->eraseFromParent();
+      ++integerEncoded;
     }
     SmallVector<BinaryOperator *, 16> sites;
     for (Function &function : module)
@@ -168,8 +206,9 @@ struct PointerLowBits : PassInfoMixin<PointerLowBits> {
       ++outlined;
     }
     errs() << "POINTER_LOW_BITS recovered=" << recovered
-           << " encoded=" << encoded << " additions=" << outlined << '\n';
-    return recovered || encoded || outlined ? PreservedAnalyses::none() : PreservedAnalyses::all();
+           << " encoded=" << encoded << " integer_encoded=" << integerEncoded
+           << " additions=" << outlined << '\n';
+    return recovered || encoded || integerEncoded || outlined ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 struct PrivateTagFacts : PassInfoMixin<PrivateTagFacts> {

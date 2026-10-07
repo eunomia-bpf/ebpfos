@@ -142,3 +142,10 @@ pinned source/BTF. Corrected original-module dependency measurements identify
 two small per-CPU candidates; GS lowering and hidden assembly callees remain
 obligations. This host audit adds zero admitted/running functions and does
 not remeasure verifier classes.
+
+The [postorder-tree contract experiment](../../experiments/v-verifier/TYPE-CLOSURE-TREES.md)
+adds two complete compiled closures but zero admitted/running functions.
+Integer-stored aligned encoding is preserved by an opt-in C++ rule; stack
+pointer returns and parent-word decoding remain separate restrictions. A
+caller-slot return ABI rejected in stock KVM was removed. These negative
+pilots do not change the twelve recorded accepted roots or prove traversal.

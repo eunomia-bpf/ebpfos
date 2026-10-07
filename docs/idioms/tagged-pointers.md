@@ -133,3 +133,28 @@ private nonescaping storage and complete known callers. It does not cover
 shared tagged words, concurrent or atomic publication, reference acquisition,
 reclamation, unknown loaded producers or standalone public decoded-pointer
 exports. Recovering a scalar tag is not recovering pointer authority.
+
+## Integer-stored encodings and tree decoding
+
+The local encoding pilot also handles `ptrtoint(p) | t` and
+`ptrtoint(p) + t` whose result remains an integer, as in an rb-node's
+parent/color word. On integral 64-bit address-space-zero pointers with
+64-bit indices, LLVM must already prove base alignment `A` and every tag
+bit outside `[0,A-1]` zero. The replacement is the integer projection of
+non-inbounds byte GEP `p+t`, followed by the existing verified scalar-index
+form. For OR, the aligned low bits make OR and addition identical; ADD is
+already that address arithmetic. The original integer field, full word,
+volatile store and source ordering remain intact. No new dereference or
+pointer authority is granted. Unknown alignment, wider tags and other
+address spaces remain unchanged.
+
+The [tree experiment](../../experiments/v-verifier/TYPE-CLOSURE-TREES.md)
+reaches the original first-node traversal after preserving its fixture's
+integer-stored encoding. It gains no admission: a stack-pointer result
+cannot cross that private call. The successor retains its original
+parent/color mask; local encoding alone does not recover a loaded parent's
+capability or its tag relation across calls. Its source decoder remains an
+open obligation. These are two failed closure pilots, not a tagged-pointer
+rollout or a universal decoder. The host encoding regression compares
+63 inputs / 882 scalar observations, with zero differences and eight
+unsupported controls; host equality is not a closure proof.

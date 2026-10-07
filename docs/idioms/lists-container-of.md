@@ -145,3 +145,28 @@ passes canonical stock admission with every body retained. A real smaller
 64-byte source allocation remains a rejected control; the compiler has not
 recovered that context's head/length/commit relation. This is bounded single
 record lookup/copy, not a complete traversal or concurrent ring-buffer proof.
+
+## Traversal returns are a separate capability obligation
+
+The [postorder tree experiment](../../experiments/v-verifier/TYPE-CLOSURE-TREES.md)
+selects the complete original `rb_first_postorder` and `rb_next_postorder`
+closures. Each has one source IR body, including its inlined traversal
+helper, and no external storage or callees. Private whole-node fixtures
+supply acyclic child graphs; they do not prove red-black balancing,
+concurrent mutation or reclamation. No constructor export is present in
+these selected closures.
+
+A direct BPF call may consume its caller's stack-backed object, but the
+stock verifier rejects returning even that caller-owned stack pointer.
+An output parameter is not a repair: storing a stack pointer into a caller's
+stack frame also rejects. BTF, correct alignment and a live enclosing object
+do not remove either restriction. The rejected output-slot ABI prototype
+was removed; no L1 pointer-return service is proposed.
+
+Ordinary component-local inlining can avoid a call boundary while retaining
+source loads and backedges. This experiment retains named source roots for
+body accounting, so it does not prove an inlined alternative. General
+traversal needs a genuine owner-produced pointer kind accepted across the
+required calls, or a fully measured compiler-local inline form. Neither an
+integer cast nor fixture-only pointer normalization supplies that contract.
+Both selected tree closures remain unadmitted and unexecuted as eBPF.

@@ -9,7 +9,7 @@ that kind. Storage type, extent and version belong to its owner.
 Stock `bpf_this_cpu_ptr` and `bpf_per_cpu_ptr` describe CPU-selection
 contracts. Their input is `ARG_PTR_TO_PERCPU_BTF_ID`; explicit selection
 returns a nullable instance view. For a non-struct type, the pinned verifier
-returns `PTR_TO_MEM` with the type's resolved size and `MEM_RDONLY`. For a
+returns `PTR_TO_MEM` with the type's resolved size and `MEM_RDONLY`. For an
 ordinary struct it returns `PTR_TO_BTF_ID` and folds away `MEM_RDONLY`;
 this does not grant field-write authority. Allocated per-CPU structs have
 separate `MEM_ALLOC | MEM_RCU` handling, grounded in their allocation contract.

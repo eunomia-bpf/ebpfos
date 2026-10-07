@@ -1,5 +1,31 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: postorder tree contracts (2026-10-07)
+
+Two complete original-source tree closures compile but remain **0 admitted /
+0 running**; [report](TYPE-CLOSURE-TREES.md). A generic opt-in C++ rule
+preserves integer-stored aligned pointer/tag encodings, reaching the source
+first-node traversal without pointer OR. The source returns a caller-owned
+stack pointer, which stock verification rejects. A return-slot ABI also
+rejects a pointer spill into the caller frame and has been removed from the
+product path. Host equality is not its admission proof.
+
+Separate native four-vCPU KVM oracles complete 256 cases per selected root.
+The successor's original parent/color decoder remains intact; a failed
+reporting-mask control is distinguished from the source failure. Raw final
+outcomes and all controls are compressed in
+`results/v-tree-contracts-2d3e88d-20261007.tar.gz`. The source algorithms,
+whole closures, verifier and budgets are unchanged; no rollout occurred.
+
+**End counts: zero new accepted/running; 12 distinct V configured-image
+accepted/running, seven BusyBox-traced functions and 23,360 paired cases
+remain last verified. Selected-tree classes (a)/(b)/(c): 0/2/0.** The
+pointer-operation and call restrictions are not evidence that a BTF
+annotation could repair either closure. All six designs remain written;
+lists/container/record 5/5, tags 2/2 and unions/bitfields 5/5 admitted/running;
+per-CPU, RCU and user copies 0/0. No full-cohort recount or eBPF boot is claimed.
+
+
 ## End state: open type producer contracts (2026-10-07)
 
 Refined the per-CPU, RCU and user-copy designs against pinned source/BTF and

@@ -59,3 +59,28 @@ define ptr @unbounded_encoder_tag(ptr align 16 %base, i64 %tag) {
   %p = inttoptr i64 %bits to ptr
   ret ptr %p
 }
+
+define i64 @integer_or(ptr align 16 %base, i64 %tag, ptr %slot) {
+  %v = ptrtoint ptr %base to i64
+  %low = and i64 %tag, 15
+  %bits = or i64 %v, %low
+  store volatile i64 %bits, ptr %slot, align 8
+  ret i64 %bits
+}
+define i64 @integer_add(ptr align 16 %base, i64 %tag) {
+  %v = ptrtoint ptr %base to i64
+  %low = and i64 %tag, 15
+  %bits = add i64 %low, %v
+  ret i64 %bits
+}
+define i64 @integer_unknown_alignment(ptr %base, i64 %tag) {
+  %v = ptrtoint ptr %base to i64
+  %low = and i64 %tag, 15
+  %bits = or i64 %v, %low
+  ret i64 %bits
+}
+define i64 @integer_unbounded_tag(ptr align 16 %base, i64 %tag) {
+  %v = ptrtoint ptr %base to i64
+  %bits = add i64 %v, %tag
+  ret i64 %bits
+}

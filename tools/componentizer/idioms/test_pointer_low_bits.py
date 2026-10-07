@@ -40,13 +40,16 @@ def main():
     assert changed == ["encode", "byte_offset", "typed_offset"], changed
     additions = [line.split()[1] for line in (run / "unit-recover.log").read_text().splitlines()
                  if line.startswith("pointer_tag_addition ")]
-    assert additions == ["encode"], additions
+    assert additions == ["encode", "integer_or", "integer_add"], additions
+    integer_encoders = [line.split()[1] for line in (run / "unit-recover.log").read_text().splitlines()
+                        if line.startswith("pointer_integer_encoding ")]
+    assert integer_encoders == ["integer_or", "integer_add"], integer_encoders
     # Unknown alignment, a non-tag mask, insufficient alignment, a pointer
     # loaded from storage, and an unbounded encoder must remain unrecovered.
     command("unit-idempotence", ["opt-18", "-load-pass-plugin", build / "pointer_low_bits.so",
         "-passes=ebpfos-pointer-low-bits,verify", build / "pointer-low-bits.bc",
         "-o", build / "pointer-low-bits-again.bc"])
-    assert (run / "unit-idempotence.log").read_text().strip() == "POINTER_LOW_BITS recovered=0 encoded=0 additions=0"
+    assert (run / "unit-idempotence.log").read_text().strip() == "POINTER_LOW_BITS recovered=0 encoded=0 integer_encoded=0 additions=0"
     driver = ROOT / "experiments/v-verifier/test_pointer_low_bits.c"
     for label, source in (("original", fixture), ("candidate", build / "pointer-low-bits.bc")):
         command("unit-build-" + label, ["clang-18", "-O2", driver, source,
@@ -59,12 +62,15 @@ def main():
         index, *values = map(int, line.split())
         expected = [index & 15, (2 + 2 * index) & 7, (1 + index) & 15,
                     index & 5, (8 + index) & 15, index & 3,
-                    index & 15, (index | 1) & 15, index & 15]
+                    index & 15, (index | 1) & 15, index & 15,
+                    index & 15, index & 15, index & 15,
+                    (index | 1) & 15, index & 15]
         assert values == expected, (index, values, expected)
-    summary = {"native_unit_cases": 63, "scalar_results": 567, "differences": 0,
+    summary = {"native_unit_cases": 63, "scalar_results": 882, "differences": 0,
                "local_mask_recoveries": 2, "encoder_recoveries": 1,
-               "outlined_tag_additions": 1,
-               "unsupported_controls_unchanged": 6, "idempotent": True,
+               "integer_encoder_recoveries": 2, "volatile_integer_slot_preserved": True,
+               "outlined_tag_additions": 3,
+               "unsupported_controls_unchanged": 8, "idempotent": True,
                "execution_claim": "Host compiler unit test; not a kernel closure proof."}
     (run / "unit-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary))
