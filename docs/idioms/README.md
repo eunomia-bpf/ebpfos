@@ -117,4 +117,9 @@ There are now three unsigned bitfield-read pilots; updates, pointer unions
 and other extraction forms remain open.
 Per-CPU, RCU, user-copy and
 tagged-pointer designs have no completed end-state closure pilots yet.
+The [tagged mapping reader experiment](../../experiments/v-verifier/TYPE-CLOSURE-TAGS.md)
+compiles two actual source leaves and runs their native oracle, but stock
+admission rejects the loaded pointer's mask: **0 admitted / 0 running**.
+Its local alignment/offset prototype does not supply missing storage/call
+producer facts. It adds no BusyBox-traced coverage.
 Historical substitution results do not fill that gap.

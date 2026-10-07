@@ -68,9 +68,11 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged"), default="lists")
     parser.add_argument("--retain-members", action="store_true",
                         help="Preserve named source members for BTF body accounting")
+    parser.add_argument("--pointer-low-bits", action="store_true",
+                        help="Pilot the C++ alignment/offset tag recovery pass")
     parser.add_argument("--image", type=Path,
                         help="KVM test bed with CONFIG_NET and syscall test_run")
     args = parser.parse_args()
@@ -92,15 +94,20 @@ def main():
     elif args.fixture == "bitfields":
         roots = ["tracefs_d_revalidate"]
         driver, entry, cases = "bitfield_closure_driver.c", "bitfield_closure_driver", [1024, 0]
-    else:
+    elif args.fixture == "events":
         roots = ["rb_event_length", "ring_buffer_event_length"]
         driver, entry, cases = "event_bitfield_driver.c", "event_bitfield_driver", [8192, 8192]
+    else:
+        roots = ["folio_anon_vma", "folio_mapping"]
+        driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
     if args.fixture == "containers":
         types = ["vm_area_struct", "vmap_area", "anon_vma_chain"]
     elif args.fixture == "bitfields":
         types = ["eventfs_inode", "dentry"]
     elif args.fixture == "events":
         types = ["ring_buffer_event"]
+    elif args.fixture == "tagged":
+        types = ["folio", "anon_vma", "address_space"]
     else:
         types = ["vm_area_struct", "vma_merge_struct", "anon_vma", "file"]
 
@@ -159,6 +166,16 @@ def main():
     command("describe-final-abi", ["opt-18", "-load-pass-plugin", build / "abi_debug.so",
         "-passes=ebpfos-abi-debug,verify", build / "optimized.bc",
         "-o", build / "final.bc"])
+    if args.pointer_low_bits:
+        command("build-pointer-low-bits", ["clang++-18", "-O2", "-shared", "-fPIC",
+            *llvm_flags("--cxxflags"), "-std=c++17",
+            ROOT / "tools/componentizer/idioms/pointer_low_bits.cpp",
+            *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "analysis"),
+            "-Wl,-z,defs", "-o", build / "pointer_low_bits.so"])
+        shutil.copy2(build / "final.bc", build / "before-pointer-low-bits.bc")
+        command("recover-pointer-low-bits", ["opt-18", "-load-pass-plugin",
+            build / "pointer_low_bits.so", "-passes=ebpfos-pointer-low-bits,dce,verify",
+            build / "before-pointer-low-bits.bc", "-o", build / "final.bc"])
     command("audit-final-closure", [build / "closure-tool", "--input", build / "final.bc",
         "--root", entry, "--out", build / "audit.bc", "--graph",
         run / "final-closure.tsv"])
@@ -186,6 +203,11 @@ def main():
     shutil.copy2(ROOT / "tools/componentizer/plan/mc_bit_update.h", run / "mc_bit_update.h")
     for name in ("abi_debug_pass.cpp", "debug_linkage.h"):
         shutil.copy2(ROOT / "tools/componentizer" / name, run / name)
+    if args.pointer_low_bits:
+        for name in ("pointer_low_bits.so", "before-pointer-low-bits.bc"):
+            shutil.copy2(build / name, run / name)
+        shutil.copy2(ROOT / "tools/componentizer/idioms/pointer_low_bits.cpp",
+                     run / "pointer_low_bits.cpp")
     command("compiler", ["clang-18", "--version"])
     command("source-revision", ["git", "rev-parse", "HEAD"])
     identities = {}
@@ -280,7 +302,7 @@ while true; do /bin/busybox sleep 60; done
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
                                         args.fixture == "containers",
-                                        "unsigned32" if args.fixture == "events" else "boolean")
+                                        "unsigned32" if args.fixture in ("events", "tagged") else "boolean")
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)

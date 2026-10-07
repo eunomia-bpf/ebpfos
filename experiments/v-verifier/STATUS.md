@@ -1,5 +1,36 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: tagged mapping reader boundary (2026-10-07)
+
+`folio_anon_vma` and `folio_mapping` are complete two-leaf source selections
+from the configured image, outside the BusyBox trace. Both compile and the
+separate native four-vCPU KVM oracle completes 64 cases; the combined eBPF
+object rejects at the source's pointer mask. **0 new admitted / 0 running;
+no paired reader execution or differential success is claimed.**
+[Report](TYPE-CLOSURE-TAGS.md).
+
+An optional C++ LLVM prototype recovers local low-bit facts from existing
+alignment and offsets and preserves bounded tag additions through a fully
+verified scalar-index subprogram. Host units have 63 cases / 567 scalar
+results / zero differences, with six unsupported controls unchanged. In
+the real closure, stock verification retains the typed fixture's map-pointer
+capability through the folio field and direct call, but the compiler lacks
+the tag relation after that load. No BTF cast or runtime validation is added.
+A discarded pointer-returning helper exposed the separate stock prohibition
+on returning stack pointers; the current helper passes scalars only.
+
+This prototype remains opt-in for closure experiments. Tagged storage,
+private-call producer facts and lifetime are unresolved; broad rollout
+stays stopped. All six type designs remain written. Completed source pilots
+remain lists/container-of **4 admitted / 4 running**, unions/bitfields
+**5/5**, and per-CPU, RCU, user copies and tagged pointers **0/0**.
+
+**End counts: 0 new accepted; nine configured-image accepted/running roots,
+seven BusyBox-traced roots unchanged; 22,272 successful paired cases
+unchanged. Latest selected-object classes (a)/(b)/(c): 1/0/0.** This is one
+measured object rejection, not independent per-root verdicts or a
+whole-configuration class recount. Earlier sections below are run history.
+
 ## End state: event-reader bitfield closures (2026-10-07)
 
 `rb_event_length` and `ring_buffer_event_length` retain their complete
