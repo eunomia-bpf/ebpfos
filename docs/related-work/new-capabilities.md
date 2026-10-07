@@ -583,6 +583,12 @@ The subsequent [array/buffer-write pilots](../idioms/kernel-writes.md), through
 and source write footprints. Their known private destination extents establish
 caller-context admission, not shared-object per-field authority or rejection
 of an otherwise in-bounds unauthorized field write.
+The subsequent [min/max closures](../../experiments/u-imports/MINMAX-CLOSURES.md),
+committed in `01dadd73`, retain LLVM stores spanning adjacent sample fields and
+describe each complete BTF leaf. They report canonical stock admission and
+1,024 matched eight-update cases on separate native/BPF KVM test beds. This
+extends private-storage compilation; it still supplies neither shared-object
+permissions nor rejection of an in-bounds unauthorized field write.
 The [BTF write census](../../experiments/m2-busybox-set/PARTITION.md), committed
 in `c81104ad`, maps **15,866/65,590** recognized IR write sites to declared
 members; **738 members** have writers in multiple source groups. Those are
@@ -766,7 +772,14 @@ cannot establish a density benefit.
 
 ## 7. Live component regrouping without changing authority (added)
 
-**Prior work and delta.** FlexOS decouples OS protection choices from its
+**Prior work and delta.** Knit composed existing C systems components using
+static linking specifications and could flatten programmer-selected groups for
+cross-component inlining and ordinary compiler optimization. Its demonstrated
+composition analyses checked declared constraints, not every memory access;
+it explicitly targeted configuration-time composition rather than live updates
+([OSDI 2000, §§1, 4, 6](https://www.usenix.org/legacy/events/osdi2000/full_papers/reid/reid_html/)).
+Recovering optimization across component boundaries is therefore prior work.
+FlexOS decouples OS protection choices from its
 implementation and explores configurable compartmentalization
 ([ASPLOS 2022, §§3–4](https://owl.eu.com/papers/flexos-asplos22.pdf)).
 SPIN's dynamic linker could combine existing domains into aggregate namespaces,
@@ -793,6 +806,11 @@ verification results cannot blindly be reused after code changes.
 recover inlining, or split cold functions for smaller future updates. There is
 no cited speedup for this exact capability; optimization may instead increase
 load cost or text size.
+Knit's Clack IP-router flattening reduced packet traversal from **2,411 to
+1,574 cycles** on 200 MHz Pentium Pro machines; only the router was flattened
+([OSDI 2000, §6, Table 1](https://www.usenix.org/legacy/events/osdi2000/full_papers/reid/reid_html/)).
+This is a static composition result in an OSKit-derived kernel, not live Linux
+regrouping or an eBPFOS speedup forecast.
 CubicleOS's SQLite partition experiment reported **4.1× native-Linux query time
 with three cubicles and 5.4× with four**, separating RAMFS from the virtual file
 system in the latter configuration
@@ -809,7 +827,10 @@ treating it as all-call frequency or a predicted optimization gain.
 favoring a measured hot edge and one allowing a smaller cold-path update.
 Switch under load with unchanged layouts. Report instructions/cycles, rebuilt
 functions, verification time, text bytes, and repeated unauthorized-write
-rejections. This is an optional extension after the main switch demonstration.
+rejections. Compare fixed merged, fixed split, and live-regrouped closures under
+matched LLVM settings: faster merged code alone demonstrates inlining, while
+live regrouping must justify its preparation cost against the fixed choices.
+This is an optional extension after the main switch demonstration.
 
 ## 8. Instrumented variants of any function on demand
 
