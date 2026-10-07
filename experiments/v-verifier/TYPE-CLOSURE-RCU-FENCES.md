@@ -160,3 +160,31 @@ added; these overlapping inputs are counted once through the final run.
 Every payload was read back and compared with its raw file. The readback
 record is `results/v-rcu-fences-archives-20261007.json`; the successful join
 is `results/v-rcu-ordered-count-join-20261007.json`.
+
+## SRCU input-construction dependency audit
+
+The reader pair alone is not the input-construction closure. The existing
+C++ source-contract audit walks original configured IR with roots
+`init_srcu_struct`, `__srcu_read_lock`, `__srcu_read_unlock`. Its conservative
+source/storage/address-reference expansion has **5,065 defined functions,
+221 declarations, 1,052 unresolved indirect sites, 6,121 referenced storage
+objects and 11,744 assembly sites**. This is a dependency inventory, not a
+minimal or complete machine-callee graph: indirect targets and hidden
+assembly dependencies still need resolution. No compilation or admission of
+that expansion is claimed.
+
+The static `console_srcu` domain retains its original initializer and two
+associated source storage definitions. Its `srcu_data` is zero-initialized
+in `.data..percpu`; the domain's two counter pointers refer to that object.
+Its usage object's delayed-work timer retains `delayed_work_timer_fn`.
+The separate inventory rooted at that callback and both reader exports has
+**5,064 defined functions**, with the same declaration, indirect-site, storage
+and assembly counts. Static initialization thus does not by itself provide
+a small closed owner or a current-CPU instance capability. Neither the timer
+binding nor the per-CPU mapping is discarded to manufacture a driver.
+
+Raw commands, inventories, the original static initializer projection and
+pinned source headers are in `results/v-srcu-owner-audit-20261007.tar.gz`;
+SHA256 `20e6e406ab52526596832b1ef4bc592034c24e9e450e075581a8741afb022793`. All **17 payloads** were read back and compared
+with their raw files. These are read-only diagnostics: **zero new admissions
+and zero KVM pairs**. Totals above are unchanged.

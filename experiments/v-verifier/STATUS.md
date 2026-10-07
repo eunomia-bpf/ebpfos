@@ -24,7 +24,10 @@ callees and trap handling; eleven user-transfer sites still require runtime
 address limits, access state, fault accesses/fixups and copy alternatives.
 The smaller SRCU enter/exit selection has no scheduler dependency. Its full
 barriers now lower, leaving two GS-relative increments and genuine per-CPU
-owner/runtime context as blockers. Ordered callback counts do not establish
+owner/runtime context as blockers. Its source input-construction audit also
+retains the static domain's timer callback; the conservative dynamic-constructor
+expansion reaches 5,065 definitions and unresolved indirect calls. This inventory
+is not a completed owner closure. Ordered callback counts do not establish
 read-side protection.
 Neither requested pilot has stock admission or paired KVM execution.
 Earlier sections record totals at their respective completed steps.
