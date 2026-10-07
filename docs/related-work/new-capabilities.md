@@ -874,6 +874,11 @@ Microreboot required important state in surviving stores and no direct pointers
 across application-component boundaries; non-idempotent retries needed rollback
 or compensation
 ([OSDI 2004, §2](https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/candea/candea_html/index.html)).
+CuriOS refactored C++ OS services around persistent client-state regions,
+granting server write access during requests and using service-specific
+reconstruction. Its multithreaded implementation could expose several clients'
+regions simultaneously
+([OSDI 2008, §§4.2–4.3](https://www.usenix.org/legacy/events/osdi08/tech/full_papers/david/david_html/index.html)).
 Akeso added Linux-core request rollback with compiler logging/dependency tracking
 but excluded device interaction and did not guarantee user-state consistency;
 some rolled-back syscalls that had already returned required killing the process
@@ -900,6 +905,8 @@ failed set. Surviving references prevent reclaiming an allocating component's
 whole heap. Unchanged Linux's shared typed objects do not provide Microreboot's
 separation of restartable logic from surviving state; identify which fields and
 operations can be reconstructed before choosing a restart unit.
+Field authority alone does not isolate client objects: bound which instances
+a failing request can reach before claiming unaffected-client containment.
 A failed call that cannot finish cannot simply drain; per-call
 continuations/proxies would extend the present direct-call contract. Same-version
 restart does not cure deterministic bugs. Bounded steps do not prove total
@@ -910,6 +917,11 @@ Microreboot's stateless session EJBs recovered in **411–601 ms**, versus
 **19,083 ms** for JVM/JBoss restart (ten trials per component, 500 concurrent
 clients); these are application-server results
 ([OSDI 2004, Table 3](https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/candea/candea_html/index.html)).
+CuriOS recovered the system after **95% of manifested networking register-bit-flip
+faults**, but **45% of those recoveries terminated one client's TCP connection**.
+System usability meant scheduling new processes and accessing disk; it did not
+require every client's state to survive
+([OSDI 2008, §6.1](https://www.usenix.org/legacy/events/osdi08/tech/full_papers/david/david_html/index.html)).
 Akeso reported fault-free benchmark runtime **1.08–5.6×**
 over its SVA-ported Linux 2.4.22 baseline; the Postmark case was **178 → 1,004 s**
 ([ASPLOS 2009, §6.3, Table 4](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
@@ -927,8 +939,10 @@ These state/fault-specific measurements do not predict eBPFOS recovery latency.
 errors handled and actual post-failure reconstruction. For the last, inject a
 specified transient fault leaving permitted pipe state inconsistent; detect and
 restore the service invariant while another pipe runs. Keep valid shared-object
-references across failure, and include a second consumer that already acted on
-the affected write. A pipe read that returned bytes before the fault must not
+references and buffered data in both pipes across failure, and include a second
+consumer that already acted on the affected write. Report injected, manifested,
+detected and system-recovered faults separately from recoveries preserving the
+affected client's state. A pipe read that returned bytes before the fault must not
 silently deliver them again on retry; check byte identities/order as well as
 service resumption. Report the dependent recovery set, lock/reference balance,
 descriptor continuity, lost/duplicated bytes and unsupported failures. Compare
@@ -1075,8 +1089,8 @@ actual BusyBox syscall execution requires the minimal all-eBPF kernel. A pipe
 result establishes one subsystem, not a whole verified kernel or arbitrary
 migration/recovery.
 
-Current evidence is prerequisite work. The [census at `599d04b9`](../../experiments/m2-busybox-set/STATUS.md)
-reports **56/21,462 configured-image functions closure-complete** in private
+Current evidence is prerequisite work. The [census at `1a0db62e`](../../experiments/m2-busybox-set/STATUS.md)
+reports **59/21,462 configured-image functions closure-complete** in private
 caller contexts, **zero complete subsystems and no KVM switch**, using saved
 matching IR/BTF and the recorded
 ELF denominator rather than the changed persistent `vmlinux`. The joined
@@ -1089,6 +1103,9 @@ The joined [original load-tick closure](../../experiments/u-imports/LOAD-TICK-CL
 adds `calc_global_load_tick` in private run-queue/global storage; its recorded
 **1,024 paired cases** and fresh four-vCPU admission establish neither scheduler
 ownership nor shared-object/SMP correctness.
+The joined [load-export closure](../../experiments/u-imports/LOAD-EXPORT-CLOSURES.md)
+adds three original functions in that private-storage context; it establishes
+neither a complete subsystem nor switching.
 The new [pointer-observation inventory](../../experiments/m2-busybox-set/POINTER-OBSERVATIONS.md)
 records potential equality/ordering and encoded-address flows; it does not
 attribute them to live objects of a changed type or grant relocation permission.
