@@ -38,6 +38,29 @@ cannot establish an exhaustive closure or a switching proof. The full subsystem
 experiment still requires the compiled scheduler, wait/restart and publication
 dependencies.
 
+## Measured source operations for runtime duties (2026-10-07)
+
+[SWITCHING-CLOSURES.md](../../experiments/m2-busybox-set/SWITCHING-CLOSURES.md)
+measures twenty original Linux operations relevant to scheduling, RCU, timers,
+work, instruction publication, allocation, verification and JIT compilation.
+Every direct envelope is open: `timer_delete_sync` reaches thirteen known
+names; `schedule` reaches 1,183; `bpf_arch_text_poke` reaches 1,210;
+`bpf_check` reaches 1,800 and `bpf_int_jit_compile` reaches 1,313.
+Their scoped admitted member counts are respectively zero, ten, ten, thirteen
+and thirteen. Independent private leaf admissions provide no caller-context
+admission, and unresolved indirect/assembly targets can enlarge these sets.
+The report retains concrete direct paths to missing bodies and unknown calls.
+
+These source operations are measurement examples, not a selected runtime API
+or complete prerequisite set. A timer cancellation pair alone proves neither
+inverse effects nor callback/reference drain. RCU alone cannot retire suspended
+frames or old layout users. Existing text routines do not supply a native
+publication path. The runtime's new discovery, migration, input parking,
+effect accounting and independent handover functions still need compiled
+closures; this report does not generate them. No new KVM execution or switching
+proof follows. Complete subsystem admissions and concurrent switches remain
+zero. Raw: `results/m2-switching-operation-closures-20261007.tar.gz`.
+
 ## Units, authority and dependency set
 
 A component names a functional group: configured build objects, exported

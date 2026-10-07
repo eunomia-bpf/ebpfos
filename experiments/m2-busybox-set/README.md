@@ -148,6 +148,12 @@ Python scripts orchestrate and report:
   Admission alone is not execution: this CONFIG_NET=n image lacks syscall
   test-run support, so paired execution uses separately identified test images.
 
+- `switching_closures.py` reports twenty original source-operation direct
+  envelopes relevant to switching duties from saved structured LLVM census
+  output. [SWITCHING-CLOSURES.md](SWITCHING-CLOSURES.md) retains open targets,
+  scoped leaf memberships, closure-wide idiom candidates and direct witnesses;
+  it supplies no runtime API, caller admission or switching proof.
+
 Raw outputs are untracked under `results/<run>/`; completed own runs are
 compressed after checking every payload. Existing archives can be rejoined
 without restoring removed generators. See [AGENTS.md](../../AGENTS.md) for
