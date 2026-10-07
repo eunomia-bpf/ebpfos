@@ -48,7 +48,8 @@ public:
     auto *proto=fn && btf_is_func(fn) ? type(fn->type) : nullptr;
     return proto && btf_is_func_proto(proto) && btf_vlen(proto)==function.arg_size() ? proto : nullptr;
   }
-  unsigned object(const Value *base,const btf_type *proto) const {
+  unsigned object(const Value *base,const btf_type *proto,const DataLayout &layout,unsigned depth=0) const {
+    if (depth>16) return 0;
     if (auto *argument=dyn_cast<Argument>(base)) {
       auto *parameter=proto ? type(btf_params(proto)[argument->getArgNo()].type) : nullptr;
       return parameter && btf_is_ptr(parameter) ? strip(parameter->type) : 0;
@@ -57,6 +58,18 @@ public:
       unsigned id=unique(BTF_KIND_VAR,global->getName());
       auto *variable=type(id);
       return variable && btf_is_var(variable) ? strip(variable->type) : 0;
+    }
+    if (auto *load=dyn_cast<LoadInst>(base); load && load->getType()->isPointerTy()) {
+      int64_t offset=0;
+      auto *origin=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,layout)
+                     ->stripPointerCastsAndAliases();
+      unsigned container=object(origin,proto,layout,depth+1);
+      auto member=offset>=0 ? field(container,offset,layout.getTypeStoreSize(load->getType()).getFixedValue())
+                            : std::nullopt;
+      if (member) {
+        auto *pointer=type(btf_members(type(member->record))[member->member].type);
+        if (pointer && btf_is_ptr(pointer)) return strip(pointer->type);
+      }
     }
     return 0;
   }
@@ -106,7 +119,7 @@ struct Accesses {
     if (!bytes || !*bytes) { ++reasons["unknown_or_empty_extent"]; return; }
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout)->stripPointerCastsAndAliases();
-    unsigned object=source.object(base,signature);
+    unsigned object=source.object(base,signature,layout);
     if (!object) { ++reasons["no_unique_btf_root_or_constant_offset"]; return; }
     auto found=offset>=0 ? source.field(object,offset,*bytes) : std::nullopt;
     if (!found) { ++reasons["no_exact_field_span_or_union"]; return; }
@@ -196,6 +209,6 @@ int main(int argc,char **argv) {
     {"read_sites",(int64_t)totalReads.sites},{"mapped_read_sites",(int64_t)totalReads.mapped},
     {"stack_read_sites",(int64_t)totalReads.stack},
     {"unresolved_read_sites",(int64_t)(totalReads.sites-totalReads.mapped-totalReads.stack)},
-    {"scope","Exact declared field spans and containing layouts through unique source-BTF arguments and named globals; no union, bitfield, dynamic-offset, address-only or pointer-flow inference. Assembly accesses are outside this census; not a complete migration-user inventory."}}));
+    {"scope","Nominal declared field spans and containing layouts through unique source-BTF arguments, named globals and exact pointer-field loads; no union, bitfield, dynamic-offset, address-only, integer-pointer, PHI or call-result inference. Assembly accesses are outside this census; not pointer authority or a complete migration-user inventory."}}));
   btf__free(btf);
 }

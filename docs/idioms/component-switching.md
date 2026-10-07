@@ -34,14 +34,14 @@ Unknown targets or untracked state block this update, not the source program's
 ordinary execution. A component grouping never proves these obligations.
 
 The current census exposes why writer ownership alone cannot choose `G`:
-968 written member declarations have known readers in a source group with no
+1,141 written member declarations have known readers in a source group with no
 known writer of that member. For `pipe_inode_info`, the resolved subset has
 24 reader functions in four groups and two writer functions in one group.
-Nested accesses also record the enclosing layouts, so moving an embedded
+Exact pointer-field loads now retain their nominal BTF target layouts without granting bounds, lifetime or verifier trust. Nested accesses also record the enclosing layouts, so moving an embedded
 member cannot omit functions accessing the containing object. These counts
-are partial access users, not a certified update set: 86,552 recognized read
+are partial access users, not a certified update set: 79,228 recognized read
 sites remain unresolved, and address-only/layout arithmetic, assembly,
-pointer-loaded targets, stack objects and escaped references are outside the
+integer/PHI/call-result pointer flow, stack objects and escaped references are outside the
 resolved subset. No function may be excluded on the basis of those omissions.
 
 ## Verify before making the update visible
@@ -235,9 +235,9 @@ Thirteen source functions now have scoped stock admissions through V’s list/un
 container/bitfield closures and U’s scalar/buffer/counter-write closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
-census now identifies 673 member declarations written by multiple source groups,
-with 37,398 recognized IR write sites unresolved. The access census adds
-39,649 exact read spans and known users of 1,249 containing layouts; 86,552
+census now identifies 738 member declarations written by multiple source groups,
+with 35,718 recognized IR write sites unresolved. The access census adds
+46,973 exact read spans and known users of 1,364 containing layouts; 79,228
 read sites remain unresolved. These are declaration-level
 observations across possible object instances, not all readers, exact ownership
 or a complete object/migration-root inventory. In particular, pipes have 139 unavailable bodies and 423 functions with unresolved

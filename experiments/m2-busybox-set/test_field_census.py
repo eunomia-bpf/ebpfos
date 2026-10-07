@@ -63,12 +63,27 @@ class Fields(unittest.TestCase):
         self.assertEqual(copy['fields'],self.functions['alpha_writer']['fields'])
         self.assertEqual(copy['read_fields'],self.functions['beta_writer']['fields'])
 
-    def test_pointer_loaded_targets_dynamic_offsets_and_bitfields_remain_unknown(self):
+    def test_pointer_fields_keep_residence_and_target_layout_users(self):
         linked=self.functions['linked_reader']
         self.assertEqual(linked['read_sites'],2)
-        self.assertEqual(linked['mapped_read_sites'],1)
-        self.assertEqual(sum(linked['unresolved_reads'].values()),1)
-        self.assertEqual({x['name'] for x in linked['read_layouts']},{'struct link'})
+        self.assertEqual(linked['mapped_read_sites'],2)
+        self.assertEqual(linked['unresolved_reads'],{})
+        self.assertEqual({x['name'] for x in linked['read_layouts']},{'struct link','struct alpha'})
+        writer=self.functions['linked_writer']
+        self.assertEqual(writer['fields'],self.functions['alpha_writer']['fields'])
+        self.assertEqual({x['name'] for x in writer['write_layouts']},{'struct alpha'})
+        self.assertEqual({x['name'] for x in writer['read_layouts']},{'struct link'})
+
+    def test_unions_and_integer_pointer_conversions_do_not_infer_target_types(self):
+        integer=self.functions['integer_pointer_reader']
+        self.assertEqual(integer['mapped_read_sites'],1)
+        self.assertEqual(sum(integer['unresolved_reads'].values()),1)
+        self.assertEqual({x['name'] for x in integer['read_layouts']},{'struct integer_link'})
+        union=self.functions['union_pointer_reader']
+        self.assertEqual(union['mapped_read_sites'],0)
+        self.assertEqual(sum(union['unresolved_reads'].values()),2)
+
+    def test_dynamic_offsets_and_bitfields_remain_unknown(self):
         for name in ['dynamic_reader','bit_reader']:
             self.assertEqual(self.functions[name]['read_fields'],[])
             self.assertEqual(sum(self.functions[name]['unresolved_reads'].values()),1)

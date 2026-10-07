@@ -3,6 +3,8 @@ struct alpha { int first, alpha; };
 struct beta { int first, beta; };
 struct outer { struct alpha nested; };
 struct link { struct alpha *target; };
+struct integer_link { unsigned long target; };
+union union_link { struct alpha *target; unsigned long bits; };
 union alternatives { int integer; void *pointer; };
 struct bits { unsigned flag:1; };
 struct alpha shared;
@@ -21,6 +23,9 @@ int beta_reader(struct beta *p) { return p->beta; }
 int nested_reader(struct outer *p) { return p->nested.alpha; }
 int global_reader(void) { return shared.alpha; }
 int linked_reader(struct link *p) { return p->target->alpha; }
+void linked_writer(struct link *p) { p->target->alpha=1; }
+int integer_pointer_reader(struct integer_link *p) { return ((struct alpha *)p->target)->alpha; }
+int union_pointer_reader(union union_link *p) { return p->target->alpha; }
 int dynamic_reader(struct alpha *p, long index) { return p[index].alpha; }
 int bit_reader(struct bits *p) { return p->flag; }
 void field_copy(struct alpha *p,struct beta *q) { __builtin_memcpy(&p->alpha,&q->beta,4); }

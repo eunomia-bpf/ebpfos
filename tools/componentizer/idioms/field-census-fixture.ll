@@ -73,6 +73,25 @@ define i32 @linked_reader(ptr %p) {
   %value = load i32, ptr %field
   ret i32 %value
 }
+define void @linked_writer(ptr %p) {
+  %target = load ptr, ptr %p
+  %field = getelementptr %folded, ptr %target, i64 0, i32 1
+  store i32 1, ptr %field
+  ret void
+}
+define i32 @integer_pointer_reader(ptr %p) {
+  %bits = load i64, ptr %p
+  %target = inttoptr i64 %bits to ptr
+  %field = getelementptr %folded, ptr %target, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @union_pointer_reader(ptr %p) {
+  %target = load ptr, ptr %p
+  %field = getelementptr %folded, ptr %target, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
 define i32 @dynamic_reader(ptr %p, i64 %index) {
   %field = getelementptr %folded, ptr %p, i64 %index, i32 1
   %value = load i32, ptr %field

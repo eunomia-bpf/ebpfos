@@ -8,7 +8,7 @@ Raw: `results/m2-latest-closures-20261007.tar.gz`: per-root closure members, ext
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
-The source-BTF access census now identifies known readers as well as writers and their containing layouts. It resolves 39,649/133,359 read sites; 968 written member declarations have readers outside their known writer groups. The 86,552 unresolved read sites and address-only/escape uses prevent treating this as a complete migration-user set. This diagnostic does not mark any idiom generally handled or change the closure-complete headline. Raw: `results/m2-layout-readers-20261007.tar.gz`.
+The source-BTF access census identifies known readers, writers and containing layouts, including nominal targets of exact pointer-field loads. This grants no pointer bounds, trust or lifetime facts. It resolves 46,973/133,359 read sites; 1,141 written member declarations have readers outside their known writer groups. The 79,228 unresolved read sites and address-only/escape uses prevent treating this as a complete migration-user set. This diagnostic does not mark any idiom generally handled or change the closure-complete headline. Raw: `results/m2-pointer-layout-census-20261007.tar.gz`.
 
 ## What counts
 
