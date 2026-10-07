@@ -4,7 +4,11 @@
 closure-complete (0.3355%).** No new admission or paired case. The supplied
 failed selections comprise **18 load-control contexts** and **one separate
 RCU source-selection compiler attempt**. This is not a fresh measurement of
-every unverified kernel function or the old broad rollout.
+every unverified kernel function or the old broad rollout. This report retains
+the first attempt; the [subsequent compiler review](USER-MEMORY-COMPILATION.md)
+records section interpretation before MC, leaving seven unsupported sites.
+The atomic metadata issue below is historical for that corrected retry;
+neither attempt reaches load or KVM execution.
 
 ## What was actually attempted
 

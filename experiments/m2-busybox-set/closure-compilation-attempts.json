@@ -96,6 +96,458 @@
       },
       "review_evidence": "results/m2-rcu-stage-review-20261007.tar.gz",
       "scope": "One composed source-selection compiler attempt, not three independent failures or a load/KVM result. IR graph is incomplete because scheduler calls are inside retained assembly; no driver/owner/lifetime admission established."
+    },
+    {
+      "selection": "User-memory original-source group with intrinsic-loop diagnostic",
+      "functions": [
+        "_copy_from_user",
+        "check_zeroed_user"
+      ],
+      "source_definitions": [
+        "_copy_from_user",
+        "check_zeroed_user"
+      ],
+      "selected_ir_inline_assembly_sites": 12,
+      "first_failure_stage": "compile",
+      "compiler_substage": "mc_lowering",
+      "diagnosis": "unsupported_inline_assembly",
+      "first_unsupported_function": "check_zeroed_user",
+      "first_unsupported_family": "runtime_user_address_limit",
+      "unsupported_sites": [
+        {
+          "function": "check_zeroed_user",
+          "family": "runtime_user_address_limit",
+          "compiler_diagnostic": "%12 = tail call i64 asm \"mov $1,$0\\0A1:\\0A.pushsection runtime_ptr_USER_PTR_MAX,\\22a\\22\\0A\\09.long 1b - ${2:c} - .\\0A.popsection\", \"=r,i,i,~{dirflag},~{fpsr},~{flags}\"(i64 81985529216486895, i64 8) #5, !dbg !406445, !srcloc !406446"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771:\\0A\\09\\0A772:\\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773:\\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: .pushsection .discard.annotate_data, \\22M\\22, @progbits, 8; .long 912b - ., 1; .popsection\\0A# ALT: replacement\\0A774:\\0A\\09stac\\0A775:\\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406451, !srcloc !406456"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "speculation_barrier",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771:\\0A\\09\\0A772:\\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773:\\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte (20*32+ 2)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: .pushsection .discard.annotate_data, \\22M\\22, @progbits, 8; .long 912b - ., 1; .popsection\\0A# ALT: replacement\\0A774:\\0A\\09lfence\\0A775:\\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406457, !srcloc !406458"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "faulting_user_load",
+          "compiler_diagnostic": "%17 = callbr i64 asm sideeffect \"\\0A1:\\09movq $1,$0\\0A .pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A .balign 4\\0A .long (1b) - .\\0A .long (${2:l}) - .\\0A .long 3 \\0A .popsection\\0A\", \"=r,*m,!i,~{dirflag},~{fpsr},~{flags}\"(ptr elementtype(%struct.__large_struct) %8) #6\nto label %18 [label %.loopexit5], !dbg !406460, !srcloc !406461"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "faulting_user_load",
+          "compiler_diagnostic": "%29 = callbr i64 asm sideeffect \"\\0A1:\\09movq $1,$0\\0A .pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A .balign 4\\0A .long (1b) - .\\0A .long (${2:l}) - .\\0A .long 3 \\0A .popsection\\0A\", \"=r,*m,!i,~{dirflag},~{fpsr},~{flags}\"(ptr elementtype(%struct.__large_struct) %28) #6\nto label %30 [label %.loopexit5], !dbg !406470, !srcloc !406471"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771:\\0A\\09\\0A772:\\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773:\\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: .pushsection .discard.annotate_data, \\22M\\22, @progbits, 8; .long 912b - ., 1; .popsection\\0A# ALT: replacement\\0A774:\\0A\\09clac\\0A775:\\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406483, !srcloc !406486"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771:\\0A\\09\\0A772:\\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773:\\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: .pushsection .discard.annotate_data, \\22M\\22, @progbits, 8; .long 912b - ., 1; .popsection\\0A# ALT: replacement\\0A774:\\0A\\09clac\\0A775:\\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406490, !srcloc !406486"
+        },
+        {
+          "function": "_copy_from_user",
+          "family": "runtime_user_address_limit",
+          "compiler_diagnostic": "%4 = tail call i64 asm \"mov $1,$0\\0A1:\\0A.pushsection runtime_ptr_USER_PTR_MAX,\\22a\\22\\0A\\09.long 1b - ${2:c} - .\\0A.popsection\", \"=r,i,i,~{dirflag},~{fpsr},~{flags}\"(i64 81985529216486895, i64 8) #5, !dbg !406407, !srcloc !406408"
+        },
+        {
+          "function": "_copy_from_user",
+          "family": "user_pointer_clipping",
+          "compiler_diagnostic": "%5 = tail call ptr asm \"cmp $1,$0\\0A\\09cmova $1,$0\", \"=r,r,0,~{dirflag},~{fpsr},~{flags}\"(i64 %4, ptr %1) #5, !dbg !406409, !srcloc !406410"
+        },
+        {
+          "function": "_copy_from_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771:\\0A\\09\\0A772:\\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773:\\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: .pushsection .discard.annotate_data, \\22M\\22, @progbits, 8; .long 912b - ., 1; .popsection\\0A# ALT: replacement\\0A774:\\0A\\09stac\\0A775:\\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406427, !srcloc !406431"
+        },
+        {
+          "function": "_copy_from_user",
+          "family": "user_copy_alternative_and_fixup",
+          "compiler_diagnostic": "%7 = tail call { i64, ptr, ptr, i64 } asm sideeffect \"1:\\0A\\09# ALT: oldinstr\\0A771:\\0A\\09rep movsb\\0A772:\\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773:\\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte (((1 << 0) << 16) $| ((18*32+ 4)))\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: .pushsection .discard.annotate_data, \\22M\\22, @progbits, 8; .long 912b - ., 1; .popsection\\0A# ALT: replacement\\0A774:\\0A\\09call rep_movs_alternative\\0A775:\\0A.popsection\\0A2:\\0A .pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A .balign 4\\0A .long (1b) - .\\0A .long (2b) - .\\0A .long 3 \\0A .popsection\\0A\", \"={cx},={di},={si},={rsp},0,1,2,{rsp},~{memory},~{rax},~{dirflag},~{fpsr},~{flags}\"(i64 %2, ptr %0, ptr %5, i64 %6) #6, !dbg !406432, !srcloc !406433"
+        },
+        {
+          "function": "_copy_from_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771:\\0A\\09\\0A772:\\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773:\\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: .pushsection .discard.annotate_data, \\22M\\22, @progbits, 8; .long 912b - ., 1; .popsection\\0A# ALT: replacement\\0A774:\\0A\\09clac\\0A775:\\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406434, !srcloc !406437"
+        }
+      ],
+      "unsupported_site_clusters": {
+        "runtime_user_address_limit": 2,
+        "user_access_state": 5,
+        "speculation_barrier": 1,
+        "faulting_user_load": 2,
+        "user_pointer_clipping": 1,
+        "user_copy_alternative_and_fixup": 1
+      },
+      "native_machine_dependencies": [
+        "rep_movs_alternative"
+      ],
+      "native_dependencies_before_intrinsic_lowering": [
+        "memset",
+        "rep_movs_alternative"
+      ],
+      "complete_machine_closure_established": false,
+      "stock_admission_attempted": false,
+      "kvm_execution_attempted": false,
+      "new_admitted_functions": 0,
+      "paired_cases": 0,
+      "compiler_returncode": -6,
+      "source_evidence": "results/v-user-memory-loops-closure-20261007.tar.gz",
+      "source_archive_sha256": "f14be2e98e51d06108d113299aa485b002123fb3c73d8fd2bf42408debd300c2",
+      "source_revision": "2d3e88d9fb7725029ffa85e56a6374b204d77a57",
+      "compiler": "LLVM 18.1.3",
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "690ba6da6cd87289a8977a001cb13cc585316d54d1a671e851f194b23cda16d6",
+          "types.h": "8ead0998483e5f8b0c4b4c8d2fed7cbac6096c72244f422883b8e5d7d5ffa933",
+          "source-closure.tsv": "a849c027584f9e149ebc4f941ed2706b5ea7178fdbe9f8d3119d2d77928fa500"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned."
+      },
+      "assembly_retention_review": {
+        "assembly_sites_before": 12,
+        "assembly_sites_after": 12,
+        "asm_strings_constraints_flags_and_recorded_fault_destinations_equal": true,
+        "faulting_callbr_sites": 2,
+        "indirect_fault_destinations_per_site": 1,
+        "memset_intrinsics_before": 1,
+        "memset_intrinsics_after": 0,
+        "intrinsic_loop_replay_byte_identical": true,
+        "scope": "Read-only LLVM structural observations. Opcode/name equality is not CFG equivalence, access/fault semantics, Linux memory ordering or execution proof."
+      },
+      "review_evidence": "results/m2-user-memory-stage-review-20261007.tar.gz",
+      "scope": "One composed compiler attempt, not two rejected roots or separate load failures. The generic intrinsic lowering is a native-codegen/IR diagnostic after the actual source MC failure; no BPF lowering/admission of that transformed module is inferred."
+    },
+    {
+      "selection": "RCU source group with section interpretation before MC",
+      "functions": [
+        "bpf_rcu_read_lock",
+        "get_task_cred",
+        "bpf_rcu_read_unlock"
+      ],
+      "source_definitions": [
+        "bpf_rcu_read_lock",
+        "bpf_rcu_read_unlock",
+        "get_task_cred"
+      ],
+      "selected_ir_inline_assembly_sites": 12,
+      "first_failure_stage": "compile",
+      "compiler_substage": "mc_lowering",
+      "diagnosis": "unsupported_inline_assembly",
+      "first_unsupported_function": "get_task_cred",
+      "first_unsupported_family": "current_cpu_storage",
+      "unsupported_sites": [
+        {
+          "function": "get_task_cred",
+          "family": "current_cpu_preemption_counter",
+          "compiler_diagnostic": "tail call void asm \"incl %gs:$0\", \"=*m,*m,~{dirflag},~{fpsr},~{flags}\"(ptr nonnull elementtype(i32) @__preempt_count, ptr nonnull elementtype(i32) @__preempt_count) #5, !dbg !412443, !srcloc !412445"
+        },
+        {
+          "function": "get_task_cred",
+          "family": "trap",
+          "compiler_diagnostic": "tail call void asm sideeffect \" ud2 \", \"~{dirflag},~{fpsr},~{flags}\"() #5, !dbg !412456, !srcloc !412458"
+        },
+        {
+          "function": "get_task_cred",
+          "family": "current_cpu_preemption_counter",
+          "compiler_diagnostic": "%24 = tail call i8 asm sideeffect \"decl %gs:$0\", \"=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}\"(ptr nonnull elementtype(i32) @__preempt_count, ptr nonnull elementtype(i32) @__preempt_count) #5, !dbg !412578, !srcloc !412579"
+        },
+        {
+          "function": "get_task_cred",
+          "family": "scheduler_thunk_call",
+          "compiler_diagnostic": "%31 = tail call i64 asm sideeffect \"call preempt_schedule_thunk\", \"={rsp},{rsp},~{dirflag},~{fpsr},~{flags}\"(i64 %30) #5, !dbg !412584, !srcloc !412585"
+        },
+        {
+          "function": "bpf_rcu_read_lock",
+          "family": "current_cpu_preemption_counter",
+          "compiler_diagnostic": "tail call void asm \"incl %gs:$0\", \"=*m,*m,~{dirflag},~{fpsr},~{flags}\"(ptr nonnull elementtype(i32) @__preempt_count, ptr nonnull elementtype(i32) @__preempt_count) #5, !dbg !412433, !srcloc !412435"
+        },
+        {
+          "function": "bpf_rcu_read_unlock",
+          "family": "current_cpu_preemption_counter",
+          "compiler_diagnostic": "%1 = tail call i8 asm sideeffect \"decl %gs:$0\", \"=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}\"(ptr nonnull elementtype(i32) @__preempt_count, ptr nonnull elementtype(i32) @__preempt_count) #5, !dbg !412430, !srcloc !412431"
+        },
+        {
+          "function": "bpf_rcu_read_unlock",
+          "family": "scheduler_thunk_call",
+          "compiler_diagnostic": "%6 = tail call i64 asm sideeffect \"call preempt_schedule_thunk\", \"={rsp},{rsp},~{dirflag},~{fpsr},~{flags}\"(i64 %5) #5, !dbg !412433, !srcloc !412434"
+        }
+      ],
+      "unsupported_site_clusters": {
+        "current_cpu_preemption_counter": 4,
+        "scheduler_thunk_call": 2,
+        "trap": 1
+      },
+      "native_machine_dependencies": [
+        "preempt_schedule_thunk"
+      ],
+      "native_relocations": [
+        "000000000000003f:  R_X86_64_PLT32\tpreempt_schedule_thunk-0x4",
+        "000000000000006f:  R_X86_64_PLT32\tpreempt_schedule_thunk-0x4"
+      ],
+      "complete_machine_closure_established": false,
+      "stock_admission_attempted": false,
+      "kvm_execution_attempted": false,
+      "new_admitted_functions": 0,
+      "paired_cases": 0,
+      "compiler_returncode": -6,
+      "source_evidence": "results/m2-user-memory-stage-review-20261007/v-rcu-section-closure-20261007",
+      "source_archive_sha256": null,
+      "source_revision": "2d3e88d9fb7725029ffa85e56a6374b204d77a57",
+      "compiler": "LLVM 18.1.3",
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "1885b304dd4a7bab0e05088b1636a1b271c848f713e3e5e0413a614c4b754ae5",
+          "types.h": "90da3e53f88d0e78703f4de26bde7ac8658ae9772b34832e0fdf89b3dcc92584",
+          "source-closure.tsv": "c01fcb6315693efe43160f725c04dba46b2500d26189d27606898300ea76ff42"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned."
+      },
+      "review_evidence": "results/m2-user-memory-stage-review-20261007.tar.gz",
+      "scope": "Distinct composed retry; source graph unchanged and machine dependencies remain open. Host code generation is diagnostic only; no admission or execution is inferred.",
+      "original_source_evidence": "results/v-rcu-section-closure-20261007",
+      "producer_snapshot_sha256": {
+        "asm_lifter.h": "b6e5477e21fed5ded27665bbadea34f9075024924c100f67be9465b8d360386c",
+        "assembly-dependencies.json": "a85f9a12c0250bd05940aafb3f92de452fd2692eafababb42e74ae9ee86f3b73",
+        "assembly-dependencies.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assembly_calls.cpp": "06c22aa83eaca5d31d32c0202fde6453c4fba07ae5f85bb91862897d009b9b5e",
+        "build-assembly-dependencies.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-extractor.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-mc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-sections.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "closure.bc": "1885b304dd4a7bab0e05088b1636a1b271c848f713e3e5e0413a614c4b754ae5",
+        "closure_asm_pass.cpp": "1a96bdb4b7b2916bae8721c0f3b8e3f0beee007e2c0032c52e2c021fa522b1ec",
+        "closure_tool.cpp": "312ac969c556837e14f126671f1ea3b0f763fa2bafd10d8dfd1b55bdc3224528",
+        "commands.json": "783960e1d5e28464fb81292f25eb6f79cec437bf21e4d44913bae43741fca08a",
+        "compiler.log": "3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53",
+        "extract-source.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input-identities.json": "f0f7a496ceb57d1ea2d783714c56c45d04d4f459424a13d24dba840edf1f4bac",
+        "interpret-sections.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "lower-mc.log": "9a0c0e95460f445d4652fa53155224df8fc2d7b512830f2ccec239448c8cdff2",
+        "mc_bit_update.h": "4b16b47cf0b52740d17efdc86e17cfe4e9860f0b761b60a82bb8b6bec02153a3",
+        "native-closure.o": "fce38514cc5499743851bc7c31ad31e4ee377d32a9df86cb68a23e186d480807",
+        "native-codegen.log": "48039da247e1a8a23378c1c14be1456d540d28a2c01409ef938236f17df7f996",
+        "native-disassembly.log": "05830b6f120d1eea077bbb328b6c7253139c7af893c994fee52997e057149592",
+        "native-external-symbols.log": "9d8bb6466b2487c8e86ce764f387f25b6b2197a73490367473ae8d071afa7ddf",
+        "native-sections.log": "e2319901ecbea8cbbf9910746f79cf410e6be7a71301fdba1f76e75cbd70e523",
+        "original-ir.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pass.cpp": "8568c6a29887add3cefe8b8897c4be32bcd8f6a334d7e0f52a01c5442b18c8a3",
+        "run-type-contract-closures.py": "e555f5fe78b3094119b4db5ab65a7daf2bea115d19241ac654bee72197ba11c9",
+        "section-ir.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sections.bc": "d91d4a2710e3419548cc7f5577ff1e8bc723e6782f3e1cc0117d9dd73647d57f",
+        "select-closure.log": "e931e0fc2a790525e119725a77277e54d9692af736ad44572d2f116fd3b58005",
+        "source-closure.tsv": "c01fcb6315693efe43160f725c04dba46b2500d26189d27606898300ea76ff42",
+        "source-revision.log": "d8ac32a59cc3df129820299b91548739081e86e75efc208cf1788bb127681fd1",
+        "summary.json": "bc3f000b474f259e0c7c9cbff2092907117c8e88dc7f4a4afc7aaa67a6aecf84",
+        "types.h": "90da3e53f88d0e78703f4de26bde7ac8658ae9772b34832e0fdf89b3dcc92584"
+      },
+      "source_projection_review": {
+        "matches_previous_independently_replayed_source_projection": true,
+        "previous_record_selection": "RCU enter/read/exit original-source group",
+        "byte_identical_projections": {
+          "closure.bc": "1885b304dd4a7bab0e05088b1636a1b271c848f713e3e5e0413a614c4b754ae5",
+          "types.h": "90da3e53f88d0e78703f4de26bde7ac8658ae9772b34832e0fdf89b3dcc92584",
+          "source-closure.tsv": "c01fcb6315693efe43160f725c04dba46b2500d26189d27606898300ea76ff42"
+        },
+        "scope": "The original selected source bytes equal the independently checked earlier projection. This is not an independent replay of the changed MC pipeline."
+      },
+      "mc_input": "sections.bc",
+      "original_assembly_edges": [
+        {
+          "caller": "bpf_rcu_read_unlock",
+          "callee": "preempt_schedule_thunk"
+        },
+        {
+          "caller": "get_task_cred",
+          "callee": "preempt_schedule_thunk"
+        }
+      ],
+      "section_pipeline_change": "Existing .smp_locks convention interpreted before MC; cmpxchg site no longer unsupported, seven other sites remain."
+    },
+    {
+      "selection": "User-memory source group with section interpretation and unsigned pointer clamp before MC",
+      "functions": [
+        "_copy_from_user",
+        "check_zeroed_user"
+      ],
+      "source_definitions": [
+        "_copy_from_user",
+        "check_zeroed_user"
+      ],
+      "selected_ir_inline_assembly_sites": 12,
+      "first_failure_stage": "compile",
+      "compiler_substage": "mc_lowering",
+      "diagnosis": "unsupported_inline_assembly",
+      "first_unsupported_function": "check_zeroed_user",
+      "first_unsupported_family": "runtime_user_address_limit",
+      "unsupported_sites": [
+        {
+          "function": "check_zeroed_user",
+          "family": "runtime_user_address_limit",
+          "compiler_diagnostic": "%12 = tail call i64 asm \"mov $1,$0\\0A1:\\0A.pushsection runtime_ptr_USER_PTR_MAX,\\22a\\22\\0A\\09.long 1b - ${2:c} - .\\0A.popsection\", \"=r,i,i,~{dirflag},~{fpsr},~{flags}\"(i64 81985529216486895, i64 8) #5, !dbg !406445, !srcloc !406446"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771: \\0A\\09\\0A772: \\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773: \\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: # ALT: replacement\\0A774: \\0A\\09stac\\0A775: \\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406451, !srcloc !406456, !u.original.asm !406457"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "speculation_barrier",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771: \\0A\\09\\0A772: \\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773: \\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte (20*32+ 2)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: # ALT: replacement\\0A774: \\0A\\09lfence\\0A775: \\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406458, !srcloc !406459, !u.original.asm !406460"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "faulting_user_load",
+          "compiler_diagnostic": "%17 = callbr i64 asm sideeffect \"\\0A1:\\09movq $1,$0\\0A .pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A .balign 4\\0A .long (1b) - .\\0A .long (${2:l}) - .\\0A .long 3 \\0A .popsection\\0A\", \"=r,*m,!i,~{dirflag},~{fpsr},~{flags}\"(ptr elementtype(%struct.__large_struct) %8) #6\nto label %18 [label %.loopexit5], !dbg !406462, !srcloc !406463"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "faulting_user_load",
+          "compiler_diagnostic": "%29 = callbr i64 asm sideeffect \"\\0A1:\\09movq $1,$0\\0A .pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A .balign 4\\0A .long (1b) - .\\0A .long (${2:l}) - .\\0A .long 3 \\0A .popsection\\0A\", \"=r,*m,!i,~{dirflag},~{fpsr},~{flags}\"(ptr elementtype(%struct.__large_struct) %28) #6\nto label %30 [label %.loopexit5], !dbg !406472, !srcloc !406473"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771: \\0A\\09\\0A772: \\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773: \\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: # ALT: replacement\\0A774: \\0A\\09clac\\0A775: \\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406485, !srcloc !406488, !u.original.asm !406489"
+        },
+        {
+          "function": "check_zeroed_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771: \\0A\\09\\0A772: \\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773: \\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: # ALT: replacement\\0A774: \\0A\\09clac\\0A775: \\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406493, !srcloc !406488, !u.original.asm !406489"
+        },
+        {
+          "function": "_copy_from_user",
+          "family": "runtime_user_address_limit",
+          "compiler_diagnostic": "%4 = tail call i64 asm \"mov $1,$0\\0A1:\\0A.pushsection runtime_ptr_USER_PTR_MAX,\\22a\\22\\0A\\09.long 1b - ${2:c} - .\\0A.popsection\", \"=r,i,i,~{dirflag},~{fpsr},~{flags}\"(i64 81985529216486895, i64 8) #5, !dbg !406407, !srcloc !406408"
+        },
+        {
+          "function": "_copy_from_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771: \\0A\\09\\0A772: \\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773: \\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: # ALT: replacement\\0A774: \\0A\\09stac\\0A775: \\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406426, !srcloc !406430, !u.original.asm !406431"
+        },
+        {
+          "function": "_copy_from_user",
+          "family": "user_copy_alternative_and_fixup",
+          "compiler_diagnostic": "%10 = tail call { i64, ptr, ptr, i64 } asm sideeffect \"1: \\0A\\09# ALT: oldinstr\\0A771: \\0A\\09rep movsb\\0A772: \\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773: \\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte (((1 << 0) << 16) $| ((18*32+ 4)))\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: # ALT: replacement\\0A774: \\0A\\09call rep_movs_alternative\\0A775: \\0A.popsection\\0A2: \\0A .pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A .balign 4\\0A .long (1b) - .\\0A .long (2b) - .\\0A .long 3 \\0A .popsection\\0A\", \"={cx},={di},={si},={rsp},0,1,2,{rsp},~{memory},~{rax},~{dirflag},~{fpsr},~{flags}\"(i64 %2, ptr %0, ptr %8, i64 %9) #6, !dbg !406432, !srcloc !406433, !u.original.asm !406434"
+        },
+        {
+          "function": "_copy_from_user",
+          "family": "user_access_state",
+          "compiler_diagnostic": "tail call void asm sideeffect \"# ALT: oldinstr\\0A771: \\0A\\09\\0A772: \\0A# ALT: padding\\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\\0A773: \\0A.pushsection .altinstructions, \\22aM\\22, @progbits, 14\\0A .long 771b - .\\0A .long 774f - .\\0A .4byte ( 9*32+20)\\0A .byte 773b-771b\\0A .byte 775f-774f\\0A.popsection\\0A.pushsection .altinstr_replacement, \\22ax\\22\\0A912: # ALT: replacement\\0A774: \\0A\\09clac\\0A775: \\0A.popsection\\0A\", \"~{memory},~{dirflag},~{fpsr},~{flags}\"() #6, !dbg !406435, !srcloc !406438, !u.original.asm !406439"
+        }
+      ],
+      "unsupported_site_clusters": {
+        "runtime_user_address_limit": 2,
+        "user_access_state": 5,
+        "speculation_barrier": 1,
+        "faulting_user_load": 2,
+        "user_copy_alternative_and_fixup": 1
+      },
+      "native_machine_dependencies": [
+        "rep_movs_alternative"
+      ],
+      "native_dependencies_before_intrinsic_lowering": [
+        "memset",
+        "rep_movs_alternative"
+      ],
+      "complete_machine_closure_established": false,
+      "stock_admission_attempted": false,
+      "kvm_execution_attempted": false,
+      "new_admitted_functions": 0,
+      "paired_cases": 0,
+      "compiler_returncode": -6,
+      "source_evidence": "results/m2-user-memory-stage-review-20261007/v-user-memory-clamp-closure-20261007",
+      "source_archive_sha256": null,
+      "source_revision": "2d3e88d9fb7725029ffa85e56a6374b204d77a57",
+      "compiler": "LLVM 18.1.3",
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "690ba6da6cd87289a8977a001cb13cc585316d54d1a671e851f194b23cda16d6",
+          "types.h": "8ead0998483e5f8b0c4b4c8d2fed7cbac6096c72244f422883b8e5d7d5ffa933",
+          "source-closure.tsv": "a849c027584f9e149ebc4f941ed2706b5ea7178fdbe9f8d3119d2d77928fa500"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned."
+      },
+      "review_evidence": "results/m2-user-memory-stage-review-20261007.tar.gz",
+      "scope": "Distinct composed retry; source graph unchanged and machine dependencies remain open. Host code generation is diagnostic only; no admission or execution is inferred.",
+      "original_source_evidence": "results/v-user-memory-clamp-closure-20261007",
+      "producer_snapshot_sha256": {
+        "asm_lifter.h": "b6e5477e21fed5ded27665bbadea34f9075024924c100f67be9465b8d360386c",
+        "assembly-dependencies.json": "851aef06601f94d5ae9f3d4d3636f6b9cc0a22f4a377aa2e140bc02c9f10896b",
+        "assembly-dependencies.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assembly_calls.cpp": "06c22aa83eaca5d31d32c0202fde6453c4fba07ae5f85bb91862897d009b9b5e",
+        "build-assembly-dependencies.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-extractor.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-mc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-memory-loops.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-pointer-clamp.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build-sections.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "clamped-ir.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "clamped.bc": "1cd20f90b7defe4d71e6169f7d592186c1fc07af01142f685d5a77ad08e876d8",
+        "closure.bc": "690ba6da6cd87289a8977a001cb13cc585316d54d1a671e851f194b23cda16d6",
+        "closure_asm_pass.cpp": "1a96bdb4b7b2916bae8721c0f3b8e3f0beee007e2c0032c52e2c021fa522b1ec",
+        "closure_tool.cpp": "312ac969c556837e14f126671f1ea3b0f763fa2bafd10d8dfd1b55bdc3224528",
+        "commands.json": "9d23eaef515e8f406af410eb174b94248af3405853bb7109a40ae6c99eae39d1",
+        "compiler.log": "3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53",
+        "extract-source.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input-identities.json": "f0f7a496ceb57d1ea2d783714c56c45d04d4f459424a13d24dba840edf1f4bac",
+        "interpret-sections.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "intrinsic-loops.bc": "62cefc3046c2edb9a63ebacb782e51c4bc35ab86457626f19dfe5cde7f4ef78e",
+        "lower-intrinsic-loops.log": "92cfe81885c35d2476c8646bb098851470abb10d9e3ddfd1c0d85d092011b3dc",
+        "lower-mc.log": "2217ae45d661d19e8d0f48ec12bfa7271ae9e0253198d495c593cec48a4373d1",
+        "lower-pointer-clamp.log": "a1b2d237109498c60ca25c65ff68f0eead18b50b582f44cd1a62e10bba449c76",
+        "mc_bit_update.h": "4b16b47cf0b52740d17efdc86e17cfe4e9860f0b761b60a82bb8b6bec02153a3",
+        "memory_loops.cpp": "ca542c16a5c4d8c1d52a3d2d1051aff11284bf2dcbbde062a3be306dc3c9ef30",
+        "native-closure.o": "abce4ae69808cdce1f8fef3373ad6749f988d32b27631b846fc69b1dd72285d5",
+        "native-codegen.log": "48039da247e1a8a23378c1c14be1456d540d28a2c01409ef938236f17df7f996",
+        "native-disassembly.log": "0f427d85bc6fc58d99b13df069e344ee9d1d8744dbf8d143b1b419e6924007f6",
+        "native-external-symbols.log": "68ea2764ff19c271ab5f9b85017ce07d3e9abe9f092519d55491ba5850c8ea1d",
+        "native-loops-codegen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native-loops-disassembly.log": "fb26d3f88fee48eec914730cc9e90f592a0b09d568d1d7c0cbf7c2157039afcc",
+        "native-loops-external-symbols.log": "c333a1cb694b7b8460ba445cd4ba49bf655731ef3129009ac53cadb80ef44195",
+        "native-loops.o": "2328ee7def8b8c516ed902da55d2b5ad34e40b49760286477f7af10256e6a430",
+        "native-sections.log": "9d39a54ec33cad3cba64ee6a57559f6543cdcd1c518fbd9a507fad61cc8e268d",
+        "original-ir.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pass.cpp": "8568c6a29887add3cefe8b8897c4be32bcd8f6a334d7e0f52a01c5442b18c8a3",
+        "run-type-contract-closures.py": "8af589ca88d3454d596263c5101984da0eeae22744f4ed8fd9bd2762d8ffcd1a",
+        "section-ir.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sections.bc": "7c3ef96684896efd7f0fab3fb9dc08f3424da0601462a2b4265c4359859720f1",
+        "select-closure.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source-closure.tsv": "a849c027584f9e149ebc4f941ed2706b5ea7178fdbe9f8d3119d2d77928fa500",
+        "source-revision.log": "51b6f07dad65619ed71ad436b6d5f303ea4f9a11dbcda8cf5b6ce073d274f9ce",
+        "summary.json": "c66e1507772ea2533cff4d7da35edd6221519a4cfa5c807a28336c781c334137",
+        "types.h": "8ead0998483e5f8b0c4b4c8d2fed7cbac6096c72244f422883b8e5d7d5ffa933",
+        "user_pointer_clamp.cpp": "1cd172098f615ba03959fd1c06b2a543edefdb1a74ea41ac8a500e3179a175c1"
+      },
+      "source_projection_review": {
+        "matches_previous_independently_replayed_source_projection": true,
+        "previous_record_selection": "User-memory original-source group with intrinsic-loop diagnostic",
+        "byte_identical_projections": {
+          "closure.bc": "690ba6da6cd87289a8977a001cb13cc585316d54d1a671e851f194b23cda16d6",
+          "types.h": "8ead0998483e5f8b0c4b4c8d2fed7cbac6096c72244f422883b8e5d7d5ffa933",
+          "source-closure.tsv": "a849c027584f9e149ebc4f941ed2706b5ea7178fdbe9f8d3119d2d77928fa500"
+        },
+        "scope": "The original selected source bytes equal the independently checked earlier projection. This is not an independent replay of the changed MC pipeline."
+      },
+      "mc_input": "clamped.bc",
+      "original_assembly_edges": [
+        {
+          "caller": "_copy_from_user",
+          "callee": "rep_movs_alternative"
+        }
+      ],
+      "section_pipeline_change": "Section interpretation then generic unsigned pointer clamp; one clamp lowers, eleven sites remain. Intrinsic loops remain a separate diagnostic after the MC failure."
     }
   ]
 }
