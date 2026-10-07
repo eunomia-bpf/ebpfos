@@ -499,6 +499,23 @@ use mutable direct branches; NULL/return-zero targets still evaluate arguments
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/include/linux/static_call.h)).
 Preserve those side effects/returns. Fallback must be admitted compiled code; removed
 fields must be unnecessary for every permitted operation or reconstructable.
+Reconstruction must also preserve resource and effect semantics. A pipe descriptor
+contains a page, offset/length, operations, flags and operations-owned private data;
+its hooks govern confirmation, release, reference acquisition and ownership transfer
+([Linux 6.12 pipe types](https://github.com/torvalds/linux/blob/v6.12/include/linux/pipe_fs_i.h)).
+Whole-buffer pipe-to-pipe splice moves the descriptor and clears the source's ops;
+partial splice and `tee(2)` acquire another reference and clear gift/merge flags on
+the destination. Page-cache confirmation can return `ENODATA` or `EIO`
+([Linux 6.12 splice source](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/splice.c)).
+Consequently, equal unread bytes do not establish interchangeable buffer states.
+Relayout must preserve these relations across every retained buffer and shared page;
+flattening payload bytes cannot silently discard ownership, validation or release
+behavior. Reconstructable metadata alone is insufficient if fallback needs a new
+fallible allocation or a sleep forbidden in the calling context. Establish a
+source-valid relation for the added failure, blocking and visible-effect behavior;
+otherwise retain the generic resources/representation. Inline payload storage or
+page elimination is a further compiler transformation requiring that argument,
+not a demonstrated consequence of reordering structure fields.
 Apply the shared/private access and interleaving rules above; exclude fixed
 user/device/storage formats. Intra-invocation fusion removes internal overhead;
 cross-syscall aggregation additionally needs application/interposition support preserving
@@ -579,6 +596,9 @@ No live-layout gain is established for eBPFOS.
 Report gains over the admitted application's full supported operation set, including
 invalidation and reconstructed-state costs. A smaller interface or a fixed capacity
 is a separate control, not evidence of savings from transparent live specialization.
+Separate descriptor allocation from unique payload pages and owned/shared references.
+Charge retained generic resources, fallback materialization and extra copies; smaller
+metadata alone does not establish fewer payload pages or lower total memory use.
 
 **Demonstration.** Separate constant-only, feature-removal, fusion and relayout variants
 of the admitted pipe closure. Mix sizes/options, competing writers, faults and waits;
@@ -624,6 +644,22 @@ Confirm retirement before newly permitted concurrent access, with no wait on an
 old call that needs the invalidator to make progress. If this dependency cannot
 be resolved, retain generic synchronization and report unsupported specialization.
 Test cold operations needing removed state, wrapped arrays and size/stride-only users.
+For the first relayout, reorder or split descriptor fields while preserving page/ops
+semantics, with a matched native relayout; this demonstrates live metadata evolution,
+without establishing payload compaction. Once the complete configured splice/tee
+closure is admitted, exercise whole-buffer movement, partial sharing and `tee(2)`;
+retain a destination while migrating its source, then vary close order. Compare
+returns, byte progress, reference acquisition/release and surviving buffer operations
+with native Linux. Test equal unread byte counts represented by packed anonymous
+buffers versus multiple short shared/nonmergeable buffers, including wraparound.
+Measure occupied slots, descriptor bytes, unique backing pages and shared references
+separately. Inject preparation/materialization allocation failure after earlier accepted
+bytes: an aborted optional update must leave a valid old representation and preserve
+that progress and its references. If fallback cannot preserve permitted operations,
+retain generic state and record the unsupported transformation; adding splice errors
+or silent payload copies is not evidence of transparent savings. Report additional
+file/page-cache admission needed for confirmation/error tests separately from the
+initial pipe closure; ordinary BusyBox `tee` does not cover `tee(2)`.
 Measure net lifetime cost, other-app impact, cache traffic, actual allocation, phases
 and negative gains. Separate field relayout from object placement. Alternate workload
 phases with dwell times above/below measured adaptation break-even; report decisions,
