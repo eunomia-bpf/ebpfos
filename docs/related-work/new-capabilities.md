@@ -73,6 +73,8 @@ application. Application-specific code can share that published layout.
 The detailed comparisons below explain why tracing, PGO and debloating have low
 novelty scores, while tenant layout divergence, recovery and replacement of the
 safety machinery have low feasibility.
+Instrumentation's F=5 covers bounded branch/occupancy recording in admitted
+contexts; provenance and race diagnostics require broader mechanisms.
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
@@ -754,6 +756,11 @@ between invocations ([RAID 2018, §§3, 8](https://people.cs.kuleuven.be/~stijn.
 Linux KCSAN already offers runtime on/off, report filtering and sampling controls
 for compiler-instrumented kernel code
 ([Linux v6.12 documentation, 2024](https://www.kernel.org/doc/html/v6.12/dev-tools/kcsan.html)).
+KFENCE already samples heap allocations into guarded pages with runtime sampling
+controls; KMSAN uses compiler instrumentation to propagate initializedness and
+value origins across kernel operations
+([Linux v6.12 documentation, 2024: KFENCE](https://www.kernel.org/doc/html/v6.12/dev-tools/kfence.html),
+[KMSAN](https://www.kernel.org/doc/html/v6.12/dev-tools/kmsan.html)).
 The increment is **admission under fixed source-function authority and complete
 code/effect retirement of instrumented Linux implementations**. On-demand
 observability and instrumented variants themselves are not new. Removing
@@ -763,6 +770,13 @@ diagnostic code/state must be demonstrated separately from toggling checks.
 bounded telemetry and observer retirement. Helpers own their buffers; instrumentation
 cannot grant the source function additional direct write rights. Establish
 metadata for already-live objects or limit coverage to activation onward.
+KMSAN documents incorrect parameter and stack metadata, including false positives,
+when instrumentation is omitted
+([Linux v6.12 documentation, 2024, Disabling the instrumentation](https://www.kernel.org/doc/html/v6.12/dev-tools/kmsan.html)).
+For provenance diagnostics, include value producers, copies and parameter/return
+boundaries in the diagnostic closure; call-graph admission alone does not supply
+that history. Mark unavailable preactivation history as unknown. Preserve shared
+diagnostic metadata until its remaining consumers finish or accept a handoff.
 A ThreadSanitizer-like diagnostic can miss a race when one conflicting access
 remains uninstrumented, as PartiSan notes
 ([RAID 2018, §8](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
@@ -784,6 +798,10 @@ KCSAN documents **5.0× kernel-boot slowdown** with its default configuration on
 eight CPUs and **2.8×** from runtime fast-path overhead alone. These are boot
 measurements, not BusyBox steady-state estimates
 ([Linux v6.12 documentation, 2024, Key Properties](https://www.kernel.org/doc/html/v6.12/dev-tools/kcsan.html)).
+KFENCE's default pool is **2 MiB for 255 guarded objects with 4 KiB pages**;
+exhaustion prevents further guarded allocations. This fixed pool size is not
+whole-kernel diagnostic memory, and sampled coverage is not static admission
+([Linux v6.12 documentation, 2024, Tuning performance](https://www.kernel.org/doc/html/v6.12/dev-tools/kfence.html)).
 
 **Demonstration.** Switch a complete pipe closure to variants recording branch
 and occupancy events, then retire under load. Test new and already-live partly
@@ -793,8 +811,12 @@ report drops, semantic differences, cycles and reclaimed state. Both ordinary
 and instrumented variants must reject the same unauthorized write under fixed
 rights. For an admitted permitted-write logical mutation, report detection,
 misses and false alarms under valid concurrency. Scope the result to this closure
-and recorded history. For race diagnostics include conflicting accessors and
-ordering events outside the nominal subsystem in the admitted test closure;
+and recorded history. Trigger a history-dependent diagnostic condition with known
+postactivation history and unavailable earlier history; report the latter's
+coverage limit. Retire with a telemetry consumer still holding buffered events;
+check their delivery or documented loss and the eventual release of metadata.
+For race diagnostics include conflicting accessors and ordering events outside
+the nominal subsystem in the admitted test closure;
 report instrumented access sites, sampling settings and observed reproductions.
 No report does not establish race freedom.
 Stopping telemetry alone does not demonstrate retirement.
