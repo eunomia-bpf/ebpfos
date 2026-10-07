@@ -617,6 +617,11 @@ Static protection with cheap communication is therefore established; eliminating
 permission checks alone is not the proposed novelty.
 TCP BPF enforces an interface field whitelist, not independently inferred authority
 for each original Linux function ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
+Its access callback selects permitted member offsets and rejects writes extending
+beyond the selected member. This is existing static field-range enforcement, not
+merely a whole-object bound; it does not derive different policies for original
+Linux functions or distinguish bits within an allowed byte
+([Linux 6.12 access callback](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
 WIT inferred writable objects with field-insensitive analysis/runtime checks
 ([IEEE S&P 2008](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf));
 BGI enforced byte/field permissions in a shared heap through instrumented stores
@@ -634,8 +639,13 @@ Cornucopia Reloaded adds heap use-after-reallocation protection through quaranti
 capability-load barriers and revocation. That is a lifetime mechanism, not a static
 per-function write policy
 ([ASPLOS 2024, §§2–4](https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/202404asplos-cornucopia-reloaded.pdf)).
-KSplit derived shared-field interfaces with manual ambiguity handling
-([OSDI 2022](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)).
+KSplit derived field-sensitive sharing/synchronization interfaces for legacy drivers,
+then generated marshaling between isolated copies. Its analysis uses unoptimized
+LLVM IR, and unresolved pointer/union/extent ambiguities need developer resolution.
+Four of ixgbe's seven misclassified boundary pointers involved `memcpy`; inferred
+sharing is therefore a relevant precedent with concrete low-level limitations,
+not stock admission of each function's stores in one shared object
+([OSDI 2022, §§3–6, 7.1](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)).
 HAKC enforces annotated clique/compartment policies with runtime PAC/MTE checks
 ([NDSS 2022, §§IV–V](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)).
 O2C already installs eBPF enforcement around native kernel instructions at runtime:
@@ -663,6 +673,16 @@ Prove lifetime validity separately: matching a field offset and type after stora
 reuse cannot establish that a pointer still refers to its original live object.
 Subobject narrowing must also preserve legal parent recovery without granting every
 function direct write access to every enclosing field.
+Specify how logical field rights cover physical operations. A masked byte store can
+touch several packed fields while preserving neighboring values; authority to change
+one bit must not silently become authority to change the whole byte. Distinguish
+written byte ranges from permitted value changes and retain the original read/mask/store
+and synchronization semantics. Likewise, coalesced aggregate stores and bulk copies
+must account for every destination byte/field, including padding, pointer leaves and
+dynamic extents. The current source-write descriptions in
+[kernel-writes.md](../idioms/kernel-writes.md) are scoped compiler analysis, not
+stock enforcement of those rights. An in-bounds byte buffer spanning several fields
+does not establish the function may alter each field.
 
 **Benefit.** Restrict writes without dynamic permission tests; near-zero incremental
 cost is unmeasured. PCC's four hand-tuned Alpha packet filters contained **8–47
@@ -685,6 +705,14 @@ LXFI's Linux 2.6.36 single-core e1000 TCP tests kept throughput near stock while
 CPU utilization rose **13→48% TX / 29→64% RX** on a 3.2 GHz i3-550/6 GB
 over switched Gigabit Ethernet
 ([SOSP 2011, §§7–8.4, Figure 12](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
+KSplit's ixgbe isolation required **53 changed IDL lines out of 2,476**, plus **19
+driver-source lines**; its analysis took **546 s**. Its LVD call/reply microbenchmark
+averaged **502 cycles** without data and **532 cycles** with an integer, over ten
+million iterations. Evaluation used Linux 4.8.4/Ubuntu 18.04 on dual 2.60 GHz
+E5-2660 v3/160 GB CloudLab servers, with an i7-4790K desktop for selected other drivers
+([OSDI 2022, §7, Tables 1/4](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)).
+These quantify analysis/manual work and isolated-copy communication, not the overhead
+of static per-function authority in an aliased shared heap.
 CheriSH's `container_of` compatibility required opt-out annotations in **22
 CheriBSD kernel files**, with not all drivers compiled/tested, plus **six userspace
 files**. These are source adaptations, not automatically preserved function rights
@@ -735,6 +763,15 @@ charge those costs and say when an identical-lowering control is unavailable. Ab
 of dynamic permission branches does not establish equal JIT code, register pressure,
 cache behavior or preparation cost. Keep admission/compilation latency separate from
 steady execution, and report the workload range in which preparation is amortized.
+For an admitted packed-field body, mutate the mask to change an unauthorized neighboring
+bit while retaining the same in-bounds address/store width. For an admitted bulk writer,
+extend a copy by one byte into an unauthorized adjacent field while keeping the whole
+allocation bound valid. Require stock rejection under the unchanged original policy;
+unchanged neighboring values in the positive execution alone do not establish authority.
+Repeat after ordinary inlining/coalescing and component merging, retaining the original
+function's policy at each resulting store. Report unsupported unions/bitfields/dynamic
+copies separately from successful scalar cases; count inference work, manual corrections
+and admission failures rather than presenting a field census as universal enforcement.
 
 ## 5. Per-application debloating: load only needed functions
 
