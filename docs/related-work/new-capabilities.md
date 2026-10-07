@@ -116,7 +116,7 @@ every function or diagnostic.
 | 8 | Instrumented implementation variants on demand | 1 | 5 | 5 | Split Kernel/PartiSan precedents; context and diagnostic history |
 | 9 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; strong native PGO/BOLT baseline and break-even |
 | 10 | Architecture-portable kernel components | 2 | 2 | 4 | LLVA/CO-RE precedents; target ABI, ordering and KOperations |
-| 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | SafeDrive/Akeso/Membrane precedents; recovery beyond admission/retirement |
+| 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Recovery precedents; surviving state and actual instance/client isolation |
 | 12 | Replace switching/admission machinery while applications run (added) | 3 | 1 | 3 | Independent handoff; correctness of the safety machinery |
 | 13 | Live kernel data-layout diversification (added) | 1 | 2 | 2 | MINIX/SALADS precedents; complete aliases and marginal security benefit |
 
@@ -1091,8 +1091,11 @@ The first milestone establishes migration mechanics, not security effectiveness.
 
 ## 11. Function-granular fault containment and micro-reboot
 
-**Prior work and delta.** Nooks isolated/reconstructed Linux extensions
-([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.pdf));
+**Prior work and delta.** Nooks isolated/reconstructed Linux extensions with
+domain-local heaps, page-table protection and wrappers tracking kernel objects;
+seven of eight isolated extensions required no source changes
+([SOSP 2003, §§4–5](https://nooks.cs.washington.edu/nooks-sosp.pdf)).
+Unchanged extension code with local recovery is therefore established.
 SafeDrive combined annotated C static/run-time pointer checks with resource compensation/restart;
 its nested-call unwinder completed healthy kernel frames while skipping failed driver
 frames, with CPU-local cleanup before deferred cleanup
@@ -1111,6 +1114,13 @@ Membrane restarted Linux filesystems with checkpoint/replay/unwinding
 Otherworld microrebooted Linux 2.6.18 into a crash kernel and resurrected applications;
 automatic socket/pipe resurrection remained future work
 ([EuroSys 2010, §§3.7, 7](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
+CuriOS kept client-related state in protected Server State Regions outside a server's
+private heap. Write access lasted for a request; service-provided recovery routines
+rebuilt server state from surviving regions. Concurrent requests could expose several
+clients' regions under shared mappings
+([OSDI 2008, §§4.2–4.3](https://www.usenix.org/legacy/events/osdi08/tech/full_papers/david/david_html/index.html)).
+The distinction for eBPFOS is consequential: static permission to write a field does
+not establish which clients' instances are reachable or supply a reconstruction routine.
 RedLeaf used safe Rust domains, reference ownership, proxy continuations and
 component-specific reconstruction; mutable cross-domain references moved ownership
 rather than being borrowed ([OSDI 2020, §§3–4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
@@ -1123,7 +1133,11 @@ is prevention.
 recovery continuations preserving Linux signatures/aliases/returns. Components are
 groups, not restartable heaps. Recovery follows corrupted dependencies, potentially
 beyond a call closure/view; field authority supplies neither instance isolation nor
-correct values. The ledger supplies neither request logs nor delivery/user commits;
+correct values. A function legitimately updating shared global state can affect many
+clients without violating its field rights. Declare how the recovery truth source
+survives that fault and how its consistency is checked; a copy reachable by the same
+faulty writes is not independent surviving state. The ledger supplies neither request
+logs nor delivery/user commits;
 migration cannot reconstruct consumed data/I/O. Unwinding must preserve healthy nested
 calls and CPU/thread-local obligations before deferred teardown; releasing a lock alone
 does not restore a half-updated invariant. Same-version restart cannot cure deterministic
@@ -1132,7 +1146,13 @@ corruption needs a separate fault model. Injection into one named function is no
 function-granular containment: identify which instances, clients and dependent state
 that function can damage, and which remain usable without reconstruction.
 
-**Benefit.** Local recovery for a specified fault/state model. Membrane recovered in
+**Benefit.** Local recovery for a specified fault/state model. Nooks eliminated
+**313 of 317 native crashes (about 99%)** in 2,000 matched trials per configuration,
+400 per measured extension with five random errors per trial; four deadlocks remained.
+Tests used Linux 2.4.18 in VMware, except e1000 on bare hardware. This is crash
+avoidance, not a guarantee of preserved client state
+([SOSP 2003, §§5.1–5.2](https://nooks.cs.washington.edu/nooks-sosp.pdf)).
+Membrane recovered in
 **22 ms with 800 sessions/25.2 ms with 100,000 log records**; VFAT failure-free sequential
 writes cost **9.2% (18.5→20.2 s, calculated)**
 ([FAST 2010, §5](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
@@ -1180,6 +1200,9 @@ clients, outage, steady support and peak memory. Keep fault-free runtime, dorman
 recovery support, detection and actual reconstruction costs separate. Test the same
 permitted-field fault through another accessor and in another live object/view;
 report the observed damage/recovery domain independently of the injection site.
+Also corrupt state legitimately shared by both clients through an authorized accessor,
+and inject during concurrent requests. Count clients needing reconstruction or losing
+progress; successful rejection of an unauthorized store is a separate prevention result.
 Separate compile-time rejection,
 automatic recovery, clean-code substitution and harness restoration; ordinary error
 returns do not establish reconstruction. Until recovery works, claim prevention/replacement.
