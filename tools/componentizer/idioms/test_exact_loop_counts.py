@@ -26,15 +26,22 @@ class ExactLoops(unittest.TestCase):
             self.assertIn('exact_loop_count dynamic_pointer', result.stderr)
             self.assertNotIn('loop_count data_dependent', result.stderr)
             self.assertNotIn('loop_count early_exit', result.stderr)
+            scalar_result = subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
+                '-passes=function(loop-simplify,ebpfos-exact-loop-counts,instcombine,simplifycfg,dce),verify',
+                HERE/'scalar-loop-count-fixture.ll', '-o', work/'scalar-lowered.bc'],
+                check=True, capture_output=True, text=True)
+            self.assertNotIn('loop_count scalar_loop', scalar_result.stderr)
             libraries = []
             for name in ('original', 'lowered'):
-                subprocess.run(['clang-18', '-shared', '-fPIC', '-O2', work/(name+'.bc'),
+                scalar_source = HERE/'scalar-loop-count-fixture.ll' if name=='original' else work/'scalar-lowered.bc'
+                subprocess.run(['clang-18', '-shared', '-fPIC', '-O2', work/(name+'.bc'), scalar_source,
                                 '-o', work/(name+'.so')], check=True)
                 library = ctypes.CDLL(str(work/(name+'.so')))
                 library.dynamic_pointer.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32]
                 library.early_exit.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
                 library.data_dependent.argtypes = [ctypes.c_void_p]
-                for function in ('dynamic_pointer', 'data_dependent', 'early_exit'):
+                library.scalar_loop.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32]
+                for function in ('dynamic_pointer', 'data_dependent', 'early_exit', 'scalar_loop'):
                     getattr(library, function).restype = ctypes.c_uint64
                 libraries.append(library)
             rng = random.Random(0x4558414354)
@@ -51,6 +58,13 @@ class ExactLoops(unittest.TestCase):
                 self.assertEqual(bytes(buffers[0])[:8]+bytes(buffers[0])[8+count:], bytes([0xa5]*(160-count)))
                 self.assertEqual(*[library.early_exit(data, count) for library in libraries])
                 self.assertEqual(*[library.data_dependent(data) for library in libraries])
+                buffers = [(ctypes.c_ubyte*160)(*([0xa5]*160)) for _ in libraries]
+                values = [library.scalar_loop(data, ctypes.byref(buffer, 8), count)
+                          for library, buffer in zip(libraries, buffers)]
+                self.assertEqual(values, [sum(data[:count])]*2)
+                self.assertEqual(*map(bytes, buffers))
+                self.assertEqual(bytes(buffers[0])[8:8+count], bytes(data[:count]))
+                self.assertEqual(bytes(buffers[0])[:8]+bytes(buffers[0])[8+count:], bytes([0xa5]*(160-count)))
 
 
 if __name__ == '__main__':

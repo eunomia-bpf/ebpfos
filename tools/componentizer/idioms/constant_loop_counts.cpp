@@ -10,6 +10,21 @@
 #include "llvm/Transforms/Utils/ScalarEvolutionExpander.h"
 using namespace llvm;
 namespace {
+bool addressCondition(Value *value, SmallPtrSetImpl<Value *> &seen) {
+  if (value->getType()->isPointerTy()) return true;
+  if (!seen.insert(value).second) return false;
+  auto *operation=dyn_cast<Operator>(value);
+  if (!operation) return false;
+  // An integer loaded through a pointer is still an ordinary scalar test.
+  // Follow value computations, not memory addresses or callee arguments.
+  if (operation->getOpcode()==Instruction::Load ||
+      operation->getOpcode()==Instruction::Call ||
+      operation->getOpcode()==Instruction::Invoke) return false;
+  for (Value *operand:operation->operands())
+    if (operand->getType()->isIntegerTy() || operand->getType()->isPointerTy())
+      if (addressCondition(operand,seen)) return true;
+  return false;
+}
 bool integerCount(const SCEV *expression) {
   if (isa<SCEVCouldNotCompute>(expression)) return false;
   if (!expression->getType()->isIntegerTy()) return false;
@@ -49,6 +64,8 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
       if (constant) {
         if (constant->getAPInt().getActiveBits()>63) continue;
       } else {
+        SmallPtrSet<Value *,32> conditionValues;
+        if (!addressCondition(branch->getCondition(),conditionValues)) continue;
         if (!symbolic || !integerCount(count) || count->getType()->getIntegerBitWidth()>64 ||
             !evolution.isLoopInvariant(count,loop) || !expander.isSafeToExpandAt(count,outside->getTerminator())) continue;
         auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop));

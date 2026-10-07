@@ -7,6 +7,13 @@ upper bound or a count requiring extra predicates. There must be one latch,
 one exiting block (that latch), an existing preheader and a conditional
 branch back to the header. Unknown counts and multiple exits remain unchanged.
 
+Symbolic counts are rewritten only when the exit condition depends on a
+pointer or pointer-to-integer address computation. Ordinary scalar count
+tests remain intact, even when their exact counts are known. Following a
+load's memory address or a call's arguments does not make its scalar result
+an address test. This selects the address-loop representation that needs the
+rewrite; it is independent of function names and instruction opcodes.
+
 A symbolic count must be an invariant integer expression of at most 64 bits,
 safe for LLVM's SCEV expander to evaluate at the preheader. Direct pointer
 conversions and recurrence expansion are excluded. LLVM must also prove a
@@ -38,3 +45,12 @@ early exits remain unmodified and are also compared. The existing fixed-count
 diagnostic still passes. These bounded host checks do not establish KVM eBPF
 execution or whole-kernel termination; those require the assembly lane's
 separate admission and differential evidence.
+
+The decoded copy's original remaining-count test carries bounds used by
+its backward stores. Replacing that scalar test by a separate unit counter
+preserves source iteration counts but loses those bounds in the verifier,
+which rejects a store before the buffer in
+`results/p-asm-copy-chain-20261007/bpf-verifier.log` (offset -1). Keeping
+existing scalar tests avoids this observed regression without adding a
+predicate or weakening verifier semantics. A scalar countdown diagnostic
+remains unrewritten and matches 1,024 full output/guard comparisons.
