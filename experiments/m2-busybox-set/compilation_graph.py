@@ -52,6 +52,12 @@ def combine(original, bound, lifted, assembly_graph):
     if set(source_records) & added:
         raise ValueError('assembly supplement would overwrite original idiom rows')
     source_records.update(records)
+    # Typed dispatch can introduce defined helper bodies in addition to the
+    # named binding nodes. Keep their edges and verification obligations, but
+    # do not relabel generated code as another original kernel function.
+    for name, row in graph.items():
+        if name not in base and name not in added and not row['declaration'] and not row.get('binding'):
+            row['compiler_generated'] = True
     return {**original, 'functions': [source_records[n] for n in sorted(source_records)],
             'call_graph': [graph[n] for n in sorted(graph)],
             'compilation_graph': {
@@ -59,6 +65,7 @@ def combine(original, bound, lifted, assembly_graph):
                 'original_image_names_without_ir_body': sum(n not in base or base[n]['declaration'] for n in original['image_functions']),
                 'lifted_assembly_functions': sorted(added),
                 'compiler_binding_nodes': sum(bool(r.get('binding')) for r in graph.values()),
+                'compiler_helper_nodes': sum(bool(r.get('compiler_generated')) for r in graph.values()),
                 'scope': 'Recorded original idioms plus selected read-only lifted-body census; compiler binding target graph retains incomplete target sets. No admission inferred from graph changes.'}}
 
 

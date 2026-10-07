@@ -64,5 +64,20 @@ class GraphJoin(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'image denominator'):
             combine(self.original,bound,self.lifted,self.emitted)
 
+    def test_dispatch_helper_is_a_dependency_but_not_an_original_source_body(self):
+        bound=copy.deepcopy(self.bound)
+        bound['call_graph'][-1]['callees']=['generated_dispatch']
+        bound['call_graph'].append(node('generated_dispatch',['assembly','missing_target']))
+        result=combine(self.original,bound,self.lifted,self.emitted)
+        graph={r['function']:r for r in result['call_graph']}
+        self.assertTrue(graph['generated_dispatch']['compiler_generated'])
+        self.assertEqual(graph['generated_dispatch']['callees'],['assembly','missing_target'])
+        measured=analyze(result,[],{},[])
+        self.assertEqual(measured['linked_ir_definitions'],2)
+        self.assertEqual(measured['compilation_graph']['compiler_helper_nodes'],1)
+        self.assertEqual(measured['configured_first_structural_barrier'],
+            {'closure_reaches_unavailable_body':1,'no_root_ir_body':1,
+             'closed_direct_graph_unverified':1})
+
 
 if __name__=='__main__':unittest.main()

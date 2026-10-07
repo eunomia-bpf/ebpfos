@@ -254,7 +254,7 @@ def markdown(rows, manifest, raw, confirmed=0, denominator=21462, file_assembly=
         f"Matching minimal configuration: `{manifest['cohort']}` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **{confirmed}/{denominator:,} confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.", '',
         *view_milestone(),
         *(['## Recorded compiler graph envelope', '',
-           'This supplement joins typed static-call target bindings and the selected lifted assembly bodies with the original graph. The current lifted-body set is recorded in IDIOMS.md. All permitted binding targets remain dependencies and incomplete target sets stay open. Counts below exclude compiler binding nodes from source-function counts, while retaining their unresolved-target obligations. The original-IR rows below and VIEWS.md retain their original graph scope. No subsystem is admitted; fixture leaf admissions do not establish their caller contexts.', '',
+           'This supplement joins typed static-call target bindings and the selected lifted assembly bodies with the original graph. The current lifted-body set is recorded in IDIOMS.md. All permitted binding targets remain dependencies and incomplete target sets stay open. Counts below exclude compiler binding nodes and generated dispatch helpers from source-function counts, while retaining every dependency and verification obligation. The original-IR rows below and VIEWS.md retain their original graph scope. No subsystem is admitted; fixture leaf admissions do not establish their caller contexts.', '',
            '| Candidate | Known direct source functions | Compiler callback source envelope | Scoped admitted members | Unavailable bodies / unresolved source callers / unresolved bindings |',
            '| --- | ---: | ---: | ---: | --- |',
            *[f"| {r['name']} | {r['direct_source_functions']} | {r['envelope_source_functions']} | {r['scoped_admitted_members']} | {r['unavailable_bodies']} / {r['unresolved_source_callers']} / {r['unresolved_bindings']} |" for r in compiled_rows], '',
@@ -417,6 +417,7 @@ def main():
         compiled=json.loads(args.compiled_census.read_text())
         graph={r['function']:r for r in compiled['call_graph']}
         bindings={n for n,r in graph.items() if r.get('binding')}
+        generated=bindings | {n for n,r in graph.items() if r.get('compiler_generated')}
         compiled_qualified=admitted_closures(graph,proofs)
         detailed=[measure(c,compiled,structure,outcomes,proofs) for c in CANDIDATES]
         (raw/'compiled-milestone.json').write_text(json.dumps(detailed,indent=2)+'\n')
@@ -426,11 +427,11 @@ def main():
             direct=set().union(*(closure(graph,n) for n in r['entries']))
             expanded={'members':r['members'], 'unavailable':r['unavailable'],
                       'indirect_functions':r['indirect_functions']}
-            compiled_rows.append({'name':r['name'],'direct_source_functions':len(direct-bindings),
-                'envelope_source_functions':len(set(expanded['members'])-bindings),
+            compiled_rows.append({'name':r['name'],'direct_source_functions':len(direct-generated),
+                'envelope_source_functions':len(set(expanded['members'])-generated),
                 'scoped_admitted_members':len(set(expanded['members']) & compiled_qualified),
                 'unavailable_bodies':len(expanded['unavailable']),
-                'unresolved_source_callers':len(set(expanded['indirect_functions'])-bindings),
+                'unresolved_source_callers':len(set(expanded['indirect_functions'])-generated),
                 'unresolved_bindings':len(set(expanded['indirect_functions']) & bindings)})
         (raw/'compiled-milestone-summary.json').write_text(json.dumps(compiled_rows,indent=2)+'\n')
         qualified=compiled_qualified

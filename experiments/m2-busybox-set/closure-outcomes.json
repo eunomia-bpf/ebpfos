@@ -2544,6 +2544,177 @@
         "reported_identity": "7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct 3 23:25:12 UTC 2026",
         "note": "Historical BPF execution image hash unrecorded; current hash not substituted. Fresh exact-object stock admission uses saved canonical image."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "chacha_block_generic",
+        "chacha_permute",
+        "crng_fast_key_erasure"
+      ],
+      "admitted_source_functions": [
+        "chacha_block_generic",
+        "chacha_permute",
+        "crng_fast_key_erasure"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "chacha_block_generic",
+        "chacha_permute",
+        "crng_fast_key_erasure",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private key rotation and output/state writes, including state-alias output; RNG locking/entropy/ownership unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "crng_fast_key_erasure"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "separate-output",
+        "state-alias-output"
+      ],
+      "paired_cases_per_fixture_group": {
+        "separate-output": 512,
+        "state-alias-output": 512
+      },
+      "producer_revision": "7c942970",
+      "source_evidence": "results/u-key-erasure-closures-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-key-erasure-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-key-erasure-round-20261007/keyerasure/canonical-load",
+      "object_sha256": "f55dc30e22ebbbace330b12f5adbf79a835a26a7cc50b7c294cb5fd90c870889",
+      "source_replay": {
+        "source-data.bc": {
+          "byte_identical": true,
+          "sha256": "924f156ea6621e3d7026feae979f4e68a58128f2a354df1c02f2a3f8969358ee"
+        },
+        "source.bc": {
+          "byte_identical": true,
+          "sha256": "426c859e8abfda39b4c7b9008e37e71bcc074a22d9975919cf1184dcac0430d2"
+        },
+        "memory-loops.bc": {
+          "byte_identical": true,
+          "sha256": "903585ea5fc21798309dd4802d3aeb68c0d859d6c7186fa7c399a045743275e0"
+        },
+        "closure.bc": {
+          "byte_identical": true,
+          "sha256": "7553309fffd6e6a35e8a94d5ba0128feb18a42ad5b6a39c0e2d277c3b9ea103b"
+        },
+        "writes.tsv": {
+          "byte_identical": true,
+          "sha256": "8902247d18a82fe94d002e42a33a03d6b0a1582a9a641d35bed624f80293be29"
+        },
+        "types.h": {
+          "byte_identical": true,
+          "sha256": "3185ffdece401b1b52276c3fd76dd679bba79f67165f77e2f312b342d47a4528"
+        },
+        "linked.bc": {
+          "byte_identical": true,
+          "sha256": "b256030bd93511f7a9207155cf672ff571d7d8c397e1e42b72b558ef26dbc457"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "9f915ef2eb76a44c7cf99af48e5c78acc6c84e16f1ced0fd6780212e59d9ad49"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "f55dc30e22ebbbace330b12f5adbf79a835a26a7cc50b7c294cb5fd90c870889"
+        }
+      },
+      "rebuilt_producer_replay": {
+        "memory-loops.bc": {
+          "byte_identical": true,
+          "sha256": "903585ea5fc21798309dd4802d3aeb68c0d859d6c7186fa7c399a045743275e0"
+        },
+        "closure.bc": {
+          "byte_identical": true,
+          "sha256": "7553309fffd6e6a35e8a94d5ba0128feb18a42ad5b6a39c0e2d277c3b9ea103b"
+        },
+        "writes.tsv": {
+          "byte_identical": true,
+          "sha256": "8902247d18a82fe94d002e42a33a03d6b0a1582a9a641d35bed624f80293be29"
+        },
+        "types.h": {
+          "byte_identical": true,
+          "sha256": "3185ffdece401b1b52276c3fd76dd679bba79f67165f77e2f312b342d47a4528"
+        },
+        "oracle.bc": {
+          "byte_identical": true,
+          "sha256": "d1971b0cbe5ceed51e96b46799671e19fa9c189cd84d44912878ac4a91fab385"
+        },
+        "oracle-abi.tsv": {
+          "byte_identical": true,
+          "sha256": "d1cc8bc69c01013690b324e7da7f92e03f7e4461beb0bccd0ee5c5e7502f147f"
+        },
+        "driver.bc": {
+          "byte_identical": true,
+          "sha256": "1f6cbf66e4600b523ca55104fbb875d18f8b3f9b9fb893bc043bb2cc254ced63"
+        },
+        "linked.bc": {
+          "byte_identical": true,
+          "sha256": "b256030bd93511f7a9207155cf672ff571d7d8c397e1e42b72b558ef26dbc457"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "9f915ef2eb76a44c7cf99af48e5c78acc6c84e16f1ced0fd6780212e59d9ad49"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "f55dc30e22ebbbace330b12f5adbf79a835a26a7cc50b7c294cb5fd90c870889"
+        }
+      },
+      "numeric_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "independently_checked_words": 40960,
+        "aliased_cases": 512,
+        "separate_cases": 512,
+        "distinct_initial_keys": 256,
+        "source_calls": 2048,
+        "copy_lengths": {
+          "0": 62,
+          "1": 62,
+          "2": 62,
+          "3": 62,
+          "4": 62,
+          "5": 62,
+          "6": 62,
+          "7": 62,
+          "8": 62,
+          "9": 62,
+          "10": 62,
+          "11": 62,
+          "12": 62,
+          "13": 62,
+          "14": 62,
+          "15": 62,
+          "16": 64,
+          "17": 62,
+          "18": 62,
+          "19": 62,
+          "20": 62,
+          "21": 62,
+          "22": 62,
+          "23": 62,
+          "24": 62,
+          "25": 62,
+          "26": 62,
+          "27": 62,
+          "28": 62,
+          "29": 62,
+          "30": 62,
+          "31": 62,
+          "32": 62
+        },
+        "scope": "Two sequential source calls per private global/state/output instance, all 40 reported words checked, including alias output; RNG locking, entropy, shared ownership and concurrency unproved."
+      },
+      "execution_verifier": {
+        "source_revision": "e5604910b",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
+      }
     }
   ]
 }

@@ -359,6 +359,26 @@
       "native_cases": 1024,
       "bpf_cases": 0,
       "scope": "Original table pointer-equality loop is compiler-proven ten rounds. Stock analysis follows an impossible extra iteration; scalar-count success is a separate object under unchanged budgets."
+    },
+    {
+      "function": "crng_fast_key_erasure (Boolean fixture comparisons)",
+      "functions": [
+        "crng_fast_key_erasure",
+        "chacha_block_generic",
+        "chacha_permute"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "private_driver_boolean_checks_exceed_stock_budget",
+      "detail": "BPF program is too large. Processed 1000001 insn",
+      "verifier_statistics": "processed 1000001 insns (limit 1000000) max_states_per_insn 11 total_states 34754 peak_states 151 mark_read 0",
+      "source_evidence": "results/u-key-erasure-closures-20261007.tar.gz",
+      "producer_revision": "7c942970",
+      "canonical_admission_evidence": "results/m2-key-erasure-round-20261007.tar.gz",
+      "evidence_member": "m2-key-erasure-round-20261007/keyerasure/budget-control/canonical-load",
+      "object_sha256": "d412affade21ea13ddc09fec89fe5c303f51b355d0225a4e59b190d013953288",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "scope": "Same extracted source body instructions (llvm-diff exit0). Boolean fixture-byte comparisons exhaust the unchanged verifier budget; XOR differences give the admitted caller. No source rewrite or function-wide rejection."
     }
   ]
 }

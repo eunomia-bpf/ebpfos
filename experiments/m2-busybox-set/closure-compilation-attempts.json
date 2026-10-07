@@ -591,6 +591,36 @@
       "source_evidence": "results/u-masked-write-closures-20261007.tar.gz",
       "evidence_member": "m2-masked-blake-round-20261007/masked/old-control.log",
       "scope": "Same original source, saved earlier C++ write analysis exits134; no before-change BPF object, verifier rejection or BPF cases exist."
+    },
+    {
+      "selection": "Key erasure with previous argument declaration analysis",
+      "functions": [
+        "crng_fast_key_erasure",
+        "chacha_block_generic",
+        "chacha_permute"
+      ],
+      "first_failure_stage": "compile",
+      "compiler_substage": "source_write_declaration",
+      "diagnosis": "specialized_debug_parameter_origin_not_resolved",
+      "detail": "write has no exact argument/extent contract",
+      "source_evidence": "results/u-key-erasure-closures-20261007.tar.gz",
+      "producer_revision": "7c942970",
+      "evidence_member": "m2-key-erasure-round-20261007/keyerasure/old-control.log",
+      "scope": "Saved previous C++ producer refuses same expanded source, signal6; no earlier object/load/BPF cases. Current generic debug-formal and anonymous global storage declarations reproduce the exact loaded object."
+    },
+    {
+      "selection": "Configured AVX512 Blake2s scalar lift",
+      "functions": [
+        "blake2s_compress_avx512"
+      ],
+      "first_failure_stage": "compile",
+      "compiler_substage": "bpf_codegen",
+      "diagnosis": "vector_scalarization_exceeds_stock_stack",
+      "detail": "Looks like the BPF stack limit is exceeded.",
+      "source_evidence": "results/p-asm-blake-avx-20261007",
+      "producer_revision": "756a46f0",
+      "evidence_member": "m2-key-erasure-round-20261007/avx-control",
+      "scope": "Original assembly has an emitted scalar LLVM body but no BPF object or load. Original native oracle traps SIGILL in canonical four-vCPU KVM lacking AVX512; native lifted-IR numeric diagnostic is not source equivalence or BPF execution."
     }
   ]
 }

@@ -210,7 +210,8 @@ def analyze(census, roots, outcomes, closure_measurements=()):
     return {'denominator': sum(image.values()), 'unique_image_names': len(image),
             'duplicate_image_names': {n: c for n, c in image.items() if c > 1},
             'image_names_without_ir_definition': sorted(n for n in image if n not in graph or graph[n]['declaration']),
-            'linked_ir_definitions': sum(not r['declaration'] and not r.get('binding') for r in graph.values()),
+            'linked_ir_definitions': sum(not r['declaration'] and not r.get('binding') and
+                                         not r.get('compiler_generated') for r in graph.values()),
             'compilation_graph': census.get('compilation_graph', {}),
             'confirmed_closure_complete': sum(c for n, c in image.items() if n in qualified),
             'qualified_functions': sorted(qualified),
