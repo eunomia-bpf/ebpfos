@@ -504,6 +504,11 @@ kernel instrumentation points** even on small systems
 ([USENIX ATC 2004](https://www.usenix.org/conference/2004-usenix-annual-technical-conference/dynamic-instrumentation-production-systems)).
 Linux Kprobes probes most kernel code but excludes blacklisted locations
 ([kernel documentation, accessed 2026](https://docs.kernel.org/trace/kprobes.html)).
+KCSAN already combines compile-time race instrumentation with runtime on/off
+controls and function-level report filtering
+([kernel documentation, accessed 2026, “Selective analysis” and “DebugFS interface”](https://docs.kernel.org/dev-tools/kcsan.html)).
+Runtime diagnostic selection is therefore also a precedent; filtering reports
+is distinct from replacing and retiring the instrumented implementation.
 The incremental opportunity is to admit an instrumented Linux implementation
 under the original function's authority, then retire its code and effects under
 the same switching contract. Internal-state/branch instrumentation and on-demand
@@ -514,16 +519,30 @@ and epoch retirement. Use a declared diagnostic export rather than enlarging
 the original function's authority over kernel fields. “Any function” requires
 solutions for entry/NMI paths and the verifier/runtime's own instrumentation;
 it is not established by a pipe demo.
+Semantic monitors need a specified observable invariant and a consistent snapshot
+under the source's synchronization. A diagnostic must preserve context/locking
+rules and report failure without crashing the service. Removing the code must
+also drain its telemetry users and release version-owned diagnostic state.
 
 **Benefit.** Diagnostics without permanently instrumenting every function.
 Disabled and enabled costs must both be measured; DTrace prevents claiming
 zero-disabled-overhead tracing as a new capability.
+Monitoring permitted-field state transitions can help diagnose logical faults
+that memory-safety admission does not reject. This is runtime detection with
+measured coverage, not additional static proof or automatic recovery.
 
 **Demonstration.** Switch pipe read/write variants with counters for internal
 branches and ring occupancy, then remove them during workload execution.
 Compare stream semantics and poll/block behavior, count dropped telemetry, and
 measure enabled overhead plus performance after retirement. Claim the measured
 closure's coverage, not universal instrumentation.
+Optionally add a read-only monitor at a source-synchronized boundary for an
+explicit pipe invariant, such as occupancy not exceeding capacity. Compare
+counter-only and monitored variants, and test a separately labelled, statically
+admitted logical mutation that violates that invariant without an invalid
+memory access. Report detection and missed cases separately from admission;
+do not disable verifier checks to create the fault. Measure diagnostic-state
+retirement as well as restoration of the uninstrumented path's performance.
 
 ## 9. Profile-guided re-optimization while code runs
 
