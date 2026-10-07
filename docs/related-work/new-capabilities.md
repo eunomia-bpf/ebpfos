@@ -147,6 +147,13 @@ K42 supported lazy layout conversion and interface adapters with explicit state 
 ([USENIX ATC 2007](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/));
 Bento replaced Rust filesystems using filesystem-defined state transfer
 ([FAST 2021](https://www.usenix.org/system/files/fast21-miller.pdf)).
+Plugsched extracts and live-replaces the complete native Linux scheduler, rebuilding
+state and inspecting stacks ([ASPLOS 2023, paper abstract](https://www.sigplan.org/OpenTOC/asplos23-3.html)).
+The README describes manually adjusted global boundaries, cautions against arbitrary
+changes to structure sizes and field meanings, and recommends reserved fields for additions
+([project README, accessed 2026](https://github.com/aliyun/plugsched)).
+Whole-subsystem extraction/replacement is therefore established; the proposed delta
+requires stock admission and supported migration of changed representations and meanings.
 Linux livepatch adds shadow state while retaining parent layouts, and blocking frames
 can prevent transition indefinitely ([Linux 6.12, 2024: shadows](https://docs.kernel.org/6.12/livepatch/shadow-vars.html),
 [consistency](https://docs.kernel.org/6.12/livepatch/livepatch.html)).
@@ -236,6 +243,8 @@ minimal kernel. Identify actual revision differences and unsupported authority,
 semantic-migration or export changes; one supported pair does not establish arbitrary
 release compatibility. Field reordering alone is not a release upgrade. Later lazy tests add
 cold-object conversion and allocation failure, separating pause from completion.
+Document changed containing sizes/offsets and allocation dependencies; consuming
+reserved fields alone does not demonstrate that representation change.
 Optional repair: Dirty Pipe fix `9d2231c5d74e` adds `pipe_buffer.flags` initialization
 in `copy_page_to_iter_pipe`/`push_pipe`
 ([Linux patch, 2022](https://github.com/torvalds/linux/commit/9d2231c5d74e13b2a0546fee6737ee4446017903.patch)).
@@ -267,6 +276,9 @@ guards did not protect downstream constant propagation/dead-code elimination, so
 passes were suppressed ([ASPLOS 2022, §4.3](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
 Unikraft composes application-specific images
 ([EuroSys 2021](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
+Wayfinder automatically searches compile-, boot- and run-time OS configurations using
+benchmark feedback; configuration search alone does not establish live generated
+layout/accessor evolution ([EuroSys 2026](https://arxiv.org/pdf/2603.23425)).
 Xkernel tunes unchanged native Linux constants over dependent-work spans
 ([OSDI 2026](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
 AnyCall aggregates syscalls and intervening application logic in eBPF; automatic
@@ -319,6 +331,12 @@ this was neither warm-cache speedup nor live migration
 PacketMill gained **up to 6.8%** from LTO plus reordering, one third from reordering,
 on a single-core 3 GHz Xeon Gold 6140/DPDK campus-trace test
 ([ASPLOS 2021, §4.1](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
+Wayfinder's configuration search raised Nginx **15,731→19,593 req/s (1.24×)** over
+default Lupine Linux, using wrk on Linux 4.19/dual 2.7 GHz Xeon E5-2697 v2/128 GB,
+16-core Nginx restricted to one NUMA node, hyperthreading/ASLR disabled.
+SQLite saw no gain. The 250-iteration
+searches took **3.5–5.2 h** across applications
+([EuroSys 2026, §§4–4.1, Table 2](https://arxiv.org/pdf/2603.23425)).
 Xkernel gained **1.2×** on RocksDB multiread-random by tuning request count 32→1,
 with a 32 GB dataset/io_uring Direct I/O/NVMe
 ([OSDI 2026, §2.1](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
@@ -333,7 +351,9 @@ No live-layout gain is established for eBPFOS.
 **Demonstration.** Separate constant-only, feature-removal, fusion and relayout variants
 of the admitted pipe closure. Mix sizes/options, competing writers, faults and waits;
 compare fixed generic/optimized/live-switched eBPF with matched native minimal
-Kconfig, privilege, LTO/PGO and each layout. Include native capacity tuning:
+Kconfig, privilege, LTO/PGO and each layout. Include native boot/run-parameter search
+with matched search/preparation budgets and required semantics/security settings fixed
+([EuroSys 2026, §3.5](https://arxiv.org/pdf/2603.23425)). Include native capacity tuning:
 `F_SETPIPE_SZ` already relocates occupied ring descriptors without changing their type
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
 Change assumptions during preparation; discard/rebuild invalid unguarded candidates.
@@ -568,6 +588,9 @@ views/tables occupied **78.4–82 MB**, including 8 MB unrestricted text
 Hacksaw removed **45% of module files/30% of kernel-image functions on average** across
 12 Linux images; these counts measure hardware-based reduction, not resident pages
 ([CCS 2023](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
+Wayfinder's three-hour compile-configuration search reduced booted RISC-V Linux
+footprint **210→192 MB (~8.5%)** in QEMU emulation, using smoothed five-run curves
+([EuroSys 2026, §4.4, Figure 10](https://arxiv.org/pdf/2603.23425)).
 None measures freed eBPFOS runtime pages.
 Temporal specialization removed **53 versus 35 critical app/syscall pairs** across six
 servers, a **51% increase** over its library-specialization baseline. These are summed
@@ -1150,7 +1173,7 @@ FACE-CHANGE/MultiK's native views
 | Claim | Necessary controls | Report |
 |---|---|---|
 | Stateful version upgrade | Native runs of both actual revisions; fixed eBPF revisions and live switch; unrelated workload | Preserved state/progress, pause, preparation, retirement and remote stalls |
-| Application specialization | Same BusyBox binary; matched native minimal configuration/privilege/LTO/PGO; constant-only, intra-invocation fusion and relayout controls; second app | Net lifetime benefit, transitions/copy bytes, transformation contributions, memory and invalidation costs |
+| Application specialization | Same BusyBox binary; matched native minimal configuration/privilege/LTO/PGO and boot/run search budgets; constant-only, intra-invocation fusion and relayout controls; second app | Net lifetime benefit, transitions/copy bytes, transformation contributions, memory and invalidation costs |
 | Task-view change, within both claims | Concurrent views; switch one task, retain its old objects, create new ones; transfer an fd and exit its creator | Future-entry versus object/callback routing; legitimate old-code retention, retained-view memory and unaffected-view latency |
 | Object-family/type migration, within both claims | Domain-wide accessor/continuation drain; migrate existing objects and aliases; rebind ops and all affected dispatchers; reject an unproven shared-global variant | Preserved identity/state, private-access evidence, complete update scope, last old holder and actual code retirement |
 | Restartable waits, within both claims | Block an empty reader and a partially completed writer; publish and retire before supplying data/space; abort after drain | Preserved completed prefix, cleanup and wake obligations; resumed-version segment, publication-to-retirement time and unaffected-view stalls |
