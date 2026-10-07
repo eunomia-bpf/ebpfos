@@ -88,6 +88,9 @@ fails; rejecting an unsafe candidate before execution is a separate capability.
 vKernel's demonstrated per-container private code/data and instance replacement
 also lower tenant versions' novelty to 2
 ([IEEE Transactions on Computers 73(7), 2024, §III-C](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
+vBPF adds a direct tenant-dispatch/state-view precedent; the distinguishing
+claim must concern Linux implementation closures and their lifetimes
+([OSDI 2026, §§4–5](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
 Stock TCP BPF field policies lower least-write novelty to 4: the proposed delta
 is general source-function authority, not the existence of static field checks
 ([Linux v6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
@@ -102,7 +105,7 @@ is general source-function authority, not the existence of static field checks
 | 6 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
 | 7 | Instrumented implementation variants on demand | 1 | 5 | 5 | Split Kernel/PartiSan precedents; context and diagnostic history |
 | 8 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; strong native PGO/BOLT baseline and break-even |
-| 9 | Compatible subsystem versions per tenant | 2 | 2 | 4 | vKernel/DynAMOS precedents; shared types and object transfer |
+| 9 | Compatible subsystem versions per tenant | 2 | 2 | 4 | vKernel/vBPF precedents; object attribution and shared types |
 | 10 | Live kernel data-layout diversification (added) | 2 | 2 | 4 | Generic relayout, fixed ABIs, and a residual threat model |
 | 11 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
 | 12 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso/Membrane precedents; recovery extends beyond admission/retirement |
@@ -708,117 +711,104 @@ it is not evidence of removable code.
 
 ## 6. Different subsystem versions per container or tenant
 
-**Prior work and delta.** MultiK ran multiple application-specialized Linux text
-images without virtualization and shared the original kernel data; it also
-evaluated Docker deployments ([arXiv preprint 2019, §3.2 and appendix A.1; no conference
-venue asserted](https://arxiv.org/pdf/1903.06889)). FACE-CHANGE previously switched
-application-specific minimized code views inside one guest
-([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)), and Drawbridge
-provided per-application OS personalities above a host ABI
+**Prior work and delta.** MultiK ran application-specialized Linux text images
+with shared original kernel data and evaluated Docker deployments
+([arXiv preprint 2019, §3.2, appendix A.1; no conference venue asserted](https://arxiv.org/pdf/1903.06889)).
+FACE-CHANGE switched application-specific minimized code views in one guest
+([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)); Drawbridge supplied
+per-application OS personalities above a host ABI
 ([ASPLOS 2011](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/asplos2011-drawbridge.pdf)).
-VINO's graft-point handle already replaced a member function for a specified
-object; the class designer selected eligible functions
-([OSDI 1996, §3.4](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm)).
-Object-level implementation binding itself is therefore also a precedent.
-DynAMOS explicitly proposed multiple editions of a specialized subsystem for
-different processes in the same OS
-([EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
-Linux livepatch also permits old/new function versions across tasks during a
-per-task transition toward one patch state
+VINO replaced selected member functions for specified objects
+([OSDI 1996, §3.4](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm));
+DynAMOS proposed concurrent specialized subsystem editions for different
+processes ([EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+Linux livepatch permits old/new functions across tasks during transition toward
+one patch state, rather than independent persistent tenant variants
 ([kernel documentation, accessed 2026, §3](https://docs.kernel.org/livepatch/livepatch.html)).
-That transition protocol is distinct from independently managed, persistent
-object-associated variants for tenants.
-X-Containers ran a Linux-derived LibOS per container on Xen PV. Processes and
-their LibOS shared a privilege level; the container supplied the isolation unit
-([ASPLOS 2019, §§1–2](https://people.csail.mit.edu/delimitrou/papers/2019.asplos.xcontainer.pdf)).
-Per-container Linux implementation instances are therefore also a precedent,
-with a different isolation contract and separate kernel state.
-vKernel maintains private container code/data in Rust kernel modules while
-sharing the remaining host kernel. Inline hooks select a PID-namespace-associated
-instance, and rebinding a new module updates it without restarting the container;
-its case studies include private futex state and container-specific kernel parameters
-([IEEE Transactions on Computers 73(7), 2024, §§III–IV](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
-Selected private kernel code/data and live per-container replacement on one
-shared host are therefore direct precedents. That result does not establish
-automatic unchanged-Linux closure admission or shared-type migration/retirement.
-Thus “different kernels for applications on one host” is already possible.
-The proposed advance is independently verified **implementation versions of
-selected subsystems**, with generated authority and state/effect retirement
-contracts. Concurrent implementation editions themselves are not new.
 
-**Needs.** Bind versions to kernel objects rather than just the current task;
-retain common shared layouts/contracts; account for IRQ/workqueue execution and
-descriptor inheritance/transfer. Keep the version association with a transferred
-object. Tenant-specific incompatible versions of a shared type are outside the
-current one-layout design. Equal BTF layouts are insufficient when implementations
-assign incompatible meanings to shared fields or globals. A real cross-Linux-version
-tenant experiment must satisfy those semantic contracts, not just load two copies.
-Preserve source-observable identity tests too: Linux's `get_pipe_info` checks
-`file->f_op` against the anonymous/FIFO pipe tables
-([Linux source, accessed 2026](https://raw.githubusercontent.com/torvalds/linux/master/fs/pipe.c)).
-Cloning an ops table can break that check even when signatures/layouts match.
-Object-associated variants need a generic binding/identity argument covering
-such comparisons; equal BTF types alone cannot justify the transformation.
-Pipe creation binds both endpoints to the same `pipe_inode_info`
-([Linux source, accessed 2026, `create_pipe_files`](https://raw.githubusercontent.com/torvalds/linux/master/fs/pipe.c)).
-`dup`/`fork` share open-file descriptions; `SCM_RIGHTS` transfers a reference,
-rather than creating independent file state
+X-Containers ran Linux-derived LibOS instances per container on Xen PV, with
+processes/LibOS at one privilege level and containers as isolation units
+([ASPLOS 2019, §§1–2](https://people.csail.mit.edu/delimitrou/papers/2019.asplos.xcontainer.pdf)).
+vKernel used private container code/data in Rust modules alongside the shared
+host kernel; PID-namespace-associated inline hooks rebound replacement modules
+without restarting containers
+([IEEE Transactions on Computers 73(7), 2024, §§III–IV](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
+vBPF provides tenant-specific eBPF dispatch and state views on Linux 6.12,
+including resource-based interrupt attribution, compiler auditing of helper/kfunc
+state writes, developer safety annotations and BTF-based state overlays
+([OSDI 2026, §§4–5](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
+It virtualizes native-hosted extension execution, rather than compiling complete
+Linux subsystem implementations into statically admitted code.
+
+Thus per-application kernels, object binding, private code/data and tenant-specific
+extensions are precedents. The candidate delta is **independently admitted,
+automatically compiled Linux subsystem implementations with fixed function/type
+authority and state/effect retirement**. Two implementation editions alone are
+not new; incompatible tenant layouts remain outside the present design.
+
+**Needs.** Bind implementations to objects/resources, including their callbacks,
+shared callees and direct-call dependencies, rather than only the current task.
+Field-write authority alone does not establish which tenant's object may be
+accessed. Preserve attribution through descriptor transfer, delayed work and
+creator exit; define treatment of intentionally shared objects. A recipient does
+not automatically relabel an existing object's implementation. Retiring its
+creator or namespace is insufficient while references remain. Implementation
+selection does not itself prove tenant confidentiality or resource isolation.
+
+Retain common layouts **and semantic contracts** for shared fields/globals.
+Equal BTF does not establish equal field meaning across Linux versions; a shared
+type-layout update includes all users. Replacing a shared callee requires
+coordinating every caller bound to that version, even with distinct tenant entries.
+Independent incompatible layouts need
+separate type identities and an explicit design extension. Privatizing shared
+Linux globals changes behavior and requires a stated variant contract.
+Preserve source identity tests: `get_pipe_info` in Linux v6.12 checks
+`file->f_op == &pipefifo_fops`; creation associates both endpoints with the same
+pipe, and buffer accounting adjusts `user_struct.pipe_bufs`
+([Linux v6.12 source, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/pipe.c)).
+Cloning ops tables without an identity argument can break valid operations.
+`dup`/`fork` share open-file descriptions and `SCM_RIGHTS` transfers a reference
 ([Linux man-pages, accessed 2026: open](https://man7.org/linux/man-pages/man2/open.2.html),
 [unix](https://man7.org/linux/man-pages/man7/unix.7.html)).
-Registered io_uring files also retain kernel references after their original
-descriptors close; tagged removal notifications wait for in-flight users to
-finish ([liburing documentation, 2025; accessed 2026](https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/liburing/+/refs/heads/master/man/io_uring_registered_files.7)).
-The object/root inventory must cover these retained references when that feature
-is configured. Creator exit or an empty process descriptor table does not alone
-permit variant retirement.
-Thus an object shared across groups needs one coherent binding or an explicitly
-compatible cross-variant protocol. Updating its layout cannot remain local to
-one tenant. Preserve shared resource accounting too: pipe allocation/free adjusts
-`user_struct.pipe_bufs`, across compatible implementations
-([Linux source, accessed 2026](https://raw.githubusercontent.com/torvalds/linux/master/fs/pipe.c)).
+io_uring registrations retain files after descriptor close; tagged removal waits
+for in-flight users ([liburing documentation, accessed 2026](https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/liburing/+/refs/heads/master/man/io_uring_registered_files.7)).
+Include those roots when configured; use the actual tested source's identity rules.
 
-**Benefit.** Roll out a compatible subsystem update to one tenant while keeping
-others on the old implementation; avoid separate whole-kernel instances. MultiK
-reported **0.19% Apache overhead** in its specialization example, which sets a
-strong overhead comparison, not an eBPFOS estimate
-([2019 preprint, abstract](https://arxiv.org/pdf/1903.06889)).
-X-Containers' micropython memory breakdown attributed **8.8 MB to X-LibOS**,
-including kernel segments, stacks, page tables and slab allocations
-([ASPLOS 2019, §5.7, Figure 9b](https://people.csail.mit.edu/delimitrou/papers/2019.asplos.xcontainer.pdf)).
-This is one instance's measured cost, not projected savings from shared variants.
-vKernel reported **about 2.5 s** to build an instance offline from its default
-security profile; its Alpine container-startup comparison included module loading
-but excluded that build
-([IEEE Transactions on Computers, 2024, §V-A](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
-Preparation outside a startup measurement is not free; distinguish prebuilt
-reuse from application-triggered compilation/admission and first-use delay.
+**Benefit.** Canary a compatible subsystem update for selected objects while
+other applications retain the old implementation, with potentially less duplicated
+state than separate kernels. Quantified precedents require scoped comparisons:
 
-**Demonstration.** Run two BusyBox pipeline groups using distinct compatible pipe
-implementations on one minimal kernel. Update one group's objects, transfer or
-inherit a descriptor between groups, and exercise deferred work. Compare both
-groups with their own native implementation oracles. Measure interference and
-variant text/state footprint. Namespace labels alone do not prove isolation.
-Test independent pipes and a pipe shared between groups separately; close the
-creator's descriptor while the other group retains its reference and continues
-I/O. Retire a variant only after its entry/effect references are rebound or
-released. Check aggregate buffer accounting across
-allocation, resizing and final release. At milestone one, exercise shared
-references through the admitted closure's exports. Actual `dup`/`fork` and
-`SCM_RIGHTS` tests require the minimal kernel and their complete call closures.
-Include `F_GETPIPE_SZ` and splice lookup after publication and descriptor
-transfer, so the source's ops-table identity test is exercised too.
-On a configuration with the complete io_uring closure admitted, register a pipe
-endpoint, close its original descriptor, and switch while fixed-file I/O remains
-pending. Remove the registration with an operation in flight; check completion
-and any tagged removal notification against the native oracle. All retained
-bindings must be rebound or released before retirement. This is an additional
-minimal-kernel experiment, not evidence from a pipe-only closure.
-Compare total memory per tenant with separate kernel instances under matched
-workloads and stated isolation contracts; counting only extra variant text
-cannot establish a density benefit.
-Use container-associated code/data selection as a control, then exercise the
-shared-object transfer and retirement obligations that distinguish this design.
-Report cold preparation as well as reuse of an already admitted variant.
+| Prior measurement | Scope |
+|---|---|
+| MultiK: **0.19% Apache overhead** | Specialization example, not eBPFOS dispatch/admission cost ([2019 preprint, abstract](https://arxiv.org/pdf/1903.06889)). |
+| X-Containers: **8.8 MB X-LibOS** | Micropython kernel segments/stacks/page tables/slab allocations; one measured instance, not projected sharing savings ([ASPLOS 2019, §5.7, Figure 9b](https://people.csail.mit.edu/delimitrou/papers/2019.asplos.xcontainer.pdf)). |
+| vKernel: **about 2.5 s** offline instance build | Default security profile; Alpine startup includes module loading but excludes this preparation ([IEEE Transactions on Computers 2024, §V-A](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)). |
+| vBPF: **up to 3.9× lower lmbench latency; 29% higher PostgreSQL throughput** | sysdig in a different tenant namespace versus globally attached native eBPF. Irrelevant monitoring is bypassed; these are interference reductions, not Linux implementation speedups ([OSDI 2026, §§6.1, 6.4](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)). |
+
+Measure cold compilation/admission separately from prebuilt reuse. Compare
+interference with and without unrelated tenant instrumentation; a variant's own
+optimization gain is a separate comparison. Density comparisons require total
+memory and matched isolation contracts, not only extra text bytes.
+
+**Demonstration.** At milestone one, construct two object cohorts through the
+complete pipe closure's exports, bind compatible variants, and update one cohort
+under concurrent load. Test independent pipes and a pipe shared across cohorts;
+close the creator's reference while another user continues I/O. Exercise parked
+waits/callbacks from a different executing context, proving that routing follows
+the retained object binding. Rebind or release all entry/effect references before
+retirement. Check stream data, return values, ops-table identity-dependent
+capacity/splice lookup and aggregate buffer accounting through resize/release.
+Measure unaffected-cohort tail latency, switch pause and text/state footprint.
+These driver cohorts demonstrate binding, not complete container isolation.
+
+On the minimal kernel run two BusyBox pipeline groups, transfer/inherit descriptors
+through admitted `dup`/`fork`/`SCM_RIGHTS` closures, and test creator exit and
+namespace/cgroup movement. When io_uring is fully admitted, retain an endpoint
+as a registered file after descriptor close; switch with I/O pending, remove its
+registration and check completion/tagged notification. Compare each variant with
+its separate native oracle. A specialization of one Linux revision demonstrates
+variants; claim cross-version coexistence only for two actual source revisions
+with their shared layout/semantic contracts established.
 
 ## 7. Live component regrouping without changing authority (added)
 
