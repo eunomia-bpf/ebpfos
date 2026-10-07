@@ -26,7 +26,7 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','minmax'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -35,7 +35,8 @@ def main():
     commands = []
     buffers = args.pilot in ('buffers','hchacha')
     hchacha = args.pilot == 'hchacha'
-    counters = args.pilot == 'counters'
+    counters = args.pilot in ('counters','refcount32')
+    refcount32 = args.pilot == 'refcount32'
     minmax = args.pilot == 'minmax'
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
@@ -46,6 +47,10 @@ def main():
         functions=('__file_ref_put','__file_ref_put_badval')
         types=('file_ref_t',)
         driver=HERE/'reference_closure_driver.c'
+    if refcount32:
+        functions=('refcount_dec_if_one','refcount_warn_saturate')
+        types=('refcount_t',)
+        driver=HERE/'refcount32_closure_driver.c'
     if minmax:
         functions=('minmax_running_max','minmax_running_min','minmax_subwin_update')
         types=('minmax',)
@@ -106,6 +111,10 @@ def main():
             assert len(byte_writes)==1 and all(byte_writes[0][key]==value for key,value in
                 {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
         assert len([r for r in writes if r['type']=='stack'])==2
+    elif refcount32:
+        assert {(r['function'],r['field'],r['bytes'],r['atomic'],r['volatile']) for r in writes}=={
+            ('refcount_dec_if_one','refs.counter','4','1','0'),
+            ('refcount_warn_saturate','refs.counter','4','0','1')}
     elif counters:
         assert {(r['function'],r['field'],r['bytes'],r['atomic']) for r in writes}=={
             ('__file_ref_put','refcnt.counter','8','1'),
@@ -237,6 +246,13 @@ while true; do /bin/busybox sleep 60; done
             (run / ('canonical-stock-verifier.log' if mode=='admission' else 'stock-verifier.log')).write_bytes(gzip.decompress(base64.b64decode(encoded)))
         if 'U_WRITE_CPUS=4' not in text or 'U_WRITE_RC=0' not in text:
             raise RuntimeError(f'{mode} guest did not complete successfully; raw failure in {path}')
+        if mode!='native':
+            bodies=[line.strip().split('=',1)[1] for line in text.splitlines()
+                    if line.startswith('WRITE_BODY name=')]
+            if not set(functions)<=set(bodies):
+                raise RuntimeError(f'{mode} program omitted source BTF function records: {bodies}')
+            (run/('canonical-verified-bodies.json' if mode=='admission' else 'verified-bodies.json')).write_text(
+                json.dumps({'write_closure_driver':bodies},indent=2)+'\n')
         return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
 
     native = guest('native')

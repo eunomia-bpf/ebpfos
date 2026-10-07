@@ -1,8 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include <bpf/bpf.h>
+#include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <errno.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 struct request { unsigned int function,seed; };
 struct answer { int result; unsigned int untouched;
@@ -18,16 +20,19 @@ static char log_buffer[4*1024*1024];
 int main(int argc, char **argv) {
   int load_only=argc==2 && !strcmp(argv[1],"--load-only");
   if (argc!=1 && !load_only) return 2;
-  LIBBPF_OPTS(bpf_object_open_opts, options,
-    .kernel_log_buf=log_buffer,.kernel_log_size=sizeof(log_buffer),.kernel_log_level=1);
+  // A program log must not overwrite libbpf's separate BTF-load diagnostic.
+  LIBBPF_OPTS(bpf_object_open_opts, options, .kernel_log_level=1);
   struct bpf_object *object=bpf_object__open_file("/closure.o",&options);
   if (!object || libbpf_get_error(object)) return 1;
+  struct bpf_program *program;
+  bpf_object__for_each_program(program,object)
+    bpf_program__set_log_buf(program,log_buffer,sizeof(log_buffer));
   int error=bpf_object__load(object);
   FILE *log=fopen("/verifier.log","w");
   if (log) { fputs(log_buffer,log); fclose(log); }
   printf("VERIFIER_SAVED bytes=%zu\n",strlen(log_buffer));
   if (error) { printf("WRITE_REJECT status=%d errno=%d\n",error,errno); return 1; }
-  struct bpf_program *program=bpf_object__find_program_by_name(object,"write_closure_driver");
+  program=bpf_object__find_program_by_name(object,"write_closure_driver");
   struct bpf_map *map,*answer_map=NULL;
   bpf_object__for_each_map(map,object)
     if (strstr(bpf_map__name(map),".answer")) answer_map=map;
@@ -35,6 +40,31 @@ int main(int argc, char **argv) {
   int fd=bpf_program__fd(program);
   struct bpf_prog_info info={}; unsigned int size=sizeof(info);
   if (bpf_obj_get_info_by_fd(fd,&info,&size)) return 1;
+  // libbpf may load bytecode after discarding optional, rejected BTF. Record
+  // actual loaded function membership rather than crediting a typed object
+  // from the input file or its JIT function count alone.
+  if (!info.btf_id || !info.nr_func_info) {
+    fprintf(stderr,"WRITE_MISSING_BTF btf_id=%u function_records=%u\n",
+        info.btf_id,info.nr_func_info);
+    return 1;
+  }
+  struct bpf_func_info *functions=calloc(info.nr_func_info,sizeof(*functions));
+  struct btf *types=btf__load_from_kernel_by_id(info.btf_id);
+  if (!functions || !types || libbpf_get_error(types)) return 1;
+  // Use a fresh request: counts returned by the first query must not request
+  // unrelated map/JIT arrays without their corresponding output buffers.
+  struct bpf_prog_info bodies={.nr_func_info=info.nr_func_info,
+      .func_info_rec_size=sizeof(*functions),.func_info=(unsigned long)functions};
+  size=sizeof(bodies);
+  if (bpf_obj_get_info_by_fd(fd,&bodies,&size)) {
+    perror("loaded function records"); return 1;
+  }
+  for (unsigned int i=0;i<bodies.nr_func_info;++i) {
+    const struct btf_type *type=btf__type_by_id(types,functions[i].type_id);
+    if (!type || !btf_is_func(type)) return 1;
+    printf("WRITE_BODY name=%s\n",btf__name_by_offset(types,type->name_off));
+  }
+  btf__free(types); free(functions);
   printf("WRITE_ADMITTED jited_len=%u subprograms=%u\n",info.jited_prog_len,info.nr_jited_func_lens);
   if (load_only) { bpf_object__close(object); return 0; }
   for (unsigned int function=0;function<2;++function)

@@ -1,7 +1,7 @@
 # Reference counts
 
 Status: ownership/lifetime design remains a draft. The private numeric
-counter subset is tested as a complete two-function source closure below;
+counter subset is tested on four complete source bodies below;
 it does not implement acquire/release ownership tracking.
 
 ## Verifier-native representation
@@ -98,3 +98,22 @@ zero differences in separate four-vCPU KVM guests. The object retains three
 JIT subprograms (fixture plus both source bodies), and the verifier processes
 182 instructions under its unchanged budget.
 [Result and reproduction](../../experiments/u-imports/COUNTER-CLOSURES.md).
+
+The additional 32-bit subset preserves the source `refcount_dec_if_one`
+one-to-zero CAS, its success result and the source release ordering, plus
+`refcount_warn_saturate`'s volatile saturation store. The configured
+`CONFIG_BUG=n` IR has already removed warning output and the event switch;
+the compiler pass does not erase them. These two leaf bodies have no external
+source dependency. A private, live, aligned `refcount_t` belongs to the
+compiled fixture caller; static subprogram checking follows that pointer.
+The existing section/MC passes lift the original locked 32-bit CAS, and the
+write analysis records the exact `refs.counter` field without granting
+ownership. This source counter protocol neither constructs an owned object
+nor tests a last-put destructor.
+
+Separate four-vCPU native/BPF KVM arms compare both CAS outcomes, saturation,
+counter post-state and guards on 1,024 paired inputs. The loaded program's
+BTF function records, rather than an input object or JIT count alone, record
+which source bodies were admitted. Rejected optional BTF cannot qualify as a
+typed closure. [32-bit result and reproduction](../../experiments/u-imports/REFCOUNT32-CLOSURES.md)
+records final admission and execution; general ownership remains open.
