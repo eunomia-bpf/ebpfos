@@ -852,8 +852,16 @@ FACE-CHANGE switched per-application native code views
 ([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf));
 MultiK mapped pruned native text per application while sharing unchanged kernel data
 and preserving code layout ([arXiv preprint 2019, §3](https://sibin.github.io/papers/2019_ArXiv_MultiK_AustinKuo.pdf)).
-Graphene's cooperating library OS instances provided shared POSIX abstractions by RPC
-([EuroSys 2014](https://oscarlab.github.io/papers/tsai14graphene.pdf)).
+Graphene's cooperating library OS instances provided shared POSIX abstractions by RPC;
+resource owners serialized updates, and message queues/semaphores could migrate to
+frequent consumers/requesters. Its prototype did not implement shared seek cursors
+between parent and child or general shared memory between picoprocesses
+([EuroSys 2014, §§4.1–4.3](https://oscarlab.github.io/papers/tsai14graphene.pdf)).
+Coordinated ownership and moving shared state toward its user are therefore prior
+capabilities. The eBPFOS comparison must preserve the actual Linux contract:
+fork-inherited descriptors share an open file description, including status flags
+and offsets; independent per-process cursor copies are not equivalent
+([Linux man-pages 6.19, fork](https://man7.org/linux/man-pages/man2/fork.2.html)).
 vKernel supplied selected private container code/data in updatable Rust modules
 ([IEEE Transactions on Computers 73(7), 2024](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data));
 vBPF supplied tenant-specific hook dispatch, declared private state and BTF-aware
@@ -900,12 +908,29 @@ buffer-release methods. A new target can enlarge the dispatcher replacement clos
 beyond the changed view; sharing unchanged dispatch/code does not make that update local.
 Report the configured target population, including methods outside the nominal component.
 Prototype matching alone proves neither object ownership nor layout compatibility.
+Object-operation dispatch does not cover every raw access to the surrounding shared
+object: Linux's generic `vfs_read`/`vfs_write` inspect `file->f_mode` before invoking
+`f_op` methods
+([Linux 6.12 source](https://github.com/torvalds/linux/blob/v6.12/fs/read_write.c)).
+Keep common file metadata compatible or include those generic callers in the proven
+accessor/dispatch closure. Distinguish a private pipe payload from its shared open
+file description. Duplicated/fork-inherited descriptors share `O_NONBLOCK` and other
+file status flags, whereas `FD_CLOEXEC` belongs to a descriptor
+([status flags](https://man7.org/linux/man-pages/man2/F_SETFL.2const.html),
+[descriptor flags](https://man7.org/linux/man-pages/man2/F_SETFD.2const.html)).
+Selecting a different task view must not split one shared object into unsynchronized
+copies or silently change these alias semantics.
 
 **Benefit.** Independent updates and specialization while other views continue.
 K42 factory tracking increased file-cache-manager/process object creation costs
 **5.6%/0.73%**, respectively, over 10,000 creations on four 1.2 GHz POWER4+/8 GB.
 These are creation costs, not steady-state dispatch overhead
 ([USENIX ATC 2005, §5.1](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+Graphene's lmbench 2.5 `fork+exit` means were **67 µs native, 463 µs without its
+reference monitor, and 490 µs with it**, on Linux 3.5/Ubuntu 12.04, a four-core
+3.40 GHz Core i7/4 GB. These include library/host process creation and state
+serialization; they are not costs of switching an existing subsystem version
+([EuroSys 2014, §6, Table 6](https://oscarlab.github.io/papers/tsai14graphene.pdf)).
 MultiK retained **about 8 MB additional text per specialized kernel**; its million-pipe-
 operation test changed **10.37→10.35–10.38 s** across three profiles on Linux 4.4.1,
 two-vCPU/8 GB KVM and a 4 GHz Core i7-8086K
@@ -949,6 +974,19 @@ retained callback and object version, not the interrupted task's view. Pipe wake
 shared pages fit the first milestone; delayed device completions and merged-request
 attribution require a later admitted I/O closure.
 Do not dispatch a shared object's raw layout access once per attributed tenant.
+With admitted exports, duplicate a pipe endpoint before changing one caller's view;
+set `O_NONBLOCK` through one alias and observe both the flag and empty-pipe behavior
+through the other while a writer remains open. Set `FD_CLOEXEC` on only one descriptor
+and check the other remains unchanged. Use ordered steps so scheduler choices do not
+masquerade as alias failures.
+These controls require the corresponding flag/dup closure to be admitted; exercising
+only the pipe's data methods does not establish shared-file metadata compatibility.
+On the minimal kernel repeat after BusyBox fork/exec, including successful versus
+failed exec and final close. Once a regular-file closure is admitted, alternate
+parent/child reads of one inherited file and check a single advancing offset across
+views; pipes themselves are not seekable. Charge any required generic-VFS closure
+expansion and retained version memory. Preserving these existing semantics supports
+the combined replacement claim; it is not itself a new POSIX capability.
 
 ## 7. Live component regrouping without changing authority (added)
 
