@@ -54,6 +54,13 @@ long unrelated(long x) { return x * 2; }
         # Standalone diagnostics retain original initialized data; actual
         # multi-function loads use the existing linker on one shared source.
         subprocess.run(['opt-18','-passes=verify',tmp/'units/0.bc','-disable-output'],check=True)
+        extracted = []
+        for start in (0, 2):
+            for shard in (0, 1):
+                data = subprocess.check_output([tool,'--input',tmp/'source.bc','--out',tmp/f'range-{start}-{shard}',
+                    '--start',str(start),'--count','2','--shard',str(shard),'--shards','2'],text=True)
+                extracted.extend(map(int,data.split()))
+        assert sorted(extracted) == [0,1,2], extracted
 
 
 def guest_controls(build, out):
@@ -66,24 +73,26 @@ __attribute__((noinline)) long wk_good(struct wk_item *p, long n) { return p ? p
 __attribute__((noinline)) long wk_bad(struct wk_item *p) { return p ? p[1].value : 0; }
 extern long wk_missing_source(long);
 __attribute__((noinline)) long wk_open(long n) { return wk_missing_source(n) + 1; }
+__attribute__((noinline)) void wk_empty(void) { }
 ''')
     subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',source,'-o',work/'source.bc'],check=True)
     subprocess.run([build/'units','--input',work/'source.bc','--out',work/'units'],check=True,stdout=subprocess.DEVNULL)
-    for index, name in enumerate(['wk_good','wk_bad','wk_open']):
+    for index, name in enumerate(['wk_good','wk_bad','wk_open','wk_empty']):
         folder = work/str(index); folder.mkdir(exist_ok=True)
         subprocess.run([build/'driver','--input',work/'units'/f'{index}.bc','--entry',name,
             '--btf',run.CANONICAL/'vmlinux.btf','--out',folder/'driver.bc'],check=True)
         subprocess.run(['opt-18','-load-pass-plugin='+str(build/'assembly.so'),
-            '-load-pass-plugin='+str(build/'abi.so'),'-passes=p-x86-lower,ebpfos-abi-debug,verify',
+            '-load-pass-plugin='+str(build/'abi.so'),'-passes=p-x86-lower,default<O2>,ebpfos-abi-debug,verify',
             folder/'driver.bc','-o',folder/'final.bc'],check=True,stdout=subprocess.DEVNULL,env=run.environment())
         subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',folder/'final.bc','-o',folder/'test.o'],check=True)
         run.packed(out/'load-objects'/f'{index}.o.gz',(folder/'test.o').read_bytes())
-    measured = run.guest(build,out,[0,1,2],999,4)
+    measured = run.guest(build,out,[0,1,2,3],999,4)
     assert measured[0]['rc'] == 0 and measured[0]['global_functions'] > 1, measured[0]
     assert measured[1]['rc'] != 0 and 'invalid' in measured[1]['verifier_log'], measured[1]
     assert measured[2]['rc'] != 0 and 'wk_missing_source' in measured[2]['libbpf_log'], measured[2]
+    assert measured[3]['rc'] == 0 and measured[3]['global_functions'] > 1, measured[3]
     run.packed(out/'controls.json.gz',json.dumps(measured).encode())
-    print('Canonical KVM controls: global admission, pointee bounds rejection, unresolved callee rejection.')
+    print('Canonical KVM controls: global admission, pointee bounds rejection, unresolved callee rejection, pure void export retained through O2.')
 
 
 if __name__ == '__main__':

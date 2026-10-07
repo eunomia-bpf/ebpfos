@@ -13,8 +13,11 @@ with counts, the top 20 cause × M2-idiom clusters, three examples and owner lan
 BTF-typed nullable object access and source null check, rejects an access
 beyond that BTF object, and rejects an unresolved ordinary callee. Host tests
 cover alias edges, extraction membership and debug retention, first-error
-attribution, and closure cycles with missing/rejected/indirect dependencies.
-Raw: `results/wk-loader-controls-20261007/` (compressed guest output).
+attribution, bounded extraction ranges, and closure cycles with
+missing/rejected/indirect dependencies. O2 also retains the real measurement
+call to a pure void export. Raw: `results/wk-bounded-controls-20261007/`
+(compressed guest output). Extraction now releases LLVM contexts between
+512-function ranges; the interrupted compiler-only run is retained separately.
 
 **Stock interface limitation:** BTF prototypes alone cannot satisfy unresolved
 calls in BPF_PROG_LOAD. Closed graphs load real compiled bodies through the

@@ -34,6 +34,10 @@ int main(int argc, char **argv) {
   auto *entry = Function::Create(FunctionType::get(Type::getInt32Ty(c), {PointerType::get(c, 0)}, false),
       GlobalValue::ExternalLinkage, "__wk_load_test", *m);
   entry->setSection("syscall");
+  // Keep the measurement call reachable even when the original export is
+  // pure/void and the test caller does not observe its result. Only this test
+  // entry skips optimization; the compiled Linux bodies still receive O2.
+  entry->addFnAttr(Attribute::NoInline); entry->addFnAttr(Attribute::OptimizeNone);
   IRBuilder<> builder(BasicBlock::Create(c, "entry", entry));
   SmallVector<Value *, 8> args;
   for (Argument &arg : root->args()) {
@@ -71,7 +75,10 @@ int main(int argc, char **argv) {
     else { errs() << "load test cannot construct aggregate/vector argument\n"; return 1; }
   }
   auto *call = builder.CreateCall(root, args); call->setCallingConv(root->getCallingConv());
-  builder.CreateRet(builder.getInt32(0));
+  Value *result = builder.getInt32(0);
+  if (root->getReturnType()->isIntegerTy()) result = builder.CreateZExtOrTrunc(call, builder.getInt32Ty());
+  else if (root->getReturnType()->isPointerTy()) result = builder.CreatePtrToInt(call, builder.getInt32Ty());
+  builder.CreateRet(result);
   auto *licenseType = ArrayType::get(builder.getInt8Ty(), 4);
   auto *license = new GlobalVariable(*m, licenseType, true, GlobalValue::ExternalLinkage,
       ConstantDataArray::getString(c, "GPL"), "__wk_license");

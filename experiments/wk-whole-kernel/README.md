@@ -6,8 +6,8 @@ Run from the repository:
 python3 experiments/wk-whole-kernel/run.py --watch
 ```
 
-The default uses every CPU. Four persistent C++ readers extract referenced
-IR into bounded units; compiler processes use all cores. Up to four canonical
+The default uses every CPU. Four C++ reader jobs extract referenced IR in
+bounded ranges, releasing LLVM contexts between ranges; compiler processes use all cores. Up to four canonical
 KVM guests load batches, using all cores between them. `--jobs N` controls
 parallelism; `--limit N` is a diagnostic prefix that never publishes a
 whole-image headline. `--batch-size N` changes only guest packing.
@@ -18,6 +18,9 @@ compiler binaries and saved IR/BTF/image. Canonical inputs are never copied.
 Derived IR is temporary under `.build/wk-whole-kernel/`; source units,
 objects, compiler output, load diagnostics and guest output are compressed
 under `results/wk-<UTC>/`. Successful runs remove their temporary build.
+The file-assembly pass streams P's archived original ELF into memory; the
+canonical IR/BTF/images are never copied. Its compact catalog and report are
+compressed with the run. The changed persistent ELF is not consumed.
 
 Each original IR body is compiled independently as an external global BPF
 function with the existing section, assembly, memory, loop, pointer and BTF
@@ -50,7 +53,8 @@ test entry and linked helpers. Closure-complete is a fixed point over current
 admissions with every external or unresolved indirect edge blocking it;
 historical fixture admissions are not mixed in.
 
-`--watch` finishes the current full run, then reruns if compiler sources or
+`--watch` commits and pushes each completed one-page report with its explicit
+pathspec, then reruns if compiler sources or
 batch orchestration changed. Reports include the admission delta from the
 preceding full run. Compiler pass wiring is in `PLUGINS` and `stages()` in
 `run.py`; owner lanes can add their established generic pass there. New idiom
@@ -65,3 +69,6 @@ python3 experiments/wk-whole-kernel/test_batch.py --units PATH_TO_BUILT_UNITS
 They cover loss of alias edges, extraction of the wrong body, retained source
 data and parameter debug types, first-error attribution and closure cycles
 with rejected, missing and indirect dependencies. They are host diagnostics.
+`--guest-build BUILD --out RESULTS` also checks real canonical-KVM global
+admission, bounds and unresolved-symbol rejections, and that O2 retains the
+measurement call to a pure void export. These are load checks, not execution.

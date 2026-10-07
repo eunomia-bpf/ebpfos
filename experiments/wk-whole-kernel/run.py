@@ -45,6 +45,7 @@ PLUGINS = [
     ('rounded', 'idioms/rounded_indices.cpp', 'core analysis passes'),
     ('identities', 'idioms/pointer_identities.cpp', 'core analysis passes'),
     ('roundtrips', 'idioms/guarded_integer_roundtrips.cpp', 'core analysis passes'),
+    ('asm-files', 'plan/asm_file_batch.cpp', 'all'),
 ]
 
 
@@ -69,11 +70,11 @@ def packed(path, data):
     with gzip.open(path, 'wb', compresslevel=6) as stream: stream.write(data)
 
 
-def invoke(argv, log, env=None, timeout=180):
+def invoke(argv, log, env=None, timeout=180, input_bytes=None):
     argv = list(map(str, argv))
     try:
         p = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           env=env, timeout=timeout)
+                           env=env, timeout=timeout, input=input_bytes)
         output, rc = p.stdout, p.returncode
     except subprocess.TimeoutExpired as e:
         output, rc = (e.stdout or b'') + b'\nBATCH_TIMEOUT\n', 124
@@ -92,6 +93,7 @@ def build_all(build, run, jobs):
     def build_one(name, source, libs, plugin=False, static=False):
         argv = ['clang++-18', '-O2', *(flags(libs) if libs else []), '-std=c++17', *includes]
         if plugin: argv += ['-shared', '-fPIC', '-Wl,-z,defs']
+        if name == 'asm-files.so': argv += ['-DEBPFOS_ASM_BATCH_PLUGIN']
         if static: argv += ['-static']
         argv += [source]
         argv += ['-l:libbpf.so.1'] if plugin else [library]
@@ -194,19 +196,24 @@ def compile_all(build, run, prepared, inventory, jobs, limit):
     with ThreadPoolExecutor(max_workers=jobs) as compilers:
         futures = []
         def shard(index):
-            argv = [build/'units', '--input', prepared, '--out', work, '--shard', str(index), '--shards', str(shards)]
-            if limit: argv += ['--limit', str(limit)]
-            with (work/f'extract-{index}.log').open('wb') as log:
-                p = subprocess.Popen(list(map(str, argv)), stdout=subprocess.PIPE, stderr=log, text=True)
-                for line in p.stdout:
-                    semaphore.acquire()
-                    f = compilers.submit(compile_one, int(line.strip()))
-                    f.add_done_callback(lambda _: semaphore.release())
-                    with lock: futures.append(f)
-                rc = p.wait()
-            packed(run/'extraction'/f'{index}.gz', (work/f'extract-{index}.log').read_bytes())
-            (work/f'extract-{index}.log').unlink()
-            if rc: raise RuntimeError(f'extractor shard {index} exited {rc}')
+            # LLVMContext keeps uniqued cloned debug metadata until destroyed.
+            # Fresh readers bound that growth; reparsing costs seconds rather
+            # than letting one full-image reader consume all shared memory.
+            for start in range(0, len(inventory), 512):
+                argv = [build/'units', '--input', prepared, '--out', work, '--shard', str(index),
+                    '--shards', str(shards), '--start', str(start), '--count', '512']
+                if limit: argv += ['--limit', str(limit)]
+                logpath = work/f'extract-{index}-{start}.log'
+                with logpath.open('wb') as log:
+                    p = subprocess.Popen(list(map(str, argv)), stdout=subprocess.PIPE, stderr=log, text=True)
+                    for line in p.stdout:
+                        semaphore.acquire()
+                        f = compilers.submit(compile_one, int(line.strip()))
+                        f.add_done_callback(lambda _: semaphore.release())
+                        with lock: futures.append(f)
+                    rc = p.wait()
+                packed(run/'extraction'/f'{index}-{start}.gz', logpath.read_bytes()); logpath.unlink()
+                if rc: raise RuntimeError(f'extractor shard {index} range {start} exited {rc}')
         with ThreadPoolExecutor(max_workers=shards) as extractors:
             for f in as_completed([extractors.submit(shard, i) for i in range(shards)]): f.result()
         for f in as_completed(futures): f.result()
@@ -387,6 +394,29 @@ def verifier_failure(text):
     return message(text), None
 
 
+def publish_status(run):
+    """Publish only WK's completed report; leave concurrent staging intact."""
+    path = 'experiments/wk-whole-kernel/STATUS.md'
+    commands = [
+        ['git', 'status', '--short'],
+        ['git', 'add', '--', path],
+        ['git', 'commit', '--only', '-m', 'WK: publish whole-image compilation and stock admission results', '--', path],
+        ['git', 'push', 'origin', 'main'],
+    ]
+    for number, argv in enumerate(commands):
+        attempt = 0
+        while True:
+            while (ROOT/'.git/index.lock').exists(): time.sleep(1)
+            rc, text = invoke(argv, run/'git'/f'{number}-{attempt}.gz', timeout=180)
+            if not rc: break
+            if 'index.lock' in text:
+                attempt += 1; time.sleep(1); continue
+            packed(run/'publish-failure.json.gz', json.dumps(dict(argv=argv, rc=rc, output=text)).encode())
+            print(f'report publication failed at {argv[:2]}; evidence {run}/publish-failure.json.gz', flush=True)
+            return False
+    return True
+
+
 def run_once(args):
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
@@ -409,6 +439,26 @@ def run_once(args):
         '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify', CANONICAL/'linked-ir.bc', '-o', prepared],
         run/'bindings.gz', environment(), timeout=1800)
     if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
+    rc, text = invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py',
+        '--out', build/'assembly-catalog.json'], run/'assembly-catalog.gz')
+    if rc: raise RuntimeError(text)
+    # The persistent vmlinux differs from the canonical build. P's existing
+    # archive retains that build's original ELF; stream it to LLVM in memory.
+    with tarfile.open(ROOT/'results/p-asm-files-20261007.tar.gz') as archive:
+        original_image = archive.extractfile('p-asm-files-20261007/image.elf').read()
+    assembly_env = dict(environment(), EBPFOS_ASM_FILES_CATALOG=str(build/'assembly-catalog.json'),
+        EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'), EBPFOS_ASM_FILES_IMAGE='-',
+        EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
+    rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'asm-files.so'),
+        '-passes=ebpfos-asm-file-batch,verify', prepared, '-o', build/'assembly.bc'],
+        run/'assembly-files.gz', assembly_env, timeout=1800, input_bytes=original_image)
+    packed(run/'assembly-inputs.json.gz', json.dumps(dict(
+        original_elf_archive='results/p-asm-files-20261007.tar.gz',
+        elf_sha256=hashlib.sha256(original_image).hexdigest(), catalog_sha256=digest(build/'assembly-catalog.json'))).encode())
+    del original_image
+    if rc: raise RuntimeError('whole-image file assembly: '+text[-2000:])
+    packed(run/'assembly-report.json.gz', (build/'assembly-report.json').read_bytes())
+    prepared.unlink(); prepared = build/'assembly.bc'
     rc, text = invoke([build/'units', '--input', prepared, '--out', build/'prepared', '--prepare'], run/'prepare.gz')
     if rc: raise RuntimeError(text)
     prepared.unlink(); prepared = build/'prepared/linked.bc'
@@ -426,6 +476,7 @@ def run_once(args):
     packed(run/'per-function.jsonl.gz', ''.join(json.dumps(r, sort_keys=True)+'\n' for r in sorted(final, key=lambda r:r['id'])).encode())
     from report import publish
     publish(run, final, inventory, args.limit)
+    if not args.limit and (args.watch or args.publish): publish_status(run)
     print(f'complete {run}', flush=True)
     shutil.rmtree(build)
     return key
@@ -437,6 +488,7 @@ def main():
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
+    p.add_argument('--publish', action='store_true', help='commit and push the completed one-page report; --watch does this automatically')
     args = p.parse_args()
     if args.jobs < 1 or args.batch_size < 1: p.error('positive jobs and batch size required')
     os.chdir(ROOT)
