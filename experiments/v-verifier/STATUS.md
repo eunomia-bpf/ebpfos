@@ -1,5 +1,44 @@
 # Verifier rejection lane, 2026-10-06
 
+
+## End state: source-created pointer-union descriptors (2026-10-07)
+
+The original `bpf_dynptr_init`, `bpf_dynptr_set_rdonly`, `bpf_dynptr_adjust`
+and `bpf_dynptr_data` closures admit/run in four-vCPU KVM: **2,048 paired
+returns and forty-word states, zero differences** against separate native
+source execution. Source exports construct the active LOCAL pointer
+alternative, flags and bounds. The unchanged checker joins exact-object
+canonical admission with all six loaded bodies and actual execution.
+[Proof, identities, raw failure and evidence](TYPE-CLOSURE-DYNPTR.md).
+
+The full-width backing pointer remains usable through its source union
+field and integer-shaped wrapper ABI. The admitted fixture observes
+returned views by identity and reads the unchanged backing pointer, with
+131,072 paired backing-byte observations. The returned-view dereference
+control still rejects: an upper-half 32-bit stack reload loses its offset
+bound. This limitation is retained, not claimed fixed. Other alternatives,
+resource lifetime and independent public exports remain open.
+
+**V totals: 23 confirmed accepted/running configured-image functions, eight
+traced, 40,000 paired cases.** Four exports are new to V's type ledger;
+the constructor and read-only setter were already proved by U, so only two
+are new across lanes before M2 deduplication. Successful program classes
+(a)/(b)/(c): **0/0/0**; one composed returned-access control: **0/1/0**.
+No rollout, cohort recount or all-eBPF boot is claimed.
+
+| Type idiom | Design written | Confirmed pilot functions | Admitted/running |
+| --- | --- | --- | ---: |
+| Lists/container/record | Yes | Two VMA/list predicates, two container rotations, record iterator | 5/5 |
+| Per-CPU, explicit-index subset | Yes | `arch_set_cpu_capacity`, `arch_scale_cpu_capacity` | 2/2 |
+| RCU | Yes | No completed closure | 0/0 |
+| User copies | Yes | No completed closure | 0/0 |
+| Tagged pointers | Yes | `folio_mapping`, `folio_anon_vma`, `page_address_in_vma` | 3/3 |
+| Unions/bitfields | Yes | Prior nine functions plus four descriptor exports | 13/13 |
+
+The two postorder algorithms and inlined kset constructor retain their
+five diagnostic selections, 3,584 paired cases and zero confirmed coverage.
+Earlier sections record counts at their respective completed steps.
+
 ## End state: byte updates and source-created lists (2026-10-07)
 
 The original `alps_decode_buttons_v3` and `kset_init` closures admit/run in

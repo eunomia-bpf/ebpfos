@@ -670,6 +670,81 @@
         0,
         0
       ]
+    },
+    {
+      "compiled_source_functions": [
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data",
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly"
+      ],
+      "admitted_source_functions": [
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data",
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "dynptr_view_driver",
+      "verified_program_functions": [
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data",
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly",
+        "dynptr_fixture",
+        "dynptr_view_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Complete private source-created LOCAL pointer alternative. Original full-width data pointer dereferenced; adjusted returned views observed by identity only. Upper-half scalar bounds needed for returned-view dereference remain unproved.",
+      "paired_cases": 2048,
+      "tested_source_functions": [
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly",
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "local-writable",
+        "local-readonly"
+      ],
+      "paired_cases_per_fixture_group": {
+        "local-writable": 1024,
+        "local-readonly": 1024
+      },
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-dynptr-views-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-dynptr-views-canonical-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "report": "experiments/v-verifier/TYPE-CLOSURE-DYNPTR.md",
+      "caller_context_restrictions": "Actual private 64-byte map-value backing or NULL, stack descriptor initialized through original export, bounded initial offset/size. No other alternatives, shared lifetime, stock dynptr kind, general readonly permission or public export contract.",
+      "native_oracle": "Original configured Linux x86 closure linked with the same fixture, run in a separate four-vCPU KVM guest.",
+      "closure_object_sha256": "0213bf8b6ae6e41303fff06a289fdcaa93f5cf5c799abfc83e7864df89161092",
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "paired_backing_byte_observations": 131072,
+      "returned_view_dereferenced": false,
+      "source_data_pointer_dereferenced": true,
+      "new_across_lanes": [
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data"
+      ],
+      "source_calls": {
+        "bpf_dynptr_init": 2048,
+        "bpf_dynptr_set_rdonly": 1024,
+        "bpf_dynptr_adjust": 2048,
+        "bpf_dynptr_data": 6144
+      }
     }
   ],
   "pending_identity_joins": [],
@@ -786,6 +861,35 @@
       "compiler_limitation": "Separate source constructor attempts to store caller-frame private stack pointers into the caller frame.",
       "evidence": "results/v-bitfield-updates-2d3e88d-20261007-caller-frame-control.tar.gz",
       "report": "experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md"
+    },
+    {
+      "functions": [
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly",
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data"
+      ],
+      "source_closure_members": [
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly",
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data"
+      ],
+      "compiled": 4,
+      "admitted": 0,
+      "running": 0,
+      "native_cases": 2048,
+      "paired_cases": 0,
+      "classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "class_unit": "One composed returned-access program, not four independently established root failures.",
+      "failure": "R0 unbounded memory access, make sure to bounds check any such access",
+      "compiler_limitation": "Full-width map_value backing pointer survives. Upper-half 32-bit stack offset reload has range 0..0xffffffff; source extent/offset relation is not preserved for returned-view access.",
+      "evidence": "results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-DYNPTR.md"
     }
   ],
   "diagnostic_pilots": [

@@ -24,6 +24,7 @@ static cl::opt<std::string> Graph("graph", cl::Required);
 static cl::opt<std::string> Btf("btf");
 static cl::opt<std::string> Header("header");
 static cl::list<std::string> Types("type", cl::ZeroOrMore);
+static cl::list<std::string> Enums("enum", cl::ZeroOrMore);
 static cl::opt<bool> RetainMembers("retain-members",
     cl::desc("Keep every source member as a named direct-call body for pilot auditing"));
 static cl::opt<bool> AllowRootInlining("allow-root-inlining",
@@ -149,6 +150,14 @@ int main(int argc, char **argv) {
       int id = btf__find_by_name_kind(btf, name.c_str(), BTF_KIND_STRUCT);
       if (id <= 0 || btf_dump__dump_type(dump, id))
         report_fatal_error(Twine("missing fixture struct: ") + name);
+      outs() << name << '\t' << btf__resolve_size(btf, id) << '\n';
+    }
+    for (const auto &name : Enums) {
+      int id = btf__find_by_name_kind(btf, name.c_str(), BTF_KIND_ENUM);
+      if (id <= 0)
+        id = btf__find_by_name_kind(btf, name.c_str(), BTF_KIND_ENUM64);
+      if (id <= 0 || btf_dump__dump_type(dump, id))
+        report_fatal_error(Twine("missing fixture enum: ") + name);
       outs() << name << '\t' << btf__resolve_size(btf, id) << '\n';
     }
     btf_dump__free(dump); fclose(header); btf__free(btf);

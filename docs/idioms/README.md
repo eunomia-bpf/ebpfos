@@ -120,8 +120,16 @@ add `alps_decode_buttons_v3` and the diagnostic inlined `kset_init` constructor:
 adds one confirmed function; its 256 overlapping packet/output cases retain
 all source rereads between updates. Kset's source export creates its own
 lists in the allocating frame, with live byte/pointer observations; the
-unchanged join excludes its inlined root. Shared/atomic updates, pointer
-unions and other extraction forms remain open.
+unchanged join excludes its inlined root. Shared/atomic updates, general pointer unions and other extraction forms
+remain open. The [source-created pointer-alternative pilot](../../experiments/v-verifier/TYPE-CLOSURE-DYNPTR.md)
+adds four complete named descriptor exports: **4 admitted/running, 2,048
+paired cases, zero differences**. The original constructor establishes the
+LOCAL alternative and actual backing pointer; source adjustment and data
+queries preserve transitions and returned identities. The admitted fixture
+reads the unchanged backing pointer and all backing bytes. Dereferencing the
+adjusted returned view remains rejected at an unbounded upper-half scalar
+reload, with that control retained. Other alternatives and public lifetime
+contracts are unproven; two exports were already counted by U.
 The [tagged mapping reader closure test](../../experiments/v-verifier/TYPE-CLOSURE-TAGS.md)
 adds `folio_anon_vma` and `folio_mapping`: **2 admitted / 2 running,
 64 paired cases, zero differences**. A C++ pass carries proven scalar tags
@@ -137,8 +145,8 @@ post-states, zero differences**. This uses a real 96-byte private source tail
 and 64-byte persistent output; the 64-byte source control rejects. The
 validator `rb_validate_buffer` remains rejected at cursor alignment. This
 proves neither general record validation nor Linux linked-list traversal.
-Across V's type pilots there are **19 distinct confirmed configured-image source functions,
-eight BusyBox-traced functions and 37,952 paired cases**. M2 joined the tagged pair
+Across V's type pilots there are **23 distinct confirmed configured-image source functions,
+eight BusyBox-traced functions and 40,000 paired cases**. M2 joined the tagged pair
 after replaying the archived C++ extractor against pinned IR and raw BTF; the
 new record closure uses pinned raw BTF directly and its source/body/execution
 join succeeds. The changed ELF is not re-pinned. These scoped closures do not

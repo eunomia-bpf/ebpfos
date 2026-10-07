@@ -165,3 +165,34 @@ The configured-image storage diagnostic now includes **596 store sites in
 in 744 functions. These are source candidate overlaps, not an exhaustive
 union/bitfield census or handled-function counts. Signed/spanning/packed
 fields, atomic/shared updates and pointer alternatives remain open.
+
+## Source-created private pointer alternative
+
+The [dynamic-pointer descriptor closure](../../experiments/v-verifier/TYPE-CLOSURE-DYNPTR.md)
+admits/runs the complete original `bpf_dynptr_init`, `bpf_dynptr_set_rdonly`,
+`bpf_dynptr_adjust` and `bpf_dynptr_data`: **2,048 paired returns and
+forty-word states, zero differences**, in separate four-vCPU native/eBPF
+KVM guests. Exact-object canonical admission retains all six bodies, and
+the unchanged source/body/execution checker accepts the evidence.
+
+The source constructor creates the actual pointer union's LOCAL `data`
+alternative, its discriminator, offset and size. Full-width pointer storage
+and the source's integer-shaped wrapper ABI retain the stock map-value
+capability. Source transitions preserve the discriminator and read-only
+flag, with original bounds checks and fault-free descriptor errors.
+The driver reads the unchanged actual backing pointer and observes all
+64 backing bytes. Returned adjusted views are observed by identity only.
+
+The returned-access control rejects: reloading the upper 32-bit offset from
+a stack slot loses its bound, so the returned pointer cannot be dereferenced.
+This remains an explicit compiler obligation. Layout alone cannot restore
+that scalar bound or its relation to the allocation's extent; no runtime
+guard is added to obtain admission. Neither source API read-only flags nor
+private backing storage prove shared write authority, resource lifetime or
+stock verifier-owned dynamic-pointer kinds. Other union alternatives and
+standalone public exports remain open. No L1 operation is required here.
+
+There are now **thirteen confirmed V union/bitfield source functions** in
+their recorded caller contexts. Two of these four exports were already
+proved in U's closures; only the adjuster and data query are new across
+lanes. This is a scoped pointer-alternative pilot, not general union recovery.
