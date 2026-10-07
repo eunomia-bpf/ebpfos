@@ -1271,6 +1271,13 @@ this is crash-stop containment, not state-preserving restart. Its watchdog defer
 termination inside helpers and cannot interrupt extensions already running in
 hard-interrupt/NMI contexts
 ([USENIX ATC 2025, §§5.5–5.7](https://www.usenix.org/system/files/atc25-jia.pdf)).
+kSFS ports FUSE NTFS/exFAT implementations to in-kernel WebAssembly with a
+FUSE-derived interface, runtime memory protection and preemptible termination.
+It trusts AOT instrumentation rather than verifying code at kernel load. Its
+four fault-module mount tests terminated the faulty sandboxes without kernel
+crashes/stalls; they do not demonstrate state-preserving restart. Data loss on
+the sandbox's own partition is outside its guarantee
+([USENIX Security 2026, §§3.2–3.3, 7.5](https://www.usenix.org/system/files/usenixsecurity26-peng-dinglan.pdf)).
 Jia et al. demonstrated a crash through an unchecked nested NULL helper argument
 and **800-second** nested `bpf_loop` execution holding RCU
 ([HotOS 2023, §2.2](https://sigops.org/s/conferences/hotos/2023/papers/jia.pdf)).
@@ -1322,6 +1329,14 @@ versus SVA without recovery, not native Linux; recovery latency was not reported
 These results motivate recovery while showing its state-dependent costs; none
 predict eBPFOS latency, overhead or protection rates.
 
+kSFS NTFS sequential-write throughput was **1,220 MiB/s**, versus **1,005 MiB/s
+FUSE and 1,501 MiB/s Linux NTFS**: about 21% above FUSE and 19% below Linux.
+The one-thread fio test used 4 MiB writes, a 128 GiB file and `fsync` every 64
+writes; medians cover ten runs on an EPYC 7443P with patched Linux 6.1.38
+([USENIX Security 2026, §§7.1–7.2, Table 4](https://www.usenix.org/system/files/usenixsecurity26-peng-dinglan.pdf)).
+This compares different filesystem implementations/interfaces, not isolated
+sandboxing overhead, recovery cost or a near-zero overhead guarantee.
+
 The FreeBSD sandbox's protected dummy syscall took **2.083 → 2.810 µs**
 (**34.90% latency overhead**), on an Intel i3-4130, with matching kernel
 configurations and KPTI enabled, over 30 runs. This measures its paging-based
@@ -1336,6 +1351,8 @@ service invariant while another pipe serves requests. Keep stock admission and
 fixed authority. Measure open-descriptor preservation, lock/reference balance,
 lost/duplicated bytes, failed operations and recovery latency. Discarding buffered
 bytes or removing dependents counts as interrupted service/lost state.
+Keep mount/entry-time containment separate from recovery after successful calls
+have created live state and clients depend on it.
 
 Include a second consumer that already acted on the affected write; report the
 full dependent recovery set and unsupported failures. Contrast same-version
