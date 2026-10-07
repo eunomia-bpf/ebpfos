@@ -453,3 +453,18 @@ round drivers and service comparison were deleted. Migration instructions
 now describe only the retained C++ generator. Raw:
 `results/u-endstate-storage-20261007/`. No kernel change or KVM gain;
 confirmed closure count remains 0/21,462.
+
+## Follow-up audit: remaining retired reports and tool instructions
+
+Inventory before removal, 2026-10-07:
+
+- `tools/componentizer/migrate/version_report.py` — Generates a live native eventfd takeover/arena rollback report for a retired route experiment; the independent C++ BTF migration compiler and host test stay.
+- `tools/componentizer/whole_kernel/summarize.py` — Reports the removed synthetic native-caller/arena census as the tool's aggregate result; end-state closure accounting is lane M2's current measurement.
+- `tools/componentizer/whole_kernel/build-libbpf-syscall-probe.sh` — Python patches libbpf source to use the removed native entry flag; use upstream libbpf with a supported test-bed configuration.
+- `tools/componentizer/whole_kernel/README.md: cut/import/address/entry/arena/retry instructions` — Advertises deleted native bindings, native object identity and post-codegen repair; replace with the retained per-function and full-closure extraction interface.
+- `tools/componentizer/whole_kernel/STATUS.md`, `global-baseline.md`, `NATIVE-GLOBALS.md` — Historical native admission/binding reports; move to `docs/history/`, not current tool status or build instructions.
+- `tools/componentizer/component_link/test-import-debug.py: fixture .ksyms section` — Marks a compiled-provider fixture as a native kernel import; retain its extern BTF/compiled-link diagnostic with ordinary source placement.
+
+No kernel source change is needed for these remnants. Lifting, idiom analysis,
+source closure extraction, compiled linking, BTF migration, epochs and
+KOperations remain. This audit claims no additional admitted/running function.
