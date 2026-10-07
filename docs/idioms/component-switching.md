@@ -73,10 +73,29 @@ read/write lists: 38 address users in six groups. Those potential update
 obligations must also be resolved before selecting the drain set.
 Exact pointer-field loads and direct pointer-returning callees with unique,
 matching source declarations retain their nominal BTF target layouts without
-granting bounds, lifetime or verifier trust. Nested accesses also record the
-enclosing layouts, so moving an embedded
-member cannot omit functions accessing the containing object. These counts
-are partial access users, not a certified update set: 76,577 recognized read
+granting bounds, lifetime or verifier trust. Nested accesses record the
+enclosing layouts on the observed access path. A separate by-value BTF graph
+must then expand a changed declaration to **every** transitive containing
+struct/union, including those whose known functions access only unrelated
+sibling fields. The read-only census follows typedefs and arrays (including
+flexible-array element layouts); pointer members are not embedding edges.
+Union containment is a dependency, not support for choosing or migrating an
+active arm. BTF IDs keep unrelated same-named declarations separate.
+
+The current graph has 4,709 records and 5,566 embedding member edges. It adds
+260,157 potential function/layout obligations across 12,860 functions beyond
+the direct nominal user sets. For example, changing `list_head` reaches 653
+containing records: its known users expand from 1,716 to 8,776. Changing
+`wait_queue_head` reaches 64 containing records and expands known users from
+169 to 2,333. The particular `pipe_inode_info` declaration has no by-value
+container in this BTF and retains 38 known users; that does not establish all
+its users or live objects. A complete update must resolve these potential
+obligations against the actual layout edit. The graph does not assert that
+every concrete edit changes every container, and it supplies no write
+authority or migration proof. Raw:
+`results/m2-embedding-layout-census-20261007.tar.gz`.
+
+These counts are partial access users, not a certified update set: 76,577 recognized read
 sites remain unresolved; the address inventory leaves 138,659 sites unknown
 and 16,299 with alloca bases. Escaped-reference residence, sizeof-only layout
 constants, assembly,
@@ -427,7 +446,7 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Forty source functions have scoped stock admissions in private caller fixtures
+Forty-three source functions have scoped stock admissions in private caller fixtures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,

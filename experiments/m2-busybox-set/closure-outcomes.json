@@ -800,6 +800,64 @@
         "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
         "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
       }
+    },
+    {
+      "compiled_source_functions": [
+        "nonseekable_open",
+        "shmem_file_open",
+        "stream_open"
+      ],
+      "admitted_source_functions": [
+        "nonseekable_open",
+        "shmem_file_open",
+        "stream_open"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "nonseekable_open",
+        "shmem_file_open",
+        "stream_open",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "nonseekable_open",
+        "stream_open",
+        "shmem_file_open"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "nonseekable_stream_shmem",
+        "shmem_stream_nonseekable"
+      ],
+      "paired_cases_per_fixture_group": {
+        "nonseekable_stream_shmem": 512,
+        "shmem_stream_nonseekable": 512
+      },
+      "source_evidence": "results/m2-file-mode-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-file-mode-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_producer_run": "8fc2c0bc5f1a2dd6b4b7ac78769308e62c7bd6ed",
+        "test_image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "test_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_source_sha256_at_run": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Separate producer execution image; source declaration identities use canonical raw BTF."
+      },
+      "source_btf_recheck": {
+        "byte_identical": {
+          "source.bc": "81b2a0cd11c44f30ba4cdd8938932e851b2efec3e4205fa0b350d8f8ab5dd8f6",
+          "closure.bc": "f07a85f39a4234cab5c723ffe5981f91cee229d068b31d8ef47f198f38a16792",
+          "types.h": "964f05b8b0ed350730581bfdc5d545bdb3349767030c9baf32eabf774d2fbc0f",
+          "writes.tsv": "7e4b6f16ddc4e05b02636fcca67ed607efbdf45954657b63fb3cb563c0a9eed6"
+        },
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "scope": "Original selected source bodies, exact declaration projection and write records only; no ELF re-pin or caller-general admission."
+      }
     }
   ]
 }

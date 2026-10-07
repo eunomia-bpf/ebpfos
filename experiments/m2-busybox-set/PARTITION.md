@@ -120,4 +120,39 @@ Sites include GEP results, non-intrinsic call pointer arguments, returned/stored
 | struct tty_ldisc | 57184 | 24 / 0 | 27 / 6 | 7 / 0 / 7 |
 | struct tty_struct | 57279 | 167 / 50 | 236 / 57 | 17 / 11 / 20 |
 
-Raw: `results/m2-address-layout-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).
+## By-value containment and potential type-update sets
+
+The source-BTF declaration graph has 4,709 struct/union records and 5,566 embedding member edges. 1,830 records have a transitive by-value container. Expanding nominal access/address users to those containers adds 260,157 potential function/layout obligations across 12,860 functions; 1,108 changed-layout candidates gain known users. Unresolved member declarations: 0.
+
+Edges follow declared members through typedefs, qualifiers and nested arrays, including flexible-array element layouts. Unions are included as type dependencies without choosing an active arm or asserting that union migration is supported. Pointer members and arrays of pointers do not embed their referents. Identity is the pinned BTF ID, never the record name or folded LLVM type.
+
+A change to an embedded layout can change containing offsets, stride, size or layout versions even for a function touching a different member. The report conservatively includes every known reader/writer/address user of every by-value container. It does not assert that every concrete edit changes every container, that those users are all layout-sensitive, or that the list is complete. Unresolved access sites, stack layouts, sizeof-only constants, assembly, live roots and escaped references remain open. Absence of a nominal user is never permission to publish mixed layouts; these sets grant no field authority or source admission.
+
+| Milestone changed-layout candidate | BTF ID | Transitive containing records | Direct known / expanded known users | Additional users / required source groups |
+| --- | ---: | ---: | ---: | ---: |
+| struct file | 40520 | 0 | 575 / 575 | 0 / 92 |
+| struct file | 40521 | 1 | 194 / 194 | 0 / 43 |
+| struct inode | 43313 | 1 | 249 / 249 | 0 / 45 |
+| struct inode | 43314 | 2 | 536 / 536 | 0 / 66 |
+| struct pipe_buffer | 48807 | 0 | 15 / 15 | 0 / 3 |
+| struct pipe_inode_info | 48815 | 0 | 38 / 38 | 0 / 6 |
+| struct shmem_inode_info | 52878 | 0 | 0 / 0 | 0 / 0 |
+| struct super_block | 53907 | 0 | 108 / 108 | 0 / 29 |
+| struct super_block | 53908 | 0 | 260 / 260 | 0 / 47 |
+| struct tty_ldisc | 57184 | 0 | 30 / 30 | 0 / 7 |
+| struct tty_struct | 57279 | 0 | 236 / 236 | 0 / 20 |
+
+| Most additional known users | BTF ID | Containing records | Direct known / expanded known users |
+| --- | ---: | ---: | ---: |
+| struct  | 64 | 423 | 0 / 8961 |
+| struct  | 65 | 423 | 0 / 8961 |
+| union  | 66 | 422 | 0 / 8961 |
+| struct  | 54 | 584 | 2303 / 11052 |
+| struct qspinlock | 50506 | 421 | 567 / 8961 |
+| struct raw_spinlock | 50673 | 399 | 542 / 8871 |
+| struct list_head | 45461 | 653 | 1716 / 8776 |
+| struct optimistic_spin_queue | 47217 | 183 | 37 / 7047 |
+| union  | 63 | 262 | 0 / 6979 |
+| struct  | 228 | 360 | 2153 / 8409 |
+
+Raw: `results/m2-embedding-layout-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).

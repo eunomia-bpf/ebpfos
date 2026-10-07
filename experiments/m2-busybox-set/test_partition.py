@@ -94,6 +94,45 @@ class Partition(unittest.TestCase):
         self.assertEqual(result['shared_fields'],[])
         self.assertEqual(result['unmapped_functions'],['missing'])
 
+    def test_embedding_update_includes_sibling_only_users_and_transitive_containers(self):
+        declarations={'records':[{'btf_record':n,'name':name} for n,name in
+                                 [(1,'struct leaf'),(2,'union carrier'),(3,'struct outer'),(4,'struct pointer_only')]],
+                      'edges':[{'contained':1,'container':2},{'contained':2,'container':3}],
+                      'unresolved_members':[],'scope':'fixture'}
+        users={'layouts':[{'btf_record':n,'readers':names,'writers':[],'addresses':[]} for n,names in
+                          [(1,['leaf']), (2,['sibling']), (3,['outer']), (4,['pointer'])]]}
+        groups=[{'id':n,'functions':[n]} for n in ['leaf','sibling','outer','pointer']]
+        result=check.embedding_updates(declarations,users,groups)
+        rows={r['btf_record']:r for r in result['records']}
+        self.assertEqual(rows[1]['containing_layouts'],[2,3])
+        self.assertEqual(rows[1]['required_known_users'],['leaf','outer','sibling'])
+        self.assertEqual(rows[1]['additional_known_users'],['outer','sibling'])
+        self.assertEqual(rows[4]['required_known_users'],['pointer'])
+        self.assertEqual(result['additional_function_layout_pairs'],3)
+        self.assertEqual(result['additional_function_count'],2)
+
+    def test_unaccessed_embedded_record_and_duplicate_names_keep_identities(self):
+        declarations={'records':[{'btf_record':n,'name':'struct same'} for n in (1,2,3)],
+                      'edges':[{'contained':1,'container':2}],
+                      'unresolved_members':[],'scope':'fixture'}
+        users={'layouts':[{'btf_record':2,'readers':['outer'],'writers':[],'addresses':[]},
+                          {'btf_record':3,'readers':['unrelated'],'writers':[],'addresses':[]}]}
+        result=check.embedding_updates(declarations,users,[{'id':'x','functions':['outer','unrelated']}])
+        rows={r['btf_record']:r for r in result['records']}
+        self.assertEqual(rows[1]['direct_known_users'],[])
+        self.assertEqual(rows[1]['required_known_users'],['outer'])
+        self.assertEqual(rows[3]['required_known_users'],['unrelated'])
+
+    def test_repeated_embedding_edges_and_cycles_do_not_multiply_users(self):
+        declarations={'records':[{'btf_record':n,'name':str(n)} for n in (1,2)],
+                      'edges':[{'contained':1,'container':2}]*2+[{'contained':2,'container':1}],
+                      'unresolved_members':[{'container':2,'member_index':4}],'scope':'fixture'}
+        users={'layouts':[{'btf_record':2,'readers':['reader'],'writers':[],'addresses':['reader']}]}
+        result=check.embedding_updates(declarations,users,[{'id':'x','functions':['reader']}])
+        self.assertEqual(result['records'][0]['required_known_users'],['reader'])
+        self.assertEqual(result['additional_function_layout_pairs'],1)
+        self.assertEqual(result['unresolved_members'],declarations['unresolved_members'])
+
     def test_mutually_hot_groups_merge_without_dropping_members(self):
         result=run([body('a','x.c'),body('b','y.c')],'a\tb\t9\n')
         self.assertEqual(len(result['initial']['components']),2)

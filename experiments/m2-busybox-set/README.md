@@ -35,12 +35,18 @@ with zero offset; cyclic, conflicting or unknown input flow remains unknown. Its
 inventory. Unions, bitfields, dynamic offsets, integer-to-pointer conversions,
 conflicting/cyclic/interior-pointer merges, erased/indirect call results,
 unresolved address references and assembly remain outside the mapped subset.
-Schema3 additionally records GEP results, non-intrinsic call pointer arguments,
+Schema3 records GEP results, non-intrinsic call pointer arguments,
 returned/stored pointers and pointer-to-integer inputs. Nominal roots remain
 update obligations even at negative/out-of-range offsets, without bounds or
 a containing-object inference. Address-only functions expand the potential
 layout update set; they grant no read/write authority. Stack layouts,
 escaped-reference residence and sizeof-only constants remain untracked.
+Schema4 also inventories declared by-value struct/union containment through
+typedefs and arrays (including flexible elements). The report expands a
+potential changed-type epoch to known users of every containing layout,
+including functions accessing unrelated sibling members. Pointer members are
+not containment edges. This remains a partial nominal user set, with no
+live-object enumeration, exact edit-impact analysis or migration proof.
 
 Python scripts orchestrate and report:
 

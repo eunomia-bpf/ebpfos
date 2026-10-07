@@ -101,6 +101,41 @@ def layout_users(census,components):
             **{key:census[key] for key in ['read_sites','mapped_read_sites','stack_read_sites','unresolved_read_sites']}}
 
 
+def embedding_updates(declarations,users,components):
+    """Report potential type-epoch users of transitive by-value containers.
+
+    This is graph reporting over C++ BTF records, never source/IR text analysis
+    or a runtime migration plan. Known users remain a partial nominal census.
+    """
+    records={r['btf_record']:r for r in declarations['records']}
+    parents=defaultdict(set)
+    for edge in declarations['edges']:
+        parents[edge['contained']].add(edge['container'])
+    observed={row['btf_record']:set(row['readers'])|set(row['writers'])|set(row['addresses'])
+              for row in users['layouts']}
+    owners={name:group['id'] for group in components for name in group['functions']}
+    rows=[]
+    for record,declared in sorted(records.items()):
+        affected={record}; pending=[record]
+        while pending:
+            for parent in parents[pending.pop()]-affected:
+                affected.add(parent);pending.append(parent)
+        direct=observed.get(record,set())
+        required=set().union(*(observed.get(r,set()) for r in affected))
+        additional=required-direct
+        rows.append({**declared,'containing_layouts':sorted(affected-{record}),
+                     'direct_known_users':sorted(direct),'required_known_users':sorted(required),
+                     'additional_known_users':sorted(additional),
+                     'required_source_groups':sorted({owners[n] for n in required})})
+    return {'records':rows,'embedding_edges':declarations['edges'],
+            'unresolved_members':declarations['unresolved_members'],
+            'layouts_with_containers':sum(bool(r['containing_layouts']) for r in rows),
+            'layouts_with_additional_known_users':sum(bool(r['additional_known_users']) for r in rows),
+            'additional_function_layout_pairs':sum(len(r['additional_known_users']) for r in rows),
+            'additional_function_count':len({n for r in rows for n in r['additional_known_users']}),
+            'scope':declarations['scope']}
+
+
 def markdown(data, manifest, raw):
     base, final = data['initial'], data['refined']
     lengths = sorted(len(c['functions']) for c in final['components'])
@@ -155,6 +190,21 @@ def markdown(data, manifest, raw):
         for row in users['layouts']:
             if row['name'] in candidates:
                 lines.append(f"| {row['name']} | {row['btf_record']} | {len(row['readers'])} / {len(row['writers'])} | {len(row['addresses'])} / {len(row['address_only_users'])} | {len(row['reader_components'])} / {len(row['writer_components'])} / {len(row['address_components'])} |")
+    if 'btf_embedding_updates' in data:
+        embedding=data['btf_embedding_updates']
+        lines += ['', '## By-value containment and potential type-update sets', '',
+            f"The source-BTF declaration graph has {len(embedding['records']):,} struct/union records and {len(embedding['embedding_edges']):,} embedding member edges. {embedding['layouts_with_containers']:,} records have a transitive by-value container. Expanding nominal access/address users to those containers adds {embedding['additional_function_layout_pairs']:,} potential function/layout obligations across {embedding['additional_function_count']:,} functions; {embedding['layouts_with_additional_known_users']:,} changed-layout candidates gain known users. Unresolved member declarations: {len(embedding['unresolved_members'])}.", '',
+            'Edges follow declared members through typedefs, qualifiers and nested arrays, including flexible-array element layouts. Unions are included as type dependencies without choosing an active arm or asserting that union migration is supported. Pointer members and arrays of pointers do not embed their referents. Identity is the pinned BTF ID, never the record name or folded LLVM type.', '',
+            'A change to an embedded layout can change containing offsets, stride, size or layout versions even for a function touching a different member. The report conservatively includes every known reader/writer/address user of every by-value container. It does not assert that every concrete edit changes every container, that those users are all layout-sensitive, or that the list is complete. Unresolved access sites, stack layouts, sizeof-only constants, assembly, live roots and escaped references remain open. Absence of a nominal user is never permission to publish mixed layouts; these sets grant no field authority or source admission.', '',
+            '| Milestone changed-layout candidate | BTF ID | Transitive containing records | Direct known / expanded known users | Additional users / required source groups |',
+            '| --- | ---: | ---: | ---: | ---: |']
+        for row in embedding['records']:
+            if row['name'] in candidates:
+                lines.append(f"| {row['name']} | {row['btf_record']} | {len(row['containing_layouts'])} | {len(row['direct_known_users'])} / {len(row['required_known_users'])} | {len(row['additional_known_users'])} / {len(row['required_source_groups'])} |")
+        lines += ['', '| Most additional known users | BTF ID | Containing records | Direct known / expanded known users |',
+                  '| --- | ---: | ---: | ---: |']
+        for row in sorted(embedding['records'],key=lambda r:(-len(r['additional_known_users']),r['btf_record']))[:10]:
+            lines.append(f"| {row['name']} | {row['btf_record']} | {len(row['containing_layouts'])} | {len(row['direct_known_users'])} / {len(row['required_known_users'])} |")
     lines += ['', f"Raw: `results/{raw.name}.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).", '']
     return '\n'.join(lines)
 
@@ -200,6 +250,9 @@ def main():
     data['btf_fields']=field_writers(census,data['refined']['components'])
     if 'read_sites' in census:
         data['btf_layout_users']=layout_users(census,data['refined']['components'])
+    if 'layout_dependencies' in census:
+        data['btf_embedding_updates']=embedding_updates(census['layout_dependencies'],
+            data['btf_layout_users'],data['refined']['components'])
     (raw/'canonical.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (raw/'partition.json').write_text(json.dumps(data,indent=2)+'\n')
     report=markdown(data,manifest,raw)

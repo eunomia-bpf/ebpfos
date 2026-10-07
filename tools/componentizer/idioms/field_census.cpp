@@ -36,7 +36,47 @@ public:
   }
   const btf_type *type(unsigned id) const { return btf__type_by_id(types,strip(id)); }
   std::string recordName(unsigned id) const {
-    return "struct "+std::string(btf__name_by_offset(types,type(id)->name_off));
+    auto *record=type(id);
+    return std::string(btf_is_union(record) ? "union " : "struct ")+
+           btf__name_by_offset(types,record->name_off);
+  }
+  // By-value containment is a layout dependency, even when a function accesses
+  // only another field of the containing object. Pointer members are not
+  // embedding: their referent's layout does not determine the pointer's span.
+  // This graph supplies potential epoch obligations, not live-object roots or
+  // a claim that every concrete member edit changes all enclosing layouts.
+  json::Object layoutDependencies() const {
+    json::Array records,edges,unresolved;
+    for (unsigned id=1;id<btf__type_cnt(types);++id) {
+      auto *record=btf__type_by_id(types,id);
+      if (!btf_is_struct(record) && !btf_is_union(record)) continue;
+      records.push_back(json::Object{{"btf_record",id},{"name",recordName(id)},
+        {"kind",btf_is_union(record) ? "union" : "struct"},{"bytes",record->size}});
+      for (unsigned index=0;index<btf_vlen(record);++index) {
+        const auto &member=btf_members(record)[index];
+        unsigned contained=strip(member.type);
+        auto *child=type(contained);
+        json::Array dimensions;
+        std::set<unsigned> seen;
+        while (child && btf_is_array(child) && seen.insert(contained).second) {
+          auto *array=btf_array(child);
+          dimensions.push_back(array->nelems);
+          contained=strip(array->type); child=type(contained);
+        }
+        if (!child || btf_is_array(child)) {
+          unresolved.push_back(json::Object{{"container",id},{"member_index",index}});
+          continue;
+        }
+        if (!btf_is_struct(child) && !btf_is_union(child)) continue;
+        edges.push_back(json::Object{{"container",id},{"contained",contained},
+          {"member_index",index},{"member_name",btf__name_by_offset(types,member.name_off)},
+          {"bit_offset",btf_member_bit_offset(record,index)},
+          {"array_dimensions",std::move(dimensions)}});
+      }
+    }
+    return json::Object{{"records",std::move(records)},{"edges",std::move(edges)},
+      {"unresolved_members",std::move(unresolved)},
+      {"scope","Declared by-value struct/union member containment, through typedefs/modifiers and nested arrays including zero-extent flexible arrays. Pointer edges are excluded. Potential enclosing layout-version obligations, not concrete change impact, object identity, field authority or complete function/layout user sets."}};
   }
   unsigned unique(unsigned kind,StringRef name) const {
     auto found=names.find({kind,name.str()});
@@ -312,7 +352,8 @@ int main(int argc,char **argv) {
   std::error_code io;
   raw_fd_ostream output(argv[3],io);
   if (io) { errs()<<io.message(); btf__free(btf); return 1; }
-  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",3},{"functions",std::move(functions)},
+  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",4},{"functions",std::move(functions)},
+    {"layout_dependencies",source.layoutDependencies()},
     {"write_sites",(int64_t)totalWrites.sites},{"mapped_sites",(int64_t)totalWrites.mapped},
     {"stack_sites",(int64_t)totalWrites.stack},
     {"unresolved_sites",(int64_t)(totalWrites.sites-totalWrites.mapped-totalWrites.stack)},

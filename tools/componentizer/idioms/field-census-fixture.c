@@ -8,6 +8,17 @@ union union_link { struct alpha *target; unsigned long bits; };
 union alternatives { int integer; void *pointer; };
 struct bits { unsigned flag:1; };
 struct alpha shared;
+typedef struct alpha Alpha;
+struct embedded_arrays { Alpha items[2][3]; struct alpha *pointers[2]; };
+union embedded_union { Alpha item; unsigned long raw; };
+struct enclosing_union { union embedded_union value; };
+struct flexible_array { int count; Alpha items[]; };
+struct pointer_carrier { struct alpha *target; struct alpha (*array_pointer)[3]; };
+// Retained BTF declarations; there need not be an IR access to every container.
+struct embedded_arrays array_declaration __attribute__((used));
+struct enclosing_union union_declaration __attribute__((used));
+struct flexible_array flexible_declaration __attribute__((used));
+struct pointer_carrier pointer_declaration __attribute__((used));
 void alpha_writer(struct alpha *p) { p->alpha=1; }
 void beta_writer(struct beta *p) { p->beta=1; }
 void nested_writer(struct outer *p) { p->nested.alpha=1; }

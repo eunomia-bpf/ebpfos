@@ -148,5 +148,28 @@ class Fields(unittest.TestCase):
         self.assertEqual(self.data['address_sites'],self.data['mapped_address_sites']+
                          self.data['stack_address_sites']+self.data['unresolved_address_sites'])
 
+    def test_containment_follows_typedefs_arrays_unions_and_flexible_elements(self):
+        graph=self.data['layout_dependencies']
+        records={r['name']:r['btf_record'] for r in graph['records']}
+        alpha=records['struct alpha']
+        by_name={r['member_name']:r for r in graph['edges']
+                 if r['container']==records['struct embedded_arrays']}
+        self.assertEqual(by_name['items']['contained'],alpha)
+        self.assertEqual(by_name['items']['array_dimensions'],[2,3])
+        self.assertNotIn('pointers',by_name)
+        flexible=next(r for r in graph['edges'] if r['container']==records['struct flexible_array'])
+        self.assertEqual(flexible['contained'],alpha)
+        self.assertEqual(flexible['array_dimensions'],[0])
+        pairs={(r['container'],r['contained']) for r in graph['edges']}
+        self.assertIn((records['union embedded_union'],alpha),pairs)
+        self.assertIn((records['struct enclosing_union'],records['union embedded_union']),pairs)
+        self.assertEqual(graph['unresolved_members'],[])
+
+    def test_pointer_and_pointer_to_array_members_are_not_embedding(self):
+        graph=self.data['layout_dependencies']
+        records={r['name']:r['btf_record'] for r in graph['records']}
+        for name in ['struct pointer_carrier','struct link','union union_link']:
+            self.assertFalse(any(r['container']==records[name] for r in graph['edges']),name)
+
 
 if __name__=='__main__': unittest.main()
