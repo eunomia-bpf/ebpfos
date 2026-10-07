@@ -21,6 +21,8 @@ def main():
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
     parser.add_argument("--fixture", choices=("lists", "flags"), default="lists")
+    parser.add_argument("--retain-members", action="store_true",
+                        help="Preserve named source members for BTF body accounting")
     parser.add_argument("--image", type=Path,
                         help="KVM test bed with CONFIG_NET and syscall test_run")
     args = parser.parse_args()
@@ -69,6 +71,7 @@ def main():
         canonical / "linked-ir.bc", "-o", build / "extracted.bc"])
     command("closure-and-types", [build / "closure-tool", "--input",
         build / "extracted.bc", *(value for name in roots for value in ("--root", name)),
+        *( ["--retain-members"] if args.retain_members else [] ),
         "--out", build / "closure.bc", "--graph",
         run / "source-closure.tsv", "--btf", canonical / "vmlinux", "--header",
         build / "types.h", "--type", "vm_area_struct", "--type", "vma_merge_struct",

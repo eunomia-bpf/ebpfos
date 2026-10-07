@@ -4,32 +4,83 @@
   "all_ebpf_boot": false,
   "results": [
     {
-      "compiled_source_functions": ["is_mergeable_anon_vma", "reusable_anon_vma"],
-      "admitted_source_functions": ["is_mergeable_anon_vma", "reusable_anon_vma"],
-      "running_source_functions": ["is_mergeable_anon_vma", "reusable_anon_vma"],
-      "external_native_dependencies": 0,
+      "compiled_source_functions": [
+        "is_mergeable_anon_vma",
+        "reusable_anon_vma"
+      ],
+      "admitted_source_functions": [
+        "is_mergeable_anon_vma",
+        "reusable_anon_vma"
+      ],
+      "external_native_dependencies": [],
       "unresolved_indirect_calls": 0,
-      "vcpus": 4,
+      "entry": "list_closure_driver",
+      "verified_program_functions": [
+        "is_mergeable_anon_vma",
+        "list_closure_driver",
+        "merge_fixture",
+        "reusable_anon_vma",
+        "reuse_fixture"
+      ],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
       "paired_cases": 768,
       "differences": 0,
-      "caller_context_restrictions": "Direct calls from the admitted eBPF fixture driver, private full-BTF-layout VMA/merge/list objects, readonly fixture identities. Predicate subset only; distinct forked middle/copied-from VMAs, traversal, container conversions and concurrent lifetime are outside coverage.",
-      "native_oracle": "Original Linux x86 source closure, statically linked with identical fixtures, executed as a process in a separate four-vCPU Linux KVM guest.",
+      "source_evidence": "results/v-type-closures-2d3e88d-20261006.tar.gz",
+      "canonical_admission_evidence": "results/m2-closure-admission-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
       "report": "experiments/v-verifier/TYPE-CLOSURE-LISTS.md",
-      "raw": "results/v-type-closures-2d3e88d-20261006.tar.gz"
+      "native_oracle": "Original Linux x86 source closure, statically linked with identical fixtures, executed as a process in a separate four-vCPU Linux KVM guest.",
+      "vcpus": 4,
+      "running_source_functions": [
+        "is_mergeable_anon_vma",
+        "reusable_anon_vma"
+      ],
+      "caller_context_restrictions": "Direct calls from the admitted eBPF fixture driver, private full-BTF-layout VMA/merge/list objects, readonly fixture identities. Predicate subset only; distinct forked middle/copied-from VMAs, traversal, container conversions and concurrent lifetime are outside coverage."
     },
     {
-      "compiled_source_functions": ["can_vma_merge_left", "can_vma_merge_right", "is_mergeable_anon_vma"],
-      "admitted_source_functions": ["can_vma_merge_left", "can_vma_merge_right", "is_mergeable_anon_vma"],
-      "running_source_functions": ["can_vma_merge_left", "can_vma_merge_right", "is_mergeable_anon_vma"],
-      "external_native_dependencies": 0,
+      "compiled_source_functions": [
+        "can_vma_merge_left",
+        "can_vma_merge_right",
+        "is_mergeable_anon_vma"
+      ],
+      "admitted_source_functions": [
+        "can_vma_merge_left",
+        "can_vma_merge_right",
+        "is_mergeable_anon_vma"
+      ],
+      "external_native_dependencies": [],
       "unresolved_indirect_calls": 0,
-      "vcpus": 4,
+      "entry": "flags_closure_driver",
+      "verified_program_functions": [
+        "can_vma_merge_left",
+        "can_vma_merge_right",
+        "flags_closure_driver",
+        "flags_fixture",
+        "is_mergeable_anon_vma"
+      ],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
       "paired_cases": 2048,
       "differences": 0,
-      "caller_context_restrictions": "Direct calls from the admitted eBPF fixture driver; private full-BTF-layout objects. Integer-union storage only, absent middle/copied-from VMAs and can_merge_left=false on the right. Shared anon-VMA source callee is compiled and then inlined into both roots. Pointer unions, bitfields and concurrent MM lifetime are outside coverage.",
-      "native_oracle": "Original Linux x86 source closure, statically linked with identical fixtures, executed as a process in a separate four-vCPU Linux KVM guest.",
+      "source_evidence": "results/v-union-retained-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-union-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
       "report": "experiments/v-verifier/TYPE-CLOSURE-UNIONS.md",
-      "raw": "results/v-union-closures-2d3e88d-20261007.tar.gz"
+      "native_oracle": "Original Linux x86 source closure, statically linked with identical fixtures, executed as a process in a separate four-vCPU Linux KVM guest.",
+      "vcpus": 4,
+      "running_source_functions": [
+        "can_vma_merge_left",
+        "can_vma_merge_right",
+        "is_mergeable_anon_vma"
+      ],
+      "caller_context_restrictions": "Direct calls from the admitted eBPF fixture driver; private full-BTF-layout objects. Integer-union storage only, absent middle/copied-from VMAs and can_merge_left=false on the right. Shared anon-VMA source callee is retained as a direct BPF subprogram. Pointer unions, bitfields and concurrent MM lifetime are outside coverage."
     }
   ]
 }

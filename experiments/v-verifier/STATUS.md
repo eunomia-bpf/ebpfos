@@ -1,5 +1,25 @@
 # Verifier rejection lane, 2026-10-06
 
+## Canonical admission and retained source bodies (2026-10-07)
+
+The integer-union pilot now retains its shared anon-VMA callee as a direct
+BPF subprogram: **three source bodies / five total subprograms**. Both
+roots still run all 2,048 paired cases with zero differences. Loading that
+exact object on the canonical image also passes the stock verifier; its
+BTF records include every source member. M2's evidence join confirms the
+source/final graphs, loaded object and paired output. The updated
+[outcomes](type-closure-outcomes.json) combine that result with M2's
+canonical audit of the list pair. [Report](TYPE-CLOSURE-UNIONS.md).
+
+The loader's new `--build` option lets this lane reuse its own build
+directory while leaving M2's shared output untouched. No global lock or
+resource cap is added. The source-retention flag changes inlining in both
+test arms, not Linux source operations or stock verification.
+
+**End counts: four distinct accepted / running roots, classes (a)/(b)/(c)
+0/0/0; 2,816 distinct paired cases / zero differences.** The per-idiom
+scope and open proofs in the table below are unchanged.
+
 ## End state: integer-union closures (2026-10-07)
 
 `can_vma_merge_left/right` compile with their shared original

@@ -21,9 +21,10 @@ def main():
     p.add_argument('--object-member',required=True)
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--guest-memory',default='3072')
+    p.add_argument('--build',type=Path,default=ROOT/'.build/m2-closure-load')
     args=p.parse_args(); run=args.out.resolve(); run.mkdir(parents=True,exist_ok=True)
     manifest,_=selection()
-    build=ROOT/'.build/m2-closure-load'; build.mkdir(parents=True,exist_ok=True)
+    build=args.build.resolve(); build.mkdir(parents=True,exist_ok=True)
     with tarfile.open(args.archive) as archive:
         (run/'closure.o').write_bytes(archive.extractfile(args.object_member).read())
     commands=[]
