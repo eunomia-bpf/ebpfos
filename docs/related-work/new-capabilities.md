@@ -1090,6 +1090,14 @@ Transkernel's ARK executed unmodified stateful Linux suspend/resume binaries
 across ARMv7-A/M through DBT/emulation with native cold-path fallback; its
 prototype shifted kernel addressing and excluded unrouted devices
 ([USENIX ATC 2019, §§3, 6, 7.5](https://www.usenix.org/system/files/atc19-guo_0.pdf)).
+Popcorn migrated application threads across ISAs with per-ISA native binaries
+and stack/register transformation; migration during kernel services and migration
+of kernel threads were excluded
+([ASPLOS 2017, §§5.1–5.3](https://popcornlinux.org/publications/asplos2017.pdf)).
+UNIFICO imposed common stack/ABI/address layouts for x86-64/ARMv8 binaries,
+validating process migration through modified CRIU checkpoint/restore. Its
+prototype left multithreaded execution as future work
+([CC 2024, §§3–5](https://www.pure.ed.ac.uk/ws/portalfiles/portal/416254222/UNIFICO_MAVROGEORGIS_DOA23122023_AFV_CC_BY.pdf)).
 BPF's ISA is standardized but has optional conformance groups/endian-dependent
 encoding ([IETF RFC 9669, 2024, §§2–3](https://datatracker.ietf.org/doc/html/rfc9669)).
 CO-RE relocates accesses across layouts, not live kernel state
@@ -1101,6 +1109,10 @@ already exists.
 **Needs.** Target-supported stock JIT/context/instruction groups, compatible
 layouts/ABI or target recompilation, endian/word-size and source memory-model
 preservation, and target-specific KOperations/assembly proofs. Admission and
+layout compatibility do not establish compatibility of compiled constants:
+arm64 Linux supports 4/16/64 KiB page configurations
+([Linux v6.12 Kconfig, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/arch/arm64/Kconfig)).
+Recompile target-dependent paths when their assumptions differ. Admission and
 native-code correctness are separate: Jitterbug's modeled checks found **16
 previously unknown bugs in five JITs**, not a proof of every current JIT
 ([OSDI 2020](https://www.usenix.org/system/files/osdi20-nelson.pdf)).
@@ -1108,7 +1120,11 @@ Cross-ISA offloading also requires memory/coherence/interrupt facilities and
 execution-state handoff; bytecode reuse supplies none of these automatically.
 
 **Benefit.** Reuse lowerings/component logic; quantify effort rather than promise
-a speedup. SVA-Safe's 64k pipe benchmark reduced bandwidth **66.5%** from
+a speedup. UNIFICO reported **<6% average execution-time overhead / about 10%
+binary-size overhead** on compute-intensive NAS benchmarks. These are compiler
+representation costs, not end-to-end migration latency or kernel-component costs
+([CC 2024, §§1, 6](https://www.pure.ed.ac.uk/ws/portalfiles/portal/416254222/UNIFICO_MAVROGEORGIS_DOA23122023_AFV_CC_BY.pdf)).
+SVA-Safe's 64k pipe benchmark reduced bandwidth **66.5%** from
 **574 MB/s native**, while its raw pipe syscall latency increased **280%**
 from **7.25 µs**, on an 800 MHz Pentium III/Linux 2.4.22. These are total costs
 against native, not isolated safety-check overhead. The tested kernel omitted
@@ -1133,7 +1149,11 @@ Report source reuse, target recompilation and byte-identical object reuse as
 separate results. The latter requires compatible actual representations/context
 contracts and execution of that object on both targets. Include cold/reused
 load/admission and stock-JIT preparation cost, target-specific dependencies and
-per-target native performance ratios. Separate generic compiler/lowering work
+per-target native performance ratios. On supported arm64 KVM configurations,
+vary page size and exercise transfers crossing page boundaries and capacity
+changes against each configuration's native oracle. Report page and byte units;
+equal BTF alone cannot justify reusing code with a different compiled page size.
+Separate generic compiler/lowering work
 from architecture-dependent assembly/KOperation work; record excluded or
 unadmitted closures rather than treating a bootable subset as complete coverage.
 Host cross-build/software-emulated boot is diagnostic. Two separate kernels do
