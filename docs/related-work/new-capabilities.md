@@ -395,12 +395,18 @@ TCP BPF enforces an interface field whitelist, not independently inferred author
 for each original Linux function ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
 WIT inferred writable objects with field-insensitive analysis/runtime checks
 ([IEEE S&P 2008](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf));
-LXFI enforced annotated object/call capabilities
-([SOSP 2011](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf));
+BGI enforced byte/field permissions in a shared heap through instrumented stores
+and trusted wrappers that grant/revoke/check rights
+([SOSP 2009, §§4, 6.3](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BGI-SOSP.pdf)).
+LXFI enforced annotated object/call capabilities. Its e1000 driver wrote **5 of
+51 `sk_buff` fields** but received whole-object write rights; narrower APIs were
+recommended. Annotation mistakes preserved the mistaken policy
+([SOSP 2011, §§2.2, 6](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf));
 KSplit derived shared-field interfaces with manual ambiguity handling
 ([OSDI 2022](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)).
 The proposed delta is **fixed original-function field authority, automatically derived
-and enforced by stock admission**, independent of grouping.
+and enforced by stock admission**, independent of grouping. Shared-heap field
+protection and mediated kernel-call authority already have precedents.
 
 **Needs.** A verifier-recognizable representation for live aliased objects; write-set/
 BTF annotations enforce nothing by themselves. This remains open in
@@ -408,23 +414,39 @@ BTF annotations enforce nothing by themselves. This remains open in
 preserve provenance through inlining/fusion and packed/union/RMW accesses.
 Static BPF calls carry caller argument register states, so a call boundary alone does
 not narrow field authority ([Linux 6.12 verifier source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/verifier.c)).
-Direct-store confinement does not establish callee-mediated delegation, instance
-isolation or permitted-value correctness.
+Separate direct-store authority from permitted delegation through exports;
+neither establishes instance isolation or permitted-value correctness.
 
 **Benefit.** Restrict writes without dynamic permission tests; near-zero incremental
 cost is unmeasured. WIT's nine SPEC CPU2000 cases cost **10% mean/25% maximum** on
 Windows/Phoenix ([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
+BGI's cached FAT PostMark test (10,000 files/one million transactions) increased
+kernel CPU time **10.01%** and reduced throughput **12.31%** on Vista Enterprise
+SP1/2.66 GHz Core2 Duo/4 GB, without recovery support
+([SOSP 2009, §8, Table 5](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BGI-SOSP.pdf)).
+LXFI's Linux 2.6.36 single-core e1000 TCP tests kept throughput near stock while
+CPU utilization rose **13→48% TX / 29→64% RX** on a 3.2 GHz i3-550/6 GB
+over switched Gigabit Ethernet
+([SOSP 2011, §§7–8.4, Figure 12](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
 BULKHEAD's native page-granular PKS isolation averaged **2.44% Phoronix overhead** on
 Linux 6.1/i7-12700H: 160 modules, **18.46 active compartments on average**
 ([NDSS 2025, §VII-B](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
-Neither scope predicts static per-function field cost.
+These scopes predict no static per-function field cost; saturated throughput
+alone can conceal substantial enforcement cost.
 
 **Demonstration.** Give two pipe functions disjoint fields in one live allocation.
-A's in-bounds store to B's field must fail stock admission while B's permitted store
-works. Exercise aliases, bulk stores, subprograms and inlining/regrouping. OOB rejection,
-whole-object read-only access or compiler refusal is insufficient. Test delegated writes
-and legal-but-wrong values separately. Measure added instructions/cycles/memory/admission
-against identical BPF lowering; lack of dynamic checks does not prove zero overhead.
+A's in-bounds store to B's field must fail stock admission while B's permitted
+store works. Submit a compiled replacement and a store-offset bytecode mutant
+as negative admission controls under unchanged original rights, keeping the
+original type and whole-object bounds valid.
+If stock admission accepts the mutant, report failed field confinement even if
+the compiler refuses the corresponding source. Exercise aliases, bulk stores,
+subprograms and inlining/regrouping. OOB/read-only-object rejection is insufficient.
+A valid typed call from A to B must retain B's own store authority without granting
+A direct-store rights; measure broader delegation claims separately. Include
+legal-but-wrong values. Report instructions/cycles/memory/admission and unsaturated
+workload CPU/tail latency against identical BPF lowering; zero overhead requires
+measurement.
 
 ## 5. Per-application debloating: load only needed functions
 
