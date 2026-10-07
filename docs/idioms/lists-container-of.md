@@ -4,7 +4,13 @@
 
 Carry the source relation between an enclosing object `T` and its member
 at constant offset `o`. For member pointer `m`, preserve the original
-address `(char *)m - o`. A compatible read can use the stock
+address `(char *)m - o`. When a complete compiled caller constructs `T`,
+retain its region capability through member borrows and direct BPF calls.
+The stock verifier then follows accesses before the member while they remain
+inside that actual enclosing region; no cast is needed. BTF validates the
+embedding, while construction supplies extent and lifetime.
+
+For other compatible reads, a possible contract is the stock
 `bpf_rdonly_cast` contract: an untrusted BTF-typed read pointer, not a
 reference or write authority. The compiler must already prove the live
 enclosing allocation through a constructor, typed argument or owner export.
@@ -66,7 +72,8 @@ conversion.
 `pid_delete_dentry` and `memfd_check_seals_mmap` need complete closures and
 owner-created enclosing objects. The latter's mutable `vm_flags_t *` output
 requires separate extent/write authority; an enclosing read cast cannot
-supply it. No paired container closure proof exists yet.
+supply it. Those two enclosing-read candidates have no paired container
+closure proof yet.
 [Evidence](../../experiments/v-verifier/STATUS.md).
 
 The [first source-closure test](../../experiments/v-verifier/TYPE-CLOSURE-LISTS.md)
@@ -74,5 +81,15 @@ admits and executes both predicate functions: **2 admitted / 2 running,
 768 cases / zero differences** against their original native source bodies
 in a separate four-vCPU guest. Their complete source closures contain no
 external dependencies. Fixture scope and failed controls are explicit in
-the report. Traversal, container conversion and concurrent MM lifetime
-remain unproven; these two predicates authorize no broad rollout.
+the report. These predicates prove neither traversal nor container-of.
+
+The [container callback test](../../experiments/v-verifier/TYPE-CLOSURE-CONTAINERS.md)
+executes `free_vmap_area_rb_augment_cb_rotate` and
+`__anon_vma_interval_tree_augment_rotate`: **2 admitted / 2 running,
+2,048 cases and full-width post-states / zero differences**. Their original
+-16/-32 byte enclosing conversions remain, with whole objects and child
+borrows supplied by complete compiled callers. Both original bodies also
+pass admission on the canonical image. This proves the known-region,
+private-metadata subset. General BTF-only casts, traversal, shared-object
+lifetime and concurrent MM reclamation remain unproven; no broad rollout
+is authorized.

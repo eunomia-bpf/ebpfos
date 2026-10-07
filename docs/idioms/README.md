@@ -30,14 +30,15 @@ subsets separately from open stock-verifier representations.
 
 | Idiom | Design written | Completed closure pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
-| Scalar writes to private bounded storage | Yes | `bprm_stack_limits`, `vm_stat_account` | 2 | 2 |
+| Scalar/array/buffer writes to private bounded storage | Yes | `bprm_stack_limits`, `vm_stat_account`, `chacha_permute`, `chacha_block_generic` | 4 | 4 |
 | Locks/IRQ-saving/mutexes | Draft, producer/context mapping unresolved | None | 0 | 0 |
 | Allocation/free and ownership transfer | Draft, owned producer/slots unresolved | None | 0 | 0 |
 | Reference counts | Draft, compiled ownership contract unresolved | None | 0 | 0 |
 
-Write pilots compare 1,024 cases in separate four-vCPU KVM guests; they do
+Write pilots compare 2,048 distinct cases in separate four-vCPU KVM guests; they do
 not establish general shared-object authority, type migration or switching.
 [Evidence](../../experiments/u-imports/WRITE-CLOSURES.md).
+[Full buffer closure](../../experiments/u-imports/BUFFER-CLOSURES.md).
 
 ## Common pointer contract
 
@@ -84,7 +85,12 @@ All six type designs are written in end-state form. The
 [list-predicate closure test](../../experiments/v-verifier/TYPE-CLOSURE-LISTS.md)
 executes `is_mergeable_anon_vma` and `reusable_anon_vma`: **2 admitted / 2
 running, 768 paired cases, zero differences**. It covers list predicates;
-traversal and container conversions are still unproven. The
+traversal remains unproven. The
+[container callback test](../../experiments/v-verifier/TYPE-CLOSURE-CONTAINERS.md)
+executes two real augmentation callbacks: **2 admitted / 2 running,
+2,048 cases and post-states, zero differences**. It proves enclosing views
+when complete compiled callers retain the original region capability;
+general BTF-only casts and shared-object lifetime remain open. The
 [integer-union closure test](../../experiments/v-verifier/TYPE-CLOSURE-UNIONS.md)
 executes `can_vma_merge_left/right`, including their shared source callee:
 **2 admitted / 2 running, 2,048 paired cases, zero differences**. Pointer

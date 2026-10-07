@@ -47,10 +47,9 @@ reader. `can_vma_merge_left`/`can_vma_merge_right` are the integer-union
 pilots reported below, with actual fields and complete helper closures.
 Containing a union/bitfield that a function never reads does not count.
 
-`free_vmap_area_rb_augment_cb_rotate` and `free_tail_page_prepare` remain
-larger union/container candidates with additional effects. Compare bytes,
-identities and state with the separate native oracle. Neither larger
-candidate has a paired closure proof yet.
+`free_tail_page_prepare` remains a larger union/container candidate with
+additional effects. Compare bytes, identities and state with the separate
+native oracle. It has no paired closure proof yet.
 [Status](../../experiments/v-verifier/STATUS.md).
 
 The [integer-union closure test](../../experiments/v-verifier/TYPE-CLOSURE-UNIONS.md)
@@ -61,4 +60,8 @@ writes the integer alternative and the original bodies read its flag-struct
 view, preserving all storage bits. It supplies private live objects through
 direct calls; it requires no additional type rule. This proves the tested
 integer-storage subset. Pointer-union provenance and bitfields remain
-unproven by paired closure tests.
+unproven by paired closure tests. The
+[container callback pilot](../../experiments/v-verifier/TYPE-CLOSURE-CONTAINERS.md)
+also preserves `vmap_area`'s active integer aggregate union through reads
+and writes, with full-width state comparison; it does not decode its pointer
+alternative.

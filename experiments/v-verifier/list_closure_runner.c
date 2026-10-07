@@ -6,13 +6,15 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-struct request { unsigned int function, seed; };
+struct request { unsigned int function, seed; unsigned long long state[40]; };
 static char log_buffer[4 * 1024 * 1024];
 int main(int argc, char **argv) {
-  const char *entry = argc == 4 ? argv[1] : "list_closure_driver";
+  const char *entry = argc >= 4 ? argv[1] : "list_closure_driver";
   unsigned int cases[2] = {256, 512};
-  if (argc != 1 && argc != 4) return 2;
-  if (argc == 4) {
+  if (argc != 1 && argc != 4 && argc != 5) return 2;
+  int state = argc == 5 && !strcmp(argv[4], "--state");
+  if (argc == 5 && !state) return 2;
+  if (argc >= 4) {
     cases[0] = strtoul(argv[2], NULL, 10);
     cases[1] = strtoul(argv[3], NULL, 10);
   }
@@ -38,13 +40,19 @@ int main(int argc, char **argv) {
     info.jited_prog_len, info.nr_jited_func_lens);
   for (unsigned int function = 0; function < 2; ++function)
     for (unsigned int seed = 0; seed < cases[function]; ++seed) {
-      struct request request = {function, seed};
+      struct request request = {.function = function, .seed = seed};
       LIBBPF_OPTS(bpf_test_run_opts, run,
-        .ctx_in = &request, .ctx_size_in = sizeof(request));
+        .ctx_in = &request, .ctx_size_in = state ? sizeof(request) : 8);
       int error = bpf_prog_test_run_opts(fd, &run);
       if (error) { printf("CLOSURE_RUN_ERROR function=%u seed=%u status=%d errno=%d\n",
         function, seed, error, errno); return 1; }
       printf("CASE %u %u %u\n", function, seed, run.retval);
+      if (state) {
+        printf("STATE %u %u", function, seed);
+        for (unsigned int word = 0; word < 40; ++word)
+          printf(" %016llx", request.state[word]);
+        putchar('\n');
+      }
     }
   bpf_object__close(object);
   printf("CLOSURE_EXECUTED functions=2 cases=%u\n", cases[0] + cases[1]);

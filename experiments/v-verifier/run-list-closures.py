@@ -14,13 +14,55 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
+def compare_runs(native, bpf, roots, cases, require_state=False):
+    native_cases = [line for line in native if line.startswith("CASE ")]
+    native_states = [line for line in native if line.startswith("STATE ")]
+    if len(native_cases) != sum(cases) or bpf != native:
+        raise RuntimeError("closure differential mismatch or missing cases")
+    per_function = []
+    expected_inputs = {(function, seed) for function, count in enumerate(cases)
+                       for seed in range(count)}
+    inputs = [(int(line.split()[1]), int(line.split()[2])) for line in native_cases]
+    if len(set(inputs)) != len(inputs) or set(inputs) != expected_inputs:
+        raise RuntimeError("missing or duplicate fixture input")
+    if require_state:
+        state_inputs = []
+        for line in native_states:
+            row = line.split()
+            if len(row) != 43:
+                raise RuntimeError("incomplete container post-state")
+            state_inputs.append((int(row[1]), int(row[2])))
+            for word in row[3:]:
+                if len(word) != 16 or not 0 <= int(word, 16) <= 0xffffffffffffffff:
+                    raise RuntimeError("invalid full-width state word")
+        if (len(set(state_inputs)) != len(state_inputs) or
+                set(state_inputs) != expected_inputs):
+            raise RuntimeError("missing or duplicate container post-state")
+    for index, name in enumerate(roots):
+        rows = [line.split() for line in native_cases if int(line.split()[1]) == index]
+        outcome = {"function": name, "cases": len(rows), "differences": 0,
+                   "admitted": True, "running": True}
+        if require_state:
+            outcome.update({"result_kind": "post_state", "state_rows": len(rows)})
+        else:
+            outcome["true_results"] = sum(int(row[3]) != 0 for row in rows)
+        per_function.append(outcome)
+    summary = {"functions": roots, "compiled": len(roots), "admitted": len(roots),
+        "running": len(roots), "cases": sum(cases), "differences": 0,
+        "external_source_dependencies": 0, "classes_a_b_c": [0, 0, 0]}
+    if require_state:
+        summary.update({"state_rows": len(native_states), "state_words_per_row": 40,
+                        "state_differences": 0})
+    return per_function, summary
+
+
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--canonical", type=Path, required=True)
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers"), default="lists")
     parser.add_argument("--retain-members", action="store_true",
                         help="Preserve named source members for BTF body accounting")
     parser.add_argument("--image", type=Path,
@@ -35,9 +77,15 @@ def main():
     if args.fixture == "lists":
         roots = ["is_mergeable_anon_vma", "reusable_anon_vma"]
         driver, entry, cases = "list_closure_driver.c", "list_closure_driver", [256, 512]
-    else:
+    elif args.fixture == "flags":
         roots = ["can_vma_merge_left", "can_vma_merge_right"]
         driver, entry, cases = "flags_closure_driver.c", "flags_closure_driver", [1024, 1024]
+    else:
+        roots = ["free_vmap_area_rb_augment_cb_rotate", "__anon_vma_interval_tree_augment_rotate"]
+        driver, entry, cases = "container_closure_driver.c", "container_closure_driver", [1024, 1024]
+    types = (["vm_area_struct", "vmap_area", "anon_vma_chain"]
+             if args.fixture == "containers" else
+             ["vm_area_struct", "vma_merge_struct", "anon_vma", "file"])
 
     def command(label, argv, success=0):
         argv = [str(value) for value in argv]
@@ -74,8 +122,7 @@ def main():
         *( ["--retain-members"] if args.retain_members else [] ),
         "--out", build / "closure.bc", "--graph",
         run / "source-closure.tsv", "--btf", canonical / "vmlinux", "--header",
-        build / "types.h", "--type", "vm_area_struct", "--type", "vma_merge_struct",
-        "--type", "anon_vma", "--type", "file"])
+        build / "types.h", *(value for name in types for value in ("--type", name))])
     command("lower-mc", ["opt-18", "-load-pass-plugin", build / "closure_asm.so",
         "-passes=v-closure-asm,verify", build / "closure.bc", "-o",
         build / "closure-bpf.bc"])
@@ -134,6 +181,8 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
+        if mode == "bpf" and args.fixture == "containers":
+            invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
@@ -197,25 +246,14 @@ while true; do /bin/busybox sleep 60; done
             (run / "stock-verifier.log").write_bytes(gzip.decompress(base64.b64decode(encoded)))
         if "V_CPUS=4" not in output or "V_CLOSURE_RC=0" not in output:
             raise RuntimeError(f"{mode} guest did not complete successfully")
-        return [line.strip() for line in output.splitlines() if line.startswith("CASE ")]
+        return [line.strip() for line in output.splitlines()
+                if line.startswith(("CASE ", "STATE "))]
 
     native = guest("native")
     bpf = guest("bpf")
-    if len(native) != sum(cases) or bpf != native:
-        raise RuntimeError("closure differential mismatch or missing cases")
-    per_function = []
-    for index, name in enumerate(roots):
-        rows = [line.split() for line in native if int(line.split()[1]) == index]
-        if sorted(int(row[2]) for row in rows) != list(range(cases[index])):
-            raise RuntimeError("missing or duplicate fixture input")
-        per_function.append({"function": name, "cases": len(rows),
-            "true_results": sum(int(row[3]) != 0 for row in rows),
-            "differences": 0, "admitted": True, "running": True})
+    per_function, summary = compare_runs(native, bpf, roots, cases,
+                                        args.fixture == "containers")
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
-    summary = {"functions": roots,
-        "compiled": 2, "admitted": 2, "running": 2, "cases": sum(cases),
-        "differences": 0, "external_source_dependencies": 0,
-        "classes_a_b_c": [0, 0, 0]}
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)
     shutil.rmtree(build / "rootfs")

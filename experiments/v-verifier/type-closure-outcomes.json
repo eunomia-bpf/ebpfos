@@ -81,6 +81,53 @@
         "is_mergeable_anon_vma"
       ],
       "caller_context_restrictions": "Direct calls from the admitted eBPF fixture driver; private full-BTF-layout objects. Integer-union storage only, absent middle/copied-from VMAs and can_merge_left=false on the right. Shared anon-VMA source callee is retained as a direct BPF subprogram. Pointer unions, bitfields and concurrent MM lifetime are outside coverage."
+    },
+    {
+      "compiled_source_functions": [
+        "__anon_vma_interval_tree_augment_rotate",
+        "free_vmap_area_rb_augment_cb_rotate"
+      ],
+      "admitted_source_functions": [
+        "__anon_vma_interval_tree_augment_rotate",
+        "free_vmap_area_rb_augment_cb_rotate"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "container_closure_driver",
+      "verified_program_functions": [
+        "__anon_vma_interval_tree_augment_rotate",
+        "avc_fixture",
+        "container_closure_driver",
+        "free_vmap_area_rb_augment_cb_rotate",
+        "vmap_fixture"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 2048,
+      "paired_cases_per_function_index": {
+        "0": 1024,
+        "1": 1024
+      },
+      "differences": 0,
+      "source_evidence": "results/v-container-source-closures-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-container-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "report": "experiments/v-verifier/TYPE-CLOSURE-CONTAINERS.md",
+      "running_source_functions": [
+        "__anon_vma_interval_tree_augment_rotate",
+        "free_vmap_area_rb_augment_cb_rotate"
+      ],
+      "vcpus": 4,
+      "native_oracle": "Original Linux x86 source closure with identical fixtures, run as a process in a separate four-vCPU Linux KVM guest.",
+      "caller_context_restrictions": "Direct calls from admitted fixture constructors, full enclosing stack allocations and readonly VMA profiles. Tree metadata callbacks only; parent/color topology, live MM allocation/ownership, traversal, concurrent reclamation and arbitrary BTF-only pointer entries remain outside coverage.",
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "pointer_identity_failures": 0
     }
   ]
 }

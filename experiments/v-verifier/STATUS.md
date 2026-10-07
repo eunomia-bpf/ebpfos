@@ -1,5 +1,40 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: complete container callback closures (2026-10-07)
+
+`free_vmap_area_rb_augment_cb_rotate` and
+`__anon_vma_interval_tree_augment_rotate` retain their original -16/-32
+byte container-of conversions through complete compiled fixture callers:
+**2 accepted / 2 running**, **2,048 cases and 40-word post-states / zero
+differences** against original Linux source bodies in a separate four-vCPU
+native guest. Every scalar word keeps all 64 bits; pointer identities remain
+unchanged. The old/new aggregates differ in 244/334 respective cases.
+
+The exact object also loads on the canonical four-vCPU image. Both source
+bodies occur in the admitted program's five BTF subprogram records; M2's
+evidence join passes. No native function/object is imported, no verifier
+rule or limit changes, and no source branch or callee is cut. The form
+retains the constructor's actual enclosing region, offset and lifetime;
+it does not create trust from BTF alone. [Report](TYPE-CLOSURE-CONTAINERS.md),
+[outcomes for M2](type-closure-outcomes.json).
+
+| Type idiom | Design written | Completed source-closure pilots | Admitted | Running |
+| --- | --- | --- | ---: | ---: |
+| Lists/container-of | Yes | Two anon-VMA predicates; vmap/anon-tree rotate callbacks | 4 | 4 |
+| Per-CPU | Yes | None completed | 0 | 0 |
+| RCU | Yes | None completed | 0 | 0 |
+| User copies | Yes | None completed | 0 | 0 |
+| Tagged pointers | Yes | None completed | 0 | 0 |
+| Unions/bitfields | Yes | `can_vma_merge_left/right` (integer storage) | 2 | 2 |
+
+General shared-object lifetime, BTF-only casts, tree traversal, pointer
+unions and bitfields remain open. These fixtures prove memory-only metadata
+callbacks, not an MM owner or live subsystem. Only the known-region subset
+is demonstrated; broad rollout remains stopped.
+
+**End counts: six distinct compiled / accepted / running roots; classes
+(a)/(b)/(c) 0/0/0; 4,864 distinct paired cases / zero differences.**
+
 ## Canonical admission and retained source bodies (2026-10-07)
 
 The integer-union pilot now retains its shared anon-VMA callee as a direct
