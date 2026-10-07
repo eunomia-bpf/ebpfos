@@ -1,8 +1,38 @@
 # Kernel field and global writes
 
-Status: fifty scoped private write/descriptor/consumer source bodies pass,
+Status: fifty-two scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
+
+## Flexible bitmap tail and accounting closure
+
+The complete original `pcpu_chunk_populated` and `pcpu_chunk_depopulated`
+call the compiled `__bitmap_set`/`__bitmap_clear` exports, then update two
+chunk members and two source globals. C++ linking retains the original global
+definitions and initializers; BTF/source analysis declares the unchanged
+four-byte member stores, eight/four-byte global stores and symbolic bitmap
+stores. No declaration infers the allocation size of the zero-length tail.
+The compiled caller owns the actual extended allocation; the stock verifier
+checks the bitmap access against its available storage through both calls.
+No page allocator, native import, synchronization service or accessor is added.
+
+The pilot owns a 128-byte source-layout chunk in 160 bytes of storage, with
+the source bitmap beginning at byte120. Four words fit, including the source
+layout's trailing padding; all 160 bytes, guards and intermediate/final
+counters are observed. Initial population counts agree with the initial
+zero/all-one bitmap. Populate/depopulate and the inverse order restore both
+the bitmap and the counters; isolated chunks leave the global empty-page
+counter unchanged. All four bodies are loaded FUNC BTF records and pass a
+fresh canonical stock load. Separate four-vCPU KVM arms match 1,024 pairs.
+[Result](../../experiments/u-imports/POPULATION-CLOSURES.md).
+
+This is bookkeeping in a private, unreserved, single-caller context. The
+source reserved-chunk comparison remains, but the fixture retains the NULL
+initializer and does not exercise equality. Page population/depopulation,
+real chunk construction, lock ownership, concurrent global accounting and
+shared field authority remain open. Source lockdep assertions are absent in
+the configured IR; that absence proves no held lock. The source memory and
+guards are real fixture storage, not a per-call copy or staged writeback.
 
 ## Verifier-native form
 

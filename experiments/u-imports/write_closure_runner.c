@@ -48,7 +48,11 @@ int main(int argc, char **argv) {
   struct bpf_map *map,*answer_map=NULL;
   bpf_object__for_each_map(map,object)
     if (strstr(bpf_map__name(map),".answer")) answer_map=map;
-  if (!program || !answer_map || bpf_map__value_size(answer_map)!=sizeof(struct answer)) return 1;
+  if (!program || !answer_map || bpf_map__value_size(answer_map)!=sizeof(struct answer)) {
+    fprintf(stderr,"WRITE_OUTPUT_LAYOUT program=%d map=%d actual=%u expected=%zu\n",
+        !!program,!!answer_map,answer_map?bpf_map__value_size(answer_map):0,sizeof(struct answer));
+    return 1;
+  }
   int fd=bpf_program__fd(program);
   struct bpf_prog_info info={}; unsigned int size=sizeof(info);
   if (bpf_obj_get_info_by_fd(fd,&info,&size)) return 1;
