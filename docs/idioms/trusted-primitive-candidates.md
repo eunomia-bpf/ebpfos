@@ -805,31 +805,6 @@ For an unproven RCU load: the typed reader entry of the RCU section, whose
 validity window must be stated for this particular load rather than inferred
 from a nearby RCU call.
 
-## Index
-
-| Section | Operation | Global invariant (source) | Cohort exposure |
-| --- | --- | --- | --- |
-| Per-CPU instance addressing | `%gs` operand, `this_cpu_ptr`, `per_cpu_ptr` | `__per_cpu_offset`/GS base selects this CPU's instance | 1,121 explicit `%gs`; 116 `__per_cpu_offset` |
-| RCU dereference and grace periods | `rcu_dereference`, `rcu_read_lock/unlock`, `call_rcu`, `synchronize_rcu` | read side = non-preemptible region; grace period waits for all CPUs | 69 roots at `rcupdate.h:110`; 616 `call_rcu` reach |
-| Page frame and address conversions | `__pfn_to_page`, `page_to_pfn`, `__pa`, `__va`, `page_address` | vmemmap array + direct-map-address class | inlined in `handle_mm_fault`, `copy_page_range`, … |
-| Page/folio refcount and compound recovery | `folio_get/put`, `_compound_head` | live mem_map head; allocator-maintained `compound_info` | 15 roots at `mm.h:2128`; 23 at `page-flags.h:231` |
-| Object refcounts and destruction | `refcount_t`, `kref`, `dput`, `fput`, `put_pid` | ownership; destructor typing | `dput` 24, `fput` 24 direct callers |
-| List/tree link recovery | `container_of`, `list_entry`, `rb_entry` | node embedded in a live object of the right type | 205 inlined GEP sites |
-| Linkage maintenance | `list_add/del`, `rb_insert_color`, `rb_erase` | membership in the collection | `rb_insert_color`/`rb_erase` 510 roots each |
-| Typed allocation and free | `kmalloc`, `kmem_cache_alloc/free`, `kfree`, `alloc_pages` | allocator-side extent/type/order | 498 roots; 67 roots with sinks |
-| vmalloc/vmap | `__vmalloc_node_range`, `is_vmalloc_addr`, `vmalloc_to_page` | separate virtual space + page-table backing | `__vmalloc_node_noprof` 79 roots |
-| User copies | `get_user/put_user`, `copy_user_generic`, `access_ok` | `< TASK_SIZE` + exception-table fixup + SMAP | 16 roots at `uaccess_64.h:126`; `_copy_from_user` 14 |
-| Tagged/encoded pointers | `encode_page`, `folio_test_anon` | alignment frees the flag bits | `mm_types.h:257` 3, `:262` 3 |
-| Interrupt state | `local_irq_save/restore`, `_raw_spin_lock_irq` | EFLAGS.IF depth; nested save/restore dominance | 206 irqflags sites; 206 lock_interrupt_state |
-| Preemption, barriers, atomics | `preempt_disable`, `smp_mb`, locked RMW, `test_bit` | per-CPU count; cross-CPU ordering | `__preempt_count` 433 writes |
-| Sequenced global state | `read_seqcount_begin/retry`, `mount_lock`, `or_softirq_pending`, `set_irq_regs` | published sequence + retry; per-CPU bitmask under local IRQ-off | `mount_lock` 3 roots; `timekeeper_data` 41 writes |
-| Lazy TLB / FPU ownership | `kthread_use_mm`, `fpregs_activate`, `fpregs_state_valid` | per-CPU owner word paired with a task field; switch path is sole writer | 7 cohort writes to `fpu_fpregs_owner_ctx` |
-| Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | compiled: target set of `T.f` from stores + effect ledger; single member → direct call | 211 sites in 138 roots; lane SC 374 keys / 602 sites |
-| Unbounded loops | `cmpxchg` retry, `read_seqretry`, `find_next_bit`, `bit_spin_lock` | termination: the competing writer/bit eventually releases | 552 sites in 264 roots |
-| Unproven RCU loads | `READ_ONCE` pointer loads flagged with RCU evidence | the read-side validity window for this load | 119 sites in 51 roots |
-| Allocation escape | fresh allocation stored only into an unresolved field | typed allocation entry travels with the stored field | 102 sites in 28 roots |
-| Interior pointer traversal | projections through `list_head`, `vm_area_struct`, folio/zone encodings | `container_of`/linkage recovery; read-side window if RCU-published | 1,168 sites in 176 roots |
-
 ## Allocation escape and interior pointer traversal
 
 ### Invariant
@@ -865,6 +840,31 @@ is RCU-published); the escape class needs the allocation entry to travel with
 the stored field rather than dying at the function boundary. Both are listed
 here because the census classes exist and must be accounted for, not because
 they need a distinct primitive.
+
+## Index
+
+| Section | Operation | Global invariant (source) | Cohort exposure |
+| --- | --- | --- | --- |
+| Per-CPU instance addressing | `%gs` operand, `this_cpu_ptr`, `per_cpu_ptr` | `__per_cpu_offset`/GS base selects this CPU's instance | 1,121 explicit `%gs`; 116 `__per_cpu_offset` |
+| RCU dereference and grace periods | `rcu_dereference`, `rcu_read_lock/unlock`, `call_rcu`, `synchronize_rcu` | read side = non-preemptible region; grace period waits for all CPUs | 69 roots at `rcupdate.h:110`; 616 `call_rcu` reach |
+| Page frame and address conversions | `__pfn_to_page`, `page_to_pfn`, `__pa`, `__va`, `page_address` | vmemmap array + direct-map-address class | inlined in `handle_mm_fault`, `copy_page_range`, … |
+| Page/folio refcount and compound recovery | `folio_get/put`, `_compound_head` | live mem_map head; allocator-maintained `compound_info` | 15 roots at `mm.h:2128`; 23 at `page-flags.h:231` |
+| Object refcounts and destruction | `refcount_t`, `kref`, `dput`, `fput`, `put_pid` | ownership; destructor typing | `dput` 24, `fput` 24 direct callers |
+| List/tree link recovery | `container_of`, `list_entry`, `rb_entry` | node embedded in a live object of the right type | 205 inlined GEP sites |
+| Linkage maintenance | `list_add/del`, `rb_insert_color`, `rb_erase` | membership in the collection | `rb_insert_color`/`rb_erase` 510 roots each |
+| Typed allocation and free | `kmalloc`, `kmem_cache_alloc/free`, `kfree`, `alloc_pages` | allocator-side extent/type/order | 498 roots; 67 roots with sinks |
+| vmalloc/vmap | `__vmalloc_node_range`, `is_vmalloc_addr`, `vmalloc_to_page` | separate virtual space + page-table backing | `__vmalloc_node_noprof` 79 roots |
+| User copies | `get_user/put_user`, `copy_user_generic`, `access_ok` | `< TASK_SIZE` + exception-table fixup + SMAP | 16 roots at `uaccess_64.h:126`; `_copy_from_user` 14 |
+| Tagged/encoded pointers | `encode_page`, `folio_test_anon` | alignment frees the flag bits | `mm_types.h:257` 3, `:262` 3 |
+| Interrupt state | `local_irq_save/restore`, `_raw_spin_lock_irq` | EFLAGS.IF depth; nested save/restore dominance | 206 irqflags sites; 206 lock_interrupt_state |
+| Preemption, barriers, atomics | `preempt_disable`, `smp_mb`, locked RMW, `test_bit` | per-CPU count; cross-CPU ordering | `__preempt_count` 433 writes |
+| Sequenced global state | `read_seqcount_begin/retry`, `mount_lock`, `or_softirq_pending`, `set_irq_regs` | published sequence + retry; per-CPU bitmask under local IRQ-off | `mount_lock` 3 roots; `timekeeper_data` 41 writes |
+| Lazy TLB / FPU ownership | `kthread_use_mm`, `fpregs_activate`, `fpregs_state_valid` | per-CPU owner word paired with a task field; switch path is sole writer | 7 cohort writes to `fpu_fpregs_owner_ctx` |
+| Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | compiled: target set of `T.f` from stores + effect ledger; single member → direct call | 211 sites in 138 roots; lane SC 374 keys / 602 sites |
+| Unbounded loops | `cmpxchg` retry, `read_seqretry`, `find_next_bit`, `bit_spin_lock` | termination: the competing writer/bit eventually releases | 552 sites in 264 roots |
+| Unproven RCU loads | `READ_ONCE` pointer loads flagged with RCU evidence | the read-side validity window for this load | 119 sites in 51 roots |
+| Allocation escape | fresh allocation stored only into an unresolved field | typed allocation entry travels with the stored field | 102 sites in 28 roots |
+| Interior pointer traversal | projections through `list_head`, `vm_area_struct`, folio/zone encodings | `container_of`/linkage recovery; read-side window if RCU-published | 1,168 sites in 176 roots |
 
 ## Open / incomplete
 
