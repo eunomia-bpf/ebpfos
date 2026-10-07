@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: nineteen complete private write/descriptor source bodies pass; general shared-object
+Status: twenty-two complete private write/descriptor source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -32,13 +32,27 @@ byte and guards on 1,024 cases. All three complete bodies are stock admitted.
 This does not prove shared inode locking, object lifetime or ownership.
 The locking getter's separate closure is not admitted by this pilot.
 
+The file-mode pilot links `nonseekable_open`, `stream_open` and
+`shmem_file_open` unchanged into the owner of a private inode/file pair.
+The stock verifier follows the actual writable allocation into their original
+four-byte `f_mode` stores. Both operation orders, intermediate modes and the
+original large-file error path match across 1,024 separate native/eBPF KVM
+cases; every unrelated byte stays unchanged. All three complete bodies pass
+canonical stock admission. This does not establish live file lifetime,
+shared authority or valid arbitrary stream-file states.
+[Result](../../experiments/u-imports/FILE-MODE-CLOSURES.md).
+
 ## Compiler and compiled runtime
 
 The C++ [write analysis](../../tools/componentizer/idioms/write_contract.cpp)
 derives each function's scalar write set from LLVM stores and matching source
 BTF. It records argument, enclosing type, member, byte offset and width in
 `ebpfos.source.write.fields` and a build report. Layouts come from each
-function's exact BTF prototype, not a first matching record name. It refuses
+function's exact BTF prototype, not a first matching record name. Fixture
+declarations also select read-only argument layouts from exact prototypes;
+unused IR arguments do not override those accessed layouts. Conflicting used
+read/write layouts and ambiguous unknown prototypes still fail. These
+declarations replace no instructions and grant no pointer authority. It refuses
 ambiguous function names or conflicting accessed layouts, partial-field or
 unproved dynamic stores and general pointer publication. Complete default-address-space
 NULL stores, constant integer zero stores and zero memset spans may also cover
@@ -218,6 +232,9 @@ Arbitrary loop inputs and shared/escaping buffers remain unproven.
 | `bpf_dynptr_clone` / singleton | Original complete opaque descriptor copy or rejected-NULL clearing | 1 | 1 |
 | `bpf_dynptr_is_null` / singleton | Source public-view pointer-state query | 1 | 1 |
 | `bpf_dynptr_is_rdonly` / singleton | Source public-view flag query, including NULL behavior | 1 | 1 |
+| `nonseekable_open` / singleton | Original `file.f_mode` clear of seek/pread/pwrite bits | 1 | 1 |
+| `stream_open` / singleton | Original `file.f_mode` stream/atomic-position update | 1 | 1 |
+| `shmem_file_open` / singleton | Original `file.f_mode` direct-I/O bit, including error path | 1 | 1 |
 
 The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two

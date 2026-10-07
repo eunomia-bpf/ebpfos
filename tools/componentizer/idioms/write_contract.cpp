@@ -176,6 +176,7 @@ int main(int argc,char **argv) {
   PassBuilder builder;
   builder.registerFunctionAnalyses(analyses);
   std::map<std::string,std::set<unsigned>> accessedTypes;
+  std::map<std::string,std::set<unsigned>> parameterTypes;
   for (Function &function:*module) {
     if (function.isDeclaration()) continue;
     ++definitions;
@@ -193,6 +194,28 @@ int main(int argc,char **argv) {
     SmallVector<Metadata *,8> ranges;
     int id=AuditOnly || OracleABI?-1:unique(BTF_KIND_FUNC,function.getName().str());
     auto *signature=id>0?btf__type_by_id(image,btf__type_by_id(image,id)->type):nullptr;
+    // Read-only pointer arguments still need exact fixture layouts.
+    // Their source prototype selects a type; its name grants no permission.
+    if (signature && btf_is_func_proto(signature) &&
+        btf_vlen(signature)==function.arg_size()) {
+      for (unsigned index=0;index<function.arg_size();++index) {
+        auto *argument=function.getArg(index);
+        if (!argument->getType()->isPointerTy() || argument->use_empty()) continue;
+        auto *pointer=btf__type_by_id(image,strip(image,btf_params(signature)[index].type));
+        if (!pointer || !btf_is_ptr(pointer)) continue;
+        unsigned target=strip(image,pointer->type);
+        auto *record=btf__type_by_id(image,target);
+        if (!record || !btf_is_struct(record)) continue;
+        std::string name=btf__name_by_offset(image,record->name_off);
+        if (!name.empty()) parameterTypes[name].insert(target);
+        for (unsigned alias=pointer->type;alias!=target;) {
+          auto *type=btf__type_by_id(image,alias);
+          if (btf_is_typedef(type))
+            parameterTypes[btf__name_by_offset(image,type->name_off)].insert(alias);
+          alias=type->type;
+        }
+      }
+    }
     for (Instruction &instruction:instructions(function)) {
       if (auto *call=dyn_cast<CallBase>(&instruction)) {
         if (call->isInlineAsm()) {
@@ -361,15 +384,26 @@ int main(int argc,char **argv) {
       auto accessed=accessedTypes.find(name);
       int id;
       if (accessed==accessedTypes.end()) {
-        id=unique(BTF_KIND_STRUCT,name);
-        if (id<=0) id=unique(BTF_KIND_TYPEDEF,name);
-        if (id<=0) id=unique(BTF_KIND_ENUM,name);
-        if (id<=0) id=unique(BTF_KIND_ENUM64,name);
+        auto parameter=parameterTypes.find(name);
+        if (parameter!=parameterTypes.end()) {
+          if (parameter->second.size()!=1)
+            report_fatal_error(Twine("conflicting parameter BTF layouts: ")+name);
+          id=*parameter->second.begin();
+        } else {
+          id=unique(BTF_KIND_STRUCT,name);
+          if (id<=0) id=unique(BTF_KIND_TYPEDEF,name);
+          if (id<=0) id=unique(BTF_KIND_ENUM,name);
+          if (id<=0) id=unique(BTF_KIND_ENUM64,name);
+        }
       }
       else {
         if (accessed->second.size()!=1)
           report_fatal_error(Twine("conflicting accessed BTF layouts: ")+name);
         id=*accessed->second.begin();
+        if (auto parameter=parameterTypes.find(name);parameter!=parameterTypes.end())
+          for (unsigned other:parameter->second)
+            if (strip(image,other)!=strip(image,id))
+              report_fatal_error(Twine("conflicting parameter BTF layouts: ")+name);
       }
       if (id<=0 || btf_dump__dump_type(printer,id)) report_fatal_error("missing fixture type");
       auto size=btf__resolve_size(image,id);

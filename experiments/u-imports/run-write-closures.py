@@ -26,7 +26,7 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -42,6 +42,7 @@ def main():
     borrows = args.pilot == 'borrows'
     clone = args.pilot == 'clone'
     inodecounts = args.pilot == 'inodecounts'
+    filemodes = args.pilot == 'filemodes'
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
@@ -76,6 +77,10 @@ def main():
         functions=('inode_set_bytes','__inode_add_bytes','__inode_sub_bytes')
         types=('inode',)
         driver=HERE/'inode_count_closure_driver.c'
+    if filemodes:
+        functions=('nonseekable_open','stream_open','shmem_file_open')
+        types=('inode','file')
+        driver=HERE/'file_mode_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -170,6 +175,11 @@ def main():
             (function,field,width) for function in functions
             for field,width in (('i_blocks','8'),('i_bytes','2'))}
         assert all(r['atomic']=='0' and r['volatile']=='0' for r in writes)
+    elif filemodes:
+        assert len(writes)==3 and {(r['function'],r['type'],r['field'],r['bytes']) for r in writes}=={
+            (function,'file','f_mode','4') for function in functions}
+        assert all(r['argument']=='1' and r['atomic']=='0' and r['volatile']=='0' and
+            r['pointer_clear']=='0' and r['pointer_argument']=='-1' for r in writes)
     elif minmax:
         fields=[r for r in writes if r['type']=='minmax']
         assert {r['function'] for r in fields}==set(functions)

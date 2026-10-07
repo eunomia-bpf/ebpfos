@@ -290,6 +290,41 @@ def main():
         assert 'asm sideeffect "pause"' in output and 'store i64' in output
         assert len((build/'fields.tsv').read_text().splitlines())==1
         print('oracle_original_instruction PASS',flush=True)
+        # Read-only arguments select their exact prototype's layout too.
+        # Unused parameters do not override an accessed layout.
+        # A write in another function cannot silently choose a conflicting tag.
+        root=Path(__file__).resolve().parents[3]
+        subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror','-I',root/'kernel/tools/lib',
+            root/'tools/componentizer/idioms/test_write_fixture_types.c',
+            root/'.build/libbpf-syscall-probe/build/libbpf.a','-lelf','-lz','-lzstd',
+            '-o',build/'fixture-types'],check=True)
+        subprocess.run([build/'fixture-types',build/'duplicate.btf'],check=True)
+        reader='define void @read(ptr %r) { %p=getelementptr i8,ptr %r,i64 8\n'
+        reader+=' %v=load volatile i64,ptr %p,align 8\n ret void\n}\n'
+        for name,ir,kind,error in (
+            ('readonly_fixture',reader,'record',None),
+            ('unused_fixture',reader+'define void @unused(ptr %r) { ret void }','record',None),
+            ('typedef_fixture',reader.replace('@read','@alias_read'),'alias_record',None),
+            ('conflicting_read_fixture',reader+'define void @conflict(ptr %r) { %v=load volatile i64,ptr %r\nret void }',
+                'record','conflicting parameter BTF layouts'),
+            ('conflicting_write_fixture','define void @write(ptr %r) { store i64 7,ptr %r\nret void }\n'
+                +'define void @conflict(ptr %r) { %v=load volatile i64,ptr %r\nret void }','record','conflicting parameter BTF layouts'),
+            ('unknown_fixture','define void @unknown(ptr %r) { ret void }',
+                'record','ambiguous source BTF name')):
+            source=build/(name+'.ll');source.write_text(ir)
+            result=subprocess.run([args.tool.resolve(),'--input',source,'--out',build/'output.bc',
+                '--report',build/'fields.tsv','--btf',build/'duplicate.btf',
+                '--header',build/'types.h','--type',kind],capture_output=True,text=True)
+            if error:
+                assert result.returncode and error in result.stderr,(name,result)
+            else:
+                assert result.returncode==0,(name,result.stderr)
+                assert 'SOURCE_SIZE_'+kind+' = 16' in (build/'types.h').read_text()
+                assert len((build/'fields.tsv').read_text().splitlines())==1
+                after=subprocess.check_output(['llvm-dis-18',build/'output.bc','-o','-'],text=True)
+                assert 'bpf_rdonly_cast' not in after and 'llvm.' not in after
+                assert 'load volatile i64' in after
+            print(name,'PASS',flush=True)
 
 
 if __name__ == '__main__':
