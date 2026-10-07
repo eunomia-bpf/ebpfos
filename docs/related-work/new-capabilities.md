@@ -753,6 +753,12 @@ Pipe creation binds both endpoints to the same `pipe_inode_info`
 rather than creating independent file state
 ([Linux man-pages, accessed 2026: open](https://man7.org/linux/man-pages/man2/open.2.html),
 [unix](https://man7.org/linux/man-pages/man7/unix.7.html)).
+Registered io_uring files also retain kernel references after their original
+descriptors close; tagged removal notifications wait for in-flight users to
+finish ([liburing documentation, 2025; accessed 2026](https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/liburing/+/refs/heads/master/man/io_uring_registered_files.7)).
+The object/root inventory must cover these retained references when that feature
+is configured. Creator exit or an empty process descriptor table does not alone
+permit variant retirement.
 Thus an object shared across groups needs one coherent binding or an explicitly
 compatible cross-variant protocol. Updating its layout cannot remain local to
 one tenant. Preserve shared resource accounting too: pipe allocation/free adjusts
@@ -783,6 +789,12 @@ references through the admitted closure's exports. Actual `dup`/`fork` and
 `SCM_RIGHTS` tests require the minimal kernel and their complete call closures.
 Include `F_GETPIPE_SZ` and splice lookup after publication and descriptor
 transfer, so the source's ops-table identity test is exercised too.
+On a configuration with the complete io_uring closure admitted, register a pipe
+endpoint, close its original descriptor, and switch while fixed-file I/O remains
+pending. Remove the registration with an operation in flight; check completion
+and any tagged removal notification against the native oracle. All retained
+bindings must be rebound or released before retirement. This is an additional
+minimal-kernel experiment, not evidence from a pipe-only closure.
 Compare total memory per tenant with separate kernel instances under matched
 workloads and stated isolation contracts; counting only extra variant text
 cannot establish a density benefit.
