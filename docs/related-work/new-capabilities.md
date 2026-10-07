@@ -202,6 +202,10 @@ Xkernel tunes unchanged native Linux constants over dependent-work spans
 ([OSDI 2026, §§3–4](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
 Unikraft already composes application-specific OS images from selected libraries/APIs
 ([EuroSys 2021](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
+Linux already resizes a live pipe's descriptor ring with `F_SETPIPE_SZ`, copying
+occupied descriptors and adjusting indices without changing their type layout
+([Linux 6.12 source, 2024, `pipe_resize_ring`/`pipe_fcntl`](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/pipe.c)).
+Capacity tuning and ring relocation therefore do not establish new layout specialization.
 The stronger delta is **live admitted Linux implementation specialization, including
 persistent layout/accessor evolution and retirement**, rather than constants alone.
 
@@ -244,10 +248,18 @@ Kconfig, mitigation/privilege, constants, LTO and pooled PGO. Hold application w
 syscall interface constant. Report allocated bytes/cache traffic, not just struct size;
 measure another application's cost under the shared layout. Exercise a cold operation
 needing a removed field. Charge compilation/admission/migration/invalidation over app
-lifetime and sweep phase lengths; report negative net gains. On the minimal kernel,
-retain a helper's mapped io_uring queue across an internal-only relayout, delayed consume,
-wraparound and mutable SQEs. Refuse exposed-offset changes while ordinary operations
-continue. That needs io_uring's full closure and is additional to the pipe milestone.
+lifetime and sweep phase lengths; report negative net gains.
+
+Include a native `F_SETPIPE_SZ` control with matched actual capacity, write sizes and
+resource limits; distinguish ring descriptors, payload pages and changed type layouts.
+Exercise wrapped occupied rings, shrink refusal and allocation failure. The API may
+round requests upward and reports the actual capacity; shrinking below occupied space returns
+`EBUSY` ([Linux man-pages 6.19, accessed 2026](https://man7.org/linux/man-pages/man2/F_GETPIPE_SZ.2const.html)).
+
+On the minimal kernel, retain a helper's mapped io_uring queue across an internal-only
+relayout, delayed consume, wraparound and mutable SQEs. Refuse exposed-offset changes
+while ordinary operations continue. That needs io_uring's full closure and is additional
+to the pipe milestone.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
