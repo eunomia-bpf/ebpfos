@@ -111,6 +111,13 @@ shadow fields and enlarging the buffer under a semaphore while preserving its
 data. The adaptation handler was supplied manually, and its prototype lacked
 multiprocessor support ([EuroSys 2007, §§4, 5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
 Live pipe-state adaptation therefore has a direct precedent.
+Linux livepatch shadow variables attach separately allocated state to existing
+objects through an object-pointer/id hash table, leaving parent layouts unchanged.
+The API supports lazy attachment and constructors; callers supply synchronization
+([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/shadow-vars.html)).
+Adding state to live Linux objects is therefore already possible. Physical
+layout migration with automatically recompiled accessors is the narrower delta;
+an added-field demonstration must distinguish these representations.
 Bento already live-upgraded safe Rust filesystems inside Linux. Its framework
 paused new calls, drained operations through a per-call read/write lock, and
 passed filesystem-defined state between versions
@@ -208,6 +215,10 @@ not a complete update set. Across the image it resolves **49,624/133,359 read
 sites**, leaving **76,577 unresolved**. Writer ownership cannot justify omitting
 readers, enclosing-layout users, address-only uses, or escaped aliases from
 migration/drain. Absence from this partial inventory does not establish safety.
+The nominal address census in `c2ba866d` adds **10 pipe layout users** beyond
+the read/write sets, resolving **92,271/247,229 address-reference sites** across
+the image. These conservative declaration-level obligations establish neither
+actual object bounds, layout-sensitive execution nor escaped-reference residence.
 Replacing the switching machinery additionally requires a handover point that
 does not execute through the dependency being replaced; a pipe switch alone
 does not demonstrate runtime/verifier/JIT replacement.
@@ -285,6 +296,11 @@ before publication. A synthetic type fixture tests this mechanism; it cannot
 substitute for an unchanged-source Linux subsystem update. Report peak memory
 while old and new objects coexist, as well as pause time: migration speed alone
 does not establish that the update fits the application's memory budget.
+For an addition representable as shadow state, compare a separately run native
+shadow-variable implementation with physical migration under the same state
+contract. Measure lookup/allocation cost, retained and peak memory, and update
+pause; neither representation is assumed faster. This is a prior-work control,
+not a native dependency or a substitute for the unchanged-source migration result.
 
 ## 2. Specialize kernel paths and data for one application
 
@@ -692,8 +708,12 @@ transfer. The [borrowed descriptor pilot](../../experiments/u-imports/BORROW-WRI
 `bpf_dynptr_init`, read-only flag setter/reader and NULL setter bodies. It reports
 canonical stock admission and **1,024 paired execution cases, zero differences**.
 The descriptor's read-only bit is source metadata; it does not restrict verifier
-write permissions. Private pointer retention establishes neither ownership
-transfer nor shared publication. Source-write descriptions and private-context admission
+write permissions. The [descriptor-copy pilot](../../experiments/u-imports/CLONE-WRITE-CLOSURES.md),
+`2bfa58d4`, preserves a borrowed pointer through unchanged source copy/query
+bodies, with canonical stock admission and another **1,024 paired cases, zero
+differences**. Neither private retention nor copying establishes ownership
+transfer, shared publication or migration-root repair.
+Source-write descriptions and private-context admission
 still do not enforce shared-object field authority or reject an otherwise
 in-bounds unauthorized store.
 The [BTF write census](../../experiments/m2-busybox-set/PARTITION.md), committed
@@ -1368,10 +1388,10 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`c0c6ae4f`, reports **29/21,462 configured-image functions confirmed
+`c2ba866d`, reports **32/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
-The counter, record-cursor, NULL-write and borrowed-descriptor additions concern
+The counter, record-cursor, NULL-write and borrowed/copied-descriptor additions concern
 checked private allocations, not live-object ownership, concurrent publication
 or reclamation.
 Some smaller cursor/validator contexts have explicit retained stock rejections; success in
