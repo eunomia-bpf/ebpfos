@@ -1960,6 +1960,25 @@ full ordering on observers outside the chain
 ([Linux 6.12 memory-barrier guide](https://docs.kernel.org/6.12/core-api/wrappers/memory-barriers.html)).
 Consequently, portability needs the source synchronization contract through lowering
 and each target JIT/KOperation; admission and equal field offsets do not establish it.
+Alignment is another source/target obligation. Linux's portable unaligned-access
+interfaces and packed-field lowering can require extra instructions; arbitrary wider
+pointer casts do not inherit those guarantees
+([Linux 6.12 unaligned-access guide](https://docs.kernel.org/6.12/core-api/unaligned-memory-access.html)).
+Preserve declared alignment through allocation, array stride, containing layouts and
+copy lowering. Bytewise decomposition can serve ordinary byte-buffer accesses;
+preserve atomic indivisibility and MMIO access width/order rather than assuming
+that decomposition is interchangeable. An aligned descriptor does not imply an
+aligned payload.
+Stock Linux 6.12 enables strict alignment by default without
+`CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS`; stack accesses retain strict checks, whereas
+arena pointers bypass this alignment check
+([verifier source](https://raw.githubusercontent.com/torvalds/linux/v6.12/kernel/bpf/verifier.c)).
+`BPF_F_ANY_ALIGNMENT` overrides the configurable alignment policy
+([Linux 6.12 UAPI](https://raw.githubusercontent.com/torvalds/linux/v6.12/include/uapi/linux/bpf.h)).
+Thus admission on one target or through one pointer representation is not evidence
+of portable alignment semantics. Keep the target's stock policy and source-valid
+access lowering; disabling checks is not a portability repair. BTF sizes/offsets
+alone do not establish the alignment of actual addresses or emitted accesses.
 Moving code does not move its live pointers, waiters, DMA ownership or persistence
 obligations. Any offload needs an explicit access/communication protocol and a
 handoff that accounts for outstanding operations, beyond cross-target compilation.
@@ -1985,6 +2004,9 @@ and 16-core ARM BlueField NICs ([SOSP 2021, §§5.1, 5.3](https://www.cs.utexas.
 Wave reported **1.1–7.4% degradation** against the same on-host userspace software
 ([ASPLOS 2025](https://www.cs.columbia.edu/~kkaffes/papers/wave-asplos25.pdf)).
 These are redesigned DFS/resource-manager offloads, not compiled Linux-function results.
+Report the instruction/copy and allocation cost of preserving alignment on each
+target, including legally unaligned payloads; smaller packed metadata can trade
+space for access cost. No numerical eBPFOS alignment benefit is established here.
 
 **Demonstration.** Run/switch the same complete pipe-source closure in real x86-64 and
 arm64 KVM against each target's native oracle. Separate unchanged-source reuse,
@@ -2003,6 +2025,18 @@ Keep any memory-model litmus analysis distinct from KVM execution evidence and
 from a proof of the entire subsystem. Report which source and compiled bodies
 reuse unchanged across targets, which require target-specific constants/bindings,
 and which are unsupported; do not turn a source-reuse result into a byte-reuse claim.
+At the closure milestone, pass kernel-resident byte-buffer slices at offsets
+**1/3/7** through the admitted source's supported copy paths, alongside aligned
+buffers, ring wrap and relayout. On the minimal kernel use an admitted read/write
+exerciser with those offsets in userspace buffers, including transfers across page
+boundaries, alongside unchanged BusyBox. Compare bytes, short returns and progress
+with each native oracle; do not manufacture an invalid wider C-pointer cast to
+stand in for a legal byte-buffer input. Inspect BPF/native access widths, alignment
+assumptions and copy counts, and record target configuration, stock admission flags
+and the pointer representations actually used. Strict-mode checks on a relaxed
+host are diagnostics, not execution on a stricter target; arena admission alone
+supplies no evidence from that alignment check. Measure any target-specific
+copy/lowering cost and retained allocation padding separately from switching cost.
 Independent ISA runs do not demonstrate live cross-ISA migration or whole-kernel
 portability. Later device handoff must retain outstanding requests/effect-owned callbacks,
 count late responses, duplicate work and failed preparation, and include host crossings/
