@@ -10,9 +10,9 @@ from canonical import selection
 from closure_evidence import cases, join, loaded_symbols
 
 
-def expected(mode, seed, counts):
+def expected(mode, seed, counts, backing_bytes=64):
     capacity = 16 if mode == 0 else 8
-    backing = bytearray((seed * 7 + i * 31) & 255 for i in range(64))
+    backing = bytearray((seed * 7 + i * 31) & 255 for i in range(backing_bytes))
     source = bytes((seed * 13 + i * 29) & 255 for i in range(16))
     output = bytearray((seed * 17 + i * 19) & 255 for i in range(16))
     queue = deque()
@@ -56,22 +56,24 @@ def expected(mode, seed, counts):
     e = get(16); observe()
     guard = 0xfedcba9876543210 ^ seed
     values.extend([0, a, b, c, d, e, capacity - 1, 1, 1, *words(source),
-                   *([guard] * 8), *requests[:3], *words(backing[16:]), incoming, outgoing])
+                   *([guard] * 8), *requests[:3],
+                   *[int.from_bytes(backing[i:i + 8], 'little') if i < backing_bytes else 0
+                     for i in range(16, 64, 8)], incoming, outgoing])
     assert len(values) == 48 and not queue
     return (0, 0, *values)
 
 
-def review(text):
+def review(text, backing_bytes=64):
     observed = cases(text)
     keys = {(mode, seed) for mode in range(2) for seed in range(512)}
     if set(observed) != keys:
         raise ValueError('missing or unexpected FIFO case bank')
     counts = Counter()
     for mode, seed in sorted(keys):
-        if observed[mode, seed] != expected(mode, seed, counts):
+        if observed[mode, seed] != expected(mode, seed, counts, backing_bytes):
             raise ValueError('FIFO state differs at ' + str((mode, seed)))
     return {'cases': 1024, 'reported_values_checked': 51200,
-            'logical_capacities': [8, 16], 'backing_bytes': 64,
+            'logical_capacities': [8, 16], 'backing_bytes': backing_bytes,
             'differences': 0, 'coverage': dict(counts)}
 
 

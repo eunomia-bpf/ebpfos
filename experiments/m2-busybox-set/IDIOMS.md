@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 92/21,462 configured-image function symbols (0.4287% established; 50 end-state closure admission results supplied).** This is an evidence lower bound, not 21,370 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 98/21,462 configured-image function symbols (0.4566% established; 52 end-state closure admission results supplied).** This is an evidence lower bound, not 21,364 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-copy-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-fifo-record-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md), [partition diagnostic](PARTITION.md), [known-target census](CALL-TARGETS.md), [MC assembly census](ASSEMBLY-CALLS.md) and [file-assembly frontier](FILE-ASSEMBLY.md) retain their measured scopes. Matching assembly bytes and known target symbols alone earn no admission credit. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -41,9 +41,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | First structural barrier | Function symbols |
 | --- | ---: |
 | no_root_ir_body | 487 |
-| closed_direct_graph_admitted | 92 |
+| closed_direct_graph_admitted | 98 |
 | closure_reaches_unavailable_body | 13716 |
-| closed_direct_graph_unverified | 5851 |
+| closed_direct_graph_unverified | 5845 |
 | closure_reaches_unresolved_indirect_call | 1316 |
 
 ## Completed source closure pilots
@@ -63,9 +63,14 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `__inode_add_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__inode_sub_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__kfifo_in`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_in_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__kfifo_init`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_len_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__kfifo_out`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__kfifo_out_peek`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_out_peek_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_out_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_skip_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__sw_hweight32`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__sw_hweight64`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `alps_decode_buttons_v3`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -104,6 +109,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `inode_set_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `int3_selftest_callee`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `is_mergeable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `kfifo_out_copy_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `memcpy_orig`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `memory_read_from_buffer`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `memset_orig`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -228,6 +234,8 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `Original copy/fill private closure (roundtrips)` | load/independent_pointer_count_cancellation_lost | Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain.; `R9 min value is negative, either use unsigned index or do a if (index >=0) check.` | `results/m2-copy-round-20261007.tar.gz` |
 | `Original copy/fill private closure (identities)` | load/backward_copy_pointer_count_relation_lost | Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain.; `R1 min value is outside of the allowed memory range` | `results/m2-copy-round-20261007.tar.gz` |
 | `Original copy/fill private closure (count-addresses)` | load/reconstructed_narrow_tail_count_relation_lost | Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain.; `R6 min value is negative, either use unsigned index or do a if (index >=0) check.` | `results/m2-copy-round-20261007.tar.gz` |
+| `Original byte FIFO private closure (before-32)` | load/borrowed_backing_range_relation_lost | Historical private32-byte borrowed backing caller; not a whole-function verdict. This failed object is distinct from the admitted32/64-byte contexts. Arbitrary extents, allocation, ownership, lifetime and concurrency remain unproved.; `R9 max value is outside of the allowed memory range` | `results/m2-fifo-record-round-20261007.tar.gz` |
+| `Original byte FIFO private closure (finite-16)` | load/borrowed_backing_range_relation_lost | Historical private16-byte borrowed backing caller; not a whole-function verdict. This failed object is distinct from the admitted32/64-byte contexts. Arbitrary extents, allocation, ownership, lifetime and concurrency remain unproved.; `R9 max value is outside of the allowed memory range` | `results/m2-fifo-record-round-20261007.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 
@@ -270,7 +278,6 @@ Smallest nontrivial closures (two bodies) for compiled-call pilots:
 | `HUF_getErrorName` | ERR_getErrorString | None detected; compilation/link/typed-entry admission unmeasured |
 | `ZSTD_getErrorName` | ERR_getErrorString | None detected; compilation/link/typed-entry admission unmeasured |
 | `ZSTD_getErrorString` | ERR_getErrorString | None detected; compilation/link/typed-entry admission unmeasured |
-| `__kfifo_out_peek_r` | kfifo_out_copy_r | None detected; compilation/link/typed-entry admission unmeasured |
 | `_parse_integer` | _parse_integer_limit | None detected; compilation/link/typed-entry admission unmeasured |
 | `acpi_get_subtable_type` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
 | `acpi_tb_get_rsdp_length` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
@@ -355,7 +362,6 @@ Smallest nontrivial closures (two bodies) for compiled-call pilots:
 | `__initstub__kmod_blake2s__173_155_blake2s_mod_init4` | blake2s_mod_init | kernel_global_write |
 | `__initstub__kmod_core__548_1103_bpf_jit_charge_init0` | bpf_jit_alloc_exec_limit | kernel_global_write |
 | `__initstub__kmod_mm_init__456_233_mm_compute_batch_init6` | mm_compute_batch_init | kernel_global_write |
-| `__kfifo_out_r` | kfifo_out_copy_r | kernel_field_write |
 | `__native_tlb_flush_global` | native_write_cr4 | loop_no_static_bound |
 | `__power_supply_is_supplied_by` | strcmp | loop_no_static_bound |
 | `__raw_xsave_addr` | xfeature_get_offset | loop_no_static_bound |

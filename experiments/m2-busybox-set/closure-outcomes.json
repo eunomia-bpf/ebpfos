@@ -3205,6 +3205,221 @@
       },
       "execution_image_sha256": "af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39",
       "context": "Two nonaliasing private128-byte buffers with actual256-byte-aligned native allocations and page-aligned mmapable BPF data. Copy/fill lengths0..96 and offsets8..15; all buffer bytes and return identity checked. Original kernel callers, overlapping buffers, arbitrary sizes, fault recovery and concurrency unmeasured."
+    },
+    {
+      "compiled_source_functions": [
+        "__kfifo_in",
+        "__kfifo_init",
+        "__kfifo_out",
+        "__kfifo_out_peek"
+      ],
+      "admitted_source_functions": [
+        "__kfifo_in",
+        "__kfifo_init",
+        "__kfifo_out",
+        "__kfifo_out_peek"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__kfifo_in",
+        "__kfifo_out",
+        "__kfifo_out_peek",
+        "observe",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [
+        "__kfifo_init",
+        "__kfifo_out_peek"
+      ],
+      "scope": "private caller-owned buffer constructed and consumed by source exports; allocation/ownership transfer/concurrency unproved",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "__kfifo_init",
+        "__kfifo_in",
+        "__kfifo_out",
+        "__kfifo_out_peek"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "capacity16",
+        "round15-to8"
+      ],
+      "paired_cases_per_fixture_group": {
+        "capacity16": 512,
+        "round15-to8": 512
+      },
+      "producer_revision": "767bb03b",
+      "source_evidence": "results/m2-fifo-record-round-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-fifo-record-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-fifo-record-round-20261007/tight/canonical-load",
+      "object_sha256": "a4b99b8b8be254ec70eaf5ffc1b913ebfcc42a4afdc06cad70857f2483548060",
+      "source_replay": {
+        "source.bc": {
+          "byte_identical": true,
+          "sha256": "1c42dd009708e4c6aeb0d38c2609acdf534c0e4aa6dc6ea44ec6601ca4e90e38"
+        },
+        "closure.bc": {
+          "byte_identical": true,
+          "sha256": "80e630f1574df44e35d811c0a778f42b3531e6fc111d4ccfcfe394df7ab92b64"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "9fad20417ff368ceb613777f844e448f5d742c3967dcd17f4240c892f033b01b"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "a4b99b8b8be254ec70eaf5ffc1b913ebfcc42a4afdc06cad70857f2483548060"
+        },
+        "types.h": {
+          "byte_identical": true,
+          "sha256": "46fa6b642f946f3e3cacefa55ae008711888a4b96b17dde8db4806ea5fbfebd3"
+        },
+        "oracle.bc": {
+          "byte_identical": true,
+          "sha256": "28f946256bb886fd6ebc3b542c86e788977a71ec608d209bdcddf0238355c067"
+        }
+      },
+      "numeric_state_review": {
+        "cases": 1024,
+        "reported_values_checked": 51200,
+        "logical_capacities": [
+          8,
+          16
+        ],
+        "backing_bytes": 32,
+        "differences": 0,
+        "coverage": {
+          "nonempty_put": 1922,
+          "wrapped_put": 338,
+          "clamped_put": 594,
+          "nonempty_get": 1898,
+          "wrapped_get": 680,
+          "clamped_get": 1904,
+          "nonempty_peek": 910
+        }
+      },
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "context": "Private32-byte nonaliasing caller backing, logical capacities8/16, byte elements; full byte-FIFO cursor/output/input/backing/guard states. No allocation/ownership transfer, shared synchronization, arbitrary extent or independently admitted consumer context proof."
+    },
+    {
+      "compiled_source_functions": [
+        "__kfifo_in_r",
+        "__kfifo_init",
+        "__kfifo_len_r",
+        "__kfifo_out_peek_r",
+        "__kfifo_out_r",
+        "__kfifo_skip_r",
+        "kfifo_out_copy_r"
+      ],
+      "admitted_source_functions": [
+        "__kfifo_in_r",
+        "__kfifo_init",
+        "__kfifo_len_r",
+        "__kfifo_out_peek_r",
+        "__kfifo_out_r",
+        "__kfifo_skip_r",
+        "kfifo_out_copy_r"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__kfifo_in_r",
+        "__kfifo_len_r",
+        "__kfifo_out_peek_r",
+        "__kfifo_out_r",
+        "__kfifo_skip_r",
+        "kfifo_out_copy_r",
+        "observe",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [
+        "__kfifo_init"
+      ],
+      "scope": "private caller-owned buffer constructed and consumed by source exports; allocation/ownership transfer/concurrency unproved",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "__kfifo_init",
+        "__kfifo_in_r",
+        "__kfifo_out_r",
+        "__kfifo_out_peek_r",
+        "__kfifo_len_r",
+        "__kfifo_skip_r",
+        "kfifo_out_copy_r"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "header1",
+        "header2"
+      ],
+      "paired_cases_per_fixture_group": {
+        "header1": 512,
+        "header2": 512
+      },
+      "producer_revision": "31cbc5ac",
+      "source_evidence": "results/m2-fifo-record-round-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-fifo-record-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-fifo-record-round-20261007/records/canonical-load",
+      "object_sha256": "7adb32260c4dea10c28201f3fde79930720a0f43fb4794aa16910622793b967b",
+      "source_replay": {
+        "source.bc": {
+          "byte_identical": true,
+          "sha256": "ec1edf1566b7fc83395ea29c62bf8690b7d8b8ceb8fa8ab11f75bdd4b85c50ec"
+        },
+        "closure.bc": {
+          "byte_identical": true,
+          "sha256": "3593facd28a70af718b56146efb5b7739722522eb97682325e1c8e6ca5755b0c"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "fb76cad7daeb9235ce3b6b42afac957fc215e27399456811486247cb571f93ab"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "7adb32260c4dea10c28201f3fde79930720a0f43fb4794aa16910622793b967b"
+        },
+        "types.h": {
+          "byte_identical": true,
+          "sha256": "46fa6b642f946f3e3cacefa55ae008711888a4b96b17dde8db4806ea5fbfebd3"
+        },
+        "oracle.bc": {
+          "byte_identical": true,
+          "sha256": "c6c72d201166597e6e4b14eba0f2d1c8f4832cc36e60be2e703322cbd0900b0c"
+        }
+      },
+      "numeric_state_review": {
+        "cases": 1024,
+        "reported_values_checked": 51200,
+        "header_bytes": [
+          1,
+          2
+        ],
+        "logical_capacities": [
+          8,
+          16
+        ],
+        "backing_bytes": 64,
+        "differences": 0,
+        "coverage": {
+          "accepted_put": 1388,
+          "zero_length_record": 126,
+          "wrapped_put": 261,
+          "wrapped_header": 18,
+          "get": 694,
+          "truncated_get": 277,
+          "wrapped_copy": 127,
+          "peek": 694,
+          "truncated_peek": 289,
+          "skip": 694,
+          "empty_get": 1354,
+          "rejected_put": 660,
+          "empty_peek": 330
+        }
+      },
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "context": "Private64-byte nonaliasing caller backing, source-created1/2-byte record headers, logical capacities8/16; complete record, truncated-read, peek, skip, zero-length and guard states. No allocation/ownership transfer, shared synchronization, arbitrary extent or independently admitted consumer context proof."
     }
   ]
 }

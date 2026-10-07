@@ -430,3 +430,18 @@ semantics. These are additional concrete premises of the existing argument,
 not new executed migration/model queries. Whole-domain/view binding and
 level-3 interleaving obligations still apply; the34 conditional checks and23
 missing-premise controls remain unchanged.
+
+The [record FIFO review](../../experiments/m2-busybox-set/FIFO-RECORD-REVIEW.md)
+refines the concrete premises of `alpha`: preserve ordered whole records,
+including zero-length payloads, and every permitted header/cursor/backing/
+reference observation. Truncated consuming reads commit removal of a whole
+record; peeks do not and skips do. A translated pending operation preserves
+its identity, record boundary, payload-copy progress and consumption status,
+without a duplicated cursor effect or lost operation. Header-layout changes
+require verified representation translation before publication. These source
+semantics do not establish concurrent header/payload visibility, complete
+borrowed-storage reachability or drain. Task/object/registering-callback
+bindings and the level-3 joint layout/synchronization/interleaving premise
+still apply. No new model query or compiled migration is executed; the34
+conditional queries/23 missing-premise controls and zero full switching/view
+KVM tests are unchanged.

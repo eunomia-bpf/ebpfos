@@ -558,6 +558,49 @@
       "bpf_cases": 0,
       "repeated_control_labels": [],
       "scope": "Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain."
+    },
+    {
+      "function": "Original byte FIFO private closure (before-32)",
+      "functions": [
+        "__kfifo_init",
+        "__kfifo_in",
+        "__kfifo_out",
+        "__kfifo_out_peek"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "borrowed_backing_range_relation_lost",
+      "detail": "R9 max value is outside of the allowed memory range",
+      "access": "invalid access to map value, value_size=112 off=112 size=1",
+      "verifier_statistics": "processed 1968 insns (limit 1000000) max_states_per_insn 4 total_states 69 peak_states 56 mark_read 0",
+      "source_evidence": "results/m2-fifo-record-round-20261007.tar.gz",
+      "evidence_member": "results/m2-fifo-record-round-20261007/tight/u-kfifo-tight-20261007/before-32",
+      "object_sha256": "14ad5aa441c68771140f3505da27a1483920e39d36177d34d133b012f366bd63",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "scope": "Historical private32-byte borrowed backing caller; not a whole-function verdict. This failed object is distinct from the admitted32/64-byte contexts. Arbitrary extents, allocation, ownership, lifetime and concurrency remain unproved."
+    },
+    {
+      "function": "Original byte FIFO private closure (finite-16)",
+      "functions": [
+        "__kfifo_init",
+        "__kfifo_in",
+        "__kfifo_out",
+        "__kfifo_out_peek"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "borrowed_backing_range_relation_lost",
+      "detail": "R9 max value is outside of the allowed memory range",
+      "access": "invalid access to map value, value_size=96 off=96 size=1",
+      "verifier_statistics": "processed 1835 insns (limit 1000000) max_states_per_insn 4 total_states 65 peak_states 52 mark_read 0",
+      "source_evidence": "results/m2-fifo-record-round-20261007.tar.gz",
+      "evidence_member": "results/m2-fifo-record-round-20261007/tight/u-kfifo-tight-20261007/finite-16",
+      "object_sha256": "47d4c54aa3a31b1c5c7ea51e8a1ab4cbe2b06dbfbe1d89d637b5cebea9f61020",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "scope": "Historical private16-byte borrowed backing caller; not a whole-function verdict. This failed object is distinct from the admitted32/64-byte contexts. Arbitrary extents, allocation, ownership, lifetime and concurrency remain unproved.",
+      "fresh_canonical_failure_member": "results/m2-fifo-record-round-20261007/tight/finite16-control/canonical-load"
     }
   ]
 }

@@ -2103,3 +2103,35 @@ The complete compiled allocation, publication, quiescence and handover
 closures remain required for updating the runtime's own dependencies. The
 private copy/fill leaf supplies none of those closures; complete switch and
 two-view KVM tests remain zero. Raw:`results/m2-copy-round-20261007.tar.gz`.
+
+## Record boundaries during migration (2026-10-07)
+
+The [original record FIFO closure](../../experiments/m2-busybox-set/FIFO-RECORD-REVIEW.md)
+adds sequential private source evidence, not a compiled migration or drain.
+Its abstraction distinguishes a queued empty payload from an empty queue:
+the former still owns a record header. A consuming truncated read removes
+the entire record after copying its prefix; a peek removes nothing and a skip
+removes the whole record. Migration must preserve those operation meanings,
+the ordered payload sequence and every permitted header, cursor, inactive
+backing and reference observation. A header-format change cannot reinterpret
+live old bytes under the new representation without a verified translation.
+
+A suspended record copy therefore retains the operation identity, record
+boundary, completed payload progress, referents and whether consumption has
+already committed. Restart cannot advance the cursor twice, drop the uncopied
+part of a pending operation or turn a queued zero-length record into absence.
+The logical queue alone is sufficient only if the actual interface hides all
+other representation observations. Sequential constructor/consumer fixtures
+prove neither that hiding condition nor concurrent header/payload publication.
+The tighter32-byte byte-FIFO context also grants no general borrowed extent
+or storage-domain proof; its16-byte control still rejects.
+
+Task-entry view selection, existing object-owned operation bindings and
+registering-version callbacks retain their previous obligations. Private
+record layouts require complete level-2 domain ownership; shared descriptors
+or backing require the level-3 common-layout, synchronization and invariant
+proof under interleaving, in addition to migration and whole-call quiescence.
+Runtime allocation, drain, publication, inverse effects and independent
+handover closures remain open. The34 conditional model queries and23
+missing-premise controls are unchanged; full switch/two-view KVM tests remain
+zero. Raw:`results/m2-fifo-record-round-20261007.tar.gz`.
