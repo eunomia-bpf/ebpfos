@@ -2,8 +2,10 @@
 
 - Transitional removal: inventory `35b261db`, kernel `29b9b93fd` pushed first,
   parent `de120ad5`; full kernel and retained host tests pass.
-- Follow-ups `66dc8cbc`, `5e45bb35`: native storage facts, stale route/arena
-  reports and source patcher removed; compiled-link/BTF/migration checks pass.
+- Follow-ups `66dc8cbc`, `5e45bb35`: native storage/route reports removed;
+  compiled-link/BTF/migration checks pass. Differential takeover gates,
+  manifests and route drivers now removed; six comparator controls/mutations pass.
+  New raw: `results/u-difftest-removal-20261007/`; no new KVM gain.
 - [Removal record](../../docs/history/2026-10-06-transitional-removal.md).
   Raw: `results/u-transitional-removal-20261006.tar.gz`,
   `results/u-endstate-storage-20261007.tar.gz`, `results/u-removal-reports-20261007/`.

@@ -21,13 +21,11 @@
 #define DT_SEEK_CUR 1
 #define DT_SEEK_END 2
 
-/* One character-device implementation under test (lane M3 compiles the
- * selected methods of drivers/char/mem.c). Each call returns -1 with errno
+/* Character-device oracle/host-test interface. Each call returns -1 with errno
  * set on failure, exactly like the corresponding syscall.
  *
  *   open(dev, flags)  fresh open of a mem.c device. The reference adapter
- *                     opens the real /dev node; a component adapter routes
- *                     the fd to the compiled file_operations.
+ *                     opens the real /dev node in the separate native oracle.
  *   read()/write()    one read(2)/write(2) of len bytes; nonblock selects
  *                     O_NONBLOCK for this call only.
  *   readv()/writev()  one readv(2)/writev(2) over n segments. The vector is
@@ -52,7 +50,7 @@ struct char_adapter {
 const struct char_adapter *difftest_linux_char_adapter(void);
 const struct char_adapter *difftest_buggy_char_adapter(void);
 
-/* Lane M3: link the loader object defining this symbol and replay with
+/* Link a host test object defining this symbol and replay with
  * `--kind char --adapter component`; replay.c declares it weak. */
 const struct char_adapter *difftest_component_char_adapter(void);
 

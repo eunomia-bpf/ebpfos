@@ -518,3 +518,20 @@ They establish comparator diagnostics, not eBPF closure admission. The C++
 lifter, idiom passes, compiled linking/runtime, epochs, migration and
 single-instruction KOperations remain outside this removal. No new native
 caller helper or coexistence mechanism is introduced.
+
+Delivery: the two takeover/generator gates and KVM launcher are deleted,
+along with the five char/net route adapter/driver callers. The old manifests,
+README and status move to
+`docs/history/toolchain-before-end-state/difftest/`. Retained char/net
+interfaces no longer advertise native object routing; the comparator self-test
+no longer invokes takeover coverage gates. All six identical-oracle controls
+pass and all six deliberately incorrect adapters are detected (seed 7,
+400 requested operations). Both retained shell scripts pass syntax checks.
+Raw: `results/u-difftest-removal-20261007/host-controls.log` and
+`comparator-logs.tar.gz` in that directory. The archive retains traces,
+full byte-stream logs and divergence output, without build executables.
+
+No kernel source/build changes or new KVM claim accompany this follow-up.
+U's distinct scoped source pilots remain six compiled / six admitted / six
+running (+0); ownership transfer, locking and shared-object authority are still
+open. The current canonical accounting remains lane M2's separate join.

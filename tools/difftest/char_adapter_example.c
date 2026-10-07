@@ -14,11 +14,9 @@
  *
  * The state pointer is your component instance; the calls must obey the
  * char_adapter.h contract, including returning -1 with errno set. A
- * verifier-loaded component cannot open a /dev node itself, so the usual
- * shape is: open the real node, route its fd to the compiled file_operations
- * (lane M3 does this through the fops route), then pass plain syscalls
- * through. For a component that only runs in a guest, produce the same
- * line-oriented log there and diff the two files directly; both sides print
+ * separately executed closure can produce the same line-oriented log, then
+ * compare the two files directly. Host adapters are comparator diagnostics,
+ * not evidence of a compiled kernel closure. Both sides print
  * `%-5s %6ld %3d %08x %08x` per operation plus the `D<off> <hex>` emitted
  * byte-stream lines. */
 #include <errno.h>

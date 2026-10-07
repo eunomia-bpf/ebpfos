@@ -10,9 +10,9 @@
 #define DT_NET_IF_DUMMY0 0
 #define DT_NET_IF_VETH0  1
 
-/* One live network device under test. The reference adapter drives the real
- * dummy0 in a private user+net namespace; a component adapter first routes
- * dummy0 through the generated provider and then drives it identically.
+/* Native oracle interface. The reference adapter drives dummy0 or a veth
+ * pair in a private user+net namespace. Optional host adapters are comparator
+ * diagnostics; an eBPF closure must be executed separately.
  *
  * Every mutating call returns 0 on success or -1 with errno set, exactly like
  * the syscall/ioctl it models. Read calls return the observable itself:
@@ -40,9 +40,8 @@ struct net_adapter {
 	long (*get_iflink)(void *st);
 };
 
-/* Live-device engine over the real stack, defined in linux_net_adapter.c and
- * reused by the buggy and the M3 component adapters so all three observe the
- * same kernel through the same syscalls. */
+/* Native oracle engine over the Linux stack, defined in linux_net_adapter.c
+ * and reused by the deliberately incorrect host comparator adapter. */
 struct dt_net;
 /* Open the engine over an existing device (create=0) or create one in a
  * throwaway namespace (create=1) of the given kind ("dummy" or "veth"). */
@@ -67,7 +66,7 @@ long dt_net_get_iflink(struct dt_net *n);
 const struct net_adapter *difftest_linux_net_adapter(void);
 const struct net_adapter *difftest_buggy_net_adapter(void);
 
-/* Link the loader object defining this symbol and replay with
+/* Link a host test object defining this symbol and replay with
  * `--kind net --adapter component`; replay.c declares it weak. */
 const struct net_adapter *difftest_component_net_adapter(void);
 

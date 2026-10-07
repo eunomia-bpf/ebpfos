@@ -48,11 +48,5 @@ for kind in $kinds; do
 	fi
 done
 
-# Every passing generated package must have a differential (see packages.tsv).
-"$here/check-coverage.sh" || failed=1
-
-# The char/net/veth drivers must reference only live sources.
-"$here/check-drivers.sh" || failed=1
-
 [ "$failed" -eq 0 ] && echo "DIFTTEST_SELFTEST_PASS out=$out"
 exit "$failed"

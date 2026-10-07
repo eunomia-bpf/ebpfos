@@ -3,8 +3,7 @@
  *
  * The host has no CAP_NET_ADMIN, so dt_net_open(create=1) first enters a
  * private user+net namespace (mapping the caller's uid to root) and creates a
- * fresh dummy0 there. Inside a KVM guest the component adapter calls
- * dt_net_open(0) and drives the dummy0 that the initramfs already brought up.
+ * fresh dummy0 there. dt_net_open(0) observes an existing oracle fixture.
  * Every operation is a plain netlink/ioctl/socket syscall, so Linux itself is
  * the semantic oracle. */
 #define _GNU_SOURCE
