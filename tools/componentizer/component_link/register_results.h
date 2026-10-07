@@ -52,10 +52,12 @@ inline bool inlineRegisterResults(llvm::Module &module) {
     for (CallInst *call:selected) {
       Function *callee=call->getCalledFunction();
       if (auto *fields=callee->getMetadata("ebpfos.source.write.fields")) {
-        auto *declaration=MDNode::get(module.getContext(),{
+        SmallVector<Metadata *,5> description={
             MDString::get(module.getContext(),callee->getName()),fields,
             callee->getMetadata("ebpfos.source.write.ranges"),
-            callee->getMetadata("ebpfos.source.write.globals")});
+            callee->getMetadata("ebpfos.source.write.globals")};
+        if (auto *bits=callee->getMetadata("ebpfos.source.write.bitfields"))description.push_back(bits);
+        auto *declaration=MDNode::get(module.getContext(),description);
         for (Instruction &instruction:instructions(callee))
           if (isa<StoreInst>(instruction) || isa<AtomicRMWInst>(instruction) ||
               isa<AtomicCmpXchgInst>(instruction) || isa<MemIntrinsic>(instruction))

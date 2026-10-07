@@ -38,6 +38,10 @@ def main():
             if name=='source_effect':
                 ir=ir.replace('@pair(i64 %x) {','@pair(i64 %x) !ebpfos.source.write.fields !0 !ebpfos.source.write.ranges !1 !ebpfos.source.write.globals !2 {')
                 ir+='!0=!{}\n!1=!{!\"range-declaration\"}\n!2=!{!\"global-declaration\"}\n'
+            if name=='source_effect':
+                ir=ir.replace('!ebpfos.source.write.globals !2 {',
+                    '!ebpfos.source.write.globals !2 !ebpfos.source.write.bitfields !3 {')
+                ir+='!3=!{!"bits-declaration"}\n'
             if name=='musttail':
                 ir+='define {i64,i64} @entry(i64 %x) {\n%v=musttail call {i64,i64} @pair(i64 %x)\nret {i64,i64} %v\n}\n'
             else:
@@ -50,6 +54,7 @@ def main():
             if name=='source_effect':
                 assert 'atomicrmw add' in after and '!ebpfos.source.write.function' in after,after
                 assert '!\"range-declaration\"' in after and '!\"global-declaration\"' in after,after
+            if name=='source_effect':assert '!"bits-declaration"' in after,after
             if name=='compiled_callee':assert 'call i64 @leaf' in after,after
             print(name,'PASS',flush=True)
         source=build/'semantic.c'

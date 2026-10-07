@@ -48,9 +48,11 @@ inline bool inlineStackBorrows(llvm::Module &module) {
     Function *callee=call->getCalledFunction();
     // Inlining removes the function's metadata container. Keep its source
     // field declaration on the cloned writes, with original parameter indices.
-    auto *declaration=MDNode::get(module.getContext(),{
+    SmallVector<Metadata *,3> description={
         MDString::get(module.getContext(),callee->getName()),
-        callee->getMetadata("ebpfos.source.write.fields")});
+        callee->getMetadata("ebpfos.source.write.fields")};
+    if (auto *bits=callee->getMetadata("ebpfos.source.write.bitfields"))description.push_back(bits);
+    auto *declaration=MDNode::get(module.getContext(),description);
     for (Instruction &instruction:instructions(callee))
       if (isa<StoreInst>(instruction) || isa<AtomicRMWInst>(instruction) ||
           isa<AtomicCmpXchgInst>(instruction) || isa<MemIntrinsic>(instruction))

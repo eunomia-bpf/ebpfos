@@ -1,5 +1,26 @@
 # Kernel idiom and closure census
 
+## Source bitfield write declarations
+
+`write_contract.cpp` uses `bitfield_writes.h` to declare complete source-BTF
+integer bitfields changed by an original masked storage update. The old value
+must be current for that exact storage; inserted bits must leave the kept
+region unchanged. The bit range and physical store range are recorded
+separately in `ebpfos.source.write.bitfields` and optional `--bits-report` TSV.
+No instructions or permissions are produced by this analysis. Ordinary LLVM
+inlining preserves the original declaration on cloned writes.
+
+```sh
+python3 tools/componentizer/idioms/test_bitfield_writes.py \
+  --tool .build/u-masked-write-closures/write-contract
+```
+
+Twelve host controls include real C bitfield assignments, aliased reloads,
+partial-field/neighbor refusals and intervening-write exclusions.
+The [ALPS closure pilot](../../../experiments/u-imports/MASKED-WRITE-CLOSURES.md)
+adds stock admission and separate native/BPF four-vCPU KVM differential tests.
+Shared packed-field synchronization and write authority remain unproved.
+
 ## Full hardware barriers
 
 `hardware_fences.cpp` supplies `ebpfos-hardware-fences` (early x86 MC

@@ -10,6 +10,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "aggregate_returns.h"
+#include "bitfield_writes.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
@@ -26,7 +27,7 @@
 #include <set>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Output("out", cl::Required),
-    Report("report", cl::Required), Image("btf"), Header("header");
+    Report("report", cl::Required), Image("btf"), Header("header"), BitsReport("bits-report");
 static cl::list<std::string> Types("type", cl::ZeroOrMore);
 static cl::opt<bool> AuditOnly("audit-only");
 // The differential oracle executes the original x86 instructions. It needs
@@ -344,6 +345,12 @@ int main(int argc,char **argv) {
   };
   std::ofstream report(Report);
   if (!report) report_fatal_error("cannot write field contract");
+  std::ofstream bitReport;
+  if (!BitsReport.empty()) {
+    bitReport.open(BitsReport);
+    if (!bitReport)report_fatal_error("cannot write bitfield contract");
+    bitReport<<"function\targument\ttype\tfield\tbit_offset\tbit_width\tstorage_offset\tstorage_bytes\n";
+  }
   bool projections=false;
   for (Function &function:*module)
     for (Instruction &instruction:instructions(function))
@@ -381,6 +388,7 @@ int main(int argc,char **argv) {
     SmallVector<Metadata *,8> authority;
     SmallVector<Metadata *,8> ranges;
     SmallVector<Metadata *,8> globals;
+    SmallVector<Metadata *,8> bitfields;
     int id=AuditOnly || OracleABI?-1:unique(BTF_KIND_FUNC,function.getName().str());
     auto *signature=id>0?btf__type_by_id(image,btf__type_by_id(image,id)->type):nullptr;
     unsigned resultArgument=function.arg_size() && function.getArg(0)->hasStructRetAttr()?1:0;
@@ -593,6 +601,26 @@ int main(int argc,char **argv) {
         }
       }
       auto selected=fields(image,typeId,extent->start,bytes,pointerLayout && zero,pointees,!atomic && zero);
+      if (!selected && store && !pointerArgument) {
+        auto bits=source_writes::maskedBitFields(image,typeId,extent->start,*store);
+        if (bits && sourceType && *btf__name_by_offset(image,sourceType->name_off)) {
+          std::string type=btf__name_by_offset(image,sourceType->name_off);
+          accessedTypes[type].insert(typeId);
+          for (auto field:*bits) {
+            report<<function.getName().str()<<'\t'<<argument->getArgNo()<<"\tbitfield\t"
+                  <<type<<'.'<<field.name<<'\t'<<extent->start<<'\t'<<bytes<<"\t0\t0\t0\t1\t0\t-1";
+            rowEnd();
+            if (bitReport.is_open())bitReport<<function.getName().str()<<'\t'<<argument->getArgNo()
+                <<'\t'<<type<<'\t'<<field.name<<'\t'<<field.offset<<'\t'<<field.width
+                <<'\t'<<extent->start<<'\t'<<bytes<<'\n';
+            bitfields.push_back(MDNode::get(context,{number(argument->getArgNo()),MDString::get(context,type),
+                MDString::get(context,field.name),number(field.offset),number(field.width),
+                number(extent->start),number(bytes)}));
+            ++writes;
+          }
+          continue;
+        }
+      }
       if (pointerArgument && (!selected || selected->size()!=1 ||
           !selected->front().pointerArgument))
         report_fatal_error("non-scalar write needs a separate contract");
@@ -630,6 +658,7 @@ int main(int argc,char **argv) {
       function.setMetadata("ebpfos.source.write.fields",MDNode::get(context,authority));
       function.setMetadata("ebpfos.source.write.ranges",MDNode::get(context,ranges));
       function.setMetadata("ebpfos.source.write.globals",MDNode::get(context,globals));
+      function.setMetadata("ebpfos.source.write.bitfields",bitfields.empty()?nullptr:MDNode::get(context,bitfields));
     }
     if (!AuditOnly) explicitAggregateReturn(function);
   }

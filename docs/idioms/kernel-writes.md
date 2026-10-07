@@ -1,8 +1,46 @@
 # Kernel field and global writes
 
-Status: fifty-two scoped private write/descriptor/consumer source bodies pass,
+Status: fifty-five scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
+
+## Packed bitfield writes
+
+Keep each original read, masked update and physical store. The C++ source
+write analysis recognizes `(current & keep) | bits`, clearing with AND, and
+constant setting with OR. LLVM known bits must establish that inserted bits
+cannot change the kept region. `current` must come from the same storage in
+the same block, with no intervening possible write. This local condition
+does not establish synchronization against another CPU.
+
+The changed mask must cover exactly complete named integer bitfields in the
+source BTF struct, including nested by-value structs. Record their names,
+bit offsets and widths separately from the physical store offset/width in
+`ebpfos.source.write.bitfields`. Do not turn a one-bit change into permission
+to change its whole byte. The stock verifier still checks the unchanged byte
+access against the caller's actual allocation. Source bit declarations
+survive ordinary LLVM inlining on the original writes.
+
+The rule emits metadata only: no new read/store, branch, mask, bounds guard,
+primitive or permission. Little-endian nonvolatile, nonatomic storage of at
+most 64 bits is supported. Partial fields, padding, unions, arrays, unrelated
+old values, unknown intervening writes and unproved inserted bits stay
+refused. Shared packed storage additionally needs the source synchronization
+protocol; preserving an old neighboring bit does not protect it from a
+concurrent writer. L1 provides no new service for this private subset.
+
+Pilot the complete original `alps_decode_pinnacle` and
+`alps_decode_rushmore` closures, including `alps_decode_buttons_v3`. The
+compiled caller owns the 40-byte BTF record and packet storage; both decoders
+run in both orders. Half the inputs alias the packet to bytes33–38 of the
+record, including flag storage at36. All initial flag bytes, intermediate
+and final record bytes, independent packet storage and guards are observed.
+Three original bodies compile, pass stock admission and run in separate
+four-vCPU KVM arms on 1,024 identical pairs, with fresh canonical admission.
+Two bodies are new configured-image proofs; the button decoder repeats V's
+earlier proof. This is packet decoding, not mouse-device construction,
+ownership transfer, shared field authority or full driver operation.
+[Result and reproduction](../../experiments/u-imports/MASKED-WRITE-CLOSURES.md).
 
 ## Flexible bitmap tail and accounting closure
 

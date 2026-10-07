@@ -51,6 +51,9 @@ define i64 @entry() {
                 ir=ir.replace('call void @construct(ptr %local)','call void @construct(ptr %local,ptr @storage)')
                 ir=ir.replace('i64 8, i64 0, i64 0}','i64 8, i64 0, i64 1}')
             if name=='placement_noinline':ir=ir.replace(' norecurse',' noinline norecurse')
+            if name=='caller_frame':
+                ir=ir.replace(' !ebpfos.source.write.fields !0 {',' !ebpfos.source.write.fields !0 !ebpfos.source.write.bitfields !2 {')
+                ir+='!2=!{!"bits-declaration"}\n'
             (build/'input.ll').write_text(ir)
             subprocess.run(['opt-18','-load-pass-plugin='+str(plugin),
                 '-passes=ebpfos-inline-stack-borrows,verify',build/'input.ll',
@@ -62,6 +65,7 @@ define i64 @entry() {
                 assert 'store volatile ptr '+('%self.i' if projection else '%local')+', ptr %self.i, align 8' in entry,ir
                 assert 'load ptr, ptr %slot, align 8' in entry,ir
                 assert '!ebpfos.source.write.function' in entry and '!"construct"' in ir,ir
+            if name=='caller_frame':assert '!"bits-declaration"' in ir,ir
             print(name,'PASS',flush=True)
 
 
