@@ -629,3 +629,5 @@ The same dependency audit identifies these retired caller/recipe paths:
 - `experiments/u-imports/raw_field_load.c` — Loads handwritten field grants through the removed native BTF-write/FENTRY interface.
 - `experiments/u-imports/run-raw-field-kvm.sh` — Builds and launches that retired field-permission probe.
 - `experiments/u-imports/ARGUMENT-WRITES-6531.md` — Advertises native argument-write admission and helpers; archive rather than retain the old route recipe.
+- `experiments/lk-component-linker/run-cycle-kvm.sh` — Driver imports the removed native-bridge generator and retired publication-package planner; retain its eBPF-to-eBPF fixture/model sources, not this obsolete recipe.
+- `experiments/lk-component-linker/test-imports.py` — Compatibility launcher for the removed native-era package test; retained compiled-link tests live in `tools/componentizer/component_link/`.
