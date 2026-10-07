@@ -34,7 +34,9 @@ The SSE body provides the shared-pipeline regression:
 KVM pairs and zero differences**, with the same full state/source comparison
 and independent arithmetic review. Canonical stock admission processes
 14,220 instructions, states 3/25/25, 12,030 JIT bytes, two retained
-subprograms. This is a repeated control, not additional coverage. Execution
+subprograms. Complete unrolling increases this SSE fixture's JIT size from
+2,716 to 12,030 bytes; no performance improvement is established. This is a
+repeated control, not additional coverage. Execution
 for both pilots uses Linux `7.1.8-00269-gb809cfaaf37b-dirty #63`, four CPUs;
 the guest identities and raw outputs are retained separately. Host diagnostics
 check nested constant expressions, PHI dominance, modular positive/negative
