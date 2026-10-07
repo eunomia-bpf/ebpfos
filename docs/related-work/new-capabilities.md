@@ -727,15 +727,17 @@ instrumentation are distinct controls, neither an unconditional coverage guarant
 
 ## 9. Profile-guided re-optimization while code runs
 
-**Prior work and delta.** KernInst replaced/profile-optimized running Solaris TCP
-([Workshop on Binary Translation 2001](https://research.ac.upc.edu/pact01/wbt/tamches.pdf));
+**Prior work and delta.** KernInst reordered hot/cold functions and blocks in
+unmodified running Solaris; indirect-only callees were excluded from its optimization
+group ([Workshop on Binary Translation 2001, §§2, 6.4](https://research.ac.upc.edu/pact01/wbt/tamches.pdf));
 Morpheus optimized/reverified running BPF IR
 ([ASPLOS 2022](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
 Linux AutoFDO samples then rebuilds ([Linux documentation, accessed 2026](https://docs.kernel.org/dev-tools/autofdo.html));
 BOLT optimizes linked vmlinux and repackages the boot image
 ([LLVM documentation, accessed 2026](https://github.com/llvm/llvm-project/blob/main/bolt/docs/OptimizingLinux.md)).
-The proposed delta is **complete Linux closures with fixed authority/live retirement**,
-not online optimization. This should not define the paper.
+The proposed delta is **automatically compiled Linux closures with closed typed dispatch,
+fixed authority and live state/effect retirement**. Online native optimization and
+reverified BPF optimization have precedents; this should not define the paper.
 
 **Needs.** Version-correct profiles/IR, standard LLVM and stock verifier/JIT; attribute
 samples before retired PCs are reused. Charge collection, preparation, interference
@@ -743,21 +745,35 @@ and overlap. Likelihood does not justify unsafe assumptions. Branch weights alon
 not establish final native layout; x86 BPF JIT iterates native instruction sizes/offsets
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/arch/x86/net/bpf_jit_comp.c)).
 Distinguish compiler placement from separate-image allocation. BOLT is a native control,
-not a product path for rewriting admitted bytecode/JIT output.
+not a product path for rewriting admitted bytecode/JIT output. Optimize only resolved
+dispatch targets; hot-target frequency cannot remove legal cold targets. Separate
+CPU work from blocking latency and include collection's effect on the observed workload.
 
-**Benefit.** Adapt to phases. KernInst's Web-client time fell **36→33.6 s**
-([WBT 2001, §6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
-Morpheus Katran preparation took **569 ms analysis/map work +151 ms codegen +6.1 ms
-injection**; low-locality NAT lost **about 6% throughput** through invalidation
-([ASPLOS 2022, §6](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
-These demonstrate why lifetime benefit matters; they predict no kernel-wide gain.
+**Benefit.** Adapt to phases. KernInst's ten concurrent wget clients, each fetching
+34 files/about 28 MB, completed in **36→33.6 s** on Solaris 7/440 MHz UltraSPARC-IIi.
+Its default block-profile interval was **20 s per visited function**; the speedup
+does not establish recovery of profiling cost
+([WBT 2001, §§2.1.2, 6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
+Morpheus's worst-case Katran preparation took **569 ms analysis/instrumentation/map
+work +151 ms codegen +6.1 ms injection**. The optimizer ran on a separate core;
+tests used Linux 5.10.9/dual Xeon Silver 4210R at 2.4 GHz, with single-core 64-byte
+XDP traffic. Low-locality NAT lost **about 6% throughput** through invalidation;
+disabling conntrack-table optimization removed that degradation
+([ASPLOS 2022, §§6, 6.3–6.5](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+These results predict no kernel-wide gain or eBPFOS break-even interval.
 
-**Demonstration.** Alternate pipe phases, collect admitted counters or working KVM
-hardware samples, rebuild/switch and sweep phase length. Compare fixed generic,
+**Demonstration.** Alternate small pipe handoffs and bulk transfers, collect admitted
+counters or working KVM hardware samples, rebuild/switch and sweep phase length. Compare fixed generic,
 application-native PGO, pooled-native PGO, native BOLT and live eBPF. Report emitted
-code/cycles/text, net lifetime work, preparation interference and break-even. Repeat with
-BusyBox on the minimal kernel. Admit cold errors before publication; a larger/faster
-microbenchmark variant or branch-weight annotation alone is insufficient.
+code/cycles/text, net lifetime work, preparation interference and break-even.
+Use equal CPU budgets, including optimizer cores; add collection-only and separately
+trained phase-specific fixed variants. Report advance preparation separately from online learning.
+Change phase before compilation finishes and rapidly invalidate assumptions: measure
+discarded candidates and a decision to keep generic code. Compare total completion time
+for identical work from collection onset, plus application/optimizer CPU time and
+unaffected-view tail latency. Concurrent preparation time is not all stop time.
+Repeat with BusyBox on the minimal kernel. Admit cold errors before publication;
+a faster steady-state variant or branch-weight annotation alone is insufficient.
 
 ## 10. Live kernel data-layout diversification (added)
 
