@@ -4,8 +4,9 @@ Research assessment, revised 2026-10-07. The reference is the end state in
 [design.md](../design.md): automatic compilation of unmodified Linux source,
 stock-verifier admission, functions and types as safety units, components as
 groups, and replacement with state migration and an effect ledger.
-**Everything below is a proposed capability or experiment, not an executed
-eBPFOS result.** Prior measurements retain their original workload and scope.
+**The capabilities and demonstrations below are proposals, not executed
+eBPFOS capability results.** Prior measurements retain their original workload
+and scope.
 
 The defensible novelty is a combination: make existing Linux implementation
 code statically admissible and safely replaceable at function/type granularity,
@@ -508,6 +509,9 @@ Online optimization of an existing commodity kernel is therefore demonstrated
 prior work. The remaining delta is static admission and function/type authority
 for automatically compiled Linux, with the shared state/effect retirement
 contract used for other updates. Online PGO alone should not define the paper.
+Linux also documents production profiling, profile merging, and rebuilding with
+AutoFDO ([kernel documentation, accessed 2026](https://docs.kernel.org/dev-tools/autofdo.html));
+profile collection and recompilation themselves are available mechanisms.
 
 **Needs.** Profiling, preserved LLVM IR, standard LLVM optimization, stock BPF
 codegen/verifier/JIT, and epoch publication. No project-specific JIT or code cache.
@@ -524,11 +528,19 @@ KernInst reported **36.0 s → 33.6 s** Web-client benchmark time and **6.6 μs 
 ([WBT 2001, §6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
 A Meta developer also reported **2% improvement for one production application**
 after kernel BOLT optimization ([LLVM developer report, 2024; not peer reviewed](https://discourse.llvm.org/t/optimizing-the-linux-kernel-with-autofdo-including-thinlto-and-propeller/79108)).
-Neither measurement predicts eBPFOS savings after profiling/build/publication costs.
+*One Profile Fits All* reported **8.02% average end-to-end speedup with a pooled
+profile versus 10.03% with application-specific profiles**, across eight data
+center applications on Linux 5.11/LLVM 13.0.0
+([ACM SIGOPS Operating Systems Review 56(1), 2022, §§2.1, 4](https://meugur.github.io/files/one-profile-fits-all-osr-22.pdf)).
+Those are code-layout optimizations, not live data-layout specialization or a
+measurement of online publication. The inference for eBPFOS is to include a
+strong pooled-profile baseline before attributing gains to per-application PGO.
+These measurements do not predict savings after profiling/build/publication costs.
 
 **Demonstration.** Alternate small-message and bulk BusyBox pipe phases; collect
 profiles, rebuild the closure, and switch under load without a layout change.
-Compare generic, offline PGO, and online PGO. Report end-to-end cycles, pause,
+Compare generic, pooled-profile offline PGO, application-specific offline PGO,
+and online PGO with matched compiler settings. Report end-to-end cycles, pause,
 compiler/admission cost, and break-even phase length; a faster hot loop alone is
 insufficient.
 
@@ -663,7 +675,7 @@ Use the following comparisons to decide which claims the first result supports:
 | Proposed headline | Required comparison | What the result would establish |
 |---|---|---|
 | Stateful Linux-version upgrade | Separate native runs of each source revision; admitted eBPF revisions with and without a switch | Preserved live state/operation progress and measured switch cost; the new revision's own speedup is separate |
-| Application specialization | Matched generic and specialized admitted closures; native same-source workload; code-only and layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
+| Application specialization | Matched generic and specialized admitted closures; pooled-profile PGO control; native same-source workload; code-only and layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
 | Complete effect teardown | Matched steady-state registration workload and repeated replacement/removal with live subscriptions | Correct retained subscriptions, drained retired registrations, and cleanup cost |
 
 A generated field reorder alone supports layout migration, not a real
@@ -684,8 +696,11 @@ closure's exports and reproduces BusyBox-relevant operations. Report this as a
 closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
-The current [closure census](../../experiments/m2-busybox-set/STATUS.md) reports
-no confirmed complete subsystem admission. The committed
+The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
+`193fb829`, reports **2/21,462 source functions confirmed closure-complete** in
+caller-checked private fixture contexts, with no complete subsystem admission.
+This scoped admission does not establish arbitrary caller contexts, subsystem
+switching, or all-eBPF BusyBox execution. The committed
 [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
 pipes: **3,060 names** in its static callback envelope, the smallest measured
 construction/lifecycle candidate envelope. Tmpfs file operations have **2,630**,
