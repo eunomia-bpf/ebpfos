@@ -912,6 +912,15 @@ replaced shared callee. Preserve source ops-table identity and aggregate account
 Linux pipe lookup tests `file->f_op == &pipefifo_fops`
 ([Linux v6.12 source, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/pipe.c)).
 A transferred object does not acquire the recipient's version automatically.
+Transferred references can also reside outside every process descriptor table:
+Linux's SCM code acquires file references, attaches the list to a UNIX-socket
+message and releases it on receive/destruction; `MSG_PEEK` duplicates references
+without consuming the queued list
+([Linux v6.12 source, 2024: SCM](https://raw.githubusercontent.com/torvalds/linux/v6.12/net/core/scm.c),
+[UNIX sockets](https://raw.githubusercontent.com/torvalds/linux/v6.12/net/unix/af_unix.c)).
+Thus creator exit and a census of installed descriptors cannot establish the
+end of an object's lifetime. Retain queued roots and their destruction paths;
+version teardown must not cancel a still-valid application-owned transfer.
 Linux pipe-to-pipe `splice` and `tee` copy buffer records including `ops`;
 partial splice/tee obtain additional buffer references
 ([Linux v6.12 source, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/splice.c)).
@@ -960,8 +969,18 @@ of each buffer reference, page-reference balance and callback compatibility with
 the destination pipe; a source pipe's binding alone cannot determine that call.
 Measure unaffected-cohort tail latency, text/state memory, pause and dispatch
 cost separately from ordinary context switching. On the minimal kernel use two
-BusyBox pipeline groups with admitted `dup`/`fork`/`SCM_RIGHTS` transfer, namespace changes
-and creator exit. Include io_uring retained-file roots when configured/admitted.
+BusyBox pipeline groups with admitted `dup`/`fork`, namespace changes and creator
+exit. For `SCM_RIGHTS`, add a small userspace helper and admit the complete
+configured UNIX-socket/SCM closure. Queue a pipe descriptor, close every sender
+alias and exit the sender before receiving it; attempt version retirement while
+the reference is queued. Receive in the other cohort and check the object's
+binding, buffered bytes and final release. Repeat with `MSG_PEEK`, retaining
+the peeked alias while consuming/closing the ordinary received descriptor;
+neither receive nor closing that descriptor ends the peeked alias's lifetime.
+Also close the receiving socket with the message still queued and verify cleanup
+without a delivered descriptor. Compare native reference/EOF behavior and report
+retained-version memory and retirement delay separately from publication pause.
+Include io_uring retained-file roots when configured/admitted.
 Compare each variant with its separate native oracle. Two variants of one
 revision do not demonstrate two Linux versions; use actual revisions with their
 shared representation/semantic contracts established. Object cohorts alone are
