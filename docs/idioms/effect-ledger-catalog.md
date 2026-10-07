@@ -390,10 +390,33 @@ wait for or cancel these effects; it must keep the object alive until the
 callback has run (the "escaped registration" case of component-switching.md
 24-26 in its purest form).
 
+## 11. Inode LRU and reverse-mapping interval trees
+
+Three more embedded-`rb_node`/`list_head` families whose register and inverse
+both occur in cohort bodies. Columns follow section 1; storage names the member
+holding the node, not the tree root.
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `list_lru_add_obj` (via `__inode_lru_list_add`; inlined to 0 sites) | 0 / 0 | 0 / 0 | `list_lru_del_obj` (via `inode_lru_list_del`) | 0 / 0 | 0 / 0 | `inode.i_lru` list_head (208) on `super_block.s_inode_lru` (1072) | in closure | yes by source — `__inode_lru_list_add` (`fs/inode.c:567`) at `:585` vs `inode_lru_list_del` (`:594`) at `:598`, both reached from `iput`; neither helper has a census call site |
+| `vma_interval_tree_insert` (from `__vma_link_file`, `vma_complete`) | 2 / 3 | 2 / 3 | `vma_interval_tree_remove` (from `__remove_shared_vm_struct`, `vma_prepare`) | 2 / 3 | 2 / 3 | `vm_area_struct.shared.rb` rb_node (136; `mm/interval_tree.c:18`) under `address_space.i_mmap` (64) | in closure | **yes** — `vma_prepare` removes (`mm/vma.c:327`) and `vma_complete` re-inserts (`mm/vma.c:342`) the same VMA around every modification |
+| `anon_vma_interval_tree_insert` (from `__anon_vma_prepare`, `anon_vma_clone`, `anon_vma_fork`, `expand_downwards`, `vma_complete`) | 5 / 6 | 5 / 6 | `anon_vma_interval_tree_remove` (from `expand_downwards`, `unlink_anon_vmas`, `vma_prepare`) | 3 / 4 | 3 / 4 | `anon_vma_chain.rb` rb_node (32) under `anon_vma.rb_root` | in closure | **yes** — `vma_prepare`/`vma_complete` call `anon_vma_interval_tree_pre_update_vma`/`post_update_vma` (`mm/vma.c:315/364`) on the same `anon_vma_chain` list; `expand_downwards` also removes at `:3258` and re-inserts at `:3263` |
+| `__remove_shared_vm_struct` | 2 / 3 | 2 / 3 | the re-insert in `vma_complete` | 2 / 3 (insert sites above) | 2 / 3 | `vm_area_struct.vm_file` (88) -> `address_space.i_mmap` | in closure | same caller via `vma_prepare`/`vma_complete` |
+| `unlink_file_vma_batch_add` (fill batch) | 1 / 2 | 1 / 2 | `unlink_file_vma_batch_final` -> `unlink_file_vma_batch_process` | 0 / 0 -> 2 / 2 | 0 / 0 -> 2 / 2 | `unlink_vma_file_batch.vmas[8]` (`mm/vma.h:26`), caller-local | in closure | **yes, same caller** — `free_pgtables` (`mm/memory.c:404,415` add; `:417` final) |
+
+The inode-LRU pair is invisible to the census twice over: `__inode_lru_list_add`
+is a non-inline `static` reached only from `inode_lru_list_add` (`fs/inode.c:589`),
+yet `iput` still shows `__inode_lru_list_add` 1 / 1 cohort (6 / 6 closure) and the
+erase 0 / 0 because `inode_lru_list_del` is inlined into `evict` (`fs/inode.c:919`,
+`:1957`). So the ledger must key this effect on `inode.i_lru` + `i_sb`, not on a
+call site. All four families are *within-call* effects: a component switch can
+omit them only if it can prove the owning VMA/inode is not observed between the
+erase and the re-insert.
+
 ## Not yet catalogued
 
 All families the census exposes as paired registrations in the BusyBox closure
-are covered above (sections 1-10). Not yet written into a table: the
+are covered above (sections 1-11). Not yet written into a table: the
 `simple_xattr` cache and `notifier_block` users that appear only as zero-site
 rows in section 9, and per-subsystem `*_register`/`*_unregister` pairs whose
 bodies are in the module IR but which no cohort root calls.
