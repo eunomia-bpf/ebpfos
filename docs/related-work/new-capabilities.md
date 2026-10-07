@@ -556,6 +556,13 @@ shared Linux modules using annotations and runtime checks
 ([SOSP 2011, §§2–5](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
 Fine-grained in-object permissions and delegated writes are therefore not new.
 
+O2C deploys eBPF runtime checks into running native Linux compartments, with
+new native helpers and decision-tree classification of objects allocated before
+tracking began. It tracks later allocations; learned type predictions are not
+static proofs of object identity or authority
+([arXiv preprint, 2024, §§4–7; no peer-reviewed venue asserted](https://arxiv.org/pdf/2401.05641)).
+Live deployment of eBPF-based kernel protection therefore also has a precedent.
+
 KSplit analyzed field sharing/synchronization for driver isolation
 ([OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe));
 µSCOPE modeled privilege/performance tradeoffs from Linux instruction/object
@@ -611,6 +618,7 @@ performance prediction.
 | LXFI: TCP throughput retained; UDP **35%** lower, CPU **2.2–3.7×** | Stressed network-driver test; unchanged throughput is not zero cost ([SOSP 2011, §8.4](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)). |
 | µSCOPE: up to **500× (99.8%)** aggregate privilege reduction at **15%** kernel-time cost | Modeled PageTable+EPT profile, neither implemented overhead nor write-only privilege ([RAID 2021, §8.3](https://www.seas.upenn.edu/~andre/pdf/uscope_raid2021.pdf)). |
 | HAKC: IPv6 request/transfer throughput **about 20% lower** for 100 KB payloads | Linux 5.10.24 on Raspberry Pi 4; ApacheBench, ten trials. Performance used PAC/MTE instruction analogs that perform no actual checks; correctness was evaluated with emulation. These are estimates, not measurements on enforcing PAC/MTE hardware ([NDSS 2022, §VI-A–B, Fig. 7](https://web.mit.edu/ha22286/www/papers/NDSS22_2.pdf)). |
+| O2C: sampled lmbench overhead **−1.26% to +3.81%**, Apache-IPv4 **up to 7.23%**; full-IPv6 local throughput loss **roughly 20–35%** for 1/10 MB transfers, as reported in the body | Linux 6.1, Intel i9-13900HX, varying compartment sizes and ML activation. Whole-system tests differ from the protected IPv6 path; negative samples do not establish a speedup or a zero-cost bound ([arXiv preprint, 2024, §8.3, Table 7/Fig. 4](https://arxiv.org/pdf/2401.05641)). |
 | BULKHEAD: **2.44%** average overhead; one NGINX setting **7.29%** | Phoronix tests with 160 isolated Linux 6.1 modules; mean is not a bound ([NDSS 2025, §VII-B, Table V](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)). |
 
 **Demonstration.** Use a complete admitted pipe closure and a fixed original
@@ -992,6 +1000,12 @@ initialization or access history from switchability alone. Include necessary
 producer/consumer instrumentation and valid metadata, or report coverage only
 since activation. Diagnostic checks supplement static admission; they cannot
 admit unsafe code. Removal drains observers and releases their state.
+
+O2C's transition classifier addresses this pre-existing-object problem with
+inference ([arXiv preprint, 2024, §§4, 6](https://arxiv.org/pdf/2401.05641)).
+For eBPFOS, retain exact allocation/lifetime facts from bootstrap or establish
+the required metadata at a justified quiescent point. A classifier's measured
+accuracy cannot supply stock admission or a migration root/lifetime proof.
 
 **Benefit.** Diagnose internal behavior or permitted-field logical faults without
 permanent whole-kernel instrumentation. PartiSan's SPEC integer geometric-mean
