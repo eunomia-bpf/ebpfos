@@ -50,6 +50,16 @@ dependencies to retain, not permission to select a target. Optimized helper
 arguments with reduced arity use debug value mappings to source parameters.
 Duplicate BTF FUNC records are usable only if their source prototypes agree.
 
+Private helpers whose address is not taken collect callback values from all
+their direct IR callers. Returned callback values are followed through a
+defined source body using the actual arguments at that particular call;
+constant conditions choose only their selected arm. Static-call updates and
+tracepoint registrations retain destination/callback pairs through private
+wrappers, rather than independently joining those operands. Externally
+supplied parameters, missing bodies, recursion and analysis limits remain
+unresolved. The report keeps lexical update sites and contextual
+`update_effects` separately. [Source-effect results](../../../experiments/sc-static-calls/SOURCE-EFFECTS.md).
+
 This implements the compiler representation and relocation selection. There
 is no compiled runtime drain/publication/rollback implementation here. The
 runtime must admit the candidate closure before publishing the resolved

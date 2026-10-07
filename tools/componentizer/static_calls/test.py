@@ -136,6 +136,22 @@ def main():
             t['function'] for t in table['known_targets'])
         assert fields_graph['__ebpfos_bound_table']['indirect_sites'] == 1
     print('Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass')
+    effect_fixture=Path(__file__).with_name('effect_fixture.c')
+    run(['clang','-O1','-g','-emit-llvm','-c',effect_fixture,'-o',out/'effects.bc'])
+    run(['clang','-target','bpf','-O1','-g','-c',effect_fixture,'-o',out/'effects.o'])
+    effect_env={**env,'EBPFOS_STATIC_CALL_BTF':str(out/'effects.o'),'EBPFOS_STATIC_CALL_OUT':str(out/'effects.json')}
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-discovery,verify',
+         out/'effects.bc','-disable-output'],env=effect_env)
+    effects={r['key']:r for r in json.loads((out/'effects.json').read_text())['bindings']}
+    for key,target in [('__SCK__red','red_target'),('__SCK__blue','blue_target')]:
+        assert not effects[key]['unknown']
+        assert {r['function'] for r in effects[key]['known_targets']}=={target}
+        assert any(o['kind']=='return_value' for s in effects[key]['update_sites'] for o in s['value']['origins'])
+        assert any(s['function']=='update_pair' and s['value']['known_functions']==[target]
+                   for s in effects[key]['update_effects'])
+        assert effects[key]['probe_registration_sites']
+        assert all(s['probe']['known_functions']==[target] for s in effects[key]['probe_registration_sites'])
+    print('Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass')
 
 if __name__ == '__main__':
     main()

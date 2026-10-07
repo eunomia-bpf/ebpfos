@@ -12,6 +12,7 @@ def main():
     p.add_argument('--report', type=Path, default=Path(__file__).with_name('INDIRECT.md'))
     args = p.parse_args()
     data = json.loads(args.data.read_text())
+    plugin=args.data.parent/'lower.so'
     calls, fields = data['calls'], data['fields']
     counts = Counter(reason for row in calls for reason in row['unknown'])
     lines = ['# Indirect-call discovery', '',
@@ -25,6 +26,13 @@ def main():
              'contribute values. Every known function is checked against the field BTF '
              'prototype and the actual call ABI. Non-field calls retain their value flow. '
              'NULL values remain distinct from function candidates.', '',
+             'Private helpers whose address is not taken have a closed set of direct IR callers. '
+             'Their callback parameters collect the actual arguments from those callers. '
+             'Call results follow the defined body’s return values using that call’s own '
+             'actual arguments; constant conditions retain only their selected arm. '
+             'Externally supplied or address-taken helper parameters remain open. '
+             'Static-call updates and tracepoint registrations keep the destination and '
+             'stored callback paired through private wrappers.', '',
              'Completeness is conservative. Unknown stored operands, parameters, unsupported '
              'encodings, cycles and analysis limits stay open. Erased store destinations '
              'and memory intrinsics or opaque call effects can clobber callback storage: until their source field/span '
@@ -45,14 +53,14 @@ def main():
     for name, rows in sorted(grouped.items()):
         lines.append(f"| `{name}` | {len(rows)} | {sum(bool(r['fields']) for r in rows)} | {sum(r['closed'] for r in rows)} |")
     lines += ['', 'Reproduce:', '', '```sh',
-              'sh tools/componentizer/static_calls/build.sh results/sc-indirect-20261007/lower.so',
+              f'sh tools/componentizer/static_calls/build.sh {plugin}',
               'EBPFOS_STATIC_CALL_BTF=/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf \\',
-              'EBPFOS_INDIRECT_OUT=results/sc-indirect-20261007/discovery.json \\',
-              'opt -load-pass-plugin=results/sc-indirect-20261007/lower.so \\',
+              f'EBPFOS_INDIRECT_OUT={args.data} \\',
+              f'opt -load-pass-plugin={plugin} \\',
               '  -passes=ebpfos-indirect-discovery,verify -disable-output \\',
               '  /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc',
               'python3 experiments/sc-static-calls/indirect.py \\',
-              '  --data results/sc-indirect-20261007/discovery.json', '```']
+              f'  --data {args.data}', '```']
     args.report.write_text('\n'.join(lines)+'\n')
     print(lines[4])
 

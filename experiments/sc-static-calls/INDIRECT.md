@@ -2,28 +2,31 @@
 
 Saved canonical BusyBox `20261006-2d3e88d9f` linked IR and raw BTF; LLVM 18.1.3.
 
-**3,468 indirect call sites in 2,196 source functions. 2,253 sites have a recovered nominal field; 4 have a closed, prototype-compatible target set.**
+**3,468 indirect call sites in 2,196 source functions. 2,253 sites have a recovered nominal field; 23 have a closed, prototype-compatible target set.**
 
 The C++ pass reads LLVM operands and BTF records. A field is identified by its nominal BTF record and member, through nested records/constant array offsets. All matching global initializer leaves and IR stores (including atomic writes) contribute values. Every known function is checked against the field BTF prototype and the actual call ABI. Non-field calls retain their value flow. NULL values remain distinct from function candidates.
 
+Private helpers whose address is not taken have a closed set of direct IR callers. Their callback parameters collect the actual arguments from those callers. Call results follow the defined body’s return values using that call’s own actual arguments; constant conditions retain only their selected arm. Externally supplied or address-taken helper parameters remain open. Static-call updates and tracepoint registrations keep the destination and stored callback paired through private wrappers.
+
 Completeness is conservative. Unknown stored operands, parameters, unsupported encodings, cycles and analysis limits stay open. Erased store destinations and memory intrinsics or opaque call effects can clobber callback storage: until their source field/span effects are resolved, all field sets remain open. Direct callback arguments are recorded with their interface and producing value, but this is not a closed registration effect ledger. No observed target is granted permission by this report.
 
-1,541 nominal callback fields, 1,447 direct callback-argument sites, 79,403 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
+1,541 nominal callback fields, 1,447 direct callback-argument sites, 79,360 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
 
 | Open call-set reason | Sites |
 | --- | ---: |
-| `btf_prototype_mismatch` | 148 |
-| `call_prototype_mismatch` | 170 |
-| `cyclic_or_deep_value_flow` | 320 |
+| `btf_prototype_mismatch` | 160 |
+| `call_prototype_mismatch` | 191 |
+| `cyclic_or_deep_value_flow` | 338 |
 | `memory_flow` | 1,352 |
-| `missing_btf_prototype` | 1,072 |
-| `mutable_memory` | 434 |
-| `no_function_targets` | 1,584 |
-| `parameter_flow` | 418 |
+| `missing_btf_prototype` | 1,055 |
+| `mutable_memory` | 439 |
+| `no_function_targets` | 1,542 |
+| `parameter_flow` | 411 |
 | `unattributed_memory_writes` | 2,199 |
-| `unresolved_value` | 141 |
+| `unavailable_return_effect` | 3 |
+| `unresolved_value` | 117 |
 
-Full per-site locations, value flows, fields, target compatibility, initializer/store sources, writers and callback arguments: `results/sc-indirect-20261007/discovery.json`. This is discovery, not admission.
+Full per-site locations, value flows, fields, target compatibility, initializer/store sources, writers and callback arguments: `results/sc-source-effects-20261007/indirect-final.json`. This is discovery, not admission.
 
 | Source function | Indirect sites | Field sites | Closed sites |
 | --- | ---: | ---: | ---: |
@@ -152,7 +155,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `__resched_curr` | 1 | 1 | 0 |
 | `__reset_stat_session` | 1 | 1 | 0 |
 | `__rmap_walk_file` | 3 | 3 | 0 |
-| `__rwmsr_on_cpus` | 1 | 0 | 0 |
+| `__rwmsr_on_cpus` | 1 | 0 | 1 |
 | `__sched_balance_update_blocked_averages` | 1 | 0 | 0 |
 | `__schedule` | 7 | 6 | 0 |
 | `__serial8250_isa_init_ports` | 1 | 0 | 0 |
@@ -173,7 +176,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `__synchronize_hardirq` | 1 | 1 | 0 |
 | `__sysvec_apic_timer_interrupt` | 1 | 0 | 0 |
 | `__sysvec_x86_platform_ipi` | 1 | 0 | 0 |
-| `__text_poke` | 1 | 0 | 0 |
+| `__text_poke` | 1 | 0 | 1 |
 | `__thermal_cdev_update` | 1 | 1 | 0 |
 | `__thermal_cooling_device_register` | 2 | 2 | 0 |
 | `__thermal_zone_cdev_bind` | 2 | 2 | 0 |
@@ -597,7 +600,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `acpi_ut_update_ref_count` | 1 | 1 | 0 |
 | `acpi_ut_walk_aml_resources` | 2 | 0 | 0 |
 | `acpi_ut_walk_package_tree` | 2 | 0 | 0 |
-| `acpi_walk_dep_device_list` | 1 | 0 | 0 |
+| `acpi_walk_dep_device_list` | 1 | 0 | 1 |
 | `acpi_walk_resource_buffer` | 1 | 0 | 0 |
 | `activate_task` | 1 | 1 | 0 |
 | `add_softcursor` | 2 | 2 | 0 |
@@ -645,7 +648,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `arch_uprobe_skip_sstep` | 1 | 1 | 0 |
 | `async_run_entry_fn` | 1 | 0 | 0 |
 | `async_schedule_node_domain` | 1 | 0 | 0 |
-| `atkbd_attr_set_helper` | 1 | 0 | 0 |
+| `atkbd_attr_set_helper` | 1 | 0 | 1 |
 | `atomic_open` | 1 | 1 | 0 |
 | `attach_entity_load_avg` | 1 | 0 | 0 |
 | `attribute_container_add_device` | 2 | 1 | 0 |
@@ -885,7 +888,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `d_hash_and_lookup` | 1 | 1 | 0 |
 | `d_path` | 1 | 1 | 0 |
 | `d_same_name` | 1 | 1 | 0 |
-| `d_walk` | 2 | 0 | 0 |
+| `d_walk` | 2 | 0 | 2 |
 | `dcache_readdir` | 3 | 3 | 0 |
 | `deactivate_locked_super` | 1 | 1 | 0 |
 | `deactivate_task` | 1 | 1 | 0 |
@@ -1059,7 +1062,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `event_enable_trigger_parse` | 4 | 4 | 0 |
 | `event_enable_unregister_trigger` | 1 | 1 | 0 |
 | `event_function.11313` | 1 | 1 | 0 |
-| `event_function_call` | 1 | 0 | 0 |
+| `event_function_call` | 1 | 0 | 1 |
 | `event_init` | 1 | 1 | 0 |
 | `event_sched_in` | 3 | 3 | 0 |
 | `event_sched_out` | 3 | 3 | 0 |
@@ -1108,7 +1111,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `fixup_irqs` | 1 | 1 | 0 |
 | `flush_buffer` | 1 | 0 | 0 |
 | `flush_to_ldisc` | 2 | 1 | 0 |
-| `folio_batch_move_lru` | 1 | 0 | 0 |
+| `folio_batch_move_lru` | 1 | 0 | 1 |
 | `folio_invalidate` | 1 | 0 | 0 |
 | `folio_mark_dirty` | 1 | 0 | 0 |
 | `folio_unmap_invalidate` | 2 | 2 | 0 |
@@ -1253,7 +1256,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `init_hw_perf_events` | 1 | 0 | 0 |
 | `init_hybrid_pmu` | 1 | 1 | 0 |
 | `init_mem_mapping` | 1 | 1 | 0 |
-| `init_pod_type` | 1 | 0 | 0 |
+| `init_pod_type` | 1 | 0 | 1 |
 | `inode_insert5` | 1 | 0 | 0 |
 | `inode_permission` | 1 | 1 | 0 |
 | `input_attach_handler` | 2 | 2 | 0 |
@@ -1574,7 +1577,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `perf_ctx_sched_task_cb` | 1 | 1 | 0 |
 | `perf_event_addr_filters_sync` | 1 | 1 | 0 |
 | `perf_event_aux_pause` | 1 | 0 | 0 |
-| `perf_event_for_each_child` | 2 | 0 | 0 |
+| `perf_event_for_each_child` | 2 | 0 | 2 |
 | `perf_event_mmap` | 1 | 1 | 0 |
 | `perf_event_print_debug` | 3 | 3 | 0 |
 | `perf_event_read_local` | 1 | 1 | 0 |
@@ -1587,7 +1590,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `perf_get_hw_event_config` | 1 | 1 | 0 |
 | `perf_ibs_event_update` | 2 | 2 | 0 |
 | `perf_ioctl` | 1 | 1 | 0 |
-| `perf_iterate_sb` | 3 | 0 | 0 |
+| `perf_iterate_sb` | 3 | 0 | 3 |
 | `perf_log_throttle` | 1 | 1 | 0 |
 | `perf_mmap` | 2 | 2 | 0 |
 | `perf_mmap_close` | 1 | 1 | 0 |
@@ -1654,7 +1657,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `proc_int_conv` | 3 | 0 | 0 |
 | `proc_int_k2u_conv_kop` | 2 | 0 | 0 |
 | `proc_int_u2k_conv_uop` | 1 | 0 | 0 |
-| `proc_lookupfd_common` | 1 | 0 | 0 |
+| `proc_lookupfd_common` | 1 | 0 | 1 |
 | `proc_map_files_readdir` | 2 | 2 | 0 |
 | `proc_ns_dir_readdir` | 2 | 2 | 0 |
 | `proc_ns_get_link` | 1 | 1 | 0 |
@@ -1706,7 +1709,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `psy_for_each_psy_cb` | 1 | 0 | 0 |
 | `ptmx_open` | 1 | 1 | 0 |
 | `ptrace_regset` | 1 | 1 | 0 |
-| `push_callback_call` | 1 | 0 | 0 |
+| `push_callback_call` | 1 | 0 | 1 |
 | `push_cpu_stop` | 2 | 2 | 0 |
 | `push_dl_task` | 1 | 1 | 0 |
 | `push_rt_task` | 1 | 1 | 0 |
@@ -1856,7 +1859,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `setup_APIC_timer` | 1 | 1 | 0 |
 | `setup_IO_APIC` | 2 | 2 | 0 |
 | `setup_arch` | 12 | 12 | 0 |
-| `setup_func_entry` | 1 | 0 | 0 |
+| `setup_func_entry` | 1 | 0 | 1 |
 | `setup_local_APIC` | 2 | 2 | 0 |
 | `sget` | 2 | 0 | 0 |
 | `sget_fc` | 2 | 0 | 0 |
@@ -2131,7 +2134,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `vc_allocate` | 1 | 1 | 0 |
 | `vc_deallocate` | 1 | 1 | 0 |
 | `vc_do_resize` | 2 | 2 | 0 |
-| `vc_t416_color` | 1 | 0 | 0 |
+| `vc_t416_color` | 1 | 0 | 1 |
 | `vcs_poll` | 1 | 1 | 0 |
 | `vfs_clean_context` | 1 | 1 | 0 |
 | `vfs_clone_file_range` | 1 | 1 | 0 |
@@ -2187,7 +2190,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `walk_res_desc` | 1 | 0 | 0 |
 | `walk_system_ram_range` | 1 | 0 | 0 |
 | `walk_system_ram_res_rev` | 1 | 0 | 0 |
-| `walk_zones_in_node` | 1 | 0 | 0 |
+| `walk_zones_in_node` | 1 | 0 | 1 |
 | `watchdog_check_skew` | 2 | 2 | 0 |
 | `weight_store` | 1 | 0 | 0 |
 | `work_for_cpu_fn` | 1 | 0 | 0 |
@@ -2227,12 +2230,12 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 Reproduce:
 
 ```sh
-sh tools/componentizer/static_calls/build.sh results/sc-indirect-20261007/lower.so
+sh tools/componentizer/static_calls/build.sh results/sc-source-effects-20261007/lower.so
 EBPFOS_STATIC_CALL_BTF=/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf \
-EBPFOS_INDIRECT_OUT=results/sc-indirect-20261007/discovery.json \
-opt -load-pass-plugin=results/sc-indirect-20261007/lower.so \
+EBPFOS_INDIRECT_OUT=results/sc-source-effects-20261007/indirect-final.json \
+opt -load-pass-plugin=results/sc-source-effects-20261007/lower.so \
   -passes=ebpfos-indirect-discovery,verify -disable-output \
   /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
 python3 experiments/sc-static-calls/indirect.py \
-  --data results/sc-indirect-20261007/discovery.json
+  --data results/sc-source-effects-20261007/indirect-final.json
 ```
