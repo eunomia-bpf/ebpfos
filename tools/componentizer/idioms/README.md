@@ -1,5 +1,34 @@
 # Kernel idiom and closure census
 
+## Post-LTO parameter declarations
+
+`debug_parameters.h` supplies nominal source-BTF parameter types to the write
+analysis when LTO removes constant parameters or the image lacks a FUNC BTF
+record. Require direct, expression-free `dbg.value` origins in the function's
+own scope, complete and ordered for every surviving formal, agreeing with
+the original debug subroutine types. Use the existing source prototype when
+present; otherwise match complete struct/array layouts and integer widths
+and signedness against saved BTF. Distinct matching object layouts are
+ambiguous; equivalent integer spellings supply no nominal object authority.
+Void-return, nonvariadic functions are the supported subset. Missing/conflicting
+origins, changed layouts, unions/bitfields and deep recursive types stay
+unresolved. This creates no ABI adapter, pointer bounds or verifier trust.
+
+`write_contract --global NAME --header FILE` emits a test declaration from
+the actual initialized source global and libbpf's BTF type printer. In global
+storage agreement only, an untouched union may keep its original extent;
+the access analysis still refuses writes requiring a union interpretation.
+Aggregate result-buffer checks retain their stricter structural agreement.
+
+```sh
+python3 tools/componentizer/idioms/test_debug_parameters.py \
+  --tool .build/u-key-erasure-closures/write-contract
+```
+
+Thirteen controls check missing prototypes, eliminated formals, refusal
+cases and global layouts. The [key-erasure closure](../../../experiments/u-imports/KEY-ERASURE-CLOSURES.md)
+adds stock admission and separate native/BPF four-vCPU KVM comparisons.
+
 ## Source bitfield write declarations
 
 `write_contract.cpp` uses `bitfield_writes.h` to declare complete source-BTF

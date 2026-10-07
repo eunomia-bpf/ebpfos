@@ -38,7 +38,7 @@ def main():
                         help='compile the driver with the source x86 ABI, then inline local aggregate calls')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader','timespecarith','population','maskedwrites'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader','timespecarith','population','maskedwrites','keyerasure'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -50,6 +50,7 @@ def main():
     timespecarith = args.pilot=='timespecarith'
     population = args.pilot=='population'
     maskedwrites = args.pilot=='maskedwrites'
+    keyerasure = args.pilot=='keyerasure'
     hchacha = args.pilot == 'hchacha'
     counters = args.pilot in ('counters','refcount32')
     refcount32 = args.pilot == 'refcount32'
@@ -130,6 +131,12 @@ def main():
         functions=('alps_decode_pinnacle','alps_decode_rushmore','alps_decode_buttons_v3')
         types=('alps_fields',)
         driver=HERE/'masked_write_closure_driver.c'
+    if keyerasure:
+        functions=('crng_fast_key_erasure','chacha_block_generic','chacha_permute')
+        types=('chacha_state',)
+        driver=HERE/'key_erasure_closure_driver.c'
+        if not args.source_linker or not args.memory_loops:
+            parser.error('key erasure needs the C++ data linker and memory-loop pass')
     if rtc:
         functions=('rtc_time64_to_tm','rtc_tm_to_time64','rtc_valid_tm')
         types=('rtc_time',)
@@ -266,6 +273,7 @@ def main():
         '--out', build / 'closure.bc', '--report', run / 'writes.tsv', '--btf',
         source / 'vmlinux.btf', '--header', build / 'types.h',
         *(['--bits-report',run/'bit-writes.tsv'] if maskedwrites else []),
+        *(['--global','base_crng'] if keyerasure else []),
         *[item for name in types for item in ('--type',name)]])
     with (run / 'writes.tsv').open() as stream:
         writes = list(csv.DictReader(stream, delimiter='\t'))
@@ -348,6 +356,12 @@ def main():
             (function,'file','f_mode','4') for function in functions}
         assert all(r['argument']=='1' and r['atomic']=='0' and r['volatile']=='0' and
             r['pointer_clear']=='0' and r['pointer_argument']=='-1' for r in writes)
+    elif keyerasure:
+        assert any(r['function']=='crng_fast_key_erasure' and r['argument']=='0' and
+            r['type']=='chacha_state' for r in writes)
+        assert any(r['function']=='crng_fast_key_erasure' and r['argument']=='1' and
+            r['type']=='symbolic-bytes' for r in writes)
+        assert len([r for r in writes if r['type']=='global'])==32
     elif maskedwrites:
         assert len(writes)==22 and sum(r['type']=='bitfield' for r in writes)==10
         with (run/'bit-writes.tsv').open() as stream:
@@ -424,7 +438,7 @@ def main():
         ROOT / 'tools/componentizer/component_link/subprograms.cpp',
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
-    driver_flags=['-DWRITE_VMA_DRIVER'] if population or maskedwrites else ['-DWRITE_LOAD_TICK_DRIVER'] if timespecarith else ['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload or timespecarith else []
+    driver_flags=['-DWRITE_VMA_DRIVER'] if population or maskedwrites or keyerasure else ['-DWRITE_LOAD_TICK_DRIVER'] if timespecarith else ['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload or timespecarith else []
     command('driver', ['clang-18', '-target', 'x86_64-linux-gnu' if args.source_abi_driver else 'bpf',
         *(['-mno-sse','-mno-sse2','-mno-mmx','-fno-vectorize','-fno-slp-vectorize'] if args.source_abi_driver else []),
         '-O2', '-g', '-fshort-wchar', *driver_flags,
@@ -467,7 +481,7 @@ def main():
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
     command('loader', ['cc', '-O2', '-static',
-        *(['-DWRITE_VMA_DRIVER'] if population or maskedwrites else ['-DWRITE_LOAD_TICK_DRIVER'] if timespecarith else ['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload or timespecarith else []),
+        *(['-DWRITE_VMA_DRIVER'] if population or maskedwrites or keyerasure else ['-DWRITE_LOAD_TICK_DRIVER'] if timespecarith else ['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload or timespecarith else []),
         *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])
@@ -479,6 +493,7 @@ def main():
                  ROOT / 'kernel/kernel/bpf/verifier.c',
                  ROOT / 'tools/componentizer/idioms/write_contract.cpp',
                  ROOT / 'tools/componentizer/idioms/bitfield_writes.h',
+                 ROOT / 'tools/componentizer/idioms/debug_parameters.h',
                  ROOT / 'tools/componentizer/idioms/aggregate_returns.h',
                  ROOT / 'tools/componentizer/component_link/subprograms.h',
                  ROOT / 'tools/componentizer/component_link/subprograms.cpp',
@@ -628,6 +643,8 @@ while true; do /bin/busybox sleep 60; done
     if maskedwrites:
         summary['source_bitfield_writes']=len(bit_writes)
         summary['scope']='private masked bitfield and scalar record updates, with aliased byte input; shared authority/synchronization unproven'
+    if keyerasure:
+        summary['scope']='private key rotation and output/state writes, including state-alias output; RNG locking/entropy/ownership unproven'
     if byte_reads:
         summary['scope']='private source byte copy and cursor writes; shared authority/ownership/arbitrary extents unproven'
     if args.admission_image:

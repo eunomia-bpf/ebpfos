@@ -11,6 +11,7 @@
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "aggregate_returns.h"
 #include "bitfield_writes.h"
+#include "debug_parameters.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
@@ -28,7 +29,7 @@
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Output("out", cl::Required),
     Report("report", cl::Required), Image("btf"), Header("header"), BitsReport("bits-report");
-static cl::list<std::string> Types("type", cl::ZeroOrMore);
+static cl::list<std::string> Types("type", cl::ZeroOrMore), HeaderGlobals("global",cl::ZeroOrMore);
 static cl::opt<bool> AuditOnly("audit-only");
 // The differential oracle executes the original x86 instructions. It needs
 // the same component ABI preparation but produces no BPF write contract.
@@ -224,17 +225,21 @@ static Argument *pointerArgumentRoot(Value *pointer,bool bytesOnly=false) {
   return root;
 }
 // Structural agreement for the explicit result buffer, not a same-size cast.
-static bool aggregateLayout(const btf *image,unsigned id,Type *value,const DataLayout &layout) {
+static bool aggregateLayout(const btf *image,unsigned id,Type *value,const DataLayout &layout,
+                            bool opaqueUnion=false) {
   auto *type=btf__type_by_id(image,strip(image,id));
   if (!type || !value || !value->isSized() || layout.getTypeAllocSize(value).isScalable() ||
       btf__resolve_size(image,id)!=int64_t(layout.getTypeAllocSize(value).getFixedValue()))return false;
   if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))
     return value->isIntegerTy(type->size*8);
   if (btf_is_ptr(type))return value->isPointerTy() && value->getPointerAddressSpace()==0;
+  // Global storage may contain an untouched union. Agree on its extent only;
+  // fields() still refuses every access requiring a union interpretation.
+  if (opaqueUnion && btf_is_union(type))return value->isStructTy() || value->isArrayTy();
   if (btf_is_array(type)) {
     auto *array=dyn_cast<ArrayType>(value);
     return array && array->getNumElements()==btf_array(type)->nelems &&
-        aggregateLayout(image,btf_array(type)->type,array->getElementType(),layout);
+        aggregateLayout(image,btf_array(type)->type,array->getElementType(),layout,opaqueUnion);
   }
   auto *record=dyn_cast<StructType>(value);
   if (!record || !btf_is_struct(type) || record->getNumElements()!=btf_vlen(type))return false;
@@ -242,7 +247,7 @@ static bool aggregateLayout(const btf *image,unsigned id,Type *value,const DataL
   for (unsigned i=0;i<btf_vlen(type);++i)
     if (btf_member_bitfield_size(type,i) ||
         btf_member_bit_offset(type,i)!=offsets->getElementOffsetInBits(i) ||
-        !aggregateLayout(image,btf_members(type)[i].type,record->getElementType(i),layout))return false;
+        !aggregateLayout(image,btf_members(type)[i].type,record->getElementType(i),layout,opaqueUnion))return false;
   return true;
 }
 // Some image encoders omit aggregate-return FUNCs. The source debug return
@@ -394,18 +399,22 @@ int main(int argc,char **argv) {
     unsigned resultArgument=function.arg_size() && function.getArg(0)->hasStructRetAttr()?1:0;
     bool exact=signature && btf_is_func_proto(signature) &&
         btf_vlen(signature)+resultArgument==function.arg_size();
+    auto parameters=!exact && !resultArgument && !AuditOnly && !OracleABI?
+        source_writes::debugParameters(image,signature,function):std::vector<unsigned>{};
     if (exact && resultArgument &&
         !aggregateLayout(image,signature->type,function.getParamStructRetType(0),module->getDataLayout()))
       report_fatal_error("aggregate result layout differs from source BTF");
     unsigned resultId=exact && resultArgument?signature->type:
         resultArgument && !signature && !AuditOnly && !OracleABI?debugResult(image,function):0;
     auto sourceParameter=[&](unsigned index)->const btf_type * {
-      return exact && index>=resultArgument ? btf__type_by_id(image,
-          strip(image,btf_params(signature)[index-resultArgument].type)):nullptr;
+      if (exact && index>=resultArgument)return btf__type_by_id(image,
+          strip(image,btf_params(signature)[index-resultArgument].type));
+      return index<parameters.size()?btf__type_by_id(image,
+          strip(image,parameters[index])):nullptr;
     };
     // Read-only pointer arguments still need exact fixture layouts.
     // Their source prototype selects a type; its name grants no permission.
-    if (exact || resultId) {
+    if (exact || !parameters.empty() || resultId) {
       for (unsigned index=0;index<function.arg_size();++index) {
         auto *argument=function.getArg(index);
         if (!argument->getType()->isPointerTy() || argument->use_empty()) continue;
@@ -527,7 +536,7 @@ int main(int argc,char **argv) {
             global->isThreadLocal() || global->isExternallyInitialized() ||
             global->getAddressSpace()!=0 || !extent || extent->count!=1 ||
             pointerArgument || !aggregateLayout(image,btf__type_by_id(image,variable)->type,
-                global->getValueType(),module->getDataLayout()))
+                global->getValueType(),module->getDataLayout(),true))
           report_fatal_error("global write has no exact source storage contract");
         auto selected=fields(image,btf__type_by_id(image,variable)->type,
             extent->start,bytes);
@@ -547,7 +556,7 @@ int main(int argc,char **argv) {
         continue;
       }
       if (!argument || argument->getParent()!=&function ||
-          (!exact && !(resultId && argument->getArgNo()==0)))
+          (!exact && parameters.empty() && !(resultId && argument->getArgNo()==0)))
         report_fatal_error("write has no exact argument/extent contract");
       auto *pointer=sourceParameter(argument->getArgNo());
       bool result=argument->getArgNo()<resultArgument;
@@ -708,6 +717,21 @@ int main(int argc,char **argv) {
       if (size<0) report_fatal_error("fixture type has no fixed size");
       fprintf(header,"enum { SOURCE_SIZE_%s = %llu };\n",name.c_str(),(unsigned long long)size);
       offsets(image,id,header,name);
+    }
+    for (const auto &name:HeaderGlobals) {
+      int id=unique(BTF_KIND_VAR,name);
+      auto *global=module->getGlobalVariable(name,true);
+      auto *type=id>0?btf__type_by_id(image,id):nullptr;
+      if (!global || !global->hasInitializer() || !type ||
+          !aggregateLayout(image,type->type,global->getValueType(),module->getDataLayout(),true) ||
+          btf_dump__dump_type(printer,type->type))report_fatal_error("missing fixture global layout");
+      btf_dump_emit_type_decl_opts options{};
+      options.sz=sizeof(options);options.field_name=name.c_str();
+      fputs("extern ",header);
+      if (btf_dump__emit_type_decl(printer,type->type,&options))
+        report_fatal_error("cannot declare fixture global layout");
+      fprintf(header,";\nenum { SOURCE_SIZE_GLOBAL_%s = %llu };\n",name.c_str(),
+          (unsigned long long)btf__resolve_size(image,type->type));
     }
     btf_dump__free(printer); fclose(header);
   }

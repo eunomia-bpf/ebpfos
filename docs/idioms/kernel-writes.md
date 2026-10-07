@@ -1,8 +1,44 @@
 # Kernel field and global writes
 
-Status: fifty-five scoped private write/descriptor/consumer source bodies pass,
+Status: fifty-six scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
+
+## Key rotation in a private source-data instance
+
+The original `crng_fast_key_erasure` closure constructs a ChaCha state,
+calls the compiled block/permutation pair, replaces the source key, copies
+at most 32 output bytes and explicitly wipes its private first-block storage.
+The saved LTO body specializes the key to `base_crng` and removes that formal;
+the image has no FUNC BTF record for this body. Keep this original signature
+and every source instruction. Direct parameter debug origins select source
+BTF layouts for the remaining state/output pointers, with complete layout
+and scalar checks. Ambiguous or missing origins remain unresolved. These
+declarations supply no lifetime, bounds, ownership or verifier trust.
+
+Retain the source global definition/initializer through C++ linking. Its
+48-byte record contains an untouched lock union: global storage agreement
+checks that region's original extent without interpreting a member. Every
+written byte must still resolve outside that union to an exact source field;
+accesses requiring a union view remain refused. Emit the fixture declaration
+with libbpf's BTF printer, preserving field offsets and padding.
+
+The compiled fixture owns a private global instance and output/state storage.
+It rotates twice, with complementary lengths0–32; one selection uses a
+separate output, the other the source-recommended state-key overlap. All
+intermediate/final state and key bytes, output storage, untouched generation/
+lock/padding bytes and guards are observed. Source stack wipes and empty
+compiler barriers remain, but the fixture does not inspect expired stack
+frames or prove a general secret-erasure property. No new L1 service is used.
+
+Three original bodies are stock admitted and run in separate four-vCPU KVM
+arms on1,024 identical pairs; an independent scalar ChaCha20 review agrees
+with all40,960 reported words. The first fixture's branch-heavy byte checks
+hit the unchanged stock budget. XOR difference observations preserve those
+checks while reducing verifier paths; the source bodies are unchanged.
+Shared RNG locks, entropy acquisition, per-CPU state, public entry contexts
+and arbitrary lengths remain open.
+[Result](../../experiments/u-imports/KEY-ERASURE-CLOSURES.md).
 
 ## Packed bitfield writes
 
