@@ -43,5 +43,6 @@ BusyBox as eBPF.
 | RW3 | assistant (assistant model, web search) | New capabilities that were not possible before, ranked; recommends the paper's core | `docs/related-work/new-capabilities.md` |
 | OM1 | contributor (local-large, local-small subagents) | Effect ledger catalog: paired kernel registration operations in the BusyBox configuration | `docs/idioms/effect-ledger-catalog.md` |
 | OM2 | contributor (local-large, local-small subagents) | Trusted primitive candidates: operations whose safety rests on a global invariant | `docs/idioms/trusted-primitive-candidates.md` |
+| P-ASM | assistant | File-assembly census and LLVM MC function lifting, ranked by the canonical M2 graph | Separate native/eBPF KVM differential tests and closure-complete measurement |
 | P, Q, I, R, S, M3, LK | — | Stopped for the design phase | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
