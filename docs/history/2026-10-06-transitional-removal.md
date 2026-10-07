@@ -1342,3 +1342,23 @@ reference algorithms, epochs, migration and KOperations. Stock arena
 instruction/type diagnostics are distinct from these component compatibility
 routes and supply no source-function admission. The independently run native
 oracle stays; no native import replacement is introduced.
+
+The first retained-BTF test rebuild exposes additional orphaned dependencies:
+`native_var_debug.cpp` and `native_storage_debug.h` were already removed.
+The wrapper fails to build, LLD ignores the absent plugin, and the array and
+narrowed-global tests fail on missing BTF variable records. These failures
+remain raw diagnostics; no deleted producer or frozen plugin is restored.
+Supplemental inventory before removal/repair:
+
+- `scripts/build-native-var-debug.sh` — Builds the already deleted native-global storage debug producer; remove the dead launcher.
+- `scripts/lld-native-vars.sh` — Injects that deleted producer into native full-LTO links; remove this wrapper.
+- `experiments/i-indirect/test_array_var_btf.py`, `test_narrow_var_btf.py`, `test_native_var_debug.py` — Remaining assertions require the deleted producer, not the current source/BTF compiler; delete these orphaned suites rather than claiming that their ignored plugin establishes a type.
+- `experiments/i-indirect/diagnose-native-var-link.py` — Replays a native link through the deleted storage reconstruction producer; remove this launcher.
+- `experiments/m2-busybox-set/refresh-pin.py: linker/plugin options` — Default native-image construction still injects the removed producer; use ordinary upstream LLD and remove the frozen-plugin option/environment.
+- `scripts/build-pahole-globals.sh` — References the deleted native variable patch and its application marker; retain only upstream dwarves/pahole build orchestration.
+- `scripts/pahole-globals.sh` — Requires that deleted patch even for normal Kbuild; retain only upstream `global_var` feature selection and an explicit encoder override.
+
+Keep the standalone flexible-array and static-storage BTF diagnostics,
+ordinary host source fixtures, upstream native differential-oracle builds and
+the current C++ source/BTF analyses. This supersedes the earlier intention to
+retain the array/narrow debug suites: their compiler implementation is absent.
