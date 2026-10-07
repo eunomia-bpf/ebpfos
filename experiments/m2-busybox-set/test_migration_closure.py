@@ -53,7 +53,49 @@ def records(round_trip=False,reorder=False,nonzero_default=False):
     return "\n".join(lines)
 
 
+def widening_records():
+    lines=[]
+    for seed in range(768):
+        mode,phase=seed%12,seed//384
+        bad=bool(phase and (1<=mode<=7 or (seed//12)%4>=2))
+        result=0xffffffea if bad else 0
+        data=bytearray(((seed*37+i*13)^(seed>>3))&255 for i in range(240))
+        t,v=(int.from_bytes(data[i:i+4],'little') for i in (16,20))
+        if phase:
+            t^=(0x5a000000+seed*17)&0xffffffff;v^=(0xa7000000+seed*31)&0xffffffff
+            kind=(seed//12)%4
+            if kind==1:t,v=0,0xffffffff
+            if kind==2:t|=1<<40
+            if kind==3:v|=1<<40
+        data[96:112]=t.to_bytes(8,'little')+v.to_bytes(8,'little')
+        target={5:96,6:97,7:95,8:112,9:88,10:113,11:87}.get(mode,16)
+        if phase and not bad:data[target:target+8]=t.to_bytes(4,'little')+v.to_bytes(4,'little')
+        state=[int.from_bytes(data[i:i+8],'little') for i in range(0,240,8)]+[0]*10
+        state[30]=mode;state[35]=result;state[39]=phase
+        state[31:35]=[96,target,15 if mode==1 else 16,7 if mode==2 else 8] if phase else [16,96,8,16]
+        lines.extend([f'CASE 0 {seed} {result}',f'STATE 0 {seed} '+' '.join(f'{word:016x}' for word in state)])
+    return '\n'.join(lines)
+
+
 class MigrationEvidence(unittest.TestCase):
+    def test_widen_full_width_and_current_state_range(self):
+        evidence=widening_records()
+        summary=report.compare(evidence,evidence,True,widen=True)
+        self.assertEqual(summary['full_forward_widen_checks'],384)
+        self.assertEqual(summary['successful_projections'],80)
+        self.assertEqual(summary['nonrepresentable_current_value_cases_without_target_writes'],80)
+
+    def test_widen_common_mode_corruption_and_partial_write(self):
+        evidence=widening_records()
+        # Widened upper bits, guard byte, current-state high bits, rejected
+        # target's first member, success's last member, and metadata.
+        for seed,position in [(0,12),(0,29),(384,13),(408,2),(384,2),(767,32)]:
+            changed=evidence.splitlines();words=changed[2*seed+1].split()
+            words[3+position]=f'{int(words[3+position],16)^1:016x}'
+            changed[2*seed+1]=' '.join(words)
+            with self.assertRaisesRegex(ValueError,'independent'):
+                report.compare('\n'.join(changed),'\n'.join(changed),True,widen=True)
+
     def test_complete_records(self):
         self.assertEqual(report.compare(records(), records())["paired_cases"], 768)
 

@@ -12,7 +12,20 @@ in the old layout are refused. A mapped destination is retained, not an
 addition eligible for a default. BTF does not infer semantic identity: the
 update contract must justify each declared rename. The report records old/new
 names, offsets and widths; reverse projection preserves the current renamed
-values. Width, type, tag, deletion and bitfield restrictions remain unchanged.
+values. Undeclared width/type changes, tag changes, deletions and bitfields
+remain refused.
+
+`--field-widen OLD_FIELD` declares retained full-width integer identity with
+a strictly larger8/16/32/64-bit representation and unchanged signedness.
+Typedefs are permitted; qualifiers, tags, character/boolean encodings, enums,
+pointers, arrays and records are refused. C++ emits zero/sign extension from
+BTF signedness, preserving the mathematical integer value. Rename declarations
+may independently name the destination. Reverse projection checks every current
+widened value before any target write: `extend(truncate(value)) == value` must
+hold for every widened member. Otherwise it returns`-22`, leaving the target
+unchanged. This partial inverse does not permit unconditional rollback after
+the new implementation creates an unrepresentable old value. An update contract
+must establish that invariant or supply another abstraction-preserving migration.
 
 An added full-width BTF integer can have a declared constant default:
 `--field-default NAME=DECIMAL` (repeat for different fields). The C++ compiler
@@ -99,3 +112,19 @@ identity declarations differ. Canonical and testbed stock KVM admission use
 match768 cases and complete post-states, zero differences. Raw:
 `results/m2-renamed-migration-20261007.tar.gz`. No source admission or live
 component-switching proof follows.
+
+The widening prerequisite uses the saved canonical `minmax_sample` BTF and
+declares both unsigned32-bit fields retained as unsigned64-bit fields. Add
+`--widen` with a fresh output directory. The same closed private program passes
+canonical/testbed four-vCPU stock admission (3,325 analyzed instructions;
+unchanged1,000,000 limit). Separate native-generated-algorithm/eBPF guests
+match768 returns and forty-word post-states; an independent report reconstructs
+all240 allocation bytes.384 forward snapshots,80 successful current-state
+reverse projections,224 invalid extent/null/overlap requests and80
+nonrepresentable current-value requests have zero differences. Rejections leave
+the target unchanged, including when only the later member is out of range.
+Host controls also cover signed/unsigned8→16/16→32/32→64 conversion extrema
+and refusal cases. Prior non-widened rename forward/reverse bitcode reproduces
+byte-for-byte. Raw:`results/m2-widen-migration-20261007.tar.gz`.
+This is a generated migration prerequisite, not a source admission, native Linux
+subsystem equivalence or a concurrent switch.

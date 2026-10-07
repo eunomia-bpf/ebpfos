@@ -1003,3 +1003,83 @@ duplicate selected bodies. See [U's RTC pilot](../../experiments/u-imports/RTC-W
 Raw:`results/m2-rtc-write-source-20261007.tar.gz` and
 `results/m2-rtc-write-load-20261007.tar.gz`, with the combined joins in
 `results/m2-percpu-capacity-round-20261007.tar.gz`.
+
+## Declared integer widening and partial reverse projection
+
+The migration policy `--field-widen OLD_FIELD` declares retained integer
+identity with a larger representation. It supports full-width8/16/32/64-bit
+BTF integers, strictly increasing widths and unchanged signedness. Typedefs
+may wrap the primitive; qualifiers, type tags, character/boolean encodings,
+enums, pointers, arrays, records and bitfields are refused. A declaration
+must name one unique old member; rename declarations may independently map
+its destination spelling. Undeclared type/width changes remain refused.
+
+For unsigned `w`-bit value `x`, zero extension to `W>w` preserves the
+mathematical value because `0<=x<2^w<=2^W`. For signed `w`-bit `x`, sign
+extension preserves the two's-complement value in
+`[-2^(w-1),2^(w-1)-1]`, a subset of the target range. The generator loads
+the source width, extends according to BTF signedness and stores the target
+width at its new offset. Existing nonoverlap/extents checks and member
+overlap refusals apply; target padding is zero. Source bytes and target
+guards are unchanged. These facts prove retained integer values for the
+declared mapping, not equivalence of the old/new component algorithms.
+
+Reverse projection uses the **current** wider value `y`. It succeeds only
+if `extend(truncate_w(y)) == y`, then writes that truncated representation
+at the old offset. After the ordinary pointer/extent/nonoverlap checks,
+every widened field is checked **before** zeroing or writing any target
+byte. A range failure returns`-22` with the target unchanged; it cannot
+silently truncate progress or partially restore an earlier member. This
+value-policy check is not a source-pointer trust or bounds assumption for
+the verifier. Private pilots still need statically known pointer extents.
+
+This projection is a partial inverse. Switching back after the wider
+implementation creates an unrepresentable old value requires a different
+abstraction-preserving migration or keeping the wider implementation active;
+restoring a stale snapshot is forbidden. An update requiring unconditional
+rollback must establish its narrower value invariant before commit. Type
+epochs, all live roots/accessors, shared memory ordering, publication and
+quiescence remain runtime obligations. No whole-subsystem or concurrent
+switching claim follows from integer conversion alone.
+
+The generator's value argument assumes live, disjoint source/target extents
+and a source stable for the entire migration. A shared source concurrently
+modified between validation and copying would invalidate that argument;
+quiescence or private unpublished storage must establish stability. The
+generator supplies no synchronization or live-object enumeration.
+
+### Widening prerequisite in KVM (2026-10-07)
+
+The C++ test schema builder reads saved canonical `minmax_sample` BTF and
+widens both retained unsigned32-bit fields to unsigned64-bit fields, changing
+the object extent8→16 bytes. There is no source-function rewrite, native
+import, live object or runtime switch. The generated forward/reverse bodies
+and private test entry have no external callee after linking and optimization.
+
+The exact final object passes fresh four-vCPU canonical stock admission and
+four-vCPU testbed admission/execution:3,325 analyzed instructions,
+unchanged1,000,000 limit, max/total/peak states4/69/64. The canonical image
+loads the program; the separately identified syscall test-run image executes
+it. Separate native-generated-algorithm/eBPF guests match768 returns and
+forty-word states, with zero differences. Native Linux subsystem equivalence
+is not measured here. The report independently reconstructs all240 storage
+bytes, so common-mode wrong extension, stale retained state, partial target
+writes and altered guards cannot be hidden by matching return codes.
+
+There are384 complete forward snapshots and384 reverse requests after
+changing current values:80 successful projections,224 invalid
+extent/null/overlap requests and80 nonrepresentable current-value requests.
+Both early and later member range failures preserve every target byte.
+Unsigned zero/maxima, exact adjacency and unaligned targets are included.
+Host controls exercise signed/unsigned8→16,16→32 and32→64 extrema and
+refused declaration/type changes. The earlier non-widened rename forward
+and reverse bitcode reproduces byte-for-byte.183 report/accounting/model
+controls and generator native/refusal controls pass.
+
+Source closure headline50→50/21,462 (0.2330%); general idiom coverage and
+candidate envelopes unchanged. Complete subsystems/KVM switches remain0.
+The missing complete source subsystem and compiled quiescent/direct-patch/
+effect-ledger/migration/handover runtime still block the requested concurrent
+switch test; this prerequisite supplies neither. Raw:
+`results/m2-widen-migration-20261007.tar.gz`, refreshed joins:
+`results/m2-widen-migration-round-20261007.tar.gz`.

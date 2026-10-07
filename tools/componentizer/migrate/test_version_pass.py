@@ -19,10 +19,11 @@ def main():
             return obj
         old = fixture('old', 'unsigned value; unsigned long token;')
         new = fixture('new', 'unsigned value; unsigned epoch; unsigned long token; unsigned long added;')
-        def generate(target, *, manifest=None, before=old, reverse=False, defaults=(), renames=()):
+        def generate(target, *, manifest=None, before=old, reverse=False, defaults=(), renames=(),widens=(),observe=True):
             command = [binary, '--old-btf', before, '--new-btf', target, '--old-type', 'object',
                        '--new-type', 'object', '--elf', before, '--out', work/'layout.h',
-                       '--llvm-out', work/'migration.bc', '--observe-field', 'value']
+                       '--llvm-out', work/'migration.bc']
+            if observe: command += ['--observe-field', 'value']
             if manifest:
                 command += ['--component-manifest', manifest]
             if reverse:
@@ -31,6 +32,8 @@ def main():
                 command += ['--field-default', default]
             for rename in renames:
                 command += ['--field-rename', rename]
+            for name in widens:
+                command += ['--field-widen', name]
             return subprocess.run(command, capture_output=True, text=True)
         result = generate(new, reverse=True)
         assert result.returncode == 0, result.stderr
@@ -137,6 +140,77 @@ def main():
             assert generate(rejected).returncode != 0, label
             assert generate(rejected,reverse=True).returncode != 0, label
         assert generate(old).returncode != 0
+        # Widening is an explicit value-preserving policy. Reverse uses CURRENT
+        # values and refuses all nonrepresentable fields before target writes.
+        for signed,narrow_type,wide_type,width in [
+                (False,'unsigned char','unsigned short',8),
+                (True,'signed char','short',8),
+                (False,'unsigned short','unsigned int',16),
+                (True,'short','int',16),(False,'unsigned int','unsigned long',32),
+                (True,'int','long',32)]:
+            narrow=fixture('narrow',narrow_type+' value; unsigned long token;')
+            wide=fixture('wide',wide_type+' value; unsigned long token;')
+            result=generate(wide,before=narrow,reverse=True,widens=['value'],observe=width==32)
+            assert result.returncode==0,result.stderr
+            declaration=json.loads(result.stdout)['declared_widens'][0]
+            assert declaration['signed']==signed and declaration['old_bits']==width
+            assert declaration['new_bits']==width*2
+            for mode in ['migration','reverse']:
+                subprocess.run(['llc','-relocation-model=pic','-filetype=obj',work/(mode+'.bc'),
+                                '-o',work/(mode+'-wide.o')],check=True)
+                subprocess.run(['cc','-shared',work/(mode+'-wide.o'),'-o',work/(mode+f'-wide-{signed}-{width}.so')],check=True)
+            forward=ctypes.CDLL(str(work/f'migration-wide-{signed}-{width}.so')).gm_migrate_generated
+            backward=ctypes.CDLL(str(work/f'reverse-wide-{signed}-{width}.so')).gm_migrate_reverse_generated
+            for call in [forward,backward]:call.argtypes,call.restype=migrate.argtypes,migrate.restype
+            low=-(1<<(width-1)) if signed else 0
+            high=(1<<(width-1))-1 if signed else (1<<width)-1
+            for value in sorted({low,high,0,1,-1 if signed else high//2}):
+                wide_source=ctypes.create_string_buffer(value.to_bytes(width//8,'little',signed=signed)+
+                    b'\x55'*(8-width//8)+b'\xa7'*8,16)
+                target=ctypes.create_string_buffer(b'\xff'*24,24)
+                assert forward(wide_source,16,target,16)==0
+                assert int.from_bytes(target.raw[:width//4],'little',signed=signed)==value
+                assert target.raw[8:16]==b'\xa7'*8 and target.raw[16:]==b'\xff'*8
+            for value in [low,high,high+1,low-1 if signed else 1<<width]:
+                wide_source=ctypes.create_string_buffer(value.to_bytes(width//4,'little',signed=signed)+
+                    b'\x55'*(8-width//4)+b'\xa7'*8,16)
+                target=ctypes.create_string_buffer(b'\xfe'*24,24);snapshot=target.raw
+                result=backward(wide_source,16,target,16)
+                if low<=value<=high:
+                    assert result==0
+                    assert int.from_bytes(target.raw[:width//8],'little',signed=signed)==value
+                    assert target.raw[width//8:8]==b'\0'*(8-width//8)
+                    assert target.raw[8:16]==b'\xa7'*8 and target.raw[16:]==b'\xfe'*8
+                else:assert result==-22 and target.raw==snapshot
+        assert generate(wide,before=narrow,widens=['value','value']).returncode!=0
+        assert generate(wide,before=narrow,widens=['absent']).returncode!=0
+        assert generate(narrow,before=wide,widens=['value']).returncode!=0
+        assert generate(narrow,before=narrow,widens=['value']).returncode!=0
+        mismatch=fixture('signedness-change','unsigned long value; unsigned long token;')
+        assert generate(mismatch,before=narrow,widens=['value']).returncode!=0
+        for label,old_value,new_value in [('const','const unsigned','unsigned long'),
+                ('volatile','unsigned','volatile unsigned long'),
+                ('bool','_Bool','unsigned long'),
+                ('enum','enum { A=0 }','unsigned long'),
+                ('pointer','unsigned *','unsigned long')]:
+            qualified=fixture('widen-'+label+'-old',old_value+' value; unsigned long token;')
+            qualified_next=fixture('widen-'+label+'-new',new_value+' value; unsigned long token;')
+            assert generate(qualified_next,before=qualified,widens=['value']).returncode!=0,label
+        renamed_wide=fixture('renamed-wide','unsigned long token; unsigned long measurement;')
+        assert generate(renamed_wide,widens=['value'],renames=['value=measurement']).returncode==0
+        # A later field's range failure must not partially migrate an earlier
+        # in-range field. Both are checked before the first target write.
+        two_old=fixture('two-old','unsigned value; unsigned count; unsigned long token;')
+        two_new=fixture('two-new','unsigned long value; unsigned long count; unsigned long token;')
+        result=generate(two_new,before=two_old,reverse=True,widens=['value','count'])
+        assert result.returncode==0,result.stderr
+        subprocess.run(['llc','-relocation-model=pic','-filetype=obj',work/'reverse.bc','-o',work/'two.o'],check=True)
+        subprocess.run(['cc','-shared',work/'two.o','-o',work/'two.so'],check=True)
+        call=ctypes.CDLL(str(work/'two.so')).gm_migrate_reverse_generated
+        call.argtypes,call.restype=migrate.argtypes,migrate.restype
+        wide_source=ctypes.create_string_buffer((7).to_bytes(8,'little')+(1<<40).to_bytes(8,'little')+b'\xaa'*8,24)
+        target=ctypes.create_string_buffer(b'\xff'*16,16)
+        assert call(wide_source,24,target,16)==-22 and target.raw==b'\xff'*16
         # BTF spelling alone does not establish retained identity. An explicit
         # one-to-one declaration can retain equal-type fields through a rename
         # and reorder; reverse still projects CURRENT state.

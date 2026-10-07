@@ -27,7 +27,9 @@ static cl::list<std::string> fieldDefaults("field-default",
   cl::desc("Declared added integer field default: NAME=DECIMAL (repeatable)"));
 static cl::list<std::string> fieldRenames("field-rename",
   cl::desc("Declared retained field identity: OLD=NEW (repeatable, fresh destination spelling)"));
-struct Copy { e2::Field from,to; };
+static cl::list<std::string> fieldWidens("field-widen",
+  cl::desc("Declared full-width integer widening: old field name (same signedness)"));
+struct Copy { e2::Field from,to; bool widen=false,signedValue=false; };
 struct Default { e2::Field field; APInt bits; std::string value; };
 struct Plan {
   const e2::Layout &from,&to;
@@ -45,6 +47,18 @@ static void ranges(const std::vector<e2::Field> &fields,unsigned bytes) {
       fail("invalid, overlapping or bitfield migration member: "+f.name);
     end=f.bits+f.size;
   }
+}
+static const btf_type *plainInteger(e2::BtfModel &model,const e2::Field &field) {
+  unsigned id=field.id;std::set<unsigned> seen;
+  while(id && seen.insert(id).second) {
+    auto *t=model.type(id);
+    if(btf_is_typedef(t)) {id=t->type;continue;}
+    if(!btf_is_int(t) || (field.size!=8 && field.size!=16 && field.size!=32 && field.size!=64) ||
+       t->size*8!=field.size || btf_int_offset(t) || btf_int_bits(t)!=field.size ||
+       (btf_int_encoding(t)&~BTF_INT_SIGNED))return nullptr;
+    return t;
+  }
+  return nullptr;
 }
 static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
   Plan p{old.oneLayout(oldName),next.oneLayout(newName),{}, {}, {}};
@@ -67,18 +81,28 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
     if(!renameTargets.insert(to).second) fail("duplicate rename destination: "+to);
   }
   std::set<std::string> retainedTargets;
+  std::set<std::string> widened;
+  for(const auto &name:fieldWidens)
+    if(!before.count(name) || !widened.insert(name).second)
+      fail("widen requires a unique old field: "+name);
   for(auto &entry:before) {
     auto renamed=renames.find(entry.first);
     auto it=after.find(renamed==renames.end()?entry.first:renamed->second);
     if(it==after.end()) fail("removed field needs migration policy: "+entry.first);
-    if(entry.second.type!=it->second.type || entry.second.size!=it->second.size)
+    if(widened.count(entry.first)) {
+      auto *a=plainInteger(old,entry.second),*b=plainInteger(next,it->second);
+      if(!a || !b || entry.second.size>=it->second.size ||
+         btf_int_encoding(a)!=btf_int_encoding(b))
+        fail("widen requires full-width integers with increasing width and unchanged signedness: "+entry.first);
+      p.copies.push_back({entry.second,it->second,true,bool(btf_int_encoding(a)&BTF_INT_SIGNED)});
+    } else if(entry.second.type!=it->second.type || entry.second.size!=it->second.size)
       fail("changed field needs migration policy: "+entry.first);
-    p.copies.push_back({entry.second,it->second});
+    else p.copies.push_back({entry.second,it->second});
     retainedTargets.insert(it->first);
   }
   for(auto &entry:after) if(!retainedTargets.count(entry.first)) p.added.push_back(entry.second);
   bool moved=std::any_of(p.copies.begin(),p.copies.end(),
-      [](const Copy &copy){return copy.from.bits!=copy.to.bits || copy.from.name!=copy.to.name;});
+      [](const Copy &copy){return copy.widen || copy.from.bits!=copy.to.bits || copy.from.name!=copy.to.name;});
   if(p.added.empty() && !moved)
     fail("migration requires a changed layout");
   std::set<std::string> seen;
@@ -131,7 +155,11 @@ public:
                              reverse?"gm_migrate_reverse_generated":"gm_migrate_generated",module);
     auto *source=f->getArg(0),*sourceSize=f->getArg(1),*target=f->getArg(2),*targetSize=f->getArg(3);
     source->setName("source");target->setName("target");
-    auto *entry=BasicBlock::Create(ctx,"entry",f), *copy=BasicBlock::Create(ctx,"copy",f),
+    bool needsRange=reverse && std::any_of(p.copies.begin(),p.copies.end(),
+        [](const Copy &field){return field.widen;});
+    auto *entry=BasicBlock::Create(ctx,"entry",f);
+    auto *check=needsRange?BasicBlock::Create(ctx,"values",f):nullptr;
+    auto *copy=BasicBlock::Create(ctx,"copy",f),
          *invalid=BasicBlock::Create(ctx,"invalid",f);
     b.SetInsertPoint(entry);
     auto *a=b.CreatePtrToInt(source,word),*z=b.CreatePtrToInt(target,word);
@@ -143,7 +171,22 @@ public:
     auto *overlap=b.CreateSelect(b.CreateICmpULE(a,z),
       b.CreateICmpULT(b.CreateSub(z,a),ConstantInt::get(word,from.size)),
       b.CreateICmpULT(b.CreateSub(a,z),ConstantInt::get(word,to.size)));
-    b.CreateCondBr(b.CreateOr(bad,overlap),invalid,copy);
+    b.CreateCondBr(b.CreateOr(bad,overlap),invalid,needsRange?check:copy);
+    if(needsRange) {
+    b.SetInsertPoint(check);
+    Value *outOfRange=b.getFalse();
+    // Validate every current widened value before memset or any target store.
+    // Reverse succeeds only where extension(trunc(value)) == value.
+    if(reverse) for(auto &field:p.copies) if(field.widen) {
+      auto *wide=IntegerType::get(ctx,field.to.size),*narrow=IntegerType::get(ctx,field.from.size);
+      auto *src=b.CreateConstGEP1_64(b.getInt8Ty(),source,field.to.bits/8);
+      auto *value=b.CreateAlignedLoad(wide,src,Align(1));
+      auto *small=b.CreateTrunc(value,narrow);
+      auto *restored=field.signedValue?b.CreateSExt(small,wide):b.CreateZExt(small,wide);
+      outOfRange=b.CreateOr(outOfRange,b.CreateICmpNE(value,restored));
+    }
+    b.CreateCondBr(outOfRange,invalid,copy);
+    }
     b.SetInsertPoint(copy);
     b.CreateMemSet(target,b.getInt8(0),to.size,MaybeAlign(1));
     for(auto &field:p.copies) {
@@ -151,7 +194,13 @@ public:
       const auto &targetField=reverse?field.from:field.to;
       auto *src=b.CreateConstGEP1_64(b.getInt8Ty(),source,sourceField.bits/8);
       auto *dst=b.CreateConstGEP1_64(b.getInt8Ty(),target,targetField.bits/8);
-      b.CreateMemCpy(dst,MaybeAlign(1),src,MaybeAlign(1),field.from.size/8);
+      if(field.widen) {
+        auto *value=b.CreateAlignedLoad(IntegerType::get(ctx,sourceField.size),src,Align(1));
+        auto *targetType=IntegerType::get(ctx,targetField.size);
+        Value *converted=reverse?b.CreateTrunc(value,targetType):
+          field.signedValue?b.CreateSExt(value,targetType):b.CreateZExt(value,targetType);
+        b.CreateAlignedStore(converted,dst,Align(1));
+      } else b.CreateMemCpy(dst,MaybeAlign(1),src,MaybeAlign(1),field.from.size/8);
     }
     if(!reverse) for(const auto &value:p.defaults) {
       auto *dst=b.CreateConstGEP1_64(b.getInt8Ty(),target,value.field.bits/8);
@@ -182,6 +231,12 @@ int main(int argc,char **argv) {
     renamed.push_back(json::Object{{"old_field",copy.from.name},{"new_field",copy.to.name},
       {"old_offset",copy.from.bits/8},{"new_offset",copy.to.bits/8},{"bytes",copy.from.size/8}});
   report["declared_renames"]=std::move(renamed);
+  json::Array widened;
+  for(const auto &copy:p.copies) if(copy.widen)
+    widened.push_back(json::Object{{"old_field",copy.from.name},{"new_field",copy.to.name},
+      {"old_bits",copy.from.size},{"new_bits",copy.to.size},{"signed",copy.signedValue},
+      {"reverse_requires_representable_current_value",true}});
+  report["declared_widens"]=std::move(widened);
   if(!reverseIrPath.empty()) {
     json::Array omitted;
     for(auto &f:p.added) omitted.push_back(json::Array{f.name,f.bits/8,f.size/8});
@@ -215,6 +270,7 @@ int main(int argc,char **argv) {
       {"old_offset",it->from.bits/8},{"new_offset",it->to.bits/8},{"size",it->from.size/8}};
     constants["GM_OBSERVED_NAME"]=observedName.getValue();constants["GM_OBSERVED_SIZE"]=it->from.size/8;
     constants["GM_OBSERVED_OLD_OFFSET"]=it->from.bits/8;constants["GM_OBSERVED_OFFSET"]=it->to.bits/8;
+    constants["GM_OBSERVED_NEW_SIZE"]=it->to.size/8;
   }
   if(!ownerName.empty()) {
     auto &owner=old.oneLayout(ownerName);std::vector<e2::Field> matches;
