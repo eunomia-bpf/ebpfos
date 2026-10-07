@@ -1101,3 +1101,7 @@ Additional orphan dependency inventory before deletion:
 
 - `experiments/lk-component-linker/slot-fixture.c` — Includes the removed native slot benchmark header and retains the retired native IRQ frame ABI; current compiled-call fixtures stay.
 - `experiments/v-verifier/run_static_stack.py` — Wraps the deleted native cut/compiler driver (including an optional external saved driver); the C++ static-stack idiom pass and its current host tests stay.
+- `experiments/lk-component-linker/cohort.py` — Orchestrates the removed native cut/package census planner and native-candidate selection, not the current compiled-export planner.
+- `experiments/lk-component-linker/test-cohort.py` — Requires that retired planner's native candidates and stub-first publication policy; current compiled-export/type-version controls stay.
+- `experiments/lk-component-linker/package-plan.py` — Compatibility consumer of the removed native package planner; current C++ compiled-component contracts stay.
+- `experiments/lk-component-linker/run-planned-components-kvm.py` — Consumes the removed native package collection/load-order planner; the generic compiled-object load harness stays.
