@@ -2102,6 +2102,76 @@
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
         "note": "Separate native/BPF four-vCPU producer execution; exact-object stock admission repeated on canonical four-vCPU image."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "__sw_hweight32",
+        "__sw_hweight64"
+      ],
+      "admitted_source_functions": [
+        "__sw_hweight32",
+        "__sw_hweight64"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "write_closure_driver",
+        "__sw_hweight64",
+        "__sw_hweight32"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Private scalar assembly fixture; original configured hweight.S instruction bytes and arithmetic. Inline caller ABI, arbitrary kernel contexts and shared concurrency unproven.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "__sw_hweight32",
+        "__sw_hweight64"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "hweight32",
+        "hweight64"
+      ],
+      "paired_cases_per_fixture_group": {
+        "hweight32": 512,
+        "hweight64": 512
+      },
+      "source_evidence": "results/p-asm-weights-final-20261007",
+      "producer_revision": "a0f086d2",
+      "canonical_admission_evidence": "results/m2-assembly-bindings-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-assembly-bindings-round-20261007/canonical-load",
+      "object_sha256": "ac7340c810f6cadfa140863709f70351301140255f9f3172a905b969357ebaa6",
+      "source_replay": {
+        "replayed-lifted.bc": {
+          "byte_identical": true,
+          "sha256": "fd379911e9ce3589235fcc3c7173ce4ad8f3815acecc5f0065d7e953949690a2"
+        },
+        "replayed-final.bc": {
+          "byte_identical": true,
+          "sha256": "1a72741901daf370b0b347d4f3316d9869584eaadbe18aa50a7d477f7cae2bf9"
+        },
+        "replayed-closure.o": {
+          "byte_identical": true,
+          "sha256": "ac7340c810f6cadfa140863709f70351301140255f9f3172a905b969357ebaa6"
+        },
+        "replayed-lift.json": {
+          "byte_identical": true,
+          "sha256": "d750bf06649274471adc51126223b4fdef14436be5637cda46ff7a520c0e5330"
+        }
+      },
+      "numeric_state_review": {
+        "paired_cases_reviewed": 1024,
+        "numeric_words_per_case": 8,
+        "differences": 0,
+        "driver_input_arithmetic_matches": true,
+        "population_count_matches": true,
+        "full_answer_words_match": true,
+        "scope": "Bounded scalar assembly fixture; no kernel caller or concurrency proof."
+      },
+      "execution_verifier": {
+        "reported_identity": "7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct 3 23:25:12 UTC 2026",
+        "note": "Separate native/BPF four-vCPU producer execution; exact object stock-admitted again on canonical four-vCPU image. Historical execution image hash was not recorded; no current file hash is substituted."
+      }
     }
   ]
 }

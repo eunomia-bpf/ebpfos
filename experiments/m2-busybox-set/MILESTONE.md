@@ -1,6 +1,6 @@
 # First complete BusyBox subsystem: candidates
 
-Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **73/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
+Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **75/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
 
 ## Per-process part of the first milestone
 
@@ -18,6 +18,22 @@ P10 requires two complete compiled pipe variants running concurrently in two ker
 The four-vCPU KVM test must include concurrent identified operations, blocked readers/writers, partial transfers, descriptor inheritance/passing, callbacks, one-process view change, a real private layout migration and switch back, and abort during publication. Compare complete ordered outputs, returns/errors and abstract final state with the separately run native oracle; no torn call or lost/duplicated operation. Other-view bindings and progress must survive. Test-only trace labels do not implement per-call dispatch.
 
 Current complete pipe admissions / concurrent two-view tests / task-view switches: **0/0/0**. Scoped leaf fixtures, source grouping and BTF names do not establish view-private reachability or shared-state interleaving. The [view census](VIEWS.md) records candidates and open ownership obligations; the [switching design](../../docs/idioms/component-switching.md#kernel-views-and-object-owned-implementations) separates task-view changes from object-domain retirement. The configured-function denominator counts original source functions once, not view-specific clones.
+
+## Recorded compiler graph envelope
+
+This supplement joins typed static-call target bindings and the two lifted population-count bodies with the original graph. All permitted binding targets remain dependencies and incomplete target sets stay open. Counts below exclude compiler binding nodes from source-function counts, while retaining their unresolved-target obligations. The original-IR rows below and VIEWS.md retain their original graph scope. No subsystem is admitted; fixture leaf admissions do not establish their caller contexts.
+
+| Candidate | Known direct source functions | Compiler callback source envelope | Scoped admitted members | Unavailable bodies / unresolved source callers / unresolved bindings |
+| --- | ---: | ---: | ---: | --- |
+| pipes | 1392 | 3062 | 18 | 128 / 423 / 134 |
+| ramfs file operations | 1331 | 2682 | 16 | 133 / 385 / 139 |
+| tmpfs file operations | 1303 | 2632 | 17 | 127 / 372 / 133 |
+| tty line discipline + console write | 1629 | 3203 | 16 | 127 / 482 / 133 |
+| ramfs construction + lifecycle | 1606 | 3145 | 16 | 135 / 443 / 141 |
+| tmpfs construction + lifecycle | 1764 | 3187 | 17 | 129 / 439 / 135 |
+| tty + console construction + lifecycle | 3004 | 4169 | 16 | 128 / 672 / 134 |
+
+The compiler envelope is a separate graph: original known-target/MC site inventories cannot be applied as if those call sites were unchanged after lowering. They remain obligations in the original-IR tables below. The original MC construction/lifecycle ranking recommends pipes, with exact complete closure unresolved. Full compiler-envelope sets and idiom/shared-core lists are in compiled-milestone.json. These counts are structural obligations, not verifier outcomes.
 
 ## Size and admission evidence
 
@@ -303,4 +319,4 @@ The supplementary [file-assembly frontier](FILE-ASSEMBLY.md) attributes unavaila
 
 Counts use the supplementary MC dependency envelopes. Categories partition unavailable names, not all blocking functions. A matching assembled object is still uncompiled/unadmitted in these candidate contexts. None of these measurements removes a structural barrier or establishes a complete closure.
 
-Raw: `results/m2-byte-read-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
+Raw: `results/m2-assembly-bindings-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.

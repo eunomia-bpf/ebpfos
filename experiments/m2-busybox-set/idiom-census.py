@@ -72,6 +72,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
     supported = Counter(r['crosscheck']['status'] for r in loads)
     counts = Counter(i for r in records for i in r['idioms'])
     measured = analyze(census, names, old, closure_results)
+    graph_overlay = measured['compilation_graph']
     admitted = measured['confirmed_closure_complete']
     share = 100 * admitted / measured['denominator']
     traced_coverage = conditional_greedy(measured['cohort_closures'])
@@ -85,6 +86,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
                'confirmed_closure_complete': measured['confirmed_closure_complete'],
                'closure_tests_completed': measured['closure_tests_completed'],
                'configured_first_structural_barrier': measured['configured_first_structural_barrier'],
+               'compilation_graph': graph_overlay,
                'rejected_fixture_contexts': len(controls),
                'fixture_first_stages': dict(Counter(r['first_failure_stage'] for r in controls)),
                'closure_compilation_attempts': len(compilation_attempts),
@@ -106,11 +108,17 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
                              old.get(r['function'], {}).get('first_failure_stage', 'unmeasured')])
     compared = supported['agreement'] + supported['disagreement']
     agreement = f"{supported['agreement']}/{compared} ({100 * supported['agreement'] / compared:.1f}%)" if compared else 'unmeasured'
+    overlay_lines = ([
+        '## Recorded compiler graph', '',
+        f"The original source census has {graph_overlay['original_linked_ir_definitions']:,} IR definitions and {graph_overlay['original_image_names_without_ir_body']} image names without original IR. This measurement joins {graph_overlay['compiler_binding_nodes']} typed compiler binding nodes and read-only lifted-body idioms for {', '.join('`'+n+'`' for n in graph_overlay['lifted_assembly_functions'])}. Binding nodes are graph obligations, not source-function admissions or denominator entries. Every unresolved target remains open. Original source idiom rows are unchanged; no caller gains admission from a leaf or binding. The graph has {measured['linked_ir_definitions']:,} available source bodies and {len(measured['image_names_without_ir_definition'])} image names still without an available body.", '',
+        'The original-IR candidate, partition and view inventories retain their stated scopes; [MILESTONE.md](MILESTONE.md) additionally reports the compiler graph envelope. Known-target/MC supplements preserve incomplete target and assembly obligations. The changed persistent ELF is not recounted.', '',
+    ] if graph_overlay else [])
     lines = ['# Closure-complete kernel idiom census', '',
         f"**Confirmed closure-complete: {admitted}/{measured['denominator']:,} configured-image function symbols ({share:.4f}% established; {measured['closure_tests_completed']} end-state closure admission results supplied).** This is an evidence lower bound, not {measured['denominator'] - admitted:,} measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.", '',
-        f"Configuration and original LLVM18.1.3 linked IR: `{manifest['cohort']}`, [persistent inputs](canonical.json). The image has {measured['unique_image_names']:,} unique function names, {measured['linked_ir_definitions']:,} linked-IR definitions, and {len(measured['image_names_without_ir_definition']):,} image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All {len(names)} BusyBox-traced roots have IR measurements.", '',
+        f"Configuration and original LLVM18.1.3 linked IR: `{manifest['cohort']}`, [persistent inputs](canonical.json). The image has {measured['unique_image_names']:,} unique function names. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All {len(names)} BusyBox-traced roots have IR measurements.", '',
         f"Raw: `results/{raw.name}.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.", '',
-        'The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. The [file-assembly frontier](FILE-ASSEMBLY.md) partitions candidate unavailable names using the original-image MC/object census; mutable static-call targets remain unresolved and assembled-source matches earn no admission credit. These supplements do not change this report\'s original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.', '',
+        'The [subsystem milestone census](MILESTONE.md), [partition diagnostic](PARTITION.md), [known-target census](CALL-TARGETS.md), [MC assembly census](ASSEMBLY-CALLS.md) and [file-assembly frontier](FILE-ASSEMBLY.md) retain their measured scopes. Matching assembly bytes and known target symbols alone earn no admission credit. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.', '',
+        *overlay_lines,
         *([access, ''] if access else []),
         '## What counts', '',
         'A root counts only after its full reachable closure is compiled, linked and admitted in its execution form, with no external native implementation. A native kfunc/helper that implements a Linux callee is an external dependency, regardless of whether the old loader admitted it. Only KOperations are the machine-code exception. Indirect targets must be resolved exhaustively; absence of a direct edge is not closure completeness. The original graph is conservative: no edge is dropped on the assumption that future optimization removes it.', '',
@@ -118,7 +126,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
         'Supplied component closure results are in closure-outcomes.json. Native-caller/probe results are excluded. Native Linux remains a separately executed differential oracle.', '',
         'Kernel views do not multiply the original configured-function denominator. Different linked code instances, task entries and object-operation domains require their own actual caller-context evidence; the private fixture admissions do not establish cross-view object use or a view switch. [Switching obligations](../../docs/idioms/component-switching.md#kernel-views-and-object-owned-implementations).', '',
         '## Detection and limits', '',
-        'The read-only C++ LLVM pass measures every linked-IR definition and returns PreservedAnalyses::all(). Calls are resolved structurally through pointer casts and aliases. Direct callees, unresolved indirect sites, inline assembly sites and LLVM intrinsics are separate. Inline assembly and intrinsics still need semantically correct compilation; they are not certified KOperations by this census. File assembly/ELF-only functions need lifting and remain unmeasured.', '',
+        'The read-only C++ LLVM pass measures linked-IR definitions and returns PreservedAnalyses::all(). Calls are resolved structurally through pointer casts and aliases. Direct callees, unresolved indirect sites, inline assembly sites and LLVM intrinsics are separate. Inline assembly and intrinsics still need semantically correct compilation; they are not certified KOperations by this census. File assembly/ELF-only functions need lifting and an explicit body census/admission join.', '',
         'Idiom candidates use API families, inlined debug scopes, typed GEPs, SSA value flow, parsed assembly output constraints and ScalarEvolution. Allocation sinks track selected values and GEP bases, excluding conditions/indexes. Lists/container offsets, RCU contexts, tags and unknown constant loop bounds are candidates, not complete ownership/lifetime proofs. Unknown untyped stores and erased macro evidence can be missed. See instruction locations and allocation sinks in census.json.', '',
         'The [known inline-owner census](INLINE-OWNERS.md) records positive original-IR source/containing-function obligations for replacement and drain. Distinct static source scopes are not merged by display name; missing metadata cannot exclude an owner. This partial attribution does not change call-closure coverage, grant admission or measure runtime call frequency. Later BPF inlining requires its own retained compiler lineage.', '',
         'Native-effect labels describe immediate callee bodies, not an independent lowering target. They are excluded from design bundles: the actual callee body and its own callees must be compiled and verified. No runtime native imports or fallback are proposed.', '',
@@ -217,6 +225,8 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/m2-idiom-census')
     parser.add_argument('--reuse-census', action='store_true')
+    parser.add_argument('--compiled-census', type=Path,
+                        help='structured source census plus explicit compiler graph overlays')
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--closure-outcomes', type=Path, default=Path(__file__).with_name('closure-outcomes.json'),
                         help='completed component closure admissions; no native callers/imports')
@@ -256,7 +266,7 @@ def main():
         (raw / 'census-command.json').write_text(json.dumps(command, indent=2) + '\n')
         with (raw / 'census.log').open('w') as log:
             subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-    census = json.loads((raw / 'census.json').read_text())
+    census = json.loads((args.compiled_census or raw / 'census.json').read_text())
     if census.get('schema') != 2 or not census.get('image_functions'):
         raise SystemExit('whole-kernel schema2 census with matching ELF functions required')
     closure_results = []

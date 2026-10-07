@@ -186,13 +186,14 @@ def analyze(census, roots, outcomes, closure_measurements=()):
                'cycle_or_cycle_dependent': residual,
                'observed_idioms_covered': not requirements and not unavailable and not indirect,
                'closure_compiled_admitted': True if root in qualified else None,
-               'missing_function_proofs': sorted(members - qualified),
+               'missing_function_proofs': sorted(n for n in members - qualified
+                                                if not graph.get(n, {}).get('binding', False)),
                'historical_callees': {n: historical_status(n, outcomes)
                                      for n in sorted(graph.get(root, {}).get('callees', []))}}
         rows.append(row)
         if root in rejected:
             for n in members - {root}:
-                if n in graph and not graph[n]['declaration'] and not graph[n]['callees'] and not graph[n]['indirect_sites']:
+                if n in graph and not graph[n]['declaration'] and not graph[n].get('binding') and not graph[n]['callees'] and not graph[n]['indirect_sites']:
                     leaf_callers[n].add(root)
     leaves = []
     for name, callers in leaf_callers.items():
@@ -209,7 +210,8 @@ def analyze(census, roots, outcomes, closure_measurements=()):
     return {'denominator': sum(image.values()), 'unique_image_names': len(image),
             'duplicate_image_names': {n: c for n, c in image.items() if c > 1},
             'image_names_without_ir_definition': sorted(n for n in image if n not in graph or graph[n]['declaration']),
-            'linked_ir_definitions': sum(not r['declaration'] for r in graph.values()),
+            'linked_ir_definitions': sum(not r['declaration'] and not r.get('binding') for r in graph.values()),
+            'compilation_graph': census.get('compilation_graph', {}),
             'confirmed_closure_complete': sum(c for n, c in image.items() if n in qualified),
             'qualified_functions': sorted(qualified),
             'closure_tests_completed': len(closure_measurements),

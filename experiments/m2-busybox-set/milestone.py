@@ -246,13 +246,19 @@ def view_milestone():
         'Current complete pipe admissions / concurrent two-view tests / task-view switches: **0/0/0**. Scoped leaf fixtures, source grouping and BTF names do not establish view-private reachability or shared-state interleaving. The [view census](VIEWS.md) records candidates and open ownership obligations; the [switching design](../../docs/idioms/component-switching.md#kernel-views-and-object-owned-implementations) separates task-view changes from object-domain retirement. The configured-function denominator counts original source functions once, not view-specific clones.', '']
 
 
-def markdown(rows, manifest, raw, confirmed=0, denominator=21462, file_assembly=None):
+def markdown(rows, manifest, raw, confirmed=0, denominator=21462, file_assembly=None, compiled_rows=None):
     available = [r for r in rows if r['configured']]
     envelope_size = lambda r: len(r['assembly_dependency_expansion']['members']) if r.get('assembly_dependency_expansion') is not None else r['known_callback_envelope_functions']
     smallest = min([r for r in available if r.get('milestone_boundary')], key=lambda r: (envelope_size(r), r['known_direct_functions']))
     lines = ['# First complete BusyBox subsystem: candidates', '',
         f"Matching minimal configuration: `{manifest['cohort']}` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **{confirmed}/{denominator:,} confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.", '',
         *view_milestone(),
+        *(['## Recorded compiler graph envelope', '',
+           'This supplement joins typed static-call target bindings and the two lifted population-count bodies with the original graph. All permitted binding targets remain dependencies and incomplete target sets stay open. Counts below exclude compiler binding nodes from source-function counts, while retaining their unresolved-target obligations. The original-IR rows below and VIEWS.md retain their original graph scope. No subsystem is admitted; fixture leaf admissions do not establish their caller contexts.', '',
+           '| Candidate | Known direct source functions | Compiler callback source envelope | Scoped admitted members | Unavailable bodies / unresolved source callers / unresolved bindings |',
+           '| --- | ---: | ---: | ---: | --- |',
+           *[f"| {r['name']} | {r['direct_source_functions']} | {r['envelope_source_functions']} | {r['scoped_admitted_members']} | {r['unavailable_bodies']} / {r['unresolved_source_callers']} / {r['unresolved_bindings']} |" for r in compiled_rows], '',
+           'The compiler envelope is a separate graph: original known-target/MC site inventories cannot be applied as if those call sites were unchanged after lowering. They remain obligations in the original-IR tables below. The original MC construction/lifecycle ranking recommends pipes, with exact complete closure unresolved. Full compiler-envelope sets and idiom/shared-core lists are in compiled-milestone.json. These counts are structural obligations, not verifier outcomes.', ''] if compiled_rows else []),
         '## Size and admission evidence', '',
         'The exact complete closure is **unresolved** whenever an indirect target, unavailable body or opaque assembly remains. Known direct counts include unavailable function names. They omit unresolved call targets. The callback envelope additionally includes every callback in a statically referenced table, recursively; it can include unused callbacks and is not an exact dynamic call set. It still cannot resolve callbacks supplied at run time or calls hidden in assembly. An absent feature is N/A, never a zero-sized winning candidate.', '',
         '| Candidate | Entries | Known direct closure | Static callback envelope | Exact complete closure | Confirmed compiled + admitted closure members | Legacy individually emitted / loaded / unmeasured | Unavailable / indirect functions |',
@@ -357,6 +363,8 @@ def main():
     parser.add_argument('--closure-outcomes', type=Path, default=Path(__file__).with_name('closure-outcomes.json'))
     parser.add_argument('--file-assembly-census', type=Path,
                         help='optional structured P-ASM census; attribution only, no admission credit')
+    parser.add_argument('--compiled-census', type=Path,
+                        help='structured compiler graph supplement; original-IR rows remain separate')
     args = parser.parse_args()
     raw = args.out.resolve(); raw.mkdir(parents=True, exist_ok=True)
     manifest, _ = selection()
@@ -404,7 +412,29 @@ def main():
         file_assembly=measure_file_assembly(census,json.loads(payload),rows)
         (raw/'assembly-census.json').write_bytes(payload)
         (raw/'file-assembly-frontier.json').write_text(json.dumps(file_assembly,indent=2)+'\n')
-    report = markdown(rows, manifest, raw, sum(n in qualified for n in census['image_functions']), len(census['image_functions']), file_assembly)
+    compiled_rows=None
+    if args.compiled_census:
+        compiled=json.loads(args.compiled_census.read_text())
+        graph={r['function']:r for r in compiled['call_graph']}
+        bindings={n for n,r in graph.items() if r.get('binding')}
+        compiled_qualified=admitted_closures(graph,proofs)
+        detailed=[measure(c,compiled,structure,outcomes,proofs) for c in CANDIDATES]
+        (raw/'compiled-milestone.json').write_text(json.dumps(detailed,indent=2)+'\n')
+        compiled_rows=[]
+        for r in detailed:
+            if not r['configured']: continue
+            direct=set().union(*(closure(graph,n) for n in r['entries']))
+            expanded={'members':r['members'], 'unavailable':r['unavailable'],
+                      'indirect_functions':r['indirect_functions']}
+            compiled_rows.append({'name':r['name'],'direct_source_functions':len(direct-bindings),
+                'envelope_source_functions':len(set(expanded['members'])-bindings),
+                'scoped_admitted_members':len(set(expanded['members']) & compiled_qualified),
+                'unavailable_bodies':len(expanded['unavailable']),
+                'unresolved_source_callers':len(set(expanded['indirect_functions'])-bindings),
+                'unresolved_bindings':len(set(expanded['indirect_functions']) & bindings)})
+        (raw/'compiled-milestone-summary.json').write_text(json.dumps(compiled_rows,indent=2)+'\n')
+        qualified=compiled_qualified
+    report = markdown(rows, manifest, raw, sum(n in qualified for n in census['image_functions']), len(census['image_functions']), file_assembly, compiled_rows)
     (raw/'MILESTONE.md').write_text(report)
     if args.publish:
         Path(__file__).with_name('MILESTONE.md').write_text(report)

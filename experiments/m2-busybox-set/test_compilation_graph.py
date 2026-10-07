@@ -1,0 +1,56 @@
+import copy
+import unittest
+from compilation_graph import combine
+from closure_analysis import admitted_closures, configured_barriers, analyze
+
+
+def node(name, callees=(), declaration=False, **extra):
+    return {'function':name,'callees':list(callees),'declaration':declaration,
+            'indirect_sites':0,'assembly_sites':0,'intrinsics':[],**extra}
+
+
+class GraphJoin(unittest.TestCase):
+    def setUp(self):
+        self.original={'schema':2,'image_functions':['caller','trampoline','assembly'],
+            'call_graph':[node('caller',['trampoline']),node('trampoline',declaration=True)],
+            'functions':[{'function':'caller','idioms':[]} ]}
+        self.bound={'image_functions':[], 'call_graph':[
+            node('caller',['binding']),node('trampoline',declaration=True),
+            node('binding',['assembly'],binding=True,indirect_sites=1)]}
+        self.lifted={'call_graph':[node('assembly')],
+                     'functions':[{'function':'assembly','idioms':[]}]}
+        self.emitted=[{'caller':'caller','kind':'definition','callee':''},
+                      {'caller':'caller','kind':'direct','callee':'trampoline'},
+                      {'caller':'assembly','kind':'definition','callee':''}]
+
+    def test_leaf_admission_cannot_close_unknown_binding_caller(self):
+        result=combine(self.original,self.bound,self.lifted,self.emitted)
+        graph={r['function']:r for r in result['call_graph']}
+        proof={'compiled_source_functions':['assembly'],'admitted_source_functions':['assembly'],
+               'external_native_dependencies':[],'unresolved_indirect_calls':0}
+        qualified=admitted_closures(graph,[proof])
+        self.assertEqual(qualified,{'assembly'})
+        self.assertEqual(configured_barriers(graph,result['image_functions'],qualified)['caller'],
+                         'closure_reaches_unresolved_indirect_call')
+        measured=analyze(result,[],{},[proof])
+        self.assertEqual(measured['denominator'],3)
+        self.assertEqual(measured['linked_ir_definitions'],2)
+        self.assertEqual(measured['confirmed_closure_complete'],1)
+
+    def test_dropped_original_assembly_graph_dependency_refused(self):
+        rows=[r for r in self.emitted if r['kind']!='direct']
+        with self.assertRaisesRegex(ValueError,'changed an original body'):
+            combine(self.original,self.bound,self.lifted,rows)
+
+    def test_missing_lifted_idiom_row_refused(self):
+        lifted=copy.deepcopy(self.lifted);lifted['functions']=[]
+        with self.assertRaisesRegex(ValueError,'selected idiom census'):
+            combine(self.original,self.bound,lifted,self.emitted)
+
+    def test_nonempty_image_inventory_disagreement_refused(self):
+        bound=copy.deepcopy(self.bound);bound['image_functions']=['caller']
+        with self.assertRaisesRegex(ValueError,'image denominator'):
+            combine(self.original,bound,self.lifted,self.emitted)
+
+
+if __name__=='__main__':unittest.main()

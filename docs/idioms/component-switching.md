@@ -263,6 +263,15 @@ private; task-only discovery or a task-entry view change cannot establish
 complete object-domain drain. Raw:
 `results/m2-pipe-views-20261007.tar.gz`.
 
+Linux's mutable static-call keys are shared source state unless their private
+ownership domain is established. Per-task entry selection does not privatize
+such a key or permit ignoring updates made by another view. Same-source
+specializations must preserve its update semantics and invalidate dependent
+assumptions across every affected instance. A different implementation of a
+shared binding/update protocol additionally needs the level-3 interleaving
+proof. The static-call fixture proves separately selected compiled targets,
+not live publication, domain ownership or concurrent view-specific rebinding.
+
 Rollback restores task entries, object bindings, direct links and effects
 from the post-drain checkpoint, preserving already completed operations,
 arrivals and notifications. It does not undo unrelated progress by other
@@ -1827,3 +1836,19 @@ switching experiment remains blocked by those compiled closures.
 Raw: `results/m2-load-export-source-20261007.tar.gz`,
 `results/m2-load-export-canonical-20261007.tar.gz`,
 `results/m2-load-export-round-20261007.tar.gz`.
+
+## Assembly leaf and static-call measurement scope (2026-10-07)
+
+The [assembly/binding join](../../experiments/m2-busybox-set/ASSEMBLY-CLOSURES.md)
+confirms two more configured assembly bodies in a private scalar closure,
+raising scoped source coverage to 75/21,462. It retains 374 compiler binding
+nodes and their incomplete target sets; 4,998 image roots move from unavailable
+bodies to unresolved-target obligations, with no caller admission. The compiler
+callback envelope and original IR/MC envelope are reported separately in
+MILESTONE.md. Neither exact target selection nor population-count leaf
+admission supplies runtime quiescence, direct-call publication, callback
+rebinding, migration, rollback or self-handover. Complete subsystem admissions,
+concurrent KVM switches and two-view executions remain zero. The original
+partition and pipe ownership census retain their measured scope; no type is
+certified private by this join. Raw:
+`results/m2-assembly-bindings-round-20261007.tar.gz`.
