@@ -210,6 +210,12 @@ Unikraft composes application-specific images
 ([EuroSys 2021](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
 Xkernel tunes unchanged native Linux constants over dependent-work spans
 ([OSDI 2026](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
+AnyCall aggregates syscalls and intervening application logic in eBPF; automatic
+application transformation was future work
+([PLOS 2021, §§3, 6](https://arxiv.org/pdf/2201.13160)).
+FlexSC batches independent calls through shared request pages and an interposed
+M-on-N threading library, preserving application binaries
+([OSDI 2010, §4.2](https://www.usenix.org/events/osdi10/tech/full_papers/Soares.pdf)).
 The proposed delta is **live admitted Linux implementation specialization with persistent
 layout/accessor evolution and retirement**, preserving ordinary application calls and
 valid future operations. Constants, fusion and runtime data-structure specialization
@@ -228,8 +234,12 @@ proving it unnecessary for all permitted operations or retaining reconstructable
 All users of a shared type change together; view-private relayout requires proving
 every direct access stays in its owning implementation, including access initiated
 by another task. Shared-global algorithm variants need the design's interleaving proof.
-Exclude fixed user/device/storage formats. Fusion alone removes
-neither syscalls nor required copies. Optimize alignment/read-write sharing as well as
+Exclude fixed user/device/storage formats. Fusion inside one kernel invocation can
+remove internal call/abstraction overhead. Combining separately issued syscalls requires
+an additional application/interposition mechanism and preservation of intermediate
+returns, errors, signals and user-memory observations; kernel switchability supplies
+neither that mechanism nor permission to skip required copies. Optimize
+alignment/read-write sharing as well as
 locality; padding can increase memory/TLB cost
 ([Linux 6.12 false-sharing guide, 2024](https://docs.kernel.org/6.12/kernel-hacking/false-sharing.html)).
 
@@ -248,6 +258,12 @@ on a single-core 3 GHz Xeon Gold 6140/DPDK campus-trace test
 Xkernel gained **1.2×** on RocksDB multiread-random by tuning request count 32→1,
 with a 32 GB dataset/io_uring Direct I/O/NVMe
 ([OSDI 2026, §2.1](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
+AnyCall's magic-value file-search tool, with checking logic moved into eBPF, was
+**24% faster** than its fastest
+traditional-syscall variant on Linux 5.11/1.8 GHz Core i5-6260U with KPTI enabled,
+including userspace directory traversal/input processing. That is an application-logic
+aggregation result, not unchanged-BusyBox kernel specialization
+([PLOS 2021, §5.3](https://arxiv.org/pdf/2201.13160)).
 No live-layout gain is established for eBPFOS.
 
 **Demonstration.** Separate constant-only, feature-removal, fusion and relayout variants
@@ -269,7 +285,10 @@ and, with file support, `cat input | tee copy | wc -c`. BusyBox 1.36.1 `cat` may
 try sendfile before read/write; its `tee` uses userspace copying rather than `tee(2)`
 ([BusyBox source, 2023: copy loop](https://github.com/mirror/busybox/blob/1_36_1/libbb/copyfd.c),
 [tee](https://github.com/mirror/busybox/blob/1_36_1/coreutils/tee.c)).
-Record actual APIs/sizes/short returns; report application time/CPU, not only pipe cycles.
+Record actual APIs/sizes/short returns, user/kernel transitions and copied bytes;
+report application time/CPU, not only pipe cycles. Keep intra-invocation fusion separate
+from syscall aggregation; a rewritten/interposed application is a separate control,
+not evidence for the unchanged BusyBox binary.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
@@ -765,7 +784,7 @@ tests; kernel-view selection alone is established by FACE-CHANGE and MultiK
 | Claim | Necessary controls | Report |
 |---|---|---|
 | Stateful version upgrade | Native runs of both actual revisions; fixed eBPF revisions and live switch; unrelated workload | Preserved state/progress, pause, preparation, retirement and remote stalls |
-| Application specialization | Matched native minimal configuration/privilege/LTO/PGO; constant-only, fused and relayout controls; second app | Net lifetime benefit, transformation contributions, memory and invalidation costs |
+| Application specialization | Same BusyBox binary; matched native minimal configuration/privilege/LTO/PGO; constant-only, intra-invocation fusion and relayout controls; second app | Net lifetime benefit, transitions/copy bytes, transformation contributions, memory and invalidation costs |
 | Per-process evolution, within both claims | Concurrent default/specialized views; one task switched with old objects retained; cross-view fd transfer; unproven shared-global variant rejected | Task/object/callback routing, private-access evidence, retained-view memory and unaffected-view latency |
 | Effect teardown, conditional | Genuine version-owned registrations persisting after creating calls; native cleanup; repeated abort/removal | Owed work, retained subscriptions, stale-target absence and deferred drain/memory |
 
