@@ -1515,6 +1515,12 @@ its LLVM-built kernel booted on x86, rather than demonstrating multiple ISAs
 ([WIOSCA 2006, §§IV–V](https://llvm.org/pubs/2006-06-18-WIOSCA-LLVAOS.pdf));
 SVA ported Linux with static/dynamic checks
 ([SOSP 2007](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
+Jitterbug already supplied a verified RV32 BPF JIT and checked models of five
+other Linux JITs. Its trace correspondence uses the same underlying memory model
+for source and target; the evaluated models omitted legacy atomic implementations
+and tail calls. This is a prior instruction-translation assurance capability,
+not a proof that one concurrent Linux component behaves correctly on every ISA
+([OSDI 2020, §§4.3–4.4, 7](https://www.usenix.org/system/files/osdi20-nelson.pdf)).
 BPF CO-RE already adapts precompiled programs to target-kernel layouts using BTF;
 incompatible types/semantics can require explicit program alternatives
 ([Andrii Nakryiko, BPF project article, 2020](https://facebookmicrosites.github.io/bpf/blog/2020/02/19/bpf-portability-and-co-re.html)).
@@ -1545,6 +1551,18 @@ LSE or LL/SC atomics; LL/SC fetch-add expands to a retry loop plus barrier
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/arch/arm64/net/bpf_jit_comp.c)).
 One BPF operation need not be one native instruction. Device offload additionally needs
 coherence, interrupts and shared-state handoff; hXDP's custom executor is not a product route.
+The ISA also leaves platform-service contracts outside its specification; call IDs
+alone do not define a portable kernel interface
+([Linux 6.12 BPF ISA, §1.3.3.1](https://docs.kernel.org/6.12/bpf/standardization/instruction-set.html)).
+The product obligation is to resolve typed compiled exports and target KOperations
+with preserved contracts, rather than depend on a native helper implementation.
+Separate compiler access-preservation obligations from CPU ordering: `READ_ONCE`,
+`WRITE_ONCE`, a compiler barrier, acquire/release and a full memory barrier are
+not interchangeable. Linux documents that release/acquire chains do not impose
+full ordering on observers outside the chain
+([Linux 6.12 memory-barrier guide](https://docs.kernel.org/6.12/core-api/wrappers/memory-barriers.html)).
+Consequently, portability needs the source synchronization contract through lowering
+and each target JIT/KOperation; admission and equal field offsets do not establish it.
 Moving code does not move its live pointers, waiters, DMA ownership or persistence
 obligations. Any offload needs an explicit access/communication protocol and a
 handoff that accounts for outstanding operations, beyond cross-target compilation.
@@ -1553,6 +1571,11 @@ handoff that accounts for outstanding operations, beyond cross-target compilatio
 **288 architecture-independent/4,778 dependent lines**; its SVA-Safe 64k pipe test lost **66.5%
 bandwidth** from 574 MB/s on 800 MHz Pentium III, with some kernel areas uninstrumented
 ([SOSP 2007, Tables 4, 7–9](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
+Jitterbug found **16 previously unknown bugs in five deployed JITs**. Per-opcode
+verification across six architectures took **4–7,542 s**, using a 4.5 GHz
+Core i7-7700K and Boolector 3.2.1. These are historical assurance effort/results,
+not execution overhead or evidence that Linux 6.12's JITs are covered by those
+models ([OSDI 2020, §7, Figure 11](https://www.usenix.org/system/files/osdi20-nelson.pdf)).
 hXDP's 156.25 MHz NetFPGA firewall reached **6.53 Mpps**, **12% below** one 3.7 GHz
 Xeon E5-1630 v3/Linux 5.6.4 core, with default 64-byte single-flow tests. Its **about
 10× lower forwarding latency** avoided PCIe; host-bound tests were excluded
@@ -1574,6 +1597,15 @@ KOperations before reusing bytes; report incompatibilities rather than silently 
 them. Vary page configurations and SMP placement; retain data/blocked calls and inspect
 synchronization. Report target-specific compiler work, admission/JIT cost and native
 ratios. Stress is not an ordering proof; cross-build/emulation is diagnostic.
+Include a ring wrap/page-boundary transfer, blocked-reader wakeup and publication
+while another CPU retains an old object. Evaluate the source's permitted concurrent
+outcomes against each target's native oracle; matching one x86 interleaving is
+insufficient. Exercise arm64's LSE and LL/SC paths on supporting real KVM hosts,
+and inspect the emitted synchronization separately from measured contention cost.
+Keep any memory-model litmus analysis distinct from KVM execution evidence and
+from a proof of the entire subsystem. Report which source and compiled bodies
+reuse unchanged across targets, which require target-specific constants/bindings,
+and which are unsupported; do not turn a source-reuse result into a byte-reuse claim.
 Independent ISA runs do not demonstrate live cross-ISA migration or whole-kernel
 portability. Later device handoff must retain outstanding requests/effect-owned callbacks,
 count late responses, duplicate work and failed preparation, and include host crossings/
