@@ -1,0 +1,228 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Included after Analysis and the BTF/LLVM ABI helpers in pass.cpp.
+struct IndirectAnalysis {
+  Analysis &a;
+  using Field = std::pair<unsigned,unsigned>; // nominal BTF record/member
+  struct Source { Value *value; Instruction *instruction; GlobalVariable *global; uint64_t offset; };
+  struct FieldInfo {
+    unsigned prototype=0;
+    std::vector<Source> sources;
+    std::set<Function *> targets,writers;
+    std::set<std::string> unknown;
+    bool nullable=false;
+  };
+  struct Site {
+    CallBase *call;
+    std::set<Field> fields;
+    Flow values;
+    unsigned prototype=0;
+    std::set<std::string> unknown;
+    bool closed=false;
+  };
+  std::map<Field,FieldInfo> fields;
+  std::vector<Site> sites;
+  json::Array unattributedWrites,registrations;
+  bool opaqueWrites=false;
+  explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
+  unsigned codePrototype(unsigned type) {
+    auto *pointer=a.btf.type(a.btf.strip(type));
+    auto *p=pointer && btf_is_ptr(pointer) ? a.btf.type(a.btf.strip(pointer->type)) : nullptr;
+    return p && btf_is_func_proto(p) ? a.btf.strip(pointer->type) : 0;
+  }
+  Field member(unsigned type,int64_t offset,unsigned depth=0) {
+    if(depth>24 || offset<0)return {0,0};
+    type=a.btf.strip(type);auto *t=a.btf.type(type);if(!t)return {0,0};
+    if(btf_is_array(t)) {
+      auto *array=btf_array(t);auto size=btf__resolve_size(a.btf.data,array->type);
+      return size>0 && offset<size*array->nelems ? member(array->type,offset%size,depth+1) : Field{0,0};
+    }
+    if(!btf_is_struct(t))return {0,0};
+    for(unsigned i=0;i<btf_vlen(t);++i) {
+      auto &m=btf_members(t)[i];int64_t start=btf_member_bit_offset(t,i)/8;
+      auto size=btf__resolve_size(a.btf.data,m.type);
+      if(btf_member_bitfield_size(t,i) || btf_member_bit_offset(t,i)%8 ||
+         size<=0 || offset<start || offset>=start+size)continue;
+      if(offset==start && codePrototype(m.type))return {type,i};
+      return member(m.type,offset-start,depth+1);
+    }
+    return {0,0};
+  }
+  Field residence(Value *address) {
+    auto raw=a.addressField(address);return member(raw.first,raw.second);
+  }
+  FieldInfo &info(Field field) {
+    auto &r=fields[field];
+    if(!r.prototype)r.prototype=codePrototype(btf_members(a.btf.type(field.first))[field.second].type);
+    return r;
+  }
+  std::string name(Field field) {
+    auto *t=a.btf.type(field.first);
+    return "struct "+a.btf.name(field.first)+"."+
+      btf__name_by_offset(a.btf.data,btf_members(t)[field.second].name_off);
+  }
+  void initializer(GlobalVariable &g,Constant *v,Type *type,uint64_t offset,unsigned root,unsigned depth=0) {
+    if(depth>24 || !type->isSized())return;
+    if(auto *s=dyn_cast<StructType>(type)) {
+      auto *layout=a.m.getDataLayout().getStructLayout(s);
+      for(unsigned i=0;i<s->getNumElements();++i)if(auto *value=v->getAggregateElement(i))
+        initializer(g,value,s->getElementType(i),offset+layout->getElementOffset(i),root,depth+1);
+    } else if(auto *array=dyn_cast<ArrayType>(type)) {
+      auto bytes=a.m.getDataLayout().getTypeAllocSize(array->getElementType());
+      if(bytes.isScalable())return;
+      // A zero array contributes the same NULL value to each nominal field.
+      uint64_t count=isa<ConstantAggregateZero>(v) ? std::min<uint64_t>(1,array->getNumElements()) : array->getNumElements();
+      for(uint64_t i=0;i<count;++i)if(auto *value=v->getAggregateElement(i))
+        initializer(g,value,array->getElementType(),offset+i*bytes.getFixedValue(),root,depth+1);
+    } else {
+      auto field=member(root,offset);
+      if(field.first)info(field).sources.push_back({v,nullptr,&g,offset});
+    }
+  }
+  void locate(Value *v,std::set<Field> &out,std::set<Value *> &active,unsigned depth=0) {
+    if(depth>24 || !active.insert(v).second)return;
+    v=v->stripPointerCastsAndAliases();
+    if(auto *load=dyn_cast<LoadInst>(v)) {auto field=residence(load->getPointerOperand());if(field.first)out.insert(field);}
+    else if(auto *select=dyn_cast<SelectInst>(v)) {
+      locate(select->getTrueValue(),out,active,depth+1);locate(select->getFalseValue(),out,active,depth+1);
+    } else if(auto *phi=dyn_cast<PHINode>(v))for(auto &input:phi->incoming_values())locate(input,out,active,depth+1);
+    else if(auto *freeze=dyn_cast<FreezeInst>(v))locate(freeze->getOperand(0),out,active,depth+1);
+  }
+  bool compatible(unsigned proto,FunctionType *type,CallingConv::ID convention,Function *target) {
+    std::set<std::pair<unsigned,unsigned>> seen;
+    return target->getFunctionType()==type && target->getCallingConv()==convention &&
+      sameType(a.btf,proto,a.prototype(target),seen);
+  }
+  void discover() {
+    for(auto &g:a.m.globals())if(g.hasInitializer() && !g.getName().starts_with("llvm.")) {
+      auto root=a.objectType(&g);if(!root)root=a.storageType(g.getValueType());
+      if(root)initializer(g,g.getInitializer(),g.getValueType(),0,root);
+    }
+    for(auto &f:a.m)for(auto &i:instructions(f)) {
+      Value *value=nullptr,*address=nullptr;
+      if(auto *store=dyn_cast<StoreInst>(&i)){value=store->getValueOperand();address=store->getPointerOperand();}
+      if(auto *store=dyn_cast<AtomicRMWInst>(&i)){value=store->getValOperand();address=store->getPointerOperand();}
+      if(auto *store=dyn_cast<AtomicCmpXchgInst>(&i)){value=store->getNewValOperand();address=store->getPointerOperand();}
+      if(address) {
+        auto field=residence(address);
+        if(field.first){auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);}
+        else if(value->getType()->isPointerTy() || isa<PtrToIntInst>(value)) {
+          // Erased destinations may alias a callback residence. Do not
+          // manufacture a closed field set by ignoring these assignments.
+          int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+          unsigned root=a.objectType(base);auto *t=a.btf.type(a.btf.strip(root));
+          // An exact declared non-code leaf is a different source field.
+          unsigned leaf=a.addressType(address);auto *l=a.btf.type(a.btf.strip(leaf));
+          bool nonCode=t && btf_is_struct(t) && leaf && l && !btf_is_struct(l) &&
+            !btf_is_union(l) && !btf_is_array(l) && !codePrototype(leaf);
+          if(!nonCode && !isa<AllocaInst>(base)) {
+            auto r=a.site(&i);r["address"]=a.operand(address);r["value"]=a.operand(value);
+            r["btf_object"]=root;r["reason"]=t ? "unmapped_code_residence" : "erased_pointer_store";
+            unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+          }
+        }
+      }
+      if(auto *copy=dyn_cast<MemIntrinsic>(&i)) {
+        // Aggregate and partial copies need a span/value-flow proof, even
+        // when the source operand is a global initializer.
+        auto r=a.site(copy);r["address"]=a.operand(copy->getRawDest());r["reason"]="memory_intrinsic";
+        unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+      }
+      if(auto *c=dyn_cast<CallBase>(&i)) {
+        if(!c->isInlineAsm() && !function(c->getCalledOperand())) {
+          Site s{c,{},{},0,{},false};std::set<Value *> active;locate(c->getCalledOperand(),s.fields,active);
+          for(auto field:s.fields)info(field);
+          sites.push_back(std::move(s));
+        }
+        if(auto *callee=function(c->getCalledOperand()))if(auto *p=a.btf.type(a.prototype(callee)))
+          if(btf_is_func_proto(p))for(unsigned index=0;index<c->arg_size() && index<btf_vlen(p);++index)
+            if(codePrototype(btf_params(p)[index].type)) {
+              auto r=a.site(c);r["interface"]=callee->getName();r["argument"]=index;
+              r["value"]=a.flowJSON(c->getArgOperand(index));
+              r["effect_ledger_closed"]=false;registrations.push_back(std::move(r));
+            }
+      }
+    }
+    for(auto &[field,r]:fields) {
+      for(auto &source:r.sources) {
+        auto &values=a.flow(source.value);r.targets.insert(values.targets.begin(),values.targets.end());
+        r.nullable|=values.null;r.unknown.insert(values.unknown.begin(),values.unknown.end());
+      }
+      if(opaqueWrites)r.unknown.insert("unattributed_memory_writes");
+      if(r.targets.empty())r.unknown.insert("no_function_targets");
+      for(auto *target:r.targets) {
+        std::set<std::pair<unsigned,unsigned>> seen;
+        if(!sameType(a.btf,r.prototype,a.prototype(target),seen))r.unknown.insert("btf_prototype_mismatch");
+      }
+    }
+    for(auto &s:sites) {
+      std::set<Value *> active;locate(s.call->getCalledOperand(),s.fields,active);
+      s.values=a.flow(s.call->getCalledOperand());
+      // A single direct field load uses the nominal field's whole target
+      // set. Mixed PHI/select/value flows retain their own unresolved paths.
+      auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
+      if(load && s.fields.size()==1) {
+        auto &r=info(*s.fields.begin());s.values.targets=r.targets;s.prototype=r.prototype;
+        s.unknown=r.unknown;s.values.null=r.nullable;
+      } else {
+        s.unknown=s.values.unknown;
+        for(auto *target:s.values.targets) {
+          unsigned p=a.prototype(target);
+          if(!s.prototype)s.prototype=p;
+          else {std::set<std::pair<unsigned,unsigned>> seen;
+            if(!sameType(a.btf,s.prototype,p,seen))s.unknown.insert("btf_prototype_mismatch");}
+        }
+      }
+      if(!s.prototype)s.unknown.insert("missing_btf_prototype");
+      if(s.values.targets.empty())s.unknown.insert("no_function_targets");
+      for(auto *target:s.values.targets)if(!compatible(s.prototype,s.call->getFunctionType(),s.call->getCallingConv(),target))
+        s.unknown.insert("call_prototype_mismatch");
+      s.closed=s.unknown.empty();
+    }
+  }
+  json::Array targets(unsigned proto,const std::set<Function *> &functions,CallBase *call=nullptr) {
+    json::Array rows;
+    for(auto *f:functions) {
+      std::set<std::pair<unsigned,unsigned>> seen;
+      rows.push_back(json::Object{{"function",f->getName()},{"btf_prototype",a.prototype(f)},
+        {"btf_compatible",sameType(a.btf,proto,a.prototype(f),seen)},
+        {"ir_compatible",!call || (f->getFunctionType()==call->getFunctionType() && f->getCallingConv()==call->getCallingConv())},
+        {"body_available",!f->isDeclaration()}});
+    }
+    return rows;
+  }
+  json::Object report() {
+    json::Array fieldRows,callRows;
+    for(auto &[field,r]:fields) {
+      json::Array sources;std::set<std::string> writers;
+      for(auto &s:r.sources) {
+        auto row=s.instruction ? a.site(s.instruction) : json::Object{{"global",s.global->getName()},{"byte_offset",s.offset}};
+        row["kind"]=s.instruction ? "store" : "initializer";row["value"]=a.flowJSON(s.value);sources.push_back(std::move(row));
+      }
+      for(auto *writer:r.writers)writers.insert(writer->getName().str());
+      fieldRows.push_back(json::Object{{"record",field.first},{"member",field.second},{"name",name(field)},
+        {"prototype",a.protoJSON(r.prototype)},{"targets",targets(r.prototype,r.targets)},
+        {"closed",r.unknown.empty()},{"nullable",r.nullable},{"unknown",strings(r.unknown)},
+        {"sources",std::move(sources)},{"writers",strings(writers)}});
+    }
+    for(auto &s:sites) {
+      auto row=a.site(s.call);json::Array origins;
+      for(auto field:s.fields)origins.push_back(json::Object{{"record",field.first},{"member",field.second},{"name",name(field)}});
+      row["fields"]=std::move(origins);row["value_flow"]=a.flowJSON(s.call->getCalledOperand());
+      row["prototype"]=a.protoJSON(s.prototype);row["ir_prototype"]=spelling(s.call->getFunctionType());
+      row["targets"]=targets(s.prototype,s.values.targets,s.call);row["closed"]=s.closed;
+      row["nullable"]=s.values.null;row["unknown"]=strings(s.unknown);callRows.push_back(std::move(row));
+    }
+    return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"fields",std::move(fieldRows)},
+      {"calls",std::move(callRows)},{"callback_arguments",std::move(registrations)},
+      {"unattributed_writes",std::move(unattributedWrites)}};
+  }
+};
+struct IndirectDiscovery:PassInfoMixin<IndirectDiscovery> {
+  PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
+    const char *btf=std::getenv("EBPFOS_STATIC_CALL_BTF"),*path=std::getenv("EBPFOS_INDIRECT_OUT");
+    if(!btf || !path)report_fatal_error("indirect discovery needs source BTF and EBPFOS_INDIRECT_OUT");
+    Analysis source(m,btf);IndirectAnalysis analysis(source);analysis.discover();
+    std::error_code error;raw_fd_ostream out(path,error);if(error)report_fatal_error("cannot write indirect report");
+    out<<formatv("{0:2}\n",json::Value(analysis.report()));return PreservedAnalyses::all();
+  }
+};

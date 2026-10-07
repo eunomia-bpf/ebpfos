@@ -153,6 +153,10 @@ struct Analysis {
       if(p && btf_is_func_proto(p) && parameter<btf_vlen(p)) {
         auto *t=btf.type(btf.strip(btf_params(p)[parameter].type));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}}
     if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1)));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}
+    if(auto *call=dyn_cast<CallBase>(v))if(auto *callee=function(call->getCalledOperand())) {
+      auto *p=btf.type(prototype(callee));auto *t=p && btf_is_func_proto(p) ? btf.type(btf.strip(p->type)) : nullptr;
+      return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;
+    }
     return 0;
   }
   Field addressField(Value *address,unsigned depth=0) {
@@ -378,6 +382,7 @@ bool abiPrototype(Analysis &a,Binding &b) {
   for(unsigned i=0;i<btf_vlen(p);++i)if(!abiType(a.btf,ft->getParamType(i),btf_params(p)[i].type))return false;
   return true;
 }
+#include "indirect_calls.h"
 struct Lower:PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("static-call lowering needs source BTF");
@@ -476,6 +481,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-static-calls",LLVM_VERSION_STRING,[](PassBuilder &b){
     b.registerPipelineParsingCallback([](StringRef n,ModulePassManager &p,ArrayRef<PassBuilder::PipelineElement>){
       if(n=="ebpfos-static-call-discovery"){p.addPass(Discovery());return true;}
+      if(n=="ebpfos-indirect-discovery"){p.addPass(IndirectDiscovery());return true;}
       if(n=="ebpfos-static-call-lower"){p.addPass(Lower());return true;}
       if(n=="ebpfos-static-call-bind"){p.addPass(Bind());return true;}return false;
     });
