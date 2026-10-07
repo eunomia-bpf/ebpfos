@@ -291,6 +291,12 @@ does not establish that the update fits the application's memory budget.
 **Prior work and delta.** Synthesis already generated specialized routines by
 factoring invariants, collapsing layers, and using executable data structures
 ([Computing Systems 1988](https://www.seltzer.com/margo/teaching/CS508.19/papers/pu88.pdf)).
+Synthetix manually specialized HP-UX 9.04 `read` per process/file and restored
+generic code when guards detected impending invalidation, including descriptor
+sharing through `dup`, `fork`, or `sendmsg`
+([SOSP 1995, §§3.2–3.4, 5](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
+Object-associated optimistic specialization and automatic invalidation are
+therefore precedents, distinct from automatic compilation and static admission.
 The Tempo toolkit specialized Linux signal delivery and supported replacement
 of specialized code ([ACM TOCS 2001, §§3.5, 4.3](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
 Application-requested specialized protocol code loaded into the kernel also
@@ -352,12 +358,22 @@ and select a fully admitted generic eBPF path on mismatch. This preserves ordina
 Linux behavior; it is not runtime checking as a substitute for static admission.
 Mutable shared-state assumptions also need synchronization/invalidation, not
 merely an entry-time test that can race a later change.
+Discover every operation that can invalidate an assumption, including another
+task's access to the same object. Drain or de-specialize affected execution before
+the invalidating change takes effect; guarding only the specialized entry leaves
+concurrent mutators outside the protocol. Guarded generic selection preserves
+semantics only when both paths and the invalidation mechanism are admitted.
 
 **Benefit.** Fewer instructions, calls, and bytes per object. Tempo reported
 **2× application-level improvement** for its signal-heavy experiment, and **7×
 static / 2× dynamic packet-filter interpretation speedups**; the latter included
 generation cost. These old experiments establish opportunity, not expected
 BusyBox speedups ([TOCS 2001, §§4–5](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
+Synthetix's hot-cache HP-UX microbenchmark reduced 8 KiB read cost from **7,039
+to 5,220 CPU cycles (26%)** on a dual-processor 96 MHz PA7100 server
+([SOSP 1995, §4.1, Table 3](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
+This excludes cold-cache I/O and is not an application-throughput prediction;
+its faster relaxed-semantics variant is outside a Linux-equivalence claim.
 The Linux protocol-specialization paper's abstract reports **about 25% faster
 code, up to 20× smaller code, and up to 21% higher throughput** in its three-platform
 experiments ([LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
@@ -387,6 +403,10 @@ Mix other sizes into the workload and exercise capacity/packet-mode changes
 through the admitted exports; verify generic selection or synchronized
 invalidation without changing Linux's API behavior. Count guard hits/misses
 and include their cost.
+Race an assumption-changing operation from another task against repeated
+specialized calls; check the transition's allowed outcomes against the native
+oracle. At milestone one use the admitted exports. Actual descriptor sharing
+through `dup`, `fork`, and `SCM_RIGHTS` needs their minimal-kernel closures too.
 Linux defines `PIPE_BUF` as 4,096 bytes: writes at or below it are atomic, and
 nonblocking writes require sufficient space or fail with `EAGAIN`; larger writes
 can be partial/interleaved ([Linux man-pages, 2026](https://man7.org/linux/man-pages/man7/pipe.7.html)).
@@ -712,6 +732,10 @@ application-specific minimized code views inside one guest
 ([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)), and Drawbridge
 provided per-application OS personalities above a host ABI
 ([ASPLOS 2011](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/asplos2011-drawbridge.pdf)).
+VINO's graft-point handle already replaced a member function for a specified
+object; the class designer selected eligible functions
+([OSDI 1996, §3.4](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm)).
+Object-level implementation binding itself is therefore also a precedent.
 DynAMOS explicitly proposed multiple editions of a specialized subsystem for
 different processes in the same OS
 ([EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
@@ -1218,12 +1242,12 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`80999f7d`, reports **24/21,462 configured-image functions confirmed
+`11b75efa`, reports **26/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
-The counter and record-cursor additions concern checked private allocations,
-not live-object ownership, concurrent publication or reclamation. Some smaller
-cursor/validator contexts have explicit retained stock rejections; success in
+The counter, record-cursor and NULL-write additions concern checked private
+allocations, not live-object ownership, concurrent publication or reclamation.
+Some smaller cursor/validator contexts have explicit retained stock rejections; success in
 one caller context does not admit every use of that source function.
 The report uses matching saved raw BTF/IR and
 the recorded ELF denominator because the persistent `vmlinux` was replaced;
@@ -1246,6 +1270,12 @@ Small leaf frontiers are useful pilots, not substitutes for construction,
 I/O, wait, poll and release paths. Its referenced-table edges are conservative
 possibilities, not observed calls; barrier counts are neither verifier verdicts
 nor predicted admissions from fixing one helper.
+The [indirect-target census](../../experiments/m2-busybox-set/CALL-TARGETS.md),
+`11b75efa`, resolves all alternatives at **four PHI/select call sites**, with
+**3,464 sites still unresolved and zero newly closed configured-image roots**.
+It measures immutable target flows; mutable ops tables and runtime registrations
+remain open. A known target set is a dependency inventory, not admission or proof
+of the call's context, authority or version binding.
 
 For each executed experiment preserve real KVM output under `results/<run>/`,
 compiler/verifier identities, raw rejections, source revisions, and the full
