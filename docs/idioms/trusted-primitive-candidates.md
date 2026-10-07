@@ -62,6 +62,14 @@ Cohort call-site counts below are raw census numbers (per-idiom `sites` in
 cohort-owned bodies, or `call_graph` reach for out-of-line callees), not
 admission counts.
 
+Caution on class scope: the census has 22 classes over the whole configured
+image, but only 21 appear in cohort-owned bodies. `lock_bottom_half`
+(`include/linux/spinlock.h:345` `spin_lock_bh`, `:393` `spin_unlock_bh`, whose
+direct `_raw_spin_lock_bh`/`_raw_spin_unlock_bh` thresholds are at `:276`/`:285`;
+517 image sites, 411 inlined scopes, 59/47 direct `_raw_spin_unlock_bh`/
+`_raw_spin_lock_bh`) has no cohort site at all, which is why it has no row in
+the map below.
+
 ## Per-CPU instance addressing
 
 ### Invariant
