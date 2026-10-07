@@ -660,24 +660,43 @@ Linux; passing isolated per-process tests does not establish shared Linux semant
 ([OSDI 2000](https://www.usenix.org/legacy/events/osdi2000/full_papers/reid/reid_html/));
 Click generated direct calls and supplied combined elements
 ([ASPLOS 2002](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
+Click also hot-swapped configurations after successful initialization, transferring
+queued packets/state for element classes that explicitly supported it; initialization
+failure left the old router running
+([ACM TOCS 18(3), 2000, §2.6](https://pdos.csail.mit.edu/papers/click:tocs00/paper.pdf)).
 The delta is **live regrouping/relinking of unchanged-Linux functions while retaining
-fixed function/type authority and state**, rather than static composition/inlining.
+fixed function/type authority, state and the retirement contract**. Live graph changes
+and state-preserving modular reconfiguration already have precedents.
 
 **Needs.** Standard LLVM rebuild/linking plus coordinated replacement of every
 containing inlined owner and affected direct caller. Grouping cannot grant the union
 of members' rights to each original function. Preserve semantic/source provenance.
 A regrouped entry needs its complete closure admitted; nominal membership is insufficient.
+Preserve each original function's authority through inlining, rather than assigning
+the resulting body every member's rights. Rebind persistent effects to their semantic
+owners across merge/split. A smaller named group does not necessarily produce a smaller
+update: direct callers and duplicated/inlined bodies can expand the replacement set.
 
 **Benefit.** Recover hot-edge inlining or reduce future replacement scope. Click's
-combined forwarding path reduced **1,657→1,101 ns** (34%) excluding device costs
-([ASPLOS 2002, §6.2](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
-This supplied-element result is not generic Linux regrouping or a predicted gain.
+combined-element, fast-classifier and devirtualization optimizations together reduced
+forwarding-path cost **1,657→1,101 ns** (34%), excluding device costs, on 700 MHz
+Pentium III/Linux 2.2.16 with 64-byte UDP packets. Optimizations overlapped; their
+individual improvements cannot be added
+([ASPLOS 2002, §§8.1–8.2](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
+This is a combined optimization result, not a regrouping-only gain or update latency.
+Click reported **<100 ms** to hot-install a 50-element configuration on 700 MHz
+Pentium III; installation cost is not a measured packet-processing pause
+([ACM TOCS 18(3), 2000, §2.8](https://pdos.csail.mit.edu/papers/click:tocs00/paper.pdf)).
 
 **Demonstration.** Merge/split the complete pipe closure under retained data and
 waits, keeping authority unchanged. Compare matched native LTO, fixed partition and
 live regrouping; inspect actual inlining/call edges, cycles, text and recompilation/pause.
 Attempt the same unauthorized store before/after regrouping. Report original source
-functions and JIT bodies separately. No observed gain is a valid result.
+functions and JIT bodies separately. After each partition, replace one helper while
+other entries still share or inline it; check that every affected body is updated and
+drained. Measure rebuilt/admitted functions, text overlap and retirement separately
+from nominal group count. Abort a failed regrouping while preserving queued bytes and
+owed notifications. No observed gain is a valid result.
 
 ## 8. Instrumented variants of any function on demand
 
