@@ -21,6 +21,8 @@ def main():
     parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake','module'),default='weights')
     parser.add_argument('--blake-symbol',choices=('blake2s_compress_ssse3','blake2s_compress_avx512'),default='blake2s_compress_ssse3')
     parser.add_argument('--memory-set-only',action='store_true',help='test the original fill body on both input request series')
+    parser.add_argument('--memory-alignment',type=int,choices=(8,256),default=8,
+                        help='actual private-buffer alignment in native and BPF fixtures')
     parser.add_argument('--pointer-state',action='store_true',help='recover typed pointers and exact private-call address projections')
     parser.add_argument('--diagnose-native-lift',action='store_true',
                         help='also run LLVM-native output as an instruction-semantics diagnostic')
@@ -52,6 +54,7 @@ def main():
     driver=HERE/('module_driver.c' if module else 'blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
     (build/'selection.txt').write_text('int3_selftest_callee\n' if module else args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memset_orig\n' if args.memory_set_only else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
     driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else ['-DMEMORY_SET_ONLY'] if args.memory_set_only else []
+    if memory: driver_options+=['-DMEMORY_ALIGNMENT='+str(args.memory_alignment)]
     command('driver', ['clang-18','-target','bpf','-O2','-g',*driver_options,'-emit-llvm','-c',driver,'-o',build/'driver.bc'])
     command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
     second_object=(memory and not args.memory_set_only) or (strings and not page)
@@ -60,7 +63,9 @@ def main():
         (build/'set-selection.txt').write_text('copy_page\n' if strings else 'memset_orig\n')
         command('lift-set', [args.lifter,build/'lifted.bc',args.set_object,build/'set-selection.txt',build/'memory.bc',run/'lift-set.json','--no-inline',*feature_options])
     command('opt', ['opt-18','-passes=internalize,default<O2>,verify',
-        '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer',
+        # Retain fixture-buffer BTF linkage: libbpf uses a page-aligned mmapable
+        # data map for externally visible globals, satisfying their alignment.
+        '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer'+(',destination,source' if memory else ''),
         build/('memory.bc' if second_object else 'lifted.bc'),'-o',build/'final.bc'])
     loop_flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','analysis','--system-libs'],text=True).split()
     command('constant-loop-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/constant_loop_counts.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'constant-loop-counts.so'])
@@ -78,7 +83,7 @@ def main():
             command(name+'-plugin',['clang++-18','-shared','-fPIC',ROOT/('tools/componentizer/idioms/'+name+'.cpp'),*loop_flags,'-std=c++17','-O2','-o',build/(name+'.so')])
         command('pointer-state',['opt-18','-load-pass-plugin='+str(build/'pointer_argument_bits.so'),
             '-load-pass-plugin='+str(build/'pointer_register_state.so'),
-            '-passes=ebpfos-pointer-argument-bits,function(ebpfos-pointer-register-state),default<O2>,verify',
+            '-passes=ebpfos-pointer-argument-bits,ebpfos-pointer-argument-bits,function(ebpfos-pointer-register-state),default<O2>,verify',
             build/'final.bc','-o',build/'final.bc'])
         command('memory-loops-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/memory_loops.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'memory-loops.so'])
         command('memory-loops',['opt-18','-load-pass-plugin='+str(build/'memory-loops.so'),
@@ -86,6 +91,15 @@ def main():
         command('scaled-guards-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/scaled_nonzero_guards.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'scaled-guards.so'])
         command('scaled-guards',['opt-18','-load-pass-plugin='+str(build/'scaled-guards.so'),
             '-passes=function(ebpfos-scaled-nonzero-guards),verify',build/'final.bc','-o',build/'final.bc'])
+        command('integer-roundtrips-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/guarded_integer_roundtrips.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'integer-roundtrips.so'])
+        command('integer-roundtrips',['opt-18','-load-pass-plugin='+str(build/'integer-roundtrips.so'),
+            '-passes=function(ebpfos-guarded-integer-roundtrips,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
+        command('pointer-identities-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/pointer_identities.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'pointer-identities.so'])
+        command('pointer-identities',['opt-18','-load-pass-plugin='+str(build/'pointer-identities.so'),
+            '-passes=function(ebpfos-pointer-identities,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
+        command('pointer-induction-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/pointer_induction.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'pointer-induction.so'])
+        command('pointer-induction',['opt-18','-load-pass-plugin='+str(build/'pointer-induction.so'),
+            '-passes=function(ebpfos-pointer-induction,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
     flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','--system-libs'],text=True).split()
     command('subprogram-plugin',['clang++-18','-shared','-fPIC',*flags,'-std=c++17',
         ROOT/'tools/componentizer/component_link/subprograms.cpp','-o',build/'subprograms.so'])
@@ -93,7 +107,9 @@ def main():
         '-passes=ebpfos-component-subprograms,verify',build/'final.bc','-o',build/'final.bc'])
     codegen_error=None
     try:
-        command('codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'final.bc','-o',build/'closure.o'])
+        # LLVM's late loop strength reduction restores separate pointer
+        # recurrences. Preserve the count-derived addressing for BPF.
+        command('codegen', ['llc-18','-mtriple=bpf','-mcpu=v3',*(['-disable-lsr'] if args.pointer_state else []),'-filetype=obj',build/'final.bc','-o',build/'closure.o'])
     except subprocess.CalledProcessError as failure:
         # Retain native diagnostics even when the BPF backend fails. Never
         # execute or count a stale/partial object from the failed codegen.
@@ -128,8 +144,13 @@ def main():
         command('extract-native-lift',['llvm-extract-18','--keep-const-init',*['--func='+f for f in sorted(functions)],source_functions,'-o',build/'native-functions.bc'])
         command('native-lift-codegen',['clang-18','-O2','-target','x86_64-linux-gnu','-c',build/'native-functions.bc','-o',build/'lifted-native.o'])
         command('native-lift-link',['clang-18','-static',build/'native-driver.o',build/'lifted-native.o','-o',build/'lifted-oracle'])
+    memory_runner_options=[]
+    if memory:
+        command('memory-map-observer',['clang++-18','-O2','-DMEMORY_REQUIRED_ALIGNMENT='+str(args.memory_alignment),
+            '-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-c',HERE/'memory_map_observer.cpp','-o',build/'memory-map-observer.o'])
+        memory_runner_options=[build/'memory-map-observer.o','-Wl,--wrap=bpf_object__load','-lstdc++']
     command('runner', ['clang++-18' if strings or blake else 'clang-18','-O2','-static',*(['-DASM_ANSWER_WORDS=48'] if blake else []),*(['-DWRITE_BITMAP_DRIVER'] if memory else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'string_runner.cpp' if strings or blake else ROOT/'experiments/u-imports/write_closure_runner.c',
-        args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
+        *memory_runner_options,args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     for name in ('lifted.bc','final.bc','selection.txt',*(['closure.o'] if codegen_error is None else [])):
         shutil.copy2(build/name,run/name)
 
@@ -273,6 +294,7 @@ while true; do /bin/busybox sleep 60; done
     summary={'selections':len(functions),'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
              'source_objects':list(map(str,(args.object,args.set_object) if second_object else (args.object,))),
              'functions':sorted(functions),'canonical_admission':True,
+             **({'memory_alignment':args.memory_alignment,'memory_lengths':[0,96]} if memory else {}),
              'context':'private 32-byte stack buffer for the plain module-assembly helper; INT3 exception caller unmeasured' if module else 'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary),flush=True)

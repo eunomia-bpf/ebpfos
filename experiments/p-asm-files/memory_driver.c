@@ -8,7 +8,11 @@ extern void *memset_orig(void *,int,unsigned long) __attribute__((noinline));
 struct request {unsigned int function,seed;};
 struct answer {int result;unsigned int untouched;unsigned long values[32];};
 struct answer closure_answer SEC(".bss.answer");
-static union {unsigned char bytes[128];unsigned long words[16];} destination,source;
+#ifndef MEMORY_ALIGNMENT
+#define MEMORY_ALIGNMENT 8
+#endif
+union {unsigned char bytes[128];unsigned long words[16];}
+  destination __attribute__((aligned(MEMORY_ALIGNMENT))),source __attribute__((aligned(MEMORY_ALIGNMENT)));
 SEC("syscall") int write_closure_driver(const struct request *request) {
   unsigned int seed=request->seed&511,len=seed%97;
   unsigned int dst=8+((seed>>4)&7),src=8+(seed&7);
