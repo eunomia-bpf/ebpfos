@@ -531,6 +531,10 @@ acquisition-group rollback ([kernel documentation, accessed 2026](https://docs.k
 BPF links already own supported attachments; update and final cleanup depend
 on the link/subsystem implementation
 ([Linux v6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/syscall.c)).
+Linux already specifies closing callback producers and using `rcu_barrier()`
+before unloading code referenced by queued RCU callbacks. Deferred-callback
+teardown itself is therefore a precedent
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/RCU/rcubarrier.html)).
 Cordis formalizes revertible effects and reactive dependencies; inverse correctness
 and commutativity remain author obligations, and external emissions lie outside
 recovery ([arXiv preprint, 2026, §§5–6; no conference venue asserted](https://arxiv.org/pdf/2608.25512)).
@@ -549,6 +553,19 @@ Replacement must hand off owed work; final-removal suppression cannot silently
 lose it. Effects lacking a valid inverse need a specified handoff or must block
 removal. An empty ledger does not prove absence of external rearming or raw
 code references, and cannot undo transmitted packets or committed filesystem I/O.
+Include one-shot deferred effects, not just register/unregister pairs.
+`synchronize_rcu()` does not guarantee completion of queued callbacks;
+`rcu_barrier()` drains callbacks but need not wait a grace period when none are
+queued. SRCU needs its matching barrier and instance, and timer producers must
+stop before the callback barrier
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/RCU/rcubarrier.html)).
+Thus execution quiescence, reader quiescence and deferred-effect completion are
+distinct retirement obligations. Discover payload references to unlinked objects
+awaiting reclamation as well as live published objects. Drain old callbacks
+before payload relayout, or establish compatible rebinding of both code and
+payload; dropping a queued destructor leaks its resource rather than reversing
+its effect. If a callback queues further work, include that dependency in the
+drain protocol. The runtime and draining closures must themselves be admitted.
 
 **Benefit.** Install and remove short-lived features without stale registrations
 or reboot. VINO's four small grafts took **36–50 µs** for full transaction
@@ -562,6 +579,10 @@ acquire/release means were **183.1 ns versus eBPF's 130.4 ns**, including resour
 cleanup tracking on an EPYC 7551P/Linux 6.11
 ([USENIX ATC 2025, §§7.2–7.3](https://www.usenix.org/system/files/atc25-jia.pdf)).
 Resource-use costs need measurement even when empty entry cost is small.
+Report deferred-drain latency and retained memory separately from publication
+pause. A system-wide callback barrier can wait for unrelated queued callbacks;
+measure this cost rather than infer local update latency from component size
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/RCU/rcubarrier.html)).
 
 **Demonstration.** Pipes' `pipe_fasync` updates reader/writer notification lists;
 these preserve application subscriptions, rather than establishing independent
@@ -577,6 +598,17 @@ source cleanup with generated cleanup. For genuine version-owned registrations,
 finish the creating call before replacement; verify that ownership remains
 recorded, owed callbacks reach the replacement and final removal drains them.
 Undoing only a failed preparation call does not establish this lifetime.
+On the minimal kernel with the complete dcache/reclamation closure admitted,
+use BusyBox file creation/removal to exercise pending `__d_free` and
+`__d_free_external` callbacks, including long names
+([Linux v6.12 source, 2024, `dentry_free`](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/dcache.c)).
+Confirm the callbacks are actually queued before switching their implementation;
+application exit alone is not that evidence. Retire old code only after the
+supported drain/handoff, checking exactly-once frees and retained payload/cache
+lifetimes. Abort preparation with callbacks pending and verify source cleanup
+continues. Compare empty and loaded queues, including unrelated callback traffic.
+This is a later asynchronous-lifetime test; do not add synthetic registrations
+to the pipe closure to manufacture a ledger headline.
 Separate native BPF-link lifetime
 controls must include retained references/pins. Use this as a paper headline
 only when genuine version-owned effects demonstrate complete automatic handling.
