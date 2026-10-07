@@ -100,6 +100,15 @@ The read-only C++ census records 21 surviving successor instructions and
 nine traversal-helper instructions inside the admitted `tree_fixture`.
 Debug intrinsics alone do not qualify.
 
+The archived native and eBPF returns each contain **208 NULL results, 20
+node-a results, 16 node-b results and 12 node-c results**. There are no
+node-d returns in this successor fixture; this is a result distribution,
+not a claim of full CFG-edge coverage. All four complete-parent-word
+preservation flags equal one in every state row. All fifteen unused state
+words remain zero. This accounting was read from the archived guest logs;
+it is not an additional execution. The compiler and original KVM evidence
+entered shared `main` in commit `1ceb5324`.
+
 The [previous inlined successor](TYPE-CLOSURE-TREE-INLINING.md) completes its
 native 256-case oracle but rejects stock admission at
 `R4 bitwise operator &= on pointer prohibited`, classes (a)/(b)/(c) **0/1/0**.
