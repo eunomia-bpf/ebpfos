@@ -1804,6 +1804,15 @@ exception callback; it does not roll back earlier stores
 ([Linux 6.12 implementation](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/helpers.c)).
 Controlled abort/unwinding is therefore prior capability. It is not automatic
 detection of arbitrary faults or reconstruction of a partially updated pipe.
+Linux also supplies allocation/user-copy fault injection and `fail_function` for
+functions marked `ALLOW_ERROR_INJECTION`. The documented eligibility requirements
+are checked error returns and no unrecovered state changes before the first error
+return, so callers can handle a skipped function
+([Linux 6.12 fault-injection documentation](https://docs.kernel.org/6.12/fault-injection/fault-injection.html)).
+The annotation is a reviewed contract, not a verifier proof of recovery.
+This establishes a prior function-specific error-testing capability, not arbitrary
+mid-function containment. Correctly handling an injected allocation failure through
+existing Linux cleanup does not establish reconstruction of damaged subsystem state.
 The proposed delta requires **automatic unchanged-Linux compilation and static
 original-function authority, combined with actual state recovery and version retirement**.
 Fine-grained C checks, compensation and restart have precedents; admission rejection
@@ -1833,6 +1842,12 @@ also need source-level reasoning; stock tracking of BPF-managed resources cannot
 assumed to cover them. Use admitted compiled cleanup/recovery paths under the existing
 L1 contract. A native BPF unwinding helper is comparison evidence, not evidence of
 closure-complete compiled recovery or permission to weaken admission.
+Specify separately a supported resource-error model, a transient permitted-state
+corruption model and any execution-corruption model. Error propagation can preserve
+the source's existing cleanup contract without a micro-reboot. Recovery of a damaged
+invariant instead needs detection and a surviving reconstruction relation; replacing
+the code alone supplies neither. Injection code and harness repair must remain
+distinguishable from the admitted compiled detection/recovery implementation.
 
 **Benefit.** Local recovery for a specified fault/state model. Nooks eliminated
 **313 of 317 native crashes (about 99%)** in 2,000 matched trials per configuration,
@@ -1877,6 +1892,10 @@ These results predict no eBPFOS outage or client-preservation rate.
 BPF exception API/test sources establish neither a component-reconstruction rate
 nor an outage bound. Charge explicit fault detection and cleanup even when a
 controlled error exit itself is inexpensive.
+Report ordinary error-path correctness as source preservation, alongside any added
+availability from actual reconstruction. Use separate denominators for resource
+failures and manifested state corruption; combining them can make routine cleanup
+appear to be successful micro-reboot recovery.
 
 **Demonstration.** Inject a specified transient permitted-state fault in one pipe while
 another runs. Identify an independent surviving truth source; reconstruct unread data,
@@ -1904,6 +1923,22 @@ while preserving already completed delivery. Record detection-to-clean-exit and
 clean-exit-to-service-restoration separately. If the actual stock context rejects an
 attempted abrupt exit with tracked resources, save the raw rejection as an admission
 diagnostic; do not count it as a recovered execution or relax the verifier to admit it.
+Add matched native/eBPF resource-failure controls for pipe creation and an admitted
+write/resize allocation path. A later minimal-kernel campaign can use the stock
+per-task `fail-nth` interface once its configured closure is admitted: it counts
+eligible fault opportunities across fault kinds, and per-capability filters still
+apply. The documented allocation filters exclude sleepable allocations by default
+([Linux 6.12 fault-injection controls](https://docs.kernel.org/6.12/fault-injection/fault-injection.html)).
+Record the actual injected operation/kind, eligibility filters and whether injection
+occurred; match logical failure points across native/eBPF runs rather than assuming
+the same ordinal identifies the same operation after compilation. Preserve native
+partial-progress/error behavior and resource cleanup without counting that control as
+new state recovery. Contrast it with a specified permitted-field fault after a pipe
+mutation has become visible, including failure of the recovery allocator itself.
+Separate trials with no injection, injections without manifested damage, correctly
+propagated errors and reconstructed state. A function-entry error return cannot
+substitute for the partially committed-state experiment; the first closure result may establish
+only error-path preservation until the independent recovery machinery is admitted.
 
 ## 12. Architecture-portable kernel components
 
