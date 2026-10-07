@@ -346,6 +346,11 @@ verifier rejection under the fixed contract and unchanged valid output in KVM.
 Measure added instructions and cycles relative to the same admitted closure
 without that authority restriction. A compiler diagnostic alone cannot support
 a verifier-enforced claim.
+The [scalar-write pilots](../../experiments/u-imports/WRITE-CLOSURES.md), committed
+in `2a76506e`, admit `bprm_stack_limits` and `vm_stat_account` in private caller
+contexts. They establish source writes within known writable objects; their
+source-field reports do not enforce a narrower fixed field authority on shared
+objects. They therefore do not yet meet this capability's demonstration.
 Keep both fields inside the same live object and component: ordinary object
 bounds and component isolation should admit the valid comparison access, while
 the selected function's fixed field authority should reject it. Separate this
@@ -363,9 +368,15 @@ load new views without restarting the guest
 ([DSN 2014, §§I, III](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
 KASR already restricted execution by lifetime phase
 ([RAID 2018, §4](https://arxiv.org/pdf/1802.07062)).
+Compile-time Linux tailoring also predates this proposal
+([NDSS 2013](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
+Cozart composed offline application/environment configurations and incrementally
+built kernels when requirements changed
+([POMACS 4(1), 2020, §§4.4–4.5](https://tianyin.github.io/pub/cozart.pdf)).
 The candidate delta is loading and retiring dependency-complete verified
-functions with their state/effects as an application's needs change. Dynamic
-debloating, demand recovery, and phase-dependent code access are already possible;
+functions with their state/effects as an application's needs change, without
+rebuilding or rebooting the whole kernel. Composing application requirements,
+dynamic debloating, demand recovery, and phase-dependent code access are already possible;
 the distinguishing property is statically admitted implementation lifetimes.
 A training trace is not a completeness proof.
 
@@ -374,6 +385,10 @@ cleanup, uncommon error paths, and shared system services; generic safe loading
 on legitimate new demand. Global removal and restricting one application's
 reachable code are different properties. If another tenant's code remains
 globally callable, per-application attack-surface reduction is unproven.
+Keep boot/hardware and shared-service requirements separate from application
+traces. Cozart found up to **79% of observed kernel features** only during boot
+in its study ([POMACS 2020, §§1.2, 7.1](https://tianyin.github.io/pub/cozart.pdf));
+this is a coverage warning, not an eBPFOS missing-function estimate.
 
 **Benefit.** Less resident text and fewer reachable unused implementations.
 KASR reported **64% attack-surface reduction** and average overheads of **0.23%
@@ -383,12 +398,22 @@ were **1.47% and 1.94%**, so “under 1%” is not a worst-case bound
 These counts apply to those profiles/kernels, not to verified BusyBox or present
 Linux vulnerability coverage. eBPFOS must measure reachable code and resource
 cost, not simply count unloaded functions.
+Cozart's six server workloads saved **4,012–4,016 KB** of kernel-binary memory
+and reduced boot time **13.00–13.93%** against Ubuntu 18.10's Linux 4.18.0
+([POMACS 2020, §5, Table 3](https://tianyin.github.io/pub/cozart.pdf)).
+These static-build savings do not predict a live loader's net memory benefit.
 
 **Demonstration.** On the minimal kernel, contrast kernel closures for BusyBox
 `cat`, pipe pipelines, and a broader applet suite. Include error/cleanup tests
 and interrupt/system closures. Remove a now-unneeded closure, then add a workload
 needing it. Report text bytes, admission/first-use delay, remaining executable
 entry reachability, and behavior on paths not observed during training.
+Compare with a statically linked kernel built for the same requirements, as
+well as the generic admitted kernel. Account for JIT text, retained IR/bytecode,
+BTF, ledger/runtime allocations, and overlapping old/new versions; report peak
+and steady-state total memory. A smaller function inventory may still consume
+more memory. Exercise a cold legitimate dependency without retiring another
+tenant's still-referenced closure.
 
 ## 6. Different subsystem versions per container or tenant
 
