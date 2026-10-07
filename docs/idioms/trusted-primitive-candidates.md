@@ -659,6 +659,49 @@ interrupts-disabled token of the interrupt section — which is why these three
 are catalogued together: they are the clearest cases where the contract is a
 *protocol* between two functions rather than a property of either one.
 
+## Lazy TLB and FPU register ownership
+
+### Invariant
+
+Two x86_64 per-CPU ownership facts that the verifier cannot see from a single
+function:
+
+* **Lazy TLB.** A kernel thread has `mm == NULL` and borrows the previous
+  task's `active_mm`. The invariant is the reference split:
+  `kthread_use_mm` (`kernel/kthread.c:1615-1656`) takes `mmgrab(mm)` (`:1629`)
+  before publishing `tsk->active_mm = mm; tsk->mm = mm` (`:1635-1636`) under
+  `task_lock` with `local_irq_disable()` (`:1631-1633`), then
+  `mmdrop_lazy_tlb(active_mm)` (`:1654`); `tsk->active_mm` and `tsk->mm` are
+  *not* the same reference and must not be dropped as one. The
+  `WARN_ON_ONCE(tsk->mm)` (`:1621`) and the comment at `:1624-1627` state the
+  rule. None of `kthread_use_mm`, `use_mm`, `switch_mm`,
+  `membarrier_update_current_mm` is in the cohort, so this is a
+  used-by-not-executed primitive for the BusyBox image.
+* **FPU register ownership.** `fpu_fpregs_owner_ctx` (`arch/x86/kernel/fpu/core.c:58`)
+  is a per-CPU `struct fpu *` that says which task's register image is
+  currently live in the hardware. `fpregs_state_valid` is exactly
+  `fpu == this_cpu_read(fpu_fpregs_owner_ctx) && cpu == fpu->last_cpu`
+  (`arch/x86/kernel/fpu/context.h:36-39`), and `fpregs_deactivate`/
+  `fpregs_activate` (`:41-51`) write it. The invariant is documented in
+  `context.h:11-22`: **any** code that clobbers the FPU registers or writes the
+  in-memory image must invalidate the pairing, else a later
+  `fpregs_state_valid` reuses stale registers. Cohort roots that write it or
+  the paired `last_cpu`: `kernel_fpu_begin_mask`, `fpu__drop`,
+  `fpregs_mark_activate`, `fpu__restore_sig`, `fpu_clone`,
+  `copy_fpstate_to_sigframe`.
+
+Both are the "current task owns a resource" shape: a per-CPU word plus a task
+field that must be updated together, with the update ordered relative to
+context switch.
+
+### Smallest contract
+
+A task-owned-resource entry naming `(resource, owner, cpu)` plus the
+acquire/release pair that installs and clears it, and the requirement that the
+switch path is the only writer. For the lazy TLB the resource is the mm
+reference (the refcount entry of the refcount section); for the FPU it is the
+register image.
+
 ## Index
 
 | Section | Operation | Global invariant (source) | Cohort exposure |
@@ -676,22 +719,17 @@ are catalogued together: they are the clearest cases where the contract is a
 | Tagged/encoded pointers | `encode_page`, `folio_test_anon` | alignment frees the flag bits | `mm_types.h:257` 3, `:262` 3 |
 | Interrupt state | `local_irq_save/restore`, `_raw_spin_lock_irq` | EFLAGS.IF depth; nested save/restore dominance | 206 irqflags sites; 206 lock_interrupt_state |
 | Preemption, barriers, atomics | `preempt_disable`, `smp_mb`, locked RMW, `test_bit` | per-CPU count; cross-CPU ordering | `__preempt_count` 433 writes |
-
 | Sequenced global state | `read_seqcount_begin/retry`, `mount_lock`, `or_softirq_pending`, `set_irq_regs` | published sequence + retry; per-CPU bitmask under local IRQ-off | `mount_lock` 3 roots; `timekeeper_data` 41 writes |
+| Lazy TLB / FPU ownership | `kthread_use_mm`, `fpregs_activate`, `fpregs_state_valid` | per-CPU owner word paired with a task field; switch path is sole writer | 7 cohort writes to `fpu_fpregs_owner_ctx` |
 
 ## Open / incomplete
 
 Not yet measured to closure-completeness:
 
-1. **`use_mm`/`kthread_use_mm` and FPU owner** — `fpu_fpregs_owner_ctx` appears
-   as 7 cohort global writes (`kernel_fpu_begin_mask`, `fpu__drop`,
-   `fpregs_mark_activate`, `fpu__restore_sig`, `fpu_clone`,
-   `copy_fpstate_to_sigframe`); `struct mm_struct` ownership transfer to a
-   kernel thread is a global fact not yet written up.
-2. **`copy_from_kernel_nofault`** kernel-side fault machinery is reached by 498
+1. **`copy_from_kernel_nofault`** kernel-side fault machinery is reached by 498
    roots but its contract is folded into the user-copy section above; the
    kernel-address exception-table entry is not separately stated.
-3. Numeric cohort counts in this document are census counts, not closure
+2. Numeric cohort counts in this document are census counts, not closure
    admission counts; per-primitive caller lists are exhaustive only for the
    out-of-line callees enumerated with `call_graph` reach. The census records
    inlined primitives via debug scopes, so a primitive inlined into a body
