@@ -942,3 +942,10 @@ Not yet measured to closure-completeness:
    site. Each is a plain scalar or lock write whose invariant is the aliasing
    and persistence of that named global, i.e. the same "one live writer set
    per epoch" obligation as the sequenced section rather than a new entry.
+6. `kernel_field_write` (3,579 sites, 597 roots, the largest structural
+   class) is a *field* write, so its obligation is the enclosing object's type
+   and lifetime — the same `container_of`/typed-allocation entries as the
+   list/tree and allocation sections, plus the field's own encoding
+   (tagged/compound for `struct.page`, per-CPU for `task_struct` fields). It
+   needs no entry of its own; it is the class whose volume motivates those
+   entries.
