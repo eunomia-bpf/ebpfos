@@ -136,7 +136,7 @@ struct IndirectAnalysis {
       auto source=a.site(load);source["kind"]="field_effect";
       source["record"]=field.first;source["member"]=field.second;source["name"]=name(field);
       if(object)source["source_object"]=object->getName();
-      flow.origins.push_back(std::move(source));
+      if(a.recordFlows)flow.origins.push_back(std::move(source));
       if(a.m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
         flow.unknown.insert("partial_callback_load");return true;
       }
@@ -243,7 +243,10 @@ struct IndirectAnalysis {
         auto field=residence(address);
         if(field.first){auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);
           if(a.m.getDataLayout().getTypeStoreSize(value->getType())!=8)r.unknown.insert("partial_callback_store");}
-        else {
+        else if(a.callbackTable(address)) {
+          // This exact private pointer storage has its own writer summary;
+          // its nonescaping address cannot alias a nominal record field.
+        } else {
           // Erased destinations may alias a callback residence. Do not
           // manufacture a closed field set by ignoring these assignments.
           int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());

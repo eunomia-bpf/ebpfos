@@ -77,3 +77,33 @@ const struct unrelated_operation unrelated = {unrelated_target};
 /* Read-only pointer-array slots have their own source BTF prototype. */
 static long (*const callback_table[])(long) = {target_add,target_xor,target_add};
 long table_caller(unsigned index,long x) { return callback_table[index%3](x); }
+/* Mutable private storage: its address stays private, all stored values known. */
+static long (*callback_slot)(long)=target_add;
+static __attribute__((noinline)) void store_slot(long (*value)(long)) {
+    callback_slot=value;
+}
+void update_slot(unsigned which) {
+    store_slot(which==2 ? 0 : which ? target_xor : target_add);
+}
+long slot_caller(long x) { return callback_slot ? callback_slot(x) : -99; }
+int slot_is_add(void) { return callback_slot==target_add; }
+int slot_compare_loop(unsigned count) {
+    long (*saved)(long)=callback_slot;
+    int matches=0;
+    for(unsigned i=0;i<count;++i) {
+        if(i&1)saved=callback_slot;
+        matches+=saved==target_add;
+        store_slot(i&2 ? target_xor : target_add);
+    }
+    return matches;
+}
+int slot_compare_choices(unsigned which) {
+    long (*left)(long)=which&1 ? callback_slot : target_xor;
+    long (*right)(long)=which&2 ? target_add : target_xor;
+    return left==right;
+}
+static long (*mutable_callback_table[])(long)={target_add,target_xor,target_add};
+void update_mutable_table(unsigned index,unsigned which) {
+    mutable_callback_table[index%3]=which ? target_xor : target_add;
+}
+long mutable_table_caller(unsigned index,long x) { return mutable_callback_table[index%3](x); }

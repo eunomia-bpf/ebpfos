@@ -46,7 +46,10 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     identityOwners[id]=f;return identities[f]=id;
   }
   bool scalarFlow(Value *v,std::set<Value *> &path) {
-    if(!path.insert(v).second)return false;
+    // A loop-carried PHI/selection keeps the same representation. Every
+    // other input must still reach a supported producer; revisiting its SSA
+    // cycle does not introduce another stored function value.
+    if(!path.insert(v).second)return isa<PHINode>(v) || isa<SelectInst>(v) || isa<FreezeInst>(v);
     auto *bare=v->stripPointerCastsAndAliases();bool okay=false;
     if(function(bare) || isa<ConstantPointerNull>(bare))okay=true;
     else if(auto *arg=dyn_cast<Argument>(bare))okay=encodedArguments.count(arg);
@@ -63,6 +66,48 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     path.erase(v);return okay;
   }
   bool scalarFlow(Value *v) {std::set<Value *> path;return scalarFlow(v,path);}
+  bool storageValueUsers(Value *value,Analysis &a,
+                        const std::map<CallBase *,IndirectAnalysis::Site *> &calls,
+                        std::set<Value *> &seen) {
+    if(!seen.insert(value).second)return true;
+    // A merge may also have a constant-only incoming SSA branch. Translate
+    // that branch only if all its users agree on the representation too.
+    if(auto *phi=dyn_cast<PHINode>(value)) {
+      for(auto &input:phi->incoming_values())if(!isa<Constant>(input) &&
+          !storageValueUsers(input,a,calls,seen))return false;
+    } else if(auto *select=dyn_cast<SelectInst>(value)) {
+      for(auto *input:{select->getTrueValue(),select->getFalseValue()})if(!isa<Constant>(input) &&
+          !storageValueUsers(input,a,calls,seen))return false;
+    } else if(auto *freeze=dyn_cast<FreezeInst>(value)) {
+      if(!isa<Constant>(freeze->getOperand(0)) && !storageValueUsers(freeze->getOperand(0),a,calls,seen))return false;
+    }
+    for(auto *user:value->users()) {
+      if(isa<PHINode>(user) || isa<SelectInst>(user) || isa<FreezeInst>(user)) {
+        if(!scalarFlow(user) || !storageValueUsers(user,a,calls,seen))return false;
+      } else if(auto *call=dyn_cast<CallBase>(user)) {
+        if(call->getCalledOperand()==value) {
+          auto found=calls.find(call);
+          if(found==calls.end() || !found->second->closed || !isa<CallInst>(call) ||
+             call->hasOperandBundles() || cast<CallInst>(call)->isMustTailCall() ||
+             call->getFunctionType()->isVarArg() || !scalarABI(*call) ||
+             (found->second->values.targets.size()>1 && call->arg_size()>=5))return false;
+        }
+        for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==value) {
+          auto *callee=function(call->getCalledOperand());
+          if(!callee || i>=callee->arg_size() || !encodedArguments.count(callee->getArg(i)))return false;
+        }
+      } else if(auto *compare=dyn_cast<ICmpInst>(user)) {
+        auto *other=compare->getOperand(compare->getOperand(0)==value ? 1 : 0);
+        if(!compare->isEquality() || !scalarFlow(other))return false;
+        if(!isa<Constant>(other) && !storageValueUsers(other,a,calls,seen))return false;
+      } else if(auto *store=dyn_cast<StoreInst>(user)) {
+        if(store->getValueOperand()!=value ||
+           (!encodedFields.count(sourceAnalysis->residence(store->getPointerOperand())) &&
+            !encodedTables.count(a.callbackTable(store->getPointerOperand()))))return false;
+      } else return false;
+    }
+    return true;
+  }
   bool scalarABI(CallBase &call) {
     auto simple=[](Type *t){return t->isIntegerTy() || (t->isPointerTy() && t->getPointerAddressSpace()==0);};
     auto *type=call.getFunctionType();
@@ -179,7 +224,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("indirect lowering needs source BTF");
     if(m.getDataLayout().getPointerSizeInBits()!=64)report_fatal_error("entry identities need 64-bit source pointer slots");
     if(m.getNamedMetadata("ebpfos.field.bindings"))report_fatal_error("indirect fields already lowered");
-    Analysis a(m,path);IndirectAnalysis analysis(a);analysis.discover();
+    Analysis a(m,path,false);IndirectAnalysis analysis(a);analysis.discover();
     sourceAnalysis=&analysis;
     std::map<Field,std::set<Function *>> readers,dispatchers;
     for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
@@ -205,6 +250,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     }
     for(auto field:selected)for(auto &source:analysis.fields[field].sources) {
       std::set<Value *> path;argumentSources(source.value,a,analysis.fields[field].prototype,path);
+    }
+    for(auto &[g,table]:a.callbackTables)if(table.values.unknown.empty())for(auto *store:table.stores) {
+      std::set<Value *> path;argumentSources(store->getValueOperand(),a,table.prototype,path);
     }
     // A byte/erased reader could observe the old code-address representation.
     // Nominally attributed non-code fields are separate source storage; all
@@ -240,22 +288,10 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
           } else if(auto *load=dyn_cast<LoadInst>(user)) {
             okay &= a.callbackTable(load->getPointerOperand())==g && load->getType()->isPointerTy() &&
               load->getType()->getPointerAddressSpace()==0;
-            for(auto *reader:load->users()) {
-              if(auto *call=dyn_cast<CallBase>(reader)) {
-                if(call->getCalledOperand()==load)okay &= calls.count(call) && calls[call]->closed &&
-                  isa<CallInst>(call) && !call->hasOperandBundles() && !cast<CallInst>(call)->isMustTailCall() &&
-                  !call->getFunctionType()->isVarArg() && scalarABI(*call) &&
-                  (calls[call]->values.targets.size()==1 || call->arg_size()<5);
-                for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==load) {
-                  auto *callee=function(call->getCalledOperand());
-                  okay &= callee && i<callee->arg_size() && encodedArguments.count(callee->getArg(i));
-                }
-              } else if(auto *compare=dyn_cast<ICmpInst>(reader)) {
-                auto *other=compare->getOperand(compare->getOperand(0)==load ? 1 : 0);
-                okay &= compare->isEquality() && (isa<ConstantPointerNull>(other) ||
-                  (function(other) && a.callbackTables.at(g).values.targets.count(function(other))));
-              } else okay=false;
-            }
+            std::set<Value *> values;okay &= storageValueUsers(load,a,calls,values);
+          } else if(auto *store=dyn_cast<StoreInst>(user)) {
+            okay &= store->getPointerOperand()==address && a.callbackTable(address)==g &&
+              scalarFlow(store->getValueOperand());
           } else okay=false;
         }
       }
@@ -306,18 +342,29 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
           auto *other=compare->getOperand(compare->getOperand(0)==arg ? 1 : 0);
           okay &= compare->isEquality() && (isa<ConstantPointerNull>(other) || function(other));
         } else if(auto *store=dyn_cast<StoreInst>(user))
-          okay &= store->getValueOperand()==arg && selected.count(analysis.residence(store->getPointerOperand()));
+          okay &= store->getValueOperand()==arg &&
+            (selected.count(analysis.residence(store->getPointerOperand())) ||
+             encodedTables.count(a.callbackTable(store->getPointerOperand())));
         else okay=false;
       }
       if(okay)++it;else it=encodedArguments.erase(it);
     }
     changed=oldFields!=selected.size() || oldArguments!=encodedArguments.size() || oldTables!=encodedTables.size();
     }
-    for(auto *g:encodedTables)g->setInitializer(encodedTable(g->getInitializer()));
+    std::set<Value *> storageValues;
     for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
-      if(encodedTables.count(a.callbackTable(load->getPointerOperand())))
-        for(auto *user:load->users())if(auto *compare=dyn_cast<ICmpInst>(user))for(unsigned index=0;index<2;++index)
-          if(function(compare->getOperand(index)))compare->setOperand(index,encoded(cast<Constant>(compare->getOperand(index))));
+      if(encodedTables.count(a.callbackTable(load->getPointerOperand()))) {
+        bool okay=storageValueUsers(load,a,calls,storageValues);
+        if(!okay)report_fatal_error("callback storage representation changed after solving users");
+      }
+    for(auto *g:encodedTables) {
+      g->setInitializer(encodedTable(g->getInitializer()));
+      for(auto *store:a.callbackTables.at(g).stores) {
+        DenseMap<Value *,Value *> cache;IRBuilder<> builder(store);
+        auto *value=encode(store->getValueOperand(),store,cache);
+        store->setOperand(0,builder.CreateIntToPtr(value,store->getValueOperand()->getType()));
+      }
+    }
     // Every actual callback producer and the private reader use the same
     // representation; passing/returning it through an unsupported path blocks
     // the whole parameter channel instead of partially rewriting it.
@@ -377,6 +424,16 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       }
       ++lowered;
     }
+    // Loads/stores already carry identities. Preserve pointer-valued SSA and
+    // its control flow, including loop-carried PHIs, but translate constant
+    // function inputs and equality operands of that same representation.
+    for(auto *value:storageValues) {
+      if(isa<PHINode>(value) || isa<SelectInst>(value) || isa<FreezeInst>(value))
+        for(auto &input:cast<Instruction>(value)->operands())if(function(input))
+          input.set(encoded(cast<Constant>(input.get())));
+      for(auto *user:value->users())if(auto *compare=dyn_cast<ICmpInst>(user))for(unsigned index=0;index<2;++index)
+        if(function(compare->getOperand(index)))compare->setOperand(index,encoded(cast<Constant>(compare->getOperand(index))));
+    }
     // Typed compiler registry: a field publication depends on its target code,
     // every source store writer and the components owning initializer objects.
     auto &c=m.getContext();auto *metadata=m.getOrInsertNamedMetadata("ebpfos.field.bindings");
@@ -427,14 +484,14 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     json::Array parameters;auto *parameterMetadata=m.getOrInsertNamedMetadata("ebpfos.parameter.bindings");
     json::Array globalPublication;SmallVector<Constant *> globalRows;
     auto *globalMetadata=m.getOrInsertNamedMetadata("ebpfos.global.bindings");
-    auto *globalRowType=StructType::create(c,{ptr,i32,i32,i32,ptr,i32,ptr,i32},"ebpfos.global.binding.entry");
+    auto *globalRowType=StructType::create(c,{ptr,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.global.binding.entry");
     for(auto &[g,source]:a.callbackTables) {
       std::set<Function *> readerFunctions;
       for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
         if(a.callbackTable(load->getPointerOperand())==g)readerFunctions.insert(&f);
       if(readerFunctions.empty())continue;
-      SmallVector<Constant *> targets,readerValues;SmallVector<Metadata *> readerMetadata;
-      std::set<std::string> targetNames,readerNames;
+      SmallVector<Constant *> targets,readerValues,writerValues;SmallVector<Metadata *> readerMetadata,writerMetadata;
+      std::set<std::string> targetNames,readerNames,writerNames;std::set<Function *> writerFunctions;
       for(auto *f:source.values.targets) {
         targets.push_back(ConstantStruct::get(targetType,{ConstantInt::get(i64,identity(f)),f}));
         targetNames.insert(f->getName().str());
@@ -442,15 +499,21 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       for(auto *f:readerFunctions) {
         readerValues.push_back(f);readerMetadata.push_back(ValueAsMetadata::get(f));readerNames.insert(f->getName().str());
       }
+      for(auto *store:source.stores)writerFunctions.insert(store->getFunction());
+      for(auto *f:writerFunctions) {
+        writerValues.push_back(f);writerMetadata.push_back(ValueAsMetadata::get(f));writerNames.insert(f->getName().str());
+      }
       bool closed=source.values.unknown.empty() && !source.values.targets.empty();
       auto *md=description(a,source.prototype,g->getName(),source.values.targets,closed);
-      globalMetadata->addOperand(MDNode::get(c,{md,ValueAsMetadata::get(g),MDNode::get(c,readerMetadata)}));
+      globalMetadata->addOperand(MDNode::get(c,{md,ValueAsMetadata::get(g),MDNode::get(c,readerMetadata),MDNode::get(c,writerMetadata)}));
       globalRows.push_back(ConstantStruct::get(globalRowType,{g,integer(source.variable),integer(source.prototype),
         integer((closed?1:0)|(encodedTables.count(g)?2:0)),array(targets,targetType,"__ebpfos_global_targets"),integer(targets.size()),
-        array(readerValues,ptr,"__ebpfos_global_readers"),integer(readerValues.size())}));
+        array(readerValues,ptr,"__ebpfos_global_readers"),integer(readerValues.size()),
+        array(writerValues,ptr,"__ebpfos_global_writers"),integer(writerValues.size())}));
       globalPublication.push_back(json::Object{{"object",g->getName()},{"btf_variable",source.variable},
         {"prototype",source.prototype},{"closed",closed},{"encoded",bool(encodedTables.count(g))},
-        {"targets",strings(targetNames)},{"readers",strings(readerNames)},{"unknown",strings(source.values.unknown)}});
+        {"targets",strings(targetNames)},{"readers",strings(readerNames)},{"writers",strings(writerNames)},
+        {"readonly",source.readonly},{"unknown",strings(source.values.unknown)}});
     }
     auto *globalTableType=ArrayType::get(globalRowType,globalRows.size());
     auto *globalTable=new GlobalVariable(m,globalTableType,true,GlobalValue::InternalLinkage,

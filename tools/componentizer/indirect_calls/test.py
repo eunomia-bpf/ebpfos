@@ -53,6 +53,10 @@ def main():
     assert calls['table_caller']['closed'] and not calls['table_caller']['fields']
     assert {r['function'] for r in calls['table_caller']['targets']}=={'target_add','target_xor'}
     assert any(r['kind']=='readonly_callback_table' for r in calls['table_caller']['value_flow']['origins'])
+    for name in ('slot_caller','mutable_table_caller'):
+        assert calls[name]['closed'] and not calls[name]['fields']
+        assert {r['function'] for r in calls[name]['targets']}=={'target_add','target_xor'}
+        assert any(r['kind']=='private_callback_storage' for r in calls[name]['value_flow']['origins'])
     copies={r['name']:r for r in data['fields'] if r['name'] in ('struct copied_operations.run','struct relay_operations.invoke')}
     assert len(copies)==2
     assert all(r['closed'] and {t['function'] for t in r['targets']}=={'target_add','target_xor'} for r in copies.values())
@@ -148,6 +152,18 @@ def main():
     table=next(r for r in tables if r['object']=='callback_table')
     assert table['closed'] and table['encoded'] and table['btf_variable'] and table['prototype']
     assert set(table['targets'])=={'target_add','target_xor'} and table['readers']==['table_caller']
+    for name,writer in [('callback_slot','store_slot'),('mutable_callback_table','update_mutable_table')]:
+        storage=next(r for r in tables if r['object']==name)
+        assert storage['closed'] and storage['encoded'] and not storage['readonly']
+        assert set(storage['targets'])=={'target_add','target_xor'} and storage['writers']==[writer]
+    opened_table=next(r for r in json.loads((out/'open_fixture-bindings.json').read_text())['globals']
+                     if r['object']=='callback_table')
+    assert not opened_table['closed'] and not opened_table['encoded']
+    assert 'parameter_flow' in opened_table['unknown']
+    copied_table=next(r for r in json.loads((out/'open_fixture-bindings.json').read_text())['globals']
+                     if r['object']=='copied_callback')
+    assert not copied_table['closed'] and not copied_table['encoded']
+    assert 'callback_store_memory_source' in copied_table['unknown']
     escaped_table=next(r for r in json.loads((out/'escape_fixture-bindings.json').read_text())['globals']
                        if r['object']=='callback_table')
     assert escaped_table['closed'] and not escaped_table['encoded']
@@ -166,7 +182,7 @@ def main():
     assert object_entries['struct object_destination.invoke']['targets']==['target_add']
     assert object_entries['struct object_destination.invoke']['source_fields'][0]['field']=='struct object_methods.run'
     channels=json.loads((out/'fixture-bindings.json').read_text())['parameters']
-    assert {r['function'] for r in channels}=={'store_callback','callback_relay','callback_invoke'}
+    assert {r['function'] for r in channels}=={'store_callback','callback_relay','callback_invoke','store_slot'}
     assert all(set(r['targets'])=={'target_add','target_xor'} for r in channels)
     parameters=json.loads((out/'argument_fixture-bindings.json').read_text())['parameters']
     assert {r['function'] for r in parameters}=={'invoke','relay'}
@@ -183,6 +199,21 @@ def main():
         g = graph(out/'fixture-lowered.bc')
         assert not g['ops_caller']['indirect_sites'] and not g['singleton_caller']['indirect_sites']
         assert not g['table_caller']['indirect_sites']
+        assert not g['slot_caller']['indirect_sites'] and not g['mutable_table_caller']['indirect_sites']
+        # Every stored producer and the equality observer must use the same
+        # entry identity, while the escaped cell retains its source pointer.
+        ir=subprocess.check_output(['llvm-dis',str(out/'fixture-lowered.bc'),'-o','-'],text=True)
+        body=ir.split('define internal fastcc void @store_slot(',1)[1].split('\n}',1)[0]
+        assert 'entry.identity' in body and 'store ptr' in body
+        body=ir.split('@slot_is_add(',1)[1].split('\n}',1)[0]
+        assert 'icmp eq ptr' in body and 'inttoptr (i64' in body
+        body=ir.split('@slot_compare_loop(',1)[1].split('\n}',1)[0]
+        assert 'phi ptr' in body and 'inttoptr (i64' in body
+        comparisons=[r for r in body.splitlines() if 'icmp eq ptr' in r]
+        assert comparisons and all('@target_add' not in r and '@target_xor' not in r for r in comparisons)
+        body=ir.split('@slot_compare_choices(',1)[1].split('\n}',1)[0]
+        assert 'inttoptr (i64' in body and '@target_add' not in body and '@target_xor' not in body
+        assert graph(out/'open_fixture-lowered.bc')['escaped_storage_caller']['indirect_sites']==1
         assert graph(out/'escape_fixture-lowered.bc')['table_caller']['indirect_sites']==1
         assert graph(out/'open_fixture-lowered.bc')['open_caller']['indirect_sites'] == 1
         assert set(g['__ebpfos_dispatch_0']['callees']) == {'target_add', 'target_xor'}

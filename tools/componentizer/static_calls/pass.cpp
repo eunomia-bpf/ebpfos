@@ -40,6 +40,7 @@ struct Flow {
   std::set<Function *> targets;
   std::set<std::string> unknown;
   json::Array origins;
+  std::set<unsigned> storageTypes;
   bool null = false;
 };
 struct Binding {
@@ -60,6 +61,7 @@ bool sameType(ebpfos::BTF &,unsigned,unsigned,std::set<std::pair<unsigned,unsign
 struct Analysis {
   Module &m;
   ebpfos::BTF btf;
+  bool recordFlows;
   std::map<GlobalVariable *,Binding> bindings;
   std::map<Function *,Binding *> trampolines;
   std::map<Function *,std::vector<CallBase *>> callers;
@@ -73,10 +75,15 @@ struct Analysis {
   std::map<Type *,std::vector<GlobalVariable *>> layoutObjects;
   std::map<Field,std::vector<FieldStore>> fieldStores;
   std::vector<CallBase *> updateSites;
-  struct CallbackTable { unsigned variable,prototype; Flow values; };
+  struct CallbackTable {
+    unsigned variable,prototype;
+    Flow values;
+    bool readonly=true;
+    std::vector<StoreInst *> stores;
+  };
   std::map<GlobalVariable *,CallbackTable> callbackTables;
   json::Array unassociated,registrationEffects;
-  explicit Analysis(Module &mod,const char *path):m(mod),btf(path) {
+  explicit Analysis(Module &mod,const char *path,bool records=true):m(mod),btf(path),recordFlows(records) {
     if(!btf.data)report_fatal_error(Twine(btf.error));
     for(auto &f:m) { unsigned index=0;
       for(auto &i:instructions(f)) {positions[&i]=++index;
@@ -111,9 +118,12 @@ struct Analysis {
       auto *proto=pointer && btf_is_ptr(pointer) ? btf.type(btf.strip(pointer->type)) : nullptr;
       if(!type->isPointerTy() || type->getPointerAddressSpace()!=0 || !proto || !btf_is_func_proto(proto))continue;
       GlobalStatus status;
-      if(!g.isConstant() && (!g.hasLocalLinkage() || GlobalStatus::analyzeGlobal(&g,status) ||
-                            status.StoredType!=GlobalStatus::NotStored))continue;
-      CallbackTable table{var,btf.strip(pointer->type),{}};
+      // A private global whose address never escapes has exactly these IR
+      // writers. Unknown memory effects cannot acquire its storage address.
+      // Escaped/external mutable tables still need their source effect ledger.
+      if(!g.isConstant() && (!g.hasLocalLinkage() || GlobalStatus::analyzeGlobal(&g,status)))continue;
+      CallbackTable table{var,btf.strip(pointer->type),{},true,{}};
+      table.readonly=g.isConstant() || status.StoredType==GlobalStatus::NotStored;
       std::function<void(Constant *)> visit=[&](Constant *value) {
         if(auto *array=dyn_cast<ArrayType>(value->getType())) {
           // Zero arrays contribute NULL without enumerating identical leaves.
@@ -127,6 +137,43 @@ struct Analysis {
         else table.values.unknown.insert("unresolved_table_initializer");
       };
       visit(g.getInitializer());callbackTables.emplace(&g,std::move(table));
+    }
+    for(auto &[g,table]:callbackTables)if(!table.readonly) {
+      std::set<Value *> pending{g},seen;
+      while(!pending.empty()) {
+        auto *address=*pending.begin();pending.erase(pending.begin());if(!seen.insert(address).second)continue;
+        for(auto *user:address->users()) {
+          if(auto *gep=dyn_cast<GEPOperator>(user)) {
+            if(callbackTable(gep)==g)pending.insert(gep);
+            else table.values.unknown.insert("unsupported_callback_storage_address");
+          } else if(auto *load=dyn_cast<LoadInst>(user)) {
+            if(load->getPointerOperand()!=address || !load->getType()->isPointerTy() ||
+               load->getType()->getPointerAddressSpace()!=0)
+              table.values.unknown.insert("partial_callback_table_load");
+          } else if(auto *store=dyn_cast<StoreInst>(user)) {
+            if(store->getPointerOperand()!=address || !store->getValueOperand()->getType()->isPointerTy() ||
+               store->getValueOperand()->getType()->getPointerAddressSpace()!=0)
+              table.values.unknown.insert("partial_callback_table_store");
+            else table.stores.push_back(store);
+          } else table.values.unknown.insert("unsupported_callback_storage_user");
+        }
+      }
+      // Memory-valued producers need an additional source dependency proof.
+      // Do not seed a mutable storage cycle from its initializer and call it
+      // closed, or depend on the order in which tables were indexed.
+      LoadEffect loads=[](LoadInst *,Flow &r,const CallContext *) {
+        r.unknown.insert("callback_store_memory_source");return true;
+      };
+      for(auto *store:table.stores) {
+        Flow values;std::set<Value *> active;
+        flow(store->getValueOperand(),values,active,0,nullptr,&loads);
+        table.values.targets.insert(values.targets.begin(),values.targets.end());
+        table.values.unknown.insert(values.unknown.begin(),values.unknown.end());table.values.null|=values.null;
+        for(auto *target:values.targets) {
+          std::set<std::pair<unsigned,unsigned>> checked;
+          if(!sameType(btf,table.prototype,prototype(target),checked))table.values.unknown.insert("btf_prototype_mismatch");
+        }
+      }
     }
   }
   std::string operand(Value *v) {
@@ -156,9 +203,9 @@ struct Analysis {
   bool callbackTableFlow(LoadInst *load,Flow &out) {
     auto *g=callbackTable(load->getPointerOperand());if(!g)return false;
     auto &table=callbackTables.at(g);
-    auto origin=site(load);origin["kind"]="readonly_callback_table";
+    auto origin=site(load);origin["kind"]=table.readonly ? "readonly_callback_table" : "private_callback_storage";
     origin["object"]=g->getName();origin["btf_variable"]=table.variable;
-    origin["btf_prototype"]=table.prototype;out.origins.push_back(std::move(origin));
+    origin["btf_prototype"]=table.prototype;if(recordFlows)out.origins.push_back(std::move(origin));
     if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace()!=0 ||
        m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
       out.unknown.insert("partial_callback_table_load");return true;
@@ -424,10 +471,10 @@ struct Analysis {
     else if(auto *p=dyn_cast<PHINode>(bare))for(auto &in:p->incoming_values())flow(in,r,active,depth+1,context,loads);
     else if(auto *freeze=dyn_cast<FreezeInst>(bare))flow(freeze->getOperand(0),r,active,depth+1,context,loads);
     else if(auto *a=dyn_cast<Argument>(bare)) {
-      r.origins.push_back(json::Object{{"kind","argument"},{"function",a->getParent()->getName()},{"argument",a->getArgNo()}});
+      if(recordFlows)r.origins.push_back(json::Object{{"kind","argument"},{"function",a->getParent()->getName()},{"argument",a->getArgNo()}});
       if(context && function(context->call->getCalledOperand())==a->getParent() && a->getArgNo()<context->call->arg_size()) {
         auto source=site(context->call);source["kind"]="actual_argument";source["argument"]=a->getArgNo();
-        source["value"]=operand(context->call->getArgOperand(a->getArgNo()));r.origins.push_back(std::move(source));
+        source["value"]=operand(context->call->getArgOperand(a->getArgNo()));if(recordFlows)r.origins.push_back(std::move(source));
         flow(context->call->getArgOperand(a->getArgNo()),r,active,depth+1,context->parent,loads);
       } else {
         // A private, non-address-taken helper has exactly these direct IR
@@ -436,7 +483,7 @@ struct Analysis {
         for(auto *c:callers[a->getParent()])if(a->getArgNo()<c->arg_size()) {
           auto source=site(c);source["kind"]="actual_argument";source["argument"]=a->getArgNo();
           source["closed_caller_set"]=closed;source["value"]=operand(c->getArgOperand(a->getArgNo()));
-          r.origins.push_back(std::move(source));flow(c->getArgOperand(a->getArgNo()),r,active,depth+1,nullptr,loads);
+          if(recordFlows)r.origins.push_back(std::move(source));flow(c->getArgOperand(a->getArgNo()),r,active,depth+1,nullptr,loads);
         }
       }
     } else if(auto *call=dyn_cast<CallBase>(bare)) {
@@ -447,20 +494,21 @@ struct Analysis {
         CallContext frame{call,context};bool returned=false;
         for(auto &block:*callee)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))if(auto *value=ret->getReturnValue()) {
           returned=true;auto source=site(ret);source["kind"]="return_value";source["call"]=site(call);
-          source["value"]=operand(value);r.origins.push_back(std::move(source));
+          source["value"]=operand(value);if(recordFlows)r.origins.push_back(std::move(source));
           flow(value,r,active,depth+1,&frame,loads);
         }
         if(!returned)r.unknown.insert("no_return_effect");
       }
     } else if(auto *l=dyn_cast<LoadInst>(bare)) {
-      if(callbackTableFlow(l,r)){active.erase(v);return;}
+      if(auto type=addressType(l->getPointerOperand()))r.storageTypes.insert(type);
       if(loads && (*loads)(l,r,context)){active.erase(v);return;}
+      if(callbackTableFlow(l,r)){active.erase(v);return;}
       int64_t off=0;auto *base=GetPointerBaseWithConstantOffset(l->getPointerOperand(),off,m.getDataLayout());
       auto exact=constantAddress(l->getPointerOperand(),context);
       if(exact.first) {base=exact.first;off=exact.second;}
       unsigned type=addressType(l->getPointerOperand());
       auto source=site(l);source["kind"]="load";source["address"]=operand(l->getPointerOperand());source["base"]=operand(base);source["byte_offset"]=off;source["btf_type"]=type;
-      r.origins.push_back(std::move(source));
+      if(recordFlows)r.origins.push_back(std::move(source));
       if(exact.first && exact.first->isConstant() && !l->isAtomic() && !l->isVolatile())
         if(auto *value=initialAt(exact.first,exact.second);value && value->getType()==l->getType()) {
           flow(value,r,active,depth+1,context,loads);active.erase(v);return;
@@ -473,7 +521,7 @@ struct Analysis {
       auto *object=dyn_cast<GlobalVariable>(base);
       if(field.first) {
         if(!object)for(auto [g,offset]:initializerObjects(l->getPointerOperand(),field))if(auto *value=initialAt(g,offset)) {
-          r.origins.push_back(json::Object{{"kind","field_initializer"},{"object",g->getName()},
+          if(recordFlows)r.origins.push_back(json::Object{{"kind","field_initializer"},{"object",g->getName()},
             {"record_type",field.first},{"byte_offset",offset},{"value",operand(value)}});
           flow(value,r,active,depth+1,context,loads);
         }
@@ -489,7 +537,7 @@ struct Analysis {
             source["address"]=operand(s->getPointerOperand());source["value"]=operand(s->getValueOperand());
             source["record_type"]=field.first;source["byte_offset"]=field.second;
             if(destination.first)source["source_object"]=destination.first->getName();
-            r.origins.push_back(std::move(source));flow(s->getValueOperand(),r,active,depth+1,frame,loads);
+            if(recordFlows)r.origins.push_back(std::move(source));flow(s->getValueOperand(),r,active,depth+1,frame,loads);
             r.unknown.insert("mutable_memory");
           });
         }
@@ -497,7 +545,7 @@ struct Analysis {
     } else {
       auto source=json::Object{{"kind","value"},{"operand",operand(bare)}};
       if(auto *i=dyn_cast<Instruction>(bare)){source["site"]=site(i);source["opcode"]=i->getOpcodeName();}
-      r.origins.push_back(std::move(source));r.unknown.insert("unresolved_value");
+      if(recordFlows)r.origins.push_back(std::move(source));r.unknown.insert("unresolved_value");
     }
     active.erase(v);
   }
@@ -587,6 +635,8 @@ struct Analysis {
             auto *actual=literal(c->getArgOperand(0),context);
             auto *tp=actual ? dyn_cast<GlobalVariable>(actual->stripPointerCastsAndAliases()) : nullptr;
             auto probe=effectFlow(c->getArgOperand(1),context);
+            unsigned effectIndex=registrationEffects.size();
+            if(recordFlows) {
             auto effect=site(c);effect["interface"]=target->getName();
             effect["tracepoint_value"]=flowJSON(c->getArgOperand(0),effectFlow(c->getArgOperand(0),context));
             effect["probe"]=flowJSON(c->getArgOperand(1),probe);
@@ -595,8 +645,9 @@ struct Analysis {
             effect["registers"]=target->getName()!="tracepoint_probe_unregister";
             json::Array callers;
             for(auto *frame=context;frame;frame=frame->parent)callers.push_back(site(frame->call));
-            effect["callers"]=std::move(callers);unsigned effectIndex=registrationEffects.size();
+            effect["callers"]=std::move(callers);
             registrationEffects.push_back(std::move(effect));
+            }
             for(auto &[key,b]:bindings)if(b.tracepoint && (!tp || tp==b.tracepoint)) {
               b.registrations.emplace_back(c,effectIndex);
               if(target->getName()!="tracepoint_probe_unregister")merge(b,probe);
@@ -615,8 +666,8 @@ struct Analysis {
       if(!b.proto && b.initial)if(auto *f=function(b.initial))if(b.tramp && f->getFunctionType()==b.tramp->getFunctionType()) {b.proto=prototype(f);b.protoSource=f->getName().str();}
       // NULL definitions may derive typeof(func) from a typed ops-table field.
       for(auto *c:b.updates)if(!b.proto) {auto r=flow(c->getArgOperand(2));
-        for(auto &value:r.origins)if(auto *o=value.getAsObject())if(auto id=o->getInteger("btf_type")) {
-          auto *t=btf.type(btf.strip(*id));if(t && btf_is_ptr(t)){auto type=btf.strip(t->type);auto *p=btf.type(type);
+        for(auto id:r.storageTypes) {
+          auto *t=btf.type(btf.strip(id));if(t && btf_is_ptr(t)){auto type=btf.strip(t->type);auto *p=btf.type(type);
             if(p && btf_is_func_proto(p)){b.proto=type;b.protoSource="update_operand_field";break;}}}
         for(auto *f:r.targets)if(!b.proto && b.tramp && f->getFunctionType()==b.tramp->getFunctionType()){b.proto=prototype(f);b.protoSource=f->getName().str();}
       }
@@ -708,7 +759,7 @@ struct Lower:PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("static-call lowering needs source BTF");
     if(m.getNamedMetadata("ebpfos.bindings"))report_fatal_error("static calls already lowered");
-    Analysis a(m,path);a.discover();auto &c=m.getContext();
+    Analysis a(m,path,false);a.discover();auto &c=m.getContext();
     auto *entries=m.getOrInsertNamedMetadata("ebpfos.bindings");
     auto *excluded=m.getOrInsertNamedMetadata("ebpfos.static.calls");
     auto integer=[&](unsigned n){return ConstantInt::get(Type::getInt32Ty(c),n);};
