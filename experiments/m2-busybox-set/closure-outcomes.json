@@ -2036,6 +2036,72 @@
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
         "note": "Paired execution uses separately identified producer image; fresh admission uses saved canonical image, both four-vCPU KVM."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "chacha_block_generic",
+        "chacha_permute",
+        "memory_read_from_buffer"
+      ],
+      "admitted_source_functions": [
+        "chacha_block_generic",
+        "chacha_permute",
+        "memory_read_from_buffer"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "chacha_block_generic",
+        "chacha_permute",
+        "memory_read_from_buffer",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source byte copy and cursor writes; shared authority/ownership/arbitrary extents unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "memory_read_from_buffer",
+        "chacha_permute",
+        "chacha_block_generic"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "full-source-window",
+        "zero-or32-source-window"
+      ],
+      "paired_cases_per_fixture_group": {
+        "full-source-window": 512,
+        "zero-or32-source-window": 512
+      },
+      "source_evidence": "results/u-byte-read-closures-20261007.tar.gz",
+      "producer_revision": "abc86973",
+      "canonical_admission_evidence": "results/m2-byte-read-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-byte-read-round-20261007/canonical-load",
+      "object_sha256": "2492fdf898813cdd4cf0b71248b332e93987d4314b7ec7e342a9535ff1485bab",
+      "source_replay": {
+        "original_source_byte_identical": "ce4df4a0b40da01f25d545de1766dc459e428f34c7eab0a51adaa18d422ba2aa",
+        "oracle_projection_byte_identical": "dc6fc92e2c3f1e13279dba99629aac2ba2248a025460d91eb826906a84f6c25b",
+        "generic_memory_loop_projection_byte_identical": "a4763233db414f10b5f0f076660f2afce1d09945adfb3f9364438d4527553f51",
+        "write_declaration_projection_byte_identical": "59df25bc2fd8cfe33319eee90e9ce6a5d17f4a1f084f31de923aa7796d2ea314",
+        "twenty_two_write_records_byte_identical": "23c3879bc7b61d408088e1b46e4e4ccbb6577491e6f6ee56aa17829e7997e032",
+        "fixture_header_byte_identical": "142f3bfcb9528d4b0b2114d337c85b16b50f5f9230f757b4b5cf0b26b4476777",
+        "source_and_final_graphs_byte_identical": true,
+        "scope": "Source, oracle ABI, generic intrinsic loop and write-declaration projections only; no arbitrary caller or shared ownership proof."
+      },
+      "numeric_state_review": {
+        "paired_case_rows_reviewed": 1024,
+        "numeric_words_per_case": 50,
+        "state_differences": 0,
+        "observed_final_state_and_guard_bytes": 264,
+        "scope": "Private distinct buffers and cursor: both returns/cursors, intermediate and final output bytes, all guards and post-export source state. Uses the original ChaCha-export bytes; not a separate ChaCha proof, arbitrary extent or shared ownership proof."
+      },
+      "execution_verifier": {
+        "source_revision": "e5604910b",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Separate native/BPF four-vCPU producer execution; exact-object stock admission repeated on canonical four-vCPU image."
+      }
     }
   ]
 }

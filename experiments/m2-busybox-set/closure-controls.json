@@ -287,6 +287,25 @@
       "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
       "native_cases": 1024,
       "bpf_cases": 0
+    },
+    {
+      "function": "memory_read_from_buffer (variable available window)",
+      "functions": [
+        "memory_read_from_buffer",
+        "chacha_permute",
+        "chacha_block_generic"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "copy_cursor_remaining_extent_relation_lost",
+      "scope": "Earlier composed private ChaCha/copy caller with available=(seed>>3)&63. Native 1024 cases, zero BPF cases; successful constant-window caller is a different context and not a general repair of this rejection.",
+      "detail": "invalid access to map value, value_size=264 off=264 size=1",
+      "verifier_statistics": "processed 3920 insns (limit 1000000) max_states_per_insn 4 total_states 52 peak_states 52 mark_read 0",
+      "source_evidence": "results/u-byte-read-closures-20261007.tar.gz",
+      "evidence_member": "results/u-byte-read-closures-20261007/variable-window-control",
+      "object_sha256": "9efa4c87cffe58d87e19041a37042fedd7fc57a40951babff251690bf3b2ac0f",
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "native_cases": 1024,
+      "bpf_cases": 0
     }
   ]
 }
