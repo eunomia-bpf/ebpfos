@@ -910,6 +910,36 @@ they need a distinct primitive.
 | Allocation escape | fresh allocation stored only into an unresolved field | typed allocation entry travels with the stored field | 102 sites in 28 roots |
 | Interior pointer traversal | projections through `list_head`, `vm_area_struct`, folio/zone encodings | `container_of`/linkage recovery; read-side window if RCU-published | 1,168 sites in 176 roots |
 
+### Census class to entry map
+
+Every census class of the cohort appears exactly once; the "Section" column
+names where it is treated. `native_effect:*` entries are the same classes
+counted through their native effect rather than a second family.
+
+| Census class | Sites | Treated in |
+| --- | ---: | --- |
+| `reference_count` | 5,169 | Object refcounts; Page/folio refcount |
+| `list_or_tree` | 4,361 | Linkage maintenance |
+| `kernel_field_write` | 3,579 | Open list item 6 (enclosing type/lifetime) |
+| `lock_acquire` | 3,163 | Lock acquisition and release |
+| `rcu` | 2,491 | RCU dereference and grace periods |
+| `lock_release` | 2,400 | Lock acquisition and release |
+| `user_copy` | 2,380 | User-memory copies |
+| `free` | 2,074 | Typed allocation and free |
+| `per_cpu` | 1,846 | Per-CPU instance addressing |
+| `allocation` | 1,794 | Typed allocation and free |
+| `pointer_traversal_candidate` | 1,168 | Interior pointer traversal |
+| `lock_interrupt_state` | 787 | Interrupt state |
+| `kernel_global_write` | 630 | Open list item 5 |
+| `interrupt_state` | 578 | Interrupt state |
+| `loop_no_static_bound` | 552 | Unbounded loops |
+| `tagged_pointer_candidate` | 418 | Tagged/encoded pointers; Open list item 4 |
+| `container_of_candidate` | 318 | List/tree link recovery |
+| `indirect_call` | 211 | Dynamic dispatch |
+| `rcu_pointer_load_candidate` | 119 | Unproven RCU loads |
+| `allocation_escape` | 102 | Allocation escape |
+| `user_copy_candidate` | 101 | Open list item 3 |
+
 ## Open / incomplete
 
 Not yet measured to closure-completeness:
