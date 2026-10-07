@@ -94,6 +94,7 @@ def main():
         ('result-abi', 'declare i64 @call_effect()\n'),
         ('vararg-abi', 'declare void @call_effect(...)\n'),
         ('custom-abi', 'declare fastcc void @call_effect()\n'),
+        ('register-abi', 'declare void @call_effect() "ebpfos.asm.register-abi"\n'),
         ('noreturn-abi', 'declare void @call_effect() noreturn\n'),
     ):
         record = lift(label, 'declare i64 @saved_call(i64)\n' + prototype,

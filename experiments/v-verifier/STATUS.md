@@ -37,8 +37,15 @@ KVM pairs and exact-object canonical admission; totals remain unchanged.
 The [nested assembly-call lowering](TYPE-CLOSURE-RCU-CALLS.md) retains calls
 to source-supplied nullary void C bodies and invalidates caller-saved state.
 Its compiler fixture passes 100,000 host and 2,048 separate-guest KVM pairs,
-zero differences, under unchanged stock rules. The original RCU thunk now
-reaches an unbound direction-flag failure; no Linux pilot coverage is added.
+zero differences, under unchanged stock rules. The first original RCU thunk
+retry reached an unbound direction-flag failure; no Linux pilot coverage was added.
+The [source direction-flag analysis](TYPE-CLOSURE-RCU-DF.md) now compiles
+the thunk for the two selected C callers, preserving its scheduler call.
+Twenty-eight compiler controls and 2,048 compiler-fixture KVM pairs pass with
+zero differences. Whole-source selection gets past the thunk and stops at
+unresolved `__top_init_kernel_stack` storage. Current-CPU and scheduler
+context remain open; neither requested Linux pilot is complete. Totals stay
+unchanged.
 Earlier sections record totals at their respective completed steps.
 
 

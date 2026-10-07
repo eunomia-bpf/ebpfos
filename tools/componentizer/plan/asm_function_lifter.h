@@ -361,6 +361,7 @@ public:
             callee->getCallingConv()!=CallingConv::C || callee->isVarArg() ||
             callee->arg_size() || !callee->getReturnType()->isVoidTy() ||
             callee->getAddressSpace() || callee->isIntrinsic() ||
+            callee->hasFnAttribute("ebpfos.asm.register-abi") ||
             callee->hasFnAttribute(Attribute::Naked) ||
             callee->hasFnAttribute(Attribute::NoReturn))
           return fail("call requires a linked nullary void C ABI");

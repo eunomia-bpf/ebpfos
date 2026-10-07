@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "asm_function_lifter.h"
+#include "asm_direction_flag.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Support/JSON.h"
@@ -36,7 +37,8 @@ bool inlineABI(CallBase &call,FunctionRegisterABI &abi) {
   return abi.inputs.size()==call.arg_size();
 }
 bool cABI(Function &function,FunctionRegisterABI &abi) {
-  if (function.getCallingConv()!=CallingConv::C || function.isVarArg() || function.arg_size()>6) return false;
+  if (function.getCallingConv()!=CallingConv::C || function.isVarArg() || function.arg_size()>6 ||
+      function.hasFnAttribute("ebpfos.asm.register-abi")) return false;
   static const char *arguments[]={"RDI","RSI","RDX","RCX","R8","R9"};
   for (unsigned i=0;i<function.arg_size();++i) abi.inputs.push_back(arguments[i]);
   if (!function.getReturnType()->isVoidTy()) abi.outputs.push_back("RAX");
@@ -110,6 +112,7 @@ int main(int argc,char **argv) {
   if (!binary) {errs()<<toString(binary.takeError());return 1;}
   auto &object=*binary->getBinary();
   ObjectDecoder decoder;
+  SourceDirectionFlags directions;
   std::ifstream selection(argv[3]);std::string name;json::Array outcomes;
   bool all=true;
   while (std::getline(selection,name)) {
@@ -122,6 +125,7 @@ int main(int argc,char **argv) {
     Function *function=module->getFunction(name);
     FunctionRegisterABI abi;
     std::vector<CallInst *> callers;
+    json::Array callerContexts;
     std::string failure;
     if (!function) {
       // Discover a fixed-register ABI by structurally decoding the literal
@@ -144,17 +148,25 @@ int main(int argc,char **argv) {
         if (!named) continue;
         FunctionRegisterABI observed;
         if (!inlineABI(*call,observed)) {failure="caller ABI contains unbound constraints";break;}
+        SmallVector<MCInst> complete;
+        bool singleCall=parse(assembly->getAsmString(),complete,registers,opcodes,{},true) &&
+            complete.size()==1 && opcodes->getName(complete.front().getOpcode())=="CALL64pcrel32" &&
+            !complete.front().getFlags();
+        observed.directionFlagClear=singleCall && directions.clearBefore(*call);
+        callerContexts.push_back(json::Object{{"function",owner.getName()},
+            {"single_direct_call",singleCall},{"direction_flag_clear",observed.directionFlagClear}});
         if (!function) {
           abi=observed;
           function=Function::Create(assembly->getFunctionType(),GlobalValue::ExternalLinkage,name,*module);
+          function->addFnAttr("ebpfos.asm.register-abi");
         } else if (function->getFunctionType()!=assembly->getFunctionType() ||
                    abi.inputs!=observed.inputs || abi.outputs!=observed.outputs) {
           failure="incompatible caller register ABIs";break;
         }
+        abi.directionFlagClear&=observed.directionFlagClear;
         // Only an entire instructions-only single CALL can be rebound now.
         // Alternatives/side instructions retain their original obligations.
-        SmallVector<MCInst> complete;
-        if (parse(assembly->getAsmString(),complete,registers,opcodes,{},true) && complete.size()==1)
+        if (singleCall)
           callers.push_back(call);
       }
     } else if (!cABI(*function,abi)) failure="unsupported C ABI";
@@ -175,6 +187,8 @@ int main(int argc,char **argv) {
       }
     }
     outcomes.push_back(json::Object{{"function",name},{"lifted",success},{"failure",failure},
+      {"direction_flag_clear_on_entry",abi.directionFlagClear},
+      {"caller_contexts",std::move(callerContexts)},
       {"rebound_single_call_sites",int64_t(success?callers.size():0)}});
     all&=success;
   }

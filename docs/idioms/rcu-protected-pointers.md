@@ -131,3 +131,13 @@ remain errors. The original scheduler thunk reaches an unbound direction-flag
 failure in its inline caller ABI. Its scheduler and execution context remain
 obligations. The successful compiler-fixture KVM comparison adds no Linux
 read-side protection, lifetime or closure coverage.
+
+The [source direction-flag analysis](../../experiments/v-verifier/TYPE-CLOSURE-RCU-DF.md)
+now binds that flag for the two selected C callers by following their actual
+instructions and CFG. The decoded thunk retains the real `preempt_schedule`
+call. Whole-source dependency selection gets past it and stops at unresolved
+`__top_init_kernel_stack` storage. Unknown or disagreeing caller states still
+reject. The compiler fixture passes stock admission and 2,048 paired KVM
+cases, zero differences; it provides no RCU protection or Linux closure
+coverage. Genuine current-CPU storage, scheduler execution and owner/context
+construction remain required.

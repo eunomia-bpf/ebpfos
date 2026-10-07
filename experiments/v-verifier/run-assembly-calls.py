@@ -20,6 +20,7 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     for name in ('canonical', 'image', 'lifter', 'abi-plugin', 'closure-tool', 'out', 'build'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--source-df-caller', action='store_true')
     args = parser.parse_args()
     canonical, image, lifter, abi, selector, out, build = (
         getattr(args, name).resolve() for name in
@@ -47,7 +48,8 @@ def main():
         PLAN / 'fixtures/asm_calls.S', '-o', build / 'calls.o'])
     command('effect-ir', ['clang-18', '-O2', '-g', '-fPIC', '-emit-llvm', '-c',
         PLAN / 'fixtures/asm_call_effect.c', '-o', build / 'effect.bc'])
-    command('driver-ir', ['clang-18', '-O2', '-g', '-fPIC', '-emit-llvm', '-c',
+    caller_flags = ['-DASM_DIRECTION_CALLER', '-fno-omit-frame-pointer', '-mno-red-zone'] if args.source_df_caller else []
+    command('driver-ir', ['clang-18', '-O2', '-g', '-fPIC', *caller_flags, '-emit-llvm', '-c',
         HERE / 'assembly_call_driver.c', '-o', build / 'driver.bc'])
     command('source-link', ['llvm-link-18', build / 'effect.bc', build / 'driver.bc',
         '-o', build / 'source.bc'])
@@ -61,7 +63,7 @@ def main():
     command('emit-bpf', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         build / 'final.bc', '-o', build / 'closure.o'])
     command('bpf-disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
-    command('native', ['clang-18', '-O2', '-static', '-DNATIVE_ORACLE',
+    command('native', ['clang-18', '-O2', '-static', '-DNATIVE_ORACLE', *caller_flags,
         HERE / 'assembly_call_driver.c', PLAN / 'fixtures/asm_call_effect.c',
         build / 'calls.o', '-o', build / 'oracle'])
     library = canonical / 'libbpf-current-cc0b.a'
@@ -74,6 +76,7 @@ def main():
         shutil.copy2(build / name, out / name)
     for path in (Path(__file__), HERE / 'assembly_call_driver.c', HERE / 'list_closure_runner.c',
                  PLAN / 'asm_file_lift.cpp', PLAN / 'asm_function_lifter.h', PLAN / 'asm_vector_state.h',
+                 *([PLAN / 'asm_direction_flag.h'] if args.source_df_caller else []),
                  PLAN / 'fixtures/asm_calls.S', PLAN / 'fixtures/asm_call_effect.c'):
         shutil.copy2(path, out / path.name)
     (out / 'identities.json').write_text(json.dumps({str(path): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -153,7 +156,8 @@ while true; do /bin/busybox sleep 60; done
     _, summary = module.compare_runs(native, bpf, ['saved_call', 'saved_stack_call'],
         [1024, 1024], require_state=True, case_groups=[0, 1])
     summary.update({'compiler_fixture_only': True, 'new_linux_admitted_functions': 0,
-                    'rcu_read_side_completed': False, 'user_transfer_completed': False})
+                    'rcu_read_side_completed': False, 'user_transfer_completed': False,
+                    'source_direction_flag_caller': args.source_df_caller})
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary, indent=2))
 

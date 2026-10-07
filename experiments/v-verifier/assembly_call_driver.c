@@ -6,7 +6,20 @@
 #define SEC(name) __attribute__((section(name), used))
 typedef unsigned long long u64;
 struct request { unsigned int function, seed; u64 state[40]; };
+#ifndef ASM_DIRECTION_CALLER
 extern u64 saved_call(u64);
+#else
+/* The source supplies the native C entry contract; the compiler must follow
+ * the actual caller instructions before using it for the assembly callee. */
+__attribute__((noinline)) u64 df_call(u64 value)
+{
+  u64 result;
+  asm volatile("call saved_call" : "=a"(result) : "D"(value) :
+      "rcx", "rdx", "rsi", "r8", "r9", "r10", "r11", "memory", "cc");
+  return result;
+}
+#define saved_call df_call
+#endif
 extern void saved_stack_call(void);
 extern void call_reset(u64);
 extern volatile u64 call_count;
