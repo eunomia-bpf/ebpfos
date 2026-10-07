@@ -1059,6 +1059,13 @@ could defeat recovery, and repeated deterministic failure returned `-EIO`
 RedLeaf used safe Rust domains/private heaps, tracked shared-reference ownership,
 proxy continuations and driver-specific reconstruction
 ([OSDI 2020, §§3–4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
+MOAT isolated BPF extensions from native Linux using page-granular supervisor
+protection keys and helper defenses, including protection against studied verifier
+bypasses ([USENIX Security 2024, §§4–6](https://www.usenix.org/system/files/usenixsecurity24-lu-hongyi.pdf)).
+SafeBPF sandboxed extensions using SFI or ARM MTE, instrumenting JIT output
+and copying accessed context fields. Its MTE design handles tag violations by
+kernel panic; spatial isolation does not establish service availability or recovery
+([ACM CCSW 2024, §§3–5](https://tfjmp.org/publications/2024-ccsw.pdf)).
 kSFS's four faulty-filesystem mount tests terminated WebAssembly sandboxes without
 kernel crash/stall; they did not demonstrate state-preserving restart
 ([USENIX Security 2026, §§3.2, 7.5](https://www.usenix.org/system/files/usenixsecurity26-peng-dinglan.pdf)).
@@ -1080,6 +1087,9 @@ A failed call that cannot finish cannot simply drain; per-call
 continuations/proxies would extend the present direct-call contract. Same-version
 restart does not cure deterministic bugs. Bounded steps do not prove total
 progress or bounded lock/RCU lifetimes across re-entries.
+Static containment assumes sound verifier analyses, faithful lowering/JIT and
+KOperation contracts. Compiling the verifier itself establishes neither the
+soundness of its analysis nor protection against failures in that trusted machinery.
 
 **Benefit.** Limit disruption when state/dependencies permit reconstruction.
 Microreboot's stateless session EJBs recovered in **411–601 ms**, versus
@@ -1103,6 +1113,16 @@ RedLeaf crashed an in-memory block driver every second during 4K file I/O;
 writes fell **423 → 356 MB/s (reported 16%)**, including repeated recovery
 ([OSDI 2020, §5.4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
 These state/fault-specific measurements do not predict eBPFOS recovery latency.
+MOAT's Linux 6.1.38/Intel 8505 socket-filter test with five simultaneous filters,
+16-byte UDP packets and 1 GbE measured **587.22 → 575.33 thousand packets/s**
+(reported about **2%** loss) versus unsandboxed BPF
+([USENIX Security 2024, §6.2, Table 4](https://www.usenix.org/system/files/usenixsecurity24-lu-hongyi.pdf)).
+SafeBPF reported **up to 4% Apache request-rate loss**, but **7% TCP sendfile
+throughput loss** with `sockfilter` in Netperf. Its Linux 6.3.8/M2 Pro performance
+tests used MTE instruction analogs; actual MTE functionality used QEMU
+([ACM CCSW 2024, §§6.1–6.2, Tables 2–3](https://tfjmp.org/publications/2024-ccsw.pdf)).
+These measure extension-sandbox overhead, not static function authority,
+Linux implementation replacement or micro-reboot cost.
 
 **Demonstration.** Separately report unsafe variants rejected, ordinary service
 errors handled and actual post-failure reconstruction. For the last, inject a
