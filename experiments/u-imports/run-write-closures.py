@@ -30,9 +30,11 @@ def main():
                         help='pilot the guarded distance/index exit normalization')
     parser.add_argument('--preserve-loop-indices', action='store_true',
                         help='disable LLVM loop strength reduction during BPF codegen')
+    parser.add_argument('--rounded-indices', action='store_true',
+                        help='pilot closed-caller nonnegative rounded-index normalization')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -55,7 +57,7 @@ def main():
     vmaprot = args.pilot == 'vmaprot'
     loadexports = args.pilot == 'loadexports'
     queueinit = args.pilot == 'queueinit'
-    bitmaps = args.pilot in ('bitmaps','bitmapranges','bitmapshifts')
+    bitmaps = args.pilot in ('bitmaps','bitmapranges','bitmapshifts','bitmaparrays')
     loadtick = args.pilot in ('loadtick','loadexports')
     globalload = args.pilot in ('globalload','loadtick','loadexports')
     lifted = counters or timewrites or rtc or rtcreturn or vmaprot or loadtick
@@ -140,6 +142,9 @@ def main():
         if args.pilot == 'bitmapshifts':
             functions=('__bitmap_shift_left','__bitmap_shift_right','__bitmap_complement')
             driver=HERE/'bitmap_shift_closure_driver.c'
+        if args.pilot == 'bitmaparrays':
+            functions=('bitmap_from_arr32','bitmap_to_arr32','__bitmap_complement')
+            driver=HERE/'bitmap_array_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -251,8 +256,10 @@ def main():
                 {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
         assert len([r for r in writes if r['type']=='stack'])==2
     elif bitmaps:
-        assert len(writes)==(5 if args.pilot=='bitmapshifts' else 4) and {r['function'] for r in writes}==set(functions)
-        assert sorted(r['bytes'] for r in writes)==(['1','1','8','8','8'] if args.pilot=='bitmapshifts' else ['8']*4)
+        widths=(['4']*3+['8']*4 if args.pilot=='bitmaparrays' else
+                ['1','1','8','8','8'] if args.pilot=='bitmapshifts' else ['8']*4)
+        assert len(writes)==len(widths) and {r['function'] for r in writes}==set(functions)
+        assert sorted(r['bytes'] for r in writes)==widths
         assert all(r['type']=='symbolic-bytes' and r['argument']=='0' and
             r['offset']=='dynamic' and r['stride']=='dynamic' and r['count']=='dynamic' and
             r['atomic']=='0' and r['volatile']=='0' and r['pointer_clear']=='0' and
@@ -378,6 +385,14 @@ def main():
         '-passes=internalize,globaldce,ebpfos-inline-stack-borrows,globaldce,ebpfos-component-subprograms,verify',
         '-internalize-public-api-list=write_closure_driver,closure_license',
         build / 'linked.bc', '-o', build / 'final.bc'])
+    if args.rounded_indices:
+        command('build-rounded-indices',['clang++-18','-O2','-fPIC','-shared',
+            ROOT/'tools/componentizer/idioms/rounded_indices.cpp',
+            *flags('--cxxflags','--ldflags','--system-libs','--libs','core','passes','analysis'),
+            '-Wl,-z,defs','-o',build/'rounded-indices.so'])
+        command('rounded-indices',['opt-18','-load-pass-plugin='+str(build/'rounded-indices.so'),
+            '-passes=ebpfos-rounded-indices,verify',build/'final.bc','-o',build/'rounded-final.bc'])
+        shutil.copy2(build/'rounded-final.bc',build/'final.bc')
     command('audit', [build / 'write-contract', '--audit-only', '--input',
         build / 'final.bc', '--out', build / 'audit.bc', '--report', run / 'audit.tsv'])
     command('final-closure', [build / 'body-report', '--graph', build / 'final.bc'])
@@ -427,6 +442,9 @@ def main():
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     if args.coupled_bounds:
         for path in (ROOT/'tools/componentizer/idioms/coupled_bounds.cpp',build/'coupled-bounds.so'):
+            identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+    if args.rounded_indices:
+        for path in (ROOT/'tools/componentizer/idioms/rounded_indices.cpp',build/'rounded-indices.so'):
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     if loadexports:
         path=HERE/'load_tick_closure_driver.c'

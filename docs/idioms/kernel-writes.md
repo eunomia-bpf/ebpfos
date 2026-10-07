@@ -861,3 +861,63 @@ induction argument; they are not a universal execution proof. Current M2 host
 tests: 271 pass. Completed scoped U bodies move 46→49, writes 42→45; no shared
 ownership, arbitrary-buffer admission, complete subsystem or boot is claimed.
 [Evidence and reproducer](../../experiments/u-imports/BITMAP-SHIFT-BOUNDS.md).
+
+### Mixed-width bitmap conversions: pilot design
+
+`bitmap_from_arr32` and `bitmap_to_arr32` exercise ordinary integer-buffer
+writes across 32/64-bit representations: a loop advancing two halfwords,
+conditional high-half accesses, rounded lengths and tail masking. Use the
+existing exact source-BTF integer-buffer attribution; preserve every original
+loop, access width and mask. No new memory permission, synthetic object extent,
+native conversion service or L1 change is needed. The stock verifier must
+establish every access against the compiled caller's actual allocations.
+
+The caller owns four distinct unpublished buffers (two four-word arrays and
+two eight-halfword arrays), each with guards. It constructs inputs through the
+original complement and conversion exports, then tests both conversion orders
+for lengths 0–256 bits. Observe intermediate outputs and all 192 final buffer
+and guard bytes in separate four-vCPU native/BPF KVM guests. In-place aliases,
+arbitrary extents, shared publication and ownership/context producers are
+outside this pilot. Count only after complete admission and paired execution.
+
+Prototype range normalization: after component linking, a local definition
+called only directly can expose a source-proved nonnegative rounded tail
+index by widening the rounded count before decrementing, instead of zero-extending
+the decremented narrow index. Match `ceil(n / 2^k) - 1`, where rounding is `(n + 2^k - 1) >> k`.
+Every use of the definition must be a direct call, every caller's LLVM
+KnownBits maximum must exclude rounding overflow, and a dominating source
+nonzero test of `n` or `n & mask` must establish `n > 0` at the extension.
+The argument must be noundef; unknown/external callers and escaped definitions
+are refused. No presumed caller range becomes an attribute or runtime guard.
+
+Then `1 <= ceil(n / 2^k) <= 2^(w-k)-1`, for `0 < k < w`. Its predecessor
+is nonnegative. For any constant `0 <= s < w`,
+`floor((q-1)/2^s) = ceil(q/2^s)-1` when `q >= 1`. Widen `q` before
+the optional second rounding and decrement; the wider integer cannot overflow
+those operations. The numerical index is unchanged at this guarded site.
+Preserve the original length rounding, loads, stores and masks. This
+changes only a proved integer representation, supplies no write permission,
+and leaves the stock verifier to establish the actual allocation bounds.
+The native oracle retains the original unsigned representation. Test refused
+wrapping/unguarded/escaping forms and compare original/lowered integer results
+before counting a real closure admission.
+
+Result: the widened-count form compiles, admits and runs all three bodies (the two
+conversions plus repeated complement), with **1,024 paired cases and zero
+differences** in separate four-vCPU KVM guests. Default LLVM codegen suffices;
+there is no index-preservation flag. Fresh canonical stock admission analyzes
+1,683 instructions (five states/instruction, 103 total/100 peak) with unchanged
+limits; all three source FUNC records survive, four JIT subprograms/2,036 bytes.
+All seven source stores, step-two loops and masks remain. Original zero-extended
+indices reject after 763 analyzed instructions; an intermediate signed-index
+form also rejects after 777. Neither failed control executes BPF cases.
+
+Twenty-one host controls pass, including 256 byte inputs and 10,020 32-bit
+inputs per original/lowered arm near signed/unsigned and rounding boundaries;
+these are bounded diagnostics. Current M2 host suite: 279 tests pass. The two
+new conversion bodies move completed scoped U 49→51 compiled/admitted/running,
+private write bodies 45→47; repeated complement earns no new credit. Arbitrary
+buffer extents, isolated subobject bounds inside map storage and shared
+ownership/context remain unproven. The pass is an explicit closed-component
+pilot, not a permission for independently callable arbitrary-buffer exports.
+[Evidence and reproducer](../../experiments/u-imports/BITMAP-ARRAY-CLOSURES.md).
