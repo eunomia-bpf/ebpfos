@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 10/21,462 configured-image function symbols (0.0466% established; 5 end-state closure admission results supplied).** This is an evidence lower bound, not 21,452 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 13/21,462 configured-image function symbols (0.0606% established; 7 end-state closure admission results supplied).** This is an evidence lower bound, not 21,449 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-container-join-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-latest-closures-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -30,13 +30,15 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5917 |
+| closed_direct_graph_unverified | 5914 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 10 |
+| closed_direct_graph_admitted | 13 |
 
 ## Completed source closure pilots
 
 - `__anon_vma_interval_tree_augment_rotate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__file_ref_put`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__file_ref_put_badval`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bprm_stack_limits`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `can_vma_merge_left`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `can_vma_merge_right`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -45,6 +47,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `free_vmap_area_rb_augment_cb_rotate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `is_mergeable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `reusable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `tracefs_d_revalidate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `vm_stat_account`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 
 Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.
@@ -156,7 +159,6 @@ Smallest nontrivial closures (two bodies) for compiled-call pilots:
 | `vma_needs_dirty_tracking` | vma_fs_can_writeback | None detected; compilation/link/typed-entry admission unmeasured |
 | `zone_spanned_pages_in_node` | adjust_zone_range_for_zone_movable | None detected; compilation/link/typed-entry admission unmeasured |
 | `zstd_get_error_name` | ERR_getErrorString | None detected; compilation/link/typed-entry admission unmeasured |
-| `__file_ref_put` | __file_ref_put_badval | reference_count |
 | `file_close_fd_locked` | __put_unused_fd | kernel_field_write |
 | `place_entity` | avg_vruntime | kernel_field_write |
 | `recalc_sigpending` | recalc_sigpending_tsk | per_cpu |

@@ -176,6 +176,71 @@
         "verifier_source_sha256_at_run": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
         "note": "Producer image differs from canonical admission; complete commands and identities are retained."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "tracefs_d_revalidate"
+      ],
+      "admitted_source_functions": [
+        "tracefs_d_revalidate"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "bitfield_closure_driver",
+      "verified_program_functions": [
+        "bitfield_closure_driver",
+        "tracefs_d_revalidate",
+        "tracefs_fixture"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 1024,
+      "paired_cases_per_function_index": {
+        "0": 1024
+      },
+      "differences": 0,
+      "source_evidence": "results/v-bitfield-source-closures-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-bitfield-admission-audit-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "__file_ref_put",
+        "__file_ref_put_badval"
+      ],
+      "admitted_source_functions": [
+        "__file_ref_put",
+        "__file_ref_put_badval"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__file_ref_put",
+        "__file_ref_put_badval",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private counter protocol only; ownership/destruction/concurrency unproven",
+      "paired_cases": 1024,
+      "paired_cases_per_function_index": {
+        "0": 512,
+        "1": 512
+      },
+      "differences": 0,
+      "source_evidence": "results/m2-counter-source-evidence-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-counter-admission-20261007.tar.gz",
+      "execution_verifier": {
+        "producer_kernel": "29b9b93fd",
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "3d7e252fd93fb5205cb26dfc71a6e8309f7a4a2218ed57cadef15bee2f165d3e",
+        "verifier_sha256_at_run": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Paired execution in separately identified producer test bed; canonical image identity is source/admission only."
+      }
     }
   ]
 }
