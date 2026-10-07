@@ -4,9 +4,13 @@
   parent `de120ad5`; full kernel and retained host tests pass.
 - Follow-up `66dc8cbc`: native storage facts and stale arena/binding drivers
   removed. Ten storage, BTF/KOperation and compiled-link host checks pass.
+- Further audit: retired route/arena report generators and libbpf source
+  patcher removed; old whole-kernel reports archived. Compiled-provider BTF,
+  function-unit/closure linking and C++ migration host tests pass.
+  Raw: `results/u-removal-reports-20261007/`. No kernel or admission change.
 - Record: [removal](../../docs/history/2026-10-06-transitional-removal.md).
-  Raw: `results/u-transitional-removal-20261006/`,
-  `results/u-endstate-storage-20261007/`.
+  Raw: `results/u-transitional-removal-20261006.tar.gz`,
+  `results/u-endstate-storage-20261007.tar.gz`.
 - Lifter, C++ source/BTF analyses, compiled export linking, epochs/migration/
   rollback reference algorithms and KOperations remain. Runtime compilation
   to eBPF is still required. Native argument-access work is dropped.

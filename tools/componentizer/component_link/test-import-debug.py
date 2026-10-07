@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read actual extern FUNC BTF after component extraction; host only."""
+"""Check unresolved compiled symbols and BTF after linking their bodies."""
 import argparse
 import ctypes
 import os
@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 SOURCE = '''
-__attribute__((noinline,section(".ksyms")))
+__attribute__((noinline))
 long outside(long x) { return x + 17; }
 __attribute__((section("syscall")))
 long root(void *ctx) { return outside((long)ctx); }
@@ -44,22 +44,31 @@ def main():
         run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'source.bc')
         before = (work / 'source.bc').read_bytes()
         (work / 'members').write_text('root\n')
-        (work / 'units.tsv').write_text('function\tunit\nroot\tsource.bc\n')
+        (work / 'units.tsv').write_text('function\tunit\nroot\tsource.bc\noutside\tsource.bc\n')
         for mode, inputs in [('module', ['--input', work / 'source.bc']),
                              ('units', ['--units', work / 'units.tsv'])]:
             linked, obj = work / (mode + '.bc'), work / (mode + '.o')
+            (work / 'members').write_text('root\n')
             run(args.linker.resolve(), *inputs, '--members', work / 'members', '--entry', 'root',
                 '--out', linked, '--graph', args.out / (mode + '-calls.tsv'))
             run('opt', '-passes=verify', linked, '-disable-output')
             run('llvm-dis', linked, '-o', args.out / (mode + '.ll'))
+            unresolved = (args.out / (mode + '.ll')).read_text()
+            assert 'declare' in unresolved and '@outside' in unresolved
+            assert '.ksyms' not in unresolved, 'compiled symbol must not be a native import'
+            # Supply the compiled provider before examining the linked form.
+            (work / 'members').write_text('root\noutside\n')
+            run(args.linker.resolve(), *inputs, '--members', work / 'members', '--entry', 'root',
+                '--out', linked, '--graph', args.out / (mode + '-linked-calls.tsv'))
+            run('opt', '-passes=verify', linked, '-disable-output')
             run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', linked, '-o', obj)
             btf = lib.btf__parse(os.fsencode(obj), None)
             assert btf and not lib.libbpf_get_error(btf)
             try:
                 ident = lib.btf__find_by_name_kind(btf, b'outside', 12)
-                assert ident > 0, 'missing extern FUNC BTF'
+                assert ident > 0, 'missing compiled provider FUNC BTF'
                 function = lib.btf__type_by_id(btf, ident)
-                assert function[1] & 0xffff == 2, 'import must have BTF_FUNC_EXTERN linkage'
+                assert function[1] & 0xffff in (0, 1), 'compiled provider cannot have BTF_FUNC_EXTERN linkage'
                 proto = lib.btf__type_by_id(btf, function[2])
                 assert (proto[1] >> 24) & 31 == 13 and proto[1] & 0xffff == 1
                 for type_id in (proto[2], proto[4]):
@@ -71,7 +80,7 @@ def main():
             assert opened and not lib.libbpf_get_error(opened), 'actual object must open'
             lib.bpf_object__close(opened)
         assert (work / 'source.bc').read_bytes() == before
-    print('LK_IMPORT_DEBUG_HOST_PASS module and cached-unit imports preserve extern FUNC BTF and scalar prototype; actual objects open; KVM unmeasured')
+    print('LK_IMPORT_DEBUG_HOST_PASS module and cached-unit unresolved symbols stay ordinary; linked compiled providers preserve defined FUNC BTF and scalar prototype; objects open; KVM unmeasured')
 
 
 if __name__ == '__main__':

@@ -463,8 +463,33 @@ Inventory before removal, 2026-10-07:
 - `tools/componentizer/whole_kernel/build-libbpf-syscall-probe.sh` — Python patches libbpf source to use the removed native entry flag; use upstream libbpf with a supported test-bed configuration.
 - `tools/componentizer/whole_kernel/README.md: cut/import/address/entry/arena/retry instructions` — Advertises deleted native bindings, native object identity and post-codegen repair; replace with the retained per-function and full-closure extraction interface.
 - `tools/componentizer/whole_kernel/STATUS.md`, `global-baseline.md`, `NATIVE-GLOBALS.md` — Historical native admission/binding reports; move to `docs/history/`, not current tool status or build instructions.
-- `tools/componentizer/component_link/test-import-debug.py: fixture .ksyms section` — Marks a compiled-provider fixture as a native kernel import; retain its extern BTF/compiled-link diagnostic with ordinary source placement.
+- `tools/componentizer/component_link/test-import-debug.py: fixture .ksyms section and unbound extern FUNC BTF` — Marks a compiled-provider fixture as a native kernel import; replace with ordinary unresolved symbols followed by actual compiled-body linking and defined BTF checks.
 
 No kernel source change is needed for these remnants. Lifting, idiom analysis,
 source closure extraction, compiled linking, BTF migration, epochs and
 KOperations remain. This audit claims no additional admitted/running function.
+
+Delivery: the two retired report generators and libbpf source patcher are
+deleted. The three historical tool reports move under
+`docs/history/toolchain-before-end-state/whole-kernel/`; current tool
+instructions cover only the retained extraction interface. Compiled imports
+remain ordinary unresolved symbols until their source bodies are linked.
+The updated module/cached-unit diagnostic checks defined provider FUNC BTF,
+the scalar prototype and actual libbpf object opening, with no `.ksyms` fixture.
+
+Retained C++ splitter and migration compiler builds pass. Host diagnostics
+pass for source aliases, one function per unit, complete direct closures,
+compiled linking/BPF codegen (201 differential inputs per form), provider BTF,
+and migration fields/defaults/bounds/ambiguity/version binding. Raw:
+`results/u-removal-reports-20261007/`. No new KVM claim; latest U write pilots
+remain 2 compiled / 2 admitted / 2 running on 1,024 paired cases in
+`results/u-field-closures-20261007/final/`. General effect idioms remain open.
+
+Completed removal/storage raw directories cited above are now preserved as
+`results/u-transitional-removal-20261006.tar.gz` and
+`results/u-endstate-storage-20261007.tar.gz` with their original member paths.
+The current field-pilot evidence stays available for the closure join.
+
+The retained section-feature capture orchestration also drops its stale global
+KVM lock, following the coordinator's superseding resource instructions.
+Shell syntax passes; feature capture is not rerun or newly claimed here.
