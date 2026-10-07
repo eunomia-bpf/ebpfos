@@ -114,6 +114,13 @@ generation was manual and safety assumed tested, bug-free replacements
 ([VEE 2006, §§4.2, 4.4, 5.1](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf)).
 Function granularity, Linux data changes and coordinated accessor replacement
 therefore have precedents.
+Live Update replaced unmodified native Linux drivers through class-specific
+shadows, configuration replay and reconnection to kernel resources. It required
+dynamically loadable drivers with supported interfaces; evaluated versions had
+to compile/run on Linux 2.4.18. This is already automatic driver replacement,
+but its API-level reconstruction does not establish general live heap-layout
+migration or static admission
+([UW CS technical report CS-TR-2008-1634, 2008, §§4–5](https://research.cs.wisc.edu/techreports/2008/TR1634.pdf)).
 Ginseng combined static updateability analysis with runtime constraints for
 C function/type updates; generated type transformers supported lazy conversion
 ([PLDI 2006, §§3–4](https://www.cl.cam.ac.uk/~pes20/group_papers/ginseng.pdf)).
@@ -184,6 +191,19 @@ unchanged BTF for the wait-queue type does not preserve its address. Refuse
 unresolved interior/encoded pointers. Account for pointer equality/identity
 contracts as well as repaired dereference edges; graph preservation alone is
 insufficient ([reference-migration argument](../idioms/component-switching.md#reference-graph-preservation-and-relocated-objects)).
+Include **device-held references**: Linux distinguishes CPU virtual, physical
+and DMA addresses, and requires DMA completion before streaming unmap
+([Linux 6.12 DMA API guide, 2024](https://docs.kernel.org/6.12/core-api/dma-api-howto.html)).
+Thus CPU quiescence and repaired CPU pointers do not establish device quiescence.
+Discover live DMA mappings, descriptor addresses, queued requests and completion
+callbacks. Preserve hardware-facing formats and backing storage, or use a
+supported device stop/drain/reprogram protocol before moving or reclaiming them.
+Ledger pairing alone cannot make unmap cancel an outstanding transfer.
+Device-aware lifetimes have precedent: Nexus's RVM retained DMA storage until
+driver exit and device reset; freeing it earlier required establishing no future
+device access ([OSDI 2008, §4.4](https://www.usenix.org/legacy/event/osdi08/tech/full_papers/williams/williams_html/)).
+The eBPFOS protocol must come from admitted compiled driver/runtime code and
+KOperations. Unsupported hardware roots restrict the “any type” claim.
 A reverse update must transform current
 state, including work since publication; widening may have no inverse when
 values exceed the old range. Unsupported changes must be refused. Lazy conversion
@@ -227,6 +247,14 @@ KUP preserved **32 GB** of memcached state across Linux **3.17-rc7 → 4.1** wit
 **3 s** total downtime using whole-kernel checkpoint/restart
 ([USENIX ATC 2016](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
 These show availability opportunities, not predicted eBPFOS downtime.
+Live Update applied **90/91** tested driver-module updates on Linux 2.4.18,
+rolling back the failed e1000 initialization. On its **3 GHz Pentium 4/1 GB**
+host, e1000 and ide-disk unavailability was **about 5 s**, chiefly probing;
+emu10k1 was **about 0.1 s**. Its six workloads averaged **99% of native
+performance**, while network-send CPU cost rose **3 → 4 µs/packet**
+([UW CS technical report CS-TR-2008-1634, 2008, §5](https://research.cs.wisc.edu/techreports/2008/TR1634.pdf)).
+Preserving valid device state could avoid reprobe; neither that improvement nor
+zero request disruption follows from code replacement alone.
 PROTEOS's metadata instrumentation increased median `malloc` time to **2.30×**
 baseline in its repeated allocator microbenchmark, while its SPEC/sdtools
 macrobenchmarks showed no noticeable instrumentation degradation
@@ -281,6 +309,17 @@ latency and progress during preparation, drain, migration and publication.
 Shared runtime resources may still cause stalls. Two pipe workloads do not
 provide this control when both use the changed type. A synthetic reorder
 supports migration, not a cross-Linux-version claim.
+
+A later minimal-kernel demonstration needs the complete admitted closure of
+one configured DMA-capable driver. Switch its private state layout during
+BusyBox I/O with requests outstanding, retaining hardware descriptor formats.
+Race completion interrupts and close against the supported drain/handoff;
+check request identity, data, ordering and exactly-once completion, including
+requests accepted during preparation. Refuse moving an active DMA buffer
+without a justified handoff, and confirm I/O continues under the old version.
+Measure device downtime, delayed requests and mapping/storage reclamation.
+The pipe milestone exercises CPU references and waits, not this device contract;
+the upgrade feasibility score concerns that first milestone.
 
 Use eager conversion for the first result. A later lazy-conversion experiment
 should race two accessors to one object, retain untouched cold objects and aliases,
