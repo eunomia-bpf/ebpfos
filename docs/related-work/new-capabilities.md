@@ -840,6 +840,10 @@ remained future work
 RedLeaf combined safe Rust domains, tracked shared-reference ownership, proxy
 continuations and driver-specific reconstruction
 ([OSDI 2020, §§3–4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
+Its interfaces return `RpcResult<T>` after failed calls, prohibit borrowing mutable
+cross-domain references, and move their ownership explicitly. Borrowed immutable
+arguments can survive a crash for retry
+([OSDI 2020, §§3.1.4, 3.2](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
 MOAT/SafeBPF isolate extensions; SafeBPF's MTE violation handling panics the kernel,
 so spatial isolation does not establish availability
 ([USENIX Security 2024](https://www.usenix.org/system/files/usenixsecurity24-lu-hongyi.pdf),
@@ -858,6 +862,12 @@ does not prove its analysis sound.
 Post-admission instruction/memory corruption is a separate fault model, not prevented
 by verification of the original code. Field authority also needs an instance/dependency
 argument before a function's recovery can be confined to one client's objects.
+Recoverable state must survive outside the specified fault set or have sufficient
+independent reconstruction information. Retrying a call after it changed a shared
+object or delivered bytes requires its commit/progress state. RedLeaf's interface
+discipline is a precedent, not an automatic mapping to Linux's existing signatures,
+mutable aliases and return conventions. A generic recovery lowering must preserve
+those contracts; making every call return a new error type would change them.
 
 **Benefit.** Local service recovery when the fault/state model supports it. Microreboot
 recovered stateless session EJBs in **411–601 ms**, versus **19,083 ms JVM/JBoss restart**,
@@ -876,6 +886,11 @@ user-memory protection cost **3.4% MySQL/4.8% Apache/11.6% Volano**
 ([EuroSys 2010, §6, Tables 3, 5–6](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
 Preserved data, client continuity and short outage are distinct benefits.
 These specific models do not predict eBPFOS recovery.
+RedLeaf crashed its **in-memory block-device driver every second** while an Rv6
+program read/wrote files in **4 KiB blocks**. Throughput changed **2,164→2,062 MB/s
+for reads (5%)** and **423→356 MB/s for writes (16%)**, as reported, on bare-metal
+CloudLab. This measures recovery-supported throughput, not a crash-outage bound or
+physical-device recovery ([OSDI 2020, §§5, 5.4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
 
 **Demonstration.** Separate unsafe rejection, ordinary error handling and actual
 post-failure reconstruction. Inject a specified transient permitted-state fault in one
@@ -887,6 +902,12 @@ fault injection separate from product compilation/admission and identify its fau
 Count injected/manifested/detected/system-recovered/client-preserved outcomes
 separately. Compare same-version restart with corrected replacement; report steady-state
 support overhead and outage. Until reconstruction works, claim prevention/replacement only.
+Identify the surviving source of truth before injection; a harness restoring a saved
+pipe snapshot is not kernel recovery. Repeat with a dependent pipe sharing page
+references via admitted splice/tee paths and with an independent pipeline. Report the
+actual affected object/client set, including any clients terminated for consistency,
+and peak reconstruction memory. Replay only the uncommitted suffix; a retry that
+duplicates data already observed by a consumer fails the transparency claim.
 
 ## 12. Architecture-portable kernel components
 
