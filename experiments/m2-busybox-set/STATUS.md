@@ -1,12 +1,12 @@
 # BusyBox kernel: whole-image measurement
 
 **Current headline: WK individual admission pending; closure-complete pending.**
-No completed whole-image per-function table has been published as of this
-2026-10-07 update. All-eBPF kernel boot/BusyBox remains untested.
+WK has completed a256-function diagnostic prefix, not a whole-image batch.
+All-eBPF kernel boot/BusyBox remains untested.
 
 | Metric | Current result | Denominator / evidence |
 | --- | --- | --- |
-| Source IR functions compiled / stock-admitted | Pending WK full batch | 20,965 original canonical IR definitions; [WK](../wk-whole-kernel/STATUS.md) |
+| Source IR functions compiled / stock-admitted | Pending WK full batch | 20,965 original canonical IR definitions; `experiments/wk-whole-kernel/STATUS.md` (not yet published) |
 | Closure-complete | Pending join of that batch | Every reachable body admitted; no external native implementation or open target set |
 | All-eBPF boot and BusyBox | Untested | Requires the whole kernel and compiled runtime |
 
@@ -26,18 +26,27 @@ Locking/scheduling/printk/allocation share a1,275-node cycle. Raw ranked lists:
 `results/m2-core-20261007.tar.gz`. These are dependency priorities, not measured
 rejections or predicted admission gains.
 
-## WK join
+## WK results join
 
-Use one completed full batch's compressed per-function table and its own
-prepared graph. Closure coverage is the conjunction of its verdicts over every
-reachable member, including generated bindings/helpers; propagate missing,
-unadmitted and unresolved-target dependencies back to callers, including cycles.
-Never merge old private fixtures or a diagnostic prefix into a full-batch count.
-Keep compiler failures, dependency/link barriers and actual stock-verifier
-rejections separate. WK currently links actual callee bodies before loading;
-its dependency-barrier rows are not independently measured verifier failures.
-Publish each generic rule as: rule, newly admitted functions in the next full
-batch, representative separate-native/BPF KVM differential test.
+`join_wk.py --run results/wk-<UTC> --out results/m2-wk-join-20261007 --publish`
+recomputes closure conjunction from that batch's graph/verdicts, including
+cycles and missing/unadmitted helpers. It refuses a diagnostic/incomplete
+headline and a different source image. Six report controls pass. Historical
+fixtures do not enter this count. Keep dependency/link barriers separate
+from actual stock-verifier rejections.
+
+**Diagnostic only:**`results/wk-20261007T221831Z`:256 attempts,0 emitted,
+0 admitted,0 stock loads; all stop at`LLVM ERROR: P_X86_TABLE is required`.
+Seventeen core members were attempted; none compiled. M2's independent join
+agrees with WK (0 closure-complete in the prefix). This is runner configuration,
+not256 idiom failures. WK has since wired the table and started its full watch
+run; its results are pending. Raw join/checks:
+`results/m2-wk-join-checks-20261007.tar.gz`.
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| M2 structured results join; no compiler change | 0 | Six report controls; no execution claimed |
+| WK runner table configuration corrected | Full-rerun delta pending | No stock load in the failed prefix |
 
 ## History and deferred work
 
@@ -51,4 +60,3 @@ remain historical. [IDIOMS.md](IDIOMS.md) is the frozen pre-batch census.
 [Switching](../../docs/idioms/component-switching.md) is a two-page obligation
 list; P10/VIEWS and model extensions are deferred per the
 [current phase](../../docs/implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
-No new census, compiler rule, fixture or switching execution in this step.

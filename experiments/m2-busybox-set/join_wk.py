@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Report WK's structured results; never compile or parse kernel source/IR."""
+import argparse
+from collections import Counter, defaultdict, deque
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import tarfile
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+
+
+def closure_complete(rows, graph):
+    admitted = {r['function'] for r in rows if r['admitted']}
+    reverse = defaultdict(set)
+    blocked = set(graph) - admitted
+    for name, record in graph.items():
+        if int(record['indirect']): blocked.add(name)
+        for callee in filter(None, record['callees'].split(',')):
+            if callee not in graph: blocked.add(name)
+            else: reverse[callee].add(name)
+    pending = deque(blocked)
+    while pending:
+        for caller in reverse[pending.popleft()]:
+            if caller not in blocked:
+                blocked.add(caller); pending.append(caller)
+    return (admitted & set(graph)) - blocked
+
+
+def measure(rows, inventory, summary, core_names):
+    names = [r['function'] for r in rows]
+    if len(set(names)) != len(names): raise ValueError('duplicate function result')
+    graph = {r['function']: r for r in inventory}
+    if len(graph) != len(inventory): raise ValueError('duplicate graph function')
+    if not set(names) <= set(graph): raise ValueError('result function absent from batch graph')
+    full = (not summary['diagnostic'] and len(rows) == summary['denominator']
+            and summary['measured'] == len(rows))
+    compiled = {r['function'] for r in rows if r['compiled']}
+    admitted = {r['function'] for r in rows if r['admitted']}
+    if not admitted <= compiled: raise ValueError('admitted function has no compiled body')
+    complete = closure_complete(rows, graph)
+    failures = Counter((r['compiler_stage'] if not r['compiled'] else r['verification'],
+                        '' if not r['compiled'] else r.get('verifier_class', ''))
+                       for r in rows if not r['admitted'])
+    return {'full_batch': full, 'denominator': summary['denominator'], 'measured': len(rows),
+            'compiled': len(compiled), 'admitted': len(admitted), 'closure_complete': len(complete),
+            'wk_reported_closure_complete': summary['closure_complete'],
+            'wk_closure_count_agrees': summary['closure_complete'] == len(complete),
+            'complete_functions': sorted(complete),
+            'failures': [{'stage': s, 'class': c, 'functions': n}
+                         for (s, c), n in failures.most_common()],
+            'core': {'total': len(core_names), 'measured': len(core_names & set(names)),
+                     'compiled': len(core_names & compiled), 'admitted': len(core_names & admitted),
+                     'closure_complete': len(core_names & complete),
+                     'unmeasured': sorted(core_names - set(names))},
+            'unmeasured_graph_nodes': len(set(graph)-set(names)),
+            'wk_delta': summary.get('delta'), 'previous': summary.get('previous')}
+
+
+def json_gz(path):
+    with gzip.open(path, 'rt') as stream: return json.load(stream)
+
+
+def read_run(run):
+    summary = json_gz(run/'summary.json.gz')
+    with gzip.open(run/'per-function.jsonl.gz', 'rt') as stream:
+        rows = [json.loads(line) for line in stream if line.strip()]
+    with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
+        inventory = list(csv.DictReader(stream, delimiter='\t'))
+    return rows, inventory, summary
+
+
+def core_names(archive):
+    with tarfile.open(archive) as stream:
+        member = archive.name.removesuffix('.tar.gz')+'/common-core.tsv'
+        with io.TextIOWrapper(stream.extractfile(member)) as data:
+            return {r['function'] for r in csv.DictReader(data, delimiter='\t') if r['image_function']=='1'}
+
+
+def status(result, run):
+    if not result['full_batch']: raise ValueError('diagnostic/incomplete batch cannot replace whole-image headline')
+    n = result['denominator']; c = result['core']
+    raw = str(run.relative_to(ROOT)) if run.is_relative_to(ROOT) else str(run)
+    stages = '\n'.join(f'| {r["stage"]} / {r["class"] or "—"} | {r["functions"]} |'
+                       for r in result['failures'][:5])
+    delta = ('WK-reported net admission change: '+str(result['wk_delta']['admitted'])
+             if result.get('wk_delta') and 'admitted' in result['wk_delta'] else
+             'Not established: needs two comparable full batches.')
+    return f'''# BusyBox kernel: whole-image measurement
+
+**WK stock-admitted {result['admitted']}/{n} ({100*result['admitted']/n:.2f}%);
+closure-complete {result['closure_complete']}/{n} ({100*result['closure_complete']/n:.2f}%)
+over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
+
+| Metric | Current full batch |
+| --- | ---: |
+| Original IR functions measured / compiled | {result['measured']} / {result['compiled']} |
+| Stock-admitted / closure-complete | {result['admitted']} / {result['closure_complete']} |
+| Common-core measured / compiled / admitted / closure-complete (of{c['total']}) | {c['measured']} / {c['compiled']} / {c['admitted']} / {c['closure_complete']} |
+
+Canonical IR/saved BTF; WK compiler:`{result.get('llvm_identity', 'see raw identity')}`;
+Linux`2d3e88d9f` stock KVM input image,
+unchanged verifier limits; inputs stay at`/workspaces/canonical/20261006-2d3e88d9f/`.
+[WK report](../wk-whole-kernel/STATUS.md). The IR denominator is{n}; the saved
+configured image has21,462 ELF functions (497 lack original IR bodies).
+The confirmed configured-image share from this batch is
+{result['closure_complete']}/21,462 ({100*result['closure_complete']/21462:.2f}%);
+assembly/aliases outside this batch remain unmeasured. The changed persistent
+`vmlinux` is not recounted.
+
+## Main failure stages
+
+| Stage / class | Functions |
+| --- | ---: |
+{stages}
+
+Counts come from this batch's function rows. Compiler failures, dependency/link
+barriers and actual stock-verifier rejections remain separate. Stock loads need
+callee bodies; this is not prototype-only admission for open callers. Individual
+admission is in the recorded load context, not source execution equivalence.
+
+## Core and closure join
+
+[CORE.md](CORE.md):1,821 image functions plus104 binding/helper nodes form the
+known common dependency closure, reached by63.70% of recorded image roots.
+Closure coverage conjoins current verdicts over every reachable batch member;
+external or unresolved indirect edges and unmeasured helpers block callers,
+including cycles. WK/M2 closure count agreement:{result['wk_closure_count_agrees']}.
+The graph records source binding alternatives; no target is removed using
+historical fixtures. Current unmeasured graph nodes:{result['unmeasured_graph_nodes']}.
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| M2 results join; no compiler change | 0 | Report arithmetic only; no execution claimed |
+| Compiler-rule delta | {delta} | Owner's representative native/BPF KVM test required |
+
+Raw WK rows/graph/KVM logs:`{raw}`; M2 join:`results/m2-wk-join-20261007.tar.gz`.
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run {raw} --out results/m2-wk-join-20261007 --publish`.
+[Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
+are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
+remains obligations only; P10/VIEWS/model extensions are deferred under the
+[current phase](../../docs/implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+'''
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--run', type=Path, required=True); p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--publish', action='store_true')
+    args = p.parse_args(); run = args.run.resolve()
+    rows, inventory, summary = read_run(run)
+    identity = json_gz(run/'identity.json.gz')
+    canonical = json.loads((HERE/'canonical.json').read_text())
+    # The persistent ELF already drifted; never join another source image to
+    # the frozen core or its configured-function denominator.
+    if identity['input']['linked-ir.bc'] != canonical['ir_sha256']:
+        raise ValueError('WK source IR differs from the recorded core image')
+    result = measure(rows, inventory, summary, core_names(ROOT/'results/m2-core-20261007.tar.gz'))
+    result['llvm_identity'] = next(line.strip() for line in identity['llvm'].splitlines() if line.strip())
+    result['wk_run'] = str(run)
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out/'joined-summary.json').write_text(json.dumps(result, indent=2)+'\n')
+    if args.publish:
+        (HERE/'STATUS.md').write_text(status(result, run))
+    print(json.dumps({k:v for k,v in result.items() if k not in ['complete_functions','core','failures']}))
+
+
+if __name__ == '__main__': main()
