@@ -612,13 +612,14 @@ public:
         bool done=false;
         for (unsigned bits:{8U,16U,32U,64U}) {
           std::string width=std::to_string(bits);
-          if (opcode=="MOV"+width+"rm" || opcode=="MOV"+width+"mr" ||
+          bool immediateStore=opcode=="MOV"+width+"mi" || (bits==64 && opcode=="MOV64mi32");
+          if (opcode=="MOV"+width+"rm" || opcode=="MOV"+width+"mr" || immediateStore ||
               opcode=="LEA"+width+"r") {
-            bool store=opcode.ends_with("mr"),lea=opcode.starts_with("LEA");
+            bool store=opcode.ends_with("mr") || immediateStore,lea=opcode.starts_with("LEA");
             Value *address=memoryAddress(inst,store?0:1);if (!address) return fail(error);
             Value *pointer=builder.CreateIntToPtr(address,builder.getPtrTy());
             if (store) {
-              Value *value=read(inst.getOperand(5).getReg());if (!value) return fail(error);
+              Value *value=operand(inst.getOperand(5),bits);if (!value) return fail(error);
               builder.CreateAlignedStore(value,pointer,Align(1));
             } else {
               Value *value=lea?builder.CreateZExtOrTrunc(address,builder.getIntNTy(bits)):

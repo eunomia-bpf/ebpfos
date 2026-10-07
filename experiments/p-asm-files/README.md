@@ -102,6 +102,22 @@ SSA carries later register definitions across branches and rejects any live
 unknown high bits at a join. Native host diagnostics cover randomized shuffle
 masks, carry, out-of-range shifts, flag preservation and register definitions.
 
+Immediate memory stores use the same MC memory-address operands as register
+stores. `MOV8mi`, `MOV16mi` and `MOV32mi` store their decoded-width constant;
+`MOV64mi32` stores the sign-extended 32-bit immediate as 64 bits. They preserve
+the flags and other register state. Native fixture diagnostics cover unaligned
+addresses, guard bytes, sign extension and condition flags.
+
+The image-matching module-assembly helper is tested with `--pilot module`
+and `.build/p-asm-files/alternative-module.o`. The native oracle exposes its
+local symbol and keeps the original code sections, dropping unrelated export
+and initcall records with undefined C symbols. The completed differential run
+is `results/p-asm-module-store-20261007/`; its driver checks every byte of a
+32-byte stack buffer over 1,024 cases. `nop_func` is available as lifted IR,
+but its empty call is optimized away in the retained control; this fixture
+does not qualify it. The caller that triggers INT3 remains a P7 exception
+context obligation.
+
 Unsupported instructions, live unbound state, unresolved external/indirect
 branches and architectural stack accesses remain compile errors. Exception
 records report their instruction, recovery target and type/data; jump-label

@@ -18,7 +18,7 @@ def main():
     parser.add_argument('--lifter', type=Path, required=True)
     parser.add_argument('--object', type=Path, required=True)
     parser.add_argument('--set-object', type=Path)
-    parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake'),default='weights')
+    parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake','module'),default='weights')
     parser.add_argument('--blake-symbol',choices=('blake2s_compress_ssse3','blake2s_compress_avx512'),default='blake2s_compress_ssse3')
     parser.add_argument('--diagnose-native-lift',action='store_true',
                         help='also run LLVM-native output as an instruction-semantics diagnostic')
@@ -42,11 +42,12 @@ def main():
     memory=args.pilot=='memory'
     blake=args.pilot=='blake'
     page=args.pilot=='page'
+    module=args.pilot=='module'
     strings=args.pilot in ('strings','page')
     feature_options=['--features',args.canonical/'feature-bits.tsv'] if strings else []
-    functions={args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
-    driver=HERE/('blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
-    (build/'selection.txt').write_text(args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
+    functions={'int3_selftest_callee'} if module else {args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
+    driver=HERE/('module_driver.c' if module else 'blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
+    (build/'selection.txt').write_text('int3_selftest_callee\n' if module else args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
     driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else []
     command('driver', ['clang-18','-target','bpf','-O2','-g',*driver_options,'-emit-llvm','-c',driver,'-o',build/'driver.bc'])
     command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
@@ -83,6 +84,13 @@ def main():
     (run/'compile-status.json').write_text(json.dumps({'bpf_codegen':codegen_error is None},indent=2)+'\n')
     command('native-driver', ['clang-18','-O2','-g','-DNATIVE_ORACLE',*driver_options,'-c',driver,'-o',build/'native-driver.o'])
     native_objects=[args.object]
+    if module:
+        native_objects=[build/'module-native.o']
+        # Keep the original code sections and expose its local ELF entry.
+        # Discard unrelated export/initcall records with undefined C targets.
+        command('oracle-module-code',['llvm-objcopy-18','--only-section=.init.text',
+            '--only-section=.entry.text','--only-section=.note.GNU-stack',
+            '--globalize-symbol=int3_selftest_callee',args.object,native_objects[0]])
     if memory:
         # Expose local ELF symbols for the oracle; instruction bytes unchanged.
         native_objects=[build/'copy-native.o',build/'set-native.o']
@@ -204,7 +212,13 @@ while true; do /bin/busybox sleep 60; done
     # Independent mathematical review is a bounded test, not a proof.
     for line in bpf:
         _,function,seed,result,untouched,*values = line.split()
-        if blake:
+        if module:
+            seed=int(seed);function=int(function)
+            words=[((seed*0x01010101)^(i*0x1234567)^0xa5a5a5a5)&0xffffffff for i in range(8)]
+            words[seed&7 if function else (seed>>3)&7]=0x1234
+            expected=[words[2*i]|(words[2*i+1]<<32) for i in range(4)]
+            assert list(map(int,values))==expected and int(result)==int(untouched)==0
+        elif blake:
             from blake_review import expected_case
             assert list(map(int,values))==expected_case(int(seed)+int(function)*512)
             assert int(result)==0 and int(untouched)==0
@@ -242,7 +256,7 @@ while true; do /bin/busybox sleep 60; done
     summary={'selections':len(functions),'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
              'source_objects':list(map(str,(args.object,args.set_object) if memory or (strings and not page) else (args.object,))),
              'functions':sorted(functions),'canonical_admission':True,
-             'context':'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
+             'context':'private 32-byte stack buffer for the plain module-assembly helper; INT3 exception caller unmeasured' if module else 'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary),flush=True)
 

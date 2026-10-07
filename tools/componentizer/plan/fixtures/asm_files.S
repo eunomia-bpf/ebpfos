@@ -1,6 +1,21 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Compiler diagnostics: these are fixtures, not Linux replacements. */
 .text
+.globl store_immediates
+.type store_immediates,@function
+store_immediates:
+ cmpq %rsi,%rdx
+ movb $-128,(%rdi)
+ movw $0xff00,1(%rdi)
+ movl $0xdeadbeef,3(%rdi)
+ movq $-2147483648,7(%rdi)
+ movl $0,%eax
+ jae 1f
+ movl $1,%eax
+1: jne 2f
+ orl $2,%eax
+2: retq
+.size store_immediates,.-store_immediates
 .globl arith_branch
 .type arith_branch,@function
 arith_branch:

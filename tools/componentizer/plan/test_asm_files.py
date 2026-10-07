@@ -33,6 +33,29 @@ class AssemblyFiles(unittest.TestCase):
         self.assertEqual(run.returncode,0 if success else 3,run.stderr+(self.work/'report.json').read_text())
         return json.loads((self.work/'report.json').read_text())['functions']
 
+    def test_immediate_stores_width_sign_extension_and_flags(self):
+        records=self.lift('declare i32 @store_immediates(ptr,i64,i64)\n',['store_immediates'])
+        self.assertTrue(records[0]['lifted'])
+        (self.work/'external.c').write_text('void external_symbol(void) {}\n')
+        subprocess.run(['clang-18','-shared','-fPIC',self.work/'fixture.o',self.work/'external.c','-o',self.work/'native.so'],check=True,capture_output=True)
+        subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'lifted.so'],check=True,capture_output=True)
+        libraries=[ctypes.CDLL(str(self.work/name)) for name in ('native.so','lifted.so')]
+        for library in libraries:
+            library.store_immediates.argtypes=[ctypes.c_void_p,ctypes.c_uint64,ctypes.c_uint64]
+            library.store_immediates.restype=ctypes.c_uint32
+        rng=random.Random(0x4d4f566d69)
+        for case in range(256):
+            a,b=rng.getrandbits(64),rng.getrandbits(64)
+            if case%3==0:b=a
+            offset=1+(case&7)
+            arrays=[(ctypes.c_ubyte*32)(*range(32)) for _ in libraries]
+            values=[lib.store_immediates(ctypes.byref(buf,offset),a,b) for lib,buf in zip(libraries,arrays)]
+            self.assertEqual(values,[int(b<a)|(int(b==a)<<1)]*2)
+            expected=bytearray(range(32))
+            expected[offset:offset+15]=bytes.fromhex('8000ffefbeadde00000080ffffffff')
+            self.assertEqual(*map(bytes,arrays))
+            self.assertEqual(bytes(arrays[0]),bytes(expected))
+
     def test_cfg_flags_loop_and_memory_against_native_instructions(self):
         records=self.lift('declare i64 @arith_branch(i64,i64)\ndeclare i64 @sum_loop(i64)\n'
                           'declare i64 @read_write(ptr,i64)\n',
