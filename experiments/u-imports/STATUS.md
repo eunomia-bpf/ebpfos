@@ -11,30 +11,29 @@
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
-| Private scalar/array/buffer/NULL writes | Written | bprm_stack_limits, vm_stat_account, chacha_permute, chacha_block_generic, hchacha_block_generic, minmax_running_max, minmax_running_min, minmax_subwin_update, pidfs_prepare_pid, bpf_dynptr_set_null | 10 | 10 |
+| Private scalar/array/buffer/NULL/borrow writes | Written | bprm_stack_limits, vm_stat_account, chacha_permute, chacha_block_generic, hchacha_block_generic, minmax_running_max, minmax_running_min, minmax_subwin_update, pidfs_prepare_pid, bpf_dynptr_set_null, bpf_dynptr_init, bpf_dynptr_set_rdonly, __bpf_dynptr_is_rdonly | 13 | 13 |
 | Private reference-counter protocol | Written; numeric subset only | __file_ref_put, __file_ref_put_badval, refcount_dec_if_one, refcount_warn_saturate | 4 | 4 |
 | Locking / IRQ / mutex | Draft; producer/context mapping open | None | 0 | 0 |
 | Allocation / ownership | Draft; compiled producers/slots open | None | 0 | 0 |
 | Reference counts | Draft; ownership handoff open | None | 0 | 0 |
 
-- Complete zero pointer-field writes retain original stores/memsets;
-  partial/nonzero/copy/atomic pointer writes stay refused. No ownership grant.
-- Latest source pair: 2 compiled/2 admitted/2 running; all 1,024 cases identical,
-  including guards, unrelated bytes and the live non-owning borrowed pointee.
-- Fresh canonical stock load: 5,977 analyzed instructions, 3 JIT subprograms;
-  loader records both original bodies from the actual admitted kernel BTF.
-- Separate four-vCPU KVM execution bed `e5604910b` differs explicitly from
-  canonical `2d3e88d9f`; source uses saved raw BTF. No new KVM for this cleanup.
-- All 53 U contract controls, 142 M2 host tests, ELF/entrypoint checks and
-  component-runtime transaction-model host tests pass after deletion.
-- Distinct U source pilots remain compiled/admitted/running 14 (+0 cleanup).
-- [Pointer-clear result](NULL-WRITE-CLOSURES.md):
-  `results/u-null-writes-closures-20261007.tar.gz`; large IR/objects in
-  `.build/u-null-writes-closures/`. No kernel change or broad rollout.
-- [32-bit counters](REFCOUNT32-CLOSURES.md), [min/max](MINMAX-CLOSURES.md),
-  [HChaCha](HCHACHA-CLOSURES.md), [counters](COUNTER-CLOSURES.md),
-  [scalar](WRITE-CLOSURES.md), [buffers](BUFFER-CLOSURES.md) retain prior evidence.
+- Direct pointer arguments retain their original store into a complete,
+  compatible BTF field; the stock verifier tracks actual private borrows.
+  Type records grant no lifetime or ownership. Other pointer writes refused.
+- Latest descriptor lifecycle: 4 compiled/4 admitted/4 running; 1,024 paired
+  native/eBPF cases identical, including NULL, flags, payload reads and guards.
+- Fresh canonical stock load: 332 analyzed instructions, 5 JIT subprograms;
+  loader records all four original bodies from actual admitted kernel BTF.
+- Separate four-vCPU execution bed `e5604910b` differs explicitly from
+  canonical `2d3e88d9f`; source uses saved raw BTF. No kernel change.
+- All 62 U contract controls, 145 M2 host tests, ELF/entrypoint checks and
+  component-runtime transaction reference-model host tests pass.
+- Distinct U source pilots: compiled/admitted/running 14→17 (+3 each).
+  NULL setter repeated, not counted again. [Result](BORROW-WRITE-CLOSURES.md).
+- Raw: `results/u-borrow-writes-closures-20261007.tar.gz`; large artifacts in
+  `.build/u-borrow-writes-closures/`. No broad rollout.
 - Private caller contexts only; shared authority, ownership transfer, SMP
-  synchronization and boot remain unproven. M2's latest headline: 24/21,462;
-  the pointer-clear pair awaits its independent join. Subsystem/switching: 0.
-- Remaining cleanup: 12 foreign dirty performance recipes inventoried and preserved.
+  synchronization and boot remain unproven. M2's latest headline: 26/21,462;
+  the three new bodies await independent join. Subsystem/switching: 0.
+- Next: ownership/locking producers and complete compiled caller protocols.
+  Remaining cleanup: 12 foreign dirty performance recipes preserved.

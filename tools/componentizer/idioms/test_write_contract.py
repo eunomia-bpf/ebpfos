@@ -75,7 +75,7 @@ def main():
                 field = 'items[2]\t32' if name=='array' else 'word\t48' if name=='atomic32' else 'value\t0'
                 width = 4 if name=='atomic32' else 8
                 atomic = int(name.startswith('atomic'))
-                assert '\t'+field+'\t'+str(width)+'\t0\t'+str(atomic)+'\t0\t1\t0\n' in (build / 'fields.tsv').read_text()
+                assert '\t'+field+'\t'+str(width)+'\t0\t'+str(atomic)+'\t0\t1\t0\t-1\n' in (build / 'fields.tsv').read_text()
                 if atomic:
                     # Contract generation must keep the original atomic and
                     # its memory order, rather than rewriting it as a store.
@@ -239,6 +239,44 @@ def main():
                 '--out',build/'output.bc','--report',build/'fields.tsv',
                 '--btf',build/'null-reference.o'],capture_output=True,text=True)
             assert result.returncode and failure in result.stderr,(name,result)
+            print(name,'PASS',flush=True)
+        pointer_cases={
+            'pointer_parameter': ('void *p;','void','r->p=x;',[('p',1)]),
+            'typed_pointer_parameter': ('struct payload *p;','struct payload','r->p=x;',[('p',1)]),
+            'nested_pointer_parameter': ('struct { void *p; } s;','void','r->s.p=x;',[('s.p',1)]),
+            'mixed_pointer_parameter': ('void *p; unsigned long n;','void','r->p=x; r->n=7;',[('p',1),('n',-1)]),
+            'pointer_pointee_mismatch': ('struct other *p;','struct payload','r->p=(struct other *)x;',None),
+            'pointer_parameter_offset': ('char *p;','char','r->p=x+1;',None),
+            'pointer_from_integer': ('void *p;','integer','r->p=(void *)x;',None),
+            'pointer_parameter_bytes': ('void *p;','bytes','*(void **)r=x;',None),
+            'pointer_parameter_stack': ('void *p;','void','void *local=x; asm volatile(""::"r"(&local):"memory");',None),
+        }
+        for name,(members,element,body,expected) in pointer_cases.items():
+            prefix='struct payload { int n; }; struct other { int n; }; struct record {'+members+'};\n'
+            argument='unsigned long x' if element=='integer' else ('void *x' if element=='bytes' else element+' *x')
+            signature='void write('+('unsigned char *r' if element=='bytes' else 'struct record *r')+','+argument+')'
+            source=build/(name+'.c'); reference=build/'pointer-reference.c'
+            source.write_text(prefix+signature+'{'+body+'}\n')
+            reference.write_text(prefix+signature+'{}\n')
+            subprocess.run(['clang-18','-target','bpf','-O1','-g','-c',reference,
+                '-o',build/'pointer-reference.o'],check=True)
+            subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,
+                '-o',build/'input.bc'],check=True)
+            result=subprocess.run([args.tool.resolve(),'--input',build/'input.bc',
+                '--out',build/'output.bc','--report',build/'fields.tsv',
+                '--btf',build/'pointer-reference.o'],capture_output=True,text=True)
+            if expected is None:
+                assert result.returncode and 'non-scalar write needs a separate contract' in result.stderr,(name,result)
+            else:
+                assert result.returncode==0,(name,result.stderr)
+                rows=list(csv.DictReader((build/'fields.tsv').read_text().splitlines(),delimiter='\t'))
+                assert [(r['field'],int(r['pointer_argument'])) for r in rows]==expected,(name,rows)
+                operations=[]
+                for path in ('input.bc','output.bc'):
+                    ir=subprocess.check_output(['llvm-dis-18',build/path,'-o','-'],text=True)
+                    operations.append([line.strip().split(', !dbg')[0] for line in ir.splitlines()
+                        if line.lstrip().startswith('store ')])
+                assert operations[0]==operations[1],(name,operations)
             print(name,'PASS',flush=True)
         oracle=build/'oracle.c'
         oracle.write_text(PREFIX+'void write(struct record *r,unsigned long x){'

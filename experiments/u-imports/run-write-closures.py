@@ -26,7 +26,7 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -39,6 +39,7 @@ def main():
     refcount32 = args.pilot == 'refcount32'
     minmax = args.pilot == 'minmax'
     nullwrites = args.pilot == 'nullwrites'
+    borrows = args.pilot == 'borrows'
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
@@ -60,6 +61,10 @@ def main():
         functions=('pidfs_prepare_pid','bpf_dynptr_set_null')
         types=('pid','bpf_dynptr_kern')
         driver=HERE/'null_write_closure_driver.c'
+    if borrows:
+        functions=('bpf_dynptr_init','bpf_dynptr_set_rdonly','__bpf_dynptr_is_rdonly','bpf_dynptr_set_null')
+        types=('bpf_dynptr_kern','bpf_dynptr_type')
+        driver=HERE/'borrow_write_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -116,6 +121,16 @@ def main():
             assert len(byte_writes)==1 and all(byte_writes[0][key]==value for key,value in
                 {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
         assert len([r for r in writes if r['type']=='stack'])==2
+    elif borrows:
+        assert {(r['function'],r['field'],r['bytes'],r['pointer_clear'],r['pointer_argument']) for r in writes}=={
+            ('bpf_dynptr_init','data','8','0','1'),
+            ('bpf_dynptr_init','size','4','0','-1'),
+            ('bpf_dynptr_init','offset','4','0','-1'),
+            ('bpf_dynptr_set_rdonly','size','4','0','-1'),
+            ('bpf_dynptr_set_null','data','8','1','-1'),
+            ('bpf_dynptr_set_null','size','4','0','-1'),
+            ('bpf_dynptr_set_null','offset','4','0','-1')}
+        assert all(r['atomic']=='0' and r['volatile']=='0' for r in writes)
     elif nullwrites:
         assert {(r['function'],r['field'],r['offset'],r['bytes'],r['pointer_clear']) for r in writes}=={
             ('pidfs_prepare_pid','ino','16','8','0'),
@@ -278,10 +293,12 @@ while true; do /bin/busybox sleep 60; done
     summary = {'functions': list(functions), 'pilot': args.pilot, 'compiled': len(functions),
         'admitted': len(functions), 'running': len(functions), 'cases': 1024, 'differences': 0,
         'external_source_implementations': 0,
-        'source_scalar_fields': len([r for r in writes if r['type'] not in ('bytes','stack') and r['pointer_clear']=='0']),
+        'source_scalar_fields': len([r for r in writes if r['type'] not in ('bytes','stack') and r['pointer_clear']=='0' and r['pointer_argument']=='-1']),
         'source_pointer_clears': len([r for r in writes if r['pointer_clear']=='1']),
+        'source_pointer_arguments': len([r for r in writes if r['pointer_argument']!='-1']),
         'source_write_records': len(writes),
-        'scope': ('private initialization/borrow clearing; ownership/publication/destruction unproven' if nullwrites else
+        'scope': ('private pointer-argument borrowing; ownership/shared publication/destruction unproven' if borrows else
+            'private initialization/borrow clearing; ownership/publication/destruction unproven' if nullwrites else
             'private counter protocol only; ownership/destruction/concurrency unproven' if counters else
             'private source-layout fixtures in caller context; shared-object authority unproven')}
     if args.admission_image:

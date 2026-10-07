@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: ten complete scalar/array/buffer/NULL-write source bodies pass; general shared-object
+Status: thirteen complete private write/descriptor source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -27,12 +27,14 @@ BTF. It records argument, enclosing type, member, byte offset and width in
 `ebpfos.source.write.fields` and a build report. Layouts come from each
 function's exact BTF prototype, not a first matching record name. It refuses
 ambiguous function names or conflicting accessed layouts, partial-field or
-unproved dynamic stores and pointer publication. Complete default-address-space
+unproved dynamic stores and general pointer publication. Complete default-address-space
 NULL stores, constant integer zero stores and zero memset spans may also cover
 complete BTF pointer leaves on the matching 64-bit Linux/BPF layout. Their
 report entries carry `pointer_clear=1`; the original operations remain intact.
-Partial pointer clears, memcpy of pointer representations, nonzero pointer
-writes and pointer atomics remain refused. Naturally aligned 32/64-bit
+Partial pointer clears, memcpy of pointer representations and pointer atomics
+remain refused. Direct, prototype-compatible pointer arguments have the
+private-borrow form below; other nonzero pointer writes remain refused.
+Naturally aligned 32/64-bit
 integer atomic stores, RMWs and compare-and-exchanges retain their original
 IR memory orders and conditional results and record the same exact scalar
 field footprint. Narrow/unaligned atomics and directly pointer-derived atomic
@@ -44,7 +46,7 @@ An ordinary integer store may span several adjacent integer fields when LLVM
 coalesces a source structure assignment. The analysis recursively enumerates
 exactly the complete BTF integer/enum leaves covered by that byte interval,
 including array indices and nested records. Every byte must belong to a
-complete leaf: padding, partial fields, nonzero pointer writes, unions and bitfields remain
+complete leaf: padding, partial fields, uncontracted pointer writes, unions and bitfields remain
 refused. Fixed memcpy/memset intervals over records use the same rule. The
 original store or intrinsic, alignment, volatility and source order remain
 intact; only the source-write description gains multiple field entries.
@@ -73,6 +75,33 @@ rule describes writes and relies on ordinary stock caller-context checking;
 it does not implement shared-field authority, lock pairing, publication or
 destruction. Full allocation/lifetime/reference handling is still required
 before applying it to an owning or shared object.
+
+### Private pointer argument retention
+
+A source constructor may store a caller's pointer argument into one complete
+BTF pointer field with the same stripped BTF pointee type. The C++ analysis
+records its argument index in `pointer_argument` (and the field metadata),
+retaining the exact original pointer store. It neither inserts a cast nor
+changes a verifier pointer kind. Nondefault-address-space arguments, mismatched
+pointee types, integer-derived pointers, offset/merged pointers, pointer
+memcpy, partial writes and atomics receive no such contract. Integer/byte
+buffers and untyped local ranges cannot be used to publish pointers under
+this field contract. BTF names and tags alone supply no object authority.
+
+The compiled fixture caller keeps the pointee allocation live and passes an
+actual private, non-owning borrow or NULL. The descriptor is private stack
+storage whose bounded cells the stock verifier tracks through every static
+callee; reading its pointer cell preserves the originating pointer's kind,
+extent and lifetime. Read-only metadata in the descriptor is interpreted by
+the compiled source exports. It does not change the verifier's own access
+permission on the allocation.
+
+The caller retains responsibility for any reference it owns. Storing an
+alias does not consume a verifier reference; clearing the alias is not a put.
+Escaping into shared structures needs the separate ownership/publication/
+synchronization protocol in the allocation and reference designs. The new
+column is a source identity record, not a proof of borrowing or a reference
+transfer operation. Only the linked caller context supplies those facts.
 
 ### Buffer footprints and closure placement
 
@@ -133,7 +162,7 @@ Per-CPU writes additionally require real instance selection and CPU stability.
 
 This establishes the tested private-storage closures. It proves neither
 concurrent synchronization nor arbitrary allocation, ownership transfer,
-pointer publication, bitfield read-modify-write, migration or replacement.
+shared pointer publication, bitfield read-modify-write, migration or replacement.
 It is not a proof for every possible source calling context.
 
 For the buffer subset, caller-context verification must also establish the
@@ -156,6 +185,9 @@ Arbitrary loop inputs and shared/escaping buffers remain unproven.
 | `minmax_subwin_update` / singleton | Complete `minmax.s[0..2]` sample fields | 1 | 1 |
 | `pidfs_prepare_pid` / singleton | `pid.ino`, complete NULL writes to `stashed` and `attr` | 1 | 1 |
 | `bpf_dynptr_set_null` / singleton | Complete zero descriptor: `data`, `size`, `offset` | 1 | 1 |
+| `bpf_dynptr_init` / singleton | Complete pointer argument store to `data`; `size`, `offset` | 1 | 1 |
+| `bpf_dynptr_set_rdonly` / singleton | Source read-modify-write of `size` flag | 1 | 1 |
+| `__bpf_dynptr_is_rdonly` / singleton | Read-only member of the constructed descriptor protocol | 1 | 1 |
 
 The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two
@@ -231,3 +263,17 @@ separate `e5604910b` test bed. All 53 host contract controls pass. This adds
 two scoped source bodies; owned-reference release, publication and general
 shared-field authority remain open.
 [Pointer-clear evidence and reproducer](../../experiments/u-imports/NULL-WRITE-CLOSURES.md).
+
+The descriptor lifecycle pilot constructs private state through the compiled
+`bpf_dynptr_init` export, sets and reads its read-only flag through two compiled
+exports, and clears it through the previously admitted `bpf_dynptr_set_null`.
+All four source bodies remain in the same verified program. The original
+constructor pointer store survives; stock caller-context verification tracks
+its private borrowed payload through the stack field and checks a payload
+read after the source calls. NULL construction paths are tested too.
+Separate four-vCPU native/BPF guests match **1,024 cases, zero differences**.
+The exact object also passes fresh canonical admission: 332 analyzed
+instructions, five JIT subprograms. Sixty-two host contract controls pass,
+including incompatible pointees, integer/offset-derived pointers and raw
+byte/local publication refusals. No owned reference or shared slot is granted.
+[Lifecycle evidence and reproducer](../../experiments/u-imports/BORROW-WRITE-CLOSURES.md).
