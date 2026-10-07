@@ -175,6 +175,16 @@ host's pointer ABI. Its native fixture is a host algorithm diagnostic, not
 stock eBPF admission or an executed switch. This subset falls short of the
 design's add/remove/reorder/rename/widen generator theorem and the complete
 runtime migration obligations.
+There is now a narrower executed prerequisite: commit `06967e2a` records
+stock admission of the generated **64→72-byte `chacha_state`** copy/default
+body, inlined into a caller with statically known private allocation extents.
+Separate four-vCPU native/eBPF KVM guests matched **768 return/full-state pairs,
+zero differences** (320 valid migrations, 448 invalid inputs). Canonical stock
+admission and execution on a separately identified stock test kernel are distinct
+runs. See the [reported scope and raw archive](../idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07).
+This supports that generated body in that caller context; it adds no
+configured-image function, arbitrary-object migration, reverse migration or
+concurrent switch to the headline.
 Start with eager migration. The design's optional first-access migration needs
 a separate compiler/runtime protocol: every accessor must select the correct
 physical representation, synchronize conversion, preserve identity/aliases and
@@ -421,7 +431,13 @@ pipe closure belongs in a separate closure test, not a fabricated pipe result.
 packet-filter writes to scratch memory and enforced the policy before execution
 ([OSDI 1996, §3](https://www.usenix.org/legacy/publications/library/proceedings/osdi96/full_papers/necula/html/node11.html)).
 Static access restrictions without per-access checks are therefore a direct
-precedent. Mondrix enforced word-granularity permissions between Linux modules
+precedent. SPIN also enforced opaque interfaces at compile time and used
+unforgeable typed pointers as capabilities; safe extensions were written in
+Modula-3, while array bounds used a combination of static and runtime checks
+([SOSP 1995, §3.1](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
+Language-enforced sharing inside one address space is therefore also a precedent;
+it is distinct from deriving fixed field authority for original Linux C functions.
+Mondrix enforced word-granularity permissions between Linux modules
 with modeled MMP hardware checking every access
 ([SOSP 2005, §§1–2](https://www.cs.utexas.edu/~witchel/pubs/witchel05sosp-mondrix.pdf)).
 Fine-grained protection of legacy Linux is also a precedent; it does not establish
@@ -635,6 +651,15 @@ cannot establish a density benefit.
 **Prior work and delta.** FlexOS decouples OS protection choices from its
 implementation and explores configurable compartmentalization
 ([ASPLOS 2022, §§3–4](https://owl.eu.com/papers/flexos-asplos22.pdf)).
+SPIN's dynamic linker could combine existing domains into aggregate namespaces,
+without exporting additional symbols during resolution
+([SOSP 1995, §3.1](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
+Runtime composition of groups is therefore also a precedent. CubicleOS separated
+existing Unikraft/application components using MPK and developer-managed sharing
+windows, retaining zero-copy ordinary call interfaces
+([ASPLOS 2021, §§3–5](https://www.doc.ic.ac.uk/~lvilanov/publications/files/asplos21_cubicleos.pdf)).
+Its groups are protection domains; eBPFOS's proposed groups govern loading,
+optimization and replacement while function authority stays fixed.
 The eBPFOS-specific opportunity is to change **performance/update grouping** at
 run time while keeping function write contracts and type epochs authoritative.
 This is not changing isolation strength: groups are not safety boundaries.
@@ -650,6 +675,13 @@ verification results cannot blindly be reused after code changes.
 recover inlining, or split cold functions for smaller future updates. There is
 no cited speedup for this exact capability; optimization may instead increase
 load cost or text size.
+CubicleOS's SQLite partition experiment reported **4.1× native-Linux query time
+with three cubicles and 5.4× with four**, separating RAMFS from the virtual file
+system in the latter configuration
+([ASPLOS 2021, §6.5](https://www.doc.ic.ac.uk/~lvilanov/publications/files/asplos21_cubicleos.pdf)).
+That measures a protection-domain partition change across deployments, not live
+regrouping or an expected eBPFOS speedup. Compare optimization gains with the
+cost of rebuilding/admitting the larger update closure.
 The current [partition diagnostic](../../experiments/m2-busybox-set/PARTITION.md)
 has 972 source groups and 63.24% cross-group calls among mapped ftrace-visible
 calls. That motivates measuring locality; omitted inlined/notrace calls prevent
