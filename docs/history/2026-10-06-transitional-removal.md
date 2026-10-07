@@ -1136,3 +1136,13 @@ U source pilots remain 7 compiled /7 admitted /7 running (+0); the latest M2
 canonical result remains 16/21,462 closure-complete (+0), complete subsystem/
 switching admissions zero, all-eBPF boot/BusyBox untested. The twelve previously
 inventoried foreign dirty performance recipes remain the cleanup constraint.
+
+## Remaining raw-loader adapter — 2026-10-07
+
+Inventory before deletion:
+
+- `experiments/u-imports/raw_component_load.c` — Assigns an arena compatibility base and native-cut component flags to old objects; unused by the current source-closure loader, which uses ordinary libbpf and no arena adapter.
+
+Retain `write_closure_runner.c`, complete source-closure drivers, the C++
+lifter/idiom/linking passes and separate native oracle. Read-only reports do
+not load or bind their old native-cut objects.
