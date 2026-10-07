@@ -376,34 +376,23 @@ released local locks in the failure context, and deferred other cleanup to a
 kernel thread; its API wrappers required manual changes
 ([OSDI 2006, §§4–5](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
 Rex records helper-acquired resources in a per-CPU buffer and releases them on
-extension panic, using cleanup supplied by its Rust kernel crate
+extension panic through its Rust kernel crate
 ([USENIX ATC 2025, §5.5](https://www.usenix.org/system/files/atc25-jia.pdf)).
-Automatic exception cleanup is therefore also a recent precedent; it differs
-from extracting persistent version-owned effects from unchanged Linux source
-and rebinding them during stateful replacement.
 Linux livepatch already provides state compatibility/restoration APIs, with
 callbacks responsible for cleanup ([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/system-state.html)).
 Linux devres already associates resources with a device and release function;
 managed interfaces clean up on detach, and resource groups support rollback of
 failed acquisitions. Concurrent resource use still requires caller synchronization
 ([kernel documentation, 2007 draft; accessed 2026, §§2–4](https://docs.kernel.org/driver-api/driver-model/devres.html)).
-Automatic persistent-resource cleanup in Linux is therefore also a precedent;
-its device lifetime differs from the proposed compiled code-version lifetime.
-Linux BPF links already give supported attachments reference-counted ownership:
-final release invokes the link-specific cleanup and drops its program reference.
-`BPF_LINK_UPDATE` delegates replacement to supported link operations
+Linux BPF links give supported attachments reference-counted ownership and
+link-specific cleanup; `BPF_LINK_UPDATE` delegates to supported link operations
 ([Linux v6.12 source, 2024, `bpf_link_free` and `link_update`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/syscall.c)).
-Cgroup links replace their attached program without detaching/recreating the link
-([Linux v6.12 source, 2024, `cgroup_bpf_replace`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/cgroup.c)).
-TCP BPF also denies `setsockopt` to a congestion-control `release` callback to
-avoid resource allocation during retirement
-([Linux v6.12 source, 2024, `bpf_tcp_ca_get_func_proto`](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
-Lifetime-role restrictions at admission are therefore a precedent too.
+`struct_ops` link replacement requires matching operations types and a
+subsystem-provided update method; map destruction waits for RCU and RCU-tasks
+grace periods before freeing executable trampolines
+([Linux v6.12 source, 2024, `bpf_struct_ops_map_link_update`/`bpf_struct_ops_map_free`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/bpf_struct_ops.c)).
 Pins retain references independently of a loader's file descriptors
 ([Linux v6.12 source, 2024, `bpf_any_get`/`bpf_mklink`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/inode.c)).
-Thus scoped attachment cleanup and replacement are already available within BPF;
-these APIs do not discover every Linux registration or jointly migrate a
-subsystem's shared types and affected callers.
 Linux already supplies asynchronous drain primitives. `cancel_work_sync()`
 requires absence of racing enqueues for its post-return guarantee;
 `disable_work_sync()` also prevents queueing while disabled
@@ -411,19 +400,24 @@ requires absence of racing enqueues for its post-return guarantee;
 `timer_shutdown_sync()` drains a callback and prevents rearming, addressing a
 timer/workqueue cycle that ordinary synchronous timer deletion cannot close
 ([kernel documentation, accessed 2026](https://docs.kernel.org/driver-api/basics.html)).
-Cordis formalizes revertible effects and reactive dependencies for dynamic
-composition ([arXiv preprint, 2026; no conference venue asserted](https://arxiv.org/abs/2608.25512)).
-The candidate advance is **automatic lifetime management of implementation
-effects discovered from unchanged Linux register/unregister idioms**, retaining
-ownership after calls return and rebinding it across verified stateful replacement.
-This is version-lifetime management beyond transaction abort. Undo-call logging
-and revertible composition already have precedents; the ledger alone is not new.
+Cordis formalizes revertible effects and reactive dependencies. Its runtime
+automatically tracks context-mediated effects, but inverse correctness and
+coeffect commutativity are author obligations, unchecked by that runtime;
+external emissions lie outside its recovery boundary
+([arXiv preprint, 2026, §§5.1.1, 6.1; no conference venue asserted](https://arxiv.org/pdf/2608.25512)).
+The candidate advance is **automatic discovery and version-lifetime handling
+of persistent Linux effects**, integrated with admitted function/type replacement.
+Discovery from unchanged source, complete reference coverage and safe handoff
+under concurrent execution are the additional obligations. Undo logging,
+managed resources and grace-period retirement already have precedents.
 
 **Needs.** Sound discovery of registrations, object references, and asynchronous
 effects; ownership by code version; cancellation/drain before retirement;
-dependency-aware removal and atomic rebinding. Effects without a valid inverse
-must block removal or require a specified handoff. Teardown must preserve shared
-objects and resources belonging to other versions.
+dependency-aware removal and coordinated rebinding. Separate the resource's
+logical owner from the code version implementing its operations. Effects without
+a valid inverse need a specified handoff or must block removal. Reversal must
+preserve other versions' effects and state owned by surviving application objects;
+calling paired APIs in reverse order does not establish that property.
 Existing managed resources must retain their device lifetime across code updates,
 with release targets kept live or rebound. Discovering an existing cleanup must
 not register a second release of the same resource.
@@ -450,26 +444,32 @@ They distinguish entry cost from resource-use cost; they are not measurements
 of persistent effect rebinding or an estimate of eBPFOS ledger overhead.
 
 **Demonstration.** The [candidate inventory](../../experiments/m2-busybox-set/MILESTONE.md)
-includes `pipe_fasync` in both pipe ops tables. Use it as a concrete registration
-case: Linux's `O_ASYNC` pipe notifications deliver signals when input becomes
-available ([Linux man-pages, accessed 2026](https://man7.org/linux/man-pages/man7/pipe.7.html)).
-After admitting the complete implementation, exercise registration/removal,
-pending notification, blocked waits, and application exit during switching.
-Distinguish application-owned subscriptions that survive a version switch from
-version-owned registrations that must retire. Force failure at
-preparation/migration/publication stages and confirm the
-old service remains usable. Repeated cycles must return live registration and
-allocation counts to the appropriate baseline. A timer/notifier absent from the
-pipe closure belongs in a separate closure test, not a fabricated pipe result.
-Where a genuine timer/work cycle exists, race rearming against retirement and
-abort. Require no retired callback after release and preserved pending work after
+includes `pipe_fasync`. Linux's `O_ASYNC` pipe notifications deliver signals when
+input becomes available ([Linux man-pages, accessed 2026](https://man7.org/linux/man-pages/man7/pipe.7.html)).
+In Linux v6.12, `pipe_fasync` uses `fasync_helper` to update reader/writer lists;
+`fasync_insert_entry` records a file and descriptor, while `kill_fasync` sends
+signals through the file owner
+([Linux source, 2024, `pipe_fasync`](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c),
+[`fasync_insert_entry`/`kill_fasync`](https://github.com/torvalds/linux/blob/v6.12/fs/fcntl.c)).
+This tests persistent application state, rather than establishing a separate
+version-owned callback registration. Preserve subscriptions across replacement;
+remove them on source-defined disable/close, without double cleanup. After
+complete closure admission, race these operations, pending notifications,
+blocked waits and application exit against switching and failed preparation,
+migration or publication. Check source notification semantics, surviving file
+state and eventual allocation/reference counts in the separate native oracle.
+Pipes may therefore supply useful lifetime coverage without justifying teardown
+as an independent paper headline.
+Test timer/work cycles only where the admitted closure contains them, racing
+rearming against retirement and abort. Require no retired callback after release
+and preserved pending work after
 handoff. Compare source cleanup with generated version cleanup under the same
 race; the result must demonstrate automatic lifetime handling, not invention of
 Linux's existing drain primitive.
-Use a separate native Linux BPF-link attach/update/final-release run as a scoped
-lifetime control. Report retained pins/references separately from retired effects;
-loader exit alone is not evidence of complete teardown. The eBPFOS test must
-cover the subsystem's discovered effects, not only a supported hook attachment.
+Use separate native BPF-link attach/update/final-release runs as lifetime controls,
+including a supported `struct_ops` update. Account for retained pins/references;
+loader exit alone does not establish teardown. Only actual version-owned effects
+inside an admitted closure support the stronger complete-teardown claim.
 
 ## 4. Static least write privilege per function
 
