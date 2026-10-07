@@ -220,11 +220,48 @@ demonstrably closed inside single cohort callers. `do_open_execat` /
 must therefore bind the descriptor and the `struct file` together rather than
 relying on caller identity.
 
+## 6. Ops tables (`const struct *_operations`)
+
+The registered object is a `const struct *_operations` in `.rodata`. There is no
+register/unregister function for most of these: the **registration is the store**
+of the table address into a persistent object's ops pointer, and the **inverse is
+the store of the replaced pointer plus the release of the old one** (usually
+`fops_put`, or the destruction of the object that owns the pointer). A table
+whose pointer is never restored before the owning object dies is reverted by
+object lifetime, not by a store.
+
+| register (store) | cohort roots / sites | closure roots / sites | inverse | storage (BTF offset) | inverse in closure | revert |
+| --- | --- | --- | --- | --- | --- | --- |
+| `do_dentry_open` (`fs/open.c:901` `&empty_fops`, `:918` `fops_get(inode->i_fop)`) | 1 / 2 | 1 / 2 | `fops_put` / `__fput` | `struct file.f_op` (8) | in closure | restore or file release |
+| `chrdev_open` (`fs/char_dev.c:409`, `replace_fops`) | 1 / 1 | 1 / 1 | `fops_put` inside `replace_fops` (`include/linux/fs.h:2358-2363`) then `__fput` | `struct file.f_op` (8) | in closure | the replaced pointer is dropped at the same site |
+| `memory_open` (`drivers/char/mem.c:736`) | 1 / 1 | 1 / 1 | `__fput` | `struct file.f_op` (8) | in closure | file release |
+| `file_init_path` / `init_file` (`fs/file_table.c:379` / `:211`) | 2 / 2 | 2 / 2 | `__fput` | `struct file.f_op` (8) | in closure | file release |
+| `__tty_hangup` (`drivers/tty/tty_io.c:612`, `&hung_up_tty_fops`) | 1 / 1 | 1 / 1 | none in closure | `struct file.f_op` (8) | — | **not reverted**; the file keeps `hung_up_tty_fops` until release |
+| `inode_init_always_gfp` (`fs/inode.c:239-240`) | 1 / 2 | 1 / 2 | `destroy_inode` -> `free_inode_nonrcu` | `struct inode.i_op` (16), `.i_fop` (304) | in closure | object lifetime |
+| `shmem_get_inode` (`mm/shmem.c:3110-3125`), `shmem_symlink` (`:4113-4121`) | 2 / 8 | 2 / 8 | `destroy_inode` | `i_op` (16), `i_fop` (304) | in closure | object lifetime |
+| `proc_pid_instantiate` / `proc_pident_instantiate` / `proc_pid_make_inode` (`fs/proc/base.c:3472-3473`, `:2683-2685`, `:1948`) | 3 / 4 | 3 / 4 | `destroy_inode` | `i_op` (16), `i_fop` (304) | in closure | object lifetime |
+| `create_pipe_files` (`fs/pipe.c:903`) | 1 / 1 | 1 / 1 | `free_inode_nonrcu` | `inode.i_fop` (304) | in closure | object lifetime |
+| `ramfs_get_inode` / `kernfs_get_inode` / `simple_fill_super` / 32 further closure stores | 0 / 0 | 35 / 35 (`i_op`), 32 / 32 (`i_fop`) | `destroy_inode` | `i_op` (16), `i_fop` (304) | in closure | object lifetime |
+| `alloc_super` (`fs/super.c:375`) + 10 `*_fill_super` | 0 / 0 | 11 / 11 | `deactivate_locked_super` | `struct super_block.s_op` (48) | in closure | object lifetime |
+| `shmem_get_inode` / `shmem_symlink` (`mm/shmem.c:3114`, `:4117`) | 2 / 2 | 2 / 2 | inode release | `struct address_space.a_ops` (96) | in closure | object lifetime |
+| `alloc_tty_struct` (`drivers/tty/tty_io.c:3129`) | 0 / 0 | 1 / 1 | `release_tty` | `struct tty_struct.ops` (32) | in closure | object lifetime |
+| `__d_alloc` (`include/linux/lockref.h:45`, misattributed in the census) | 1 / 1 | 1 / 1 | dentry flags | `struct dentry.d_op` (96) | — | `d_set_d_op` sets flags; clear path only in `__dentry_kill` |
+
+Totals by pointer: `file.f_op` 6 cohort / 7 closure stores; `inode.i_op` 9 / 44;
+`inode.i_fop` 9 / 41; `super_block.s_op` 0 / 11; `address_space.a_ops` 2 / 5;
+`tty_struct.ops` 0 / 1. In the cohort roots the five `f_op` installs
+(`do_dentry_open`, `chrdev_open`, `memory_open`, `file_init_path`,
+`init_file`) are all reverted by `__fput`/`__fops_put` on the same `struct file`
+when it is released, so the ledger record can be keyed on the file. The
+`inode.i_op`/`i_fop` installs have no store-level inverse at all: the pointer
+stays until `destroy_inode`; the record is an object-lifetime effect.
+`__tty_hangup`'s store is the one ops-table registration in the cohort with no
+inverse anywhere in the closure.
+
+
 ## Not yet catalogued
 
-Collected but not yet written into tables: ops-table (`f_op`, `i_op`,
-`i_fop`, `s_op`, `a_ops`, `d_op`, `tty_ops`) install sites, inlined callback
-stores, irq_work, notifiers,
+Collected but not yet written into tables: inlined callback stores, irq_work, notifiers,
 IRQ handlers, sysfs/kernfs/kobject, device/class/bus/driver, procfs/debugfs,
 rbtree/maple/xarray/list_lru/dcache, percpu_counter, rhashtable, idr/ida.
 Appendix A records the measured pairs and reachability for those families so the
