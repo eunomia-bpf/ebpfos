@@ -2172,6 +2172,90 @@
         "reported_identity": "7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct 3 23:25:12 UTC 2026",
         "note": "Separate native/BPF four-vCPU producer execution; exact object stock-admitted again on canonical four-vCPU image. Historical execution image hash was not recorded; no current file hash is substituted."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "ns_to_timespec64",
+        "set_normalized_timespec64",
+        "timespec64_add_safe"
+      ],
+      "admitted_source_functions": [
+        "ns_to_timespec64",
+        "set_normalized_timespec64",
+        "timespec64_add_safe"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "set_normalized_timespec64",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [
+        "ns_to_timespec64",
+        "timespec64_add_safe"
+      ],
+      "scope": "private normalized/saturating by-value arithmetic and aggregate results; shared authority/context unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "timespec64_add_safe",
+        "ns_to_timespec64",
+        "set_normalized_timespec64"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "safe-add",
+        "signed-nanoseconds"
+      ],
+      "paired_cases_per_fixture_group": {
+        "safe-add": 512,
+        "signed-nanoseconds": 512
+      },
+      "source_evidence": "results/u-timespec-arithmetic-closures-20261007.tar.gz",
+      "producer_revision": "0e10a5b3",
+      "object_sha256": "7cbe477837be71cd61d23cb1084f1450b003bb301b1fc75cecd0f46631748a2c",
+      "canonical_admission_evidence": "results/m2-inline-source-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-inline-source-round-20261007/canonical-load",
+      "source_replay": {
+        "canonical-source": {
+          "byte_identical": true,
+          "sha256": "32a1004c8780498bf503f190c8bd8c9ec73bb68855ffafac550a78fe6cec4fde"
+        },
+        "btf-types": {
+          "byte_identical": true,
+          "sha256": "e1fc1df38bb3e08dc4942d13212883dbb2b3d359dcc212fa6c850dc6fa33528c"
+        },
+        "write-records": {
+          "byte_identical": true,
+          "sha256": "7fc64677f9d205b10d02753b6d853ace124cb6316225c1ec7d664dd0fbe00e32"
+        },
+        "driver": {
+          "byte_identical": true,
+          "sha256": "1d550d2d3198f9aab2d6daeeeca2312f59606498a4afa8d6a825ceb6df995199"
+        },
+        "final-ir": {
+          "byte_identical": true,
+          "sha256": "07c58aac6831fcf48a13ec0dcd4629d3246b854dc9d3b78da7630898103c33a4"
+        },
+        "bpf-object": {
+          "byte_identical": true,
+          "sha256": "7cbe477837be71cd61d23cb1084f1450b003bb301b1fc75cecd0f46631748a2c"
+        }
+      },
+      "numeric_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "independent_integer_oracle": true,
+        "reported_words_per_case": 18,
+        "cases_per_input_mode": 512,
+        "scope": "Every reported result/flag/storage/input word. Positive normalized saturating addition and signed nanosecond conversion, including S64_MIN/MAX. Guards are reported scalar outputs, not independent volatile memory snapshots. Bounded private caller evidence; no general shared-field range, concurrency or switching proof."
+      },
+      "root_accounting": "Original source roots ordinarily inlined into their verified fixture owner after canonical-source and exact compiler/object replay. Instruction scopes alone are insufficient.",
+      "execution_verifier": {
+        "kernel_commit": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
+      }
     }
   ]
 }

@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 75/21,462 configured-image function symbols (0.3495% established; 39 end-state closure admission results supplied).** This is an evidence lower bound, not 21,387 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 77/21,462 configured-image function symbols (0.3588% established; 40 end-state closure admission results supplied).** This is an evidence lower bound, not 21,385 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-static-field-correction-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-inline-source-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md), [partition diagnostic](PARTITION.md), [known-target census](CALL-TARGETS.md), [MC assembly census](ASSEMBLY-CALLS.md) and [file-assembly frontier](FILE-ASSEMBLY.md) retain their measured scopes. Matching assembly bytes and known target symbols alone earn no admission credit. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -42,9 +42,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 495 |
 | closure_reaches_unavailable_body | 13714 |
-| closed_direct_graph_unverified | 5854 |
+| closed_direct_graph_unverified | 5852 |
 | closure_reaches_unresolved_indirect_call | 1324 |
-| closed_direct_graph_admitted | 75 |
+| closed_direct_graph_admitted | 77 |
 
 ## Completed source closure pilots
 
@@ -99,6 +99,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `minmax_running_min`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `minmax_subwin_update`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `nonseekable_open`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `ns_to_timespec64`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `page_address_in_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `pidfs_prepare_pid`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `rb_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -115,6 +116,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `shmem_file_open`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `stream_open`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `time64_to_tm`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `timespec64_add_safe`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `too_many_pipe_buffers_hard`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `too_many_pipe_buffers_soft`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `tracefs_d_revalidate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -124,7 +126,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `vma_set_page_prot`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `vma_wants_writenotify`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 
-Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.
+Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. A measured root that is entirely inlined additionally requires replay of the original canonical extraction and recorded compiler chain through the exact admitted object; inline scope rows alone cannot qualify it. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.
 
 ## Executed diagnostics outside the confirmed headline
 
@@ -142,7 +144,7 @@ Diagnostic rows with the same shared_case_group use the same paired inputs and m
 
 ## Source-selection compiler failures
 
-These composed attempts stop before BPF code generation, stock admission and KVM execution. Count selections, not each selected root or unsupported instruction as an independent failure. They supply no admissions or paired cases and do not enter the fixture load-control count. [Records](closure-compilation-attempts.json) retain source projection checks, command return codes and diagnostic clusters.
+These composed attempts stop during compilation, before stock admission and BPF KVM execution. Their compiler substage distinguishes MC lowering from BPF aggregate-ABI code generation. Count selections, not each selected root or unsupported instruction as an independent failure. They supply no admissions or paired cases and do not enter the fixture load-control count. [Records](closure-compilation-attempts.json) retain source projection checks, command return codes and diagnostic clusters.
 
 | Recorded selection / source group | First stage / diagnosis | Obligations in this attempt | Evidence |
 | --- | --- | --- | --- |
@@ -150,6 +152,7 @@ These composed attempts stop before BPF code generation, stock admission and KVM
 | User-memory original-source group with intrinsic-loop diagnostic: `_copy_from_user`, `check_zeroed_user` | compile/mc_lowering/unsupported_inline_assembly | runtime_user_address_limit: 2, user_access_state: 5, speculation_barrier: 1, faulting_user_load: 2, user_pointer_clipping: 1, user_copy_alternative_and_fixup: 1; machine dependencies: rep_movs_alternative; complete machine closure unresolved | `results/v-user-memory-loops-closure-20261007.tar.gz` |
 | RCU source group with section interpretation before MC: `bpf_rcu_read_lock`, `get_task_cred`, `bpf_rcu_read_unlock` | compile/mc_lowering/unsupported_inline_assembly | current_cpu_preemption_counter: 4, scheduler_thunk_call: 2, trap: 1; machine dependencies: preempt_schedule_thunk; complete machine closure unresolved | `results/m2-user-memory-stage-review-20261007/v-rcu-section-closure-20261007` |
 | User-memory source group with section interpretation and unsigned pointer clamp before MC: `_copy_from_user`, `check_zeroed_user` | compile/mc_lowering/unsupported_inline_assembly | runtime_user_address_limit: 2, user_access_state: 5, speculation_barrier: 1, faulting_user_load: 2, user_copy_alternative_and_fixup: 1; machine dependencies: rep_movs_alternative; complete machine closure unresolved | `results/m2-user-memory-stage-review-20261007/v-user-memory-clamp-closure-20261007` |
+| time arithmetic without register-result inlining: `ns_to_timespec64`, `set_normalized_timespec64`, `timespec64_add_safe` | compile/bpf_codegen/aggregate_return_abi_unsupported | aggregate returns are not supported; only small returns supported | `results/u-timespec-arithmetic-closures-20261007.tar.gz` |
 
 A selected C-level IR graph is not a complete closure when calls remain inside assembly. RCU exposes two scheduler-thunk edges; user-memory exposes the alternative copy callee and fault fixups. Historical attempts remain separate from retries. [RCU first attempt](RCU-COMPILATION.md) and [user-memory/retry review](USER-MEMORY-COMPILATION.md) preserve the actual pass order and limits: intrinsic-loop native code generation after a failed MC attempt is not BPF admission. No unsupported instruction is discarded based on an expected fixture counter or valid-only input, and no native wrapper supplies closure credit.
 
@@ -178,6 +181,7 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `bitmap_from_arr32 + bitmap_to_arr32 + __bitmap_complement (default-control)` | load/rounded_tail_index_range_lost | One composed private mixed-width conversion program; original narrow tail or discarded signed-index prototype. Native 1024 cases, zero BPF cases. Successful widened unsigned count is a separate object/context selection.; `R1 unbounded memory access, make sure to bounds check any such access` | `results/u-bitmap-array-closures-20261007.tar.gz` |
 | `bitmap_from_arr32 + bitmap_to_arr32 + __bitmap_complement (signed-control)` | load/rounded_tail_index_range_lost | One composed private mixed-width conversion program; original narrow tail or discarded signed-index prototype. Native 1024 cases, zero BPF cases. Successful widened unsigned count is a separate object/context selection.; `math between map_value pointer and register with unbounded min value is not allowed` | `results/u-bitmap-array-closures-20261007.tar.gz` |
 | `memory_read_from_buffer (variable available window)` | load/copy_cursor_remaining_extent_relation_lost | Earlier composed private ChaCha/copy caller with available=(seed>>3)&63. Native 1024 cases, zero BPF cases; successful constant-window caller is a different context and not a general repair of this rejection.; `invalid access to map value, value_size=264 off=264 size=1` | `results/u-byte-read-closures-20261007.tar.gz` |
+| `time arithmetic (map-backed operands)` | load/normalized_nanosecond_reload_range_lost | Original normalization loop remains; stack arithmetic success is a different caller context, not general shared-field range handling.; `BPF program is too large. Processed 1000001 insn` | `results/u-timespec-arithmetic-closures-20261007.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 
@@ -195,7 +199,6 @@ Search covers every configured image function, including bodies outside the Busy
 | `pcpu_chunk_populated` | `__bitmap_set`, `pcpu_chunk_populated` | 1 | kernel_field_write, kernel_global_write; missing `pcpu_chunk_populated` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `rb_validate_buffer` | `rb_event_length`, `rb_validate_buffer` | 1 | loop_no_static_bound, reference_count; missing `rb_validate_buffer` and its caller-context/compiled-link proof | load/record_cursor_alignment in private 64-byte record tail; cursor alignment unresolved |
 | `sparse_init_subsection_map` | `__bitmap_set`, `sparse_init_subsection_map` | 1 | loop_no_static_bound, pointer_traversal_candidate; missing `sparse_init_subsection_map` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
-| `timespec64_add_safe` | `set_normalized_timespec64`, `timespec64_add_safe` | 1 | kernel_field_write, loop_no_static_bound; missing `timespec64_add_safe` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `vrm_stat_account` | `vm_stat_account`, `vrm_stat_account` | 1 | kernel_field_write, per_cpu; missing `vrm_stat_account` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `bpf_ktime_get_coarse_ns` | `bpf_ktime_get_coarse_ns`, `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 2 | kernel_field_write, loop_no_static_bound; missing `bpf_ktime_get_coarse_ns, ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `tk_set_wall_to_mono` | `set_normalized_timespec64`, `tk_set_wall_to_mono` | 1 | kernel_field_write, kernel_global_write, loop_no_static_bound; missing `tk_set_wall_to_mono` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |

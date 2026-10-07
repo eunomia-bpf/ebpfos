@@ -548,6 +548,21 @@
         }
       ],
       "section_pipeline_change": "Section interpretation then generic unsigned pointer clamp; one clamp lowers, eleven sites remain. Intrinsic loops remain a separate diagnostic after the MC failure."
+    },
+    {
+      "selection": "time arithmetic without register-result inlining",
+      "functions": [
+        "ns_to_timespec64",
+        "set_normalized_timespec64",
+        "timespec64_add_safe"
+      ],
+      "first_failure_stage": "compile",
+      "compiler_substage": "bpf_codegen",
+      "diagnosis": "aggregate_return_abi_unsupported",
+      "detail": "aggregate returns are not supported; only small returns supported",
+      "source_evidence": "results/u-timespec-arithmetic-closures-20261007.tar.gz",
+      "evidence_member": "results/u-timespec-arithmetic-closures-20261007/baseline-codegen.log",
+      "scope": "Same stack caller with ordinary aggregate-call inlining disabled. No BPF load or execution; compiler failures remain separate from verifier outcomes."
     }
   ]
 }

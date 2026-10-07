@@ -57,6 +57,14 @@ def crosscheck(record, outcome):
             'reason': 'structural family association, not a causal proof'}
 
 
+def compiler_obligations(row):
+    if row['compiler_substage']!='mc_lowering':
+        return row['detail']
+    return (', '.join(k+': '+str(v) for k,v in row['unsupported_site_clusters'].items())+
+            '; machine dependencies: '+', '.join(row['native_machine_dependencies'])+
+            '; complete machine closure unresolved')
+
+
 def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None, controls=(), diagnostics=(), compilation_attempts=()):
     from closure_analysis import analyze, conditional_greedy
     by_name = {r['function']: r for r in census['functions']}
@@ -136,7 +144,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
         *[f"| {name} | {count} |" for name, count in measured['configured_first_structural_barrier'].items()], '',
         '## Completed source closure pilots', '',
         *[f"- `{name}`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions." for name in measured['qualified_functions']], '',
-        'Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.', '',
+        'Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. A measured root that is entirely inlined additionally requires replay of the original canonical extraction and recorded compiler chain through the exact admitted object; inline scope rows alone cannot qualify it. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.', '',
         *(['## Executed diagnostics outside the confirmed headline', '',
            'These results remain visible without entering the admitted-function set or conditional idiom coverage. Ordinary inlining is part of the design; the current body-evidence join cannot qualify a source root supported only by inline debug scopes. This is an accounting limitation, not a stock-verifier rejection or permission to infer an omitted source body. [Records](closure-diagnostics.json) retain the exact scope and reason.', '',
            '| Source root | Paired cases / differences | Why uncredited | Evidence |',
@@ -144,10 +152,10 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
            *[f"| `{r['function']}` | {r['paired_cases']} / {r['differences']} | {r['reason']} | `{r['source_evidence']}` |" for r in diagnostics], '',
            *(['Diagnostic rows with the same shared_case_group use the same paired inputs and must not be summed as separate cases. The two wait/swait constructor rows share one 1,024-case fixture selection. Previous tree diagnostics remain in the ledger history.', ''] if any(r.get('shared_case_group') for r in diagnostics) else [])] if diagnostics else []),
         *(['## Source-selection compiler failures', '',
-           'These composed attempts stop before BPF code generation, stock admission and KVM execution. Count selections, not each selected root or unsupported instruction as an independent failure. They supply no admissions or paired cases and do not enter the fixture load-control count. [Records](closure-compilation-attempts.json) retain source projection checks, command return codes and diagnostic clusters.', '',
+           'These composed attempts stop during compilation, before stock admission and BPF KVM execution. Their compiler substage distinguishes MC lowering from BPF aggregate-ABI code generation. Count selections, not each selected root or unsupported instruction as an independent failure. They supply no admissions or paired cases and do not enter the fixture load-control count. [Records](closure-compilation-attempts.json) retain source projection checks, command return codes and diagnostic clusters.', '',
            '| Recorded selection / source group | First stage / diagnosis | Obligations in this attempt | Evidence |',
            '| --- | --- | --- | --- |',
-           *[f"| {r['selection']}: {', '.join('`'+n+'`' for n in r['functions'])} | {r['first_failure_stage']}/{r['compiler_substage']}/{r['diagnosis']} | {', '.join(k+': '+str(v) for k,v in r['unsupported_site_clusters'].items())}; machine dependencies: {', '.join(r['native_machine_dependencies'])}; complete machine closure unresolved | `{r['source_evidence']}` |" for r in compilation_attempts], '',
+           *[f"| {r['selection']}: {', '.join('`'+n+'`' for n in r['functions'])} | {r['first_failure_stage']}/{r['compiler_substage']}/{r['diagnosis']} | {compiler_obligations(r)} | `{r['source_evidence']}` |" for r in compilation_attempts], '',
            'A selected C-level IR graph is not a complete closure when calls remain inside assembly. RCU exposes two scheduler-thunk edges; user-memory exposes the alternative copy callee and fault fixups. Historical attempts remain separate from retries. [RCU first attempt](RCU-COMPILATION.md) and [user-memory/retry review](USER-MEMORY-COMPILATION.md) preserve the actual pass order and limits: intrinsic-loop native code generation after a failed MC attempt is not BPF admission. No unsupported instruction is discarded based on an expected fixture counter or valid-only input, and no native wrapper supplies closure credit.', ''] if compilation_attempts else []),
         '## Rejected fixture contexts', '',
         'These are current-pin source tests on the separately identified stock-verifier execution image. Count contexts, not additional rejected kernel functions: a different context of the same root may pass. These records neither reduce a confirmed private-context admission nor establish a generally handled idiom. Exact diagnoses and image identities are in [closure-controls.json](closure-controls.json).', '',

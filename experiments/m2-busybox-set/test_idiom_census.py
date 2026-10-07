@@ -22,6 +22,14 @@ def measured(nodes, roots, outcomes=None):
 
 
 class ConfiguredDeficits(unittest.TestCase):
+    def test_codegen_failure_does_not_invent_mc_machine_dependencies(self):
+        row={'compiler_substage':'bpf_codegen','detail':'aggregate returns are not supported'}
+        self.assertEqual(census.compiler_obligations(row),row['detail'])
+        row={'compiler_substage':'mc_lowering','unsupported_site_clusters':{'current_cpu_storage':4},
+             'native_machine_dependencies':['preempt_schedule_thunk']}
+        self.assertIn('current_cpu_storage: 4',census.compiler_obligations(row))
+        self.assertIn('preempt_schedule_thunk',census.compiler_obligations(row))
+
     def test_untraced_callers_and_callee_idioms_are_included(self):
         nodes=[node('caller',['leaf']),node('leaf',ids=['kernel_field_write'])]
         graph={n['function']:n for n in nodes}

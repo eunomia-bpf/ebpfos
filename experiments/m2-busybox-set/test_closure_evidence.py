@@ -49,6 +49,24 @@ class Evidence(unittest.TestCase):
             join(SOURCE,'caller\tcallee\tkind\nentry\t\tdefinition\n',
                  {'entry':['entry']},LOG,LOG,SUMMARY,inline)
 
+    def test_replayed_inlined_roots_require_complete_source_and_verified_owner(self):
+        final='caller\tcallee\tkind\nentry\t\tdefinition\n'
+        inline=[{'containing_function':'entry','inlined_source':name,'instructions':'2'}
+                for name in ['root','leaf']]
+        result=join(SOURCE,final,{'entry':['entry']},LOG,LOG,SUMMARY,inline,
+                    replayed_source=['root','leaf'])
+        self.assertEqual(result[0]['admitted_source_functions'],['leaf','root'])
+        self.assertEqual(result[0]['inlined_source_functions'],['leaf','root'])
+        for replay in [['root'],['root','leaf','other']]:
+            with self.assertRaisesRegex(ValueError,'replay'):
+                join(SOURCE,final,{'entry':['entry']},LOG,LOG,SUMMARY,inline,
+                     replayed_source=replay)
+        for rows in [inline[:1],[{**inline[0],'instructions':'0'},inline[1]],
+                     [{**r,'containing_function':'unreachable'} for r in inline]]:
+            with self.assertRaisesRegex(ValueError,'absent'):
+                join(SOURCE,final,{'entry':['entry']},LOG,LOG,SUMMARY,rows,
+                     replayed_source=['root','leaf'])
+
     def test_source_body_presence_is_required_not_probe_load(self):
         with self.assertRaisesRegex(ValueError,'absent'):
             join(SOURCE,FINAL,{'entry':['entry']},LOG,LOG,SUMMARY)

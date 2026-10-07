@@ -55,9 +55,15 @@ def archived_inputs(path,names,anchor):
 
 
 def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inlined=(),
-         markers=('V_CPUS=4','V_CLOSURE_RC=0')):
+         markers=('V_CPUS=4','V_CLOSURE_RC=0'),replayed_source=()):
+    # A caller may supply this set only after replaying the original canonical
+    # extraction and recorded compiler chain through the exact loaded object.
+    # Debug-scope rows alone still cannot qualify an omitted/probe-only root.
     source,source_edges=graph(source_graph)
     final,final_edges=graph(final_graph)
+    replayed_source=set(replayed_source)
+    if replayed_source and replayed_source!=source:
+        raise ValueError('inlining replay omits or adds a source closure body')
     roots=set(summary['functions'])
     tested=summary.get('tested_functions',summary['functions'])
     if not tested or len(set(tested))!=len(tested) or not set(tested)<=roots:
@@ -99,7 +105,7 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inl
         embedded={r['inlined_source'] for r in inlined
                   if r['containing_function'] in members & set(verified)
                   and int(r['instructions'])>0}
-        if not roots<=present:
+        if not roots<=present | (embedded & replayed_source):
             raise ValueError('measured source root absent from verified program')
         present |= source & embedded
         if present!=source or not members<=set(verified):

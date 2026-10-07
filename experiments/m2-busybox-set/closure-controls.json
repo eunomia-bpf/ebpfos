@@ -306,6 +306,24 @@
       "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
       "native_cases": 1024,
       "bpf_cases": 0
+    },
+    {
+      "function": "time arithmetic (map-backed operands)",
+      "functions": [
+        "ns_to_timespec64",
+        "set_normalized_timespec64",
+        "timespec64_add_safe"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "normalized_nanosecond_reload_range_lost",
+      "detail": "BPF program is too large. Processed 1000001 insn",
+      "verifier_statistics": "processed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 10012 peak_states 10012",
+      "source_evidence": "results/u-timespec-arithmetic-closures-20261007.tar.gz",
+      "evidence_member": "results/u-timespec-arithmetic-closures-20261007/map-operands-control",
+      "object_sha256": "5005941dfec40da96d294d2c6f9d4d2510e330b1c743fe3702ed9cc578fb2037",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "scope": "Original normalization loop remains; stack arithmetic success is a different caller context, not general shared-field range handling."
     }
   ]
 }
