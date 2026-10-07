@@ -28,6 +28,13 @@ unchanged Linux remains the experiment to perform.
   layout. Incompatible layouts of the same type cannot coexist per tenant under
   the present design. Distinct variant-private type identities would require an
   explicit extension and a safe boundary for shared objects.
+- **Direct calls require a coordinated publication.** Exposing new callees
+  before draining old callers permits mixed-version calls; an entry-pointer
+  store cannot publish every direct call, callback, and layout atomically.
+  The [switching protocol](../idioms/component-switching.md) closes affected
+  admission, drains old execution, then publishes the complete graph. Abort
+  before commit restores old state; switching back after commit is a new update
+  that must preserve work completed since commit.
 - **Specialization needs a compiler, not just switchability.** Partial evaluation,
   aggregate relayout, and fused-path generation need generic LLVM transformations
   and semantic validation. The baseline compiler preserves source layouts;
@@ -101,6 +108,14 @@ state transfers and trapping writes to synchronize old/new representations
 Linux's Live Update Orchestrator also preserves selected resources across a
 whole-kernel kexec through explicit handlers
 ([kernel documentation, accessed 2026](https://docs.kernel.org/core-api/liveupdate.html)).
+Proteus already proved type-safe, representation-consistent function/type
+updates in a C-like calculus, with one representation per named type
+([POPL 2005, §§1, 3–4](https://www.cl.cam.ac.uk/~pes20/update-popl-2005.pdf)).
+Ginseng generated C type transformers and combined static updateability analysis
+with runtime support ([PLDI 2006, §§3–5](https://www.cl.cam.ac.uk/~pes20/group_papers/ginseng.pdf)).
+Single-version type evolution and static updateability analysis are precedents,
+not inventions here; neither establishes arbitrary Linux-code safety or semantic
+state preservation.
 The proposed advance is their combination with automatic componentization of
 unmodified Linux and statically admitted replacements/migrations, with one typed
 epoch inside the continuing kernel. Updating existing Linux state is already
@@ -181,6 +196,15 @@ for all its users; per-application layouts require private types or an extension
 Fixed sizes, reader counts, and file flags are specialization assumptions only
 when their change is prevented by the application contract or triggers safe
 invalidation; profiling does not make them immutable.
+In particular, Linux permits capacity changes with `F_SETPIPE_SZ`
+([Linux man-pages, accessed 2026](https://man7.org/linux/man-pages/man2/F_GETPIPE_SZ.2const.html))
+and pipe packet-mode changes through `fcntl` since Linux 4.5
+([Linux man-pages, accessed 2026](https://man7.org/linux/man-pages/man2/pipe.2.html)).
+A compiler-generated branch can instead guard a request-value specialization
+and select a fully admitted generic eBPF path on mismatch. This preserves ordinary
+Linux behavior; it is not runtime checking as a substitute for static admission.
+Mutable shared-state assumptions also need synchronization/invalidation, not
+merely an entry-time test that can race a later change.
 
 **Benefit.** Fewer instructions, calls, and bytes per object. Tempo reported
 **2× application-level improvement** for its signal-heavy experiment, and **7×
@@ -196,8 +220,12 @@ copying dominated ([WBIA 2006, §5](https://www.cs.arizona.edu/~debray/Publicati
 This closer Linux precedent supports measuring workload time, not inferring
 benefit from fewer instructions.
 
-**Demonstration.** Specialize the pipe closure first for immutable creation-time
-properties supported by Linux, then for an explicit application contract.
+**Demonstration.** Start with a guarded specialization for a fixed transfer
+request size, such as 4 KiB, before relying on an explicit application contract.
+Mix other sizes into the workload and exercise capacity/packet-mode changes
+through the admitted exports; verify generic selection or synchronized
+invalidation without changing Linux's API behavior. Count guard hits/misses
+and include their cost.
 Attempt feature removal and fusion separately from a hot/cold field-layout
 transformation; keep capacity, poll, blocking, and error semantics unless the
 contract explicitly changes. Run BusyBox producer/consumer pipelines in the
@@ -233,10 +261,15 @@ objects and resources belonging to other versions.
 without stale callbacks, leaked timers, or reboot. Measure cleanup completeness
 and pause time; the cited sources supply no transferable eBPFOS speedup.
 
-**Demonstration.** Use actual pipe-closure effects found by analysis: for example,
-ops entries and asynchronous notification registrations if present in the chosen
-closure. Switch/remove during callback activity, blocked waits, and application
-exit. Force failure at preparation/migration/publication stages and confirm the
+**Demonstration.** The [candidate inventory](../../experiments/m2-busybox-set/MILESTONE.md)
+includes `pipe_fasync` in both pipe ops tables. Use it as a concrete registration
+case: Linux's `O_ASYNC` pipe notifications deliver signals when input becomes
+available ([Linux man-pages, accessed 2026](https://man7.org/linux/man-pages/man7/pipe.7.html)).
+After admitting the complete implementation, exercise registration/removal,
+pending notification, blocked waits, and application exit during switching.
+Distinguish application-owned subscriptions that survive a version switch from
+version-owned registrations that must retire. Force failure at
+preparation/migration/publication stages and confirm the
 old service remains usable. Repeated cycles must return live registration and
 allocation counts to the appropriate baseline. A timer/notifier absent from the
 pipe closure belongs in a separate closure test, not a fabricated pipe result.
@@ -383,6 +416,10 @@ verification results cannot blindly be reused after code changes.
 recover inlining, or split cold functions for smaller future updates. There is
 no cited speedup for this exact capability; optimization may instead increase
 load cost or text size.
+The current [partition diagnostic](../../experiments/m2-busybox-set/PARTITION.md)
+has 972 source groups and 63.24% cross-group calls among mapped ftrace-visible
+calls. That motivates measuring locality; omitted inlined/notrace calls prevent
+treating it as all-call frequency or a predicted optimization gain.
 
 **Demonstration.** Build the complete pipe closure in two legal groupings, one
 favoring a measured hot edge and one allowing a smaller cold-path update.
