@@ -88,6 +88,16 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
   (verified target, rebinding at a quiescent point, rollback). The 8-byte
   trampolines Linux emits for them are not compiled; their meaning is the
   binding.
+- **Calls through function pointers are compiled, not trusted.** A call
+  through field `f` of type `T` (an ops-table method, a stored callback) has
+  as target set every function stored into `T.f`: initializers, stores
+  found in the IR, and registrations recorded in the effect ledger. Every
+  target is verified against the BTF prototype of `T.f`. The call compiles
+  to a dispatch over that set, which is a bound direct call when the set has
+  one member; publishing a component that stores a new function into `T.f`
+  republishes the dispatch together with it. Pointers whose stored values
+  cannot be traced to a field are resolved by the same analysis on the
+  value flow, and a call whose target set is not closed is not admitted.
 - **Data stays where it is, in one memory, typed by BTF.** Code accesses
   objects through typed pointers; nothing is copied per call.
 - **Versions.** A type's version is the hash of its BTF layout. At any epoch,
