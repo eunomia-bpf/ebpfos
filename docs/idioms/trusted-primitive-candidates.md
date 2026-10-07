@@ -786,6 +786,13 @@ global property, rather than by a contract on a primitive:
   lock word is released, the sequence changes, the bit is cleared, the object
   is eventually free. A bound on the loop exists only in the kernel's
   concurrency argument, never in the loop's own SSA form.
+  The pilot lowering for exactly this shape is
+  [constant-loop-counts](constant-loop-counts.md): where ScalarEvolution
+  reports an exact, unpredicated constant backedge count (the `blake2s` SSSE3
+  table loop), the latch condition is replaced by a counter so the stock
+  verifier prunes the backedge, with no bound or semantic change. The 552
+  sites differ from that pilot in the other direction: ScalarEvolution reports
+  *no* constant maximum for them.
 * **`rcu_pointer_load_candidate`** — 119 sites across 51 cohort roots, each a
   `READ_ONCE` pointer load "in a function containing RCU evidence; region not
   proven": `READ_ONCE(head->next) == head` (`include/linux/list.h:404`),
