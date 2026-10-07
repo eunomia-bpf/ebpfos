@@ -131,6 +131,17 @@ changing capacity through a manual handler; its prototype lacked SMP support
 Bento replaced safe Rust filesystems inside Linux, draining calls and transferring
 filesystem-defined state ([FAST 2021, §3.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
 Neither pipe adaptation nor safe Linux subsystem replacement is new by itself.
+Current Linux LUO/KHO preserves selected resources across a full-kernel kexec
+using explicit preservation/retrieval handlers and a versioned serialization ABI;
+freeze failure invokes unfreeze callbacks
+([kernel documentation, accessed 2026](https://docs.kernel.org/core-api/liveupdate.html)).
+Memfd preservation retains specified properties and resets others
+([kernel documentation, accessed 2026](https://docs.kernel.org/mm/memfd_preservation.html));
+the live-update uAPI still gives no general compatibility guarantee across kernel
+versions ([kernel documentation, accessed 2026](https://docs.kernel.org/userspace-api/liveupdate.html)).
+A documented cross-kernel resource-handover mechanism is thus also a
+contemporary precedent. eBPFOS's proposed upgrade replaces a closure inside the
+continuing kernel and coordinates its live type users.
 
 Static updateability and generated type transformers also have precedents:
 Proteus proved representation consistency for function/type updates in a C-like
@@ -171,11 +182,13 @@ calls can span epochs only through migrated restart continuations.
 
 The [migration compiler](../../tools/componentizer/migrate/README.md) currently
 supports same-name/type/width byte-aligned copies, zeroed additions and retained
-field reorders; removal, rename, widening and bitfield changes remain unsupported.
+field reorders, with declared defaults for added full-width integers; arbitrary
+removal, rename, widening and bitfield changes remain unsupported.
 Zero may be invalid for a new lock or wait queue; copied pointer bytes do not
-repair relocated objects. Three [migration pilots](../idioms/component-switching.md)
+repair relocated objects. Published [migration pilots](../idioms/component-switching.md)
 report stock admission and separate four-vCPU native/eBPF checks for an addition,
-reverse projection and reorder, **768 cases each with zero differences**.
+reverse projection, reorder and declared integer defaults, **768 cases per caller
+with zero differences**.
 They establish private-allocation prerequisites, not live roots, aliases,
 accessor publication or concurrent switching. The partial
 [reader/address census](../../experiments/m2-busybox-set/PARTITION.md) cannot
@@ -1326,44 +1339,47 @@ cross-version migration, incompatible tenant layouts, or general fault recovery.
 
 At milestone one, use an eBPF driver that constructs objects through the
 closure's exports and reproduces BusyBox-relevant operations. Report this as a
-closure test. Actual BusyBox syscall execution through the eBPF kernel requires
-the minimal-kernel milestone; it must not be demonstrated by silently routing
-calls through native Linux. Native Linux runs separately as the semantic oracle.
+closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
+kernel; native Linux runs separately as the oracle.
+
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`11e60aa2`, reports **43/21,462 configured-image functions confirmed
-closure-complete** in caller-checked private fixture contexts, with no complete
-subsystem admission.
-These private contexts do not establish arbitrary callers, live-object ownership,
-concurrent publication or all-eBPF BusyBox execution. The same report records
-**zero complete subsystem admissions and no KVM switching result**. The earlier
-host-only bounded event model (`9fb7ac8b`) covers parked arrivals, partial rebinding,
-abort and reverse publication while assuming quiescence, typed continuations
-and stable parking storage; it adds no admitted functions or KVM switching result.
-The report uses saved matching BTF/IR and the recorded ELF denominator after
-the persistent `vmlinux` was replaced; it is not a fresh matching-image census.
-The by-value BTF containment census (`52be88ca`) includes arrays, unions and enclosing
-layouts, excluding pointer members. Known `wait_queue_head` type users expand
-**169 → 2,333**; this is a conservative update obligation, not actual edit impact,
-live-root discovery, write authority or a complete migration set.
-The declared-default prerequisite (`11e60aa2`) reports stock admission of private
-generated forward/round-trip migrations and **768 paired cases each, zero
-differences**, with forward state checked before mutation. Its native guest runs
-the generated algorithm, not a Linux subsystem oracle. This adds evidence for
-declared integer defaults; it establishes no complete source closure, concurrent
-switch, semantic cross-version migration or general recovery result.
+`d7c883b8`, reports **44/21,462 configured-image functions closure-complete** in
+checked private caller contexts, **zero complete subsystem admissions and no KVM
+switching result**. The added `page_address_in_vma` admission covers a private
+head-page/same-address context, not general tagged pointers or live MM lifetime.
+The census uses saved matching BTF/IR and a recorded ELF denominator after the
+persistent `vmlinux` changed; it is not a fresh matching-image census.
+The host-only bounded switching model (`9fb7ac8b`) assumes quiescence, typed
+continuations and stable parking storage. It supplies no KVM switching proof.
+
+The [declared-default migration prerequisite](../idioms/component-switching.md#declared-integer-defaults-migration-prerequisite-2026-10-07)
+(`11e60aa2`) reports stock admission of private generated forward/round-trip
+migrations and **768 paired cases each, zero differences**, with forward state
+checked before mutation. Its native guest runs the generated algorithm, not a
+Linux subsystem oracle. It establishes no live-root discovery, concurrent
+publication or semantic cross-version migration.
+
+The [partition census](../../experiments/m2-busybox-set/PARTITION.md) shows why
+complete accessor/reference coverage matters: by-value containment expands known
+`wait_queue_head` users **169 → 2,333**, a conservative update obligation rather
+than actual edit impact. The code-address census (`d7c883b8`) records **12,339
+initializer slots in 7,654 globals and 2,798 operand sites**; **334 store bases
+and 248 declared callback operands** remain unresolved. These are potential
+holders, not live registrations. Initializers may change, stack-held references
+need call draining, and ordinary loads, encoded addresses and bulk copies can
+leave targets unknown. Counting entries or ledger records does not establish
+complete residence/lifetime coverage, field authority or migration safety.
 
 The [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
-pipes: **3,066 names** including supplementary assembly dependencies, the
-smallest measured construction/lifecycle envelope. This includes **145 unavailable
-bodies, 423 functions with indirect calls and 1,343 assembly-bearing bodies**;
-these obligations overlap. The inventory is not an exact admitted closure.
-Scoped leaf admissions do not establish those leaves in pipe caller contexts.
-Resolve unavailable bodies, indirect targets, assembly and layout users before
-claiming complete admission; fixtures construct objects through admitted exports.
-The [indirect-target](../../experiments/m2-busybox-set/CALL-TARGETS.md) and
-[assembly](../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md) reports retain the
-unresolved obligations. A known target is a dependency fact, not proof of its
-context, authority or version binding.
+pipes: **3,066 names**, the smallest measured construction/lifecycle envelope,
+including supplementary assembly dependencies. Its **145 unavailable bodies,
+423 indirect-call functions and 1,343 assembly-bearing bodies** are overlapping
+obligations; this is not an exact admitted closure. Resolve the
+[indirect targets](../../experiments/m2-busybox-set/CALL-TARGETS.md),
+[assembly dependencies](../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md),
+layout users and caller contexts before claiming complete admission. Known
+targets and independently admitted leaves do not establish the complete
+subsystem's context, authority or version binding.
 
 For each executed experiment preserve real KVM output under `results/<run>/`,
 compiler/verifier identities, raw rejections, source revisions, and the full
