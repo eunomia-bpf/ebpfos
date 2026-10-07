@@ -1423,3 +1423,29 @@ algorithms, epochs, migration and KOperations remain. Recorded-result report
 scripts remain historical diagnostics; they generate no product code and
 supply no runtime native implementation. The twelve previously inventoried
 foreign dirty performance recipes remain untouched under AGENTS.md.
+
+Delivery: removed the twenty-line counter reader and its call. The remaining
+C/libbpf harness builds with `-Wall -Wextra -Werror`. Recreating the preceding
+six-body descriptor closure from its saved final bitcode gives the exact
+previous object hash `60d0b3176beca4c8068d045f2b600cff99c8ddb16b76d7e0a6d15a1857f46f97`.
+Before/after canonical four-vCPU KVM loads both admit all six source bodies,
+with 573 analyzed instructions under the unchanged 1,000,000 budget. This
+run loads but does not execute the fixture; its previous separate-oracle
+1,024-case execution remains in the descriptor pilot report. No new running
+claim accompanies the cleanup.
+
+ELF/program-set and closure-entrypoint host checks pass; the runtime
+transaction reference model passes 100,000 calls; all 149 current M2 host
+tests pass. Raw before/after serial logs, compiler logs and object/harness
+identities: `results/u-native-counter-removal-20261007.tar.gz` (20 files,
+byte-verified before deleting the expanded directory). Seven older completed
+U result directories are likewise compressed and verified. Two unused U
+kfifo diagnostic builds are deleted; the active kernel build stays.
+
+U remains 20 compiled/20 admitted/20 running (+0). M2's latest committed
+headline at verification remains 29/21,462; its working tree has the pending
+32-function join of the previously delivered descriptor pilot. That +3 is
+prior source-closure work, not this removal. Complete-subsystem/switching
+admissions remain zero; all-eBPF boot remains untested. No kernel change.
+The twelve foreign dirty performance recipes are still protected by the
+shared-checkout git rule; their removal is not claimed.

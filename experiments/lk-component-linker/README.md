@@ -7,6 +7,10 @@ drivers have been removed. Their documentation and measurements are
 The orphaned native-import/arena census and freplace/stub recipe are also
 removed, together with the IR-text member ABI checker. Saved native binding
 plugins and post-codegen ELF repairs are not supported compiler inputs.
+The retained admission harness no longer reads native-call counter maps.
+Its ordinary compiled-program loading and admitted BTF inspection remain.
+The removal's before/after canonical KVM load preserves all six descriptor
+pilot bodies: [inventory/result](../../docs/history/2026-10-06-transitional-removal.md#remaining-native-call-counter-reader--2026-10-07).
 
 Retained compiler implementation and host regressions are in
 [`tools/componentizer/component_link/`](../../tools/componentizer/component_link/README.md).

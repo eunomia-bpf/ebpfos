@@ -5,9 +5,9 @@
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
-- Latest cleanup deletes 19 arena/producer fixtures, launchers and suites;
-  reports archived; native image refresh uses upstream LLD/pahole.
-  Raw: `results/u-component-arena-removal-20261007.tar.gz`; producers 0/82.
+- Latest cleanup removes the remaining native-call counter reader; before/
+  after canonical four-vCPU loads keep all 6 descriptor bodies (573 insns).
+  Raw: `results/u-native-counter-removal-20261007.tar.gz`; producers 0/82.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
@@ -26,14 +26,14 @@
   loader records all six original bodies from actual admitted kernel BTF.
 - Separate four-vCPU execution bed `e5604910b` differs explicitly from
   canonical `2d3e88d9f`; source uses saved raw BTF. No kernel change.
-- ELF/entrypoint, runtime model and 149 M2 host tests pass.
-  Upstream BTF diagnostics: 3 passing controls, 2 explicit unsupported cases.
+- ELF/entrypoint, runtime model and 149 M2 host tests pass. Cleanup gain: 0.
+  Completed U logs compressed; two unused kfifo builds deleted.
 - Distinct U source pilots: compiled/admitted/running 17→20 (+3 each).
   Three controls repeated, not counted again. [Result](CLONE-WRITE-CLOSURES.md).
 - Raw: `results/u-dynptr-range-closures-20261007.tar.gz`; large artifacts in
   `.build/u-dynptr-range-closures/`. No broad rollout.
 - Private caller contexts only; shared authority, ownership transfer, SMP
-  synchronization and boot remain unproven. M2's latest headline: 29/21,462;
-  clone/query helpers await independent join. Subsystem/switching: 0.
+  synchronization and boot remain unproven. Committed M2 headline: 29/21,462;
+  pending descriptor join: 32. Subsystem/switching: 0.
 - Next: ownership/locking producers and complete compiled caller protocols.
   Remaining cleanup: 12 foreign dirty performance recipes preserved.
