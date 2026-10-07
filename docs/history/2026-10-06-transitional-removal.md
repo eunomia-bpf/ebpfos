@@ -1731,3 +1731,27 @@ that +3 is prior closure work, not this removal. Complete-subsystem and
 switching admissions stay zero and all-eBPF boot is untested. Twelve foreign
 dirty performance recipes and two variable-element generated-route consumers
 remain untouched under the shared-checkout rule; their removal is not claimed.
+
+
+## Remaining kfifo BPF object-rewrite recipes — 2026-10-07
+
+Inventory before removal:
+
+- `experiments/kfifo-source-closure/run-kvm.sh` — Removes BPF export sections and strips the compiled object before linking, and builds a mixed native/BPF comparison executable; delete this legacy guest recipe.
+- `experiments/kfifo-memcpy-lowering/run-stack-kvm.sh` — Removes BPF export sections and strips the object after codegen; delete this legacy guest recipe.
+- `experiments/kfifo-memcpy-lowering/run-inline-kvm.sh` — Removes BPF export sections after codegen and depends on an absent legacy loader helper; delete this recipe.
+- `experiments/kfifo-memcpy-lowering/run-roundtrip-kvm.sh` — Rewrites BPF export sections and restores a frozen loader; delete this recipe.
+- `experiments/kfifo-memcpy-lowering/run-persistent-kvm.sh` — Same BPF ELF rewrite and frozen-loader replay for persistent fixtures; delete this recipe.
+- `experiments/kfifo-memcpy-lowering/run-memmove-overlap-kvm.sh` — Same BPF ELF rewrite and frozen-loader replay for overlap fixtures; delete this recipe.
+- `experiments/kfifo-bsr-lowering/run-bpf-kvm.sh` — Restores a frozen native-import-capable loader for an old compiler replay; remove it, keeping the current C++ compiler diagnostic and independent oracle fixtures.
+- The associated `README.md` files in `kfifo-source-closure`, `kfifo-memcpy-lowering` and `kfifo-bsr-lowering` — Archive their current records unchanged; current descriptions distinguish retained compiler/host diagnostics from removed guest recipes.
+
+Keep `experiments/kfifo-source-closure/run.sh`, the current section/MC lifter,
+the C++ `expand_memcpy.cpp` pass and standalone host memory-copy differential
+fixture. Its host recipe will use installed LLVM18 instead of unavailable
+LLVM19. Native-only source-versus-lowered compiler oracle diagnostics remain
+separate diagnostics, with no component entry, native function substitution,
+object takeover or runtime fallback. Keep the source fixture C bodies, idiom
+passes, compiled linking/runtime algorithms, epochs/migration/rollback and
+KOperations. No object-repair producer or native adapter replaces the removed
+recipes. The fourteen inventoried foreign dirty cleanup regions remain untouched.
