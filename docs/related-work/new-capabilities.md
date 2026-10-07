@@ -84,9 +84,9 @@ The first layout experiment can change a shared representation globally or a
 view-private representation with proven access boundaries. Tenant variants score
 N=3/F=3 for the design's first two levels; shared-global interleaving remains F=1
 without its additional proof. View selection has strong precedents below.
-Instrumentation's F=5 covers bounded branch/occupancy recording in admitted
-contexts with justified telemetry authority; provenance and race diagnostics
-require broader mechanisms.
+Instrumentation's F=5 covers bounded branch/occupancy recording in admitted contexts
+with telemetry authority and entry-ordering obligations satisfied; it does not cover
+every function or diagnostic.
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
@@ -548,39 +548,63 @@ DTrace provided nonblocking probes with separate tracing storage and drop accoun
 Linux tracepoints already toggle runtime probes and use static keys/jump labels to
 avoid conditional branches in enabled checks
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/tracepoints.html)).
+Kprobes already supports observations within function bodies, not just existing hooks;
+it rejects blacklisted locations and does not find every inlined instance
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/kprobes.html)).
+DataCollider sampled kernel accesses using code/data breakpoints and value-change
+checks ([OSDI 2010](https://www.usenix.org/events/osdi10/tech/full_papers/Erickson.pdf)).
 Split Kernel selected hardened functions per process
 ([CCS 2014](https://research.ibm.com/publications/a-tale-of-two-kernels-towards-ending-kernel-hardening-wars-with-split-kernel));
 PartiSan mixed instrumented/plain variants
 ([RAID 2018](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
-The proposed delta is **admitted Linux implementation variants with the same authority,
-state and retirement contracts**. On-demand diagnostics are already possible.
+The proposed delta is **regenerated, admitted Linux implementation variants with fixed
+authority, state and retirement contracts**, including affected inlined bodies.
+On-demand internal observations are already possible; “any function” is a coverage
+target subject to admission and instrumentation-context requirements.
 
-**Needs.** Generic instrumentation, justified telemetry authority, admitted nonrecursive
-callee closure and context-valid bounded buffers/overflow. No sleeping introduced into
-non-sleepable entries. Histories need allocation/copy/release coverage and metadata
-retention; KMSAN warns that uninstrumented boundaries can leave incorrect shadow/origin metadata
+**Needs.** Generic instrumentation, fixed original-function rights, an admitted
+nonrecursive telemetry closure and bounded buffers. Logging cannot grant a replacement
+extra field writes; prove telemetry authority/delegation separately. Preserve entry
+ordering: Linux prohibits ordinary instrumentation outside marked ranges before RCU
+starts watching or after it stops
+([Linux 6.12 entry guide, 2024](https://docs.kernel.org/6.12/core-api/entry.html)).
+No sleeping in non-sleepable entries. BPF ringbuf reservation can fail in NMI because
+its lock is unavailable even with free space; committed later records wait behind an
+unfinished earlier reservation
+([Linux 6.12 ringbuf guide, 2024](https://docs.kernel.org/6.12/bpf/ringbuf.html)).
+Compile telemetry support too; existing native tracing is only a separate baseline.
+Histories need allocation/copy/release coverage and retained metadata; uninstrumented
+boundaries can leave incorrect KMSAN shadow/origin metadata
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/dev-tools/kmsan.html)).
-Preactivation history is unknown. Task-only admission cannot establish IRQ/NMI coverage.
+Preactivation history is unknown; task admission does not establish IRQ/NMI coverage.
 
-**Benefit.** Observe internal behavior without restart. KCSAN documents **5× boot
-slowdown/2.8× fast-path-only slowdown**, eight CPUs
+**Benefit.** Observe behavior without restart. Historical repeated-hit kprobe samples
+report **0.99 µs unoptimized/0.06 µs optimized** on a 2.33 GHz Xeon E5410/x86-64;
+these are simple-handler microbenchmarks, not current pipe costs
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/kprobes.html)).
+KCSAN documents **5× boot slowdown/2.8× fast-path-only slowdown**, eight CPUs
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/dev-tools/kcsan.html)).
+DataCollider detected races at **under 5% boot/shutdown overhead** in a two-processor,
+512 MB x86 Windows 7 VM; the 2.4 GHz Core2-Quad host limited the guest to 50% processing
+resources. This is sampling-dependent detection, not a complete race check
+([OSDI 2010, §4.3](https://www.usenix.org/events/osdi10/tech/full_papers/Erickson.pdf)).
 KFENCE defaults to **2 MiB/255 objects with 4 KiB pages**, selecting guarded allocations
 rather than retroactively guarding old objects
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/dev-tools/kfence.html)).
-These diagnostic-specific costs predict neither telemetry cost nor eBPFOS benefit.
+These costs predict no eBPFOS gain.
 
-**Demonstration.** Switch admitted pipes to branch/occupancy recording; compare plain,
-recording-disabled/enabled and retired execution. Fill buffers by delaying the consumer;
-check drop counts, progress, bytes/errors and unchanged field rejection. Retain buffered
-events through retirement. For provenance, keep preactivation/new pipes, stop recording
-before close and exercise address reuse; report missing history and metadata lifetime.
-Race diagnostics need all conflicting accessors; no report does not prove race freedom.
-Once the compiled tracepoint closure is admitted, cycle zero/one/two/one/zero probes
-under events, remove and immediately re-register with a new payload. Check callback/
-payload pairing and post-retirement reference absence against native tracepoints.
-Distinguish existing-hook activation from replacement that adds internal observations
-to an otherwise uninstrumented function; both must retain the compiled closure.
+**Demonstration.** Switch admitted pipes to branch/occupancy recording, including all
+inlined instances. Compare plain, disabled/enabled and retired variants with separate
+native kprobe/tracepoint baselines recording matched events. Measure preparation,
+pause, per-event/app cost and coverage. Delay consumers/producers: count attempted,
+published, discarded/dropped and consumed events, preserving progress and bytes/errors.
+Retain records through retirement; unchanged field violations must still fail admission.
+Test IRQ/NMI loss/ordering only once those contexts are admitted. For provenance,
+retain preactivation/new pipes, disable before close and reuse addresses; report missing
+history and metadata lifetime. State race detection/attribution coverage; absence of
+reports does not prove race freedom. Admitted tracepoint registration/removal uses §3's
+callback/payload handoff controls. Existing-hook activation and regenerated body
+instrumentation are distinct controls, neither an unconditional coverage guarantee.
 
 ## 9. Profile-guided re-optimization while code runs
 
