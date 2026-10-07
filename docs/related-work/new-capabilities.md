@@ -194,6 +194,13 @@ verified resulting closure. Removing a feature must preserve the application's
 contract and handle previously created objects. Fusion must preserve locking,
 fault handling, and observable ordering. A shared type's optimized layout switches
 for all its users; per-application layouts require private types or an extension.
+For supported intra-function transformations, Alive2 is an optional LLVM
+translation-validation diagnostic under the explicit specialization precondition.
+Its loop reasoning is bounded ([PLDI 2021](https://web.ist.utl.pt/nuno.lopes/pubs/alive2-pldi21.pdf)),
+and it does not support inter-procedural transformations
+([tool documentation, accessed 2026](https://github.com/AliveToolkit/alive2)).
+A passing diagnostic is not a proof of path fusion, shared-layout migration,
+Linux concurrency semantics, or the complete native JIT output.
 Fixed sizes, reader counts, and file flags are specialization assumptions only
 when their change is prevented by the application contract or triggers safe
 invalidation; profiling does not make them immutable.
@@ -234,6 +241,9 @@ minimal kernel; report throughput, cycles/byte, object bytes, verification time,
 and compile/load/switch amortization against both native Linux and generic
 eBPFOS. Unsupported assumptions must prevent publication or invalidate the
 variant before they change.
+Report which transformations were checked, their preconditions and loop bounds,
+and any unsupported operations. Keep those diagnostics separate from stock
+admission and native-oracle execution outcomes.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
@@ -741,7 +751,7 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`193fb829`, reports **2/21,462 source functions confirmed closure-complete** in
+`3be4aaeb`, reports **6/21,462 source functions confirmed closure-complete** in
 caller-checked private fixture contexts, with no complete subsystem admission.
 This scoped admission does not establish arbitrary caller contexts, subsystem
 switching, or all-eBPF BusyBox execution. The committed
@@ -752,6 +762,9 @@ but exclude filesystem construction/lifecycle. These are source inventories,
 not exact complete closures or admission results. Resolve indirect targets,
 unavailable bodies, and accessor dependencies before selecting the milestone;
 fixtures must construct objects through the admitted closure's own exports.
+The pipe envelope still has **139 unavailable bodies and 423 functions with
+indirect calls** in that census. Scoped leaf admissions do not discharge these
+dependencies or establish the leaves in a pipe caller context.
 
 For each executed experiment preserve real KVM output under `results/<run>/`,
 compiler/verifier identities, raw rejections, source revisions, and the full
