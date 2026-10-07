@@ -505,6 +505,11 @@ using annotations/runtime checks; transfer revoked permissions including delegat
 copies. Its API contracts also constrained object arguments and callback targets;
 memory safety and legitimate call targets alone did not establish API integrity
 ([SOSP 2011, §§2.2–5](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
+Mondrix isolated Linux 2.4.19 modules with word-granular MMP hardware permissions
+checked on memory accesses. Modified Linux explicitly
+managed sharing; protection followed domain permissions, rather than statically
+derived original-function write sets
+([SOSP 2005, §§2–4](https://groups.csail.mit.edu/cag/pub/scale/papers/mmp-sosp2005.pdf)).
 CHERI provided byte-granular hardware bounds and permissions, monotonic authority
 reduction and controlled capability delegation; its prototype focused on
 application compartments, not automatically verifying Linux functions
@@ -523,6 +528,7 @@ The delta is **automatically derived, fixed original-source-function field
 contracts enforced by stock static admission** across implementation closures.
 Static restriction, inferred permissions and field granularity individually exist.
 Finer bounds alone do not distinguish the proposal from capability hardware.
+Word-granular shared-address-space Linux isolation also predates it.
 
 **Needs.** A stock-verifier-recognizable permission representation for aliased
 live objects, valid bounds/lifetimes and delegated exports. IR write sets and
@@ -534,6 +540,8 @@ safety unit. A direct-store policy does not bound all writes requested through
 exports. Typed calls alone do not establish which same-type object a caller may
 pass, tenant isolation, permitted-value correctness or delegated-effect bounds;
 stronger claims need those interface contracts separately enforced.
+Establish contract granularity for packed fields, overlapping union members and
+read-modify-write stores; a BTF name cannot restrict a store spanning other fields.
 
 **Benefit.** Reduce unauthorized writes without dynamic permission checks.
 “Near-zero” means incremental authority-enforcement cost, not total eBPFOS
@@ -541,6 +549,12 @@ cost. PCC reported **1–3 ms proof validation and no runtime checking** for
 hand-written DEC Alpha filters ([OSDI 1996](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
 WIT's nine SPEC CPU2000 programs incurred **10% mean / 25% maximum** overhead
 on Windows/Phoenix, three-run means ([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
+Mondrix's four workloads incurred **3.3–14.8% modeled cycle overhead** and
+**1.1–10.2% less free kernel memory** on modified SimICS/Bochs, with modeled
+MMP hardware and 256 MB memory. The thttpd comparison normalized web-server
+work because simulator timing differed. These are simulation results, not
+commodity-hardware measurements or static field-enforcement costs
+([SOSP 2005, §5.2, Tables 5, 7](https://groups.csail.mit.edu/cag/pub/scale/papers/mmp-sosp2005.pdf)).
 BULKHEAD reported **2.44% average** Phoronix overhead with **160** modules
 compartmentalized on Linux 6.1/Core i7-12700H; those benchmarks traversed
 **18.46 compartments on average**, not all 160
@@ -561,6 +575,11 @@ allocation, so the test distinguishes function/field rights from page ownership.
 Where the source layout permits, also select fields within one aligned 16-byte
 region to distinguish field authority from memory-tag ownership without padding
 or separate allocations.
+On the minimal BusyBox kernel, if claiming finer than word-granular protection,
+also select separately authorized sub-word fields sharing one word in an original
+admitted type. Verify that permitted updates preserve neighboring fields, and
+that stock admission rejects writes to them. Report the actual IR/BTF contract
+granularity; whole-word authority does not establish separate sub-word rights.
 Admit valid delegated writes that the caller cannot perform directly;
 repeat with/without inlining and after regrouping/replacement. If object-specific
 rights are claimed, pass another retained pipe of the correct type to a mutating
