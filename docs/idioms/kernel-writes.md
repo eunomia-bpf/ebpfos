@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: fifty-six scoped private write/descriptor/consumer source bodies pass,
+Status: sixty scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
@@ -1140,3 +1140,41 @@ with the separate native oracle. V's existing private scalar range rule
 carries statically proved constructor facts through source reloads. General
 allocation/free, shared publication, concurrent ring access and arbitrary
 element sizes remain open. [Results](../../experiments/u-imports/KFIFO-SOURCE-CLOSURES.md).
+
+### Retaining a constructor's finite scalar correlation
+
+A constructor can establish a small capacity domain through a selector and
+bit-scan result, while independent scalar intervals admit impossible selector/
+shift combinations. The private scalar analysis now transfers an exhaustive
+finite domain in its disposable, fully inlined analysis copy. For each integer
+expression, collect scalar leaves and their source-dominated LLVM ranges and
+known bits. Evaluate every assignment in their Cartesian product with LLVM
+constant folding, retaining repeated SSA values and select conditions. Each
+source execution is included in that product; impossible assignments only
+weaken the resulting zero-bit/maximum fact. Union the facts of every caller.
+
+The analysis declines unsupported expressions, undefined folds, leaves with
+more than 64 interval values, expressions larger than 64 nodes and products
+larger than 4,096 assignments. These are compiler effort limits; no subset is
+sampled and no verifier budget changes. Pure integer arithmetic/comparisons/
+selects/casts are evaluated; PHIs and other scalar producers retain their
+existing LLVM ranges as independent leaves. Unannotated integer argument
+leaves are refused. The emitted constant mask/remainder is an identity over
+the established domain; source capacity, addresses, copies and ordering stay.
+
+Inspect executable undef/poison operands before cloning: ordinary inlining
+can simplify them before a promoted load observer sees the original value.
+Conservatively exclude the connected defined call context containing such an
+origin. Debug-only undefined locations carry no executable state. The existing
+post-promotion checks still exclude uninitialized observations. A constructor
+fact supplies no pointer extent, object lifetime or shared write authority.
+L1 needs no new operation for this private subset.
+
+The original FIFO constructor's mask is now proved at most 15 across both
+caller modes. The same complete four-body closure passes in a 32-byte backing
+allocation: previous analysis 4 compiled/0 admitted/0 running, finite transfer
+4/4/4, with 1,024 identical paired four-vCPU KVM cases and fresh canonical
+admission. The 16-byte backing still fails: the stock checker loses a split
+copy's offset/length relation. Distinct U bodies remain 65/65/65; no new general
+ownership, shared/concurrent FIFO or arbitrary-extent proof is inferred.
+[Result and failed controls](../../experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md).

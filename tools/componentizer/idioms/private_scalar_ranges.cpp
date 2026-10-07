@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Carry LLVM-proven scalar bounds across private reloads and minimum distances.
 #include "llvm/Analysis/CaptureTracking.h"
+#include "llvm/Analysis/ConstantFolding.h"
 #include "llvm/Analysis/LazyValueInfo.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
@@ -117,6 +118,92 @@ ConstantRange guardedRange(Value *value, Instruction *context, LazyValueInfo &lv
   }
   path.erase(value);
   return range;
+}
+
+// Evaluate an entire small, source-proved scalar domain, retaining repeated
+// SSA operands and select conditions. Independent intervals lose correlations
+// such as (x == 0 ? 4 : 2) | x for x in {0,1}. This is an exhaustive transfer,
+// not input sampling: oversized/unsupported domains simply yield no fact.
+struct FiniteFacts { APInt zero; uint64_t maximum; uint64_t combinations; };
+std::optional<FiniteFacts> finiteFacts(Value *root, Instruction *context,
+    LazyValueInfo &lvi, DominatorTree &tree) {
+  SmallVector<Value *, 8> leaves;
+  SmallPtrSet<Value *, 32> seen;
+  std::function<bool(Value *)> collect = [&](Value *value) {
+    if (isa<ConstantInt>(value)) return true;
+    if (!value->getType()->isIntegerTy() || value->getType()->getIntegerBitWidth()>64 ||
+        isa<UndefValue>(value) || isa<PoisonValue>(value)) return false;
+    if (!seen.insert(value).second) return true;
+    if (seen.size()>64) return false;
+    auto *instruction=dyn_cast<Instruction>(value);
+    bool pure=instruction && (isa<BinaryOperator>(instruction) || isa<ICmpInst>(instruction) ||
+        isa<SelectInst>(instruction) ||
+        (isa<CastInst>(instruction) && instruction->getOperand(0)->getType()->isIntegerTy()));
+    if (pure) {
+      for (Value *operand:instruction->operands()) if (!collect(operand)) return false;
+    } else {
+      // A PHI is one independent leaf, never unrolled or assigned a guessed
+      // predecessor. Loads/calls retain LLVM's existing range at the observer.
+      if (auto *argument=dyn_cast<Argument>(value))
+        if (!argument->hasAttribute(Attribute::NoUndef)) return false;
+      leaves.push_back(value);
+    }
+    return true;
+  };
+  if (!collect(root)) return std::nullopt;
+  SmallVector<SmallVector<Constant *, 8>, 8> domains;
+  uint64_t combinations=1;
+  for (Value *leaf:leaves) {
+    SmallPtrSet<Value *,32> path;
+    auto range=guardedRange(leaf,context,lvi,tree,path);
+    auto low=range.getUnsignedMin(), high=range.getUnsignedMax();
+    if (range.isEmptySet() || (high-low).getZExtValue()>=64) return std::nullopt;
+    auto known=computeKnownBits(leaf,context->getModule()->getDataLayout(),0,nullptr,context,&tree);
+    domains.emplace_back();
+    for (uint64_t n=0;n<=(high-low).getZExtValue();++n) {
+      auto bits=low+n;
+      if (!(bits & known.Zero).isZero() || (bits & known.One)!=known.One) continue;
+      domains.back().push_back(ConstantInt::get(leaf->getType(),bits));
+    }
+    if (domains.back().empty() || combinations>4096/domains.back().size()) return std::nullopt;
+    combinations*=domains.back().size();
+  }
+  DenseMap<Value *,Constant *> assigned;
+  FiniteFacts facts{APInt::getAllOnes(root->getType()->getIntegerBitWidth()),0,combinations};
+  std::function<Constant *(Value *,DenseMap<Value *,Constant *> &)> evaluate =
+      [&](Value *value,DenseMap<Value *,Constant *> &cache)->Constant * {
+    if (auto *constant=dyn_cast<ConstantInt>(value)) return constant;
+    if (auto found=assigned.find(value);found!=assigned.end()) return found->second;
+    if (auto found=cache.find(value);found!=cache.end()) return found->second;
+    auto *instruction=cast<Instruction>(value);
+    SmallVector<Constant *, 3> operands;
+    for (Value *operand:instruction->operands()) {
+      auto *folded=evaluate(operand,cache);
+      if (!folded) return nullptr;
+      operands.push_back(folded);
+    }
+    auto *folded=ConstantFoldInstOperands(instruction,operands,context->getModule()->getDataLayout());
+    if (!isa_and_nonnull<ConstantInt>(folded)) return nullptr;
+    cache[value]=folded;
+    return folded;
+  };
+  std::function<bool(unsigned)> visit = [&](unsigned depth) {
+    if (depth<leaves.size()) {
+      for (Constant *value:domains[depth]) {
+        assigned[leaves[depth]]=value;
+        if (!visit(depth+1)) return false;
+      }
+      return true;
+    }
+    DenseMap<Value *,Constant *> cache;
+    auto *folded=dyn_cast_or_null<ConstantInt>(evaluate(root,cache));
+    if (!folded) return false;
+    facts.zero &= ~folded->getValue();
+    facts.maximum=std::max(facts.maximum,folded->getZExtValue());
+    return true;
+  };
+  if (!visit(0)) return std::nullopt;
+  return facts;
 }
 
 // Recover coupled unsigned bounds such as base + start <= base + size,
@@ -331,9 +418,38 @@ struct PrivateScalarRanges : PassInfoMixin<PrivateScalarRanges> {
         errs() << "private_scalar_ranges excluded=recursive_call_graph\n";
         return PreservedAnalyses::all();
       }
+    // InlineFunction itself can simplify undef-producing arithmetic before a
+    // promoted observer sees it. Refuse every affected source caller context
+    // before cloning/inlining. Debug-only undef is not executable source data.
+    SmallPtrSet<Function *,32> undefinedContexts;
+    for (Function &function:module)
+      for (Instruction &instruction:instructions(function)) {
+        if (isa<DbgInfoIntrinsic>(instruction)) continue;
+        SmallPtrSet<Value *,32> seen;
+        if (llvm::any_of(instruction.operands(),[&](Value *operand) {
+              return containsUndefined(operand,seen);
+            }))undefinedContexts.insert(&function);
+      }
+    bool taintChanged=true;
+    while (taintChanged) {
+      taintChanged=false;
+      for (Function &function:module)
+        for (Instruction &instruction:instructions(function))
+          if (auto *call=dyn_cast<CallBase>(&instruction))
+            if (auto *callee=call->getCalledFunction())
+              if (!callee->isDeclaration() &&
+                  (undefinedContexts.contains(&function) || undefinedContexts.contains(callee))) {
+                taintChanged |= undefinedContexts.insert(&function).second;
+                taintChanged |= undefinedContexts.insert(callee).second;
+              }
+    }
     SmallVector<Instruction *, 32> loads;
     for (Function &function : module) {
       if (!privateCallsOnly(function)) continue;
+      if (undefinedContexts.contains(&function)) {
+        errs()<<"private_scalar_ranges excluded_undefined_context="<<function.getName()<<'\n';
+        continue;
+      }
       for (Instruction &instruction : instructions(function))
         if (instruction.getType()->isIntegerTy() && instruction.getType()->getIntegerBitWidth()<=64) {
           auto *load=dyn_cast<LoadInst>(&instruction);
@@ -447,6 +563,13 @@ struct PrivateScalarRanges : PassInfoMixin<PrivateScalarRanges> {
             known.Zero |= APInt::getHighBitsSet(64, range.getUnsignedMax().countLeadingZeros());
             SmallPtrSet<Value *, 32> coupledPath;
             uint64_t maximum=coupledMaximum(value,call,lvi,dt,coupledPath);
+            if (auto finite=finiteFacts(value,call,lvi,dt)) {
+              if ((finite->zero & ~known.Zero)!=0 || finite->maximum<maximum)
+                errs()<<"private_scalar_finite "<<loads[id]->getFunction()->getName()
+                      <<" combinations="<<finite->combinations<<" maximum="<<finite->maximum<<'\n';
+              known.Zero |= finite->zero;
+              maximum=std::min(maximum,finite->maximum);
+            }
             maxima[id] = std::max(maxima[id],maximum);
             if (!isa<LoadInst>(loads[id]))
               known.Zero |= APInt::getHighBitsSet(64,APInt(64,maximum).countLeadingZeros());

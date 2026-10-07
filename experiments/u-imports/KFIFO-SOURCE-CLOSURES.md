@@ -6,6 +6,10 @@ Separate four-vCPU native/BPF KVM guests match **1,024 input/post-state pairs**;
 a fresh load of the exact object in the canonical image also passes.
 This is borrowed storage and source writes, not allocation/ownership transfer.
 
+Follow-up: [finite constructor bounds](KFIFO-BOUNDS-CLOSURES.md) preserve the
+same four-body result with 32-byte backing; the 16-byte case still rejects.
+The 64-byte round and its evidence below remain the original result.
+
 ## Compiler change and source closure
 
 All four bodies are extracted unchanged from the saved `2d3e88d9f` LLVM18.1.3

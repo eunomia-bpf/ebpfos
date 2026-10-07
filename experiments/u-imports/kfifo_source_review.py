@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 
 
-def expected(function,seed,counts):
+def expected(function,seed,counts,backing_bytes=64):
     capacity=8 if function else 16
-    backing=bytearray((seed*7+i*31)&255 for i in range(64))
+    backing=bytearray((seed*7+i*31)&255 for i in range(backing_bytes))
     source=bytearray((seed*13+i*29)&255 for i in range(16))
     output=bytearray((seed*17+i*19)&255 for i in range(16))
     incoming=outgoing=0
@@ -51,10 +51,11 @@ def expected(function,seed,counts):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--backing-bytes',type=int,choices=(16,32,64),default=64)
     parser.add_argument('logs',nargs='+',type=Path)
     args=parser.parse_args()
     totals=collections.Counter()
-    reference=[expected(function,seed,totals) for function in range(2) for seed in range(512)]
+    reference=[expected(function,seed,totals,args.backing_bytes) for function in range(2) for seed in range(512)]
     reviewed=[]
     for path in args.logs:
         rows=[[int(value) for value in line.split()[1:]] for line in path.read_text().splitlines()

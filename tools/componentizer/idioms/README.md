@@ -462,6 +462,16 @@ public/address-taken/recursive or undefined evidence stays excluded. Source
 loads, stores, ABI and emitted volatile observations retain their widths.
 See [the soundness and KVM pilot](../../../docs/idioms/unions-bitfields.md).
 
+Small source-proved scalar domains also retain correlations between repeated
+SSA values and selects. Evaluate every leaf assignment with LLVM constant
+folding in the analysis copy, then union all caller contexts. Oversized domains
+and unsupported/undefined folds supply no extra fact. Executable undef/poison
+origins are excluded before ordinary inlining can simplify them; that exclusion
+propagates through the connected defined call context. Debug-only undef is
+ignored. The emitted operation remains the existing constant identity.
+[The original FIFO closure](../../../experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md)
+now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+
 ```sh
 python3 tools/componentizer/idioms/test_private_scalar_ranges.py \
   --plugin .build/v-full-access/private_scalar_ranges.so \
@@ -482,4 +492,7 @@ python3 tools/componentizer/idioms/test_borrowed_bytes.py \
 python3 tools/componentizer/idioms/test_minimum_distance.py \
   --plugin .build/u-kfifo-source-closures/private-scalar-ranges.so \
   --out results/u-kfifo-minimum-host-controls
+python3 tools/componentizer/idioms/test_finite_scalar_domains.py \
+  --plugin .build/u-kfifo-tight-closures/private-scalar-ranges.so \
+  --out results/u-kfifo-finite-host-controls
 ```

@@ -34,6 +34,10 @@ def main():
                         help='pilot closed-caller nonnegative rounded-index normalization')
     parser.add_argument('--private-scalar-ranges', action='store_true',
                         help='carry LLVM-proved scalar reload bounds in a private closed call graph')
+    parser.add_argument('--private-scalar-plugin', type=Path,
+                        help='use a recorded C++ analysis plugin for a before/after control')
+    parser.add_argument('--kfifo-backing-bytes', type=int, choices=(16,32,64), default=64,
+                        help='physical allocation in the private FIFO closure fixture')
     parser.add_argument('--memory-loops', action='store_true',
                         help='expand dynamic nonvolatile memory intrinsics with LLVM loops')
     parser.add_argument('--source-abi-driver', action='store_true',
@@ -42,6 +46,8 @@ def main():
                         help='current C++ component linker; retain source data initializers for the extracted closure')
     parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','refinc','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader','timespecarith','population','maskedwrites','keyerasure','kfifo'), default='fields')
     args = parser.parse_args()
+    if args.private_scalar_plugin and not args.private_scalar_ranges:
+        parser.error('--private-scalar-plugin requires --private-scalar-ranges')
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
     run.mkdir(parents=True, exist_ok=True)
@@ -461,6 +467,8 @@ def main():
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
     driver_flags=['-DWRITE_BYTE_READ_DRIVER'] if kfifo else ['-DWRITE_VMA_DRIVER'] if population or maskedwrites or keyerasure else ['-DWRITE_LOAD_TICK_DRIVER'] if timespecarith else ['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload or timespecarith else []
+    if kfifo:
+        driver_flags.append('-DKFIFO_BACKING_BYTES='+str(args.kfifo_backing_bytes))
     command('driver', ['clang-18', '-target', 'x86_64-linux-gnu' if args.source_abi_driver else 'bpf',
         *(['-mno-sse','-mno-sse2','-mno-mmx','-fno-vectorize','-fno-slp-vectorize'] if args.source_abi_driver else []),
         '-O2', '-g', '-fshort-wchar', *driver_flags,
@@ -484,10 +492,14 @@ def main():
             '-passes=ebpfos-rounded-indices,verify',build/'final.bc','-o',build/'rounded-final.bc'])
         shutil.copy2(build/'rounded-final.bc',build/'final.bc')
     if args.private_scalar_ranges:
-        command('build-private-scalar-ranges',['clang++-18','-O2','-fPIC','-shared',
-            ROOT/'tools/componentizer/idioms/private_scalar_ranges.cpp',
-            *flags('--cxxflags','--ldflags','--system-libs','--libs','core','passes','analysis','transformutils'),
-            '-Wl,-z,defs','-o',build/'private-scalar-ranges.so'])
+        if args.private_scalar_plugin:
+            command('record-private-scalar-plugin',['cp',args.private_scalar_plugin.resolve(),
+                build/'private-scalar-ranges.so'])
+        else:
+            command('build-private-scalar-ranges',['clang++-18','-O2','-fPIC','-shared',
+                ROOT/'tools/componentizer/idioms/private_scalar_ranges.cpp',
+                *flags('--cxxflags','--ldflags','--system-libs','--libs','core','passes','analysis','transformutils'),
+                '-Wl,-z,defs','-o',build/'private-scalar-ranges.so'])
         command('private-scalar-ranges',['opt-18','-load-pass-plugin='+str(build/'private-scalar-ranges.so'),
             '-passes=ebpfos-private-scalar-ranges,verify',build/'final.bc','-o',build/'ranged-final.bc'])
         shutil.copy2(build/'ranged-final.bc',build/'final.bc')
@@ -551,7 +563,10 @@ def main():
         for path in (ROOT/'tools/componentizer/idioms/rounded_indices.cpp',build/'rounded-indices.so'):
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     if args.private_scalar_ranges:
-        for path in (ROOT/'tools/componentizer/idioms/private_scalar_ranges.cpp',build/'private-scalar-ranges.so'):
+        scalar_paths=[build/'private-scalar-ranges.so']
+        scalar_paths.append(args.private_scalar_plugin.resolve() if args.private_scalar_plugin else
+                            ROOT/'tools/componentizer/idioms/private_scalar_ranges.cpp')
+        for path in scalar_paths:
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     if loadexports:
         path=HERE/'load_tick_closure_driver.c'
@@ -687,6 +702,7 @@ while true; do /bin/busybox sleep 60; done
         summary['scope']='private key rotation and output/state writes, including state-alias output; RNG locking/entropy/ownership unproven'
     if kfifo:
         summary['scope']='private caller-owned buffer constructed and consumed by source exports; allocation/ownership transfer/concurrency unproved'
+        summary['physical_backing_bytes']=args.kfifo_backing_bytes
         summary['source_borrowed_byte_writes']=sum(r['type']=='borrowed-bytes' for r in writes)
     if byte_reads:
         summary['scope']='private source byte copy and cursor writes; shared authority/ownership/arbitrary extents unproven'

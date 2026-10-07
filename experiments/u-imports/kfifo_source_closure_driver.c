@@ -13,8 +13,11 @@ _Static_assert(sizeof(struct __kfifo)==24,"source descriptor layout");
 struct request { unsigned int function,seed; };
 struct answer { int result; unsigned int untouched; unsigned long values[48]; };
 struct answer closure_answer SEC(".bss.answer");
+#ifndef KFIFO_BACKING_BYTES
+#define KFIFO_BACKING_BYTES 64
+#endif
 struct bytes { unsigned long before; unsigned char data[16]; unsigned long after; };
-static struct { unsigned long before; unsigned char data[64]; unsigned long after; } backing;
+static struct { unsigned long before; unsigned char data[KFIFO_BACKING_BYTES]; unsigned long after; } backing;
 static struct bytes input,output;
 static unsigned long word(const unsigned char *bytes) {
   unsigned long value=0;
@@ -38,7 +41,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
     input.data[i]=(unsigned char)(seed*13+i*29);
     output.data[i]=(unsigned char)(seed*17+i*19);
   }
-  for(unsigned int i=0;i<64;++i)backing.data[i]=(unsigned char)(seed*7+i*31);
+  for(unsigned int i=0;i<KFIFO_BACKING_BYTES;++i)backing.data[i]=(unsigned char)(seed*7+i*31);
   struct { unsigned long before; struct __kfifo fifo; unsigned long after; } active;
   active.before=active.after=guard;
   int initialized=__kfifo_init(&active.fifo,backing.data,request->function?15:16,1);
@@ -62,7 +65,8 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
   closure_answer.values[35]=output.before;closure_answer.values[36]=output.after;
   closure_answer.values[37]=seed%17;
   closure_answer.values[38]=(seed/3)%17;closure_answer.values[39]=(seed/5)%17;
-  for(unsigned int i=0;i<6;++i)closure_answer.values[40+i]=word(backing.data+16+i*8);
+  for(unsigned int i=0;i<6;++i)
+    closure_answer.values[40+i]=16+i*8<KFIFO_BACKING_BYTES?word(backing.data+16+i*8):0;
   closure_answer.values[46]=active.fifo.in;closure_answer.values[47]=active.fifo.out;
   unsigned int bad=initialized || active.before!=guard || active.after!=guard ||
       backing.before!=guard || backing.after!=guard || input.before!=guard || input.after!=guard ||
