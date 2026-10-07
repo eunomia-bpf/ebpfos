@@ -342,6 +342,23 @@
       "native_cases": 1024,
       "bpf_cases": 0,
       "scope": "Lifted native IR matches original assembly oracle in 1024 host-independent KVM pairs, but stock BPF rejects low-byte address CMP8rr. No admission from diagnostic or admitted page-copy leaf."
+    },
+    {
+      "function": "blake2s_compress_ssse3 (pointer round loop)",
+      "functions": [
+        "blake2s_compress_ssse3"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "constant_round_count_not_followed_in_pointer_loop",
+      "detail": "invalid access to map value, value_size=160 off=162 size=1",
+      "verifier_statistics": "processed 8027 insns (limit 1000000) max_states_per_insn 4 total_states 35 peak_states 35 mark_read 0",
+      "source_evidence": "results/p-asm-blake-20261007",
+      "canonical_admission_evidence": "results/m2-masked-blake-round-20261007.tar.gz",
+      "evidence_member": "m2-masked-blake-round-20261007/pointer-loop-control",
+      "object_sha256": "b07d47f6b54d0730c8bd1ddca118dab2a6fe07104e648bc735d9783557f19749",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "scope": "Original table pointer-equality loop is compiler-proven ten rounds. Stock analysis follows an impossible extra iteration; scalar-count success is a separate object under unchanged budgets."
     }
   ]
 }

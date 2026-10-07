@@ -2388,6 +2388,162 @@
         "reported_identity": "7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct 3 23:25:12 UTC 2026",
         "note": "Separate producer native/BPF four-vCPU KVM. Historical BPF execution image hash unrecorded; current file hash not substituted. Fresh exact-object admission uses saved canonical image."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "alps_decode_buttons_v3",
+        "alps_decode_pinnacle",
+        "alps_decode_rushmore"
+      ],
+      "admitted_source_functions": [
+        "alps_decode_buttons_v3",
+        "alps_decode_pinnacle",
+        "alps_decode_rushmore"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "alps_decode_buttons_v3",
+        "alps_decode_pinnacle",
+        "alps_decode_rushmore",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private masked bitfield and scalar record updates, with aliased byte input; shared authority/synchronization unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "alps_decode_pinnacle",
+        "alps_decode_rushmore"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "pinnacle-then-rushmore",
+        "rushmore-then-pinnacle"
+      ],
+      "paired_cases_per_fixture_group": {
+        "pinnacle-then-rushmore": 512,
+        "rushmore-then-pinnacle": 512
+      },
+      "source_evidence": "results/u-masked-write-closures-20261007.tar.gz",
+      "producer_revision": "f2c8628b",
+      "object_sha256": "db124a0361404e35d731515ba44da50e2042a3eabafaf00ed4270f5d7ca2eb00",
+      "canonical_admission_evidence": "results/m2-masked-blake-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-masked-blake-round-20261007/masked/canonical-load",
+      "source_replay": {
+        "source.bc": {
+          "byte_identical": true,
+          "sha256": "4b312960f9fbad055271898a0470ff0a4762557f611367c8eb5b053646510641"
+        },
+        "closure.bc": {
+          "byte_identical": true,
+          "sha256": "758ea1f03b4963489fdd558f20faf38b9f0c936fcac43ec9792ea88af5166197"
+        },
+        "types.h": {
+          "byte_identical": true,
+          "sha256": "a822888d6c75cbe2e15f42b59d2ed3c8effe784244277ed747cc88773230122a"
+        },
+        "writes.tsv": {
+          "byte_identical": true,
+          "sha256": "b30d4967ad6c56d99ae4a629287bbf560bb6b7a4dfd6e4dc495615e11ab80505"
+        },
+        "bit-writes.tsv": {
+          "byte_identical": true,
+          "sha256": "3c4c70bc49c3920fff1f8f36311c309b95bcfc041a64bfdb0ce8b4526cdc10a3"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "4b59c60fa530785674cf3bf6e0b39e7599cf87d288ae190f71d356ad91d89565"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "db124a0361404e35d731515ba44da50e2042a3eabafaf00ed4270f5d7ca2eb00"
+        }
+      },
+      "numeric_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "reported_words_per_case": 42,
+        "independent_packet_cases": 512,
+        "alias_packet_cases": 512,
+        "record_bytes_per_snapshot": 40,
+        "snapshots_per_case": 3,
+        "scope": "All paired initial/intermediate/final record words and outputs agree. Independent review checks fixture inputs, returns, packet/guards, unused outputs and record bytes outside0..19/36. Decoder-written bytes use the separate original-source differential oracle; no independent full decoder theorem, ownership or concurrent packed-field proof."
+      },
+      "execution_verifier": {
+        "source_revision": "e5604910b",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "blake2s_compress_ssse3"
+      ],
+      "admitted_source_functions": [
+        "blake2s_compress_ssse3"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "blake2s_compress_ssse3",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Every state/source word under independent bounded integer Blake2s review:1..4 blocks, four increments, counter carry and both finalization flags. Private buffers only; arbitrary contexts, alignment and shared-state switching unproved.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "blake2s_compress_ssse3"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "blake-seeds0-511",
+        "blake-seeds512-1023"
+      ],
+      "paired_cases_per_fixture_group": {
+        "blake-seeds0-511": 512,
+        "blake-seeds512-1023": 512
+      },
+      "source_evidence": "results/p-asm-blake-counted-20261007",
+      "producer_revision": "7459a75e",
+      "object_sha256": "9f8b02a419d700116954e0216553674813ef84724bce13cbd0ef2019cc5bbcef",
+      "canonical_admission_evidence": "results/m2-masked-blake-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-masked-blake-round-20261007/blake/canonical-load",
+      "source_replay": {
+        "driver.bc": {
+          "byte_identical": true,
+          "sha256": "6dd8af164a2ddc4d614f905450bd1269cdbc00badd958e5cb4effafed6021b69"
+        },
+        "lifted.bc": {
+          "byte_identical": true,
+          "sha256": "5b93a0622cc2eb47d458fe621715abdf9dc5a7dc2e17247adf314534eef71d91"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "92dd55f24883bb5d66f7f1090d28e07378dc8e757f92d3d34c4ee64f4d736c3f"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "9f8b02a419d700116954e0216553674813ef84724bce13cbd0ef2019cc5bbcef"
+        },
+        "lift.json": {
+          "byte_identical": true,
+          "sha256": "a54b0111d5ac4394cdabf8c362739f60af82e754ef3b48590c3875cdf00c7151"
+        }
+      },
+      "numeric_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "reported_words_per_case": 50,
+        "state_bytes_per_case": 128,
+        "source_bytes_per_case": 256,
+        "scope": "Every state/source word under independent bounded integer Blake2s review:1..4 blocks, four increments, counter carry and both finalization flags. Private buffers only; arbitrary contexts, alignment and shared-state switching unproved."
+      },
+      "execution_verifier": {
+        "reported_identity": "7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct 3 23:25:12 UTC 2026",
+        "note": "Historical BPF execution image hash unrecorded; current hash not substituted. Fresh exact-object stock admission uses saved canonical image."
+      }
     }
   ]
 }

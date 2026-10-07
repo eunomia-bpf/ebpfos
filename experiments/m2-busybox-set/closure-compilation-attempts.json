@@ -563,6 +563,34 @@
       "source_evidence": "results/u-timespec-arithmetic-closures-20261007.tar.gz",
       "evidence_member": "results/u-timespec-arithmetic-closures-20261007/baseline-codegen.log",
       "scope": "Same stack caller with ordinary aggregate-call inlining disabled. No BPF load or execution; compiler failures remain separate from verifier outcomes."
+    },
+    {
+      "selection": "Blake2s assembly before typed constant-table optimization",
+      "functions": [
+        "blake2s_compress_ssse3"
+      ],
+      "first_failure_stage": "compile",
+      "compiler_substage": "bpf_codegen",
+      "diagnosis": "vector_scalarization_exceeds_stock_stack",
+      "detail": "Looks like the BPF stack limit is exceeded.",
+      "source_evidence": "results/p-asm-blake-stack-control-20261007",
+      "evidence_member": "m2-masked-blake-round-20261007/stack-control",
+      "scope": "Earlier emitted scalar-vector IR reaches llc but exceeds the stock stack limit. No load or BPF execution; subsequent typed GEP optimization is separately measured."
+    },
+    {
+      "selection": "ALPS original masked writes with previous declaration analysis",
+      "functions": [
+        "alps_decode_pinnacle",
+        "alps_decode_rushmore",
+        "alps_decode_buttons_v3"
+      ],
+      "first_failure_stage": "compile",
+      "compiler_substage": "source_write_declaration",
+      "diagnosis": "whole_bitfield_write_not_declared",
+      "detail": "write is not an exact scalar BTF field",
+      "source_evidence": "results/u-masked-write-closures-20261007.tar.gz",
+      "evidence_member": "m2-masked-blake-round-20261007/masked/old-control.log",
+      "scope": "Same original source, saved earlier C++ write analysis exits134; no before-change BPF object, verifier rejection or BPF cases exist."
     }
   ]
 }
