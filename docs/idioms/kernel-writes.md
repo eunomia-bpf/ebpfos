@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: twenty-eight complete private write/descriptor/consumer source bodies pass; general shared-object
+Status: twenty-nine complete private write/descriptor/consumer source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -68,6 +68,14 @@ field footprint. Narrow/unaligned atomics and directly pointer-derived atomic
 values are refused. Atomic writes create no owned references or synchronization
 guards. The report is a source contract, **not** a
 stock-verifier permission grant or an implemented shared-object authority table.
+
+Equivalent recursive BTF records retained by separate source compilation units
+are deduplicated with libbpf's standard structural algorithm before selection.
+Distinct layouts still fail the existing ambiguity checks. A requested fixture
+record may also be selected through exact source-argument member types,
+following by-value layout and at most one pointer hop. It cannot select an
+unrelated duplicate tag or search an arbitrary object graph for a usable
+record. These rules describe source storage; they grant no pointer permission.
 
 An ordinary integer store may span several adjacent integer fields when LLVM
 coalesces a source structure assignment. The analysis recursively enumerates
@@ -279,6 +287,43 @@ source body. The missing-FUNC fallback describes only its private result
 storage; it grants no contract to other arguments. Seventy-four host contract
 controls pass. [Result and reproduction](../../experiments/u-imports/RTC-RETURN-CLOSURES.md).
 
+## Private VMA protection update: pilot design
+
+Link the intact `vma_set_page_prot` closure with its original
+`vma_wants_writenotify` and `vma_fs_can_writeback` bodies. Preserve its
+eight-byte volatile `vm_page_prot.pgprot` store, preceding local volatile
+read and source branch that drops sharing from the selected protection.
+The existing C++ component linker retains the original protection table,
+supported-PTE mask and no-op backing-device initializer. These are source
+data definitions, not live native objects or reconstructed policy tables.
+
+The compiled fixture owns an aligned, unpublished VMA and ops record. Its
+file is NULL; callback fields contain actual compiled fixture exports whose
+presence the source predicates inspect. The fixture invokes that export
+separately. Test all low permission/shared combinations, neighboring storage
+flags, callback-presence profiles and initial protection values. Compare
+the complete VMA and ops post-state, normalizing pointer identities only
+after checking their equality, and check guards and every unrelated byte.
+Run the native source separately; it supplies the protection oracle.
+
+Stock caller-context verification supplies pointer bounds and lifetime;
+the write report describes the original field without granting new
+authority. L1 needs no new primitive. Successful complete-closure admission
+and paired four-vCPU execution are still required before counting the writer.
+This fixture proves neither shared mmap locking, callback invocation through
+Linux ops, writeback through a real file/mapping, CPU-dependent mask updates
+nor page-table hardware effects. Those remain complete-closure obligations.
+
+Result: all three bodies pass fresh canonical stock admission, and separate
+four-vCPU native/BPF guests match 1,024 cases with zero differences. The actual
+program retains all source bodies, driver and fixture callback (five JIT
+subprograms, 2,271 bytes); stock admission analyzes 10,352 instructions.
+The two helpers repeat V's earlier proofs; only the writer adds new credit.
+The production pass now invokes the existing MC private bit-update lowering,
+whose memory-order/escape exclusions are retained. Seventy-six write-contract
+controls and the production lifter's 24,192 host comparisons/seven unsupported
+controls pass. [Result and reproduction](../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md).
+
 ## Closure pilots — 2026-10-07
 
 | Source function / complete closure | Scalar writes | Admitted | Running |
@@ -311,6 +356,7 @@ controls pass. [Result and reproduction](../../experiments/u-imports/RTC-RETURN-
 | `rtc_tm_to_time64` / singleton | Read-only consumer of the constructed RTC object | 1 | 1 |
 | `rtc_valid_tm` / singleton | Read-only validator, including original month-length table | 1 | 1 |
 | `rtc_ktime_to_tm` → `rtc_time64_to_tm` | Original aggregate-result zeroing and compiled callee stores | 1 | 1 |
+| `vma_set_page_prot` → `vma_wants_writenotify` → `vma_fs_can_writeback` | Original volatile `vm_page_prot.pgprot` store; helpers repeat V's proofs | 1 | 1 |
 
 The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two

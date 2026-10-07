@@ -26,6 +26,7 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 #include "asm_lifter.h"
+#include "mc_bit_update.h"
 #include "asm_string_store.h"
 #include "asm_stack_call.h"
 #include "koperation_data.h"
@@ -1291,6 +1292,7 @@ struct Lower : PassInfoMixin<Lower> {
       if (asm_lifter::liftStackCall(call) ||
           asm_lifter::liftStringStore(call,
               cast<InlineAsm>(call->getCalledOperand()))) ++changed;
+    SmallPtrSet<const Instruction *, 16> privateBitAccesses;
     for (Function &F : M)
       for (BasicBlock &B : F)
         for (Instruction &I : make_early_inc_range(B)) {
@@ -1358,7 +1360,8 @@ struct Lower : PassInfoMixin<Lower> {
           if (x86Source && liftTimestampKoperation(call, assembly, timestampBtfIds)) {
             ++changed; continue;
           }
-          if (asm_lifter::lift(call, assembly)) { ++changed; continue; }
+          if (asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
+              asm_lifter::lift(call, assembly)) { ++changed; continue; }
           std::string signature;
           raw_string_ostream sig(signature);
           call->getFunctionType()->print(sig);

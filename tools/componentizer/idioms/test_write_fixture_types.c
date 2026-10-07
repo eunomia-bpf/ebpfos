@@ -28,6 +28,15 @@ int main(int argc,char **argv)
       function(btf,"read",pointer)<0 || function(btf,"unused",old)<0 ||
       function(btf,"alias_read",alias_pointer)<0 ||
       function(btf,"conflict",old)<0 || function(btf,"write",pointer)<0) return 1;
+  int parent=btf__add_struct(btf,"parent",8);
+  if (parent<0 || btf__add_field(btf,"child",pointer,0,0)<0) return 1;
+  int parent_pointer=btf__add_ptr(btf,parent);
+  if (parent_pointer<0 || function(btf,"parent_clear",parent_pointer)<0) return 1;
+  int mixed=btf__add_struct(btf,"mixed",16);
+  if (mixed<0 || btf__add_field(btf,"old",old,0,0)<0 ||
+      btf__add_field(btf,"current",pointer,64,0)<0) return 1;
+  int mixed_pointer=btf__add_ptr(btf,mixed);
+  if (mixed_pointer<0 || function(btf,"mixed_clear",mixed_pointer)<0) return 1;
   int returned=btf__add_struct(btf,"returned",24);
   if (returned<0 || btf__add_field(btf,"a",word,0,0)<0 ||
       btf__add_field(btf,"b",word,64,0)<0 ||

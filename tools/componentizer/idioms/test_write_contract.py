@@ -299,6 +299,19 @@ def main():
             root/'.build/libbpf-syscall-probe/build/libbpf.a','-lelf','-lz','-lzstd',
             '-o',build/'fixture-types'],check=True)
         subprocess.run([build/'fixture-types',build/'duplicate.btf'],check=True)
+        for name,error in (('parent',None),('mixed','conflicting source member BTF layouts: record')):
+            (build/'member.ll').write_text('define void @'+name+'_clear(ptr %record) {\n'
+                ' store ptr null,ptr %record,align 8\n ret void\n}\n')
+            result=subprocess.run([args.tool.resolve(),'--input',build/'member.ll',
+                '--out',build/'output.bc','--report',build/'fields.tsv',
+                '--btf',build/'duplicate.btf','--header',build/'types.h','--type','record'],
+                capture_output=True,text=True)
+            if error:
+                assert result.returncode and error in result.stderr,(name,result)
+            else:
+                assert result.returncode==0,result.stderr
+                assert 'SOURCE_SIZE_record = 16' in (build/'types.h').read_text()
+            print('member_layout_'+name,'PASS',flush=True)
         # Aggregate results already have a caller-owned sret buffer in LLVM.
         # Recover its source record, preserve stores and emit the physical ABI.
         for name,members,error in (

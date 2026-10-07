@@ -121,6 +121,24 @@ static void offsets(const btf *image, unsigned id, FILE *header,
 static void dump(void *context, const char *format, va_list args) {
   vfprintf(static_cast<FILE *>(context),format,args);
 }
+// A fixture can need a record reached through its source argument's member.
+// Follow by-value layout and at most one pointer: never choose the first
+// duplicate tag or search an unrelated object graph for a convenient layout.
+static void memberTypes(const btf *image,unsigned id,StringRef name,bool pointer,
+                        std::set<std::pair<unsigned,bool>> &seen,std::set<unsigned> &selected) {
+  id=strip(image,id);
+  if (!seen.insert({id,pointer}).second)return;
+  auto *type=btf__type_by_id(image,id);
+  if (!type)return;
+  if (btf_is_struct(type) || btf_is_union(type)) {
+    if (name==btf__name_by_offset(image,type->name_off))selected.insert(id);
+    for (unsigned i=0;i<btf_vlen(type);++i)
+      memberTypes(image,btf_members(type)[i].type,name,pointer,seen,selected);
+  } else if (btf_is_array(type))
+    memberTypes(image,btf_array(type)->type,name,pointer,seen,selected);
+  else if (btf_is_ptr(type) && !pointer)
+    memberTypes(image,type->type,name,true,seen,selected);
+}
 struct Footprint { uint64_t start,step,count,width; };
 // Structural agreement for the explicit result buffer, not a same-size cast.
 static bool aggregateLayout(const btf *image,unsigned id,Type *value,const DataLayout &layout) {
@@ -223,6 +241,11 @@ int main(int argc,char **argv) {
   btf *image=Image.empty()?nullptr:btf__parse(Image.c_str(),nullptr);
   if (((!AuditOnly && !OracleABI) || !Header.empty()) && (!image || libbpf_get_error(image)))
     report_fatal_error("source BTF required");
+  // Matching-image BTF can retain equivalent recursive types from different
+  // compilation units. Use libbpf's structural deduplication, not tag equality.
+  // Distinct layouts remain distinct and still face the checks below.
+  if (image && !libbpf_get_error(image) && btf__dedup(image,nullptr))
+    report_fatal_error("cannot deduplicate source BTF");
   std::map<std::pair<unsigned,std::string>,std::vector<unsigned>> ids;
   if (image && !libbpf_get_error(image))
     for (unsigned id=1;id<btf__type_cnt(image);++id) {
@@ -472,10 +495,18 @@ int main(int argc,char **argv) {
             report_fatal_error(Twine("conflicting parameter BTF layouts: ")+name);
           id=*parameter->second.begin();
         } else {
-          id=unique(BTF_KIND_STRUCT,name);
-          if (id<=0) id=unique(BTF_KIND_TYPEDEF,name);
-          if (id<=0) id=unique(BTF_KIND_ENUM,name);
-          if (id<=0) id=unique(BTF_KIND_ENUM64,name);
+          std::set<unsigned> children;
+          std::set<std::pair<unsigned,bool>> seen;
+          for (const auto &entry:parameterTypes)
+            for (unsigned root:entry.second)memberTypes(image,root,name,false,seen,children);
+          if (children.size()>1)report_fatal_error(Twine("conflicting source member BTF layouts: ")+name);
+          if (!children.empty())id=*children.begin();
+          else {
+            id=unique(BTF_KIND_STRUCT,name);
+            if (id<=0) id=unique(BTF_KIND_TYPEDEF,name);
+            if (id<=0) id=unique(BTF_KIND_ENUM,name);
+            if (id<=0) id=unique(BTF_KIND_ENUM64,name);
+          }
         }
       }
       else {
