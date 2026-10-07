@@ -20,6 +20,8 @@ def main():
     parser.add_argument('--set-object', type=Path)
     parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake','module'),default='weights')
     parser.add_argument('--blake-symbol',choices=('blake2s_compress_ssse3','blake2s_compress_avx512'),default='blake2s_compress_ssse3')
+    parser.add_argument('--memory-set-only',action='store_true',help='test the original fill body on both input request series')
+    parser.add_argument('--pointer-state',action='store_true',help='recover typed pointers and exact private-call address projections')
     parser.add_argument('--diagnose-native-lift',action='store_true',
                         help='also run LLVM-native output as an instruction-semantics diagnostic')
     parser.add_argument('--canonical', type=Path, required=True)
@@ -27,6 +29,7 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, required=True)
     args = parser.parse_args()
+    if args.memory_set_only and args.pilot!='memory': parser.error('--memory-set-only requires --pilot memory')
     build, run = args.build.resolve(), args.results.resolve()
     build.mkdir(parents=True, exist_ok=True)
     run.mkdir(parents=True, exist_ok=True)
@@ -45,19 +48,20 @@ def main():
     module=args.pilot=='module'
     strings=args.pilot in ('strings','page')
     feature_options=['--features',args.canonical/'feature-bits.tsv'] if strings else []
-    functions={'int3_selftest_callee'} if module else {args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
+    functions={'int3_selftest_callee'} if module else {args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memset_orig'} if args.memory_set_only else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
     driver=HERE/('module_driver.c' if module else 'blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
-    (build/'selection.txt').write_text('int3_selftest_callee\n' if module else args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
-    driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else []
+    (build/'selection.txt').write_text('int3_selftest_callee\n' if module else args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memset_orig\n' if args.memory_set_only else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
+    driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else ['-DMEMORY_SET_ONLY'] if args.memory_set_only else []
     command('driver', ['clang-18','-target','bpf','-O2','-g',*driver_options,'-emit-llvm','-c',driver,'-o',build/'driver.bc'])
     command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
-    if memory or (strings and not page):
+    second_object=(memory and not args.memory_set_only) or (strings and not page)
+    if second_object:
         if not args.set_object: raise ValueError('--set-object required for memory pilot')
         (build/'set-selection.txt').write_text('copy_page\n' if strings else 'memset_orig\n')
         command('lift-set', [args.lifter,build/'lifted.bc',args.set_object,build/'set-selection.txt',build/'memory.bc',run/'lift-set.json','--no-inline',*feature_options])
     command('opt', ['opt-18','-passes=internalize,default<O2>,verify',
         '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer',
-        build/('memory.bc' if memory or (strings and not page) else 'lifted.bc'),'-o',build/'final.bc'])
+        build/('memory.bc' if second_object else 'lifted.bc'),'-o',build/'final.bc'])
     loop_flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','analysis','--system-libs'],text=True).split()
     command('constant-loop-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/constant_loop_counts.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'constant-loop-counts.so'])
     command('constant-loops',['opt-18','-load-pass-plugin='+str(build/'constant-loop-counts.so'),
@@ -69,6 +73,19 @@ def main():
     # O2 may restore pointer comparisons in loops that were not unrolled.
     command('remaining-constant-loops',['opt-18','-load-pass-plugin='+str(build/'constant-loop-counts.so'),
         '-passes=function(loop-simplify,ebpfos-constant-loop-counts,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
+    if args.pointer_state:
+        for name in ('pointer_argument_bits','pointer_register_state'):
+            command(name+'-plugin',['clang++-18','-shared','-fPIC',ROOT/('tools/componentizer/idioms/'+name+'.cpp'),*loop_flags,'-std=c++17','-O2','-o',build/(name+'.so')])
+        command('pointer-state',['opt-18','-load-pass-plugin='+str(build/'pointer_argument_bits.so'),
+            '-load-pass-plugin='+str(build/'pointer_register_state.so'),
+            '-passes=ebpfos-pointer-argument-bits,function(ebpfos-pointer-register-state),default<O2>,verify',
+            build/'final.bc','-o',build/'final.bc'])
+        command('memory-loops-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/memory_loops.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'memory-loops.so'])
+        command('memory-loops',['opt-18','-load-pass-plugin='+str(build/'memory-loops.so'),
+            '-passes=ebpfos-memory-loops,function(instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
+        command('scaled-guards-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/scaled_nonzero_guards.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'scaled-guards.so'])
+        command('scaled-guards',['opt-18','-load-pass-plugin='+str(build/'scaled-guards.so'),
+            '-passes=function(ebpfos-scaled-nonzero-guards),verify',build/'final.bc','-o',build/'final.bc'])
     flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','--system-libs'],text=True).split()
     command('subprogram-plugin',['clang++-18','-shared','-fPIC',*flags,'-std=c++17',
         ROOT/'tools/componentizer/component_link/subprograms.cpp','-o',build/'subprograms.so'])
@@ -93,8 +110,8 @@ def main():
             '--globalize-symbol=int3_selftest_callee',args.object,native_objects[0]])
     if memory:
         # Expose local ELF symbols for the oracle; instruction bytes unchanged.
-        native_objects=[build/'copy-native.o',build/'set-native.o']
-        for source,dest,function in zip((args.object,args.set_object),native_objects,('memcpy_orig','memset_orig')):
+        native_objects=[build/'set-native.o'] if args.memory_set_only else [build/'copy-native.o',build/'set-native.o']
+        for source,dest,function in zip((args.object,) if args.memory_set_only else (args.object,args.set_object),native_objects,('memset_orig',) if args.memory_set_only else ('memcpy_orig','memset_orig')):
             command('oracle-symbol-'+function,['llvm-objcopy-18','--globalize-symbol='+function,source,dest])
     oracle_options=[]
     if strings:
@@ -107,7 +124,7 @@ def main():
         oracle_options=['-Wl,-T,'+str(build/'alternatives.ld')]
     command('native-link', ['clang-18','-static',build/'native-driver.o',*native_objects,*oracle_options,'-o',build/'oracle'])
     if args.diagnose_native_lift:
-        source_functions=build/('memory.bc' if memory or (strings and not page) else 'lifted.bc')
+        source_functions=build/('memory.bc' if second_object else 'lifted.bc')
         command('extract-native-lift',['llvm-extract-18','--keep-const-init',*['--func='+f for f in sorted(functions)],source_functions,'-o',build/'native-functions.bc'])
         command('native-lift-codegen',['clang-18','-O2','-target','x86_64-linux-gnu','-c',build/'native-functions.bc','-o',build/'lifted-native.o'])
         command('native-lift-link',['clang-18','-static',build/'native-driver.o',build/'lifted-native.o','-o',build/'lifted-oracle'])
@@ -236,7 +253,7 @@ while true; do /bin/busybox sleep 60; done
             expected=bytearray(((i*3+seed*7)^0xa5)&255 for i in range(128))
             source=bytes(((i*17+seed*11)^0x5a)&255 for i in range(128))
             dst=8+((seed>>4)&7);src=8+(seed&7);length=seed%97
-            expected[dst:dst+length]=bytes([seed&255])*length if function else source[src:src+length]
+            expected[dst:dst+length]=bytes([seed&255])*length if function or args.memory_set_only else source[src:src+length]
             observed=b''.join(int(v).to_bytes(8,'little') for v in values)
             assert observed==expected+source and int(result)==0 and int(untouched)==0
         else:
@@ -254,7 +271,7 @@ while true; do /bin/busybox sleep 60; done
     if len(native)!=1024 or native!=bpf:
         raise RuntimeError('native/lifted result mismatch; raw guest logs retained')
     summary={'selections':len(functions),'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
-             'source_objects':list(map(str,(args.object,args.set_object) if memory or (strings and not page) else (args.object,))),
+             'source_objects':list(map(str,(args.object,args.set_object) if second_object else (args.object,))),
              'functions':sorted(functions),'canonical_admission':True,
              'context':'private 32-byte stack buffer for the plain module-assembly helper; INT3 exception caller unmeasured' if module else 'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')

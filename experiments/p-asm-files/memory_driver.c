@@ -16,8 +16,13 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
     destination.bytes[i]=(i*3+seed*7)^0xa5;
     source.bytes[i]=(i*17+seed*11)^0x5a;
   }
-  void *result=request->function?memset_orig(destination.bytes+dst,seed,len):
+  void *result=
+#ifdef MEMORY_SET_ONLY
+      memset_orig(destination.bytes+dst,seed,len);
+#else
+      request->function?memset_orig(destination.bytes+dst,seed,len):
       memcpy_orig(destination.bytes+dst,source.bytes+src,len);
+#endif
   closure_answer.result=result!=destination.bytes+dst;
   closure_answer.untouched=0;
   for (unsigned int i=0;i<16;++i) {
