@@ -101,8 +101,10 @@ x86-32 Linux security patches in its study; its common automatic case excluded
 semantic changes to persistent state ([EuroSys 2009, §6](https://ksplice.oracle.com/doc/ksplice.pdf)).
 K42 supported manual state transfer and limited interface adaptation, including
 lazy object conversion ([USENIX ATC 2007, §§4–6](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/)).
-PROTEOS generated type-changing transfers in an OS designed for replacement
-([ASPLOS 2013, §5](https://download.vusec.net/papers/asplos-2013.pdf)).
+PROTEOS generated type-changing transfers and relocated base/interior pointers
+using allocation/type metadata and dynamic points-to analysis. Integer-encoded
+pointers and pointer-containing unions required annotations or callbacks
+([ASPLOS 2013, §§5.2–5.4](https://download.vusec.net/papers/asplos-2013.pdf)).
 DynAMOS already adapted live Linux pipefs capacity while preserving buffered
 data through a manual handler; its prototype lacked SMP support
 ([EuroSys 2007, §§4, 5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
@@ -117,9 +119,16 @@ pipe adaptation nor code/data update alone is new.
 contexts, whole-call epochs, restartable waits, coordinated direct-call and
 callback rebinding, and a verified migration preserving abstract state. BTF
 field correspondence cannot infer changed field meaning, lock/list invariants
-or wait registrations. A reverse update must transform current state, including
-work since publication; widening may have no inverse when values exceed the
-old range. Unsupported changes must be refused. Lazy conversion additionally
+or wait registrations. Reference discovery must include holders that never
+access the changed parent type directly: Linux's `pipe_poll` exports embedded
+wait-queue addresses, and epoll stores `eppoll_entry.whead` for later removal
+([Linux v6.12 source, 2024: pipe](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/pipe.c),
+[eventpoll](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/eventpoll.c)).
+Moving that storage requires repairing aliases and linked entries before release;
+unchanged BTF for the wait-queue type does not preserve its address. Refuse
+unresolved interior/encoded pointers. A reverse update must transform current
+state, including work since publication; widening may have no inverse when
+values exceed the old range. Unsupported changes must be refused. Lazy conversion additionally
 needs aliases to agree on one logical type and eventual old-state reclamation.
 
 **Benefit.** Preserve descriptors, buffered data and progress during maintenance.
@@ -139,7 +148,13 @@ compiler/runtime rules, admit every accessor, and compare each revision with
 its separate native oracle. Switch with partly filled pipes, an empty-pipe
 reader and a capacity-exceeding writer asleep after publishing a prefix. Check
 wakeups, aliases, returned progress, byte order and concurrent close. Refuse
-publication when a known read-only accessor is omitted. Inject preparation and
+publication when a known read-only accessor or persistent reference holder is
+omitted. Include an exported poll registration retained across a supported move
+of its embedded wait queue, then trigger notification and unregister it. On the
+minimal kernel, when epoll and its full closure are configured/admitted, retain an epoll watch
+across the switch and race notification, watch deletion and descriptor close.
+Report this observer closure explicitly; an idle subscriber is not drained
+merely because no old function is executing. Inject preparation and
 partial-migration failure; preserve already published data. Test reverse update
 after new work, including range refusal. Report pause distributions versus live
 state volume and total upgrade cost. A synthetic reorder supports migration,
