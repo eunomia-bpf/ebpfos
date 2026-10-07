@@ -41,6 +41,10 @@ precedents below; literature comparison does not establish an unrestricted
   target republishes affected dispatchers; one member permits a bound direct call.
   Unresolved target sets are not admitted. Retained objects/callbacks can keep old
   targets live even when future task entries use the new implementation.
+  Ordinary calls must remain within one implementation; a sleeping call instead
+  needs the defined restart contract, preserving its completed prefix and resuming
+  from captured continuation state. That exception is not permission to replay I/O
+  or mix old offsets with a new layout.
 - **Specialization needs a compiler, not just switchability.** Partial evaluation,
   aggregate relayout, and fused-path generation need generic LLVM transformations
   and semantic validation. The baseline compiler preserves source layouts;
@@ -1060,16 +1064,28 @@ FACE-CHANGE/MultiK's native views
 |---|---|---|
 | Stateful version upgrade | Native runs of both actual revisions; fixed eBPF revisions and live switch; unrelated workload | Preserved state/progress, pause, preparation, retirement and remote stalls |
 | Application specialization | Same BusyBox binary; matched native minimal configuration/privilege/LTO/PGO; constant-only, intra-invocation fusion and relayout controls; second app | Net lifetime benefit, transitions/copy bytes, transformation contributions, memory and invalidation costs |
-| Per-process evolution, within both claims | Concurrent views; one task switched with old objects retained; cross-view fd transfer; new ops target with old targets retained; unproven shared-global variant rejected | Task/object/callback routing, private-access evidence, dispatcher closure, retained-view memory and unaffected-view latency |
+| Task-view change, within both claims | Concurrent views; switch one task, retain its old objects, create new ones; transfer an fd and exit its creator | Future-entry versus object/callback routing; legitimate old-code retention, retained-view memory and unaffected-view latency |
+| Object-family/type migration, within both claims | Domain-wide accessor/continuation drain; migrate existing objects and aliases; rebind ops and all affected dispatchers; reject an unproven shared-global variant | Preserved identity/state, private-access evidence, complete update scope, last old holder and actual code retirement |
+| Restartable waits, within both claims | Block an empty reader and a partially completed writer; publish and retire before supplying data/space; abort after drain | Preserved completed prefix, cleanup and wake obligations; resumed-version segment, publication-to-retirement time and unaffected-view stalls |
 | Effect teardown, conditional | Genuine version-owned registrations persisting after creating calls; native cleanup; repeated abort/removal | Owed work, retained subscriptions, stale-target absence and deferred drain/memory |
 
+Keep these outcomes separate: a task-view change can leave old descriptors and code
+legitimately live; migrating an object family can retire its old implementation only
+after every holder, callback and continuation has drained or rebound. A restarted
+syscall may have an old completed prefix and a new resumed segment; report that
+boundary rather than claiming the entire syscall used one version. A family-local
+update can still rebuild shared dispatchers, so its scope and remote stalls must be
+measured ([switching protocol](../idioms/component-switching.md)).
+
 The first milestone is a **KVM closure test with an eBPF driver constructing objects
-through admitted exports**, including two concurrently live views and a view change
-with retained objects. Driver-selected function calls alone do not establish runtime
-task/object binding. Actual BusyBox fork/exec/syscall execution requires the minimal
-all-eBPF kernel. One subsystem does not establish arbitrary migration, recovery or a
-whole verified kernel. Constant-only speedup cannot establish live layout optimization;
-preparation that never amortizes cannot support a net performance claim.
+through admitted exports** and exercising these bindings. Driver-selected function
+calls alone do not establish runtime task/object binding. Actual BusyBox fork/exec/
+syscall execution requires the minimal all-eBPF kernel. Actual source revisions and
+semantic migration distinguish a Linux-version upgrade from a field-reordering test;
+live layout evolution and amortized preparation distinguish the specialization claim
+from a constant-only speedup. App-owned fasync retention tests switching, whereas the
+third capability requires substantive version-owned effects. One subsystem does not
+establish arbitrary migration, recovery or a whole verified kernel.
 
 The committed [M2 census at `484e7558`](../../experiments/m2-busybox-set/STATUS.md)
 records **63/21,462 configured-image functions** admitted in private-fixture caller
