@@ -172,8 +172,8 @@ A semantic change needs a refinement argument or explicitly specified migration.
 The current [migration compiler](../../tools/componentizer/migrate/README.md)
 emits LLVM IR for same-name, same-type, same-width byte-aligned field copies
 and zeroed additions. Its [implementation](../../tools/componentizer/migrate/version_pass.cpp)
-requires at least one added field; a pure reorder, removal, rename, widening,
-overlap or bitfield change is not presently supported. Zero is not necessarily
+supports additions and pure retained-field reorders; removal, rename, widening,
+overlap or bitfield changes remain unsupported. Zero is not necessarily
 a valid semantic default, especially for locks or wait queues. Copied pointer
 bytes do not repair references to relocated objects. The CLI also requires the
 host's pointer ABI. Its native fixture is a host algorithm diagnostic, not
@@ -200,6 +200,15 @@ invalid reverse requests
 This is a private-allocation prerequisite; discarding meaningful added state
 still requires a semantic argument. It establishes no concurrent publication,
 live-object/root migration, failed-switch rollback or subsystem admission.
+Commit `37ba26a7` adds a pure-reorder prerequisite: generated forward/reverse
+bodies exchange the offsets of canonical `minmax_sample.t` and `.v`, retaining
+both four-byte fields in an eight-byte layout. The reported canonical stock
+load analyzes 2,796 instructions; separate four-vCPU native/eBPF guests match
+**768 returns and forty-word post-states**, with zero differences. Of 384 reverse
+requests after changing retained values, 160 are valid and 224 invalid
+([scope and raw archives](../idioms/component-switching.md#pure-retained-field-reorder-prerequisite-2026-10-07)).
+This checks generated copying in one private allocation. It does not relayout
+kernel code, discover live roots, or publish updated accessors concurrently.
 Start with eager migration. The design's optional first-access migration needs
 a separate compiler/runtime protocol: every accessor must select the correct
 physical representation, synchronize conversion, preserve identity/aliases and
@@ -337,7 +346,8 @@ fault handling, and observable ordering. A shared type's optimized layout switch
 for all its users; per-application layouts require private types or an extension.
 Object placement, field reorder, and splitting one object into several allocations
 need distinct transformations and migration/alias rules; none follows from BTF
-offsets alone. The reported pilot only copies retained fields and zeroes additions.
+offsets alone. The reported pilots copy/default fields and migrate a retained-field
+reorder in private storage; they do not generate relaid-out kernel accessors.
 For supported intra-function transformations, Alive2 is an optional LLVM
 translation-validation diagnostic under the explicit specialization precondition.
 Its loop reasoning is bounded ([PLDI 2021](https://web.ist.utl.pt/nuno.lopes/pubs/alive2-pldi21.pdf)),
@@ -392,6 +402,13 @@ Mix other sizes into the workload and exercise capacity/packet-mode changes
 through the admitted exports; verify generic selection or synchronized
 invalidation without changing Linux's API behavior. Count guard hits/misses
 and include their cost.
+Linux defines `PIPE_BUF` as 4,096 bytes: writes at or below it are atomic, and
+nonblocking writes require sufficient space or fail with `EAGAIN`; larger writes
+can be partial/interleaved ([Linux man-pages, 2026](https://man7.org/linux/man-pages/man7/pipe.7.html)).
+Exercise 4,095/4,096/4,097-byte requests with competing writers and a nearly full
+pipe. Compare permitted atomicity, progress and errors rather than demand an
+identical concurrent schedule. Fixed request size does not imply available space
+or permit merging observable operations into a different atomicity contract.
 Attempt feature removal and fusion separately from a hot/cold field-layout
 transformation; keep capacity, poll, blocking, and error semantics unless the
 contract explicitly changes. Run BusyBox producer/consumer pipelines in the
@@ -1213,11 +1230,14 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`c740d21a`, reports **23/21,462 configured-image functions confirmed
+`80999f7d`, reports **24/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
-The latest additions check private numeric refcount behavior, not live-object
-ownership, destruction or races. The report uses matching saved raw BTF/IR and
+The counter and record-cursor additions concern checked private allocations,
+not live-object ownership, concurrent publication or reclamation. Some smaller
+cursor/validator contexts have explicit retained stock rejections; success in
+one caller context does not admit every use of that source function.
+The report uses matching saved raw BTF/IR and
 the recorded ELF denominator because the persistent `vmlinux` was replaced;
 it does not infer a fresh matching-image census from that replaced file.
 This scoped admission does not establish arbitrary caller contexts, subsystem
