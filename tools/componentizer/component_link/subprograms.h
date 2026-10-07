@@ -7,6 +7,7 @@
 #include "llvm/IR/Module.h"
 #include "parameter_debug.h"
 #include "../debug_linkage.h"
+#include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
 // LLVM private symbols may be omitted from ELF. Libbpf needs a FUNC symbol at
@@ -20,6 +21,15 @@ inline bool finalizeSubprograms(llvm::Module &module) {
     bool privateHelper = function.hasPrivateLinkage();
     if (privateHelper) {
       function.setLinkage(GlobalValue::InternalLinkage);
+      changed = true;
+    }
+    // A compiled export must remain global when libbpf loads its BTF. Linux
+    // LTO's hidden ELF visibility otherwise makes libbpf mark an external
+    // definition static, losing its independently checked argument contract.
+    // This is the BPF ABI only; private helpers and native visibility stay put.
+    if (Triple(module.getTargetTriple()).isBPF() && !function.hasLocalLinkage() &&
+        function.getVisibility() != GlobalValue::DefaultVisibility) {
+      function.setVisibility(GlobalValue::DefaultVisibility);
       changed = true;
     }
     changed |= ebpfos::normalizeDebugLinkage(function);

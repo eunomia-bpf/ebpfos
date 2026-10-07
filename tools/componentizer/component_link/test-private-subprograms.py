@@ -10,7 +10,7 @@ import subprocess
 SOURCE = r'''
 typedef unsigned long long u64;
 struct sample { u64 high, low, divisor, quotient, remainder; };
-__attribute__((section("syscall"), used)) int division(struct sample *p) {
+__attribute__((section("syscall"), used, visibility("hidden"))) int division(struct sample *p) {
     if (!p->divisor || p->high >= p->divisor) return -22;
     u64 quotient, remainder;
     __asm__("divq %2" : "=a"(quotient), "=d"(remainder)
@@ -43,6 +43,12 @@ def main():
 
     (work / 'source.c').write_text(SOURCE)
     run('clang', '-O1', '-g', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'source.bc')
+    # Source visibility still applies to native compilation. The BPF export
+    # below must instead survive libbpf's hidden-symbol-to-static conversion.
+    run('opt', '-load-pass-plugin=' + str(plugin), '-passes=ebpfos-component-subprograms,verify',
+        work / 'source.bc', '-o', work / 'native.bc')
+    native = run('llvm-dis', work / 'native.bc', '-o', '-').stdout
+    assert 'define hidden' in native and '@division(' in native
     (work / 'empty-table.tsv').write_text('')
     env = {**os.environ, 'P_X86_TABLE': str(work / 'empty-table.tsv')}
     run('opt', '-load-pass-plugin=' + str(lifter), '-passes=p-x86-lower,verify',
@@ -76,6 +82,12 @@ def main():
     before, before_bytes = executable(work / 'before.o')
     after, after_bytes = executable(work / 'after.o')
     assert before_bytes == after_bytes
+    before_symbols = run('llvm-readelf', '--symbols', '--wide', work / 'before.o').stdout
+    after_symbols = run('llvm-readelf', '--symbols', '--wide', work / 'after.o').stdout
+    assert any('GLOBAL HIDDEN' in line and line.rstrip().endswith('division')
+               for line in before_symbols.splitlines())
+    assert any('GLOBAL DEFAULT' in line and line.rstrip().endswith('division')
+               for line in after_symbols.splitlines())
     assert 'p.lift.div64' not in before and after['p.lift.div64'] == 'Local'
     run(btf, '--btf', work / 'after.o', '--out', out / 'btf.json')
     types = json.loads((out / 'btf.json').read_text())

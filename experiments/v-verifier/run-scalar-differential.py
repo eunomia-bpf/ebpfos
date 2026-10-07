@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Compare an original Linux scalar leaf with its WK unit in separate KVM boots."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    for name in ('canonical', 'bpf-unit', 'plugin', 'image', 'build', 'out'):
+        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--entry', required=True)
+    parser.add_argument('--cases', type=int, default=4096)
+    parser.add_argument('--first-min', type=int, default=1)
+    parser.add_argument('--first-max', type=int, default=64)
+    a = parser.parse_args()
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out'):
+        setattr(a, name, getattr(a, name).resolve())
+    a.build.mkdir(parents=True, exist_ok=True)
+    a.out.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def command(label, argv):
+        argv = list(map(str, argv))
+        row = {'label': label, 'argv': argv}
+        commands.append(row)
+        with (a.out / (label + '.log')).open('w') as log:
+            row['returncode'] = subprocess.run(argv, cwd=ROOT, stdout=log,
+                                              stderr=subprocess.STDOUT).returncode
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        if row['returncode']:
+            raise RuntimeError(label + ' failed; see raw log')
+
+    def flags(*parts):
+        return subprocess.check_output(['llvm-config-18', *parts], text=True).split()
+
+    command('build-driver', ['clang++-18', *flags('--cxxflags'), '-O2',
+        ROOT / 'tools/componentizer/whole_kernel/scalar_test_driver.cpp',
+        *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader',
+               'bitwriter', 'transformutils'), '-o', a.build / 'driver'])
+    # Read canonical IR in place. Only a derived WK unit is decompressed here.
+    source = a.build / 'bpf-source.bc'
+    source.write_bytes(gzip.decompress(a.bpf_unit.read_bytes()))
+    command('native-source', [a.build / 'driver', '--native', '--input',
+        a.canonical / 'linked-ir.bc', '--entry', a.entry, '--out', a.build / 'native.bc'])
+    command('bpf-source', [a.build / 'driver', '--input', source, '--entry', a.entry,
+        '--out', a.build / 'bpf.bc'])
+    command('bpf-export-linkage', ['opt-18', '-load-pass-plugin', a.plugin,
+        '-passes=ebpfos-component-subprograms,verify', a.build / 'bpf.bc',
+        '-o', a.build / 'fixed.bc'])
+    command('bpf-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        a.build / 'fixed.bc', '-o', a.build / 'program.o'])
+    runner = HERE / 'scalar_differential_runner.c'
+    command('native-runner', ['clang-18', '-O2', '-static', '-DNATIVE_ORACLE', runner,
+        a.build / 'native.bc', '-o', a.build / 'native'])
+    command('bpf-runner', ['clang-18', '-O2', '-static', runner,
+        '-I', ROOT / 'kernel/tools/lib', '-I', ROOT / 'kernel/tools/include',
+        a.canonical / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd',
+        '-o', a.build / 'bpf'])
+
+    def guest(mode):
+        fs = a.build / ('rootfs-' + mode)
+        for directory in ('bin', 'dev', 'proc'):
+            (fs / directory).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        shutil.copy2(a.build / mode, fs / 'run')
+        if mode == 'bpf':
+            shutil.copy2(a.build / 'program.o', fs / 'program.o')
+        (fs / 'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox uname -a
+echo V_CPUS=$(/bin/busybox nproc)
+''' + f'/run {a.cases} {a.first_min} {a.first_max}\n' + '''status=$?
+if [ -f /verifier.log ]; then
+  echo VERIFIER_GZIP_BASE64_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo VERIFIER_GZIP_BASE64_END
+fi
+echo V_SCALAR_RC=$status
+while true; do /bin/busybox sleep 60; done
+''')
+        (fs / 'init').chmod(0o755)
+        initrd = a.build / (mode + '-initramfs.gz')
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        packed = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+            cwd=fs, input=listing, capture_output=True, check=True)
+        initrd.write_bytes(gzip.compress(packed.stdout, compresslevel=1))
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host',
+            '-smp', '4', '-m', '1024', '-kernel', a.image, '-initrd', initrd,
+            '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+            '-nographic', '-no-reboot']))
+        row = {'label': mode + '-kvm', 'argv': argv}
+        commands.append(row)
+        path = a.out / (mode + '-kvm.log')
+        complete = False
+        with path.open('w') as log:
+            process = subprocess.Popen(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic() + 180
+            try:
+                while process.poll() is None and time.monotonic() < deadline:
+                    if 'V_SCALAR_RC=' in path.read_text():
+                        complete = True
+                        break
+                    time.sleep(0.2)
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
+        row.update(returncode=process.returncode, stopped_after_marker=complete)
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        text = path.read_text()
+        if 'VERIFIER_GZIP_BASE64_BEGIN' in text:
+            encoded = text.split('VERIFIER_GZIP_BASE64_BEGIN', 1)[1].split('VERIFIER_GZIP_BASE64_END', 1)[0]
+            (a.out / 'stock-verifier.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if not complete or 'V_SCALAR_RC=0' not in text or 'V_CPUS=4' not in text:
+            raise RuntimeError(mode + ' KVM did not complete; see raw serial')
+        rows = [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
+        if len(rows) != a.cases:
+            raise RuntimeError(mode + ' case count differs')
+        return rows
+
+    native, bpf = guest('native'), guest('bpf')
+    differences = sum(left != right for left, right in zip(native, bpf))
+    result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
+        'distinct_results': sorted({line.split()[-1] for line in native}),
+        'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,
+        'native_ir': str(a.canonical / 'linked-ir.bc'), 'bpf_unit': str(a.bpf_unit),
+        'image': str(a.image), 'image_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
+        'compiler': subprocess.check_output(['llc-18', '--version'], text=True),
+        'plugin_sha256': hashlib.sha256(a.plugin.read_bytes()).hexdigest()}
+    (a.out / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result))
+    if differences:
+        raise RuntimeError('native/BPF results differ')
+
+
+if __name__ == '__main__':
+    main()
