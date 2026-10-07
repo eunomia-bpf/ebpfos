@@ -277,6 +277,40 @@
       },
       "scope": "Private complete 96-byte kset constructor ordinarily inlined into allocation owner; four observed self-links, six unchanged NULL pointers and sixteen observed integer/padding bytes per case. No registration/reference-transfer/shared publication, concurrency or switching proof.",
       "headline_new_source_functions": 0
+    },
+    {
+      "function": "blake2s_compress_avx512",
+      "canonical_stock_load": true,
+      "verified_program_bodies": {
+        "write_closure_driver": [
+          "write_closure_driver",
+          "blake2s_compress_avx512"
+        ]
+      },
+      "object_sha256": "d552ee27ef65e17c1e467bf9cec7676623312d232ea9a494a7a0e467c3d0b914",
+      "verifier_statistics": "processed 14363 insns (limit 1000000) max_states_per_insn 4 total_states 25 peak_states 25 mark_read 0",
+      "replayed_from_recorded_lifted_ir": {
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "9970e7ee6295cd86d9d96117bb7b47a9a0e7b604b1cae14decc490c06cd7eee7"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "d552ee27ef65e17c1e467bf9cec7676623312d232ea9a494a7a0e467c3d0b914"
+        }
+      },
+      "bpf_execution_cases": 1024,
+      "independently_checked_words": 51200,
+      "numeric_review_differences": 0,
+      "paired_cases": 0,
+      "same_function_native_differential": false,
+      "headline_new_source_functions": 0,
+      "disposition": "native oracle traps; original CPU-feature/FPU context unproved",
+      "scope": "Private 128-byte state/256-byte source, blocks1..4, increments0/1/64/UINT32_MAX, carry and finalization. Bounded arithmetic review only; source lift, general entry contracts, ownership, concurrency and switching not proved.",
+      "reason": "original AVX512 native oracle traps; feature/FPU entry contract unproved",
+      "source_evidence": "results/p-asm-blake-avx-folded-20261007",
+      "canonical_admission_evidence": "results/m2-folded-avx-review-20261007.tar.gz",
+      "canonical_admission_member": "m2-folded-avx-review-20261007/avx/canonical-load"
     }
   ]
 }
