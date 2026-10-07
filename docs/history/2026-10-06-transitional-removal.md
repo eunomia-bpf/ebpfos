@@ -1786,3 +1786,21 @@ source bodies, 7,467 canonical analyzed instructions/four JIT subprograms and
 43/21,462 (+0 cleanup). Complete-subsystem and switching admissions stay zero;
 all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup paths
 remain untouched under the shared-checkout rule; their removal is not claimed.
+## Remaining planner and native-entry cohort recipes — 2026-10-07
+
+Inventory before removal:
+
+- `experiments/p-planner/bit-scan/run-kvm.sh` — Restores the frozen `59f89c7` loader and removed identity helpers for a retired synthetic-entry guest; delete the executable replay.
+- `experiments/p-planner/bounded-memcpy/run-kvm.sh` — Uses Python regular expressions to add an LLVM function attribute and copies removed loader helpers; delete the executable replay, retaining the C++ instruction/copy passes and source fixtures.
+- `experiments/m2-busybox-set/measure-pin.py` — Builds the former native-symbol cut and publishes BTF IDs for native entry/context/result helpers before reloading native-import cohorts; delete this retired orchestration.
+- `experiments/m2-busybox-set/reload-pinned.sh` — Replays those objects with `E1_COMPONENT` and probes removed native typed-entry helpers; delete the retired guest recipe.
+- `experiments/m2-busybox-set/stock-load.c` — Sole loader for that recipe, with a native typed-lease admission branch and an include of the removed staged field-access runtime; delete it.
+
+Keep the planner's current C++ LLVM MC lifter and copy lowering, original C
+probe/runner fixtures, and dated result reports. Keep the current closure
+loaders, unchanged-object archives and report parsers, separate native oracle,
+component linking/runtime reference algorithms, epochs/migration/rollback,
+idiom analyses and KOperations. `apply-lowerings.py` changes report labels in a
+TSV, not code; `call_abi_pack_trial.py` orchestrates the C++ LLVM pass without
+editing its IR. Neither replaces a removed producer. The fourteen previously
+inventoried foreign dirty cleanup regions remain untouched.
