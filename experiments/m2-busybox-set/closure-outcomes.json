@@ -31,6 +31,78 @@
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
         "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "can_vma_merge_left",
+        "can_vma_merge_right",
+        "is_mergeable_anon_vma"
+      ],
+      "admitted_source_functions": [
+        "can_vma_merge_left",
+        "can_vma_merge_right",
+        "is_mergeable_anon_vma"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "flags_closure_driver",
+      "verified_program_functions": [
+        "can_vma_merge_left",
+        "can_vma_merge_right",
+        "flags_closure_driver",
+        "flags_fixture",
+        "is_mergeable_anon_vma"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 2048,
+      "paired_cases_per_function_index": {
+        "0": 1024,
+        "1": 1024
+      },
+      "differences": 0,
+      "source_evidence": "results/v-union-retained-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-union-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "bprm_stack_limits",
+        "vm_stat_account"
+      ],
+      "admitted_source_functions": [
+        "bprm_stack_limits",
+        "vm_stat_account"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "bprm_stack_limits",
+        "vm_stat_account",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "paired_cases_per_function_index": {
+        "0": 512,
+        "1": 512
+      },
+      "differences": 0,
+      "source_evidence": "results/m2-write-source-evidence-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-write-admission-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_producer_run": "29b9b93fdd6af1ee222dcf5f4d115bd876836a47",
+        "test_image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "test_image_sha256": "3d7e252fd93fb5205cb26dfc71a6e8309f7a4a2218ed57cadef15bee2f165d3e",
+        "verifier_source_sha256_at_run": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Producer image/config differs from canonical admission arm; full commands, source identities and native/BPF serial logs are in the source archive."
+      }
     }
   ]
 }

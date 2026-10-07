@@ -219,7 +219,8 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-V’s two list-predicate leaf closures now have scoped stock admissions
+Six source functions now have scoped stock admissions through V’s list/union
+closures and U’s scalar-write closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. In particular, pipes have 139 unavailable bodies and 423 functions with unresolved
 indirect calls in their measured callback envelope. The retained host runtime

@@ -3,7 +3,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
-from closure_analysis import admitted_closures, analyze, closure, conditional_greedy, dependency_order
+from closure_analysis import admitted_closures, analyze, closure, conditional_greedy, dependency_order, configured_small_closures
 
 spec = importlib.util.spec_from_file_location('idiom_census', Path(__file__).with_name('idiom-census.py'))
 census = importlib.util.module_from_spec(spec)
@@ -18,6 +18,22 @@ def node(name, callees=(), ids=(), declaration=False, indirect=0):
 def measured(nodes, roots, outcomes=None):
     return analyze({'call_graph': nodes, 'functions': nodes,
                     'image_functions': list(roots)}, list(roots), outcomes or {})
+
+
+class ConfiguredDeficits(unittest.TestCase):
+    def test_untraced_callers_and_callee_idioms_are_included(self):
+        nodes=[node('caller',['leaf']),node('leaf',ids=['kernel_field_write'])]
+        graph={n['function']:n for n in nodes}
+        rows=configured_small_closures(graph,graph,['caller','leaf'],{'leaf'})
+        self.assertEqual(rows,[{'function':'caller','size':2,'members':['caller','leaf'],
+            'missing_function_proofs':['caller'],'requirements':['kernel_field_write']}])
+
+    def test_open_or_three_missing_bodies_do_not_become_small_closures(self):
+        nodes=[node('a',['b']),node('b',['c']),node('c'),node('external',['missing']),
+               node('indirect',indirect=1)]
+        graph={n['function']:n for n in nodes}
+        rows=configured_small_closures(graph,graph,list(graph),set())
+        self.assertEqual({r['function'] for r in rows},{'b','c'})
 
 
 class Coverage(unittest.TestCase):

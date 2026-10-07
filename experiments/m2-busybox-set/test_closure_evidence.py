@@ -7,7 +7,7 @@ from closure_analysis import analyze
 SOURCE='caller\tcallee\tkind\nroot\t\tdefinition\nroot\tleaf\tdirect\nleaf\t\tdefinition\n'
 FINAL='caller\tcallee\tkind\nentry\t\tdefinition\nentry\troot\tdirect\nroot\t\tdefinition\nroot\tleaf\tdirect\nleaf\t\tdefinition\n'
 LOG='V_CPUS=4\nCASE 0 0 3\nCASE 0 1 4\nV_CLOSURE_RC=0\n'
-SUMMARY={'functions':['root','leaf'],'compiled':2,'admitted':2,'running':2,
+SUMMARY={'functions':['root'],'compiled':1,'admitted':1,'running':1,
          'external_source_dependencies':0,'differences':0,'cases':2}
 
 
@@ -31,6 +31,24 @@ class Evidence(unittest.TestCase):
         result=join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,LOG,summary)
         self.assertEqual(result[0]['admitted_source_functions'],['leaf','root'])
 
+    def test_inlined_source_requires_surviving_instructions_in_verified_owner(self):
+        summary={**SUMMARY,'functions':['root'],'compiled':1,'admitted':1,'running':1}
+        final=FINAL.replace('root\tleaf\tdirect\n','').replace('leaf\t\tdefinition\n','')
+        inline=[{'containing_function':'root','inlined_source':'leaf','instructions':'3'}]
+        result=join(SOURCE,final,{'entry':['entry','root']},LOG,LOG,summary,inline)
+        self.assertEqual(result[0]['inlined_source_functions'],['leaf'])
+        for bad in [[],[{**inline[0],'instructions':'0'}],
+                    [{**inline[0],'containing_function':'unreachable'}]]:
+            with self.assertRaisesRegex(ValueError,'absent'):
+                join(SOURCE,final,{'entry':['entry','root']},LOG,LOG,summary,bad)
+
+    def test_inline_attestation_does_not_qualify_a_probe_only_root(self):
+        inline=[{'containing_function':'entry','inlined_source':'root','instructions':'2'},
+                {'containing_function':'entry','inlined_source':'leaf','instructions':'2'}]
+        with self.assertRaisesRegex(ValueError,'root absent'):
+            join(SOURCE,'caller\tcallee\tkind\nentry\t\tdefinition\n',
+                 {'entry':['entry']},LOG,LOG,SUMMARY,inline)
+
     def test_source_body_presence_is_required_not_probe_load(self):
         with self.assertRaisesRegex(ValueError,'absent'):
             join(SOURCE,FINAL,{'entry':['entry']},LOG,LOG,SUMMARY)
@@ -50,6 +68,19 @@ class Evidence(unittest.TestCase):
                     LOG+'CASE 0 1 4\n',LOG.replace('V_CLOSURE_RC=0','V_CLOSURE_RC=1')]:
             with self.assertRaises(ValueError):
                 join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,bad,SUMMARY)
+
+    def test_all_result_fields_match_with_producer_completion_markers(self):
+        log='U_WRITE_CPUS=4\nCASE 0 0 -1 0 18446744073709551615\nCASE 0 1 3 0 17\nU_WRITE_RC=0\n'
+        markers=('U_WRITE_CPUS=4','U_WRITE_RC=0')
+        join(SOURCE,FINAL,{'entry':['entry','root','leaf']},log,log,SUMMARY,markers=markers)
+        with self.assertRaisesRegex(ValueError,'different'):
+            join(SOURCE,FINAL,{'entry':['entry','root','leaf']},log,
+                 log.replace('3 0 17','3 1 17'),SUMMARY,markers=markers)
+
+    def test_matching_logs_must_exercise_every_selected_root(self):
+        summary={**SUMMARY,'functions':['root','leaf'],'compiled':2,'admitted':2,'running':2}
+        with self.assertRaisesRegex(ValueError,'omit a measured root'):
+            join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,LOG,summary)
 
 
 if __name__=='__main__': unittest.main()

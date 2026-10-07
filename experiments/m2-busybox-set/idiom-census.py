@@ -120,17 +120,16 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=()):
         *[f"| {name} | {count} |" for name, count in measured['configured_first_structural_barrier'].items()], '',
         '## Completed source closure pilots', '',
         *[f"- `{name}`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions." for name in measured['qualified_functions']], '',
-        'Admission was repeated on the canonical image. Paired execution used V’s separately identified stock-verifier test bed (the canonical image has CONFIG_NET=n and does not support this test_run). These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.', '',
+        'Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.', '',
         '## Smallest closures missing one or two function proofs', '',
-        'Below are direct closures with one or two unadmitted source bodies. Previously admitted leaves do not establish their admission in an untested caller context; the whole caller closure still needs linking and admission together. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.', '',
+        'Search covers every configured image function, including bodies outside the BusyBox trace. Below are direct closures with one or two unadmitted source bodies. Previously admitted leaves do not establish their admission in an untested caller context; the whole caller closure still needs linking and admission together. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.', '',
         '| Root | Full closure | Missing function proofs | Own/closure idiom blockers | Legacy first outcomes |',
         '| --- | --- | ---: | --- | --- |']
-    small = sorted((r for r in measured['cohort_closures'] if 0 < len(r['missing_function_proofs']) <= 2 and
-                    not r['external_or_missing'] and not r['unresolved_indirect']),
-                   key=lambda r: (len(r['requirements']), r['size'], r['function']))
+    small = sorted(measured['configured_small_closures'],
+                   key=lambda r: (len(r['requirements']), r['size'], r['function'] not in names, r['function']))
     almost=[r for r in small if set(r['members']) & set(measured['qualified_functions'])]
     if almost:
-        lines += [f"| `{r['function']}` | {', '.join('`'+n+'`' for n in r['members'])} | {len(r['missing_function_proofs'])} | Missing `{', '.join(r['missing_function_proofs'])}`; caller-context list/argument and compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |" for r in almost]
+        lines += [f"| `{r['function']}` | {', '.join('`'+n+'`' for n in r['members'])} | {len(r['missing_function_proofs'])} | {', '.join(r['requirements']) or 'None detected'}; missing `{', '.join(r['missing_function_proofs'])}` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |" for r in almost]
     for r in small[:12]:
         lines.append(f"| `{r['function']}` | {', '.join('`'+n+'`' for n in r['members'])} | {len(r['missing_function_proofs'])} | {', '.join(r['requirements']) or 'None detected; compilation/link/entry proof absent'} | {'; '.join(n+': '+historical_status(n, old) for n in r['members'])} |")
     lines += ['', 'Smallest nontrivial closures (two bodies) for compiled-call pilots:', '',
@@ -138,7 +137,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=()):
     for r in (v for v in small if v['size'] == 2):
         if len(r['requirements']) > 1:
             continue
-        lines.append(f"| `{r['function']}` | {', '.join(n for n in r['members'] if n != r['function'])} | {', '.join(r['requirements']) or 'None detected; historical scalar/store/call-argument failures remain'} |")
+        lines.append(f"| `{r['function']}` | {', '.join(n for n in r['members'] if n != r['function'])} | {', '.join(r['requirements']) or 'None detected; compilation/link/typed-entry admission unmeasured'} |")
     lines += ['', '## Per-idiom counts in traced roots', '',
         'These remain own-body counts. Closure coverage below unions every callee body, including functions outside the trace cohort.', '',
         '| Observed idiom/effect | Current traced roots | Historical load rejections |', '| --- | ---: | ---: |']
@@ -180,7 +179,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=()):
         own = ', '.join(i for i in record['idioms'] if not i.startswith('native_effect:')) or 'None detected'
         lines.append(f"| `{r['function']}` ({r['size']}) | {outcome['first_failure_stage']}/{outcome['first_failure']} | {own} | {', '.join(r['requirements']) or 'None detected'} | {deps} | {order} |")
     lines += ['', '## Unmeasured current traced roots', '', ', '.join(summary['unmeasured']), '',
-              'No code generation, rollout, verifier change or execution occurred in this measurement. The all-eBPF boot and whole-kernel differential oracle remain pending; the scoped paired predicate results are recorded above.', '']
+              'No source lowering, rollout or verifier change occurred in this measurement. The all-eBPF boot and whole-kernel differential oracle remain pending; canonical admission and scoped paired source-closure results are recorded above.', '']
     return summary, '\n'.join(lines)
 
 def main():

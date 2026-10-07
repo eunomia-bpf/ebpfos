@@ -62,3 +62,22 @@ loops and parsed assembly constraints. They also check alias resolution,
 unknown indirect targets and unchanged normalized IR. Report tests cover
 callee blockers, diamonds, cycles, open graphs, descriptive native effects
 and rejection of independent historical admission as closure evidence.
+
+## Final source-body audit
+
+`inlined_bodies.cpp` reads final LLVM IR without changing it. Its default
+table records surviving instruction scopes for source callees inlined into
+an owner; debug intrinsics alone do not count. `--graph` emits definitions,
+cast/alias-resolved direct calls, indirect sites and assembly sites. It is
+measurement code, not a lowering or an authority declaration.
+
+Build with LLVM18's `core`/`irreader` libraries. The evidence join in
+`experiments/m2-busybox-set/closure_evidence.py` compares source/final graphs
+with the stock kernel's actual verified BTF body names and paired guest
+outputs. Optional `--inlined-bodies` evidence must belong to a reachable,
+verified owner; the measured roots must remain actual verified subprograms.
+Absence of evidence stays unmeasured. The union pilot's retained-member
+variant supplies the headline admission; ordinary inlining is a separate
+audit control. `--canonical-load-archive` consumes completed compressed
+admission logs, and `--merge-existing` retains separate program results
+without inferring a caller from independently admitted callees.

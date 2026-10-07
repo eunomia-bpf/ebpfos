@@ -38,14 +38,24 @@ def cases(text):
     result={}
     for line in text.splitlines():
         if line.startswith('CASE '):
-            _,function,seed,value=line.split()
+            fields=line.split()
+            if len(fields)<4: raise ValueError('incomplete paired case')
+            _,function,seed,*values=fields
             key=(int(function),int(seed))
             if key in result: raise ValueError('duplicate native/BPF case '+str(key))
-            result[key]=int(value)
+            result[key]=tuple(map(int,values))
     return result
 
 
-def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary):
+def archived_inputs(path,names,anchor):
+    with tarfile.open(path) as archive:
+        prefix=next(m.name.rsplit('/',1)[0]+'/' for m in archive.getmembers()
+                    if m.name.count('/')==1 and m.name.endswith('/'+anchor))
+        return {name:archive.extractfile(prefix+name).read() for name in names}
+
+
+def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inlined=(),
+         markers=('V_CPUS=4','V_CLOSURE_RC=0')):
     source,source_edges=graph(source_graph)
     final,final_edges=graph(final_graph)
     roots=set(summary['functions'])
@@ -53,19 +63,28 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary):
         raise ValueError('measured roots absent from source graph')
     if any(summary[key]!=len(roots) for key in ['compiled','admitted','running']):
         raise ValueError('incomplete source selection')
-    if summary['external_source_dependencies'] or summary['differences']:
+    external=summary.get('external_source_dependencies',summary.get('external_source_implementations'))
+    if external is None or external or summary['differences']:
         raise ValueError('external dependency or differential failure')
     for log in [native_log,bpf_log]:
-        if 'V_CPUS=4' not in log or 'V_CLOSURE_RC=0' not in log:
+        if any(marker not in log for marker in markers):
             raise ValueError('four-vCPU KVM test did not complete')
     native,bpf=cases(native_log),cases(bpf_log)
     if len(native)!=summary['cases'] or native!=bpf:
         raise ValueError('missing/different paired KVM cases')
+    if {function for function,_ in native}!=set(range(len(roots))):
+        raise ValueError('paired inputs omit a measured root')
     accepted=[]
     for entry,verified in verified_bodies.items():
         if entry not in final: raise ValueError('verified entry absent from final graph')
         members=reachable(final_edges,entry)
         present=source & members & set(verified)
+        embedded={r['inlined_source'] for r in inlined
+                  if r['containing_function'] in members & set(verified)
+                  and int(r['instructions'])>0}
+        if not roots<=present:
+            raise ValueError('measured source root absent from verified program')
+        present |= source & embedded
         if present!=source or not members<=set(verified):
             raise ValueError('source body absent from verified program (probe-only or omitted dependency)')
         if any(not reachable(source_edges,n)<=present for n in present):
@@ -74,8 +93,12 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary):
             'admitted_source_functions':sorted(present),
             'external_native_dependencies':[], 'unresolved_indirect_calls':0,
             'entry':entry,'verified_program_functions':sorted(verified),
-            'scope':'Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.',
-            'paired_cases':len(native),'differences':0})
+            'inlined_source_functions':sorted(source & embedded),
+            'scope':summary.get('scope','Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.'),
+            'paired_cases':len(native),
+            'paired_cases_per_function_index':{str(index):sum(function==index for function,_ in native)
+                                               for index in range(len(roots))},
+            'differences':0})
     if not accepted: raise ValueError('no verified program recorded')
     return accepted
 
@@ -83,36 +106,52 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--archive',type=Path,required=True)
-    p.add_argument('--canonical-load',type=Path,required=True)
+    load=p.add_mutually_exclusive_group(required=True)
+    load.add_argument('--canonical-load',type=Path)
+    load.add_argument('--canonical-load-archive',type=Path)
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--inlined-bodies',type=Path,
+                   help='read-only C++ instruction/debug-scope census of the paired final IR')
+    p.add_argument('--merge-existing',type=Path,
+                   help='retain previous independent component admissions without combining programs')
+    p.add_argument('--cpu-marker',default='V_CPUS=4')
+    p.add_argument('--completion-marker',default='V_CLOSURE_RC=0')
     args=p.parse_args(); manifest,_=selection()
     selected=['source-closure.tsv','final-closure.tsv','summary.json','native-kvm.log',
               'bpf-kvm.log','input-identities.json','closure.o','test-image-source.json']
-    with tarfile.open(args.archive) as archive:
-        prefix=next(m.name.rsplit('/',1)[0]+'/' for m in archive.getmembers()
-                    if m.name.count('/')==1 and m.name.endswith('/summary.json'))
-        inputs={name:archive.extractfile(prefix+name).read() for name in selected}
+    inputs=archived_inputs(args.archive,selected,'summary.json')
     identities=json.loads(inputs['input-identities.json'])
     for key in ['ir','vmlinux','image','config']:
         if identities[manifest[key]]!=manifest[key+'_sha256']:
             raise ValueError('source evidence does not match canonical '+key)
-    load_manifest=json.loads((args.canonical_load/'canonical.json').read_text())
+    names=['canonical.json','closure.o','load-kvm.log','verified-bodies.json']
+    loaded=archived_inputs(args.canonical_load_archive,names,'canonical.json') if args.canonical_load_archive else {
+        name:(args.canonical_load/name).read_bytes() for name in names}
+    load_manifest=json.loads(loaded['canonical.json'])
     if load_manifest['cohort']!=manifest['cohort'] or load_manifest['image_sha256']!=manifest['image_sha256']:
         raise ValueError('admission evidence uses another image')
-    if inputs['closure.o']!=(args.canonical_load/'closure.o').read_bytes():
+    if inputs['closure.o']!=loaded['closure.o']:
         raise ValueError('loaded object differs from paired source test')
-    load_log=(args.canonical_load/'load-kvm.log').read_text()
+    load_log=loaded['load-kvm.log'].decode()
     if 'M2_CPUS=4' not in load_log or 'M2_LOAD_RC=0' not in load_log or 'LOAD_COMPLETE' not in load_log:
         raise ValueError('matching-image admission did not finish')
     results=join(inputs['source-closure.tsv'].decode(),inputs['final-closure.tsv'].decode(),
-                 json.loads((args.canonical_load/'verified-bodies.json').read_text()),
+                 json.loads(loaded['verified-bodies.json']),
                  inputs['native-kvm.log'].decode(),inputs['bpf-kvm.log'].decode(),
-                 json.loads(inputs['summary.json']))
+                 json.loads(inputs['summary.json']),
+                 list(csv.DictReader(args.inlined_bodies.read_text().splitlines(),delimiter='\t'))
+                 if args.inlined_bodies else [],(args.cpu_marker,args.completion_marker))
     for result in results:
         result.update({'source_evidence':str(args.archive),
-            'canonical_admission_evidence':'results/'+args.canonical_load.name+'.tar.gz',
+            'canonical_admission_evidence':str(args.canonical_load_archive) if args.canonical_load_archive else
+                'results/'+args.canonical_load.name+'.tar.gz',
             'execution_verifier':json.loads(inputs['test-image-source.json'])})
     output={'canonical_cohort':manifest['cohort'],'execution_form':'component_closure','results':results}
+    if args.merge_existing:
+        previous=json.loads(args.merge_existing.read_text())
+        if (previous['canonical_cohort'],previous['execution_form'])!=(manifest['cohort'],'component_closure'):
+            raise ValueError('previous measurements use another cohort/form')
+        output['results']=previous['results']+results
     args.out.write_text(json.dumps(output,indent=2)+'\n')
     print(json.dumps({'source_functions':sorted({n for r in results for n in r['admitted_source_functions']}),
                       'paired_cases':json.loads(inputs['summary.json'])['cases']}))

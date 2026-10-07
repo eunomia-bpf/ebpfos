@@ -69,6 +69,33 @@ def admitted_closures(graph, measurements):
     return accepted
 
 
+def configured_small_closures(graph,records,image,qualified):
+    """Find deficits of one/two bodies across the image, not only traced roots.
+
+    Stop once three unproved bodies occur: further edges cannot shrink that
+    deficit. This avoids constructing every large configured closure.
+    """
+    result=[]
+    for root in sorted(set(image)-qualified):
+        seen,missing,work=set(),set(),[root]
+        while work:
+            name=work.pop()
+            if name in seen: continue
+            seen.add(name)
+            node=graph.get(name)
+            if not node or node['declaration'] or node['indirect_sites']: break
+            if name not in qualified: missing.add(name)
+            if len(missing)>2: break
+            work.extend(node['callees'])
+        else:
+            if missing:
+                result.append({'function':root,'size':len(seen),'members':sorted(seen),
+                    'missing_function_proofs':sorted(missing),
+                    'requirements':sorted({i for n in seen for i in records.get(n,{}).get('idioms',[])
+                                           if not i.startswith('native_effect:')})})
+    return sorted(result,key=lambda r:(len(r['missing_function_proofs']),r['size'],r['function']))
+
+
 def configured_coverage(graph, records, image, qualified=()):
     """Propagate open edges and idiom unions across the whole configured graph."""
     parents = defaultdict(set)
@@ -171,6 +198,7 @@ def analyze(census, roots, outcomes, closure_measurements=()):
             'closure_tests_completed': len(closure_measurements),
             'configured_first_structural_barrier': configured_classes,
             'configured_conditional_coverage': configured_model,
+            'configured_small_closures': configured_small_closures(graph,records,image,qualified),
             'image_root_definition': 'Defined ELF STT_FUNC symbols, including distinct local symbols with identical names; labels and data excluded. IR-only callees remain dependencies.',
             'cohort_closures': rows, 'leaf_candidates': leaves}
 

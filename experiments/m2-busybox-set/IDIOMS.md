@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 2/21,462 configured-image function symbols (0.0093% established; 1 end-state closure admission results supplied).** This is an evidence lower bound, not 21,460 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 6/21,462 configured-image function symbols (0.0280% established; 3 end-state closure admission results supplied).** This is an evidence lower bound, not 21,456 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-closure-join-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-closure-pilots-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -30,25 +30,28 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5925 |
+| closed_direct_graph_unverified | 5921 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 2 |
+| closed_direct_graph_admitted | 6 |
 
 ## Completed source closure pilots
 
+- `bprm_stack_limits`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `can_vma_merge_left`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `can_vma_merge_right`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `is_mergeable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `reusable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `vm_stat_account`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 
-Admission was repeated on the canonical image. Paired execution used V’s separately identified stock-verifier test bed (the canonical image has CONFIG_NET=n and does not support this test_run). These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.
+Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.
 
 ## Smallest closures missing one or two function proofs
 
-Below are direct closures with one or two unadmitted source bodies. Previously admitted leaves do not establish their admission in an untested caller context; the whole caller closure still needs linking and admission together. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.
+Search covers every configured image function, including bodies outside the BusyBox trace. Below are direct closures with one or two unadmitted source bodies. Previously admitted leaves do not establish their admission in an untested caller context; the whole caller closure still needs linking and admission together. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.
 
 | Root | Full closure | Missing function proofs | Own/closure idiom blockers | Legacy first outcomes |
 | --- | --- | ---: | --- | --- |
-| `can_vma_merge_left` | `can_vma_merge_left`, `is_mergeable_anon_vma` | 1 | Missing `can_vma_merge_left`; caller-context list/argument and compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
-| `can_vma_merge_right` | `can_vma_merge_right`, `is_mergeable_anon_vma` | 1 | Missing `can_vma_merge_right`; caller-context list/argument and compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `vrm_stat_account` | `vm_stat_account`, `vrm_stat_account` | 1 | kernel_field_write, per_cpu; missing `vrm_stat_account` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `__accumulate_pelt_segments` | `__accumulate_pelt_segments` | 1 | None detected; compilation/link/entry proof absent | __accumulate_pelt_segments: legacy emitted/loaded; not closure evidence |
 | `__x64_sys_rseq` | `__x64_sys_rseq` | 1 | None detected; compilation/link/entry proof absent | __x64_sys_rseq: legacy emitted/loaded; not closure evidence |
 | `arch_cpu_idle_exit` | `arch_cpu_idle_exit` | 1 | None detected; compilation/link/entry proof absent | arch_cpu_idle_exit: legacy emitted/loaded; not closure evidence |
@@ -66,16 +69,233 @@ Smallest nontrivial closures (two bodies) for compiled-call pilots:
 
 | Root | Callee | Blocking idioms |
 | --- | --- | --- |
-| `chacha_block_generic` | chacha_permute | None detected; historical scalar/store/call-argument failures remain |
-| `sane_fdtable_size` | _find_last_bit | None detected; historical scalar/store/call-argument failures remain |
-| `vma_wants_writenotify` | vma_fs_can_writeback | None detected; historical scalar/store/call-argument failures remain |
+| `chacha_block_generic` | chacha_permute | None detected; compilation/link/typed-entry admission unmeasured |
+| `sane_fdtable_size` | _find_last_bit | None detected; compilation/link/typed-entry admission unmeasured |
+| `vma_wants_writenotify` | vma_fs_can_writeback | None detected; compilation/link/typed-entry admission unmeasured |
+| `FSE_getErrorName` | ERR_getErrorString | None detected; compilation/link/typed-entry admission unmeasured |
+| `HUF_getErrorName` | ERR_getErrorString | None detected; compilation/link/typed-entry admission unmeasured |
+| `ZSTD_getErrorName` | ERR_getErrorString | None detected; compilation/link/typed-entry admission unmeasured |
+| `ZSTD_getErrorString` | ERR_getErrorString | None detected; compilation/link/typed-entry admission unmeasured |
+| `__kfifo_out_peek_r` | kfifo_out_copy_r | None detected; compilation/link/typed-entry admission unmeasured |
+| `_parse_integer` | _parse_integer_limit | None detected; compilation/link/typed-entry admission unmeasured |
+| `acpi_get_subtable_type` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `acpi_tb_get_rsdp_length` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `acpi_tb_validate_rsdp` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `array_map_check_btf` | __btf_type_int_is_regular | None detected; compilation/link/typed-entry admission unmeasured |
+| `bcmp` | memcmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `bpf_dynptr_write` | __bpf_dynptr_write | None detected; compilation/link/typed-entry admission unmeasured |
+| `bpf_local_storage_map_check_btf` | __btf_type_int_is_regular | None detected; compilation/link/typed-entry admission unmeasured |
+| `bpf_strncmp` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `btf_type_is_i32` | __btf_type_int_is_regular | None detected; compilation/link/typed-entry admission unmeasured |
+| `btf_type_is_i64` | __btf_type_int_is_regular | None detected; compilation/link/typed-entry admission unmeasured |
+| `btf_type_is_primitive` | __btf_type_int_is_regular | None detected; compilation/link/typed-entry admission unmeasured |
+| `check_attach_modify_return` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `cpufreq_parse_policy` | strncasecmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `device_store_bool` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `e820__get_entry_type` | __e820__mapped_all | None detected; compilation/link/typed-entry admission unmeasured |
+| `e820__mapped_all` | __e820__mapped_all | None detected; compilation/link/typed-entry admission unmeasured |
+| `e820__mapped_any` | _e820__mapped_any | None detected; compilation/link/typed-entry admission unmeasured |
+| `e820__mapped_raw_any` | _e820__mapped_any | None detected; compilation/link/typed-entry admission unmeasured |
+| `early_check_pages` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `early_init_on_alloc` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `early_init_on_free` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `ebpfos_step_program_needs_scope` | ebpfos_step_calls_native | None detected; compilation/link/typed-entry admission unmeasured |
+| `emit_ldx_index` | emit_insn_suffix_SIB | None detected; compilation/link/typed-entry admission unmeasured |
+| `emit_mov_imm64` | emit_mov_imm32 | None detected; compilation/link/typed-entry admission unmeasured |
+| `emit_stx_index` | emit_insn_suffix_SIB | None detected; compilation/link/typed-entry admission unmeasured |
+| `entity_eligible` | vruntime_eligible | None detected; compilation/link/typed-entry admission unmeasured |
+| `env_type_is_resolve_sink` | btf_type_needs_resolve | None detected; compilation/link/typed-entry admission unmeasured |
+| `fd_array_map_alloc_check` | array_map_alloc_check | None detected; compilation/link/typed-entry admission unmeasured |
+| `filter_parse_regex` | memchr | None detected; compilation/link/typed-entry admission unmeasured |
+| `func_ptr_is_kernel_text` | core_kernel_text | None detected; compilation/link/typed-entry admission unmeasured |
+| `fw_devlink_strict_setup` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `get_topology_cpu_type_name` | get_topology_cpu_type | None detected; compilation/link/typed-entry admission unmeasured |
+| `guid_parse` | __uuid_parse | None detected; compilation/link/typed-entry admission unmeasured |
+| `hash` | jhash.9831 | None detected; compilation/link/typed-entry admission unmeasured |
+| `hchacha_block_generic` | chacha_permute | None detected; compilation/link/typed-entry admission unmeasured |
+| `htab_map_hash` | jhash.9748 | None detected; compilation/link/typed-entry admission unmeasured |
+| `i8042_set_reset` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `in_rbtree_lock_required_cb` | is_bpf_rbtree_api_kfunc | None detected; compilation/link/typed-entry admission unmeasured |
+| `initramfs_async_setup` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `insn_array_check_btf` | __btf_type_int_is_regular | None detected; compilation/link/typed-entry admission unmeasured |
+| `intlog10` | intlog2 | None detected; compilation/link/typed-entry admission unmeasured |
+| `ip4_string` | put_dec_trunc8 | None detected; compilation/link/typed-entry admission unmeasured |
+| `is_trap_insn` | is_swbp_insn | None detected; compilation/link/typed-entry admission unmeasured |
+| `lnl_latency_data` | cmt_latency_data | None detected; compilation/link/typed-entry admission unmeasured |
+| `memblock_is_region_reserved` | memblock_overlaps_region | None detected; compilation/link/typed-entry admission unmeasured |
+| `memcmp_pages` | memcmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `parallel_bringup_parse_param` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `param_set_bint` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `param_set_bool` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `param_set_bool_enable_only` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `param_set_invbool` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `parse_trust_bootloader` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `parse_trust_cpu` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `pnc_latency_data` | parse_omr_data_source | None detected; compilation/link/typed-entry admission unmeasured |
+| `power_supply_battery_info_get_prop` | power_supply_battery_info_has_prop | None detected; compilation/link/typed-entry admission unmeasured |
+| `ps2_is_keyboard_id` | memchr | None detected; compilation/link/typed-entry admission unmeasured |
+| `ptr_to_hashval` | siphash_1u64 | None detected; compilation/link/typed-entry admission unmeasured |
+| `regex_match_front` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `restore_regs` | emit_ldx | None detected; compilation/link/typed-entry admission unmeasured |
+| `ring_buffer_event_length` | rb_event_length | None detected; compilation/link/typed-entry admission unmeasured |
+| `save_args` | emit_stx | None detected; compilation/link/typed-entry admission unmeasured |
+| `sel_pos` | screen_glyph_unicode | None detected; compilation/link/typed-entry admission unmeasured |
+| `serial_base_match` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
+| `strict_sas_size` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
+| `string_nocheck` | widen_string | None detected; compilation/link/typed-entry admission unmeasured |
+| `topology_get_logical_id` | __bitmap_weight | None detected; compilation/link/typed-entry admission unmeasured |
+| `topology_unit_count` | __bitmap_weight | None detected; compilation/link/typed-entry admission unmeasured |
+| `uuid_parse` | __uuid_parse | None detected; compilation/link/typed-entry admission unmeasured |
+| `verify_insn` | is_swbp_insn | None detected; compilation/link/typed-entry admission unmeasured |
+| `verify_opcode` | is_swbp_insn | None detected; compilation/link/typed-entry admission unmeasured |
+| `vma_needs_dirty_tracking` | vma_fs_can_writeback | None detected; compilation/link/typed-entry admission unmeasured |
+| `zone_spanned_pages_in_node` | adjust_zone_range_for_zone_movable | None detected; compilation/link/typed-entry admission unmeasured |
+| `zstd_get_error_name` | ERR_getErrorString | None detected; compilation/link/typed-entry admission unmeasured |
 | `__file_ref_put` | __file_ref_put_badval | reference_count |
-| `can_vma_merge_left` | is_mergeable_anon_vma | list_or_tree |
-| `can_vma_merge_right` | is_mergeable_anon_vma | list_or_tree |
 | `file_close_fd_locked` | __put_unused_fd | kernel_field_write |
 | `place_entity` | avg_vruntime | kernel_field_write |
 | `recalc_sigpending` | recalc_sigpending_tsk | per_cpu |
 | `update_deadline` | avg_vruntime | kernel_field_write |
+| `ZSTD_decompressBegin_usingDDict` | ZSTD_copyDDictParameters | kernel_field_write |
+| `ZSTD_frameHeaderSize` | ZSTD_frameHeaderSize_internal | container_of_candidate |
+| `__control_devkmsg` | strncmp | kernel_global_write |
+| `__dma_need_sync` | dma_direct_need_sync | loop_no_static_bound |
+| `__execute_only_pkey` | arch_set_user_pkey_access | kernel_field_write |
+| `__initstub__kmod_blake2s__173_155_blake2s_mod_init4` | blake2s_mod_init | kernel_global_write |
+| `__initstub__kmod_core__548_1103_bpf_jit_charge_init0` | bpf_jit_alloc_exec_limit | kernel_global_write |
+| `__initstub__kmod_mm_init__456_233_mm_compute_batch_init6` | mm_compute_batch_init | kernel_global_write |
+| `__kfifo_out_r` | kfifo_out_copy_r | kernel_field_write |
+| `__native_tlb_flush_global` | native_write_cr4 | loop_no_static_bound |
+| `__power_supply_is_supplied_by` | strcmp | loop_no_static_bound |
+| `__raw_xsave_addr` | xfeature_get_offset | loop_no_static_bound |
+| `__swiotlb_sync_single_for_cpu` | swiotlb_bounce | tagged_pointer_candidate |
+| `__swiotlb_sync_single_for_device` | swiotlb_bounce | tagged_pointer_candidate |
+| `__sysfs_match_string` | sysfs_streq | loop_no_static_bound |
+| `__trace_find_cmdline` | sized_strscpy | user_copy_candidate |
+| `absent_pages_in_range` | __absent_pages_in_range | loop_no_static_bound |
+| `acpi_backlight` | sized_strscpy | user_copy_candidate |
+| `acpi_decode_space` | acpi_dev_ioresource_flags | kernel_field_write |
+| `acpi_dev_resource_io` | acpi_dev_ioresource_flags | kernel_field_write |
+| `acpi_get_resource_memory` | acpi_dev_resource_memory | kernel_field_write |
+| `acpi_idle_lpi_enter` | acpi_processor_ffh_lpi_enter | per_cpu |
+| `acpi_ut_get_expected_return_types` | strcat | loop_no_static_bound |
+| `acpi_ut_is_pci_root_bridge` | strcmp | loop_no_static_bound |
+| `adjust_historical_crosststamp` | scale64_check_overflow | kernel_field_write |
+| `alps_decode_dolphin` | alps_decode_buttons_v3 | kernel_field_write |
+| `alps_decode_pinnacle` | alps_decode_buttons_v3 | kernel_field_write |
+| `alps_decode_rushmore` | alps_decode_buttons_v3 | kernel_field_write |
+| `alps_decode_ss4_v2` | alps_get_pkt_id_ss4_v2 | kernel_field_write |
+| `arch_uprobe_exception_notify` | uprobe_pre_sstep_notifier | per_cpu |
+| `bind_mode_store` | strncmp | container_of_candidate |
+| `bpf_core_essential_name_len` | strlen | loop_no_static_bound |
+| `bpf_find_subprog` | bpf_find_containing_subprog | loop_no_static_bound |
+| `bpf_get_raw_tracepoint` | strcmp | loop_no_static_bound |
+| `bpf_stack_slot_alive` | is_live_before | pointer_traversal_candidate |
+| `btf_is_module` | strcmp | loop_no_static_bound |
+| `btf_is_projection_of` | strcmp | loop_no_static_bound |
+| `c_next` | c_start | per_cpu |
+| `check_scalar_ids` | check_ids | kernel_field_write |
+| `clear_cpu_cap` | do_clear_cpu_cap | loop_no_static_bound |
+| `cmp_btf_name_size` | strcmp | loop_no_static_bound |
+| `component_compare_dev_name` | sysfs_streq | loop_no_static_bound |
+| `cpu_util_cfs` | cpu_util | per_cpu |
+| `cpu_util_cfs_boost` | cpu_util | per_cpu |
+| `default_init` | cpu_detect_cache_sizes | kernel_field_write |
+| `desc_read_finalized_seq` | desc_read | kernel_field_write |
+| `device_match_name` | sysfs_streq | loop_no_static_bound |
+| `dma_get_required_mask` | dma_direct_get_required_mask | loop_no_static_bound |
+| `do_timer` | calc_global_load | kernel_global_write |
+| `ebpfos_effect_kfunc_filter` | ebpfos_effect_kfunc_allowed | loop_no_static_bound |
+| `event_callback` | strcmp | loop_no_static_bound |
+| `event_trigger_separate_filter` | strsep | loop_no_static_bound |
+| `events_callback` | strcmp | loop_no_static_bound |
+| `events_ht_sysfs_show` | stpcpy | loop_no_static_bound |
+| `find_instance` | instance_hash | loop_no_static_bound |
+| `find_next_clump8` | _find_next_bit | loop_no_static_bound |
+| `ftrace_func_mapper_find_ip` | ftrace_lookup_ip | loop_no_static_bound |
+| `ftrace_ops_test` | hash_contains_ip | loop_no_static_bound |
+| `get_call_len` | strlen | loop_no_static_bound |
+| `get_kthread_comm` | sized_strscpy | user_copy_candidate |
+| `get_pfnblock_migratetype` | __get_pfnblock_flags_mask | reference_count |
+| `glob_match` | glob_match_str | loop_no_static_bound |
+| `glob_match_len` | glob_match_str | loop_no_static_bound |
+| `hid_match_id` | hid_match_one_id | loop_no_static_bound |
+| `init_dl_rq` | init_dl_rq_bw_ratio | kernel_field_write |
+| `intel_get_arch_pebs_data_config` | pebs_update_adaptive_cfg | per_cpu |
+| `ip_compute_csum` | csum_partial | user_copy_candidate |
+| `juggle_array` | gcd | loop_no_static_bound |
+| `kernel_page_present` | lookup_address_in_pgd_attr | tagged_pointer_candidate |
+| `kernfs_name_compare` | strcmp | loop_no_static_bound |
+| `kernfs_name_hash` | strlen | loop_no_static_bound |
+| `last_level_cache_is_shared` | last_level_cache_is_valid | per_cpu |
+| `lcm` | gcd | loop_no_static_bound |
+| `lcm_not_zero` | gcd | loop_no_static_bound |
+| `license_is_gpl_compatible` | strcmp | loop_no_static_bound |
+| `lookup_address` | lookup_address_in_pgd_attr | tagged_pointer_candidate |
+| `lookup_address_in_pgd` | lookup_address_in_pgd_attr | tagged_pointer_candidate |
+| `mangle_path` | strchr | loop_no_static_bound |
+| `match_string` | strcmp | loop_no_static_bound |
+| `memblock_estimated_nr_free_pages` | memblock_reserved_kern_size | loop_no_static_bound |
+| `memweight` | __bitmap_weight | tagged_pointer_candidate |
+| `minmax_running_max` | minmax_subwin_update | kernel_field_write |
+| `minmax_running_min` | minmax_subwin_update | kernel_field_write |
+| `nbcon_get_default_prio` | nbcon_get_cpu_emergency_nesting | per_cpu |
+| `nosgx` | do_clear_cpu_cap | loop_no_static_bound |
+| `nr_free_buffer_pages` | nr_free_zone_pages | loop_no_static_bound |
+| `ops_references_ip` | ftrace_lookup_ip | loop_no_static_bound |
+| `pagemap_scan_pte_hole` | pagemap_scan_output | kernel_field_write |
+| `parameq` | strlen | loop_no_static_bound |
+| `perf_instruction_pointer` | perf_arch_instruction_pointer | per_cpu |
+| `pnpacpi_setup` | strncmp | kernel_global_write |
+| `power_supply_batinfo_ocv2cap` | power_supply_ocv2cap_simple | pointer_traversal_candidate |
+| `power_supply_charge_behaviour_parse` | sysfs_streq | loop_no_static_bound |
+| `prandom_bytes_state` | prandom_u32_state | kernel_field_write |
+| `proc_dir_llseek` | generic_llseek_cookie | kernel_field_write |
+| `ptrace_fill_bp_fields` | arch_bp_generic_fields | kernel_field_write |
+| `rb_range_buffer` | rb_range_meta | tagged_pointer_candidate |
+| `rdrand_cmdline` | strcmp | loop_no_static_bound |
+| `reg_btf_record` | btf_find_struct_meta | loop_no_static_bound |
+| `regex_match_glob` | glob_match_str | loop_no_static_bound |
+| `release_reference_nomark` | release_reference_state | kernel_field_write |
+| `reserve_mem_find_by_name_nolock` | strcmp | loop_no_static_bound |
+| `root_dev_setup` | sized_strscpy | user_copy_candidate |
+| `rq_online_rt` | cpupri_set | kernel_field_write |
+| `rtc_ktime_to_tm` | rtc_time64_to_tm | kernel_field_write |
+| `sched_cpu_util` | cpu_util | per_cpu |
+| `search_kernel_exception_table` | search_extable | loop_no_static_bound |
+| `serial8250_set_defaults` | set_io_from_upio | kernel_field_write |
+| `serio_set_bind_mode` | strncmp | container_of_candidate |
+| `set_default_d_op` | d_op_flags | kernel_field_write |
+| `set_ftrace_dump_on_oops` | sized_strscpy | user_copy_candidate |
+| `setup_clear_cpu_cap` | do_clear_cpu_cap | loop_no_static_bound |
+| `shmem_next_opt` | strchr | loop_no_static_bound |
+| `simple_ioremap_prepare` | remap_pfn_range_prepare | kernel_field_write |
+| `simple_xattr_space` | strlen | loop_no_static_bound |
+| `slow_virt_to_phys` | lookup_address_in_pgd_attr | tagged_pointer_candidate |
+| `spurious_kernel_fault` | spurious_kernel_fault_check | tagged_pointer_candidate |
+| `string_escape_mem` | strchr | loop_no_static_bound |
+| `strnstr` | memcmp | loop_no_static_bound |
+| `strstr` | memcmp | loop_no_static_bound |
+| `system_callback` | strcmp | loop_no_static_bound |
+| `timer_list_next` | move_iter | kernel_field_write |
+| `trace_ctxwake_bin` | trace_seq_putmem | kernel_field_write |
+| `trace_fn_bin` | trace_seq_putmem | kernel_field_write |
+| `tsc_read_refs` | acpi_pm_read_verified | loop_no_static_bound |
+| `tty_encode_baud_rate` | tty_termios_encode_baud_rate | kernel_field_write |
+| `tty_init_termios` | tty_termios_input_baud_rate | kernel_field_write |
+| `uart_get_baud_rate` | tty_termios_encode_baud_rate | kernel_field_write |
+| `uart_update_timeout` | tty_get_frame_size | kernel_field_write |
+| `utf16s_to_utf8s` | utf32_to_utf8 | loop_no_static_bound |
+| `utf8s_to_utf16s` | utf8_to_utf32 | loop_no_static_bound |
+| `vfs_parse_comma_sep` | strsep | loop_no_static_bound |
+| `vulnerable_to_its` | x86_match_cpu | loop_no_static_bound |
+| `vulnerable_to_rfds` | x86_match_cpu | loop_no_static_bound |
+| `x86_match_min_microcode_rev` | x86_match_cpu | loop_no_static_bound |
+| `xattr_full_name` | strlen | loop_no_static_bound |
+| `xattr_list_one` | strlen | loop_no_static_bound |
+| `xstate_calculate_size` | xfeature_get_offset | loop_no_static_bound |
+| `zlib_inflateInit2` | zlib_inflateReset | kernel_field_write |
+| `zone_absent_pages_in_node` | __absent_pages_in_range | loop_no_static_bound |
 
 ## Per-idiom counts in traced roots
 
@@ -1185,4 +1405,4 @@ Direct callee status uses the last recorded whole-cohort output by name (previou
 
 call_timer_fn, genius_detect, process_timeout, rcu_watching_snap_save
 
-No code generation, rollout, verifier change or execution occurred in this measurement. The all-eBPF boot and whole-kernel differential oracle remain pending; the scoped paired predicate results are recorded above.
+No source lowering, rollout or verifier change occurred in this measurement. The all-eBPF boot and whole-kernel differential oracle remain pending; canonical admission and scoped paired source-closure results are recorded above.
