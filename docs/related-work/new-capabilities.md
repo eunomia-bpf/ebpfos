@@ -354,7 +354,8 @@ to boundary/drain time separately from migration/publication pause and reclamati
 stalled/cancelled attempts belong in the result, rather than only successful switches.
 Abort partway through migration, verify restored aliases/layouts, then reverse-update
 after committed new work. Exercise admitted signals, final-reader close and epoll
-relocation; allocation/free/address reuse must preserve cache ownership and native
+relocation, including [§6's persistent foreign observers](#6-different-subsystem-versions-and-private-layouts-per-process-or-tenant);
+allocation/free/address reuse must preserve cache ownership and native
 lifetime accounting. RCU identity tests apply only to closures using that idiom.
 Vary object count, retained bytes and alias count independently, including cold objects;
 report discovery, preparation, pause, wait/retirement, peak memory and unrelated stalls.
@@ -1299,6 +1300,24 @@ Preserve accounting-owner lifetimes, and establish/restore required scopes in th
 actual allocation context, including nested callbacks, failed preparation and
 retirement. Resource attribution is not
 derivable from BTF field offsets or a tenant tag alone.
+Include persistent observers outside the changed object's family, not just sleeping
+tasks. Epoll's `eppoll_entry` keeps a target waitqueue pointer and an installed
+`ep_poll_callback`; these hooks remain between `epoll_wait` calls. Its `POLLFREE`
+handling detaches the hook and clears that pointer, without installing it on a
+replacement queue
+([Linux 6.12 eventpoll source](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/eventpoll.c)).
+Thus safe detachment is not notification-preserving migration. If a pipe's queue
+moves or splits, include foreign observer pointers, callbacks and their cleanup
+paths in the access/effect closure; preserve interest and readiness state or report
+the migration unsupported. A task-view change alone must not remove these hooks.
+Linux's `wake_up_pollfree` contract addresses disappearing queues and requires
+RCU-delayed reclamation; it is not a general rebinding API
+([Linux 6.12 waitqueue contract](https://raw.githubusercontent.com/torvalds/linux/v6.12/include/linux/wait.h)).
+Epoll distinguishes interests by descriptor number **and** open file description;
+duplicate descriptors can have separate interests, and an interest can continue
+reporting after its descriptor closes while another alias remains open
+([Linux man-pages 6.19, epoll questions and answers](https://man7.org/linux/man-pages/man7/epoll.7.html)).
+Those are existing Linux semantics to preserve, not novel isolation capabilities.
 
 **Benefit.** Independent updates and specialization while other views continue.
 K42 factory tracking increased file-cache-manager/process object creation costs
@@ -1337,6 +1356,10 @@ Report peak charged memory and pressure per source owner as well as total bytes.
 Uncharged or updater-charged preparation cannot be counted as improved tenant density
 without reporting that changed attribution and its resource cost. Temporary old/new
 coexistence can consume an existing memory budget even when the final layout shrinks.
+Charge observer discovery/rebinding and retained callback/queue storage separately
+from task routing. Zero sleeping callers does not establish zero migration work;
+vary persistent interest count independently of pipe count. The cited epoll lifetime
+contracts supply no numeric replacement-cost bound.
 
 **Demonstration.** Run two admitted views concurrently and change only one task's
 view; keep its original pipes, then create new ones. Distinguish task-entry selection
@@ -1396,6 +1419,21 @@ preserved byte progress and bindings, while reporting any reclaim/throttling or
 allocation failure rather than expecting a fixed error for every memory-limit case.
 These tests require the full configured accounting/allocator closure; private buffer
 fixtures and task-view routing do not establish them.
+For an admitted epoll integration, register a pipe and its duplicated endpoint with
+distinct user-data tokens before switching views; initially leave no task in
+`epoll_wait`. Close one registered descriptor while retaining the alias, reuse its
+number for a different pipe, and compare readiness, tokens and final-close cleanup
+with ordered native runs. Never identify an interest by the current descriptor
+table's contents alone. Then migrate the observed pipe's queues with pending and
+absent readiness, keeping the observer in another view; wake it only after cutover.
+Include abort during rebinding, edge-triggered delivery and separately one-shot
+disable/rearm, comparing permitted event sequences and byte progress rather than
+expecting one notification per write. Check final deletion/close after old queue
+storage is reclaimed. Discovery must cover `eppoll_entry->whead` and its removal
+path, not merely the list node copied with a waitqueue. This expands the admitted
+pipe/observer closure; a harness-owned callback is only a preliminary diagnostic.
+Preserving an application-owned epoll interest supports replacement correctness;
+it does not by itself demonstrate §3's version-owned capability teardown.
 
 ## 7. Live component regrouping without changing authority (added)
 
