@@ -745,6 +745,71 @@
         "bpf_dynptr_adjust": 2048,
         "bpf_dynptr_data": 6144
       }
+    },
+    {
+      "compiled_source_functions": [
+        "rcu_segcblist_add_len",
+        "rcu_segcblist_init"
+      ],
+      "admitted_source_functions": [
+        "rcu_segcblist_add_len",
+        "rcu_segcblist_init"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "rcu_ordered_count_driver",
+      "verified_program_functions": [
+        "counter_fixture",
+        "rcu_ordered_count_driver",
+        "rcu_segcblist_add_len",
+        "rcu_segcblist_init"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Private source-created segmented-list fields and fully ordered signed length updates. No callback execution, RCU read-side protection, publication, grace-period or reclamation claim.",
+      "paired_cases": 2048,
+      "tested_source_functions": [
+        "rcu_segcblist_init",
+        "rcu_segcblist_add_len"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "increment-and-decrement",
+        "decrement-and-increment"
+      ],
+      "paired_cases_per_fixture_group": {
+        "increment-and-decrement": 1024,
+        "decrement-and-increment": 1024
+      },
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-rcu-ordered-count-barriers-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-rcu-ordered-count-canonical-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "3f6b4075cc68a59afcd64d55dd7b71835c1c88d3339d3fdb8f957d2ae6945901",
+          "types.h": "69ddbe5b6a823d64e8d130cb15bd5822eee5d7ff192caccef70ccd1431380188",
+          "source-closure.tsv": "2ece0e874eccf5aa6cdd129a50f30a5525679f4e9d6621e04ec780d84804367c"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
+        "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
+      },
+      "running_source_functions": [
+        "rcu_segcblist_add_len",
+        "rcu_segcblist_init"
+      ],
+      "vcpus": 4,
+      "native_oracle": "Original Linux x86 IR statically linked with the same export-driven fixture, executed in a separate four-vCPU native Linux guest.",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-FENCES.md",
+      "closure_object_sha256": "8fddba9ebd8490a369653ae9f98027ca2bdc865611ca65f72500e44e810683b2",
+      "caller_context_restrictions": "Private full-layout map-backed list; no pointer-field dereference after scalar reload. Constructor-produced fields and signed ordered counter changes only; no callback population or RCU lifetime result."
     }
   ],
   "pending_identity_joins": [],

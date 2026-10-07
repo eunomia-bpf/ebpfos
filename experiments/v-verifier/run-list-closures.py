@@ -74,7 +74,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update", "rcu-callback-lists"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update", "rcu-callback-lists", "rcu-ordered-count"), default="lists")
     parser.add_argument("--source-global", action="append", default=[],
                         help="Retain a source storage definition in LLVM extraction")
     parser.add_argument("--btf", type=Path,
@@ -99,6 +99,8 @@ def main():
                         help="Recover LLVM-proven scalar zero bits across private loads")
     parser.add_argument("--memory-loops", action="store_true",
                         help="Expand dynamic nonvolatile memcpy with LLVM's scalar loop utility")
+    parser.add_argument("--hardware-fences", action="store_true",
+                        help="Lift full x86 barriers and lower system SC fences to BPF exchanges")
     parser.add_argument("--image", type=Path,
                         help="KVM test bed with CONFIG_NET and syscall test_run")
     args = parser.parse_args()
@@ -159,6 +161,9 @@ def main():
     elif args.fixture == "rcu-callback-lists":
         roots = ["rcu_cblist_init", "rcu_cblist_enqueue", "rcu_cblist_flush_enqueue", "rcu_cblist_dequeue"]
         driver, entry, cases = "rcu_callback_list_driver.c", "rcu_callback_list_driver", [1024, 1024]
+    elif args.fixture == "rcu-ordered-count":
+        roots = ["rcu_segcblist_init", "rcu_segcblist_add_len"]
+        driver, entry, cases = "rcu_ordered_count_driver.c", "rcu_ordered_count_driver", [1024, 1024]
     else:
         roots = ["folio_anon_vma", "folio_mapping"]
         driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
@@ -182,6 +187,8 @@ def main():
         types = ["static_key_false", "arch_hybrid_cpu_scale"]
     elif args.fixture == "rcu-callback-lists":
         types = ["rcu_cblist", "callback_head"]
+    elif args.fixture == "rcu-ordered-count":
+        types = ["rcu_segcblist"]
     elif args.fixture == "record-validation":
         types = ["buffer_data_page", "ring_buffer_event"]
     elif args.fixture == "record-iterator":
@@ -237,8 +244,18 @@ def main():
         run / "source-closure.tsv", "--btf", btf, "--header",
         build / "types.h", *(value for name in types for value in ("--type", name)),
         *(value for name in enums for value in ("--enum", name))])
+    mc_input = build / "closure.bc"
+    if args.hardware_fences:
+        command("build-hardware-fences", ["clang++-18", "-O2", "-shared", "-fPIC",
+            *llvm_flags("--cxxflags"), "-std=c++17",
+            ROOT / "tools/componentizer/idioms/hardware_fences.cpp",
+            *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "mc", "mcparser", "x86"),
+            "-Wl,-z,defs", "-o", build / "hardware_fences.so"])
+        command("lift-hardware-fences", ["opt-18", "-load-pass-plugin", build / "hardware_fences.so",
+            "-passes=ebpfos-hardware-fences,verify", mc_input, "-o", build / "fences.bc"])
+        mc_input = build / "fences.bc"
     command("lower-mc", ["opt-18", "-load-pass-plugin", build / "closure_asm.so",
-        "-passes=v-closure-asm,verify", build / "closure.bc", "-o",
+        "-passes=v-closure-asm,verify", mc_input, "-o",
         build / "closure-bpf.bc"])
     command("build-driver", ["clang-18", "-target", "bpf", "-O2", "-g",
         "-fshort-wchar", "-fno-delete-null-pointer-checks", "-emit-llvm", "-c", "-I", build,
@@ -320,6 +337,11 @@ def main():
         command("recover-private-scalar-ranges", ["opt-18", "-load-pass-plugin",
             build / "private_scalar_ranges.so", "-passes=ebpfos-private-scalar-ranges,verify",
             build / "before-scalar-ranges.bc", "-o", build / "final.bc"])
+    if args.hardware_fences:
+        shutil.copy2(build / "final.bc", build / "before-bpf-fences.bc")
+        command("lower-bpf-fences", ["opt-18", "-load-pass-plugin", build / "hardware_fences.so",
+            "-passes=ebpfos-bpf-fences,verify", build / "before-bpf-fences.bc", "-o", build / "final.bc"])
+        shutil.copy2(ROOT / "tools/componentizer/idioms/hardware_fences.cpp", run / "hardware_fences.cpp")
     command("audit-final-closure", [build / "closure-tool", "--input", build / "final.bc",
         "--root", entry, "--out", build / "audit.bc", "--graph",
         run / "final-closure.tsv"])
@@ -402,7 +424,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update", "rcu-callback-lists"):
+        if mode == "bpf" and args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update", "rcu-callback-lists", "rcu-ordered-count"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -473,14 +495,16 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update", "rcu-callback-lists"),
+                                        args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update", "rcu-callback-lists", "rcu-ordered-count"),
                                         "unsigned32" if args.fixture in ("events", "tagged") else "boolean",
                                         ["capacity-low-half", "capacity-high-half"]
                                         if args.fixture == "percpu-update" else
                                         ["local-writable", "local-readonly"]
                                         if args.fixture in ("dynptr-views", "dynptr-access") else
                                         ["transfer-and-empty-source", "transfer-and-replace-source"]
-                                        if args.fixture == "rcu-callback-lists" else None,
+                                        if args.fixture == "rcu-callback-lists" else
+                                        ["increment-and-decrement", "decrement-and-increment"]
+                                        if args.fixture == "rcu-ordered-count" else None,
                                         {"bpf_dynptr_set_rdonly": [1]}
                                         if args.fixture in ("dynptr-views", "dynptr-access") else None)
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")

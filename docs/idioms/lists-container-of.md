@@ -239,3 +239,14 @@ four-vCPU execution succeed for the inlined closure, but the unchanged join
 excludes its source root. Confirmed list/container/record coverage remains
 five. This proves construction of private empty lists, not traversal,
 registration, allocation or concurrent ownership.
+
+The [ordered segmented-list counter closure](../../experiments/v-verifier/TYPE-CLOSURE-RCU-FENCES.md)
+retains named `rcu_segcblist_init` and `rcu_segcblist_add_len` exports. They
+construct private full-layout map-backed list fields and perform the source's
+signed count changes with both full barriers preserved. The stock verifier
+admits the complete group; 2,048 paired KVM returns and forty-word states
+match separate native Linux source execution. Exact-object canonical
+admission and the unchanged source/body/execution join pass. This adds two
+confirmed list functions, for seven in this idiom. Reloaded pointer fields
+are only observed by identity, never dereferenced. Callback population,
+traversal from those fields, RCU read-side lifetime and reclamation are open.

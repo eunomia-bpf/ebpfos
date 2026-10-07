@@ -4,8 +4,11 @@
 
 The [full-window adjusted-view bound fix](TYPE-CLOSURE-DYNPTR-ACCESS.md)
 is complete: 2,048 paired KVM cases, zero differences, unchanged stock
-rules and limits. Confirmed V totals are **23 accepted/running functions,
-eight traced, 42,048 paired cases**.
+rules and limits. The [full-barrier compiler lowering](TYPE-CLOSURE-RCU-FENCES.md)
+admits the original named segmented-list constructor and ordered count update:
+2,048 paired KVM cases, zero differences, exact-object canonical admission
+and an unchanged source/body/execution join. Confirmed V totals are now
+**25 accepted/running functions, eight traced, 44,096 paired cases**.
 
 The [RCU callback-list prerequisite](TYPE-CLOSURE-RCU-CALLBACK-LISTS.md)
 admits the complete four-source-body group after ordinary inlining and
@@ -19,6 +22,10 @@ The requested [RCU read-side](TYPE-CLOSURE-RCU-READ-SIDE.md) and
 Seven read-side assembly sites require current-CPU state, real scheduler
 callees and trap handling; eleven user-transfer sites still require runtime
 address limits, access state, fault accesses/fixups and copy alternatives.
+The smaller SRCU enter/exit selection has no scheduler dependency. Its full
+barriers now lower, leaving two GS-relative increments and genuine per-CPU
+owner/runtime context as blockers. Ordered callback counts do not establish
+read-side protection.
 Neither requested pilot has stock admission or paired KVM execution.
 Earlier sections record totals at their respective completed steps.
 

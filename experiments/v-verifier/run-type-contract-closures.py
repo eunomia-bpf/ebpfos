@@ -17,15 +17,17 @@ def main():
     parser.add_argument('--canonical', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--build', type=Path, required=True)
-    parser.add_argument('--fixture', choices=('rcu-read-side', 'user-memory'), required=True)
+    parser.add_argument('--fixture', choices=('rcu-read-side', 'srcu-read-side', 'user-memory'), required=True)
     args = parser.parse_args()
     canonical, out, build = (p.resolve() for p in (args.canonical, args.out, args.build))
     out.mkdir(parents=True, exist_ok=True)
     build.mkdir(parents=True, exist_ok=True)
-    roots = (['bpf_rcu_read_lock', 'get_task_cred', 'bpf_rcu_read_unlock']
-             if args.fixture == 'rcu-read-side' else ['_copy_from_user', 'check_zeroed_user'])
+    roots = {'rcu-read-side': ['bpf_rcu_read_lock', 'get_task_cred', 'bpf_rcu_read_unlock'],
+             'srcu-read-side': ['__srcu_read_lock', '__srcu_read_unlock'],
+             'user-memory': ['_copy_from_user', 'check_zeroed_user']}[args.fixture]
     globals_ = ['__preempt_count'] if args.fixture == 'rcu-read-side' else []
-    types = ['task_struct', 'cred'] if args.fixture == 'rcu-read-side' else []
+    types = (['task_struct', 'cred'] if args.fixture == 'rcu-read-side' else
+             ['srcu_struct', 'srcu_data', 'srcu_ctr'] if args.fixture == 'srcu-read-side' else [])
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     commands = []
 
@@ -87,6 +89,16 @@ def main():
         '-o', out / 'sections.bc'])
     command('section-ir', ['llvm-dis-18', out / 'sections.bc', '-o', out / 'sections.ll'])
     mc_input = out / 'sections.bc'
+    if args.fixture == 'srcu-read-side':
+        command('build-hardware-fences', ['clang++-18', '-O2', '-shared', '-fPIC',
+            *flags('--cxxflags'), '-std=c++17', ROOT / 'tools/componentizer/idioms/hardware_fences.cpp',
+            *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes', 'mc', 'mcparser', 'x86'),
+            '-Wl,-z,defs', '-o', build / 'hardware_fences.so'])
+        command('lift-hardware-fences', ['opt-18', '-load-pass-plugin', build / 'hardware_fences.so',
+            '-passes=ebpfos-hardware-fences,verify', mc_input, '-o', out / 'fences.bc'])
+        command('fence-ir', ['llvm-dis-18', out / 'fences.bc', '-o', out / 'fences.ll'])
+        shutil.copy2(ROOT / 'tools/componentizer/idioms/hardware_fences.cpp', out / 'hardware_fences.cpp')
+        mc_input = out / 'fences.bc'
     if args.fixture == 'user-memory':
         command('build-pointer-clamp', ['clang++-18', '-O2', '-shared', '-fPIC',
             *flags('--cxxflags'), '-std=c++17',

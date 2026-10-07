@@ -1,5 +1,26 @@
 # Kernel idiom and closure census
 
+## Full hardware barriers
+
+`hardware_fences.cpp` supplies `ebpfos-hardware-fences` (early x86 MC
+decoding of full barriers into system SC LLVM fences) and `ebpfos-bpf-fences`
+(late target emission, after IR optimization). A system SC fence emits an
+initialized private four-byte stack exchange with empty full memory clobbers
+on both sides. The fetching exchange remains even if its result dies;
+no barrier is removed. The stock verifier checks the scratch allocation.
+Incompatible synchronization/memory attributes are widened through callers.
+Other accesses, `lfence`/`sfence`, weaker and single-thread fences stay explicit.
+No function-name rule, native import, verifier change or bytecode rewriting is
+used. Cross-architecture JIT ordering remains outside the x86 pilot.
+
+`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host
+paired states, eleven exclusions, four retained fence forms, target opcode
+bytes, the plain-fence backend failure and idempotence. The
+[ordered RCU counter closure](../../../experiments/v-verifier/TYPE-CLOSURE-RCU-FENCES.md)
+adds 2,048 paired KVM states and exact-object canonical admission with both
+original exports named. The smaller SRCU enter/exit group still requires
+current-CPU storage; this is not a completed read-side protection pilot.
+
 ## Unsigned pointer clipping
 
 `user_pointer_clamp.cpp` provides `ebpfos-user-pointer-clamp`. LLVM operand

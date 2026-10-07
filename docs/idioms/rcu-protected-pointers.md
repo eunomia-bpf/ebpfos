@@ -104,3 +104,14 @@ excludes the inlined measured roots, so this adds diagnostic evidence and
 zero confirmed functions. Private list mutation does not establish read-side
 protection, callback execution, publication, grace periods or reclamation;
 the requested RCU read-side pilot is still incomplete.
+
+The [full-barrier lowering and SRCU selection](../../experiments/v-verifier/TYPE-CLOSURE-RCU-FENCES.md)
+reduce a smaller original read-side group to two unsupported GS-relative
+counter increments. `__srcu_read_lock` and `__srcu_read_unlock` have no
+scheduler or machine callees; both real full barriers now lower without
+removal. Current-CPU storage and owner/context construction still prevent
+admission, so this is not a completed read-side pilot. The same compiler
+lowering admits and executes the named `rcu_segcblist_init` and
+`rcu_segcblist_add_len` closure: 2,048 paired KVM cases, zero differences,
+with the unchanged coverage join. This proves private constructor and ordered
+scalar-field behavior, not read-side lifetime, grace periods or reclamation.
