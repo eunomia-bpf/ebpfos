@@ -641,8 +641,10 @@ original virtual addresses to preserve shared function pointers
 vKernel used private container code/data in Rust modules, rebinding replacements
 without restarting containers ([IEEE Transactions on Computers 73(7), 2024, §§III–IV](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
 vBPF provides tenant-specific native-hosted eBPF dispatch/state views, compiler
-auditing and safety annotations, rather than compiling complete Linux
-implementations ([OSDI 2026, §§4–5](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
+auditing and safety annotations. Its resource-based event attribution propagates
+namespace sets through block-request splits/merges; it does not select complete
+Linux implementation closures
+([OSDI 2026, §§4–5](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
 The delta is **independently admitted unchanged-Linux implementation closures
 with fixed function/type contracts and state/effect retirement**. Private code/data
 and tenant-specific extensions already exist. Incompatible layouts of the same
@@ -655,8 +657,18 @@ replaced shared callee. Preserve source ops-table identity and aggregate account
 Linux pipe lookup tests `file->f_op == &pipefifo_fops`
 ([Linux v6.12 source, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/pipe.c)).
 A transferred object does not acquire the recipient's version automatically.
-Retirement follows remaining references, not creator exit. Confidentiality,
-resource isolation and object-specific authority require separate evidence.
+Linux pipe-to-pipe `splice` and `tee` copy buffer records including `ops`;
+partial splice/tee obtain additional buffer references
+([Linux v6.12 source, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/splice.c)).
+Release invokes the retained buffer's `ops->release`
+([Linux v6.12 header, 2024](https://github.com/torvalds/linux/blob/v6.12/include/linux/pipe_fs_i.h)).
+Consequently, source-pipe closure alone cannot justify callback retirement.
+Operations spanning differently bound objects need a compatible common closure
+that preserves whole-call consistency. If unavailable, refuse the unsupported
+update; rejecting previously valid transfers changes source semantics.
+Retirement follows remaining references or compatible callback rebinding.
+Confidentiality, resource isolation and object-specific authority require
+separate evidence.
 
 **Benefit.** Canary a compatible update while another cohort retains the old
 implementation. K42's initial experiment took **20 ms to update 100 live dummy
@@ -686,6 +698,11 @@ defined binding. Include one pipe shared across cohorts, creator close,
 waits/callbacks in another context,
 capacity/splice lookup and buffer accounting. Check which implementation handles
 each retained object's operations after cross-cohort calls and creator exit.
+With complete admitted transfer closures, exercise whole/partial `splice` and
+`tee` between differently bound pipes. Close the source pipe and creator before
+draining the destination, racing version retirement. Check FIFO progress, release
+of each buffer reference, page-reference balance and callback compatibility with
+the destination pipe; a source pipe's binding alone cannot determine that call.
 Measure unaffected-cohort tail latency, text/state memory, pause and dispatch
 cost separately from ordinary context switching. On the minimal kernel use two
 BusyBox pipeline groups with admitted `dup`/`fork`/`SCM_RIGHTS` transfer, namespace changes
