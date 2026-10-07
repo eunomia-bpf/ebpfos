@@ -1274,3 +1274,21 @@ No kernel change or new KVM run. U remains 12 compiled/admitted/running (+0);
 M2 remains 23/21,462 closure-complete (+0). Complete subsystem/switching
 admissions remain zero; all-eBPF boot/BusyBox remains untested. The twelve
 inventoried foreign dirty performance recipes remain the removal constraint.
+
+## Remaining native-cut selectors and AST launcher — 2026-10-07
+
+Inventory before deletion:
+
+- `experiments/u-imports/select_provider.py` — Emits loader binding tables selecting a compiled provider or a prior native-cut object, retaining native-call counts and native candidate edges; this is orchestration for the removed coexistence pipeline.
+- `experiments/u-imports/select_wide_retry.py` — Emits bindings choosing a wide-ABI retry or the old native-cut object for cohort loading; the retained base path depends on native imports and their registration image.
+- `experiments/u-imports/discover.py` — Drives the old native-import AST/effect discovery inventory and invokes the deleted `tools/componentizer/imports/build-semantics.sh`; it no longer has a compiler or runtime consumer.
+- `experiments/u-imports/CLOSURE-PROVIDERS.md`, `WIDE-ABI-RETRY.md`, `CONTEXT-PAIR-GENERATOR.md` — Archive the associated native-cut/registration reproduction reports, retaining only historical pointers at their original paths.
+
+Keep the C++ lifter, section/idiom passes, BTF analyses, component linking,
+compiled-to-compiled runtime algorithms, epochs, migration and KOperations.
+The current complete-source closure pilots and their separately run native
+oracle stay. Recorded-result frontier reports are historical diagnostics;
+they grant no admission, select no live native implementation and supply no
+runtime fallback. No executable caller of the three deleted recipes exists
+in the remaining tracked Python/shell/build files. The twelve foreign dirty
+performance recipes remain protected by the shared-checkout git rule.
