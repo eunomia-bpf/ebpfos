@@ -1,7 +1,77 @@
 # File assembly compilation
 
-**Latest compiler batch: `blake2s_compress_avx512` now has a complete lifted
-IR body, but remains unadmitted.** AVX moves, byte-to-dword extension, packed
+**Latest optimization batch: both Blake2s assembly bodies now generate BPF
+within the stock 512-byte stack limit.** A generic C++
+[constant-pointer-offset transformation](../../docs/idioms/constant-pointer-offsets.md)
+recovers non-inbounds byte GEPs from integral pointer round trips. LLVM complete
+unrolling of the exact ten-round loop then exposes the original read-only
+permutation bytes to ordinary constant-load folding. Dynamic permutation
+selections disappear before register allocation. The transformation preserves
+pointer values and source effects and ordering. Verifier rules and limits are
+unchanged; no scratch map or native replacement is added. The compiler change
+is `d19f47bb`.
+
+The actual AVX body now passes stock admission in the original canonical
+Linux 7.1.8 `#10` four-CPU KVM guest: **14,363 instructions processed at the
+unchanged 1,000,000 limit**, max/total/peak states 4/25/25, 11,760 JIT bytes,
+two subprograms. Loaded BTF records retain `blake2s_compress_avx512` and the
+test driver. In the separately identified execution guest, all **1,024 eBPF
+cases agree with the independent arithmetic review**, including the complete
+128-byte state and unchanged 256-byte source. Raw:
+`results/p-asm-blake-avx-folded-20261007/`.
+
+**The AVX root remains unqualified for closure-complete measurement.** The
+separate original native AVX512 assembly body still exits with `Illegal
+instruction`, status 132, because this KVM CPU lacks AVX512. Its successful
+LLVM-native IR diagnostic and the eBPF arithmetic review do not establish
+same-function native equivalence. The runner retains `bpf-control.json`,
+returns failure and emits no qualified `summary.json`. The caller's feature
+predicate and P7 FPU/context contract also remain open. No CPU feature was
+forced and no instruction interpreter or alternate native oracle was used.
+
+The SSE body provides the shared-pipeline regression:
+`results/p-asm-blake-sse-folded-20261007/` has **1,024 separate native/eBPF
+KVM pairs and zero differences**, with the same full state/source comparison
+and independent arithmetic review. Canonical stock admission processes
+14,220 instructions, states 3/25/25, 12,030 JIT bytes, two retained
+subprograms. This is a repeated control, not additional coverage. Execution
+for both pilots uses Linux `7.1.8-00269-gb809cfaaf37b-dirty #63`, four CPUs;
+the guest identities and raw outputs are retained separately. Host diagnostics
+check nested constant expressions, PHI dominance, modular positive/negative
+offsets, aligned OR, and unchanged narrow/non-integral/short-index pointers;
+the existing constant-loop-count diagnostics also pass.
+
+Re-emitting the C++ source graph and joining the committed M2 ledger at
+`8155ef596b224c91c7dfaa690cc20ebca24ff621` gives the following **lane-local**
+original-graph measurement. The AVX control is excluded; only successful
+same-function differential summaries supply assembly admissions.
+
+| First structural barrier | Original graph | With seven assembly definitions |
+| --- | ---: | ---: |
+| No root IR body | 497 | 490 |
+| Closure reaches unavailable body | 13,767 | 13,762 |
+| Closure reaches unresolved indirect call | 1,271 | 1,271 |
+| Closed direct graph, unverified | 5,847 | 5,855 |
+| Confirmed closure-complete | 80 | **84** |
+
+The headline is **84/21,462 (0.3914%)**, unchanged by this optimization batch.
+The concurrent key-erasure admission accounts for the ledger's increase from
+the previous snapshot. **Zero additional existing functions leave the
+unavailable-body barrier in this batch.** Across this lane's seven definitions,
+the same five callers have moved to closed direct graph, unverified:
+`blake2s_compress`, `blake2s_update`, `blake2s_final`, `fixup_bad_iret` and
+`folio_copy`. Their complete caller closures remain unadmitted. The raw graph,
+ledger snapshot, analysis and measurement are in the AVX folded run directory.
+An initially incomplete graph read is retained separately; the completed
+measurement reruns against the finished C++ output. The shared M2 report is
+not overwritten.
+
+The original stack failures, the failed lower-cost unroll control and LLVM
+optimization diagnostics remain under `results/p-asm-avx-opt-probes-20261007/`
+and `results/p-asm-blake-avx-tables-20261007/`. They are not successful batches.
+
+**Previous compiler batch: `blake2s_compress_avx512` acquired a complete lifted
+IR body; its first BPF code-generation attempt failed.** AVX moves, byte-to-dword extension, packed
 arithmetic, dword rotation, extraction, two-table permutation and ternary
 Boolean operations use scalar IR lanes. VEX/EVEX writes clear upper lanes;
 legacy SSE writes retain them. Operand-size prefixes already represented by
@@ -296,7 +366,7 @@ failures and requirements are:
 | --- | --- |
 | `copy_mc_enhanced_fast_string` (8,643 original closures) | Exception type/data 14 and recovery PC; faultable source/destination authority and machine-check context. REP MOVSB itself now has an IR loop meaning. No admission or caller improvement. |
 | `memcpy` / `memset` / `memmove` | Configured alternative selection and C tail-transfer lowering are implemented; these families are not fully compiled. Pointer-byte comparisons/alignment, memory bounds, remaining register ABIs and whole-closure admission remain. REP MOVS/STOS use IR loops. Intrinsic callers remain separate obligations. |
-| `blake2s_compress_avx512` / `blake2s_compress_ssse3` (355 original closures each) | Local read-only ELF constants are LLVM globals and the SSE body is admitted in its private fixture. Both bodies lift; SSE is admitted in its private fixture. AVX scalar register pressure exceeds the stock BPF stack limit, and the current KVM CPU lacks AVX512 for a same-function native oracle. |
+| `blake2s_compress_avx512` / `blake2s_compress_ssse3` (355 original closures each) | Both bodies lift and pass private-fixture stock loads after constant-table folding. SSE has a same-function KVM differential result. The current CPU lacks AVX512 for the original AVX native oracle, so AVX remains outside the qualified count; original callers' FPU/context/memory closures remain open. |
 | `csum_partial_copy_generic` | Exception type/data 3 at PC 80 to fixup PC 460; faultable memory authority, carry/rotate opcodes and prefetch semantics remain. |
 | `copy_to_nontemporal` | Exception type/data 3 at PC 16; non-temporal stores, SFENCE and fault recovery semantics remain. |
 | `rdmsr_safe_regs` / `wrmsr_safe_regs` | Exception type/data 1 at PC 34; per-opcode RDMSR/WRMSR authority and execution context remain. |
