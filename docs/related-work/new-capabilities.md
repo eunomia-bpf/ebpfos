@@ -489,8 +489,12 @@ exercise closure publication/retirement but cannot establish whole-kernel saving
 
 ## 6. Different subsystem versions per container or tenant
 
-**Prior work and delta.** MultiK ran application-specialized Linux text with
-shared original data ([arXiv preprint, 2019, §3.2](https://arxiv.org/pdf/1903.06889)).
+**Prior work and delta.** FACE-CHANGE already switched profiled views of existing
+kernel code per application through a hypervisor
+([DSN 2014, §§II–III](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
+MultiK shared unmodified original kernel data and mapped customized text at the
+original virtual addresses to preserve shared function pointers
+([arXiv preprint, 2019, §3.2](https://arxiv.org/pdf/1903.06889)).
 vKernel used private container code/data in Rust modules, rebinding replacements
 without restarting containers ([IEEE Transactions on Computers 73(7), 2024, §§III–IV](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
 vBPF provides tenant-specific native-hosted eBPF dispatch/state views, compiler
@@ -499,7 +503,7 @@ implementations ([OSDI 2026, §§4–5](https://www.usenix.org/system/files/osdi
 The delta is **independently admitted unchanged-Linux implementation closures
 with fixed function/type contracts and state/effect retirement**. Private code/data
 and tenant-specific extensions already exist. Incompatible layouts of the same
-type per tenant are outside the present one-layout-per-epoch design.
+type per tenant are outside the present one-logical-version-per-epoch design.
 
 **Needs.** Bind versions to retained objects/resources and their callbacks/direct
 callees, not only the executing task. Shared layouts need shared field meanings
@@ -512,7 +516,13 @@ Retirement follows remaining references, not creator exit. Confidentiality,
 resource isolation and object-specific authority require separate evidence.
 
 **Benefit.** Canary a compatible update while another cohort retains the old
-implementation. vKernel reported **about 2.5 s** offline instance construction
+implementation. FACE-CHANGE reported **5–7% whole-system UnixBench overhead**;
+the degradation occurred in its pipe context-switch subtest, with extra traps
+per context switch ([DSN 2014, §IV-B.1](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
+MultiK required **about 8 MB additional memory per customized kernel** in its
+prototype ([arXiv preprint, 2019, §§3.2, 6.4.1](https://arxiv.org/pdf/1903.06889)).
+These are baselines for routing cost and memory, not eBPFOS predictions.
+vKernel reported **about 2.5 s** offline instance construction
 for its default security profile; startup excludes that preparation
 ([IEEE Transactions on Computers 2024, §V-A](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
 vBPF reported **up to 3.9× lower lmbench latency / 29% higher PostgreSQL
@@ -524,9 +534,11 @@ Neither supplies eBPFOS version-routing or density estimates.
 **Demonstration.** The first milestone constructs two pipe-object cohorts through
 admitted exports; bind compatible variants and update one under load. Include
 one pipe shared across cohorts, creator close, waits/callbacks in another context,
-capacity/splice lookup and buffer accounting. Measure unaffected-cohort tail
-latency, text/state memory and pause. On the minimal kernel use two BusyBox
-pipeline groups with admitted `dup`/`fork`/`SCM_RIGHTS` transfer, namespace changes
+capacity/splice lookup and buffer accounting. Check which implementation handles
+each retained object's operations after cross-cohort calls and creator exit.
+Measure unaffected-cohort tail latency, text/state memory, pause and dispatch
+cost separately from ordinary context switching. On the minimal kernel use two
+BusyBox pipeline groups with admitted `dup`/`fork`/`SCM_RIGHTS` transfer, namespace changes
 and creator exit. Include io_uring retained-file roots when configured/admitted.
 Compare each variant with its separate native oracle. Two variants of one
 revision do not demonstrate two Linux versions; use actual revisions with their
@@ -906,7 +918,7 @@ closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
 kernel; native Linux runs separately as the oracle.
 
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`2a8130ca`, reports **52/21,462 configured-image functions closure-complete**
+`b0f05cf6`, reports **53/21,462 configured-image functions closure-complete**
 in checked private caller contexts, **zero complete subsystem admissions and
 no KVM switching result**. Its saved matching BTF/IR and recorded ELF denominator
 are not a fresh census of the changed persistent `vmlinux`. Private capacity/RTC
@@ -916,10 +928,11 @@ shared-state authority or admission in pipe callers. The recheck adds no fresh
 paired execution or source closure.
 
 The [VMA protection pilot](../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md)
-at `6f324cda` subsequently reports **1,024 paired KVM cases / zero differences**
+at `6f324cda` reports **1,024 paired KVM cases / zero differences**
 for the original writer and its two repeated helpers in private caller storage.
-Its one new writer awaits the census join. This is bounded-storage admission,
-not enforcement of the writer's field set, shared VMA lifetime/locking, hardware
+The census joins its one new writer; the two helpers were already counted.
+This is bounded-storage admission, not enforcement of the writer's field set,
+shared VMA lifetime/locking, hardware
 page-table updates or a live subsystem switch.
 
 [Default](../idioms/component-switching.md#declared-integer-defaults-migration-prerequisite-2026-10-07),
