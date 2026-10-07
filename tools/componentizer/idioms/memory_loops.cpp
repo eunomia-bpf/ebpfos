@@ -10,11 +10,16 @@ using namespace llvm;
 struct MemoryLoops : PassInfoMixin<MemoryLoops> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     SmallVector<MemCpyInst *, 8> copies;
+    SmallVector<MemSetInst *, 8> sets;
     for (Function &function : module)
-      for (Instruction &instruction : instructions(function))
+      for (Instruction &instruction : instructions(function)) {
         if (auto *copy = dyn_cast<MemCpyInst>(&instruction))
           if (!copy->isVolatile() && !isa<ConstantInt>(copy->getLength()))
             copies.push_back(copy);
+        if (auto *set = dyn_cast<MemSetInst>(&instruction))
+          if (!set->isVolatile() && !isa<ConstantInt>(set->getLength()))
+            sets.push_back(set);
+      }
     // The baseline TTI chooses scalar byte transfers. Do not use the source
     // x86 TTI, which could introduce vectors unsupported by the BPF target.
     TargetTransformInfo tti(module.getDataLayout());
@@ -22,8 +27,13 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
       expandMemCpyAsLoop(copy, tti);
       copy->eraseFromParent();
     }
-    errs() << "MEMORY_LOOPS dynamic_memcpy=" << copies.size() << '\n';
-    return copies.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    for (MemSetInst *set : sets) {
+      expandMemSetAsLoop(set);
+      set->eraseFromParent();
+    }
+    errs() << "MEMORY_LOOPS dynamic_memcpy=" << copies.size()
+           << " dynamic_memset=" << sets.size() << '\n';
+    return copies.empty() && sets.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {

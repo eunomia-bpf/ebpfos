@@ -28,7 +28,7 @@ def main():
     parser.add_argument('--guest-memory', default='2048')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -51,7 +51,7 @@ def main():
     vmaprot = args.pilot == 'vmaprot'
     loadexports = args.pilot == 'loadexports'
     queueinit = args.pilot == 'queueinit'
-    bitmaps = args.pilot in ('bitmaps','bitmapranges')
+    bitmaps = args.pilot in ('bitmaps','bitmapranges','bitmapshifts')
     loadtick = args.pilot in ('loadtick','loadexports')
     globalload = args.pilot in ('globalload','loadtick','loadexports')
     lifted = counters or timewrites or rtc or rtcreturn or vmaprot or loadtick
@@ -133,6 +133,9 @@ def main():
         if args.pilot == 'bitmapranges':
             functions=('__bitmap_set','__bitmap_clear')
             driver=HERE/'bitmap_range_closure_driver.c'
+        if args.pilot == 'bitmapshifts':
+            functions=('__bitmap_shift_left','__bitmap_shift_right','__bitmap_complement')
+            driver=HERE/'bitmap_shift_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -199,6 +202,18 @@ def main():
         oracle_input=build/'oracle.bc'
         command('oracle-abi',[build/'write-contract','--oracle-abi','--input',build/'source.bc',
             '--out',oracle_input,'--report',run/'oracle-abi.tsv'])
+    if args.pilot == 'bitmapshifts':
+        command('build-memory-loops',['clang++-18','-O2','-fPIC','-shared',
+            ROOT/'tools/componentizer/idioms/memory_loops.cpp',
+            *flags('--cxxflags','--ldflags','--system-libs','--libs','core','passes','transformutils'),
+            '-Wl,-z,defs','-o',build/'memory-loops.so'])
+        command('memory-loops',['opt-18','-load-pass-plugin='+str(build/'memory-loops.so'),
+            '-passes=ebpfos-memory-loops,verify',contract_input,'-o',build/'memory-loops.bc'])
+        contract_input=build/'memory-loops.bc'
+        # The oracle retains original source intrinsics, not the loop lowering.
+        oracle_input=build/'oracle.bc'
+        command('oracle-abi',[build/'write-contract','--oracle-abi','--input',build/'source.bc',
+            '--out',oracle_input,'--report',run/'oracle-abi.tsv'])
     command('write-contract', [build / 'write-contract', '--input', contract_input,
         '--out', build / 'closure.bc', '--report', run / 'writes.tsv', '--btf',
         source / 'vmlinux.btf', '--header', build / 'types.h',
@@ -220,8 +235,9 @@ def main():
                 {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
         assert len([r for r in writes if r['type']=='stack'])==2
     elif bitmaps:
-        assert len(writes)==4 and {r['function'] for r in writes}==set(functions)
-        assert all(r['type']=='symbolic-bytes' and r['argument']=='0' and r['bytes']=='8' and
+        assert len(writes)==(5 if args.pilot=='bitmapshifts' else 4) and {r['function'] for r in writes}==set(functions)
+        assert sorted(r['bytes'] for r in writes)==(['1','1','8','8','8'] if args.pilot=='bitmapshifts' else ['8']*4)
+        assert all(r['type']=='symbolic-bytes' and r['argument']=='0' and
             r['offset']=='dynamic' and r['stride']=='dynamic' and r['count']=='dynamic' and
             r['atomic']=='0' and r['volatile']=='0' and r['pointer_clear']=='0' and
             r['pointer_argument']=='-1' for r in writes)
@@ -389,6 +405,9 @@ def main():
     if args.admission_image:
         path=args.admission_image.resolve()
         identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+    if args.pilot == 'bitmapshifts':
+        for path in (ROOT/'tools/componentizer/idioms/memory_loops.cpp',build/'memory-loops.so',build/'oracle.bc'):
+            identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     if loadexports:
         path=HERE/'load_tick_closure_driver.c'
         identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()

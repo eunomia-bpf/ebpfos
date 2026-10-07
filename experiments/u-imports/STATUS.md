@@ -17,23 +17,24 @@
 | Allocation / ownership | Draft; compiled producers/slots open | None | 0 | 0 |
 | Reference counts | Draft; ownership handoff open | None | 0 | 0 |
 
-- Latest original bitmap range writers: 2 compiled/2 admitted/2 running;
-  1,024 paired cases identical in separate four-vCPU native/BPF guests.
-- C++ attributes advancing/exit pointer PHIs only to one source argument;
-  loaded, mixed and rootless graphs stay refused. No bounds are granted.
-- Original loops, masks and four stores remain; all 96 final state/guard bytes
-  and intermediate words match. Canonical loaded FUNCs include both bodies.
-- Canonical: 1,153 analyzed instructions, unchanged budget; 3 JIT/1,483 bytes.
-  Inputs: 128 starts/65 lengths, eight empty/four exact-end/760 crossing cases.
-- Bed `e5604910b`/canonical `2d3e88d9f`; saved IR/BTF/config/map, no binding.
-- Host: 85 write-contract controls and 251 current M2 tests pass.
-- U source contributions: compiled/admitted/running 44→46 (+2 each).
-  [Result](BITMAP-RANGE-CLOSURES.md); writes 40→42. No new traced credit.
-- Raw: `results/u-bitmap-range-closures-20261007.tar.gz`; cited artifacts in
-  `.build/u-bitmap-range-closures/`. Removed producers stay 0/82; no rollout.
-- Private instances only; shared authority, ownership transfer, SMP and boot
-  remain unproven. M2 published: 63/21,462, awaiting the range evidence join;
-  its join excludes two inlined queue roots. Subsystem/switching admissions: 0.
-- [Preemption diagnostic](CONTEXT-DIAGNOSTIC.md) keeps opaque effects unresolved;
-  it grants no context or admission. General lock/owned producers stay open.
-- Next: shared ownership/context representation and complete effect closures.
+- Latest clearing prototype: 3 original bitmap bodies compile, 0 admitted,
+  0 running. LLVM's standard dynamic memset loops expose two clearing sites;
+  the original right-shift word loop loses its coupled bound at stock load.
+- Four-vCPU bed and fresh canonical load reject at value_size=144/off=144;
+  disabling LLVM loop strength reduction also rejects. No BPF cases execute.
+- Separate native oracle: 1,024 cases; differential pairs 0, differences
+  unmeasured. Eleven memory-loop controls/16,705 host cases per arm and 263
+  M2 host tests pass. These host diagnostics grant no idiom coverage.
+- Attempted pilot compiled 0→3, admitted/running 0→0. Completed U remains
+  46/46/46; writes 42 plus four numeric reference-counter bodies.
+  [Failure report](BITMAP-SHIFT-CLOSURES.md); no rollout or kernel change.
+- Raw: results/u-bitmap-shift-closures-20261007.tar.gz; source/final bitcode
+  and rejected objects retained in .build/u-bitmap-shift-closures/.
+- Latest successful closures: [bitmap ranges](BITMAP-RANGE-CLOSURES.md), two
+  compiled/admitted/running; 1,024 paired four-vCPU cases, zero differences.
+- M2 published 67/21,462 (79ce14ae joins prior range/descriptor evidence).
+  This failed pilot adds zero. Subsystem/switching admissions and boot: 0.
+- Shared authority/ownership transfer/context producers remain unproven.
+  [Preemption diagnostic](CONTEXT-DIAGNOSTIC.md) grants no context/admission.
+- Next: a source-equivalent coupled loop-bound form, then complete shared
+  ownership/context effect closures; no presumed counter equalities.
