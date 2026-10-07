@@ -232,12 +232,27 @@ def measure(candidate, census, structure, outcomes, proofs=(), targets=None, ass
             'entry_frontiers': frontiers, 'structural_hubs': hubs}
 
 
+def view_milestone():
+    return ['## Per-process part of the first milestone', '',
+        'P10 requires two complete compiled pipe variants running concurrently in two kernel views: one process creates pipes through the specialized variant while another uses the compiled Linux variant. Change the first process\'s view at its task quiescent point while the other retains its view. Both variants, their entire callee closures and the compiled entry/object-binding, migration, rollback and independent handover runtime must be stock-admitted in their real contexts. Native Linux runs separately as the differential oracle; it is not the other runtime view.', '',
+        '| Binding or difference | Required evidence |', '| --- | --- |',
+        '| Task entries | Per-task syscall/fault entry bindings; fork inheritance and explicit exec selection; quiescent view change without retagging existing objects |',
+        '| Object operations | A pipe keeps its creating implementation behind file/inode/buffer operations, including inherited or passed descriptors used by another view; complete live-object, frame and code-reference discovery |',
+        '| Registered callbacks | Wait/timer/work/IRQ effects retain the registering version, including taskless dispatch; rebind and retirement only after their complete domain drains |',
+        '| Same-source specialization (level 1) | Source-semantic refinement under recorded assumptions; retire/recompile affected variants when assumptions change |',
+        '| Private algorithm/layout (level 2) | Ownership/reachability proof for each affected object domain; all layout users move together, migration preserves abstract state and inverse/abort retains progress |',
+        '| Shared global state (level 3) | One implementation for all views by default; different concurrent implementations require the same layout/lock protocol and a proof preserving the common invariants under arbitrary interleaving |', '',
+        'The four-vCPU KVM test must include concurrent identified operations, blocked readers/writers, partial transfers, descriptor inheritance/passing, callbacks, one-process view change, a real private layout migration and switch back, and abort during publication. Compare complete ordered outputs, returns/errors and abstract final state with the separately run native oracle; no torn call or lost/duplicated operation. Other-view bindings and progress must survive. Test-only trace labels do not implement per-call dispatch.', '',
+        'Current complete pipe admissions / concurrent two-view tests / task-view switches: **0/0/0**. Scoped leaf fixtures, source grouping and BTF names do not establish view-private reachability or shared-state interleaving. The [view census](VIEWS.md) records candidates and open ownership obligations; the [switching design](../../docs/idioms/component-switching.md#kernel-views-and-object-owned-implementations) separates task-view changes from object-domain retirement. The configured-function denominator counts original source functions once, not view-specific clones.', '']
+
+
 def markdown(rows, manifest, raw, confirmed=0, denominator=21462, file_assembly=None):
     available = [r for r in rows if r['configured']]
     envelope_size = lambda r: len(r['assembly_dependency_expansion']['members']) if r.get('assembly_dependency_expansion') is not None else r['known_callback_envelope_functions']
     smallest = min([r for r in available if r.get('milestone_boundary')], key=lambda r: (envelope_size(r), r['known_direct_functions']))
     lines = ['# First complete BusyBox subsystem: candidates', '',
         f"Matching minimal configuration: `{manifest['cohort']}` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **{confirmed}/{denominator:,} confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.", '',
+        *view_milestone(),
         '## Size and admission evidence', '',
         'The exact complete closure is **unresolved** whenever an indirect target, unavailable body or opaque assembly remains. Known direct counts include unavailable function names. They omit unresolved call targets. The callback envelope additionally includes every callback in a statically referenced table, recursively; it can include unused callbacks and is not an exact dynamic call set. It still cannot resolve callbacks supplied at run time or calls hidden in assembly. An absent feature is N/A, never a zero-sized winning candidate.', '',
         '| Candidate | Entries | Known direct closure | Static callback envelope | Exact complete closure | Confirmed compiled + admitted closure members | Legacy individually emitted / loaded / unmeasured | Unavailable / indirect functions |',
