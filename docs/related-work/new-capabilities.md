@@ -100,6 +100,9 @@ live layout/accessor evolution and the stated safety/retirement contract
 Adaptive layout optimization alone also scores N=1: runtime structure splitting and
 online object-placement selection already exist;
 [§2](#2-specialize-kernel-paths-and-data-for-one-application) distinguishes their mechanisms.
+Region-local packing also has LLVM-analysis precedents; the specialization score
+requires persistent layout/accessor evolution across calls, not a temporary copy
+that restores the original representation at region exit.
 The first layout experiment can change a shared representation globally or a
 view-private representation with proven access boundaries. Tenant variants score
 N=3/F=3 for per-process implementations/private layouts; shared-global interleaving
@@ -431,6 +434,13 @@ using page-protection address checks; its study focused on single-threaded progr
 Layout auditing selected object-placement orders online in IBM J9 through copying
 garbage collection, adapting to workload phases. That changes placement rather than
 Linux structure field layouts ([ECOOP 2008, §§2, 5](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
+RebaseDL's LLVM analysis identifies region-local splitting, reordering and packing
+opportunities using data reuse. Its transformation copies selected data into a new
+representation before the region and copies modified fields back on exit.
+Transformation generation remained future work; the evaluation manually transformed
+selected candidates. Candidate discovery and local layout optimization are therefore
+precedents, distinct from automatic generation and persistent Linux object evolution
+([CC 2024, reproduced in the author's 2025 thesis, §§3.2–3.4](https://webdocs.cs.ualberta.ca/~amaral/thesis/CaioRohwedderPhD.pdf)).
 Morpheus reverified specialized eBPF IR and selected table representations; mutable-map
 guards did not protect downstream constant propagation/dead-code elimination, so those
 passes were suppressed ([ASPLOS 2022, §4.3](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
@@ -534,6 +544,12 @@ Optimize alignment/sharing too: padding can increase memory/TLB cost
 Measure allocation buckets as well as `sizeof`: Linux rounds general-purpose allocations
 to size classes, so fewer logical bytes need not reduce resident memory
 ([Linux 6.12 memory API, 2024](https://docs.kernel.org/6.12/core-api/mm-api.html)).
+Distinguish an optimizer finding a candidate from generating and validating its
+replacement. For temporary packing, establish that copying into/out of scratch
+preserves synchronization and observations by other accessors throughout the region;
+end-state equality alone is insufficient. For persistent relayout, additionally
+preserve aliases, effects and future operations after return. Neither a local alias
+analysis nor a manually rewritten benchmark supplies that migration argument.
 
 **Benefit.** Less work or footprint, if savings amortize preparation. Synthetix's
 warm-buffer/hot-data-cache, page-aligned read test reduced **1-byte cost
@@ -568,6 +584,14 @@ Runs used nine JVM invocations, heaps four times minimum, 3.2 GHz Pentium 4 or
 A separate `db→mtrt→db` experiment on the two-processor AMD platform/44.8 MB heap
 took **15–125 s** to settle with decay 0.9/0.95
 ([ECOOP 2008, §§6–7.3, Table 3/Figure 4](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
+RebaseDL improved SPEC 2000 `179.art`'s `match`/`trainmatch` regions **1.24×/1.34×**,
+but the entire benchmark only **1.04×**. Tests used locked 2.6 GHz AMD Opteron
+6308/64 GiB, Ubuntu 20.04.6/Linux 5.4, LLVM 16 `-O3 -march=native -flto`
+with loop unrolling disabled and 20-run region means. Many other transformed
+regions slowed down when actual reuse was low; `502.gcc_r`'s short `ira_init`
+region reached **0.926×**. These are manually transformed userspace-region results,
+not live-layout or BusyBox gains
+([CC 2024, author's thesis §§3.4.1–3.4.4, Tables 3.1/3.4](https://webdocs.cs.ualberta.ca/~amaral/thesis/CaioRohwedderPhD.pdf)).
 Wayfinder's configuration search raised Nginx **15,731→19,593 req/s (1.24×)** over
 default Lupine Linux, using wrk on Linux 4.19/dual 2.7 GHz Xeon E5-2697 v2/128 GB,
 16-core Nginx restricted to one NUMA node, hyperthreading/ASLR disabled.
@@ -667,6 +691,16 @@ phases with dwell times above/below measured adaptation break-even; report decis
 migrations and exploration losses against each phase's best fixed variant.
 Runtime page-fault checking and JVM garbage collection are prior mechanisms; this
 experiment must preserve the stock-admission and Linux lifetime contracts.
+Where a legal reuse region exists, compare temporary metadata packing within one
+invocation with persistent descriptor relayout, using matched native variants.
+Charge scratch allocation, copies and cleanup on each invocation; sweep actual reuse
+and include zero/short-work paths. If no legal or profitable region exists in the
+complete pipe closure, report that result. Keep candidate counts, automatically
+generated/admitted variants and manually supplied rewrites distinct. A control that
+copies back at return cannot establish persistent evolution: retain a populated pipe
+between calls, then use generic-view object operations and cold paths after switching.
+Report per-region time and total BusyBox CPU/completion time separately; fewer cache
+misses or a faster metadata loop can coexist with slower application completion.
 Run specialized/default views concurrently; change task view while
 retaining old objects and transfer a specialized object to the default caller. Retain
 its originating operations; reject unproven raw access. Separate task-entry,
