@@ -617,13 +617,15 @@ by that configuration. Removing unused functionality reduces attack surface;
 configuration constraints do not prove the remaining code's memory safety.
 [Kurmus et al., *Attack Surface Metrics and Automated Compile-Time OS Kernel Tailoring*, NDSS 2013](https://www.ndss-symposium.org/ndss2013/ndss-2013-programme/attack-surface-metrics-and-automated-compile-time-os-kernel-tailoring/).
 
-**Performance and limits.** The evaluation reports roughly 50–85%
-attack-surface reduction for its server cases; that metric is not throughput
-or a safety theorem. Tailoring produces another build, with coverage limited
+**Performance and limits.** HTTPERF reply rates for LAMP and BONNIE++ NFS
+throughput remain comparable to the Ubuntu 12.04 distribution kernel
+(Linux 3.2.0-26; §IV, Figures 7–8). The reported roughly 50–85% attack-surface
+reductions are security metrics, not speedups or safety theorems.
+Tailoring produces another build, with coverage limited
 by the observed requirements and feature dependencies. It does not replace
 arbitrary live functions/types or specialize code per application without
 rebuilding the configured kernel.
-[Kernel tailoring paper, NDSS 2013](https://www.ndss-symposium.org/ndss2013/ndss-2013-programme/attack-surface-metrics-and-automated-compile-time-os-kernel-tailoring/).
+[Kernel tailoring paper, §IV, NDSS 2013](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf).
 
 ### Demikernel
 
