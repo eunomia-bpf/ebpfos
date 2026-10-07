@@ -132,6 +132,14 @@ Its evaluated event-loop model left no state objects on the stack at update
 time; supported local-variable metadata instrumentation was disabled. This
 simplifies migration compared with retained kernel waits and continuations
 ([ASPLOS 2013, §5.1](https://download.vusec.net/papers/asplos-2013.pdf)).
+UpStare reconstructed active C application stacks and mapped local state and
+continuations. Blocking I/O wrappers used nonblocking calls, an update-notification
+pipe and heap buffers; its prototype lacked shared-memory/in-transit-data updates
+and automatic semantic safety analysis
+([USENIX ATC 2009, §§1, 3–4](https://www.usenix.org/event/usenix09/tech/full_papers/makris/makris.pdf)).
+Active-frame migration and update-aware blocking therefore also have precedents;
+they do not establish admitted Linux wait continuations or preservation of live
+kernel queues and their observers.
 DynAMOS already adapted live Linux pipefs capacity while preserving buffered
 data through a manual handler. Shadow fields tracked traffic/adaptation;
 the handler resized under the pipe semaphore. Its prototype lacked SMP support
@@ -184,6 +192,13 @@ under contention and eventual old-state reclamation. Every access context must
 support its migration work; a sleeping first-access converter cannot run in an
 interrupt context. Specify post-publication conversion failure separately from
 precommit rollback, preserving work already completed under the new version.
+Define whole-call isolation over entry-to-return execution segments as in the
+[wait protocol](../idioms/component-switching.md#waits-as-restart-points).
+A source operation spanning a wait can execute an old segment and resume a new
+segment through preserved typed continuation state. Claiming that the entire
+syscall ran one implementation would be stronger. Generate valid continuation
+mappings for each supported revision; field migration cannot infer a new control
+position or justify replay. Unrepresentable waits must finish before retirement.
 
 **Benefit.** Preserve descriptors, buffered data and progress during maintenance.
 PASTA produced correct transformers for **15/25 non-trivial Java object updates**
@@ -218,6 +233,12 @@ macrobenchmarks showed no noticeable instrumentation degradation
 ([ASPLOS 2013, §6.2, Table 2](https://download.vusec.net/papers/asplos-2013.pdf)).
 Measure live-object tracking on allocation/free paths separately from update
 pause; absence of per-call switching counters does not remove this possible cost.
+UpStare's PostgreSQL 7.4.16 experiment on a **2.4 GHz Xeon/GCC 4.1** measured
+**5.2–8.0% latency overhead** for blocking-call instrumentation alone, versus
+**87.7–95.1%** for full instrumentation, across disk/memory configurations and
+1,000 connections each running one pgbench transaction. These are steady-state
+costs, not update pauses or estimates for kernel continuations
+([USENIX ATC 2009, §5.3, Table 4](https://www.usenix.org/event/usenix09/tech/full_papers/makris/makris.pdf)).
 Selective replacement could reduce disruption to unrelated services; measure
 their stalls rather than infer zero host downtime from replacement granularity.
 
@@ -236,6 +257,11 @@ and last close against the epoch. Check that every retained instance, including
 the cold pipe, receives the published representation and that freed objects are
 excluded. Inspect restored local pointers and iterator progress in parked calls;
 draining executing CPUs alone does not establish their safety.
+Keep a reader on a separate empty pipe asleep until old code/storage retirement
+completes, then wake it through the new admitted writer. Check that its retained
+continuation returns the expected bytes once. Also abort an update while it is
+parked and wake it through the old writer. Record source-operation progress and
+segment versions separately; immediate wakeup before retirement misses this case.
 Include an exported poll registration retained across a supported move
 of its embedded wait queue, then trigger notification and unregister it. On the
 minimal kernel, when epoll and its full closure are configured/admitted, retain
