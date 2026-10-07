@@ -68,6 +68,8 @@ Feasibility (F): 1 requires substantial additional mechanisms, 5 fits a small
 extension once the first complete subsystem and its switching runtime work.
 Scores are conditional on that milestone, not estimates of current readiness.
 Ties favor a clearer BusyBox demonstration.
+Specialization's score concerns live admitted code/data evolution, rather than
+offline Kconfig reduction or running an application at kernel privilege.
 The ranking favors shared-state migration and reversible implementation lifetimes;
 tracing, profile-guided optimization, and debloating have strong direct precedents.
 KernInst's demonstrated online kernel optimization
@@ -228,249 +230,129 @@ pause distributions; assume neither representation is faster.
 
 ## 2. Specialize kernel paths and data for one application
 
-**Prior work and delta.** Synthesis already generated specialized routines by
-factoring invariants, collapsing layers, and using executable data structures
+**Prior work and delta.** Synthesis generated routines by factoring invariants,
+collapsing layers and using executable data structures
 ([Computing Systems 1988](https://www.seltzer.com/margo/teaching/CS508.19/papers/pu88.pdf)).
-Synthetix manually specialized HP-UX 9.04 `read` per process/file and restored
-generic code when guards detected impending invalidation, including descriptor
-sharing through `dup`, `fork`, or `sendmsg`
-([SOSP 1995, §§3.2–3.4, 5](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
-Object-associated optimistic specialization and automatic invalidation are
-therefore precedents, distinct from automatic compilation and static admission.
-The Tempo toolkit specialized Linux signal delivery and supported replacement
-of specialized code ([ACM TOCS 2001, §§3.5, 4.3](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
-Application-requested specialized protocol code loaded into the kernel also
-predates eBPFOS ([IEEE LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
-PLTO automatically specialized Linux 2.4.31 binaries using syscall value profiles
-and hot call paths, including guarded inlining of indirect calls. It rewrote
-application syscall numbers and evaluated rebuilt kernels after reboot
-([Workshop on Binary Instrumentation and Applications, 2006, §§2, 4–5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
-Automatic application-directed Linux optimization is therefore also prior work.
-Cocoon compiles a hardware-tailored Linux or FreeBSD kernel during boot and
-starts it through a kexec-based handoff. Its Linux prototype uses configuration
-tailoring and patches for machine-specific optimization
-([PLOS 2019, §§3–4](https://www4.cs.fau.de/Publications/2019/heinloth_19_plos.pdf)).
-On-demand compilation of existing OS kernels is therefore a precedent; its
-prototype does not preserve running application/subsystem state across live
-replacement or statically admit the resulting kernel.
-AnyCall moved application control logic into verified eBPF to aggregate system
-calls; its modified Linux exposed native syscall implementations as helpers
-([PLOS 2021, §§3–4](https://arxiv.org/pdf/2201.13160)).
-XRP ran application storage continuations in the NVMe interrupt handler,
-resubmitting dependent reads through a filesystem metadata interface; its
-implementation supported ext4
+Synthetix specialized HP-UX `read` per process/file and invalidated variants on
+sharing through `dup`, `fork` or `sendmsg`
+([SOSP 1995, §§3–5](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
+Tempo specialized Linux signal delivery and supported code replacement
+([TOCS 2001, §§3–4](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
+PLTO automatically optimized Linux binaries using syscall-value/path profiles,
+including guarded indirect-call inlining, then deployed through reboot
+([WBIA 2006, §§2, 4–5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
+Cocoon compiled hardware-tailored kernels during boot and handed off through
+kexec ([PLOS 2019, §§3–4](https://www4.cs.fau.de/Publications/2019/heinloth_19_plos.pdf)).
+Specialization, invalidation and on-demand kernel compilation are precedents.
+
+Lupine applies Kconfig tailoring and Kernel Mode Linux patches to Linux
+([EuroSys 2020, §§2–3](https://people.cs.vt.edu/djwillia/papers/eurosys20-lupine.pdf)).
+UKL statically links one application with modified Linux/glibc at supervisor
+privilege while retaining ordinary co-running user processes; developer-written
+shortcuts bypass generic paths
+([EuroSys 2023, §§3, 5.5; author manuscript](https://arxiv.org/pdf/2206.00789v2)).
+Specialized Linux with other applications on the host is therefore also possible.
+Unikraft builds application images from selected libraries
+([EuroSys 2021](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
+Those build/deployment models differ from admitted variants published into a
+continuing shared kernel with live state and fixed function authority.
+
+AnyCall aggregates application control logic in eBPF using native syscall helpers
+([PLOS 2021, §§3–4](https://arxiv.org/pdf/2201.13160)); XRP avoids repeated storage
+traversal through application continuations in the NVMe interrupt handler
 ([OSDI 2022, §§3–4](https://www.cs.columbia.edu/~junfeng/papers/xrp-osdi22.pdf)).
-Verified aggregation and avoiding repeated storage-stack traversal are therefore
-precedents. Neither demonstrates static admission of the complete Linux
-implementation behind those interfaces or live migration of its shared types.
-*Automatic Kernel Offload Using BPF* proposed splitting application code into
-userspace and BPF executables, selecting paths and hooks using feasibility,
-shared-state, synchronization and workload-benefit analyses. Validation of that
-compiler remained future work in the paper
+Verified aggregation/offload is a precedent, distinct from admitting the Linux
+implementation behind it. Automatic kernel offload was also proposed, with
+compiler validation left as future work
 ([HotOS 2023, §§2–4](https://sigops.org/s/conferences/hotos/2023/papers/shahinfar.pdf)).
-That is a proposal for application offload, not a demonstrated compiler for
-unchanged Linux implementation closures; it supplies no measured speedup to
-transfer to this capability.
-Morpheus automatically specializes LLVM IR for eBPF network programs using
-map contents and traffic measurements. It loads replacements through Linux's
-verifier, updates tail-call map entries, and invalidates specialization guards
-before map writes
-([ASPLOS 2022, §§4–5.1, 6.3](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
-Automatic online specialization followed by verifier admission is therefore also
-prior work. The distinguishing experiment needs an unchanged-Linux subsystem
-closure and coordinated shared-type migration, authority and effect retirement.
-K2 already synthesized optimized BPF bytecode, checked input/output equivalence
-with an SMT model, and filtered outputs through Linux's verifier. Its model
-targets loop-free programs, and its optimization is compile-time rather than
-dependent on a live configuration
+Morpheus automatically specializes eBPF network IR using map/traffic information,
+admits replacements through Linux's verifier and invalidates guards before map
+writes ([ASPLOS 2022, §§4–6](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+K2 checks optimized BPF equivalence with an SMT model for loop-free programs and
+filters candidates through Linux's verifier
 ([SIGCOMM 2021, §§4–6, 10](https://conferences.sigcomm.org/sigcomm/2021/files/papers/3452296.3472929.pdf)).
-Semantics-checked BPF optimization is therefore also prior work. That model does
-not establish Linux concurrency, live-object migration or safe publication.
-Xkernel already exposed Linux constants as live tuning points using symbolic
-analysis, synthesized state updates, kprobes and eBPF policies. Its transition
-analysis tracked the constant's dependent execution, rather than only replacing
-one function; policies could use application hints
+Xkernel exposes Linux constants as live tuning points with transition analysis
+and synthesized state updates
 ([OSDI 2026, §§3–5](https://tianyin.github.io/pub/xkernel.pdf)).
-Live constant tuning beyond predefined hooks is therefore also a precedent.
-It does not demonstrate whole-subsystem static admission, path fusion or live
-object-layout specialization.
-Live data reorganization also has direct precedents. Layout auditing selected
-object-placement strategies online in IBM J9, using copying garbage collection
-that paused program execution; it changed placement, not fields within objects
-([ECOOP 2008, §§5–7](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
-On-the-fly structure splitting optimized heap layouts at runtime, using
-page-protection-based address checking; its evaluation focused on single-threaded
-programs ([TACO 8(4), 2012](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)).
-L4Ka::Pistachio also automated profile-guided reordering of kernel object fields
-through source-to-source transformations in its build process. Fixed external
-layouts were excluded; assembly accesses used generated symbolic offsets
+Thus online verified specialization and live constant tuning are already possible.
+
+Data reorganization also has precedents: runtime object placement in IBM J9
+([ECOOP 2008, §§5–7](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)),
+heap structure splitting with page-protection checks, evaluated on single-threaded
+programs ([TACO 8(4), 2012](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)),
+and build-time profile-guided kernel field reordering in L4Ka::Pistachio
 ([MIKES 2007, §§III–V](https://publikationen.bibliothek.kit.edu/1000027241/2058972)).
-Automatic optimization of kernel data layouts is therefore a precedent. The
-proposed advance requires live-object migration and coordinated accessor
-publication, rather than deploying a newly built optimized layout.
-The proposed delta is static admission of generated implementations plus
-coordinated live Linux data-layout changes and clean variant retirement. Partial
-evaluation, path fusion, and runtime heap relayout themselves are not new.
-Unikraft already builds specialized application images from selected libraries
-([EuroSys 2021](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf));
-the intended difference is publication into an existing shared kernel while
-application state remains live, rather than a newly deployed image.
+The proposed delta is **automatic unchanged-Linux implementation specialization
+with static admission, coordinated live data-layout/accessor migration and
+complete variant retirement**. Partial evaluation, fusion and relayout alone
+supply no novelty.
 
-**Needs.** An LLVM specialization pass and justified application constants;
-invalidation on changes to those constants; object-associated entry binding;
-verified resulting closure. Removing a feature must preserve the application's
-contract and handle previously created objects. Fusion must preserve locking,
-fault handling, and observable ordering. Fusing kernel calls within an existing
-syscall does not reduce an unchanged application's user/kernel transitions.
-Aggregating several application calls additionally needs an application interface
-or control-flow transformation; separate that proposal from kernel replacement.
-A shared type's optimized layout switches
-for all its users; per-application layouts require private types or an extension.
-Object placement, field reorder, and splitting one object into several allocations
-need distinct transformations and migration/alias rules; none follows from BTF
-offsets alone. The reported pilots copy/default fields and migrate a retained-field
-reorder in private storage; they do not generate relaid-out kernel accessors.
-For supported intra-function transformations, Alive2 is an optional LLVM
-translation-validation diagnostic under the explicit specialization precondition.
-Its loop reasoning is bounded ([PLDI 2021](https://web.ist.utl.pt/nuno.lopes/pubs/alive2-pldi21.pdf)),
-and it does not support inter-procedural transformations
-([tool documentation, accessed 2026](https://github.com/AliveToolkit/alive2)).
-A passing diagnostic is not a proof of path fusion, shared-layout migration,
-Linux concurrency semantics, or the complete native JIT output.
-Fixed sizes, reader counts, and file flags are specialization assumptions only
-when their change is prevented by the application contract or triggers safe
-invalidation; profiling does not make them immutable.
-In particular, Linux permits capacity changes with `F_SETPIPE_SZ`
+**Needs.** Generic LLVM transformations, justified constants, complete resulting
+call closures, object-associated binding and synchronized invalidation.
+Profiling does not make sizes, reader counts or flags immutable. A changed shared
+type switches for all users; tenant-private layouts require distinct types or a
+design extension. Placement, field reorder and structure splitting need different
+alias/migration rules. Existing private field-copy pilots do not generate optimized
+accessors. Feature removal and fusion must preserve locking, errors, partial I/O
+and observable ordering; completed effects cannot be replayed on invalidation.
+
+Use guards to select fully admitted generic/specialized paths for request values;
+this is specialization control, not runtime checking to obtain admission.
+Shared-state assumptions also require invalidation before any concurrent mutator
+changes them. Linux permits `F_SETPIPE_SZ` capacity changes
 ([Linux man-pages, accessed 2026](https://man7.org/linux/man-pages/man2/F_GETPIPE_SZ.2const.html))
-and pipe packet-mode changes through `fcntl` since Linux 4.5
+and packet-mode changes through `fcntl` since Linux 4.5
 ([Linux man-pages, accessed 2026](https://man7.org/linux/man-pages/man2/pipe.2.html)).
-A compiler-generated branch can instead guard a request-value specialization
-and select a fully admitted generic eBPF path on mismatch. This preserves ordinary
-Linux behavior; it is not runtime checking as a substitute for static admission.
-Mutable shared-state assumptions also need synchronization/invalidation, not
-merely an entry-time test that can race a later change.
-Discover every operation that can invalidate an assumption, including another
-task's access to the same object. Drain or de-specialize affected execution before
-the invalidating change takes effect; guarding only the specialized entry leaves
-concurrent mutators outside the protocol. Guarded generic selection preserves
-semantics only when both paths and the invalidation mechanism are admitted.
+Alive2 can diagnose supported intra-function LLVM transformations, but bounded
+loop reasoning and lack of interprocedural support exclude a proof of fusion,
+concurrency or migration ([PLDI 2021](https://web.ist.utl.pt/nuno.lopes/pubs/alive2-pldi21.pdf);
+[tool documentation, accessed 2026](https://github.com/AliveToolkit/alive2)).
 
-**Benefit.** Fewer instructions, calls, and bytes per object. Tempo reported
-**2× application-level improvement** for its signal-heavy experiment, and **7×
-static / 2× dynamic packet-filter interpretation speedups**; the latter included
-generation cost. These old experiments establish opportunity, not expected
-BusyBox speedups ([TOCS 2001, §§4–5](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
-Synthetix's hot-cache HP-UX microbenchmark reduced 8 KiB read cost from **7,039
-to 5,220 CPU cycles (26%)** on a dual-processor 96 MHz PA7100 server
-([SOSP 1995, §4.1, Table 3](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
-This excludes cold-cache I/O and is not an application-throughput prediction;
-its faster relaxed-semantics variant is outside a Linux-equivalence claim.
-K2's 19-program evaluation reported **6–26% smaller BPF programs** and
-**0–4.75% higher throughput** than its best evaluated Clang variants. Table 1
-records **898 seconds to find the smallest `xdp_router_ipv4` variant**
-([SIGCOMM 2021, §§1, 8, Table 1](https://conferences.sigcomm.org/sigcomm/2021/files/papers/3452296.3472929.pdf)).
-These are offline packet-program results, not whole-kernel forecasts; smaller
-bytecode and successful admission do not by themselves establish a net runtime
-specialization benefit.
-The Linux protocol-specialization paper's abstract reports **about 25% faster
-code, up to 20× smaller code, and up to 21% higher throughput** in its three-platform
-experiments ([LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
-PLTO reported **6–8% faster `lseek`**, while eliminating **about 4% of dynamic
-instructions from `read` produced no noticeable time improvement** because data
-copying dominated ([WBIA 2006, §5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
-This closer Linux precedent supports measuring workload time, not inferring
-benefit from fewer instructions.
-Cocoon's Linux experiment reported **190 s build-to-login**, **3 s more** with
-optimization, and **33 s** for reuse versus **about 10 s** for direct boot, on a
-six-core i5-8400 with 16 GB RAM. Its Linux 5.0.0 microbenchmarks matched vanilla
-`memcpy` throughput at **42.5 GB/s** with an optimized C replacement
-([PLOS 2019, §5.2, Table 1](https://www4.cs.fau.de/Publications/2019/heinloth_19_plos.pdf)).
-These are boot-time preparation and native microbenchmark results, not live
-switch costs or BusyBox gains.
-AnyCall's file-search tool was **24% faster** than its fastest evaluated userspace
-variant when finding `/bin/sh` shebangs in Linux 5.0 sources. Directory traversal
-remained in userspace and was included; the host used Linux 5.11 on a 1.8 GHz
-Core i5-6260U with KPTI/PTE inversion enabled
-([PLOS 2021, §§5, 5.3](https://arxiv.org/pdf/2201.13160)).
-XRP reported **up to 1.25× WiredTiger throughput** on YCSB with a **46 GB**
-database, **512 MB–4 GB** caches and up to three client threads; YCSB D/E showed
-little benefit
-([OSDI 2022, §6.4, Figure 9](https://www.cs.columbia.edu/~junfeng/papers/xrp-osdi22.pdf)).
-These are application aggregation/storage-offload results, not forecasts for
-unchanged BusyBox or evidence of kernel-layout optimization.
-Xkernel reported **1.2× RocksDB throughput** when lowering block-request batching
-from 32 to 1, for a 32 GB multiread-random dataset on a Toshiba XG3 NVMe SSD using
-io_uring MultiGet and direct I/O. Policy loading reached **542 ms** in its
-15-safety-span case, including verification and probe installation
-([OSDI 2026, §§2.1, 6.3](https://tianyin.github.io/pub/xkernel.pdf)).
-These are constant-tuning and preparation results, not data-layout speedups or
-eBPFOS switching predictions.
-Layout auditing evaluated **20 Java programs on four platforms**: at 4× minimum
-heap size, its worst slowdown against the better fixed layout was **4.3%**, versus
-**12.0%** for a wrong fixed choice ([ECOOP 2008, §7.2, Table 3](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
-The structure-splitting authors report **“up to 142.8%” speedup** for some
-SPEC2000/2006 benchmarks ([TACO 2012, abstract](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)).
-Pistachio's optimized thread-control-block layout reduced fast-path IPC cost by
-**21–25 cycles** on a **450 MHz Pentium III with 32-byte cache lines**; the
-destination object's accessed footprint fell from **three cache lines to two**.
-The experiment deliberately flushed data caches with `WBINVD` at IPC entry
-([MIKES 2007, §V](https://publikationen.bibliothek.kit.edu/1000027241/2058972)).
-This is a cache-pressure IPC microbenchmark, not a general application speedup
-or an estimate of live Linux migration benefit.
-These scoped application results neither predict Linux gains nor establish
-static concurrent-kernel safety.
+**Benefit.** Reduce executed instructions, calls or object memory while retaining
+application behavior. Selected measured precedents show both opportunity and
+limits; none predicts BusyBox/eBPFOS benefit.
 
-**Demonstration.** Start with a guarded specialization for a fixed transfer
-request size, such as 4 KiB, before relying on an explicit application contract.
-Mix other sizes into the workload and exercise capacity/packet-mode changes
-through the admitted exports; verify generic selection or synchronized
-invalidation without changing Linux's API behavior. Count guard hits/misses
-and include their cost.
-Race an assumption-changing operation from another task against repeated
-specialized calls; check the transition's allowed outcomes against the native
-oracle. At milestone one use the admitted exports. Actual descriptor sharing
-through `dup`, `fork`, and `SCM_RIGHTS` needs their minimal-kernel closures too.
-Linux defines `PIPE_BUF` as 4,096 bytes: writes at or below it are atomic, and
-nonblocking writes require sufficient space or fail with `EAGAIN`; larger writes
-can be partial/interleaved ([Linux man-pages, 2026](https://man7.org/linux/man-pages/man7/pipe.7.html)).
-Exercise 4,095/4,096/4,097-byte requests with competing writers and a nearly full
-pipe. Compare permitted atomicity, progress and errors rather than demand an
-identical concurrent schedule. Fixed request size does not imply available space
-or permit merging observable operations into a different atomicity contract.
-Attempt feature removal and fusion separately from a hot/cold field-layout
-transformation; keep capacity, poll, blocking, and error semantics unless the
-contract explicitly changes. Run BusyBox producer/consumer pipelines in the
-minimal kernel; report throughput, cycles/byte, object bytes, verification time,
-and compile/load/switch amortization against both native Linux and generic
-eBPFOS. Unsupported assumptions must prevent publication or invalidate the
-variant before they change.
-Include a constant-only tuned admitted closure as a control: improvement from
-choosing a better batch/threshold value does not establish benefit from partial
-evaluation, fusion or relayout. Hold those values fixed when comparing compiler
-transformations.
-For a fusion-only comparison, hold the application syscall interface, input and
-completed work fixed. Count internal kernel calls and user/kernel transitions
-separately. Any additional application batching needs its own comparison with
-the same batching on the native oracle; otherwise fewer transitions can obscure
-the contribution of kernel implementation specialization.
-For hardware tuning, compare a separately booted native kernel built with
-matched target options. CPU-specific code generation alone does not establish
-application-specific partial evaluation or live state-preserving replacement.
-For a layout variant, compare fixed generic, fixed optimized, and live switched
-execution with identical application inputs; include migration pauses and peak
-memory. A field-layout claim requires changed representation and every accessor
-updated, beyond better object placement or constant tuning.
-Measure the accessed-field cache-line footprint alongside execution time.
-Repeat the producer/consumer test on one vCPU and separate vCPUs to check
-whether tighter packing trades locality for coherence costs. Report supported
-cache/coherence counters where available; a smaller object alone establishes
-neither less memory traffic nor an end-to-end speedup.
-Report which transformations were checked, their preconditions and loop bounds,
-and any unsupported operations. Keep those diagnostics separate from stock
-admission and native-oracle execution outcomes.
-Include a separately labelled logical mutation of a permitted return value as a
-control. Report any stock admission separately from failure of source-equivalence
-validation: safety acceptance must not be counted as semantic preservation.
+| Prior measurement | Scope and implication |
+|---|---|
+| Synthetix: **7,039 → 5,220 cycles (26%)** for an 8 KiB read | Hot-cache HP-UX microbenchmark on a dual 96 MHz PA7100; relaxed-semantics variant excluded ([SOSP 1995, §4.1](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)). |
+| Tempo: **2×** application improvement | Signal-heavy application, distinct from packet-filter microbenchmarks ([TOCS 2001, §§4–5](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)). |
+| PLTO: **6–8% faster `lseek`**, but **4% fewer `read` instructions** gave no noticeable timing gain | Linux binary specialization; copying dominated `read` ([WBIA 2006, §5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)). |
+| Lupine: NGINX connection throughput **1.33×** microVM for the application build, **1.29×** for the common build | One-vCPU tests; 19 added Kconfig options supported 20 tested applications. Authors attribute much of the gain over microVM to disabled security enhancements ([EuroSys 2020, §§4.1, 4.6, Table 4](https://people.cs.vt.edu/djwillia/papers/eurosys20-lupine.pdf)). |
+| UKL: **26%** higher Redis throughput, **22%** lower 99th-percentile latency | Bare-metal memtier test on Linux 5.14; optimized return/bypass mode plus a TCP shortcut requiring 10 Redis lines changed. Base UKL improved throughput **1.6%** ([EuroSys 2023, §5.5, Table 6](https://arxiv.org/pdf/2206.00789v2)). |
+| AnyCall: **24%** faster shebang search; XRP: **up to 1.25×** WiredTiger throughput | Aggregation/storage offload, respectively; XRP's YCSB D/E showed little benefit ([PLOS 2021, §5](https://arxiv.org/pdf/2201.13160); [OSDI 2022, §6.4](https://www.cs.columbia.edu/~junfeng/papers/xrp-osdi22.pdf)). |
+| Xkernel: **1.2×** RocksDB throughput | Changed native block-request batching from 32 to 1 on a 32 GB multiread-random workload; tuning benefit rather than partial evaluation ([OSDI 2026, §§2.1, 6.3](https://tianyin.github.io/pub/xkernel.pdf)). |
+| Pistachio: **21–25 fewer IPC cycles**; touched TCB footprint **three → two cache lines** | 450 MHz Pentium III/32-byte lines; data caches deliberately flushed at entry, not a general application-speedup result ([MIKES 2007, §V](https://publikationen.bibliothek.kit.edu/1000027241/2058972)). |
+
+**Demonstration.** Begin with a guarded 4 KiB request-size specialization in the
+complete pipe closure. Mix request sizes and race capacity/packet-mode changes
+through admitted exports; record guard cost and native-oracle outcomes.
+Exercise 4,095/4,096/4,097-byte writes with competing writers and nearly full
+pipes: Linux's 4,096-byte `PIPE_BUF` atomicity boundary still applies
+([Linux man-pages, accessed 2026](https://man7.org/linux/man-pages/man7/pipe.7.html)).
+At milestone one use the eBPF closure driver; descriptor sharing through
+`dup`, `fork` and `SCM_RIGHTS`, and actual BusyBox pipelines, require the
+corresponding minimal-kernel closures. Invalidating operations from another task
+must drain/de-specialize affected execution before assumptions change.
+
+Measure feature removal, fusion and data relayout separately. For fusion hold
+the application's syscall interface and completed work fixed; count internal
+calls separately from user/kernel transitions. Application batching or custom
+shortcuts require their own native comparison with the same interface changes.
+For relayout compare fixed generic, fixed optimized and live-switched execution,
+updating every accessor; report object bytes, touched cache lines, pause/peak
+memory and workload time. Run producer/consumer tests on one and separate vCPUs
+to expose locality/coherence tradeoffs. A smaller object is not a speedup result.
+
+Use both generic eBPFOS and separately run same-source native Linux baselines.
+Also include one minimal Kconfig union for the whole BusyBox applet set, rather
+than only a generic distribution kernel: Lupine's common-build result makes that
+a meaningful specialization control. Match hardware options, mitigations and
+application privilege; gains from dropping protection or crossing privilege
+levels do not establish compiler specialization benefit. Include constant-only
+and pooled-profile PGO controls with identical values and workload.
+Report throughput, cycles/byte and total compile/admit/load/switch cost over the
+application's lifetime. Retain admission and semantic validation as separate
+outcomes: a permitted but wrong return value can pass safety checks.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
@@ -1453,7 +1335,7 @@ Use the following comparisons to decide which claims the first result supports:
 | Proposed headline | Required comparison | What the result would establish |
 |---|---|---|
 | Stateful Linux-version upgrade | Separate native runs of each source revision; admitted eBPF revisions with and without a switch | Preserved live state/operation progress and measured switch cost; the new revision's own speedup is separate |
-| Application specialization | Matched generic and specialized admitted closures; constant-only tuning and pooled-profile PGO controls; native same-source workload; code-only and layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
+| Application specialization | Generic/specialized admitted closures; shared minimal Kconfig baseline; matched native settings/privilege; constant-only and pooled-profile PGO controls; code-only/layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
 | Complete effect teardown | Matched registration workload and repeated replacement/removal with live subscriptions; separate native BPF-link lifetime control | Correct retained subscriptions, drained retired registrations, cleanup cost, and coverage beyond a supported attachment |
 
 A generated field reorder alone supports layout migration, not a real
@@ -1478,17 +1360,21 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`9fb7ac8b`, reports **40/21,462 configured-image functions confirmed
+`52be88ca`, reports **43/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
 These private contexts do not establish arbitrary callers, live-object ownership,
 concurrent publication or all-eBPF BusyBox execution. The same report records
-**zero complete subsystem admissions and zero switching proofs**. Its host-only
-bounded event model covers parked arrivals, partial rebinding, abort and reverse
-publication while assuming quiescence, typed continuations and stable parking
-storage; it adds no admitted functions or KVM switching result.
+**zero complete subsystem admissions and no KVM switching result**. The earlier
+host-only bounded event model (`9fb7ac8b`) covers parked arrivals, partial rebinding,
+abort and reverse publication while assuming quiescence, typed continuations
+and stable parking storage; it adds no admitted functions or KVM switching result.
 The report uses saved matching BTF/IR and the recorded ELF denominator after
 the persistent `vmlinux` was replaced; it is not a fresh matching-image census.
+The new by-value BTF containment census includes arrays, unions and enclosing
+layouts, excluding pointer members. Known `wait_queue_head` type users expand
+**169 → 2,333**; this is a conservative update obligation, not actual edit impact,
+live-root discovery, write authority or a complete migration set.
 
 The [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
 pipes: **3,066 names** including supplementary assembly dependencies, the
