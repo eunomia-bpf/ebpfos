@@ -465,6 +465,9 @@ unprofiled functions from the full view on execution traps
 KRAZOR restricted native functions per process security context through Kprobes;
 hot functions remained unrestricted and violations logged or caused an oops
 ([DIMVA 2014, §4](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-dimva14.pdf)).
+KASR revoked unused kernel code pages' execute permissions and activated used pages
+by execution phase from a trusted hypervisor; it retained the code in memory
+([RAID 2018, §§2–4](https://arxiv.org/pdf/1802.07062)).
 SHARD specialized application/syscall views with a resident CFI-hardened fallback
 ([USENIX Security 2021](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
 Hacksaw deleted modules and patched built-in bodies, retaining address-taken functions
@@ -478,6 +481,12 @@ reachable admitted callees; arbitrary on-demand callee eviction is another mecha
 Trace coverage is not request completeness. Drain async roots before text reclamation.
 Distinguish global physical removal from tenant reachability restrictions; another
 application's globally callable text defeats private exposure claims.
+Account for stock JIT allocation granularity: Linux 6.12 packs images into 64-byte
+chunks and frees a pack's backing memory only when its allocation bitmap becomes
+empty. Freeing one packed image can therefore create reusable space without returning
+physical pages ([Linux 6.12 source, 2024, `bpf_prog_pack_alloc`/`bpf_prog_pack_free`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/core.c)).
+Use the stock allocator; no custom code cache or post-JIT compaction is needed for
+this measurement.
 
 **Benefit.** Lower resident text or exposure, measured separately. Tailoring reduced
 `vmlinux` file size **56% LAMP/52% NFS**, with similar HTTPERF/BONNIE++ performance,
@@ -491,6 +500,11 @@ KRAZOR reported roughly **30–80% attack-surface reduction** across four server
 processes/groupings on Linux 2.6.32-131; five-run LMBENCH averages included **0.8%
 open/close, 14% fork/exec, 75% file-create overhead** on Xeon E5440
 ([DIMVA 2014, §5](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-dimva14.pdf)).
+KASR reduced executable pages **2,227→808 (64%)** for SPECint, not resident memory.
+Its SPECint overhead was **0.23% mean/1.47% maximum**, and httperf **0.90% mean/1.94%
+maximum**, relative to unmodified Xen 4.8.2. The Linux 4.4.0-87 guest had four vCPUs
+and 4 GB on an eight-core Xeon E5620/2.40 GHz host
+([RAID 2018, §6, Table 1](https://arxiv.org/pdf/1802.07062)).
 SHARD's **181× average exposed-code reduction** excluded hardened fallback code;
 views/tables occupied **78.4–82 MB**, including 8 MB unrestricted text
 ([USENIX Security 2021, §§9–10](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
@@ -504,6 +518,10 @@ variant while another retains shared callees. Report reachable/retained/resident
 JIT/BTF/ledger memory, physical pages freed and old/new peak overlap against a matched
 native trimmed configuration. Removing execute permission is not freeing memory. The
 first pipe closure can test retirement, not whole-kernel savings.
+Keep another admitted image in the same JIT pack while retiring a variant; then retire
+the remaining image after its users drain. Report retired image bytes, reusable chunks
+and released pack backing memory separately, including allocation order and surviving
+images. Fewer reachable source functions alone establishes none of these savings.
 
 ## 6. Different subsystem versions per container or tenant
 
