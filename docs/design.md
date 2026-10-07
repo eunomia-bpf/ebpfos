@@ -300,7 +300,16 @@ and changes them per process at run time.
 ## Measurement and testing
 
 - **Target:** the minimal kernel that runs BusyBox, entirely as eBPF.
-- **First milestone:** one complete subsystem that BusyBox depends on (the
+- **Whole-image batch (the working loop, P9):** every function of the image
+  is compiled and verified on its own by the stock verifier against the BTF
+  prototypes of its callees, in one batch over the whole image, rerun after
+  every compiler change. Failures are clustered by cause and fixed once in
+  the compiler, largest cluster first; a rule is accepted by the increase in
+  admitted functions in the next full run plus one representative
+  differential test. Work does not proceed closure by closure.
+- **Order:** the core that almost every closure reaches (locking,
+  scheduling, printk, allocation, tracepoints) first, then subsystems.
+- **First milestone (after the core):** one complete subsystem that BusyBox depends on (the
   candidate with the smallest complete closure, for example pipes), with its
   whole call closure compiled and admitted, exercised by closure tests, and
   switched at run time between two compiled variants (the Linux code and a
@@ -308,15 +317,19 @@ and changes them per process at run time.
   variants running at the same time in two kernel views, one process using
   the specialized variant for the objects it creates while other processes
   use the Linux code, with that one process's view changed at run time.
-- **Headline:** for the target configuration, the share of kernel functions
-  whose entire call closure is compiled and admitted with no external native
-  dependency, then whether that kernel boots and runs BusyBox as eBPF.
+- **Headline, two levels:** the share of the image's functions admitted on
+  their own (the gradient), and the share whose entire call closure is
+  compiled and admitted with no external native dependency (closure-complete,
+  the conjunction over the closure); then whether that kernel boots and runs
+  BusyBox as eBPF.
 - **Closure tests:** a component and its full callee closure, compiled and
   admitted, exercised in KVM by an eBPF test driver against inputs built
   through the component's own exports, and compared with native Linux run
   separately on the same inputs (differential oracle).
-- **Idiom pilots:** each idiom design is proven on real functions inside
-  closure tests before it is applied across the kernel.
+- **Idiom rules:** each idiom lowering is a generic compiler rule applied to
+  the whole image at once; its evidence is the whole-image admission count
+  and representative differential tests, not a sequence of hand-chosen
+  pilots.
 
 ## Not part of the design
 
