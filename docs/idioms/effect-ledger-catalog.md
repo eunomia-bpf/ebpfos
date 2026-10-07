@@ -258,13 +258,112 @@ stays until `destroy_inode`; the record is an object-lifetime effect.
 `__tty_hangup`'s store is the one ops-table registration in the cohort with no
 inverse anywhere in the closure.
 
+## 7. Index trees and maps
+
+Linked structures whose node is embedded in the object: the registration is the
+insert, the inverse is the erase that removes the node (and often clears the node
+so a second erase is detectable). Columns follow section 1.
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `rb_insert_color` (with `rb_link_node`) | 2 / 2 | 9 / 10 | `rb_erase` | 1 / 1 | 14 / 20 | `rb_node` inside the enclosing object (`vmap_area.rb_node`; `mount.mnt_node`) | in closure | **yes, for vmap areas only** |
+| `__d_add` | 2 / 2 | 2 / 2 | `__d_lookup_unhash` | 1 / 1 | 4 / 4 | `dentry.d_hash` hlist; `dentry.d_u.d_alias` hlist | in closure | **yes** — `d_add` (`fs/dcache.c:2824`) |
+| `d_add` (via `simple_lookup`) | 1 / 1 | 1 / 1 | `__d_lookup_unhash` (via the in-closure `d_add`) | 1 / 1 | 4 / 4 | `dentry.d_hash` hlist | in closure | yes, through `d_add` |
+| `d_lru_add` | 1 / 1 | 2 / 2 | `d_lru_del` | 2 / 2 | 2 / 2 | `dentry.d_lru` list_head, on `super_block.s_dentry_lru` | in closure | no (`finish_dput` adds; `__dentry_kill`/`to_shrink_list` delete) |
+| `list_lru_add` | 1 / 1 | 2 / 2 | `list_lru_del` | 2 / 2 | 2 / 2 | `list_lru_one.list` (16) under `list_lru_node` | in closure | no (same as `d_lru_*`) |
+| `mas_store_gfp` | 5 / 5 | 5 / 5 | `mas_destroy` | 4 / 5 | 10 / 11 | maple nodes under `maple_tree.ma_root` (8); the VMA tree `mm->mm_mt` | in closure | **yes** — `dup_mmap`, `mmap_region` |
+| `mtree_alloc_cyclic` (via `simple_offset_add`) | 1 / 1 | 1 / 1 | `mtree_erase` (via `simple_offset_remove`) | 1 / 1 | 1 / 1 | maple tree inside `offset_ctx.mt` (directory offsets) | in closure | no — register in `simple_offset_add` (`fs/libfs.c:297`), erase in `shmem_symlink` error path (`mm/shmem.c:4135`) |
+| `timerqueue_linked_add` | 1 / 1 | 2 / 2 | `timerqueue_linked_del` | 0 / 0 | 0 / 0 | `hrtimer.node` (0) = `timerqueue_linked_node.node` | **inlined, no call site** | no inverse call site exists |
+| `percpu_counter_add_batch` | 17 / 22 | 26 / 32 | `percpu_counter_destroy_many` | 1 / 1 | 1 / 1 | `percpu_counter.count` (8), `.counters` (32), `.list` (16) | in closure | no — destruction only in `__mmdrop` |
+| `rhashtable_insert_slow` (via `pidfs_add_pid`) | 1 / 1 | 1 / 1 | `rhashtable_free_and_destroy` | 0 / 0 | 1 / 1 | `bucket_table.buckets`; head at `pidfs.pidfs_ht` | in closure | no (`simple_xattr_cache_cleanup` only) |
+| `idr_alloc` (via `alloc_pid`) | 1 / 1 | 1 / 1 | `idr_destroy` | 0 / 0 | 1 / 1 | `xarray.xa_head` (8) inside `idr` (`pid_namespace.idr`) | in closure | no (`kernfs_put`) |
+| `idr_alloc_cyclic` (via `alloc_pid`) | 1 / 1 | 2 / 2 | `idr_destroy` | 0 / 0 | 1 / 1 | `xarray.xa_head` (8) inside `idr` | in closure | no |
+| `ida_alloc_range` | 0 / 0 | 3 / 3 | `ida_free` | 0 / 0 | 5 / 5 | `xarray.xa_head` (8) inside `ida` | in closure | no cohort roots |
+| `sysfs_create_file_ns` (via `ps2pp_detect`) | 1 / 1 | 1 / 1 | `sysfs_remove_group` -> `kernfs_remove` | 0 / 0 | 3 / 3 | kernfs attribute `kernfs_node` under the kobject's `sd` | in closure | no |
+| `__kernfs_create_file` / `kernfs_add_one` | 0 / 0 | 2 / 2 | `kernfs_remove` | 0 / 0 | 3 / 3 | `kernfs_node.rb` (24) in `dir.children` | in closure | no |
+
+The only tree families in the BusyBox cohort with a same-caller inverse are the
+vmap-area rbtree (`insert_vmap_area` `mm/vmalloc.c:1273` inserts; the free path
+`:1303-1307` erases) and the maple VMA tree (`mas_store_gfp`/`mas_destroy` in
+`dup_mmap` and `mmap_region`). `mnt_add_to_ns` inserts a mount into the namespace
+rbtree (`fs/namespace.c:1099`); the erase is `mnt_erase` (`fs/mount.h:216`) from
+`umount_one`/`umount_tree`, in the closure but not the cohort, while the cohort
+root calling `rb_erase` is `attach_recursive_mnt` (its lock-downgrade path).
+Directory-offset maple trees, dcache LRU, percpu counters, rhashtables and IDRs
+all register in one cohort root and destroy only during teardown.
+
+`timerqueue_linked_del` is a unique case: it exists in
+`include/linux/timerqueue.h` as a `static inline` and is used by the closure's
+`__remove_hrtimer`, yet the census shows **zero call sites in both scopes**
+because the compiler inlined it into `__remove_hrtimer` and attributed the walk
+there. BTF and source show the pair; the census cannot. This pair is reported by
+source, not by count.
+
+## 8. Inlined callback stores and irq_work
+
+Several registration idioms have no call site in either scope because the
+register half is a `static inline` or macro that the compiler folded into the
+caller: `timer_init_key`/`timer_setup` (`include/linux/timer.h`),
+`__INIT_WORK` (`include/linux/workqueue.h:284-310`), `init_irq_work`
+(`include/linux/irq_work.h:32-35`), `init_wait_entry`/`init_task_work`. Their
+inverse (`__timer_delete` clearing `function`, `__flush_work`, `irq_work_sync`,
+`finish_wait`) *does* appear as a call site, so the pair must be recognised by
+the field store in the caller body, not by a register call site. The census
+exposes exactly those stores in `field:` attribution (`struct.timer_list`,
+`struct.work_struct`, `struct.irq_work`, `struct.wait_queue_entry`,
+`struct.ftrace_ops`).
+
+| register (inlined) | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) |
+| --- | --- | --- | --- | --- | --- |
+| `timer_setup` / `timer_setup_on_stack` -> `__init_timer` | 0 / 0 (inlined; field store in caller) | `__timer_delete` | 0 / 0 | 2 / 2 | `timer_list.function` (24) |
+| `__INIT_WORK` / `INIT_DELAYED_WORK` | 0 / 0 (inlined) | `__flush_work` | 0 / 0 | 3 / 3 | `work_struct.func` (24) |
+| `init_irq_work` (`IRQ_WORK_INIT`) | 0 / 0 (inlined) | `irq_work_sync` | 0 / 0 | 2 / 3 | `irq_work.func` (16) |
+| `init_wait_entry` / `init_waitqueue_func_entry` | 0 / 0 (inlined) | `finish_wait` | 8 / 9 | 22 / 27 | `wait_queue_entry.func` (16) |
+| `init_task_work` | 0 / 0 (inlined) | `task_work_cancel_match` | 1 / 1 | 1 / 1 | `callback_head.func` (8) |
+| `fgraph_init_ops` / `ftrace_allocate_ftrace_ops` | 0 / 0 (trace); field store `ftrace_ops.func` (16) | `ftrace_shutdown*` | 0 / 0 | — | `ftrace_ops.func` (16) |
+
+`irq_work` as a queueable object: the *enqueue* half is not inlined and is
+visible. `irq_work_queue` has 2 / 2 cohort roots (`pidfs_add_pid`,
+`task_work_add` — the `TWA_NMI_CURRENT` path) and 14 / 17 closure roots;
+`irq_work_queue_on` has 1 / 1 cohort (`kick_pool`) and 1 / 1 closure. The
+inverse `irq_work_sync` has 0 / 0 cohort roots and 2 / 3 closure roots, so every
+irq_work queued by a cohort root escapes its drain; like `wake_q`, the drain is
+keyed on the `struct irq_work` address, which the cohort root owns.
+
+## 9. Zero-site registration families
+
+Families whose register **and** inverse bodies exist in the module IR but which
+no cohort root calls (0 / 0 in every column above and below). These are
+registrations the BusyBox configuration performs through driver probe paths
+that are never entered, or through inlined wrappers whose stores are already
+covered by section 8.
+
+| register family | inverse | storage | status |
+| --- | --- | --- | --- |
+| `blocking_notifier_chain_register`, `atomic_notifier_chain_register`, `raw_notifier_chain_register`, `srcu_notifier_chain_register`, `bus_register_notifier` | `*_notifier_chain_unregister` | `notifier_block.notifier_call` | in IR, not reached by this closure |
+| `request_threaded_irq` | `free_irq` | `irqaction.handler` / `.thread_fn` | in IR, not reached |
+| `device_register` / `device_add` | `device_del` | `device_private.knode` / `kobject` | in IR, not reached |
+| `class_register`, `bus_register`, `driver_register`, `__platform_driver_register` | their `*_unregister` | `subsys_private.klist_*`, `klist_node` | in IR, not reached |
+| `kobject_add` / `kobject_init_and_add` | `kobject_del` | `kobject.name`/`kobj_type` | in IR, not reached |
+| `proc_create` / `proc_create_data`, `sysfs_create_group` | `proc_remove`, `sysfs_remove_group` | `proc_dir_entry`, `attribute_group` | in IR, not reached |
+| `debugfs_create_file` / `debugfs_create_dir`, `request_irq`, `platform_driver_register` | — | — | **absent from the module IR** |
+
+These are **not reached by this closure**, not absent from the kernel: `in IR`
+means a body exists in the linked module IR (`graph.json` has a declaration and
+callees) but no cohort or closure root calls it. `absent from the module IR`
+means the symbol has no body at all in this build (e.g. `request_irq` is a
+macro over `request_threaded_irq`; `debugfs_*` is not compiled in). The two
+families with an in-cohort register half but a zero-cohort inverse are
+`sysfs_create_file_ns` (1 / 1) vs `sysfs_remove_group` (0 / 0) and
+`percpu_counter_add_batch` (17 / 22) vs `percpu_counter_destroy_many` (0 / 0
+cohort, teardown-only).
 
 ## Not yet catalogued
 
-Collected but not yet written into tables: inlined callback stores, irq_work, notifiers,
-IRQ handlers, sysfs/kernfs/kobject, device/class/bus/driver, procfs/debugfs,
-rbtree/maple/xarray/list_lru/dcache, percpu_counter, rhashtable, idr/ida.
-Appendix A records the measured pairs and reachability for those families so the
+Collected but not yet written into tables: RCU callback families (`call_rcu`,
+`kvfree_call_rcu`, `synchronize_rcu*`, `synchronize_srcu`) and cross-CPU
+callback queues (`smp_call_function*`).
+Appendix A holds the measured pairs and reachability for those families so the
 next section can cite them without re-deriving.
 
 ### Appendix A — measured pairs pending write-up
