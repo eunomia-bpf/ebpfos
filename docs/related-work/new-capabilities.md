@@ -109,6 +109,10 @@ Temporary effects score N=3 only for discovered subsystem-wide effects tied to
 version retirement. Reference-counted BPF attachment/removal and supported
 `struct_ops` replacement alone score N=1; [§3](#3-temporary-kernel-capabilities-with-complete-teardown-added)
 distinguishes their existing lifetime guarantees.
+Recovery's N=3 requires reconstruction and preserved client progress beyond a
+controlled error exit. BPF stack unwinding alone is already supported; its stock
+resource restrictions do not establish recovery of damaged Linux state
+([§11](#11-function-granular-fault-containment-and-micro-reboot)).
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
@@ -1280,6 +1284,20 @@ not establish which clients' instances are reachable or supply a reconstruction 
 RedLeaf used safe Rust domains, reference ownership, proxy continuations and
 component-specific reconstruction; mutable cross-domain references moved ownership
 rather than being borrowed ([OSDI 2020, §§3–4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
+Linux 6.12 also supports explicit `bpf_throw(cookie)`: it terminates the program,
+unwinds its stack, and supplies a return value or invokes a program-level exception
+callback with the cookie. Its documented contract rejects outstanding tracked
+resources and disallows calls from callbacks
+([Linux 6.12 selftest API header, lines 173–196](https://github.com/torvalds/linux/blob/v6.12/tools/testing/selftests/bpf/bpf_experimental.h)).
+Negative selftests cover throwing with a spin lock, an RCU read section or an
+unreleased subprogram reference, and throwing from a timer callback
+([Linux 6.12 negative test definitions](https://github.com/torvalds/linux/blob/v6.12/tools/testing/selftests/bpf/progs/exceptions_fail.c)).
+These are source-level admission expectations, not tests executed by this lane.
+The implementation walks BPF frames to the program boundary and invokes the
+exception callback; it does not roll back earlier stores
+([Linux 6.12 implementation](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/helpers.c)).
+Controlled abort/unwinding is therefore prior capability. It is not automatic
+detection of arbitrary faults or reconstruction of a partially updated pipe.
 The proposed delta requires **automatic unchanged-Linux compilation and static
 original-function authority, combined with actual state recovery and version retirement**.
 Fine-grained C checks, compensation and restart have precedents; admission rejection
@@ -1301,6 +1319,14 @@ bugs; bounded steps do not prove global progress. Post-admission instruction/mem
 corruption needs a separate fault model. Injection into one named function is not
 function-granular containment: identify which instances, clients and dependent state
 that function can damage, and which remain usable without reconstruction.
+Every abnormal exit needs a valid resource/continuation contract, including outer
+frames that acquired resources before calling the failing function. A cookie-only
+program callback supplies no automatic access to skipped frames' local cleanup state.
+For eBPFOS, locks/reference counts represented as ordinary compiled data operations
+also need source-level reasoning; stock tracking of BPF-managed resources cannot be
+assumed to cover them. Use admitted compiled cleanup/recovery paths under the existing
+L1 contract. A native BPF unwinding helper is comparison evidence, not evidence of
+closure-complete compiled recovery or permission to weaken admission.
 
 **Benefit.** Local recovery for a specified fault/state model. Nooks eliminated
 **313 of 317 native crashes (about 99%)** in 2,000 matched trials per configuration,
@@ -1342,6 +1368,9 @@ faults, in a 2-vCPU/1 GB VMware guest. Physical-machine service interruption was
 on a dual-core/4 GB system; these are whole-kernel recovery results, not component
 restart bounds ([EuroSys 2010, §6, Tables 5–6](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
 These results predict no eBPFOS outage or client-preservation rate.
+BPF exception API/test sources establish neither a component-reconstruction rate
+nor an outage bound. Charge explicit fault detection and cleanup even when a
+controlled error exit itself is inexpensive.
 
 **Demonstration.** Inject a specified transient permitted-state fault in one pipe while
 another runs. Identify an independent surviving truth source; reconstruct unread data,
@@ -1362,6 +1391,13 @@ progress; successful rejection of an unauthorized store is a separate prevention
 Separate compile-time rejection,
 automatic recovery, clean-code substitution and harness restoration; ordinary error
 returns do not establish reconstruction. Until recovery works, claim prevention/replacement.
+Add a resource-clean controlled abort as a control, then a detected permitted-state
+error after acquiring an outer-frame resource and after partially updating pipe state.
+The compiled recovery path must discharge the resource and restore the invariant,
+while preserving already completed delivery. Record detection-to-clean-exit and
+clean-exit-to-service-restoration separately. If the actual stock context rejects an
+attempted abrupt exit with tracked resources, save the raw rejection as an admission
+diagnostic; do not count it as a recovered execution or relax the verifier to admit it.
 
 ## 12. Architecture-portable kernel components
 
