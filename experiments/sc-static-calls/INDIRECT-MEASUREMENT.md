@@ -19,7 +19,7 @@ The pass lowers 21 closed target flows in this comparison. Their dispatch bodies
 | `closed_direct_graph_unverified` | 1 |
 | `closure_reaches_unavailable_body` | 7 |
 
-Raw per-function transitions and frozen input: `results/sc-source-effects-20261007/measurement-total/`.
+Raw per-function transitions and frozen input: `results/sc-field-effects-20261007/measurement-total/`.
 
 [Discovery](INDIRECT.md), [compiler representation](../../tools/componentizer/indirect_calls/README.md).
 
@@ -28,7 +28,7 @@ Reproduce:
 ```sh
 python3 experiments/sc-static-calls/measure-indirect.py \
   --before results/sc-static-fields-20261007/lowered-census.json \
-  --after results/sc-source-effects-20261007/lowered-census.json \
+  --after results/sc-field-effects-20261007/census-final.json \
   --outcomes results/sc-static-fields-20261007/measurement/outcomes-input.json \
-  --out results/sc-source-effects-20261007/measurement-total
+  --out results/sc-field-effects-20261007/measurement-total
 ```

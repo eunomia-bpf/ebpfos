@@ -44,3 +44,16 @@ Raw compiler evidence: `results/sc-field-effects-20261007/`:
 The [source preservation argument](../../docs/idioms/function-pointer-calls.md)
 extends across any finite execution of supported field copies. Unresolved
 memory effects continue to prevent canonical field encoding.
+
+M2's existing closure analysis reports **zero additional functions leaving
+the indirect-call barrier** in this step. The cumulative result remains
+[eight functions leaving it](INDIRECT-MEASUREMENT.md): seven reach an
+unavailable body and one awaits admission. Both sides use the same frozen
+admission input; its headline remains 73/21,462 (0.3401%). This controlled
+comparison does not replace M2's separately advancing shared headline.
+Raw incremental measurement: `measurement-final/measurement.json` in the
+run above; cumulative measurement: `measurement-total/measurement.json`.
+
+Static-call targets, prototypes and unresolved obligations are unchanged
+after correcting indexed field attribution. The corrected static-call
+measurement remains [53 functions leaving unavailable bodies](MEASUREMENT.md).
