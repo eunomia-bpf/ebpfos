@@ -742,3 +742,66 @@ under the shared-checkout rule, and cannot run on the current kernel: the
 native route/caller APIs and the drivers they invoke have been removed.
 Their old native benchmark fixtures need a separate removal step; this
 follow-up does not claim that every experimental recipe is eliminated.
+
+## Follow-up audit: native performance fixtures
+
+Inventory before removal, 2026-10-07:
+
+- `experiments/s-composed-perf/bridge-fixture.c` — Native ioctl device calls compiled providers through native caller routes and counts fallbacks.
+- `experiments/s-composed-perf/bridge-fixture.h` — Defines the retired native bridge binding, invocation and fallback-counter ioctl ABI.
+- `experiments/s-composed-perf/bridge-run.c` — Publishes providers to that native bridge and invokes its mixed native/compiled caller.
+- `experiments/s-composed-perf/aggregate-result-owner.c` — Native ioctl device invokes compiled result providers from native callers and compares native fallbacks in the same runtime.
+- `experiments/s-composed-perf/aggregate-result-run.c` — Binds compiled aggregate-result providers to that native caller device.
+- `experiments/s-composed-perf/aggregate-result-negative.bpf.c` — Tests native entry result channels and native caller aggregate-return restrictions.
+- `experiments/s-composed-perf/slot-bench.c` — Implements native slot callers, native fallback wrappers, generated native kfunc registration and borrowed native object transport.
+- `experiments/s-composed-perf/slot-bench.h` — Defines that native slot device and native caller argument/result transport ABI.
+- `experiments/s-composed-perf/slot-program.bpf.c` — Targets native fentry caller slots and their argument, pointer-result and fault channels.
+- `experiments/s-composed-perf/slot-run.c` — Publishes to and invokes native caller slots, testing fallback counters and borrowed native objects.
+- `experiments/s-composed-perf/slot-body.h` — Workload helper used only by the retired native slot fixture.
+- `experiments/s-composed-perf/slot-linked.h` — Transport state used only by that native slot fixture.
+- `experiments/s-composed-perf/scope-incomplete.bpf.c` — Exercises native route copy-in and incomplete staged writeback to force native fallback.
+- `experiments/s-composed-perf/check-scope-flags.sh` — Launches the native staged-writeback fixture and requires native fallback counters.
+- `experiments/s-composed-perf/scope-drain.c` — Invokes native function routes while testing staged result commit after native caller leases.
+- `experiments/s-composed-perf/scope-probe.h` — Instruments the native route staged-writeback interval in a native test device.
+- `experiments/s-composed-perf/root-drain.c` — Invokes native function routes and tests closed-route native fallback counters.
+- `experiments/s-composed-perf/publish-run.c` — Installs native function substitutions and tracks compiled/native fallback invocation counts.
+- `experiments/s-composed-perf/lease-probe.h` — Native slot-device instrumentation holds leases around native caller transport.
+- `experiments/s-composed-perf/stage-profile.h` — Declares instrumentation and switches for native caller routing, scope copying and per-call accounting.
+- `experiments/s-composed-perf/instrument-stages.py` — Regular-expression code producer modifies frozen native route sources and native caller instrumentation.
+- `experiments/s-composed-perf/generate-bench.py` — Python code producer emits native function address timers and native route fixtures.
+- `experiments/s-composed-perf/test-direct-abi.py` — Uses the removed Python native trampoline producer to test native caller fallback and argument bridges.
+- `experiments/s-composed-perf/build-source-timer.sh` — Combines retained compiled timer code with arena adapters and post-codegen BPF assembly rewriting.
+
+Regions removed from otherwise retained diagnostics:
+
+- `experiments/s-composed-perf/measure.c` — Remove the native benchmark-device ioctl mode and its lease/profile transport, and the arena map-address adapter; retain plain compiled-program test-run timing, source timers and a separately invoked BusyBox oracle.
+- `experiments/s-composed-perf/aggregate-result-fixture.h` — Remove native binding/result-counter ioctl transport; retain plain C aggregate layouts and declarations as ABI diagnostic inputs.
+- `experiments/s-composed-perf/aggregate-result-native.c` — Remove the obsolete native-publication restriction comment; retain plain, uninstrumented source definitions as separate native ABI oracle inputs.
+
+The clean compiled-to-compiled scalar caller/callee and `check-link.sh`,
+C++ `time-source.cpp`, BTF/Clang ABI layout diagnostics, the generic
+`component_graph.h` gate model, and read-only historical reports/tests stay.
+The raw-tracepoint timer is only a test trigger for a directly linked compiled
+body; it substitutes no native function. No native registration, caller slot,
+staged writeback or fallback is needed by these retained diagnostics.
+
+Already modified by another lane, and not overwritten by this removal:
+
+- `experiments/s-composed-perf/README.md` — Still describes the obsolete native performance routes.
+- `experiments/s-composed-perf/build-bench-kernel.sh` — Builds a native route benchmark image.
+- `experiments/s-composed-perf/run-composed.sh` — Runs native function substitution and native fallback comparisons.
+- `experiments/s-composed-perf/run-guest.sh` — Launches that native substitution benchmark.
+- `experiments/s-composed-perf/run-bridge-kvm.sh` — Launches the retired native argument/result bridge.
+- `experiments/s-composed-perf/run-aggregate-result-kvm.sh` — Launches the retired native aggregate-result bridge.
+- `experiments/s-composed-perf/run-slot-kvm.sh` — Launches native caller slot benchmarks.
+- `experiments/s-composed-perf/run-slot-image-kvm.sh` — Builds and launches the native caller slot image.
+- `experiments/s-composed-perf/run-slot-timing.sh` — Times native slot calls and fallback paths.
+- `experiments/s-composed-perf/check-native-drain.sh` — Launches native object takeover/drain tests.
+- `experiments/s-composed-perf/check-root-locator.sh` — Launches native route root-locator/drain tests.
+- `experiments/s-composed-perf/check-gate-kvm.sh` — Its generic gate model stays, but the surrounding image recipe still depends on retired native benchmark generation.
+
+Their uncommitted edits are a shared-checkout constraint under `AGENTS.md`;
+they are not runnable product paths on the current kernel, and this inventory
+does not claim their deletion. The untracked `runner-env.sh` is also foreign.
+The end-state lifter, idiom passes, complete compiled linking, runtime reference
+algorithms, epochs, migration and single-instruction KOperations remain.
