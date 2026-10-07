@@ -80,15 +80,10 @@ Code-only application-constant specialization would score N=1: Linux TCP/IP
 already supported it dynamically; the N=4 combination requires demonstrated
 live layout/accessor evolution and the stated safety/retirement contract
 ([LCN 2004, §§II–IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
-The first layout experiment can optimize a shared representation globally or a
-view-private representation with proven access boundaries. Concurrent private
-layouts are now in the design; compatible code alone does not establish those
-boundaries. The tenant-variant score is N=3/F=3 for its first two levels;
-different algorithms interleaving over shared global state remain F=1 without
-the additional proof. View selection itself has strong prior precedents below.
-The detailed comparisons below explain why tracing, PGO and debloating have low
-novelty scores, while shared-global divergence, recovery and replacement of the
-safety machinery have low feasibility.
+The first layout experiment can change a shared representation globally or a
+view-private representation with proven access boundaries. Tenant variants score
+N=3/F=3 for the design's first two levels; shared-global interleaving remains F=1
+without its additional proof. View selection has strong precedents below.
 Instrumentation's F=5 covers bounded branch/occupancy recording in admitted
 contexts with justified telemetry authority; provenance and race diagnostics
 require broader mechanisms.
@@ -114,8 +109,7 @@ subsystem with a supported layout change, and live application specialization
 with measured end-to-end benefit, both exercised in concurrent kernel views.
 Per-view implementation/layout evolution supplies the distinguishing evidence
 for these claims; a task-entry table alone does not. Complete effect teardown is
-the third
-capability only if the closure has substantive version-owned effects; otherwise
+the third capability only if the closure has substantive version-owned effects; otherwise
 it is part of safe replacement. Static field authority is a foundation once
 enforcement works. The [evidence plan](#recommended-paper-story-and-evidence)
 separates these claims from narrower demonstrations.
@@ -150,28 +144,22 @@ all accessors, inlined owners, callbacks, continuations and containing/stride/co
 dependencies. BTF field matching cannot preserve changed meanings. Preserve locks,
 references, identity and committed operation progress. Include allocation/free sites,
 cache sizes, alignment, constructors and usercopy regions in the layout dependency set.
-Linux slab frees use the originating cache, and constructors run when slab pages are
-populated rather than on every object reuse
+Slab frees use the originating cache; constructors run at page population, not each reuse
 ([Linux 6.12 memory API, 2024](https://docs.kernel.org/6.12/core-api/mm-api.html)).
-For caches using `SLAB_TYPESAFE_BY_RCU`, a grace period protects backing pages, not
-object identity: freed objects can be reused immediately, requiring the existing
-reference/identity validation protocol. Migration must preserve that protocol, including
-lock initialization; an RCU-protected address is not a stable-object proof
+`SLAB_TYPESAFE_BY_RCU` protects backing pages while allowing immediate object reuse:
+preserve reference/identity validation and lock initialization
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/include/linux/slab.h)).
-Linux pipe writers retain their
-advanced iterator/positive byte count across waits; reads can clean up empty buffers
-and wake writers before returning bytes ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
-Restart points therefore preserve more than a byte count; a resumed syscall may cross
-versions without replaying its completed prefix. Rollback before commit restores old
-state; switching back after new work requires a new migration. Lazy migration also
-needs exactly-once conversion, compatible aliases and conversion resources that preserve
-non-sleepable/infallible access contracts. Retain conversion code for untouched objects.
+Pipe writers retain advanced iterators/positive byte counts across waits; readers can
+clean empty buffers and wake writers before returning bytes
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
+Preserve this committed prefix at restart, including work beyond byte delivery.
+Lazy conversion requires exactly-once alias handling and resources compatible with
+non-sleepable/infallible access; untouched objects retain conversion code.
 The proposed pipe revision replaces `wait` with `rd_wait`/`wr_wait`, uses exclusive
 reader/writer waits, and changes pipe, splice and coredump accessors; poll registration
 selects queues by file mode ([Linux patch, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
-This implies a semantic one-to-two migration: preserve wait/poll intent and restart
-continuations, rather than copy a queue head or infer routing from field names.
-Generic lowering must establish that routing; reject an unsupported split.
+The one-to-two migration must preserve wait/poll intent and restart continuations;
+reject a split whose routing generic lowering cannot establish.
 
 **Benefit.** Maintenance without losing descriptors, queued data or client progress.
 Ksplice applied **56/64** significant x86-32 security patches from May 2005–May 2008
@@ -185,54 +173,41 @@ whole-kernel checkpoint/restart downtime
 ([USENIX ATC 2016](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
 DynAMOS's same-capacity pipe adaptation cost **3.23%**
 ([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
-PROTEOS's tracking added **10 bytes per allocation**; measured metadata/state overhead
-averaged **18%**, and overall memory footprint overhead **35%** across its MINIX-derived
-OS processes. These are state-discovery costs, not Linux slab or eBPFOS estimates
+PROTEOS added **10 bytes per allocation**, averaging **18%** metadata/state and **35%**
+overall footprint overhead across its MINIX-derived OS processes
 ([ASPLOS 2013, §6.4](https://download.vusec.net/papers/asplos-2013.pdf)).
-These are different mechanisms/workloads, not eBPFOS latency predictions.
+These workloads predict no eBPFOS latency or slab cost.
 The proposed pipe patch reported **14.62→1.70 s** elapsed time and **11.25→1.21 million
 context switches** for a 64-process, million-token test; hardware was unspecified
 ([Linux commit report, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
-This motivates updating an implementation while retaining its live clients; it is
-neither BusyBox throughput nor a measured live-update gain.
+This motivates an update; it measures neither BusyBox throughput nor live switching.
 
 **Demonstration.** Admit actual revisions spanning the pipe wait-queue split
 `0ddad21d3e99` ([Linux commit, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
-Use eager migration first; retain wrapped/partly filled and untouched pipes, aliases,
-poll registrations, an empty-pipe reader and a writer blocked after a positive prefix.
-Exercise reader-only, writer-only and read/write poll registrations, plus an admitted
-FIFO-open wait that depends on both queues. Check exclusive-wait handoff with multiple
-blocked readers/writers, not only one producer and consumer. Include every configured
-accessor changed by the patch; a pipe-only edit omitting enabled splice/coredump users
-is incomplete. Run its token workload against both native revisions as a scoped
-performance control, separately from state-preserving switching.
-Retire old code before supplying data/space; compare bytes, wakeups, errors and progress
-with both revisions' separate native oracles. Abort after some objects migrate, then
-verify restored aliases/layouts. Reverse-update after committed new work. Test signals,
-final-reader close and epoll relocation when those closures are admitted. Report
-preparation, pause, wait duration, retirement, peak memory and unrelated-workload stalls.
-For independent per-view upgrades, apply §6's private-access and retained-object controls.
-On the minimal kernel keep the same BusyBox processes/descriptors. Generated field
-reordering alone does not establish a Linux-version upgrade. Later lazy tests must
-include cold objects and allocation failure, reporting completion separately from pause.
-Exercise allocation, close/free and address reuse before and after migration; preserve
-cache ownership and compare lifetime accounting with native Linux. RCU-cache identity
-tests belong to later closures that actually use that allocation idiom, not a pipe-only
-claim.
-An optional security-repair extension is the actual Dirty Pipe revision pair:
+Start eager: retain wrapped/partial/cold pipes, aliases, mode-specific poll registrations,
+an empty-pipe reader, a writer blocked after a positive prefix, and an admitted FIFO-open
+wait spanning both queues. Exercise exclusive handoff with multiple waiters and every
+configured changed accessor, including enabled splice/coredump. Retire old code before
+supplying data/space; compare bytes, wakeups, errors and progress with separate native
+oracles. Run the native token benchmark separately from switching.
+Abort partway through migration, verify restored aliases/layouts, then reverse-update
+after committed new work. Exercise admitted signals, final-reader close and epoll
+relocation; allocation/free/address reuse must preserve cache ownership and native
+lifetime accounting. RCU identity tests apply only to closures using that idiom.
+Report preparation, pause, wait/retirement time, peak memory and unrelated stalls.
+Use §6's controls for per-view upgrades; retain BusyBox processes/descriptors on the
+minimal kernel. Field reordering alone is not a release upgrade. Later lazy tests add
+cold-object conversion and allocation failure, separating pause from completion.
+Optional security repair uses the actual Dirty Pipe revision pair:
 `9d2231c5d74e` initializes `pipe_buffer.flags` in `copy_page_to_iter_pipe` and
 `push_pipe` ([Linux fix, 2022](https://github.com/torvalds/linux/commit/9d2231c5d74e13b2a0546fee6737ee4446017903.patch)).
-First establish whether both complete affected pipe/iov_iter closures fit the fixed
-authority contract, including the added writes. Otherwise this repair is unsupported;
-do not widen rights to obtain admission.
-Retain pre-update buffers and validate their flags/page ownership under the new
-contract: future initialization alone does not establish repair of retained state.
-Use test-owned files to compare file/pipe bytes and permissions with separate native
-revisions. Report rejection of the pre-fix closure as prevention, not an executed
-live repair. Include every object/view still serving the affected implementation;
-changing one task view is not host-wide remediation, and previously corrupted data
-requires a separate recovery source. The vulnerability involved writes to read-only
-file data through pipe/page-cache state
+Both complete pipe/iov_iter closures must fit fixed authority, including added writes;
+otherwise report unsupported repair. Validate retained buffers' flags/page ownership:
+future initialization alone does not repair them. Compare test-owned file/pipe bytes
+and permissions with both native revisions. Cover every affected object/view;
+task-view switching alone is not host remediation. Rejection of the pre-fix closure
+is prevention; already corrupted data requires separate recovery. The vulnerability
+allowed read-only file writes through pipe/page-cache state
 ([discoverer's report, 2022](https://dirtypipe.cm4all.com/)).
 
 ## 2. Specialize kernel paths and data for one application
@@ -267,23 +242,16 @@ individually have precedents.
 **Needs.** Generic LLVM partial evaluation, elimination, fusion and relayout plus
 semantic validation. Profiles are not invariants. Cover every invalidating mutator/alias,
 preserve synchronization, and revalidate unguarded dependencies before publication.
-Mutable call targets are assumptions too: discover initializer/update/registration
-targets and rebind the complete affected closure. Linux static calls already replace
-function pointers with mutable direct branches; even NULL/return-zero targets retain
-argument evaluation ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/include/linux/static_call.h)).
-Eliminating the callee must preserve argument side effects and return semantics.
-Semantic fallback selects another admitted compiled variant. Removing a field requires
-proving it unnecessary for all permitted operations or retaining reconstructable state.
-All users of a shared type change together; view-private relayout requires proving
-every direct access stays in its owning implementation, including access initiated
-by another task. Shared-global algorithm variants need the design's interleaving proof.
-Exclude fixed user/device/storage formats. Fusion inside one kernel invocation can
-remove internal call/abstraction overhead. Combining separately issued syscalls requires
-an additional application/interposition mechanism and preservation of intermediate
-returns, errors, signals and user-memory observations; kernel switchability supplies
-neither that mechanism nor permission to skip required copies. Optimize
-alignment/read-write sharing as well as
-locality; padding can increase memory/TLB cost
+Cover mutable initializer/update/registration targets in rebinding. Linux static calls
+use mutable direct branches; NULL/return-zero targets still evaluate arguments
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/include/linux/static_call.h)).
+Preserve those side effects/returns. Fallback must be admitted compiled code; removed
+fields must be unnecessary for every permitted operation or reconstructable.
+Apply the shared/private access and interleaving rules above; exclude fixed
+user/device/storage formats. Intra-invocation fusion removes internal overhead;
+cross-syscall aggregation additionally needs application/interposition support preserving
+intermediate returns, errors, signals, user-memory observations and required copies.
+Optimize alignment/sharing too: padding can increase memory/TLB cost
 ([Linux 6.12 false-sharing guide, 2024](https://docs.kernel.org/6.12/kernel-hacking/false-sharing.html)).
 Measure allocation buckets as well as `sizeof`: Linux rounds general-purpose allocations
 to size classes, so fewer logical bytes need not reduce resident memory
@@ -318,23 +286,20 @@ compare fixed generic/optimized/live-switched eBPF with matched native minimal
 Kconfig, privilege, LTO/PGO and each layout. Include native capacity tuning:
 `F_SETPIPE_SZ` already relocates occupied ring descriptors without changing their type
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
-Delay preparation while another holder changes assumptions; discard/rebuild invalid
-unguarded candidates. Test cold operations needing removed state, wrapped arrays and
-omitted size/stride-only users. Measure net lifetime cost, shared-layout impact on another
-app, cache traffic, actual allocation, phase changes and negative gains.
-Run a specialized view beside a default view; change one task's view while retaining
-old objects and send a specialized-layout object to the default-view caller.
-Its operations must still use the originating layout; reject unproven raw cross-view
-access. Count task-entry, object-dispatch and retained-view costs separately.
+Change assumptions during preparation; discard/rebuild invalid unguarded candidates.
+Test cold operations needing removed state, wrapped arrays and size/stride-only users.
+Measure net lifetime cost, other-app impact, cache traffic, actual allocation, phases
+and negative gains. Run specialized/default views concurrently; change task view while
+retaining old objects and transfer a specialized object to the default caller. Retain
+its originating operations; reject unproven raw access. Separate task-entry,
+object-dispatch and retained-view costs.
 On the minimal kernel use the same BusyBox binary for `cat input | cat | wc -c`
 and, with file support, `cat input | tee copy | wc -c`. BusyBox 1.36.1 `cat` may
 try sendfile before read/write; its `tee` uses userspace copying rather than `tee(2)`
 ([BusyBox source, 2023: copy loop](https://github.com/mirror/busybox/blob/1_36_1/libbb/copyfd.c),
 [tee](https://github.com/mirror/busybox/blob/1_36_1/coreutils/tee.c)).
-Record actual APIs/sizes/short returns, user/kernel transitions and copied bytes;
-report application time/CPU, not only pipe cycles. Keep intra-invocation fusion separate
-from syscall aggregation; a rewritten/interposed application is a separate control,
-not evidence for the unchanged BusyBox binary.
+Record APIs/sizes/short returns, transitions, copied bytes and application time/CPU.
+Rewritten/interposed aggregation is a separate control from unchanged BusyBox fusion.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
@@ -429,6 +394,11 @@ against identical BPF lowering; lack of dynamic checks does not prove zero overh
 ([NDSS 2013](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf));
 FACE-CHANGE loaded per-application views with execution-trap recovery of unprofiled
 functions ([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
+Cozart composes offline application/environment configurations and incrementally
+rebuilds kernels ([POMACS 2020](https://tianyin.github.io/pub/cozart.pdf));
+Hacksaw removes hardware-unneeded drivers/dependents using device inventory and
+static dependency analysis, including binary rewriting
+([CCS 2023](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
 KASR restricted executable pages but retained code in memory
 ([RAID 2018](https://arxiv.org/pdf/1802.07062));
 SHARD specialized app/syscall views with a resident hardened fallback
@@ -437,14 +407,19 @@ The proposed delta is **loading/retiring complete admitted Linux closures with
 state/effect lifetimes**, not demand loading or application restriction itself.
 
 **Needs.** Conservative reachability across supported applets/options/inputs/devices,
-interrupts, errors and cleanup. Published entries retain all reachable admitted callees;
-trace coverage is not completeness. Drain async roots. Distinguish physical removal
-from tenant reachability restrictions. Linux 6.12 packs JIT images in 64-byte chunks;
+boot, interrupts, errors and cleanup. Across six applications, Cozart found **6–26%
+statement coverage** with performance benchmarks and **29–73%** with test suites;
+even 100% does not cover
+all syscall arguments/kernel states ([POMACS 2020, §7.4](https://tianyin.github.io/pub/cozart.pdf)).
+Admit every reachable callee before publishing an entry. Demand loading needs a legal
+preparation context and specified failure behavior: an unexpected interrupt cannot
+synchronously enter a sleeping preparation path. Preload those closures. Drain async
+roots and retain task/object/callback/default-view dependencies; task-view removal alone
+cannot retire an object-serving implementation. Distinguish physical removal from
+tenant reachability restrictions. Linux 6.12 packs JIT images in 64-byte chunks;
 backing memory is freed only when the pack becomes empty, so retiring one image may
 only create reusable space ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/core.c)).
 Use the stock allocator, not a custom cache/compactor.
-Retain the union of task-entry, object/callback-version and default-view dependencies;
-removing a task's view cannot free an implementation still serving retained objects.
 
 **Benefit.** Less resident text or exposure, measured separately. Tailoring reduced
 `vmlinux` file size **56% LAMP/52% NFS**, with similar HTTPERF/BONNIE++ performance
@@ -453,11 +428,16 @@ on Ubuntu 12.04/Linux 3.2.0-26
 SHARD's **181× average exposed-code reduction** excluded hardened fallback code;
 views/tables occupied **78.4–82 MB**, including 8 MB unrestricted text
 ([USENIX Security 2021, §§9–10](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
-Neither measures freed eBPFOS runtime pages.
+Hacksaw removed **45% of module files/30% of kernel-image functions on average** across
+12 Linux images; these counts measure hardware-based reduction, not resident pages
+([CCS 2023](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
+None measures freed eBPFOS runtime pages.
 
 **Demonstration.** On the minimal kernel load a conservative BusyBox/system-service
-union; admit new entries before publication. Exercise untrained error/cleanup paths,
-failed preparation and retirement while another variant retains shared callees.
+union; admit new entries before publication. Prepare a view for another applet needing
+an absent closure; measure preparation/admission-to-publication latency and failed preparation
+without exposing missing calls. Exercise untrained errors/cleanup and preloaded IRQ
+paths; retire while another variant retains shared callees.
 Compare reachable/retained/resident code, JIT/BTF/ledger memory, physical pages and
 old/new overlap against matched native trimmed Linux. Keep another image in a shared
 JIT pack, retire one, then drain/retire the survivor; report reusable chunks versus
@@ -682,19 +662,14 @@ rather than being borrowed ([OSDI 2020, §§3–4](https://www.usenix.org/system
 The proposed delta requires **static original-function authority plus retirement and
 actual Linux-state recovery**. Pre-execution rejection is not recovery.
 
-**Needs.** Detection, surviving reconstructable state, commit/dependency handling,
-locks/references and recovery continuations. Components are groups, not restartable
-heaps. Permitted writes can break invariants; ledgers cannot undo consumed data/I/O.
+**Needs.** Detection, surviving state, commit/dependency handling, locks/references and
+recovery continuations preserving Linux signatures/aliases/returns. Components are
+groups, not restartable heaps. Recovery follows corrupted dependencies, potentially
+beyond a call closure/view; field authority supplies neither instance isolation nor
+correct values. Layout migration does not identify already delivered bytes; the ledger
+supplies neither request logs nor user-state commits and cannot undo consumed data/I/O.
 Same-version restart cannot cure deterministic bugs; bounded steps do not prove global
-progress. A generic lowering must preserve Linux signatures, mutable aliases and return
-conventions. Post-admission instruction/memory corruption is a separate fault model.
-Field authority alone does not confine effects to one client's instances.
-The recovery set follows potentially corrupted data/dependencies, which can exceed
-the function's call closure or kernel view. Reconstruction needs a protocol beyond
-layout migration: retained bytes alone do not say which bytes were already delivered.
-The effect ledger does not supply request-level read/write logs or a user-state commit
-protocol; function write authority does not prevent another thread observing a bad
-value written to an authorized field.
+progress. Post-admission instruction/memory corruption needs a separate fault model.
 
 **Benefit.** Local recovery for a specified fault/state model. Membrane recovered in
 **22 ms with 800 sessions/25.2 ms with 100,000 log records**; VFAT failure-free sequential
@@ -720,18 +695,14 @@ on bare-metal CloudLab ([OSDI 2020, §5.4](https://www.usenix.org/system/files/o
 These are scoped recovery/continuity results, not eBPFOS outage predictions.
 
 **Demonstration.** Inject a specified transient permitted-state fault in one pipe while
-another runs; identify an independently surviving source of truth before injection.
-Reconstruct unread data, waiters, locks/references and progress without duplicating bytes
-already consumed. Add a dependent pipe sharing pages through admitted splice/tee.
-Inject before/after externally visible read progress and shared-page transfer;
-identify the dependency-expanded recovery set. Also damage the proposed surviving
-state source and count recovery failures, rather than silently restoring harness data.
-Include a fault after another CPU observes the modified state, and after a dependent
-syscall returns to userspace; account for both kernel consistency and client continuity.
-Count injected, manifested, detected, system-recovered and client-preserved outcomes;
-report killed clients, recovery set, outage, steady-state support and peak memory.
-Harness snapshot restoration, ordinary errors and unsafe-program rejection do not
-establish kernel reconstruction. Until reconstruction works, claim prevention/replacement.
+another runs. Identify an independent surviving truth source; reconstruct unread data,
+waiters, locks/references and progress without duplicate delivery. Add an admitted
+splice/tee dependent sharing pages. Inject before/after delivery, page transfer,
+another CPU's observation and a dependent syscall's return; measure the expanded
+recovery set and client continuity. Damage the truth source too and count failures.
+Report injected/manifested/detected/system-recovered/client-preserved outcomes, killed
+clients, outage, steady support and peak memory. Harness restoration, ordinary errors
+and admission rejection do not establish reconstruction; until then claim prevention/replacement.
 
 ## 12. Architecture-portable kernel components
 
