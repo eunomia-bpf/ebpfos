@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Source field-write contracts and complete-closure fixture preparation.
 #include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -192,6 +193,33 @@ static void memberTypes(const btf *image,unsigned id,StringRef name,bool pointer
     memberTypes(image,type->type,name,true,seen,selected);
 }
 struct Footprint { uint64_t start,step,count,width; };
+// Follow the pointer graph, including advancing loop PHIs and exit PHIs.
+// Every terminal must be the same source argument. Cycles add no authority:
+// the unchanged address expression still needs stock caller-context bounds.
+static Argument *pointerArgumentRoot(Value *pointer) {
+  SmallVector<Value *> pending{pointer};
+  SmallPtrSet<Value *,16> seen;
+  Argument *root=nullptr;
+  while (!pending.empty()) {
+    Value *value=pending.pop_back_val();
+    if (!seen.insert(value).second)continue;
+    if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace()!=0)
+      return nullptr;
+    if (auto *argument=dyn_cast<Argument>(value)) {
+      if (root && root!=argument)return nullptr;
+      root=argument;
+    } else if (auto *gep=dyn_cast<GEPOperator>(value))
+      pending.push_back(gep->getPointerOperand());
+    else if (auto *phi=dyn_cast<PHINode>(value)) {
+      for (Value *incoming:phi->incoming_values())pending.push_back(incoming);
+    } else if (auto *select=dyn_cast<SelectInst>(value)) {
+      pending.push_back(select->getTrueValue()); pending.push_back(select->getFalseValue());
+    } else if (auto *cast=dyn_cast<BitCastOperator>(value))
+      pending.push_back(cast->getOperand(0));
+    else return nullptr; // Loads, calls, erased pointers and mixed objects.
+  }
+  return root;
+}
 // Structural agreement for the explicit result buffer, not a same-size cast.
 static bool aggregateLayout(const btf *image,unsigned id,Type *value,const DataLayout &layout) {
   auto *type=btf__type_by_id(image,strip(image,id));
@@ -453,6 +481,8 @@ int main(int argc,char **argv) {
       if (atomic && (store?store->getAlign():rmw?rmw->getAlign():exchange->getAlign()).value()<bytes)
         report_fatal_error("atomic write lacks natural alignment");
       Value *base=getUnderlyingObject(destination);
+      if (!isa<Argument>(base) && !isa<AllocaInst>(base) && !isa<GlobalVariable>(base))
+        if (auto *root=pointerArgumentRoot(destination))base=root;
       auto &evolution=analyses.getResult<ScalarEvolutionAnalysis>(function);
       auto extent=footprint(destination,base,bytes,evolution);
       if (extent && bytes>UINT64_MAX-(extent->start+extent->step*(extent->count-1)))

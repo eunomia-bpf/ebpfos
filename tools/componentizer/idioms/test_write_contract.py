@@ -41,6 +41,9 @@ INTEGER_CASES = {
     'wide_element': ('unsigned long', 'r[2]=x;', None, (16,0,1,8)),
     'word_unknown': ('unsigned int', 'for(unsigned long i=0;i<x;i++) r[i]=i;', None, ('dynamic','dynamic','dynamic',4)),
     'word_index': ('unsigned long', 'r[x]=x;', None, ('dynamic','dynamic','dynamic',8)),
+    'word_advance': ('unsigned long', 'unsigned long *p=r+(x&3);\n#pragma clang loop unroll(disable)\nfor(unsigned long i=0;i<x;++i) {*p=i;++p;}', None, ('dynamic','dynamic','dynamic',8)),
+    'word_mixed_root': ('unsigned long', 'unsigned long local[4]={0}; unsigned long *p=x&1?r:local;\n#pragma clang loop unroll(disable)\nfor(unsigned long i=0;i<x;++i) {*p=i;++p;} asm volatile(""::"r"(local):"memory");', 'write has no exact argument/extent contract', None),
+    'word_loaded_root': ('unsigned long', 'unsigned long *p=*(unsigned long **)r;\n#pragma clang loop unroll(disable)\nfor(unsigned long i=0;i<x;++i) {*p=i;++p;}', 'write has no exact argument/extent contract', None),
     'word_dynamic_pointer': ('unsigned long', '((void **)r)[x]=r;', 'non-scalar write needs a separate contract', None),
     'word_dynamic_null': ('unsigned long', '((void **)r)[x]=0;', 'non-scalar write needs a separate contract', None),
     'word_erased_address': ('unsigned long', '*(unsigned long *)x=x;', 'write has no exact argument/extent contract', None),
@@ -61,6 +64,7 @@ def main():
                              'void write_bytes(unsigned char *r,unsigned long x){r[0]=x;}\n'
                              'void write_words(unsigned int *r,unsigned long x){r[0]=x;}\n'
                              'void write_longs(unsigned long *r,unsigned long x){r[0]=x;}\n'
+                             'void write_pair(unsigned long *r,unsigned long *s,unsigned long x){r[0]=s[0]+x;}\n'
                              'void write_void(void *r,unsigned long x){__builtin_memset(r,0,16);}\n')
         subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-c', str(reference),
                         '-o', str(build / 'reference.o')], check=True)
@@ -141,6 +145,20 @@ def main():
                         for line in text.splitlines() if line.strip().startswith('store ')]
                     assert stores(before)==stores(after),(name,before,after)
                     assert '!ebpfos.source.write.symbolic' in after,(name,after)
+            print(name,'PASS',flush=True)
+        for name,ir in (
+            ('different_argument_roots','define void @write_pair(ptr %r,ptr %s,i64 %x) {\n'
+                '%c=icmp eq i64 %x,0\n%p=select i1 %c,ptr %r,ptr %s\n'
+                'store i64 %x,ptr %p,align 8\nret void\n}\n'),
+            ('cycle_without_argument','define void @write_longs(ptr %r,i64 %x) {\n'
+                'entry: br label %loop\nloop:\n%p=phi ptr [null,%entry],[%next,%loop]\n'
+                'store i64 %x,ptr %p,align 8\n%next=getelementptr i64,ptr %p,i64 1\n'
+                '%c=icmp eq i64 %x,0\nbr i1 %c,label %exit,label %loop\nexit: ret void\n}\n')):
+            source=build/(name+'.ll');source.write_text(ir)
+            result=subprocess.run([str(args.tool.resolve()),'--input',str(source),
+                '--out',str(build/'output.bc'),'--report',str(build/'fields.tsv'),
+                '--btf',str(build/'reference.o')],capture_output=True,text=True)
+            assert result.returncode and 'write has no exact argument/extent contract' in result.stderr,(name,result)
             print(name,'PASS',flush=True)
         unaligned=build/'unaligned.ll'
         unaligned.write_text('define void @write(ptr %r,i64 %x) {\n'

@@ -725,3 +725,47 @@ both call orders and four alias modes, comparing the full 144-byte state and
 intermediate destination words. These are caller-context proofs, not an
 arbitrary-size, shared-ownership or synchronization result.
 [Evidence and reproducer](../../experiments/u-imports/BITMAP-WRITE-CLOSURES.md).
+
+### Bitmap range writes: pilot design
+
+Next test the complete original leaf closures `__bitmap_set` and
+`__bitmap_clear`. Their starting pointer, advancing loop pointer and last-word
+mask depend on both `start` and `len`. Use the same symbolic integer-buffer
+declaration; retain the actual address expressions, read/modify/write stores,
+signed loop condition, masks and zero-length path. No new L1 primitive or
+per-function compiler rule supplies their behavior.
+
+For a loop/exit PHI, the C++ analysis follows pointer GEPs, PHIs, selects and
+pointer bitcasts. Every terminal must be the same source pointer argument;
+loads, calls, integer-made pointers, other arguments and mixed allocations
+are refused. A visited set terminates cyclic graph inspection; a cycle alone
+cannot supply an argument root. This establishes source attribution only,
+not a bound: preserve the original SSA address and let the stock verifier
+check the actual access in the caller context.
+
+The compiled caller owns two unpublished four-word buffers with guards. It
+constructs `start` in 0–127 and a nonnegative length in 0–63 or 129, so every
+range ends at or before bit 256. Static caller-context verification must
+establish the original accesses and loop termination. Separate four-vCPU
+native/BPF guests compare intermediate words, complete final buffer/guard
+state and inputs, in both set/clear orders. Include zero length, word crossings,
+partial masks, exact final boundary and repeated-operation idempotence.
+
+The declaration grants no bounds or authority. These tests do not establish
+arbitrary signed lengths, shared bitmap synchronization, C subobject isolation
+within map storage or an independently admitted arbitrary-buffer export.
+Count either source body only after actual stock admission and execution.
+
+Result: both original bodies compile, pass fresh canonical stock admission
+and run in separate four-vCPU native/BPF guests: 1,024 paired cases, zero
+differences. All source instruction bodies remain unchanged apart from write
+annotations and the existing ABI placement; both original loop annotations
+remain. Four symbolic eight-byte stores survive, and loaded BTF contains both
+source functions and the driver (three JIT subprograms, 1,483 bytes).
+Canonical admission analyzes 1,153 instructions with the unchanged budget.
+Observed inputs include 128 starting offsets, 65 lengths, eight zero-length
+cases, 760 word crossings and four ranges ending at bit 256; repeated set or
+clear is identical in every case. All 96 final buffer/guard bytes and the
+intermediate words match. Five new attribution controls include advancing
+PHIs and refusal of loaded, mixed and rootless cyclic pointer graphs.
+[Evidence and reproducer](../../experiments/u-imports/BITMAP-RANGE-CLOSURES.md).

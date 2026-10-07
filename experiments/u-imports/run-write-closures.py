@@ -28,7 +28,7 @@ def main():
     parser.add_argument('--guest-memory', default='2048')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -51,7 +51,7 @@ def main():
     vmaprot = args.pilot == 'vmaprot'
     loadexports = args.pilot == 'loadexports'
     queueinit = args.pilot == 'queueinit'
-    bitmaps = args.pilot == 'bitmaps'
+    bitmaps = args.pilot in ('bitmaps','bitmapranges')
     loadtick = args.pilot in ('loadtick','loadexports')
     globalload = args.pilot in ('globalload','loadtick','loadexports')
     lifted = counters or timewrites or rtc or rtcreturn or vmaprot or loadtick
@@ -130,6 +130,9 @@ def main():
         functions=('__bitmap_and','__bitmap_or','__bitmap_xor')
         types=()
         driver=HERE/'bitmap_write_closure_driver.c'
+        if args.pilot == 'bitmapranges':
+            functions=('__bitmap_set','__bitmap_clear')
+            driver=HERE/'bitmap_range_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
