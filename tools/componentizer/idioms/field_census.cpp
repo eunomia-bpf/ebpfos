@@ -364,7 +364,7 @@ int main(int argc,char **argv) {
   std::error_code io;
   raw_fd_ostream output(argv[3],io);
   if (io) { errs()<<io.message(); btf__free(btf); return 1; }
-  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",5},{"functions",std::move(functions)},
+  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",6},{"functions",std::move(functions)},
     {"code_references",code.report()},
     {"layout_dependencies",source.layoutDependencies()},
     {"write_sites",(int64_t)totalWrites.sites},{"mapped_sites",(int64_t)totalWrites.mapped},

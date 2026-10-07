@@ -227,5 +227,48 @@ class Fields(unittest.TestCase):
             self.assertTrue(row['encoded'])
             self.assertFalse(row['complete_targets'])
 
+    def transfer_site(self,name):
+        return next(r for r in self.data['code_references']['memory_transfers'] if r['function']==name)
+
+    def test_copy_intersects_initializer_declarations_without_runtime_target_credit(self):
+        row=self.transfer_site('callback_copy')
+        self.assertEqual(row['bytes'],16)
+        self.assertFalse(row['complete_runtime_targets'])
+        slot,=row['initializer_intersections']
+        self.assertEqual(slot['known_initializer_targets'],['callback_first'])
+        self.assertEqual(slot['source_slot_bytes'],8)
+        self.assertEqual(slot['copied_bytes'],8)
+        self.assertTrue(slot['fully_copied'])
+        self.assertEqual(slot['destination']['btf_field'],'struct callback_owner.callback')
+        self.assertEqual(slot['destination']['constant_offset'],0)
+        self.assertFalse(slot['complete_runtime_targets'])
+        slice_slot,=self.transfer_site('callback_copy_slice')['initializer_intersections']
+        self.assertEqual(slice_slot['source_slot_offset'],8)
+        self.assertEqual(slice_slot['known_initializer_targets'],['callback_second'])
+        self.assertEqual(slice_slot['relative_destination_offset'],0)
+
+    def test_partial_copy_dynamic_length_and_metadata_are_explicit(self):
+        slot,=self.transfer_site('callback_copy_partial')['initializer_intersections']
+        self.assertFalse(slot['fully_copied'])
+        self.assertEqual(slot['copied_bytes'],4)
+        self.assertEqual(slot['destination']['constant_offset'],2)
+        self.assertFalse(slot['complete_runtime_targets'])
+        dynamic=self.transfer_site('callback_copy_dynamic')
+        self.assertFalse(dynamic['constant_length'])
+        self.assertEqual(dynamic['range_reason'],'dynamic_length')
+        for name in ['callback_copy_dynamic','callback_copy_zero','callback_copy_metadata']:
+            self.assertEqual(self.transfer_site(name)['initializer_intersections'],[])
+
+    def test_unknown_callback_copy_and_volatile_memmove_remain_incomplete(self):
+        unknown=self.transfer_site('callback_copy_unknown')
+        self.assertTrue(unknown['source_declared_callback'])
+        self.assertTrue(unknown['destination_declared_callback'])
+        self.assertEqual(unknown['initializer_intersections'],[])
+        self.assertFalse(unknown['complete_runtime_targets'])
+        move=self.transfer_site('callback_copy_move')
+        self.assertEqual(move['kind'],'memmove')
+        self.assertTrue(move['volatile'])
+        self.assertFalse(move['complete_runtime_targets'])
+
 
 if __name__=='__main__': unittest.main()

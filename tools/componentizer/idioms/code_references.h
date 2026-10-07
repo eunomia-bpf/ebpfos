@@ -49,7 +49,13 @@ class CodeReferences {
   Module &module;
   const SourceTypes &source;
   const DataLayout &layout;
-  json::Array initializers,sites;
+  json::Array initializers,sites,transfers;
+  struct SeedSlot {
+    uint64_t offset,bytes;
+    std::set<std::string> names;
+    bool encoded;
+  };
+  std::map<const GlobalVariable *,std::vector<SeedSlot>> seedSlots;
   std::map<const Value *,CodeTargets> targetCache;
   CodeTargets targets(const Value *value) {
     auto found=targetCache.find(value);
@@ -108,12 +114,57 @@ class CodeReferences {
     auto span=layout.getTypeStoreSize(type);
     if (span.isScalable()) return;
     auto location=residenceBase(&global,offset,span.getFixedValue(),nullptr,typed);
+    bool metadata=global.getName().starts_with("llvm.") || global.getSection()=="llvm.metadata";
+    if (!metadata) seedSlots[&global].push_back({offset,span.getFixedValue(),found.names,found.encoded});
     initializers.push_back(json::Object{{"global",global.getName()},{"byte_offset",offset},
+      {"bytes",span.getFixedValue()},
       {"aggregate_indices",indices},{"global_constant",global.isConstant()},
       {"section",global.getSection()},
-      {"compiler_metadata",global.getName().starts_with("llvm.") || global.getSection()=="llvm.metadata"},
+      {"compiler_metadata",metadata},
       {"known_targets",codeNames(found.names)},{"complete_targets",found.complete},
       {"encoded",found.encoded},{"location",std::move(location)}});
+  }
+  void transfer(Function &function,MemTransferInst &copy,unsigned ordinal,
+                const btf_type *signature) {
+    auto *length=dyn_cast<ConstantInt>(copy.getLength());
+    bool bounded=length && length->getValue().getActiveBits()<=63;
+    uint64_t bytes=bounded?length->getZExtValue():0;
+    int64_t sourceOffset=0,targetOffset=0;
+    auto *from=GetPointerBaseWithConstantOffset(copy.getRawSource(),sourceOffset,layout)->stripPointerCastsAndAliases();
+    auto *to=GetPointerBaseWithConstantOffset(copy.getRawDest(),targetOffset,layout)->stripPointerCastsAndAliases();
+    bool sourceTyped=false,targetTyped=false;
+    auto sourceLocation=residenceBase(from,sourceOffset,bytes,signature,sourceTyped);
+    auto targetLocation=residenceBase(to,targetOffset,bytes,signature,targetTyped);
+    json::Array intersections;
+    // Initializers supply declaration seeds only. Even a complete byte copy
+    // never proves current runtime values, liveness or a registration effect.
+    if (bounded) if (auto *global=dyn_cast<GlobalVariable>(from))
+      for (const auto &slot:seedSlots[global]) {
+        __int128 left=std::max<__int128>(sourceOffset,slot.offset);
+        __int128 right=std::min<__int128>((__int128)sourceOffset+bytes,
+                                        (__int128)slot.offset+slot.bytes);
+        if (left>=right) continue;
+        __int128 delta=left-sourceOffset,destination=(__int128)targetOffset+delta;
+        bool full=left==slot.offset && right==(__int128)slot.offset+slot.bytes;
+        json::Object row{{"source_slot_offset",slot.offset},{"source_slot_bytes",slot.bytes},
+          {"copied_bytes",(int64_t)(right-left)},{"relative_destination_offset",(int64_t)delta},
+          {"fully_copied",full},{"known_initializer_targets",codeNames(slot.names)},
+          {"encoded",slot.encoded},{"complete_runtime_targets",false}};
+        if (destination>=INT64_MIN && destination<=INT64_MAX) {
+          bool typed=false;
+          row["destination"]=residenceBase(to,(int64_t)destination,(uint64_t)(right-left),signature,typed);
+        } else row["destination_reason"]="offset_overflow";
+        intersections.push_back(std::move(row));
+      }
+    json::Object row{{"function",function.getName()},{"instruction",ordinal},
+      {"kind",isa<MemMoveInst>(copy)?"memmove":"memcpy"},{"volatile",copy.isVolatile()},
+      {"constant_length",bounded},{"source",std::move(sourceLocation)},
+      {"destination",std::move(targetLocation)},
+      {"source_declared_callback",sourceTyped},{"destination_declared_callback",targetTyped},
+      {"initializer_intersections",std::move(intersections)},{"complete_runtime_targets",false}};
+    if (bounded) row["bytes"]=bytes;
+    else row["range_reason"]=length?"constant_length_exceeds_signed_offsets":"dynamic_length";
+    transfers.push_back(std::move(row));
   }
   void record(Function &function,unsigned ordinal,StringRef kind,Value *value,
               Value *destination,const btf_type *signature,bool typed=false,
@@ -142,6 +193,7 @@ public:
   }
   void instruction(Function &function,Instruction &instruction,unsigned ordinal,
                    const btf_type *signature) {
+    if (auto *copy=dyn_cast<MemTransferInst>(&instruction)) transfer(function,*copy,ordinal,signature);
     if (auto *store=dyn_cast<StoreInst>(&instruction))
       record(function,ordinal,"store",store->getValueOperand(),store->getPointerOperand(),signature);
     else if (auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))
@@ -164,6 +216,7 @@ public:
   }
   json::Object report() {
     return json::Object{{"initializer_slots",std::move(initializers)},{"instruction_sites",std::move(sites)},
-      {"scope","Known function-address seeds, exact constant initializer leaf offsets and nominal store residences. Direct aliases and acyclic PHI/select alternatives retain target sets; unknown alternatives, integer encodings and cycles stay incomplete. A declared callback field retains unknown/NULL assignments. No runtime reference, registration inverse, lifetime, exhaustive escaped-address set, publication authority or rebinding proof. Ordinary indirect target loads, assembly, bulk copies and metadata uses are not runtime table-value proofs."}};
+      {"memory_transfers",std::move(transfers)},
+      {"scope","Known function-address seeds, exact constant initializer leaf offsets and nominal store/copy residences. Direct aliases and acyclic PHI/select alternatives retain target sets; unknown alternatives, integer encodings and cycles stay incomplete. A declared callback field retains unknown/NULL assignments. Memory transfers intersect initializer declaration spans only; all runtime copy target sets remain incomplete, including constant sources and partial copies. No runtime reference, registration inverse, lifetime, exhaustive escaped-address set, publication authority or rebinding proof. Ordinary indirect loads, assembly, erased/dynamic copy flows and metadata uses are not runtime table-value proofs."}};
   }
 };

@@ -83,3 +83,12 @@ void callback_integer(struct callback_owner *p) { p->cookie=(unsigned long)callb
 callback_fn callback_return(void) { return callback_first; }
 extern void callback_register(callback_fn callback);
 void callback_pass(void) { callback_register(callback_first); }
+void callback_copy(struct callback_owner *p) { __builtin_memcpy(p,&callback_global,16); }
+void callback_copy_slice(struct callback_owner *p) { __builtin_memcpy(p,&callback_array[1],8); }
+void callback_copy_partial(struct callback_owner *p) { __builtin_memcpy((char *)p+2,(char *)&callback_global+2,4); }
+// BTF declaration witness; dynamic transfer instructions are in the LLVM fixture.
+void callback_copy_dynamic(struct callback_owner *p,unsigned long bytes) { if(bytes) *p=callback_global; }
+void callback_copy_unknown(struct callback_owner *p,struct callback_owner *q) { __builtin_memcpy(p,q,8); }
+void callback_copy_move(struct callback_owner *p) { __builtin_memmove(p,&callback_global,8); }
+void callback_copy_zero(struct callback_owner *p) { __builtin_memcpy(p,&callback_global,0); }
+void callback_copy_metadata(struct callback_owner *p) { __builtin_memcpy(p,&callback_global,8); }

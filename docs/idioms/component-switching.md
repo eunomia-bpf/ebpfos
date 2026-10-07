@@ -808,7 +808,7 @@ and raw target reverse index enumerate the known sites, offsets, nominal fields
 and holder groups. This is not an effect ledger or proof that an address is
 retained in a live registration. Constant slots are source declarations, not
 immutable runtime-state claims. Alloca holders are call-drain obligations, not
-persistent bindings. Unknown residences, bulk copies, assembly, erased BTF,
+persistent bindings. Unknown residences, unresolved copy flows, assembly, erased BTF,
 indirect loads and live-object lifetimes prevent a complete retirement/rebind
 set. No site grants a published-entry address, write permission or exclusion
 from drain. The runtime must still derive paired registration effects and
@@ -883,3 +883,53 @@ output/padding/guard bytes. The producer deleted its post-lifting intermediate;
 that intermediate is not replay-validated. Neither private normalization nor
 calendar output establishes shared clock state, general write authority,
 live-object migration or switching. [Latest measurement](../../experiments/m2-busybox-set/STATUS.md).
+
+## Callback declaration spans copied through memory
+
+Schema6 of the read-only LLVM census adds memcpy/memmove intrinsic sites.
+For a constant length and a known source global, it intersects the copied byte
+interval with each declared function-address leaf span. The destination uses
+the copy's base plus the relative overlap offset; nominal source BTF identifies
+a scalar callback destination only when that exact span resolves. Partial
+leaf copies retain their overlap width and stay separate from full copies.
+Dynamic lengths, oversized intervals, unknown bases and metadata sources do
+not inherit initializer target names. Volatility is recorded, not normalized
+away. Analysis leaves source instructions unchanged.
+
+| Pinned image observation | Count |
+| --- | ---: |
+| Memory transfers / memcpy / memmove | 2,123 / 1,801 / 322 |
+| Dynamic or oversized lengths | 801 |
+| Sites intersecting address declarations / leaf intersections | 23 / 199 |
+| Partial leaf intersections in this image | 0 |
+| Intersections with nominal BTF callback destinations | 159 |
+| Unknown source / destination bases | 1,007 / 1,347 |
+| Known copied target names / holder functions | 134 / 20 |
+| Complete runtime target sets from copies | 0 |
+
+For example, `tty_default_fops` copies272 bytes of `tty_fops`, intersecting10
+declared callback slots; `n_tty_inherit_ops` copies136 bytes of `n_tty_ops`,
+intersecting12; `unix98_pty_init` copies272 bytes of `tty_fops` to `ptmx_fops`,
+intersecting10. These sites belong in the replacement residence investigation
+even though the instruction has only data-pointer operands. The reverse index
+keeps their declaration seeds separate from direct code-address operands.
+
+Every copy's runtime target set remains incomplete, including full copies from
+constant source globals. An initializer is not a current-value, execution,
+registration or lifetime proof. Known byte spans do not prove the copy executes,
+the source remains unchanged or the destination later retains that value.
+No ordinary load target, whole callback-region enumeration, call-based copy,
+assembly flow, persistent binding or inverse registration is inferred.
+Unknown flows continue to block a complete retirement/rebinding proof.
+
+All prior access rows, BTF containment facts, initializer declarations (apart
+from added leaf byte widths) and direct instruction sites reproduce exactly.
+The179 host controls include full/slice/partial copies, dynamic and unknown
+sources, volatility, metadata exclusion, zero lengths and the separate reverse
+index. The first host run's rejected dynamic BPF C fixture is retained in the
+raw archive; the dynamic instruction stays in the LLVM analysis fixture, with
+a supported C body supplying its BTF signature. No KVM experiment was executed
+for this census. Scoped source admissions stay46/21,462 (change0); complete
+subsystem and KVM switching proofs stay0. Raw:
+`results/m2-code-copy-census-20261007.tar.gz` and
+`results/m2-code-copy-round-20261007.tar.gz`.

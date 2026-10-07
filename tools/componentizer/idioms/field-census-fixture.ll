@@ -343,3 +343,39 @@ loop:
 exit:
   ret void
 }
+declare void @llvm.memmove.p0.p0.i64(ptr, ptr, i64, i1)
+define void @callback_copy(ptr %p) {
+  call void @llvm.memcpy.p0.p0.i64(ptr %p,ptr @callback_global,i64 16,i1 false)
+  ret void
+}
+define void @callback_copy_slice(ptr %p) {
+  %source = getelementptr [2 x ptr],ptr @callback_array,i64 0,i64 1
+  call void @llvm.memcpy.p0.p0.i64(ptr %p,ptr %source,i64 8,i1 false)
+  ret void
+}
+define void @callback_copy_partial(ptr %p) {
+  %source = getelementptr i8,ptr @callback_global,i64 2
+  %target = getelementptr i8,ptr %p,i64 2
+  call void @llvm.memcpy.p0.p0.i64(ptr %target,ptr %source,i64 4,i1 false)
+  ret void
+}
+define void @callback_copy_dynamic(ptr %p,i64 %bytes) {
+  call void @llvm.memcpy.p0.p0.i64(ptr %p,ptr @callback_global,i64 %bytes,i1 false)
+  ret void
+}
+define void @callback_copy_unknown(ptr %p,ptr %q) {
+  call void @llvm.memcpy.p0.p0.i64(ptr %p,ptr %q,i64 8,i1 false)
+  ret void
+}
+define void @callback_copy_move(ptr %p) {
+  call void @llvm.memmove.p0.p0.i64(ptr %p,ptr @callback_global,i64 8,i1 true)
+  ret void
+}
+define void @callback_copy_zero(ptr %p) {
+  call void @llvm.memcpy.p0.p0.i64(ptr %p,ptr @callback_global,i64 0,i1 false)
+  ret void
+}
+define void @callback_copy_metadata(ptr %p) {
+  call void @llvm.memcpy.p0.p0.i64(ptr %p,ptr @named_metadata,i64 8,i1 false)
+  ret void
+}

@@ -163,7 +163,7 @@ Instruction sites include 1,142 store/atomic/cmpxchg new-value sites, touching 1
 
 Initializer leaf byte offsets follow LLVM struct/array layouts. Direct function aliases and acyclic PHI/select alternatives retain named targets, but unknown/cyclic alternatives never become complete. NULL assignments to nominal callback members remain visible. Code addresses passed as helper arguments or returned are potential escape sites, not proofs that a registration retains them. Integer/address arithmetic is recorded as an incomplete encoded reference. A single instruction may have several operands; the target reverse index lists all observed holders, not all runtime references.
 
-No registered-entry or inverse-effect claim follows: assembly, bulk copies, indirect loads, erased BTF callbacks, live instances and reference lifetimes remain unresolved. Const initializer slots are source declarations, not proof that runtime storage retains the initializer. Compiler metadata is excluded from runtime-holder counts. Alloca holders must be covered by call drain, not guessed as persistent bindings. The switch must still establish the full residence/lifetime and paired-registration obligations in [the switching design](../../docs/idioms/component-switching.md#registered-entries-and-effect-ledger).
+No registered-entry or inverse-effect claim follows: assembly, unresolved copy flows, indirect loads, erased BTF callbacks, live instances and reference lifetimes remain unresolved. Const initializer slots are source declarations, not proof that runtime storage retains the initializer. Compiler metadata is excluded from runtime-holder counts. Alloca holders must be covered by call drain, not guessed as persistent bindings. The switch must still establish the full residence/lifetime and paired-registration obligations in [the switching design](../../docs/idioms/component-switching.md#registered-entries-and-effect-ledger).
 
 | Instruction operand kind | Recorded sites |
 | --- | ---: |
@@ -172,22 +172,54 @@ No registered-entry or inverse-effect claim follows: assembly, bulk copies, indi
 | return | 11 |
 | store | 1,142 |
 
-| Most referenced known target | Initializer slots | Instruction sites | Holder functions / source groups |
-| --- | ---: | ---: | ---: |
-| `trace_event_raw_init` | 207 | 0 | 0 / 0 |
-| `trace_event_reg` | 207 | 0 | 0 / 0 |
-| `__put_task_struct_rcu_cb` | 1 | 120 | 102 / 27 |
-| `__x64_sys_ni_syscall` | 104 | 0 | 0 / 0 |
-| `events_sysfs_show` | 69 | 0 | 0 / 0 |
-| `autoremove_wake_function` | 1 | 55 | 52 / 32 |
-| `seq_read` | 49 | 0 | 0 / 0 |
-| `seq_lseek` | 46 | 0 | 0 / 0 |
-| `proc_dointvec_minmax` | 33 | 0 | 0 / 0 |
-| `delayed_work_timer_fn` | 18 | 13 | 11 / 10 |
-| `generic_file_llseek` | 31 | 0 | 0 / 0 |
-| `events_hybrid_sysfs_show` | 30 | 0 | 0 / 0 |
-| `__wrmsr_on_cpu` | 0 | 29 | 26 / 5 |
-| `acpi_scan_drop_device` | 0 | 28 | 27 / 11 |
-| `proc_dointvec` | 26 | 0 | 0 / 0 |
+### Memory-copy declaration intersections
 
-Raw: `results/m2-code-reference-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).
+The LLVM intrinsic census records 2,123 transfers (1,801 memcpy / 322 memmove). 801 lengths are dynamic or exceed signed offset accounting. 23 sites intersect 199 declared code-address leaf spans; 0 are partial leaf copies. 159 intersections have a nominal BTF callback destination. These are byte-span observations, not executed copies or runtime target sets.
+
+1,007 source bases and 1,347 destination bases are unresolved. All runtime copy target sets stay incomplete, even for full copies from constant globals. Dynamic lengths never inherit initializer names. Each raw row retains source/destination bases and offsets, length, volatility, overlap span and full/partial status. The reverse index adds copied declaration seeds separately from direct instruction operands; it does not invent ordinary-load targets, persistent bindings or registration inverses. Scalar callback-span recognition does not enumerate arbitrary callback regions.
+
+| Copy holder | Source declaration | Bytes | Intersected address slots |
+| --- | --- | ---: | ---: |
+| `intel_pmu_init` | `intel_pmu` | 760 | 29 |
+| `intel_pmu_init` | `core_pmu` | 760 | 21 |
+| `init_hw_perf_events` | `pmu` | 320 | 18 |
+| `amd_pmu_init` | `amd_pmu` | 760 | 17 |
+| `n_tty_inherit_ops` | `n_tty_ops` | 136 | 12 |
+| `intel_pmu_init` | `p6_pmu` | 760 | 10 |
+| `p4_pmu_init` | `p4_pmu` | 760 | 10 |
+| `p6_pmu_init` | `p6_pmu` | 760 | 10 |
+| `tty_default_fops` | `tty_fops` | 272 | 10 |
+| `unix98_pty_init` | `tty_fops` | 272 | 10 |
+| `zhaoxin_pmu_init` | `zhaoxin_pmu` | 760 | 10 |
+| `intel_pmu_init` | `knc_pmu` | 760 | 9 |
+| `knc_pmu_init` | `knc_pmu` | 760 | 9 |
+| `setup_userns_sysctls` | `user_table` | 448 | 8 |
+| `setup_APIC_timer` | `lapic_clockevent` | 256 | 6 |
+| `acpi_mp_setup_reset` | `__const.acpi_mp_setup_reset.info` | 56 | 2 |
+| `register_pidns_sysctls` | `pid_table` | 112 | 2 |
+| `__futex_wait` | `futex_q_init` | 136 | 1 |
+| `futex_lock_pi` | `futex_q_init` | 136 | 1 |
+| `futex_parse_waitv` | `futex_q_init` | 136 | 1 |
+| `futex_wait_requeue_pi` | `__const.futex_wait_requeue_pi.q` | 136 | 1 |
+| `register_refined_jiffies` | `clocksource_jiffies` | 208 | 1 |
+| `setup_arch` | `clocksource_jiffies` | 208 | 1 |
+
+| Most referenced known target | Initializer slots | Instruction operand sites | Copy seed sites | Holder functions / source groups |
+| --- | ---: | ---: | ---: | ---: |
+| `trace_event_raw_init` | 207 | 0 | 0 | 0 / 0 |
+| `trace_event_reg` | 207 | 0 | 0 | 0 / 0 |
+| `__put_task_struct_rcu_cb` | 1 | 120 | 0 | 102 / 27 |
+| `__x64_sys_ni_syscall` | 104 | 0 | 0 | 0 / 0 |
+| `events_sysfs_show` | 69 | 0 | 0 | 0 / 0 |
+| `autoremove_wake_function` | 1 | 55 | 0 | 52 / 32 |
+| `seq_read` | 49 | 0 | 0 | 0 / 0 |
+| `seq_lseek` | 46 | 0 | 0 | 0 / 0 |
+| `proc_dointvec_minmax` | 33 | 0 | 1 | 1 / 1 |
+| `delayed_work_timer_fn` | 18 | 13 | 0 | 11 / 10 |
+| `generic_file_llseek` | 31 | 0 | 0 | 0 / 0 |
+| `events_hybrid_sysfs_show` | 30 | 0 | 0 | 0 / 0 |
+| `__wrmsr_on_cpu` | 0 | 29 | 0 | 26 / 5 |
+| `acpi_scan_drop_device` | 0 | 28 | 0 | 27 / 11 |
+| `proc_dointvec` | 26 | 0 | 0 | 0 / 0 |
+
+Raw: `results/m2-code-copy-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).

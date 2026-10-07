@@ -266,6 +266,8 @@ def main():
         if 'code_references' in partition:
             code=partition['code_references']
             access += (f" The code-address inventory records {len(code['initializer_slots']):,} non-metadata initializer slots in {code['initializer_globals']:,} globals and {len(code['instruction_sites']):,} instruction operand sites, retaining {len(code['targets']):,} known target names. {code['store_unknown_residences']:,} store bases and {code['unknown_declared_callback_sites']:,} declared callback operand sites with no known target remain unresolved. This partial residence inventory does not establish live registrations, inverse effects, complete retirement/rebinding sets or admission.")
+            if code.get('memory_transfers'):
+                access += (f" The intrinsic-copy census records {len(code['memory_transfers']):,} transfers, with {code['transfer_sites_with_initializer_intersections']:,} sites intersecting {code['initializer_copy_intersections']:,} declared address slots ({code['partial_initializer_copy_intersections']:,} partial). {code['dynamic_or_oversized_transfer_sites']:,} lengths, {code['transfer_unknown_source_bases']:,} source bases and {code['transfer_unknown_destination_bases']:,} destination bases remain unresolved for this accounting. Every runtime copy target set remains incomplete; source declarations do not become runtime values or closure/admission credit.")
         (raw/'access-census-input.json').write_text(json.dumps({'archive':str(args.access_census_archive)},indent=2)+'\n')
     controls=[]
     if args.closure_controls.exists():

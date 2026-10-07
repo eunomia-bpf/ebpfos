@@ -27,6 +27,33 @@ def run(functions,edges):
 
 
 class Partition(unittest.TestCase):
+    def test_memory_copy_seeds_join_holder_index_without_runtime_credit(self):
+        slots=[{'global':'ops','known_targets':['leaf'],'compiler_metadata':False}]
+        copied={'function':'copy_holder','kind':'memmove','constant_length':True,
+            'source':{'global':'ops'},'destination':{'argument':0},
+            'source_declared_callback':False,'destination_declared_callback':False,
+            'complete_runtime_targets':False,'initializer_intersections':[
+                {'known_initializer_targets':['leaf'],'fully_copied':False,
+                 'destination':{'constant_offset':2,'declared_function_pointer':False}}]}
+        unknown={'function':'other','kind':'memcpy','constant_length':False,
+            'source':{'reason':'no_unique_residence_base'},
+            'destination':{'reason':'no_unique_residence_base'},
+            'source_declared_callback':False,'destination_declared_callback':False,
+            'complete_runtime_targets':False,'initializer_intersections':[]}
+        result=check.code_references({'code_references':{'scope':'declarations only',
+            'initializer_slots':slots,'instruction_sites':[],'memory_transfers':[copied,unknown]}},
+            [{'id':'copy_group','functions':['copy_holder']}])
+        self.assertEqual(result['dynamic_or_oversized_transfer_sites'],1)
+        self.assertEqual(result['initializer_copy_intersections'],1)
+        self.assertEqual(result['partial_initializer_copy_intersections'],1)
+        self.assertEqual(result['transfer_unknown_source_bases'],1)
+        leaf,=result['targets']
+        self.assertEqual(leaf['copied_initializer_sites'],[0])
+        self.assertEqual(leaf['instruction_sites'],[])
+        self.assertEqual(leaf['holder_functions'],['copy_holder'])
+        self.assertEqual(leaf['holder_groups'],['copy_group'])
+        self.assertFalse(result['memory_transfers'][0]['complete_runtime_targets'])
+
     def test_code_reference_report_separates_metadata_and_unknown_callback_targets(self):
         def slot(name,metadata=False):
             return {'global':name,'known_targets':['leaf'],'compiler_metadata':metadata}

@@ -238,6 +238,15 @@ LLVM names/metadata sections. Table addresses do not become their entries, and
 loads are not resolved from an initializer. The target reverse index records
 known holders and source groups only: no runtime liveness, registration inverse,
 reference lifetime, binding authority, complete escape set or admission follows.
-Assembly and bulk copies remain outside this inventory. Prior access and BTF
+Schema6 adds LLVM memcpy/memmove sites, including dynamic/volatile transfers.
+Constant byte ranges intersect global initializer leaf spans; each intersection
+records full/partial copy status and a nominal destination. The reverse index
+keeps copied initializer seeds separate from direct operand sites. All runtime
+copy target sets remain incomplete: full copies and constant source globals
+never establish current values, lifetime or registration effects. Dynamic
+lengths retain no initializer target inference. Scalar callback recognition
+does not enumerate arbitrary callback regions. Assembly, ordinary call-based
+copies and unresolved/erased copy flows remain outside the resolved inventory.
+Prior access and BTF
 containment rows are unchanged. See the switching section of
 [PARTITION.md](../../../experiments/m2-busybox-set/PARTITION.md).

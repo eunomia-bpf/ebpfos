@@ -141,22 +141,44 @@ def code_references(census,components):
     code=census['code_references']
     slots=[row for row in code['initializer_slots'] if not row['compiler_metadata']]
     sites=code['instruction_sites']
+    transfers=code.get('memory_transfers',[])
     owners={name:group['id'] for group in components for name in group['functions']}
     targets={}
     for rows,kind in [(slots,'initializer_slots'),(sites,'instruction_sites')]:
         for index,row in enumerate(rows):
             for name in row['known_targets']:
                 item=targets.setdefault(name,{'target':name,'initializer_slots':[],
-                    'instruction_sites':[],'holder_functions':set(),'holder_groups':set(),
+                    'instruction_sites':[],'copied_initializer_sites':[],
+                    'holder_functions':set(),'holder_groups':set(),
                     'target_group':owners.get(name)})
                 item[kind].append(index)
                 if 'function' in row:
                     item['holder_functions'].add(row['function'])
                     if row['function'] in owners:item['holder_groups'].add(owners[row['function']])
+    for index,row in enumerate(transfers):
+        names={name for slot in row['initializer_intersections'] for name in slot['known_initializer_targets']}
+        for name in sorted(names):
+            item=targets.setdefault(name,{'target':name,'initializer_slots':[],
+                'instruction_sites':[],'copied_initializer_sites':[],
+                'holder_functions':set(),'holder_groups':set(),'target_group':owners.get(name)})
+            item['copied_initializer_sites'].append(index)
+            item['holder_functions'].add(row['function'])
+            if row['function'] in owners:item['holder_groups'].add(owners[row['function']])
     for row in targets.values():
         for key in ('holder_functions','holder_groups'):row[key]=sorted(row[key])
     writes=[row for row in sites if row['kind'] in ('store','atomic_store','cmpxchg_new_value')]
-    return {'initializer_slots':slots,'instruction_sites':sites,
+    intersections=[slot for row in transfers for slot in row['initializer_intersections']]
+    return {'initializer_slots':slots,'instruction_sites':sites,'memory_transfers':transfers,
+        'memory_transfer_kinds':dict(sorted(Counter(r['kind'] for r in transfers).items())),
+        'dynamic_or_oversized_transfer_sites':sum(not r['constant_length'] for r in transfers),
+        'transfer_sites_with_initializer_intersections':sum(bool(r['initializer_intersections']) for r in transfers),
+        'initializer_copy_intersections':len(intersections),
+        'partial_initializer_copy_intersections':sum(not r['fully_copied'] for r in intersections),
+        'copy_callback_destinations':sum(r.get('destination',{}).get('declared_function_pointer',False) for r in intersections),
+        'transfer_source_callback_sites':sum(r['source_declared_callback'] for r in transfers),
+        'transfer_destination_callback_sites':sum(r['destination_declared_callback'] for r in transfers),
+        'transfer_unknown_source_bases':sum('reason' in r['source'] for r in transfers),
+        'transfer_unknown_destination_bases':sum('reason' in r['destination'] for r in transfers),
         'compiler_metadata_slots':sum(row['compiler_metadata'] for row in code['initializer_slots']),
         'initializer_globals':len({r['global'] for r in slots}),
         'instruction_kinds':dict(sorted(Counter(r['kind'] for r in sites).items())),
@@ -247,13 +269,22 @@ def markdown(data, manifest, raw):
             f"Read-only C++ census: {len(code['initializer_slots']):,} non-metadata initializer slots in {code['initializer_globals']:,} globals, plus {len(code['instruction_sites']):,} instruction operand sites; {len(code['targets']):,} distinct known target names. Compiler metadata slots reported separately: {code['compiler_metadata_slots']:,}.", '',
             f"Instruction sites include {code['store_sites']:,} store/atomic/cmpxchg new-value sites, touching {code['store_btf_fields']:,} known BTF callback member declarations. {code['store_unknown_residences']:,} store bases remain unresolved; {code['store_alloca_residences']:,} are alloca bases. {code['unknown_declared_callback_sites']:,} declared callback operand sites have no known target and an incomplete target set; {code['partial_known_target_sites']:,} sites retain a known target seed but are incomplete. {code['encoded_sites']:,} sites involve encodings/arithmetic/aggregate forms. These are overlapping diagnostics, not a disjoint failure split.", '',
             'Initializer leaf byte offsets follow LLVM struct/array layouts. Direct function aliases and acyclic PHI/select alternatives retain named targets, but unknown/cyclic alternatives never become complete. NULL assignments to nominal callback members remain visible. Code addresses passed as helper arguments or returned are potential escape sites, not proofs that a registration retains them. Integer/address arithmetic is recorded as an incomplete encoded reference. A single instruction may have several operands; the target reverse index lists all observed holders, not all runtime references.', '',
-            'No registered-entry or inverse-effect claim follows: assembly, bulk copies, indirect loads, erased BTF callbacks, live instances and reference lifetimes remain unresolved. Const initializer slots are source declarations, not proof that runtime storage retains the initializer. Compiler metadata is excluded from runtime-holder counts. Alloca holders must be covered by call drain, not guessed as persistent bindings. The switch must still establish the full residence/lifetime and paired-registration obligations in [the switching design](../../docs/idioms/component-switching.md#registered-entries-and-effect-ledger).', '',
+            'No registered-entry or inverse-effect claim follows: assembly, unresolved copy flows, indirect loads, erased BTF callbacks, live instances and reference lifetimes remain unresolved. Const initializer slots are source declarations, not proof that runtime storage retains the initializer. Compiler metadata is excluded from runtime-holder counts. Alloca holders must be covered by call drain, not guessed as persistent bindings. The switch must still establish the full residence/lifetime and paired-registration obligations in [the switching design](../../docs/idioms/component-switching.md#registered-entries-and-effect-ledger).', '',
             '| Instruction operand kind | Recorded sites |', '| --- | ---: |']
         for kind,count in code['instruction_kinds'].items():lines.append(f'| {kind} | {count:,} |')
-        lines += ['', '| Most referenced known target | Initializer slots | Instruction sites | Holder functions / source groups |',
-                  '| --- | ---: | ---: | ---: |']
+        if code['memory_transfers']:
+            lines += ['', '### Memory-copy declaration intersections', '',
+                f"The LLVM intrinsic census records {len(code['memory_transfers']):,} transfers ({code['memory_transfer_kinds'].get('memcpy',0):,} memcpy / {code['memory_transfer_kinds'].get('memmove',0):,} memmove). {code['dynamic_or_oversized_transfer_sites']:,} lengths are dynamic or exceed signed offset accounting. {code['transfer_sites_with_initializer_intersections']:,} sites intersect {code['initializer_copy_intersections']:,} declared code-address leaf spans; {code['partial_initializer_copy_intersections']:,} are partial leaf copies. {code['copy_callback_destinations']:,} intersections have a nominal BTF callback destination. These are byte-span observations, not executed copies or runtime target sets.", '',
+                f"{code['transfer_unknown_source_bases']:,} source bases and {code['transfer_unknown_destination_bases']:,} destination bases are unresolved. All runtime copy target sets stay incomplete, even for full copies from constant globals. Dynamic lengths never inherit initializer names. Each raw row retains source/destination bases and offsets, length, volatility, overlap span and full/partial status. The reverse index adds copied declaration seeds separately from direct instruction operands; it does not invent ordinary-load targets, persistent bindings or registration inverses. Scalar callback-span recognition does not enumerate arbitrary callback regions.", '',
+                '| Copy holder | Source declaration | Bytes | Intersected address slots |',
+                '| --- | --- | ---: | ---: |']
+            for row in sorted((r for r in code['memory_transfers'] if r['initializer_intersections']),
+                              key=lambda r:(-len(r['initializer_intersections']),r['function'],r['instruction'])):
+                lines.append(f"| `{row['function']}` | `{row['source'].get('global','unknown')}` | {row['bytes']} | {len(row['initializer_intersections'])} |")
+        lines += ['', '| Most referenced known target | Initializer slots | Instruction operand sites | Copy seed sites | Holder functions / source groups |',
+                  '| --- | ---: | ---: | ---: | ---: |']
         for row in sorted(code['targets'],key=lambda r:(-len(r['initializer_slots'])-len(r['instruction_sites']),r['target']))[:15]:
-            lines.append(f"| `{row['target']}` | {len(row['initializer_slots'])} | {len(row['instruction_sites'])} | {len(row['holder_functions'])} / {len(row['holder_groups'])} |")
+            lines.append(f"| `{row['target']}` | {len(row['initializer_slots'])} | {len(row['instruction_sites'])} | {len(row['copied_initializer_sites'])} | {len(row['holder_functions'])} / {len(row['holder_groups'])} |")
     lines += ['', f"Raw: `results/{raw.name}.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).", '']
     return '\n'.join(lines)
 
