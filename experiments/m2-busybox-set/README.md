@@ -50,6 +50,10 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
   conditional readiness/ownership formulas; coalescing notifications remain
   separate from operation progress, with no admitted wait or switch credited.
 
+- [DYNPTR-ACCESS.md](DYNPTR-ACCESS.md): repeated original descriptor closure
+  with 448 adjusted-byte accesses, fresh canonical admission and retained
+  coarse-range rejection; no new function or subsystem counted.
+
 ## Tools
 
 C++ LLVM/libbpf analyses in `tools/componentizer/idioms/` inspect original IR

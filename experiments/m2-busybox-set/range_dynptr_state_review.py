@@ -37,12 +37,14 @@ def bitmap_ranges(native_log, bpf_log):
             'scope': 'Bounded private bitmap slices and fixture guards; no general signed length, authority or concurrency proof.'}
 
 
-def dynptr_views(native_log, bpf_log):
+def dynptr_views(native_log, bpf_log, dereference=False):
     native, bpf = cases(native_log), cases(bpf_log)
     states, bpf_states = cases(native_log, 'STATE', 16), cases(bpf_log, 'STATE', 16)
     keys = {(group, seed) for group in range(2) for seed in range(1024)}
     if set(native) != keys or native != bpf or set(states) != keys or states != bpf_states:
         raise ValueError('incomplete/different dynptr returns or states')
+    if any(row != (0,) for row in native.values()):
+        raise ValueError('dynptr fixture returned a nonzero status')
     histogram, views = Counter(), Counter()
     for (group, seed), row in states.items():
         null = bool(seed & 512)
@@ -77,6 +79,9 @@ def dynptr_views(native_log, bpf_log):
                       flags | after_size, after_base, 1, after, after, byte,
                       0 if null else (seed * 37 + (seed >> 8)) & 255,
                       start, end, offset, length, 1, 1, 1, 1]
+        if dereference:
+            wanted[12] = ((seed * 37 + after_base * 19 + (seed >> 8)) & 255) if byte else 0
+            wanted[21] = 0 if null else (seed * 37 + (seed >> 8)) & 255
         for word in range(8):
             wanted[24 + word] = sum(((seed * 37 + (word * 8 + i) * 19 + (seed >> 8)) & 255)
                                     << (8 * i) for i in range(8))
@@ -89,16 +94,24 @@ def dynptr_views(native_log, bpf_log):
     return {'paired_cases': len(native), 'reported_words_per_case': 40,
             'expected_state_differences': 0, 'adjust_returns': dict(histogram),
             'views': dict(views), 'backing_byte_observations': len(native) * 64,
-            'returned_views_dereferenced': False,
-            'scope': 'Private LOCAL descriptor transitions, pointer identities and original backing bytes; adjusted-view access, other kinds, authority and concurrency unproven.'}
+            'returned_views_dereferenced': dereference,
+            **({'dereferenced_view_byte_observations': views['byte_query_nonnull']} if dereference else {}),
+            'scope': ('Private LOCAL adjusted view byte access, descriptor transitions, pointer identities and original backing bytes; other kinds, authority and concurrency unproven.' if dereference else
+                      'Private LOCAL descriptor transitions, pointer identities and original backing bytes; adjusted-view access, other kinds, authority and concurrency unproven.')}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--raw', type=Path, required=True)
+    parser.add_argument('--dynptr-only', action='store_true')
+    parser.add_argument('--dynptr-access', action='store_true',
+                        help='review the recorded adjusted-byte access fixture state shape')
     args = parser.parse_args()
     result = {}
-    for lane, review in [('u', bitmap_ranges), ('v', dynptr_views)]:
+    reviews = [('v', lambda n, b: dynptr_views(n, b, args.dynptr_access))]
+    if not args.dynptr_only:
+        reviews.insert(0, ('u', bitmap_ranges))
+    for lane, review in reviews:
         result[lane] = review((args.raw / (lane + '-native-kvm.log')).read_text(),
                               (args.raw / (lane + '-bpf-kvm.log')).read_text())
     (args.raw / 'state-review.json').write_text(json.dumps(result, indent=2) + '\n')

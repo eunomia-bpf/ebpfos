@@ -1886,6 +1886,91 @@
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
         "note": "Paired execution uses the separately identified producer image; fresh admission uses saved canonical image, both four-vCPU KVM."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data",
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly"
+      ],
+      "admitted_source_functions": [
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data",
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "dynptr_view_driver",
+      "verified_program_functions": [
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data",
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly",
+        "dynptr_fixture",
+        "dynptr_view_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Private source-created LOCAL descriptor, full 64-byte backing and 64-base window, writable/readonly and NULL variants; adjusted one-byte view dereferenced. General public exports, other kinds, lifetime and concurrency unproven.",
+      "paired_cases": 2048,
+      "tested_source_functions": [
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly",
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "local-writable",
+        "local-readonly"
+      ],
+      "paired_cases_per_fixture_group": {
+        "local-writable": 1024,
+        "local-readonly": 1024
+      },
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-dynptr-full-access-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-dynptr-access-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-dynptr-access-round-20261007/canonical-load",
+      "object_sha256": "728d9438d2a5d7fff5577064df86fbd926dd475bad42abdf64c4ae23cfef398a",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "96d281669b80720ec4dfb5c4f8e46c4d6d1406186f88a744e045daf7565f8688",
+          "types.h": "b23000f18dc40ad8a310178e425ee68961dcfbf4f92a3fd59267c9b4356611ae",
+          "source-closure.tsv": "7feef360e8fc7363e6a55559489c9d95f38786e5995e48d4f168c6399df40ffd"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned."
+      },
+      "numeric_state_review": {
+        "paired_cases": 2048,
+        "reported_words_per_case": 40,
+        "expected_state_differences": 0,
+        "adjust_returns": {
+          "0": 704,
+          "-22": 1152,
+          "-34": 192
+        },
+        "views": {
+          "before_nonnull": 384,
+          "after_nonnull": 384,
+          "byte_query_nonnull": 448,
+          "valid_empty_views": 96
+        },
+        "backing_byte_observations": 131072,
+        "returned_views_dereferenced": true,
+        "dereferenced_view_byte_observations": 448,
+        "scope": "Private LOCAL adjusted view byte access, descriptor transitions, pointer identities and original backing bytes; other kinds, authority and concurrency unproven."
+      }
     }
   ]
 }

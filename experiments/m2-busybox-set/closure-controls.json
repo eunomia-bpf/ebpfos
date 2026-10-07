@@ -230,6 +230,25 @@
       "execution_image_sha256": "b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3",
       "native_cases": 0,
       "bpf_cases": 0
+    },
+    {
+      "function": "bpf_dynptr_init + bpf_dynptr_set_rdonly + bpf_dynptr_adjust + bpf_dynptr_data (full-window coarse-range access fixture)",
+      "functions": [
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly",
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "returned_view_offset_relation_lost",
+      "scope": "One composed private LOCAL descriptor program with full 64-byte backing; coarse independent offset range fails the returned byte read. Native 2048 cases, no BPF execution; not four independent source failures. Accepted affine-range object is a separate program variant.",
+      "detail": "invalid access to map value, value_size=80 off=135 size=1; R0 max value is outside of the allowed memory range",
+      "verifier_statistics": "processed 2940 insns (limit 1000000) max_states_per_insn 7 total_states 208 peak_states 131 mark_read 0",
+      "source_evidence": "results/v-dynptr-full-access-20261007-control.tar.gz",
+      "object_sha256": "76cdca15484f116ee8f96daee684d9caff0a8bc8e396440dc4d91d7af6661899",
+      "execution_image_sha256": "7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b",
+      "native_cases": 2048,
+      "bpf_cases": 0
     }
   ]
 }
