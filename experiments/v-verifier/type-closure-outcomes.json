@@ -890,6 +890,93 @@
       "compiler_limitation": "Full-width map_value backing pointer survives. Upper-half 32-bit stack offset reload has range 0..0xffffffff; source extent/offset relation is not preserved for returned-view access.",
       "evidence": "results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz",
       "report": "experiments/v-verifier/TYPE-CLOSURE-DYNPTR.md"
+    },
+    {
+      "functions": [
+        "rcu_cblist_init",
+        "rcu_cblist_enqueue",
+        "rcu_cblist_flush_enqueue",
+        "rcu_cblist_dequeue"
+      ],
+      "source_closure_members": [
+        "rcu_cblist_init",
+        "rcu_cblist_enqueue",
+        "rcu_cblist_flush_enqueue",
+        "rcu_cblist_dequeue"
+      ],
+      "compiled": 4,
+      "admitted": 0,
+      "running": 0,
+      "native_cases": 2048,
+      "paired_cases": 0,
+      "classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "class_unit": "One composed driver program; not four independent source-root failures.",
+      "failure": "cannot spill pointers to stack into stack frame of the caller",
+      "processed_instructions": 40,
+      "evidence": "results/v-rcu-callback-lists-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md"
+    },
+    {
+      "functions": [
+        "rcu_cblist_init",
+        "rcu_cblist_enqueue",
+        "rcu_cblist_flush_enqueue",
+        "rcu_cblist_dequeue"
+      ],
+      "source_closure_members": [
+        "rcu_cblist_init",
+        "rcu_cblist_enqueue",
+        "rcu_cblist_flush_enqueue",
+        "rcu_cblist_dequeue"
+      ],
+      "compiled": 4,
+      "admitted": 0,
+      "running": 0,
+      "native_cases": 2048,
+      "paired_cases": 0,
+      "classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "class_unit": "One composed driver program; not four independent source-root failures.",
+      "failure": "cannot return stack pointer to the caller",
+      "processed_instructions": 605,
+      "evidence": "results/v-rcu-callback-lists-inline-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md"
+    },
+    {
+      "functions": [
+        "rcu_cblist_init",
+        "rcu_cblist_enqueue",
+        "rcu_cblist_flush_enqueue",
+        "rcu_cblist_dequeue"
+      ],
+      "source_closure_members": [
+        "rcu_cblist_init",
+        "rcu_cblist_enqueue",
+        "rcu_cblist_flush_enqueue",
+        "rcu_cblist_dequeue"
+      ],
+      "compiled": 4,
+      "admitted": 0,
+      "running": 0,
+      "native_cases": 2048,
+      "paired_cases": 0,
+      "classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "class_unit": "One composed driver program; not four independent source-root failures.",
+      "failure": "cannot return stack pointer to the caller",
+      "processed_instructions": 605,
+      "evidence": "results/v-rcu-callback-lists-return-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md"
     }
   ],
   "diagnostic_pilots": [
@@ -1158,6 +1245,48 @@
       "volatile_pointer_observations": 10,
       "source_volatile_pointer_stores": 4,
       "source_volatile_i32_stores": 1
+    },
+    {
+      "inlined_source_roots": [
+        "rcu_cblist_init",
+        "rcu_cblist_enqueue",
+        "rcu_cblist_flush_enqueue",
+        "rcu_cblist_dequeue"
+      ],
+      "compiled_complete_source_closures": 4,
+      "admitted_closures": 1,
+      "running_closures": 1,
+      "entry": "rcu_callback_list_driver",
+      "verified_program_functions": [
+        "rcu_callback_list_driver",
+        "callback_fixture"
+      ],
+      "inlined_instruction_census": {
+        "rcu_cblist_dequeue": 64,
+        "rcu_cblist_enqueue": 23,
+        "rcu_cblist_flush_enqueue": 37,
+        "rcu_cblist_init": 19
+      },
+      "paired_cases": 2048,
+      "state_words_per_row": 40,
+      "differences": 0,
+      "external_native_dependencies": [],
+      "vcpus": 4,
+      "scope": "One complete original four-body callback-list group. Source exports construct private list and callback next fields. No read-side protection, callback execution, publication, grace periods, reclamation or public entry contract. 64 structural sequences with varying guards.",
+      "headline_new_source_functions": 0,
+      "coverage_join_rejection": "measured source root absent from verified program",
+      "coverage_checker_modified_by_V": false,
+      "source_abi_changed": false,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "source_evidence": "results/v-rcu-callback-lists-scalar-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-rcu-callback-lists-canonical-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md",
+      "native_oracle": "Original Linux x86 IR run separately in four-vCPU KVM with the same export-built private inputs.",
+      "closure_object_sha256": "d9adf84667fff47a02f24a7d5fc0dfe0c92efc26b3194f27b08b6d016c779f8c"
     }
   ]
 }

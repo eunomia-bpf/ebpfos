@@ -92,3 +92,15 @@ both the old value and success flag remain. Seven assembly sites still stop
 the complete enter/read/exit group. The original MC dependency census records
 both scheduler-thunk edges. The 600,000 host atomic comparisons are compiler
 diagnostics, not RCU execution or stock-admission evidence.
+
+The [callback-list data closure](../../experiments/v-verifier/TYPE-CLOSURE-RCU-CALLBACK-LISTS.md)
+now compiles all four original initializer/enqueue/transfer/dequeue bodies
+together. The source exports build the private list and callback pointer
+fields. Ordinary LLVM inlining keeps those fields in the allocating frame;
+the separate-callee control retains its stock cross-frame spill rejection.
+The final object passes canonical admission and 2,048 paired four-vCPU KVM
+cases with zero return or forty-word state differences. The unchanged join
+excludes the inlined measured roots, so this adds diagnostic evidence and
+zero confirmed functions. Private list mutation does not establish read-side
+protection, callback execution, publication, grace periods or reclamation;
+the requested RCU read-side pilot is still incomplete.

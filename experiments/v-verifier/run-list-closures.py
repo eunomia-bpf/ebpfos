@@ -74,7 +74,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update", "rcu-callback-lists"), default="lists")
     parser.add_argument("--source-global", action="append", default=[],
                         help="Retain a source storage definition in LLVM extraction")
     parser.add_argument("--btf", type=Path,
@@ -156,6 +156,9 @@ def main():
     elif args.fixture == "percpu-update":
         roots = ["arch_set_cpu_capacity", "arch_scale_cpu_capacity"]
         driver, entry, cases = "percpu_update_driver.c", "percpu_update_driver", [1024, 1024]
+    elif args.fixture == "rcu-callback-lists":
+        roots = ["rcu_cblist_init", "rcu_cblist_enqueue", "rcu_cblist_flush_enqueue", "rcu_cblist_dequeue"]
+        driver, entry, cases = "rcu_callback_list_driver.c", "rcu_callback_list_driver", [1024, 1024]
     else:
         roots = ["folio_anon_vma", "folio_mapping"]
         driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
@@ -177,6 +180,8 @@ def main():
         types = ["folio", "anon_vma", "vm_area_struct"]
     elif args.fixture in ("percpu-capacity", "percpu-update"):
         types = ["static_key_false", "arch_hybrid_cpu_scale"]
+    elif args.fixture == "rcu-callback-lists":
+        types = ["rcu_cblist", "callback_head"]
     elif args.fixture == "record-validation":
         types = ["buffer_data_page", "ring_buffer_event"]
     elif args.fixture == "record-iterator":
@@ -397,7 +402,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"):
+        if mode == "bpf" and args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update", "rcu-callback-lists"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -468,12 +473,14 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"),
+                                        args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update", "rcu-callback-lists"),
                                         "unsigned32" if args.fixture in ("events", "tagged") else "boolean",
                                         ["capacity-low-half", "capacity-high-half"]
                                         if args.fixture == "percpu-update" else
                                         ["local-writable", "local-readonly"]
-                                        if args.fixture in ("dynptr-views", "dynptr-access") else None,
+                                        if args.fixture in ("dynptr-views", "dynptr-access") else
+                                        ["transfer-and-empty-source", "transfer-and-replace-source"]
+                                        if args.fixture == "rcu-callback-lists" else None,
                                         {"bpf_dynptr_set_rdonly": [1]}
                                         if args.fixture in ("dynptr-views", "dynptr-access") else None)
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")

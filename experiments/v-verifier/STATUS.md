@@ -1,5 +1,27 @@
 # Verifier rejection lane, 2026-10-06
 
+## Current type-lane work, 2026-10-07
+
+The [full-window adjusted-view bound fix](TYPE-CLOSURE-DYNPTR-ACCESS.md)
+is complete: 2,048 paired KVM cases, zero differences, unchanged stock
+rules and limits. Confirmed V totals are **23 accepted/running functions,
+eight traced, 42,048 paired cases**.
+
+The [RCU callback-list prerequisite](TYPE-CLOSURE-RCU-CALLBACK-LISTS.md)
+admits the complete four-source-body group after ordinary inlining and
+runs 2,048 additional diagnostic KVM pairs with zero differences. Its
+exports construct their own pointer fields. The unchanged coverage join
+excludes its inlined roots, so confirmed totals stay unchanged. This is
+private callback-list data, with no read-side protection or grace period.
+
+The requested [RCU read-side](TYPE-CLOSURE-RCU-READ-SIDE.md) and
+[user-memory transfer](TYPE-CLOSURE-USER-MEMORY.md) pilots remain incomplete.
+Seven read-side assembly sites require current-CPU state, real scheduler
+callees and trap handling; eleven user-transfer sites still require runtime
+address limits, access state, fault accesses/fixups and copy alternatives.
+Neither requested pilot has stock admission or paired KVM execution.
+Earlier sections record totals at their respective completed steps.
+
 
 ## End state: source-created pointer-union descriptors (2026-10-07)
 
