@@ -1958,3 +1958,37 @@ Raw: `results/u-rtc-write-closures-20261007.tar.gz`, 66 byte-verified files,
 Large cited source/final/object artifacts stay in `.build/u-rtc-write-closures`;
 ten redundant own outputs (135,359,028 bytes) and expanded logs are deleted
 after hash recording and archive byte verification.
+
+
+## Final stopped-lane cleanup — 2026-10-07
+
+The coordinator explicitly authorizes discarding the stopped S and old kfifo
+lanes' uncommitted edits under `experiments/s-composed-perf/` and
+`experiments/kfifo-ir-capacity/`. The previously recorded shared-checkout
+constraint is resolved for these paths only. No other lane's edits are
+changed. This inventory is published before deletion.
+
+- `experiments/s-composed-perf/build-bench-kernel.sh` — Generates a native route benchmark kernel and restores retired native entry support; delete.
+- `experiments/s-composed-perf/run-composed.sh` — Substitutes source functions inside native Linux and measures native fallback; delete.
+- `experiments/s-composed-perf/run-guest.sh` — Launches the retired native-substitution benchmark; delete.
+- `experiments/s-composed-perf/run-bridge-kvm.sh` — Builds and runs native argument/result marshalling and slot bindings; delete.
+- `experiments/s-composed-perf/run-aggregate-result-kvm.sh` — Builds and runs the native aggregate-result bridge; delete.
+- `experiments/s-composed-perf/run-slot-kvm.sh` — Restores historical native caller entries and runs their slot benchmarks; delete.
+- `experiments/s-composed-perf/run-slot-image-kvm.sh` — Builds the retired native slot-entry image; delete.
+- `experiments/s-composed-perf/run-slot-timing.sh` — Times native caller slots, argument helpers and fallback paths; delete.
+- `experiments/s-composed-perf/check-native-drain.sh` — Launches native object takeover/drain tests; delete.
+- `experiments/s-composed-perf/check-root-locator.sh` — Launches native route root-locator/drain tests; delete.
+- `experiments/s-composed-perf/check-gate-kvm.sh` — Depends on the retired native benchmark-image producer; delete the recipe, retain the independent gate model.
+- `experiments/s-composed-perf/runner-env.sh` — Untracked environment bootstrap used only by those stopped native-route recipes; delete.
+- `experiments/s-composed-perf/README.md` — Presents native substitution, slot and fallback recipes as current; replace with the retained compiled-call diagnostics and historical references.
+- `experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh` — Calls the deleted Python descriptor producer, restores a frozen loader and rewrites the BPF object after codegen; delete.
+- `experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c`, `GENERATED_BINDING` regions — Consume the retired generated descriptor binding/commit header; remove these branches, retain the independently written fixture.
+- `experiments/kfifo-ir-capacity/variable_esize_runner.c` — Discard the stopped lane's uncommitted specialization edits; retain the ordinary explicit-loader test driver, with no native route or generated binding.
+
+Keep C++ LLVM MC lifting, section and idiom passes, BTF/source analyses,
+compiled component linking, runtime reference algorithms for compiled calls,
+epochs, migration, rollback and single-instruction KOperations. Retained
+performance fixtures and reports are diagnostics, not live native/eBPF
+coexistence. The manual kfifo descriptor/map-state model is not an end-state
+ownership, shared-data or switching proof. Prior performance evidence stays
+in Git history and the archived raw results; no retired recipe is replayed.
