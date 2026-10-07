@@ -107,7 +107,7 @@ every function or diagnostic.
 | 8 | Instrumented implementation variants on demand | 1 | 5 | 5 | Split Kernel/PartiSan precedents; context and diagnostic history |
 | 9 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; strong native PGO/BOLT baseline and break-even |
 | 10 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
-| 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso/Membrane precedents; recovery extends beyond admission/retirement |
+| 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | SafeDrive/Akeso/Membrane precedents; recovery beyond admission/retirement |
 | 12 | Replace switching/admission machinery while applications run (added) | 3 | 1 | 3 | Independent handoff; correctness of the safety machinery |
 | 13 | Live kernel data-layout diversification (added) | 1 | 2 | 2 | SALADS precedent; generic relayout, fixed ABIs and a residual threat model |
 
@@ -349,6 +349,9 @@ Rewritten/interposed aggregation is a separate control from unchanged BusyBox fu
 **Prior work and delta.** VINO paired accessor/undo calls per transaction
 ([OSDI 1996](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm));
 Nooks tracked resources ([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.pdf));
+SafeDrive tracked API updates with stored compensation functions/data and separate
+driver-lifetime versus CPU/control-path pools
+([OSDI 2006, §4.1](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf));
 devres provides device-bound release functions and grouped rollback;
 resource synchronization remains the caller's responsibility
 ([Linux 6.12 documentation, 2024, §§2–4](https://docs.kernel.org/6.12/driver-api/driver-model/devres.html)).
@@ -363,7 +366,7 @@ Cordis formalizes revertible effects/dependencies with inverse/commutativity obl
 ([arXiv preprint 2026](https://arxiv.org/pdf/2608.25512)).
 The proposed delta is **automatically discovered version-lifetime rebinding/removal of
 persistent Linux effects after successful calls**, integrated with function/type epochs.
-Resource-pair inference and automatic reclamation alone are established capabilities.
+Resource-pair inference, compensation records and automatic reclamation are established.
 
 **Needs.** Complete registrations, code/payload references, inverses/handoffs and
 dependency-aware producer shutdown/drain. Preserve app resources/owed work without
@@ -787,62 +790,81 @@ migration, not universal security effectiveness.
 
 **Prior work and delta.** Nooks isolated/reconstructed Linux extensions
 ([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.pdf));
-Microreboot restarted crash-only application components with important state in
-separate stores, no direct cross-component pointers, and retry/compensation rules
+SafeDrive combined annotated C static/run-time pointer checks with resource compensation/restart;
+its nested-call unwinder completed healthy kernel frames while skipping failed driver
+frames, with CPU-local cleanup before deferred cleanup
+([OSDI 2006, §§3–4](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
+Shadow drivers replayed configuration behind class-specific proxies, requiring
+transient fail-stop faults; outstanding requests could duplicate or be cancelled
+([OSDI 2004, §§4.3–4.5](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/)).
+Microreboot required crash-only components, separate important-state stores,
+no direct cross-component pointers, and retry/compensation rules
 ([OSDI 2004, §§2–3](https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/candea/candea_html/index.html)).
-Akeso logged core requests and cross-thread read/write dependencies, rolling back
-dependent requests rather than static components. Device interaction was excluded;
-rollback of a syscall already returned to userspace could require killing its process
+Akeso rolled back requests and recorded read/write dependencies, excluding device
+interaction; rollback after a syscall's return could require killing its process
 ([ASPLOS 2009, §§4, 7](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf));
 Membrane restarted Linux filesystems with checkpoint/replay/unwinding
 ([FAST 2010](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
 RedLeaf used safe Rust domains, reference ownership, proxy continuations and
 component-specific reconstruction; mutable cross-domain references moved ownership
 rather than being borrowed ([OSDI 2020, §§3–4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
-The proposed delta requires **static original-function authority plus retirement and
-actual Linux-state recovery**. Pre-execution rejection is not recovery.
+The proposed delta requires **automatic unchanged-Linux compilation and static
+original-function authority, combined with actual state recovery and version retirement**.
+Fine-grained C checks, compensation and restart have precedents; admission rejection
+is prevention.
 
 **Needs.** Detection, surviving state, commit/dependency handling, locks/references and
 recovery continuations preserving Linux signatures/aliases/returns. Components are
 groups, not restartable heaps. Recovery follows corrupted dependencies, potentially
 beyond a call closure/view; field authority supplies neither instance isolation nor
-correct values. Layout migration does not identify already delivered bytes; the ledger
-supplies neither request logs nor user-state commits and cannot undo consumed data/I/O.
-Same-version restart cannot cure deterministic bugs; bounded steps do not prove global
-progress. Post-admission instruction/memory corruption needs a separate fault model.
+correct values. The ledger supplies neither request logs nor delivery/user commits;
+migration cannot reconstruct consumed data/I/O. Unwinding must preserve healthy nested
+calls and CPU/thread-local obligations before deferred teardown; releasing a lock alone
+does not restore a half-updated invariant. Same-version restart cannot cure deterministic
+bugs; bounded steps do not prove global progress. Post-admission instruction/memory
+corruption needs a separate fault model.
 
 **Benefit.** Local recovery for a specified fault/state model. Membrane recovered in
 **22 ms with 800 sessions/25.2 ms with 100,000 log records**; VFAT failure-free sequential
 writes cost **9.2% (18.5→20.2 s, calculated)**
 ([FAST 2010, §5](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
+SafeDrive's 140 e1000 compile-time fault-injection runs avoided **44 would-be crashes**:
+**10 detected statically/34 dynamically**, with **19 malfunctioning runs remaining**.
+Tests loaded/configured the driver, downloaded/checksummed 89 MB, then unloaded it
+on Linux 2.6.15.5; this is not 44 demonstrated run-time recoveries
+([OSDI 2006, §5.1, Tables 3–4](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
+Failure-free 16-byte netperf UDP receive throughput fell **20.9→17.4 Mb/s (17%)**
+on dual 2.4 GHz Xeon; kernel CPU utilization remained saturated at 50%
+([OSDI 2006, §5.3, Table 6](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
 Akeso reported **97.2% survival of fatal faults injected only during logged intervals**
-over five boot/login/Postmark runs, averaging **35.4 survived faults before failure**.
-Fault-free benchmark runtimes were **1.08–5.6× the same SVA Linux 2.4.22 baseline**,
-not native Linux, in KVM on a 2.13 GHz Core2 6420. No cross-thread rollback was observed
-in that injection experiment, so it does not validate that recovery case
+over five boot/login/Postmark runs (**35.4 faults before failure** on average), without
+observed cross-thread rollback. Fault-free runtimes were **1.08–5.6× SVA Linux 2.4.22**,
+not native Linux, in KVM on a 2.13 GHz Core2 6420
 ([ASPLOS 2009, §§6.2–6.3](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
 In the JBoss/eBid auction system, microreboots recovered an order of magnitude faster
-with correspondingly less lost work; external session storage increased average
-latency **70–90%** over intra-JVM storage despite throughput differing by under 2%
-across configurations, within measurement error
+with less lost work; external session storage increased average latency **70–90%**
+over intra-JVM storage, with throughput differences under 2% within measurement error
 ([OSDI 2004, §§5.2–5.4](https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/candea/candea_html/index.html)).
+RedLeaf's in-memory block driver crashed every second during 4 KiB Rv6 file I/O;
+read/write throughput fell **5%/16%** on bare-metal CloudLab
+([OSDI 2020, §5.4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
 CuriOS recovered **95% of manifested networking bit flips**, but **45% of those
 recoveries terminated a client's TCP connection**
 ([OSDI 2008, §6.1](https://www.usenix.org/legacy/events/osdi08/tech/full_papers/david/david_html/index.html)).
-RedLeaf's in-memory block driver crashed every second during 4 KiB Rv6 file I/O;
-reads changed **2,164→2,062 MB/s (5%)**, writes **423→356 MB/s (16%)**, as reported,
-on bare-metal CloudLab ([OSDI 2020, §5.4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
-These are scoped recovery/continuity results, not eBPFOS outage predictions.
+These results predict no eBPFOS outage or client-preservation rate.
 
 **Demonstration.** Inject a specified transient permitted-state fault in one pipe while
 another runs. Identify an independent surviving truth source; reconstruct unread data,
 waiters, locks/references and progress without duplicate delivery. Add an admitted
 splice/tee dependent sharing pages. Inject before/after delivery, page transfer,
-another CPU's observation and a dependent syscall's return; measure the expanded
-recovery set and client continuity. Damage the truth source too and count failures.
+another CPU's observation and a dependent syscall's return. Add an admitted nested
+callback and a CPU/thread-local resource: preserve healthy frames/invariants before
+deferred cleanup. Measure the expanded recovery set and client continuity; damage
+the truth source too and count failures.
 Report injected/manifested/detected/system-recovered/client-preserved outcomes, killed
-clients, outage, steady support and peak memory. Harness restoration, ordinary errors
-and admission rejection do not establish reconstruction; until then claim prevention/replacement.
+clients, outage, steady support and peak memory. Separate compile-time rejection,
+automatic recovery, clean-code substitution and harness restoration; ordinary error
+returns do not establish reconstruction. Until recovery works, claim prevention/replacement.
 
 ## 12. Architecture-portable kernel components
 
