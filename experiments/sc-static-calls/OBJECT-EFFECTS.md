@@ -42,3 +42,12 @@ The frozen comparison remains 73/21,462 admitted (0.3401%); it does not
 replace the separately advancing shared M2 headline. Raw incremental and
 cumulative measurements are `measurement-step/measurement.json` and
 `measurement-total/measurement.json` in the run above.
+
+The [expanded closure test](OPS-CLOSURE-TEST.md) compiles this source copy and
+its single-target call with the product passes and closure extractor. Stock
+admission succeeds in the execution and saved canonical KVM images; 7,168
+separate native/eBPF cases match, including the named-object copy. Both
+verifier logs report 311 instructions under the unchanged 1,000,000 limit,
+with 20 executable bodies in the loaded program. Raw:
+`results/sc-object-effects-kvm-20261007/`. No configured-image admission or
+live publication is inferred from this synthetic closure.

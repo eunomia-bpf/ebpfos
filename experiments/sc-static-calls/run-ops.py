@@ -122,19 +122,20 @@ while true; do /bin/busybox sleep 60; done
         return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
     native = guest('native',images['execution'])
     bpf = guest('bpf',images['execution'])
-    if len(native)!=6656 or native!=bpf: raise RuntimeError('ops observations differ or are missing')
+    if len(native)!=7168 or native!=bpf: raise RuntimeError('ops observations differ or are missing')
     for line in bpf:
         _,function,seed,x,result,add,xor = line.split()
         function,seed,x,result,add,xor = map(int,(function,seed,x,result,add,xor))
         assert x==seed-256 and add==x+7 and xor==x^85
-        choice=function-10 if function>=10 else function-7 if function>=7 else function%3
+        choice=0 if function==13 else function-10 if function>=10 else function-7 if function>=7 else function%3
         assert result==(3*xor if function==6 else -99 if choice==2 else 3*(xor if choice else add))
     guest('canonical',images['canonical_admission'])
     summary = {'fixture':'synthetic source ops-table closure','paired_cases':len(bpf),'differences':0,
                'choices':['immutable add','immutable xor','immutable NULL guard',
                           'stored add','stored xor','stored NULL guard','stack-initialized xor',
                           'callback argument add','callback argument xor','callback argument NULL guard',
-                          'copied field add','copied field xor','copied field NULL guard'],
+                          'copied field add','copied field xor','copied field NULL guard',
+                          'copy from known add object'],
                'canonical_stock_admission':True,'configured_source_credit_added':0,
                'live_component_republication_tested':False}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')

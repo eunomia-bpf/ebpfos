@@ -1,6 +1,6 @@
 # Ops-table closure test
 
-**Stock KVM admission succeeds; 6,656 separate native/eBPF cases match with
+**Stock KVM admission succeeds; 7,168 separate native/eBPF cases match with
 zero differences.** This synthetic source closure adds zero configured-image
 admissions. No pipe subsystem closure or live component switch is claimed.
 
@@ -13,6 +13,11 @@ calling it. A second source export passes the same choices through two
 private helpers to another callback call. Two more source fields copy
 callbacks to one another, forming a cycle seeded by both methods and NULL.
 The caller exercises the copied value after both source copies.
+Another private helper copies from one named object into a different source
+field. Two objects of its input type hold the two methods; this copy reads
+only the add object. Its destination set is the add method alone and its
+call lowers directly to that method. The original source field retains both
+methods. Source and destination fields use consistent entry identities.
 Discovery includes those global
 initializers, the helper store and Clang's full-width pointer-to-integer
 stack store. Its closed set is exactly both methods plus NULL; a different
@@ -31,23 +36,25 @@ retain referenced source data. The existing component-subprogram pass marks
 helpers private in BTF so the stock verifier checks them in caller context.
 No function body is supplied by extraction or by a native call import.
 
-Both loaded programs report these eighteen executable bodies through kernel
+Both loaded programs report these twenty executable bodies through kernel
 function information: `ops_driver`, `get_operations`,
 `get_mutable_operations`, `stack_ops_caller`, `ops_caller`,
 `store_callback`, `callback_caller`, `callback_relay`, `callback_invoke`,
 `get_copied_operations`, `copy_forward`, `copy_back`, `copy_ops_caller`,
+`copy_object`, `object_copy_caller`,
 `__ebpfos_dispatch_0`, `__ebpfos_dispatch_1`, `__ebpfos_dispatch_2`,
-`target_add` and `target_xor`. JIT length is 1,058 bytes.
-Both verifier logs report 296 processed instructions, unchanged 1,000,000
-limit, maximum states per instruction 2, total states 34 and peak states 34.
+`target_add` and `target_xor`. JIT length is 1,167 bytes.
+Both verifier logs report 311 processed instructions, unchanged 1,000,000
+limit, maximum states per instruction 2, total states 36 and peak states 36.
 The selector and every target belong to the same admitted closure.
 
 Native Linux runs the original C fixture in a separate four-vCPU KVM guest.
 Another guest runs the compiled eBPF driver through `BPF_PROG_TEST_RUN`.
-For each integer -256 through 255, thirteen cases exercise immutable add, xor
+For each integer -256 through 255, fourteen cases exercise immutable add, xor
 and NULL; source-stored add, xor and NULL; stack-initialized xor; and
 forwarded callback arguments selecting add, xor and NULL; and callbacks
-copied through both fields selecting add, xor and NULL. All
+copied through both fields selecting add, xor and NULL; and a copy from the
+named add object. All
 four observation words (input, caller result and both method results) match.
 Report arithmetic independently checks those results. Ordinary source stores
 selecting the two already-compiled methods execute in one admitted program;
@@ -85,13 +92,15 @@ Reproduce:
 ```sh
 python3 experiments/sc-static-calls/run-ops.py \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
-  --out results/sc-field-effects-kvm-final-20261007
+  --out results/sc-object-effects-kvm-20261007
 ```
 
-Raw: `results/sc-field-effects-kvm-final-20261007/`: build commands, compiler logs,
+Raw: `results/sc-object-effects-kvm-20261007/`: build commands, compiler logs,
 product closure units, BPF object, separate native oracle, three KVM serial
 logs, typed publication dependencies, two verifier logs and summary. Compiler controls and canonical discovery:
-`results/sc-field-effects-20261007/`. The earlier ten-case run remains under
+`results/sc-object-effects-20261007/`. The earlier thirteen-case run remains
+under `results/sc-field-effects-kvm-final-20261007/` (6,656 matches, eighteen
+bodies, 296 verifier instructions). The earlier ten-case run remains under
 `results/sc-source-effects-kvm-20261007/` (5,120 matches, thirteen bodies,
 220 verifier instructions). The earlier seven-case run remains
 under `results/sc-ops-kvm-publication-20261007/` (3,584 matches, eight bodies,

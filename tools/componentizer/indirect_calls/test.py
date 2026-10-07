@@ -55,6 +55,10 @@ def main():
     assert all(r['closed'] and {t['function'] for t in r['targets']}=={'target_add','target_xor'} for r in copies.values())
     assert copies['struct copied_operations.run']['dependencies'][0]['name']=='struct relay_operations.invoke'
     assert copies['struct relay_operations.invoke']['dependencies'][0]['name']=='struct copied_operations.run'
+    assert calls['object_copy_caller']['closed']
+    assert {r['function'] for r in calls['object_copy_caller']['targets']}=={'target_add'}
+    object_source=next(r for r in data['fields'] if r['name']=='struct object_methods.run')
+    assert {r['function'] for r in object_source['targets']}=={'target_add','target_xor'}
     copied_open=discover('copy_open_fixture')
     assert all(not r['closed'] and 'parameter_flow' in r['unknown'] for r in copied_open['fields'])
     objects=discover('object_copy_fixture')
@@ -145,6 +149,10 @@ def main():
     assert all(r['encoded'] and r['source_fields'] for r in copy_entries.values())
     assert set(copy_entries['struct relay_operations.invoke']['readers'])=={'copy_back'}
     assert set(copy_entries['struct copied_operations.run']['readers'])=={'copy_forward','copy_ops_caller'}
+    object_entries={r['field']:r for r in entries if r['field'] in ('struct object_methods.run','struct object_destination.invoke')}
+    assert all(r['encoded'] for r in object_entries.values())
+    assert object_entries['struct object_destination.invoke']['targets']==['target_add']
+    assert object_entries['struct object_destination.invoke']['source_fields'][0]['field']=='struct object_methods.run'
     channels=json.loads((out/'fixture-bindings.json').read_text())['parameters']
     assert {r['function'] for r in channels}=={'store_callback','callback_relay','callback_invoke'}
     assert all(set(r['targets'])=={'target_add','target_xor'} for r in channels)

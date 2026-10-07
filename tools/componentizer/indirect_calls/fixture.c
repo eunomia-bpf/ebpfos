@@ -54,6 +54,19 @@ __attribute__((noinline)) const struct copied_operations *get_copied_operations(
 __attribute__((noinline)) long copy_ops_caller(const struct copied_operations *ops,long x) {
     return ops->run ? ops->run(x)*3 : -99;
 }
+/* Only this object supplies the copy, despite another object's same field. */
+struct object_methods { long (*run)(long); };
+struct object_destination { long (*invoke)(long); };
+struct object_methods object_add={target_add},object_xor={target_xor};
+struct object_destination object_result={target_add};
+static __attribute__((noinline)) void copy_object(const struct object_methods *src,
+                                                 struct object_destination *dst) {
+    dst->invoke=src->run;
+}
+__attribute__((noinline)) long object_copy_caller(long x) {
+    copy_object(&object_add,&object_result);
+    return object_result.invoke(x)*3;
+}
 struct one_operation { long (*run)(long); };
 const struct one_operation one = {target_add};
 long singleton_caller(const struct one_operation *ops,long x) { return ops->run(x); }
