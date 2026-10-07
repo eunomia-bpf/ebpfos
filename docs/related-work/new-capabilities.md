@@ -1284,6 +1284,21 @@ and cgroup membership rather than treating all three as one tenant identifier:
 `setns` changes the calling thread's namespace association, but joining a cgroup
 namespace does not change its cgroup memberships
 ([Linux man-pages 6.19, setns(2)](https://man7.org/linux/man-pages/man2/setns.2.html)).
+Existing memory charges also survive task migration: cgroup v2 charges instantiated
+memory until release rather than moving it with the process
+([Linux 6.12 cgroup v2, “Memory Ownership”](https://docs.kernel.org/6.12/admin-guide/cgroup-v2.html)).
+For `__GFP_ACCOUNT` allocations, Linux already provides a nested `set_active_memcg` scope;
+the caller must retain the selected memcg and restore the previous scope
+([Linux 6.12 charging-scope source](https://raw.githubusercontent.com/torvalds/linux/v6.12/include/linux/sched/mm.h)).
+That is an existing attribution mechanism, not a new per-view capability. Compiled
+allocation/free and asynchronous paths must preserve the source's actual charging
+relation; dispatching creator-owned code does not determine who pays for a new page.
+Define charges for new representation and preparation storage, including old/new
+coexistence, without silently moving old charges to the updater or receiving view.
+Preserve accounting-owner lifetimes, and establish/restore required scopes in the
+actual allocation context, including nested callbacks, failed preparation and
+retirement. Resource attribution is not
+derivable from BTF field offsets or a tenant tag alone.
 
 **Benefit.** Independent updates and specialization while other views continue.
 K42 factory tracking increased file-cache-manager/process object creation costs
@@ -1318,6 +1333,10 @@ Use native Linux with the same namespace/resource limits as the configuration
 control; measure update/routing cost separately from those existing mechanisms.
 Independent implementations do not themselves establish lower container overhead,
 resource isolation or preserved permission decisions.
+Report peak charged memory and pressure per source owner as well as total bytes.
+Uncharged or updater-charged preparation cannot be counted as improved tenant density
+without reporting that changed attribution and its resource cost. Temporary old/new
+coexistence can consume an existing memory budget even when the final layout shrinks.
 
 **Demonstration.** Run two admitted views concurrently and change only one task's
 view; keep its original pipes, then create new ones. Distinguish task-entry selection
@@ -1365,6 +1384,18 @@ different security contexts; retaining owner code must preserve both decisions.
 Distinguish cgroup-namespace reassociation from actual cgroup movement and test their
 source-defined effects separately. Report unsupported container mechanisms and the
 expanded admission scope; process-view routing remains the first pipe milestone.
+For an admitted memory-controller configuration, create/fill a pipe in one cgroup,
+move its task to another, and pass the endpoint across views while retaining its
+existing storage. Compare old and newly instantiated charge ownership with native
+Linux, then change only the implementation view. Exercise preparation/abort and
+retirement from an updater in a third group; retain a callback or shared destination
+past creator exit. Record allocation owners/scopes, releases, per-group current/peak
+usage and pressure events, accounting for unrelated allocations and delayed freeing.
+Repeat with constrained preparation budgets and failed candidate allocation; verify
+preserved byte progress and bindings, while reporting any reclaim/throttling or
+allocation failure rather than expecting a fixed error for every memory-limit case.
+These tests require the full configured accounting/allocator closure; private buffer
+fixtures and task-view routing do not establish them.
 
 ## 7. Live component regrouping without changing authority (added)
 
@@ -2218,10 +2249,18 @@ failed candidates and retirement over the same interval. This is a measurement
 criterion, not a predicted speedup: nonpositive savings cannot amortize preparation.
 Latency, pause, memory and other-application costs remain separate outcomes.
 
-The committed [M2 census at `d0a17b51`](../../experiments/m2-busybox-set/STATUS.md)
-records **91/21,462 configured-image functions (0.4240%)** admitted in private-fixture caller
+The committed [M2 census at `84b724b3`](../../experiments/m2-busybox-set/STATUS.md)
+records **92/21,462 configured-image functions (0.4287%)** admitted in private-fixture caller
 contexts, **zero complete subsystems/KVM switches**, and untested all-eBPF BusyBox boot.
-Its latest four roots are `__kfifo_init`, `__kfifo_in`, `__kfifo_out` and
+The latest root is original `memcpy_orig`, with repeated fill in private copy/fill
+storage having actual 256-byte-aligned allocations. Canonical stock admission
+succeeded, but its execution attempt returned **`-524` before case 0**. The same
+object then matched **1,024 pairs** using a separately
+identified BPF test guest and the canonical native oracle
+([copy review](../../experiments/m2-busybox-set/COPY-REVIEW.md)).
+Admission and execution therefore have distinct guest scope; this is neither
+canonical-guest execution success nor an all-eBPF-kernel result.
+The preceding four roots are `__kfifo_init`, `__kfifo_in`, `__kfifo_out` and
 `__kfifo_out_peek` in a private borrowed-buffer closure. These are generic FIFO-buffer
 operations, not the complete pipe/FIFO filesystem or its waiter-migration protocol.
 Its saved matching IR/BTF and recorded ELF denominator avoid the changed persistent
