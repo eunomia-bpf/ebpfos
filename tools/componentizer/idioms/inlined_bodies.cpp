@@ -14,14 +14,36 @@ using namespace llvm;
 int main(int argc, char **argv) {
   bool graph = argc == 3 && StringRef(argv[1]) == "--graph";
   bool data = argc == 3 && StringRef(argv[1]) == "--data";
-  if (argc != 2 && !graph && !data) {
-    errs() << "usage: inlined-bodies [--graph|--data] final.bc\n";
+  bool names = argc == 3 && StringRef(argv[1]) == "--names";
+  if (argc != 2 && !graph && !data && !names) {
+    errs() << "usage: inlined-bodies [--graph|--data|--names] final.bc\n";
     return 1;
   }
   LLVMContext context;
   SMDiagnostic error;
-  auto module = parseIRFile(argv[graph || data ? 2 : 1], error, context);
+  auto module = parseIRFile(argv[graph || data || names ? 2 : 1], error, context);
   if (!module) { error.print(argv[0], errs()); return 1; }
+  if (names) {
+    // LLVM emits FUNC names from source debug names, which can differ from
+    // LTO-renamed symbols. No suffix guessing or merging of distinct bodies.
+    std::map<std::string, std::string> symbols;
+    for (const Function &function : *module) {
+      if (function.isDeclaration()) continue;
+      auto *scope = function.getSubprogram();
+      if (!scope || scope->getName().empty()) {
+        errs() << "missing function debug name: " << function.getName() << '\n';
+        return 1;
+      }
+      auto added = symbols.emplace(scope->getName().str(), function.getName().str());
+      if (!added.second) {
+        errs() << "ambiguous function debug name: " << scope->getName() << '\n';
+        return 1;
+      }
+    }
+    outs() << "symbol\tbtf_name\n";
+    for (const auto &entry : symbols) outs() << entry.second << '\t' << entry.first << '\n';
+    return 0;
+  }
   if (data) {
     outs() << "symbol\tconstant\n";
     for (const GlobalVariable &global : module->globals())

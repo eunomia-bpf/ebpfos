@@ -308,6 +308,21 @@ an owner; debug intrinsics alone do not count. `--graph` emits definitions,
 cast/alias-resolved direct calls, indirect sites and assembly sites. It is
 measurement code, not a lowering or an authority declaration.
 
+`--names` emits the exact module's LLVM symbol and its source debug name
+(the name LLVM emits into FUNC BTF). This handles LTO symbols such as
+`refcount_inc.3570` without stripping suffixes or merging source bodies.
+Missing, empty or duplicate defined-function debug names are refused. The
+U closure runner compares the entire table with the actual loaded program's
+BTF records before attributing source membership. This fixes an observed
+post-execution name-join failure, not a pointer contract or admission rule.
+No input IR is changed. Five controls cover renamed/linkage names and
+missing/empty/ambiguous descriptions:
+
+```sh
+python3 tools/componentizer/idioms/test_function_names.py \
+  --tool .build/u-refcount-inc-closures/body-report
+```
+
 Build with LLVM18's `core`/`irreader` libraries. The evidence join in
 `experiments/m2-busybox-set/closure_evidence.py` compares source/final graphs
 with the stock kernel's actual verified BTF body names and paired guest

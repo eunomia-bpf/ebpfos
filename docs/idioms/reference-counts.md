@@ -1,7 +1,7 @@
 # Reference counts
 
 Status: ownership/lifetime design remains a draft. The private numeric
-counter subset is tested on four complete source bodies below;
+counter subset is tested on five complete source bodies below;
 it does not implement acquire/release ownership tracking.
 
 ## Verifier-native representation
@@ -117,3 +117,32 @@ BTF function records, rather than an input object or JIT count alone, record
 which source bodies were admitted. Rejected optional BTF cannot qualify as a
 typed closure. [32-bit result and reproduction](../../experiments/u-imports/REFCOUNT32-CLOSURES.md)
 records final admission and execution; general ownership remains open.
+
+## Increment and decrement in one private caller
+
+The original configured `refcount_inc.3570` body performs a locked 32-bit
+fetch-add, then saturates on zero, a negative old count or signed overflow.
+Keep the volatile saturation store. With `CONFIG_BUG=n`, warning output is
+already absent in the source IR. Link it with the original `refcount_dec_if_one`
+body and exercise both call orders on the same private, live counter.
+Existing section/MC lowering preserves the atomic operations and source
+ordering; source BTF declares all three writes to `refs.counter`. No new L1
+primitive, ownership token, destructor, reference transfer or permission is
+introduced. Direct parameter debug origins recover the increment's exact
+source type when its LTO-renamed FUNC is absent from image BTF.
+
+The stock verifier checks both full bodies as static subprograms in the
+compiled caller's allocation context. This tests the numeric protocol:
+an increment followed by a decrement is not relabelled as a verifier-owned
+get/put pair. Invalid numeric states deliberately exercise source saturation
+behavior; they do not represent valid references to a live kernel object.
+
+Both bodies compile, pass fresh canonical stock admission and run in separate
+four-vCPU native/BPF guests on 1,024 identical pairs. Observe initial,
+intermediate and final counts, the actual decrement result, both guards and
+padding. An independent formula checks 171 distinct initial counts, four
+successful one-to-zero decrements and 526 saturated final states. Preserve the
+atomic instructions and every source branch; no contention loop is elided.
+General get-unless-zero retry bounds, concurrency, ownership and last-put
+destruction remain open.
+[Result](../../experiments/u-imports/REFCOUNT-INC-CLOSURES.md).

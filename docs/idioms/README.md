@@ -30,8 +30,8 @@ subsets separately from open stock-verifier representations.
 
 | Idiom | Design written | Completed closure pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
-| Scalar/array/buffer writes to private bounded storage | Yes | `bprm_stack_limits`, `vm_stat_account`, `chacha_permute`, `chacha_block_generic` | 4 | 4 |
-| Private reference-counter protocol (no lifetime transfer) | Yes, scoped numeric subset | `__file_ref_put`, `__file_ref_put_badval` | 2 | 2 |
+| Scalar/array/buffer writes to private bounded storage | Yes | [U's scoped body list](../../experiments/u-imports/STATUS.md), including two inlined queue diagnostics | 56 | 56 |
+| Private reference-counter protocol (no lifetime transfer) | Yes, scoped numeric subset | `__file_ref_put`, `__file_ref_put_badval`, `refcount_dec_if_one`, `refcount_warn_saturate`, `refcount_inc.3570` | 5 | 5 |
 | Locks/IRQ-saving/mutexes | Draft, producer/context mapping unresolved | None | 0 | 0 |
 | Allocation/free and ownership transfer | Draft, owned producer/slots unresolved | None | 0 | 0 |
 | Reference counts | Draft, compiled ownership contract unresolved | None | 0 | 0 |
@@ -44,6 +44,10 @@ The [counter closure](../../experiments/u-imports/COUNTER-CLOSURES.md) adds
 1,024 identical cases for the original CAS/saturation/dead-zone bodies.
 Ownership-producing gets/puts, destruction and concurrency remain unproven;
 numeric atomic success does not create a verifier reference.
+The [increment/decrement closure](../../experiments/u-imports/REFCOUNT-INC-CLOSURES.md)
+adds one distinct body, with both operation orders in one admitted caller,
+1,024 identical pairs and fresh canonical admission. Neither these counters
+nor the expanding private-write subset proves general ownership or locking.
 
 ## Common pointer contract
 

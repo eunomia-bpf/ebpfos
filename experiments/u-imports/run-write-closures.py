@@ -38,7 +38,7 @@ def main():
                         help='compile the driver with the source x86 ABI, then inline local aggregate calls')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader','timespecarith','population','maskedwrites','keyerasure'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','refinc','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader','timespecarith','population','maskedwrites','keyerasure'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -52,7 +52,8 @@ def main():
     maskedwrites = args.pilot=='maskedwrites'
     keyerasure = args.pilot=='keyerasure'
     hchacha = args.pilot == 'hchacha'
-    counters = args.pilot in ('counters','refcount32')
+    counters = args.pilot in ('counters','refcount32','refinc')
+    refinc = args.pilot == 'refinc'
     refcount32 = args.pilot == 'refcount32'
     minmax = args.pilot == 'minmax'
     nullwrites = args.pilot == 'nullwrites'
@@ -86,6 +87,10 @@ def main():
         functions=('refcount_dec_if_one','refcount_warn_saturate')
         types=('refcount_t',)
         driver=HERE/'refcount32_closure_driver.c'
+    if refinc:
+        functions=('refcount_inc.3570','refcount_dec_if_one')
+        types=('refcount_t',)
+        driver=HERE/'refcount_inc_closure_driver.c'
     if minmax:
         functions=('minmax_running_max','minmax_running_min','minmax_subwin_update')
         types=('minmax',)
@@ -338,6 +343,11 @@ def main():
             ('bpf_dynptr_set_null','size','8','4','0'),
             ('bpf_dynptr_set_null','offset','12','4','0')}
         assert all(r['atomic']=='0' and r['volatile']=='0' for r in writes)
+    elif refinc:
+        assert len(writes)==3 and {(r['function'],r['field'],r['bytes'],r['atomic'],r['volatile']) for r in writes}=={
+            ('refcount_inc.3570','refs.counter','4','1','0'),
+            ('refcount_inc.3570','refs.counter','4','0','1'),
+            ('refcount_dec_if_one','refs.counter','4','1','0')}
     elif refcount32:
         assert {(r['function'],r['field'],r['bytes'],r['atomic'],r['volatile']) for r in writes}=={
             ('refcount_dec_if_one','refs.counter','4','1','0'),
@@ -464,6 +474,9 @@ def main():
     command('audit', [build / 'write-contract', '--audit-only', '--input',
         build / 'final.bc', '--out', build / 'audit.bc', '--report', run / 'audit.tsv'])
     command('final-closure', [build / 'body-report', '--graph', build / 'final.bc'])
+    command('function-names', [build / 'body-report', '--names', build / 'final.bc'])
+    with (run/'function-names.log').open() as stream:
+        function_names={row['btf_name']:row['symbol'] for row in csv.DictReader(stream,delimiter='\t')}
     command('inlined-bodies', [build / 'body-report',build / 'final.bc'])
     with (run/'inlined-bodies.log').open() as stream:
         inlined=list(csv.DictReader(stream,delimiter='\t'))
@@ -601,12 +614,16 @@ while true; do /bin/busybox sleep 60; done
         if mode!='native':
             bodies=[line.strip().split('=',1)[1] for line in text.splitlines()
                     if line.startswith('WRITE_BODY name=')]
+            if set(bodies)!=set(function_names) or len(bodies)!=len(function_names):
+                raise RuntimeError(f'{mode} loaded BTF membership differs from final module: {bodies}')
+            body_symbols={function_names[name] for name in bodies}
             checked_inlines={row['inlined_source'] for row in inlined
-                if row['containing_function'] in bodies and int(row['instructions'])>0}
-            if not set(functions)<=set(bodies)|checked_inlines:
+                if row['containing_function'] in body_symbols and int(row['instructions'])>0}
+            if not set(functions)<=body_symbols|checked_inlines:
                 raise RuntimeError(f'{mode} program omitted source BTF function records: {bodies}')
             (run/('canonical-verified-bodies.json' if mode=='admission' else 'verified-bodies.json')).write_text(
-                json.dumps({'write_closure_driver':bodies,'inlined_source':sorted(checked_inlines)},indent=2)+'\n')
+                json.dumps({'write_closure_driver':bodies,'source_symbols':sorted(body_symbols),
+                            'inlined_source':sorted(checked_inlines)},indent=2)+'\n')
         return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
 
     native = guest('native')
