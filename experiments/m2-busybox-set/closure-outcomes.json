@@ -3420,6 +3420,220 @@
       },
       "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
       "context": "Private64-byte nonaliasing caller backing, source-created1/2-byte record headers, logical capacities8/16; complete record, truncated-read, peek, skip, zero-length and guard states. No allocation/ownership transfer, shared synchronization, arbitrary extent or independently admitted consumer context proof."
+    },
+    {
+      "compiled_source_functions": [
+        "__kfifo_in_r",
+        "__kfifo_init",
+        "__kfifo_len_r",
+        "__kfifo_out_linear",
+        "__kfifo_out_linear_r",
+        "__kfifo_out_peek_r",
+        "__kfifo_out_r",
+        "__kfifo_skip_r",
+        "kfifo_out_copy_r"
+      ],
+      "admitted_source_functions": [
+        "__kfifo_in_r",
+        "__kfifo_init",
+        "__kfifo_len_r",
+        "__kfifo_out_linear",
+        "__kfifo_out_linear_r",
+        "__kfifo_out_peek_r",
+        "__kfifo_out_r",
+        "__kfifo_skip_r",
+        "kfifo_out_copy_r"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__kfifo_in_r",
+        "__kfifo_len_r",
+        "__kfifo_out_linear",
+        "__kfifo_out_linear_r",
+        "__kfifo_out_peek_r",
+        "__kfifo_out_r",
+        "__kfifo_skip_r",
+        "kfifo_out_copy_r",
+        "observe",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [
+        "__kfifo_init"
+      ],
+      "scope": "private caller-owned buffer constructed and consumed by source exports; allocation/ownership transfer/concurrency unproved",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "__kfifo_init",
+        "__kfifo_in_r",
+        "__kfifo_out_r",
+        "__kfifo_out_peek_r",
+        "__kfifo_len_r",
+        "__kfifo_skip_r",
+        "kfifo_out_copy_r",
+        "__kfifo_out_linear",
+        "__kfifo_out_linear_r"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "header1",
+        "header2"
+      ],
+      "paired_cases_per_fixture_group": {
+        "header1": 512,
+        "header2": 512
+      },
+      "producer_revision": "175b1cb307e1a2972376a2fc16a123ef045e744a",
+      "source_evidence": "results/m2-linear-sha-round-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-linear-sha-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-linear-sha-round-20261007/linear/canonical-load",
+      "object_sha256": "2773a66583d02c30f76f191780d91b80e0cbe68dafcd5ff2060bfd29eaf0856e",
+      "source_replay": {
+        "source.bc": {
+          "byte_identical": true,
+          "sha256": "b1841033bc7067fcbb73d233a1ab596d02b59172c35f81f354d240e8bb308a73"
+        },
+        "closure.bc": {
+          "byte_identical": true,
+          "sha256": "514a5723bf5ff2acc6c680aed3345689826ccbaa19a871151cc64a4909332885"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "ef797b4ba496bbad61cd32458736c1149b983e23a155e357c77abed1a6e3fa0e"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "2773a66583d02c30f76f191780d91b80e0cbe68dafcd5ff2060bfd29eaf0856e"
+        },
+        "types.h": {
+          "byte_identical": true,
+          "sha256": "46fa6b642f946f3e3cacefa55ae008711888a4b96b17dde8db4806ea5fbfebd3"
+        },
+        "oracle.bc": {
+          "byte_identical": true,
+          "sha256": "c79172e3aa56c337759fd85e5bd585389a154ce238af39fae4c1a528ae802616"
+        }
+      },
+      "numeric_state_review": {
+        "cases": 1024,
+        "reported_values_checked": 75776,
+        "differences": 0,
+        "coverage": {
+          "accepted_put": 1388,
+          "zero_length_record": 126,
+          "wrapped_put": 261,
+          "wrapped_header": 18,
+          "get": 694,
+          "truncated_get": 277,
+          "wrapped_copy": 127,
+          "peek": 694,
+          "truncated_peek": 289,
+          "skip": 694,
+          "empty_get": 1354,
+          "linear_calls": 6144,
+          "record_linear_calls": 6144,
+          "empty_states": 1684,
+          "unmasked_record_tail": 90,
+          "clipped_by_wrap": 174,
+          "truncated_linear_record": 424,
+          "rejected_put": 660,
+          "empty_peek": 330
+        }
+      },
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "context": "Private64-byte nonaliasing borrowed backing, capacities8/16, byte elements, source-created1/2-byte headers. Optional stack-cell and NULL tails; integer record tails observed without physical dereference. Ownership, lifetime, concurrency and arbitrary extents unmeasured."
+    },
+    {
+      "compiled_source_functions": [
+        "sha256_ni_transform"
+      ],
+      "admitted_source_functions": [
+        "sha256_ni_transform"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "sha256_ni_transform",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "sha256_ni_transform"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "low-seeds",
+        "high-seeds"
+      ],
+      "paired_cases_per_fixture_group": {
+        "low-seeds": 512,
+        "high-seeds": 512
+      },
+      "producer_revision": "6e9da1d6",
+      "source_evidence": "results/m2-linear-sha-round-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-linear-sha-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-linear-sha-round-20261007/sha/canonical-load",
+      "object_sha256": "441a1e086c16e2f065b6163603d2e5eb0d4bcecf6ba7e15abbf38af3db7a5b9a",
+      "source_replay": {
+        "driver.bc": {
+          "byte_identical": true,
+          "sha256": "964ff0fb058f33a5b3992aec8c647d5ae7d13a1110ad700e7c7589cb55b77598"
+        },
+        "lifted.bc": {
+          "byte_identical": true,
+          "sha256": "3283ed362b875cd92f278d7c06753e6cbae4b3980ffb8a7b95d200980c6bb8ec"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "ca48b238ef16c4746fe5b1e23f291771dc8082557999e903d843437ec78db71e"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "441a1e086c16e2f065b6163603d2e5eb0d4bcecf6ba7e15abbf38af3db7a5b9a"
+        },
+        "native-functions.bc": {
+          "byte_identical": true,
+          "sha256": "317be24c792e6a47aba09c619e46886762ccf0d9f8d3dbda7797875dbb8a3345"
+        },
+        "native-driver.o": {
+          "byte_identical": true,
+          "sha256": "837351955a4ad86105b396f7226094fb936827886301cdf1a51bddd437d0eaf0"
+        },
+        "oracle": {
+          "byte_identical": true,
+          "sha256": "396a5824c4ace37f506f783ec15eb2f56605e60db98c8d5478cc9f0980c9abbc"
+        },
+        "runner": {
+          "byte_identical": true,
+          "sha256": "8da1a6b90cd82ccb4e2329dd8e31ba90d42b9deb42958f0e0c54e3e2fb539cc5"
+        }
+      },
+      "numeric_state_review": {
+        "cases": 1024,
+        "reported_values_checked": 34816,
+        "buffer_bytes_checked": 262144,
+        "state_offsets": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "block_counts": [
+          1,
+          2
+        ],
+        "differences": 0
+      },
+      "execution_image_sha256": "af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39",
+      "context": "Private128-byte state/guard and128-byte source, offsets8..15, one/two full blocks; original image-matching assembly oracle. Zero blocks, arbitrary extents, kernel caller/FPU/task contexts and concurrency unmeasured."
     }
   ]
 }

@@ -445,3 +445,15 @@ bindings and the level-3 joint layout/synchronization/interleaving premise
 still apply. No new model query or compiled migration is executed; the34
 conditional queries/23 missing-premise controls and zero full switching/view
 KVM tests are unchanged.
+
+The [linear FIFO and SHA-NI review](../../experiments/m2-busybox-set/LINEAR-SHA-REVIEW.md)
+adds concrete interface/context obligations to the supplied premises.
+`alpha` preserves permitted unmasked record tails and the absence of an
+empty-tail write, not merely returned lengths and queued payloads. A borrowed
+tail integer establishes no physical referent or lifetime. The update user
+set and `Drain` include source callers' FPU/current-CPU ownership and affected
+suspended frames; a scalar computational assembly leaf establishes none of
+their context premises. Task/object/registering-callback bindings and the
+level-3 joint interleaving obligation still apply. No new query or compiled
+switch is executed; the34 conditional checks/23 missing-premise controls and
+zero complete switching/view KVM tests are unchanged.

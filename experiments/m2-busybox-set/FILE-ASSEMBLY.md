@@ -1,6 +1,6 @@
 # File-assembly obligations in subsystem closures — 2026-10-07
 
-**Headline unchanged: 98/21,462 confirmed closure-complete.** No new compiler/admission/execution result is inferred. Complete subsystem admissions / concurrent KVM switches remain **0/0**.
+**Headline unchanged: 101/21,462 confirmed closure-complete.** No new compiler/admission/execution result is inferred. Complete subsystem admissions / concurrent KVM switches remain **0/0**.
 
 This joins the original read-only LLVM census and the candidate MC dependency envelopes with P-ASM's structured original-image file-assembly census. The sets have exactly the same 497 image names without IR definitions; source aliases and names reached only in inline assembly are retained separately. The current persistent ELF discrepancy remains. P-ASM extracts the ELF from the pinned image and uses its saved linker-map extents; this report does not replace the ELF or denominator.
 

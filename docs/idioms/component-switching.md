@@ -2135,3 +2135,33 @@ Runtime allocation, drain, publication, inverse effects and independent
 handover closures remain open. The34 conditional model queries and23
 missing-premise controls are unchanged; full switch/two-view KVM tests remain
 zero. Raw:`results/m2-fifo-record-round-20261007.tar.gz`.
+
+## Linear outputs and computational assembly callers (2026-10-07)
+
+The [linear FIFO closure](../../experiments/m2-busybox-set/LINEAR-SHA-REVIEW.md)
+exposes two additional migration observations. Ordinary byte-linear output
+writes `out & mask`, including for an empty queue; record-linear output leaves
+its optional tail unchanged when empty and otherwise writes unmasked
+`out + header_bytes`. Returning the same length while masking the latter or
+introducing an empty-tail write changes source behavior. The fixture observes
+the integer tail without dereferencing it; it grants no contiguous pointer
+or referent authority beyond the source protocol. A migration that repacks
+the ring must preserve these permitted observations or prove their complete
+users hidden/translated, alongside record boundaries and operation progress.
+
+The original SHA-NI computational leaf also passes a private buffer context.
+This supplies no admission or switching premise for its source wrapper's FPU
+acquisition/release, current-CPU state, fallback closure or execution context.
+Implicit machine context and suspended frames must be included in complete
+user discovery and drain; nominal BTF field inventories cannot exclude them.
+The private source count in the fixture is an admission context, not an
+assumption permitting other source callers to discard their branches.
+
+Task entries retain task-view selection, existing objects retain their own
+operation implementations and callbacks retain their registering versions.
+Whole-domain ownership for level2 and the joint layout/synchronization/
+invariant proof under interleaving for level3 remain required. Neither leaf
+result supplies compiled publication, quiescence, migration, rollback or
+independent runtime handover. Existing34 conditional model queries and23
+missing-premise controls are unchanged; full switch/two-view KVM tests remain
+zero. Raw:`results/m2-linear-sha-round-20261007.tar.gz`.

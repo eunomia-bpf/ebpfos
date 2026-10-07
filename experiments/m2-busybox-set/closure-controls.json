@@ -601,6 +601,23 @@
       "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
       "scope": "Historical private16-byte borrowed backing caller; not a whole-function verdict. This failed object is distinct from the admitted32/64-byte contexts. Arbitrary extents, allocation, ownership, lifetime and concurrency remain unproved.",
       "fresh_canonical_failure_member": "results/m2-fifo-record-round-20261007/tight/finite16-control/canonical-load"
+    },
+    {
+      "function": "Original SHA-NI private closure (pointer-end loop)",
+      "functions": [
+        "sha256_ni_transform"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "pointer_end_block_bound_unproved",
+      "detail": "R6 min value is outside of the allowed memory range",
+      "access": "invalid access to map value, value_size=256 off=256 size=4",
+      "verifier_statistics": "processed 12738 insns (limit 1000000) max_states_per_insn 3 total_states 9 peak_states 9 mark_read 0",
+      "source_evidence": "results/m2-linear-sha-round-20261007.tar.gz",
+      "evidence_member": "results/m2-linear-sha-round-20261007/sha/controls/p-asm-sha-ni-source-20261007",
+      "object_sha256": "53e42d5eeab447ee4bddee79dafad29d14151cc9bf3eae58ce2886d32e5ebc97",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "scope": "Historical caller/compiler pointer-end loop before exact-count induction; stock checker reaches a third block. This is a different object from the admitted one/two-block fixture; arbitrary lengths and actual kernel/FPU/task contexts remain open."
     }
   ]
 }

@@ -1,16 +1,16 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 98/21,462 configured-image function symbols (0.4566% established; 52 end-state closure admission results supplied).** This is an evidence lower bound, not 21,364 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 101/21,462 configured-image function symbols (0.4706% established; 54 end-state closure admission results supplied).** This is an evidence lower bound, not 21,361 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-fifo-record-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-linear-sha-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md), [partition diagnostic](PARTITION.md), [known-target census](CALL-TARGETS.md), [MC assembly census](ASSEMBLY-CALLS.md) and [file-assembly frontier](FILE-ASSEMBLY.md) retain their measured scopes. Matching assembly bytes and known target symbols alone earn no admission credit. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
 ## Recorded compiler graph
 
-The original source census has 20,965 IR definitions and 497 image names without original IR. This measurement joins 374 typed compiler binding nodes, 21 generated dispatch helpers and read-only lifted-body idioms for `__memcpy`, `__sw_hweight32`, `__sw_hweight64`, `blake2s_compress_avx512`, `blake2s_compress_ssse3`, `copy_page`, `int3_selftest_callee`, `memcpy_orig`, `memset_orig`, `nop_func`. Binding nodes and generated helpers retain every dependency and verification obligation; they are not original source-function admissions or denominator entries. Every unresolved target remains open. Original source idiom rows are unchanged; no caller gains admission from a leaf or binding. The graph has 20,975 available source bodies and 487 image names still without an available body.
+The original source census has 20,965 IR definitions and 497 image names without original IR. This measurement joins 374 typed compiler binding nodes, 21 generated dispatch helpers and read-only lifted-body idioms for `__memcpy`, `__sw_hweight32`, `__sw_hweight64`, `blake2s_compress_avx512`, `blake2s_compress_ssse3`, `copy_page`, `int3_selftest_callee`, `memcpy_orig`, `memset_orig`, `nop_func`, `sha256_ni_transform`. Binding nodes and generated helpers retain every dependency and verification obligation; they are not original source-function admissions or denominator entries. Every unresolved target remains open. Original source idiom rows are unchanged; no caller gains admission from a leaf or binding. The graph has 20,976 available source bodies and 486 image names still without an available body.
 
 The original-IR candidate, partition and view inventories retain their stated scopes; [MILESTONE.md](MILESTONE.md) additionally reports the compiler graph envelope. Known-target/MC supplements preserve incomplete target and assembly obligations. The changed persistent ELF is not recounted.
 
@@ -40,10 +40,10 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 
 | First structural barrier | Function symbols |
 | --- | ---: |
-| no_root_ir_body | 487 |
-| closed_direct_graph_admitted | 98 |
-| closure_reaches_unavailable_body | 13716 |
-| closed_direct_graph_unverified | 5845 |
+| no_root_ir_body | 486 |
+| closed_direct_graph_admitted | 101 |
+| closure_reaches_unavailable_body | 13715 |
+| closed_direct_graph_unverified | 5844 |
 | closure_reaches_unresolved_indirect_call | 1316 |
 
 ## Completed source closure pilots
@@ -67,6 +67,8 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `__kfifo_init`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__kfifo_len_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__kfifo_out`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_out_linear`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_out_linear_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__kfifo_out_peek`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__kfifo_out_peek_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__kfifo_out_r`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -134,6 +136,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `rtc_tm_to_time64`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `rtc_valid_tm`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `set_normalized_timespec64`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `sha256_ni_transform`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `shmem_file_open`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `stream_open`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `time64_to_tm`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -193,6 +196,8 @@ These composed attempts stop during compilation, before stock admission and BPF 
 | Configured AVX512 Blake2s scalar lift: `blake2s_compress_avx512` | compile/bpf_codegen/vector_scalarization_exceeds_stock_stack | Looks like the BPF stack limit is exceeded. | `results/p-asm-blake-avx-20261007` |
 | Original RCU scheduling-thunk dependency with nested C-call lowering: `preempt_schedule_thunk` | compile/mc_lowering/c_abi_direction_flag_not_bound | c_abi_direction_flag_not_bound: 1; machine dependencies: preempt_schedule; complete machine closure unresolved | `results/m2-assembly-calls-review-20261007.tar.gz` |
 | Original module-assembly helper before immediate-store lowering: `int3_selftest_callee`, `nop_func` | compile/mc_lowering/unsupported_mov32mi | immediate_memory_store_MOV32mi: 1; machine dependencies: ; complete machine closure unresolved | `results/m2-module-store-round-20261007.tar.gz` |
+| Original SHA-NI before opcode support: `sha256_ni_transform` | compile/mc_lowering/unsupported_PUNPCKHQDQrr | PUNPCKHQDQrr: 1; machine dependencies: ; complete machine closure unresolved | `results/m2-linear-sha-round-20261007.tar.gz` |
+| Original SHA-NI with default instruction scheduler: `sha256_ni_transform` | compile/bpf_codegen/stock_bpf_stack_budget | Looks like the BPF stack limit is exceeded | `results/m2-linear-sha-round-20261007.tar.gz` |
 
 A selected C-level IR graph is not a complete closure when calls remain inside assembly. RCU exposes two scheduler-thunk edges; user-memory exposes the alternative copy callee and fault fixups. Historical attempts remain separate from retries. [RCU first attempt](RCU-COMPILATION.md) and [user-memory/retry review](USER-MEMORY-COMPILATION.md) preserve the actual pass order and limits: intrinsic-loop native code generation after a failed MC attempt is not BPF admission. No unsupported instruction is discarded based on an expected fixture counter or valid-only input, and no native wrapper supplies closure credit.
 
@@ -236,6 +241,7 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `Original copy/fill private closure (count-addresses)` | load/reconstructed_narrow_tail_count_relation_lost | Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain.; `R6 min value is negative, either use unsigned index or do a if (index >=0) check.` | `results/m2-copy-round-20261007.tar.gz` |
 | `Original byte FIFO private closure (before-32)` | load/borrowed_backing_range_relation_lost | Historical private32-byte borrowed backing caller; not a whole-function verdict. This failed object is distinct from the admitted32/64-byte contexts. Arbitrary extents, allocation, ownership, lifetime and concurrency remain unproved.; `R9 max value is outside of the allowed memory range` | `results/m2-fifo-record-round-20261007.tar.gz` |
 | `Original byte FIFO private closure (finite-16)` | load/borrowed_backing_range_relation_lost | Historical private16-byte borrowed backing caller; not a whole-function verdict. This failed object is distinct from the admitted32/64-byte contexts. Arbitrary extents, allocation, ownership, lifetime and concurrency remain unproved.; `R9 max value is outside of the allowed memory range` | `results/m2-fifo-record-round-20261007.tar.gz` |
+| `Original SHA-NI private closure (pointer-end loop)` | load/pointer_end_block_bound_unproved | Historical caller/compiler pointer-end loop before exact-count induction; stock checker reaches a third block. This is a different object from the admitted one/two-block fixture; arbitrary lengths and actual kernel/FPU/task contexts remain open.; `R6 min value is outside of the allowed memory range` | `results/m2-linear-sha-round-20261007.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 
@@ -533,7 +539,7 @@ These remain own-body counts. Closure coverage below unions every callee body, i
 
 ## Closure-complete conditional idiom coverage
 
-The whole configured image has 5943 unique function names with closed direct graphs. 2676 of those closures have no detected idiom. They are **not** inferred compiled/admitted. Separately, 172/1012 traced roots have closed direct graphs; 840 reach missing/external bodies or unresolved indirect targets. Previously scoped native-caller pilots contribute zero end-state coverage.
+The whole configured image has 5945 unique function names with closed direct graphs. 2676 of those closures have no detected idiom. They are **not** inferred compiled/admitted. Separately, 172/1012 traced roots have closed direct graphs; 840 reach missing/external bodies or unresolved indirect targets. Previously scoped native-caller pilots contribute zero end-state coverage.
 
 Conditional model: handle S → N additional roots have all observed idioms handled in every member of their full direct closure. Requirements exclude native_effect:* descriptions and include the callee idioms themselves. This is a closure-wide design-work ranking, not predicted verifier admission: assembly/intrinsic lowerings, entries, linking, context types, recursion, hidden idioms and compilation failures remain obligations. No coverage is claimed for an unresolved graph. Empty observed sets never count as admitted.
 
@@ -541,21 +547,21 @@ Conditional model: handle S → N additional roots have all observed idioms hand
 | --- | --- | ---: | ---: |
 | 0 | No detected idioms (unverified) | 2676 | 2676 |
 | 1 | `kernel_field_write` | 518 | 3194 |
-| 2 | `kernel_global_write`, `loop_no_static_bound`, `per_cpu` | 1178 | 4372 |
-| 3 | `pointer_traversal_candidate` | 262 | 4634 |
-| 4 | `container_of_candidate`, `list_or_tree`, `tagged_pointer_candidate` | 702 | 5336 |
-| 5 | `reference_count` | 110 | 5446 |
-| 6 | `user_copy`, `user_copy_candidate` | 217 | 5663 |
-| 7 | `rcu` | 97 | 5760 |
-| 8 | `rcu_pointer_load_candidate` | 82 | 5842 |
-| 9 | `interrupt_state` | 46 | 5888 |
-| 10 | `lock_release` | 22 | 5910 |
-| 11 | `lock_interrupt_state` | 12 | 5922 |
-| 12 | `lock_acquire` | 10 | 5932 |
-| 13 | `allocation` | 5 | 5937 |
-| 14 | `lock_bottom_half` | 4 | 5941 |
-| 15 | `indirect_call` | 1 | 5942 |
-| 16 | `free` | 1 | 5943 |
+| 2 | `kernel_global_write`, `loop_no_static_bound`, `per_cpu` | 1179 | 4373 |
+| 3 | `pointer_traversal_candidate` | 262 | 4635 |
+| 4 | `container_of_candidate`, `list_or_tree`, `tagged_pointer_candidate` | 702 | 5337 |
+| 5 | `reference_count` | 110 | 5447 |
+| 6 | `user_copy`, `user_copy_candidate` | 217 | 5664 |
+| 7 | `rcu` | 97 | 5761 |
+| 8 | `rcu_pointer_load_candidate` | 82 | 5843 |
+| 9 | `interrupt_state` | 47 | 5890 |
+| 10 | `lock_release` | 22 | 5912 |
+| 11 | `lock_interrupt_state` | 12 | 5924 |
+| 12 | `lock_acquire` | 10 | 5934 |
+| 13 | `allocation` | 5 | 5939 |
+| 14 | `lock_bottom_half` | 4 | 5943 |
+| 15 | `indirect_call` | 1 | 5944 |
+| 16 | `free` | 1 | 5945 |
 
 ## Bottom-up dependency ranking
 
