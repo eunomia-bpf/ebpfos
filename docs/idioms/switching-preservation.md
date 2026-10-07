@@ -1,0 +1,197 @@
+# Switching: conditional transition preservation
+
+This is an abstract safety argument for the eager switching sequence in
+[component-switching.md](component-switching.md). It applies to arbitrarily
+many frames, binding locations and finite accepted-input histories under the
+premises below. It is not a proof of the compiled runtime, a formalization of
+the Cordis extension, a hardware memory-model proof, a liveness theorem or a
+KVM switching result. Complete subsystem admissions and switches remain zero.
+
+## State and premises
+
+An epoch selects a consistent graph of code, reference locations and one
+layout-version plan for each affected type. Different types have different
+BTF hashes; an epoch label denotes the selection, not equality of those hashes.
+Let `G` include every affected implementation, inlined owner, layout user,
+continuation, code/address holder and dependency that must move together.
+
+The specification records active execution segments and their entry epochs,
+the selected versions at every binding/layout location, accepted inputs,
+pending continuations and completed observable output occurrences. These are
+ghost descriptions of executions and source progress, not runtime per-call
+counters, lookup tables, pointer handles or added version checks. Steady-state
+calls remain directly bound.
+
+Assume these implementation obligations:
+
+1. **Complete reachability and context accounting.** `G` and its holders are
+   exhaustive, including inlined owners, task stacks, saved registers,
+   interrupt/NMI frames, parked continuations and device/DMA-held references
+   or operations. CPU quiescence alone does not drain deferred work or a device.
+   An execution sample or
+   absence of debug metadata cannot establish this premise. Source contexts
+   and allowed boundaries are established; opaque machine effects remain
+   unresolved. The current partial censuses do not discharge this premise.
+2. **A real admission boundary and drain.** Closing affected admission prevents
+   every new segment from entering `G`. Existing segments may finish or park
+   at certified source wait/re-entry boundaries. Before changing any shared
+   binding or layout, no old segment can execute or resume through `G`.
+   Unaffected work cannot mutate or interpret affected state during preparation.
+   A wait frame is absent only after its full transferable continuation is
+   represented, with its completed progress and registration intact.
+3. **Verified, consistent preparation.** The replacement's complete closure,
+   migrations, inverses, restart entries and handover are stock-admitted in
+   their actual contexts. Every link has its declared signature/context and
+   expected type version; no external native implementation closes a callee.
+   All live objects/references are known, every required binding is patched,
+   and migration preserves the contract's abstract state. The scalar and
+   reference arguments are separate premises, not consequences of this model.
+4. **Publication and retirement visibility.** Admission stays closed through
+   partial preparation. Release exposes a complete consistent graph and the
+   same instruction/data selection on every CPU/context. No old code/data
+   reference remains before retirement. This requires an implemented compiled
+   rendezvous and KOperation publication argument, currently absent.
+5. **Serialized observable progress and arrivals.** Each source operation has
+   one execution owner at a time; its observable steps linearize with progress.
+   Accepting an external occurrence appends it exactly once to stable parking
+   storage. Concurrent arrivals linearize rather than overwriting a shared
+   queue snapshot. Storage retains accepted inputs under the source's resource
+   semantics. That queue's layout/code and synchronization are outside the
+   affected set, or participate in a separately justified complete update.
+6. **Separated undo and independent handover.** Unpublished update-owned
+   changes have total inverses/journals. Undo preserves accepted arrivals and
+   completed old progress. Its rollback state is the quiescent state after
+   drain, not a pre-close snapshot: old segments may commit effects while
+   draining. The handover closure has no executable/layout
+   dependency on anything it is replacing and has its resources prepared.
+   Callback/work/IRQ registration races obey these same boundaries. These
+   effect inverses and separation facts are not established by a BTF name.
+
+Failure of a premise leaves the corresponding update unsupported. The source
+kernel's ordinary execution is not rejected by this conditional argument.
+
+## Transition system
+
+| Transition | Guard | Change |
+| --- | --- | --- |
+| Enter/resume | Admission open; complete selected graph | Start a segment in the current epoch; resume the saved source progress |
+| Source step | One active owner; selected graph unchanged | Perform the source effect once and advance that operation's progress |
+| Return/park | Source return or certified transferable wait boundary | Remove the active segment; retain wait progress/registration if parked |
+| Close | Epoch open | Stop new affected entry; keep the old graph intact while old segments drain |
+| Prepare/patch | Admission closed and every old segment absent | Stage migration, bindings, references and layout plans; partial preparation stays unavailable |
+| Accept arrival | Valid external occurrence; stable synchronized parking storage | Append the occurrence to pending input in its linearization order |
+| Abort | Update not committed | Restore old state/graph and discard the unpublished candidate, preserving current pending input and completed progress |
+| Commit/release | Complete verified graph and state; no old segment/reference; all views synchronized | Select the new epoch and release parked work |
+| Reverse update | Current epoch open | Apply the same close/drain/prepare sequence to current state; no stale snapshot restoration |
+
+The source step is an abstract linearization point, not permission to turn
+multiple kernel instructions into a trusted atomic primitive. Its actual
+source lock/atomic/wait semantics need their own compiled proof. CPU visibility
+is similarly a premise; sequential transitions do not establish weak-memory
+ordering, text-patch safety or IRQ/NMI exclusion.
+
+## Invariants and induction over finite traces
+
+### Whole-call epochs
+
+Whenever a segment is active, its entry epoch equals the selected binding and
+layout plan of every dependency it can execute. Entry/resume establishes this
+from the complete released graph. Source steps and preemption preserve it
+because the selected graph is unchanged. Return/park removes a segment and
+does not invalidate another segment's epoch. Closing admission changes no
+binding and allows the old graph to drain.
+
+Preparation and individual patches require all old segments absent and all
+new affected entries closed. Thus a partially patched graph has no observer.
+Commit also occurs with no active affected segment. Once the complete new
+graph is selected and synchronized, entry/resume establishes the invariant
+for the new epoch. Induction over these transitions proves that no active
+segment sees a torn graph. Source waits delimit segments; an operation may
+continue in a later epoch only with its saved logical progress preserved.
+
+This is a safety induction for arbitrary finite traces and frame populations.
+It assumes complete frame discovery and correct drain. It does not prove that
+a task eventually reaches a boundary, that an NMI can be parked, or that
+closing admission cannot deadlock the handover. A zero active-frame sample
+on one CPU is compatible with a suspended old task on another.
+
+### Accepted input and observable output
+
+For every accepted occurrence, retain exactly one disposition: pending,
+owned by one active/parked operation, or completed. Acceptance adds one pending
+occurrence; starting or finishing source work transfers its disposition,
+never deletes its identity. Preparation does not execute candidate source
+work. Migration preserves dispositions and source progress through its
+abstract-state premise. Abort restores update-owned state, leaving the current
+pending history intact. Commit changes representation/bindings, not the
+accepted histories or completed output.
+
+For a single operation, let `p` be the next source effect position, initially
+zero. Every previously emitted occurrence `(operation, q)` has `q < p`. A
+source step emits `(operation, p)` and increases `p` by one. The next occurrence
+is fresh; earlier occurrences still satisfy the invariant. Parking saves
+`p`, and resumption restores that exact value. Restarting at zero after
+emitting position zero violates freshness. A reverse migration likewise
+preserves the **current** `p`, rather than a snapshot taken before new work ran.
+Induction gives uniqueness and preservation of completed output occurrences.
+
+These ghost occurrence identifiers do not add counters to ordinary calls.
+They describe source operations and their observable progress. The proof
+requires single ownership and linearized effects; it does not establish them
+for a racy or incorrectly lowered source primitive. Prefix preservation does
+not prove eventual delivery: an occurrence can remain pending forever unless
+scheduling, wakeup and resource progress are proved separately.
+
+Occurrence preservation is not equality of result values to native Linux.
+Faithful lowering and each variant's refinement of the source contract remain
+separate obligations. The required KVM differential test must compare the
+actual output values and state as well as operation multiplicities; this
+abstract argument supplies no replacement for that oracle.
+
+### Retirement and switching the switch
+
+Complete rebind plus absent old frames excludes executable references to the
+retired epoch. The reference-graph premise separately excludes old data
+references, including external aliases and address-bearing values. Rebinding
+only known initializer slots does not discharge that premise.
+
+The handover's full dependency/layout set is disjoint from what it replaces.
+Consequently the handover cannot execute a changing dependency while preparing
+its replacement. A cycle joins the update set or requires an independent
+admitted handover; this argument does not manufacture one. The runtime,
+scheduler, allocator and verifier/JIT receive no special native exemption.
+
+## Symbolic checks and counterexamples
+
+The [test script](../../experiments/m2-busybox-set/check-switching-lemmas.py)
+checks negated pointwise preservation formulas over integer-indexed arrays
+and arbitrary finite sequences, rather than enumerating a fixed number of
+tasks, slots or events. The output-freshness query instantiates the progress
+invariant universally over effect positions. The trace induction and the
+disposition/conservation argument above are written reasoning; the script
+does not encode or mechanically prove the entire transition system.
+
+Z3 5.1.0 returns **16 UNSAT lemma queries and ten SAT missing-premise controls**.
+The controls expose early callee patching, partial graph release, a new layout
+with an old reader, CPU-only frame sampling, stale arrival rollback, concurrent
+arrival overwrite, wait replay, stale reverse progress, unsynchronized
+instruction views and a handover that calls its changed dependency. The stale
+progress control also explains why an abort cannot rewind old work completed
+during drain. Raw
+SMT-LIB, results, models and exact script snapshot:
+`results/m2-switching-preservation-20261007.tar.gz`.
+
+```sh
+python3 experiments/m2-busybox-set/check-switching-lemmas.py \
+  --z3-python /path/to/installed/z3/package/root \
+  --out results/m2-switching-preservation-recheck
+```
+
+The solver and its array/sequence semantics are trusted here; no independently
+checked proof certificate is provided. Each UNSAT formula is universally
+valid under its supplied premises. That statement does not discharge complete
+`G`/holder discovery, typed migration and abstract-state equality, actual
+serialized arrival recording, compiled drain/publication/inverses/handover,
+hardware visibility or progress. There is no new KVM run or source admission,
+and no generally handled switching idiom. The required concurrent four-vCPU
+complete-subsystem migration-and-back experiment remains unexecuted.

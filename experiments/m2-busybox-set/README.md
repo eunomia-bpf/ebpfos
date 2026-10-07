@@ -80,6 +80,11 @@ Python scripts orchestrate and report:
   and partial rebinding, failure in either direction, wait progress and queued
   callback identities. Its counterexample controls distinguish state/binding
   rollback from erasing external events. No KVM switching proof follows.
+- `check-switching-lemmas.py` checks conditional transition preservation over
+  arbitrary integer identities, arrays and finite sequences, with missing-
+  premise counterexamples. The [written induction](../../docs/idioms/switching-preservation.md)
+  does not prove runtime implementation, complete drain, visibility or progress;
+  it adds no KVM execution or source admission.
 - `switch_references.py` is a finite host model of relocated object graphs,
   interior selectors, cycles, aliases, per-CPU instances and arriving roots.
   It assumes complete reference discovery and quiescence. Counterexamples

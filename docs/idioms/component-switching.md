@@ -202,6 +202,27 @@ argument. Updates involving an unquiesceable context are unsupported until
 that argument exists. The update cannot wait for a CPU while disabling the
 very progress it needs to reach the boundary.
 
+The [conditional transition argument](switching-preservation.md) states the
+complete-discovery, drain, migration, publication, arrival-serialization and
+handover premises, then proves preservation by induction over arbitrary
+finite traces. Sixteen symbolic lemma negations are UNSAT; ten omitted-premise
+controls have counterexamples. In particular, a current-CPU sample cannot
+exclude a suspended old task, and two arrivals appending from one shared
+snapshot lose an event unless acceptance is serialized. These are abstract
+preservation results, not a proof of frame discovery, hardware visibility,
+liveness, the compiled runtime or the intended Cordis extension. No KVM
+switch or source admission is added.
+
+U `528a3cb1` also removes a misleading source-context diagnostic: extracted
+`_raw_spin_lock` and `_raw_spin_unlock` bodies no longer appear balanced when
+callee/machine effects are unresolved. The read-only declared-preemption
+summary is not a complete lock, IRQ or source-counter proof, and even a
+balanced declared-call result cannot certify a quiescent boundary or sleeping
+permission. Unknown assembly/callees remain obligations. The producer's
+eighteen host controls and byte-identical IR comparisons add no execution or
+admission credit. [Recorded scope](../../experiments/u-imports/CONTEXT-DIAGNOSTIC.md);
+raw: `results/u-context-diagnostic-20261007.tar.gz`.
+
 ## Waits as restart points
 
 A blocking call is split only at a source-defined wait boundary, where it
@@ -424,6 +445,12 @@ and a handover that does not call the changed dependency set. Compose these
 with the unchanged verifier's local safety/termination guarantees. A formal
 concurrent proof of quiescence, text visibility and ledger races is still
 required. Following the design, the intended proof extends the Cordis composition model with quiescent in-flight frames, versioned state and verifier-admitted bodies; that extension has not been formalized here. The finite model below is not such a proof.
+
+The [transition preservation argument](switching-preservation.md) supplies a
+conditional trace induction and symbolic array/sequence lemmas beyond these
+bounded scenarios. It assumes correct complete drain, typed state preservation,
+visibility and effect separation; it does not discharge the implementation,
+composition calculus or progress obligations above.
 
 [Switch model tests](../../experiments/m2-busybox-set/test_switch_model.py)
 exercise old-call drain, partial wait progress, reverse migration and abort,
