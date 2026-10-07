@@ -65,7 +65,18 @@ def compiler_obligations(row):
             '; complete machine closure unresolved')
 
 
-def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None, controls=(), diagnostics=(), compilation_attempts=()):
+def compiler_fixture_report(fixtures):
+    if not fixtures:
+        return []
+    return ['## Compiler fixtures outside the configured denominator', '',
+            'These test call lowering on artificial bodies. They supply zero configured Linux admissions, headline paired cases or general idiom coverage. Separate native/BPF guests and a fresh canonical stock load are retained in [compiler-fixture-diagnostics.json](compiler-fixture-diagnostics.json).', '',
+            '| Fixture selection | Admitted fixture bodies | Paired cases / differences | Scope |',
+            '| --- | ---: | ---: | --- |',
+            *[f"| {r['selection']} | {len(r['admitted_bodies'])} | {r['paired_cases']} / {r['differences']} | {r['scope']} |" for r in fixtures], '',
+            'The nested C-call fixture has byte-identical source/MC/final-IR/object replay and independently checked forty-word states. The original Linux scheduling thunk still refuses an unbound clear-direction-flag contract. [Review](ASSEMBLY-CALL-REVIEW.md).', '']
+
+
+def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None, controls=(), diagnostics=(), compilation_attempts=(), fixtures=()):
     from closure_analysis import analyze, conditional_greedy
     by_name = {r['function']: r for r in census['functions']}
     old = {r['function']: r for r in outcomes}
@@ -99,6 +110,8 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
                'fixture_first_stages': dict(Counter(r['first_failure_stage'] for r in controls)),
                'closure_compilation_attempts': len(compilation_attempts),
                'compiler_substages': dict(Counter(r['compiler_substage'] for r in compilation_attempts)),
+               'compiler_fixture_selections': len(fixtures),
+               'compiler_fixture_paired_cases': sum(r['paired_cases'] for r in fixtures),
                'uncredited_diagnostic_closures':len(diagnostics),
                'traced_conditional_coverage': traced_coverage,
                'conditional_coverage': coverage}
@@ -157,6 +170,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
              "` |" for r in diagnostics], '',
            *(['A stock-admitted arithmetic diagnostic without a successful original native oracle supplies no qualified root or paired cases. The earlier compiler failure remains historical. See [folded assembly review](FOLDED-BLAKE-REVIEW.md).', ''] if any(r.get('same_function_native_differential') is False for r in diagnostics) else []),
            *(['Diagnostic rows with the same shared_case_group use the same paired inputs and must not be summed as separate cases. The two wait/swait constructor rows share one 1,024-case fixture selection. Previous tree diagnostics remain in the ledger history.', ''] if any(r.get('shared_case_group') for r in diagnostics) else [])] if diagnostics else []),
+        *compiler_fixture_report(fixtures),
         *(['## Source-selection compiler failures', '',
            'These composed attempts stop during compilation, before stock admission and BPF KVM execution. Their compiler substage distinguishes MC lowering from BPF aggregate-ABI code generation. Count selections, not each selected root or unsupported instruction as an independent failure. They supply no admissions or paired cases and do not enter the fixture load-control count. [Records](closure-compilation-attempts.json) retain source projection checks, command return codes and diagnostic clusters.', '',
            '| Recorded selection / source group | First stage / diagnosis | Obligations in this attempt | Evidence |',
@@ -343,7 +357,15 @@ def main():
             raise SystemExit('compiler attempt source uses another cohort')
         compilation_attempts=supplied['results']
         (raw/'closure-compilation-attempts.json').write_text(json.dumps(supplied,indent=2)+'\n')
-    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access, controls, diagnostics, compilation_attempts)
+    fixtures=[]
+    fixture_file=Path(__file__).with_name('compiler-fixture-diagnostics.json')
+    if fixture_file.exists():
+        supplied=json.loads(fixture_file.read_text())
+        if any(not row['compiler_fixture_only'] or row['configured_function_credit'] != 0 for row in supplied['results']):
+            raise SystemExit('compiler fixtures cannot supply configured function credit')
+        fixtures=supplied['results']
+        (raw/'compiler-fixture-diagnostics.json').write_text(json.dumps(supplied,indent=2)+'\n')
+    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access, controls, diagnostics, compilation_attempts, fixtures)
     (raw / 'IDIOMS.md').write_text(markdown)
     if args.publish:
         Path(__file__).with_name('IDIOMS.md').write_text(markdown)

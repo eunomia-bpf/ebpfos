@@ -153,6 +153,16 @@ A stock-admitted arithmetic diagnostic without a successful original native orac
 
 Diagnostic rows with the same shared_case_group use the same paired inputs and must not be summed as separate cases. The two wait/swait constructor rows share one 1,024-case fixture selection. Previous tree diagnostics remain in the ledger history.
 
+## Compiler fixtures outside the configured denominator
+
+These test call lowering on artificial bodies. They supply zero configured Linux admissions, headline paired cases or general idiom coverage. Separate native/BPF guests and a fresh canonical stock load are retained in [compiler-fixture-diagnostics.json](compiler-fixture-diagnostics.json).
+
+| Fixture selection | Admitted fixture bodies | Paired cases / differences | Scope |
+| --- | ---: | ---: | --- |
+| saved-register nested nullary C-call compiler fixture | 5 | 2048 / 0 | Sequential private call counter and register preservation; not configured Linux bodies, RCU, scheduling, quiescence or switching. |
+
+The nested C-call fixture has byte-identical source/MC/final-IR/object replay and independently checked forty-word states. The original Linux scheduling thunk still refuses an unbound clear-direction-flag contract. [Review](ASSEMBLY-CALL-REVIEW.md).
+
 ## Source-selection compiler failures
 
 These composed attempts stop during compilation, before stock admission and BPF KVM execution. Their compiler substage distinguishes MC lowering from BPF aggregate-ABI code generation. Count selections, not each selected root or unsupported instruction as an independent failure. They supply no admissions or paired cases and do not enter the fixture load-control count. [Records](closure-compilation-attempts.json) retain source projection checks, command return codes and diagnostic clusters.
@@ -168,6 +178,7 @@ These composed attempts stop during compilation, before stock admission and BPF 
 | ALPS original masked writes with previous declaration analysis: `alps_decode_pinnacle`, `alps_decode_rushmore`, `alps_decode_buttons_v3` | compile/source_write_declaration/whole_bitfield_write_not_declared | write is not an exact scalar BTF field | `results/u-masked-write-closures-20261007.tar.gz` |
 | Key erasure with previous argument declaration analysis: `crng_fast_key_erasure`, `chacha_block_generic`, `chacha_permute` | compile/source_write_declaration/specialized_debug_parameter_origin_not_resolved | write has no exact argument/extent contract | `results/u-key-erasure-closures-20261007.tar.gz` |
 | Configured AVX512 Blake2s scalar lift: `blake2s_compress_avx512` | compile/bpf_codegen/vector_scalarization_exceeds_stock_stack | Looks like the BPF stack limit is exceeded. | `results/p-asm-blake-avx-20261007` |
+| Original RCU scheduling-thunk dependency with nested C-call lowering: `preempt_schedule_thunk` | compile/mc_lowering/c_abi_direction_flag_not_bound | c_abi_direction_flag_not_bound: 1; machine dependencies: preempt_schedule; complete machine closure unresolved | `results/m2-assembly-calls-review-20261007.tar.gz` |
 
 A selected C-level IR graph is not a complete closure when calls remain inside assembly. RCU exposes two scheduler-thunk edges; user-memory exposes the alternative copy callee and fault fixups. Historical attempts remain separate from retries. [RCU first attempt](RCU-COMPILATION.md) and [user-memory/retry review](USER-MEMORY-COMPILATION.md) preserve the actual pass order and limits: intrinsic-loop native code generation after a failed MC attempt is not BPF admission. No unsupported instruction is discarded based on an expected fixture counter or valid-only input, and no native wrapper supplies closure credit.
 

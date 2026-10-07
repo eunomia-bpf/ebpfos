@@ -1953,3 +1953,22 @@ concurrent KVM switches and two-view executions remain zero. The original
 partition and pipe ownership census retain their measured scope; no type is
 certified private by this join. Raw:
 `results/m2-assembly-bindings-round-20261007.tar.gz`.
+
+## Nested source calls and scheduling-context prerequisites (2026-10-07)
+
+The [assembly-call review](../../experiments/m2-busybox-set/ASSEMBLY-CALL-REVIEW.md)
+replays V's committed C++ lowering and repeats canonical stock admission of
+a five-body compiler fixture. Separate recorded native/BPF four-vCPU guests
+match 2,048 cases and all forty reported words per case. The compiled source
+callee performs each counter effect. These artificial bodies add zero
+configured Linux admissions.
+
+The original `preempt_schedule_thunk` retry still refuses its unbound clear
+direction-flag state at the C ABI boundary. Its real `preempt_schedule`
+dependency remains. A compiled scheduling/RCU/drain runtime needs this source
+call context and its complete callee/storage/lifetime closure established.
+The fixture supplies sequential register/call-effect evidence only; it does
+not establish quiescence, whole-call epochs, callback retirement, migration,
+view interleaving or direct-patch publication. Complete subsystem admissions,
+concurrent migration-and-back tests and two-view tests remain zero. Raw:
+`results/m2-assembly-calls-review-20261007.tar.gz`.

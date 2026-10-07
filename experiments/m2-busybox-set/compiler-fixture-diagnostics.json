@@ -1,0 +1,68 @@
+{
+  "results": [
+    {
+      "selection": "saved-register nested nullary C-call compiler fixture",
+      "compiler_fixture_only": true,
+      "configured_function_credit": 0,
+      "admitted_bodies": [
+        "assembly_call_driver",
+        "call_effect",
+        "call_reset",
+        "saved_call",
+        "saved_stack_call"
+      ],
+      "paired_cases": 2048,
+      "differences": 0,
+      "numeric_review": {
+        "native": {
+          "cases": 2048,
+          "state_words_per_case": 40,
+          "state_words_checked": 81920,
+          "source_effect_calls": 7168,
+          "differences": 0
+        },
+        "bpf": {
+          "cases": 2048,
+          "state_words_per_case": 40,
+          "state_words_checked": 81920,
+          "source_effect_calls": 7168,
+          "differences": 0
+        }
+      },
+      "producer_revision": "a5856e48",
+      "object_sha256": "75ba99ecd8fdf904648d9f292aa82743fcbb2e19a753c83f245d2c5d182f0cca",
+      "source_replay": {
+        "calls.o": {
+          "byte_identical": true,
+          "sha256": "2c47c01b6be746a3557e088abb0f2762bf0467ca6b4788363fa0462613c49e8c"
+        },
+        "effect.bc": {
+          "byte_identical": true,
+          "sha256": "5d5eee0ef219e2b2ce49733e6e5501262fdbed1f550247a5d96bf918d43b950a"
+        },
+        "source.bc": {
+          "byte_identical": true,
+          "sha256": "8060d4ba7734c20db082e44fad6773c2a0077eb36580befcf344b2cdbdae3534"
+        },
+        "lifted.bc": {
+          "byte_identical": true,
+          "sha256": "6ec07cbde4810563c5f7cb0e4dac461f4dc9dcf769af2e887d034919fe824bab"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "e4cc9131e10eb2cce6302feaab311e52a542ccb51e4f99e43b832562a15823d8"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "75ba99ecd8fdf904648d9f292aa82743fcbb2e19a753c83f245d2c5d182f0cca"
+        }
+      },
+      "source_evidence": "results/v-asm-calls-kvm-20261007.tar.gz",
+      "review_evidence": "results/m2-assembly-calls-review-20261007.tar.gz",
+      "canonical_admission_member": "m2-assembly-calls-review-20261007/fixture/canonical-load",
+      "execution_image_sha256": "7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b",
+      "execution_verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+      "scope": "Sequential private call counter and register preservation; not configured Linux bodies, RCU, scheduling, quiescence or switching."
+    }
+  ]
+}

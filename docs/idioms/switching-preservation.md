@@ -371,3 +371,13 @@ serialized arrival recording, compiled drain/publication/inverses/handover,
 hardware visibility or progress. There is no new KVM run or source admission,
 and no generally handled switching idiom. The required concurrent four-vCPU
 complete-subsystem migration-and-back experiment remains unexecuted.
+
+The [nested assembly-call review](../../experiments/m2-busybox-set/ASSEMBLY-CALL-REVIEW.md)
+adds sequential five-body compiler-fixture evidence, with zero configured
+Linux admissions or switching premises discharged. The original scheduling
+thunk still refuses the unbound clear-direction-flag C ABI contract; its
+source scheduler dependency remains open. Actual source call contexts,
+current-CPU storage, scheduler closure and lifetime/progress are required
+when refining `Drain` to compiled code. The fixture counter is outside that
+refinement. The 34 conditional queries and 23 missing-premise controls above
+are unchanged; no new proof or switching KVM execution is claimed.
