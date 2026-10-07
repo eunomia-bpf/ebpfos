@@ -167,6 +167,59 @@
       "caller_context_restrictions": "Direct call from admitted fixture constructor; full private dentry/eventfs_inode layouts, NULL or known-region void-pointer link. Unsigned nonvolatile one-bit read only. Concurrent lifetime, live eventfs creation/deletion, signed/spanning extraction and updates remain outside coverage.",
       "bitfield_pilot_count": 1,
       "required_second_bitfield_pilot_completed": false
+    },
+    {
+      "compiled_source_functions": [
+        "rb_event_length",
+        "ring_buffer_event_length"
+      ],
+      "admitted_source_functions": [
+        "rb_event_length",
+        "ring_buffer_event_length"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "event_bitfield_driver",
+      "verified_program_functions": [
+        "event_bitfield_driver",
+        "event_fixture",
+        "rb_event_length",
+        "ring_buffer_event_length"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private event-record fixtures; unsigned bitfield readers only, no live ring-buffer publication or independent public-export proof.",
+      "paired_cases": 16384,
+      "paired_cases_per_function_index": {
+        "0": 8192,
+        "1": 8192
+      },
+      "differences": 0,
+      "source_evidence": "results/v-event-bitfield-closures-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "report": "experiments/v-verifier/TYPE-CLOSURE-EVENTS.md",
+      "running_source_functions": [
+        "rb_event_length",
+        "ring_buffer_event_length"
+      ],
+      "configured_image_members": true,
+      "busybox_traced_members": false,
+      "busybox_traced_admission_gain": 0,
+      "vcpus": 4,
+      "native_oracle": "Original Linux x86 source closure with identical fixtures, run as a process in a separate four-vCPU Linux KVM guest.",
+      "caller_context_restrictions": "Direct calls within admitted eBPF closure; private 272-byte backing allocation for exact BTF header/flexible tail. Public entry remains global; helper LLVM/ELF/BTF visibility agrees. Format diagnostics include null-padding sentinel and repeated extension headers; no live producer, concurrency, signed/spanning/volatile/atomic extraction or updates proof.",
+      "result_kind": "unsigned32",
+      "bitfield_read_roots_added": 2,
+      "executable_sections_identical_to_rejected_control": true,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ]
     }
   ]
 }

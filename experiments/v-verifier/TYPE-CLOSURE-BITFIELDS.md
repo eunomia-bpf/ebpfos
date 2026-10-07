@@ -5,7 +5,10 @@ its complete Linux source closure compiled, admitted by the stock verifier
 and running in four-vCPU KVM: **1,024 paired cases, zero differences**.
 The native oracle executes the same original x86 source closure with the
 same fixtures in a separate guest. This is one bitfield pilot; the required
-second or third real function and general bitfield updates remain open.
+second or third real function and general bitfield updates remained open
+at this step. The later [event-reader test](TYPE-CLOSURE-EVENTS.md) adds two
+configured-image readers outside the BusyBox trace, completing three
+unsigned read pilots; updates and other extraction forms remain open.
 
 ## Native verifier form and soundness
 

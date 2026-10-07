@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
-def compare_runs(native, bpf, roots, cases, require_state=False):
+def compare_runs(native, bpf, roots, cases, require_state=False, result_kind="boolean"):
     native_cases = [line for line in native if line.startswith("CASE ")]
     native_states = [line for line in native if line.startswith("STATE ")]
     if len(native_cases) != sum(cases) or bpf != native:
@@ -44,8 +44,14 @@ def compare_runs(native, bpf, roots, cases, require_state=False):
                    "admitted": True, "running": True}
         if require_state:
             outcome.update({"result_kind": "post_state", "state_rows": len(rows)})
-        else:
+        elif result_kind == "boolean":
             outcome["true_results"] = sum(int(row[3]) != 0 for row in rows)
+        else:
+            values = [int(row[3]) for row in rows]
+            if any(not 0 <= value <= 0xffffffff for value in values):
+                raise RuntimeError("invalid full-width unsigned result")
+            outcome.update({"result_kind": result_kind,
+                            "distinct_results": sorted(set(values))})
         per_function.append(outcome)
     summary = {"functions": roots, "compiled": len(roots), "admitted": len(roots),
         "running": len(roots), "cases": sum(cases), "differences": 0,
@@ -62,7 +68,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events"), default="lists")
     parser.add_argument("--retain-members", action="store_true",
                         help="Preserve named source members for BTF body accounting")
     parser.add_argument("--image", type=Path,
@@ -83,13 +89,18 @@ def main():
     elif args.fixture == "containers":
         roots = ["free_vmap_area_rb_augment_cb_rotate", "__anon_vma_interval_tree_augment_rotate"]
         driver, entry, cases = "container_closure_driver.c", "container_closure_driver", [1024, 1024]
-    else:
+    elif args.fixture == "bitfields":
         roots = ["tracefs_d_revalidate"]
         driver, entry, cases = "bitfield_closure_driver.c", "bitfield_closure_driver", [1024, 0]
+    else:
+        roots = ["rb_event_length", "ring_buffer_event_length"]
+        driver, entry, cases = "event_bitfield_driver.c", "event_bitfield_driver", [8192, 8192]
     if args.fixture == "containers":
         types = ["vm_area_struct", "vmap_area", "anon_vma_chain"]
     elif args.fixture == "bitfields":
         types = ["eventfs_inode", "dentry"]
+    elif args.fixture == "events":
+        types = ["ring_buffer_event"]
     else:
         types = ["vm_area_struct", "vma_merge_struct", "anon_vma", "file"]
 
@@ -118,6 +129,11 @@ def main():
         *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes",
                     "mc", "mcparser", "x86"), "-Wl,-z,defs",
         "-o", build / "closure_asm.so"])
+    command("build-abi-debug", ["clang++-18", "-O2", "-shared", "-fPIC",
+        *llvm_flags("--cxxflags"), "-std=c++17",
+        ROOT / "tools/componentizer/abi_debug_pass.cpp",
+        *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes"),
+        "-Wl,-z,defs", "-o", build / "abi_debug.so"])
     # LLVM's standard function extraction removes unrelated file assembly.
     # Source instructions, including the btsq inside the selected body, remain.
     command("extract-source", ["llvm-extract-18", "--recursive",
@@ -139,7 +155,10 @@ def main():
         build / "driver.bc", "-o", build / "linked.bc"])
     command("optimize", ["opt-18", "-passes=internalize,globaldce,default<O2>,verify",
         "-internalize-public-api-list=" + entry + ",closure_license",
-        build / "linked.bc", "-o", build / "final.bc"])
+        build / "linked.bc", "-o", build / "optimized.bc"])
+    command("describe-final-abi", ["opt-18", "-load-pass-plugin", build / "abi_debug.so",
+        "-passes=ebpfos-abi-debug,verify", build / "optimized.bc",
+        "-o", build / "final.bc"])
     command("audit-final-closure", [build / "closure-tool", "--input", build / "final.bc",
         "--root", entry, "--out", build / "audit.bc", "--graph",
         run / "final-closure.tsv"])
@@ -157,14 +176,16 @@ def main():
     command("build-loader", ["cc", "-O2", "-static", *includes,
         HERE / "list_closure_runner.c", library, "-lelf", "-lz", "-lzstd",
         "-o", build / "runner"])
-    for name in ("closure.bc", "closure-bpf.bc", "final.bc", "types.h", "closure.o",
-                 "oracle", "runner", "closure-tool", "closure_asm.so"):
+    for name in ("closure.bc", "closure-bpf.bc", "optimized.bc", "final.bc", "types.h", "closure.o",
+                 "oracle", "runner", "closure-tool", "closure_asm.so", "abi_debug.so"):
         shutil.copy2(build / name, run / name)
     for source in (HERE / "closure_tool.cpp", HERE / "closure_asm_pass.cpp",
                    HERE / driver, HERE / "list_closure_runner.c",
                    Path(__file__), ROOT / "tools/componentizer/plan/asm_lifter.h"):
         shutil.copy2(source, run / source.name)
     shutil.copy2(ROOT / "tools/componentizer/plan/mc_bit_update.h", run / "mc_bit_update.h")
+    for name in ("abi_debug_pass.cpp", "debug_linkage.h"):
+        shutil.copy2(ROOT / "tools/componentizer" / name, run / name)
     command("compiler", ["clang-18", "--version"])
     command("source-revision", ["git", "rev-parse", "HEAD"])
     identities = {}
@@ -258,7 +279,8 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture == "containers")
+                                        args.fixture == "containers",
+                                        "unsigned32" if args.fixture == "events" else "boolean")
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)

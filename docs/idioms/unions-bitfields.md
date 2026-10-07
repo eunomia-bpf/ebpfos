@@ -41,8 +41,10 @@ clearing one verifier error does not prove a closure.
 
 ## Closure pilots
 
-`tracefs_d_revalidate` now has a complete bitfield-read closure pilot;
-select a second small real bitfield reader. The C++ LLVM/libbpf candidate
+`tracefs_d_revalidate`, `rb_event_length` and `ring_buffer_event_length`
+now have complete unsigned bitfield-read closure pilots. The two event
+readers belong to the configured image but are outside the BusyBox trace.
+The C++ LLVM/libbpf candidate
 scan finds 49 functions with storage loads containing bitfields, not an
 exhaustive count of selected fields. Its other leaf, `fpstate_reset`, imports
 external configuration storage; the small `__tlb_gather_mmu` imports actual
@@ -69,7 +71,14 @@ adds **one admitted/running function, 1,024 paired cases, zero differences**:
 an unsigned one-bit read from its original 32-bit storage unit, with
 neighboring fields varied. This known-private-region subset needs no extra
 type rule; signed/spanning/volatile/atomic extraction and updates remain
-open, as does the second real bitfield pilot. The
+open. The [event-reader closure test](../../experiments/v-verifier/TYPE-CLOSURE-EVENTS.md)
+adds **two admitted/running functions, 16,384 paired cases, zero differences**,
+preserving original five-/27-bit storage reads and flexible-tail lengths.
+The fixture's complete private backing allocation supplies the real extent.
+The existing C++ ABI/debug pass makes the helper's BTF visibility agree with
+its private LLVM/ELF linkage; executable sections are unchanged from the
+rejected global-BTF control. Public exports still need their own extent
+contract, and these tests do not prove live ring-buffer publication. The
 [container callback pilot](../../experiments/v-verifier/TYPE-CLOSURE-CONTAINERS.md)
 also preserves `vmap_area`'s active integer aggregate union through reads
 and writes, with full-width state comparison; it does not decode its pointer

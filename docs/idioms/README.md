@@ -54,6 +54,13 @@ context with direct BPF calls. Across components, linking checks BTF
 signatures and layout versions; callee annotations cannot manufacture
 missing caller facts.
 
+LLVM, ELF and emitted BTF must agree on callable visibility. Actual private
+closure members can retain their complete callers' pointer bounds; public
+exports require independent typed extent/lifetime contracts. A flexible
+header's BTF size is not its backing allocation extent. The existing C++
+debug/ABI pass preserves that distinction after internalization; see the
+[event-reader control](../../experiments/v-verifier/TYPE-CLOSURE-EVENTS.md).
+
 Preserve nullable, read-only, owned, per-CPU, RCU and user-memory kinds.
 An integer address is not a trusted object. Mutable buffers need proven
 extents and ownership, not guessed record types. A borrow cannot outlive
@@ -102,7 +109,12 @@ executes `can_vma_merge_left/right`, including their shared source callee:
 [bitfield closure test](../../experiments/v-verifier/TYPE-CLOSURE-BITFIELDS.md)
 adds `tracefs_d_revalidate`: **1 admitted / 1 running, 1,024 paired cases,
 zero differences**, for an unsigned read from bounded private storage.
-The second bitfield pilot, updates and pointer unions remain open.
+The [event-reader closure test](../../experiments/v-verifier/TYPE-CLOSURE-EVENTS.md)
+adds `rb_event_length` and `ring_buffer_event_length`: **2 admitted / 2
+running, 16,384 paired cases, zero differences**. These two configured-image
+functions are outside the BusyBox trace and add zero traced coverage.
+There are now three unsigned bitfield-read pilots; updates, pointer unions
+and other extraction forms remain open.
 Per-CPU, RCU, user-copy and
 tagged-pointer designs have no completed end-state closure pilots yet.
 Historical substitution results do not fill that gap.

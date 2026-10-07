@@ -1,5 +1,40 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: event-reader bitfield closures (2026-10-07)
+
+`rb_event_length` and `ring_buffer_event_length` retain their complete
+two-body source closure: **2 accepted / 2 running, 16,384 paired cases /
+zero differences** in separate four-vCPU KVM guests. Full unsigned lengths
+and the null-padding sentinel are compared. The exact object also loads on
+the canonical image, with all four subprogram bodies; M2's evidence join
+passes. [Report](TYPE-CLOSURE-EVENTS.md), [outcomes](type-closure-outcomes.json).
+
+These are configured-image functions outside the 1,012-function BusyBox
+trace. **BusyBox-traced coverage increases by zero.** The initial load
+rejection is archived: a private LLVM/ELF helper incorrectly had global
+BTF visibility. Invoking the existing C++ ABI/debug pass after
+internalization aligns that metadata; both executable sections remain
+byte-identical. Public exports still require independent pointer contracts.
+No stock verifier change, source rewrite or broad rollout is made.
+
+| Type idiom | Design written | Completed source-closure pilots | Admitted | Running |
+| --- | --- | --- | ---: | ---: |
+| Lists/container-of | Yes | Two predicates; two augmentation callbacks | 4 | 4 |
+| Per-CPU | Yes | None completed | 0 | 0 |
+| RCU | Yes | None completed | 0 | 0 |
+| User copies | Yes | None completed | 0 | 0 |
+| Tagged pointers | Yes | None completed | 0 | 0 |
+| Unions/bitfields | Yes | Two integer-union roots; three unsigned bitfield readers | 5 | 5 |
+
+**Run counts: 2 accepted / 2 running; selected-pilot classes (a)/(b)/(c)
+0/0/0. Lane totals: nine distinct configured-image accepted/running roots,
+seven BusyBox-traced roots unchanged; 22,272 distinct paired cases / zero
+differences.** Whole-configuration class counts are not remeasured here.
+General traversal, shared lifetime, public flexible-tail contracts, pointer
+unions and signed/spanning/volatile/atomic extraction or updates remain
+open, as do the other type-idiom closure proofs. Earlier sections below
+are incremental history.
+
 ## End state: source bitfield read (2026-10-07)
 
 `tracefs_d_revalidate` compiles with its complete singleton source closure,
