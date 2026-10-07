@@ -295,9 +295,16 @@ one function; policies could use application hints
 Live constant tuning beyond predefined hooks is therefore also a precedent.
 It does not demonstrate whole-subsystem static admission, path fusion or live
 object-layout specialization.
+Live data reorganization also has direct precedents. Layout auditing selected
+object-placement strategies online in IBM J9, using copying garbage collection
+that paused program execution; it changed placement, not fields within objects
+([ECOOP 2008, §§5–7](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
+On-the-fly structure splitting optimized heap layouts at runtime, using
+page-protection-based address checking; its evaluation focused on single-threaded
+programs ([TACO 8(4), 2012](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)).
 The proposed delta is static admission of generated implementations plus
-coordinated live data-layout changes and clean variant retirement. Partial
-evaluation and path fusion themselves are not new.
+coordinated live Linux data-layout changes and clean variant retirement. Partial
+evaluation, path fusion, and runtime heap relayout themselves are not new.
 Unikraft already builds specialized application images from selected libraries
 ([EuroSys 2021](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf));
 the intended difference is publication into an existing shared kernel while
@@ -309,6 +316,9 @@ verified resulting closure. Removing a feature must preserve the application's
 contract and handle previously created objects. Fusion must preserve locking,
 fault handling, and observable ordering. A shared type's optimized layout switches
 for all its users; per-application layouts require private types or an extension.
+Object placement, field reorder, and splitting one object into several allocations
+need distinct transformations and migration/alias rules; none follows from BTF
+offsets alone. The reported pilot only copies retained fields and zeroes additions.
 For supported intra-function transformations, Alive2 is an optional LLVM
 translation-validation diagnostic under the explicit specialization precondition.
 Its loop reasoning is bounded ([PLDI 2021](https://web.ist.utl.pt/nuno.lopes/pubs/alive2-pldi21.pdf)),
@@ -349,6 +359,13 @@ io_uring MultiGet and direct I/O. Policy loading reached **542 ms** in its
 ([OSDI 2026, §§2.1, 6.3](https://tianyin.github.io/pub/xkernel.pdf)).
 These are constant-tuning and preparation results, not data-layout speedups or
 eBPFOS switching predictions.
+Layout auditing evaluated **20 Java programs on four platforms**: at 4× minimum
+heap size, its worst slowdown against the better fixed layout was **4.3%**, versus
+**12.0%** for a wrong fixed choice ([ECOOP 2008, §7.2, Table 3](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
+The structure-splitting authors report **“up to 142.8%” speedup** for some
+SPEC2000/2006 benchmarks ([TACO 2012, abstract](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)).
+These scoped application results neither predict Linux gains nor establish
+static concurrent-kernel safety.
 
 **Demonstration.** Start with a guarded specialization for a fixed transfer
 request size, such as 4 KiB, before relying on an explicit application contract.
@@ -367,6 +384,10 @@ Include a constant-only tuned admitted closure as a control: improvement from
 choosing a better batch/threshold value does not establish benefit from partial
 evaluation, fusion or relayout. Hold those values fixed when comparing compiler
 transformations.
+For a layout variant, compare fixed generic, fixed optimized, and live switched
+execution with identical application inputs; include migration pauses and peak
+memory. A field-layout claim requires changed representation and every accessor
+updated, beyond better object placement or constant tuning.
 Report which transformations were checked, their preconditions and loop bounds,
 and any unsupported operations. Keep those diagnostics separate from stock
 admission and native-oracle execution outcomes.
