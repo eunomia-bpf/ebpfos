@@ -408,6 +408,20 @@ Code invalidation cannot recover a discarded value. Preserve fixed user/device
 and persistent-storage representations; cover bulk, byte-offset and assembly
 accesses as well as typed GEPs. A smaller structure with repaired GEPs alone
 does not establish faithful lowering.
+Mapped kernel/user state is an external layout contract, even when its backing
+type also has internal BTF. Linux io_uring returns ring-field offsets at setup
+and maps ring/SQE pages into userspace
+([Linux v6.12 source, 2024: setup](https://raw.githubusercontent.com/torvalds/linux/v6.12/io_uring/io_uring.c),
+[mapping](https://raw.githubusercontent.com/torvalds/linux/v6.12/io_uring/memmap.c)).
+Consequently, recompiling every kernel accessor does not update an existing
+client's saved offsets or mapping. Preserve that client's negotiated layout,
+backing and publication protocol while specializing internal state; a kernel-only
+epoch cannot justify migrating a mapped producer/consumer in place.
+Linux's ring protocol specifies paired memory ordering and stable reads of
+user-modifiable SQEs ([Linux v6.12 source, 2024, opening comment and `io_get_sqe`](https://raw.githubusercontent.com/torvalds/linux/v6.12/io_uring/io_uring.c)).
+Specialization must preserve those reads and validation; observed workload
+constants do not make shared input immutable. Mapped queues and transition
+avoidance are existing interface capabilities, not effects of internal fusion.
 Internal call fusion does not by itself remove source-required user copies or
 syscall crossings. Moving application computation into the kernel needs a
 separate interface and safety contract; ordinary replacement supplies neither.
@@ -488,6 +502,18 @@ candidate becomes invalid. Sweep stable and rapidly changing phases. Preparation
 T and per-operation saving d imply T/d break-even only for fixed cost and d > 0;
 invalidation/recompilation costs must also be recovered. Actual BusyBox pipelines
 require the minimal kernel.
+
+As a later interface-preservation test on that kernel, configure/admit io_uring's
+complete closure and run a small userspace ring client beside BusyBox. Keep an
+existing ring mapped while publishing a supported internal-layout variant;
+submit through the saved offsets, delay completion consumption and wrap the
+queues. Check unchanged request/result identities and source-defined ordering,
+without closing/recreating the ring. Refuse a candidate that changes exposed
+offsets for the retained ring; ordinary submissions must continue. Exercise
+concurrent changes to user-controlled entries against the source validation
+behavior. Report mapped bytes separately from internal bytes/cache traffic and
+charge any added representation-conversion cost. This needs an additional
+client and full asynchronous closure; a BusyBox pipe switch does not establish it.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
