@@ -154,6 +154,9 @@ manual invariant handling and some option changes rejected
 Click generated direct packet-transfer calls and substituted supplied combination
 elements, reducing a forwarding path from **ten elements to three**
 ([ASPLOS 2002, §§6.1–6.2](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
+PacketMill's LTO pass reordered FastClick metadata in its Copying model and
+repaired dependent accesses; it did not verify the transformation
+([ASPLOS 2021, §3.2.2](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
 Morpheus automatically specialized native-hosted eBPF network IR, verified
 replacements and invalidated guards before map writes
 ([ASPLOS 2022, §§4–6](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
@@ -162,8 +165,6 @@ synthesized machine-state updates. Its safe spans track transitive
 constant-dependent work before transition; the analysis principally tracks data
 dependencies, leaving control-flow analysis for extensions
 ([OSDI 2026, §§3–4](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
-J9 selected object-placement strategies online; that is not live Linux field
-relayout ([ECOOP 2008, §§6–7](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
 The stronger delta is **live admitted Linux code/data specialization with all
 layout users coordinated and effects retired**. Constants, fusion and adaptive
 selection separately have precedents. Against Xkernel, demonstrate complete
@@ -186,8 +187,12 @@ behavior. The LCN prototype reported **about 13% higher UDP throughput** for
 “1Kb” packets and **up to 20× smaller specialized code** on non-preemptible
 Linux 2.4.20/700 MHz Pentium III; UDP preparation took **285 ms warm / 685 ms
 cold** ([LCN 2004, §IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
-Those results do not predict total kernel memory or eBPFOS gains. A strong native
-configuration baseline also matters: Wayfinder reported Nginx **1.24×** and Redis
+PacketMill's router gained **up to 6.8% throughput** from LTO plus metadata
+reordering, with reordering contributing **one third** of the improvement on
+its single-core 3 GHz Xeon Gold 6140/FastClick-DPDK campus-trace test
+([ASPLOS 2021, §4.1](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
+Neither result measures migration of live objects or predicts eBPFOS gains.
+A strong native configuration baseline also matters: Wayfinder reported Nginx **1.24×** and Redis
 **1.14×** over a common minimal configuration after **3.5–5.2 h** of runtime
 parameter search ([EuroSys 2026, §4.1](https://arxiv.org/pdf/2603.23425)).
 Xkernel's RocksDB multiread-random workload on a **32 GB** dataset, using
@@ -208,9 +213,12 @@ cost on one/separate vCPUs. Compare generic eBPFOS and separately run native
 Linux with matched minimal Kconfig, mitigations and privilege, plus native
 configuration tuning, the same constants and pooled-profile PGO. A constant-only
 gain cannot establish the stronger specialization claim. Charge
-compile/admit/switch cost over application lifetime; preparation T and
-per-operation saving d imply T/d break-even only when d > 0. Actual BusyBox
-pipelines require the minimal kernel.
+compile/admit/switch cost over application lifetime. Revalidate invariants after
+changes during preparation; continue the admitted generic version when a
+candidate becomes invalid. Sweep stable and rapidly changing phases. Preparation
+T and per-operation saving d imply T/d break-even only for fixed cost and d > 0;
+invalidation/recompilation costs must also be recovered. Actual BusyBox pipelines
+require the minimal kernel.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
@@ -539,6 +547,10 @@ reported **36.0 → 33.6 s** for a Web-client benchmark and **6.6 → 5.44 μs**
 Morpheus's Katran preparation took **569 ms** analysis/optimization/map work plus
 **151 ms** bytecode generation and **6.1 ms** injection
 ([ASPLOS 2022, §6.3](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+Its NAT case lost **about 6% throughput** under low-locality traffic as new flows
+repeatedly invalidated specialization; manually disabling that table's
+optimization removed the degradation
+([ASPLOS 2022, §6.5](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
 *One Profile Fits All* reported **8.02% pooled-profile versus 10.03% application-specific
 average end-to-end speedup** over eight applications on Linux 5.11/LLVM 13,
 without live publication ([ACM SIGOPS OSR 56(1), 2022, §4](https://meugur.github.io/files/one-profile-fits-all-osr-22.pdf)).
@@ -552,6 +564,9 @@ workload time, tail latency, cycles, native instruction layout, text size,
 compile/admit/pause cost and break-even above/below different phase lengths.
 Charge preparation CPU even on separate cores. Repeat through BusyBox on the
 minimal kernel and separately boot native PGO/BOLT controls where supported.
+Include phase changes faster than preparation; report discarded variants,
+repeated preparation and negative net gains. Record total wall-clock time and
+background CPU separately when compilation overlaps application execution.
 A faster hot loop or excluded preparation cost does not establish net benefit.
 
 ## 10. Live kernel data-layout diversification (added)
