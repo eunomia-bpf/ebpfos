@@ -36,6 +36,14 @@
 namespace asm_lifter {
 using namespace llvm;
 
+// Whole-function object lifting shares this translator's MC and IR utilities.
+// The implementation is in asm_function_lifter.h; no assembler text matcher
+// or per-function replacement is involved. Registers name the caller ABI.
+struct FunctionRegisterABI {
+  std::vector<std::string> inputs;
+  std::vector<std::string> outputs;
+};
+
 struct RecordingStreamer final : MCStreamer {
   SmallVector<MCInst> instructions;
   unsigned sectionSwitches = 0;

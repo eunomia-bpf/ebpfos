@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Orchestrate object lifting and separate native/eBPF KVM differential runs."""
+import argparse
+import base64
+import gzip
+import json
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--lifter', type=Path, required=True)
+    parser.add_argument('--object', type=Path, required=True)
+    parser.add_argument('--set-object', type=Path)
+    parser.add_argument('--pilot',choices=('weights','memory'),default='weights')
+    parser.add_argument('--diagnose-native-lift',action='store_true',
+                        help='also run LLVM-native output as an instruction-semantics diagnostic')
+    parser.add_argument('--canonical', type=Path, required=True)
+    parser.add_argument('--test-image', type=Path, required=True)
+    parser.add_argument('--results', type=Path, required=True)
+    parser.add_argument('--build', type=Path, required=True)
+    args = parser.parse_args()
+    build, run = args.build.resolve(), args.results.resolve()
+    build.mkdir(parents=True, exist_ok=True)
+    run.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def command(label, argv):
+        argv = list(map(str, argv))
+        commands.append({'label': label, 'argv': argv})
+        (run/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
+        with (run/(label+'.log')).open('w') as log:
+            subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+
+    memory=args.pilot=='memory'
+    functions={'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
+    driver=HERE/('memory_driver.c' if memory else 'weight_driver.c')
+    (build/'selection.txt').write_text('memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
+    command('driver', ['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',driver,'-o',build/'driver.bc'])
+    command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline'])
+    if memory:
+        if not args.set_object: raise ValueError('--set-object required for memory pilot')
+        (build/'set-selection.txt').write_text('memset_orig\n')
+        command('lift-set', [args.lifter,build/'lifted.bc',args.set_object,build/'set-selection.txt',build/'memory.bc',run/'lift-set.json','--no-inline'])
+    command('opt', ['opt-18','-passes=internalize,default<O2>,verify',
+        '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer',
+        build/('memory.bc' if memory else 'lifted.bc'),'-o',build/'final.bc'])
+    flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','--system-libs'],text=True).split()
+    command('subprogram-plugin',['clang++-18','-shared','-fPIC',*flags,'-std=c++17',
+        ROOT/'tools/componentizer/component_link/subprograms.cpp','-o',build/'subprograms.so'])
+    command('subprograms',['opt-18','-load-pass-plugin='+str(build/'subprograms.so'),
+        '-passes=ebpfos-component-subprograms,verify',build/'final.bc','-o',build/'final.bc'])
+    command('codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'final.bc','-o',build/'closure.o'])
+    command('native-driver', ['clang-18','-O2','-g','-DNATIVE_ORACLE','-c',driver,'-o',build/'native-driver.o'])
+    native_objects=[args.object]
+    if memory:
+        # Expose local ELF symbols for the oracle; instruction bytes unchanged.
+        native_objects=[build/'copy-native.o',build/'set-native.o']
+        for source,dest,function in zip((args.object,args.set_object),native_objects,('memcpy_orig','memset_orig')):
+            command('oracle-symbol-'+function,['llvm-objcopy-18','--globalize-symbol='+function,source,dest])
+    command('native-link', ['clang-18','-static',build/'native-driver.o',*native_objects,'-o',build/'oracle'])
+    if args.diagnose_native_lift:
+        source_functions=build/('memory.bc' if memory else 'lifted.bc')
+        command('extract-native-lift',['llvm-extract-18',*['--func='+f for f in sorted(functions)],source_functions,'-o',build/'native-functions.bc'])
+        command('native-lift-codegen',['clang-18','-O2','-target','x86_64-linux-gnu','-c',build/'native-functions.bc','-o',build/'lifted-native.o'])
+        command('native-lift-link',['clang-18','-static',build/'native-driver.o',build/'lifted-native.o','-o',build/'lifted-oracle'])
+    command('runner', ['clang-18','-O2','-static',*(['-DWRITE_BITMAP_DRIVER'] if memory else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',ROOT/'experiments/u-imports/write_closure_runner.c',
+        args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
+    for name in ('closure.o','lifted.bc','final.bc','selection.txt'):
+        shutil.copy2(build/name,run/name)
+
+    def guest(mode, image):
+        native_mode=mode in ('native','lifted-native')
+        fs=build/('rootfs-'+mode)
+        if fs.exists(): shutil.rmtree(fs)
+        for directory in ('bin','dev','proc','sys'): (fs/directory).mkdir(parents=True,exist_ok=True)
+        shutil.copy2('/bin/busybox',fs/'bin/busybox')
+        shutil.copy2(build/('lifted-oracle' if mode=='lifted-native' else 'oracle' if native_mode else 'runner'),fs/'run')
+        if not native_mode: shutil.copy2(build/'closure.o',fs/'closure.o')
+        (fs/'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+echo ASM_CPUS=$(/bin/busybox nproc)
+/run RUN_ARGUMENT
+status=$?
+if [ -f /verifier.log ]; then
+ echo VERIFIER_BEGIN
+ /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+ echo VERIFIER_END
+fi
+echo ASM_RC=$status
+while true; do /bin/busybox sleep 60; done
+'''.replace('RUN_ARGUMENT','--load-only' if mode=='admission' else ''))
+        (fs/'init').chmod(0o755)
+        listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
+        archive=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],input=listing,cwd=fs,capture_output=True,check=True).stdout
+        initramfs=build/(mode+'-initramfs.gz')
+        initramfs.write_bytes(gzip.compress(archive,compresslevel=1))
+        argv=list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp','4','-m','2048',
+            '-kernel',image,'-initrd',initramfs,'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init','-nographic','-no-reboot']))
+        commands.append({'label':mode+'-kvm','argv':argv})
+        (run/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        path=run/(mode+'-kvm.log')
+        with path.open('w') as log:
+            process=subprocess.Popen(argv,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
+            try:
+                deadline=time.monotonic()+180
+                while process.poll() is None and time.monotonic()<deadline:
+                    if 'ASM_RC=' in path.read_text(): break
+                    time.sleep(.2)
+            finally:
+                process.terminate()
+                try: process.wait(timeout=10)
+                except subprocess.TimeoutExpired: process.kill(); process.wait()
+        text=path.read_text()
+        if 'VERIFIER_BEGIN' in text:
+            encoded=text.split('VERIFIER_BEGIN',1)[1].split('VERIFIER_END',1)[0]
+            (run/(mode+'-verifier.log')).write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if 'ASM_RC=0' not in text or 'ASM_CPUS=4' not in text:
+            raise RuntimeError(f'{mode} failed; see {path}')
+        if not native_mode:
+            bodies={line.split('=',1)[1].strip() for line in text.splitlines() if line.startswith('WRITE_BODY name=')}
+            if not functions<=bodies:
+                raise RuntimeError(f'{mode} did not retain both lifted bodies: {bodies}')
+            (run/(mode+'-bodies.json')).write_text(json.dumps(sorted(bodies),indent=2)+'\n')
+        return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
+
+    native=guest('native',args.canonical/'image.bzImage')
+    if args.diagnose_native_lift:
+        diagnostic=guest('lifted-native',args.canonical/'image.bzImage')
+        if len(native)!=1024 or native!=diagnostic:
+            raise RuntimeError('LLVM-native lifted-code diagnostic differs from the assembly oracle')
+        (run/'native-lift-diagnostic.json').write_text(json.dumps({
+            'paired_cases':1024,'differences':0,'execution':'native machine code in KVM; not eBPF admission'},indent=2)+'\n')
+    bpf=guest('bpf',args.test_image)
+    if len(native)!=1024 or native!=bpf:
+        raise RuntimeError('native/lifted result mismatch; raw guest logs retained')
+    guest('admission',args.canonical/'image.bzImage')
+    # Independent mathematical review is a bounded test, not a proof.
+    for line in bpf:
+        _,function,seed,result,untouched,*values = line.split()
+        if memory:
+            seed=int(seed);function=int(function)
+            expected=bytearray(((i*3+seed*7)^0xa5)&255 for i in range(128))
+            source=bytes(((i*17+seed*11)^0x5a)&255 for i in range(128))
+            dst=8+((seed>>4)&7);src=8+(seed&7);length=seed%97
+            expected[dst:dst+length]=bytes([seed&255])*length if function else source[src:src+length]
+            observed=b''.join(int(v).to_bytes(8,'little') for v in values)
+            assert observed==expected+source and int(result)==0 and int(untouched)==0
+        else:
+            expected=(int(values[0])&(0xffffffff if int(function)==0 else 0xffffffffffffffff)).bit_count()
+            assert int(result)==expected and int(untouched)==0
+    summary={'selections':2,'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
+             'source_objects':list(map(str,(args.object,args.set_object) if memory else (args.object,))),
+             'functions':sorted(functions),'canonical_admission':True}
+    (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    print(json.dumps(summary),flush=True)
+
+
+if __name__=='__main__': main()

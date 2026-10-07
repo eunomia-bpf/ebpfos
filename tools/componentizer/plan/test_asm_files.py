@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""MC function-lifter diagnostics. Host execution is not KVM eBPF evidence."""
+import ctypes
+import json
+import os
+import random
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+LIFTER=Path(os.environ.get('ASM_FILE_LIFTER','.build/p-asm-files/lift')).resolve()
+
+
+class AssemblyFiles(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.work=Path(self.tmp.name)
+        subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+            HERE/'fixtures/asm_files.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
+
+    def lift(self,ir,names,success=True):
+        (self.work/'input.ll').write_text('target triple = "x86_64-pc-linux-gnu"\n'+ir)
+        (self.work/'names.txt').write_text('\n'.join(names)+'\n')
+        run=subprocess.run([LIFTER,self.work/'input.ll',self.work/'fixture.o',self.work/'names.txt',
+            self.work/'lifted.bc',self.work/'report.json'],capture_output=True,text=True)
+        self.assertEqual(run.returncode,0 if success else 3,run.stderr+(self.work/'report.json').read_text())
+        return json.loads((self.work/'report.json').read_text())['functions']
+
+    def test_cfg_flags_loop_and_memory_against_native_instructions(self):
+        records=self.lift('declare i64 @arith_branch(i64,i64)\ndeclare i64 @sum_loop(i64)\n'
+                          'declare i64 @read_write(ptr,i64)\n',
+                          ['arith_branch','sum_loop','read_write'])
+        self.assertTrue(all(r['lifted'] for r in records))
+        (self.work/'external.c').write_text('void external_symbol(void) {}\n')
+        subprocess.run(['clang-18','-shared','-fPIC',self.work/'fixture.o',self.work/'external.c','-o',self.work/'native.so'],check=True,capture_output=True)
+        subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'lifted.so'],check=True,capture_output=True)
+        native=ctypes.CDLL(str(self.work/'native.so'))
+        lifted=ctypes.CDLL(str(self.work/'lifted.so'))
+        for library in (native,lifted):
+            library.arith_branch.argtypes=[ctypes.c_uint64]*2
+            library.arith_branch.restype=ctypes.c_uint64
+            library.sum_loop.argtypes=[ctypes.c_uint64]
+            library.sum_loop.restype=ctypes.c_uint64
+            library.read_write.argtypes=[ctypes.POINTER(ctypes.c_uint64),ctypes.c_uint64]
+            library.read_write.restype=ctypes.c_uint64
+        rng=random.Random(20261007)
+        boundaries=[0,1,2,127,128,255,256,2**31-1,2**31,2**63-1,2**63,2**64-1]
+        cases=[(a,b) for a in boundaries for b in boundaries]
+        cases += [(rng.getrandbits(64),rng.getrandbits(64)) for _ in range(2048)]
+        for a,b in cases:
+            self.assertEqual(lifted.arith_branch(a,b),native.arith_branch(a,b),(a,b))
+            original,translated=ctypes.c_uint64(a),ctypes.c_uint64(a)
+            self.assertEqual(lifted.read_write(ctypes.byref(translated),b),native.read_write(ctypes.byref(original),b))
+            self.assertEqual(original.value,translated.value)
+        for n in range(129):self.assertEqual(lifted.sum_loop(n),native.sum_loop(n))
+
+    def test_unresolved_state_relocations_and_invalid_cfg_stay_errors(self):
+        records=self.lift('declare i64 @external_branch()\ndeclare i64 @unbound()\n'
+            'declare i64 @narrow_input(i8)\ndeclare i64 @undefined_flags(i64)\n'
+            'declare i64 @inconsistent_stack(i64)\ndeclare i64 @instruction_middle(i64)\n',
+            ['external_branch','unbound','narrow_input','undefined_flags','inconsistent_stack','instruction_middle'],False)
+        expected={'external_branch':'external/indirect branch','unbound':'incoming state',
+            'narrow_input':'narrow caller operand','undefined_flags':'undefined flags',
+            'inconsistent_stack':'stack','instruction_middle':'instruction boundary'}
+        for record in records:
+            self.assertFalse(record['lifted'])
+            self.assertIn(expected[record['function']],record['failure'])
+        subprocess.run(['opt-18','-passes=verify','-disable-output',self.work/'lifted.bc'],check=True,capture_output=True)
+
+    def test_fixed_register_call_constraints_bind_directly(self):
+        records=self.lift('''define {i64,i64} @caller(i64 %value,i64 %sp) {
+ %result = call {i64,i64} asm sideeffect "call fixed", "={ax},={rsp},{di},{rsp},~{flags}"(i64 %value,i64 %sp)
+ ret {i64,i64} %result
+}
+''',['fixed'])
+        self.assertEqual(records[0]['rebound_single_call_sites'],1)
+        ir=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
+        self.assertNotIn('asm sideeffect',ir)
+        self.assertIn('call { i64, i64 } @fixed',ir)
+        subprocess.run(['clang-18','-O2','-shared','-fPIC',self.work/'lifted.bc','-o',self.work/'bound.so'],check=True,capture_output=True)
+        class Results(ctypes.Structure):_fields_=[('value',ctypes.c_uint64),('sp',ctypes.c_uint64)]
+        library=ctypes.CDLL(str(self.work/'bound.so'))
+        library.caller.argtypes=[ctypes.c_uint64,ctypes.c_uint64]
+        library.caller.restype=Results
+        for value,sp in ((0,0),(1,0xfeedface),(2**64-1,2**64-1)):
+            result=library.caller(value,sp)
+            self.assertEqual(result.value,(value*7)&(2**64-1))
+            self.assertEqual(result.sp,sp)
+
+
+if __name__=='__main__':unittest.main()
