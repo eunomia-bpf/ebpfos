@@ -759,6 +759,7 @@ Inventory before removal, 2026-10-07:
 - `experiments/s-composed-perf/slot-run.c` — Publishes to and invokes native caller slots, testing fallback counters and borrowed native objects.
 - `experiments/s-composed-perf/slot-body.h` — Workload helper used only by the retired native slot fixture.
 - `experiments/s-composed-perf/slot-linked.h` — Transport state used only by that native slot fixture.
+- `experiments/s-composed-perf/bench.h` — Defines native benchmark, caller lease and staged scope ioctl transport; its consumers are retired.
 - `experiments/s-composed-perf/scope-incomplete.bpf.c` — Exercises native route copy-in and incomplete staged writeback to force native fallback.
 - `experiments/s-composed-perf/check-scope-flags.sh` — Launches the native staged-writeback fixture and requires native fallback counters.
 - `experiments/s-composed-perf/scope-drain.c` — Invokes native function routes while testing staged result commit after native caller leases.
