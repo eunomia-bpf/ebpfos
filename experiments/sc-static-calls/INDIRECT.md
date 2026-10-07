@@ -8,7 +8,7 @@ The C++ pass reads LLVM operands and BTF records. A field is identified by its n
 
 Completeness is conservative. Unknown stored operands, parameters, unsupported encodings, cycles and analysis limits stay open. Erased store destinations and memory intrinsics or opaque call effects can clobber callback storage: until their source field/span effects are resolved, all field sets remain open. Direct callback arguments are recorded with their interface and producing value, but this is not a closed registration effect ledger. No observed target is granted permission by this report.
 
-1,541 nominal callback fields, 1,447 direct callback-argument sites, 70,999 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
+1,541 nominal callback fields, 1,447 direct callback-argument sites, 79,403 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
 
 | Open call-set reason | Sites |
 | --- | ---: |

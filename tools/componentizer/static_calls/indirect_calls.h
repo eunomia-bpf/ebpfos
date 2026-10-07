@@ -24,6 +24,14 @@ struct IndirectAnalysis {
   json::Array unattributedWrites,registrations;
   bool opaqueWrites=false,opaqueReads=false;
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
+  static bool opaqueCall(CallBase *call) {
+    auto *callee=function(call->getCalledOperand());
+    if(call->isInlineAsm())return true;
+    if(!callee || !callee->isDeclaration())return false;
+    if(callee->getIntrinsicID()==Intrinsic::lifetime_start ||
+       callee->getIntrinsicID()==Intrinsic::lifetime_end)return false;
+    return true;
+  }
   unsigned codePrototype(unsigned type) {
     auto *pointer=a.btf.type(a.btf.strip(type));
     auto *p=pointer && btf_is_ptr(pointer) ? a.btf.type(a.btf.strip(pointer->type)) : nullptr;
@@ -128,12 +136,11 @@ struct IndirectAnalysis {
         unattributedWrites.push_back(std::move(r));opaqueWrites=true;
       }
       if(auto *c=dyn_cast<CallBase>(&i)) {
-        auto *callee=function(c->getCalledOperand());
         // Unavailable code and assembly can write callback storage too. A
         // lifetime/debug intrinsic does not change the stored source value.
-        bool opaque=c->isInlineAsm() || (callee && callee->isDeclaration() && !callee->isIntrinsic());
+        bool opaque=opaqueCall(c);
         if(opaque && c->mayReadFromMemory())opaqueReads=true;
-        if(opaque && c->mayWriteToMemory()) {
+        if(opaque && c->mayWriteToMemory() && !isa<MemIntrinsic>(c)) {
           auto r=a.site(c);r["reason"]="opaque_call_memory_effect";
           r["callee"]=a.operand(c->getCalledOperand());
           unattributedWrites.push_back(std::move(r));opaqueWrites=true;

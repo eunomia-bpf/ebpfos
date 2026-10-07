@@ -56,6 +56,18 @@ def main():
     effects = discover('indirect_effect_fixture')
     assert all(not c['closed'] for c in effects['calls'])
     assert any(r['reason']=='opaque_indirect_memory_effect' for r in effects['unattributed_writes'])
+    run(['llvm-as', here/'masked_store.ll', '-o', out/'masked_store.bc'])
+    run(['llvm-link', out/'fixture.bc', out/'masked_store.bc', '-o', out/'masked_fixture.bc'])
+    env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(out/'fixture.o'),
+           'EBPFOS_INDIRECT_OUT': str(out/'masked_fixture.json')}
+    run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-indirect-discovery,verify', out/'masked_fixture.bc', '-disable-output'], env=env)
+    masked = json.loads((out/'masked_fixture.json').read_text())
+    assert all(not c['closed'] for c in masked['calls'])
+    assert any(r['reason']=='opaque_call_memory_effect' for r in masked['unattributed_writes'])
+    run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-indirect-lower,verify', out/'masked_fixture.bc', '-o',
+         out/'masked_fixture-lowered.bc'], env=env)
     print('Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass')
     for stem in ('fixture', 'open_fixture', 'clobber_fixture', 'integer_fixture', 'escape_fixture',
                  'opaque_fixture', 'indirect_effect_fixture'):
@@ -100,6 +112,7 @@ def main():
         assert graph(out/'escape_fixture-lowered.bc')['caller']['indirect_sites'] == 1
         assert graph(out/'opaque_fixture-lowered.bc')['caller']['indirect_sites'] == 1
         assert graph(out/'indirect_effect_fixture-lowered.bc')['caller']['indirect_sites'] == 1
+        assert graph(out/'masked_fixture-lowered.bc')['ops_caller']['indirect_sites'] == 1
     print('Direct dispatch/singleton; both target closures; erased writes/address observation left unresolved: pass')
 
 

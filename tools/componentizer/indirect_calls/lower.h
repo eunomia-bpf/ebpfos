@@ -139,9 +139,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     // other reads and memory-effecting assembly keep field encoding open.
     for(auto &f:m)for(auto &i:instructions(f)) {
       if(auto *call=dyn_cast<CallBase>(&i)) {
-        auto *callee=function(call->getCalledOperand());
-        bool opaque=call->isInlineAsm() || (callee && callee->isDeclaration() && !callee->isIntrinsic());
-        if(opaque && call->mayReadOrWriteMemory())selected.clear();
+        if(IndirectAnalysis::opaqueCall(call) && call->mayReadOrWriteMemory())selected.clear();
       }
       if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand()).first) {
         auto raw=a.addressField(load->getPointerOperand());auto *root=a.btf.type(raw.first);

@@ -29,7 +29,8 @@ The synthetic fixture has two compatible ops methods, a closed store and
 stack initializer, a singleton field, NULL storage with a source guard and
 an unrelated field with the same prototype. Separate fixtures check an
 unresolved stored parameter, erased pointer/integer stores, address observation,
-and opaque direct/indirect call effects. None creates a false closed set.
+and opaque direct/indirect call effects, including a masked-store intrinsic.
+None creates a false closed set.
 
 [Canonical discovery](../../../experiments/sc-static-calls/INDIRECT.md).
 
