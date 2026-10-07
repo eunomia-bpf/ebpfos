@@ -110,10 +110,14 @@ data through a manual handler; its prototype lacked SMP support
 ([EuroSys 2007, §§4, 5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
 Bento safely replaced Rust filesystems inside Linux with filesystem-defined
 state transfer ([FAST 2021, §3.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
+Linux's Live Update Orchestrator (LUO) uses Kexec Handover (KHO) to preserve
+selected resources across a whole-kernel kexec, with subsystem handlers saving
+and reconstructing file state and versioned serialization formats
+([Linux documentation, accessed 2026](https://docs.kernel.org/core-api/liveupdate.html)).
 The distinguishing combination is **automatically compiled unchanged Linux
 implementations, stock admission of their complete closures, and coordinated
-function/type replacement with preserved state and retired effects**. Neither
-pipe adaptation nor code/data update alone is new.
+function/type replacement inside the continuing kernel, with preserved state
+and retired effects**. Neither pipe adaptation nor code/data update alone is new.
 
 **Needs.** Complete object/alias and accessor discovery, all relevant caller
 contexts, whole-call epochs, restartable waits, coordinated direct-call and
@@ -128,8 +132,9 @@ Moving that storage requires repairing aliases and linked entries before release
 unchanged BTF for the wait-queue type does not preserve its address. Refuse
 unresolved interior/encoded pointers. A reverse update must transform current
 state, including work since publication; widening may have no inverse when
-values exceed the old range. Unsupported changes must be refused. Lazy conversion additionally
-needs aliases to agree on one logical type and eventual old-state reclamation.
+values exceed the old range. Unsupported changes must be refused. Lazy conversion
+additionally needs aliases to agree on one logical type and eventual old-state
+reclamation.
 
 **Benefit.** Preserve descriptors, buffered data and progress during maintenance.
 Bento measured **about 15 ms** filesystem unavailability when adding provenance
@@ -138,6 +143,8 @@ KUP preserved **32 GB** of memcached state across Linux **3.17-rc7 → 4.1** wit
 **3 s** total downtime using whole-kernel checkpoint/restart
 ([USENIX ATC 2016](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
 These show availability opportunities, not predicted eBPFOS downtime.
+Selective replacement could reduce disruption to unrelated services; measure
+their stalls rather than infer zero host downtime from replacement granularity.
 
 **Demonstration.** Candidate revisions spanning Linux `0ddad21d3e99` split the
 pipe wait queue and change splice/coredump accessors
@@ -151,14 +158,19 @@ wakeups, aliases, returned progress, byte order and concurrent close. Refuse
 publication when a known read-only accessor or persistent reference holder is
 omitted. Include an exported poll registration retained across a supported move
 of its embedded wait queue, then trigger notification and unregister it. On the
-minimal kernel, when epoll and its full closure are configured/admitted, retain an epoll watch
-across the switch and race notification, watch deletion and descriptor close.
+minimal kernel, when epoll and its full closure are configured/admitted, retain
+an epoll watch across the switch and race notification, watch deletion and
+descriptor close.
 Report this observer closure explicitly; an idle subscriber is not drained
 merely because no old function is executing. Inject preparation and
 partial-migration failure; preserve already published data. Test reverse update
 after new work, including range refusal. Report pause distributions versus live
-state volume and total upgrade cost. A synthetic reorder supports migration,
-not a cross-Linux-version claim.
+state volume and total upgrade cost. On the minimal kernel, also run a workload
+whose admitted closure shares no changed functions/types; report its tail
+latency and progress during preparation, drain, migration and publication.
+Shared runtime resources may still cause stalls. Two pipe workloads do not
+provide this control when both use the changed type. A synthetic reorder
+supports migration, not a cross-Linux-version claim.
 
 ## 2. Specialize kernel paths and data for one application
 
@@ -791,7 +803,7 @@ Use the following comparisons to decide which claims the first result supports:
 
 | Proposed headline | Required comparison | What the result would establish |
 |---|---|---|
-| Stateful Linux-version upgrade | Separate native runs of each source revision; admitted eBPF revisions with and without a switch | Preserved live state/operation progress and measured switch cost; the new revision's own speedup is separate |
+| Stateful Linux-version upgrade | Separate native runs of each source revision; admitted eBPF revisions with and without a switch; affected and unrelated workload latency | Preserved live state/operation progress, measured switch cost and disruption beyond the changed closure; the new revision's own speedup is separate |
 | Application specialization | Generic/specialized admitted closures; shared minimal Kconfig baseline; matched native settings/privilege; constant-only and pooled-profile PGO controls; code-only/layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
 | Complete effect teardown | Matched registration workload and repeated replacement/removal with live subscriptions; separate native BPF-link lifetime control | Correct retained subscriptions, drained retired registrations, cleanup cost, and coverage beyond a supported attachment |
 
