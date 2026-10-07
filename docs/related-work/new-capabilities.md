@@ -384,6 +384,13 @@ that paused program execution; it changed placement, not fields within objects
 On-the-fly structure splitting optimized heap layouts at runtime, using
 page-protection-based address checking; its evaluation focused on single-threaded
 programs ([TACO 8(4), 2012](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)).
+L4Ka::Pistachio also automated profile-guided reordering of kernel object fields
+through source-to-source transformations in its build process. Fixed external
+layouts were excluded; assembly accesses used generated symbolic offsets
+([MIKES 2007, §§III–V](https://publikationen.bibliothek.kit.edu/1000027241/2058972)).
+Automatic optimization of kernel data layouts is therefore a precedent. The
+proposed advance requires live-object migration and coordinated accessor
+publication, rather than deploying a newly built optimized layout.
 The proposed delta is static admission of generated implementations plus
 coordinated live Linux data-layout changes and clean variant retirement. Partial
 evaluation, path fusion, and runtime heap relayout themselves are not new.
@@ -486,6 +493,13 @@ heap size, its worst slowdown against the better fixed layout was **4.3%**, vers
 **12.0%** for a wrong fixed choice ([ECOOP 2008, §7.2, Table 3](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
 The structure-splitting authors report **“up to 142.8%” speedup** for some
 SPEC2000/2006 benchmarks ([TACO 2012, abstract](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)).
+Pistachio's optimized thread-control-block layout reduced fast-path IPC cost by
+**21–25 cycles** on a **450 MHz Pentium III with 32-byte cache lines**; the
+destination object's accessed footprint fell from **three cache lines to two**.
+The experiment deliberately flushed data caches with `WBINVD` at IPC entry
+([MIKES 2007, §V](https://publikationen.bibliothek.kit.edu/1000027241/2058972)).
+This is a cache-pressure IPC microbenchmark, not a general application speedup
+or an estimate of live Linux migration benefit.
 These scoped application results neither predict Linux gains nor establish
 static concurrent-kernel safety.
 
@@ -529,6 +543,11 @@ For a layout variant, compare fixed generic, fixed optimized, and live switched
 execution with identical application inputs; include migration pauses and peak
 memory. A field-layout claim requires changed representation and every accessor
 updated, beyond better object placement or constant tuning.
+Measure the accessed-field cache-line footprint alongside execution time.
+Repeat the producer/consumer test on one vCPU and separate vCPUs to check
+whether tighter packing trades locality for coherence costs. Report supported
+cache/coherence counters where available; a smaller object alone establishes
+neither less memory traffic nor an end-to-end speedup.
 Report which transformations were checked, their preconditions and loop bounds,
 and any unsupported operations. Keep those diagnostics separate from stock
 admission and native-oracle execution outcomes.
@@ -796,33 +815,13 @@ sites rather than counting them as narrowed authority. This quantifies the
 granularity benefit; it is not an exploit-prevention percentage or a proof of
 semantically minimal privilege. Workload-observed writes are a coverage
 diagnostic, never the basis for denying an unobserved but valid Linux operation.
-The [write pilots](../idioms/kernel-writes.md) retain original scalar, array,
-integer-buffer and coalesced stores in checked private allocations. The
-[min/max report](../../experiments/u-imports/MINMAX-CLOSURES.md), `01dadd73`, records
-stock admission and 1,024 matched eight-update cases. The
-[NULL-write report](../../experiments/u-imports/NULL-WRITE-CLOSURES.md), `912991c3`,
-records stock admission and 1,024 matched cases for private pointer clearing.
-Clearing those pointers neither releases their pointees nor proves ownership
-transfer. The [borrowed descriptor pilot](../../experiments/u-imports/BORROW-WRITE-CLOSURES.md),
-`d05044d6`, additionally retains a real private payload pointer across unchanged
-`bpf_dynptr_init`, read-only flag setter/reader and NULL setter bodies. It reports
-canonical stock admission and **1,024 paired execution cases, zero differences**.
-The descriptor's read-only bit is source metadata; it does not restrict verifier
-write permissions. The [descriptor-copy pilot](../../experiments/u-imports/CLONE-WRITE-CLOSURES.md),
-`2bfa58d4`, preserves a borrowed pointer through unchanged source copy/query
-bodies, with canonical stock admission and another **1,024 paired cases, zero
-differences**. Neither private retention nor copying establishes ownership
-transfer, shared publication or migration-root repair.
-Source-write descriptions and private-context admission
-still do not enforce shared-object field authority or reject an otherwise
-in-bounds unauthorized store.
-The [BTF write census](../../experiments/m2-busybox-set/PARTITION.md), committed
-in `c740d21a`, maps **17,218/65,590** recognized IR write sites to declared
-members; **818 members** have writers in multiple source groups. Those are
-declaration-level facts across possible object instances, not shared-object
-ownership, enforced permissions, or complete migration roots. Unresolved writes
-prevent using this partial census to claim complete authority discovery; a
-nominal BTF type recovered through a pointer load grants no bounds or lifetime.
+The [write pilots](../idioms/kernel-writes.md) establish selected original
+stores in checked private fixtures; descriptor read-only bits remain source
+metadata, not enforced verifier permissions. They do not establish shared-object
+field authority, ownership transfer or migration-root repair. The partial
+[BTF write census](../../experiments/m2-busybox-set/PARTITION.md) maps declared
+members, not object ownership; unresolved writes prevent complete authority
+claims. A nominal type alone grants no bounds or lifetime.
 Keep both fields inside the same live object and component: ordinary object
 bounds and component isolation should admit the valid comparison access, while
 the selected function's fixed field authority should reject it. Separate this
@@ -1531,56 +1530,30 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`40b30709`, reports **40/21,462 configured-image functions confirmed
+`9fb7ac8b`, reports **40/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
-The counter, record-cursor, NULL-write and borrowed/copied-descriptor additions concern
-checked private allocations, not live-object ownership, concurrent publication
-or reclamation.
-Some smaller cursor/validator contexts have explicit retained stock rejections; success in
-one caller context does not admit every use of that source function.
-The eight additions since the 32-function report are two pipe-limit predicates,
-three inode byte-accounting functions and three VMA predicates/callees. Their
-recorded contexts cover private sequential globals, private integer accounting,
-and absent/readonly files with NULL mapping and no callback invocation,
-respectively. They do not establish live pipe accounting, inode locking or
-writeback, general union handling, or callback rebinding. The committed join
-still reports zero complete subsystem admissions and zero switching proofs.
-The report uses matching saved raw BTF/IR and
-the recorded ELF denominator because the persistent `vmlinux` was replaced;
-it does not infer a fresh matching-image census from that replaced file.
-This scoped admission does not establish arbitrary caller contexts, subsystem
-switching, or all-eBPF BusyBox execution. The committed
-[candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
-pipes: **3,066 names** including supplementary assembly dependencies
-(**3,060** in its original static callback envelope), the smallest measured
-construction/lifecycle candidate envelope. Tmpfs file operations originally had **2,630**,
-but exclude filesystem construction/lifecycle. These are source inventories,
-not exact complete closures or admission results. Resolve indirect targets,
-unavailable bodies, and accessor dependencies before selecting the milestone;
-fixtures must construct objects through the admitted closure's own exports.
-The expanded pipe envelope has **145 unavailable bodies, 423 functions with
-indirect calls and 1,343 assembly-bearing bodies**; these obligations overlap.
-Scoped leaf admissions do not discharge these
-dependencies or establish the leaves in a pipe caller context.
-The [entry-frontier analysis](../../experiments/m2-busybox-set/MILESTONE.md),
-committed in `e66d9fc7`, maps the original unavailable-body/indirect-call
-frontier for **33 selected pipe entries**.
-Small leaf frontiers are useful pilots, not substitutes for construction,
-I/O, wait, poll and release paths. Its referenced-table edges are conservative
-possibilities, not observed calls; barrier counts are neither verifier verdicts
-nor predicted admissions from fixing one helper.
-The [indirect-target census](../../experiments/m2-busybox-set/CALL-TARGETS.md),
-`11b75efa`, resolves all alternatives at **four PHI/select call sites**, with
-**3,464 sites still unresolved and zero newly closed configured-image roots**.
-It measures immutable target flows; mutable ops tables and runtime registrations
-remain open. A known target set is a dependency inventory, not admission or proof
-of the call's context, authority or version binding.
-The [assembly census](../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md),
-`d83fb059`, records **2,150 named-transfer sites in 1,515 bodies**. It adds six
-names to the pipe envelope, without lifting assembly or admitting new code.
-Operand templates, partial parsing and encoded data remain open; seeing a named
-assembly target does not establish a complete call closure or KOperation proof.
+These private contexts do not establish arbitrary callers, live-object ownership,
+concurrent publication or all-eBPF BusyBox execution. The same report records
+**zero complete subsystem admissions and zero switching proofs**. Its host-only
+bounded event model covers parked arrivals, partial rebinding, abort and reverse
+publication while assuming quiescence, typed continuations and stable parking
+storage; it adds no admitted functions or KVM switching result.
+The report uses saved matching BTF/IR and the recorded ELF denominator after
+the persistent `vmlinux` was replaced; it is not a fresh matching-image census.
+
+The [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
+pipes: **3,066 names** including supplementary assembly dependencies, the
+smallest measured construction/lifecycle envelope. This includes **145 unavailable
+bodies, 423 functions with indirect calls and 1,343 assembly-bearing bodies**;
+these obligations overlap. The inventory is not an exact admitted closure.
+Scoped leaf admissions do not establish those leaves in pipe caller contexts.
+Resolve unavailable bodies, indirect targets, assembly and layout users before
+claiming complete admission; fixtures construct objects through admitted exports.
+The [indirect-target](../../experiments/m2-busybox-set/CALL-TARGETS.md) and
+[assembly](../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md) reports retain the
+unresolved obligations. A known target is a dependency fact, not proof of its
+context, authority or version binding.
 
 For each executed experiment preserve real KVM output under `results/<run>/`,
 compiler/verifier identities, raw rejections, source revisions, and the full
