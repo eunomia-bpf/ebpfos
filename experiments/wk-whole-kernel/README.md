@@ -29,6 +29,7 @@ the 20,965 denominator. The original M2 census supplies idiom candidates;
 they are observations, not claims that a failure has that cause.
 
 The stock load interface requires callee bodies, not just BTF prototypes.
+Closed leaves with no unresolved ELF symbols use their compiled unit directly.
 For closed compiled graphs the existing component linker assembles actual
 source bodies and shared data before loading. It keeps helpers static when
 their effects require caller context. Open graphs receive a real single-unit
@@ -60,6 +61,8 @@ before subsequent passes. A canonical leaf load unit shrank from 53 MB to
 165 KB; reachable signature and object types remain. Canonical KVM controls
 still admit the guarded object access and pure void export, and reject the
 out-of-bounds access and unresolved callee (`results/wk-compact-dce-controls-20261007/`).
+The direct-leaf path passes the same controls through the complete batch
+compiler pipeline (`results/wk-standalone-controls-20261007/`).
 `--resume results/wk-<UTC>` recovers an interrupted load-preparation phase using
 that run's completed compilation outputs and plugins, rebuilding only the
 measurement driver. It preserves the interrupted outputs compressed. Subsequent

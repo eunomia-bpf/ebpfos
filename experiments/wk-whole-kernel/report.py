@@ -83,7 +83,11 @@ def complete_functions(rows, graph):
 def cause(row):
     stage = row['compiler_stage'] if not row['compiled'] else row.get('verifier_class', row['verification'])
     text = row.get('compiler_message', '') if not row['compiled'] else row.get('verifier_message', '')
-    if 'Cannot select' in text: text = 'Cannot select '+text.split(' = ', 1)[-1].split(' ', 1)[0]
+    if 'variadic functions are not supported' in text: text = 'unsupported variadic function ABI'
+    elif "allocate output register for constraint" in text:
+        match = re.search(r"constraint '([^']+)'", text)
+        text = 'unsupported assembly register constraint '+(match[1] if match else '')
+    elif 'Cannot select' in text: text = 'Cannot select '+text.split(' = ', 1)[-1].split(' ', 1)[0]
     elif 'inline asm' in text.lower() or 'inline assembly' in text.lower(): text = 'unsupported inline assembly'
     elif stage in {'uncompiled_callee', 'unavailable_body', 'unresolved_indirect_call'}: text = ''
     else:
@@ -94,6 +98,8 @@ def cause(row):
 
 
 def owner(cause, candidates):
+    if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
+    if 'ABI' in cause: return 'V'
     if any(s in cause for s in ['assembly', 'inline asm', 'inline assembly', 'Cannot select', 'instruction']): return 'P'
     if any(s in cause for s in ['callee', 'body', 'indirect', 'symbol', 'call_structure', 'component_link']): return 'SC'
     if any(s in cause for s in ['ownership', 'lock_state', 'loop_bound', 'stack', 'verifier_limit']): return 'U'

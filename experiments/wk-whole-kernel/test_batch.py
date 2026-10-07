@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Observed batch hazards: closure propagation, diagnostic attribution, extraction."""
 import argparse
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -9,12 +10,20 @@ import io
 import tarfile
 import tempfile
 import unittest
-from report import complete_functions, recover_auxiliary, refresh_failure_diagnostics
+from report import complete_functions, recover_auxiliary, refresh_failure_diagnostics, cause, owner
 from run import verifier_failure, classify
 import run
 
 
 class Results(unittest.TestCase):
+    def test_compiler_families_do_not_split_on_function_names(self):
+        row = dict(compiled=False, compiler_stage='codegen',
+            compiler_message="error: couldn't allocate output register for constraint '{@cce}' at line 2149787862")
+        self.assertEqual(cause(row),'codegen: unsupported assembly register constraint {@cce}')
+        self.assertEqual(owner(cause(row),['loop']),'P')
+        row['compiler_message'] = 'error: in function verbose void (ptr, ptr, ...): variadic functions are not supported'
+        self.assertEqual(cause(row),'codegen: unsupported variadic function ABI')
+
     def test_auxiliary_callee_is_in_the_conjunction(self):
         graph = {'source':dict(id='0', function='source',callees='generated',indirect='0'),
                  'generated':dict(id='1',function='generated',callees='',indirect='0')}
@@ -106,15 +115,17 @@ __attribute__((noinline)) void wk_empty(void) { }
 ''')
     subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',source,'-o',work/'source.bc'],check=True)
     subprocess.run([build/'units','--input',work/'source.bc','--out',work/'units'],check=True,stdout=subprocess.DEVNULL)
+    rows = {}
     for index, name in enumerate(['wk_good','wk_bad','wk_open','wk_empty']):
         folder = work/str(index); folder.mkdir(exist_ok=True)
-        subprocess.run([build/'driver','--input',work/'units'/f'{index}.bc','--entry',name,
-            '--btf',run.CANONICAL/'vmlinux.btf','--out',folder/'driver.bc'],check=True)
-        subprocess.run(['opt-18','-load-pass-plugin='+str(build/'assembly.so'),
-            '-load-pass-plugin='+str(build/'abi.so'),'-passes=p-x86-lower,default<O2>,ebpfos-abi-debug,verify',
-            folder/'driver.bc','-o',folder/'final.bc'],check=True,stdout=subprocess.DEVNULL,env=run.environment())
-        subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',folder/'final.bc','-o',folder/'test.o'],check=True)
-        run.packed(out/'load-objects'/f'{index}.o.gz',(folder/'test.o').read_bytes())
+        stage, text, obj = run.lower(build,work/'units'/f'{index}.bc',folder,out/'compile'/str(index))
+        assert obj, (name,stage,text)
+        run.packed(out/'objects'/f'{index}.o.gz',obj.read_bytes())
+        run.packed(out/'units'/f'{index}.bc.gz',(folder/'types.bc').read_bytes())
+        rows[index] = dict(id=index,function=name,compiled=True,admitted=False)
+    inventory = list(csv.DictReader((work/'units/functions-0.tsv').open(),delimiter='\t'))
+    indices = run.assemble_all(build,out,work/'source.bc',inventory,rows,4)
+    assert sorted(indices) == [0,1,2,3], rows
     measured = run.guest(build,out,[0,1,2,3],999,4)
     assert measured[0]['rc'] == 0 and measured[0]['global_functions'] > 1, measured[0]
     assert measured[1]['rc'] != 0 and 'invalid' in measured[1]['verifier_log'], measured[1]

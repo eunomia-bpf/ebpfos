@@ -245,10 +245,19 @@ def assemble_all(build, run, prepared, inventory, rows, jobs):
         folder = out/str(index); folder.mkdir(exist_ok=True)
         logs = run/'link'/str(index)
         memberfile = folder/'members'; memberfile.write_text('\n'.join(sorted(members))+'\n')
-        if row.get('closure_blocker'):
-            # Try the real unit as emitted, with ordinary unresolved symbols.
-            # Libbpf's actual link rejection is measured in KVM, never relabeled
-            # as a stock-verifier rejection or replaced by a generated callee.
+        standalone = bool(row.get('closure_blocker'))
+        if not standalone and len(members) == 1:
+            # A closed leaf with no undefined ELF symbols already contains
+            # every source dependency. Reuse this run's independently compiled
+            # unit; no whole-image parse or repeat lowering is necessary.
+            unit_object = folder/'unit.o'
+            unit_object.write_bytes(gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes()))
+            standalone = not subprocess.check_output(['llvm-nm-18', '--undefined-only', unit_object], text=True).strip()
+        if standalone:
+            # Use the real compiled leaf, or retain ordinary unresolved symbols
+            # for open graphs. Libbpf's actual link rejection is measured in
+            # KVM, never relabeled as a stock-verifier rejection or replaced by
+            # a generated callee.
             (folder/'source.bc').write_bytes(gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes()))
             rc, text = 0, ''
         else:
@@ -262,7 +271,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs):
         if rc:
             row.update(verification='link_failure', verifier_class='component_link', verifier_message=message(text))
         else:
-            if row.get('closure_blocker'):
+            if standalone:
                 obj = folder/'program.o'
                 rc, text = invoke(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', folder/'driver.bc', '-o', obj], logs/'codegen.gz')
                 stage = 'codegen'
