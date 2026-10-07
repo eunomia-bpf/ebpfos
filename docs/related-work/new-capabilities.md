@@ -255,6 +255,25 @@ Include allocation/free sites,
 cache sizes, alignment, constructors and usercopy regions in the layout dependency set.
 Internal export/signature changes need coordinated caller/ops-table updates or rejection;
 BTF prototype matching supplies no semantic adapter. Preserve application-visible ABIs.
+Include accessors outside compiled kernel C. io_uring exposes mmap-backed SQ/CQ
+storage and setup-time offsets that userspace retains; applications publish/consume
+entries through shared-memory ordering. SQPOLL can service submissions without a
+submission syscall while active, with a syscall needed to wake an idle thread
+([liburing interface](https://man7.org/linux/man-pages/man7/io_uring.7.html),
+[SQPOLL lifecycle](https://man7.org/linux/man-pages/man7/io_uring_sqpoll.7.html),
+[Linux 6.12 UAPI offsets](https://raw.githubusercontent.com/torvalds/linux/v6.12/include/uapi/linux/io_uring.h)).
+Consequently, closing syscall entries does not freeze that memory, and rebuilding
+all kernel accessors does not rebuild the application's cached accesses. Preserve
+existing mappings' observable representation, offsets and protocol while evolving
+private implementation state; an incompatible public relayout requires an explicit
+application-cooperation/versioned-interface contract. It cannot substantiate the
+unchanged-application claim. Stable-source migration premises must exclude external
+writers or cover their allowed concurrent mutations. These are inferences from the
+interface, not a proposal for a new runtime interposition mechanism.
+Mappings survive descriptor close and retain their attributes across `fork`
+([mmap contract](https://man7.org/linux/man-pages/man2/mmap.2.html)); therefore a
+descriptor/task census alone cannot establish mapped backing retirement. This
+memory-lifetime fact does not guarantee service continuation after an io_uring close.
 Slab frees use the originating cache; constructors run at page population, not each reuse
 ([Linux 6.12 memory API, 2024](https://docs.kernel.org/6.12/core-api/mm-api.html)).
 `SLAB_TYPESAFE_BY_RCU` protects backing pages while allowing immediate object reuse:
@@ -342,6 +361,9 @@ Report failed-attempt preparation, cleanup latency, retained storage and subsequ
 old-version progress as well as successful pauses. Linux's callback contract gives
 no numeric bound on compensation or state restoration; fast failure detection alone
 does not establish fast service recovery.
+For externally mapped interfaces, separately charge any representation adapter,
+copying or supported coordination needed to preserve the public protocol. The cited
+io_uring contracts provide no live-migration overhead or pause bound.
 BullFrog's PostgreSQL 11/TPC-C table split migrated **1.5 million customer records**:
 the eager comparator blocked affected requests for **about 80 s**, while lazy migration
 maintained throughput at **450 transactions/s** using spare capacity. At the maximum
@@ -436,6 +458,22 @@ retained buffers and every affected view against native file/pipe bytes/permissi
 future initialization or task-view switching alone does not establish remediation.
 Pre-fix rejection is prevention; prior read-only file corruption needs separate recovery
 ([discoverer's report, 2022](https://dirtypipe.cm4all.com/)).
+The first pipe descriptor/wait-queue experiment does not establish mmap-compatible
+replacement. After admitting the io_uring/MM/SQPOLL closure, add a separate interface
+test: retain setup-time mappings and cached offsets, exchange ordinary NOP requests
+with unique `user_data` values, and replace private implementation code/state while
+preserving the ring format. Compare results and one completion per ordinary NOP with
+the separate native oracle; do not require completion order
+([request/completion contract](https://man7.org/linux/man-pages/man7/io_uring.7.html)).
+Cover active polling and idle/wakeup phases, and continue publishing submissions
+while affected kernel execution is parked, respecting ring capacity. Accepted work
+and userspace-consumed completions must survive publication and pre-commit abort;
+the updater cannot infer a stable ring from absence of syscall frames. Where the
+admitted process/MM closure supports it, retain a fork-inherited mapping with one
+coordinated producer/consumer and test backing lifetime after descriptor close,
+without assuming the closed ring continues processing. Reject an incompatible
+public-ring layout before publication. This later test establishes preservation
+of an existing shared ABI; it does not demonstrate transparent relayout of that ABI.
 
 ## 2. Specialize kernel paths and data for one application
 
@@ -525,6 +563,10 @@ semantics, including faulting paths
 ([Linux 6.12 uaccess source](https://raw.githubusercontent.com/torvalds/linux/v6.12/include/linux/uaccess.h)).
 Retain generic accesses when an application constant has no sufficient validity
 argument; neither profiles nor stock memory-safety admission supply that argument.
+Apply §1's external-accessor boundary to relayout: a view-private kernel object can
+still expose shared memory to native application code. Keep that public representation
+compatible and specialize supported private fields/accessors behind it; view binding
+does not turn mapped ring contents into immutable application constants.
 For example, packet
 mode is not fixed by pipe creation: Linux permits changing `O_DIRECT` with `fcntl`
 since 4.5. Packet reads with undersized buffers discard the unread remainder
@@ -972,6 +1014,9 @@ Static BPF calls carry caller argument register states, so a call boundary alone
 not narrow field authority ([Linux 6.12 verifier source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/verifier.c)).
 Separate direct-store authority from permitted delegation through exports;
 neither establishes instance isolation or permitted-value correctness.
+The policy limits writes by compiled kernel functions. It does not revoke userspace's
+legal writes to an mmap-shared interface; §1's public ring protocol and §2's constant
+validity obligations still apply. Field confinement alone cannot freeze those inputs.
 Define “least” relative to the fixed original source's field policy, not the minimal
 authority required for a legitimate purpose. A conservative may-write analysis can
 over-approximate reachable writes; a source-written field can already contain an
