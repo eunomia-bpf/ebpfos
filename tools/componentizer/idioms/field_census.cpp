@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Read-only source write inventory. BTF names fields; it grants no authority.
+// Read-only source access inventory. BTF names fields; it grants no authority.
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -12,9 +12,10 @@
 #include <map>
 #include <optional>
 #include <set>
+#include <vector>
 using namespace llvm;
 
-struct Field { unsigned record, member; std::string name; };
+struct Field { unsigned record, member; std::string name; std::vector<unsigned> layouts; };
 class SourceTypes {
   btf *types;
   std::map<std::pair<unsigned,std::string>,std::vector<unsigned>> names;
@@ -34,6 +35,9 @@ public:
     return id;
   }
   const btf_type *type(unsigned id) const { return btf__type_by_id(types,strip(id)); }
+  std::string recordName(unsigned id) const {
+    return "struct "+std::string(btf__name_by_offset(types,type(id)->name_off));
+  }
   unsigned unique(unsigned kind,StringRef name) const {
     auto found=names.find({kind,name.str()});
     return found!=names.end() && found->second.size()==1 ? found->second.front() : 0;
@@ -77,13 +81,58 @@ public:
       if (size<=0 || offset<start || offset-start>=uint64_t(size) || bytes>uint64_t(size)-(offset-start)) continue;
       auto *nested=type(member.type);
       if (!nested) continue;
-      if (btf_is_struct(nested) || btf_is_array(nested)) return field(member.type,offset-start,bytes,depth+1);
+      if (btf_is_struct(nested) || btf_is_array(nested)) {
+        auto found=field(member.type,offset-start,bytes,depth+1);
+        if (found) found->layouts.push_back(id);
+        return found;
+      }
       if (btf_is_union(nested) || offset!=start || bytes!=uint64_t(size)) return {};
       std::string name=btf__name_by_offset(types,record->name_off);
-      return Field{id,index,"struct "+name+"."+btf__name_by_offset(types,member.name_off)};
+      return Field{id,index,"struct "+name+"."+btf__name_by_offset(types,member.name_off),{id}};
     }
     return {};
   }
+};
+
+struct Accesses {
+  uint64_t sites=0, mapped=0, stack=0;
+  std::map<std::string,Field> fields;
+  std::set<unsigned> layouts;
+  std::map<std::string,unsigned> reasons;
+  void record(Value *pointer,std::optional<uint64_t> bytes,const DataLayout &layout,
+              const SourceTypes &source,const btf_type *signature) {
+    ++sites;
+    if (isa<AllocaInst>(getUnderlyingObject(pointer))) { ++stack; return; }
+    if (!bytes || !*bytes) { ++reasons["unknown_or_empty_extent"]; return; }
+    int64_t offset=0;
+    auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout)->stripPointerCastsAndAliases();
+    unsigned object=source.object(base,signature);
+    if (!object) { ++reasons["no_unique_btf_root_or_constant_offset"]; return; }
+    auto found=offset>=0 ? source.field(object,offset,*bytes) : std::nullopt;
+    if (!found) { ++reasons["no_exact_field_span_or_union"]; return; }
+    fields[std::to_string(found->record)+":"+std::to_string(found->member)]=*found;
+    layouts.insert(found->layouts.begin(),found->layouts.end());
+    ++mapped;
+  }
+  json::Array declarations() const {
+    json::Array result;
+    for (const auto &[key,field]:fields)
+      result.push_back(json::Object{{"identity",key},{"name",field.name},
+        {"btf_record",field.record},{"member_index",field.member}});
+    return result;
+  }
+  json::Array layoutNames(const SourceTypes &source) const {
+    json::Array result;
+    for (unsigned id:layouts)
+      result.push_back(json::Object{{"btf_record",id},{"name",source.recordName(id)}});
+    return result;
+  }
+  json::Object unresolved() const {
+    json::Object result;
+    for (const auto &[reason,count]:reasons) result[reason]=count;
+    return result;
+  }
+  void add(const Accesses &other) { sites+=other.sites; mapped+=other.mapped; stack+=other.stack; }
 };
 
 int main(int argc,char **argv) {
@@ -96,63 +145,57 @@ int main(int argc,char **argv) {
   SourceTypes source(btf);
   const DataLayout &layout=module->getDataLayout();
   json::Array functions;
-  uint64_t total=0,mapped=0,stack=0,unknown=0;
+  Accesses totalWrites,totalReads;
   for (Function &function:*module) {
     if (function.isDeclaration()) continue;
     const auto *signature=source.signature(function);
-    std::map<std::string,Field> fields;
-    std::map<std::string,unsigned> reasons;
-    unsigned sites=0,known=0,privateStack=0;
+    Accesses writes,reads;
     for (Instruction &instruction:instructions(function)) {
       Value *destination=nullptr;
+      Value *origin=nullptr;
       Type *valueType=nullptr;
       std::optional<uint64_t> bytes;
-      if (auto *store=dyn_cast<StoreInst>(&instruction)) {
+      if (auto *load=dyn_cast<LoadInst>(&instruction)) {
+        origin=load->getPointerOperand(); valueType=load->getType();
+      } else if (auto *store=dyn_cast<StoreInst>(&instruction)) {
         destination=store->getPointerOperand(); valueType=store->getValueOperand()->getType();
       } else if (auto *atomic=dyn_cast<AtomicRMWInst>(&instruction)) {
         destination=atomic->getPointerOperand(); valueType=atomic->getValOperand()->getType();
+        origin=destination;
       } else if (auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
         destination=atomic->getPointerOperand(); valueType=atomic->getNewValOperand()->getType();
+        origin=destination;
       } else if (auto *memory=dyn_cast<MemIntrinsic>(&instruction)) {
         destination=memory->getDest();
+        if (auto *transfer=dyn_cast<MemTransferInst>(memory)) origin=transfer->getSource();
         if (auto *length=dyn_cast<ConstantInt>(memory->getLength()); length && length->getValue().getActiveBits()<=64)
           bytes=length->getZExtValue();
       }
-      if (!destination) continue;
-      ++sites;
-      if (isa<AllocaInst>(getUnderlyingObject(destination))) { ++privateStack; continue; }
       if (valueType) {
         auto size=layout.getTypeStoreSize(valueType);
         if (!size.isScalable()) bytes=size.getFixedValue();
       }
-      if (!bytes || !*bytes) { ++reasons["unknown_or_empty_extent"]; continue; }
-      int64_t offset=0;
-      auto *base=GetPointerBaseWithConstantOffset(destination,offset,layout);
-      base=base->stripPointerCastsAndAliases();
-      unsigned object=source.object(base,signature);
-      if (!object) { ++reasons["no_unique_btf_root_or_constant_offset"]; continue; }
-      auto found=offset>=0 ? source.field(object,offset,*bytes) : std::nullopt;
-      if (!found) { ++reasons["no_exact_field_span_or_union"]; continue; }
-      fields[std::to_string(found->record)+":"+std::to_string(found->member)]=*found;
-      ++known;
+      if (destination) writes.record(destination,bytes,layout,source,signature);
+      if (origin) reads.record(origin,bytes,layout,source,signature);
     }
-    json::Array declarations;
-    for (const auto &[key,field]:fields)
-      declarations.push_back(json::Object{{"identity",key},{"name",field.name},
-        {"btf_record",field.record},{"member_index",field.member}});
-    json::Object unresolved;
-    for (const auto &[reason,count]:reasons) unresolved[reason]=count;
-    functions.push_back(json::Object{{"function",function.getName()}, {"fields",std::move(declarations)},
-      {"write_sites",sites},{"mapped_sites",known},{"stack_sites",privateStack},
-      {"unresolved",std::move(unresolved)}});
-    total+=sites; mapped+=known; stack+=privateStack; unknown+=sites-known-privateStack;
+    functions.push_back(json::Object{{"function",function.getName()}, {"fields",writes.declarations()},
+      {"write_sites",(int64_t)writes.sites},{"mapped_sites",(int64_t)writes.mapped},{"stack_sites",(int64_t)writes.stack},
+      {"unresolved",writes.unresolved()},{"write_layouts",writes.layoutNames(source)},
+      {"read_fields",reads.declarations()},{"read_layouts",reads.layoutNames(source)},
+      {"read_sites",(int64_t)reads.sites},{"mapped_read_sites",(int64_t)reads.mapped},
+      {"stack_read_sites",(int64_t)reads.stack},{"unresolved_reads",reads.unresolved()}});
+    totalWrites.add(writes); totalReads.add(reads);
   }
   std::error_code io;
   raw_fd_ostream output(argv[3],io);
   if (io) { errs()<<io.message(); btf__free(btf); return 1; }
-  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"functions",std::move(functions)},
-    {"write_sites",(int64_t)total},{"mapped_sites",(int64_t)mapped},{"stack_sites",(int64_t)stack},
-    {"unresolved_sites",(int64_t)unknown},
-    {"scope","Exact declared field spans through unique source-BTF function arguments and named globals; no union, bitfield, dynamic-offset or pointer-flow inference. Assembly-output writes are outside this census."}}));
+  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",2},{"functions",std::move(functions)},
+    {"write_sites",(int64_t)totalWrites.sites},{"mapped_sites",(int64_t)totalWrites.mapped},
+    {"stack_sites",(int64_t)totalWrites.stack},
+    {"unresolved_sites",(int64_t)(totalWrites.sites-totalWrites.mapped-totalWrites.stack)},
+    {"read_sites",(int64_t)totalReads.sites},{"mapped_read_sites",(int64_t)totalReads.mapped},
+    {"stack_read_sites",(int64_t)totalReads.stack},
+    {"unresolved_read_sites",(int64_t)(totalReads.sites-totalReads.mapped-totalReads.stack)},
+    {"scope","Exact declared field spans and containing layouts through unique source-BTF arguments and named globals; no union, bitfield, dynamic-offset, address-only or pointer-flow inference. Assembly accesses are outside this census; not a complete migration-user inventory."}}));
   btf__free(btf);
 }

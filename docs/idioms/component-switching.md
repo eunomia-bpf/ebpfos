@@ -15,8 +15,9 @@ calls and co-writes. It does not enlarge write authority. The function and
 its inlined source bodies own their source-written field set; the type is
 the layout-version unit. Partitioning affects locality and update size.
 [PARTITION.md](../../experiments/m2-busybox-set/PARTITION.md) gives a source-object
-baseline, its call rate, sizes and write-sharing limits. Kconfig attribution
-and exact source/BTF co-write identity remain open in that baseline.
+baseline, its call rate, sizes and access-sharing limits. Source-BTF access
+identity is now measured for a partial subset; Kconfig attribution and the
+complete layout-user inventory remain open.
 
 Let `G` be the update set. Start with the replaced functions, then include:
 
@@ -31,6 +32,17 @@ Indirect targets must be exhaustive. Address comparisons, code pointers
 stored in objects, work queues and callbacks cannot be silently omitted.
 Unknown targets or untracked state block this update, not the source program's
 ordinary execution. A component grouping never proves these obligations.
+
+The current census exposes why writer ownership alone cannot choose `G`:
+968 written member declarations have known readers in a source group with no
+known writer of that member. For `pipe_inode_info`, the resolved subset has
+24 reader functions in four groups and two writer functions in one group.
+Nested accesses also record the enclosing layouts, so moving an embedded
+member cannot omit functions accessing the containing object. These counts
+are partial access users, not a certified update set: 86,552 recognized read
+sites remain unresolved, and address-only/layout arithmetic, assembly,
+pointer-loaded targets, stack objects and escaped references are outside the
+resolved subset. No function may be excluded on the basis of those omissions.
 
 ## Verify before making the update visible
 
@@ -224,7 +236,9 @@ container/bitfield closures and U’s scalar/buffer/counter-write closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 673 member declarations written by multiple source groups,
-with 37,398 recognized IR write sites unresolved. These are declaration-level
+with 37,398 recognized IR write sites unresolved. The access census adds
+39,649 exact read spans and known users of 1,249 containing layouts; 86,552
+read sites remain unresolved. These are declaration-level
 observations across possible object instances, not all readers, exact ownership
 or a complete object/migration-root inventory. In particular, pipes have 139 unavailable bodies and 423 functions with unresolved
 indirect calls in their measured callback envelope. The retained host runtime

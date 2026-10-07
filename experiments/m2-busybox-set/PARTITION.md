@@ -95,4 +95,23 @@ The census handles stores, atomics and constant-length memory intrinsics through
 | struct timer_list.function (BTF 54787:2) | 12 | 17 |
 | struct fs_context.ops (BTF 41285:0) | 11 | 11 |
 
-Raw: `results/m2-btf-partition-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).
+## Known readers and containing layouts
+
+**39,649/133,359 recognized IR read sites map to exact BTF member spans**; 7,158 have alloca bases and 86,552 remain unresolved. The known access users cover 1,249 struct layouts, including enclosing structs for nested fields. **968 written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.
+
+Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes retain their previous classification. This is a partial access-user inventory, not the complete layout-user set required for switching: address-only uses, escaped addresses, pointer-loaded/call-result flow, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout reader/writer lists are in the raw JSON.
+
+| Milestone layout | BTF ID | Known reader / writer functions | Reader / writer source groups |
+| --- | ---: | ---: | ---: |
+| struct file | 40520 | 296 / 50 | 53 / 22 |
+| struct file | 40521 | 83 / 19 | 23 / 11 |
+| struct inode | 43313 | 88 / 12 | 12 / 4 |
+| struct inode | 43314 | 174 / 55 | 38 / 16 |
+| struct pipe_buffer | 48807 | 13 / 5 | 3 / 2 |
+| struct pipe_inode_info | 48815 | 24 / 2 | 4 / 1 |
+| struct super_block | 53907 | 15 / 8 | 6 / 6 |
+| struct super_block | 53908 | 50 / 24 | 14 / 8 |
+| struct tty_ldisc | 57184 | 3 / 0 | 2 / 0 |
+| struct tty_struct | 57279 | 156 / 46 | 14 / 11 |
+
+Raw: `results/m2-layout-readers-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).

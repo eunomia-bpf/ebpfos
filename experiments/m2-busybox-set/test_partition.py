@@ -27,6 +27,22 @@ def run(functions,edges):
 
 
 class Partition(unittest.TestCase):
+    def test_read_only_layout_users_are_not_lost_from_writer_groups(self):
+        layout={'btf_record':10,'name':'struct alpha'}
+        field={'identity':'10:1','name':'alpha.a','btf_record':10,'member_index':1}
+        census={'functions':[{'function':'writer','fields':[field],'write_layouts':[layout]},
+                             {'function':'reader','fields':[],'read_fields':[field],'read_layouts':[layout]}],
+                'read_sites':2,'mapped_read_sites':1,'stack_read_sites':0,'unresolved_read_sites':1}
+        groups=[{'id':'x','functions':['writer']},{'id':'y','functions':['reader']}]
+        result=check.layout_users(census,groups)
+        row=result['layouts'][0]
+        self.assertEqual(row['readers'],['reader'])
+        self.assertEqual(row['writers'],['writer'])
+        self.assertEqual(row['reader_components'],['y'])
+        self.assertEqual(row['writer_components'],['x'])
+        self.assertEqual(result['fields'][0]['reader_components'],['y'])
+        self.assertEqual(result['unresolved_read_sites'],1)
+
     def test_btf_identity_separates_folded_types_and_keeps_cowrites(self):
         a={'identity':'10:1','name':'alpha.a','btf_record':10,'member_index':1}
         b={'identity':'20:1','name':'beta.b','btf_record':20,'member_index':1}

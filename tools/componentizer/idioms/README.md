@@ -107,3 +107,12 @@ groups. Different object instances may have different owners. This is neither
 a same-object conflict measurement nor proof of exclusive field ownership,
 complete migration roots or all layout users. The current grouping heuristic
 uses observed calls alone; exact Kconfig attribution remains open.
+
+Schema2 also records loads, atomic read-modify-write/compare-and-exchange
+reads and memory-transfer sources, with the same conservative source roots.
+`read_fields` separates them from destination writes. `read_layouts` and
+`write_layouts` include both declaring and enclosing struct IDs for resolved
+nested accesses; they do not merge different BTF IDs by name. The partition
+report retains the known reader/writer function and group lists.
+Address-only uses and unresolved accesses are outside this subset. It cannot
+certify the complete reader/layout/escape set required for migration or drain.

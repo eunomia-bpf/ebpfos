@@ -2,6 +2,7 @@
 struct alpha { int first, alpha; };
 struct beta { int first, beta; };
 struct outer { struct alpha nested; };
+struct link { struct alpha *target; };
 union alternatives { int integer; void *pointer; };
 struct bits { unsigned flag:1; };
 struct alpha shared;
@@ -15,3 +16,11 @@ void union_writer(union alternatives *p) { p->integer=1; }
 void bit_writer(struct bits *p) { p->flag=1; }
 void mismatch_writer(struct alpha *p, struct beta *q) { p->alpha=q->beta; }
 void atomic_writer(struct alpha *p) { __sync_fetch_and_add(&p->alpha,1); }
+int alpha_reader(struct alpha *p) { return p->alpha; }
+int beta_reader(struct beta *p) { return p->beta; }
+int nested_reader(struct outer *p) { return p->nested.alpha; }
+int global_reader(void) { return shared.alpha; }
+int linked_reader(struct link *p) { return p->target->alpha; }
+int dynamic_reader(struct alpha *p, long index) { return p[index].alpha; }
+int bit_reader(struct bits *p) { return p->flag; }
+void field_copy(struct alpha *p,struct beta *q) { __builtin_memcpy(&p->alpha,&q->beta,4); }

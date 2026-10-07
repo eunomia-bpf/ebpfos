@@ -52,6 +52,37 @@ def field_writers(census,components):
             **{key:census[key] for key in ['write_sites','mapped_sites','stack_sites','unresolved_sites','scope']}}
 
 
+def layout_users(census,components):
+    """Known access users only; unknown accesses prevent a complete migration set."""
+    owners={name:component['id'] for component in components for name in component['functions']}
+    users={}; declarations={}; readers=defaultdict(set); writers=defaultdict(set)
+    for function in census['functions']:
+        name=function['function']
+        if name not in owners:continue
+        for mode,key in [('readers','read_layouts'),('writers','write_layouts')]:
+            for layout in function.get(key,[]):
+                record=layout['btf_record']
+                users.setdefault(record,{'btf_record':record,'name':layout['name'],
+                                         'readers':set(),'writers':set()})[mode].add(name)
+        for field in function.get('read_fields',[]):
+            declarations[field['identity']]=field; readers[field['identity']].add(name)
+        for field in function['fields']:
+            declarations[field['identity']]=field; writers[field['identity']].add(name)
+    layouts=[]
+    for record,row in sorted(users.items()):
+        reads=sorted({owners[name] for name in row['readers']})
+        writes=sorted({owners[name] for name in row['writers']})
+        layouts.append({**row,'readers':sorted(row['readers']),'writers':sorted(row['writers']),
+                        'reader_components':reads,'writer_components':writes})
+    fields=[]
+    for key,field in sorted(declarations.items()):
+        fields.append({**field,'readers':sorted(readers[key]),'writers':sorted(writers[key]),
+            'reader_components':sorted({owners[name] for name in readers[key]}),
+            'writer_components':sorted({owners[name] for name in writers[key]})})
+    return {'layouts':layouts,'fields':fields,
+            **{key:census[key] for key in ['read_sites','mapped_read_sites','stack_read_sites','unresolved_read_sites']}}
+
+
 def markdown(data, manifest, raw):
     base, final = data['initial'], data['refined']
     lengths = sorted(len(c['functions']) for c in final['components'])
@@ -88,6 +119,20 @@ def markdown(data, manifest, raw):
             '| --- | ---: | ---: |']
         for row in sorted(fields['shared_fields'],key=lambda r:(-len(r['components']),r['identity']))[:20]:
             lines.append(f"| {row['name']} (BTF {row['identity']}) | {len(row['components'])} | {len(row['functions'])} |")
+    if 'btf_layout_users' in data:
+        users=data['btf_layout_users']
+        crossing=[row for row in users['fields'] if row['writers'] and
+                  set(row['reader_components'])-set(row['writer_components'])]
+        lines += ['', '## Known readers and containing layouts', '',
+            f"**{users['mapped_read_sites']:,}/{users['read_sites']:,} recognized IR read sites map to exact BTF member spans**; {users['stack_read_sites']:,} have alloca bases and {users['unresolved_read_sites']:,} remain unresolved. The known access users cover {len(users['layouts']):,} struct layouts, including enclosing structs for nested fields. **{len(crossing):,} written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.", '',
+            'Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes retain their previous classification. This is a partial access-user inventory, not the complete layout-user set required for switching: address-only uses, escaped addresses, pointer-loaded/call-result flow, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout reader/writer lists are in the raw JSON.', '',
+            '| Milestone layout | BTF ID | Known reader / writer functions | Reader / writer source groups |',
+            '| --- | ---: | ---: | ---: |']
+        candidates={'struct pipe_inode_info','struct pipe_buffer','struct inode','struct file',
+                    'struct super_block','struct shmem_inode_info','struct tty_struct','struct tty_ldisc'}
+        for row in users['layouts']:
+            if row['name'] in candidates:
+                lines.append(f"| {row['name']} | {row['btf_record']} | {len(row['readers'])} / {len(row['writers'])} | {len(row['reader_components'])} / {len(row['writer_components'])} |")
     lines += ['', f"Raw: `results/{raw.name}.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).", '']
     return '\n'.join(lines)
 
@@ -125,7 +170,10 @@ def main():
     data=json.loads((raw/'partition.json').read_text())
     data['trace_parse_failures']=len(malformed)
     data['trace_events']=sum(counts.values())
-    data['btf_fields']=field_writers(json.loads((raw/'fields.json').read_text()),data['refined']['components'])
+    census=json.loads((raw/'fields.json').read_text())
+    data['btf_fields']=field_writers(census,data['refined']['components'])
+    if 'read_sites' in census:
+        data['btf_layout_users']=layout_users(census,data['refined']['components'])
     (raw/'canonical.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (raw/'partition.json').write_text(json.dumps(data,indent=2)+'\n')
     report=markdown(data,manifest,raw)

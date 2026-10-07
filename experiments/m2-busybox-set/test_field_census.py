@@ -43,8 +43,35 @@ class Fields(unittest.TestCase):
 
     def test_stack_and_site_accounting_are_explicit(self):
         self.assertEqual(self.functions['stack_only']['stack_sites'],1)
+        self.assertEqual(self.functions['stack_only']['stack_read_sites'],1)
         self.assertEqual(self.data['write_sites'],self.data['mapped_sites']+
                          self.data['stack_sites']+self.data['unresolved_sites'])
+        self.assertEqual(self.data['read_sites'],self.data['mapped_read_sites']+
+                         self.data['stack_read_sites']+self.data['unresolved_read_sites'])
+
+    def test_reader_types_and_nested_containing_layouts_are_preserved(self):
+        a=self.functions['alpha_writer']['fields'][0]
+        self.assertEqual(self.functions['beta_reader']['read_fields'],self.functions['beta_writer']['fields'])
+        for name in ['alpha_reader','nested_reader','global_reader','atomic_writer']:
+            self.assertEqual(self.functions[name]['read_fields'],[a])
+        self.assertEqual({x['name'] for x in self.functions['nested_reader']['read_layouts']},
+                         {'struct outer','struct alpha'})
+        self.assertEqual(self.functions['alpha_reader']['fields'],[])
+
+    def test_memory_transfer_distinguishes_source_reads_and_destination_writes(self):
+        copy=self.functions['field_copy']
+        self.assertEqual(copy['fields'],self.functions['alpha_writer']['fields'])
+        self.assertEqual(copy['read_fields'],self.functions['beta_writer']['fields'])
+
+    def test_pointer_loaded_targets_dynamic_offsets_and_bitfields_remain_unknown(self):
+        linked=self.functions['linked_reader']
+        self.assertEqual(linked['read_sites'],2)
+        self.assertEqual(linked['mapped_read_sites'],1)
+        self.assertEqual(sum(linked['unresolved_reads'].values()),1)
+        self.assertEqual({x['name'] for x in linked['read_layouts']},{'struct link'})
+        for name in ['dynamic_reader','bit_reader']:
+            self.assertEqual(self.functions[name]['read_fields'],[])
+            self.assertEqual(sum(self.functions[name]['unresolved_reads'].values()),1)
 
     def test_original_ir_unchanged(self): self.assertEqual(self.before,self.ir.read_bytes())
 

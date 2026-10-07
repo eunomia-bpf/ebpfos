@@ -44,5 +44,49 @@ define void @stack_only() {
   %p = alloca %folded
   %field = getelementptr %folded, ptr %p, i64 0, i32 1
   store i32 1, ptr %field
+  %read = load i32, ptr %field
+  ret void
+}
+define i32 @alpha_reader(ptr %p) {
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @beta_reader(ptr %p) {
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @nested_reader(ptr %p) {
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @global_reader() {
+  %field = getelementptr %folded, ptr @shared, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @linked_reader(ptr %p) {
+  %target = load ptr, ptr %p
+  %field = getelementptr %folded, ptr %target, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @dynamic_reader(ptr %p, i64 %index) {
+  %field = getelementptr %folded, ptr %p, i64 %index, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @bit_reader(ptr %p) {
+  %storage = load i32, ptr %p
+  %value = and i32 %storage, 1
+  ret i32 %value
+}
+declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1)
+define void @field_copy(ptr %p, ptr %q) {
+  %to = getelementptr %folded, ptr %p, i64 0, i32 1
+  %from = getelementptr %folded, ptr %q, i64 0, i32 1
+  call void @llvm.memcpy.p0.p0.i64(ptr %to, ptr %from, i64 4, i1 false)
   ret void
 }
