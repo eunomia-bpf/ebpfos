@@ -844,8 +844,11 @@ Until reconstruction works, headline prevention/error handling/replacement only.
 kernel operations by manually replacing assembly; its x86 prototype booted to
 multi-user mode, without memory-safety claims
 ([WIOSCA 2006, §§IV–V](https://llvm.org/pubs/2006-06-18-WIOSCA-LLVAOS.pdf)).
-SVA combined static checking and dynamic bounds/call checks
-([SOSP 2007, §§3–5](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
+SVA ported Linux into a typed virtual architecture, combining static checking
+with dynamic bounds/call checks. Its port changed **288 architecture-independent
+lines and 4,778 architecture-dependent lines**, including allocator/analysis
+changes; the small independent count is not the complete porting effort
+([SOSP 2007, §§3–6, Table 4](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
 Transkernel's ARK executed unmodified stateful Linux suspend/resume binaries
 across ARMv7-A/M through DBT/emulation with native cold-path fallback; its
 prototype shifted kernel addressing and excluded unrouted devices
@@ -868,7 +871,15 @@ Cross-ISA offloading also requires memory/coherence/interrupt facilities and
 execution-state handoff; bytecode reuse supplies none of these automatically.
 
 **Benefit.** Reuse lowerings/component logic; quantify effort rather than promise
-a speedup. LLVA-OS's GCC-built interface comparison reduced 4 MB/4 KB-buffer pipe
+a speedup. SVA-Safe's 64k pipe benchmark reduced bandwidth **66.5%** from
+**574 MB/s native**, while its raw pipe syscall latency increased **280%**
+from **7.25 µs**, on an 800 MHz Pentium III/Linux 2.4.22. These are total costs
+against native, not isolated safety-check overhead. The tested kernel omitted
+safety instrumentation for memory management, utility libraries and character
+drivers because of boot errors; the paper's complete-kernel analysis was a
+separate static result
+([SOSP 2007, §§7.1, 7.3, Tables 7–9](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
+LLVA-OS's GCC-built interface comparison reduced 4 MB/4 KB-buffer pipe
 throughput **264.17 → 200.84 MB/s (23.97%)** on a 550 MHz Pentium III; it did
 not benchmark the LLVM virtual-ISA build
 ([WIOSCA 2006, §V](https://llvm.org/pubs/2006-06-18-WIOSCA-LLVAOS.pdf)).
@@ -876,7 +887,8 @@ ARK's warm-cache **2.7× busy cycle-count ratio** compares M3/A9 cycles, with M3
 cycles **6× longer**; its **34% lower suspend/resume energy** combines measured
 core and modeled DRAM/IO energy on OMAP4460
 ([USENIX ATC 2019, §§7.1–7.4](https://www.usenix.org/system/files/atc19-guo_0.pdf)).
-Neither predicts eBPFOS deployment cost, whole-kernel latency or energy.
+These measurements do not predict eBPFOS deployment cost, whole-kernel latency
+or energy.
 
 **Demonstration.** Run the same pipe-source closure under real x86-64 and arm64
 KVM with separate same-target native oracles; repeat switching and ordering tests.
@@ -884,8 +896,11 @@ Report source reuse, target recompilation and byte-identical object reuse as
 separate results. The latter requires compatible actual representations/context
 contracts and execution of that object on both targets. Include cold/reused
 load/admission and stock-JIT preparation cost, target-specific dependencies and
-per-target native performance ratios. Host cross-build/software-emulated boot is
-diagnostic. Two separate kernels do not establish live cross-ISA migration,
+per-target native performance ratios. Separate generic compiler/lowering work
+from architecture-dependent assembly/KOperation work; record excluded or
+unadmitted closures rather than treating a bootable subset as complete coverage.
+Host cross-build/software-emulated boot is diagnostic. Two separate kernels do
+not establish live cross-ISA migration,
 peripheral-core offloading or portability of hardware entry/the complete kernel.
 
 ## 13. Replace the switching and admission machinery itself (added)
