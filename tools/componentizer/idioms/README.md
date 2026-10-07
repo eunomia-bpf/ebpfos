@@ -452,6 +452,11 @@ containment rows are unchanged. See the switching section of
 `ebpfos-private-scalar-ranges`. It recovers scalar bounds from all contexts
 of a closed private direct-call graph in a disposable analysis copy, then
 materializes identity masks/remainders after original simple integer loads.
+It also observes unsigned `a-umin(a,b)` and `usub.sat(a,b)` distances: the
+result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+bits with interval facts and the minima's operand bounds, then union all caller
+contexts. The existing constant mask/remainder emits an identity on the original
+distance. Pure intrinsic operands participate in explicit undef/poison checks.
 The range analysis follows source guards and nonwrapping affine arithmetic;
 public/address-taken/recursive or undefined evidence stays excluded. Source
 loads, stores, ABI and emitted volatile observations retain their widths.
@@ -461,4 +466,20 @@ See [the soundness and KVM pilot](../../../docs/idioms/unions-bitfields.md).
 python3 tools/componentizer/idioms/test_private_scalar_ranges.py \
   --plugin .build/v-full-access/private_scalar_ranges.so \
   --out results/v-private-scalar-coupled-tests-20261007-final
+```
+
+`write_contract.cpp` separately records byte stores through an exact simple
+loaded BTF pointer field as `ebpfos.source.write.borrowed`. This is an access
+path, not a payload extent, permission to change the cell or lifetime/ownership
+inference. Void/byte pointees and byte GEPs are supported; partial cells,
+unions, integer addresses and wider/function pointer payloads stay unsupported.
+The [original FIFO constructor/consumer pilot](../../../experiments/u-imports/KFIFO-SOURCE-CLOSURES.md)
+uses both rules with ordinary stack constructor inlining, without native imports.
+
+```sh
+python3 tools/componentizer/idioms/test_borrowed_bytes.py \
+  --tool .build/u-kfifo-source-closures/write-contract
+python3 tools/componentizer/idioms/test_minimum_distance.py \
+  --plugin .build/u-kfifo-source-closures/private-scalar-ranges.so \
+  --out results/u-kfifo-minimum-host-controls
 ```

@@ -69,4 +69,8 @@ transfer, take and free in four-vCPU KVM. Compare outputs and state with the
 native oracle run separately. Reject double consumption, missing cleanup
 and stale aliases. Allocation/free-only tests do not prove slot transfer.
 No complete closure admission/execution is claimed.
+The [private FIFO pilot](../../experiments/u-imports/KFIFO-SOURCE-CLOSURES.md)
+constructs a borrowed-buffer descriptor through the original source export and
+runs its original consumers. It has no heap producer, release or transfer;
+its four admitted bodies add no allocation/ownership coverage.
 Historical evidence: [history](../history/2026-10-06-effect-idiom-transitional-notes.md).

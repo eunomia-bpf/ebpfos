@@ -93,6 +93,39 @@ static std::optional<Borrow> borrow(Value *value,const DataLayout &layout) {
       offset.getActiveBits()>64)return std::nullopt;
   return Borrow{argument,offset.getZExtValue()};
 }
+// A nominal pointer cell is not the extent or lifetime of its stored value.
+static unsigned pointerCell(const btf *image,unsigned id,uint64_t offset) {
+  id=strip(image,id);
+  auto *type=btf__type_by_id(image,id);
+  if (!type)return 0;
+  if (btf_is_ptr(type))return offset?0:id;
+  if (btf_is_array(type)) {
+    auto *array=btf_array(type);
+    auto size=btf__resolve_size(image,array->type);
+    if (size<=0 || offset/size>=array->nelems)return 0;
+    return pointerCell(image,array->type,offset%size);
+  }
+  if (!btf_is_struct(type))return 0;
+  for (unsigned i=0;i<btf_vlen(type);++i) {
+    if (btf_member_bitfield_size(type,i) || btf_member_bit_offset(type,i)%8)continue;
+    const auto &member=btf_members(type)[i];
+    uint64_t start=btf_member_bit_offset(type,i)/8;
+    auto size=btf__resolve_size(image,member.type);
+    if (size>0 && offset>=start && offset-start<uint64_t(size))
+      return pointerCell(image,member.type,offset-start);
+  }
+  return 0;
+}
+static bool bytePath(Value *value,LoadInst *root,SmallPtrSetImpl<Value *> &path) {
+  if (value==root)return true;
+  if (!path.insert(value).second)return false;
+  bool matched=false;
+  if (auto *gep=dyn_cast<GEPOperator>(value))
+    matched=gep->getPointerAddressSpace()==0 && gep->getSourceElementType()->isIntegerTy(8) &&
+        bytePath(gep->getPointerOperand(),root,path);
+  path.erase(value);
+  return matched;
+}
 // LLVM may coalesce adjacent source fields into one ordinary integer store.
 // Describe complete leaves without changing the store. Pointer leaves need
 // a complete zero write or a matching typed borrow. Padding, partial leaves
@@ -508,6 +541,42 @@ int main(int argc,char **argv) {
         report_fatal_error("write extent wraps the address space");
       auto *argument=dyn_cast<Argument>(base);
       auto number=[&](uint64_t value){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
+      // Preserve byte stores reached through one exact source pointer field.
+      // This declares the path, not authority over the pointed-to allocation.
+      // The actual loaded pointer and every byte access stay stock-checked.
+      if (auto *loaded=dyn_cast<LoadInst>(base)) {
+        auto cell=borrow(loaded->getPointerOperand(),module->getDataLayout());
+        auto *parameter=cell && cell->argument->getParent()==&function?
+            sourceParameter(cell->argument->getArgNo()):nullptr;
+        unsigned root=parameter && btf_is_ptr(parameter)?strip(image,parameter->type):0;
+        auto *record=btf__type_by_id(image,root);
+        unsigned pointer=cell && record && btf_is_struct(record)?pointerCell(image,root,cell->offset):0;
+        unsigned target=pointer?strip(image,btf__type_by_id(image,pointer)->type):0;
+        auto *pointee=btf__type_by_id(image,target);
+        auto selected=cell && pointer?fields(image,root,cell->offset,bytes==1?
+            module->getDataLayout().getPointerSize(0):0,true):std::nullopt;
+        SmallPtrSet<Value *,8> path;
+        if (store && value->getType()->isIntegerTy(8) && !atomic &&
+            !loaded->isAtomic() && !loaded->isVolatile() &&
+            loaded->getType()->isPointerTy() && loaded->getType()->getPointerAddressSpace()==0 &&
+            btf__pointer_size(image)==module->getDataLayout().getPointerSize(0) &&
+            (!target || (pointee && btf_is_int(pointee) && pointee->size==1)) &&
+            selected && selected->size()==1 && selected->front().pointerClear &&
+            bytePath(destination,loaded,path)) {
+          auto *type=btf__type_by_id(image,root);
+          StringRef name=btf__name_by_offset(image,type->name_off);
+          const auto &field=selected->front();
+          report<<function.getName().str()<<'\t'<<cell->argument->getArgNo()
+                <<"\tborrowed-bytes\t"<<field.name<<"\tdynamic\t1\t"<<isVolatile
+                <<"\t0\tdynamic\tdynamic\t0\t-1";
+          rowEnd();
+          instruction.setMetadata("ebpfos.source.write.borrowed",MDNode::get(context,{
+              MDString::get(context,function.getName()),number(cell->argument->getArgNo()),
+              MDString::get(context,name),MDString::get(context,field.name),number(cell->offset),number(1)}));
+          ++writes;
+          continue;
+        }
+      }
       auto recordRange=[&](StringRef type, StringRef name, uint64_t argumentIndex) {
         if (pointerArgument) report_fatal_error("non-scalar write needs a separate contract");
         report<<function.getName().str()<<'\t'<<argumentIndex<<'\t'<<type.str()<<'\t'

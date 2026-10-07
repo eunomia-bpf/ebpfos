@@ -7,7 +7,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 
 namespace component_link {
-// Stock BPF rejects self-pointer spills from a callee into a caller frame.
+// Stock BPF rejects borrowed-pointer spills from a callee into a caller frame.
 // Ordinary inlining places the complete constructor in the allocating frame.
 inline bool inlineStackBorrows(llvm::Module &module) {
   using namespace llvm;
@@ -27,16 +27,17 @@ inline bool inlineStackBorrows(llvm::Module &module) {
         auto *store=dyn_cast<StoreInst>(&operation);
         if (!store || !store->getValueOperand()->getType()->isPointerTy())continue;
         auto *base=dyn_cast<Argument>(getUnderlyingObject(store->getValueOperand()));
-        if (!base || getUnderlyingObject(store->getPointerOperand())!=base ||
-            base->getParent()!=callee || base->getArgNo()>=call->arg_size() ||
-            !isa<AllocaInst>(getUnderlyingObject(call->getArgOperand(base->getArgNo()))))continue;
+        auto *object=dyn_cast<Argument>(getUnderlyingObject(store->getPointerOperand()));
+        if (!base || !object || base->getParent()!=callee || object->getParent()!=callee ||
+            base->getArgNo()>=call->arg_size() || object->getArgNo()>=call->arg_size() ||
+            !isa<AllocaInst>(getUnderlyingObject(call->getArgOperand(object->getArgNo()))))continue;
         bool described=false;
         for (const MDOperand &operand:contract->operands()) {
           auto *field=dyn_cast_or_null<MDNode>(operand.get());
           if (!field || (field->getNumOperands()!=7 && field->getNumOperands()!=8))continue;
           auto *destination=mdconst::dyn_extract<ConstantInt>(field->getOperand(0));
           auto *source=mdconst::dyn_extract<ConstantInt>(field->getOperand(6));
-          described |= destination && source && destination->getZExtValue()==base->getArgNo() &&
+          described |= destination && source && destination->getZExtValue()==object->getArgNo() &&
               source->getZExtValue()==base->getArgNo();
         }
         if (described) { selected.push_back(call); break; }

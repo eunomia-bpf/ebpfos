@@ -30,7 +30,7 @@ subsets separately from open stock-verifier representations.
 
 | Idiom | Design written | Completed closure pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
-| Scalar/array/buffer writes to private bounded storage | Yes | [U's scoped body list](../../experiments/u-imports/STATUS.md), including two inlined queue diagnostics | 56 | 56 |
+| Scalar/array/buffer writes to private bounded storage | Yes | [U's scoped body list](../../experiments/u-imports/STATUS.md), including two inlined queue diagnostics | 60 | 60 |
 | Private reference-counter protocol (no lifetime transfer) | Yes, scoped numeric subset | `__file_ref_put`, `__file_ref_put_badval`, `refcount_dec_if_one`, `refcount_warn_saturate`, `refcount_inc.3570` | 5 | 5 |
 | Locks/IRQ-saving/mutexes | Draft, producer/context mapping unresolved | None | 0 | 0 |
 | Allocation/free and ownership transfer | Draft, owned producer/slots unresolved | None | 0 | 0 |
@@ -48,6 +48,12 @@ The [increment/decrement closure](../../experiments/u-imports/REFCOUNT-INC-CLOSU
 adds one distinct body, with both operation orders in one admitted caller,
 1,024 identical pairs and fresh canonical admission. Neither these counters
 nor the expanding private-write subset proves general ownership or locking.
+The [FIFO constructor/consumer closure](../../experiments/u-imports/KFIFO-SOURCE-CLOSURES.md)
+adds four original bodies over private borrowed backing storage. Three source
+consumers keep their loops and barriers; the complete constructor is ordinarily
+inlined into its allocating caller frame. Its 1,024 paired cases include
+wrapped refill/read and peek without advancing. Allocation/free, shared
+publication, concurrency and the earlier smaller backing context remain open.
 
 ## Common pointer contract
 

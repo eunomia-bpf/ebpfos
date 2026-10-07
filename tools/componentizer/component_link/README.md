@@ -13,9 +13,11 @@ component boundaries for placement; it creates no native caller adapter.
 The subprogram plugin also exposes `ebpfos-inline-stack-borrows`. After source
 write-contract analysis and internalization, it uses LLVM's ordinary inliner
 for nonrecursive private constructors that store a typed argument subobject
-pointer into that same argument, when the caller supplies actual stack storage.
+pointer into a declared argument field, when the caller supplies actual stack
+storage for the destination. The borrowed argument may differ from the
+destination argument; both identities must match the source field declaration.
 The complete source body stays in the allocating frame, where stock BPF can
-check the self-pointer spill. This grants no pointer lifetime or ownership.
+check the actual borrowed-pointer spill. This grants no pointer lifetime or ownership.
 Surviving inlined source attribution and loaded containing-function BTF must
 be reported; no separate JIT function is claimed for an inlined constructor.
 

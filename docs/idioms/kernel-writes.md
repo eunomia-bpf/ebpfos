@@ -1031,7 +1031,7 @@ pilot, not a permission for independently callable arbitrary-buffer exports.
 A source `void *` argument supplies no BTF object layout. Declare only original
 non-atomic integer-byte stores whose destination graph consists of default
 address-space byte GEPs, PHIs/selects and bitcasts ending at that one argument.
-Reject loaded/erased/mixed roots, record projections, larger stores and pointer
+Reject untyped loaded/erased/mixed roots, record projections, larger stores and pointer
 representations. Exact scalar pointers retain their existing declarations.
 No typed object, allocation extent, field authority or lifetime is inferred
 from the void signature; stock caller-context allocation checks remain required.
@@ -1090,3 +1090,53 @@ The earlier map-backed operands lose nanosecond bounds and hit the stock
 instruction budget. Their failure remains a control; stack admission does
 not prove general shared-field ranges or independently callable exports.
 [Evidence and reproducer](../../experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md).
+
+### Borrowed buffer cells and minimum distances
+
+A byte store reached through a loaded source pointer field needs a declaration
+of that path, separately from a write to the pointer cell itself. C++ joins the
+source formal to its exact BTF record, follows constant by-value offsets to
+one complete pointer cell, and accepts byte GEPs from that same simple load.
+The pointee must be void or a one-byte integer. Partial cells, unions, wider
+elements, function pointers, erased addresses and atomic/volatile pointer
+loads remain unsupported. `ebpfos.source.write.borrowed` records source
+function, argument, containing type, field, cell offset and byte access width.
+It grants neither an allocation extent nor lifetime, ownership or permission
+to modify the pointer cell. The original loaded pointer and every access
+remain subject to stock allocation/bounds checks. No L1 helper is needed.
+
+A source constructor may store a different borrowed pointer argument into
+its caller's stack descriptor. Extend ordinary constructor inlining to that
+case: the callee is local, fully defined, nonrecursive and inline viable;
+the actual destination is a caller alloca; its source field declaration names
+the destination and borrowed arguments. LLVM infers nonrecursion through the
+closed call graph. Preserve the complete constructor and its write/debug
+declarations. Inlining introduces no pointer escape or ownership transition,
+and the stock verifier sees the actual supplying allocation in the live
+caller frame. Shared/global destinations stay outside this placement rule.
+
+Split copies also expose `a - umin(a,b)`, sometimes optimized to unsigned
+saturating subtraction. For defined unsigned operands, the result `d`
+satisfies `0 <= d <= a`, without unsigned wrap. Extend the private scalar
+analysis to observe those operations in its disposable fully inlined copy.
+If every caller proves `a <= M`, the result is at most M; union all caller
+contexts before emitting the existing constant remainder or zero-bit identity.
+The original subtraction, copy lengths, branches and arithmetic flags stay.
+Signed/unrelated minima, public/escaping contexts, recursive closures,
+explicit undef/poison producers and maxima requiring a wrapping remainder
+divisor yield no declaration. Traverse pure intrinsic operands when checking
+explicit undefined values. This does not make an uninitialized buffer valid.
+The attempted variable-divisor identity did not expose a stock range and is
+discarded; its failed load is retained with the other controls.
+
+The pilot links original `__kfifo_init`, `__kfifo_in`, `__kfifo_out` and
+`__kfifo_out_peek`. The constructor binds caller-owned private backing storage;
+the consumers fill, partially drain, refill across the ring boundary, peek
+without advancing, and drain. Its 64-byte backing allocation has a logical
+capacity of 8 or 16 one-byte elements. The 16-byte backing experiment remains
+a rejected control; the broader allocation does not prove those tighter
+bounds. All bytes, source indices, returned lengths and guards are compared
+with the separate native oracle. V's existing private scalar range rule
+carries statically proved constructor facts through source reloads. General
+allocation/free, shared publication, concurrent ring access and arbitrary
+element sizes remain open. [Results](../../experiments/u-imports/KFIFO-SOURCE-CLOSURES.md).

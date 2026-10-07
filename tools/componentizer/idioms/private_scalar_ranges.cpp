@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Carry LLVM-proven scalar zero bits across private source memory reloads.
+// Carry LLVM-proven scalar bounds across private reloads and minimum distances.
 #include "llvm/Analysis/CaptureTracking.h"
 #include "llvm/Analysis/LazyValueInfo.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -18,6 +18,19 @@
 #include <vector>
 using namespace llvm;
 namespace {
+// Unsigned subtraction from its own minimum is nonwrapping and no larger
+// than the first operand. O2 may express the same operation as usub.sat.
+Value *minimumBase(Value *value) {
+  if (auto *call=dyn_cast<IntrinsicInst>(value))
+    if (call->getIntrinsicID()==Intrinsic::usub_sat)return call->getArgOperand(0);
+  auto *sub=dyn_cast<BinaryOperator>(value);
+  if (!sub || sub->getOpcode()!=Instruction::Sub)return nullptr;
+  auto *minimum=dyn_cast<IntrinsicInst>(sub->getOperand(1));
+  if (!minimum || minimum->getIntrinsicID()!=Intrinsic::umin ||
+      (minimum->getArgOperand(0)!=sub->getOperand(0) &&
+       minimum->getArgOperand(1)!=sub->getOperand(0)))return nullptr;
+  return sub->getOperand(0);
+}
 cl::opt<std::string> ProofOutput("private-scalar-proof-out", cl::desc("Diagnostic analysis-copy IR output"));
 bool privateCallsOnly(Function &function) {
   if (!function.hasLocalLinkage()) return false;
@@ -43,7 +56,8 @@ bool containsUndefined(Value *value, SmallPtrSetImpl<Value *> &seen) {
   if (isa<UndefValue>(value) || isa<PoisonValue>(value)) return true;
   if (!seen.insert(value).second) return false;
   if (auto *instruction = dyn_cast<Instruction>(value)) {
-    if (isa<LoadInst>(instruction) || isa<CallBase>(instruction)) return false;
+    if (isa<LoadInst>(instruction) ||
+        (isa<CallBase>(instruction) && !isa<IntrinsicInst>(instruction))) return false;
     for (Value *operand : instruction->operands())
       if (containsUndefined(operand, seen)) return true;
   }
@@ -281,7 +295,15 @@ uint64_t coupledMaximum(Value *value, Instruction *context, LazyValueInfo &lvi,
                         DominatorTree &tree, SmallPtrSetImpl<Value *> &path) {
   SmallPtrSet<Value *, 32> rangePath;
   uint64_t result = guardedRange(value, context, lvi, tree, rangePath).getUnsignedMax().getZExtValue();
+  auto known=computeKnownBits(value,context->getModule()->getDataLayout(),0,nullptr,context,&tree);
+  result=std::min(result,(~known.Zero).getZExtValue());
   if (!path.insert(value).second) return result;
+  if (auto *minimum=dyn_cast<IntrinsicInst>(value))
+    if (minimum->getIntrinsicID()==Intrinsic::umin)
+      for (Value *operand:minimum->args())
+        result=std::min(result,coupledMaximum(operand,context,lvi,tree,path));
+  if (Value *base=minimumBase(value))
+    result=std::min(result,coupledMaximum(base,context,lvi,tree,path));
   if (auto *cast = dyn_cast<CastInst>(value)) {
     if (cast->getOpcode() == Instruction::ZExt)
       result = std::min(result, coupledMaximum(cast->getOperand(0), context, lvi, tree, path));
@@ -309,13 +331,16 @@ struct PrivateScalarRanges : PassInfoMixin<PrivateScalarRanges> {
         errs() << "private_scalar_ranges excluded=recursive_call_graph\n";
         return PreservedAnalyses::all();
       }
-    SmallVector<LoadInst *, 32> loads;
+    SmallVector<Instruction *, 32> loads;
     for (Function &function : module) {
       if (!privateCallsOnly(function)) continue;
       for (Instruction &instruction : instructions(function))
-        if (auto *load = dyn_cast<LoadInst>(&instruction))
-          if (load->isSimple() && load->getType()->isIntegerTy() &&
-              load->getType()->getIntegerBitWidth() <= 64) loads.push_back(load);
+        if (instruction.getType()->isIntegerTy() && instruction.getType()->getIntegerBitWidth()<=64) {
+          auto *load=dyn_cast<LoadInst>(&instruction);
+          SmallPtrSet<Value *,32> seen;
+          if ((load && load->isSimple()) ||
+              (minimumBase(&instruction) && !containsUndefined(&instruction,seen)))loads.push_back(&instruction);
+        }
     }
     if (loads.empty()) return PreservedAnalyses::all();
     ValueToValueMapTy mapping;
@@ -327,7 +352,7 @@ struct PrivateScalarRanges : PassInfoMixin<PrivateScalarRanges> {
     marker->addFnAttr(Attribute::NoUnwind);
     marker->addFnAttr(Attribute::WillReturn);
     for (unsigned id = 0; id < loads.size(); ++id) {
-      auto *load = cast<LoadInst>(mapping[loads[id]]);
+      auto *load = cast<Instruction>(mapping[loads[id]]);
       IRBuilder<> builder(load->getNextNode());
       builder.CreateCall(marker, {builder.getInt64(id),
           builder.CreateZExtOrTrunc(load, builder.getInt64Ty())});
@@ -404,7 +429,7 @@ struct PrivateScalarRanges : PassInfoMixin<PrivateScalarRanges> {
     SmallVector<APInt, 32> zeros;
     SmallVector<unsigned, 32> contexts(loads.size(), 0);
     SmallVector<uint64_t, 32> maxima(loads.size(), 0);
-    for (LoadInst *load : loads) zeros.push_back(APInt::getAllOnes(load->getType()->getIntegerBitWidth()));
+    for (Instruction *load : loads) zeros.push_back(APInt::getAllOnes(load->getType()->getIntegerBitWidth()));
     for (Function &function : *proof) {
       if (function.isDeclaration()) continue;
       auto &lvi = functions.getResult<LazyValueAnalysis>(function);
@@ -421,17 +446,23 @@ struct PrivateScalarRanges : PassInfoMixin<PrivateScalarRanges> {
             auto range = guardedRange(value, call, lvi, dt, path);
             known.Zero |= APInt::getHighBitsSet(64, range.getUnsignedMax().countLeadingZeros());
             SmallPtrSet<Value *, 32> coupledPath;
-            maxima[id] = std::max(maxima[id], coupledMaximum(value, call, lvi, dt, coupledPath));
+            uint64_t maximum=coupledMaximum(value,call,lvi,dt,coupledPath);
+            maxima[id] = std::max(maxima[id],maximum);
+            if (!isa<LoadInst>(loads[id]))
+              known.Zero |= APInt::getHighBitsSet(64,APInt(64,maximum).countLeadingZeros());
             zeros[id] &= known.Zero.trunc(zeros[id].getBitWidth());
             ++contexts[id];
           }
     }
     unsigned recovered = 0;
     for (unsigned id = 0; id < loads.size(); ++id) {
+      if (!isa<LoadInst>(loads[id]))
+        errs()<<"minimum_distance "<<loads[id]->getFunction()->getName()<<" zero="<<zeros[id]
+              <<" maximum="<<maxima[id]<<" undefined="<<undefined[id]<<" contexts="<<contexts[id]<<'\n';
       if (!contexts[id] || undefined[id] || zeros[id].isAllOnes()) continue;
       bool exact = !zeros[id].isZero() && maxima[id] < (~zeros[id]).getZExtValue();
       if (!exact && zeros[id].isZero()) continue;
-      LoadInst *load = loads[id];
+      Instruction *load = loads[id];
       bool existing = llvm::any_of(load->users(), [&](User *user) {
         auto *operation = dyn_cast<BinaryOperator>(user);
         auto *constant = operation ? dyn_cast<ConstantInt>(operation->getOperand(1)) : nullptr;

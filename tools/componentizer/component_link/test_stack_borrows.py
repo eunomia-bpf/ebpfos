@@ -15,7 +15,9 @@ def main():
         for name,local,contract,recurse,allocation,selected,projection in (
             ('caller_frame',True,True,False,True,True,True),
             ('direct_self',True,True,False,True,True,False),
-            ('other_argument',True,True,False,True,False,False),
+            ('other_argument',True,True,False,True,True,False),
+            ('wrong_source',True,True,False,True,False,False),
+            ('wrong_destination',True,True,False,True,False,False),
             ('uncontracted',True,False,False,True,False,True),
             ('export',False,True,False,True,False,True),
             ('unknown_recursion',True,True,True,True,False,True),
@@ -45,11 +47,13 @@ define i64 @entry() {
             if not projection:
                 ir=ir.replace('store volatile ptr %self, ptr %self','store volatile ptr %object, ptr %self')
                 ir=ir.replace('i64 0, i64 0, i64 8}','i64 0, i64 0}')
-            if name=='other_argument':
+            if name in ('other_argument','wrong_source','wrong_destination'):
                 ir=ir.replace('@construct(ptr %object)','@construct(ptr %object,ptr %borrowed)')
                 ir=ir.replace('store volatile ptr %object','store volatile ptr %borrowed')
                 ir=ir.replace('call void @construct(ptr %local)','call void @construct(ptr %local,ptr @storage)')
                 ir=ir.replace('i64 8, i64 0, i64 0}','i64 8, i64 0, i64 1}')
+                if name=='wrong_source':ir=ir.replace('i64 8, i64 0, i64 1}','i64 8, i64 0, i64 0}')
+                if name=='wrong_destination':ir=ir.replace('!1 = !{i64 0','!1 = !{i64 1')
             if name=='placement_noinline':ir=ir.replace(' norecurse',' noinline norecurse')
             if name=='caller_frame':
                 ir=ir.replace(' !ebpfos.source.write.fields !0 {',' !ebpfos.source.write.fields !0 !ebpfos.source.write.bitfields !2 {')
@@ -62,7 +66,7 @@ define i64 @entry() {
             entry=ir.split('define i64 @entry()',1)[1].split('\n}',1)[0]
             assert ('call void @construct' not in entry)==selected,(name,ir)
             if selected:
-                assert 'store volatile ptr '+('%self.i' if projection else '%local')+', ptr %self.i, align 8' in entry,ir
+                assert 'store volatile ptr '+('@storage' if name=='other_argument' else '%self.i' if projection else '%local')+', ptr %self.i, align 8' in entry,ir
                 assert 'load ptr, ptr %slot, align 8' in entry,ir
                 assert '!ebpfos.source.write.function' in entry and '!"construct"' in ir,ir
             if name=='caller_frame':assert '!"bits-declaration"' in ir,ir
