@@ -204,6 +204,13 @@ synthesized machine-state updates. Its safe spans track transitive
 constant-dependent work before transition; the analysis principally tracks data
 dependencies, leaving control-flow analysis for extensions
 ([OSDI 2026, §§3–4](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
+Lupine combined Linux configuration specialization with the Kernel Mode Linux
+patch to reduce syscall overhead
+([EuroSys 2020, §§3–4](https://people.cs.vt.edu/djwillia/papers/eurosys20-lupine.pdf)).
+Unikraft composes selected micro-libraries and APIs into application images
+([EuroSys 2021, §§3–5](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
+Application-specific OS images and removing unused paths are therefore existing
+capabilities; distinguish live stateful replacement inside the shared kernel.
 The stronger delta is **live admitted Linux code/data specialization with all
 layout users coordinated and effects retired**. Constants, fusion and adaptive
 selection separately have precedents. Against Xkernel, demonstrate complete
@@ -239,6 +246,15 @@ io_uring-backed MultiGet and Direct I/O on NVMe, gained **1.2× throughput** by
 changing `BLK_MAX_REQUEST_COUNT` **32 → 1**
 ([OSDI 2026, §2.1](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
 This is a constant-tuning benefit, not evidence for code elimination or relayout.
+Lupine's nginx connection throughput was **1.33× MicroVM** for its application
+configuration versus **1.29×** for its general configuration and **1.29×** for
+the application configuration without KML
+([EuroSys 2020, §4.6, Table 4](https://people.cs.vt.edu/djwillia/papers/eurosys20-lupine.pdf)).
+Unikraft's manually ported nginx/Redis tests reported **1.7–2.7×** throughput
+over Linux VMs; its native-Linux gap narrowed to **0–50% without KPTI**, and
+the authors also identified syscall and allocator differences
+([EuroSys 2021, §5.3](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
+These whole-system comparisons do not isolate partial evaluation or live relayout.
 
 **Demonstration.** In the complete pipe closure, specialize a justified 4 KiB
 request path; mix other sizes, capacity changes, competing writers and valid
@@ -251,8 +267,9 @@ with every accessor updated, reporting object bytes, cache lines and coherence
 cost on one/separate vCPUs. Compare generic eBPFOS and separately run native
 Linux with matched minimal Kconfig, mitigations and privilege, plus native
 configuration tuning, the same constants and pooled-profile PGO. A constant-only
-gain cannot establish the stronger specialization claim. Charge
-compile/admit/switch cost over application lifetime. Revalidate invariants after
+gain cannot establish the stronger specialization claim. Record configuration
+and execution settings alongside speedups. Charge compile/admit/switch cost over
+application lifetime. Revalidate invariants after
 changes during preparation; continue the admitted generic version when a
 candidate becomes invalid. Sweep stable and rapidly changing phases. Preparation
 T and per-operation saving d imply T/d break-even only for fixed cost and d > 0;
