@@ -100,214 +100,131 @@ also lower tenant versions' novelty to 2
 
 ## 1. Stateful subsystem upgrade across Linux versions
 
-**Prior work and delta.** Ksplice automatically handled 56 of 64 significant
-x86-32 Linux security patches from May 2005–May 2008 without new programmer
-code; its common automatic case excludes semantic changes to persistent state
+**Prior work and delta.** Ksplice automatically handled **56 of 64** significant
+x86-32 Linux security patches from May 2005–May 2008; its common automatic case
+excludes semantic changes to persistent state
 ([EuroSys 2009, abstract and §6](https://ksplice.oracle.com/doc/ksplice.pdf)).
-Code-and-data updates already exist in K42
+Code-and-data update already exists in K42
 ([USENIX ATC 2005](https://www.usenix.org/legacy/event/usenix05/tech/general/full_papers/baumann/baumann_html/)),
-automatic type-changing state transfer in PROTEOS
-([ASPLOS 2013, §5](https://download.vusec.net/papers/asplos-2013.pdf)), and core
-component evolution in Theseus
-([OSDI 2020, §7.1](https://www.usenix.org/system/files/osdi20-boos.pdf)).
-LUCOS already updated **Linux code and data** on Xen using programmer-supplied
-state transfers and trapping writes to synchronize old/new representations
+automatic type-changing transfer in PROTEOS
+([ASPLOS 2013, §5](https://download.vusec.net/papers/asplos-2013.pdf)), and
+Linux code/data replacement with programmer-supplied transfer in LUCOS
 ([VEE 2006, §§3–4](https://agassiz.cs.umn.edu/Paper/chen.haibo.vee06.pdf)).
-DynAMOS demonstrated synchronized Linux pipefs adaptation, tracking usage in
-shadow fields and enlarging the buffer under a semaphore while preserving its
-data. The adaptation handler was supplied manually, and its prototype lacked
-multiprocessor support ([EuroSys 2007, §§4, 5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
-Live pipe-state adaptation therefore has a direct precedent.
-Linux livepatch shadow variables attach separately allocated state to existing
-objects through an object-pointer/id hash table, leaving parent layouts unchanged.
-The API supports lazy attachment and constructors; callers supply synchronization
-([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/shadow-vars.html)).
-Adding state to live Linux objects is therefore already possible. Physical
-layout migration with automatically recompiled accessors is the narrower delta;
-an added-field demonstration must distinguish these representations.
-Bento already live-upgraded safe Rust filesystems inside Linux. Its framework
-paused new calls, drained operations through a per-call read/write lock, and
-passed filesystem-defined state between versions
-([FAST 2021, §3.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
-Safe subsystem replacement in Linux is therefore a precedent; compiling the
-original Linux C closure automatically is the proposed distinction.
-Linux's Live Update Orchestrator also preserves selected resources across a
-whole-kernel kexec through explicit handlers
-([kernel documentation, accessed 2026](https://docs.kernel.org/core-api/liveupdate.html)).
-KUP already preserved applications across Linux-version changes using
-checkpoint/restart and a whole-kernel switch; it inherits CRIU/resource and
-cross-version ABI compatibility limits
-([USENIX ATC 2016, §§3, 8](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
-PROTEOS also updated its own update manager, while its kernel-mode message-passing
-substrate remained outside implemented live update
-([ASPLOS 2013, §§3, 4.5](https://download.vusec.net/papers/asplos-2013.pdf)).
-Self-updating the manager is a precedent; replacing every compiled kernel
-dependency, including the admission/switching machinery, is the broader obligation.
-Proteus already proved type-safe, representation-consistent function/type
-updates in a C-like calculus, with one representation per named type
-([POPL 2005, §§1, 3–4](https://www.cl.cam.ac.uk/~pes20/update-popl-2005.pdf)).
-Ginseng generated C type transformers and combined static updateability analysis
-with runtime support ([PLDI 2006, §§3–5](https://www.cl.cam.ac.uk/~pes20/group_papers/ginseng.pdf)).
-Single-version type evolution and static updateability analysis are precedents,
-not inventions here; neither establishes arbitrary Linux-code safety or semantic
-state preservation.
-Kitsune restored control at explicit update points after thread rendezvous
-([OOPSLA 2012, §2](https://www.cs.umd.edu/~mwh/papers/kitsune.pdf)).
-Its generated heap traversal used programmer-supplied type annotations;
-custom allocators and interior pointers were stated migration limitations
+DynAMOS specifically adapted live Linux pipefs, preserving buffered data while
+changing capacity through a manual handler; its prototype lacked SMP support
+([EuroSys 2007, §§4, 5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+Bento replaced safe Rust filesystems inside Linux, draining calls and transferring
+filesystem-defined state ([FAST 2021, §3.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
+Neither pipe adaptation nor safe Linux subsystem replacement is new by itself.
+
+Static updateability and generated type transformers also have precedents:
+Proteus proved representation consistency for function/type updates in a C-like
+calculus ([POPL 2005, §§3–4](https://www.cl.cam.ac.uk/~pes20/update-popl-2005.pdf));
+Ginseng generated C transformers
+([PLDI 2006, §§3–5](https://www.cl.cam.ac.uk/~pes20/group_papers/ginseng.pdf)).
+Kitsune required heap-traversal annotations and identified custom allocators and
+interior pointers as migration limitations
 ([OOPSLA 2012, §3.2](https://www.cs.umd.edu/~mwh/papers/kitsune.pdf)).
-Generating field copies does not by itself solve live-object/alias discovery.
-UpStare reconstructed active stacks and wrapped blocking I/O with interruptible
-nonblocking operations to reach update points
+UpStare reconstructed stacks and wrapped blocking I/O to reach update points
 ([USENIX ATC 2009, §§3, 4.3](https://www.usenix.org/legacy/event/usenix09/tech/full_papers/makris/makris.pdf)).
-Continuation migration and escaping blocked calls are also precedents; the
-proposed advance requires generic lowering of Linux's own waits and effects.
-Stored-data evolution supplies another precedent: F1 proved a protocol for
-compatible intermediate schemas while servers adopted versions asynchronously
-([PVLDB 6(11), 2013](https://www.vldb.org/pvldb/vol6/p1045-rae.pdf)).
-BullFrog switched to one new logical schema while physically migrating rows
-on demand, with concurrency control for exactly-once migration; incompatible
-changes required coordinated front-end switching and rejected old-schema queries
+Generated field copies therefore do not solve object discovery or continuation
+migration. Linux livepatch shadow variables add separately allocated state to
+live objects without changing parent layouts; physical relayout must be
+compared with this alternative
+([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/shadow-vars.html)).
+
+Time-traveling State Transfer (TTST) already automated structural transfer and
+validated it through forward/backward transfer between isolated processes.
+It explicitly cannot detect general semantic errors consistently preserved in
+both directions; added state also falls outside its round-trip comparison
+([LISA 2013, §§3–5](https://www.usenix.org/system/files/conference/lisa13/lisa13-giuffrida.pdf)).
+Its tested servers were annotated for update points; Apache/nginx custom
+allocators were redirected to malloc/free
+([LISA 2013, §6](https://www.usenix.org/system/files/conference/lisa13/lisa13-giuffrida.pdf)).
+Round-trip validation and later reverse updates are precedents. The proposed
+eBPFOS delta is **automatic admission of unchanged Linux implementation closures,
+coordinated replacement of every layout accessor, and effect-aware retirement**.
+Semantic preservation across versions remains an additional obligation.
+
+**Needs.** Discover every accessor, including readers, inlined accesses,
+callbacks and address-derived aliases; drain old execution, migrate all live
+objects/roots, then publish the complete graph and rebind ledger entries.
+Interfaces must remain compatible or enlarge the update closure. BTF layout
+matching is not a semantic migration specification. Restart contracts must
+preserve completed I/O, partial progress, signals and timeout budgets; sleeping
+calls can span epochs only through migrated restart continuations.
+
+The [migration compiler](../../tools/componentizer/migrate/README.md) currently
+supports same-name/type/width byte-aligned copies, zeroed additions and retained
+field reorders; removal, rename, widening and bitfield changes remain unsupported.
+Zero may be invalid for a new lock or wait queue; copied pointer bytes do not
+repair relocated objects. Three [migration pilots](../idioms/component-switching.md)
+report stock admission and separate four-vCPU native/eBPF checks for an addition,
+reverse projection and reorder, **768 cases each with zero differences**.
+They establish private-allocation prerequisites, not live roots, aliases,
+accessor publication or concurrent switching. The partial
+[reader/address census](../../experiments/m2-busybox-set/PARTITION.md) cannot
+certify a complete update set. Unsupported transformations must fail before
+publication. Replacing the compiled runtime/verifier/JIT additionally requires
+a handover that does not execute through the dependency being replaced.
+
+Start with eager migration. Optional first-access migration needs synchronized
+representation selection at every accessor, identity/alias preservation and
+failure handling; a version tag alone cannot justify new-layout loads.
+Logical publication before physical conversion has a database precedent:
+BullFrog coordinates one schema switch with on-demand row migration
 ([SIGMOD 2021, §§2–3](https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf)).
-Logical publication before physical conversion is therefore not new. Those
-transaction/record protocols do not establish safe conversion of raw Linux
-aliases, interrupt-visible state or retiring code.
-The proposed advance is their combination with automatic componentization of
-unmodified Linux and statically admitted replacements/migrations, with one typed
-epoch inside the continuing kernel. Updating existing Linux state is already
-possible; automatic static admission and accessor-complete switching are the
-distinguishing obligations. Do not claim arbitrary Linux-version upgrades.
+Its transactional record protocol does not establish safe raw kernel aliases,
+interrupt-visible state or code retirement.
+Switching back after execution is a new migration of **current** state, not
+restoration of a stale pre-update snapshot.
 
-**Needs.** Discover every function accessing a changed type, including inlined
-accesses; quiesce calls and restart waits; migrate all live objects and aliases;
-publish the accessor closure atomically; rebind ledger entries. Layout-compatible
-interfaces to the rest of the kernel are required, or the update closure grows.
-A semantic change needs a refinement argument or explicitly specified migration.
-The current [migration compiler](../../tools/componentizer/migrate/README.md)
-emits LLVM IR for same-name, same-type, same-width byte-aligned field copies
-and zeroed additions. Its [implementation](../../tools/componentizer/migrate/version_pass.cpp)
-supports additions and pure retained-field reorders; removal, rename, widening,
-overlap or bitfield changes remain unsupported. Zero is not necessarily
-a valid semantic default, especially for locks or wait queues. Copied pointer
-bytes do not repair references to relocated objects. The CLI also requires the
-host's pointer ABI. Its native fixture is a host algorithm diagnostic, not
-stock eBPF admission or an executed switch. This subset falls short of the
-design's add/remove/reorder/rename/widen generator theorem and the complete
-runtime migration obligations.
-Three documented prerequisites use generated bodies in statically known private
-allocations. Each reports canonical stock admission and separate four-vCPU
-native/eBPF execution on an identified stock test image, with zero differences:
+**Benefit.** Preserve descriptors, buffered data and application progress during
+maintenance. Bento measured **about 15 ms** of filesystem unavailability when
+adding provenance tracking ([FAST 2021, §5.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
+KUP preserved **32 GB** of memcached data across Linux **3.17-rc7 → 4.1** with
+**3 s** total downtime, using whole-kernel checkpoint/restart
+([USENIX ATC 2016](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
+TTST's synthetic type-change tests on four user-space servers measured
+**112–1,263 ms** median signal-to-resumption time at 100% transformation coverage;
+its nginx peak aggregate virtual memory was **7.340×** baseline, including
+transient processes ([LISA 2013, §6, Fig. 5 and Table 3](https://www.usenix.org/system/files/conference/lisa13/lisa13-giuffrida.pdf)).
+These establish availability and migration-cost precedents, not eBPFOS predictions.
 
-| Prerequisite and evidence | Checked cases and state |
-|---|---|
-| `06967e2a`: [64→72-byte `chacha_state` addition](../idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07) | 768 return/full-state pairs: 320 valid, 448 invalid |
-| `4cb1698d`: [reverse projection after retained-state changes](../idioms/component-switching.md#remaining-protocol-proof-and-full-experiment) | 768 return/full-state pairs: 320 valid, 448 invalid; omitted additions reported |
-| `37ba26a7`: [pure `minmax_sample.t`/`.v` reorder, eight-byte extent](../idioms/component-switching.md#pure-retained-field-reorder-prerequisite-2026-10-07) | 768 returns/forty-word post-states: 384 forward and 384 reverse requests, the latter 160 valid/224 invalid; 2,796 stock-verifier instructions |
+**Demonstration.** Prefer unchanged source revisions spanning `0ddad21d3e99`:
+the pipe change splits `wait` into `rd_wait, wr_wait` ahead of the indexes and
+changes splice/coredump accessors. Its author reported **14.62 s → 1.70 s** and
+**11.25 million → 1.21 million context switches** in a native 64-process
+token-passing test ([Linux commit, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
+That is the new implementation's benefit, separate from live-update cost.
+Inspect both BTFs for actual offset/size changes. Reconstruct wait registrations
+through generic compiler/runtime rules rather than copying lock/list bytes or
+hand-writing a pipe converter. Admit every enabled accessor and compare each
+revision with its separately executed native oracle.
 
-Reverse projection preserves current retained values rather than an old snapshot;
-discarding meaningful added state still needs a semantic argument. These pilots
-add no configured-image function and establish no live-root/alias migration,
-updated accessor publication, failed-switch rollback or concurrent switch.
-Start with eager migration. The design's optional first-access migration needs
-a separate compiler/runtime protocol: every accessor must select the correct
-physical representation, synchronize conversion, preserve identity/aliases and
-handle failed conversion. One logical type epoch does not mean every object is
-already in the new physical layout. A version tag alone cannot justify ordinary
-new-layout loads from an unmigrated object. Measure first-access latency and
-eventual migration completion if this extension is evaluated.
-The [layout-reader census](../../experiments/m2-busybox-set/PARTITION.md), committed
-in `c740d21a`, finds **25 known `pipe_inode_info` readers and 5 writers** across
-**4 reader groups and 2 writer groups**. These are partial source-layout users,
-not a complete update set. Across the image it resolves **49,624/133,359 read
-sites**, leaving **76,577 unresolved**. Writer ownership cannot justify omitting
-readers, enclosing-layout users, address-only uses, or escaped aliases from
-migration/drain. Absence from this partial inventory does not establish safety.
-The nominal address census in `c2ba866d` adds **10 pipe layout users** beyond
-the read/write sets, resolving **92,271/247,229 address-reference sites** across
-the image. These conservative declaration-level obligations establish neither
-actual object bounds, layout-sensitive execution nor escaped-reference residence.
-Replacing the switching machinery additionally requires a handover point that
-does not execute through the dependency being replaced; a pipe switch alone
-does not demonstrate runtime/verifier/JIT replacement.
-Restart contracts must preserve completed I/O, partial progress, signals, and
-timeout budgets; restarting at entry cannot simply repeat committed effects.
-Distinguish a syscall's lifetime from the entry-to-wait execution segments in
-the [switching protocol](../idioms/component-switching.md): a blocked syscall
-may span epochs only through an admitted, migrated restart continuation.
-If quiescence relies on stack walking, require complete relevant return targets
-or reject an unreliable trace, as Linux livepatch does
-([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/reliable-stacktrace.html)).
+Switch while a capacity-exceeding tagged write sleeps after publishing a prefix;
+verify byte order, returned progress, aliases, poll users and concurrent close.
+Also retire old code while an empty-pipe reader sleeps, then deliver input and
+check its wakeup. Inject migration failure after partial progress: abort must
+preserve the published prefix. Omit a known read-only layout user as a separate
+control: refuse publication. Exercise reverse migration after new work completes.
+Check abstract pipe contents and waiter behavior, not just field-copy or
+forward/backward equality; TTST explicitly documents the latter's semantic limit
+([LISA 2013, §4](https://www.usenix.org/system/files/conference/lisa13/lisa13-giuffrida.pdf)).
+Include a fixture that changes a field's meaning while retaining its BTF: a
+successful byte-copy round trip must not be reported as semantic preservation.
 
-**Benefit.** Preserve open descriptors, buffered data, and application progress
-during maintenance. Theseus's synchronous-to-asynchronous channel evolution had
-**385 μs median downtime**; that is an availability precedent, not a Linux or
-eBPFOS latency prediction ([OSDI 2020, §7.1](https://www.usenix.org/system/files/osdi20-boos.pdf)).
-KUP reported **3 s total downtime**, preserving **32 GB of memcached data**
-across Linux **3.17-rc7 → 4.1**
-([USENIX ATC 2016, abstract](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
-This is a whole-kernel application-preservation result, not a subsystem-switch cost.
-Bento reported **about 15 ms of filesystem unavailability** when adding
-provenance tracking, in create/delete and ten-thread synced-write tests
-([FAST 2021, §5.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
-This is a framework-specific filesystem upgrade, not an unchanged-source result.
-An upstream pipe improvement reported **14.62 s → 1.70 s elapsed time** and
-**11.25 million → 1.21 million context switches** for a 64-process token-passing
-test ([Linux commit report, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
-That is the benefit of the native implementation change on the author's test
-machine, not a live-upgrade measurement or a BusyBox/eBPFOS forecast.
-DynAMOS reported **3.23% overhead** when adapting pipefs to the same one-page
-buffer size; the paper reports no Linux 2.4 performance benefit from larger buffers
-([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
-This is an adaptation control, not a cross-version layout-upgrade speedup.
-
-**Demonstration.** Prefer a source pair spanning `0ddad21d3e99`: it replaces
-`wait` with `rd_wait, wr_wait`, adding a wait queue ahead of the pipe indexes;
-it also changes splice and coredump accessors
-([Linux source change, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
-Inspect both target BTFs for actual size/offset changes. Restart sleeping calls
-and rebuild queue heads/registrations; copying their lock/list bytes is unsafe.
-Preserve buffered data, poll users, aliases, and concurrent-close semantics;
-admit every enabled accessor/callee and compare each revision with its native
-oracle. Rename/add-field migration alone does not specify waiter reconstruction.
-Reconstruction must follow generic compiler/runtime rules for the relevant
-wait/lock/reference idioms. A pipe-specific hand-written migration would not
-establish automatic handling of unchanged Linux source.
-Include a tagged write larger than pipe capacity: confirm a prefix is published,
-switch while the writer sleeps, then drain and resume. Check byte order/count
-and return progress against the separate native oracle. Also leave an empty-pipe
-reader asleep across publication: old code must retire before input arrives,
-without losing its later wakeup. Repeat with a failed migration after partial
-progress; rollback must preserve the published prefix rather than replay it.
-These are proposed adversarial closure tests, not evidence of bounded update
-latency for every execution context.
-As a publication control, omit a known read-only layout user from an otherwise
-supported layout-change plan. The linker/runtime must refuse the incomplete
-epoch before publication; separately show the complete accessor set switching.
-Select revisions with relevant fixes: `472e5b056f00` subsequently fixed a splice
-wakeup race introduced by the split
-([upstream fix and stable submission, 2020](https://lore-kernel.gnuweeb.org/lkml/20201005142118.388341339%40linuxfoundation.org/)).
-
-A narrower control is `3d252160b818` and its parent: they put head/tail in a
-union and change lockless checks to load the pair atomically, fixing a wakeup hang
-([Linux source change, 2025](https://github.com/torvalds/linux/commit/3d252160b818045f3a152b13756f6f37ca34639d)).
-This representation/atomicity change may leave offsets unchanged on x86-64,
-and union migration needs a justified generic lowering beyond the listed
-add/remove/reorder/rename/widen cases. For either candidate use unchanged source
-revisions, report unsupported migration, and measure rollback and pause
-distributions. A generated reorder is only a pilot for cross-version updating.
-Before that experiment, use the generator's supported added-field case as a
-separate migration pilot: admit the generated code with its caller/allocation
-closure, relocate multiple aliased live objects, and check retained values,
-valid defaults and every repaired root. Require unsupported changes to fail
-before publication. A synthetic type fixture tests this mechanism; it cannot
-substitute for an unchanged-source Linux subsystem update. Report peak memory
-while old and new objects coexist, as well as pause time: migration speed alone
-does not establish that the update fits the application's memory budget.
-For an addition representable as shadow state, compare a separately run native
-shadow-variable implementation with physical migration under the same state
-contract. Measure lookup/allocation cost, retained and peak memory, and update
-pause; neither representation is assumed faster. This is a prior-work control,
-not a native dependency or a substitute for the unchanged-source migration result.
+Choose revisions with relevant fixes: `472e5b056f00` repaired a splice wakeup race
+introduced by the split ([upstream stable submission, 2020](https://lore-kernel.gnuweeb.org/lkml/20201005142118.388341339%40linuxfoundation.org/)).
+The newer `3d252160b818` head/tail union and atomic pair-load change is a narrower
+representation/ordering control that may leave x86-64 offsets unchanged
+([Linux commit, 2025](https://github.com/torvalds/linux/commit/3d252160b818045f3a152b13756f6f37ca34639d)).
+Neither candidate is automatically covered by the current generator. Report
+unsupported migration honestly. An added-field/reorder fixture is a prerequisite,
+not a cross-version Linux result. For an addition expressible as shadow state,
+compare physical migration with a separate native shadow-variable implementation
+under the same state contract. Measure lookup cost, retained/peak memory and
+pause distributions; assume neither representation is faster.
 
 ## 2. Specialize kernel paths and data for one application
 
