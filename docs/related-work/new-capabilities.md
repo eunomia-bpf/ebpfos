@@ -656,6 +656,18 @@ overwriting another field inside the same object
 Automatic fine-grained writable-set inference and static check elimination are
 therefore also precedents; complete static field enforcement on Linux is the
 proposed advance.
+XFI supports byte-level memory permissions and different rights within one
+module, combining static binary verification with inline guards. Its interface
+restrictions do not prevent unsafe ordering of otherwise permitted calls
+([OSDI 2006, §§2–3](https://www.usenix.org/legacy/event/osdi06/tech/full_papers/erlingsson/erlingsson.pdf)).
+BGI instruments unchanged Windows drivers and interposes on their interfaces.
+Its dynamic byte permissions allow direct writes to selected object fields and
+reserve other fields for kernel operations; it also checks indirect calls and
+object types, but does not restrict reads
+([SOSP 2009, §§3–5](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BGI-SOSP.pdf)).
+In-object permissions and delegated kernel writes therefore have direct
+precedents. The proposed delta requires static function-level enforcement,
+rather than replacing a coarse module boundary with finer runtime checks.
 Mondrix enforced word-granularity permissions between Linux modules
 with modeled MMP hardware checking every access
 ([SOSP 2005, §§1–2](https://www.cs.utexas.edu/~witchel/pubs/witchel05sosp-mondrix.pdf)).
@@ -691,9 +703,18 @@ pages/compartments, not statically admitted per-function field access
 
 **Needs.** Sound alias/effect analysis and immutable authority contracts; actual
 stock-verifier enforcement of field bounds, lifetime, access kind, and call
-authority; no rights widening through casts, helpers, inlining, or regrouping.
+authority. Casts, helpers and regrouping must preserve fixed contracts;
+inlining must retain the stated constituent contract.
 Computing permissions from trusted source limits accidental code behavior; it
 does not establish that the source has semantically minimal privilege.
+Distinguish a function's own stores from effects reachable through approved
+callees. An authorized callee may write a field its caller cannot directly
+modify; target, argument and object-authority contracts must constrain that
+delegation. A local write set alone does not bound all effects of invoking the
+function or prove correct sequencing of permitted operations.
+Inlining combines constituent authority under the design's safety unit. A union
+of their field sets does not retain each original body's separate permissions
+unless the representation also preserves and enforces store origin.
 Field authority alone does not establish tenant/object isolation: restricting
 field names does not determine which tenant's correctly typed object may be
 supplied. Object authority and valid call arguments are separate obligations.
@@ -715,6 +736,13 @@ overhead** on nine SPEC CPU2000 programs, and **4% / 13%** on nine Olden program
 ([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
 These application instrumentation costs are not kernel measurements or a
 matched estimate of eBPFOS's incremental field-authority cost.
+BGI reported **6.4% mean CPU overhead**, summarized as **0–16%**, for its
+16-extension Windows Vista evaluation. Tests used a 2.66 GHz Core2 Duo and
+4 GB RAM; recovery was normally disabled. Its Xframe UDP-send result had
+**16.06% additional kernel CPU time and 10.26% lower throughput**
+([SOSP 2009, §§1, 8, Table 6](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BGI-SOSP.pdf)).
+These are dynamic isolation costs with different protection scope, not static
+permission overhead or a BusyBox prediction.
 Mondrix's full-system simulations reported **3.3–14.8% extra modeled cycles**
 in Table 5 and **1.1–10.2% less free kernel memory** in Table 7; stricter network
 buffer permission revocation increased the web-server cost to **19.1%**
@@ -734,8 +762,15 @@ together rather than treating unchanged throughput as zero overhead.
 
 **Demonstration.** Within a complete pipe closure, grant a selected function its
 original field set and try mutations that write a neighboring valid field,
-reach it through an alias/callee, or publish an unauthorized pointer. Show actual
-verifier rejection under the fixed contract and unchanged valid output in KVM.
+reach it through an alias, invoke an unauthorized export, or publish an
+unauthorized pointer. Show actual verifier rejection under the fixed contract
+and unchanged valid output in KVM.
+Include a positive control in which an approved callee performs its permitted
+field write although its caller cannot directly write that field. Repeat with
+and without inlining, identifying the resulting safety unit and enforced
+contract. Rejecting the valid delegated operation would fail the source-semantics
+requirement; accepting an unauthorized direct store after unioning permissions
+supports only the explicitly combined unit, not separate source-body privilege.
 Measure added instructions and cycles relative to the same admitted closure
 without that authority restriction. A compiler diagnostic alone cannot support
 a verifier-enforced claim.
