@@ -6,7 +6,7 @@ page_table	3	1
 msr	1	1
 atomics	2	2
 barriers	90	21
-fpu_simd	1608	18
+fpu_simd	1607	17
 io_port	9	5
 time	1	1
 alu	580	15

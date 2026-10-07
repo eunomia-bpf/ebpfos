@@ -11,7 +11,7 @@ Four scans, each deterministic and self-reconciling:
 | `s-files.tsv`, `s-directives.tsv`, `SUMMARY-S.md` | `scan-asm-files.py` | `.S/.s/.asm` files under `kernel/arch/x86` (148 files, 1809 distinct forms, 23279 form occurrences) |
 | `inline-asm.tsv`, `inline-asm-summary.tsv`, `SUMMARY-C.md` | `scan-inline-asm.py` | inline asm in `.c/.h` under `kernel/arch/x86` (162 files, 936 distinct forms, 1440 instruction sites) |
 | `nonarch-s-files.tsv`, `nonarch-s-directives.tsv`, `SUMMARY-nonarch.md` | `scan-asm-files.py --whole-tree` | `.S/.s/.asm` under `kernel/` outside `arch/x86` (52 files, 1156 distinct forms, 12008 occurrences; ISA split x86 7051 / foreign 1438 / gpu 3519) |
-| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (133 files, 2036 distinct forms, 4757 sites; ISA split x86 2835 / foreign 1902 / gpu 20) |
+| `nonarch-inline-asm.tsv`, `nonarch-inline-asm-summary.tsv`, `SUMMARY-nonarch-C.md` | `scan-inline-asm.py --whole-tree` | inline asm in kernel-image `.c/.h` outside `arch/x86` (132 files, 2035 distinct forms, 4756 sites; ISA split x86 2834 / foreign 1902 / gpu 20) |
 
 Reproduce with `python3 experiments/a-asm/scan-asm-files.py [--whole-tree]`
 and `python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`.  Every scan
@@ -68,21 +68,21 @@ classes first (entry/interrupt/context_switch/page_table/msr …):
 | atomics | 49 | 2 | 59 | 2 | 112 |
 | barriers | 113 | 0 | 68 | 90 | 271 |
 | percpu | 1 | 0 | 12 | 0 | 13 |
-| fpu_simd | 5229 | 2505 | 121 | 1608 | 9463 |
+| fpu_simd | 5229 | 2505 | 121 | 1607 | 9462 |
 | io_port | 4 | 0 | 7 | 9 | 20 |
 | string_ops | 42 | 11 | 64 | 0 | 117 |
 | syscall | 24 | 0 | 14 | 0 | 38 |
 | time | 26 | 0 | 2 | 1 | 29 |
 | crypto | 459 | 44 | 0 | 0 | 503 |
 | alu | 2476 | 1351 | 273 | 580 | 4680 |
-| **primitive subtotal** | **9840** | **4056** | **755** | **2342** | **16993** |
+| **primitive subtotal** | **9840** | **4056** | **755** | **2341** | **16992** |
 | stack | 1303 | 104 | 92 | 43 | 1542 |
 | data_mov | 3113 | 563 | 321 | 398 | 4395 |
 | branch | 805 | 198 | 61 | 35 | 1099 |
 | directive | 3041 | 1561 | 108 | 339 | 5049 |
 | metadata | 1467 | 105 | — | — | 1572 |
 | misc | 3710 | 5421 | 103 | 1600 | 10834 |
-| **grand total** | **23279** | **12008** | **1440** | **4757** | **41484** |
+| **grand total** | **23279** | **12008** | **1440** | **4756** | **41483** |
 
 `percpu` is one `.S` form (`PER_CPU_VAR`, the `%gs:`/`%fs:`-relative macro)
 plus the C inline `%gs:`/`%fs:` segment-override operands
@@ -158,7 +158,7 @@ because they are real operations.
 The non-arch columns are the `--whole-tree` scans: `.S` 7051 x86
 machine-code occurrences in 33 files (`lib/crypto/x86` 20, `lib/crc/x86` 1
 template + 4 variants, plus generic `.S`), on top of 1438 foreign and 3519
-GPU occurrences; inline 4745 sites in 132 files (2823 x86 + 1902 foreign +
+GPU occurrences; inline 4756 sites in 132 files (2834 x86 + 1902 foreign +
 20 in the `drivers/gpu/drm/{amd,i915,xe}` dirs), so the layer-4 CPU surface
 is each scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
 `SUMMARY-nonarch-C.md`.

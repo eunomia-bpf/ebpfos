@@ -1169,7 +1169,6 @@ kernel/kernel/ebpfos/koperation.c	231	misc	Y2x3YiAoJTAp	1
 kernel/kernel/ebpfos/koperation.c	242	page_table	aW52bHBnICglMCk=	1
 kernel/kernel/ebpfos/koperation.c	253	misc	cHJlZmV0Y2h0MCAoJTAp	1
 kernel/kernel/ebpfos/koperation.c	264	misc	cHJlZmV0Y2h3ICglMCk=	1
-kernel/kernel/ebpfos/services.c	997	fpu_simd	ZndhaXQ=	1
 kernel/kernel/kheaders.c	19	directive	Lmdsb2JhbCBrZXJuZWxfaGVhZGVyc19kYXRh	1
 kernel/kernel/kheaders.c	19	directive	Lmdsb2JhbCBrZXJuZWxfaGVhZGVyc19kYXRhX2VuZA==	1
 kernel/kernel/kheaders.c	19	directive	LmluY2JpbiAia2VybmVsL2toZWFkZXJzX2RhdGEudGFyLnh6Ig==	1

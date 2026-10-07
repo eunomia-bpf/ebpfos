@@ -11,11 +11,11 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 ## Totals
 
-* classified instruction sites: **4757**
-* distinct instruction forms: **2036**
+* classified instruction sites: **4756**
+* distinct instruction forms: **2035**
 * classes with at least one site: 16
 
-* ISA split: x86 2835, foreign 1902, gpu 20
+* ISA split: x86 2834, foreign 1902, gpu 20
 
 ## Per-class totals
 
@@ -29,7 +29,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | atomics | 2 | 2 | 2 | `xchgl` (2) |
 | barriers | 90 | 21 | 44 | `` (69), `sfence` (21) |
 | percpu | 0 | 0 | 0 | — |
-| fpu_simd | 1608 | 18 | 662 | `pxor` (256), `vxor` (216), `vpxor` (129), `vpxorq` (128), `movdqa` (106) |
+| fpu_simd | 1607 | 17 | 661 | `pxor` (256), `vxor` (216), `vpxor` (129), `vpxorq` (128), `movdqa` (106) |
 | io_port | 9 | 5 | 6 | `outb` (5), `inb` (2), `inl` (1), `outsl` (1) |
 | string_ops | 0 | 0 | 0 | — |
 | syscall | 0 | 0 | 0 | — |
@@ -41,7 +41,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 | stack | 43 | 7 | 32 | `pushl` (16), `popl` (13), `push` (5), `pop` (3), `pushfl` (2) |
 | directive | 339 | 36 | 115 | `.option` (120), `.long` (48), `.align` (28), `.previous` (19), `.p2align` (18) |
 | misc | 1600 | 90 | 746 | `vle8` (103), `vld` (64), `vse8` (64), `move` (63), `nop` (52) |
-| **total** | **4757** | **133** | **2036** | |
+| **total** | **4756** | **132** | **2035** | |
 
 ## Top files per class
 
@@ -90,7 +90,7 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 * `kernel/lib/raid6/avx512.c` — 6
 * `kernel/lib/raid6/sse2.c` — 6
 
-### fpu_simd (1608 sites, 18 files)
+### fpu_simd (1607 sites, 17 files)
 
 * `kernel/lib/raid6/avx512.c` — 258
 * `kernel/lib/raid6/sse2.c` — 248
@@ -160,6 +160,6 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 ## Reconciliation
 
-Sum of per-class sites = 4757 = classified instruction sites printed by `scan-inline-asm.py` = 4757. Distinct forms = 2036.
+Sum of per-class sites = 4756 = classified instruction sites printed by `scan-inline-asm.py` = 4756. Distinct forms = 2035.
 
 Command: `python3 experiments/a-asm/scan-inline-asm.py --whole-tree`

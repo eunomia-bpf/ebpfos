@@ -73,7 +73,7 @@ a, b = sc("s-directives.tsv"), sc("nonarch-s-directives.tsv")
 di, ni = inl("inline-asm-summary.tsv"), inl("nonarch-inline-asm-summary.tsv")
 grand = sum(a.values()) + sum(b.values()) + sum(di.values()) + sum(ni.values())
 prim = sum(a[c] for c in order) + sum(di[c] for c in order)
-assert grand == 41484, grand
+assert grand == 41483, grand
 assert prim == 10595, prim
 rows = list(csv.DictReader(open(os.path.join(here, "cross-surface.tsv")),
                            delimiter="\t"))
@@ -102,7 +102,7 @@ _cov = [r for r in fc if r["in_lowering_table"] == "yes"]
 _miss = [r for r in fc if r["in_lowering_table"] == "no"]
 assert len(_cov) == 37 and sum(int(r["inline_sites"]) for r in _cov) == 996
 assert len(_miss) == 449, len(_miss)
-assert sum(int(r["inline_sites"]) for r in fc) == 4648
+assert sum(int(r["inline_sites"]) for r in fc) == 4647
 
 # The reverse-direction split (table forms the inline corpus lacks, and which
 # of those are on the `.S` surface instead) is prose in STATUS/SUMMARY; pin
@@ -209,15 +209,15 @@ assert "- Files scanned: **52**" in _nS
 assert "- Distinct forms: **1156**" in _nS
 assert "- Total form occurrences: **12008**" in _nS
 _nC = open(os.path.join(here, "SUMMARY-nonarch-C.md")).read()
-assert "| **total** | **4757** | **133** | **2036** | |" in _nC
-assert "* distinct instruction forms: **2036**" in _nC
-assert "* classified instruction sites: **4757**" in _nC
+assert "| **total** | **4756** | **132** | **2035** | |" in _nC
+assert "* distinct instruction forms: **2035**" in _nC
+assert "* classified instruction sites: **4756**" in _nC
 for f in ("SUMMARY-nonarch.md", "SUMMARY-nonarch-C.md"):
     txt = open(os.path.join(here, f)).read()
     assert "ISA split" in txt, f
 assert "ISA split: `x86` 7051" in open(
     os.path.join(here, "SUMMARY-nonarch.md")).read()
-assert "ISA split: x86 2835" in open(
+assert "ISA split: x86 2834" in open(
     os.path.join(here, "SUMMARY-nonarch-C.md")).read()
 assert "foreign 1902" in open(
     os.path.join(here, "SUMMARY-nonarch-C.md")).read()
@@ -239,7 +239,7 @@ i_split = collections.Counter()
 for _r in csv.DictReader(
         open(os.path.join(here, "nonarch-inline-asm.tsv")), delimiter="\t"):
     i_split[_m.isa_class(_r["path"])] += 1
-assert i_split["x86"] == 2835 and i_split["foreign"] == 1902 \
+assert i_split["x86"] == 2834 and i_split["foreign"] == 1902 \
     and i_split["gpu"] == 20, i_split
 assert sum(i_split.values()) == sum(ni.values())
 print(f"RECONCILE grand={grand} arch_primitive={prim} "
