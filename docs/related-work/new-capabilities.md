@@ -689,6 +689,13 @@ precedents; static field authority for every compiled Linux function remains
 the proposed distinction.
 KSplit analyzed field sharing and synchronization for driver isolation
 ([OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe)).
+µSCOPE profiled Linux instruction/object privileges and explored source-based
+and automatically clustered compartments. Its privilege metrics and enforcement
+costs are an analysis/model, with dynamic-coverage limitations, rather than an
+implemented static permission boundary
+([RAID 2021, §§5–8, 11](https://www.seas.upenn.edu/~andre/pdf/uscope_raid2021.pdf)).
+Automatic fine-grained privilege analysis is therefore also prior work; an
+observed-access profile cannot supply the sound authority contract required here.
 PerspicuOS mediated privileged writes in a nested kernel
 ([ASPLOS 2015](https://nathandautenhahn.com/downloads/publications/asplos200-dautenhahn.pdf)).
 The proposed distinguishing property is an enforced, source-derived field write
@@ -735,6 +742,10 @@ The PCC packet filters had **no runtime checking overhead**, with **1–3 ms
 one-time proof validation** on DEC Alpha
 ([OSDI 1996, abstract](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
 Those costs concern hand-written filters, not automatic Linux componentization.
+µSCOPE modeled up to **500× (99.8%) aggregate privilege reduction at 15%
+kernel-time overhead** under its PageTable+EPT cost profile. This is neither
+measured enforcement overhead nor a write-only field-authority result
+([RAID 2021, §8.3, Figure 6](https://www.seas.upenn.edu/~andre/pdf/uscope_raid2021.pdf)).
 WIT's Windows/Phoenix evaluation reported **10% mean / 25% maximum runtime
 overhead** on nine SPEC CPU2000 programs, and **4% / 13%** on nine Olden programs
 ([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
@@ -778,6 +789,13 @@ supports only the explicitly combined unit, not separate source-body privilege.
 Measure added instructions and cycles relative to the same admitted closure
 without that authority restriction. A compiler diagnostic alone cannot support
 a verifier-enforced claim.
+For the admitted closure, report permitted function/field-write pairs under the
+enforced contracts and under a component-wide union of those contracts. Separate
+direct-store permission from approved-callee effects, and list unresolved alias
+sites rather than counting them as narrowed authority. This quantifies the
+granularity benefit; it is not an exploit-prevention percentage or a proof of
+semantically minimal privilege. Workload-observed writes are a coverage
+diagnostic, never the basis for denying an unobserved but valid Linux operation.
 The [write pilots](../idioms/kernel-writes.md) retain original scalar, array,
 integer-buffer and coalesced stores in checked private allocations. The
 [min/max report](../../experiments/u-imports/MINMAX-CLOSURES.md), `01dadd73`, records
@@ -1031,7 +1049,10 @@ Runtime composition of groups is therefore also a precedent. CubicleOS separated
 existing Unikraft/application components using MPK and developer-managed sharing
 windows, retaining zero-copy ordinary call interfaces
 ([ASPLOS 2021, §§3–5](https://www.doc.ic.ac.uk/~lvilanov/publications/files/asplos21_cubicleos.pdf)).
-Its groups are protection domains; eBPFOS's proposed groups govern loading,
+µSCOPE already clusters frequently interacting Linux functions to explore
+privilege/performance tradeoffs, with modeled enforcement costs
+([RAID 2021, §§6.2, 8.1–8.3](https://www.seas.upenn.edu/~andre/pdf/uscope_raid2021.pdf)).
+CubicleOS's groups are protection domains; eBPFOS's proposed groups govern loading,
 optimization and replacement while function authority stays fixed.
 The eBPFOS-specific opportunity is to change **performance/update grouping** at
 run time while keeping function write contracts and type epochs authoritative.
