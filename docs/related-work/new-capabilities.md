@@ -157,11 +157,18 @@ elements, reducing a forwarding path from **ten elements to three**
 Morpheus automatically specialized native-hosted eBPF network IR, verified
 replacements and invalidated guards before map writes
 ([ASPLOS 2022, §§4–6](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+Xkernel tunes constants in unchanged native Linux using eBPF policies and
+synthesized machine-state updates. Its safe spans track transitive
+constant-dependent work before transition; the analysis principally tracks data
+dependencies, leaving control-flow analysis for extensions
+([OSDI 2026, §§3–4](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
 J9 selected object-placement strategies online; that is not live Linux field
 relayout ([ECOOP 2008, §§6–7](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
 The stronger delta is **live admitted Linux code/data specialization with all
 layout users coordinated and effects retired**. Constants, fusion and adaptive
-selection separately have precedents.
+selection separately have precedents. Against Xkernel, demonstrate complete
+implementation replacement and migration of persistent objects, rather than
+updates to constant-dependent machine state.
 
 **Needs.** Generic LLVM partial evaluation, feature elimination, fusion and
 relayout transformations; justified invariants and invalidation; semantic
@@ -183,6 +190,11 @@ Those results do not predict total kernel memory or eBPFOS gains. A strong nativ
 configuration baseline also matters: Wayfinder reported Nginx **1.24×** and Redis
 **1.14×** over a common minimal configuration after **3.5–5.2 h** of runtime
 parameter search ([EuroSys 2026, §4.1](https://arxiv.org/pdf/2603.23425)).
+Xkernel's RocksDB multiread-random workload on a **32 GB** dataset, using
+io_uring-backed MultiGet and Direct I/O on NVMe, gained **1.2× throughput** by
+changing `BLK_MAX_REQUEST_COUNT` **32 → 1**
+([OSDI 2026, §2.1](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
+This is a constant-tuning benefit, not evidence for code elimination or relayout.
 
 **Demonstration.** In the complete pipe closure, specialize a justified 4 KiB
 request path; mix other sizes, capacity changes, competing writers and valid
@@ -194,9 +206,11 @@ For relayout compare fixed generic, fixed optimized and live-switched execution
 with every accessor updated, reporting object bytes, cache lines and coherence
 cost on one/separate vCPUs. Compare generic eBPFOS and separately run native
 Linux with matched minimal Kconfig, mitigations and privilege, plus native
-configuration tuning and pooled-profile PGO. Charge compile/admit/switch cost
-over application lifetime; preparation T and per-operation saving d imply T/d
-break-even only when d > 0. Actual BusyBox pipelines require the minimal kernel.
+configuration tuning, the same constants and pooled-profile PGO. A constant-only
+gain cannot establish the stronger specialization claim. Charge
+compile/admit/switch cost over application lifetime; preparation T and
+per-operation saving d imply T/d break-even only when d > 0. Actual BusyBox
+pipelines require the minimal kernel.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
