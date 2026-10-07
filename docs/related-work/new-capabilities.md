@@ -308,7 +308,12 @@ require the minimal kernel.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
-**Prior work and delta.** Nooks tracked resources for cleanup/recovery
+**Prior work and delta.** VINO recorded paired accessor/undo calls under
+two-phase locking; an outermost commit released locks and freed the undo stack
+([OSDI 1996, §3.1](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm)).
+Transaction rollback therefore predates the proposed ledger. Persistent
+version-lifetime ownership/rebinding after a successful call remains a separate
+obligation. Nooks tracked resources for cleanup/recovery
 ([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.pdf)); SafeDrive recorded
 compensation actions through manually adapted API wrappers
 ([OSDI 2006, §§4–5](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
@@ -337,7 +342,11 @@ removal. An empty ledger does not prove absence of external rearming or raw
 code references, and cannot undo transmitted packets or committed filesystem I/O.
 
 **Benefit.** Install and remove short-lived features without stale registrations
-or reboot. Devres reports **16 bytes bookkeeping on 32-bit / 24 bytes on 64-bit**
+or reboot. VINO's four small grafts took **36–50 µs** for full transaction
+abort on a 120 MHz Pentium; resource-hoarding timeout added **10–20 ms** before
+abort. These are invocation-recovery costs, not version retirement
+([OSDI 1996, §§4–4.5, Table 7](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm)).
+Devres reports **16 bytes bookkeeping on 32-bit / 24 bytes on 64-bit**
 with debugging disabled ([kernel documentation, accessed 2026, §5](https://docs.kernel.org/driver-api/driver-model/devres.html)).
 This is a resource-record cost, not an eBPFOS ledger estimate. Rex's spinlock
 acquire/release means were **183.1 ns versus eBPF's 130.4 ns**, including resource
@@ -355,7 +364,11 @@ application exit against replacement and abort. Preserve subscriptions and
 pending work; check reference/allocation balance against native Linux. Exercise
 timer/work cycles only where genuinely present in the admitted closure; require
 no retired callback after release. Repeat successful/failed removal and compare
-source cleanup with generated cleanup. Separate native BPF-link lifetime
+source cleanup with generated cleanup. For genuine version-owned registrations,
+finish the creating call before replacement; verify that ownership remains
+recorded, owed callbacks reach the replacement and final removal drains them.
+Undoing only a failed preparation call does not establish this lifetime.
+Separate native BPF-link lifetime
 controls must include retained references/pins. Use this as a paper headline
 only when genuine version-owned effects demonstrate complete automatic handling.
 
@@ -976,7 +989,7 @@ actual BusyBox syscall execution requires the minimal all-eBPF kernel. A pipe
 result establishes one subsystem, not a whole verified kernel or arbitrary
 migration/recovery.
 
-Current evidence is prerequisite work. The [census at `16c2a699`](../../experiments/m2-busybox-set/STATUS.md)
+Current evidence is prerequisite work. The [census at `bb364a4f`](../../experiments/m2-busybox-set/STATUS.md)
 reports **55/21,462 configured-image functions closure-complete** in private
 caller contexts, **zero complete subsystems and no KVM switch**, using saved
 matching IR/BTF and the recorded
@@ -986,6 +999,9 @@ ELF denominator rather than the changed persistent `vmlinux`. The joined
 each report **1,024 paired KVM cases / zero differences**. These private-storage
 results do not establish field-authority enforcement, shared lifetimes,
 interrupt/SMP contexts or switching. Both pilots are joined in the census.
+The new [pointer-observation inventory](../../experiments/m2-busybox-set/POINTER-OBSERVATIONS.md)
+records potential equality/ordering and encoded-address flows; it does not
+attribute them to live objects of a changed type or grant relocation permission.
 
 [Migration pilots](../idioms/component-switching.md) test private generated
 algorithms, not Linux subsystem oracles; reverse widening may refuse out-of-range
