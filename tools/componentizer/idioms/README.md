@@ -63,6 +63,35 @@ unknown indirect targets and unchanged normalized IR. Report tests cover
 callee blockers, diamonds, cycles, open graphs, descriptive native effects
 and rejection of independent historical admission as closure evidence.
 
+## Supplementary indirect-call targets
+
+`call_targets.cpp` is another read-only LLVM18 module pass, invoked by the
+milestone runner. It records complete target sets through acyclic PHI/select
+values and nonvolatile/non-atomic loads from constant definitive global
+initializers at constant offsets (LLVM constant folding). All alternatives
+must resolve and match the call's LLVM signature, calling convention and
+address space. Unknown, cyclic, null/undefined or mismatched alternatives
+leave the site unresolved; so do mutable, interposable and externally
+initialized globals. Bounded analysis leaves large flows unresolved.
+
+```sh
+python3 experiments/m2-busybox-set/call_targets.py \
+  --out results/m2-call-targets-20261007 --publish
+python3 tools/componentizer/idioms/test_call_targets.py \
+  --plugin .build/m2-idiom-census/call-targets.so
+```
+
+The environment variable is `EBPFOS_CALL_TARGETS_OUT`, pipeline name
+`ebpfos-call-target-census`. Tests distinguish complete alternatives from
+partial sets, immutable table elements from mutable/ordered loads, and check
+unchanged normalized IR. `CALL-TARGETS.md` reports every resolved site and
+unknown-reason counts. `MILESTONE.md` includes the additional dependency
+envelope and retains its underlying names/idioms/shared core in raw JSON.
+The main admission and idiom-coverage graph remains the original conservative
+graph. Known targets are neither direct BPF calls nor proof of ABI/context,
+compilation or admission; no dispatch is generated and no edge is deleted
+based on a mutable ops-table initializer.
+
 ## Final source-body audit
 
 `inlined_bodies.cpp` reads final LLVM IR without changing it. Its default

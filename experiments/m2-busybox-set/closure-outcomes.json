@@ -490,6 +490,46 @@
         "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
         "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
       }
+    },
+    {
+      "compiled_source_functions": [
+        "bpf_dynptr_set_null",
+        "pidfs_prepare_pid"
+      ],
+      "admitted_source_functions": [
+        "bpf_dynptr_set_null",
+        "pidfs_prepare_pid"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "bpf_dynptr_set_null",
+        "pidfs_prepare_pid",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private initialization/borrow clearing; ownership/publication/destruction unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "pidfs_prepare_pid",
+        "bpf_dynptr_set_null"
+      ],
+      "paired_cases_per_function_index": {
+        "0": 512,
+        "1": 512
+      },
+      "differences": 0,
+      "source_evidence": "results/m2-null-write-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-null-write-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": ".build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-null-writes-closures-20261007.tar.gz:final-artifact/",
+        "canonical_load_separate": true
+      }
     }
   ]
 }

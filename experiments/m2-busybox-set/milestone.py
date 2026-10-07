@@ -11,6 +11,7 @@ import subprocess
 import tarfile
 from canonical import digest, selection
 from closure_analysis import closure, admitted_closures
+from call_targets import target_graph, run_targets
 
 ROOT = Path(__file__).resolve().parents[2]
 CANDIDATES = [
@@ -175,7 +176,7 @@ def entry_frontiers(graph, structure, roots, records, qualified):
     return entries, sorted(hubs, key=lambda h: (-len(h['entries_blocked']), h['function']))
 
 
-def measure(candidate, census, structure, outcomes, proofs=()):
+def measure(candidate, census, structure, outcomes, proofs=(), targets=None):
     graph = {r['function']: r for r in census['call_graph']}
     records = {r['function']: r for r in census['functions']}
     functions = {f['function']: f for f in structure['functions']}
@@ -189,7 +190,21 @@ def measure(candidate, census, structure, outcomes, proofs=()):
     idioms = Counter(i for n in members - qualified for i in records.get(n, {}).get('idioms', [])
                      if not i.startswith('native_effect:'))
     frontiers, hubs = entry_frontiers(graph, structure, roots, records, qualified)
+    target_expansion = None
+    if targets is not None:
+        expanded_graph = target_graph(census, targets)
+        expanded, _ = envelope(expanded_graph, structure, roots)
+        target_records = {r['function']:r for r in targets['functions']}
+        known_sites = [{'function':n, **s} for n in sorted(expanded)
+                       for s in target_records.get(n, {}).get('sites', []) if s['resolved']]
+        target_expansion = {'members':sorted(expanded), 'additional_members':sorted(expanded-members),
+                            'resolved_sites':known_sites,
+                            'additional_member_idiom_candidates':{n:records.get(n, {}).get('idioms', []) for n in sorted(expanded-members)},
+                            'shared_core':shared_core(expanded, records, functions),
+                            'unavailable':sorted(n for n in expanded if n not in expanded_graph or expanded_graph[n]['declaration']),
+                            'indirect_functions':sorted(n for n in expanded if expanded_graph.get(n, {}).get('indirect_sites'))}
     return {**candidate, 'entries': roots, 'entry_tables': tables, 'missing_tables': missing,
+            'known_target_expansion':target_expansion,
             'configured': bool(roots), 'known_direct_functions': len(direct),
             'known_callback_envelope_functions': len(members), 'members': sorted(members),
             'referenced_callback_tables': callbacks,
@@ -252,6 +267,15 @@ def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
                 if expansions:
                     witness+='; possible table edges: '+', '.join(edge['caller']+' → '+edge['callee']+' via '+','.join(edge['tables']) for edge in expansions)
                 lines.append(f"| {r['name']} | {kind} | `{hub['function']}` | {len(hub['entries_blocked'])} / {len(r['entries'])} | {witness} |")
+    if any(r.get('known_target_expansion') is not None for r in available):
+        lines += ['', '## Read-only known-target expansion', '',
+            'The additional C++ target census resolves complete PHI/select alternatives and immutable initializer loads, without changing IR or generating dispatch. This expands the static callback envelope and removes only sites with every target known. All possible targets are included. Mutable tables, partial/cyclic flows and unknown callbacks stay open. It is a supplementary dependency view, not a compilation, stock admission or exact dynamic closure; the main admission/idiom joins remain on the original conservative graph. [Per-site census and unknown reasons](CALL-TARGETS.md).', '',
+            '| Candidate | Expanded envelope | Additional names | Resolved formerly indirect sites | Unavailable / still indirect functions |',
+            '| --- | ---: | ---: | ---: | --- |']
+        for r in available:
+            expansion = r.get('known_target_expansion')
+            if expansion is not None:
+                lines.append(f"| {r['name']} | {len(expansion['members'])} | {len(expansion['additional_members'])} | {len(expansion['resolved_sites'])} | {len(expansion['unavailable'])} / {len(expansion['indirect_functions'])} |")
     lines += ['', '## Blocking idiom candidates in the remaining envelope', '',
         'Counts include every body in the static envelope, not merely BusyBox-traced roots. Native_effect:* descriptions are excluded: actual callee code must compile. These are observed idiom candidates, not exhaustive causal proofs of every rejection.', '',
         '| Candidate | Idiom → number of bodies |', '| --- | --- |']
@@ -277,6 +301,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--census-archive', type=Path, default=ROOT/'results/m2-closure-census-20261006.tar.gz')
     parser.add_argument('--reuse-structure', action='store_true')
+    parser.add_argument('--reuse-call-targets', action='store_true')
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--closure-outcomes', type=Path, default=Path(__file__).with_name('closure-outcomes.json'))
     args = parser.parse_args()
@@ -304,6 +329,9 @@ def main():
             with (raw/('build.log' if command[0]=='clang++-18' else 'structure.log')).open('w') as log:
                 subprocess.run(command,env={**os.environ,'EBPFOS_STRUCTURE_OUT':str(raw/'structure.json')},stdout=log,stderr=subprocess.STDOUT,check=True)
     structure = json.loads((raw/'structure.json').read_text())
+    if not args.reuse_call_targets:
+        run_targets(raw, manifest)
+    targets = json.loads((raw/'call-targets.json').read_text())
     proofs=[]
     if args.closure_outcomes.exists():
         supplied=json.loads(args.closure_outcomes.read_text())
@@ -311,7 +339,7 @@ def main():
             raise ValueError('closure outcomes do not use the matching source cohort/component form')
         proofs=supplied['results']
     qualified=admitted_closures({r['function']:r for r in census['call_graph']},proofs)
-    rows = [measure(c, census, structure, outcomes, proofs) for c in CANDIDATES]
+    rows = [measure(c, census, structure, outcomes, proofs, targets) for c in CANDIDATES]
     (raw/'milestone.json').write_text(json.dumps(rows,indent=2)+'\n')
     report = markdown(rows, manifest, raw, sum(n in qualified for n in census['image_functions']), len(census['image_functions']))
     (raw/'MILESTONE.md').write_text(report)

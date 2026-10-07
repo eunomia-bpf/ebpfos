@@ -1,6 +1,6 @@
 # First complete BusyBox subsystem: candidates
 
-Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **24/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
+Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **26/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
 
 ## Size and admission evidence
 
@@ -171,6 +171,20 @@ A root is affected if its known callback envelope reaches the named barrier, inc
 | tty + console construction + lifecycle | unclassified_inline_assembly | `__do_trace_contention_end.5501` | 565 / 795 | __do_SAK → _raw_spin_lock → queued_spin_lock_slowpath → __do_trace_contention_end.5501 |
 | tty + console construction + lifecycle | unclassified_inline_assembly | `queued_spin_lock_slowpath` | 565 / 795 | __do_SAK → _raw_spin_lock → queued_spin_lock_slowpath |
 
+## Read-only known-target expansion
+
+The additional C++ target census resolves complete PHI/select alternatives and immutable initializer loads, without changing IR or generating dispatch. This expands the static callback envelope and removes only sites with every target known. All possible targets are included. Mutable tables, partial/cyclic flows and unknown callbacks stay open. It is a supplementary dependency view, not a compilation, stock admission or exact dynamic closure; the main admission/idiom joins remain on the original conservative graph. [Per-site census and unknown reasons](CALL-TARGETS.md).
+
+| Candidate | Expanded envelope | Additional names | Resolved formerly indirect sites | Unavailable / still indirect functions |
+| --- | ---: | ---: | ---: | --- |
+| pipes | 3060 | 0 | 0 | 139 / 423 |
+| ramfs file operations | 2680 | 0 | 0 | 144 / 385 |
+| tmpfs file operations | 2630 | 0 | 0 | 138 / 372 |
+| tty line discipline + console write | 3201 | 0 | 0 | 138 / 482 |
+| ramfs construction + lifecycle | 3143 | 0 | 0 | 146 / 443 |
+| tmpfs construction + lifecycle | 3185 | 0 | 0 | 140 / 439 |
+| tty + console construction + lifecycle | 4167 | 0 | 0 | 139 / 672 |
+
 ## Blocking idiom candidates in the remaining envelope
 
 Counts include every body in the static envelope, not merely BusyBox-traced roots. Native_effect:* descriptions are excluded: actual callee code must compile. These are observed idiom candidates, not exhaustive causal proofs of every rejection.
@@ -239,4 +253,4 @@ API/debug-scope classifications come from IDIOMS.md's C++ census. Scheduling and
 | tmpfs construction + lifecycle | __SCT__apic_call_eoi, __SCT__apic_call_icr_write, __SCT__apic_call_read, __SCT__apic_call_send_IPI, __SCT__apic_call_send_IPI_all, __SCT__apic_call_send_IPI_allbutself, __SCT__apic_call_send_IPI_mask, __SCT__apic_call_send_IPI_mask_allbutself, __SCT__apic_call_send_IPI_self, __SCT__apic_call_wait_icr_idle, __SCT__apic_call_write, __SCT__tp_func_alloc_vmap_area, __SCT__tp_func_balance_dirty_pages, __SCT__tp_func_bdi_dirty_ratelimit, __SCT__tp_func_cap_capable, __SCT__tp_func_console, __SCT__tp_func_contention_begin, __SCT__tp_func_contention_end, __SCT__tp_func_csd_function_entry, __SCT__tp_func_csd_function_exit | __const_udelay, __d_alloc, __d_unalias, __dentry_kill, __do_fault, __eoi_ioapic_pin, __fput, __fs_parse, __irq_disable, __irq_do_set_handler, __irq_domain_activate_irq, __irq_domain_instantiate, __irq_get_desc_lock, __irq_set_handler, __irq_set_trigger, __irq_startup, __mark_inode_dirty, __ns_tree_remove, __perf_event_header__init_id, __perf_event_overflow | 1402 |
 | tty + console construction + lifecycle | __SCT__apic_call_eoi, __SCT__apic_call_icr_write, __SCT__apic_call_read, __SCT__apic_call_send_IPI, __SCT__apic_call_send_IPI_all, __SCT__apic_call_send_IPI_allbutself, __SCT__apic_call_send_IPI_mask, __SCT__apic_call_send_IPI_mask_allbutself, __SCT__apic_call_send_IPI_self, __SCT__apic_call_wait_icr_idle, __SCT__apic_call_write, __SCT__tp_func_alloc_vmap_area, __SCT__tp_func_balance_dirty_pages, __SCT__tp_func_bdi_dirty_ratelimit, __SCT__tp_func_cap_capable, __SCT__tp_func_console, __SCT__tp_func_contention_begin, __SCT__tp_func_contention_end, __SCT__tp_func_csd_function_entry, __SCT__tp_func_csd_function_exit | __const_udelay, __d_alloc, __d_lookup_rcu_op_compare, __d_unalias, __dentry_kill, __disable_irq_nosync, __do_SAK, __do_fault, __eoi_ioapic_pin, __follow_mount_rcu, __fput, __input_release_device, __irq_disable, __irq_do_set_handler, __irq_domain_activate_irq, __irq_domain_instantiate, __irq_get_desc_lock, __irq_set_handler, __irq_set_trigger, __irq_startup | 1747 |
 
-Raw: `results/m2-record-closure-join-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
+Raw: `results/m2-known-target-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.

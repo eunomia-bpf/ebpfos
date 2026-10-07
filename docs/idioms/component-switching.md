@@ -16,6 +16,14 @@ proof that fixing one hub completes a subsystem. Conservative table expansion
 also reaches error/boot paths; choosing a smaller update group cannot justify
 omitting a possible dependency or an unresolved target.
 
+The read-only [target-set census](../../experiments/m2-busybox-set/CALL-TARGETS.md)
+adds complete acyclic PHI/select alternatives and immutable initializer loads
+to a supplementary dependency graph. Four sites resolve in the pinned image;
+none is in a candidate subsystem envelope, and no configured root gains a
+closed graph. Mutable registrations, partially known merges and cyclic flows
+remain open. Knowing a symbol does not establish a compiled typed link, a
+quiescent rebind or the absence of an escaped code address.
+
 ## Units, authority and dependency set
 
 A component names a functional group: configured build objects, exported
@@ -348,8 +356,8 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Twenty-four source functions now have scoped stock admissions through V’s list/union/
-container/bitfield/event/tagged-reader closures and U’s scalar/buffer/HChaCha/counter-write/minmax/refcount32 closures
+Twenty-six source functions now have scoped stock admissions through V’s list/union/
+container/bitfield/event/tagged-reader closures and U’s scalar/buffer/HChaCha/counter-write/minmax/refcount32/NULL-clear closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,
