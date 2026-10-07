@@ -340,3 +340,20 @@ copies and unresolved/erased copy flows remain outside the resolved inventory.
 Prior access and BTF
 containment rows are unchanged. See the switching section of
 [PARTITION.md](../../../experiments/m2-busybox-set/PARTITION.md).
+
+## Private scalar reload ranges
+
+`private_scalar_ranges.cpp` provides the optional LLVM pipeline
+`ebpfos-private-scalar-ranges`. It recovers scalar bounds from all contexts
+of a closed private direct-call graph in a disposable analysis copy, then
+materializes identity masks/remainders after original simple integer loads.
+The range analysis follows source guards and nonwrapping affine arithmetic;
+public/address-taken/recursive or undefined evidence stays excluded. Source
+loads, stores, ABI and emitted volatile observations retain their widths.
+See [the soundness and KVM pilot](../../../docs/idioms/unions-bitfields.md).
+
+```sh
+python3 tools/componentizer/idioms/test_private_scalar_ranges.py \
+  --plugin .build/v-full-access/private_scalar_ranges.so \
+  --out results/v-private-scalar-coupled-tests-20261007-final
+```

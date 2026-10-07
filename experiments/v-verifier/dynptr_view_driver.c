@@ -73,11 +73,15 @@ static NOINLINE void dynptr_fixture(struct request *request) {
   request->state[10] = view && view == payload.bytes + storage.ptr.offset + (offset & 127);
   unsigned char *byte = (void *)bpf_dynptr_data((unsigned long long)&storage.ptr, 0, 1, 0, 0);
   request->state[11] = byte != 0;
-  // The returned view's offset bounds remain an open compiler obligation.
-  // Observe the original whole-pointer alternative and its backing byte;
-  // returned views above are observed by identity only, never dereferenced.
+  // The access fixture observes the adjusted one-byte view and the original
+  // backing pointer. The identity fixture observes only the backing byte.
   unsigned char *backing = observed->data;
+#ifdef DYNPTR_ACCESS
+  request->state[12] = byte ? *(volatile unsigned char *)byte : 0;
+  request->state[21] = backing ? *(volatile unsigned char *)backing : 0;
+#else
   request->state[12] = backing ? *(volatile unsigned char *)backing : 0;
+#endif
   request->state[13] = start;
   request->state[14] = end;
   request->state[15] = offset;

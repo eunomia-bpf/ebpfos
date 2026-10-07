@@ -74,7 +74,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"), default="lists")
     parser.add_argument("--source-global", action="append", default=[],
                         help="Retain a source storage definition in LLVM extraction")
     parser.add_argument("--btf", type=Path,
@@ -95,6 +95,8 @@ def main():
                         help="Retain exact SSA pointer equality established by every private caller")
     parser.add_argument("--private-global-facts", action="store_true",
                         help="Recover initialized constant slots in closed leaves with disjoint effects")
+    parser.add_argument("--private-scalar-ranges", action="store_true",
+                        help="Recover LLVM-proven scalar zero bits across private loads")
     parser.add_argument("--memory-loops", action="store_true",
                         help="Expand dynamic nonvolatile memcpy with LLVM's scalar loop utility")
     parser.add_argument("--image", type=Path,
@@ -127,7 +129,7 @@ def main():
     elif args.fixture in ("alps-updates", "alps-alias-updates", "kset-init"):
         roots = ["kset_init" if args.fixture == "kset-init" else "alps_decode_buttons_v3"]
         driver, entry, cases = "bitfield_update_driver.c", "bitfield_update_driver", [1024 if args.fixture == "kset-init" else 4352 if args.fixture == "alps-alias-updates" else 4096, 0]
-    elif args.fixture == "dynptr-views":
+    elif args.fixture in ("dynptr-views", "dynptr-access"):
         roots = ["bpf_dynptr_init", "bpf_dynptr_set_rdonly", "bpf_dynptr_adjust", "bpf_dynptr_data"]
         driver, entry, cases = "dynptr_view_driver.c", "dynptr_view_driver", [1024, 1024]
     elif args.fixture == "events":
@@ -158,7 +160,7 @@ def main():
         roots = ["folio_anon_vma", "folio_mapping"]
         driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
     enums = []
-    if args.fixture == "dynptr-views":
+    if args.fixture in ("dynptr-views", "dynptr-access"):
         types = ["bpf_dynptr_kern", "bpf_dynptr"]
         enums = ["bpf_dynptr_type"]
     elif args.fixture == "containers":
@@ -240,6 +242,7 @@ def main():
         *(["-DALPS_ONLY"] if args.fixture in ("alps-updates", "alps-alias-updates") else []),
         *(["-DALPS_ALIASES"] if args.fixture == "alps-alias-updates" else []),
         *(["-DKSET_ONLY"] if args.fixture == "kset-init" else []),
+        *(["-DDYNPTR_ACCESS"] if args.fixture == "dynptr-access" else []),
         HERE / driver, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "closure-bpf.bc",
         build / "driver.bc", "-o", build / "linked.bc"])
@@ -302,6 +305,16 @@ def main():
         command("lower-memory-loops", ["opt-18", "-load-pass-plugin",
             build / "memory_loops.so", "-passes=ebpfos-memory-loops,verify",
             build / "before-memory-loops.bc", "-o", build / "final.bc"])
+    if args.private_scalar_ranges:
+        command("build-private-scalar-ranges", ["clang++-18", "-O2", "-shared", "-fPIC",
+            *llvm_flags("--cxxflags"), "-std=c++17",
+            ROOT / "tools/componentizer/idioms/private_scalar_ranges.cpp",
+            *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "analysis", "transformutils"),
+            "-Wl,-z,defs", "-o", build / "private_scalar_ranges.so"])
+        shutil.copy2(build / "final.bc", build / "before-scalar-ranges.bc")
+        command("recover-private-scalar-ranges", ["opt-18", "-load-pass-plugin",
+            build / "private_scalar_ranges.so", "-passes=ebpfos-private-scalar-ranges,verify",
+            build / "before-scalar-ranges.bc", "-o", build / "final.bc"])
     command("audit-final-closure", [build / "closure-tool", "--input", build / "final.bc",
         "--root", entry, "--out", build / "audit.bc", "--graph",
         run / "final-closure.tsv"])
@@ -316,6 +329,7 @@ def main():
         *(["-DALPS_ONLY"] if args.fixture in ("alps-updates", "alps-alias-updates") else []),
         *(["-DALPS_ALIASES"] if args.fixture == "alps-alias-updates" else []),
         *(["-DKSET_ONLY"] if args.fixture == "kset-init" else []),
+        *(["-DDYNPTR_ACCESS"] if args.fixture == "dynptr-access" else []),
         "-o", build / "oracle-driver.o"])
     # This is the original x86 IR, with original inline assembly, not the BPF lowering.
     command("build-native-closure", ["clang-18", "-O2", "-c", build / "closure.bc",
@@ -356,6 +370,10 @@ def main():
         for name in ("before-memory-loops.bc", "memory_loops.so"):
             shutil.copy2(build / name, run / name)
         shutil.copy2(ROOT / "tools/componentizer/idioms/memory_loops.cpp", run / "memory_loops.cpp")
+    if args.private_scalar_ranges:
+        for name in ("before-scalar-ranges.bc", "private_scalar_ranges.so"):
+            shutil.copy2(build / name, run / name)
+        shutil.copy2(ROOT / "tools/componentizer/idioms/private_scalar_ranges.cpp", run / "private_scalar_ranges.cpp")
     command("compiler", ["clang-18", "--version"])
     command("source-revision", ["git", "rev-parse", "HEAD"])
     identities = {}
@@ -379,7 +397,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"):
+        if mode == "bpf" and args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -450,14 +468,14 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"),
+                                        args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "dynptr-views", "dynptr-access", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"),
                                         "unsigned32" if args.fixture in ("events", "tagged") else "boolean",
                                         ["capacity-low-half", "capacity-high-half"]
                                         if args.fixture == "percpu-update" else
                                         ["local-writable", "local-readonly"]
-                                        if args.fixture == "dynptr-views" else None,
+                                        if args.fixture in ("dynptr-views", "dynptr-access") else None,
                                         {"bpf_dynptr_set_rdonly": [1]}
-                                        if args.fixture == "dynptr-views" else None)
+                                        if args.fixture in ("dynptr-views", "dynptr-access") else None)
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)

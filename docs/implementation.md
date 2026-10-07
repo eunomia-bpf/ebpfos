@@ -36,7 +36,7 @@ BusyBox as eBPF.
 | Lane | Model | Work | Oracle |
 |---|---|---|---|
 | U | assistant (assistant model) | Remove transitional code (inventory first in `docs/history/2026-10-06-transitional-removal.md`), then effect idiom designs (locking, allocation and ownership, reference counts, field writes) in end-state form | Removal list and passing build/tests; closure tests per idiom |
-| V | assistant (assistant model) | Type idiom designs (lists and container-of, per-CPU, RCU, user copies, tagged pointers, unions/bitfields) proven by closure tests | Closure tests per idiom |
+| V | assistant (assistant model) | Type idiom designs (lists and container-of, per-CPU, RCU, user copies, tagged pointers, unions/bitfields); full-window scalar bounds fixed, now RCU read-side closure then user-memory closure | Closure tests per idiom |
 | M2 | assistant (assistant model) | Closure-complete measurement and component-switching safety design | STATUS.md headline; switching model and closure tests |
 | RW1 | assistant (assistant model, web search) | Related work: live update and hot-swappable OS components | `docs/related-work/live-update.md` with citations |
 | RW2 | assistant (assistant model, web search) | Related work: safe extensibility, verification, compartmentalization, specialization | `docs/related-work/extensibility-and-specialization.md` |

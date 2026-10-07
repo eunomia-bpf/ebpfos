@@ -196,3 +196,51 @@ There are now **thirteen confirmed V union/bitfield source functions** in
 their recorded caller contexts. Two of these four exports were already
 proved in U's closures; only the adjuster and data query are new across
 lanes. This is a scoped pointer-alternative pilot, not general union recovery.
+
+## Private scalar reload bounds: full-window pilot
+
+The descriptor control preserves its pointer but loses the scalar offset's
+bound. Keep every original load/store width, layout, branch and named body.
+For a closed private direct-call graph, make a disposable compiler-analysis
+copy, inline its direct callees and let ordinary LLVM SROA promote private
+scalar storage to SSA. Observe each original simple integer load in every
+reachable copied context, using analysis-only markers. Intersect LLVM
+KnownBits and LazyValueInfo facts across those contexts. Restore proven zero
+bits to the original load as an identity mask: if a bit is statically zero
+on every defined execution, clearing it preserves the exact value. No
+runtime test chooses success or fallback. No analysis marker is emitted.
+
+In the proof copy only, volatile reads of unescaped ordinary private allocas
+may be treated as observations that cannot modify the slot, enabling scalar
+promotion. Emitted volatile reads, stores and atomic accesses stay intact.
+Public entries, address-taken or unknown callers, recursive call graphs,
+undefined scalar evidence and loads without a proved common fact are
+excluded. No wider physical store is introduced, so neighboring fields and
+source field-write authority are preserved. The compiled runtime and L1
+provide no new operation for this rule.
+
+Independent zero-bit bounds do not establish an offset/extent relation.
+The compiler also follows actual dominating unsigned comparisons and
+nonwrapping affine arithmetic in the promoted analysis copy. It preserves
+correlation through redundant scalar masks, matching PHIs and source-refined
+selects. Thus `start <= end <= size`, with `size = 64 - base`, establishes
+`base + start <= 64`. Unsupported expressions, wrapping arithmetic and
+analysis overflow leave conservative bounds. Every copied load context
+contributes to the common bound; a private export is never specialized from
+only one of its callers.
+
+When the exact common bound is tighter than its zero-bit mask, the emitted
+load uses `value % (maximum + 1)`. The remainder is an identity on all
+source-proven values, and exposes the exact scalar range to the stock
+verifier without a runtime branch or admission test. Source storage bytes,
+widths and volatile observations remain intact. The verifier still checks
+all named source bodies. This rule supplies scalar facts only: pointer
+provenance, ownership, readonly permission, RCU state and public entry
+contracts require their own source evidence.
+
+The [full-window pilot](../../experiments/v-verifier/TYPE-CLOSURE-DYNPTR-ACCESS.md)
+retains the original 64-byte backing and logical `64 - base` window. All
+four complete source exports admit; 2,048 paired KVM cases match the separate
+native source oracle, including 448 actual adjusted-view byte reads. This
+establishes the private LOCAL descriptor subset, not general dynamic-pointer
+kinds or independently callable public exports.
