@@ -10,6 +10,7 @@ using namespace llvm;
 struct MemoryLoops : PassInfoMixin<MemoryLoops> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     SmallVector<MemCpyInst *, 8> copies;
+    SmallVector<MemMoveInst *, 8> moves;
     SmallVector<MemSetInst *, 8> sets;
     for (Function &function : module)
       for (Instruction &instruction : instructions(function)) {
@@ -19,6 +20,11 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
         if (auto *set = dyn_cast<MemSetInst>(&instruction))
           if (!set->isVolatile() && !isa<ConstantInt>(set->getLength()))
             sets.push_back(set);
+        if (auto *move = dyn_cast<MemMoveInst>(&instruction))
+          if (!move->isVolatile() && !isa<ConstantInt>(move->getLength()) &&
+              move->getSourceAddressSpace() == 0 &&
+              move->getDestAddressSpace() == 0)
+            moves.push_back(move);
       }
     // The baseline TTI chooses scalar byte transfers. Do not use the source
     // x86 TTI, which could introduce vectors unsupported by the BPF target.
@@ -31,9 +37,19 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
       expandMemSetAsLoop(set);
       set->eraseFromParent();
     }
+    unsigned expandedMoves = 0;
+    for (MemMoveInst *move : moves) {
+      // LLVM's overlap-aware expansion chooses a forward or backward copy;
+      // using the memcpy expansion here would corrupt overlapping ranges.
+      if (!expandMemMoveAsLoop(move, tti)) continue;
+      move->eraseFromParent();
+      ++expandedMoves;
+    }
     errs() << "MEMORY_LOOPS dynamic_memcpy=" << copies.size()
-           << " dynamic_memset=" << sets.size() << '\n';
-    return copies.empty() && sets.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+           << " dynamic_memset=" << sets.size()
+           << " dynamic_memmove=" << expandedMoves << '\n';
+    return copies.empty() && sets.empty() && !expandedMoves
+        ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {

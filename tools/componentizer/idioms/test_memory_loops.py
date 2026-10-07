@@ -14,7 +14,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='memory-loops-') as directory:
         build = Path(directory)
         # Nonconstant ordinary transfers are the supported subset. Constants,
-        # volatile operations and memmove must remain unchanged.
+        # volatile operations must remain unchanged.
         cases = (
             ('set64', 'memset', 'i64', '%n', '%byte', False, 1, True),
             ('set32', 'memset', 'i32', '%n', '%byte', False, 1, True),
@@ -25,7 +25,10 @@ def main():
             ('copy64', 'memcpy', 'i64', '%n', None, False, 1, True),
             ('copy_constant', 'memcpy', 'i64', '17', None, False, 1, False),
             ('copy_volatile', 'memcpy', 'i64', '%n', None, True, 1, False),
-            ('move64', 'memmove', 'i64', '%n', None, False, 1, False),
+            ('move64', 'memmove', 'i64', '%n', None, False, 1, True),
+            ('move32', 'memmove', 'i32', '%n', None, False, 1, True),
+            ('move_constant', 'memmove', 'i64', '17', None, False, 1, False),
+            ('move_volatile', 'memmove', 'i64', '%n', None, True, 1, False),
         )
         for name, kind, width, length, fill, volatile, align, changed in cases:
             intrinsic = 'llvm.' + kind + ('.p0.' if fill is not None else '.p0.p0.') + width
@@ -51,7 +54,7 @@ def main():
                 assert 'phi ' + width in ir and 'store i8 ' in ir, (name, ir)
                 if fill is not None:
                     assert 'store i8 ' + fill + ',' in ir, (name, ir)
-                assert ('dynamic_memset=1' if fill is not None else 'dynamic_memcpy=1') in result.stderr
+                assert 'dynamic_' + kind + '=1' in result.stderr
             print(name + ' PASS', flush=True)
 
         # Check all byte fills, zero-to-64 lengths and unaligned destinations.
@@ -60,6 +63,7 @@ def main():
         source.write_text('''
 declare void @llvm.memset.p0.i64(ptr,i8,i64,i1 immarg)
 declare void @llvm.memcpy.p0.p0.i64(ptr,ptr,i64,i1 immarg)
+declare void @llvm.memmove.p0.p0.i64(ptr,ptr,i64,i1 immarg)
 define void @set_bytes(ptr %p,i8 %byte,i64 %n) {
   call void @llvm.memset.p0.i64(ptr align 1 %p,i8 %byte,i64 %n,i1 false)
   ret void
@@ -68,12 +72,17 @@ define void @copy_bytes(ptr %p,ptr %q,i64 %n) {
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %p,ptr align 1 %q,i64 %n,i1 false)
   ret void
 }
+define void @move_bytes(ptr %p,ptr %q,i64 %n) {
+  call void @llvm.memmove.p0.p0.i64(ptr align 1 %p,ptr align 1 %q,i64 %n,i1 false)
+  ret void
+}
 ''')
         driver = build / 'driver.c'
         driver.write_text('''
 #include <stdio.h>
 extern void set_bytes(unsigned char *,unsigned char,unsigned long);
 extern void copy_bytes(unsigned char *,unsigned char *,unsigned long);
+extern void move_bytes(unsigned char *,unsigned char *,unsigned long);
 int main(void) {
   unsigned char dst[80],src[80];
   for(unsigned int n=0;n<=64;++n) {
@@ -87,8 +96,18 @@ int main(void) {
     copy_bytes(dst+3,src+5,n);
     for(unsigned int i=0;i<80;++i)
       if(dst[i]!=(i>=3 && i<3+n ? src[i+2] : 0xa5) || src[i]!=((i*53+7)&255))return 1;
+    move_bytes(dst+3,src+5,n);
+    for(unsigned int i=0;i<80;++i)
+      if(dst[i]!=(i>=3 && i<3+n ? src[i+2] : 0xa5) || src[i]!=((i*53+7)&255))return 1;
+    for(unsigned int d=0;d<16;++d)for(unsigned int s=0;s<16;++s) {
+      unsigned char before[80];
+      for(unsigned int i=0;i<80;++i)before[i]=dst[i]=(i*37+11)&255;
+      move_bytes(dst+d,dst+s,n);
+      for(unsigned int i=0;i<80;++i)
+        if(dst[i]!=(i>=d && i<d+n ? before[s+i-d] : before[i]))return 1;
+    }
   }
-  puts("HOST_MEMORY cases=16705 PASS");return 0;
+  puts("HOST_MEMORY cases=33410 PASS");return 0;
 }
 ''')
         baseline = build / 'baseline.bc'
@@ -102,7 +121,8 @@ int main(void) {
             '-passes=ebpfos-memory-loops,default<O2>,verify', source,
             '-o', late], check=True)
         late_ir = subprocess.check_output(['llvm-dis-18', late, '-o', '-'], text=True)
-        assert not any('call' in line and ('@llvm.memcpy.' in line or '@llvm.memset.' in line)
+        assert not any('call' in line and any('@llvm.' + kind + '.' in line
+                       for kind in ('memcpy', 'memset', 'memmove'))
                        for line in late_ir.splitlines()), late_ir
         subprocess.run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
                         late, '-o', build / 'late.o'], check=True)
@@ -110,7 +130,7 @@ int main(void) {
             executable = build / label
             subprocess.run(['clang-18', '-O2', driver, bitcode, '-o', executable], check=True)
             outputs.append(subprocess.check_output([executable], text=True))
-        assert outputs == ['HOST_MEMORY cases=16705 PASS\n'] * 3, outputs
+        assert outputs == ['HOST_MEMORY cases=33410 PASS\n'] * 3, outputs
         print('host_byte_semantics PASS', flush=True)
         print('late_O2_memory_loops BPF_CODEGEN_PASS', flush=True)
 
