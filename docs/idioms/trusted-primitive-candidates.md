@@ -613,6 +613,52 @@ exactly one, and the region between them is a non-preemptible,
 non-interruptible critical section. `cli`/`sti` alone names no depth; the
 contract is the token, matched per path.
 
+## Sequenced global state
+
+### Invariant
+
+Three cohort clusters share one shape: a global object that is read without
+taking the writer's lock, with safety restored by a *published sequence*
+rather than by mutual exclusion.
+
+* **seqcount / seqlock.** `write_seqcount_begin` (`include/linux/seqlock.h:492`)
+  and the raw form publish through `do_raw_write_seqcount_begin`/`_end`
+  (`:429-433`, `:450-455`, `s->sequence++` bracketing `smp_wmb()`). A reader
+  must pair `read_seqcount_begin` with `read_seqcount_retry`; a seqlock
+  (`DEFINE_SEQLOCK`) additionally excludes writers from each other.
+  `mount_lock` (`fs/namespace.c:127`) is such an object; the path walkers read
+  it and retry (`:743` `read_seqretry`), and rename (`d_move`) writes it under
+  `write_seqlock` (`:190-195`). Cohort roots that touch it:
+  `__legitimize_mnt`, `attach_recursive_mnt`, `path_mount` (census writes at
+  `seqlock.h:432`/`:453`).
+  `timekeeper_data` is written under `write_seqcount_begin(&tkd->seq)`
+  (`kernel/time/timekeeping.c:796`) from `timekeeping_update_from_shadow` and
+  `__timekeeping_advance` (41 census writes; the `seqlock.h:432` write is the
+  sequence update itself).
+* **Per-CPU softirq pending bitmask.** `set_softirq_pending`/`or_softirq_pending`
+  (`include/linux/interrupt.h:529-530`) are `__this_cpu_write`/`__this_cpu_or`
+  on `local_softirq_pending_ref`; the invariant is "this CPU's pending set is
+  only touched with interrupts disabled on the same CPU" (the `or` is a
+  read-modify-write that preemption/IRQ would otherwise split). Cohort roots:
+  `raise_softirq`/`kick_pool` (`kernel/softirq.c:803`), `set_softirq_pending(0)`
+  in `handle_softirqs` (`:604`), plus `hrtimer_run_queues`,
+  `update_process_times`.
+* **Interrupt-time register snapshot.** `set_irq_regs`
+  (`include/asm-generic/irq_regs.h:24-30`) saves the previous `__irq_regs` and
+  installs the new one via `__this_cpu_write`; the returned old value *is* the
+  restore obligation. Cohort roots `__common_interrupt`,
+  `__sysvec_apic_timer_interrupt`.
+
+### Smallest contract
+
+Sequence-published state: read side gets a `(value, sequence)` pair and a
+`retry` obligation; write side is a single-writer entry that brackets its
+updates with the publication barriers. For the per-CPU variants the contract
+is the per-CPU instance entry of the first section plus the local
+interrupts-disabled token of the interrupt section — which is why these three
+are catalogued together: they are the clearest cases where the contract is a
+*protocol* between two functions rather than a property of either one.
+
 ## Index
 
 | Section | Operation | Global invariant (source) | Cohort exposure |
@@ -631,6 +677,8 @@ contract is the token, matched per path.
 | Interrupt state | `local_irq_save/restore`, `_raw_spin_lock_irq` | EFLAGS.IF depth; nested save/restore dominance | 206 irqflags sites; 206 lock_interrupt_state |
 | Preemption, barriers, atomics | `preempt_disable`, `smp_mb`, locked RMW, `test_bit` | per-CPU count; cross-CPU ordering | `__preempt_count` 433 writes |
 
+| Sequenced global state | `read_seqcount_begin/retry`, `mount_lock`, `or_softirq_pending`, `set_irq_regs` | published sequence + retry; per-CPU bitmask under local IRQ-off | `mount_lock` 3 roots; `timekeeper_data` 41 writes |
+
 ## Open / incomplete
 
 Not yet measured to closure-completeness:
@@ -640,21 +688,10 @@ Not yet measured to closure-completeness:
    `fpregs_mark_activate`, `fpu__restore_sig`, `fpu_clone`,
    `copy_fpstate_to_sigframe`); `struct mm_struct` ownership transfer to a
    kernel thread is a global fact not yet written up.
-2. **`timekeeper_data`** (41 whole-image writes; 2 cohort roots
-   `__timekeeping_advance`, `timekeeping_update_from_shadow`) and
-   seqcount/`read_seqbegin` protocols are not covered.
-3. **`mount_lock`** (3 cohort roots `__legitimize_mnt`, `attach_recursive_mnt`,
-   `path_mount`) — rename-lock/seqcount protocol between `d_move` and path
-   walkers is not written up.
-4. **Softirq pending state** `__softirq_pending` (5 cohort roots
-   `raise_softirq`, `handle_softirqs`, `hrtimer_run_queues`, `kick_pool`,
-   `update_process_times`) and `__irq_regs` (`__common_interrupt`,
-   `__sysvec_apic_timer_interrupt`) — per-CPU pending bit plus nesting, not yet
-   catalogued.
-5. **`copy_from_kernel_nofault`** kernel-side fault machinery is reached by 498
+2. **`copy_from_kernel_nofault`** kernel-side fault machinery is reached by 498
    roots but its contract is folded into the user-copy section above; the
    kernel-address exception-table entry is not separately stated.
-6. Numeric cohort counts in this document are census counts, not closure
+3. Numeric cohort counts in this document are census counts, not closure
    admission counts; per-primitive caller lists are exhaustive only for the
    out-of-line callees enumerated with `call_graph` reach. The census records
    inlined primitives via debug scopes, so a primitive inlined into a body
