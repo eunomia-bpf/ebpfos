@@ -64,6 +64,47 @@ runtime-selected targets. This requires compiled discovery/publication and
 independent handover, with no per-call lookup or switch counter. It is not an
 implemented static-call lowering or a KVM switching result.
 
+### Function-pointer dispatch is part of publication
+
+The verified dispatch required by `design.md` is part of the dependency graph
+being replaced. For each BTF field `T.f`, discovery includes its initializers,
+every IR store, registrations and copied pointer payloads, plus the SSA value
+flow of pointers with no known field. Every possible non-null callable target
+must have an admitted compiled closure with the field's BTF prototype and
+actual entry context. A missing body or open target set leaves the entry unadmitted;
+a list of symbol names or a private fixture admission cannot close it. Source
+null tests and source invalid-state behavior must be preserved. No native
+function pointer supplies a target.
+
+Publishing code which can store a new target publishes the corresponding
+dispatch and its dependencies in the same closed, drained transaction. Before
+release, no reader can see a newly stored target with the old dispatch or a
+new dispatch with an incompatible layout. Ordinary source stores selecting
+existing admitted targets retain their source synchronization; they do not
+require a component switch for each store. A singleton set binds directly;
+a larger set uses compiled verified dispatch, without introducing per-call
+switch accounting. Code, store sites and dispatch readers belong to the
+whole-call/layout drain set when their publication assumptions change.
+
+Target sets are scoped to the selected implementation and ownership domain.
+Receiving a passed object uses its operations' dispatch; a callback uses the
+registering frame's published version, not the receiving task's view. A shared
+field cannot be narrowed independently by one view without a reachability
+proof. Differing direct bindings or dispatch assumptions require separate
+code instances. Different shared-state implementations still require the
+level-3 interleaving proof; typed target admission does not establish it.
+
+Removing a target requires accounting for live object slots, deferred callbacks,
+copied pointers, saved continuations and active frames, then rebinding or
+draining all affected holders. Unregistering one initializer is insufficient.
+Rollback restores the dispatch, publication-owned pointer changes and code
+bindings together from the post-drain checkpoint, preserving completed source
+updates and accepted arrivals. Switching the dispatch publisher itself requires
+the same independent compiled handover as the runtime/verifier/JIT. The
+[formal argument](switching-preservation.md#field-dispatch-publication)
+adds conditional preservation checks; no compiled dispatcher, target-completeness
+proof or KVM switching execution is established by those host checks.
+
 ## Measured source operations for runtime duties (2026-10-07)
 
 [SWITCHING-CLOSURES.md](../../experiments/m2-busybox-set/SWITCHING-CLOSURES.md)
@@ -355,13 +396,16 @@ very progress it needs to reach the boundary.
 The [conditional transition argument](switching-preservation.md) states the
 complete-discovery, drain, migration, publication, arrival-serialization and
 handover premises, then proves preservation by induction over arbitrary
-finite traces. The view extension gives 28 conditional symbolic lemma
-negations UNSAT and 18 omitted-premise controls with counterexamples,
-including the original 16/10 queries. Task/object/callback selections have
+finite traces. The view and field-dispatch extensions give 32 conditional
+symbolic lemma negations UNSAT and 21 omitted-premise controls with
+counterexamples, including the original 16/10 queries. Task/object/callback selections have
 separate lifetimes; task-only drain or retirement can miss other-view frames,
 live object bindings and callbacks. A shared executable call-site patch can
 change the other view's target, and two serially correct increments can lose
-an operation without joint synchronization. Raw:
+an operation without joint synchronization. Dispatch controls expose new
+values published before their target set, unverified targets and removal of
+still-live targets. Current raw:
+`results/m2-dispatch-switching-20261007.tar.gz`; prior view-only checks:
 `results/m2-switching-views-20261007.tar.gz`. A current-CPU sample cannot
 exclude a suspended old task, and two arrivals appending from one shared
 snapshot lose an event unless acceptance is serialized. These are abstract
@@ -1842,8 +1886,10 @@ Raw: `results/m2-load-export-source-20261007.tar.gz`,
 The [assembly/binding join](../../experiments/m2-busybox-set/ASSEMBLY-CLOSURES.md)
 confirms two more configured assembly bodies in a private scalar closure,
 raising scoped source coverage to 75/21,462. It retains 374 compiler binding
-nodes and their incomplete target sets; 4,998 image roots move from unavailable
-bodies to unresolved-target obligations, with no caller admission. The compiler
+nodes and their incomplete target sets. The subsequent typed-field correction
+restores missing candidate dependencies for 4,945 roots; only 53 of the earlier
+4,998 unavailable-to-unresolved shifts remain, with no caller admission. Current
+raw: `results/m2-static-field-correction-20261007.tar.gz`. The compiler
 callback envelope and original IR/MC envelope are reported separately in
 MILESTONE.md. Neither exact target selection nor population-count leaf
 admission supplies runtime quiescence, direct-call publication, callback

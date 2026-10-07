@@ -255,11 +255,51 @@ def main():
           [counter==0,read_a==counter,read_b==counter,completed==2],
           read_b+1==counter+completed,True)
 
+    # A dispatch set is part of the published dependency graph. These are
+    # ghost sets over function identities, not a product pointer-ID scheme.
+    target, new_target, cell = z.Ints('target new_target cell')
+    target_set = z.Array('published_field_targets',integer,boolean)
+    verified_targets = z.Array('verified_field_targets',integer,boolean)
+    pointer_cells = z.Array('live_field_values',integer,integer)
+    live_cells = z.Array('live_field_cells',integer,boolean)
+    complete_set=z.ForAll([cell],z.Implies(z.Select(live_cells,cell),
+                         z.Select(target_set,z.Select(pointer_cells,cell))))
+    admitted_set=z.ForAll([target],z.Implies(z.Select(target_set,target),
+                                          z.Select(verified_targets,target)))
+    extended_set=z.Store(target_set,new_target,True)
+    stored_cells=z.Store(pointer_cells,cell,new_target)
+    check('dispatch-live-field-target-is-verified',
+          [complete_set,admitted_set,z.Select(live_cells,cell)],
+          z.Select(verified_targets,z.Select(pointer_cells,cell)))
+    check('dispatch-add-verified-target-preserves-admission',
+          [admitted_set,z.Select(verified_targets,new_target)],
+          z.Implies(z.Select(extended_set,target),z.Select(verified_targets,target)))
+    check('dispatch-store-and-set-publication-preserves-live-membership',
+          [complete_set,z.Select(live_cells,cell)],
+          z.Implies(z.Select(live_cells,other),
+                    z.Select(extended_set,z.Select(stored_cells,other))))
+    check('dispatch-partial-publication-unobserved-after-complete-drain',
+          [closed,active==empty],
+          z.Implies(z.Select(active,task),
+                    z.Select(target_set,z.Select(stored_cells,cell))))
+    check('control-dispatch-store-before-target-set-publication',
+          [z.Select(live_cells,cell),z.Not(z.Select(target_set,new_target))],
+          z.Select(target_set,z.Select(stored_cells,cell)),True)
+    check('control-dispatch-publish-unverified-target',
+          [z.Not(z.Select(verified_targets,new_target))],
+          z.Implies(z.Select(extended_set,new_target),
+                    z.Select(verified_targets,new_target)),True)
+    check('control-dispatch-remove-still-live-object-target',
+          [complete_set,z.Select(live_cells,cell),
+           z.Select(pointer_cells,cell)==target],
+          z.Select(z.Store(target_set,target,False),
+                   z.Select(pointer_cells,cell)),True)
+
     summary={'z3_version':z.get_version_string(),
         'unsat_lemmas':sum(r['result']=='unsat' for r in rows),
         'sat_counterexample_controls':sum(r['result']=='sat' for r in rows),
         'new_kvm_runs':0,'source_admission_gain':0,
-        'scope':'Conditional abstract transition preservation including kernel-view entry/object/callback bindings over unbounded integer identities, arrays and finite sequences. Level-3 joint invariant preservation is an assumed obligation, not a proven property of Linux variants. Manual trace induction; not an implementation, compiled runtime proof, Cordis extension, hardware memory proof, liveness theorem or KVM switching result.'}
+        'scope':'Conditional abstract transition preservation including kernel-view entry/object/callback bindings and field-dispatch publication over unbounded integer identities, arrays and finite sequences. Complete target discovery, BTF prototype/context agreement and Level-3 joint invariant preservation are assumed obligations, not proven properties of Linux variants. Manual trace induction; not an implementation, compiled runtime proof, Cordis extension, hardware memory proof, liveness theorem or KVM switching result.'}
     (raw/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (raw/Path(__file__).name).write_bytes(Path(__file__).read_bytes())
     print(json.dumps(summary))

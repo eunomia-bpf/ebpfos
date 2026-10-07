@@ -107,6 +107,16 @@ Assume these implementation obligations:
 Failure of a premise leaves the corresponding update unsupported. The source
 kernel's ordinary execution is not rejected by this conditional argument.
 
+The field-dispatch extension additionally assumes exhaustive target discovery
+and compatible BTF prototypes, type versions and execution contexts. Every
+reachable pointer cell selects a member of its published dispatch set, and
+every member's complete compiled closure is admitted. Source stores selecting
+existing members obey their original synchronization. Publication introducing
+new callable values drains the affected code/dispatch/layout users and exposes
+the new cells and target set together. All copied, saved and registered holders
+are included before removing a target. These premises are not derived from
+debug scopes, candidate symbol inventories or the symbolic checks below.
+
 ## Transition system
 
 | Transition | Guard | Change |
@@ -163,6 +173,35 @@ unfulfilled obligations. The older bounded single-epoch models remain scoped
 to that protocol; they are not concurrent-kernel-view tests.
 
 ## Invariants and induction over finite traces
+
+### Field-dispatch publication
+
+Let `F` be the target set for one typed field in one published domain,
+`P(c)` the pointer value in a live cell, and `A(f)` admission of a target's
+complete context-compatible closure. Assume every live cell has `P(c) in F`
+and every member of `F` satisfies `A`. A call selecting a live non-null cell
+then selects an admitted target. Null handling remains the source's behavior;
+this abstract membership argument creates no runtime validation.
+
+Adding an admitted target `f` to `F` and storing it into a cell preserves
+membership for that cell and all other live cells. The published program
+closure includes every candidate, not only the target observed in a test.
+While the coupled update is partial, complete admission closure and drain
+exclude all affected observers. Release exposes the complete new graph.
+Abort discards the unpublished extension and restores update-owned pointer
+changes together, preserving unrelated source progress and pending input.
+Removing a target without removing/rebinding every live holder breaks this
+invariant; task quiescence alone does not discover those holders.
+
+The checks add four conditional UNSAT lemmas and three SAT controls: storing
+a value before its dispatch is published, adding an unverified target and
+removing a target still held by a live object. Membership and admission are
+ghost sets over function identities, not an implementation encoding. Prototype
+agreement, source pointer/value-flow completeness, source update synchronization,
+whole-call epochs, domain selection and weak-memory publication remain separate
+premises. The model proves neither a compiler dispatch implementation nor the
+actual Linux target population. Raw:
+`results/m2-dispatch-switching-20261007.tar.gz`.
 
 ### Whole-call epochs
 
@@ -262,6 +301,10 @@ drain/retirement missing other-view object frames and live object/callback
 holders, shared code-site patching and lost interleaved increments. New raw
 SMT-LIB, models, exact script and summary:
 `results/m2-switching-views-20261007.tar.gz`. Zero KVM runs/admissions result.
+
+With field-dispatch publication, the current script returns **32 UNSAT
+conditional lemma queries and 21 SAT missing-premise controls**, including
+the preceding queries. These host checks add zero KVM runs or source admissions.
 
 ```sh
 python3 experiments/m2-busybox-set/check-switching-lemmas.py \
