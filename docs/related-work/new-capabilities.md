@@ -77,9 +77,11 @@ Ties favor a clearer BusyBox demonstration.
 Specialization's score concerns live admitted code/data evolution, rather than
 offline Kconfig reduction or running an application at kernel privilege.
 Code-only application-constant specialization would score N=1: Linux TCP/IP
-already supported it dynamically; the N=4 combination requires demonstrated
+already supported it dynamically, and Synthetix guarded per-process/file
+specializations; the N=4 combination requires demonstrated
 live layout/accessor evolution and the stated safety/retirement contract
-([LCN 2004, §§II–IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
+([LCN 2004, §§II–IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf),
+[SOSP 1995, §3](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
 The first layout experiment can change a shared representation globally or a
 view-private representation with proven access boundaries. Tenant variants score
 N=3/F=3 for the design's first two levels; shared-global interleaving remains F=1
@@ -229,6 +231,12 @@ Pre-fix rejection is prevention; prior read-only file corruption needs separate 
 ([Computing Systems 1988](https://www.usenix.org/publications/compsystems/1988/win_pu.pdf));
 Tempo partially evaluated OS code
 ([ACM TOCS 2001](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
+Synthetix manually specialized HP-UX 9.04 reads per process/file. Guards on
+`dup`, `fork`, descriptor passing and other invalidators restored generic code,
+draining the active reader before rebinding. Its protocol assumed non-aborting
+kernel calls, one thread per process and at most one specialized activation;
+blocked I/O could delay replugging, with resumable replacement unimplemented
+([SOSP 1995, §§3–4.4](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
 Linux TCP/IP already supported live constants through specialized token-based calls,
 rejecting certain socket-option changes
 ([LCN 2004, §§II–III](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
@@ -255,6 +263,9 @@ individually have precedents.
 **Needs.** Generic LLVM partial evaluation, elimination, fusion and relayout plus
 semantic validation. Profiles are not invariants. Cover every invalidating mutator/alias,
 preserve synchronization, and revalidate unguarded dependencies before publication.
+Dependent specialized execution must quiesce before the invalidator's visible effect;
+merely scheduling recompilation leaves an unsafe interval. View privacy does not
+establish single-reader/writer execution or justify removing locks.
 Cover mutable initializer/update/registration targets in rebinding. Linux static calls
 use mutable direct branches; NULL/return-zero targets still evaluate arguments
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/include/linux/static_call.h)).
@@ -270,8 +281,14 @@ Measure allocation buckets as well as `sizeof`: Linux rounds general-purpose all
 to size classes, so fewer logical bytes need not reduce resident memory
 ([Linux 6.12 memory API, 2024](https://docs.kernel.org/6.12/core-api/mm-api.html)).
 
-**Benefit.** Less work or footprint, if savings amortize preparation. The TCP/IP
-prototype reported **about 13% UDP throughput improvement** for “1Kb” packets,
+**Benefit.** Less work or footprint, if savings amortize preparation. Synthetix's
+warm-buffer/hot-data-cache, page-aligned read test reduced **1-byte cost
+3,540→979 cycles (3.61×)** and **8 KiB cost 7,039→5,220 cycles (26%)**.
+Open without inode traversal increased **5,227→5,582 cycles**; tests used dual 96 MHz PA7100/128 MB
+in single-user mode. These read-path costs do not include open/close or predict
+BusyBox performance
+([SOSP 1995, §§4.1–4.2, Table 3](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
+The TCP/IP prototype reported **about 13% UDP throughput improvement** for “1Kb” packets,
 **up to 20× smaller code**, and **285 ms warm/685 ms cold preparation** on
 Linux 2.4.20/700 MHz Pentium III
 ([LCN 2004, §IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
@@ -300,6 +317,14 @@ Kconfig, privilege, LTO/PGO and each layout. Include native capacity tuning:
 `F_SETPIPE_SZ` already relocates occupied ring descriptors without changing their type
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
 Change assumptions during preparation; discard/rebuild invalid unguarded candidates.
+For exclusive-access specialization, add `dup`/`fork` aliases while reads/writes
+block and while publication runs. Linux pipe reader/writer counts do not count
+tasks or duplicated descriptors: fd duplication retains the same file object
+([Linux 6.12 source, 2024: pipes](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c),
+[fd duplication](https://github.com/torvalds/linux/blob/v6.12/fs/file.c)).
+Confirm retirement before newly permitted concurrent access, with no wait on an
+old call that needs the invalidator to make progress. If this dependency cannot
+be resolved, retain generic synchronization and report unsupported specialization.
 Test cold operations needing removed state, wrapped arrays and size/stride-only users.
 Measure net lifetime cost, other-app impact, cache traffic, actual allocation, phases
 and negative gains. Run specialized/default views concurrently; change task view while
@@ -842,10 +867,12 @@ including coordinated data evolution**, with **concurrent per-process views and
 retained-object dispatch** central to both demonstrations. Add **complete effect teardown**
 only for a closure with substantive version-owned registrations. These are proposed combinations;
 LUCOS/DynAMOS already establish Linux data/accessor or pipe adaptation, and Linux TCP/IP
-already establishes live constant specialization
+already establishes live constant specialization; Synthetix already guards
+per-process/file specialization and drains execution before rebinding
 ([VEE 2006](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf),
 [EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf),
-[LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
+[LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf),
+[SOSP 1995](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
 The distinguishing evidence must cover automatic compilation, stock admission,
 state/accessor coordination and retirement together.
 Per-view claims additionally require private-access evidence and cross-view object
