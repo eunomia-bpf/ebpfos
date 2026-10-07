@@ -375,6 +375,9 @@ The proposed delta is **live admitted Linux implementation specialization with p
 layout/accessor evolution and retirement**, preserving ordinary application calls and
 valid future operations. Constants, fusion and runtime data-structure specialization
 individually have precedents.
+The stronger claim must preserve the configured Linux interface: rejecting an
+otherwise supported option to keep a specialization valid is a restricted-interface
+result, as in the TCP/IP precedent, rather than transparent application specialization.
 
 **Needs.** Generic LLVM partial evaluation, elimination, fusion and relayout plus
 semantic validation. Profiles are not invariants. Cover every invalidating mutator/alias,
@@ -382,6 +385,21 @@ preserve synchronization, and revalidate unguarded dependencies before publicati
 Dependent specialized execution must quiesce before the invalidator's visible effect;
 merely scheduling recompilation leaves an unsafe interval. View privacy does not
 establish single-reader/writer execution or justify removing locks.
+Classify each constant as an invocation argument, a protected object invariant or
+a mutable dependency with a coordinated invalidation path. For example, packet
+mode is not fixed by pipe creation: Linux permits changing `O_DIRECT` with `fcntl`
+since 4.5. Packet reads with undersized buffers discard the unread remainder
+([Linux man-pages 6.19, pipe(2)](https://man7.org/linux/man-pages/man2/pipe.2.html)).
+Existing buffers retain packet flags independently of the file's current mode
+([Linux 6.12 pipe source](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
+Thus a new generic implementation must recover the meaning of retained data;
+changing a mode constant alone does not justify dropping historical buffer state.
+Capacity is mutable too: `F_SETPIPE_SZ` may round the requested size upward,
+returns the actual capacity, and can fail with `EBUSY` or `EPERM`. Nominal capacity
+does not guarantee the same writable byte count for every write pattern
+([Linux man-pages 6.19, F_SETPIPE_SZ](https://man7.org/linux/man-pages/man2/F_SETPIPE_SZ.2const.html)).
+Preserve successful changes and ordinary errors through fallback; report any
+operation restriction as a limitation of the specialization domain.
 Cover mutable initializer/update/registration targets in rebinding. Linux static calls
 use mutable direct branches; NULL/return-zero targets still evaluate arguments
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/include/linux/static_call.h)).
@@ -456,6 +474,9 @@ ApacheBench clients. These are batching/thread-interposition gains, not generate
 kernel-body or live-layout gains
 ([OSDI 2010, §5, §5.2, Table 3](https://www.usenix.org/events/osdi10/tech/full_papers/Soares.pdf)).
 No live-layout gain is established for eBPFOS.
+Report gains over the admitted application's full supported operation set, including
+invalidation and reconstructed-state costs. A smaller interface or a fixed capacity
+is a separate control, not evidence of savings from transparent live specialization.
 
 **Demonstration.** Separate constant-only, feature-removal, fusion and relayout variants
 of the admitted pipe closure. Mix sizes/options, competing writers, faults and waits;
@@ -466,6 +487,19 @@ with matched search/preparation budgets and required semantics/security settings
 `F_SETPIPE_SZ` already relocates occupied ring descriptors without changing their type
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
 Change assumptions during preparation; discard/rebuild invalid unguarded candidates.
+Use admitted flag/size mutators through a duplicated descriptor in the default view.
+Queue a packet, coordinate fallback before clearing packet mode, then read with a
+smaller buffer; also enable packet mode while stream data remains buffered. Compare retained bytes,
+discard behavior and per-call returns with native Linux rather than inferring them
+from the current file flag. Grow and shrink a wrapped occupied ring during preparation,
+including rounded sizes and unsuccessful requests. Check that a failed mutator leaves
+valid semantics, without requiring the optimizer to retain the same representation.
+On the minimal kernel, a syscall exerciser can cover these cold paths alongside the
+unchanged BusyBox pipeline; label that exerciser separately from BusyBox coverage.
+Report the expanded flag/size mutator and accessor closure needed for this evidence.
+Measure fallback pause, reconstruction bytes, retained generic code and repeated
+invalidation cost. If the closure cannot support these operations, retain the generic
+representation or narrow the claim explicitly.
 For exclusive-access specialization, add `dup`/`fork` aliases while reads/writes
 block and while publication runs. Linux pipe reader/writer counts do not count
 tasks or duplicated descriptors: fd duplication retains the same file object
