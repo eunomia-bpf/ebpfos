@@ -13,7 +13,7 @@ class VectorState {
   Function &function;
   ObjectDecoder &decoder;
   std::array<std::array<AllocaInst *,16>,32> slots{};
-  struct AlignmentRequest { WeakTrackingVH load; Align required; };
+  struct AlignmentRequest { WeakTrackingVH access; Align required; };
   SmallVector<AlignmentRequest> alignmentRequests;
   struct Register {unsigned index,lanes;};
   std::optional<Register> reg(unsigned number) {
@@ -61,6 +61,13 @@ class VectorState {
     return builder.CreateOr(builder.CreateZExt(words[i],builder.getInt64Ty()),
         builder.CreateShl(builder.CreateZExt(words[i+1],builder.getInt64Ty()),32));
   }
+  void store(Value *base,ArrayRef<Value *> words,Align alignment=Align(1)) {
+    for (unsigned i=0;i<words.size();++i) {
+      auto *pointer=builder.CreateGEP(builder.getInt8Ty(),builder.CreateIntToPtr(base,builder.getPtrTy()),builder.getInt64(i*4));
+      auto *value=builder.CreateAlignedStore(words[i],pointer,Align(1));
+      if (alignment>Align(1)) alignmentRequests.push_back({value,commonAlignment(alignment,i*4)});
+    }
+  }
 public:
   VectorState(IRBuilder<> &builder,Function &function,ObjectDecoder &decoder):
     builder(builder),function(function),decoder(decoder) {}
@@ -71,14 +78,19 @@ public:
     // Register spills hide pointer facts until promotion. Every load starts
     // with alignment one; prove all requirements before attaching alignment.
     for (const auto &request:alignmentRequests) {
-      auto *load=dyn_cast_or_null<LoadInst>(static_cast<Value *>(request.load));
-      if (!load) continue; // LLVM removed a dead load.
-      if (getKnownAlignment(load->getPointerOperand(),function.getParent()->getDataLayout())<request.required) {
-        error="aligned vector load requires a typed alignment fact";return false;
+      auto *access=dyn_cast_or_null<Instruction>(static_cast<Value *>(request.access));
+      if (!access) continue; // LLVM removed a dead access.
+      Value *pointer=isa<LoadInst>(access)?cast<LoadInst>(access)->getPointerOperand():cast<StoreInst>(access)->getPointerOperand();
+      if (getKnownAlignment(pointer,function.getParent()->getDataLayout())<request.required) {
+        error=isa<LoadInst>(access)?"aligned vector load requires a typed alignment fact":
+            "aligned vector store requires a typed alignment fact";return false;
       }
     }
     for (const auto &request:alignmentRequests)
-      if (auto *load=dyn_cast_or_null<LoadInst>(static_cast<Value *>(request.load))) load->setAlignment(request.required);
+      if (auto *access=dyn_cast_or_null<Instruction>(static_cast<Value *>(request.access))) {
+        if (auto *load=dyn_cast<LoadInst>(access)) load->setAlignment(request.required);
+        else cast<StoreInst>(access)->setAlignment(request.required);
+      }
     return true;
   }
   void clobberCABI() {
@@ -91,10 +103,11 @@ public:
   // Return 0 for another opcode, 1 for emitted, -1 for a malformed operand.
   int emit(const MCInst &inst,StringRef opcode,
       const std::function<Value *(unsigned)> &scalar,
-      const std::function<Value *(unsigned)> &address,std::string &error) {
+      const std::function<Value *(unsigned,unsigned)> &address,std::string &error) {
+    bool vexAlias=false;
     auto fail=[&]() {if (error.empty()) error="invalid vector operand";return -1;};
     auto finish=[&](ArrayRef<Value *> words,bool vex=false) {
-      return write(inst.getOperand(0).getReg(),words,vex)?1:fail();
+      return write(inst.getOperand(0).getReg(),words,vex || vexAlias)?1:fail();
     };
     if (opcode=="VZEROUPPER") {
       if (inst.getNumOperands()) return fail();
@@ -111,7 +124,7 @@ public:
         opcode=="VMOVDQUYrm" || opcode=="VMOVDQAYrm" || opcode=="VPMOVZXBDYrm") {
       if (inst.getNumOperands()!=6) return fail();
       auto r=reg(inst.getOperand(0).getReg());if (!r || (r->lanes!=4 && r->lanes!=8)) return fail();
-      Value *base=address(1);if (!base) return fail();
+      Value *base=address(1,opcode=="VPMOVZXBDYrm"?8:r->lanes*4);if (!base) return fail();
       auto *pointer=builder.CreateIntToPtr(base,builder.getPtrTy());
       Align alignment(1);
       if (opcode=="VMOVDQArm" || opcode=="VMOVDQAYrm") {
@@ -132,15 +145,15 @@ public:
       Value *value=scalar(inst.getOperand(1).getReg());if (!value || !value->getType()->isIntegerTy(32)) return fail();
       return finish({value,builder.getInt32(0),builder.getInt32(0),builder.getInt32(0)},true);
     }
-    if (opcode=="VMOVDQUmr" || opcode=="VMOVDQUYmr" || opcode=="VMOVPQI2QImr") {
+    if (opcode=="VMOVDQUmr" || opcode=="VMOVDQUYmr" || opcode=="VMOVDQAmr" ||
+        opcode=="VMOVDQAYmr" || opcode=="VMOVPQI2QImr") {
       if (inst.getNumOperands()!=6) return fail();
       auto words=read(inst.getOperand(5).getReg());
-      if (words.size()!=(opcode=="VMOVDQUYmr"?8U:4U)) return fail();
-      Value *base=address(0);if (!base) return fail();
+      if (words.size()!=((opcode=="VMOVDQUYmr" || opcode=="VMOVDQAYmr")?8U:4U)) return fail();
+      Value *base=address(0,opcode=="VMOVPQI2QImr"?8:words.size()*4);if (!base) return fail();
       if (opcode=="VMOVPQI2QImr")
         builder.CreateAlignedStore(pair(words,0),builder.CreateIntToPtr(base,builder.getPtrTy()),Align(1));
-      else for (unsigned i=0;i<words.size();++i)
-        builder.CreateAlignedStore(words[i],builder.CreateGEP(builder.getInt8Ty(),builder.CreateIntToPtr(base,builder.getPtrTy()),builder.getInt64(i*4)),Align(1));
+      else store(base,words,(opcode=="VMOVDQAmr" || opcode=="VMOVDQAYmr")?Align(words.size()*4):Align(1));
       return 1;
     }
     if (opcode=="VEXTRACTI128rr") {
@@ -206,6 +219,12 @@ public:
       }
       return finish(result,true);
     }
+    // These VEX XMM forms have the same explicit MC operand positions as
+    // their SSE counterparts, but zero the upper register lanes.
+    vexAlias=opcode=="VPSHUFBrr" || opcode=="VPORrr" || opcode=="VPXORrr" ||
+        opcode=="VPADDDrm" || opcode=="VPALIGNRrri" || opcode=="VPSLLDri" ||
+        opcode=="VPSRLDri" || opcode=="VPSRLQri" || opcode=="VPSLLQri";
+    if (vexAlias) opcode=opcode.drop_front();
     if (opcode=="MOVDQArr") {
       if (inst.getNumOperands()!=2) return fail();
       auto words=read(inst.getOperand(1).getReg());return finish(words);
@@ -213,7 +232,7 @@ public:
     if (opcode=="MOVDQUrm" || opcode=="MOVDQArm" || opcode=="MOVDI2PDIrm") {
       if (inst.getNumOperands()!=6) return fail();
       auto r=reg(inst.getOperand(0).getReg());if (!r || r->lanes!=4) return fail();
-      Value *base=address(1);if (!base) return fail();
+      Value *base=address(1,opcode=="MOVDI2PDIrm"?4:16);if (!base) return fail();
       Align alignment(1);
       if (opcode=="MOVDQArm") {
         alignment=Align(16);
@@ -227,14 +246,13 @@ public:
       Value *value=scalar(inst.getOperand(1).getReg());if (!value || !value->getType()->isIntegerTy(32)) return fail();
       return finish({value,builder.getInt32(0),builder.getInt32(0),builder.getInt32(0)});
     }
-    if (opcode=="MOVDQUmr" || opcode=="MOVPQI2QImr") {
+    if (opcode=="MOVDQUmr" || opcode=="MOVDQAmr" || opcode=="MOVPQI2QImr") {
       if (inst.getNumOperands()!=6) return fail();
       auto words=read(inst.getOperand(5).getReg());if (words.size()!=4) return fail();
-      Value *base=address(0);if (!base) return fail();
+      Value *base=address(0,opcode=="MOVPQI2QImr"?8:16);if (!base) return fail();
       if (opcode=="MOVPQI2QImr")
         builder.CreateAlignedStore(pair(words,0),builder.CreateIntToPtr(base,builder.getPtrTy()),Align(1));
-      else for (unsigned i=0;i<4;++i)
-        builder.CreateAlignedStore(words[i],builder.CreateGEP(builder.getInt8Ty(),builder.CreateIntToPtr(base,builder.getPtrTy()),builder.getInt64(i*4)),Align(1));
+      else store(base,words,opcode=="MOVDQAmr"?Align(16):Align(1));
       return 1;
     }
     if (opcode=="SHA256MSG1rr" || opcode=="SHA256MSG2rr" || opcode=="SHA256RNDS2rr") {
@@ -277,6 +295,18 @@ public:
       }
       return finish(result);
     }
+    if (opcode=="PSRLQri" || opcode=="PSLLQri") {
+      if (inst.getNumOperands()!=3 || !inst.getOperand(2).isImm()) return fail();
+      auto words=read(inst.getOperand(1).getReg());if (words.size()!=4) return fail();
+      unsigned count=inst.getOperand(2).getImm()&255;SmallVector<Value *,16> result;
+      for (unsigned i=0;i<4;i+=2) {
+        Value *value=count>=64?builder.getInt64(0):opcode=="PSRLQri"?
+            builder.CreateLShr(pair(words,i),count):builder.CreateShl(pair(words,i),count);
+        result.push_back(builder.CreateTrunc(value,builder.getInt32Ty()));
+        result.push_back(builder.CreateTrunc(builder.CreateLShr(value,32),builder.getInt32Ty()));
+      }
+      return finish(result);
+    }
     if (opcode=="PALIGNRrri") {
       if (inst.getNumOperands()!=4 || !inst.getOperand(3).isImm()) return fail();
       auto left=read(inst.getOperand(1).getReg()),right=read(inst.getOperand(2).getReg());
@@ -308,9 +338,9 @@ public:
     SmallVector<Value *,16> right,result;
     if (binary) {
       if (memoryBinary) {
-        Value *base=address(2);if (!base) return fail();
+        Value *base=address(2,16);if (!base) return fail();
         Align alignment(1);
-        if (opcode=="PADDDrm") {
+        if (opcode=="PADDDrm" && !vexAlias) {
           alignment=Align(16);
         }
         right=load(base,4,alignment);

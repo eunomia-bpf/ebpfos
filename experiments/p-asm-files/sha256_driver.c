@@ -3,7 +3,10 @@
 #include <stdio.h>
 #endif
 #define SEC(name) __attribute__((section(name),used))
-extern void sha256_ni_transform(void *,const void *,unsigned long) __attribute__((noinline));
+#ifndef SHA256_SYMBOL
+#define SHA256_SYMBOL sha256_ni_transform
+#endif
+extern void SHA256_SYMBOL(void *,const void *,unsigned long) __attribute__((noinline));
 struct request {unsigned int function,seed;};
 struct answer {int result;unsigned int untouched;unsigned long values[32];};
 struct answer closure_answer SEC(".bss.answer");
@@ -15,7 +18,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
     state.words[i]=((unsigned long)i*0x0102030405060708UL)^((unsigned long)seed*0x1717171717171717UL)^0xa5a5a5a5a5a5a5a5UL;
     source.words[i]=((unsigned long)i*0x0807060504030201UL)^((unsigned long)seed*0x0101010101010101UL)^0x5a5a5a5a5a5a5a5aUL;
   }
-  sha256_ni_transform(state.bytes+8+((seed>>2)&7),source.bytes,1+(seed&1));
+  SHA256_SYMBOL(state.bytes+8+((seed>>2)&7),source.bytes,1+(seed&1));
   closure_answer.result=0;closure_answer.untouched=0;
 #pragma clang loop unroll(disable)
   for (unsigned int i=0;i<16;++i) {

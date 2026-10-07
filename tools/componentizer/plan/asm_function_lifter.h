@@ -6,6 +6,8 @@
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Analysis/InstructionSimplify.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Transforms/Scalar/SROA.h"
 #include <optional>
 #include "asm_vector_state.h"
 
@@ -177,6 +179,10 @@ inline std::optional<MachineRegister> machineRegister(StringRef name) {
   return std::nullopt;
 }
 
+} // namespace asm_lifter
+#include "asm_private_frames.h"
+namespace asm_lifter {
+
 // x86 register/flags state is IR storage promoted to SSA after lifting.
 // Unbound incoming state is a frozen unknown. Reject it when it remains live
 // after removing dead state, before any optimization can choose a value.
@@ -193,6 +199,7 @@ class FunctionEmitter {
   std::string error;
   const object::ObjectFile &object;
   const FunctionInstruction *current=nullptr;
+  PrivateFramePlan frames;
   Value *read(unsigned number) {
     auto r=machineRegister(decoder.registers->getName(number));
     if (!r) {error="unsupported register";return nullptr;}
@@ -314,7 +321,7 @@ class FunctionEmitter {
     Value *pointer=builder.CreateGEP(builder.getInt8Ty(),global,builder.getInt64(location.offset));
     return builder.CreatePtrToInt(pointer,builder.getInt64Ty());
   }
-  Value *memoryAddress(const MCInst &inst,unsigned first) {
+  Value *memoryAddress(const MCInst &inst,unsigned first,unsigned bytes) {
     if (inst.getNumOperands()<first+5 || !inst.getOperand(first).isReg() ||
         !inst.getOperand(first+1).isImm() || !inst.getOperand(first+2).isReg() ||
         !inst.getOperand(first+3).isImm() || !inst.getOperand(first+4).isReg() ||
@@ -330,6 +337,10 @@ class FunctionEmitter {
     auto indexInfo=index?machineRegister(decoder.registers->getName(index)):std::optional<MachineRegister>();
     if ((base && !baseInfo) || (index && !indexInfo)) {
       error="non-general-purpose memory base requires typed data binding";return nullptr;
+    }
+    if (current) {
+      if (Value *frame=frames.address(builder,decoder,current->offset,inst,first,bytes,error)) return frame;
+      if (!error.empty()) return nullptr;
     }
     if ((baseInfo && baseInfo->index==4) || (indexInfo && indexInfo->index==4)) {
       error="architectural stack memory requires an execution-context type";return nullptr;
@@ -383,8 +394,10 @@ public:
     }
     for (auto offset:boundaries) if (!indices.count(offset))
       return fail("branch target is not an instruction boundary");
+    if (!frames.analyze(instructions,abi,function,decoder,error)) return fail(error);
     BasicBlock *entry=BasicBlock::Create(function.getContext(),"machine.entry",&function);
     builder.SetInsertPoint(entry);
+    frames.allocate(builder);
     VectorState vectors(builder,function,decoder);
     for (unsigned index=0;index<registers.size();++index) {
       registers[index]=builder.CreateAlloca(builder.getInt64Ty());
@@ -483,7 +496,8 @@ public:
         // opcode already represents them (including VEX MOVD). Address-size,
         // LOCK and other semantic prefixes must still be handled explicitly.
         unsigned prefixes=inst.getFlags();
-        if (opcode.contains("16") || opcode=="NOOPW" || opcode=="MOVSW" || opcode=="STOSW" || opcode.starts_with("V"))
+        if (opcode.contains("16") || opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" ||
+            opcode=="MOVSW" || opcode=="STOSW" || opcode.starts_with("V"))
           prefixes&=~decoder.operandSizePrefix;
         if (prefixes && (!(stringMove || stringStore) || prefixes!=decoder.repeatPrefix))
           return fail(Twine("instruction prefixes require semantics: ")+opcode);
@@ -608,7 +622,7 @@ public:
         }
         if (opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" || opcode=="ENDBR64") continue;
         int vector=vectors.emit(inst,opcode,[&](unsigned reg) {return read(reg);},
-            [&](unsigned first) {return memoryAddress(inst,first);},error);
+            [&](unsigned first,unsigned bytes) {return memoryAddress(inst,first,bytes);},error);
         if (vector<0) return fail(error);
         if (vector) continue;
         if (opcode=="PUSH64r") {
@@ -629,7 +643,7 @@ public:
           if (opcode=="MOV"+width+"rm" || opcode=="MOV"+width+"mr" || immediateStore ||
               opcode=="LEA"+width+"r") {
             bool store=opcode.ends_with("mr") || immediateStore,lea=opcode.starts_with("LEA");
-            Value *address=memoryAddress(inst,store?0:1);if (!address) return fail(error);
+            Value *address=memoryAddress(inst,store?0:1,lea?0:bits/8);if (!address) return fail(error);
             Value *pointer=builder.CreateIntToPtr(address,builder.getPtrTy());
             if (store) {
               Value *value=operand(inst.getOperand(5),bits);if (!value) return fail(error);
@@ -648,7 +662,7 @@ public:
             if (!memory && !registerMove) continue;
             Value *value=nullptr;
             if (memory) {
-              Value *address=memoryAddress(inst,1);if (!address) return fail(error);
+              Value *address=memoryAddress(inst,1,sourceBits/8);if (!address) return fail(error);
               value=builder.CreateAlignedLoad(builder.getIntNTy(sourceBits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1));
             } else value=read(inst.getOperand(1).getReg());
             if (!value || !write(inst.getOperand(0).getReg(),builder.CreateZExt(value,builder.getIntNTy(bits)))) return fail(error);
@@ -669,19 +683,54 @@ public:
             if (!value || !write(inst.getOperand(0).getReg(),value)) return fail(error);
             done=true;break;
           }
+          if ((bits==32 || bits==64) &&
+              (opcode=="ROR"+width+"ri" || opcode=="ROL"+width+"ri" ||
+               opcode=="ROR"+width+"r1" || opcode=="ROL"+width+"r1" || opcode=="SHLD"+width+"rri8")) {
+            bool doubleShift=opcode.starts_with("SHLD"),rightRotate=opcode.starts_with("ROR");
+            bool implicitOne=opcode.ends_with("r1");
+            unsigned immediate=doubleShift?3:2;
+            if (inst.getNumOperands()!=immediate+(implicitOne?0:1) ||
+                (!implicitOne && !inst.getOperand(immediate).isImm()))
+              return fail("invalid rotate/double-shift operand");
+            Value *left=read(inst.getOperand(1).getReg());
+            Value *right=doubleShift?read(inst.getOperand(2).getReg()):left;
+            if (!left || !right) return fail(error);
+            unsigned count=implicitOne?1:unsigned(inst.getOperand(immediate).getImm())&(bits-1);
+            Value *result=left;
+            if (count) {
+              auto *intrinsic=Intrinsic::getDeclaration(function.getParent(),rightRotate?Intrinsic::fshr:Intrinsic::fshl,{left->getType()});
+              result=builder.CreateCall(intrinsic,{left,right,builder.getIntN(bits,count)});
+              Value *carry=doubleShift?builder.CreateTrunc(builder.CreateLShr(left,builder.getIntN(bits,bits-count)),builder.getInt1Ty()):
+                  rightRotate?builder.CreateICmpSLT(result,builder.getIntN(bits,0)):builder.CreateTrunc(result,builder.getInt1Ty());
+              flag(0,carry);
+              Value *overflow=rightRotate?builder.CreateXor(builder.CreateICmpSLT(result,builder.getIntN(bits,0)),
+                  builder.CreateTrunc(builder.CreateLShr(result,builder.getIntN(bits,bits-2)),builder.getInt1Ty())):
+                  doubleShift?builder.CreateXor(builder.CreateICmpSLT(left,builder.getIntN(bits,0)),builder.CreateICmpSLT(result,builder.getIntN(bits,0))):
+                  builder.CreateXor(builder.CreateICmpSLT(result,builder.getIntN(bits,0)),carry);
+              flag(3,count==1?overflow:undefinedFlag());
+              if (doubleShift) resultFlags(result);
+            }
+            if (!write(inst.getOperand(0).getReg(),result)) return fail(error);
+            done=true;break;
+          }
           for (StringRef operation:{"ADD","SUB","AND","OR","XOR","IMUL","SHR","SAR","SHL","CMP","TEST"}) {
             bool shift=operation=="SHR" || operation=="SAR" || operation=="SHL";
             bool compare=operation=="CMP" || operation=="TEST";
             bool accumulator=opcode==operation.str()+width+"i"+(bits==64?"32":width);
-            if (!accumulator && opcode!=operation.str()+width+"rr" && opcode!=operation.str()+width+"ri" &&
+            bool memoryRight=!shift && opcode==operation.str()+width+"rm";
+            if (!accumulator && !memoryRight && opcode!=operation.str()+width+"rr" && opcode!=operation.str()+width+"ri" &&
                 opcode!=operation.str()+width+"ri8" && opcode!=operation.str()+width+"ri32" && opcode!=operation.str()+width+"rri" &&
                 opcode!=operation.str()+width+"rri8" && !(shift && opcode==operation.str()+width+"r1")) continue;
             unsigned leftIndex=compare?0:1;
             unsigned destination=accumulator?registerNumber(bits==64?"RAX":bits==32?"EAX":bits==16?"AX":"AL"):inst.getOperand(0).getReg();
             Value *left=accumulator?read(destination):operand(inst.getOperand(leftIndex),bits);
-            Value *right=accumulator?operand(inst.getOperand(0),bits):
+            Value *right=nullptr;
+            if (memoryRight) {
+              Value *address=memoryAddress(inst,leftIndex+1,bits/8);if (!address) return fail(error);
+              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1));
+            } else right=accumulator?operand(inst.getOperand(0),bits):
                 shift && opcode.ends_with("r1")?builder.getIntN(bits,1):operand(inst.getOperand(leftIndex+1),bits);
-            if (!accumulator && !(shift && opcode.ends_with("r1")) &&
+            if (!accumulator && !memoryRight && !(shift && opcode.ends_with("r1")) &&
                 inst.getOperand(leftIndex).isReg() && inst.getOperand(leftIndex+1).isReg() &&
                 inst.getOperand(leftIndex).getReg()==inst.getOperand(leftIndex+1).getReg())
               right=left; // the two MC operands read the same register state
@@ -778,6 +827,14 @@ public:
     for (auto *instruction:dead) instruction->dropAllReferences();
     for (auto *instruction:dead) instruction->eraseFromParent();
     if (!vectors.validateAlignments(error)) return fail(error);
+    // Check native vector alignment before scalar replacement can remove a
+    // local access. All bytes start as frozen unknowns, so an uninitialized
+    // read remains an explicit incoming-state failure after promotion.
+    if (frames.hasStorage()) {
+      FunctionAnalysisManager analyses;PassBuilder passes;
+      passes.registerFunctionAnalyses(analyses);
+      SROAPass(SROAOptions::PreserveCFG).run(function,analyses);
+    }
     for (auto &block:function) for (auto &inst:block)
       if (isa<FreezeInst>(inst) && !inst.use_empty())
         return fail(inst.getName().starts_with("undefined.flag")?

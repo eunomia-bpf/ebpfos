@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--set-object', type=Path)
     parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake','module','sha256'),default='weights')
     parser.add_argument('--blake-symbol',choices=('blake2s_compress_ssse3','blake2s_compress_avx512'),default='blake2s_compress_ssse3')
+    parser.add_argument('--sha256-symbol',default='sha256_ni_transform',help='assembly export for the existing SHA family differential')
     parser.add_argument('--memory-set-only',action='store_true',help='test the original fill body on both input request series')
     parser.add_argument('--memory-copy-only',action='store_true',help='one copy-family differential test on 1,024 distinct input requests')
     parser.add_argument('--assembly-overlay',type=Path,help='consume the complete assembly batch instead of lifting selected objects')
@@ -59,14 +60,15 @@ def main():
     strings=args.pilot in ('strings','page')
     alternatives=strings or (memory and not args.memory_set_only and args.memory_copy_symbol=='__memcpy')
     feature_options=['--features',args.canonical/'feature-bits.tsv'] if alternatives else []
-    functions={'sha256_ni_transform'} if sha256 else {'int3_selftest_callee'} if module else {args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memset_orig'} if args.memory_set_only else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
+    functions={args.sha256_symbol} if sha256 else {'int3_selftest_callee'} if module else {args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memset_orig'} if args.memory_set_only else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
     driver=HERE/('sha256_driver.c' if sha256 else 'module_driver.c' if module else 'blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
-    (build/'selection.txt').write_text('sha256_ni_transform\n' if sha256 else 'int3_selftest_callee\n' if module else args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memset_orig\n' if args.memory_set_only else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
+    (build/'selection.txt').write_text(args.sha256_symbol+'\n' if sha256 else 'int3_selftest_callee\n' if module else args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memset_orig\n' if args.memory_set_only else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
     if memory and not args.memory_set_only and args.memory_copy_symbol=='__memcpy':
         functions.add('__memcpy')
         (build/'selection.txt').write_text('__memcpy\nmemcpy_orig\n')
     if args.memory_copy_only: functions.discard('memset_orig')
     driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else ['-DMEMORY_SET_ONLY'] if args.memory_set_only else []
+    if sha256: driver_options+=['-DSHA256_SYMBOL='+args.sha256_symbol]
     if args.memory_copy_only: driver_options+=['-DMEMORY_COPY_ONLY']
     if memory: driver_options+=['-DMEMORY_ALIGNMENT='+str(args.memory_alignment),'-DMEMORY_COPY_SYMBOL='+args.memory_copy_symbol]
     if args.assembly_overlay and args.pilot=='weights': driver_options+=['-DREGISTER_ARGUMENTS']
