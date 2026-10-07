@@ -10,3 +10,29 @@ Current migration code production is the C++ LLVM/libbpf
 The [runtime reference model](../../runtime/) keeps epoch, migration and
 rollback diagnostics. End-state proof still requires a complete compiled
 closure, stock admission and KVM differential execution.
+
+## Retained host extent diagnostic
+
+`extract.cpp` reads LLVM IR and reports the declared byte/element bound of
+one initializer call and its constant map-value offset. It changes no code
+and establishes neither buffer ownership nor verifier admission. Build and
+inspect the independent manual fixture with current LLVM18:
+
+```sh
+mkdir -p .build/u-endstate-compiler/extent-removal
+clang++ -O2 experiments/kfifo-ir-capacity/extract.cpp \
+  $(llvm-config --cxxflags --ldflags --libs core irreader analysis support --system-libs) \
+  -std=c++17 -o .build/u-endstate-compiler/extent-removal/extract
+clang -target bpf -O2 -emit-llvm -c \
+  experiments/kfifo-ir-capacity/dynamic_probe.bpf.c \
+  -o .build/u-endstate-compiler/extent-removal/dynamic.bc
+.build/u-endstate-compiler/extent-removal/extract \
+  .build/u-endstate-compiler/extent-removal/dynamic.bc \
+  kfifo_dynamic __kfifo_init state 20
+```
+
+The bounded fixture reports 32 bytes and two-byte elements. Unbounded input,
+a wrong offset and a missing initializer are refused. Generated bind/commit
+branches and the clean generator-dependent recipes have been removed; the
+foreign-edited variable-element launcher and probe remain a shared-checkout
+constraint recorded in the [inventory](../../docs/history/2026-10-06-transitional-removal.md).

@@ -1695,3 +1695,39 @@ runtime algorithms, epochs/migration/rollback and KOperations. An extent report
 is a source fact, not pointer ownership, verifier permission or an admission.
 No producer is replaced with another script or a native binding. The twelve
 foreign dirty performance recipes remain the other cleanup constraint.
+
+
+Delivery: six clean producer/launcher paths deleted, and generated-header
+bind/commit branches removed from three clean manual fixtures. The descriptor
+report is archived byte-for-byte in
+[`toolchain-before-end-state/kfifo-lifecycle/DESCRIPTOR-BINDING.md`](toolchain-before-end-state/kfifo-lifecycle/DESCRIPTOR-BINDING.md);
+its current path is a historical pointer. The retained C++ extent diagnostic
+has an explicit `ConstantRange` include, fixing the observed LLVM18 build
+failure. Current host commands are in the
+[extent README](../../experiments/kfifo-ir-capacity/README.md). No kernel change.
+
+Verification: all twelve retained manual fixture variants produce identical
+LLVM bitcode before/after removal. The read-only extent analyzer builds on
+LLVM18.1.3: five exact byte/element-bound and offset cases pass; unbounded
+extent, wrong offset and absent initializer are refused. The initial include
+failure is preserved with corrected final output. ELF/program-set and closure
+entrypoint host checks, the 100,000-call runtime reference model and 169 M2
+working-checkout host tests pass. Removed Python producers remain 0/82.
+No retired generator or frozen loader is restored or run. These diagnostics
+provide no new execution or admission claim.
+
+Raw: `results/u-descriptor-route-removal-20261007.tar.gz`, including commands,
+manual-fixture hashes, initial failure and final logs, and report archive hash.
+Completed own fixture bitcode is deleted after hash comparison; the current
+extent analyzer reuses `.build/u-endstate-compiler/extent-removal/`. Kernel
+stays clean at `e5604910b`; no new guest is run. U remains 26 compiled/26
+admitted/26 running (+0 cleanup); latest actual evidence is the three file-mode
+closures, 1,024 identical paired four-vCPU KVM cases, 7,467 canonical analyzed
+instructions and four JIT subprograms in
+`results/u-file-mode-closures-20261007.tar.gz`.
+[Result](../../experiments/u-imports/FILE-MODE-CLOSURES.md).
+M2 independently joined those prior bodies in `52be88ca`: 40→43/21,462;
+that +3 is prior closure work, not this removal. Complete-subsystem and
+switching admissions stay zero and all-eBPF boot is untested. Twelve foreign
+dirty performance recipes and two variable-element generated-route consumers
+remain untouched under the shared-checkout rule; their removal is not claimed.

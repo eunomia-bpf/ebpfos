@@ -49,9 +49,6 @@ struct state_value {
 	unsigned char data[16], source[16], dest[16];
 #endif
 };
-#ifdef GENERATED_BINDING
-#include "fifo_binding.h"
-#endif
 struct {
 	__uint(type, 2); /* BPF_MAP_TYPE_ARRAY */
 #ifdef MULTI_INSTANCE
@@ -97,12 +94,8 @@ int kfifo_lifecycle(struct request *request)
 #endif
 		if (__kfifo_init(&fifo, value->data, FIFO_BYTES, FIFO_ESIZE))
 			return -2;
-#ifdef GENERATED_BINDING
-		fifo_commit_to_state(value, &fifo);
-#else
 		value->mask = fifo.mask;
 		value->esize = fifo.esize;
-#endif
 		return fifo.mask;
 	}
 	if (value->mask != 15 || value->esize != FIFO_ESIZE ||
@@ -118,15 +111,11 @@ int kfifo_lifecycle(struct request *request)
 #endif
 		return 0;
 	}
-#ifdef GENERATED_BINDING
-	fifo_bind_from_state(&fifo, value);
-#else
 	fifo.in = value->STATE_IN;
 	fifo.out = value->STATE_OUT;
 	fifo.mask = value->mask;
 	fifo.esize = value->esize;
 	fifo.data = value->data;
-#endif
 	if (request->op == 1) {
 #ifdef UNIT_REQUEST
 		if (n != 1)
@@ -161,12 +150,8 @@ int kfifo_lifecycle(struct request *request)
 	} else {
 		return -5;
 	}
-#ifdef GENERATED_BINDING
-	fifo_commit_to_state(value, &fifo);
-#else
 	value->STATE_IN = fifo.in;
 	value->STATE_OUT = fifo.out;
-#endif
 	return count;
 }
 
