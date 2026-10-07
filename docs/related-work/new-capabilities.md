@@ -675,6 +675,10 @@ Akeso rolled back Linux-core requests but excluded device interaction and could 
 clients for consistency ([ASPLOS 2009](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf));
 Membrane restarted Linux filesystems using checkpoint/replay/unwinding, favoring
 transient faults ([FAST 2010](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
+Otherworld rebooted the whole Linux kernel and resurrected application resources,
+with optional application recovery procedures; automatic pipe/TCP/UDP resurrection
+remained future work
+([EuroSys 2010, §§3, 7](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
 RedLeaf combined safe Rust domains, tracked shared-reference ownership, proxy
 continuations and driver-specific reconstruction
 ([OSDI 2020, §§3–4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
@@ -687,12 +691,15 @@ state recovery**. Pre-execution rejection and recovery are separate results.
 
 **Needs.** Detection, reconstructable state, commit/dependency handling and lock/reference
 repair. Components are groups, not restartable heaps; surviving references forbid blanket
-reclamation. Bound reachable client instances before claiming containment. Valid writes
-can break invariants; a ledger cannot undo consumed data or committed I/O. Stalled calls
+reclamation. Valid writes can break invariants; a ledger cannot undo consumed data or
+committed I/O. Stalled calls
 need recovery continuations beyond ordinary drain. Same-version restart cannot cure a
 deterministic bug. Bounded steps do not prove global progress. Static containment assumes
 sound analysis, faithful lowering/JIT and KOperation contracts; compiling the verifier
 does not prove its analysis sound.
+Post-admission instruction/memory corruption is a separate fault model, not prevented
+by verification of the original code. Field authority also needs an instance/dependency
+argument before a function's recovery can be confined to one client's objects.
 
 **Benefit.** Local service recovery when the fault/state model supports it. Microreboot
 recovered stateless session EJBs in **411–601 ms**, versus **19,083 ms JVM/JBoss restart**,
@@ -703,13 +710,23 @@ recoveries terminated a client's TCP connection**
 Membrane recovered in **22 ms with 800 sessions/25.2 ms with 100,000 log records**;
 its VFAT failure-free sequential writes cost **9.2% (18.5→20.2 s, calculated)**
 ([FAST 2010, §5](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
+Otherworld's Linux 2.6.18 prototype preserved data in **97–97.75% of 400 crashing
+trials per application** across five applications, using a 2-vCPU/1 GB VM. Each trial
+injected 30 faults; noncrashing trials were excluded. Separate physical dual-core/4 GB
+tests measured **53 s shell/64 s MySQL/68 s Apache service interruption**. Its optional
+user-memory protection cost **3.4% MySQL/4.8% Apache/11.6% Volano**
+([EuroSys 2010, §6, Tables 3, 5–6](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
+Preserved data, client continuity and short outage are distinct benefits.
 These specific models do not predict eBPFOS recovery.
 
 **Demonstration.** Separate unsafe rejection, ordinary error handling and actual
 post-failure reconstruction. Inject a specified transient permitted-state fault in one
 pipe while another runs, retaining descriptors and consumers that already observed bytes.
 Check invariant repair, dependent recovery set, locks/references, duplicates/loss and client
-continuity. Count injected/manifested/detected/system-recovered/client-preserved outcomes
+continuity. Require unread bytes, waiters and completed-operation progress to survive
+reconstruction; restarting with an empty pipe is not transparent recovery. Keep harness
+fault injection separate from product compilation/admission and identify its fault model.
+Count injected/manifested/detected/system-recovered/client-preserved outcomes
 separately. Compare same-version restart with corrected replacement; report steady-state
 support overhead and outage. Until reconstruction works, claim prevention/replacement only.
 
