@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: thirteen complete private write/descriptor source bodies pass; general shared-object
+Status: sixteen complete private write/descriptor source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -105,6 +105,20 @@ transfer operation. Only the linked caller context supplies those facts.
 
 ### Buffer footprints and closure placement
 
+The source descriptor clone also has an opaque public storage view:
+`struct bpf_dynptr` declares two integer words, while the source implementation
+uses the private descriptor layout. Its original 16-byte memcpy/memset is
+retained. The footprint report describes the exact public `__opaque[0..1]`
+words; their integer declaration does not establish scalar contents, pointer
+authority or a resource transfer. A complete copy between private stack
+objects preserves the actual spill/reload pointer kind under stock
+caller-context verification. Reading through the copied pointer after
+clearing the source alias checks this tracked borrow while its payload stays
+live. Opaque words must never serve as justification for casting unknown
+integer bits into a pointer. Copies involving explicitly typed pointer leaves
+still require a separate contract; the pass is not relaxed for this pilot.
+Owning references, escaping destinations and shared publication remain open.
+
 Array elements retain their BTF member and index. For integer-buffer arguments
 (including bytes and wider integer elements),
 LLVM ScalarEvolution supplies a finite affine source footprint (start, stride,
@@ -188,6 +202,9 @@ Arbitrary loop inputs and shared/escaping buffers remain unproven.
 | `bpf_dynptr_init` / singleton | Complete pointer argument store to `data`; `size`, `offset` | 1 | 1 |
 | `bpf_dynptr_set_rdonly` / singleton | Source read-modify-write of `size` flag | 1 | 1 |
 | `__bpf_dynptr_is_rdonly` / singleton | Read-only member of the constructed descriptor protocol | 1 | 1 |
+| `bpf_dynptr_clone` / singleton | Original complete opaque descriptor copy or rejected-NULL clearing | 1 | 1 |
+| `bpf_dynptr_is_null` / singleton | Source public-view pointer-state query | 1 | 1 |
+| `bpf_dynptr_is_rdonly` / singleton | Source public-view flag query, including NULL behavior | 1 | 1 |
 
 The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two
@@ -277,3 +294,14 @@ instructions, five JIT subprograms. Sixty-two host contract controls pass,
 including incompatible pointees, integer/offset-derived pointers and raw
 byte/local publication refusals. No owned reference or shared slot is granted.
 [Lifecycle evidence and reproducer](../../experiments/u-imports/BORROW-WRITE-CLOSURES.md).
+
+The clone pilot links six original source bodies, including constructor,
+read-only setter and clearing controls. Separate four-vCPU native/BPF guests
+match 1,024 cases with zero differences; the exact object passes fresh
+canonical stock admission (573 analyzed instructions, seven JIT subprograms).
+The copied pointer remains usable after the source alias is cleared, without
+freeing or changing its private payload. NULL cloning returns the original
+error and clears a previously constructed destination. This adds three
+scoped bodies using the existing compiler, not a general pointer-copy or
+ownership lowering.
+[Clone evidence and reproducer](../../experiments/u-imports/CLONE-WRITE-CLOSURES.md).
