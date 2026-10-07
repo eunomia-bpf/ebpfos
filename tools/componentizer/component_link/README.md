@@ -18,5 +18,8 @@ checks source-image BTF layouts; it never resolves runtime addresses.
 Retained host tests cover compiled calls, per-unit ABI and pointee drift,
 constant/state conflicts, scope placement, private helper BTF, contract types
 and publication groups. They establish no KVM admission or execution.
+The old cached native-round replay adapter is removed; it depended on the
+retired `runtime/unified_cohort.py`. Current regressions build compiled
+providers directly with this C++ linker.
 Historical native substitution reports are in
 [history](../../../docs/history/toolchain-before-end-state/component_link/README.md).

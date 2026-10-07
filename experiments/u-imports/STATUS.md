@@ -5,9 +5,9 @@
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
-- Latest cleanup removes the remaining native-call counter reader; before/
-  after canonical four-vCPU loads keep all 6 descriptor bodies (573 insns).
-  Raw: `results/u-native-counter-removal-20261007.tar.gz`; producers 0/82.
+- Latest cleanup deletes the native-round replay test and constant callback
+  metric/name check; current linker/harness builds and host regressions pass.
+  Raw: `results/u-native-replay-removal-20261007.tar.gz`; producers 0/82.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
@@ -33,7 +33,7 @@
 - Raw: `results/u-dynptr-range-closures-20261007.tar.gz`; large artifacts in
   `.build/u-dynptr-range-closures/`. No broad rollout.
 - Private caller contexts only; shared authority, ownership transfer, SMP
-  synchronization and boot remain unproven. Committed M2 headline: 29/21,462;
-  pending descriptor join: 32. Subsystem/switching: 0.
+  synchronization and boot remain unproven. M2 independently joined the
+  descriptor pilot: 32/21,462 (`c2ba866d`). Subsystem/switching: 0.
 - Next: ownership/locking producers and complete compiled caller protocols.
   Remaining cleanup: 12 foreign dirty performance recipes preserved.

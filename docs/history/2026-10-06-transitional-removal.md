@@ -1463,3 +1463,28 @@ host regressions. The lifter, section/idiom passes, compiled runtime
 algorithms, epochs, migration and KOperations remain. Historical raw round
 reports are not restored as executable recipes. The twelve foreign dirty
 performance recipes remain untouched under the shared-checkout git rule.
+
+Delivery: deleted the orphaned native-round replay adapter. The compiled
+callback harness no longer checks the old native counter's map name or prints
+its constant transition metric. Actual admitted BTF inspection, fixture
+result checks and stock load behavior remain. No replacement native route,
+Python product generator or post-codegen repair is introduced.
+
+Verification: the current C++ linker and subprogram-placement plugin build;
+the C/libbpf callback harness builds with `-Wall -Wextra -Werror`. Retained
+contract/version/SCC, compiled-symbol/BTF and global/static caller-context
+host regressions pass, including four host result comparisons and ordinary
+BPF code generation. ELF/program-set and closure-entrypoint host checks,
+the 100,000-call runtime reference model and all 149 M2 host tests pass.
+The linker reports libbpf's ignored `.eh_frame` diagnostic without hiding it.
+No new KVM execution or admission is inferred from these host checks.
+
+Raw: `results/u-native-replay-removal-20261007.tar.gz` (21 files, byte-verified
+before removing the expanded directory). The kernel pin stays `e5604910b`.
+The preceding exact-object canonical four-vCPU load still admits all six
+descriptor bodies at 573 analyzed instructions; its evidence is separately
+recorded above. U remains 20 compiled/20 admitted/20 running (+0 cleanup).
+M2 independently joined the earlier descriptor pilot in `c2ba866d`: the
+latest committed headline is 32/21,462, not a gain from this deletion.
+Complete-subsystem/switching admissions stay zero; all-eBPF boot is untested.
+The twelve foreign dirty performance recipes remain the removal constraint.

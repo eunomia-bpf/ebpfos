@@ -82,7 +82,6 @@ int main(int argc, char **argv)
         struct bpf_map *map, *data = NULL;
         const struct btf *btf = bpf_object__btf(obj);
         bpf_object__for_each_map(map, obj) {
-            require(!strstr(bpf_map__name(map), "i_native_calls"), "no native target transitions");
             const struct btf_type *type = btf__type_by_id(btf, bpf_map__btf_value_type_id(map));
             if (type && btf_is_datasec(type) && !strcmp(btf__name_by_offset(btf, type->name_off), ".data")) data = map;
         }
@@ -108,7 +107,7 @@ int main(int argc, char **argv)
                     cases++;
                 }
         total += cases; free(buffer);
-        printf("LK_INDIRECT_RESULT object=%s programs_loaded=1 admitted_functions=3 global=%u static=%u member_copies=%u duplication=1.0 comparisons=%u native_target_transitions=0 per_call_cost=unmeasured linked_busybox_composed=0\n",
+        printf("LK_INDIRECT_RESULT object=%s programs_loaded=1 admitted_functions=3 global=%u static=%u member_copies=%u duplication=1.0 comparisons=%u per_call_cost=unmeasured linked_busybox_composed=0\n",
                argv[object + 1], object ? 1 : 3, object ? 2 : 0, copies, cases);
     }
     printf("LK_INDIRECT_TOTAL programs_loaded=3 active=3 admitted_functions=3 comparisons=%u fixture_composed=3 linked_busybox_composed=0 per_call_cost=unmeasured\n", total);
