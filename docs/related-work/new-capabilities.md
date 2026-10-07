@@ -100,8 +100,10 @@ online object-placement selection already exist;
 [§2](#2-specialize-kernel-paths-and-data-for-one-application) distinguishes their mechanisms.
 The first layout experiment can change a shared representation globally or a
 view-private representation with proven access boundaries. Tenant variants score
-N=3/F=3 for the design's first two levels; shared-global interleaving remains F=1
-without its additional proof. View selection has strong precedents below.
+N=3/F=3 for per-process implementations/private layouts; shared-global interleaving
+remains F=1 without its additional proof. A container claim additionally needs the
+configured namespace, credential and accounting semantics; a two-view pipe driver
+does not demonstrate those closures. View selection has strong precedents below.
 Instrumentation's F=5 covers bounded branch/occupancy recording in admitted contexts
 with telemetry authority and entry-ordering obligations satisfied; it does not cover
 every function or diagnostic.
@@ -948,6 +950,13 @@ savings. Execute-permission revocation and fewer reachable functions are separat
 **Prior work and delta.** K42 supported concurrent replicated/shared process-object
 implementations and hot-swapped individual resource objects
 ([USENIX ATC 2005, §§3.1–3.3](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+Linux namespaces already expose isolated resource instances, including network stacks,
+mount points and IPC resources, and allow joining existing namespaces
+([Linux man-pages 6.19, namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html)).
+This establishes resource-view selection, not evidence of independently admitted
+incompatible Linux subsystem implementations or live layout migration. Compare
+matched namespace configurations rather than crediting existing namespace isolation
+to implementation-version dispatch.
 DynAMOS exposed a user-supplied context selector, explicitly proposing different
 function editions for different processes. Its pipe experiment
 adapted buffers per inode using shadow fields and preserved buffered data
@@ -1027,6 +1036,19 @@ file status flags, whereas `FD_CLOEXEC` belongs to a descriptor
 [descriptor flags](https://man7.org/linux/man-pages/man2/F_SETFD.2const.html)).
 Selecting a different task view must not split one shared object into unsynchronized
 copies or silently change these alias semantics.
+Implementation binding also differs from security and accounting context. Linux
+records opener credentials in `file->f_cred`; operations using the file can use
+those credentials instead of the issuing task's credentials, including remote
+filesystem access
+([Linux 6.12 credential documentation](https://github.com/torvalds/linux/blob/v6.12/Documentation/security/credentials.rst)).
+Preserve each source operation's choice of caller/file credentials, namespace and
+resource owner through compiled owner operations and asynchronous callbacks.
+Choosing an object's implementation does not grant its creator's privileges or
+retag its resource charges. Specify how task views relate to namespace membership
+and cgroup membership rather than treating all three as one tenant identifier:
+`setns` changes the calling thread's namespace association, but joining a cgroup
+namespace does not change its cgroup memberships
+([Linux man-pages 6.19, setns(2)](https://man7.org/linux/man-pages/man2/setns.2.html)).
 
 **Benefit.** Independent updates and specialization while other views continue.
 K42 factory tracking increased file-cache-manager/process object creation costs
@@ -1057,6 +1079,10 @@ Compare matched tracing work as well as tenant bypass; avoiding unrelated work d
 not measure implementation-version routing or state migration cost.
 None predicts eBPFOS density/routing cost. Measure shared unchanged programs,
 changed code, per-view tables, retained versions, BTF and ledger memory separately.
+Use native Linux with the same namespace/resource limits as the configuration
+control; measure update/routing cost separately from those existing mechanisms.
+Independent implementations do not themselves establish lower container overhead,
+resource isolation or preserved permission decisions.
 
 **Demonstration.** Run two admitted views concurrently and change only one task's
 view; keep its original pipes, then create new ones. Distinguish task-entry selection
@@ -1094,6 +1120,16 @@ parent/child reads of one inherited file and check a single advancing offset acr
 views; pipes themselves are not seekable. Charge any required generic-VFS closure
 expansion and retained version memory. Preserving these existing semantics supports
 the combined replacement claim; it is not itself a new POSIX capability.
+For the later container result, admit the required namespace, credential and
+accounting closures. Hold the implementation view fixed while exercising supported
+context changes, then change only the implementation view under an unchanged
+context. Transfer an open file and retain a callback after creator exit; check the
+source operation's actual caller/file-credential choice and resource ownership
+against a matched native oracle. Include an allowed and a denied operation with
+different security contexts; retaining owner code must preserve both decisions.
+Distinguish cgroup-namespace reassociation from actual cgroup movement and test their
+source-defined effects separately. Report unsupported container mechanisms and the
+expanded admission scope; process-view routing remains the first pipe milestone.
 
 ## 7. Live component regrouping without changing authority (added)
 
