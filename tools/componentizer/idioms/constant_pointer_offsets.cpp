@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Recover constant byte offsets in integral pointer round trips.
+#include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/Operator.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
+#include "llvm/Support/KnownBits.h"
+#include <functional>
+#include <optional>
+using namespace llvm;
+namespace {
+struct BaseOffset { Value *base; APInt offset; };
+std::optional<BaseOffset> recover(Value *value,const DataLayout &layout,
+                                 unsigned addressSpace,unsigned depth=0) {
+  if (depth>32) return std::nullopt;
+  auto *op=dyn_cast<Operator>(value);if (!op) return std::nullopt;
+  unsigned bits=layout.getPointerSizeInBits(addressSpace);
+  if (!value->getType()->isIntegerTy(bits)) return std::nullopt;
+  if (op->getOpcode()==Instruction::PtrToInt) {
+    auto *pointer=dyn_cast<PointerType>(op->getOperand(0)->getType());
+    if (!pointer || pointer->getAddressSpace()!=addressSpace ||
+        layout.isNonIntegralPointerType(pointer)) return std::nullopt;
+    return BaseOffset{op->getOperand(0),APInt(bits,0)};
+  }
+  if (op->getOpcode()!=Instruction::Add && op->getOpcode()!=Instruction::Sub &&
+      op->getOpcode()!=Instruction::Or) return std::nullopt;
+  Value *left=op->getOperand(0),*right=op->getOperand(1);
+  if (isa<ConstantInt>(left) && op->getOpcode()!=Instruction::Sub) std::swap(left,right);
+  auto *constant=dyn_cast<ConstantInt>(right);if (!constant) return std::nullopt;
+  // OR is addition only when no set bit in the constant can already be set.
+  // This also handles an OR formed by InstCombine from an aligned address.
+  if (op->getOpcode()==Instruction::Or &&
+      (constant->getValue() & ~computeKnownBits(left,layout).Zero)!=0) return std::nullopt;
+  auto result=recover(left,layout,addressSpace,depth+1);if (!result) return std::nullopt;
+  result->offset+=op->getOpcode()==Instruction::Sub?-constant->getValue():constant->getValue();
+  return result;
+}
+struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
+  PreservedAnalyses run(Function &function,FunctionAnalysisManager &) {
+    const auto &layout=function.getParent()->getDataLayout();
+    bool changed=false;
+    SmallVector<Instruction *> instructions;
+    for (auto &inst:llvm::instructions(function)) instructions.push_back(&inst);
+    auto canRecover=[&](Operator *op)->std::optional<BaseOffset> {
+      if (!op || op->getOpcode()!=Instruction::IntToPtr) return std::nullopt;
+      auto *type=cast<PointerType>(op->getType());
+      if (layout.isNonIntegralPointerType(type) ||
+          layout.getIndexSizeInBits(type->getAddressSpace())!=layout.getPointerSizeInBits(type->getAddressSpace())) return std::nullopt;
+      return recover(op->getOperand(0),layout,type->getAddressSpace());
+    };
+    // Replace casts at their definition, so PHI uses retain dominance and
+    // nothing is inserted among a block's PHI instructions.
+    for (auto *inst:instructions) if (isa<IntToPtrInst>(inst)) {
+      auto result=canRecover(cast<Operator>(inst));if (!result) continue;
+      IRBuilder<> builder(inst);builder.SetCurrentDebugLocation(inst->getDebugLoc());
+      inst->replaceAllUsesWith(builder.CreateGEP(builder.getInt8Ty(),result->base,
+                  ConstantInt::get(function.getContext(),result->offset),"constant.byte.offset"));
+      changed=true;
+    }
+    // A cast can also be nested under a constant GEP in a load operand.
+    DenseMap<Constant *,Constant *> cache;
+    std::function<Constant *(Constant *)> canonical=[&](Constant *value)->Constant * {
+      if (auto found=cache.find(value);found!=cache.end()) return found->second;
+      auto *expr=dyn_cast<ConstantExpr>(value);if (!expr) return value;
+      Constant *result=value;
+      if (auto recovered=canRecover(cast<Operator>(expr))) {
+        auto *offset=ConstantInt::get(function.getContext(),recovered->offset);
+        result=ConstantExpr::getGetElementPtr(Type::getInt8Ty(function.getContext()),cast<Constant>(recovered->base),offset);
+      } else {
+        SmallVector<Constant *> operands;bool different=false;
+        for (auto &operand:expr->operands()) {
+          auto *next=canonical(cast<Constant>(operand.get()));
+          operands.push_back(next);different|=next!=operand.get();
+        }
+        if (different) result=expr->getWithOperands(operands);
+      }
+      cache[value]=result;return result;
+    };
+    for (auto *inst:instructions) for (auto &operand:inst->operands())
+      if (auto *constant=dyn_cast<Constant>(operand.get())) {
+        auto *result=canonical(constant);
+        if (result!=constant) {operand.set(result);changed=true;}
+      }
+    return changed?PreservedAnalyses::none():PreservedAnalyses::all();
+  }
+};
+}
+extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION,"constant-pointer-offsets",LLVM_VERSION_STRING,[](PassBuilder &builder) {
+    builder.registerPipelineParsingCallback([](StringRef name,FunctionPassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name!="ebpfos-constant-pointer-offsets") return false;
+      passes.addPass(ConstantPointerOffsets());return true;
+    });
+  }};
+}

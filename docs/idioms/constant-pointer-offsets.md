@@ -1,0 +1,38 @@
+# Constant pointer offsets
+
+Assembly lifting represents machine registers as integers. LLVM consequently
+sees read-only table loads through `inttoptr(ptrtoint(table) + offset)` and
+does not fold them even after an exact-count loop is unrolled. The observed
+AVX permutation pilot then spills beyond the stock BPF 512-byte stack limit.
+Raw controls are in `results/p-asm-avx-opt-probes-20261007/`.
+
+The C++ pass `constant_pointer_offsets.cpp` recovers a pointer plus a constant
+byte offset from integer pointer round trips. It handles constant additions
+and subtractions, including nested constant expressions beneath GEPs. An OR
+is treated as addition only when LLVM KnownBits proves that every bit set in
+the constant is zero in the other operand. Other arithmetic remains unchanged.
+Cast instructions are rewritten at their definitions, preserving dominance
+at PHI uses; constant expressions remain constant expressions.
+
+The rule requires an integral pointer address space and equal integer,
+pointer and GEP-index widths. It emits a non-inbounds byte GEP. On these
+address spaces both forms compute the same base address plus the same offset,
+modulo the pointer width. All contributing pointer provenance comes from
+the same base. No in-bounds claim, alignment, dereference, memory effect or
+ordering is added. Truncated integer addresses, non-integral pointers and
+address spaces with shorter GEP indices are left unchanged. LLVM's usual
+constant-load folding can then use the original read-only global initializer.
+The transform has no function-name or source-opcode cases.
+
+The assembly pilot also uses LLVM's ordinary complete loop unrolling for
+compiler-proven constant trip counts of at most 16 and an IR cost threshold
+of 100,000. These are compile-time code-size choices, not execution caps or
+verifier limits. Unrolling preserves iteration order and all source effects;
+unknown counts remain loops. Constant-pointer recovery and O2 follow it,
+then exact scalar loop counts are expressed again for any remaining loops.
+No bytecode rewrite, scratch map, native replacement or larger stack is used.
+
+Host tests cover nested read-only constants, aligned OR, positive and negative
+offsets, modular wraparound, PHI uses and the rejected pointer forms. Kernel
+execution and the unavailable AVX512 native oracle are recorded separately
+in the assembly lane's [status](../../experiments/p-asm-files/STATUS.md).

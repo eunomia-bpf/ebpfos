@@ -61,6 +61,13 @@ def main():
     command('constant-loop-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/constant_loop_counts.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'constant-loop-counts.so'])
     command('constant-loops',['opt-18','-load-pass-plugin='+str(build/'constant-loop-counts.so'),
         '-passes=function(loop-simplify,ebpfos-constant-loop-counts,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
+    command('pointer-offset-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/constant_pointer_offsets.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'constant-pointer-offsets.so'])
+    command('constant-tables',['opt-18','-load-pass-plugin='+str(build/'constant-pointer-offsets.so'),
+        '-passes=function(loop-simplify,loop-unroll-full,ebpfos-constant-pointer-offsets),default<O2>,verify',
+        '-unroll-threshold=100000','-unroll-full-max-count=16',build/'final.bc','-o',build/'final.bc'])
+    # O2 may restore pointer comparisons in loops that were not unrolled.
+    command('remaining-constant-loops',['opt-18','-load-pass-plugin='+str(build/'constant-loop-counts.so'),
+        '-passes=function(loop-simplify,ebpfos-constant-loop-counts,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
     flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','--system-libs'],text=True).split()
     command('subprogram-plugin',['clang++-18','-shared','-fPIC',*flags,'-std=c++17',
         ROOT/'tools/componentizer/component_link/subprograms.cpp','-o',build/'subprograms.so'])
@@ -179,17 +186,21 @@ while true; do /bin/busybox sleep 60; done
             assert len(diagnostic)==1024
             (run/'native-lift-numeric-review.json').write_text(json.dumps({
                 'cases':1024,'differences':0,'execution':'LLVM-native IR in KVM; not eBPF or same-function native differential evidence'},indent=2)+'\n')
-    native=guest('native',args.canonical/'image.bzImage')
-    if diagnostic is not None:
+    native_error=None
+    try:
+        native=guest('native',args.canonical/'image.bzImage')
+    except RuntimeError as failure:
+        native=None
+        native_error=failure
+    if diagnostic is not None and native is not None:
         if len(native)!=1024 or native!=diagnostic:
             raise RuntimeError('LLVM-native lifted-code diagnostic differs from the assembly oracle')
         (run/'native-lift-diagnostic.json').write_text(json.dumps({
             'paired_cases':1024,'differences':0,'execution':'native machine code in KVM; not eBPF admission'},indent=2)+'\n')
     if codegen_error is not None: raise codegen_error
     bpf=guest('bpf',args.test_image)
-    if len(native)!=1024 or native!=bpf:
-        raise RuntimeError('native/lifted result mismatch; raw guest logs retained')
     guest('admission',args.canonical/'image.bzImage')
+    if len(bpf)!=1024:raise RuntimeError('incomplete eBPF cases; raw guest logs retained')
     # Independent mathematical review is a bounded test, not a proof.
     for line in bpf:
         _,function,seed,result,untouched,*values = line.split()
@@ -217,6 +228,17 @@ while true; do /bin/busybox sleep 60; done
         else:
             expected=(int(values[0])&(0xffffffff if int(function)==0 else 0xffffffffffffffff)).bit_count()
             assert int(result)==expected and int(untouched)==0
+    if native_error is not None:
+        # Independent numerical checks and a stock load do not establish a
+        # same-function native differential result or a qualified closure.
+        (run/'bpf-control.json').write_text(json.dumps({
+            'functions':sorted(functions),'canonical_stock_load':True,
+            'bpf_execution_cases':1024,'numeric_review_differences':0,
+            'same_function_native_differential':False,
+            'native_failure':str(native_error),'qualified_closure':False},indent=2)+'\n')
+        raise native_error
+    if len(native)!=1024 or native!=bpf:
+        raise RuntimeError('native/lifted result mismatch; raw guest logs retained')
     summary={'selections':len(functions),'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
              'source_objects':list(map(str,(args.object,args.set_object) if memory or (strings and not page) else (args.object,))),
              'functions':sorted(functions),'canonical_admission':True,

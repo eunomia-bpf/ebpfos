@@ -131,12 +131,27 @@ argument and observed pointer-loop failure are in
 [constant-loop-counts.md](../../docs/idioms/constant-loop-counts.md).
 The compiler diagnostic is `python3 tools/componentizer/idioms/test_constant_loop_counts.py`.
 
+The runner then applies LLVM complete unrolling to exact loops with at most
+16 iterations (IR cost threshold 100,000), recovers integral constant pointer
+offsets, and optimizes again. Constant-pointer recovery turns integer address
+round trips into non-inbounds byte GEPs, including expressions nested beneath
+constant GEPs. LLVM can consequently fold the original read-only permutation
+table. Remaining exact loop counts are expressed again after O2. The rule and
+limits are in [constant-pointer-offsets.md](../../docs/idioms/constant-pointer-offsets.md);
+its diagnostic is `python3 tools/componentizer/idioms/test_constant_pointer_offsets.py`.
+The successful SSE regression with this pipeline is
+`results/p-asm-blake-sse-folded-20261007/`.
+
 `--pilot blake --blake-symbol blake2s_compress_avx512` selects the other original
 ELF body. It uses the same private state/input fixtures and independent test
 review. The runner preserves native diagnostics even when BPF code generation
 fails, and never executes a stale object from that failure. The current KVM
-CPU rejects the original AVX512 oracle with an illegal instruction; this run
-is not qualified as a same-function differential result or admission.
+CPU rejects the original AVX512 oracle with an illegal instruction. The
+constant-table pipeline now generates BPF within the stock stack limit and
+passes a canonical stock load plus 1,024 eBPF arithmetic-review cases in
+`results/p-asm-blake-avx-folded-20261007/`. When the native oracle fails, the
+runner preserves these independent BPF diagnostics in `bpf-control.json`,
+returns failure, and creates no qualified differential `summary.json`.
 
 AVX/EVEX vector writes zero upper register lanes; the opcode emitter models
 rotations, byte extension, extraction, permutation indices and immediate
