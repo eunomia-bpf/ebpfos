@@ -69,10 +69,13 @@ remain necessary; the canonical open fields are not encoded.
 The compiler adds `__ebpfos_field_binding_table` in `.ebpfos.bindings.fields`,
 alongside the static-call registry. Each typed row names BTF record/member,
 FUNC_PROTO, closed/encoded flags, an array of identity/compiled-function
-pairs, source store-writing functions and initializer objects. The matching
+pairs, source store-writing functions, initializer objects, reader functions
+and generated dispatch functions. The matching
 `ebpfos.field.bindings` metadata supplies these dependencies to component
 assembly. Publishing a new writer/initializer with another target requires
-republishing its field dispatch and all relevant components. The compiled
+republishing its field dispatch and the components containing its readers.
+`EBPFOS_FIELD_BINDINGS_OUT` records those typed publication dependencies as
+structured JSON for reports. The compiled
 runtime must maintain entry identities and object/view ownership across
 versions and serialize publication at the design's drained epoch; this pass
 does not implement or test that protocol.

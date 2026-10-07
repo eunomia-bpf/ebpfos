@@ -74,9 +74,17 @@ def main():
         if stem == 'escape_fixture':
             escape = discover(stem)
             assert escape['calls'][0]['closed']
-        env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(out/(stem+'.o'))}
+        env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(out/(stem+'.o')),
+               'EBPFOS_FIELD_BINDINGS_OUT': str(out/(stem+'-bindings.json'))}
         run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
              '-passes=ebpfos-indirect-lower,verify', out/(stem+'.bc'), '-o', out/(stem+'-lowered.bc')], env=env)
+    entries = json.loads((out/'fixture-bindings.json').read_text())['fields']
+    entry = next(r for r in entries if r['field']=='struct operations.run')
+    assert entry['closed'] and entry['encoded']
+    assert set(entry['targets'])=={'target_add','target_xor'}
+    assert set(entry['writers'])=={'get_mutable_operations','stack_ops_caller'}
+    assert set(entry['initializer_objects'])=={'add_operations','xor_operations','null_operations','mutable_operations'}
+    assert entry['readers']==['ops_caller'] and entry['dispatchers']==['__ebpfos_dispatch_0']
     if args.census:
         (out/'cohort').write_text('ops_caller\nsingleton_caller\nopen_caller\ncaller\n')
         (out/'symbols').write_text('')

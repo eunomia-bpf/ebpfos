@@ -45,9 +45,10 @@ function-pointer storage; it does not establish arbitrary source/BPF layout
 compatibility or arbitrary kernel entry contexts.
 
 The typed field registry records prototype, target identities/code, source
-store writers and initializer objects. These are publication dependencies:
-adding a target requires compiling and admitting its dispatch and affected
-components together. Source stores selecting existing targets retain their
+store writers, initializer objects, reader functions and dispatch code.
+These are publication dependencies:
+adding a target requires compiling and admitting its dispatch, its reader
+components and the writer/initializer components together. Source stores selecting existing targets retain their
 source synchronization. Entry identities, retained callable values, object
 ownership, per-process views, drained epochs and rollback must follow
 [the switching protocol](component-switching.md#function-pointer-dispatch-is-part-of-publication).

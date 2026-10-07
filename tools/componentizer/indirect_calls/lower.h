@@ -129,6 +129,11 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     if(m.getDataLayout().getPointerSizeInBits()!=64)report_fatal_error("entry identities need 64-bit source pointer slots");
     if(m.getNamedMetadata("ebpfos.field.bindings"))report_fatal_error("indirect fields already lowered");
     Analysis a(m,path);IndirectAnalysis analysis(a);analysis.discover();
+    std::map<Field,std::set<Function *>> readers,dispatchers;
+    for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
+      auto field=analysis.residence(load->getPointerOperand());
+      if(field.first)readers[field].insert(&f);
+    }
     std::map<CallBase *,IndirectAnalysis::Site *> calls;
     for(auto &s:analysis.sites)calls[s.call]=&s;
     std::set<Field> selected;
@@ -205,7 +210,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         IRBuilder<> builder(old);Value *selector=nullptr;
         if(field)selector=builder.CreatePtrToInt(old->getCalledOperand(),builder.getInt64Ty(),"entry.identity");
         else {DenseMap<Value *,Value *> cache;selector=encode(old->getCalledOperand(),old,cache);}
-        auto *entry=dispatch(a,s,ordinal++);SmallVector<Value *> arguments{selector};
+        auto *entry=dispatch(a,s,ordinal++);
+        if(field)dispatchers[*s.fields.begin()].insert(entry);
+        SmallVector<Value *> arguments{selector};
         for(auto &arg:old->args())arguments.push_back(arg);
         auto *call=builder.CreateCall(entry,arguments);call->setDebugLoc(old->getDebugLoc());
         SmallVector<AttributeSet> attributes{AttributeSet()};
@@ -222,27 +229,44 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     Type *ptr=PointerType::getUnqual(c),*i32=Type::getInt32Ty(c),*i64=Type::getInt64Ty(c);
     auto integer=[&](unsigned n){return ConstantInt::get(i32,n);};
     auto *targetType=StructType::get(c,{i64,ptr});
-    auto *rowType=StructType::create(c,{i32,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.field.binding.entry");
+    auto *rowType=StructType::create(c,{i32,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.field.binding.entry");
     SmallVector<Constant *> rows;
+    json::Array publication;
     auto array=[&](ArrayRef<Constant *> values,Type *type,StringRef name)->GlobalVariable * {
       auto *storage=ArrayType::get(type,values.size());auto *g=new GlobalVariable(m,storage,true,GlobalValue::InternalLinkage,
         ConstantArray::get(storage,values),name);g->setSection(".ebpfos.field.binding.members");return g;
     };
     for(auto &[field,r]:analysis.fields) {
-      SmallVector<Constant *> targets,writers,owners;SmallVector<Metadata *> writerMetadata,ownerMetadata;
+      SmallVector<Constant *> targets,writers,owners,readerValues,dispatcherValues;
+      SmallVector<Metadata *> writerMetadata,ownerMetadata,readerMetadata,dispatcherMetadata;
+      std::set<std::string> targetNames,writerNames,ownerNames,readerNames,dispatcherNames;
       std::set<GlobalVariable *> globals;
-      for(auto *f:r.targets)targets.push_back(ConstantStruct::get(targetType,{ConstantInt::get(i64,identity(f)),f}));
-      for(auto *f:r.writers){writers.push_back(f);writerMetadata.push_back(ValueAsMetadata::get(f));}
+      for(auto *f:r.targets){targets.push_back(ConstantStruct::get(targetType,{ConstantInt::get(i64,identity(f)),f}));targetNames.insert(f->getName().str());}
+      for(auto *f:r.writers){writers.push_back(f);writerMetadata.push_back(ValueAsMetadata::get(f));writerNames.insert(f->getName().str());}
       for(auto &source:r.sources)if(source.global)globals.insert(source.global);
-      for(auto *g:globals){owners.push_back(g);ownerMetadata.push_back(ValueAsMetadata::get(g));}
+      for(auto *g:globals){owners.push_back(g);ownerMetadata.push_back(ValueAsMetadata::get(g));ownerNames.insert(g->getName().str());}
+      for(auto *f:readers[field]){readerValues.push_back(f);readerMetadata.push_back(ValueAsMetadata::get(f));readerNames.insert(f->getName().str());}
+      for(auto *f:dispatchers[field]){dispatcherValues.push_back(f);dispatcherMetadata.push_back(ValueAsMetadata::get(f));dispatcherNames.insert(f->getName().str());}
       auto *md=description(a,r.prototype,analysis.name(field),r.targets,r.unknown.empty());
-      metadata->addOperand(MDNode::get(c,{md,MDNode::get(c,writerMetadata),MDNode::get(c,ownerMetadata)}));
+      metadata->addOperand(MDNode::get(c,{md,MDNode::get(c,writerMetadata),MDNode::get(c,ownerMetadata),
+        MDNode::get(c,readerMetadata),MDNode::get(c,dispatcherMetadata)}));
       rows.push_back(ConstantStruct::get(rowType,{integer(field.first),integer(field.second),integer(r.prototype),
         integer((r.unknown.empty()?1:0)|(selected.count(field)?2:0)),array(targets,targetType,"__ebpfos_field_targets"),integer(targets.size()),
-        array(writers,ptr,"__ebpfos_field_writers"),integer(writers.size()),array(owners,ptr,"__ebpfos_field_owners"),integer(owners.size())}));
+        array(writers,ptr,"__ebpfos_field_writers"),integer(writers.size()),array(owners,ptr,"__ebpfos_field_owners"),integer(owners.size()),
+        array(readerValues,ptr,"__ebpfos_field_readers"),integer(readerValues.size()),
+        array(dispatcherValues,ptr,"__ebpfos_field_dispatchers"),integer(dispatcherValues.size())}));
+      publication.push_back(json::Object{{"record",field.first},{"member",field.second},{"field",analysis.name(field)},
+        {"prototype",r.prototype},{"closed",r.unknown.empty()},{"encoded",bool(selected.count(field))},
+        {"targets",strings(targetNames)},{"writers",strings(writerNames)},{"initializer_objects",strings(ownerNames)},
+        {"readers",strings(readerNames)},{"dispatchers",strings(dispatcherNames)}});
     }
     auto *tableType=ArrayType::get(rowType,rows.size());auto *table=new GlobalVariable(m,tableType,true,GlobalValue::ExternalLinkage,
       ConstantArray::get(tableType,rows),"__ebpfos_field_binding_table");table->setSection(".ebpfos.bindings.fields");appendToCompilerUsed(m,{table});
+    if(const char *report=std::getenv("EBPFOS_FIELD_BINDINGS_OUT")) {
+      std::error_code error;raw_fd_ostream out(report,error);
+      if(error)report_fatal_error("cannot write field publication report");
+      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"fields",std::move(publication)}}));
+    }
     errs()<<"indirect_calls_lowered="<<lowered<<" unresolved_or_unsupported="<<blocked<<" encoded_fields="<<selected.size()
       <<" field_binding_entries="<<rows.size()<<"\n";
     return PreservedAnalyses::none();
