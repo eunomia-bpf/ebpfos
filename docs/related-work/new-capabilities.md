@@ -1,6 +1,6 @@
 # New capabilities enabled by eBPFOS
 
-Research assessment, 2026-10-06. The reference is the end state in
+Research assessment, revised 2026-10-07. The reference is the end state in
 [design.md](../design.md): automatic compilation of unmodified Linux source,
 stock-verifier admission, functions and types as safety units, components as
 groups, and replacement with state migration and an effect ledger.
@@ -62,6 +62,9 @@ Scores are conditional on that milestone, not estimates of current readiness.
 Ties favor a clearer BusyBox demonstration.
 The ranking favors shared-state migration and reversible implementation lifetimes;
 tracing, profile-guided optimization, and debloating have strong direct precedents.
+KernInst's demonstrated online kernel optimization
+([WBT 2001](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)) lowers
+re-optimization's novelty score; admission/retirement is the remaining distinction.
 Tenant layout divergence and general recovery need mechanisms outside the current
 switching contract, which lowers their feasibility.
 
@@ -71,11 +74,11 @@ switching contract, which lowers their feasibility.
 | 2 | Application specialization, including data layouts | 4 | 3 | 12 | Valid constants; shared-layout migration |
 | 3 | Temporary kernel capabilities with complete teardown (added) | 3 | 4 | 12 | Complete effect discovery and cancellation |
 | 4 | Static least write privilege for each function | 5 | 2 | 10 | Verifier-enforced representation is unresolved |
-| 5 | Profile-guided re-optimization while running | 2 | 4 | 8 | Compile/admit cost versus phase duration |
-| 6 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
-| 7 | Compatible subsystem versions per tenant | 3 | 2 | 6 | DynAMOS precedent; shared types and cross-tenant object transfer |
-| 8 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
-| 9 | Instrumented implementation variants on demand | 1 | 5 | 5 | Context safety and observer effects |
+| 5 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
+| 6 | Compatible subsystem versions per tenant | 3 | 2 | 6 | DynAMOS precedent; shared types and cross-tenant object transfer |
+| 7 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
+| 8 | Instrumented implementation variants on demand | 1 | 5 | 5 | Context safety and observer effects |
+| 9 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; compile/admit cost versus phase duration |
 | 10 | Function-granular containment and component micro-reboot | 4 | 1 | 4 | Recovery semantics extend beyond static memory safety |
 | 11 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
 
@@ -150,9 +153,14 @@ The Tempo toolkit specialized Linux signal delivery and supported replacement
 of specialized code ([ACM TOCS 2001, §§3.5, 4.3](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
 Application-requested specialized protocol code loaded into the kernel also
 predates eBPFOS ([IEEE LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
-The proposed delta is a generic, verified transformation/replacement path over
-unchanged Linux input, including coordinated live data-layout changes and clean
-variant retirement. Partial evaluation and path fusion themselves are not new.
+PLTO automatically specialized Linux 2.4.31 binaries using syscall value profiles
+and hot call paths, including guarded inlining of indirect calls. It rewrote
+application syscall numbers and evaluated rebuilt kernels after reboot
+([Workshop on Binary Instrumentation and Applications, 2006, §§2, 4–5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
+Automatic application-directed Linux optimization is therefore also prior work.
+The proposed delta is static admission of generated implementations plus
+coordinated live data-layout changes and clean variant retirement. Partial
+evaluation and path fusion themselves are not new.
 Unikraft already builds specialized application images from selected libraries
 ([EuroSys 2021](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf));
 the intended difference is publication into an existing shared kernel while
@@ -176,10 +184,11 @@ BusyBox speedups ([TOCS 2001, §§4–5](https://imagine.enpc.fr/~marletr/LaBRI/
 The Linux protocol-specialization paper's abstract reports **about 25% faster
 code, up to 20× smaller code, and up to 21% higher throughput** in its three-platform
 experiments ([LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
-Unikraft reported **1.7–2.7× performance over Linux guests** for its evaluated
-nginx/SQLite/Redis configurations; its image/library changes and VM setting
-preclude predicting the same gain inside a shared eBPFOS kernel
-([EuroSys 2021, abstract](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
+PLTO reported **6–8% faster `lseek`**, while eliminating **about 4% of dynamic
+instructions from `read` produced no noticeable time improvement** because data
+copying dominated ([WBIA 2006, §5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
+This closer Linux precedent supports measuring workload time, not inferring
+benefit from fewer instructions.
 
 **Demonstration.** Specialize the pipe closure first for immutable creation-time
 properties supported by Linux, then for an explicit application contract.
@@ -195,16 +204,18 @@ variant before they change.
 
 **Prior work and delta.** Nooks already tracked kernel resources for cleanup and
 recovery ([SOSP 2003, §§3–4](https://nooks.cs.washington.edu/nooks-sosp.pdf)).
-VINO also used lightweight transactions to recover extension effects
-([OSDI 1996](https://www.usenix.org/conference/osdi-96/dealing-disaster-surviving-misbehaved-kernel-extensions)).
+VINO already recorded paired accessor/undo calls in an invocation's transaction;
+its outermost commit freed the undo stack
+([OSDI 1996, §3.1](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm)).
 Linux livepatch already provides state compatibility/restoration APIs, with
 callbacks responsible for cleanup ([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/system-state.html)).
 Cordis formalizes revertible effects and reactive dependencies for dynamic
 composition ([arXiv preprint, 2026; no conference venue asserted](https://arxiv.org/abs/2608.25512)).
 The candidate advance is **automatic lifetime management of implementation
-effects discovered from unchanged Linux register/unregister idioms**, integrated
-with concurrent calls and verified stateful replacement. Crediting Cordis is
-essential; an effect ledger is not itself a new invention.
+effects discovered from unchanged Linux register/unregister idioms**, retaining
+ownership after calls return and rebinding it across verified stateful replacement.
+This is version-lifetime management beyond transaction abort. Undo-call logging
+and revertible composition already have precedents; the ledger alone is not new.
 
 **Needs.** Sound discovery of registrations, object references, and asynchronous
 effects; ownership by code version; cancellation/drain before retirement;
@@ -271,38 +282,7 @@ Measure added instructions and cycles relative to the same admitted closure
 without that authority restriction. A compiler diagnostic alone cannot support
 a verifier-enforced claim.
 
-## 5. Profile-guided re-optimization while code runs
-
-**Prior work and delta.** Tempo's replugging already supported replacing
-specialized code concurrently ([TOCS 2001, §3.5](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
-DynAMOS also adaptively selected native function editions in a running Linux
-kernel ([EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
-Kernel profile-guided optimization is established: a Meta developer reported
-**2% improvement for one production application** after applying BOLT to a
-kernel ([LLVM developer report, 2024; not a peer-reviewed kernel result](https://discourse.llvm.org/t/optimizing-the-linux-kernel-with-autofdo-including-thinlto-and-propeller/79108)).
-The proposed delta is publishing a newly optimized, statically admitted Linux
-closure into the running kernel with its existing state and registrations.
-
-**Needs.** Profiling, preserved LLVM IR, standard LLVM optimization, stock BPF
-codegen/verifier/JIT, and epoch publication. No project-specific JIT or code cache.
-Preserve function contracts; profile likelihood is not a valid correctness
-assumption. Discard stale profiles or unprofitable variants.
-An optimized phase must save more execution time than the measured preparation,
-publication, and interference costs. For equal completed work, report total
-elapsed time including those costs, alongside steady-state throughput. A profile
-shift that arrives before break-even should leave the generic version in place.
-
-**Benefit.** Adapt to workload phases without restarting the application. The
-2% report is evidence that kernel code layout matters, not evidence for online
-optimization or an eBPFOS gain.
-
-**Demonstration.** Alternate small-message and bulk BusyBox pipe phases; collect
-profiles, rebuild the closure, and switch under load without a layout change.
-Compare generic, offline PGO, and online PGO. Report end-to-end cycles, pause,
-compiler/admission cost, and break-even phase length; a faster hot loop alone is
-insufficient.
-
-## 6. Per-application debloating: load only needed functions
+## 5. Per-application debloating: load only needed functions
 
 **Prior work and delta.** MultiK already supported function/basic-block kernel
 reduction. Its Apache example removed **93.68% of code and 19 of 23 evaluated
@@ -339,7 +319,7 @@ and interrupt/system closures. Remove a now-unneeded closure, then add a workloa
 needing it. Report text bytes, admission/first-use delay, remaining executable
 entry reachability, and behavior on paths not observed during training.
 
-## 7. Different subsystem versions per container or tenant
+## 6. Different subsystem versions per container or tenant
 
 **Prior work and delta.** MultiK ran multiple application-specialized Linux text
 images without virtualization and shared the original kernel data; it also
@@ -377,7 +357,7 @@ inherit a descriptor between groups, and exercise deferred work. Compare both
 groups with their own native implementation oracles. Measure interference and
 variant text/state footprint. Namespace labels alone do not prove isolation.
 
-## 8. Live component regrouping without changing authority (added)
+## 7. Live component regrouping without changing authority (added)
 
 **Prior work and delta.** FlexOS decouples OS protection choices from its
 implementation and explores configurable compartmentalization
@@ -404,17 +384,22 @@ Switch under load with unchanged layouts. Report instructions/cycles, rebuilt
 functions, verification time, text bytes, and repeated unauthorized-write
 rejections. This is an optional extension after the main switch demonstration.
 
-## 9. Instrumented variants of any function on demand
+## 8. Instrumented variants of any function on demand
 
-**Prior work and delta.** DTrace already provided dynamic kernel/user
+**Prior work and delta.** KernInst inserted generated code before almost any
+instruction of an unmodified running Solaris kernel; its implementation relied
+on privileged/trusted instrumentation, with broader safety checking discussed
+as future work ([OSDI 1999, abstract and §5](https://www.usenix.org/legacy/events/osdi99/full_papers/tamches/tamches_html/tamches.html)).
+DTrace already provided dynamic kernel/user
 instrumentation with **zero probe effect when disabled** and about **30,000
 kernel instrumentation points** even on small systems
 ([USENIX ATC 2004](https://www.usenix.org/conference/2004-usenix-annual-technical-conference/dynamic-instrumentation-production-systems)).
 Linux Kprobes probes most kernel code but excludes blacklisted locations
 ([kernel documentation, accessed 2026](https://docs.kernel.org/trace/kprobes.html)).
-The incremental opportunity is to replace a compiled implementation with a
-verified variant exposing internal state or branch/value instrumentation, then
-fully retire it; on-demand observability itself is not new.
+The incremental opportunity is to admit an instrumented Linux implementation
+under the original function's authority, then retire its code and effects under
+the same switching contract. Internal-state/branch instrumentation and on-demand
+observability themselves are not new.
 
 **Needs.** Compiler insertion, bounded telemetry, context-correct instrumentation,
 and epoch retirement. Use a declared diagnostic export rather than enlarging
@@ -431,6 +416,39 @@ branches and ring occupancy, then remove them during workload execution.
 Compare stream semantics and poll/block behavior, count dropped telemetry, and
 measure enabled overhead plus performance after retirement. Claim the measured
 closure's coverage, not universal instrumentation.
+
+## 9. Profile-guided re-optimization while code runs
+
+**Prior work and delta.** KernInst already profiled, repositioned, and replaced
+running Solaris 7 TCP code, and could instrument/re-optimize installed versions
+([Workshop on Binary Translation, 2001, §§2–3, 6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
+Online optimization of an existing commodity kernel is therefore demonstrated
+prior work. The remaining delta is static admission and function/type authority
+for automatically compiled Linux, with the shared state/effect retirement
+contract used for other updates. Online PGO alone should not define the paper.
+
+**Needs.** Profiling, preserved LLVM IR, standard LLVM optimization, stock BPF
+codegen/verifier/JIT, and epoch publication. No project-specific JIT or code cache.
+Preserve function contracts; profile likelihood is not a valid correctness
+assumption. Discard stale profiles or unprofitable variants.
+An optimized phase must save more execution time than the measured preparation,
+publication, and interference costs. For equal completed work, report total
+elapsed time including those costs, alongside steady-state throughput. A profile
+shift that arrives before break-even should leave the generic version in place.
+
+**Benefit.** Adapt to workload phases without restarting the application.
+KernInst reported **36.0 s → 33.6 s** Web-client benchmark time and **6.6 μs →
+5.44 μs** per invocation of `tcp_rput_data` and its callees on UltraSPARC Solaris
+([WBT 2001, §6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
+A Meta developer also reported **2% improvement for one production application**
+after kernel BOLT optimization ([LLVM developer report, 2024; not peer reviewed](https://discourse.llvm.org/t/optimizing-the-linux-kernel-with-autofdo-including-thinlto-and-propeller/79108)).
+Neither measurement predicts eBPFOS savings after profiling/build/publication costs.
+
+**Demonstration.** Alternate small-message and bulk BusyBox pipe phases; collect
+profiles, rebuild the closure, and switch under load without a layout change.
+Compare generic, offline PGO, and online PGO. Report end-to-end cycles, pause,
+compiler/admission cost, and break-even phase length; a faster hot loop alone is
+insufficient.
 
 ## 10. Function-granular fault containment and micro-reboot
 
@@ -526,10 +544,14 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The current [closure census](../../experiments/m2-busybox-set/STATUS.md) reports
-no confirmed complete subsystem admission. Pipes are an illustrative experiment,
-not an established smallest closure. Select the first subsystem by resolving
-its indirect targets, unavailable bodies, and accessor dependencies; a traced
-function set or static callback envelope does not establish completeness.
+no confirmed complete subsystem admission. The committed
+[candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
+pipes: **3,060 names** in its static callback envelope, the smallest measured
+construction/lifecycle candidate envelope. Tmpfs file operations have **2,630**,
+but exclude filesystem construction/lifecycle. These are source inventories,
+not exact complete closures or admission results. Resolve indirect targets,
+unavailable bodies, and accessor dependencies before selecting the milestone;
+fixtures must construct objects through the admitted closure's own exports.
 
 For each executed experiment preserve real KVM output under `results/<run>/`,
 compiler/verifier identities, raw rejections, source revisions, and the full
@@ -537,14 +559,3 @@ admitted call closure. Measure steady-state cost separately from compilation,
 verification, quiescence, migration, and retirement. Check data preservation,
 cross-version calls, stale effects, and failed-switch rollback under concurrent
 load. These are proposed measurements; this research lane ran no KVM experiment.
-
-## Related-work lane integration
-
-Read [RW1](live-update.md) and [RW2](extensibility-and-specialization.md) as they
-became available in the shared checkout. RW1 sharpened the LUCOS/DynAMOS,
-whole-kernel handover, and recovery comparisons; RW2 supplied the FACE-CHANGE,
-KASR, HAKC, and library-OS comparisons. The final claims link primary sources;
-lane notes provide the broader survey. Their presence is not an execution result.
-RW2's later proof-carrying approaches distinguish alternative verification from
-the required stock admission; the independent PCC comparison also prevents
-claiming check-free access restrictions as an invention.
