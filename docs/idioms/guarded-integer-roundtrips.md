@@ -17,6 +17,14 @@ and equal original/result widths; different constants, unknown bounds and
 intervening freezes remain excluded. All proofs are collected before edits
 invalidate the analysis, and tracked values follow earlier replacements.
 
+For the same guarded cancelling-add form, the pass also replaces the narrow
+result with a direct truncation of the original value. A tail size comparison
+can then share the original count with its full-width address calculation.
+Otherwise the separately reconstructed 32-bit count gets its own verifier
+identity; its size test does not refine the 64-bit offset. That observed
+rejection is retained in
+`results/p-asm-memory-count-addresses-20261007/bpf-verifier.log`.
+
 For a defined source execution, truncation retains `value mod 2^n`, modular
 constant cancellation preserves that residue, and the proved bound makes its
 zero extension exactly `value`. Dropping arithmetic poison flags only refines

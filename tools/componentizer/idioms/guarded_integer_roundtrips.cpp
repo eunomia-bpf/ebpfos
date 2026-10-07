@@ -2,6 +2,7 @@
 // Recover scalar identity after narrowing where the source guards prove it.
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -20,7 +21,7 @@ bool addition(Value *value, Value *&base, APInt &constant) {
 struct GuardedIntegerRoundtrips : PassInfoMixin<GuardedIntegerRoundtrips> {
   PreservedAnalyses run(Function &function, FunctionAnalysisManager &analyses) {
     auto &evolution = analyses.getResult<ScalarEvolutionAnalysis>(function);
-    struct Plan { ZExtInst *extension; WeakTrackingVH source; unsigned width; };
+    struct Plan { Instruction *result; WeakTrackingVH source; unsigned width; bool narrowed; };
     SmallVector<Plan> plans;
     for (auto &inst : instructions(function)) {
       auto *extension = dyn_cast<ZExtInst>(&inst);
@@ -41,11 +42,33 @@ struct GuardedIntegerRoundtrips : PassInfoMixin<GuardedIntegerRoundtrips> {
       APInt bound(extension->getType()->getIntegerBitWidth(), 1); bound <<= width;
       if (!evolution.isKnownPredicateAt(ICmpInst::ICMP_ULT, evolution.getSCEV(source),
                                        evolution.getConstant(bound), extension)) continue;
-      plans.push_back({extension, source, width});
+      plans.push_back({extension, source, width, false});
+    }
+    // Restore the narrow value too: its comparisons must describe the same
+    // count used by address arithmetic, rather than a separate add/sub graph.
+    for (auto &inst : instructions(function)) {
+      if (!inst.getType()->isIntegerTy()) continue;
+      unsigned width = inst.getType()->getIntegerBitWidth();
+      Value *operand = nullptr;
+      APInt narrowAdd(width, 0);
+      if (!addition(&inst, operand, narrowAdd)) continue;
+      auto *truncation = dyn_cast<TruncInst>(operand);
+      if (!truncation) continue;
+      Value *source = nullptr;
+      unsigned wideWidth = truncation->getSrcTy()->getIntegerBitWidth();
+      APInt wideAdd(wideWidth, 0);
+      if (!addition(truncation->getOperand(0), source, wideAdd) ||
+          !(wideAdd.trunc(width) + narrowAdd).isZero()) continue;
+      APInt bound(wideWidth, 1); bound <<= width;
+      if (!evolution.isKnownPredicateAt(ICmpInst::ICMP_ULT, evolution.getSCEV(source),
+                                       evolution.getConstant(bound), &inst)) continue;
+      plans.push_back({&inst, source, width, true});
     }
     // Prove every site in the original IR before invalidating SCEV by edits.
     for (auto plan : plans) {
-      plan.extension->replaceAllUsesWith(plan.source); plan.extension->eraseFromParent();
+      Value *replacement = plan.source;
+      if (plan.narrowed) replacement = IRBuilder<>(plan.result).CreateTrunc(replacement, plan.result->getType());
+      plan.result->replaceAllUsesWith(replacement); plan.result->eraseFromParent();
       errs() << "guarded_integer_roundtrip " << function.getName() << " narrow_width=" << plan.width << '\n';
     }
     return plans.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();

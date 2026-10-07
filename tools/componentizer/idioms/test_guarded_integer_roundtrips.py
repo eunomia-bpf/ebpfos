@@ -25,22 +25,26 @@ class GuardedIntegerRoundtrips(unittest.TestCase):
             self.assertIn('ret i64 %count', tail)
             guarded = text.split('@guarded(', 1)[1].split('\n}', 1)[0]
             self.assertNotIn('zext', guarded)
+            restored = text.split('@restored_narrow(', 1)[1].split('\n}', 1)[0]
+            self.assertNotIn('%restore =', restored)
+            self.assertIn('trunc i64 %value to i32', restored)
             for name in ('unknown', 'different_addends', 'frozen'):
                 self.assertIn('zext', text.split('@'+name+'(', 1)[1].split('\n}', 1)[0])
             libraries = []
             for name, source in [('original', HERE/'guarded-integer-roundtrips-fixture.ll'), ('lowered', work/'lowered.ll')]:
                 subprocess.run(['clang-18', '-shared', '-fPIC', '-O2', source, '-o', work/(name+'.so')], check=True)
                 library = ctypes.CDLL(str(work/(name+'.so')))
-                for symbol in ('tail', 'guarded', 'unknown', 'different_addends', 'frozen'):
+                for symbol in ('tail', 'guarded', 'unknown', 'different_addends', 'frozen', 'restored_narrow'):
                     function = getattr(library, symbol)
                     function.argtypes = [ctypes.c_uint64]
                     function.restype = ctypes.c_uint64
+                library.restored_narrow.restype = ctypes.c_uint32
                 libraries.append(library)
             for length in range(1024):
                 for library in libraries:
                     self.assertEqual(library.tail(length), length%32)
             for value in (0, 1, 31, 32, (1<<32)-1, 1<<32, (1<<32)+1, (1<<64)-1):
-                for name in ('guarded', 'unknown', 'different_addends', 'frozen'):
+                for name in ('guarded', 'unknown', 'different_addends', 'frozen', 'restored_narrow'):
                     self.assertEqual(getattr(libraries[0], name)(value), getattr(libraries[1], name)(value))
 
 

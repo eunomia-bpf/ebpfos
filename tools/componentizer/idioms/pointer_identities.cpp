@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Reuse a dominating pointer when scalar evolution proves an exact identity.
+#include "pointer_ssa_origin.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/IR/Dominators.h"
@@ -9,18 +10,6 @@
 #include "llvm/Passes/PassPlugin.h"
 using namespace llvm;
 namespace {
-bool sameOrigin(Value *value, Value *origin, SmallPtrSetImpl<Value *> &seen, bool &rooted) {
-  if (value == origin) { rooted = true; return true; }
-  if (!seen.insert(value).second) return true;
-  if (auto *gep = dyn_cast<GetElementPtrInst>(value)) return sameOrigin(gep->getPointerOperand(), origin, seen, rooted);
-  if (auto *phi = dyn_cast<PHINode>(value)) {
-    for (Value *incoming : phi->incoming_values()) if (!sameOrigin(incoming, origin, seen, rooted)) return false;
-    return true;
-  }
-  if (auto *select = dyn_cast<SelectInst>(value))
-    return sameOrigin(select->getTrueValue(), origin, seen, rooted) && sameOrigin(select->getFalseValue(), origin, seen, rooted);
-  return false;
-}
 struct PointerIdentities : PassInfoMixin<PointerIdentities> {
   PreservedAnalyses run(Function &function, FunctionAnalysisManager &analyses) {
     auto &evolution = analyses.getResult<ScalarEvolutionAnalysis>(function);
@@ -38,7 +27,7 @@ struct PointerIdentities : PassInfoMixin<PointerIdentities> {
       if (auto *definition = dyn_cast<Instruction>(origin)) if (!dominators.dominates(definition, gep)) continue;
       SmallPtrSet<Value *, 32> seen;
       bool rooted = false;
-      if (!sameOrigin(gep, origin, seen, rooted) || !rooted) continue;
+      if (!ebpfos::sameOrigin(gep, origin, seen, rooted) || !rooted) continue;
       plans.push_back({gep, origin});
     }
     for (auto plan : plans) {

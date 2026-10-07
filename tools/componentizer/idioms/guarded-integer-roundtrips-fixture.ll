@@ -31,6 +31,17 @@ yes:
 no:
   ret i64 99
 }
+define i32 @restored_narrow(i64 %value) {
+  %fits = icmp ult i64 %value, 4294967296
+  br i1 %fits, label %yes, label %no
+yes:
+  %less = add i64 %value, -32
+  %narrow = trunc i64 %less to i32
+  %restore = add i32 %narrow, 32
+  ret i32 %restore
+no:
+  ret i32 99
+}
 define i64 @unknown(i64 %value) {
   %narrow = trunc i64 %value to i32
   %wide = zext i32 %narrow to i64
