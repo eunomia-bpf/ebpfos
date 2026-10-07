@@ -292,6 +292,15 @@ manual invariant handling and some option changes rejected
 Click generated direct packet-transfer calls and substituted supplied combination
 elements, reducing a forwarding path from **ten elements to three**
 ([ASPLOS 2002, §§6.1–6.2](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
+XRP pushed user-defined eBPF storage functions into NVMe completion handling,
+resubmitting reads with filesystem metadata for fixed-layout data within one file
+([OSDI 2022, §§3–4](https://www.usenix.org/system/files/osdi22-zhong_1.pdf)).
+Userspace Bypass transparently translated application instructions between
+syscalls into kernel-executed blocks using binary translation and SFI, without
+changing application binaries
+([OSDI 2023, §§3–4](https://www.usenix.org/system/files/osdi23-zhou-zhe.pdf)).
+Application pushdown and eliminating syscall transitions therefore also have
+precedents; these mechanisms do not replace complete Linux implementation closures.
 PacketMill's LTO pass reordered FastClick metadata in its Copying model and
 repaired dependent accesses. It sorted fields by estimated access counts;
 unused-field removal was proposed, not implemented in that pass. It did not
@@ -337,6 +346,8 @@ does not establish faithful lowering.
 Internal call fusion does not by itself remove source-required user copies or
 syscall crossings. Moving application computation into the kernel needs a
 separate interface and safety contract; ordinary replacement supplies neither.
+Preserve fault/partial-progress behavior, lock and memory ordering, wakeups and
+execution-context restrictions when eliminating internal work.
 
 **Benefit.** Reduce executed work or object footprint while preserving application
 behavior. Synthesis's one-byte memory-device read took **about 15 µs** on its
@@ -354,6 +365,16 @@ reordering, with reordering contributing **one third** of the improvement on
 its single-core 3 GHz Xeon Gold 6140/FastClick-DPDK campus-trace test
 ([ASPLOS 2021, §4.1](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
 Neither result measures migration of live objects or predicts eBPFOS gains.
+XRP reported **47–94% higher throughput / 20–34% lower p99 latency** than
+`read()` for multithreaded random 512 B BPF-KV lookups with three on-disk
+index levels, on Linux 5.12/Optane 5800X with Direct I/O and KPTI
+([OSDI 2022, §§1, 6.1](https://www.usenix.org/system/files/osdi22-zhong_1.pdf)).
+Userspace Bypass improved Redis 6.2.6 GET throughput **4.4–10.8%** for
+**1 B–4 KiB** values in a KPTI-enabled VM, but **reduced it 3.7% at 16 KiB**;
+with KPTI off, its VM range was **−2.0% to +4.6%**
+([OSDI 2023, §6.2](https://www.usenix.org/system/files/osdi23-zhou-zhe.pdf)).
+These pushdown/transition-saving results are neither internal-fusion benefits
+nor a prediction for eBPFOS; match mitigation and execution settings.
 A strong native configuration baseline also matters: Wayfinder reported Nginx **1.24×** and Redis
 **1.14×** over a common minimal configuration after **3.5–5.2 h** of runtime
 parameter search ([EuroSys 2026, §4.1](https://arxiv.org/pdf/2603.23425)).
@@ -380,6 +401,10 @@ Use separate constant-only, feature-removal, fused and relayout variants. Hold
 syscall interface/work fixed for fusion; compare equal LTO/inlining settings,
 and report executed call edges and copied bytes per operation. Savings from
 fewer application syscalls/copies would require a separate comparison and claim.
+Exercise supported copy faults, interrupted waits, partial progress and competing
+accesses; compare return values, committed bytes and wakeups with the native oracle.
+Report original/inlined source functions separately from actual admitted JIT
+functions, retaining every compiled owner in the replacement/drain closure.
 For relayout compare fixed generic, fixed optimized and live-switched execution
 with every accessor updated, reporting object bytes, cache lines and coherence
 cost on one/separate vCPUs. Run a second application using the same shared type
@@ -1191,7 +1216,7 @@ actual BusyBox syscall execution requires the minimal all-eBPF kernel. A pipe
 result establishes one subsystem, not a whole verified kernel or arbitrary
 migration/recovery.
 
-Current evidence is prerequisite work. The [census at `1a0db62e`](../../experiments/m2-busybox-set/STATUS.md)
+Current evidence is prerequisite work. The [census at `b9c45460`](../../experiments/m2-busybox-set/STATUS.md)
 reports **59/21,462 configured-image functions closure-complete** in private
 caller contexts, **zero complete subsystems and no KVM switch**, using saved
 matching IR/BTF and the recorded
@@ -1208,6 +1233,10 @@ ownership nor shared-object/SMP correctness.
 The joined [load-export closure](../../experiments/u-imports/LOAD-EXPORT-CLOSURES.md)
 adds three original functions in that private-storage context; it establishes
 neither a complete subsystem nor switching.
+The [inlined tree audit](../../experiments/m2-busybox-set/INLINE-ROOTS.md)
+adds **512 recorded diagnostic pairs** with matching states and fresh admission,
+but excludes both roots from the unchanged census; rebuilt objects were not
+executed. Inlining requires draining every containing compiled owner.
 The new [pointer-observation inventory](../../experiments/m2-busybox-set/POINTER-OBSERVATIONS.md)
 records potential equality/ordering and encoded-address flows; it does not
 attribute them to live objects of a changed type or grant relocation permission.
