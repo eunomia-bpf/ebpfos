@@ -221,9 +221,11 @@ drain those users and migrate every affected live object before rebinding.
 Task-only quiescence cannot substitute for object-domain drain. For shared
 types or shared global implementation changes, the same obligations span
 all views and the default interrupt/kernel-thread view. Taskless registered
-callbacks retain the registering implementation through the effect ledger;
+callbacks retain the registering frame's implementation through the effect ledger;
 unregistered taskless entries use the default view. Both must be included
-when their dependencies change.
+when their dependencies change. A registering frame may be operating on a
+passed object from another view: its version need not be the registering
+task's current entry view.
 
 Direct calls inside a view remain bound at publication. A compiled code
 instance may be shared by views only while its direct-call targets and layout
@@ -241,6 +243,25 @@ The three permitted kinds of difference have distinct obligations:
 | Same-source specialization | Preserve source behavior under recorded assumptions; an assumption change retires or recompiles every affected instance through the switch protocol |
 | Different private algorithm or layout | Complete ownership/reachability and object-operation interface proof, abstract-state-preserving migration and domain-wide drain |
 | Different implementations over shared global state | Same layout and lock protocol plus an interleaving proof preserving shared invariants; otherwise retain one implementation for all views |
+
+The level-3 obligation is additional to the whole-call switching obligation:
+every permitted mixed instruction/effect trace of both variants must preserve
+the common invariant and source observable behavior, including completed
+operation multiplicity. Correct separate runs and individual verifier
+admission cannot discharge it. The [formal model](switching-preservation.md#concurrent-views-and-the-level-3-obligation)
+states the joint-step premise beside the domain drain and publication premises;
+its composition lemma assumes that premise rather than proving it for Linux.
+
+The read-only [pipe view census](../../experiments/m2-busybox-set/VIEWS.md)
+finds allocation/holder candidates for `pipe_inode_info` and `pipe_buffer`,
+actual syscall/file-operation/buffer-operation bindings and shared global
+roots. Their nominal/GEP users number 30/13 inside the selected pipe envelope
+and 34/20 outside it. Splice/tee/vmsplice users outside the envelope,
+erased file payloads, inode unions, user accounting and page referents are
+positive ownership/update obligations. None of these BTF types is certified
+private; task-only discovery or a task-entry view change cannot establish
+complete object-domain drain. Raw:
+`results/m2-pipe-views-20261007.tar.gz`.
 
 Rollback restores task entries, object bindings, direct links and effects
 from the post-drain checkpoint, preserving already completed operations,
@@ -325,8 +346,14 @@ very progress it needs to reach the boundary.
 The [conditional transition argument](switching-preservation.md) states the
 complete-discovery, drain, migration, publication, arrival-serialization and
 handover premises, then proves preservation by induction over arbitrary
-finite traces. Sixteen symbolic lemma negations are UNSAT; ten omitted-premise
-controls have counterexamples. In particular, a current-CPU sample cannot
+finite traces. The view extension gives 28 conditional symbolic lemma
+negations UNSAT and 18 omitted-premise controls with counterexamples,
+including the original 16/10 queries. Task/object/callback selections have
+separate lifetimes; task-only drain or retirement can miss other-view frames,
+live object bindings and callbacks. A shared executable call-site patch can
+change the other view's target, and two serially correct increments can lose
+an operation without joint synchronization. Raw:
+`results/m2-switching-views-20261007.tar.gz`. A current-CPU sample cannot
 exclude a suspended old task, and two arrivals appending from one shared
 snapshot lose an event unless acceptance is serialized. These are abstract
 preservation results, not a proof of frame discovery, hardware visibility,

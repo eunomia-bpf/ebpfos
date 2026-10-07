@@ -37,7 +37,7 @@ def main():
     versions = z.Array('frame_versions', integer, integer)
     bindings = z.Array('binding_versions', integer, integer)
     layouts = z.Array('layout_versions', integer, integer)
-    views = z.Array('cpu_instruction_versions', integer, integer)
+    cpu_visibility = z.Array('cpu_instruction_versions', integer, integer)
     epoch, new_epoch, task, other, slot, cpu = z.Ints('epoch new_epoch task other slot cpu')
     closed, admitted = z.Bools('closed admitted')
     empty = z.K(integer, z.BoolVal(False))
@@ -64,10 +64,10 @@ def main():
     # derived from a sampled frame or from verifier admission of a leaf.
     check('released-entry-sees-one-complete-epoch', [admitted,
           bindings==z.K(integer,new_epoch),layouts==z.K(integer,new_epoch),
-          views==z.K(integer,new_epoch)],
+          cpu_visibility==z.K(integer,new_epoch)],
           z.And(z.Select(z.Store(versions,task,new_epoch),task)==z.Select(bindings,slot),
                 z.Select(bindings,slot)==z.Select(layouts,slot),
-                z.Select(layouts,slot)==z.Select(views,cpu)))
+                z.Select(layouts,slot)==z.Select(cpu_visibility,cpu)))
     # Retirement assumes complete reference discovery and drained handover too.
     roots = z.Array('reference_versions',integer,integer)
     check('no-old-reference-after-complete-rebind', [new_epoch!=epoch,
@@ -148,17 +148,118 @@ def main():
     check('control-reverse-restores-stale-progress', [],
           z.Select(frontier,operation)==z.Select(after_frontier,operation),True)
     check('control-unsynchronized-cpu-instruction-view', [new_epoch!=epoch,
-          bindings==z.K(integer,new_epoch),z.Select(views,cpu)==epoch],
-          z.Select(bindings,slot)==z.Select(views,cpu),True)
+          bindings==z.K(integer,new_epoch),z.Select(cpu_visibility,cpu)==epoch],
+          z.Select(bindings,slot)==z.Select(cpu_visibility,cpu),True)
     check('control-handover-still-depends-on-changed-component',
           [z.Select(handover_dependencies,slot),z.Select(changed,slot)],
           disjoint_at_slot,True)
+
+    # Kernel views are distinct from instruction visibility on CPUs. All
+    # arrays below describe source bindings; they add no per-call runtime check.
+    task_views = z.Array('task_kernel_views', integer, integer)
+    table_sort = z.ArraySort(integer, integer)
+    view_entries = z.Array('view_entry_tables', integer, table_sort)
+    object_code = z.Array('object_operation_versions', integer, integer)
+    object_domains = z.Array('object_ownership_domains', integer, integer)
+    domain_layouts = z.Array('domain_layout_versions', integer, table_sort)
+    callback_code = z.Array('registered_callback_versions', integer, integer)
+    frame_domains = z.Array('frame_ownership_domains', integer, integer)
+    object_id, domain, callback, view_a, view_b = z.Ints('object domain callback view_a view_b')
+    task_entry = z.Select(z.Select(view_entries,z.Select(task_views,task)),slot)
+    changed_task_views = z.Store(task_views,task,view_b)
+    check('view-task-entry-binds-current-task-table', [],
+          z.Select(z.Store(versions,task,task_entry),task)==task_entry)
+    check('view-task-change-preserves-other-task', [task!=other],
+          z.Select(changed_task_views,other)==z.Select(task_views,other))
+    # Object entry selection does not consult the receiving task's view.
+    entered_object = z.Store(versions,task,z.Select(object_code,object_id))
+    check('view-passed-object-enters-own-implementation', [],
+          z.Select(entered_object,task)==z.Select(object_code,object_id))
+    original_object_epoch=z.Select(object_code,object_id)
+    retained_objects=object_code
+    check('view-task-change-retains-existing-object-binding', [],
+          z.Select(retained_objects,object_id)==original_object_epoch)
+    registered=z.Store(callback_code,callback,z.Select(versions,task))
+    check('view-callback-captures-registering-frame-version', [],
+          z.Select(registered,callback)==z.Select(versions,task))
+    check('view-taskless-callback-retains-registered-version',
+          [z.Select(registered,callback)==epoch],
+          z.Select(registered,callback)==epoch)
+    selected_domain=z.Select(object_domains,object_id)
+    object_layout=z.Select(z.Select(domain_layouts,selected_domain),slot)
+    check('view-object-layout-follows-object-domain',
+          [z.Select(frame_domains,task)==selected_domain],
+          z.Select(z.Select(domain_layouts,z.Select(frame_domains,task)),slot)==object_layout)
+    complete_domain_drain=z.ForAll([other],z.Implies(z.Select(active,other),
+                                    z.Select(frame_domains,other)!=domain))
+    check('view-domain-drain-excludes-other-view-object-frame',
+          [complete_domain_drain,z.Select(frame_domains,other)==domain],
+          z.Not(z.Select(active,other)))
+    next_domain_layouts=z.Store(domain_layouts,domain,z.K(integer,new_epoch))
+    check('view-private-migration-preserves-other-domain',
+          [selected_domain!=domain],
+          z.Select(z.Select(next_domain_layouts,selected_domain),slot)==object_layout)
+    # Retirement quantifies over live object/callback holders as well as tasks.
+    live_objects=z.Array('live_object_holders',integer,boolean)
+    live_callbacks=z.Array('live_callback_holders',integer,boolean)
+    no_object_holder=z.ForAll([object_id],z.Implies(z.Select(live_objects,object_id),
+                                  z.Select(object_code,object_id)!=epoch))
+    no_callback_holder=z.ForAll([callback],z.Implies(z.Select(live_callbacks,callback),
+                                  z.Select(callback_code,callback)!=epoch))
+    check('view-retirement-excludes-live-object-holder',[no_object_holder,
+          z.Select(live_objects,object_id)],z.Select(object_code,object_id)!=epoch)
+    check('view-retirement-excludes-live-registered-callback',[no_callback_holder,
+          z.Select(live_callbacks,callback)],z.Select(callback_code,callback)!=epoch)
+    # This assumes the difficult joint-step premise. It does not infer that
+    # independently verified variants actually satisfy it on shared Linux state.
+    shared_state=z.Int('shared_state')
+    invariant=z.Function('shared_invariant',integer,boolean)
+    step_a=z.Function('variant_a_shared_step',integer,integer)
+    step_b=z.Function('variant_b_shared_step',integer,integer)
+    state=z.Int('arbitrary_shared_state')
+    jointly_preserve=z.And(
+        z.ForAll([state],z.Implies(invariant(state),invariant(step_a(state)))),
+        z.ForAll([state],z.Implies(invariant(state),invariant(step_b(state)))))
+    check('view-level3-composition-under-joint-invariant-premise',
+          [invariant(shared_state),jointly_preserve],
+          z.And(invariant(step_a(step_b(shared_state))),invariant(step_b(step_a(shared_state)))))
+
+    check('control-view-change-with-old-task-frame',[view_a!=view_b,
+          z.Select(active,task),z.Select(task_views,task)==view_a,
+          z.Select(versions,task)==view_a],
+          z.Select(versions,task)==z.Select(changed_task_views,task),True)
+    check('control-view-object-retagged-by-receiving-task',[epoch!=new_epoch,
+          z.Select(object_code,object_id)==epoch,task_entry==new_epoch],
+          task_entry==z.Select(object_code,object_id),True)
+    check('control-view-callback-uses-taskless-default',[epoch!=new_epoch,
+          z.Select(callback_code,callback)==epoch],
+          z.Select(callback_code,callback)==new_epoch,True)
+    check('control-view-task-only-drain-misses-passed-object-user',
+          [task!=other,z.Not(z.Select(active,task)),z.Select(active,other),
+           z.Select(frame_domains,other)==domain],complete_domain_drain,True)
+    check('control-view-task-retirement-misses-live-object',
+          [z.Not(z.Select(active,task)),z.Select(live_objects,object_id),
+           z.Select(object_code,object_id)==epoch],no_object_holder,True)
+    check('control-view-task-retirement-misses-callback',
+          [z.Not(z.Select(active,task)),z.Select(live_callbacks,callback),
+           z.Select(callback_code,callback)==epoch],no_callback_holder,True)
+    # One shared direct call site cannot acquire different per-view targets.
+    check('control-view-patching-shared-instance-tears-other-view',
+          [epoch!=new_epoch,z.Select(active,other),z.Select(versions,other)==epoch],
+          z.Select(z.Store(bindings,slot,new_epoch),slot)==z.Select(versions,other),True)
+    # Two unlocked read/modify/write sequences can both be right in isolation
+    # and lose one completed increment when interleaved. This is a diagnostic
+    # counterexample to missing joint synchronization/refinement, not Linux code.
+    counter,read_a,read_b,completed=z.Ints('counter read_a read_b completed')
+    check('control-view-independent-serial-increments-lose-shared-operation',
+          [counter==0,read_a==counter,read_b==counter,completed==2],
+          read_b+1==counter+completed,True)
 
     summary={'z3_version':z.get_version_string(),
         'unsat_lemmas':sum(r['result']=='unsat' for r in rows),
         'sat_counterexample_controls':sum(r['result']=='sat' for r in rows),
         'new_kvm_runs':0,'source_admission_gain':0,
-        'scope':'Conditional abstract transition preservation over unbounded integer identities, arrays and finite sequences. Manual trace induction; not an implementation, compiled runtime proof, Cordis extension, hardware memory proof, liveness theorem or KVM switching result.'}
+        'scope':'Conditional abstract transition preservation including kernel-view entry/object/callback bindings over unbounded integer identities, arrays and finite sequences. Level-3 joint invariant preservation is an assumed obligation, not a proven property of Linux variants. Manual trace induction; not an implementation, compiled runtime proof, Cordis extension, hardware memory proof, liveness theorem or KVM switching result.'}
     (raw/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (raw/Path(__file__).name).write_bytes(Path(__file__).read_bytes())
     print(json.dumps(summary))

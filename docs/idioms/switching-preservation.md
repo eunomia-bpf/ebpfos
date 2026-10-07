@@ -10,8 +10,10 @@ KVM switching result. Complete subsystem admissions and switches remain zero.
 ## State and premises
 
 An epoch selects a consistent graph of code, reference locations and one
-layout-version plan for each affected type. Different types have different
-BTF hashes; an epoch label denotes the selection, not equality of those hashes.
+layout-version plan for each affected type and ownership domain. Shared types
+have one system-wide live version; private types have one in each proven
+private domain. Different types have different BTF hashes; an epoch label
+denotes a graph selection, not equality of those hashes or of all task views.
 Let `G` include every affected implementation, inlined owner, layout user,
 continuation, code/address holder and dependency that must move together.
 
@@ -21,6 +23,24 @@ pending continuations and completed observable output occurrences. These are
 ghost descriptions of executions and source progress, not runtime per-call
 counters, lookup tables, pointer handles or added version checks. Steady-state
 calls remain directly bound.
+
+The kernel-view extension adds ghost maps `V(task)` (task view),
+`B(view, entry)` (task-entry code selection), `O(object)` (object-operation
+code selection), `D(object)` (ownership domain), `L(domain, type)` (layout)
+and `C(effect)` (registered callback selection). Task entries select
+`B(V(task), entry)`; object operations select `O(object)` regardless of the
+receiving task's view; callbacks select the version of the frame that
+registered them. That frame may itself be executing another view's passed
+object, so the registering version is not necessarily the task's current
+view. A taskless unregistered entry uses the default view instead.
+
+These are specification maps for source dispatch and ownership. An object
+operation uses Linux's existing operation binding, not a new lookup on
+ordinary direct calls. A frame retains its selected dependency graph until
+return or a certified transferable restart. Objects and effects can outlive
+their creating task or its view selection; code retirement quantifies over
+all their holders across every task view. The type/ownership census supplies
+positive candidates only, not the complete populations assumed here.
 
 Assume these implementation obligations:
 
@@ -66,6 +86,23 @@ Assume these implementation obligations:
    dependency on anything it is replacing and has its resources prepared.
    Callback/work/IRQ registration races obey these same boundaries. These
    effect inverses and separation facts are not established by a BTF name.
+7. **View bindings and ownership domains.** Task-view changes require task
+   quiescence and leave existing object and callback selections unchanged.
+   Private-domain migration closes and drains every object/layout user,
+   including other-view callers and taskless registered callbacks. Shared
+   layout/implementation updates cover all views. A code instance shared
+   between views has the same direct bindings and layout assumptions; if
+   those differ, separately linked instances are required. Per-view names
+   alone cannot permit concurrent layouts on one shared object.
+8. **Level-3 interleaving, in addition to switching.** Independently admitted
+   or separately correct implementations are insufficient for concurrent
+   use of shared global objects. Both variants must obey the same layout,
+   synchronization/lock protocol and common invariant `I`; every permitted
+   instruction/effect interleaving must preserve `I` and refine the source
+   observable behavior, including operation multiplicity. The current
+   default is one shared implementation for all views. This obligation is
+   not discharged by the single-epoch switching argument or private scalar
+   migration tests.
 
 Failure of a premise leaves the corresponding update unsupported. The source
 kernel's ordinary execution is not rejected by this conditional argument.
@@ -81,14 +118,49 @@ kernel's ordinary execution is not rejected by this conditional argument.
 | Prepare/patch | Admission closed and every old segment absent | Stage migration, bindings, references and layout plans; partial preparation stays unavailable |
 | Accept arrival | Valid external occurrence; stable synchronized parking storage | Append the occurrence to pending input in its linearization order |
 | Abort | Update not committed | Restore old state/graph and discard the unpublished candidate, preserving current pending input and completed progress |
-| Commit/release | Complete verified graph and state; no old segment/reference; all views synchronized | Select the new epoch and release parked work |
+| Commit/release | Complete verified graph and state; no old affected segment/reference; instruction/data publication synchronized on all affected CPUs | Select the new domain epoch and release parked work |
 | Reverse update | Current epoch open | Apply the same close/drain/prepare sequence to current state; no stale snapshot restoration |
+| Fork / exec selection | Source inheritance or selected admitted entry graph | Inherit the parent's view, or select an explicit exec view; no implicit object retagging |
+| Change task view | Task quiescent; replacement entry graph admitted and published | Change only `V(task)`; other tasks, `O`, `D`, `L` and `C` retain their bindings |
+| Enter object operation | Object binding and full dependency/layout graph live and admitted | Select `O(object)` and its ownership domain even for another-view task |
+| Register / enter callback | Source registration owns a live selected implementation | Capture that frame's version in `C(effect)`; taskless callback dispatch retains it |
+| Migrate private domain | Complete domain-user drain, typed abstract-state preservation and effect/reference rebind | Change affected `O` and `L` together; preserve unrelated domains and task views |
 
 The source step is an abstract linearization point, not permission to turn
 multiple kernel instructions into a trusted atomic primitive. Its actual
 source lock/atomic/wait semantics need their own compiled proof. CPU visibility
 is similarly a premise; sequential transitions do not establish weak-memory
 ordering, text-patch safety or IRQ/NMI exclusion.
+
+## Concurrent views and the level-3 obligation
+
+Changing `V(task)` cannot invalidate another task's entry binding, an existing
+object's implementation or a registered callback. Domain drain excludes all
+active users of that domain, rather than just the creating task. Consequently
+partial domain migration has no observer under the complete-user premise.
+Publication selects all affected object operations, layouts and code links
+together; unrelated domain selections remain unchanged. Rollback restores
+only update-owned draft bindings and representation from the post-drain
+checkpoint, preserving unrelated-view progress and accepted input. These
+are additional induction cases of the same close/drain/publish protocol.
+
+For shared state, let each allowed concrete step of either variant preserve
+the common invariant under the joint context: `I(s) => I(step_A(s))` and
+`I(s) => I(step_B(s))`. Induction preserves `I` along every finite mixed
+sequence, **if those premises have actually been proved**. Source refinement
+and correct synchronization are additional obligations; invariance alone
+does not imply equal results or absence of lost operations. Two increment
+implementations correct in isolation can lose one increment if their
+read/modify/write sequences interleave without common synchronization.
+Their individually checked memory accesses do not supply the missing joint
+protocol. No current Linux-variant pair has this interleaving proof.
+
+The symbolic model checks view/map updates and a two-order composition lemma
+under the joint-invariant premise. It does not model the actual Linux memory
+model or prove that the premise holds. Frame, object and callback maps remain
+ghost state; source context/ownership and compiled publication are separate
+unfulfilled obligations. The older bounded single-epoch models remain scoped
+to that protocol; they are not concurrent-kernel-view tests.
 
 ## Invariants and induction over finite traces
 
@@ -171,7 +243,8 @@ invariant universally over effect positions. The trace induction and the
 disposition/conservation argument above are written reasoning; the script
 does not encode or mechanically prove the entire transition system.
 
-Z3 5.1.0 returns **16 UNSAT lemma queries and ten SAT missing-premise controls**.
+The original Z3 5.1.0 run returned **16 UNSAT lemma queries and ten SAT
+missing-premise controls**.
 The controls expose early callee patching, partial graph release, a new layout
 with an old reader, CPU-only frame sampling, stale arrival rollback, concurrent
 arrival overwrite, wait replay, stale reverse progress, unsynchronized
@@ -180,6 +253,15 @@ progress control also explains why an abort cannot rewind old work completed
 during drain. Raw
 SMT-LIB, results, models and exact script snapshot:
 `results/m2-switching-preservation-20261007.tar.gz`.
+
+The kernel-view extension returns **28 UNSAT conditional lemma queries and
+18 SAT missing-premise controls** (including the original queries). New
+controls cover nonquiescent task-entry changes, object retagging from a
+receiving task, callbacks incorrectly using the default view, task-only
+drain/retirement missing other-view object frames and live object/callback
+holders, shared code-site patching and lost interleaved increments. New raw
+SMT-LIB, models, exact script and summary:
+`results/m2-switching-views-20261007.tar.gz`. Zero KVM runs/admissions result.
 
 ```sh
 python3 experiments/m2-busybox-set/check-switching-lemmas.py \
