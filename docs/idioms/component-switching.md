@@ -188,6 +188,77 @@ subset. The local debug-aggregate supplement below adds nominal layout users,
 not a stack-object or escape proof. No function may be excluded
 on the basis of those omissions.
 
+## Kernel views and object-owned implementations
+
+P10 in [design.md](../design.md#per-process-kernels) adds concurrent kernel
+views. A task's entry table selects its view at syscall, fault and other
+user-mode entries; an object's existing operations select its creating
+implementation when another task reaches that object. These two bindings
+have different lifetimes. Changing a task's view at a task quiescent point
+does not retag its existing objects, replace their operations, or establish
+that their old frames, callbacks and references have drained. Fork inherits
+the view; exec selection and task-view removal need the same explicit entry
+and lifetime contracts. No compiled implementation of these contracts is
+admitted yet.
+
+Write authority remains the original function's source-written fields,
+including its inlined bodies, for every compiled instance. Layout identity
+also includes the ownership domain: shared types have one live version
+system-wide per epoch; a view-private type has one live version in its
+view/ownership domain. A matching type name or BTF layout alone proves
+neither private reachability nor permission to mix layouts on a shared
+object. A passed descriptor remains behind its object's operations and
+opaque layout; the receiving task cannot use its own view's field offsets
+to access that object. An exported or passed object therefore adds users
+from other task views to discovery, even when its layout stays private to
+the object implementation.
+
+For a private layout update, `G` includes every actual layout user and
+compiled code instance that can reach the affected object domain, including
+other-view callers through object operations and registered waits, timers
+and work. The update must close those entries, preserve incoming operations,
+drain those users and migrate every affected live object before rebinding.
+Task-only quiescence cannot substitute for object-domain drain. For shared
+types or shared global implementation changes, the same obligations span
+all views and the default interrupt/kernel-thread view. Taskless registered
+callbacks retain the registering implementation through the effect ledger;
+unregistered taskless entries use the default view. Both must be included
+when their dependencies change.
+
+Direct calls inside a view remain bound at publication. A compiled code
+instance may be shared by views only while its direct-call targets and layout
+assumptions agree. If targets differ, separately linked instances are needed:
+one shared executable call site cannot concurrently point to two targets.
+Patching that shared site for one view would change the other view's calls
+and can tear an old frame's epoch. This requirement adds no per-call version
+lookup or counter. Code retirement waits for every view, object operation,
+continuation and effect that can still reach that instance.
+
+The three permitted kinds of difference have distinct obligations:
+
+| Difference | Required evidence before concurrent publication |
+| --- | --- |
+| Same-source specialization | Preserve source behavior under recorded assumptions; an assumption change retires or recompiles every affected instance through the switch protocol |
+| Different private algorithm or layout | Complete ownership/reachability and object-operation interface proof, abstract-state-preserving migration and domain-wide drain |
+| Different implementations over shared global state | Same layout and lock protocol plus an interleaving proof preserving shared invariants; otherwise retain one implementation for all views |
+
+Rollback restores task entries, object bindings, direct links and effects
+from the post-drain checkpoint, preserving already completed operations,
+arrivals and notifications. It does not undo unrelated progress by other
+views or change existing objects merely because their creating task changed
+view. A successful task-view change and an object-layout migration are
+separate transitions unless the publication plan explicitly proves them
+together. Switching shared scheduler/runtime dependencies still requires
+the independent compiled handover described below.
+
+The existing single-epoch trace lemmas and private scalar migration pilots
+do not prove concurrent shared-state interleaving. The current partial
+field/address/reference inventories do not establish a private ownership
+domain. There are zero compiled view-switch tests. The function denominator
+continues to count original configured-image functions once, rather than
+counting view-specific clones; admission records must identify their tested
+entry and object domain before supporting a view-specific execution claim.
+
 ## Verify before making the update visible
 
 Compile the replacement, its full dependencies, migrations, undo routines,
@@ -384,7 +455,10 @@ The [reference-graph argument](#reference-graph-preservation-and-relocated-objec
 below distinguishes named subobjects from raw offsets and separates graph
 preservation from observable pointer comparisons.
 Inactive old storage may be retained for abort, but it is not a second live
-layout. Every released function/continuation sees exactly one layout version.
+layout in the same ownership domain. Every released function/continuation
+sees exactly one layout version for each domain it accesses. Concurrent
+view-private layouts require the ownership and opaque-operation conditions
+above; shared types still have one live version system-wide per epoch.
 Lazy migration requires a separate verified typed access mechanism and its
 cost/proof; this first protocol uses eager migration during drain.
 
@@ -629,8 +703,22 @@ version of each call segment and retired-entry reachability. No mixed-version
 segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
+P10 additionally requires two processes using two compiled views concurrently:
+one creates objects through the specialized subsystem's exports while the
+other uses the compiled Linux variant. Pass or inherit a descriptor across
+the view boundary and verify that its operations retain the object's own
+implementation. Change only the first process's view at a task quiescent
+point, then exercise an explicitly planned private-domain layout migration
+and switch back under blocked and concurrent operations. The other process
+must retain its bindings and progress. Include taskless registered callbacks,
+abort during partial publication and assumption invalidation. Compare the
+same identified operation streams and abstract results with native Linux
+run separately. Per-view trace labels are test instrumentation. Until the
+complete compiled subsystem, ownership analysis and handover runtime exist,
+this is a required experiment, not an execution result.
+
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Fifty-nine source functions have scoped stock admissions in private caller fixtures
+The source functions recorded with scoped stock admissions in private caller fixtures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,

@@ -16,6 +16,8 @@ A root counts only after its full reachable closure is compiled, linked and admi
 
 Supplied component closure results are in closure-outcomes.json. Native-caller/probe results are excluded. Native Linux remains a separately executed differential oracle.
 
+Kernel views do not multiply the original configured-function denominator. Different linked code instances, task entries and object-operation domains require their own actual caller-context evidence; the private fixture admissions do not establish cross-view object use or a view switch. [Switching obligations](../../docs/idioms/component-switching.md#kernel-views-and-object-owned-implementations).
+
 ## Detection and limits
 
 The read-only C++ LLVM pass measures every linked-IR definition and returns PreservedAnalyses::all(). Calls are resolved structurally through pointer casts and aliases. Direct callees, unresolved indirect sites, inline assembly sites and LLVM intrinsics are separate. Inline assembly and intrinsics still need semantically correct compilation; they are not certified KOperations by this census. File assembly/ELF-only functions need lifting and remain unmeasured.
