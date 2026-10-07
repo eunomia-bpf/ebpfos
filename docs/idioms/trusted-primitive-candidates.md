@@ -574,6 +574,45 @@ barriers, and the shared-object identity for atomic RMW. These are the
 coarsest entries in the table and the ones every other section inherits, since
 RCU read-side sections, per-CPU references and refcounts all rest on them.
 
+## Interrupt state (IRQ flags)
+
+### Invariant
+
+`local_irq_save`/`local_irq_restore` (`include/linux/irqflags.h:214-228`) and
+`local_irq_disable`/`enable` (`:200-212`) manipulate the CPU's interrupt-enable
+bit. On x86_64 `arch_local_irq_save` reads and *clears* `EFLAGS.IF`
+(`arch/x86/include/asm/irqflags.h:125-130`, via `native_save_fl` and
+`native_irq_disable` = `cli` at `:35-37`), while `arch_local_irq_restore`
+(`:156-160`) re-enables only if the saved flags said interrupts were on
+(`arch_irqs_disabled_flags`, `:144-146`). The census records these precisely:
+206 inlined `irqflags.h` sites, 74 at `:146`, 49 at `:42` (`sti`), 45 at `:37`
+(`cli`), 37 at `:26`.
+
+Two global facts are invisible in the emitted `cli`/`sti`/`pushf;pop`:
+
+(1) interrupts can be disabled **nested** inside spinlock IRQ variants and
+preemption-off regions, so a save/restore pair is correct only if it dominates
+the matching restore on every path; (2) the flags value is a *live* EFLAGS
+snapshot, therefore a restore after the field was overwritten by another
+save/restore re-enables at the wrong depth. Also, unlike `preempt_disable`,
+the interrupt-count is not part of `__preempt_count`, so the verifier cannot
+infer one from the other.
+
+Spinlock IRQ variants bundle the same invariant with the lock:
+`spin_lock_irq` (`include/linux/spinlock.h:369-372`, calls
+`raw_spin_lock_irq`), `spin_unlock_irq` (`:399-402`),
+`spin_unlock_irqrestore` (`:405-408`); census `lock_interrupt_state` sites:
+154 inlined `spinlock.h`, 48/46 at `:408` (`_raw_spin_unlock_irqrestore`),
+34/34 at `:402`, 27/27 at `:372`. Their residue is the save/restore depth,
+not the lock word (the lock word is [locking](locking.md)).
+
+### Smallest contract
+
+A interrupts-enabled-depth token: `save` produces it, `restore` consumes
+exactly one, and the region between them is a non-preemptible,
+non-interruptible critical section. `cli`/`sti` alone names no depth; the
+contract is the token, matched per path.
+
 ## Index
 
 | Section | Operation | Global invariant (source) | Cohort exposure |
@@ -589,29 +628,34 @@ RCU read-side sections, per-CPU references and refcounts all rest on them.
 | vmalloc/vmap | `__vmalloc_node_range`, `is_vmalloc_addr`, `vmalloc_to_page` | separate virtual space + page-table backing | `__vmalloc_node_noprof` 79 roots |
 | User copies | `get_user/put_user`, `copy_user_generic`, `access_ok` | `< TASK_SIZE` + exception-table fixup + SMAP | 16 roots at `uaccess_64.h:126`; `_copy_from_user` 14 |
 | Tagged/encoded pointers | `encode_page`, `folio_test_anon` | alignment frees the flag bits | `mm_types.h:257` 3, `:262` 3 |
+| Interrupt state | `local_irq_save/restore`, `_raw_spin_lock_irq` | EFLAGS.IF depth; nested save/restore dominance | 206 irqflags sites; 206 lock_interrupt_state |
 | Preemption, barriers, atomics | `preempt_disable`, `smp_mb`, locked RMW, `test_bit` | per-CPU count; cross-CPU ordering | `__preempt_count` 433 writes |
 
 ## Open / incomplete
 
 Not yet measured to closure-completeness:
 
-1. **Interrupt-state primitives** (`local_irq_save`/`restore`, `CONFIG_PREEMPT_COUNT`
-   nesting) — census reports 323 whole-image `interrupt_state` sites; the
-   cohort-owned subset and its interaction with the preemption count are not
-   yet separated.
-2. **Per-subsystem lock release path** — the trusted residue of
-   `_raw_spin_unlock`/`raw_spin_unlock_irqrestore` (116/129 direct cohort call
-   edges) beyond the [locking](locking.md) design is not catalogued here;
-   locking.md owns it.
-3. **`use_mm`/`kthread_use_mm` and FPU owner** — `fpu_fpregs_owner_ctx` appears
-   as 7 cohort global writes; `struct mm_struct` ownership transfer to a
+1. **`use_mm`/`kthread_use_mm` and FPU owner** — `fpu_fpregs_owner_ctx` appears
+   as 7 cohort global writes (`kernel_fpu_begin_mask`, `fpu__drop`,
+   `fpregs_mark_activate`, `fpu__restore_sig`, `fpu_clone`,
+   `copy_fpstate_to_sigframe`); `struct mm_struct` ownership transfer to a
    kernel thread is a global fact not yet written up.
-4. **`timekeeper_data`** (41 cohort writes) and seqcount/`read_seqbegin`
-   protocols are not covered.
-5. **`set_fs`-era style and `copy_from_kernel_nofault` exception-table
-   machinery** beyond the user-copy section — the kernel-side fault handler is
-   a trusted primitive reached by 498 roots but its contract is folded into
-   the user-copy entry above.
+2. **`timekeeper_data`** (41 whole-image writes; 2 cohort roots
+   `__timekeeping_advance`, `timekeeping_update_from_shadow`) and
+   seqcount/`read_seqbegin` protocols are not covered.
+3. **`mount_lock`** (3 cohort roots `__legitimize_mnt`, `attach_recursive_mnt`,
+   `path_mount`) — rename-lock/seqcount protocol between `d_move` and path
+   walkers is not written up.
+4. **Softirq pending state** `__softirq_pending` (5 cohort roots
+   `raise_softirq`, `handle_softirqs`, `hrtimer_run_queues`, `kick_pool`,
+   `update_process_times`) and `__irq_regs` (`__common_interrupt`,
+   `__sysvec_apic_timer_interrupt`) — per-CPU pending bit plus nesting, not yet
+   catalogued.
+5. **`copy_from_kernel_nofault`** kernel-side fault machinery is reached by 498
+   roots but its contract is folded into the user-copy section above; the
+   kernel-address exception-table entry is not separately stated.
 6. Numeric cohort counts in this document are census counts, not closure
    admission counts; per-primitive caller lists are exhaustive only for the
-   out-of-line callees enumerated with `call_graph` reach.
+   out-of-line callees enumerated with `call_graph` reach. The census records
+   inlined primitives via debug scopes, so a primitive inlined into a body
+   without such a scope is counted only if some cohort body carries it.
