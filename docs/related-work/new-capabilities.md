@@ -885,6 +885,9 @@ interaction; rollback after a syscall's return could require killing its process
 ([ASPLOS 2009, §§4, 7](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf));
 Membrane restarted Linux filesystems with checkpoint/replay/unwinding
 ([FAST 2010](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
+Otherworld microrebooted Linux 2.6.18 into a crash kernel and resurrected applications;
+automatic socket/pipe resurrection remained future work
+([EuroSys 2010, §§3.7, 7](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
 RedLeaf used safe Rust domains, reference ownership, proxy continuations and
 component-specific reconstruction; mutable cross-domain references moved ownership
 rather than being borrowed ([OSDI 2020, §§3–4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
@@ -902,7 +905,9 @@ migration cannot reconstruct consumed data/I/O. Unwinding must preserve healthy 
 calls and CPU/thread-local obligations before deferred teardown; releasing a lock alone
 does not restore a half-updated invariant. Same-version restart cannot cure deterministic
 bugs; bounded steps do not prove global progress. Post-admission instruction/memory
-corruption needs a separate fault model.
+corruption needs a separate fault model. Injection into one named function is not
+function-granular containment: identify which instances, clients and dependent state
+that function can damage, and which remain usable without reconstruction.
 
 **Benefit.** Local recovery for a specified fault/state model. Membrane recovered in
 **22 ms with 800 sessions/25.2 ms with 100,000 log records**; VFAT failure-free sequential
@@ -931,6 +936,12 @@ read/write throughput fell **5%/16%** on bare-metal CloudLab
 CuriOS recovered **95% of manifested networking bit flips**, but **45% of those
 recoveries terminated a client's TCP connection**
 ([OSDI 2008, §6.1](https://www.usenix.org/legacy/events/osdi08/tech/full_papers/david/david_html/index.html)).
+Otherworld reported **97–97.75% resurrection**, with corruption outcomes listed
+separately, across 400 kernel-crashing trials per application, each with 30 injected
+faults, in a 2-vCPU/1 GB VMware guest. Physical-machine service interruption was
+**53–68 s** for shell/MySQL/Apache
+on a dual-core/4 GB system; these are whole-kernel recovery results, not component
+restart bounds ([EuroSys 2010, §6, Tables 5–6](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
 These results predict no eBPFOS outage or client-preservation rate.
 
 **Demonstration.** Inject a specified transient permitted-state fault in one pipe while
@@ -942,7 +953,11 @@ callback and a CPU/thread-local resource: preserve healthy frames/invariants bef
 deferred cleanup. Measure the expanded recovery set and client continuity; damage
 the truth source too and count failures.
 Report injected/manifested/detected/system-recovered/client-preserved outcomes, killed
-clients, outage, steady support and peak memory. Separate compile-time rejection,
+clients, outage, steady support and peak memory. Keep fault-free runtime, dormant
+recovery support, detection and actual reconstruction costs separate. Test the same
+permitted-field fault through another accessor and in another live object/view;
+report the observed damage/recovery domain independently of the injection site.
+Separate compile-time rejection,
 automatic recovery, clean-code substitution and harness restoration; ordinary error
 returns do not establish reconstruction. Until recovery works, claim prevention/replacement.
 
