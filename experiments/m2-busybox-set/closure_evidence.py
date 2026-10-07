@@ -34,16 +34,16 @@ def reachable(edges,root):
     return seen
 
 
-def cases(text):
+def cases(text,marker='CASE',base=10):
     result={}
     for line in text.splitlines():
-        if line.startswith('CASE '):
+        if line.startswith(marker+' '):
             fields=line.split()
             if len(fields)<4: raise ValueError('incomplete paired case')
             _,function,seed,*values=fields
             key=(int(function),int(seed))
             if key in result: raise ValueError('duplicate native/BPF case '+str(key))
-            result[key]=tuple(map(int,values))
+            result[key]=tuple(int(value,base) for value in values)
     return result
 
 
@@ -74,6 +74,14 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inl
         raise ValueError('missing/different paired KVM cases')
     if {function for function,_ in native}!=set(range(len(roots))):
         raise ValueError('paired inputs omit a measured root')
+    native_states,bpf_states=cases(native_log,'STATE',16),cases(bpf_log,'STATE',16)
+    if native_states or bpf_states or summary.get('state_rows'):
+        width=summary.get('state_words_per_row',0)
+        if (not width or summary.get('state_differences')!=0 or native_states!=bpf_states or
+            set(native_states)!=set(native) or len(native_states)!=summary.get('state_rows') or
+            any(len(row)!=width or any(word<0 or word>=1<<64 for word in row)
+                for row in native_states.values())):
+            raise ValueError('missing/different full-width paired KVM states')
     accepted=[]
     for entry,verified in verified_bodies.items():
         if entry not in final: raise ValueError('verified entry absent from final graph')
@@ -99,6 +107,9 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inl
             'paired_cases_per_function_index':{str(index):sum(function==index for function,_ in native)
                                                for index in range(len(roots))},
             'differences':0})
+        if native_states:
+            accepted[-1].update({'state_rows':len(native_states),'state_words_per_row':width,
+                                 'state_differences':0})
     if not accepted: raise ValueError('no verified program recorded')
     return accepted
 

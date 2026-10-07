@@ -81,3 +81,29 @@ variant supplies the headline admission; ordinary inlining is a separate
 audit control. `--canonical-load-archive` consumes completed compressed
 admission logs, and `--merge-existing` retains separate program results
 without inferring a caller from independently admitted callees.
+
+## Source-BTF field writer census
+
+`field_census.cpp` reads original LLVM IR and source ELF BTF through libbpf C.
+It emits measurements only; it never grants write authority or modifies IR.
+`partition-check.py` builds it and joins its member declarations with the
+source groups and recorded call graph. Usage:
+
+```sh
+.build/m2-idiom-census/field-census ORIGINAL.bc SOURCE-BTF-ELF fields.json
+python3 experiments/m2-busybox-set/test_field_census.py
+```
+
+Unique source function prototypes and directly named globals anchor constant,
+exact-width writes. Member identity is the BTF struct ID plus member index;
+unrelated C types folded into one LLVM type remain separate. Nested members
+and array-of-struct elements join the same declaration. Scalar arrays,
+spanning/partial writes, unions, bitfields, dynamic offsets and pointer
+load/call-result flow remain unresolved; assembly outputs are excluded.
+Alloca sites are counted separately without an escape/lifetime claim.
+
+The resulting co-write edges count field declarations with writers in both
+groups. Different object instances may have different owners. This is neither
+a same-object conflict measurement nor proof of exclusive field ownership,
+complete migration roots or all layout users. The current grouping heuristic
+uses observed calls alone; exact Kconfig attribution remains open.

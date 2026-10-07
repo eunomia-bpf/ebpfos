@@ -1,6 +1,6 @@
 # First complete BusyBox subsystem: candidates
 
-Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **6/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
+Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **10/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
 
 ## Size and admission evidence
 
@@ -8,13 +8,13 @@ The exact complete closure is **unresolved** whenever an indirect target, unavai
 
 | Candidate | Entries | Known direct closure | Static callback envelope | Exact complete closure | Confirmed compiled + admitted closure members | Legacy individually emitted / loaded / unmeasured | Unavailable / indirect functions |
 | --- | ---: | ---: | ---: | --- | ---: | --- | --- |
-| pipes | 33 | 1381 | 3060 | Unresolved | 1 | 334 / 11 / 2648 | 139 / 423 |
-| ramfs file operations | 8 | 1320 | 2680 | Unresolved | 1 | 316 / 11 / 2297 | 144 / 385 |
-| tmpfs file operations | 11 | 1292 | 2630 | Unresolved | 1 | 319 / 11 / 2245 | 138 / 372 |
-| tty line discipline + console write | 25 | 1618 | 3201 | Unresolved | 1 | 355 / 11 / 2766 | 138 / 482 |
-| ramfs construction + lifecycle | 31 | 1595 | 3143 | Unresolved | 1 | 337 / 12 / 2731 | 146 / 443 |
-| tmpfs construction + lifecycle | 96 | 1753 | 3185 | Unresolved | 1 | 365 / 12 / 2741 | 140 / 439 |
-| tty + console construction + lifecycle | 795 | 2993 | 4167 | Unresolved | 1 | 377 / 13 / 3705 | 139 / 672 |
+| pipes | 33 | 1381 | 3060 | Unresolved | 3 | 334 / 11 / 2648 | 139 / 423 |
+| ramfs file operations | 8 | 1320 | 2680 | Unresolved | 3 | 316 / 11 / 2297 | 144 / 385 |
+| tmpfs file operations | 11 | 1292 | 2630 | Unresolved | 3 | 319 / 11 / 2245 | 138 / 372 |
+| tty line discipline + console write | 25 | 1618 | 3201 | Unresolved | 3 | 355 / 11 / 2766 | 138 / 482 |
+| ramfs construction + lifecycle | 31 | 1595 | 3143 | Unresolved | 3 | 337 / 12 / 2731 | 146 / 443 |
+| tmpfs construction + lifecycle | 96 | 1753 | 3185 | Unresolved | 3 | 365 / 12 / 2741 | 140 / 439 |
+| tty + console construction + lifecycle | 795 | 2993 | 4167 | Unresolved | 3 | 377 / 13 / 3705 | 139 / 672 |
 | eventfd | — | — | — | N/A: CONFIG_EVENTFD=n | — | — | — |
 
 Legacy counts project the previous-cohort whole-round records by exact function name; they are not current-pin or end-state admissions, and may include test-entry plumbing. They cannot be subtracted from the closure as completed work. Unmeasured includes shared helpers outside that old census. Confirmed member counts join completed leaf closures in their checked fixture-entry contexts; they do not establish those leaves in this candidate caller context, or subtract them as completed subsystem work. A complete candidate needs every body, dependency and its linked entries admitted together with no native imports.
@@ -106,4 +106,4 @@ API/debug-scope classifications come from IDIOMS.md's C++ census. Scheduling and
 | tmpfs construction + lifecycle | __SCT__apic_call_eoi, __SCT__apic_call_icr_write, __SCT__apic_call_read, __SCT__apic_call_send_IPI, __SCT__apic_call_send_IPI_all, __SCT__apic_call_send_IPI_allbutself, __SCT__apic_call_send_IPI_mask, __SCT__apic_call_send_IPI_mask_allbutself, __SCT__apic_call_send_IPI_self, __SCT__apic_call_wait_icr_idle, __SCT__apic_call_write, __SCT__tp_func_alloc_vmap_area, __SCT__tp_func_balance_dirty_pages, __SCT__tp_func_bdi_dirty_ratelimit, __SCT__tp_func_cap_capable, __SCT__tp_func_console, __SCT__tp_func_contention_begin, __SCT__tp_func_contention_end, __SCT__tp_func_csd_function_entry, __SCT__tp_func_csd_function_exit | __const_udelay, __d_alloc, __d_unalias, __dentry_kill, __do_fault, __eoi_ioapic_pin, __fput, __fs_parse, __irq_disable, __irq_do_set_handler, __irq_domain_activate_irq, __irq_domain_instantiate, __irq_get_desc_lock, __irq_set_handler, __irq_set_trigger, __irq_startup, __mark_inode_dirty, __ns_tree_remove, __perf_event_header__init_id, __perf_event_overflow | 1402 |
 | tty + console construction + lifecycle | __SCT__apic_call_eoi, __SCT__apic_call_icr_write, __SCT__apic_call_read, __SCT__apic_call_send_IPI, __SCT__apic_call_send_IPI_all, __SCT__apic_call_send_IPI_allbutself, __SCT__apic_call_send_IPI_mask, __SCT__apic_call_send_IPI_mask_allbutself, __SCT__apic_call_send_IPI_self, __SCT__apic_call_wait_icr_idle, __SCT__apic_call_write, __SCT__tp_func_alloc_vmap_area, __SCT__tp_func_balance_dirty_pages, __SCT__tp_func_bdi_dirty_ratelimit, __SCT__tp_func_cap_capable, __SCT__tp_func_console, __SCT__tp_func_contention_begin, __SCT__tp_func_contention_end, __SCT__tp_func_csd_function_entry, __SCT__tp_func_csd_function_exit | __const_udelay, __d_alloc, __d_lookup_rcu_op_compare, __d_unalias, __dentry_kill, __disable_irq_nosync, __do_SAK, __do_fault, __eoi_ioapic_pin, __follow_mount_rcu, __fput, __input_release_device, __irq_disable, __irq_do_set_handler, __irq_domain_activate_irq, __irq_domain_instantiate, __irq_get_desc_lock, __irq_set_handler, __irq_set_trigger, __irq_startup | 1747 |
 
-Raw: `results/m2-closure-pilots-20261007.tar.gz` and input `results/m2-closure-census-20261006.tar.gz` retain exact entry/table selection, all closure members and blockers, original census inputs, source structure, configured feature evidence and legacy outcomes. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
+Raw: `results/m2-container-join-20261007.tar.gz` and input `results/m2-closure-census-20261006.tar.gz` retain exact entry/table selection, all closure members and blockers, original census inputs, source structure, configured feature evidence and legacy outcomes. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.

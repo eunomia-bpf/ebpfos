@@ -103,6 +103,79 @@
         "verifier_source_sha256_at_run": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
         "note": "Producer image/config differs from canonical admission arm; full commands, source identities and native/BPF serial logs are in the source archive."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "__anon_vma_interval_tree_augment_rotate",
+        "free_vmap_area_rb_augment_cb_rotate"
+      ],
+      "admitted_source_functions": [
+        "__anon_vma_interval_tree_augment_rotate",
+        "free_vmap_area_rb_augment_cb_rotate"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "container_closure_driver",
+      "verified_program_functions": [
+        "__anon_vma_interval_tree_augment_rotate",
+        "avc_fixture",
+        "container_closure_driver",
+        "free_vmap_area_rb_augment_cb_rotate",
+        "vmap_fixture"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 2048,
+      "paired_cases_per_function_index": {
+        "0": 1024,
+        "1": 1024
+      },
+      "differences": 0,
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-container-source-closures-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-container-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "chacha_block_generic",
+        "chacha_permute"
+      ],
+      "admitted_source_functions": [
+        "chacha_block_generic",
+        "chacha_permute"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "chacha_block_generic",
+        "chacha_permute",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "paired_cases_per_function_index": {
+        "0": 512,
+        "1": 512
+      },
+      "differences": 0,
+      "source_evidence": "results/m2-buffer-source-evidence-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-buffer-admission-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_producer_run": "29b9b93fdd6af1ee222dcf5f4d115bd876836a47",
+        "test_image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "test_image_sha256": "3d7e252fd93fb5205cb26dfc71a6e8309f7a4a2218ed57cadef15bee2f165d3e",
+        "verifier_source_sha256_at_run": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Producer image differs from canonical admission; complete commands and identities are retained."
+      }
     }
   ]
 }

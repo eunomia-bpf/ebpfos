@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Run/report C++ analysis partition; trace parsing is report input only."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -26,6 +27,31 @@ def edges(trace):
     return found, malformed
 
 
+def field_writers(census,components):
+    """Join declared BTF member identities, never authorize writes or infer aliases."""
+    owners={name:component['id'] for component in components for name in component['functions']}
+    declarations={}; writers=defaultdict(set); groups=defaultdict(set)
+    unmapped=set()
+    for function in census['functions']:
+        name=function['function']
+        if name not in owners:
+            unmapped.add(name)
+            continue
+        for field in function['fields']:
+            identity=field['identity']
+            declarations[identity]=field
+            writers[identity].add(name)
+            groups[identity].add(owners[name])
+    shared=[{**declarations[key],'functions':sorted(writers[key]),'components':sorted(groups[key])}
+            for key in sorted(groups) if len(groups[key])>1]
+    co_writes=Counter(pair for row in shared for pair in combinations(row['components'],2))
+    return {'declared_fields':len(declarations),'shared_fields':shared,
+            'co_write_edges':[{'first':a,'second':b,'shared_declarations':count}
+                              for (a,b),count in sorted(co_writes.items())],
+            'unmapped_functions':sorted(unmapped),
+            **{key:census[key] for key in ['write_sites','mapped_sites','stack_sites','unresolved_sites','scope']}}
+
+
 def markdown(data, manifest, raw):
     base, final = data['initial'], data['refined']
     lengths = sorted(len(c['functions']) for c in final['components'])
@@ -34,7 +60,7 @@ def markdown(data, manifest, raw):
         f"Pin `{manifest['cohort']}`; 20,965 original LLVM bodies. **Analysis grouping, not a verified component package.** No native binding or code generation.", '',
         '## Grouping and scope', '',
         'The C++ structure pass recovers each function’s original debug compilation unit, the callback tables and their declared members, stores/atomic stores/assembly outputs and IR instruction size. Each configured source compilation unit seeds a group. Only objects present in the matching LTO configuration participate. The C++ partitioner merges two groups when their measured mutual edge exceeds half of **both** groups’ incident calls, including internal calls. This is a locality heuristic. It does not merge merely to eliminate field-sharing counts, which are function/type obligations.', '',
-        'This is a source-object and measured-call partition baseline. Ops-table membership is recorded across groups, including generic/shared helpers. Exact Kbuild object-to-Kconfig expression attribution, syscall/export annotations, and source/BTF field-path recovery are not implemented here. Configured-unit presence establishes feature selection, not which Kconfig declaration owns every body. These omissions prevent calling this the final functional-unit partition.', '',
+        'This is a source-object and measured-call partition baseline. Ops-table membership is recorded across groups, including generic/shared helpers. Exact Kbuild object-to-Kconfig expression attribution and syscall/export annotations remain open. The BTF field census below adds known co-write edges; the current grouping heuristic still uses calls alone. Configured-unit presence establishes feature selection, not which Kconfig declaration owns every body. These omissions prevent calling this the final functional-unit partition.', '',
         '## Observed call rate and size', '',
         '| Mode | Groups | Traced mapped calls | Cross-group calls | Cross-group share | Multi-group IR write paths | Multi-group known global objects |',
         '| --- | ---: | ---: | ---: | ---: | ---: | ---: |']
@@ -52,7 +78,17 @@ def markdown(data, manifest, raw):
         '| Known global object (first 20) | Writer groups |', '| --- | --- |']
     for item in final['shared_global_objects'][:20]:
         lines.append(f"| {item['global']} | {', '.join(item['components'][:8])}{' …' if len(item['components']) > 8 else ''} ({len(item['components'])} groups) |")
-    lines += ['', f"Raw: `results/{raw.name}.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).", '']
+    if 'btf_fields' in data:
+        fields=data['btf_fields']
+        lines += ['', '## Source-BTF field declarations', '',
+            f"Read-only LLVM/libbpf census: **{fields['mapped_sites']:,}/{fields['write_sites']:,} recognized IR write sites map to exact declared BTF field spans**, {fields['stack_sites']:,} have alloca bases, and {fields['unresolved_sites']:,} remain unresolved. Across the mapped sites, {fields['declared_fields']:,} member declarations are written; **{len(fields['shared_fields']):,} are written by more than one source group**. The known co-write graph has {len(fields['co_write_edges']):,} group-pair edges; {len(fields['unmapped_functions'])} functions lack a group.", '',
+            'Identity is the declaring BTF struct ID and member index in this pinned image, not the folded LLVM struct spelling. Nested/global views of the same member join; unrelated source structs with identical LLVM layouts stay separate. Counts describe writes to field declarations across possible object instances, not concurrent writes to the same object or a permission/ownership proof. Array-of-struct elements share their declared member identity; scalar-array writes remain unresolved.', '',
+            'The census handles stores, atomics and constant-length memory intrinsics through unique BTF function-argument prototypes or directly named BTF globals, at constant nonnegative offsets and exact member widths. Whole/spanning writes, partial fields, unions, bitfields, dynamic offsets, erased/ambiguous prototypes and pointer-load/call-result flow remain unresolved. Assembly-output writes are outside this census. Alloca classification is not an escape/lifetime proof. This partial set cannot establish exclusive ownership, all layout users, complete migration roots or a zero-conflict partition.', '',
+            '| Known shared member (first 20) | Writer source groups | Source functions |',
+            '| --- | ---: | ---: |']
+        for row in sorted(fields['shared_fields'],key=lambda r:(-len(r['components']),r['identity']))[:20]:
+            lines.append(f"| {row['name']} (BTF {row['identity']}) | {len(row['components'])} | {len(row['functions'])} |")
+    lines += ['', f"Raw: `results/{raw.name}.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).", '']
     return '\n'.join(lines)
 
 
@@ -60,6 +96,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--publish', action='store_true')
+    p.add_argument('--reuse-fields',action='store_true',help='reuse this run’s source-BTF census')
     args = p.parse_args(); raw = args.out.resolve(); raw.mkdir(parents=True, exist_ok=True)
     manifest, _ = selection()
     counts, malformed = edges(Path(manifest['trace']).read_text())
@@ -73,9 +110,23 @@ def main():
     for command in commands:
         with (raw/('partition-build.log' if command[0]=='clang++-18' else 'partition.log')).open('w') as log:
             subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
+    if not args.reuse_fields:
+        binary=ROOT/'.build/m2-idiom-census/field-census'
+        flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs',
+                                                  '--libs','core','irreader','analysis','support'],text=True))
+        commands=[['clang++-18',ROOT/'tools/componentizer/idioms/field_census.cpp',*flags,
+                   '-std=c++17','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',manifest['libbpf_static'],
+                   '-lelf','-lz','-lzstd','-o',binary],
+                  [binary,manifest['ir'],manifest['vmlinux'],raw/'fields.json']]
+        (raw/'field-commands.json').write_text(json.dumps(commands,default=str,indent=2)+'\n')
+        for command in commands:
+            with (raw/('field-build.log' if command[0]=='clang++-18' else 'field-census.log')).open('w') as log:
+                subprocess.run(list(map(str,command)),stdout=log,stderr=subprocess.STDOUT,check=True)
     data=json.loads((raw/'partition.json').read_text())
     data['trace_parse_failures']=len(malformed)
     data['trace_events']=sum(counts.values())
+    data['btf_fields']=field_writers(json.loads((raw/'fields.json').read_text()),data['refined']['components'])
+    (raw/'canonical.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (raw/'partition.json').write_text(json.dumps(data,indent=2)+'\n')
     report=markdown(data,manifest,raw)
     (raw/'PARTITION.md').write_text(report)

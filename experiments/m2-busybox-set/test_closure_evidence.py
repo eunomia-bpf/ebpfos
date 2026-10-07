@@ -82,5 +82,17 @@ class Evidence(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'omit a measured root'):
             join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,LOG,summary)
 
+    def test_full_poststate_keeps_high_bits_and_requires_every_case(self):
+        log=LOG+'STATE 0 0 8000000000000001 ffffffffffffffff\nSTATE 0 1 0000000000000003 0000000000000000\n'
+        summary={**SUMMARY,'state_rows':2,'state_words_per_row':2,'state_differences':0}
+        result=join(SOURCE,FINAL,{'entry':['entry','root','leaf']},log,log,summary)
+        self.assertEqual(result[0]['state_rows'],2)
+        for bad in [log.replace('8000000000000001','0000000000000001'),
+                    log.replace('STATE 0 1 0000000000000003 0000000000000000\n',''),
+                    log+'STATE 0 0 8000000000000001 ffffffffffffffff\n',
+                    log.replace('0000000000000003 0000000000000000','0000000000000003')]:
+            with self.assertRaises(ValueError):
+                join(SOURCE,FINAL,{'entry':['entry','root','leaf']},log,bad,summary)
+
 
 if __name__=='__main__': unittest.main()

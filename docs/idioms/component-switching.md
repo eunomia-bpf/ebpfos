@@ -219,10 +219,14 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Six source functions now have scoped stock admissions through V’s list/union
-closures and U’s scalar-write closures
+Ten source functions now have scoped stock admissions through V’s list/union/
+container closures and U’s scalar/buffer-write closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
-their larger caller/subsystem contexts or the handover runtime. In particular, pipes have 139 unavailable bodies and 423 functions with unresolved
+their larger caller/subsystem contexts or the handover runtime. The BTF writer
+census now identifies 673 member declarations written by multiple source groups,
+with 37,398 recognized IR write sites unresolved. These are declaration-level
+observations across possible object instances, not all readers, exact ownership
+or a complete object/migration-root inventory. In particular, pipes have 139 unavailable bodies and 423 functions with unresolved
 indirect calls in their measured callback envelope. The retained host runtime
 uses pthread synchronization and per-call accounting; it is a reference model,
 not the compiled quiescent/direct-patched runtime required here. The component

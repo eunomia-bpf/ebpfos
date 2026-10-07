@@ -6,7 +6,7 @@ Pin `20261006-2d3e88d9f`; 20,965 original LLVM bodies. **Analysis grouping, not 
 
 The C++ structure pass recovers each function’s original debug compilation unit, the callback tables and their declared members, stores/atomic stores/assembly outputs and IR instruction size. Each configured source compilation unit seeds a group. Only objects present in the matching LTO configuration participate. The C++ partitioner merges two groups when their measured mutual edge exceeds half of **both** groups’ incident calls, including internal calls. This is a locality heuristic. It does not merge merely to eliminate field-sharing counts, which are function/type obligations.
 
-This is a source-object and measured-call partition baseline. Ops-table membership is recorded across groups, including generic/shared helpers. Exact Kbuild object-to-Kconfig expression attribution, syscall/export annotations, and source/BTF field-path recovery are not implemented here. Configured-unit presence establishes feature selection, not which Kconfig declaration owns every body. These omissions prevent calling this the final functional-unit partition.
+This is a source-object and measured-call partition baseline. Ops-table membership is recorded across groups, including generic/shared helpers. Exact Kbuild object-to-Kconfig expression attribution and syscall/export annotations remain open. The BTF field census below adds known co-write edges; the current grouping heuristic still uses calls alone. Configured-unit presence establishes feature selection, not which Kconfig declaration owns every body. These omissions prevent calling this the final functional-unit partition.
 
 ## Observed call rate and size
 
@@ -64,4 +64,35 @@ Group sizes: minimum 1, median 9, maximum 331 source functions. Size below is so
 | acpi_disabled | __acpi_acquire_global_lock, __acpi_bus_register_driver (2 groups) |
 | acpi_fixed_event_count | acpi_any_fixed_event_status_set, acpi_ut_init_globals (2 groups) |
 
-Raw: `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).
+## Source-BTF field declarations
+
+Read-only LLVM/libbpf census: **14,186/65,590 recognized IR write sites map to exact declared BTF field spans**, 14,006 have alloca bases, and 37,398 remain unresolved. Across the mapped sites, 3,487 member declarations are written; **673 are written by more than one source group**. The known co-write graph has 21,039 group-pair edges; 0 functions lack a group.
+
+Identity is the declaring BTF struct ID and member index in this pinned image, not the folded LLVM struct spelling. Nested/global views of the same member join; unrelated source structs with identical LLVM layouts stay separate. Counts describe writes to field declarations across possible object instances, not concurrent writes to the same object or a permission/ownership proof. Array-of-struct elements share their declared member identity; scalar-array writes remain unresolved.
+
+The census handles stores, atomics and constant-length memory intrinsics through unique BTF function-argument prototypes or directly named BTF globals, at constant nonnegative offsets and exact member widths. Whole/spanning writes, partial fields, unions, bitfields, dynamic offsets, erased/ambiguous prototypes and pointer-load/call-result flow remain unresolved. Assembly-output writes are outside this census. Alloca classification is not an escape/lifetime proof. This partial set cannot establish exclusive ownership, all layout users, complete migration roots or a zero-conflict partition.
+
+| Known shared member (first 20) | Writer source groups | Source functions |
+| --- | ---: | ---: |
+| struct list_head.next (BTF 45461:0) | 146 | 381 |
+| struct list_head.prev (BTF 45461:1) | 142 | 385 |
+| struct .counter (BTF 54:0) | 118 | 247 |
+| struct .counter (BTF 228:0) | 48 | 101 |
+| struct seq_file.count (BTF 52225:3) | 30 | 65 |
+| struct hlist_node.pprev (BTF 42497:1) | 28 | 53 |
+| struct hlist_node.next (BTF 42497:0) | 18 | 35 |
+| struct seqcount.sequence (BTF 52271:0) | 18 | 61 |
+| struct rb_node.__rb_parent_color (BTF 50719:0) | 17 | 32 |
+| struct mutex.first_waiter (BTF 46595:3) | 16 | 29 |
+| struct work_struct.func (BTF 58826:2) | 16 | 19 |
+| struct .val (BTF 120:0) | 15 | 18 |
+| struct callback_head.func (BTF 35487:1) | 15 | 19 |
+| struct device_driver.bus (BTF 37764:1) | 15 | 17 |
+| struct .val (BTF 121:0) | 13 | 16 |
+| struct pt_regs.ip (BTF 50306:16) | 13 | 22 |
+| struct device_driver.owner (BTF 37764:2) | 12 | 13 |
+| struct file.private_data (BTF 40520:4) | 12 | 25 |
+| struct timer_list.function (BTF 54787:2) | 12 | 17 |
+| struct fs_context.ops (BTF 41285:0) | 11 | 11 |
+
+Raw: `results/m2-btf-partition-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).

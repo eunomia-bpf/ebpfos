@@ -27,6 +27,26 @@ def run(functions,edges):
 
 
 class Partition(unittest.TestCase):
+    def test_btf_identity_separates_folded_types_and_keeps_cowrites(self):
+        a={'identity':'10:1','name':'alpha.a','btf_record':10,'member_index':1}
+        b={'identity':'20:1','name':'beta.b','btf_record':20,'member_index':1}
+        census={'functions':[{'function':'a','fields':[a]}, {'function':'aa','fields':[a]},
+                             {'function':'b','fields':[a,b]}],
+                'write_sites':4,'mapped_sites':4,'stack_sites':0,'unresolved_sites':0,'scope':'fixture'}
+        groups=[{'id':'x','functions':['a','aa']},{'id':'y','functions':['b']}]
+        result=check.field_writers(census,groups)
+        self.assertEqual(result['declared_fields'],2)
+        self.assertEqual(len(result['shared_fields']),1)
+        self.assertEqual(result['shared_fields'][0]['functions'],['a','aa','b'])
+        self.assertEqual(result['co_write_edges'],[{'first':'x','second':'y','shared_declarations':1}])
+
+    def test_fields_from_ungrouped_functions_are_not_assigned(self):
+        census={'functions':[{'function':'missing','fields':[{'identity':'1:0'}]}],
+                'write_sites':1,'mapped_sites':1,'stack_sites':0,'unresolved_sites':0,'scope':'fixture'}
+        result=check.field_writers(census,[])
+        self.assertEqual(result['shared_fields'],[])
+        self.assertEqual(result['unmapped_functions'],['missing'])
+
     def test_mutually_hot_groups_merge_without_dropping_members(self):
         result=run([body('a','x.c'),body('b','y.c')],'a\tb\t9\n')
         self.assertEqual(len(result['initial']['components']),2)
