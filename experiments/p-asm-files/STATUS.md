@@ -51,7 +51,10 @@ have inline-assembly callers, rather than ordinary direct callers, in the
 original M2 graph: 10 and 72 respectively. Neither their compilation nor their
 leaf admission establishes those callers' execution contexts or closures.
 The shared M2 report has not been rewritten by this lane; the emitted graph
-and proposed admission join are retained for its next measurement.
+and proposed admission join are retained for its next measurement. Concurrent
+commit `53718c61` adds [typed static-call bindings](../../tools/componentizer/static_calls/README.md).
+The table above uses the original M2 graph plus the two assembly definitions;
+it does not measure that separate lowering or infer its caller admissions.
 
 **Memory batch: `memcpy_orig` and `memset_orig` lift and reach BPF code generation,
 but are not admitted.** After the existing component pass makes their debug
