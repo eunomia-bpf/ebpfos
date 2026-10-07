@@ -138,7 +138,10 @@ wait-queue addresses, and epoll stores `eppoll_entry.whead` for later removal
 [eventpoll](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/eventpoll.c)).
 Moving that storage requires repairing aliases and linked entries before release;
 unchanged BTF for the wait-queue type does not preserve its address. Refuse
-unresolved interior/encoded pointers. A reverse update must transform current
+unresolved interior/encoded pointers. Account for pointer equality/identity
+contracts as well as repaired dereference edges; graph preservation alone is
+insufficient ([reference-migration argument](../idioms/component-switching.md#reference-graph-preservation-and-relocated-objects)).
+A reverse update must transform current
 state, including work since publication; widening may have no inverse when
 values exceed the old range. Unsupported changes must be refused. Lazy conversion
 additionally needs aliases to agree on one logical type, exactly-once conversion
@@ -942,16 +945,16 @@ actual BusyBox syscall execution requires the minimal all-eBPF kernel. A pipe
 result establishes one subsystem, not a whole verified kernel or arbitrary
 migration/recovery.
 
-Current evidence is prerequisite work. The [census at `b0f05cf6`](../../experiments/m2-busybox-set/STATUS.md)
-reports **53/21,462 configured-image functions closure-complete** in private
+Current evidence is prerequisite work. The [census at `16c2a699`](../../experiments/m2-busybox-set/STATUS.md)
+reports **55/21,462 configured-image functions closure-complete** in private
 caller contexts, **zero complete subsystems and no KVM switch**, using saved
 matching IR/BTF and the recorded
 ELF denominator rather than the changed persistent `vmlinux`. The joined
-[VMA pilot](../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md) and pending
+[VMA pilot](../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md) and
 [global-load pilot at `29770186`](../../experiments/u-imports/GLOBAL-LOAD-CLOSURES.md)
 each report **1,024 paired KVM cases / zero differences**. These private-storage
 results do not establish field-authority enforcement, shared lifetimes,
-interrupt/SMP contexts or switching. The latter's two bodies await a census join.
+interrupt/SMP contexts or switching. Both pilots are joined in the census.
 
 [Migration pilots](../idioms/component-switching.md) test private generated
 algorithms, not Linux subsystem oracles; reverse widening may refuse out-of-range
