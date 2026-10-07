@@ -143,6 +143,16 @@ nonblocking operations to reach update points
 ([USENIX ATC 2009, §§3, 4.3](https://www.usenix.org/legacy/event/usenix09/tech/full_papers/makris/makris.pdf)).
 Continuation migration and escaping blocked calls are also precedents; the
 proposed advance requires generic lowering of Linux's own waits and effects.
+Stored-data evolution supplies another precedent: F1 proved a protocol for
+compatible intermediate schemas while servers adopted versions asynchronously
+([PVLDB 6(11), 2013](https://www.vldb.org/pvldb/vol6/p1045-rae.pdf)).
+BullFrog switched to one new logical schema while physically migrating rows
+on demand, with concurrency control for exactly-once migration; incompatible
+changes required coordinated front-end switching and rejected old-schema queries
+([SIGMOD 2021, §§2–3](https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf)).
+Logical publication before physical conversion is therefore not new. Those
+transaction/record protocols do not establish safe conversion of raw Linux
+aliases, interrupt-visible state or retiring code.
 The proposed advance is their combination with automatic componentization of
 unmodified Linux and statically admitted replacements/migrations, with one typed
 epoch inside the continuing kernel. Updating existing Linux state is already
@@ -165,6 +175,13 @@ host's pointer ABI. Its native fixture is a host algorithm diagnostic, not
 stock eBPF admission or an executed switch. This subset falls short of the
 design's add/remove/reorder/rename/widen generator theorem and the complete
 runtime migration obligations.
+Start with eager migration. The design's optional first-access migration needs
+a separate compiler/runtime protocol: every accessor must select the correct
+physical representation, synchronize conversion, preserve identity/aliases and
+handle failed conversion. One logical type epoch does not mean every object is
+already in the new physical layout. A version tag alone cannot justify ordinary
+new-layout loads from an unmigrated object. Measure first-access latency and
+eventual migration completion if this extension is evaluated.
 The [layout-reader census](../../experiments/m2-busybox-set/PARTITION.md), committed
 in `c81104ad`, finds **24 known `pipe_inode_info` readers and 2 writers** across
 **4 reader groups and 1 writer group**. These are partial source-layout users,
@@ -260,6 +277,14 @@ and hot call paths, including guarded inlining of indirect calls. It rewrote
 application syscall numbers and evaluated rebuilt kernels after reboot
 ([Workshop on Binary Instrumentation and Applications, 2006, §§2, 4–5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
 Automatic application-directed Linux optimization is therefore also prior work.
+Xkernel already exposed Linux constants as live tuning points using symbolic
+analysis, synthesized state updates, kprobes and eBPF policies. Its transition
+analysis tracked the constant's dependent execution, rather than only replacing
+one function; policies could use application hints
+([OSDI 2026, §§3–5](https://tianyin.github.io/pub/xkernel.pdf)).
+Live constant tuning beyond predefined hooks is therefore also a precedent.
+It does not demonstrate whole-subsystem static admission, path fusion or live
+object-layout specialization.
 The proposed delta is static admission of generated implementations plus
 coordinated live data-layout changes and clean variant retirement. Partial
 evaluation and path fusion themselves are not new.
@@ -307,6 +332,13 @@ instructions from `read` produced no noticeable time improvement** because data
 copying dominated ([WBIA 2006, §5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
 This closer Linux precedent supports measuring workload time, not inferring
 benefit from fewer instructions.
+Xkernel reported **1.2× RocksDB throughput** when lowering block-request batching
+from 32 to 1, for a 32 GB multiread-random dataset on a Toshiba XG3 NVMe SSD using
+io_uring MultiGet and direct I/O. Policy loading reached **542 ms** in its
+15-safety-span case, including verification and probe installation
+([OSDI 2026, §§2.1, 6.3](https://tianyin.github.io/pub/xkernel.pdf)).
+These are constant-tuning and preparation results, not data-layout speedups or
+eBPFOS switching predictions.
 
 **Demonstration.** Start with a guarded specialization for a fixed transfer
 request size, such as 4 KiB, before relying on an explicit application contract.
@@ -321,6 +353,10 @@ minimal kernel; report throughput, cycles/byte, object bytes, verification time,
 and compile/load/switch amortization against both native Linux and generic
 eBPFOS. Unsupported assumptions must prevent publication or invalidate the
 variant before they change.
+Include a constant-only tuned admitted closure as a control: improvement from
+choosing a better batch/threshold value does not establish benefit from partial
+evaluation, fusion or relayout. Hold those values fixed when comparing compiler
+transformations.
 Report which transformations were checked, their preconditions and loop bounds,
 and any unsupported operations. Keep those diagnostics separate from stock
 admission and native-oracle execution outcomes.
@@ -882,7 +918,7 @@ Use the following comparisons to decide which claims the first result supports:
 | Proposed headline | Required comparison | What the result would establish |
 |---|---|---|
 | Stateful Linux-version upgrade | Separate native runs of each source revision; admitted eBPF revisions with and without a switch | Preserved live state/operation progress and measured switch cost; the new revision's own speedup is separate |
-| Application specialization | Matched generic and specialized admitted closures; pooled-profile PGO control; native same-source workload; code-only and layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
+| Application specialization | Matched generic and specialized admitted closures; constant-only tuning and pooled-profile PGO controls; native same-source workload; code-only and layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
 | Complete effect teardown | Matched steady-state registration workload and repeated replacement/removal with live subscriptions | Correct retained subscriptions, drained retired registrations, and cleanup cost |
 
 A generated field reorder alone supports layout migration, not a real
