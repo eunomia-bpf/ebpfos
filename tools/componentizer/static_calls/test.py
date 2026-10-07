@@ -53,6 +53,18 @@ def main():
         entry = records['__ebpfos_bound_sample']
         assert not entry['declaration'] and not entry['indirect_sites']
         assert entry['callees'] == ['target_add', 'target_xor']
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'experiments/m2-busybox-set'))
+        from closure_analysis import admitted_closures, configured_barriers
+        pilot = {'compiled_source_functions': ['caller', 'target_add', 'target_xor'],
+                 'admitted_source_functions': ['caller', 'target_add', 'target_xor'],
+                 'external_native_dependencies': [], 'unresolved_indirect_calls': 0}
+        assert 'caller' in admitted_closures(records, [pilot])
+        pilot['admitted_source_functions'].remove('target_xor')
+        assert 'caller' not in admitted_closures(records, [pilot])
+        assert configured_barriers(records, ['caller', 'open_caller']) == {
+            'caller': 'closed_direct_graph_unverified',
+            'open_caller': 'closure_reaches_unresolved_indirect_call'}
         assert records['__ebpfos_bound_open']['indirect_sites'] == 1
         if args.splitter:
             run([args.splitter.resolve(), '--input', out/'lowered.bc', '--out', out/'units', '--closure'])
@@ -66,6 +78,15 @@ def main():
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-static-call-bind,verify', out/'lowered.bc',
          '-o', out/'bound.bc'], env={**env, 'EBPFOS_STATIC_CALL_SELECTION': str(out/'selection.json')})
+    if args.census:
+        published = graph(out/'bound.bc')
+        assert published['caller']['callees'] == ['target_add', 'target_xor']
+        if args.splitter:
+            run([args.splitter.resolve(), '--input', out/'bound.bc', '--out', out/'published-units', '--closure'])
+            rows = list(csv.DictReader((out/'published-units/functions.tsv').open(), delimiter='\t'))
+            unit = next(r['unit'] for r in rows if r['function'] == 'caller')
+            extracted = graph(unit)
+            assert all(not extracted[f]['declaration'] for f in ('caller', 'target_add', 'target_xor'))
     for key, target in [('__SCK__sample', 'open_caller'), ('__SCK__open', 'target_add')]:
         (out/'selection.json').write_text(json.dumps({key: target}))
         result = subprocess.run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),

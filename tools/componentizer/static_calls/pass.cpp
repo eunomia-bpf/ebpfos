@@ -249,13 +249,20 @@ struct Analysis {
   json::Object report() {
     json::Array records;
     for(auto &[key,b]:bindings) {
-      json::Array calls,updates,stores,regs,targets;
+      json::Array calls,updates,stores,regs,targets,definitions;
+      SmallVector<DIGlobalVariableExpression *> debug;
+      key->getDebugInfo(debug);
+      for(auto *expression:debug) {
+        auto *variable=expression->getVariable();
+        definitions.push_back(json::Object{{"file",variable->getFilename()},
+          {"directory",variable->getDirectory()},{"line",variable->getLine()}});
+      }
       for(auto *c:b.calls)calls.push_back(site(c));
       for(auto *c:b.updates){auto s=site(c);s["value"]=flowJSON(c->getArgOperand(2));s["key"]=flowJSON(c->getArgOperand(0));updates.push_back(std::move(s));}
       for(auto *s:b.stores){auto r=site(s);r["value"]=flowJSON(s->getValueOperand());stores.push_back(std::move(r));}
       for(auto &[c,r]:b.registrations){auto s=site(c);s["interface"]=function(c->getCalledOperand())->getName();s["probe"]=flowJSON(c->getArgOperand(1));s["tracepoint_operand"]=operand(c->getArgOperand(0));regs.push_back(std::move(s));}
       for(auto *f:b.targets)targets.push_back(json::Object{{"function",f->getName()},{"btf_prototype",prototype(f)},{"ir_prototype_matches",b.tramp && f->getFunctionType()==b.tramp->getFunctionType()},{"definition",!f->isDeclaration()}});
-      records.push_back(json::Object{{"key",key->getName()},{"btf_variable",b.var},{"definition",key->hasInitializer()},{"trampoline",b.tramp ? b.tramp->getName() : StringRef()},{"ir_prototype",b.tramp ? spelling(b.tramp->getFunctionType()) : ""},{"btf_prototype",b.proto},{"prototype_source",b.protoSource},{"prototype",protoJSON(b.proto)},{"initial",b.initial ? json::Value(flowJSON(b.initial)) : json::Value(nullptr)},{"known_targets",std::move(targets)},{"allows_null",b.null},{"unknown",strings(b.unknown)},{"call_sites",std::move(calls)},{"update_sites",std::move(updates)},{"direct_stores",std::move(stores)},{"tracepoint",b.tracepoint ? b.tracepoint->getName() : StringRef()},{"iterator",b.iterator ? b.iterator->getName() : StringRef()},{"probe_registration_sites",std::move(regs)}});
+      records.push_back(json::Object{{"key",key->getName()},{"btf_variable",b.var},{"definition",key->hasInitializer()},{"definition_sites",std::move(definitions)},{"btf_storage_type",btf.type(b.var)->type},{"trampoline",b.tramp ? b.tramp->getName() : StringRef()},{"ir_prototype",b.tramp ? spelling(b.tramp->getFunctionType()) : ""},{"btf_prototype",b.proto},{"prototype_source",b.protoSource},{"prototype",protoJSON(b.proto)},{"initial",b.initial ? json::Value(flowJSON(b.initial)) : json::Value(nullptr)},{"known_targets",std::move(targets)},{"allows_null",b.null},{"unknown",strings(b.unknown)},{"call_sites",std::move(calls)},{"update_sites",std::move(updates)},{"direct_stores",std::move(stores)},{"tracepoint",b.tracepoint ? b.tracepoint->getName() : StringRef()},{"iterator",b.iterator ? b.iterator->getName() : StringRef()},{"probe_registration_sites",std::move(regs)}});
     }
     return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"bindings",std::move(records)},{"update_site_count",updateSites.size()},{"unassociated_updates",std::move(unassociated)}};
   }

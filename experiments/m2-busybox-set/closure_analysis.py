@@ -60,7 +60,8 @@ def admitted_closures(graph, measurements):
         verified = set(result['admitted_source_functions'])
         for name in compiled & verified:
             members = closure(graph, name)
-            if not members <= compiled & verified:
+            bodies = {n for n in members if not graph.get(n, {}).get('binding', False)}
+            if not bodies <= compiled & verified:
                 continue
             if any(n not in graph or graph[n]['declaration'] or graph[n]['indirect_sites']
                    for n in members):
@@ -84,7 +85,7 @@ def configured_small_closures(graph,records,image,qualified):
             seen.add(name)
             node=graph.get(name)
             if not node or node['declaration'] or node['indirect_sites']: break
-            if name not in qualified: missing.add(name)
+            if name not in qualified and not node.get('binding', False): missing.add(name)
             if len(missing)>2: break
             work.extend(node['callees'])
         else:
@@ -96,8 +97,8 @@ def configured_small_closures(graph,records,image,qualified):
     return sorted(result,key=lambda r:(len(r['missing_function_proofs']),r['size'],r['function']))
 
 
-def configured_coverage(graph, records, image, qualified=()):
-    """Propagate open edges and idiom unions across the whole configured graph."""
+def configured_barriers(graph, image, qualified=()):
+    """Return M2's disjoint first structural barrier for each image root."""
     parents = defaultdict(set)
     for name, record in graph.items():
         for callee in record['callees']:
@@ -115,6 +116,27 @@ def configured_coverage(graph, records, image, qualified=()):
     unavailable = ancestors({n for n, r in graph.items() if r['declaration']} |
                             {c for r in graph.values() for c in r['callees'] if c not in graph})
     indirect = ancestors({n for n, r in graph.items() if r['indirect_sites']})
+    barriers = {}
+    for name in image:
+        if name not in graph or graph[name]['declaration']:
+            barrier = 'no_root_ir_body'
+        elif name in unavailable:
+            barrier = 'closure_reaches_unavailable_body'
+        elif name in indirect:
+            barrier = 'closure_reaches_unresolved_indirect_call'
+        else:
+            barrier = 'closed_direct_graph_admitted' if name in qualified else 'closed_direct_graph_unverified'
+        barriers[name] = barrier
+    return barriers
+
+
+def configured_coverage(graph, records, image, qualified=()):
+    """Propagate open edges and idiom unions across the whole configured graph."""
+    barriers = configured_barriers(graph, image, qualified)
+    parents = defaultdict(set)
+    for name, record in graph.items():
+        for callee in record['callees']:
+            parents[callee].add(name)
     requirements = {n: {i for i in records.get(n, {}).get('idioms', [])
                         if not i.startswith('native_effect:')} for n in graph}
     work = list(graph)
@@ -131,14 +153,9 @@ def configured_coverage(graph, records, image, qualified=()):
     classes = Counter()
     closed = []
     for name, multiplicity in image.items():
-        if name not in graph or graph[name]['declaration']:
-            classes['no_root_ir_body'] += multiplicity
-        elif name in unavailable:
-            classes['closure_reaches_unavailable_body'] += multiplicity
-        elif name in indirect:
-            classes['closure_reaches_unresolved_indirect_call'] += multiplicity
-        else:
-            classes['closed_direct_graph_admitted' if name in qualified else 'closed_direct_graph_unverified'] += multiplicity
+        barrier = barriers[name]
+        classes[barrier] += multiplicity
+        if barrier.startswith('closed_direct_graph_'):
             closed.append({'function': name, 'requirements': sorted(requirements[name]),
                            'external_or_missing': [], 'unresolved_indirect': []})
     model = conditional_greedy(closed)

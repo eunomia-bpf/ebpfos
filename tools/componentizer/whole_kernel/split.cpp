@@ -38,7 +38,11 @@ static void visit(Function *function, DenseSet<const GlobalValue *> &members) {
   }
   if (function->isDeclaration()) { members.erase(function); return; }
   for (Instruction &instruction : instructions(function))
-    if (auto *call = dyn_cast<CallBase>(&instruction)) visit(direct(call->getCalledOperand()), members);
+    if (auto *call = dyn_cast<CallBase>(&instruction)) {
+      if (auto *record = call->getMetadata("ebpfos.binding"))
+        for (auto *target : ebpfos::bindingTargets(*record)) visit(target, members);
+      visit(direct(call->getCalledOperand()), members);
+    }
 }
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);

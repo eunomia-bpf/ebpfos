@@ -335,6 +335,13 @@ struct Census : PassInfoMixin<Census> {
           if (callee) {
             if (callee->isIntrinsic()) intrinsic.insert(callee->getName().str());
             else direct.insert(callee->getName().str());
+            // Publication selects a direct callee, but the source binding
+            // retains its complete target closure for later permitted updates.
+            if (!ebpfos::binding(*callee))
+              if (auto *record = call->getMetadata("ebpfos.binding")) {
+                for (auto *target : ebpfos::bindingTargets(*record)) direct.insert(target->getName().str());
+                indirect += !ebpfos::bindingComplete(*record);
+              }
           } else if (call->isInlineAsm()) ++assembly;
           else ++indirect;
         }
@@ -344,7 +351,7 @@ struct Census : PassInfoMixin<Census> {
         indirect += !ebpfos::bindingComplete(*binding);
       }
       graph.push_back(json::Object{{"function", f.getName()},
-          {"declaration", f.isDeclaration() && !binding}, {"callees", strings(direct)},
+          {"declaration", f.isDeclaration() && !binding}, {"binding", binding != nullptr}, {"callees", strings(direct)},
           {"intrinsics", strings(intrinsic)}, {"indirect_sites", indirect},
           {"assembly_sites", assembly}});
       if (!selected.count(f.getName().str()) && !(wholeKernel && !f.isDeclaration())) continue;
