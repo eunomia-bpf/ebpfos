@@ -1168,6 +1168,16 @@ restoring their state or sessions
 ([OSDI 2006, §§2–4](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
 Thus, language-based Linux containment and transparent restart both have precedents.
 
+Novković and Golub's FreeBSD 14.0-CURRENT sandbox uses developer-written policies,
+LLVM instrumentation and per-CPU page tables for SMP subsystem separation.
+Its prototype halts on an isolation violation and excludes dynamically allocated
+kernel memory; the design's process-termination illustration is not evidence of
+implemented local recovery
+([Computers & Security 127, 2023, §§4–5, 8](https://doi.org/10.1016/j.cose.2023.103104)).
+This further separates two obligations for eBPFOS: admission must protect live
+objects at function/field granularity, and recovery must restore service after a
+failure that admission does not prevent.
+
 Akeso added request-level rollback to Linux core code using compiler-inserted
 state logging and cross-thread dependency tracking. Its **132 changed/added
 source lines** exclude that compiler infrastructure; fault detection is supplied
@@ -1250,6 +1260,12 @@ versus SVA without recovery, not native Linux; recovery latency was not reported
 ([ASPLOS 2009, §6, Table 4](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
 These results motivate recovery while showing its state-dependent costs; none
 predict eBPFOS latency, overhead or protection rates.
+
+The FreeBSD sandbox's protected dummy syscall took **2.083 → 2.810 µs**
+(**34.90% latency overhead**), on an Intel i3-4130, with matching kernel
+configurations and KPTI enabled, over 30 runs. This measures its paging-based
+protection entry/exit, not recovery or a whole-kernel overhead bound
+([Computers & Security 127, 2023, §6.1, Table 2](https://doi.org/10.1016/j.cose.2023.103104)).
 
 **Demonstration.** Separate three results: unsafe variants rejected before
 execution; allocation/service errors handled without restart; and actual
@@ -1380,7 +1396,8 @@ does not repay preparation within the measured application lifetime, report the
 mechanism and cost rather than headline a net speedup. These distinctions matter
 because the close live-update and specialization precedents above already
 establish the individual mechanisms.
-In particular, DynAMOS's pipefs adaptation predates the proposed pipe milestone;
+In particular, DynAMOS's pipefs adaptation predates the proposed pipe milestone
+([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf));
 the subsystem choice alone supplies no novelty. Show the automatic compilation,
 admission, type/accessor coordination and effect retirement that distinguish it.
 
