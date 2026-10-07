@@ -535,3 +535,15 @@ No kernel source/build changes or new KVM claim accompany this follow-up.
 U's distinct scoped source pilots remain six compiled / six admitted / six
 running (+0); ownership transfer, locking and shared-object authority are still
 open. The current canonical accounting remains lane M2's separate join.
+
+## Follow-up audit: retained FENTRY admission
+
+Inventory before removal, 2026-10-07:
+
+- `kernel/kernel/ebpfos/admission.c: ebpfos_check_program tracing/FENTRY alternative` — Admits native-function tracing entries with an attached native BTF signature; remove this alternative while retaining component admission for the existing direct fixture/program contexts.
+- `kernel/kernel/ebpfos/koperation.c: ebpfos_kprog_component_filter tracing/FENTRY alternative` — Grants component KOperations to that retired native-caller tracing route; remove the alternative without changing upstream verifier rules, limits or KOperation instruction semantics.
+
+The generic compiled-component publication, type/layout compatibility,
+epochs, migration, rollback and single-instruction KOperations stay. These
+remaining context filters do not establish an all-eBPF runtime; the retained
+reference implementation still needs compilation and complete closure proofs.
