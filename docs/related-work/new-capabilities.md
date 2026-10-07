@@ -141,6 +141,18 @@ Automatically retiring an implementation while an operation remains blocked ther
 needs the proposed continuation protocol; publishing new entries alone is insufficient.
 Adding state to running native Linux therefore has a precedent; the distinction is
 automatic coordinated relayout and its admission/retirement contract.
+Linux's Live Update Orchestrator (LUO) preserves selected file resources across
+kexec using explicit preserve/freeze/retrieve handlers; freeze failure unfreezes
+previously frozen resources and cancels the reboot
+([Linux LUO documentation, accessed 2026-10-07](https://docs.kernel.org/core-api/liveupdate.html)).
+Kexec HandOver uses a versioned serialization contract for preserved data,
+but compatibility requires support for the same ABI version
+([Linux KHO ABI documentation, 2026](https://docs.kernel.org/core-api/kho/abi.html)).
+Its memfd handler preserves contents, size, position and supported seals; it
+does not preserve `FD_CLOEXEC`, rejects hugetlb memfds, and documents an unstable API
+([Linux memfd preservation documentation, 2026](https://docs.kernel.org/mm/memfd_preservation.html)).
+Resource preservation across kernel versions is therefore a native Linux precedent;
+it does not establish transparent continuation of arbitrary subsystem objects.
 CO-RE already adapts BPF instruction offsets/immediates to target field/type/enum
 information at load time
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/bpf/llvm_reloc.html)).
@@ -219,7 +231,10 @@ update after new work. Check bytes, progress, wakeups, aliases and concurrent cl
 against each revision's separate native oracle. Wake a retained reader only after
 old storage/code retirement. With epoll configured/admitted, retain and delete a
 watch across relocation. Measure preparation, pause, completion, peak memory and
-unrelated-workload stalls separately. Inject failure after a strict subset of objects
+unrelated-workload stalls separately. On the minimal kernel, keep the same BusyBox
+processes and open descriptors throughout; restarting them and restoring selected
+data tests a weaker handover claim. No LUO downtime estimate is assumed here.
+Inject failure after a strict subset of objects
 has migrated, then verify restored layouts/aliases and resumed old operations; failure
 before any state mutation tests only preparation cleanup. Where shadow state can express
 the selected change, compare a separately run native livepatch, including manual code,
@@ -987,6 +1002,8 @@ replaying a packet-only benchmark cannot demonstrate this stronger claim.
 duplicate ([EuroSys 2007, §6](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
 Theseus jointly updated its Ethernet driver and evolution client
 ([OSDI 2020, §7.1](https://www.usenix.org/system/files/osdi20-boos.pdf)).
+LUO documents whole-kernel replacement by kexec with participating resource handlers
+([Linux LUO documentation, accessed 2026-10-07](https://docs.kernel.org/core-api/liveupdate.html)).
 The delta is **automatically compiled runtime and stock verifier/JIT replacement under
 the same function/type/retirement contracts**. Installer/client self-update alone is old.
 
