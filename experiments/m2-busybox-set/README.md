@@ -29,6 +29,9 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
 - [INLINE-ROOTS.md](INLINE-ROOTS.md): two admitted inlined tree algorithms
   outside the headline, fresh exact-object KVM admissions and source replay
   limits; inlined owners must be included in switching drain sets.
+- [INLINE-OWNERS.md](INLINE-OWNERS.md): original-IR source scopes and known
+  containing functions, with nested attribution and missing-location counts;
+  a partial switching obligation set, not runtime call frequency or quiescence.
 
 ## Tools
 
@@ -55,6 +58,13 @@ not containment edges. This remains a partial nominal user set, with no
 live-object enumeration, exact edit-impact analysis or migration proof.
 
 Python scripts orchestrate and report:
+
+- `inline-owners.py` invokes a read-only C++ LLVM pass and joins the structured
+  inline-owner inventory with recorded compilation-unit groups. Equal static
+  display names remain separate; missing metadata never excludes owners.
+  `queue_state_review.py` checks recorded private constructor fixture reports;
+  both constructors share the same 1,024 paired cases, excluded from the
+  admitted headline by the current source-body join.
 
 - `replay-inline-closure.py` replays archived C++/LLVM source selection and
   optimization on private snapshots and reports original/rebuilt differences.

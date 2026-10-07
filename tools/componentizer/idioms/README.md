@@ -1,5 +1,30 @@
 # Kernel idiom and closure census
 
+## Known inline owners
+
+`inline_owners.cpp` is a read-only LLVM18 module pass. It records every level
+of surviving instruction inline-location chains by distinct DISubprogram
+identity, then associates each source with its containing LLVM functions.
+Same-named static functions are not merged. Debug-only intrinsics are excluded;
+missing locations and inconsistent outer scopes are reported. Original IR
+attribution is not complete compiler lineage, live-frame discovery, later BPF
+inlining, admission or an executed-call measurement. No code is produced.
+
+```sh
+python3 experiments/m2-busybox-set/inline-owners.py \
+  --out results/m2-inline-owners-20261007 \
+  --structure /path/to/recorded/structure.json --publish
+python3 -m unittest discover -s experiments/m2-busybox-set \
+  -p 'test_inline_owners.py'
+```
+
+Pipeline: `ebpfos-inline-owner-census`; output: `EBPFOS_INLINE_OWNERS_OUT`.
+[INLINE-OWNERS.md](../../../experiments/m2-busybox-set/INLINE-OWNERS.md) reports
+the canonical observations and their switching obligations. Python only
+invokes the pass and joins its structured output with source-object groups.
+
+## Closure idioms
+
 `census.cpp` is a read-only LLVM18 module pass. It measures the original
 matching-image IR and returns `PreservedAnalyses::all()`. It generates JSON
 measurements, never code, imports, permissions or runtime entries.

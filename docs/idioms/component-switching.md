@@ -65,8 +65,31 @@ implementation. Whole-call drain must therefore cover the owners, not only
 named root frames. The [inlined tree audit](../../experiments/m2-busybox-set/INLINE-ROOTS.md)
 observes this case in actual admitted fixture programs. Debug scopes are a
 partial attribution aid; absence of a scope cannot exclude an owner or layout
-user. The current census supplies neither a complete owner inventory nor a
-compiled quiescence implementation.
+user. The [canonical inline-owner census](../../experiments/m2-busybox-set/INLINE-OWNERS.md)
+now records 122,538 observed source/owner pairs across 14,318 containing LLVM
+functions and 934 source groups. Of 38,749 distinct debug source records,
+2,567 occur in multiple groups; 57,392 non-debug instructions have no debug
+location. Records with the same display name remain distinct, and standalone
+definitions are associated only through the same DISubprogram metadata.
+These are positive original-IR obligations, not a complete owner inventory.
+Later component-local BPF inlining must retain its own compiler lineage;
+this original census cannot exclude owners introduced there. None of these
+static instruction counts supplies the missing compiled quiescence runtime
+or a correction to measured cross-group call frequency.
+
+U's private wait/swait construction pilot (`88f96ba6`) illustrates the later
+placement obligation. Both original constructors are inlined into the
+allocation-owning driver: one stock-admitted BTF/JIT function, rather than
+two independently patchable entries. The producer's four-vCPU canonical
+load admits 6,430 analyzed instructions at the unchanged 1,000,000 limit;
+its separate native-source/BPF guests match 1,024 shared cases across both
+call orders. M2 independently checks all six reported fixture words and
+retains the current join's inlined-root exclusion. This provides no shared
+queue publication, wait protocol, concurrent drain or switching proof.
+Replacing these source constructors would also require replacing and
+draining the containing driver. Raw census/review:
+`results/m2-inline-owners-20261007.tar.gz`; producer execution:
+`results/u-queue-init-closures-20261007.tar.gz`.
 
 A caller outside `G` may remain unchanged only if its ABI/layout assumptions
 are unchanged and its calls into `G` can be patched at a quiescent point.

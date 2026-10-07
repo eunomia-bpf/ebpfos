@@ -34,6 +34,11 @@ Eight acyclic fixture topologies and two colors do not prove balanced
 construction, shared lifetime, RCU, concurrent publication or reclamation.
 Neither root appeared in the historical BusyBox trace.
 
+The earlier equality flags above were subsequently found to be folded under
+the source readers' readonly contracts. The report review checked their
+reported values; it did not establish four executable byte observations.
+The expanded continuation below supplies actual volatile field reads.
+
 ## Source-to-object replay diagnostic
 
 `replay-inline-closure.py` invokes the archived C++ extractor against saved
@@ -96,3 +101,53 @@ Producer archives: `v-tree-first-library-inline-2d3e88d-20261007.tar.gz` and
 `v-tree-next-private-slots-2d3e88d-20261007.tar.gz`.
 [Diagnostic records](closure-diagnostics.json) retain identities, scopes,
 fresh admission references and report reviews.
+
+## Expanded producer continuation (2026-10-07)
+
+V `b37cafe1` adds four recorded graph banks and volatile full-word observations.
+M2 checks all 2,048 paired returns and forty-word reports against the fixture
+relations, including each bank, child/parent identity, four equality flags and
+fourteen unused zero words. It does not implement a second traversal. First-node
+results are NULL512/a128/b160/c64/d160; successor results are
+NULL832/a80/b48/c60/d4. The successor returns d on seeds391/399/647/655.
+
+The archived read-only C++ observer, built by M2, finds four distinct source-node
+allocations and four volatile full-word reads whose equality results feed
+the request flags in each final bitcode. The earlier successor bitcode
+reports zero such reads/flags and fails that control. This confirms the observed
+fixture instrumentation issue; it does not prove the lowering or lifetime.
+
+| Original root | Producer canonical stock instructions / limit | Max / total / peak states | Paired cases / differences |
+| --- | --- | --- | ---: |
+| `rb_first_postorder` | 8,189 / 1,000,000 | 47 / 705 / 241 | 1,024 / 0 |
+| `rb_next_postorder` | 6,429 / 1,000,000 | 20 / 473 / 235 | 1,024 / 0 |
+
+M2 compares each producer's execution object with its canonical-load archive:
+identical bytes. These are the producer's actual four-vCPU KVM runs, not new
+M2 guest executions or a replay of the newer source pipeline. The earlier
+source-projection replay section applies only to its earlier objects. The
+unchanged source-body join excludes both new inlined roots too; their previous
+diagnostics remain nested in `closure-diagnostics.json`. No body or generally
+handled idiom is added to the headline.
+
+U `88f96ba6` also records the two original wait/swait constructors, both inlined
+into one private allocation-owning driver. Its 1,024 shared native/BPF cases
+and one-function canonical admission pass; M2 checks all six reported words
+against the fixture's zero-lock, padding, guard and self-link-flag relations.
+The two rows in IDIOMS share those same cases and must not be summed as2,048
+distinct tests. The unchanged join excludes these roots as well. No arbitrary
+constructor context, shared publication, lock/wait protocol or switching proof
+is inferred.
+
+Latest diagnostics comprise four source algorithms across three selections
+and3,072 distinct paired cases (two tree selections plus one shared queue
+selection). Earlier512 tree cases remain historical diagnostics, separate
+from the30 admitted source selections/54,080 pairs in the headline.
+Known original-IR containing functions are in [INLINE-OWNERS.md](INLINE-OWNERS.md);
+these static observations do not prove the runtime update/drain set complete.
+
+Raw M2 reviews/observer controls: `results/m2-inline-owners-20261007.tar.gz`.
+Producer raw execution: `results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz`,
+`results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz`, their corresponding
+`v-tree-*-expanded-words-canonical-20261007.tar.gz` archives, and
+`results/u-queue-init-closures-20261007.tar.gz`.

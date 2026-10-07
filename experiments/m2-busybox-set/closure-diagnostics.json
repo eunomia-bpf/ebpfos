@@ -4,55 +4,14 @@
   "results": [
     {
       "function": "rb_first_postorder",
-      "paired_cases": 256,
+      "paired_cases": 1024,
       "differences": 0,
-      "state_rows": 256,
+      "state_rows": 1024,
       "state_words_per_row": 40,
       "reason": "measured source root absent from verified program",
-      "source_evidence": "results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-tree-first-library-inline-canonical-20261007.tar.gz",
-      "object_sha256": "8b8050da6aef87102ffb742e9942c20dd9b743af73722b32ea945f2a56dde160",
-      "verified_program_bodies": {
-        "tree_closure_driver": [
-          "tree_closure_driver",
-          "tree_fixture"
-        ]
-      },
-      "scope": "Original source traversal ordinarily inlined into its owning private whole-node fixture. Eight acyclic child topologies; no balancing, parent decoding, shared lifetime or concurrent protocol proof.",
-      "inlined_instruction_census": {
-        "rb_first_postorder": 10,
-        "rb_left_deepest_node": 9
-      },
-      "verifier_statistics": "processed 4240 insns (limit 1000000) max_states_per_insn 25 total_states 352 peak_states 143 mark_read 0",
-      "headline_new_source_functions": 0,
-      "fresh_m2_canonical_admission_evidence": "results/m2-tree-first-inline-canonical-20261007.tar.gz",
-      "independent_reported_state_review": {
-        "paired_cases": 256,
-        "differences": 0,
-        "state_rows": 256,
-        "state_words_per_row": 40,
-        "logical_result_counts": {
-          "0": 128,
-          "1": 32,
-          "2": 32,
-          "3": 16,
-          "4": 48
-        },
-        "full_parent_word_preservation_flags_per_case": 4,
-        "unused_zero_words_per_case": 15,
-        "scope": "Reported logical identities, fixture relations, paired forty-word states and source-word equality flags. Not an independent traversal oracle, raw address snapshot, CFG coverage, concurrent lifetime or admission proof."
-      }
-    },
-    {
-      "function": "rb_next_postorder",
-      "paired_cases": 256,
-      "differences": 0,
-      "state_rows": 256,
-      "state_words_per_row": 40,
-      "reason": "measured source root absent from verified program",
-      "source_evidence": "results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-tree-next-private-slots-canonical-20261007.tar.gz",
-      "object_sha256": "6769955d3f82a632cc0ceda570a78be0e1549fa01741a461ba9202cf8f915e71",
+      "source_evidence": "results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-tree-first-expanded-words-canonical-20261007.tar.gz",
+      "object_sha256": "06cbe66419b8c6fd3a92e3ddaad462527d6289ea0a003ad337da570834bc9781",
       "verified_program_bodies": {
         "tree_closure_driver": [
           "tree_closure_driver",
@@ -60,29 +19,216 @@
           "__ebpfos_pointer_offset_index"
         ]
       },
-      "scope": "Original postorder successor ordinarily inlined into its owning private whole-node fixture with private encoded-parent producer recovery. Eight acyclic graphs, two colors, logical input/result identities; no public decoder, balanced insertion, shared lifetime, RCU, concurrent publication or reclamation proof.",
+      "scope": "Four recorded private acyclic graph banks and two colors; both sibling descent paths observed. Original algorithms ordinarily inlined. No public construction, balancing, shared lifetime, concurrency or switching proof.",
       "inlined_instruction_census": {
-        "rb_next_postorder": 21,
+        "identity": 72,
+        "rb_first_postorder": 10,
         "rb_left_deepest_node": 9
       },
-      "verifier_statistics": "processed 2935 insns (limit 1000000) max_states_per_insn 9 total_states 226 peak_states 125 mark_read 0",
+      "verifier_statistics": "processed 8189 insns (limit 1000000) max_states_per_insn 47 total_states 705 peak_states 241 mark_read 0",
       "headline_new_source_functions": 0,
-      "fresh_m2_canonical_admission_evidence": "results/m2-tree-next-inline-canonical-20261007.tar.gz",
       "independent_reported_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "state_rows": 1024,
+        "state_words_per_row": 40,
+        "logical_result_counts": {
+          "0": 512,
+          "1": 128,
+          "2": 160,
+          "3": 64,
+          "4": 160
+        },
+        "full_parent_word_preservation_flags_per_case": 4,
+        "unused_zero_words_per_case": 14,
+        "scope": "Reported logical identities, fixture relations, paired forty-word states and source-word equality flags. Not an independent traversal oracle, raw address snapshot, CFG coverage, concurrent lifetime or admission proof."
+      },
+      "previous_diagnostic": {
+        "function": "rb_first_postorder",
         "paired_cases": 256,
         "differences": 0,
         "state_rows": 256,
         "state_words_per_row": 40,
+        "reason": "measured source root absent from verified program",
+        "source_evidence": "results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz",
+        "canonical_admission_evidence": "results/v-tree-first-library-inline-canonical-20261007.tar.gz",
+        "object_sha256": "8b8050da6aef87102ffb742e9942c20dd9b743af73722b32ea945f2a56dde160",
+        "verified_program_bodies": {
+          "tree_closure_driver": [
+            "tree_closure_driver",
+            "tree_fixture"
+          ]
+        },
+        "scope": "Original source traversal ordinarily inlined into its owning private whole-node fixture. Eight acyclic child topologies; no balancing, parent decoding, shared lifetime or concurrent protocol proof.",
+        "inlined_instruction_census": {
+          "rb_first_postorder": 10,
+          "rb_left_deepest_node": 9
+        },
+        "verifier_statistics": "processed 4240 insns (limit 1000000) max_states_per_insn 25 total_states 352 peak_states 143 mark_read 0",
+        "headline_new_source_functions": 0,
+        "fresh_m2_canonical_admission_evidence": "results/m2-tree-first-inline-canonical-20261007.tar.gz",
+        "independent_reported_state_review": {
+          "paired_cases": 256,
+          "differences": 0,
+          "state_rows": 256,
+          "state_words_per_row": 40,
+          "logical_result_counts": {
+            "0": 128,
+            "1": 32,
+            "2": 32,
+            "3": 16,
+            "4": 48
+          },
+          "full_parent_word_preservation_flags_per_case": 4,
+          "unused_zero_words_per_case": 15,
+          "scope": "Reported logical identities, fixture relations, paired forty-word states and source-word equality flags. Not an independent traversal oracle, raw address snapshot, CFG coverage, concurrent lifetime or admission proof."
+        }
+      }
+    },
+    {
+      "function": "rb_next_postorder",
+      "paired_cases": 1024,
+      "differences": 0,
+      "state_rows": 1024,
+      "state_words_per_row": 40,
+      "reason": "measured source root absent from verified program",
+      "source_evidence": "results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-tree-next-expanded-words-canonical-20261007.tar.gz",
+      "object_sha256": "1107bb66c49b40a9f0d752c3d30200c29322de2736fcb3cb8601b97711b89a6f",
+      "verified_program_bodies": {
+        "tree_closure_driver": [
+          "tree_closure_driver",
+          "tree_fixture",
+          "__ebpfos_pointer_offset_index"
+        ]
+      },
+      "scope": "Four recorded private acyclic graph banks and two colors; both sibling descent paths observed. Original algorithms ordinarily inlined. No public construction, balancing, shared lifetime, concurrency or switching proof.",
+      "inlined_instruction_census": {
+        "identity": 75,
+        "rb_left_deepest_node": 9,
+        "rb_next_postorder": 21
+      },
+      "verifier_statistics": "processed 6429 insns (limit 1000000) max_states_per_insn 20 total_states 473 peak_states 235 mark_read 0",
+      "headline_new_source_functions": 0,
+      "independent_reported_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "state_rows": 1024,
+        "state_words_per_row": 40,
         "logical_result_counts": {
-          "0": 208,
-          "1": 20,
-          "2": 16,
-          "3": 12
+          "0": 832,
+          "1": 80,
+          "2": 48,
+          "3": 60,
+          "4": 4
         },
         "full_parent_word_preservation_flags_per_case": 4,
-        "unused_zero_words_per_case": 15,
+        "unused_zero_words_per_case": 14,
         "scope": "Reported logical identities, fixture relations, paired forty-word states and source-word equality flags. Not an independent traversal oracle, raw address snapshot, CFG coverage, concurrent lifetime or admission proof."
+      },
+      "previous_diagnostic": {
+        "function": "rb_next_postorder",
+        "paired_cases": 256,
+        "differences": 0,
+        "state_rows": 256,
+        "state_words_per_row": 40,
+        "reason": "measured source root absent from verified program",
+        "source_evidence": "results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz",
+        "canonical_admission_evidence": "results/v-tree-next-private-slots-canonical-20261007.tar.gz",
+        "object_sha256": "6769955d3f82a632cc0ceda570a78be0e1549fa01741a461ba9202cf8f915e71",
+        "verified_program_bodies": {
+          "tree_closure_driver": [
+            "tree_closure_driver",
+            "tree_fixture",
+            "__ebpfos_pointer_offset_index"
+          ]
+        },
+        "scope": "Original postorder successor ordinarily inlined into its owning private whole-node fixture with private encoded-parent producer recovery. Eight acyclic graphs, two colors, logical input/result identities; no public decoder, balanced insertion, shared lifetime, RCU, concurrent publication or reclamation proof.",
+        "inlined_instruction_census": {
+          "rb_next_postorder": 21,
+          "rb_left_deepest_node": 9
+        },
+        "verifier_statistics": "processed 2935 insns (limit 1000000) max_states_per_insn 9 total_states 226 peak_states 125 mark_read 0",
+        "headline_new_source_functions": 0,
+        "fresh_m2_canonical_admission_evidence": "results/m2-tree-next-inline-canonical-20261007.tar.gz",
+        "independent_reported_state_review": {
+          "paired_cases": 256,
+          "differences": 0,
+          "state_rows": 256,
+          "state_words_per_row": 40,
+          "logical_result_counts": {
+            "0": 208,
+            "1": 20,
+            "2": 16,
+            "3": 12
+          },
+          "full_parent_word_preservation_flags_per_case": 4,
+          "unused_zero_words_per_case": 15,
+          "scope": "Reported logical identities, fixture relations, paired forty-word states and source-word equality flags. Not an independent traversal oracle, raw address snapshot, CFG coverage, concurrent lifetime or admission proof."
+        }
       }
+    },
+    {
+      "function": "__init_waitqueue_head",
+      "paired_cases": 1024,
+      "differences": 0,
+      "reason": "measured source root absent from verified program",
+      "source_evidence": "results/u-queue-init-closures-20261007.tar.gz",
+      "canonical_admission_evidence": "results/u-queue-init-closures-20261007.tar.gz",
+      "object_sha256": "c9acf68885e609c9b656526cffcf0c95e1175644084cff0ca6ab479cbd7fa57b",
+      "verified_program_bodies": {
+        "write_closure_driver": [
+          "write_closure_driver"
+        ]
+      },
+      "inlined_instruction_census": {
+        "INIT_LIST_HEAD": 12,
+        "__init_swait_queue_head": 10,
+        "__init_waitqueue_head": 10
+      },
+      "verifier_statistics": "processed 6430 insns (limit 1000000) max_states_per_insn 12 total_states 409 peak_states 93 mark_read 0",
+      "shared_case_group": "queue-init-both-constructors",
+      "independent_reported_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "shared_source_selections": 2,
+        "call_orders": 2,
+        "reported_words_per_case": 6,
+        "scope": "Both constructors run in each case. Numeric fixture/padding/guard relations and zero reported self-link flags only; no independent raw pointer identity, dereference, source lowering, admission, shared ownership or concurrent ordering proof."
+      },
+      "scope": "private self-pointer construction; lock acquisition/shared publication/ownership unproven",
+      "headline_new_source_functions": 0
+    },
+    {
+      "function": "__init_swait_queue_head",
+      "paired_cases": 1024,
+      "differences": 0,
+      "reason": "measured source root absent from verified program",
+      "source_evidence": "results/u-queue-init-closures-20261007.tar.gz",
+      "canonical_admission_evidence": "results/u-queue-init-closures-20261007.tar.gz",
+      "object_sha256": "c9acf68885e609c9b656526cffcf0c95e1175644084cff0ca6ab479cbd7fa57b",
+      "verified_program_bodies": {
+        "write_closure_driver": [
+          "write_closure_driver"
+        ]
+      },
+      "inlined_instruction_census": {
+        "INIT_LIST_HEAD": 12,
+        "__init_swait_queue_head": 10,
+        "__init_waitqueue_head": 10
+      },
+      "verifier_statistics": "processed 6430 insns (limit 1000000) max_states_per_insn 12 total_states 409 peak_states 93 mark_read 0",
+      "shared_case_group": "queue-init-both-constructors",
+      "independent_reported_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "shared_source_selections": 2,
+        "call_orders": 2,
+        "reported_words_per_case": 6,
+        "scope": "Both constructors run in each case. Numeric fixture/padding/guard relations and zero reported self-link flags only; no independent raw pointer identity, dereference, source lowering, admission, shared ownership or concurrent ordering proof."
+      },
+      "scope": "private self-pointer construction; lock acquisition/shared publication/ownership unproven",
+      "headline_new_source_functions": 0
     }
   ]
 }

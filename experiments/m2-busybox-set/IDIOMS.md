@@ -4,7 +4,7 @@
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-tree-inline-audit-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-inline-owners-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -21,6 +21,8 @@ Supplied component closure results are in closure-outcomes.json. Native-caller/p
 The read-only C++ LLVM pass measures every linked-IR definition and returns PreservedAnalyses::all(). Calls are resolved structurally through pointer casts and aliases. Direct callees, unresolved indirect sites, inline assembly sites and LLVM intrinsics are separate. Inline assembly and intrinsics still need semantically correct compilation; they are not certified KOperations by this census. File assembly/ELF-only functions need lifting and remain unmeasured.
 
 Idiom candidates use API families, inlined debug scopes, typed GEPs, SSA value flow, parsed assembly output constraints and ScalarEvolution. Allocation sinks track selected values and GEP bases, excluding conditions/indexes. Lists/container offsets, RCU contexts, tags and unknown constant loop bounds are candidates, not complete ownership/lifetime proofs. Unknown untyped stores and erased macro evidence can be missed. See instruction locations and allocation sinks in census.json.
+
+The [known inline-owner census](INLINE-OWNERS.md) records positive original-IR source/containing-function obligations for replacement and drain. Distinct static source scopes are not merged by display name; missing metadata cannot exclude an owner. This partial attribution does not change call-closure coverage, grant admission or measure runtime call frequency. Later BPF inlining requires its own retained compiler lineage.
 
 Native-effect labels describe immediate callee bodies, not an independent lowering target. They are excluded from design bundles: the actual callee body and its own callees must be compiled and verified. No runtime native imports or fallback are proposed.
 
@@ -106,8 +108,12 @@ These results remain visible without entering the admitted-function set or condi
 
 | Source root | Paired cases / differences | Why uncredited | Evidence |
 | --- | ---: | --- | --- |
-| `rb_first_postorder` | 256 / 0 | measured source root absent from verified program | `results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz` |
-| `rb_next_postorder` | 256 / 0 | measured source root absent from verified program | `results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz` |
+| `rb_first_postorder` | 1024 / 0 | measured source root absent from verified program | `results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz` |
+| `rb_next_postorder` | 1024 / 0 | measured source root absent from verified program | `results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz` |
+| `__init_waitqueue_head` | 1024 / 0 | measured source root absent from verified program | `results/u-queue-init-closures-20261007.tar.gz` |
+| `__init_swait_queue_head` | 1024 / 0 | measured source root absent from verified program | `results/u-queue-init-closures-20261007.tar.gz` |
+
+Diagnostic rows with the same shared_case_group use the same paired inputs and must not be summed as separate cases. The two wait/swait constructor rows share one 1,024-case fixture selection. Previous tree diagnostics remain in the ledger history.
 
 ## Rejected fixture contexts
 
