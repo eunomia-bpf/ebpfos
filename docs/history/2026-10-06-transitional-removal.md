@@ -2029,3 +2029,60 @@ Complete-subsystem/switching admissions remain zero and all-eBPF boot remains
 untested. Next U work is the complete compiled producer/caller protocol for
 locking, allocation/ownership, reference counts and field writes, without
 native acquire services or argument-access helpers.
+
+## Residual component-arena loader adaptation — 2026-10-07
+
+The removal audit found a remaining adapter in the pinned libbpf. This
+addendum inventories it before deletion. A fresh static/shared libbpf build
+passes before the deletion; no nonexistent build failure is claimed.
+
+- `kernel/tools/lib/bpf/libbpf.c`: `bpf_object_release_component_arena_mmaps` — Unmaps every newly created arena when all loaded programs carry the component flag, to satisfy the retired component-arena exclusive lease path; this implicit compatibility adaptation is removed.
+- `kernel/tools/lib/bpf/libbpf.c`: invocation immediately before `bpf_object__load_progs` — Automatically applies that adapter during normal object loading; restore the ordinary load sequence.
+
+Standard upstream arena mappings and libbpf loading/BTF APIs stay. Removing
+the adapter neither changes the stock checker nor grants a map lease. The
+L1 scalar field-access declarations and their existing syscall/BTF access
+consumer stay: they are authority-table infrastructure, not native imports or
+caller marshalling. Source write declarations, lifters, idiom passes, compiled
+linking/runtime algorithms, epochs, migration and KOperations stay.
+
+The complete original `file_close_fd_locked` / `__put_unused_fd` closure was
+also examined. Both appear in the frozen BusyBox trace (25/26 events). The
+recorded existing MC plugin leaves two non-LOCK `btrq` updates and one `btq`
+bit-string read unresolved before field-write analysis; no compile/admission
+or execution is claimed. These instructions require faithful address and
+atomicity treatment in their caller context. They are not replaced with
+native imports, unrelated atomics or permission annotations. The source
+closure remains available for the instruction lifter; no pilot lowering or
+partial execution is presented as coverage.
+
+Delivery: kernel `f8a56e728` removes the adapter and its invocation (36 lines),
+and was pushed before the parent gitlink. Static and shared libbpf build both
+before and after the removal. A freshly linked standard source-closure loader
+also compiles with `-Wall -Wextra -Werror`. No in-kernel code or verifier source
+changes; the existing stock guest images remain the execution test beds.
+
+Using that new library/loader, the unchanged original seven-body FIFO record
+object is admitted and executed in four-vCPU KVM. Separate native/BPF guests
+match all 1,024 pairs, with the independent record model checking 51,200 values
+per guest. Fresh canonical stock admission of the exact object also passes:
+39,939 analyzed instructions, unchanged 1M limit, states9/1,328/282; loaded
+source bodies and JIT size match the preceding proof. All 322 current M2 host
+tests pass. U compiled/admitted/running stay **71/71/71 (+0 cleanup)**, including
+66 scoped private write/consumer bodies and five numeric reference-counter
+bodies; general locking, heap ownership and lifetime references stay zero.
+
+Latest independently committed M2 headline is **92/21,462** (`84b724b3`),
+adding the original copy root in that lane's round. This deletion adds zero;
+the new record FIFO proof still awaits independent join. Full subsystem,
+switching, kernel views and all-eBPF boot/BusyBox remain unproved.
+[Latest source closure](../../experiments/u-imports/KFIFO-RECORD-CLOSURES.md).
+
+Raw: `results/u-libbpf-removal-20261007.tar.gz`, 20 files byte-compared with
+the archive before removing the expanded directory, 1,321,029 payload bytes.
+SHA-256: `d89fdae3ae8c82b107ce217a142433377cb83bddc6e881119e5fc75b62ec0bee`.
+The new library/loader remain in `.build/u-clean-libbpf/`; the unchanged
+record source/oracle/final IR and exact object remain in
+`.build/u-kfifo-record-closures/`. The unresolved fd-close source remains at
+`.build/u-fd-close-closures/source.bc`; disposable lifted/section/text IR is
+removed. Another 34,049,483 bytes of completed build outputs are pruned.
