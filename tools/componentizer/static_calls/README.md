@@ -60,6 +60,24 @@ supplied parameters, missing bodies, recursion and analysis limits remain
 unresolved. The report keeps lexical update sites and contextual
 `update_effects` separately. [Source-effect results](../../../experiments/sc-static-calls/SOURCE-EFFECTS.md).
 
+Exact object addresses pass through private actual arguments and defined
+returns. Constant descriptor loads use their initializer; mutable reads keep
+their uncertainty. Private store destinations and stored values stay paired,
+so a proven write to another object cannot add its method to this object.
+Nested record/array subobjects and union members contribute initializer leaves
+at their BTF byte offsets; nested fields keep their nominal record identity.
+Union indexing recovers candidates without proving an active member or closing
+alias effects. Constant LLVM GEPs also retain initializers of the exact source
+storage type when an image VAR record is unavailable.
+
+Discovery includes `tracepoint_probe_register_prio_may_exist`, alongside
+register, priority-register and unregister. Complete producing flows and
+private caller paths are stored once in `registration_effects`; per-binding
+registration rows summarize candidates and reference their shared effect.
+`destination_closed` describes the destination value only. The registration
+ledger remains explicitly incomplete, and every candidate separately reports
+BTF prototype, LLVM prototype/calling convention and body compatibility.
+
 This implements the compiler representation and relocation selection. There
 is no compiled runtime drain/publication/rollback implementation here. The
 runtime must admit the candidate closure before publishing the resolved

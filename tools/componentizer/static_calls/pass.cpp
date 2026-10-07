@@ -53,7 +53,7 @@ struct Binding {
   std::vector<CallBase *> calls, updates;
   std::vector<std::pair<CallBase *,Flow>> updateEffects;
   std::vector<StoreInst *> stores;
-  std::vector<std::pair<CallBase *,Flow>> registrations;
+  std::vector<std::pair<CallBase *,unsigned>> registrations;
 };
 bool sameType(ebpfos::BTF &,unsigned,unsigned,std::set<std::pair<unsigned,unsigned>> &);
 struct Analysis {
@@ -67,10 +67,12 @@ struct Analysis {
   DenseMap<const Instruction *,unsigned> positions;
   using Field = std::pair<unsigned,int64_t>;
   struct FieldStore { StoreInst *instruction; GlobalVariable *object; };
-  std::map<unsigned,std::vector<GlobalVariable *>> fieldObjects;
+  struct FieldObject { GlobalVariable *object; int64_t offset; };
+  std::map<unsigned,std::vector<FieldObject>> fieldObjects;
+  std::map<Type *,std::vector<GlobalVariable *>> layoutObjects;
   std::map<Field,std::vector<FieldStore>> fieldStores;
   std::vector<CallBase *> updateSites;
-  json::Array unassociated;
+  json::Array unassociated,registrationEffects;
   explicit Analysis(Module &mod,const char *path):m(mod),btf(path) {
     if(!btf.data)report_fatal_error(Twine(btf.error));
     for(auto &f:m) { unsigned index=0;
@@ -81,8 +83,9 @@ struct Analysis {
     // Index source storage, not function prototypes: two fields with the
     // same function type need not carry the same functions.
     for(auto &g:m.globals()) {
+      layoutObjects[g.getValueType()].push_back(&g);
       unsigned type=objectType(&g);if(!type)type=storageType(g.getValueType());
-      if(type)fieldObjects[type].push_back(&g);
+      if(type)indexObject(&g,type,0);
     }
     for(auto &f:m)for(auto &i:instructions(f))if(auto *s=dyn_cast<StoreInst>(&i))
       if(s->getValueOperand()->getType()->isPointerTy()) {
@@ -173,6 +176,24 @@ struct Analysis {
     }
     return 0;
   }
+  Field leafField(unsigned type,int64_t offset,unsigned depth=0) {
+    if(depth>24 || offset<0)return {0,0};
+    type=btf.strip(type);auto *t=btf.type(type);if(!t)return {0,0};
+    if(btf_is_array(t)) {
+      auto *array=btf_array(t);auto size=btf__resolve_size(btf.data,array->type);
+      return size>0 && offset<size*array->nelems ? leafField(array->type,offset%size,depth+1) : Field{0,0};
+    }
+    if(btf_is_struct(t))for(unsigned i=0;i<btf_vlen(t);++i) {
+      auto &member=btf_members(t)[i];auto start=btf_member_bit_offset(t,i)/8;
+      auto size=btf__resolve_size(btf.data,member.type);
+      if(btf_member_bitfield_size(t,i) || btf_member_bit_offset(t,i)%8 || size<=0 ||
+         offset<start || offset>=start+size)continue;
+      auto *child=btf.type(btf.strip(member.type));
+      if(child && (btf_is_struct(child) || btf_is_array(child)))return leafField(member.type,offset-start,depth+1);
+      return {type,offset};
+    }
+    return {type,offset};
+  }
   Field addressField(Value *address,unsigned depth=0) {
     if(depth>24)return {0,0};
     int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
@@ -183,10 +204,35 @@ struct Analysis {
         id=storageType(gep->getSourceElementType());offset=localOffset.getSExtValue();
       }
     }
-    return id && atOffset(id,offset) ? Field{id,offset} : Field{0,0};
+    return id && atOffset(id,offset) ? leafField(id,offset) : Field{0,0};
   }
   unsigned addressType(Value *address,unsigned depth=0) {
     auto field=addressField(address,depth);return field.first ? atOffset(field.first,field.second) : 0;
+  }
+  void indexObject(GlobalVariable *g,unsigned type,int64_t offset,unsigned depth=0) {
+    if(depth>24)return;
+    type=btf.strip(type);auto *t=btf.type(type);if(!t)return;
+    if(btf_is_struct(t) || btf_is_union(t)) {
+      fieldObjects[type].push_back({g,offset});
+      for(unsigned i=0;i<btf_vlen(t);++i)if(!btf_member_bitfield_size(t,i) && btf_member_bit_offset(t,i)%8==0)
+        indexObject(g,btf_members(t)[i].type,offset+btf_member_bit_offset(t,i)/8,depth+1);
+    } else if(btf_is_array(t)) {
+      auto *array=btf_array(t);auto *element=btf.type(btf.strip(array->type));
+      if(!element || (!btf_is_struct(element) && !btf_is_union(element) && !btf_is_array(element)))return;
+      auto size=btf__resolve_size(btf.data,array->type);
+      if(size>0)for(unsigned i=0;i<array->nelems;++i)indexObject(g,array->type,offset+i*size,depth+1);
+    }
+  }
+  std::set<std::pair<GlobalVariable *,int64_t>> initializerObjects(Value *address,Field field) {
+    std::set<std::pair<GlobalVariable *,int64_t>> out;
+    for(auto object:fieldObjects[field.first])out.insert({object.object,object.offset+field.second});
+    // Missing/duplicated image VAR records must not erase an initializer.
+    // A constant GEP proves the exact LLVM storage type and leaf offset.
+    auto *gep=dyn_cast<GEPOperator>(address);
+    APInt offset(m.getDataLayout().getIndexTypeSizeInBits(address->getType()),0);
+    if(gep && gep->accumulateConstantOffset(m.getDataLayout(),offset))
+      for(auto *g:layoutObjects[gep->getSourceElementType()])out.insert({g,offset.getSExtValue()});
+    return out;
   }
   Value *initialAt(GlobalVariable *g,int64_t offset) {
     if(!g->hasInitializer())return nullptr;
@@ -205,6 +251,29 @@ struct Analysis {
   }
   struct CallContext { CallBase *call; const CallContext *parent; };
   using LoadEffect=std::function<bool(LoadInst *,Flow &,const CallContext *)>;
+  // Resolve an address only when its actual value is one constant object
+  // projection. This does not treat mutable fields as constant definitions.
+  std::pair<GlobalVariable *,int64_t> constantAddress(Value *v,const CallContext *context,unsigned depth=0) {
+    if(depth>24)return {nullptr,0};
+    v=v->stripPointerCastsAndAliases();
+    if(auto *global=dyn_cast<GlobalVariable>(v))return {global,0};
+    if(auto *arg=dyn_cast<Argument>(v)) {
+      if(context && function(context->call->getCalledOperand())==arg->getParent() &&
+         arg->getArgNo()<context->call->arg_size())
+        return constantAddress(context->call->getArgOperand(arg->getArgNo()),context->parent,depth+1);
+    } else if(auto *gep=dyn_cast<GEPOperator>(v)) {
+      APInt offset(m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
+      if(gep->accumulateConstantOffset(m.getDataLayout(),offset)) {
+        auto base=constantAddress(gep->getPointerOperand(),context,depth+1);
+        if(base.first) {
+          bool overflow=false;auto sum=APInt(64,base.second).sadd_ov(offset.sextOrTrunc(64),overflow);
+          if(!overflow)return {base.first,sum.getSExtValue()};
+        }
+      }
+    } else if(auto *constant=literal(v,context,depth+1);constant && constant!=v)
+      return constantAddress(constant,context,depth+1);
+    return {nullptr,0};
+  }
   Constant *literal(Value *v,const CallContext *context,unsigned depth=0) {
     if(depth>24)return nullptr;
     if(auto *c=dyn_cast<Constant>(v))return c;
@@ -214,6 +283,24 @@ struct Analysis {
       auto *left=literal(compare->getOperand(0),context,depth+1),*right=literal(compare->getOperand(1),context,depth+1);
       if(left && right)return ConstantFoldCompareInstOperands(compare->getPredicate(),left,right,m.getDataLayout());
     }
+    if(auto *select=dyn_cast<SelectInst>(v))if(auto *condition=dyn_cast_or_null<ConstantInt>(literal(select->getCondition(),context,depth+1)))
+      return literal(condition->isZero() ? select->getFalseValue() : select->getTrueValue(),context,depth+1);
+    if(auto *load=dyn_cast<LoadInst>(v)) {
+      auto address=constantAddress(load->getPointerOperand(),context,depth+1);
+      if(address.first && address.first->isConstant() && !load->isAtomic() && !load->isVolatile())
+        if(auto *initial=initialAt(address.first,address.second))
+          if(initial->getType()==load->getType())return literal(initial,context,depth+1);
+    }
+    if(auto *call=dyn_cast<CallBase>(v))if(auto *callee=function(call->getCalledOperand()))
+      if(!callee->isDeclaration() && (callee->hasLocalLinkage() || callee->isDSOLocal())) {
+        CallContext frame{call,context};Constant *result=nullptr;
+        for(auto &block:*callee)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator())) {
+          auto *value=ret->getReturnValue();auto *candidate=value ? literal(value,&frame,depth+1) : nullptr;
+          if(!candidate || (result && result!=candidate))return nullptr;
+          result=candidate;
+        }
+        return result;
+      }
     return nullptr;
   }
   bool closedInputs(Function *f) {
@@ -280,9 +367,15 @@ struct Analysis {
     } else if(auto *l=dyn_cast<LoadInst>(bare)) {
       if(loads && (*loads)(l,r,context)){active.erase(v);return;}
       int64_t off=0;auto *base=GetPointerBaseWithConstantOffset(l->getPointerOperand(),off,m.getDataLayout());
+      auto exact=constantAddress(l->getPointerOperand(),context);
+      if(exact.first) {base=exact.first;off=exact.second;}
       unsigned type=addressType(l->getPointerOperand());
       auto source=site(l);source["kind"]="load";source["address"]=operand(l->getPointerOperand());source["base"]=operand(base);source["byte_offset"]=off;source["btf_type"]=type;
       r.origins.push_back(std::move(source));
+      if(exact.first && exact.first->isConstant() && !l->isAtomic() && !l->isVolatile())
+        if(auto *value=initialAt(exact.first,exact.second);value && value->getType()==l->getType()) {
+          flow(value,r,active,depth+1,context,loads);active.erase(v);return;
+        }
       if(auto *g=dyn_cast<GlobalVariable>(base)) {
         if(auto *value=initialAt(g,off))flow(value,r,active,depth+1,context,loads);
         if(!g->isConstant())r.unknown.insert("mutable_memory");
@@ -290,20 +383,26 @@ struct Analysis {
       auto field=addressField(l->getPointerOperand());
       auto *object=dyn_cast<GlobalVariable>(base);
       if(field.first) {
-        if(!object)for(auto *g:fieldObjects[field.first])if(auto *value=initialAt(g,field.second)) {
+        if(!object)for(auto [g,offset]:initializerObjects(l->getPointerOperand(),field))if(auto *value=initialAt(g,offset)) {
           r.origins.push_back(json::Object{{"kind","field_initializer"},{"object",g->getName()},
-            {"record_type",field.first},{"byte_offset",field.second},{"value",operand(value)}});
+            {"record_type",field.first},{"byte_offset",offset},{"value",operand(value)}});
           flow(value,r,active,depth+1,context,loads);
         }
         for(auto stored:fieldStores[field]) {
           // An unknown source pointer may name this object. A different
           // explicit global cannot name it, even if the storage types agree.
           if(object && stored.object && object!=stored.object)continue;
-          auto *s=stored.instruction;auto source=site(s);source["kind"]="field_store";
-          source["address"]=operand(s->getPointerOperand());source["value"]=operand(s->getValueOperand());
-          source["record_type"]=field.first;source["byte_offset"]=field.second;
-          r.origins.push_back(std::move(source));flow(s->getValueOperand(),r,active,depth+1,nullptr,loads);
-          r.unknown.insert("mutable_memory");
+          auto *s=stored.instruction;std::set<Function *> path;unsigned count=0;
+          contexts(s->getFunction(),path,count,[&](const CallContext *frame) {
+            auto destination=constantAddress(s->getPointerOperand(),frame);
+            if(object && destination.first && object!=destination.first)return;
+            auto source=site(s);source["kind"]="field_store";
+            source["address"]=operand(s->getPointerOperand());source["value"]=operand(s->getValueOperand());
+            source["record_type"]=field.first;source["byte_offset"]=field.second;
+            if(destination.first)source["source_object"]=destination.first->getName();
+            r.origins.push_back(std::move(source));flow(s->getValueOperand(),r,active,depth+1,frame,loads);
+            r.unknown.insert("mutable_memory");
+          });
         }
       }
     } else {
@@ -326,6 +425,9 @@ struct Analysis {
   json::Object flowJSON(Value *v) {return flowJSON(v,flow(v));}
   std::set<GlobalVariable *> keyFlow(Value *v,std::set<Value *> &active,const CallContext *context=nullptr) {
     std::set<GlobalVariable *> out;v=v->stripPointerCastsAndAliases();if(!active.insert(v).second)return out;
+    if(auto *constant=literal(v,context);constant && constant!=v) {
+      out=keyFlow(constant,active,context);active.erase(v);return out;
+    }
     if(auto *g=dyn_cast<GlobalVariable>(v)){if(bindings.count(g))out.insert(g);}
     else if(auto *p=dyn_cast<PHINode>(v))for(auto &a:p->incoming_values()){auto s=keyFlow(a,active,context);out.insert(s.begin(),s.end());}
     else if(auto *s=dyn_cast<SelectInst>(v)) {
@@ -345,17 +447,8 @@ struct Analysis {
       else {auto field=addressField(l->getPointerOperand());auto type=field.first;
         if(!type){active.erase(v);return out;}
         off=field.second;
-        // Some source objects have no image VAR record. A GEP still declares
-        // their LLVM storage layout; scan every initializer of that layout.
-        auto *gep=dyn_cast<GEPOperator>(l->getPointerOperand());
-        APInt localOffset(m.getDataLayout().getIndexTypeSizeInBits(l->getPointerOperand()->getType()),0);
-        bool exactLayout=gep && gep->accumulateConstantOffset(m.getDataLayout(),localOffset) &&
-          localOffset.getSExtValue()==off;
-        for(auto &g:m.globals()) {
-          auto object=objectType(&g);if(!object)object=storageType(g.getValueType());
-          bool sameObject=object==type;
-          sameObject |= exactLayout && gep->getSourceElementType()==g.getValueType();
-          if(sameObject)if(auto *init=initialAt(&g,off)){auto s=keyFlow(init,active,context);out.insert(s.begin(),s.end());}}
+        for(auto [g,offset]:initializerObjects(l->getPointerOperand(),field))
+          if(auto *init=initialAt(g,offset)){auto s=keyFlow(init,active,context);out.insert(s.begin(),s.end());}
       }
     }
     return out;
@@ -397,14 +490,27 @@ struct Analysis {
             }
           });
         }
-        if((target->getName()=="tracepoint_probe_register" || target->getName()=="tracepoint_probe_register_prio" || target->getName()=="tracepoint_probe_unregister") && c->arg_size()>=2) {
+        if((target->getName()=="tracepoint_probe_register" || target->getName()=="tracepoint_probe_register_prio" ||
+            target->getName()=="tracepoint_probe_register_prio_may_exist" ||
+            target->getName()=="tracepoint_probe_unregister") && c->arg_size()>=2) {
           std::set<Function *> path;unsigned count=0;
           contexts(&f,path,count,[&](const CallContext *context) {
             auto *actual=literal(c->getArgOperand(0),context);
             auto *tp=actual ? dyn_cast<GlobalVariable>(actual->stripPointerCastsAndAliases()) : nullptr;
+            auto probe=effectFlow(c->getArgOperand(1),context);
+            auto effect=site(c);effect["interface"]=target->getName();
+            effect["tracepoint_value"]=flowJSON(c->getArgOperand(0),effectFlow(c->getArgOperand(0),context));
+            effect["probe"]=flowJSON(c->getArgOperand(1),probe);
+            effect["tracepoint"]=tp ? json::Value(tp->getName()) : json::Value(nullptr);
+            effect["destination_closed"]=bool(tp);effect["effect_ledger_closed"]=false;
+            effect["registers"]=target->getName()!="tracepoint_probe_unregister";
+            json::Array callers;
+            for(auto *frame=context;frame;frame=frame->parent)callers.push_back(site(frame->call));
+            effect["callers"]=std::move(callers);unsigned effectIndex=registrationEffects.size();
+            registrationEffects.push_back(std::move(effect));
             for(auto &[key,b]:bindings)if(b.tracepoint && (!tp || tp==b.tracepoint)) {
-              auto r=effectFlow(c->getArgOperand(1),context);b.registrations.emplace_back(c,r);
-              if(target->getName()!="tracepoint_probe_unregister")merge(b,r);
+              b.registrations.emplace_back(c,effectIndex);
+              if(target->getName()!="tracepoint_probe_unregister")merge(b,probe);
               if(!tp)b.unknown.insert("dynamic_tracepoint_registration");
             }
           });
@@ -452,11 +558,25 @@ struct Analysis {
       for(auto *c:b.updates){auto s=site(c);s["value"]=flowJSON(c->getArgOperand(2));s["key"]=flowJSON(c->getArgOperand(0));updates.push_back(std::move(s));}
       for(auto &[c,r]:b.updateEffects){auto s=site(c);s["value"]=flowJSON(c->getArgOperand(2),r);effects.push_back(std::move(s));}
       for(auto *s:b.stores){auto r=site(s);r["value"]=flowJSON(s->getValueOperand());stores.push_back(std::move(r));}
-      for(auto &[c,r]:b.registrations){auto s=site(c);s["interface"]=function(c->getCalledOperand())->getName();s["probe"]=flowJSON(c->getArgOperand(1),r);s["tracepoint_operand"]=operand(c->getArgOperand(0));regs.push_back(std::move(s));}
-      for(auto *f:b.targets)targets.push_back(json::Object{{"function",f->getName()},{"btf_prototype",prototype(f)},{"ir_prototype_matches",b.tramp && f->getFunctionType()==b.tramp->getFunctionType()},{"definition",!f->isDeclaration()}});
+      for(auto &[c,index]:b.registrations) {
+        auto s=site(c);auto *probe=registrationEffects[index].getAsObject()->getObject("probe");
+        json::Object summary;
+        for(auto field:{"operand","constant","known_functions","allows_null","unknown"})summary[field]=*probe->get(field);
+        s["interface"]=function(c->getCalledOperand())->getName();s["probe"]=std::move(summary);
+        s["registration_effect"]=index;s["tracepoint_operand"]=operand(c->getArgOperand(0));regs.push_back(std::move(s));
+      }
+      for(auto *f:b.targets) {
+        std::set<std::pair<unsigned,unsigned>> seen;unsigned targetProto=prototype(f);
+        targets.push_back(json::Object{{"function",f->getName()},{"btf_prototype",targetProto},
+          {"btf_prototype_matches",b.proto && targetProto && sameType(btf,b.proto,targetProto,seen)},
+          {"ir_prototype_matches",b.tramp && f->getFunctionType()==b.tramp->getFunctionType() &&
+            f->getCallingConv()==b.tramp->getCallingConv()},{"definition",!f->isDeclaration()}});
+      }
       records.push_back(json::Object{{"key",key->getName()},{"btf_variable",b.var},{"definition",key->hasInitializer()},{"definition_sites",std::move(definitions)},{"btf_storage_type",btf.type(b.var)->type},{"trampoline",b.tramp ? b.tramp->getName() : StringRef()},{"ir_prototype",b.tramp ? spelling(b.tramp->getFunctionType()) : ""},{"btf_prototype",b.proto},{"prototype_source",b.protoSource},{"prototype",protoJSON(b.proto)},{"initial",b.initial ? json::Value(flowJSON(b.initial)) : json::Value(nullptr)},{"known_targets",std::move(targets)},{"allows_null",b.null},{"unknown",strings(b.unknown)},{"call_sites",std::move(calls)},{"update_sites",std::move(updates)},{"update_effects",std::move(effects)},{"direct_stores",std::move(stores)},{"tracepoint",b.tracepoint ? b.tracepoint->getName() : StringRef()},{"iterator",b.iterator ? b.iterator->getName() : StringRef()},{"probe_registration_sites",std::move(regs)}});
     }
-    return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"bindings",std::move(records)},{"update_site_count",updateSites.size()},{"unassociated_updates",std::move(unassociated)}};
+    return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"bindings",std::move(records)},
+      {"registration_effects",std::move(registrationEffects)},
+      {"update_site_count",updateSites.size()},{"unassociated_updates",std::move(unassociated)}};
   }
 };
 // BTF ids alone are not a function contract when typedef modifiers differ.

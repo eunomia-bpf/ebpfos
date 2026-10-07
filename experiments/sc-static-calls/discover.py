@@ -49,6 +49,18 @@ def render(data, output, raw):
             'supply registered functions before publication. Linux uses an int-returning '
             'iterator prototype with void-returning probes; incompatible targets are recorded '
             'as such, never treated as typed executable links.', '',
+            'Private caller contexts retain exact object addresses and paired store values. '
+            'Reads from constant descriptor fields follow their initializer; mutable fields '
+            'remain open. Nested BTF records and union members contribute initializer leaves '
+            'at their declared byte offsets. Source fields use nominal record identity '
+            'through nested projections.', '',
+            f"{len(data.get('registration_effects', [])):,} contextual registration/unregistration effects "
+            f"are recorded; {sum(r['destination_closed'] for r in data.get('registration_effects', [])):,} "
+            'have an exact destination. The interfaces include '
+            '`tracepoint_probe_register_prio_may_exist`. Shared `registration_effects` '
+            'records retain complete producing value flows and caller paths; each binding’s '
+            'registration row refers to that record and summarizes its probe candidates. '
+            'An exact destination does not establish a closed effect ledger.', '',
             f"Unassociated update sites: {len(data['unassociated_updates'])}. "
             'These remain a global uncertainty rather than being silently omitted.', '',
             '| Unresolved flow | Bindings |', '| --- | ---: |']

@@ -152,6 +152,67 @@ def main():
         assert effects[key]['probe_registration_sites']
         assert all(s['probe']['known_functions']==[target] for s in effects[key]['probe_registration_sites'])
     print('Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass')
+    for stem in ('constant_effect_fixture','mutable_effect_fixture'):
+        fixture=Path(__file__).with_name(stem+'.c')
+        run(['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',out/(stem+'.bc')])
+        run(['clang','-target','bpf','-O1','-g','-c',fixture,'-o',out/(stem+'.o')])
+        new_env={**env,'EBPFOS_STATIC_CALL_BTF':str(out/(stem+'.o')),
+                 'EBPFOS_STATIC_CALL_OUT':str(out/(stem+'.json'))}
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-discovery,verify',
+             out/(stem+'.bc'),'-disable-output'],env=new_env)
+        report=json.loads((out/(stem+'.json')).read_text())
+        rows={r['key']:r for r in report['bindings']}
+        if stem=='constant_effect_fixture':
+            assert all(r['destination_closed'] and not r['effect_ledger_closed'] for r in report['registration_effects'])
+            assert {r['tracepoint'] for r in report['registration_effects']}=={'red_tracepoint','blue_tracepoint'}
+            for row in rows.values():
+                assert all(r['btf_prototype_matches'] and r['ir_prototype_matches'] for r in row['known_targets'])
+                for site in row['probe_registration_sites']:
+                    shared=report['registration_effects'][site['registration_effect']]
+                    assert shared['probe']['known_functions']==site['probe']['known_functions']
+        else:
+            assert all(not r['destination_closed'] for r in report['registration_effects'])
+        for key,target in [('__SCK__red','red_target'),('__SCK__blue','blue_target')]:
+            if stem=='constant_effect_fixture':
+                assert not rows[key]['unknown']
+                assert {r['function'] for r in rows[key]['known_targets']}=={target}
+                assert rows[key]['probe_registration_sites']
+                assert all(r['probe']['known_functions']==[target] for r in rows[key]['probe_registration_sites'])
+                assert any(r['interface']=='tracepoint_probe_register_prio_may_exist' for r in rows[key]['probe_registration_sites'])
+            else:
+                assert 'dynamic_tracepoint_registration' in rows[key]['unknown']
+        if stem=='constant_effect_fixture':
+            run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-lower,verify',
+                 out/(stem+'.bc'),'-o',out/(stem+'-lowered.bc')],env=new_env)
+            if args.census:
+                new_graph=graph(out/(stem+'-lowered.bc'))
+                assert new_graph['__ebpfos_bound_red']['callees']==['red_target']
+                assert new_graph['__ebpfos_bound_blue']['callees']==['blue_target']
+    print('Constant descriptor projections preserve paired tracepoints/probes; mutable descriptors stay open: pass')
+    fixture=Path(__file__).with_name('paired_field_fixture.c')
+    run(['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',out/'paired.bc'])
+    run(['clang','-target','bpf','-O1','-g','-c',fixture,'-o',out/'paired.o'])
+    paired_env={**env,'EBPFOS_STATIC_CALL_BTF':str(out/'paired.o'),
+                'EBPFOS_STATIC_CALL_OUT':str(out/'paired.json')}
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-discovery,verify',
+         out/'paired.bc','-disable-output'],env=paired_env)
+    rows={r['key']:r for r in json.loads((out/'paired.json').read_text())['bindings']}
+    for key,expected in [('__SCK__red',{'red_target','red_stored'}),('__SCK__blue',{'blue_target','blue_stored'})]:
+        assert {r['function'] for r in rows[key]['known_targets']}==expected
+        assert 'mutable_memory' in rows[key]['unknown']
+        assert len(rows[key]['update_effects'])==1
+    print('Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass')
+    fixture=Path(__file__).with_name('subobject_fixture.c')
+    run(['clang','-O1','-g','-emit-llvm','-c',fixture,'-o',out/'subobjects.bc'])
+    run(['clang','-target','bpf','-O1','-g','-c',fixture,'-o',out/'subobjects.o'])
+    sub_env={**env,'EBPFOS_STATIC_CALL_BTF':str(out/'subobjects.o'),
+             'EBPFOS_STATIC_CALL_OUT':str(out/'subobjects.json')}
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-static-call-discovery,verify',
+         out/'subobjects.bc','-disable-output'],env=sub_env)
+    row=json.loads((out/'subobjects.json').read_text())['bindings'][0]
+    assert {r['function'] for r in row['known_targets']}=={'first_target','second_target','stored_target'}
+    assert 'mutable_memory' in row['unknown']
+    print('Nested record/union initializer leaves and nested source stores retained: pass')
 
 if __name__ == '__main__':
     main()
