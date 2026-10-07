@@ -32,6 +32,9 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
 - [INLINE-OWNERS.md](INLINE-OWNERS.md): original-IR source scopes and known
   containing functions, with nested attribution and missing-location counts;
   a partial switching obligation set, not runtime call frequency or quiescence.
+- [WAIT-CONTINUATIONS.md](WAIT-CONTINUATIONS.md): selected scheduling calls,
+  local SSA liveness and separate alloca observations in the candidate
+  envelopes; no restart lowering, memory-liveness or drain certificate.
 
 ## Tools
 

@@ -241,6 +241,20 @@ operation identifier is assigned once by the test/input source, not by a
 per-call switchability counter. An operation with an unrepresentable stack,
 lock state or irreversible partial effect must finish before switching.
 
+The [canonical scheduling-call census](../../experiments/m2-busybox-set/WAIT-CONTINUATIONS.md)
+records 200 selected direct-call sites in 183 original IR functions, with
+1,423 syntactically live-across SSA occurrences (1,128 pointers). The pipe
+envelope contains 54 sites; `anon_pipe_read`/`anon_pipe_write` retain 20/26
+local SSA values, including 17/23 pointers, at their scheduling calls.
+Partial labels include iterator, wait-registration and already-completed
+progress state. The read-only LLVM pass handles PHI predecessor edges and
+loop definitions, excludes future call results and records dominating
+allocas separately. It does not establish memory liveness, stack escape,
+sleep permission, a continuation ABI, a supported restart boundary or a
+complete drain set. Unknown indirect/transitive suspension and callers parked
+above the observed frames remain obligations. No restart lowering, admission
+or concurrent switching execution is inferred from this inventory.
+
 ## Abstract-state-preserving migration and one layout version
 
 For an admitted migration `mu`, establish

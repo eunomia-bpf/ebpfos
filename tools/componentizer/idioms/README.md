@@ -1,5 +1,21 @@
 # Kernel idiom and closure census
 
+## Scheduling-call SSA liveness
+
+`wait_liveness.cpp` is the read-only LLVM18 module pass
+`ebpfos-wait-liveness`; set `EBPFOS_WAIT_LIVENESS_OUT` to its JSON output.
+It records syntactic local SSA values live across sixteen selected declared
+scheduling APIs, with PHI uses on predecessor edges and loop-definition kills.
+Call results are future state, recorded separately from pre-call live values.
+Dominating allocas and partial debug names are observations, not memory
+liveness or relocatable handles. Cleared debug locations are ignored.
+Constants/globals, unknown indirect/transitive waits and opaque assembly are
+outside this caller-local inventory. No code, permission, restart ABI,
+quiescence certificate or admission is produced. The report/orchestrator and
+thirteen controls are `experiments/m2-busybox-set/wait_liveness.py` and
+`test_wait_liveness.py`; see
+[WAIT-CONTINUATIONS.md](../../../experiments/m2-busybox-set/WAIT-CONTINUATIONS.md).
+
 ## Known inline owners
 
 `inline_owners.cpp` is a read-only LLVM18 module pass. It records every level
