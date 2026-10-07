@@ -321,6 +321,10 @@ BULKHEAD isolates native Linux modules using PKS, a runtime monitor and switch
 gates; memory protection/ownership transfer operates at page granularity,
 generally 4 KiB, with policy-defined interface checks
 ([NDSS 2025, §§V–VI](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
+HAKC combines ARM pointer authentication and memory tagging with annotated
+compartment/clique policies and compiler-inserted runtime checks. Tagged regions
+are at least **16 bytes**, finer than pages but not arbitrary field boundaries
+([NDSS 2022, §§II-A, III–V](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)).
 The delta is **automatically derived, fixed original-source-function field
 contracts enforced by stock static admission** across implementation closures.
 Static restriction, inferred permissions and field granularity individually exist.
@@ -346,12 +350,20 @@ compartmentalized on Linux 6.1/Core i7-12700H; those benchmarks traversed
 ([NDSS 2025, §VII-B, Table V](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
 Low-cost compartment isolation is already demonstrated. These different scopes
 provide no eBPFOS cost prediction or per-function field-enforcement result.
+HAKC's single-compartment IPv6 experiment reported a worst-case **20% reduction
+in requests/sec and transfer rate**. Its Raspberry Pi 4/Linux 5.10.24 performance
+tests used instruction analogs; functionality used emulation, so these are not
+measurements with real PAC/MTE enforcement
+([NDSS 2022, §VI-A–B, Figure 7](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)).
 
 **Demonstration.** Keep an original pipe function's contract fixed; change a store
 to a neighboring valid field in the same object/component and through an alias.
 Require actual stock rejection; out-of-bounds rejection or compiler refusal is
 insufficient. Keep the unauthorized field within the same physical page and
 allocation, so the test distinguishes function/field rights from page ownership.
+Where the source layout permits, also select fields within one aligned 16-byte
+region to distinguish field authority from memory-tag ownership without padding
+or separate allocations.
 Admit valid delegated writes that the caller cannot perform directly;
 repeat with/without inlining and after regrouping/replacement. Test same-type
 object substitution and retained aliases if object-specific rights are claimed.
