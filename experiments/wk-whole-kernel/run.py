@@ -372,7 +372,7 @@ def classify(text):
         ('arg#|argument|prototype|return type|btf.*func', 'btf_prototype'),
         ('unreleased|reference|ref_obj', 'ownership'), ('lock', 'lock_state'),
         ('subprog|call stack|call depth|recursive', 'call_structure'),
-        ('extern|reloc|resolve', 'unresolved_symbol'), ('BTF', 'btf_metadata'),
+        ('extern|relo|resolve|undefined symbol', 'unresolved_symbol'), ('BTF', 'btf_metadata'),
         ('stack', 'stack'), ('invalid.*insn|unknown opcode', 'instruction'),
     ]:
         if re.search(pattern, text, re.I): return category
@@ -385,8 +385,11 @@ def verifier_failure(text):
     pattern = re.compile(r"invalid mem access|invalid access to|type=.*expected=|invalid bpf_context|"
         r"not allowed|unsupported|unreleased reference|infinite loop|back-edge|"
         r"too (?:many|large)|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
-        r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid", re.I)
+        r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
+        r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
+        r"invalid|cannot", re.I)
     for n, line in enumerate(lines):
+        if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue
         if pattern.search(line) and not re.match(r'^\s*\d+:', line):
             preceding = '\n'.join(lines[:n])
             insns = re.findall(r'^\s*(\d+): \([0-9a-f]+\)', preceding, re.M)
@@ -475,7 +478,8 @@ def run_once(args):
     final = [r for r in rows.values() if r['function'] in original_names]
     packed(run/'per-function.jsonl.gz', ''.join(json.dumps(r, sort_keys=True)+'\n' for r in sorted(final, key=lambda r:r['id'])).encode())
     from report import publish
-    publish(run, final, inventory, args.limit)
+    auxiliary = [r for r in rows.values() if r['function'] not in original_names]
+    publish(run, final, inventory, args.limit, auxiliary)
     if not args.limit and (args.watch or args.publish): publish_status(run)
     print(f'complete {run}', flush=True)
     shutil.rmtree(build)

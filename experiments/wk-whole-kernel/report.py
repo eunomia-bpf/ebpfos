@@ -11,6 +11,52 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
+def refresh_failure_diagnostics(run, rows):
+    """Reparse saved load logs so a report never keeps an older parser's error."""
+    from run import classify, verifier_failure
+    by_id = {int(row['id']): row for row in rows if not row['admitted']}
+    for path in sorted((run/'kvm').glob('*.tar.gz')):
+        with tarfile.open(path) as archive:
+            logs = defaultdict(dict)
+            for member in archive:
+                name = member.name.removeprefix('./')
+                if not member.isfile() or '.' not in name: continue
+                number, kind = name.rsplit('.', 1)
+                if not number.isdigit() or kind not in {'verifier', 'libbpf'}: continue
+                index = int(number)
+                if index in by_id:
+                    logs[index][kind] = archive.extractfile(member).read().decode(errors='replace')
+            for index, saved in logs.items():
+                failure, instruction = verifier_failure(saved.get('verifier', '') or saved.get('libbpf', ''))
+                by_id[index].update(verifier_message=failure, verifier_instruction=instruction,
+                                    verifier_class=classify(failure))
+
+
+def recover_auxiliary(run, rows, inventory):
+    """Read auxiliary verdicts from raw outputs of the original runner format."""
+    original = {r['function'] for r in rows}
+    auxiliary = {}
+    for record in inventory:
+        if record['function'] in original: continue
+        index = int(record['id']); path = run/'rows'/f'{index}.json.gz'
+        if not path.exists(): continue
+        with gzip.open(path, 'rt') as stream: row = json.load(stream)
+        row.update(admitted=False, verification='not_loaded' if row['compiled'] else 'not_compiled')
+        auxiliary[index] = row
+    for path in sorted((run/'kvm').glob('*.tar.gz')):
+        with tarfile.open(path) as archive:
+            for member in archive:
+                name = member.name.removeprefix('./')
+                if not member.isfile() or not name.endswith('.json'): continue
+                index = int(name.removesuffix('.json'))
+                if index not in auxiliary: continue
+                measured = json.load(archive.extractfile(member)); row = auxiliary[index]
+                row.update(measured)
+                row['admitted'] = measured['rc'] == 0 and measured['global_functions'] > 1
+                row['verification'] = 'admitted' if row['admitted'] else 'load_rejected'
+    return list(auxiliary.values())
+
+
 def idioms():
     archive = ROOT/'results/m2-closure-census-20261006.tar.gz'
     with tarfile.open(archive) as stream:
@@ -56,9 +102,11 @@ def owner(cause, candidates):
     return 'V'
 
 
-def publish(run, rows, inventory, limit):
+def publish(run, rows, inventory, limit, auxiliary=()):
     candidates = idioms(); graph = {r['function']: r for r in inventory}
-    complete = complete_functions(rows, graph)
+    if not auxiliary: auxiliary = recover_auxiliary(run, rows, inventory)
+    refresh_failure_diagnostics(run, [*rows, *auxiliary])
+    complete = complete_functions([*rows, *auxiliary], graph) & {r['function'] for r in rows}
     groups = defaultdict(list)
     for row in rows:
         row['idiom_candidates'] = list(candidates.get(row['function'], ()))
@@ -70,8 +118,13 @@ def publish(run, rows, inventory, limit):
         admitted=sum(r['admitted'] for r in rows), closure_complete=len(complete),
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters,
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
+    summary['auxiliary'] = dict(measured=len(auxiliary), compiled=sum(r['compiled'] for r in auxiliary),
+                               admitted=sum(r['admitted'] for r in auxiliary))
+    with gzip.open(run/'auxiliary-functions.jsonl.gz', 'wt') as stream:
+        for row in sorted(auxiliary, key=lambda r:r['id']): stream.write(json.dumps(row, sort_keys=True)+'\n')
     previous = []
     for p in sorted((ROOT/'results').glob('wk-*/summary.json.gz')):
+        if p.parent.name >= run.name: continue
         with gzip.open(p, 'rt') as stream: old = json.load(stream)
         if not old['diagnostic']: previous.append(old)
     if previous and not limit:
@@ -98,7 +151,8 @@ def publish(run, rows, inventory, limit):
         header += f'| {label} | {c["functions"]} | {c["owner"]} | '+', '.join('`'+n+'`' for n in c['examples'])+' |\n'
     header += (f'\nU effects; V types; P assembly; SC call bindings. Candidates are M2 observations, not diagnosed proofs. '
         f'Closure-complete is the conjunction of current batch admissions over the recorded call graph; '
-        f'unavailable bodies and open indirect edges block it. Raw: `{summary["raw"]}/per-function.jsonl.gz`, '
+        f'unavailable bodies and open indirect edges block it. Auxiliary assembly/dispatch bodies are measured separately '
+        f'and included in the conjunction. Raw: `{summary["raw"]}/per-function.jsonl.gz`, '
         'compressed compiler logs, objects and KVM verifier logs.\n\n'
         'Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores; reruns after compiler changes).\n')
     destination = run/'STATUS.md.gz' if limit else HERE/'STATUS.md'

@@ -52,6 +52,8 @@ Instruction count is null if codegen failed. `load_instructions` includes the
 test entry and linked helpers. Closure-complete is a fixed point over current
 admissions with every external or unresolved indirect edge blocking it;
 historical fixture admissions are not mixed in.
+`auxiliary-functions.jsonl.gz` supplies measured assembly and compiler-generated
+dependencies for that fixed point; these rows never enlarge the denominator.
 
 `--watch` commits and pushes each completed one-page report with its explicit
 pathspec, then reruns if compiler sources or

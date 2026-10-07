@@ -5,14 +5,39 @@ import gzip
 import json
 from pathlib import Path
 import subprocess
+import io
+import tarfile
 import tempfile
 import unittest
-from report import complete_functions
+from report import complete_functions, recover_auxiliary, refresh_failure_diagnostics
 from run import verifier_failure, classify
 import run
 
 
 class Results(unittest.TestCase):
+    def test_auxiliary_callee_is_in_the_conjunction(self):
+        graph = {'source':dict(id='0', function='source',callees='generated',indirect='0'),
+                 'generated':dict(id='1',function='generated',callees='',indirect='0')}
+        original = [dict(function='source',admitted=True)]
+        self.assertEqual(complete_functions(original,graph),set())
+        with tempfile.TemporaryDirectory(prefix='wk-aux-') as tmp:
+            tmp = Path(tmp); (tmp/'rows').mkdir(); (tmp/'kvm').mkdir()
+            with gzip.open(tmp/'rows/1.json.gz','wt') as stream:
+                json.dump(dict(id=1,function='generated',compiled=True,admitted=False),stream)
+            with tarfile.open(tmp/'kvm/0.tar.gz','w:gz') as archive:
+                data = json.dumps(dict(rc=0,global_functions=2,stage='load')).encode()
+                entry = tarfile.TarInfo('./1.json'); entry.size=len(data)
+                archive.addfile(entry,io.BytesIO(data))
+                data = b"libbpf: bad relo against undefined symbol 'callee'\nlibbpf: failed to load object\n"
+                entry = tarfile.TarInfo('./0.libbpf'); entry.size=len(data)
+                archive.addfile(entry,io.BytesIO(data))
+            aux = recover_auxiliary(tmp,original,list(graph.values()))
+            self.assertEqual(complete_functions(original+aux,graph)&{'source'},{'source'})
+            failed = [dict(id=0,admitted=False,verifier_message='failed to load object')]
+            refresh_failure_diagnostics(tmp,failed)
+            self.assertEqual(failed[0]['verifier_class'],'unresolved_symbol')
+            self.assertIn("undefined symbol 'callee'",failed[0]['verifier_message'])
+
     def test_cycles_external_edges_and_indirect(self):
         graph = {n: dict(callees=c, indirect=i) for n,c,i in [
             ('leaf','',0), ('a','b,leaf',0), ('b','a',0), ('missing','outside',0),
@@ -28,6 +53,10 @@ class Results(unittest.TestCase):
         self.assertEqual(instruction, 8)
         self.assertEqual(classify(failure), 'pointer_provenance')
         self.assertEqual(verifier_failure('R1 type=scalar expected=fp\n')[0], 'R1 type=scalar expected=fp')
+        raw = "libbpf: elf: skipping unrecognized section\nlibbpf: bad relo against undefined symbol 'callee'\nlibbpf: failed to load object\n"
+        failure, _ = verifier_failure(raw)
+        self.assertIn("undefined symbol 'callee'", failure)
+        self.assertEqual(classify(failure),'unresolved_symbol')
 
 
 def extraction(tool):
