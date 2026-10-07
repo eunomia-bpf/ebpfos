@@ -3,10 +3,14 @@
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | Whole-inventory MC batch, with an in-memory WK pass | WK pending; all 120 rows processed, initially 11 IR definitions | 12 existing MC host diagnostics plus batch binding/overlay diagnostic pass; no new opcode semantics |
+| All 14 emitted definitions through WK’s compiler and canonical stock loader | 2 individual admissions (`__fentry__`, `nop_func`); 12 compiled; full-image headline pending | Canonical KVM load batch; no opcode changes or new differential test |
 | Tail-transfer prototype worklist and identical ELF-extent ABI propagation | WK pending; 11→14 IR definitions (`memcpy_orig`, `memcpy`, `__pi_memcpy` added) | Full batch output feeds the copy-family test: 1,024 separate native/eBPF KVM pairs, zero differences; full buffers, guards and returns |
 
 Current output: **14 lifted, 47 weak C-body alias obligations, 59 unavailable**.
-Remaining failures: exception recovery 24; ABI 19; stack addressing 4;
+WK load/codegen failures: missing pointer BTF types 9; BPF stack limit 2;
+unresolved load-entry relocation 1. Raw diagnostics retain every failure.
+
+Remaining lift failures: exception recovery 24; ABI 19; stack addressing 4;
 typed data relocations 4; call ABI 2; direction flag 2; external branches 2;
 opcodes 2. Aliases to `sys_ni_syscall` require prototype-compatible linking;
 `__SCT__*` is excluded. Failed bodies remain declarations, with raw diagnostics.
@@ -27,7 +31,8 @@ No private closure measurement is used as a WK headline.
 
 Raw: `results/p-asm-batch-20261007.tar.gz` (baseline),
 `results/p-asm-abi-batch-20261007.tar.gz` (14-body IR, full report, commands,
-CLI/pass agreement, host diagnostics), and
+CLI/pass agreement, host diagnostics),
+`results/p-asm-wk-admission-20261007.tar.gz` (all 14 WK compiler/load results), and
 `results/p-asm-copy-family-20261007.tar.gz` (differential output and verifier logs).
 
 Rerun: `python3 experiments/p-asm-files/run-batch.py --out results/p-asm-batch-RUN --check-pass`.
