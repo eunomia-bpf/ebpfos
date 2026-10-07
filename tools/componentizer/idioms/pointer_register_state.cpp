@@ -33,7 +33,7 @@ struct PointerGraph {
   bool check(Value *value) {
     if (!value->getType()->isIntegerTy(width)) return false;
     if (!seen.insert(value).second) return true;
-    if (auto *conversion = dyn_cast<PtrToIntInst>(value)) {
+    if (auto *conversion = dyn_cast<PtrToIntOperator>(value)) {
       auto *type = cast<PointerType>(conversion->getPointerOperand()->getType());
       if (type->getAddressSpace() != addressSpace || layout.isNonIntegralPointerType(type)) return false;
       rooted = true; return true;
@@ -57,7 +57,7 @@ struct PointerGraph {
   }
   Value *emit(Value *value) {
     if (auto found = pointers.find(value); found != pointers.end()) return found->second;
-    if (auto *cast = dyn_cast<PtrToIntInst>(value)) return cast->getPointerOperand();
+    if (auto *cast = dyn_cast<PtrToIntOperator>(value)) return cast->getPointerOperand();
     auto *inst = cast<Instruction>(value);
     IRBuilder<> builder(inst); builder.SetCurrentDebugLocation(inst->getDebugLoc());
     if (auto *phi = dyn_cast<PHINode>(inst)) {

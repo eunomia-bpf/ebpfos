@@ -765,6 +765,7 @@ public:
       if (!live.count(&instruction)) dead.push_back(&instruction);
     for (auto *instruction:dead) instruction->dropAllReferences();
     for (auto *instruction:dead) instruction->eraseFromParent();
+    if (!vectors.validateAlignments(error)) return fail(error);
     for (auto &block:function) for (auto &inst:block)
       if (isa<FreezeInst>(inst) && !inst.use_empty())
         return fail(inst.getName().starts_with("undefined.flag")?

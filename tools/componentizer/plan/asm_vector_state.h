@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include <functional>
+#include "llvm/IR/ValueHandle.h"
 
 namespace asm_lifter {
 // Scalar dword storage models overlapping XMM/YMM/ZMM registers. Legacy SSE
@@ -12,6 +13,8 @@ class VectorState {
   Function &function;
   ObjectDecoder &decoder;
   std::array<std::array<AllocaInst *,16>,32> slots{};
+  struct AlignmentRequest { WeakTrackingVH load; Align required; };
+  SmallVector<AlignmentRequest> alignmentRequests;
   struct Register {unsigned index,lanes;};
   std::optional<Register> reg(unsigned number) {
     StringRef name=decoder.registers->getName(number);unsigned lanes=0,index;
@@ -48,7 +51,9 @@ class VectorState {
     SmallVector<Value *,16> result;
     for (unsigned i=0;i<count;++i) {
       auto *pointer=builder.CreateGEP(builder.getInt8Ty(),builder.CreateIntToPtr(address,builder.getPtrTy()),builder.getInt64(i*4));
-      result.push_back(builder.CreateAlignedLoad(builder.getInt32Ty(),pointer,commonAlignment(alignment,i*4)));
+      auto *value=builder.CreateAlignedLoad(builder.getInt32Ty(),pointer,Align(1));
+      if (alignment>Align(1)) alignmentRequests.push_back({value,commonAlignment(alignment,i*4)});
+      result.push_back(value);
     }
     return result;
   }
@@ -61,6 +66,20 @@ public:
     builder(builder),function(function),decoder(decoder) {}
   void allocas(SmallVectorImpl<AllocaInst *> &out) {
     for (auto &parts:slots) for (auto *part:parts) if (part) out.push_back(part);
+  }
+  bool validateAlignments(std::string &error) {
+    // Register spills hide pointer facts until promotion. Every load starts
+    // with alignment one; prove all requirements before attaching alignment.
+    for (const auto &request:alignmentRequests) {
+      auto *load=dyn_cast_or_null<LoadInst>(static_cast<Value *>(request.load));
+      if (!load) continue; // LLVM removed a dead load.
+      if (getKnownAlignment(load->getPointerOperand(),function.getParent()->getDataLayout())<request.required) {
+        error="aligned vector load requires a typed alignment fact";return false;
+      }
+    }
+    for (const auto &request:alignmentRequests)
+      if (auto *load=dyn_cast_or_null<LoadInst>(static_cast<Value *>(request.load))) load->setAlignment(request.required);
+    return true;
   }
   void clobberCABI() {
     // SysV C gives no preserved SIMD registers. Initialize every lane at
@@ -97,9 +116,6 @@ public:
       Align alignment(1);
       if (opcode=="VMOVDQArm" || opcode=="VMOVDQAYrm") {
         alignment=Align(r->lanes*4);
-        if (getKnownAlignment(pointer,function.getParent()->getDataLayout())<alignment) {
-          error="aligned vector load requires a typed alignment fact";return -1;
-        }
       }
       SmallVector<Value *,16> words;
       if (opcode=="VPMOVZXBDYrm") {
@@ -200,10 +216,6 @@ public:
       Value *base=address(1);if (!base) return fail();
       Align alignment(1);
       if (opcode=="MOVDQArm") {
-        auto *pointer=builder.CreateIntToPtr(base,builder.getPtrTy());
-        if (getKnownAlignment(pointer,function.getParent()->getDataLayout())<Align(16)) {
-          error="aligned vector load requires a typed alignment fact";return -1;
-        }
         alignment=Align(16);
       }
       auto words=load(base,opcode=="MOVDI2PDIrm"?1:4,alignment);
@@ -225,17 +237,84 @@ public:
         builder.CreateAlignedStore(words[i],builder.CreateGEP(builder.getInt8Ty(),builder.CreateIntToPtr(base,builder.getPtrTy()),builder.getInt64(i*4)),Align(1));
       return 1;
     }
+    if (opcode=="SHA256MSG1rr" || opcode=="SHA256MSG2rr" || opcode=="SHA256RNDS2rr") {
+      if (inst.getNumOperands()!=3) return fail();
+      auto left=read(inst.getOperand(1).getReg()),right=read(inst.getOperand(2).getReg());
+      if (left.size()!=4 || right.size()!=4) return fail();
+      auto rotate=[&](Value *word,unsigned count) {
+        return builder.CreateOr(builder.CreateLShr(word,count),builder.CreateShl(word,32-count));
+      };
+      auto sigma=[&](Value *word,unsigned a,unsigned b,unsigned c,bool shift) {
+        return builder.CreateXor(builder.CreateXor(rotate(word,a),rotate(word,b)),
+            shift?builder.CreateLShr(word,c):rotate(word,c));
+      };
+      SmallVector<Value *,16> result;
+      if (opcode=="SHA256MSG1rr") {
+        for (unsigned i=0;i<4;++i)
+          result.push_back(builder.CreateAdd(left[i],sigma(i<3?left[i+1]:right[0],7,18,3,true)));
+      } else if (opcode=="SHA256MSG2rr") {
+        for (unsigned i=0;i<4;++i)
+          result.push_back(builder.CreateAdd(left[i],sigma(i<2?right[i+2]:result[i-2],17,19,10,true)));
+      } else {
+        // SHA256RNDS2 implicitly reads the low two dwords of XMM0. The
+        // result is A,B,E,F after two rounds, packed from high to low lanes.
+        unsigned xmm0=0;
+        for (unsigned r=1;r<decoder.registers->getNumRegs();++r)
+          if (StringRef(decoder.registers->getName(r))=="XMM0") {xmm0=r;break;}
+        auto message=read(xmm0);if (message.size()!=4) return fail();
+        Value *a=right[3],*b=right[2],*c=left[3],*d=left[2];
+        Value *e=right[1],*f=right[0],*g=left[1],*h=left[0];
+        for (unsigned round=0;round<2;++round) {
+          Value *choice=builder.CreateXor(builder.CreateAnd(e,f),builder.CreateAnd(builder.CreateNot(e),g));
+          Value *majority=builder.CreateXor(builder.CreateXor(builder.CreateAnd(a,b),builder.CreateAnd(a,c)),builder.CreateAnd(b,c));
+          Value *first=builder.CreateAdd(builder.CreateAdd(h,sigma(e,6,11,25,false)),
+              builder.CreateAdd(choice,message[round]));
+          Value *second=builder.CreateAdd(sigma(a,2,13,22,false),majority);
+          h=g;g=f;f=e;e=builder.CreateAdd(d,first);
+          d=c;c=b;b=a;a=builder.CreateAdd(first,second);
+        }
+        result={f,e,b,a};
+      }
+      return finish(result);
+    }
+    if (opcode=="PALIGNRrri") {
+      if (inst.getNumOperands()!=4 || !inst.getOperand(3).isImm()) return fail();
+      auto left=read(inst.getOperand(1).getReg()),right=read(inst.getOperand(2).getReg());
+      if (left.size()!=4 || right.size()!=4) return fail();
+      unsigned shift=inst.getOperand(3).getImm()&255;
+      SmallVector<Value *,16> result;
+      for (unsigned lane=0;lane<4;++lane) {
+        Value *word=builder.getInt32(0);
+        for (unsigned byte=0;byte<4;++byte) {
+          unsigned index=shift+lane*4+byte;
+          if (index>=32) continue;
+          Value *source=index<16?right[index/4]:left[(index-16)/4];
+          Value *part=builder.CreateAnd(builder.CreateLShr(source,(index%4)*8),builder.getInt32(255));
+          word=builder.CreateOr(word,builder.CreateShl(part,byte*8));
+        }
+        result.push_back(word);
+      }
+      return finish(result);
+    }
     bool memoryXor=opcode=="PXORrm";
-    bool binary=opcode=="PADDDrr" || opcode=="PADDQrr" || opcode=="PORrr" ||
+    bool memoryBinary=memoryXor || opcode=="PADDDrm";
+    bool binary=opcode=="PADDDrr" || opcode=="PADDDrm" || opcode=="PADDQrr" || opcode=="PORrr" ||
         opcode=="PXORrr" || memoryXor || opcode=="PUNPCKLDQrr" ||
-        opcode=="PUNPCKLQDQrr" || opcode=="PSHUFBrr";
+        opcode=="PUNPCKLQDQrr" || opcode=="PUNPCKHQDQrr" || opcode=="PSHUFBrr";
     bool immediate=opcode=="PSHUFDri" || opcode=="PSLLDri" || opcode=="PSRLDri";
     if (!binary && !immediate) return 0;
-    if (inst.getNumOperands()!=(memoryXor?7U:3U)) return fail();
+    if (inst.getNumOperands()!=(memoryBinary?7U:3U)) return fail();
     auto left=read(inst.getOperand(1).getReg());if (left.size()!=4) return fail();
     SmallVector<Value *,16> right,result;
     if (binary) {
-      if (memoryXor) {Value *base=address(2);if (!base) return fail();right=load(base,4);}
+      if (memoryBinary) {
+        Value *base=address(2);if (!base) return fail();
+        Align alignment(1);
+        if (opcode=="PADDDrm") {
+          alignment=Align(16);
+        }
+        right=load(base,4,alignment);
+      }
       else right=read(inst.getOperand(2).getReg());
       if (right.size()!=4) return fail();
     } else if (!inst.getOperand(2).isImm()) return fail();
@@ -247,6 +326,7 @@ public:
       }
     } else if (opcode=="PUNPCKLDQrr") result={left[0],right[0],left[1],right[1]};
     else if (opcode=="PUNPCKLQDQrr") result={left[0],left[1],right[0],right[1]};
+    else if (opcode=="PUNPCKHQDQrr") result={left[2],left[3],right[2],right[3]};
     else if (opcode=="PSHUFBrr") {
       // Each mask byte independently selects within its 128-bit lane. Bit 7
       // zeros the result; bits 4..6 are ignored. All reads precede writes.
@@ -266,7 +346,7 @@ public:
         result.push_back(word);
       }
     } else for (unsigned i=0;i<4;++i) {
-      if (opcode=="PADDDrr") result.push_back(builder.CreateAdd(left[i],right[i]));
+      if (opcode=="PADDDrr" || opcode=="PADDDrm") result.push_back(builder.CreateAdd(left[i],right[i]));
       else if (opcode=="PORrr") result.push_back(builder.CreateOr(left[i],right[i]));
       else if (opcode=="PXORrr" || memoryXor) result.push_back(builder.CreateXor(left[i],right[i]));
       else {

@@ -6,7 +6,8 @@ integer additions, followed by an `inttoptr` at each memory instruction.
 The stock BPF verifier needs the pointer capability to survive this sequence.
 
 The C++ `ebpfos-pointer-register-state` function pass recovers pointer SSA
-from a complete integer graph. Its seeds are full-width `ptrtoint` instructions;
+from a complete integer graph. Its seeds are full-width `ptrtoint` operations,
+including constant expressions that refer to existing data globals;
 its edges are scalar addition/subtraction, PHIs and selects. Every incoming
 PHI/select arm must belong to the graph, and each graph must reach a seed.
 Pointer-derived arithmetic offsets, mixed pointer/scalar arms, truncated
@@ -24,7 +25,8 @@ their edges, preserving dominance. No alignment, allocation bounds, memory
 effects, execution caps or verifier assumptions are added. Existing integer
 uses retain their original computations.
 
-The host diagnostic compares loaded bytes over 165 forward, backward, repeated
+The host diagnostic compares argument-rooted and global-rooted loaded bytes
+over 165 forward, backward, repeated
 address and empty-loop cases, and checks modular address selection/subtraction
 and excluded forms. These are LLVM diagnostics; assembly execution and stock
 admission require the separately recorded KVM pilots.

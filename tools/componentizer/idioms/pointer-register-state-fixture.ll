@@ -23,6 +23,28 @@ done:
   %result = phi i64 [ 0, %entry ], [ %total, %loop ]
   ret i64 %result
 }
+@global_bytes = global [512 x i8] zeroinitializer, align 8
+define i64 @global_walk(i64 %start, i64 %step, i64 %count) {
+entry:
+  %first = add i64 %start, ptrtoint (ptr @global_bytes to i64)
+  %empty = icmp eq i64 %count, 0
+  br i1 %empty, label %done, label %loop
+loop:
+  %p = phi i64 [ %first, %entry ], [ %next, %loop ]
+  %n = phi i64 [ %count, %entry ], [ %less, %loop ]
+  %sum = phi i64 [ 0, %entry ], [ %total, %loop ]
+  %pointer = inttoptr i64 %p to ptr
+  %byte = load i8, ptr %pointer, align 1
+  %word = zext i8 %byte to i64
+  %total = add i64 %sum, %word
+  %next = add i64 %p, %step
+  %less = sub i64 %n, 1
+  %stop = icmp eq i64 %less, 0
+  br i1 %stop, label %done, label %loop
+done:
+  %result = phi i64 [ 0, %entry ], [ %total, %loop ]
+  ret i64 %result
+}
 define i64 @choose(ptr %a, ptr %b, i1 %condition, i64 %offset) {
 entry:
   %x = ptrtoint ptr %a to i64
