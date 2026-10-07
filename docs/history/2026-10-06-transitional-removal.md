@@ -1665,3 +1665,33 @@ Latest independently committed M2 headline is 40/21,462; the three file-mode
 joins remain pending. Complete-subsystem and switching admissions stay zero;
 all-eBPF boot is untested. Twelve foreign dirty performance recipes remain the
 external cleanup constraint and are not deleted or claimed removed.
+
+
+## Retired descriptor bind/commit code-generation route — 2026-10-07
+
+Inventory before removal:
+
+- `experiments/kfifo-descriptor-binding/generate.py` — Parses textual DWARF with regular expressions and emits per-call descriptor bind/commit C code and asserted pointer mappings; delete this Python code producer.
+- `experiments/kfifo-descriptor-binding/run-kvm.sh` — Calls that producer, restores a frozen loader and rewrites BPF ELF sections after codegen; delete the retired pipeline launcher.
+- `experiments/kfifo-ir-capacity/run.sh` — Feeds C++ extent diagnostics into the retired Python descriptor producer; delete this generator-dependent recipe, retaining the read-only C++ analysis.
+- `experiments/kfifo-ir-capacity/run-variable-esize.sh` — Emits generated bind/commit code through the same Python producer; delete this recipe.
+- `experiments/kfifo-ir-capacity/run-dynamic-kvm.sh` — Runs the producer, restores a frozen loader and rewrites BPF ELF sections; delete this launcher.
+- `experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh` — Replays the producer and frozen source/loader artifacts with post-codegen BPF ELF rewriting; delete this launcher.
+- `experiments/kfifo-ir-capacity/dynamic_probe.bpf.c`: `GENERATED_BINDING` regions — Include and call the Python-generated bind/commit helpers; remove those regions, keeping the independent manual extent fixture.
+- `experiments/kfifo-ir-capacity/dynamic_lifecycle_probe.bpf.c`: `GENERATED_BINDING` regions — Same generated bind/commit consumer; remove it, preserving the manual reference fixture.
+- `experiments/kfifo-lifecycle/persistent_probe.bpf.c`: `GENERATED_BINDING` regions — Same generated bind/commit consumer; remove it, preserving manual reference fixture variants.
+- `experiments/kfifo-descriptor-binding/README.md` — Advertises the retired producer and launcher; archive unchanged and leave a historical pointer.
+
+Already modified by another lane and preserved under the shared-checkout rule:
+
+- `experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh` — Still calls the retired descriptor producer, restores a frozen loader and rewrites BPF ELF sections; its foreign uncommitted edits prevent removal now.
+- `experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c`: `GENERATED_BINDING` regions — Still consume the retired generated header; foreign uncommitted edits prevent changing these regions now.
+
+The associated foreign-edited `variable_esize_runner.c` is also untouched.
+Keep the read-only C++ `experiments/kfifo-ir-capacity/extract.cpp`, exact source
+fixture instructions in the manual modes, the current C++ LLVM/libbpf
+migration pass, lifter, idiom passes, component linking and eBPF-to-eBPF
+runtime algorithms, epochs/migration/rollback and KOperations. An extent report
+is a source fact, not pointer ownership, verifier permission or an admission.
+No producer is replaced with another script or a native binding. The twelve
+foreign dirty performance recipes remain the other cleanup constraint.
