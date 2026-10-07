@@ -1926,11 +1926,30 @@ without the component being replaced. Finish/abort transactions and preserve epo
 view tables, ledger, objects and code references. Resolve allocator/scheduler dependencies
 without a permanent native updater. Preserve stock semantics; code admission does not establish
 correctness of a replacement verifier/JIT, which cannot certify its own correctness.
+Separate maintenance that preserves the admission contract from a safety fix that
+invalidates an earlier admission or code-generation assumption. Linux 6.12's load
+path calls `bpf_check` before selecting the execution runtime; runtime selection
+can retain an already assigned `bpf_func`, and execution dispatches through that
+stored function pointer
+([load path](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/syscall.c),
+[runtime selection](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/core.c),
+[execution path](https://github.com/torvalds/linux/blob/v6.12/include/linux/filter.h)).
+The inference for eBPFOS is that replacing admission/JIT code does not retroactively
+re-admit resident closures or regenerate their native images. A remediation claim
+needs fresh preparation through the corrected stock pipeline, coordinated replacement
+of affected callers/objects/callbacks and retirement of affected old execution.
+Identify the assumed-safe handoff and runtime dependencies: admitting an updater with
+a faulty checker supplies no independent justification of that updater. If an affected
+closure cannot be safely drained or replaced, report the limit on service continuity.
+Replacing code also cannot undo state corruption or delivered I/O preceding the fix.
 
 **Benefit.** Maintain the maintenance machinery without losing applications. Theseus's
 joint update took **65.6 ms total**, including loading/relocation/state transfer/cleanup;
 this is not downtime or an eBPFOS verifier/JIT estimate
 ([OSDI 2020, Figure 2(c)](https://www.usenix.org/system/files/osdi20-boos.pdf)).
+Neither that measurement nor §12's JIT-bug counts estimate time to find, reprepare
+and retire all affected resident closures. Report future-admission cutover separately
+from completion of resident-code remediation.
 
 **Demonstration.** First replace an admitted layout-compatible runtime bookkeeping function,
 then switch pipes with retained objects/waits; fail preparation and confirm old updates
@@ -1938,6 +1957,15 @@ still work. Later replace the complete runtime under BusyBox and perform another
 subsystem update. Verifier/JIT replacement needs its own complete closure and correctness
 argument. Report transactions, pause, progress and retired references; host-driver changes
 are not this result.
+For a later safety-maintenance experiment, use an actual upstream verifier/JIT change
+and its regression cases under the corresponding compiled stock revisions. Record new
+admission/rejection separately from resident-image replacement; a newly rejected case
+does not demonstrate remediation of old code. Retain safe live pipe objects, waits and
+callback bindings through the machinery update, then reprepare and replace the affected
+service closure. Measure remaining old holders, admission/JIT preparation, application
+progress and final retirement. A working subsequent pipe switch establishes updater
+availability; claiming repair of a safety defect additionally needs evidence that every
+affected reachable image was replaced and that surviving state satisfies the contract.
 
 ## Recommended paper story and evidence
 
