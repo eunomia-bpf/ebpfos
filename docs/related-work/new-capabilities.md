@@ -532,6 +532,17 @@ failed acquisitions. Concurrent resource use still requires caller synchronizati
 ([kernel documentation, 2007 draft; accessed 2026, §§2–4](https://docs.kernel.org/driver-api/driver-model/devres.html)).
 Automatic persistent-resource cleanup in Linux is therefore also a precedent;
 its device lifetime differs from the proposed compiled code-version lifetime.
+Linux BPF links already give supported attachments reference-counted ownership:
+final release invokes the link-specific cleanup and drops its program reference.
+`BPF_LINK_UPDATE` delegates replacement to supported link operations
+([Linux v6.12 source, 2024, `bpf_link_free` and `link_update`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/syscall.c)).
+Cgroup links replace their attached program without detaching/recreating the link
+([Linux v6.12 source, 2024, `cgroup_bpf_replace`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/cgroup.c)).
+Pins retain references independently of a loader's file descriptors
+([Linux v6.12 source, 2024, `bpf_any_get`/`bpf_mklink`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/inode.c)).
+Thus scoped attachment cleanup and replacement are already available within BPF;
+these APIs do not discover every Linux registration or jointly migrate a
+subsystem's shared types and affected callers.
 Linux already supplies asynchronous drain primitives. `cancel_work_sync()`
 requires absence of racing enqueues for its post-return guarantee;
 `disable_work_sync()` also prevents queueing while disabled
@@ -594,6 +605,10 @@ abort. Require no retired callback after release and preserved pending work afte
 handoff. Compare source cleanup with generated version cleanup under the same
 race; the result must demonstrate automatic lifetime handling, not invention of
 Linux's existing drain primitive.
+Use a separate native Linux BPF-link attach/update/final-release run as a scoped
+lifetime control. Report retained pins/references separately from retired effects;
+loader exit alone is not evidence of complete teardown. The eBPFOS test must
+cover the subsystem's discovered effects, not only a supported hook attachment.
 
 ## 4. Static least write privilege per function
 
@@ -1384,7 +1399,7 @@ Use the following comparisons to decide which claims the first result supports:
 |---|---|---|
 | Stateful Linux-version upgrade | Separate native runs of each source revision; admitted eBPF revisions with and without a switch | Preserved live state/operation progress and measured switch cost; the new revision's own speedup is separate |
 | Application specialization | Matched generic and specialized admitted closures; constant-only tuning and pooled-profile PGO controls; native same-source workload; code-only and layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
-| Complete effect teardown | Matched steady-state registration workload and repeated replacement/removal with live subscriptions | Correct retained subscriptions, drained retired registrations, and cleanup cost |
+| Complete effect teardown | Matched registration workload and repeated replacement/removal with live subscriptions; separate native BPF-link lifetime control | Correct retained subscriptions, drained retired registrations, cleanup cost, and coverage beyond a supported attachment |
 
 A generated field reorder alone supports layout migration, not a real
 cross-Linux-version upgrade. Code-only specialization supports that narrower
