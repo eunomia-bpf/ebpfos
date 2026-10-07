@@ -12,6 +12,8 @@ struct answer { int result; unsigned int untouched;
   unsigned int state[16]; unsigned char output[64];
 #elif defined(WRITE_MINMAX_DRIVER)
   unsigned int states[8][7];
+#elif defined(WRITE_TIME_DRIVER)
+  unsigned long values[8];
 #else
   unsigned long values[4];
 #endif
@@ -85,6 +87,8 @@ int main(int argc, char **argv) {
 #elif defined(WRITE_MINMAX_DRIVER)
       for (unsigned int step=0;step<8;++step)
         for (unsigned int i=0;i<7;++i) printf(" %u",answer.states[step][i]);
+#elif defined(WRITE_TIME_DRIVER)
+      for (unsigned int i=0;i<8;++i) printf(" %lu",answer.values[i]);
 #else
       printf(" %lu %lu %lu %lu",
           answer.values[0],answer.values[1],answer.values[2],answer.values[3]);

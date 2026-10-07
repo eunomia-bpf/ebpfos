@@ -335,3 +335,37 @@ error and clears a previously constructed destination. This adds three
 scoped bodies using the existing compiler, not a general pointer-copy or
 ownership lowering.
 [Clone evidence and reproducer](../../experiments/u-imports/CLONE-WRITE-CLOSURES.md).
+
+## Private time outputs: pilot design
+
+`set_normalized_timespec64` and `time64_to_tm` have singleton source closures.
+Their compiler form keeps the complete original bodies and signatures as
+static subprograms checked in their compiled caller's context. The existing
+LLVM MC lifter interprets their inline assembly; the write-contract analysis
+records complete `timespec64` and `tm` fields using the source BTF prototypes.
+No field accessor, native caller or replacement algorithm supplies a write.
+
+The compiled fixture owns unpublished exact-layout outputs. Its integer input
+construction bounds normalization work while including negative seconds,
+negative/subsecond/overflowing nanoseconds, and timezone adjustments across
+day boundaries. Actual allocation bounds and scalar ranges reach the stock
+verifier through the static calls. There is no per-call object copy-in or
+writeback: copying the final fixture output to the answer is measurement only.
+Native Linux source runs separately as the differential oracle, including
+the original assembly and normalization loops. Compare all output bytes,
+padding, unselected-object bytes and guards; do not infer an arbitrary-input
+termination proof, shared-field authority or realtime clock synchronization.
+
+L1 provides no additional primitive for this pilot. The compiler uses the
+existing idiom form, not a per-function lowering or a change to verifier rules.
+Successful admission and execution must be measured before either body counts.
+
+Result: both original source bodies pass fresh canonical stock admission
+and separate four-vCPU native/eBPF guests match all 1,024 cases, zero
+differences. The exact program has both source bodies and the driver in
+loaded BTF (three JIT subprograms, 2,024 bytes); canonical admission analyzes
+1,809 instructions with the unchanged verifier limit. Native normalization
+and calendar-range controls pass, all output/padding bytes match, and guards
+and the unselected object remain unchanged. This adds two scoped bodies, not
+general clock state or arbitrary-input loop coverage.
+[Evidence and reproducer](../../experiments/u-imports/TIME-WRITE-CLOSURES.md).

@@ -26,7 +26,7 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -43,6 +43,7 @@ def main():
     clone = args.pilot == 'clone'
     inodecounts = args.pilot == 'inodecounts'
     filemodes = args.pilot == 'filemodes'
+    timewrites = args.pilot == 'timewrites'
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
@@ -81,6 +82,10 @@ def main():
         functions=('nonseekable_open','stream_open','shmem_file_open')
         types=('inode','file')
         driver=HERE/'file_mode_closure_driver.c'
+    if timewrites:
+        functions=('set_normalized_timespec64','time64_to_tm')
+        types=('timespec64','tm')
+        driver=HERE/'time_write_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -100,9 +105,15 @@ def main():
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'write-contract'])
     command('extract', ['llvm-extract-18', '--recursive',
         *['--func='+function for function in functions], source / 'linked-ir.bc', '-o', build / 'source.bc'])
+    command('build-body-report', ['clang++-18', '-O2',
+        *flags('--cxxflags'), '-std=c++17',
+        ROOT / 'tools/componentizer/idioms/inlined_bodies.cpp',
+        *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader'),
+        '-o', build / 'body-report'])
+    command('source-closure', [build / 'body-report', '--graph', build / 'source.bc'])
     contract_input=build/'source.bc'
     oracle_input=build/'closure.bc'
-    if counters:
+    if counters or timewrites:
         plugin_flags=flags('--cxxflags','--ldflags','--system-libs','--libs','core','passes','mc','mcparser')
         for name,path in (('sections','sections/pass.cpp'),('x86','plan/x86_ir_pass.cpp')):
             command('build-'+name,['clang++-18','-O2','-fPIC','-shared',
@@ -180,6 +191,12 @@ def main():
             (function,'file','f_mode','4') for function in functions}
         assert all(r['argument']=='1' and r['atomic']=='0' and r['volatile']=='0' and
             r['pointer_clear']=='0' and r['pointer_argument']=='-1' for r in writes)
+    elif timewrites:
+        assert {(r['function'],r['field'],r['bytes']) for r in writes if r['type']!='stack'}=={
+            ('set_normalized_timespec64',field,'8') for field in ('tv_sec','tv_nsec')} | {
+            ('time64_to_tm',field,'8' if field=='tm_year' else '4')
+            for field in ('tm_sec','tm_min','tm_hour','tm_mday','tm_mon','tm_year','tm_wday','tm_yday')}
+        assert all(r['atomic']=='0' and r['volatile']=='0' for r in writes)
     elif minmax:
         fields=[r for r in writes if r['type']=='minmax']
         assert {r['function'] for r in fields}==set(functions)
@@ -196,7 +213,7 @@ def main():
         ROOT / 'tools/componentizer/component_link/subprograms.cpp',
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
-    driver_flags=['-DWRITE_HCHACHA_DRIVER'] if hchacha else []
+    driver_flags=['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites else []
     command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar', *driver_flags,
         '-emit-llvm', '-I', build, '-c', driver,
         '-o', build / 'driver.bc'])
@@ -209,9 +226,11 @@ def main():
         build / 'linked.bc', '-o', build / 'final.bc'])
     command('audit', [build / 'write-contract', '--audit-only', '--input',
         build / 'final.bc', '--out', build / 'audit.bc', '--report', run / 'audit.tsv'])
+    command('final-closure', [build / 'body-report', '--graph', build / 'final.bc'])
     command('codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         build / 'final.bc', '-o', build / 'closure.o'])
     command('disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
+    command('undefined-symbols', ['llvm-nm-18', '--undefined-only', build / 'closure.o'])
     command('native-driver', ['clang-18', '-O2', '-g', '-fshort-wchar', '-DNATIVE_ORACLE', *driver_flags,
         '-I', build, '-c', driver, '-o', build / 'oracle-driver.o'])
     command('native-source', ['clang-18', '-O2', '-c', oracle_input,
@@ -219,7 +238,7 @@ def main():
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
     command('loader', ['cc', '-O2', '-static',
-        *(['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else []),
+        *(['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites else []),
         *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])
@@ -238,7 +257,7 @@ def main():
     if args.admission_image:
         path=args.admission_image.resolve()
         identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
-    if counters:
+    if counters or timewrites:
         for relative in ('plan/x86_ir_pass.cpp','plan/asm_lifter.h','sections/pass.cpp'):
             path=ROOT/'tools/componentizer'/relative
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
