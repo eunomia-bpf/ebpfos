@@ -37,6 +37,16 @@ def main():
     assert field['nullable'] and all(t['btf_compatible'] and t['ir_compatible'] for t in field['targets'])
     record = next(r for r in data['fields'] if r['name']=='struct operations.run')
     assert set(record['writers']) == {'store_callback', 'stack_ops_caller'}
+    constructor=next(r for r in data['callback_arguments'] if r['interface']=='store_callback')
+    assert constructor['argument']==0 and constructor['source_argument']==1
+    assert constructor['prototype']['id']==record['prototype']['id']
+    assert set(constructor['value']['known_functions'])=={'target_add','target_xor'}
+    assert all(r['btf_compatible'] for r in constructor['targets'])
+    mapped=discover('mapping_fixture')
+    mapped_constructor=next(r for r in mapped['callback_arguments'] if r['interface']=='constructor')
+    assert mapped_constructor['argument']==0 and mapped_constructor['source_argument']==1
+    assert set(mapped_constructor['value']['known_functions'])=={'add','xor_value'}
+    assert mapped['calls'][0]['closed']
     stack = next(s for s in record['sources'] if s.get('function')=='stack_ops_caller')
     assert stack['value']['known_functions'] == ['target_xor'] and not stack['value']['unknown']
     assert calls['singleton_caller']['closed'] and len(calls['singleton_caller']['targets']) == 1

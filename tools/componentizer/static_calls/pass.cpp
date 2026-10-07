@@ -139,25 +139,32 @@ struct Analysis {
     }
     return 0;
   }
+  int sourceParameter(Argument *arg) {
+    auto *parent=arg->getParent();auto *p=btf.type(prototype(parent));
+    if(!p || !btf_is_func_proto(p))return -1;
+    unsigned parameter=arg->getArgNo();
+    if(btf_vlen(p)!=parent->arg_size()) {
+      // Reduced signatures retain the source parameter's debug value mapping.
+      // Do not use the reduced IR index to index the original BTF contract.
+      std::set<unsigned> sourceParameters;
+      for(auto &i:instructions(parent))if(auto *dbg=dyn_cast<DbgValueInst>(&i))
+        if(dbg->getVariable()->getScope()->getSubprogram()==parent->getSubprogram() &&
+           dbg->getVariable()->getArg() && dbg->getExpression()->getNumElements()==0 &&
+           dbg->getNumVariableLocationOps()==1 && dbg->getVariableLocationOp(0)==arg)
+          sourceParameters.insert(dbg->getVariable()->getArg()-1);
+      if(sourceParameters.size()!=1)return -1;
+      parameter=*sourceParameters.begin();
+    }
+    return parameter<btf_vlen(p) ? int(parameter) : -1;
+  }
   unsigned objectType(Value *v,unsigned depth=0) {
     if(depth>24)return 0;
     v=v->stripPointerCasts();
     if(auto *g=dyn_cast<GlobalVariable>(v)){auto id=variable(g);return id ? btf.strip(btf.type(id)->type) : 0;}
     if(auto *local=dyn_cast<AllocaInst>(v))return storageType(local->getAllocatedType());
     if(auto *a=dyn_cast<Argument>(v)) {auto id=prototype(a->getParent());auto *p=btf.type(id);
-      unsigned parameter=a->getArgNo();
-      if(p && btf_is_func_proto(p) && btf_vlen(p)!=a->getParent()->arg_size()) {
-        // A clone may remove/reorder arguments. Use its actual debug value
-        // mapping to source parameters; never guess from the reduced index.
-        std::set<unsigned> sourceParameters;
-        for(auto &i:instructions(a->getParent()))if(auto *dbg=dyn_cast<DbgValueInst>(&i))
-          if(dbg->getVariable()->getArg() && dbg->getExpression()->getNumElements()==0 &&
-             dbg->getNumVariableLocationOps()==1 && dbg->getVariableLocationOp(0)==a)
-            sourceParameters.insert(dbg->getVariable()->getArg()-1);
-        if(sourceParameters.size()!=1)return 0;
-        parameter=*sourceParameters.begin();
-      }
-      if(p && btf_is_func_proto(p) && parameter<btf_vlen(p)) {
+      int parameter=sourceParameter(a);
+      if(parameter>=0) {
         auto *t=btf.type(btf.strip(btf_params(p)[parameter].type));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}}
     if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1)));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}
     if(auto *call=dyn_cast<CallBase>(v))if(auto *callee=function(call->getCalledOperand())) {

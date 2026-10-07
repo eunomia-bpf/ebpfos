@@ -200,12 +200,16 @@ struct IndirectAnalysis {
           sites.push_back(std::move(s));
         }
         if(auto *callee=function(c->getCalledOperand()))if(auto *p=a.btf.type(a.prototype(callee)))
-          if(btf_is_func_proto(p))for(unsigned index=0;index<c->arg_size() && index<btf_vlen(p);++index)
-            if(codePrototype(btf_params(p)[index].type)) {
+          if(btf_is_func_proto(p))for(unsigned index=0;index<c->arg_size() && index<callee->arg_size();++index) {
+            int parameter=a.sourceParameter(callee->getArg(index));
+            if(parameter>=0)if(unsigned proto=codePrototype(btf_params(p)[parameter].type)) {
               auto r=a.site(c);r["interface"]=callee->getName();r["argument"]=index;
+              r["source_argument"]=parameter;r["prototype"]=a.protoJSON(proto);
               r["value"]=a.flowJSON(c->getArgOperand(index));
+              r["targets"]=targets(proto,a.flow(c->getArgOperand(index)).targets);
               r["effect_ledger_closed"]=false;registrations.push_back(std::move(r));
             }
+          }
       }
     }
     solveFields();
@@ -259,7 +263,8 @@ struct IndirectAnalysis {
       std::set<std::pair<unsigned,unsigned>> seen;
       rows.push_back(json::Object{{"function",f->getName()},{"btf_prototype",a.prototype(f)},
         {"btf_compatible",sameType(a.btf,proto,a.prototype(f),seen)},
-        {"ir_compatible",!call || (f->getFunctionType()==call->getFunctionType() && f->getCallingConv()==call->getCallingConv())},
+        {"ir_compatible",call ? json::Value(f->getFunctionType()==call->getFunctionType() &&
+          f->getCallingConv()==call->getCallingConv()) : json::Value(nullptr)},
         {"body_available",!f->isDeclaration()}});
     }
     return rows;

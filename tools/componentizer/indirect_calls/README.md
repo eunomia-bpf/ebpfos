@@ -32,6 +32,15 @@ at each call; constant conditions choose the corresponding value. Exported
 or address-taken helper inputs remain open. [Source-effect discovery](../../../experiments/sc-static-calls/SOURCE-EFFECTS.md)
 now closes 23 canonical sites, including 19 private parameter calls.
 
+Callback-argument reports record the physical IR argument and its original
+BTF source argument separately, plus the source callback prototype and each
+known target's BTF compatibility. Reduced signatures use debug parameter
+mappings from the defining function; inlined helpers' debug parameters cannot
+rename the surrounding function's arguments. Missing or ambiguous source
+mappings are not guessed. An IR ABI verdict is only reported for an actual
+call site; fields and callback producers without such a call use NULL for
+that diagnostic. These records still do not constitute a closed effect ledger.
+
 Compiler controls:
 
 ```sh

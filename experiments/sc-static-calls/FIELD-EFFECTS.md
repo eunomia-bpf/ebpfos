@@ -57,3 +57,22 @@ run above; cumulative measurement: `measurement-total/measurement.json`.
 Static-call targets, prototypes and unresolved obligations are unchanged
 after correcting indexed field attribution. The corrected static-call
 measurement remains [53 functions leaving unavailable bodies](MEASUREMENT.md).
+
+Callback producer discovery now also maps optimized IR arguments back to
+their original BTF source parameters. Its constructor control has a removed
+object parameter and an inlined helper: the callback's IR argument 0 maps to
+source argument 1 and retains both compatible targets. Debug variables from
+the inlined helper cannot supply the constructor's source parameter number.
+This fixes the previously omitted constructor producer.
+
+In the canonical IR it recovers two additional callback-argument sites
+(1,447 to **1,449**), each at IR argument 6 / BTF source argument 7. Existing
+callback sites are retained. Stored target sets, call target sets, prototype
+compatibility and completeness are unchanged. The report now includes the
+source callback prototype and candidate BTF compatibility; it gives no IR
+ABI verdict for a producer without an actual callback call. The effect-ledger
+completeness flag remains false. Raw:
+`producer-scope-discovery.json`, `producer-scope-comparison.json`,
+`producer-scope-value-comparison.json`, `producer-scope-controls.log` and
+`producer-lower.log` in the compiler run above. This is discovery evidence,
+not a new execution or admission result.

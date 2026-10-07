@@ -12,7 +12,7 @@ Callback field copies form explicit source-effect dependencies. Initializer/stor
 
 Completeness is conservative. Unknown stored operands, parameters, unsupported encodings, cycles and analysis limits stay open. Erased store destinations and memory intrinsics or opaque call effects can clobber callback storage: until their source field/span effects are resolved, all field sets remain open. Direct callback arguments are recorded with their interface and producing value, but this is not a closed registration effect ledger. No observed target is granted permission by this report.
 
-1,557 nominal callback fields, 1,447 direct callback-argument sites, 79,082 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
+1,557 nominal callback fields, 1,449 direct callback-argument sites, 79,009 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
 
 | Open call-set reason | Sites |
 | --- | ---: |
@@ -27,7 +27,7 @@ Completeness is conservative. Unknown stored operands, parameters, unsupported e
 | `unattributed_memory_writes` | 2,263 |
 | `unresolved_value` | 101 |
 
-Full per-site locations, value flows, fields, target compatibility, initializer/store sources, writers and callback arguments: `results/sc-field-effects-20261007/discovery-final.json`. This is discovery, not admission.
+Full per-site locations, value flows, fields, target compatibility, initializer/store sources, writers and callback arguments: `results/sc-field-effects-20261007/producer-scope-discovery.json`. This is discovery, not admission.
 
 | Source function | Indirect sites | Field sites | Closed sites |
 | --- | ---: | ---: | ---: |
@@ -2233,10 +2233,10 @@ Reproduce:
 ```sh
 sh tools/componentizer/static_calls/build.sh results/sc-field-effects-20261007/lower.so
 EBPFOS_STATIC_CALL_BTF=/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf \
-EBPFOS_INDIRECT_OUT=results/sc-field-effects-20261007/discovery-final.json \
+EBPFOS_INDIRECT_OUT=results/sc-field-effects-20261007/producer-scope-discovery.json \
 opt -load-pass-plugin=results/sc-field-effects-20261007/lower.so \
   -passes=ebpfos-indirect-discovery,verify -disable-output \
   /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
 python3 experiments/sc-static-calls/indirect.py \
-  --data results/sc-field-effects-20261007/discovery-final.json
+  --data results/sc-field-effects-20261007/producer-scope-discovery.json
 ```
