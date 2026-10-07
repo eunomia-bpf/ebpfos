@@ -131,6 +131,24 @@
       },
       "native_cases": 5120,
       "bpf_cases": 0
+    },
+    {
+      "function": "__bitmap_and + __bitmap_or + __bitmap_xor (one out-of-allocation fixture)",
+      "functions": [
+        "__bitmap_and",
+        "__bitmap_or",
+        "__bitmap_xor"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "out_of_allocation_read",
+      "scope": "Admission-only private 4-word buffers; source bits=4096. One fixture program, never executed as native/BPF differential input. No C subobject-boundary enforcement inferred.",
+      "detail": "invalid access to map value, value_size=144 off=144 size=8; R0 min value is outside of the allowed memory range",
+      "verifier_statistics": "processed 186 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0",
+      "source_evidence": "results/u-bitmap-write-closures-20261007.tar.gz",
+      "evidence_member": "u-bitmap-write-closures-20261007/out-of-allocation",
+      "execution_image_sha256": "b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3",
+      "native_cases": 0,
+      "bpf_cases": 0
     }
   ]
 }

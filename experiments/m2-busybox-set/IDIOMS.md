@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 60/21,462 configured-image function symbols (0.2796% established; 31 end-state closure admission results supplied).** This is an evidence lower bound, not 21,402 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 63/21,462 configured-image function symbols (0.2935% established; 32 end-state closure admission results supplied).** This is an evidence lower bound, not 21,399 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-bitfield-update-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-bitmap-write-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -34,13 +34,16 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5867 |
+| closed_direct_graph_unverified | 5864 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 60 |
+| closed_direct_graph_admitted | 63 |
 
 ## Completed source closure pilots
 
 - `__anon_vma_interval_tree_augment_rotate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__bitmap_and`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__bitmap_or`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__bitmap_xor`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bpf_dynptr_is_rdonly`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__file_ref_put`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__file_ref_put_badval`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -133,6 +136,7 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `rb_first_postorder` | load/caller_stack_pointer_return | private four-node fixture; builtin assumptions still prevent ordinary inlining; `cannot return stack pointer to the caller` | `results/v-tree-first-context-inline-2d3e88d-20261007.tar.gz` |
 | `rb_next_postorder` | load/source_parent_color_decode | private four-node fixture; ordinary root inlining retains encoded parent decoding; `R4 bitwise operator &= on pointer prohibited` | `results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz` |
 | `kset_init + alps_decode_buttons_v3 (one composed fixture)` | load/caller_frame_self_pointer_store | One private composed program; first kset self-link store in separately retained constructor. Native completed 5120 cases; no BPF admission/execution. Not two independent source-root failures.; `cannot spill pointers to stack into stack frame of the caller` | `results/v-bitfield-updates-2d3e88d-20261007-caller-frame-control.tar.gz` |
+| `__bitmap_and + __bitmap_or + __bitmap_xor (one out-of-allocation fixture)` | load/out_of_allocation_read | Admission-only private 4-word buffers; source bits=4096. One fixture program, never executed as native/BPF differential input. No C subobject-boundary enforcement inferred.; `invalid access to map value, value_size=144 off=144 size=8; R0 min value is outside of the allowed memory range` | `results/u-bitmap-write-closures-20261007.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 

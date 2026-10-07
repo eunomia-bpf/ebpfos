@@ -145,3 +145,5 @@ without restoring removed generators. See [AGENTS.md](../../AGENTS.md) for
 repository rules and [design.md](../../docs/design.md) for the end state.
 
 [Private bitfield update measurement](BITFIELD-UPDATES.md) records exact-object canonical admission and the byte/alias/pointer review in `bitfield_state_review.py`. It adds one named source closure; an inlined constructor stays diagnostic under the unchanged source/body join.
+
+[Private bitmap writer measurement](BITMAP-WRITES.md) joins three original source leaves in one program. `bitmap_state_review.py` reviews all snapshots, aliases and guards; shared locking, arbitrary sizes and switching remain unproved.

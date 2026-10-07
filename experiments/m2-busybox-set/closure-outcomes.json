@@ -1575,6 +1575,89 @@
         "initial_snapshot_counterexample_cases": 240,
         "reported_byte_observations": 174080
       }
+    },
+    {
+      "compiled_source_functions": [
+        "__bitmap_and",
+        "__bitmap_or",
+        "__bitmap_xor"
+      ],
+      "admitted_source_functions": [
+        "__bitmap_and",
+        "__bitmap_or",
+        "__bitmap_xor"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__bitmap_and",
+        "__bitmap_or",
+        "__bitmap_xor",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private integer-buffer loops and tail writes; shared authority and arbitrary sizes unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "__bitmap_and",
+        "__bitmap_or",
+        "__bitmap_xor"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "AND/OR/XOR",
+        "XOR/OR/AND"
+      ],
+      "paired_cases_per_fixture_group": {
+        "AND/OR/XOR": 512,
+        "XOR/OR/AND": 512
+      },
+      "source_evidence": "results/u-bitmap-write-closures-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-bitmap-write-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-bitmap-write-round-20261007/canonical-load",
+      "source_reextraction": {
+        "command": [
+          "llvm-extract-18",
+          "--recursive",
+          "--func=__bitmap_and",
+          "--func=__bitmap_or",
+          "--func=__bitmap_xor",
+          "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
+          "-o",
+          "/workspaces/repository/.build/m2-source-closure/bitmap-source.bc"
+        ],
+        "byte_identical": true,
+        "sha256": "92e4af1ff4e2157ec604d7dd9f8542559d3fba2eb5c798cb2bfaeab1ff1e6372",
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea"
+      },
+      "independent_reported_state_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "source_functions_per_case": 3,
+        "call_orders": 2,
+        "observed_words_per_case": 32,
+        "fixture_expectations_match": true,
+        "alias_mode_cases": {
+          "0": 256,
+          "1": 256,
+          "2": 256,
+          "3": 256
+        },
+        "and_return_cases": {
+          "0": 640,
+          "1": 384
+        },
+        "distinct_bit_counts": 257,
+        "zero_bit_cases": 2,
+        "maximum_bit_cases": 128,
+        "partial_tail_cases": 504,
+        "scope": "Bounded private-buffer source outputs, snapshots, operands and guards; no general-size, shared locking, publication or switching proof."
+      },
+      "object_sha256": "9a408d99025191252a53752c9577b4ad10f978dfb544d926fa9339718d458c6a",
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "execution_verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+      "execution_linux_commit": "e5604910b"
     }
   ]
 }
