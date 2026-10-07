@@ -8,20 +8,12 @@ groups, and replacement with state migration and an effect ledger.
 eBPFOS capability results.** Prior measurements retain their original workload
 and scope.
 
-The defensible novelty is a combination: make existing Linux implementation
-code statically admissible and safely replaceable at function/type granularity,
-then use that mechanism for stateful, application-specific kernels at run time.
-Live update, specialization, isolation, and tracing individually have precedents,
-cited below. A literature comparison cannot establish universal impossibility
-or justify an unrestricted “first” claim.
-
-This revision incorporates [RW1: live update](live-update.md) and
-[RW2: extensibility and specialization](extensibility-and-specialization.md).
-The comparisons cite their underlying papers/sources directly. The practical
-new opportunity is to make an application's **running kernel implementation**
-changeable under the same admission, authority, and retirement contract, rather
-than expose only predefined policy hooks. Whether that combination works for
-unchanged Linux remains the experiment to perform.
+The novelty sought is **stateful, application-specific implementation replacement
+inside an automatically compiled, statically admitted Linux kernel**, under one
+function/type authority and retirement contract. Individual mechanisms have
+precedents below; literature comparison does not establish an unrestricted
+“first” claim. This assessment incorporates [RW1](live-update.md) and
+[RW2](extensibility-and-specialization.md), citing their underlying sources.
 
 ## Constraints that change the claims
 
@@ -94,6 +86,14 @@ safety machinery have low feasibility.
 | 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso/Membrane precedents; recovery extends beyond admission/retirement |
 | 12 | Replace switching/admission machinery while applications run (added) | 3 | 1 | 3 | Independent handoff; correctness of the safety machinery |
 | 13 | Live kernel data-layout diversification (added) | 1 | 2 | 2 | SALADS precedent; generic relayout, fixed ABIs and a residual threat model |
+
+**Paper recommendation:** state-preserving replacement of a complete Linux
+subsystem with a supported layout change, and live application specialization
+with measured end-to-end benefit. Complete effect teardown is the third
+capability only if the closure has substantive version-owned effects; otherwise
+it is part of safe replacement. Static field authority is a foundation once
+enforcement works. The [evidence plan](#recommended-paper-story-and-evidence)
+separates these claims from narrower demonstrations.
 
 ## 1. Stateful subsystem upgrade across Linux versions
 
@@ -359,6 +359,10 @@ checks for unsafe writes; its implemented analysis was field-insensitive
 LXFI enforced in-object write/call capabilities and object-associated principals
 using annotations/runtime checks; transfer revoked permissions including delegated
 copies ([SOSP 2011, §§2–5](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
+CHERI provided byte-granular hardware bounds and permissions, monotonic authority
+reduction and controlled capability delegation; its prototype focused on
+application compartments, not automatically verifying Linux functions
+([IEEE S&P 2015, §§II–IV-A](https://www.ieee-security.org/TC/SP2015/papers-archived/6949a020.pdf)).
 KSplit derived Linux shared-field interfaces, with manual treatment of ambiguous
 pointers ([OSDI 2022, §§7.1–7.2](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)).
 BULKHEAD isolates native Linux modules using PKS, a runtime monitor and switch
@@ -372,6 +376,7 @@ are at least **16 bytes**, finer than pages but not arbitrary field boundaries
 The delta is **automatically derived, fixed original-source-function field
 contracts enforced by stock static admission** across implementation closures.
 Static restriction, inferred permissions and field granularity individually exist.
+Finer bounds alone do not distinguish the proposal from capability hardware.
 
 **Needs.** A stock-verifier-recognizable permission representation for aliased
 live objects, valid bounds/lifetimes and delegated exports. IR write sets and
@@ -901,26 +906,11 @@ and retired references; a changed host driver establishes none of these results.
 
 ## Recommended paper story and evidence
 
-Use **two central capabilities**: (1) state-preserving replacement of a complete
-Linux subsystem, including a supported type-layout change, and (2) verified
-application specialization of that subsystem with measured end-to-end benefit.
-Use **complete effect teardown** as the third capability if the first closure
-has enough genuine asynchronous/registration effects to make it substantive;
-otherwise present it as a required part of safe replacement. Static write
-authority is a foundational safety contribution once enforcement is demonstrated.
-Replacing the switching/admission machinery is a later test of the design's
-generality; its additional correctness obligations make it unsuitable as an
-initial paper headline.
-
-The two main experiments must show more than a faster or newly configurable
-policy: an unchanged-source **complete implementation closure** must be compiled
-and admitted, and its live objects/callers must survive publication and retirement.
-Layout migration distinguishes the upgrade experiment; justified constants,
-removed features or fused code plus measured benefit distinguish specialization.
-Use a generic variant and native same-source Linux as separate performance
-baselines; a gain over generic eBPFOS alone does not establish a gain over Linux.
-
-Use the following comparisons to decide which claims the first result supports:
+The two recommended experiments require an unchanged-source **complete
+implementation closure** to be admitted, with live objects/callers surviving
+publication and retirement. Compare generic eBPFOS and separate native Linux;
+a gain over generic eBPFOS alone does not establish a gain over Linux.
+Replacing switching/admission machinery is a later generality test.
 
 | Proposed headline | Required comparison | What the result would establish |
 |---|---|---|
@@ -940,64 +930,34 @@ In particular, DynAMOS's pipefs adaptation predates the proposed pipe milestone
 the subsystem choice alone supplies no novelty. Show the automatic compilation,
 admission, type/accessor coordination and effect retirement that distinguish it.
 
-The distinguishing claim should be scoped to **automatically compiled Linux
-closures that have actually been admitted and run**. A pipe result supports one
-complete subsystem; it does not establish a verified whole kernel, arbitrary
-cross-version migration, incompatible tenant layouts, or general fault recovery.
+Scope conclusions to admitted, executed closures. Milestone one is a KVM closure
+test using an eBPF driver and objects constructed through admitted exports;
+actual BusyBox syscall execution requires the minimal all-eBPF kernel. A pipe
+result establishes one subsystem, not a whole verified kernel or arbitrary
+migration/recovery.
 
-At milestone one, use an eBPF driver that constructs objects through the
-closure's exports and reproduces BusyBox-relevant operations. Report this as a
-closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
-kernel; native Linux runs separately as the oracle.
+Current evidence is prerequisite work. The [census at `b0f05cf6`](../../experiments/m2-busybox-set/STATUS.md)
+reports **53/21,462 configured-image functions closure-complete** in private
+caller contexts, **zero complete subsystems and no KVM switch**, using saved
+matching IR/BTF and the recorded
+ELF denominator rather than the changed persistent `vmlinux`. The joined
+[VMA pilot](../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md) and pending
+[global-load pilot at `29770186`](../../experiments/u-imports/GLOBAL-LOAD-CLOSURES.md)
+each report **1,024 paired KVM cases / zero differences**. These private-storage
+results do not establish field-authority enforcement, shared lifetimes,
+interrupt/SMP contexts or switching. The latter's two bodies await a census join.
 
-The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`b0f05cf6`, reports **53/21,462 configured-image functions closure-complete**
-in checked private caller contexts, **zero complete subsystem admissions and
-no KVM switching result**. Its saved matching BTF/IR and recorded ELF denominator
-are not a fresh census of the changed persistent `vmlinux`. Private capacity/RTC
-pilots and the [corrected pointer-slot recheck](../idioms/component-switching.md#corrected-pointer-slot-rule-replay-2026-10-07)
-provide restricted admission/execution evidence, not general per-CPU handling,
-shared-state authority or admission in pipe callers. The recheck adds no fresh
-paired execution or source closure.
+[Migration pilots](../idioms/component-switching.md) test private generated
+algorithms, not Linux subsystem oracles; reverse widening may refuse out-of-range
+values. The host switching model assumes quiescence. The
+[3,066-name pipe envelope](../../experiments/m2-busybox-set/MILESTONE.md) remains
+incomplete: missing bodies, indirect targets, assembly, caller contexts and
+layout/reference holders must be resolved. Declaration/ledger counts do not prove
+retirement coverage; live-root discovery and the compiled switching runtime
+remain obligations.
 
-The [VMA protection pilot](../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md)
-at `6f324cda` reports **1,024 paired KVM cases / zero differences**
-for the original writer and its two repeated helpers in private caller storage.
-The census joins its one new writer; the two helpers were already counted.
-This is bounded-storage admission, not enforcement of the writer's field set,
-shared VMA lifetime/locking, hardware
-page-table updates or a live subsystem switch.
-
-The [global-load pilot](../../experiments/u-imports/GLOBAL-LOAD-CLOSURES.md) at
-`29770186` reports **1,024 paired KVM cases / zero differences** for original
-`do_timer`/`calc_global_load` with private source-global storage. Its two new
-bodies await the census join; it does not establish shared-global authority,
-timer interrupt context, SMP synchronization or switching.
-
-[Default](../idioms/component-switching.md#declared-integer-defaults-migration-prerequisite-2026-10-07),
-[rename](../idioms/component-switching.md#declared-retained-field-identity-through-renaming)
-and [widening](../idioms/component-switching.md#declared-integer-widening-and-partial-reverse-projection)
-migration pilots establish private representation prerequisites. Their native
-guests run generated algorithms, not Linux subsystem oracles. Widening's reverse
-projection can refuse a current value outside the old range; it is not
-unconditional rollback. Live-root discovery, semantic cross-version migration,
-concurrent publication and the compiled switching runtime remain obligations.
-The host-only switching model assumes quiescence and supplies no KVM result.
-
-The [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
-pipes with a **3,066-name** construction/lifecycle envelope, including assembly
-dependencies; this is not an exact admitted closure. Resolve missing bodies,
-[indirect targets](../../experiments/m2-busybox-set/CALL-TARGETS.md),
-[assembly dependencies](../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md),
-caller contexts and complete layout users before claiming that milestone.
-The [partition](../../experiments/m2-busybox-set/PARTITION.md) and
-[copy/reference censuses](../idioms/component-switching.md#callback-declaration-spans-copied-through-memory)
-still contain unresolved access and code-address holders. Counts of declarations
-or ledger records do not establish complete live-reference retirement coverage.
-
-For each executed experiment preserve real KVM output under `results/<run>/`,
-compiler/verifier identities, raw rejections, source revisions, and the full
-admitted call closure. Measure steady-state cost separately from compilation,
-verification, quiescence, migration, and retirement. Check data preservation,
-cross-version calls, stale effects, and failed-switch rollback under concurrent
-load. These are proposed measurements; this research lane ran no KVM experiment.
+Preserve raw KVM output, compiler/verifier identities and failures under
+`results/<run>/`. Measure steady-state cost separately from compilation,
+admission, quiescence, migration and retirement; check retained data/progress,
+cross-version calls, stale effects and abort under concurrent load.
+**This research lane ran no KVM experiment.**
