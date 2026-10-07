@@ -1211,3 +1211,20 @@ Linux source closures or an all-eBPF runtime.
 
 The twelve foreign dirty performance recipes remain a shared-checkout
 constraint under `AGENTS.md` and are not overwritten.
+
+Delivery: three arena adapter files are deleted and the rejection report is
+archived at `toolchain-before-end-state/kfifo-source-closure-pointer.md`.
+The retained scalar fixture entries compile to BPF, and the native oracle
+fixture compiles separately. ELF program-set and closure-entrypoint host
+checks pass; all 136 current M2 host tests pass. Raw host logs:
+`results/u-kfifo-arena-removal-20261007.tar.gz`. No kernel rebuild, fresh KVM
+admission or execution is claimed. U remains 12 compiled/admitted/running
+(+0); M2 has independently joined the preceding counter pair and now reports
+23/21,462 closure-complete (+0 from this removal). Full-subsystem/switching
+admissions remain zero and all-eBPF boot/BusyBox remains untested.
+
+The follow-up dependency audit also finds the old source compiler launcher
+calling the already deleted `package/x86_frontend.py`, and a separate kfifo
+BSR experiment still rewriting textual IR in Python. These are not executed;
+the next cleanup must retire or replace their generation recipes. Retaining
+scalar fixtures does not claim those old launchers are working.

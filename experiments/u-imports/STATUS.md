@@ -4,9 +4,9 @@
   adapters removed. [Inventory and results](../../docs/history/2026-10-06-transitional-removal.md).
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Raw: `results/u-fentry-removal-20261007/`.
-- Latest cleanup removes U native-generator and M3 arena launchers; nine
-  reports archived. ELF/entrypoint checks and 132 M2 host tests pass.
-  Raw: `results/u-generator-recipe-removal-20261007.tar.gz`; no kernel change.
+- Latest cleanup removes the kfifo arena pointer adapter and archives its
+  rejection report. ELF/entrypoint checks and 136 M2 host tests pass.
+  Raw: `results/u-kfifo-arena-removal-20261007.tar.gz`; no kernel change.
 - Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
 
@@ -34,7 +34,7 @@
   Large IR/objects/images stay in the cited `.build/` directories.
 - Scope: private fixtures in checked caller contexts; shared-object authority,
   ownership transfer, SMP synchronization and all-eBPF boot remain unproven.
-- M2's [latest headline](../m2-busybox-set/STATUS.md): 21/21,462; these two new
-  bodies await its independent join. Full-subsystem/switching admissions remain 0.
+- M2's [latest headline](../m2-busybox-set/STATUS.md): 23/21,462; the counter pair is
+  independently joined (+0 from this cleanup). Full-subsystem/switching admissions remain 0.
 - Remaining cleanup: 12 foreign dirty performance recipes are inventoried
-  and preserved. Next: compiled ownership/lock producer and shared writes.
+  and preserved. Next: retire orphan kfifo generation recipes, then ownership.
