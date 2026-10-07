@@ -543,7 +543,12 @@ exercise closure publication/retirement but cannot establish whole-kernel saving
 
 ## 6. Different subsystem versions per container or tenant
 
-**Prior work and delta.** FACE-CHANGE already switched profiled views of existing
+**Prior work and delta.** K42 supported concurrent `ProcessReplicated` and
+`ProcessShared` implementations and hot-swapped individual objects through
+translation-table references. Factories redirected new instance creation
+([USENIX ATC 2005, §§3.1–3.3](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+Per-resource implementation selection and replacement therefore predate eBPFOS.
+FACE-CHANGE already switched profiled views of existing
 kernel code per application through a hypervisor
 ([DSN 2014, §§II–III](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
 MultiK shared unmodified original kernel data and mapped customized text at the
@@ -570,7 +575,11 @@ Retirement follows remaining references, not creator exit. Confidentiality,
 resource isolation and object-specific authority require separate evidence.
 
 **Benefit.** Canary a compatible update while another cohort retains the old
-implementation. FACE-CHANGE reported **5–7% whole-system UnixBench overhead**;
+implementation. K42's initial experiment took **20 ms to update 100 live dummy
+objects** on four 1.2 GHz POWER4+ processors; this is total update time for
+synthetic objects
+([USENIX ATC 2005, §5.1](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+FACE-CHANGE reported **5–7% whole-system UnixBench overhead**;
 the degradation occurred in its pipe context-switch subtest, with extra traps
 per context switch ([DSN 2014, §IV-B.1](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
 MultiK required **about 8 MB additional memory per customized kernel** in its
@@ -586,8 +595,11 @@ interference reduction, not Linux implementation optimization
 Neither supplies eBPFOS version-routing or density estimates.
 
 **Demonstration.** The first milestone constructs two pipe-object cohorts through
-admitted exports; bind compatible variants and update one under load. Include
-one pipe shared across cohorts, creator close, waits/callbacks in another context,
+admitted exports; bind compatible variants and update one under load. Create
+objects before and after publication, checking that each cohort's
+creation route selects the intended revision while retained objects keep their
+defined binding. Include one pipe shared across cohorts, creator close,
+waits/callbacks in another context,
 capacity/splice lookup and buffer accounting. Check which implementation handles
 each retained object's operations after cross-cohort calls and creator exit.
 Measure unaffected-cohort tail latency, text/state memory, pause and dispatch
