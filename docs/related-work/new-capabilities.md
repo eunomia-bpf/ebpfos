@@ -155,10 +155,10 @@ publish the accessor closure atomically; rebind ledger entries. Layout-compatibl
 interfaces to the rest of the kernel are required, or the update closure grows.
 A semantic change needs a refinement argument or explicitly specified migration.
 The [layout-reader census](../../experiments/m2-busybox-set/PARTITION.md), committed
-in `48f53aa5`, finds **24 known `pipe_inode_info` readers and 2 writers** across
+in `c81104ad`, finds **24 known `pipe_inode_info` readers and 2 writers** across
 **4 reader groups and 1 writer group**. These are partial source-layout users,
-not a complete update set. Across the image it resolves **39,649/133,359 read
-sites**, leaving **86,552 unresolved**. Writer ownership cannot justify omitting
+not a complete update set. Across the image it resolves **46,973/133,359 read
+sites**, leaving **79,228 unresolved**. Writer ownership cannot justify omitting
 readers, enclosing-layout users, address-only uses, or escaped aliases from
 migration/drain. Absence from this partial inventory does not establish safety.
 Replacing the switching machinery additionally requires a handover point that
@@ -433,11 +433,12 @@ contexts. They establish source writes within known writable objects; their
 source-field reports do not enforce a narrower fixed field authority on shared
 objects. They therefore do not yet meet this capability's demonstration.
 The [BTF write census](../../experiments/m2-busybox-set/PARTITION.md), committed
-in `828cbe27`, maps **14,186/65,590** recognized IR write sites to declared
-members; **673 members** have writers in multiple source groups. Those are
+in `c81104ad`, maps **15,866/65,590** recognized IR write sites to declared
+members; **738 members** have writers in multiple source groups. Those are
 declaration-level facts across possible object instances, not shared-object
 ownership, enforced permissions, or complete migration roots. Unresolved writes
-prevent using this partial census to claim complete authority discovery.
+prevent using this partial census to claim complete authority discovery; a
+nominal BTF type recovered through a pointer load grants no bounds or lifetime.
 Keep both fields inside the same live object and component: ordinary object
 bounds and component isolation should admit the valid comparison access, while
 the selected function's fixed field authority should reject it. Separate this
@@ -515,6 +516,11 @@ provided per-application OS personalities above a host ABI
 DynAMOS explicitly proposed multiple editions of a specialized subsystem for
 different processes in the same OS
 ([EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+X-Containers ran a Linux-derived LibOS per container on Xen PV. Processes and
+their LibOS shared a privilege level; the container supplied the isolation unit
+([ASPLOS 2019, §§1–2](https://people.csail.mit.edu/delimitrou/papers/2019.asplos.xcontainer.pdf)).
+Per-container Linux implementation instances are therefore also a precedent,
+with a different isolation contract and separate kernel state.
 Thus “different kernels for applications on one host” is already possible.
 The proposed advance is independently verified **implementation versions of
 selected subsystems**, with generated authority and state/effect retirement
@@ -539,6 +545,10 @@ others on the old implementation; avoid separate whole-kernel instances. MultiK
 reported **0.19% Apache overhead** in its specialization example, which sets a
 strong overhead comparison, not an eBPFOS estimate
 ([2019 preprint, abstract](https://arxiv.org/pdf/1903.06889)).
+X-Containers' micropython memory breakdown attributed **8.8 MB to X-LibOS**,
+including kernel segments, stacks, page tables and slab allocations
+([ASPLOS 2019, §5.7, Figure 9b](https://people.csail.mit.edu/delimitrou/papers/2019.asplos.xcontainer.pdf)).
+This is one instance's measured cost, not projected savings from shared variants.
 
 **Demonstration.** Run two BusyBox pipeline groups using distinct compatible pipe
 implementations on one minimal kernel. Update one group's objects, transfer or
@@ -547,6 +557,9 @@ groups with their own native implementation oracles. Measure interference and
 variant text/state footprint. Namespace labels alone do not prove isolation.
 Include `F_GETPIPE_SZ` and splice lookup after publication and descriptor
 transfer, so the source's ops-table identity test is exercised too.
+Compare total memory per tenant with separate kernel instances under matched
+workloads and stated isolation contracts; counting only extra variant text
+cannot establish a density benefit.
 
 ## 7. Live component regrouping without changing authority (added)
 
@@ -843,7 +856,7 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`36d9febc`, reports **13/21,462 configured-image functions confirmed
+`288e6cf2`, reports **16/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
 This scoped admission does not establish arbitrary caller contexts, subsystem
