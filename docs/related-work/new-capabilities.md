@@ -582,6 +582,9 @@ migration, not universal security effectiveness.
 
 **Prior work and delta.** Nooks isolated/reconstructed Linux extensions
 ([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.pdf));
+Microreboot restarted crash-only application components with important state in
+separate stores, no direct cross-component pointers, and retry/compensation rules
+([OSDI 2004, §§2–3](https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/candea/candea_html/index.html)).
 Akeso rolled back core requests, excluding device interaction and sometimes killing
 clients ([ASPLOS 2009](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf));
 Membrane restarted Linux filesystems with checkpoint/replay/unwinding
@@ -599,11 +602,19 @@ Same-version restart cannot cure deterministic bugs; bounded steps do not prove 
 progress. A generic lowering must preserve Linux signatures, mutable aliases and return
 conventions. Post-admission instruction/memory corruption is a separate fault model.
 Field authority alone does not confine effects to one client's instances.
+The recovery set follows potentially corrupted data/dependencies, which can exceed
+the function's call closure or kernel view. Reconstruction needs a protocol beyond
+layout migration: retained bytes alone do not say which bytes were already delivered.
 
 **Benefit.** Local recovery for a specified fault/state model. Membrane recovered in
 **22 ms with 800 sessions/25.2 ms with 100,000 log records**; VFAT failure-free sequential
 writes cost **9.2% (18.5→20.2 s, calculated)**
 ([FAST 2010, §5](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
+In the JBoss/eBid auction system, microreboots recovered an order of magnitude faster
+with correspondingly less lost work; external session storage increased average
+latency **70–90%** over intra-JVM storage despite throughput differing by under 2%
+across configurations, within measurement error
+([OSDI 2004, §§5.2–5.4](https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/candea/candea_html/index.html)).
 CuriOS recovered **95% of manifested networking bit flips**, but **45% of those
 recoveries terminated a client's TCP connection**
 ([OSDI 2008, §6.1](https://www.usenix.org/legacy/events/osdi08/tech/full_papers/david/david_html/index.html)).
@@ -616,6 +627,9 @@ These are scoped recovery/continuity results, not eBPFOS outage predictions.
 another runs; identify an independently surviving source of truth before injection.
 Reconstruct unread data, waiters, locks/references and progress without duplicating bytes
 already consumed. Add a dependent pipe sharing pages through admitted splice/tee.
+Inject before/after externally visible read progress and shared-page transfer;
+identify the dependency-expanded recovery set. Also damage the proposed surviving
+state source and count recovery failures, rather than silently restoring harness data.
 Count injected, manifested, detected, system-recovered and client-preserved outcomes;
 report killed clients, recovery set, outage, steady-state support and peak memory.
 Harness snapshot restoration, ordinary errors and unsafe-program rejection do not
