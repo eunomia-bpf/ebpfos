@@ -129,6 +129,12 @@ automatic type-changing transfer in PROTEOS
 ([ASPLOS 2013, §5](https://download.vusec.net/papers/asplos-2013.pdf)), and
 Linux code/data replacement with programmer-supplied transfer in LUCOS
 ([VEE 2006, §§3–4](https://agassiz.cs.umn.edu/Paper/chen.haibo.vee06.pdf)).
+K42 later supported limited interface changes through adaptors and lazy
+conversion on first object invocation, using factories to track instances.
+Transfer/adaptor preparation remained manual; some low-level code was not
+updateable, and the prototype loader did not yet free old module memory
+([USENIX ATC 2007, §§4, 6–7](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/)).
+Lazy kernel-state conversion and interface evolution are therefore precedents.
 DynAMOS specifically adapted live Linux pipefs, preserving buffered data while
 changing capacity through a manual handler; its prototype lacked SMP support
 ([EuroSys 2007, §§4, 5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
@@ -213,6 +219,9 @@ a handover that does not execute through the dependency being replaced.
 Start with eager migration. Optional first-access migration needs synchronized
 representation selection at every accessor, identity/alias preservation and
 failure handling; a version tag alone cannot justify new-layout loads.
+K42 supplies a kernel precedent, but its object-translation indirection does not
+establish these properties for Linux's raw pointers and directly bound calls
+([USENIX ATC 2007, §§2.2, 4.2](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/)).
 Logical publication before physical conversion has a database precedent:
 BullFrog coordinates one schema switch with on-demand row migration
 ([SIGMOD 2021, §§2–3](https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf)).
@@ -224,6 +233,11 @@ restoration of a stale pre-update snapshot.
 **Benefit.** Preserve descriptors, buffered data and application progress during
 maintenance. Bento measured **about 15 ms** of filesystem unavailability when
 adding provenance tracking ([FAST 2021, §5.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
+K42's file-sync update converted **170 objects** lazily: module loading took
+**241 ms**, factory creation/conversion **7 ms**, and marking objects **487 µs**; throughput
+dipped during the next second. These are separate phase costs, not a 487 µs
+complete update. Tests used modified ReAIM in a RAM disk on two 2 GHz G5 CPUs
+([USENIX ATC 2007, §5.2](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/)).
 KUP preserved **32 GB** of memcached data across Linux **3.17-rc7 → 4.1** with
 **3 s** total downtime, using whole-kernel checkpoint/restart
 ([USENIX ATC 2016](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
@@ -264,6 +278,11 @@ Vary live pipe count, buffered bytes and sleeping callers. Separate total upgrad
 time from service unavailability; report median, tail and maximum observed pause
 alongside migrated state volume. A small median does not establish bounded
 availability at larger live-state sizes.
+If lazy conversion is implemented later, keep most pipes cold through two
+successive updates, then access and close them. Check aliases and conversion
+from every retained representation to the current logical type. Measure
+first-access latency, unconverted objects, retained code/data and time to final
+reclamation; initial publication is not complete migration or retirement.
 
 Choose revisions with relevant fixes: `472e5b056f00` repaired a splice wakeup race
 introduced by the split ([upstream stable submission, 2020](https://lore-kernel.gnuweeb.org/lkml/20201005142118.388341339%40linuxfoundation.org/)).
