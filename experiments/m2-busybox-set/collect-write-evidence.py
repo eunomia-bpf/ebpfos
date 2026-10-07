@@ -23,6 +23,24 @@ def replace_values(argv, replacements):
     return result
 
 
+def data_replay(commands,canonical_ir):
+    """Recorded tool/CLI selections only; never inspect source or IR text."""
+    sources=[r['argv'] for r in commands if r['label']=='source-data']
+    extracts=[r['argv'] for r in commands if r['label']=='extract-data']
+    if not sources and not extracts:return None
+    if len(sources)!=1 or len(extracts)!=1:
+        raise ValueError('one source-data and extract-data pair required')
+    source,extract=sources[0],extracts[0]
+    if (source[source.index('--input')+1]!=canonical_ir or
+        extract[0]!='llvm-extract-18' or extract[-2]!='-o' or
+        extract[-3]!=source[source.index('--out')+1]):
+        raise ValueError('data extraction does not follow the canonical C++ selection')
+    members=[v[len('--func='):] for v in extract if v.startswith('--func=')]
+    if not members or len(set(members))!=len(members):
+        raise ValueError('data extraction requires unique selected source bodies')
+    return source,extract,members
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--archive',type=Path,required=True)
@@ -77,6 +95,22 @@ def main():
     if extract[-3]!=manifest['ir'] or extract[-2]!='-o':
         raise ValueError('unexpected recorded original-module extraction')
     run('source-extract-recheck',replace_values(extract,{'-o':raw/'replayed-source.bc'}))
+    data=data_replay(recorded,manifest['ir'])
+    if data:
+        source_data,extract_data,members=data
+        producer_tool=Path(source_data[0])
+        if digest(producer_tool)!=identities[str(producer_tool)]:
+            raise ValueError('recorded C++ data selector changed before replay')
+        selector=build/'component-link-recheck';shutil.copyfile(producer_tool,selector)
+        selector.chmod(producer_tool.stat().st_mode)
+        member_file=raw/'members.txt';member_file.write_text('\n'.join(members)+'\n')
+        source_data[0]=str(selector)
+        run('source-data-recheck',replace_values(source_data,{'--members':member_file,
+            '--out':raw/'replayed-source-data.bc','--graph':raw/'replayed-data-calls.tsv'}))
+        extract_data[-3]=str(raw/'replayed-source-data.bc')
+        run('extract-data-recheck',replace_values(extract_data,{'-o':raw/'replayed-source.bc'}))
+        # Byte equality below covers the retained initializer definitions too.
+        (raw/'replayed-source-data.bc').unlink()
     contract=next(r['argv'] for r in recorded if r['label']=='write-contract')
     contract[0]=str(tool)
     run('write-recheck',replace_values(contract,{'--input':raw/'replayed-source.bc',

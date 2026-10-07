@@ -958,6 +958,99 @@
         "producer_intermediate_IR_replayed": false,
         "scope": "Selected original source and private fixture only; no caller/subsystem/switching coverage."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "arch_scale_cpu_capacity"
+      ],
+      "admitted_source_functions": [
+        "arch_scale_cpu_capacity"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "percpu_capacity_driver",
+      "verified_program_functions": [
+        "arch_scale_cpu_capacity",
+        "percpu_capacity_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Closed private read-only leaf; eight owned whole 16-byte source arch_hybrid_cpu_scale instances, complete initialized offset table and pointer slot, all storage indices, source volatile key/payload reads, both input fields and complete 64-bit results. No current-CPU kind, migration exclusion, GS/context state, live Linux storage, concurrent publication or independent public caller proof.",
+      "paired_cases": 2048,
+      "tested_source_functions": [
+        "arch_scale_cpu_capacity"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 2048
+      },
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-percpu-capacity-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-percpu-capacity-load-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "f942c83b9b32211929460979609c6aafaf5fa5bd2fdcde1b1981679b81fb082a",
+          "types.h": "276242e84c4a460e2de6cce3cfd2c7c1142ced50e4caf98f09c32b0756029358",
+          "source-closure.tsv": "eb2856ac6852f50d50247a1e7f7e5e3f5bbef4fc9476f29605862b18d0ee8e34"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned."
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "rtc_time64_to_tm",
+        "rtc_tm_to_time64",
+        "rtc_valid_tm"
+      ],
+      "admitted_source_functions": [
+        "rtc_time64_to_tm",
+        "rtc_tm_to_time64",
+        "rtc_valid_tm"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "rtc_time64_to_tm",
+        "rtc_tm_to_time64",
+        "rtc_valid_tm",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "rtc_time64_to_tm",
+        "rtc_tm_to_time64",
+        "rtc_valid_tm"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "constructor_roundtrip",
+        "validator"
+      ],
+      "paired_cases_per_fixture_group": {
+        "constructor_roundtrip": 512,
+        "validator": 512
+      },
+      "source_evidence": "results/m2-rtc-write-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-rtc-write-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-rtc-write-closures-20261007.tar.gz:u-rtc-write-closures-20261007/",
+        "canonical_load_separate": true
+      }
     }
   ]
 }
