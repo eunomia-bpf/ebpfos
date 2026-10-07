@@ -199,3 +199,11 @@ slot/table relation and original volatile effects. This is a scoped
 explicit-index pair; current-CPU state, migration, allocation, concurrent
 publication, RCU and user copies remain unfinished. V totals **18 admitted/
 running configured-image source functions, eight traced and 33,600 paired cases**.
+
+The [ordinary postorder inlining pilot](../../experiments/v-verifier/TYPE-CLOSURE-TREE-INLINING.md)
+admits the original `rb_first_postorder` algorithm inside its compiled owning
+fixture and runs 256 paired inputs with complete forty-word states, zero
+differences. Exact-object canonical admission also passes. The source
+successor remains rejected at its parent/color mask. The unchanged coverage
+checker excludes the inlined root, so the confirmed V totals above remain
+18 functions and 33,600 paired cases; this diagnostic adds no headline count.

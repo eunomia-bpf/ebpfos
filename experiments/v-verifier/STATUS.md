@@ -1,5 +1,24 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: postorder inlining diagnostic (2026-10-07)
+
+Ordinary LLVM inlining admits the complete original `rb_first_postorder`
+algorithm inside its owning eBPF fixture. Separate four-vCPU KVM runs match
+all **256 returns and forty-word states**, and the byte-identical object
+passes stock admission on the canonical image. C++ conservatively carries
+source builtin restrictions into fixture optimizer context; source loads,
+branches and backedges remain. The inlined successor still rejects its
+parent/color mask. [Report](TYPE-CLOSURE-TREE-INLINING.md).
+
+The unchanged M2 checker rejects the positive pilot's coverage join because
+its measured source root is inlined. **Confirmed V totals stay at 18
+accepted/running configured-image functions, eight traced and 33,600 paired
+cases.** This diagnostic contributes no headline count or broad rollout.
+For the two inlining pilots, one closure algorithm is admitted/running and
+one is rejected; classes (a)/(b)/(c): **0/1/0**. RCU and user-copy complete
+closures remain unproved. All six type designs are written; the confirmed
+per-idiom counts remain the table below.
+
 ## End state: CPU-instance update/query (2026-10-07)
 
 The complete original `arch_set_cpu_capacity` and `arch_scale_cpu_capacity`
@@ -23,12 +42,12 @@ concurrent publication and public writer contracts remain unfinished.
 
 | Type idiom | Design written | Pilot source functions | Admitted/running |
 | --- | --- | --- | ---: |
-| Lists/container/record | Yes | VMA merge predicates, anonymous-list reuse, record iterator | 5/5 |
+| Lists/container/record | Yes | VMA/list predicates, two container rotations, record iterator | 5/5 |
 | Per-CPU, scoped explicit indices | Yes | `arch_set_cpu_capacity`, `arch_scale_cpu_capacity` | 2/2 |
 | RCU | Yes | No completed closure | 0/0 |
 | User copies | Yes | No completed closure | 0/0 |
 | Tagged pointers | Yes | `folio_mapping`, `folio_anon_vma`, `page_address_in_vma` | 3/3 |
-| Unions/bitfields; flag/callable predicates | Yes | VMA flags, event fields, tree augmentation, dentry bitfields | 8/8 |
+| Unions/bitfields; flag/callable predicates | Yes | VMA flags/writeback predicates, event fields, dentry bitfields | 8/8 |
 
 **End counts: 18 distinct V accepted/running configured-image functions,
 eight BusyBox-traced functions, 33,600 paired cases. Final selected closure

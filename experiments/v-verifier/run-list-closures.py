@@ -78,6 +78,8 @@ def main():
                         help="Source BTF input; default is canonical/vmlinux")
     parser.add_argument("--retain-members", action="store_true",
                         help="Preserve named source members for BTF body accounting")
+    parser.add_argument("--allow-root-inlining", action="store_true",
+                        help="Diagnostic inlining pilot; inlined roots do not pass the coverage join")
     parser.add_argument("--pointer-low-bits", action="store_true",
                         help="Pilot the C++ alignment/offset tag recovery pass")
     parser.add_argument("--private-tag-facts", action="store_true",
@@ -199,6 +201,7 @@ def main():
     command("closure-and-types", [build / "closure-tool", "--input",
         build / "extracted.bc", *(value for name in roots for value in ("--root", name)),
         *( ["--retain-members"] if args.retain_members else [] ),
+        *( ["--allow-root-inlining"] if args.allow_root_inlining else [] ),
         "--out", build / "closure.bc", "--graph",
         run / "source-closure.tsv", "--btf", btf, "--header",
         build / "types.h", *(value for name in types for value in ("--type", name))])
@@ -206,11 +209,16 @@ def main():
         "-passes=v-closure-asm,verify", build / "closure.bc", "-o",
         build / "closure-bpf.bc"])
     command("build-driver", ["clang-18", "-target", "bpf", "-O2", "-g",
-        "-fshort-wchar", "-emit-llvm", "-c", "-I", build,
+        "-fshort-wchar", "-fno-delete-null-pointer-checks", "-emit-llvm", "-c", "-I", build,
         *(["-DTREE_NEXT"] if args.fixture == "tree-next" else []),
         HERE / driver, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "closure-bpf.bc",
         build / "driver.bc", "-o", build / "linked.bc"])
+    if args.allow_root_inlining:
+        command("inline-context", ["opt-18", "-load-pass-plugin", build / "closure_asm.so",
+            "-passes=v-closure-inline-context,verify", build / "linked.bc", "-o",
+            build / "inline-context.bc"])
+        shutil.copy2(build / "inline-context.bc", build / "linked.bc")
     if args.pointer_low_bits or args.private_tag_facts or args.private_argument_equalities:
         command("build-pointer-low-bits", ["clang++-18", "-O2", "-shared", "-fPIC",
             *llvm_flags("--cxxflags"), "-std=c++17",
@@ -267,6 +275,7 @@ def main():
         build / "final.bc", "-o", build / "closure.o"])
     command("disassemble", ["llvm-objdump-18", "-dr", build / "closure.o"])
     command("build-native-driver", ["clang-18", "-O2", "-g", "-fshort-wchar",
+        "-fno-delete-null-pointer-checks", "-mno-red-zone",
         "-DNATIVE_ORACLE", "-I", build, "-c", HERE / driver,
         *(["-DTREE_NEXT"] if args.fixture == "tree-next" else []),
         "-o", build / "oracle-driver.o"])

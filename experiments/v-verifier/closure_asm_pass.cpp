@@ -3,11 +3,19 @@
 #include "../../tools/componentizer/plan/asm_lifter.h"
 #include "../../tools/componentizer/plan/mc_bit_update.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/ADT/StringSet.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 using namespace llvm;
 struct ClosureAsm : PassInfoMixin<ClosureAsm> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    // This arm emits BPF. Its explicit stack has no x86 red-zone ABI.
+    unsigned codegenAttributes = 0;
+    for (Function &function : module)
+      if (function.hasFnAttribute(Attribute::NoRedZone)) {
+        function.removeFnAttr(Attribute::NoRedZone);
+        ++codegenAttributes;
+      }
     SmallVector<CallBase *, 8> sites;
     for (Function &function : module)
       for (Instruction &instruction : instructions(function))
@@ -20,8 +28,36 @@ struct ClosureAsm : PassInfoMixin<ClosureAsm> {
           !asm_lifter::lift(call, assembly))
         report_fatal_error("unsupported closure instruction; original asm retained");
     }
-    errs() << "CLOSURE_ASM lifted=" << sites.size() << '\n';
-    return sites.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
+    errs() << "CLOSURE_ASM lifted=" << sites.size()
+           << " codegen_attributes=" << codegenAttributes << '\n';
+    return sites.empty() && !codegenAttributes ? PreservedAnalyses::all()
+                                             : PreservedAnalyses::none();
+  }
+};
+// Tighten optimizer library assumptions uniformly inside this test component.
+// Source restrictions are never removed. LLVM otherwise refuses ordinary
+// inlining when its TargetLibraryInfo differs between a source and fixture.
+struct ClosureInlineContext : PassInfoMixin<ClosureInlineContext> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    StringSet<> restrictions;
+    for (Function &function : module)
+      for (Attribute attribute : function.getAttributes().getFnAttrs())
+        if (attribute.isStringAttribute() &&
+            (attribute.getKindAsString() == "no-builtins" ||
+             attribute.getKindAsString().starts_with("no-builtin-")))
+          restrictions.insert(attribute.getKindAsString());
+    unsigned additions = 0;
+    for (Function &function : module) {
+      if (function.isDeclaration()) continue;
+      for (auto &restriction : restrictions)
+        if (!function.hasFnAttribute(restriction.getKey())) {
+          function.addFnAttr(restriction.getKey());
+          ++additions;
+        }
+    }
+    errs() << "CLOSURE_INLINE_CONTEXT library_restrictions="
+           << restrictions.size() << " additions=" << additions << '\n';
+    return additions ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
@@ -29,8 +65,11 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
     [](PassBuilder &builder) {
       builder.registerPipelineParsingCallback([](StringRef name,
           ModulePassManager &manager, ArrayRef<PassBuilder::PipelineElement>) {
-        if (name != "v-closure-asm") return false;
-        manager.addPass(ClosureAsm()); return true;
+        if (name == "v-closure-asm") manager.addPass(ClosureAsm());
+        else if (name == "v-closure-inline-context")
+          manager.addPass(ClosureInlineContext());
+        else return false;
+        return true;
       });
     }};
 }

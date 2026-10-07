@@ -26,6 +26,8 @@ static cl::opt<std::string> Header("header");
 static cl::list<std::string> Types("type", cl::ZeroOrMore);
 static cl::opt<bool> RetainMembers("retain-members",
     cl::desc("Keep every source member as a named direct-call body for pilot auditing"));
+static cl::opt<bool> AllowRootInlining("allow-root-inlining",
+    cl::desc("Allow ordinary LLVM component-local inlining of selected roots"));
 
 static void printType(void *context, const char *format, va_list args) {
   vfprintf(static_cast<FILE *>(context), format, args);
@@ -120,7 +122,8 @@ int main(int argc, char **argv) {
     function.removeFnAttr("patchable-function-prefix");
     function.removeFnAttr(Attribute::OptimizeForSize);
     function.removeFnAttr(Attribute::MinSize);
-    if (RetainMembers || roots.count(function.getName().str())) {
+    if ((RetainMembers || roots.count(function.getName().str())) &&
+        !(AllowRootInlining && roots.count(function.getName().str()))) {
       function.removeFnAttr(Attribute::AlwaysInline);
       function.addFnAttr(Attribute::NoInline);
     }

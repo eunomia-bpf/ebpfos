@@ -644,6 +644,93 @@
       "failure": "misaligned stack access off (0xffffffffffffffc0; 0x7)+0 size 4",
       "evidence": "results/v-record-validation-2d3e88d-20261007.tar.gz",
       "report": "experiments/v-verifier/TYPE-CLOSURE-RECORDS.md"
+    },
+    {
+      "functions": [
+        "rb_next_postorder"
+      ],
+      "source_closure_members": [
+        "rb_next_postorder"
+      ],
+      "compiled": 1,
+      "admitted": 0,
+      "running": 0,
+      "native_cases": 256,
+      "paired_cases": 0,
+      "source_algorithm_form": "Ordinary LLVM inlining; original encoded-parent load and mask preserved.",
+      "classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "failure": "R4 bitwise operator &= on pointer prohibited",
+      "evidence": "results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-INLINING.md"
+    }
+  ],
+  "diagnostic_pilots": [
+    {
+      "inlined_source_roots": [
+        "rb_first_postorder"
+      ],
+      "compiled_complete_source_closures": 1,
+      "admitted_closures": 1,
+      "running_closures": 1,
+      "entry": "tree_closure_driver",
+      "verified_program_functions": [
+        "tree_closure_driver",
+        "tree_fixture"
+      ],
+      "inlined_instruction_census": {
+        "rb_first_postorder": 10,
+        "rb_left_deepest_node": 9
+      },
+      "paired_cases": 256,
+      "state_words_per_row": 40,
+      "differences": 0,
+      "external_native_dependencies": [],
+      "vcpus": 4,
+      "scope": "Original source traversal ordinarily inlined into its owning private whole-node fixture. Eight acyclic child topologies; no balancing, parent decoding, shared lifetime or concurrent protocol proof.",
+      "headline_new_source_functions": 0,
+      "coverage_join_rejection": "measured source root absent from verified program",
+      "coverage_checker_changed": false,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "source_evidence": "results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-tree-first-library-inline-canonical-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-INLINING.md",
+      "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
+      "controls": [
+        {
+          "evidence": "results/v-tree-first-inline-2d3e88d-20261007.tar.gz",
+          "failure": "cannot return stack pointer to the caller",
+          "classes_a_b_c": [
+            0,
+            1,
+            0
+          ],
+          "admitted": 0,
+          "running": 0,
+          "native_cases": 256,
+          "paired_cases": 0
+        },
+        {
+          "evidence": "results/v-tree-first-context-inline-2d3e88d-20261007.tar.gz",
+          "failure": "cannot return stack pointer to the caller",
+          "classes_a_b_c": [
+            0,
+            1,
+            0
+          ],
+          "admitted": 0,
+          "running": 0,
+          "native_cases": 256,
+          "paired_cases": 0
+        }
+      ]
     }
   ]
 }

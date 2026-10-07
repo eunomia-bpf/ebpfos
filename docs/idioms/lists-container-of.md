@@ -164,9 +164,31 @@ do not remove either restriction. The rejected output-slot ABI prototype
 was removed; no L1 pointer-return service is proposed.
 
 Ordinary component-local inlining can avoid a call boundary while retaining
-source loads and backedges. This experiment retains named source roots for
-body accounting, so it does not prove an inlined alternative. General
-traversal needs a genuine owner-produced pointer kind accepted across the
-required calls, or a fully measured compiler-local inline form. Neither an
-integer cast nor fixture-only pointer normalization supplies that contract.
-Both selected tree closures remain unadmitted and unexecuted as eBPF.
+source loads and backedges. The [inlining pilot](../../experiments/v-verifier/TYPE-CLOSURE-TREE-INLINING.md)
+now admits and executes the complete original `rb_first_postorder` algorithm
+inside its owning fixture: **256 paired returns and forty-word states, zero
+differences** in separate four-vCPU guests. The exact object also passes stock
+admission on the canonical image. Its child loads, branches and backedges
+remain visible; no pointer-return service or algorithm rewrite is introduced.
+
+The diagnostic C++ pipeline permits ordinary optimization instead of adding
+an audit-only `noinline` to selected roots. It preserves explicit source
+`noinline`. It also preserves the kernel's null-pointer semantics in the
+fixture, removes an x86 red-zone codegen attribute only on the BPF clone, and
+conservatively propagates the union of source builtin exclusions throughout
+the test component. Removing source builtin exclusions would relax optimizer
+assumptions; the pass only tightens them. LLVM's usual inlining legality and
+cost model still decide whether to inline.
+
+This is a private acyclic-child traversal proof, not a public pointer-return
+contract, insertion/balancing, parent decoding or reclamation proof. The
+inlined `rb_next_postorder` control still rejects at its original parent/color
+mask. General traversal needs owner-produced capabilities, a sound encoded
+parent relation and the source lifetime/synchronization contract.
+
+The unchanged M2 checker requires measured roots to remain actual verified
+subprograms. It rejects this pilot's coverage join because the first-node root
+is inlined, despite actual source instruction scopes in the admitted fixture.
+The diagnostic is therefore excluded from confirmed source-function totals;
+five list/container/record functions remain counted. A successful inline
+fixture does not imply admission of the separately callable source root.

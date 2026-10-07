@@ -1,6 +1,10 @@
 # Postorder tree closure contracts, 2026-10-07
 
 Two original-source closures compile, but **0 admitted / 0 running**.
+These are the retained-body experiments below. A later
+[ordinary-inlining pilot](TYPE-CLOSURE-TREE-INLINING.md) runs the first-node
+algorithm inside its owning fixture; its root is excluded by the unchanged
+coverage checker, and the successor's parent decode still rejects.
 The encoding prototype advances verification to the original tree algorithm;
 it does not solve traversal-return or parent-decoding authority. No broad
 rollout, native substitution, native dependency, verifier modification or
