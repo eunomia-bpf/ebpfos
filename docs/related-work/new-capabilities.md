@@ -106,6 +106,11 @@ component evolution in Theseus
 LUCOS already updated **Linux code and data** on Xen using programmer-supplied
 state transfers and trapping writes to synchronize old/new representations
 ([VEE 2006, §§3–4](https://agassiz.cs.umn.edu/Paper/chen.haibo.vee06.pdf)).
+DynAMOS demonstrated synchronized Linux pipefs adaptation, tracking usage in
+shadow fields and enlarging the buffer under a semaphore while preserving its
+data. The adaptation handler was supplied manually, and its prototype lacked
+multiprocessor support ([EuroSys 2007, §§4, 5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+Live pipe-state adaptation therefore has a direct precedent.
 Bento already live-upgraded safe Rust filesystems inside Linux. Its framework
 paused new calls, drained operations through a per-call read/write lock, and
 passed filesystem-defined state between versions
@@ -238,6 +243,10 @@ An upstream pipe improvement reported **14.62 s → 1.70 s elapsed time** and
 test ([Linux commit report, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
 That is the benefit of the native implementation change on the author's test
 machine, not a live-upgrade measurement or a BusyBox/eBPFOS forecast.
+DynAMOS reported **3.23% overhead** when adapting pipefs to the same one-page
+buffer size; the paper reports no Linux 2.4 performance benefit from larger buffers
+([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+This is an adaptation control, not a cross-version layout-upgrade speedup.
 
 **Demonstration.** Prefer a source pair spanning `0ddad21d3e99`: it replaces
 `wait` with `rd_wait, wr_wait`, adding a wait queue ahead of the pipe indexes;
@@ -665,6 +674,11 @@ provided per-application OS personalities above a host ABI
 DynAMOS explicitly proposed multiple editions of a specialized subsystem for
 different processes in the same OS
 ([EuroSys 2007](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+Linux livepatch also permits old/new function versions across tasks during a
+per-task transition toward one patch state
+([kernel documentation, accessed 2026, §3](https://docs.kernel.org/livepatch/livepatch.html)).
+That transition protocol is distinct from independently managed, persistent
+object-associated variants for tenants.
 X-Containers ran a Linux-derived LibOS per container on Xen PV. Processes and
 their LibOS shared a privilege level; the container supplied the isolation unit
 ([ASPLOS 2019, §§1–2](https://people.csail.mit.edu/delimitrou/papers/2019.asplos.xcontainer.pdf)).
@@ -688,6 +702,17 @@ Preserve source-observable identity tests too: Linux's `get_pipe_info` checks
 Cloning an ops table can break that check even when signatures/layouts match.
 Object-associated variants need a generic binding/identity argument covering
 such comparisons; equal BTF types alone cannot justify the transformation.
+Pipe creation binds both endpoints to the same `pipe_inode_info`
+([Linux source, accessed 2026, `create_pipe_files`](https://raw.githubusercontent.com/torvalds/linux/master/fs/pipe.c)).
+`dup`/`fork` share open-file descriptions; `SCM_RIGHTS` transfers a reference,
+rather than creating independent file state
+([Linux man-pages, accessed 2026: open](https://man7.org/linux/man-pages/man2/open.2.html),
+[unix](https://man7.org/linux/man-pages/man7/unix.7.html)).
+Thus an object shared across groups needs one coherent binding or an explicitly
+compatible cross-variant protocol. Updating its layout cannot remain local to
+one tenant. Preserve shared resource accounting too: pipe allocation/free adjusts
+`user_struct.pipe_bufs`, across compatible implementations
+([Linux source, accessed 2026](https://raw.githubusercontent.com/torvalds/linux/master/fs/pipe.c)).
 
 **Benefit.** Roll out a compatible subsystem update to one tenant while keeping
 others on the old implementation; avoid separate whole-kernel instances. MultiK
@@ -704,6 +729,13 @@ implementations on one minimal kernel. Update one group's objects, transfer or
 inherit a descriptor between groups, and exercise deferred work. Compare both
 groups with their own native implementation oracles. Measure interference and
 variant text/state footprint. Namespace labels alone do not prove isolation.
+Test independent pipes and a pipe shared between groups separately; close the
+creator's descriptor while the other group retains its reference and continues
+I/O. Retire a variant only after its entry/effect references are rebound or
+released. Check aggregate buffer accounting across
+allocation, resizing and final release. At milestone one, exercise shared
+references through the admitted closure's exports. Actual `dup`/`fork` and
+`SCM_RIGHTS` tests require the minimal kernel and their complete call closures.
 Include `F_GETPIPE_SZ` and splice lookup after publication and descriptor
 transfer, so the source's ops-table identity test is exercised too.
 Compare total memory per tenant with separate kernel instances under matched
@@ -1055,6 +1087,9 @@ does not repay preparation within the measured application lifetime, report the
 mechanism and cost rather than headline a net speedup. These distinctions matter
 because the close live-update and specialization precedents above already
 establish the individual mechanisms.
+In particular, DynAMOS's pipefs adaptation predates the proposed pipe milestone;
+the subsystem choice alone supplies no novelty. Show the automatic compilation,
+admission, type/accessor coordination and effect retirement that distinguish it.
 
 The distinguishing claim should be scoped to **automatically compiled Linux
 closures that have actually been admitted and run**. A pipe result supports one
