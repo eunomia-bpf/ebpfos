@@ -101,3 +101,10 @@ permission or user-memory capability. Eleven source assembly sites still
 block the original two-body group, including all faulting accesses and
 their fixups. The 263,588 host comparisons are compiler diagnostics only;
 no user-memory closure is admitted or executed.
+
+The [closure selection repair](../../experiments/v-verifier/TYPE-CLOSURE-ASSEMBLY-DEPS.md)
+discovers machine callees in original IR before function extraction. It now
+reports `_copy_from_user -> rep_movs_alternative` as a missing source body.
+The separate diagnostic projection retains all eleven remaining unsupported
+assembly sites. No faulting copy, access-state transition or callee is removed
+to obtain an admitted object; the user-transfer pilot remains incomplete.

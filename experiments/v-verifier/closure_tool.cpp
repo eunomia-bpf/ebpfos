@@ -9,16 +9,21 @@
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/Cloning.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "../../tools/componentizer/idioms/assembly_dependencies.h"
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include <cstdarg>
 #include <cstdio>
 #include <fstream>
+#include <map>
 #include <set>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required);
 static cl::list<std::string> Roots("root", cl::OneOrMore);
+static cl::list<std::string> SeedGlobals("global", cl::ZeroOrMore);
 static cl::opt<std::string> Output("out", cl::Required);
 static cl::opt<std::string> Graph("graph", cl::Required);
 static cl::opt<std::string> Btf("btf");
@@ -29,6 +34,10 @@ static cl::opt<bool> RetainMembers("retain-members",
     cl::desc("Keep every source member as a named direct-call body for pilot auditing"));
 static cl::opt<bool> AllowRootInlining("allow-root-inlining",
     cl::desc("Allow ordinary LLVM component-local inlining of selected roots"));
+static cl::opt<bool> LLVMOnly("llvm-only",
+    cl::desc("Diagnostic LLVM projection only: do not follow assembly transfers"));
+static cl::opt<std::string> Selection("selection",
+    cl::desc("Write dependency-selected source names only, before LLVM extraction"));
 
 static void printType(void *context, const char *format, va_list args) {
   vfprintf(static_cast<FILE *>(context), format, args);
@@ -43,6 +52,9 @@ int main(int argc, char **argv) {
   SmallPtrSet<const GlobalValue *, 32> needed;
   SmallVector<const GlobalValue *, 32> work;
   std::set<std::string> roots(Roots.begin(), Roots.end());
+  std::unique_ptr<assembly_dependencies::Decoder> decoder;
+  std::map<std::pair<std::string, unsigned>, assembly_dependencies::Decoded> assemblyCache;
+  SmallPtrSet<const Function *, 16> assemblyTargets;
   auto add = [&](const GlobalValue *value) {
     if (needed.insert(value).second) work.push_back(value);
   };
@@ -51,6 +63,12 @@ int main(int argc, char **argv) {
     if (!function || function->isDeclaration())
       report_fatal_error(Twine("missing source body: ") + name);
     add(function);
+  }
+  for (const auto &name : SeedGlobals) {
+    auto *global = source->getGlobalVariable(name, true);
+    if (!global || !global->hasInitializer())
+      report_fatal_error(Twine("missing source storage: ") + name);
+    add(global);
   }
   std::function<void(const Value *)> dependency = [&](const Value *value) {
     if (auto *global = dyn_cast<GlobalValue>(value)) { add(global); return; }
@@ -71,8 +89,44 @@ int main(int argc, char **argv) {
         if (auto *call = dyn_cast<CallBase>(&instruction)) {
           if (call->isInlineAsm()) {
             graph << function->getName().str() << "\t\tinline_assembly\n";
-            // Preserve it for MC lowering and visit its operands below.
-            // Assembly arguments can import storage just like C loads.
+            // A named machine transfer is a source dependency even without
+            // a corresponding LLVM operand. Keep the source instruction;
+            // ABI binding and full decoding still belong to MC lowering.
+            auto *assembly = cast<InlineAsm>(call->getCalledOperand());
+            if (!LLVMOnly && !StringRef(assembly->getAsmString()).trim().empty()) {
+              if (Triple(source->getTargetTriple()).getArch() != Triple::x86_64)
+                report_fatal_error("assembly dependency selection requires x86_64 source IR");
+              if (!decoder) decoder = std::make_unique<assembly_dependencies::Decoder>();
+              auto key = std::make_pair(assembly->getAsmString(), unsigned(assembly->getDialect()));
+              auto found = assemblyCache.find(key);
+              if (found == assemblyCache.end())
+                found = assemblyCache.emplace(key, decoder->decode(key.first, key.second)).first;
+              for (const auto &transfer : found->second.transfers) {
+                if (transfer.local) continue;
+                if (transfer.target.empty()) {
+                  graph.flush();
+                  report_fatal_error(Twine("unresolved assembly transfer in ") + function->getName() +
+                      ": " + transfer.opcode + " " + transfer.expression);
+                }
+                // Both C and machine direct calls use the existing edge kind.
+                graph << function->getName().str() << '\t' << transfer.target << "\tdirect\n";
+                graph.flush();
+                auto *target = source->getFunction(transfer.target);
+                if (!target || target->isDeclaration())
+                  report_fatal_error(Twine("missing assembly callee body: ") + function->getName() +
+                      " -> " + transfer.target);
+                // C-call convention normalization cannot update registers in
+                // a literal assembly caller. Such an ABI needs its own bind.
+                if (target->getCallingConv() != CallingConv::C)
+                  report_fatal_error(Twine("assembly callee requires calling-convention binding: ") +
+                      transfer.target);
+                assemblyTargets.insert(target);
+                add(target);
+              }
+            }
+            // Partial decoding never establishes absence of other transfers.
+            // Unsupported original assembly remains for the emission pass to
+            // reject. Visit explicit operands for their storage dependencies.
           } else {
             auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
             if (!callee) report_fatal_error("closure needs indirect-call resolution");
@@ -90,6 +144,31 @@ int main(int argc, char **argv) {
     } else {
       report_fatal_error("closure needs alias/ifunc resolution");
     }
+  }
+  if (!Selection.empty()) {
+    // Standard recursive llvm-extract only follows LLVM operands. Discover
+    // machine callees in the original module before that projection removes
+    // otherwise unused definitions. This list selects existing IR, never
+    // generates or changes source bodies. File assembly is not decoded here.
+    std::set<std::string> functions, globals;
+    for (const GlobalValue *value : needed) {
+      if (auto *function = dyn_cast<Function>(value)) {
+        if (!function->isIntrinsic()) functions.insert(function->getName().str());
+      } else if (isa<GlobalVariable>(value)) globals.insert(value->getName().str());
+    }
+    json::Array functionNames, globalNames;
+    for (const auto &name : functions) functionNames.push_back(name);
+    for (const auto &name : globals) globalNames.push_back(name);
+    std::error_code error;
+    raw_fd_ostream selected(Selection, error, sys::fs::OF_None);
+    if (error) report_fatal_error(Twine(error.message()));
+    selected << formatv("{0:2}\n", json::Value(json::Object{
+        {"functions", std::move(functionNames)}, {"globals", std::move(globalNames)},
+        {"module_assembly_present", !source->getModuleInlineAsm().empty()},
+        {"complete_machine_decoding_claimed", false}}));
+    selected.flush();
+    if (selected.has_error()) report_fatal_error("cannot write source selection");
+    return 0;
   }
   ValueToValueMapTy mapping;
   auto result = CloneModule(*source, mapping,
@@ -133,6 +212,17 @@ int main(int argc, char **argv) {
         if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts()))
           if (!callee->isIntrinsic()) call->setCallingConv(CallingConv::C);
   }
+  // LLVM cannot see a literal assembly symbol as a function use. Retain its
+  // original body and ABI through native optimization; never fabricate a C
+  // call or convert its instructions here. The BPF arm must still lower it.
+  SmallVector<GlobalValue *, 16> retainedAssembly;
+  SmallVector<const Function *, 16> orderedTargets(assemblyTargets.begin(), assemblyTargets.end());
+  llvm::sort(orderedTargets, [](const Function *left, const Function *right) {
+    return left->getName() < right->getName();
+  });
+  for (const Function *target : orderedTargets)
+    retainedAssembly.push_back(cast<GlobalValue>(mapping.lookup(target)));
+  if (!retainedAssembly.empty()) appendToCompilerUsed(*result, retainedAssembly);
   if (verifyModule(*result, &errs())) return 1;
   std::error_code error;
   raw_fd_ostream output(Output, error, sys::fs::OF_None);

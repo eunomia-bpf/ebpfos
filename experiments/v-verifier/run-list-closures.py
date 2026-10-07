@@ -218,7 +218,7 @@ def main():
     command("build-extractor", ["clang++-18", "-O2", *llvm_flags("--cxxflags"),
         "-std=c++17", *includes, HERE / "closure_tool.cpp",
         *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "irreader",
-                    "bitwriter", "transformutils"), library, "-lelf", "-lz", "-lzstd",
+                    "bitwriter", "transformutils", "mc", "mcparser", "x86"), library, "-lelf", "-lz", "-lzstd",
         "-o", build / "closure-tool"])
     command("build-mc", ["clang++-18", "-O2", "-shared", "-fPIC",
         *llvm_flags("--cxxflags"), "-std=c++17", HERE / "closure_asm_pass.cpp",
@@ -232,9 +232,15 @@ def main():
         "-Wl,-z,defs", "-o", build / "abi_debug.so"])
     # LLVM's standard function extraction removes unrelated file assembly.
     # Source instructions, including the btsq inside the selected body, remain.
+    command("select-source-dependencies", [build / "closure-tool", "--input",
+        canonical / "linked-ir.bc", *(value for name in roots for value in ("--root", name)),
+        *(value for name in args.source_global for value in ("--global", name)),
+        "--selection", run / "source-selection.json", "--out", build / "unused-selection.bc",
+        "--graph", run / "source-dependencies.tsv"])
+    selected_source = json.loads((run / "source-selection.json").read_text())
     command("extract-source", ["llvm-extract-18", "--recursive",
-        *("--func=" + name for name in roots),
-        *("--glob=" + name for name in args.source_global),
+        *("--func=" + name for name in selected_source["functions"]),
+        *("--glob=" + name for name in selected_source["globals"]),
         canonical / "linked-ir.bc", "-o", build / "extracted.bc"])
     command("closure-and-types", [build / "closure-tool", "--input",
         build / "extracted.bc", *(value for name in roots for value in ("--root", name)),
@@ -371,7 +377,8 @@ def main():
         shutil.copy2(build / name, run / name)
     for source in (HERE / "closure_tool.cpp", HERE / "closure_asm_pass.cpp",
                    HERE / driver, HERE / "list_closure_runner.c",
-                   Path(__file__), ROOT / "tools/componentizer/plan/asm_lifter.h"):
+                   Path(__file__), ROOT / "tools/componentizer/plan/asm_lifter.h",
+                   ROOT / "tools/componentizer/idioms/assembly_dependencies.h"):
         shutil.copy2(source, run / source.name)
     shutil.copy2(ROOT / "tools/componentizer/plan/mc_bit_update.h", run / "mc_bit_update.h")
     for name in ("abi_debug_pass.cpp", "debug_linkage.h"):

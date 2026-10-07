@@ -30,6 +30,10 @@ expansion reaches 5,065 definitions and unresolved indirect calls. This inventor
 is not a completed owner closure. Ordered callback counts do not establish
 read-side protection.
 Neither requested pilot has stock admission or paired KVM execution.
+The [assembly dependency repair](TYPE-CLOSURE-ASSEMBLY-DEPS.md) now discovers
+machine callees before LLVM extraction and retains literal callees through
+native optimization. The ordered-counter regression passes 2,048 repeated
+KVM pairs and exact-object canonical admission; totals remain unchanged.
 Earlier sections record totals at their respective completed steps.
 
 

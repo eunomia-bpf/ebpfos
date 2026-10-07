@@ -115,3 +115,11 @@ lowering admits and executes the named `rcu_segcblist_init` and
 `rcu_segcblist_add_len` closure: 2,048 paired KVM cases, zero differences,
 with the unchanged coverage join. This proves private constructor and ordered
 scalar-field behavior, not read-side lifetime, grace periods or reclamation.
+
+The [closure selection repair](../../experiments/v-verifier/TYPE-CLOSURE-ASSEMBLY-DEPS.md)
+now follows named machine callees before LLVM extraction. An assembly-only
+reference also retains its actual body through native optimization. Original
+RCU selection reports the missing scheduler-thunk body directly. The smaller
+SRCU group still requires current-CPU storage and owner construction; neither
+the successful dependency inventory nor the ordered-counter KVM regression
+completes that read-side implementation.

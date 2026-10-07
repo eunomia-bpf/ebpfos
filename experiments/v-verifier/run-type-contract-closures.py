@@ -51,7 +51,7 @@ def main():
     includes = ['-I', ROOT / 'kernel/tools/lib', '-I', ROOT / 'kernel/tools/include']
     command('build-extractor', ['clang++-18', '-O2', *flags('--cxxflags'), '-std=c++17',
         *includes, HERE / 'closure_tool.cpp', *flags('--ldflags', '--system-libs', '--libs',
-        'core', 'irreader', 'bitwriter', 'transformutils'), library, '-lelf', '-lz', '-lzstd',
+        'core', 'irreader', 'bitwriter', 'transformutils', 'mc', 'mcparser', 'x86'), library, '-lelf', '-lz', '-lzstd',
         '-o', build / 'closure-tool'])
     command('build-mc', ['clang++-18', '-O2', '-shared', '-fPIC', *flags('--cxxflags'),
         '-std=c++17', HERE / 'closure_asm_pass.cpp', *flags('--ldflags', '--system-libs',
@@ -69,10 +69,17 @@ def main():
         *('--func=' + name for name in roots), *('--glob=' + name for name in globals_),
         canonical / 'linked-ir.bc', '-o', out / 'extracted.bc'])
     command('select-closure', [build / 'closure-tool', '--input', out / 'extracted.bc',
-        *(v for name in roots for v in ('--root', name)), '--retain-members',
+        *(v for name in roots for v in ('--root', name)), '--retain-members', '--llvm-only',
         '--out', out / 'closure.bc', '--graph', out / 'source-closure.tsv',
         '--btf', canonical / 'vmlinux.btf', '--header', out / 'types.h',
         *(v for name in types for v in ('--type', name))])
+    # Keep the diagnostic LLVM projection, but independently attempt named
+    # assembly dependency selection in the original module. A missing thunk
+    # cannot become an accepted whole closure because LLVM has no operand for it.
+    machine_selection = command('select-machine-dependencies', [build / 'closure-tool',
+        '--input', canonical / 'linked-ir.bc', *(v for name in roots for v in ('--root', name)),
+        '--retain-members', '--selection', out / 'machine-selection.json', '--out', out / 'unused-selection.bc',
+        '--graph', out / 'machine-closure.tsv'], True)
     command('original-ir', ['llvm-dis-18', out / 'closure.bc', '-o', out / 'closure.ll'])
     # Collect assembly edges before section interpretation/CPU specialization.
     # An alternative's callee is a source dependency even when it is absent
@@ -140,7 +147,8 @@ def main():
                    ROOT / 'tools/componentizer/plan/asm_lifter.h',
                    ROOT / 'tools/componentizer/plan/mc_bit_update.h',
                    ROOT / 'tools/componentizer/sections/pass.cpp',
-                   ROOT / 'tools/componentizer/idioms/assembly_calls.cpp'):
+                   ROOT / 'tools/componentizer/idioms/assembly_calls.cpp',
+                   ROOT / 'tools/componentizer/idioms/assembly_dependencies.h'):
         shutil.copy2(source, out / source.name)
     missing = [line.split()[-1] for line in (out / 'native-external-symbols.log').read_text().splitlines()
                if line.split()]
@@ -158,6 +166,7 @@ def main():
         'original_assembly_edges': [{'caller': caller, 'callee': callee} for caller, callee in edges],
         'section_interpretation_completed': True, 'remaining_unsupported_assembly_sites': unsupported,
         'complete_machine_closure_established': False,
+        'named_assembly_dependency_selection_completed': machine_selection == 0,
         'stock_admission_attempted': False, 'kvm_execution_attempted': False,
         'new_admitted_functions': 0, 'paired_cases': 0,
         'failed_stage': 'mc_lowering' if lowered else 'requires_complete_machine_closure_and_driver',
