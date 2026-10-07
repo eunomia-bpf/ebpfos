@@ -384,7 +384,9 @@ update protocol rather than headline a separate capability.
 
 **Prior work and delta.** PCC admitted hand-written filters without runtime checks
 ([OSDI 1996](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
-TCP BPF already enforces an interface field whitelist
+TCP BPF already enforces an interface field whitelist, including the congestion-control
+private area; this policy belongs to the TCP program interface, rather than being
+inferred separately for each original Linux function
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
 WIT inferred writable objects but used field-insensitive analysis/runtime checks
 ([IEEE S&P 2008](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf));
@@ -401,6 +403,10 @@ and enforced by stock admission**, independent of component grouping.
 write-set/BTF annotations alone enforce nothing. The general representation remains
 open in [kernel-writes.md](../idioms/kernel-writes.md). Prevent replacements from
 self-granting fields; preserve original-function provenance through inlining/fusion.
+Static BPF subprogram calls copy the caller's argument register states into the callee
+([Linux 6.12 verifier source, 2024, `check_func_call`/`set_callee_state`](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/verifier.c)).
+Therefore a subprogram boundary alone does not establish narrower field authority.
+Private fixture admission likewise does not establish rights over shared live objects.
 Handle packed/union/RMW accesses at actual store granularity. Direct-store confinement
 does not bound writes requested through callees; typed calls do not establish
 object-specific delegation or permitted-value correctness. Report these claims separately.
@@ -417,11 +423,13 @@ BULKHEAD averaged **2.44% Phoronix overhead**, 160 compartmentalized modules but
 ([NDSS 2025, §VII-B](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
 Different scopes supply no static field-enforcement prediction.
 
-**Demonstration.** Under a fixed original pipe contract, mutate a store to a valid
-neighboring field in the same allocation/page, including aliases and bounded bulk
-writes. Require stock-verifier rejection; OOB rejection or compiler refusal is
-insufficient. Keep permitted controls and legal-but-wrong values to expose the semantic
-limit. Test callee-mediated mutations separately with interface rights. Compare field
+**Demonstration.** Give two original pipe functions disjoint permitted fields in one
+live allocation. Mutate A to store to B's field, which B must still legitimately write;
+test aliases, bounded bulk writes, static subprogram calls, and inlining/regrouping.
+Require stock-verifier rejection of A under its fixed contract; OOB rejection,
+making the whole allocation read-only, or compiler refusal is insufficient.
+Keep permitted controls and legal-but-wrong values to expose the semantic limit.
+Test callee-mediated mutations separately with interface rights. Compare field
 contracts with component unions; isolate added instructions/cycles, memory and admission
 cost from BPF lowering/spills and switching. No dynamic checks does not prove zero cost.
 
