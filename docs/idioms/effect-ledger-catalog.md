@@ -135,9 +135,52 @@ Cohort `queue_work_on` callers: `arch_scale_freq_tick`, `rcu_gp_cleanup`,
 closure `__flush_work` sites are teardown paths in the closure only, so every
 work-item registration in the BusyBox closure currently escapes its inverse.
 
+## 4. Wait queues (`wait_queue_head` / `wait_queue_entry`)
+
+Register path: `add_wait_queue` (`kernel/sched/wait.c`) or
+`prepare_to_wait_event` (`kernel/sched/wait.c`) links the entry into
+`struct wait_queue_head.head` (list_head) through
+`struct wait_queue_entry.entry` (list_head, BTF offset 24). The callback
+(`wait_queue_entry.func`, offset 16) is set once at init by
+`init_wait_entry` (`kernel/sched/wait.c:284`) or
+`init_waitqueue_func_entry`.
+
+Inverse: `finish_wait` (`kernel/sched/wait.c:375`) unlinks via
+`list_del_init(&wq_entry->entry)` and restores `TASK_RUNNING`. The older public
+inverse `remove_wait_queue` (`kernel/sched/wait.c`) is used by callers that add
+with `add_wait_queue` directly; it is **outside the closure** (0 / 0 both
+scopes) even though its symbol exists in the module IR. This is the clearest
+instance of the escaped-registration problem: the entry usually lives on the
+waiter's stack, so the owner of the `wait_queue_head` cannot retire it; only the
+waiter knows the entry address.
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `add_wait_queue` | 3 / 3 | 3 / 3 | `finish_wait` (`remove_wait_queue`) | 8 / 9 (0 / 0) | 22 / 27 (0 / 0) | `wait_queue_head.head` list_head + `wait_queue_entry.entry` (24) | in closure (`remove_wait_queue` outside) | no (`do_wait`, `n_tty_write`, `d_wait_lookup` add only) |
+| `prepare_to_wait_event` | 8 / 9 | 19 / 22 | `finish_wait` | 8 / 9 | 22 / 27 | `wait_queue_entry.entry` list_head (24) | in closure | **yes, in all 8 cohort roots** |
+| `__wake_up_common` (walk of `wait_queue_head.head`) | 1 / 1 | 3 / 3 | — | — | — | `wait_queue_head.head` | — | wakes entries owned by others |
+
+Cohort roots pairing `prepare_to_wait_event` with `finish_wait` on the same
+`wait_queue_entry`: `__ps2_command` (`drivers/input/serio/libps2.c`, two
+entries), `ps2_do_sendbyte`, `anon_pipe_read` / `anon_pipe_write`
+(`fs/pipe.c`, `finish_wait` at `:1108`), `evict` (`fs/inode.c`, `:561,642,2561`),
+`expand_files` (`fs/file.c`), `inode_wait_for_writeback`
+(`fs/fs-writeback.c:1629,1637`), `perf_event_exit_task_context`
+(`kernel/events/core.c`). These are the restart/continuation sites
+component-switching.md:175-179 names for pipe waits. The three
+`add_wait_queue`-only roots add entries whose inverse is either in a different
+function or outside the closure: `do_wait` (`kernel/exit.c:1724`,
+`wo->child_wait`) is retired by `__do_wait`; `n_tty_write`
+(`drivers/tty/n_tty.c:2354`, stack `wait`) retires it only via its own later
+`remove_wait_queue`/`finish_wait` path (absent from the cohort call set);
+`d_wait_lookup` (`fs/dcache.c:2654`, static) registers a stack entry on
+`dentry->d_wait`, which is woken from the `d_add`/`__d_add` path — the
+registration is short-lived, but `struct dentry.d_wait` must stay alive until
+`finish_wait`.
+
 ## Not yet catalogued
 
-Collected but not yet written into tables: wait queues, fd table / fasync /
+Collected but not yet written into tables: fd table / fasync /
 task_work / wake_q, ops-table (`f_op`, `i_op`, `i_fop`, `s_op`, `a_ops`,
 `d_op`, `tty_ops`) install sites, inlined callback stores (`__INIT_WORK` covered
 above; `init_irq_work` shares the work-item mechanism), irq_work, notifiers,
