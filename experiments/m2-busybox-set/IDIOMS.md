@@ -1,5 +1,7 @@
 # Closure-complete kernel idiom census
 
+> Frozen pre-batch observations; current whole-image verdicts belong to [STATUS.md](STATUS.md).
+
 **Confirmed closure-complete: 101/21,462 configured-image function symbols (0.4706% established; 54 end-state closure admission results supplied).** This is an evidence lower bound, not 21,361 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.

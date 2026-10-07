@@ -1,5 +1,7 @@
 # First complete BusyBox subsystem: candidates
 
+> Subsystem selection and P10 work are deferred until the common core is admitted; see [STATUS.md](STATUS.md).
+
 Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **101/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
 
 ## Per-process part of the first milestone
