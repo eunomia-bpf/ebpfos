@@ -94,6 +94,9 @@ claim must concern Linux implementation closures and their lifetimes
 Stock TCP BPF field policies lower least-write novelty to 4: the proposed delta
 is general source-function authority, not the existence of static field checks
 ([Linux v6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
+SALADS's live Linux field-layout randomization lowers diversification's novelty
+to 1; the distinguishing contract is static admission and coordinated type epochs
+([ESORICS 2015, §§3–4](https://www.cs.purdue.edu/homes/dxu/pubs/ESORICS15.pdf)).
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
@@ -106,9 +109,9 @@ is general source-function authority, not the existence of static field checks
 | 7 | Instrumented implementation variants on demand | 1 | 5 | 5 | Split Kernel/PartiSan precedents; context and diagnostic history |
 | 8 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; strong native PGO/BOLT baseline and break-even |
 | 9 | Compatible subsystem versions per tenant | 2 | 2 | 4 | vKernel/vBPF precedents; object attribution and shared types |
-| 10 | Live kernel data-layout diversification (added) | 2 | 2 | 4 | Generic relayout, fixed ABIs, and a residual threat model |
-| 11 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
-| 12 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso/Membrane precedents; recovery extends beyond admission/retirement |
+| 10 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
+| 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso/Membrane precedents; recovery extends beyond admission/retirement |
+| 12 | Live kernel data-layout diversification (added) | 1 | 2 | 2 | SALADS precedent; generic relayout, fixed ABIs and a residual threat model |
 
 ## 1. Stateful subsystem upgrade across Linux versions
 
@@ -1022,17 +1025,24 @@ unsupported configurations. A faster hot loop alone is insufficient.
 
 **Prior work and delta.** A MINIX-based system already permuted structure
 members and migrated live state between differently randomized OS-process
-variants ([USENIX Security 2012, §§5–6](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final181.pdf)).
-Its transformation applied the same new layout to all static/dynamic objects
-of a structure type; uniform per-type relayout is also a precedent. It excluded
-packed structures and could decline types used through unsafe layout-dependent
-casts ([USENIX Security 2012, §5](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final181.pdf)).
-Adelie also continuously re-randomized native Linux modules, including stack
-and code-address protections ([ASPLOS 2022](https://www.ssrg.ece.vt.edu/papers/asplos22.pdf)).
-Live OS diversification is therefore prior work. The narrower opportunity is
-compiler-generated field-layout changes of shared monolithic Linux objects,
-with every accessor statically admitted and published in one type epoch.
-This is another use of migration, not a stronger paper headline than upgrading.
+variants, uniformly per structure type, excluding packed/unsafe layout-dependent
+cases ([USENIX Security 2012, §§5–6](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final181.pdf)).
+SALADS compiled selected Linux structures into self-randomizing objects, using
+per-instance offset records, instrumented accesses and spinlock synchronization.
+It supported independent layouts for same-type instances and restored fields or
+objects before incompatible pointer/API uses
+([ESORICS 2015, §§3–4](https://www.cs.purdue.edu/homes/dxu/pubs/ESORICS15.pdf)).
+SALADSPlus changed instrumented programs' protected-type whitelist at run time
+and waited for concurrent instrumented accesses before each relayout cycle
+([Cybersecurity 1(3), 2018, “Dynamic data structure layout randomization”](https://link.springer.com/article/10.1186/s42400-018-0003-x)).
+Linux RANDSTRUCT randomizes selected structures at compile time
+([Linux v6.12 source, 2024, `security/Kconfig.hardening`](https://github.com/torvalds/linux/blob/v6.12/security/Kconfig.hardening)).
+Live Linux field-layout diversification and automatic instrumentation therefore
+already have direct precedents. eBPFOS would combine relayout with stock
+static admission of every accessor and coordinated state-preserving type epochs.
+Its single-layout-per-type contract provides less instance diversity than SALADS;
+the ledger must also preserve live effects across each replacement. Treat this
+as another use of verified migration, rather than a new security primitive.
 
 **Needs.** A generic LLVM relayout pass with matching BTF, complete alias/object
 discovery, and regenerated accessors/migrations. Preserve semantic field identity
@@ -1048,10 +1058,16 @@ offsets preserve the source's abstract behavior.
 The 2012 ASR system reported **<5% average runtime overhead** on SPEC and
 syscall-intensive benchmarks and **around 15% memory increase** for its combined
 randomization mechanisms ([USENIX Security 2012, abstract](https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/giuffrida)).
-These are costs of that MINIX design, not predicted eBPFOS costs. Any additional
-security benefit needs a specified threat outside the established admission
-guarantees and its own evaluation; verifier-rejected memory errors are not a
-diversification result.
+SALADS's Linux 2.6.23.1 evaluation selected **23 structures**, used an access
+threshold of **5**, and reported **6.7–28.8% lmbench overhead (16.7% average)**,
+including **6.7% for its pipe test**. Its boot-time memory-use measurement averaged
+**8.6% extra over three boots**
+([ESORICS 2015, §§4.2–4.4, Table 4](https://www.cs.purdue.edu/homes/dxu/pubs/ESORICS15.pdf)).
+These are costs of different mechanisms, not eBPFOS forecasts. Any security
+benefit needs a threat outside the established admission guarantees and its own
+evaluation. Under eBPFOS's proposed field authority, rejection of a wild write
+belongs to admission; an authorized function writing the wrong logical value is
+not repaired by moving that field. Neither supplies a diversification result.
 
 **Demonstration.** After the complete pipe closure switches correctly, generate
 several supported internal field reorderings from the same unchanged source.
@@ -1060,6 +1076,12 @@ behavior and retained field values with the native oracle, not raw bytes between
 different layouts. Report changed offsets, migration/pause distributions, text
 and object bytes, and retained aliases. This demonstrates diversification's
 mechanism; it does not establish an attack-prevention rate.
+Compare unchanged layout, one-time relayout and periodic eager relayout at
+several frequencies. Separate steady-state field-access cost from recompilation,
+admission and migration; inspect whether accesses retain fixed offsets per epoch.
+This tests a possible cost distinction from per-instance offset instrumentation,
+without assuming the stock JIT preserves an optimization or that lazy migration
+has the same access cost.
 Include a compiler control with an unsupported layout-dependent access and
 confirm that the original layout remains selected. Report which types and
 accessors can actually change; do not infer universal relayout from one movable
