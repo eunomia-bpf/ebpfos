@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Linux static-call definitions and updates are compiler/runtime bindings.
 #include "../btf_image.h"
+#include "binding.h"
+#include "llvm/Transforms/Utils/ModuleUtils.h"
+#include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -257,6 +260,126 @@ struct Analysis {
     return json::Object{{"schema",1},{"llvm",LLVM_VERSION_STRING},{"bindings",std::move(records)},{"update_site_count",updateSites.size()},{"unassociated_updates",std::move(unassociated)}};
   }
 };
+// BTF ids alone are not a function contract when typedef modifiers differ.
+bool sameType(ebpfos::BTF &b,unsigned left,unsigned right,
+              std::set<std::pair<unsigned,unsigned>> &seen) {
+  left=b.strip(left);right=b.strip(right);if(left==right)return true;
+  if(!left || !right || !seen.emplace(left,right).second)return false;
+  auto *l=b.type(left),*r=b.type(right);if(!l || !r || btf_kind(l)!=btf_kind(r))return false;
+  if(btf_is_ptr(l))return sameType(b,l->type,r->type,seen);
+  if(btf_is_func_proto(l)) {
+    if(btf_vlen(l)!=btf_vlen(r) || !sameType(b,l->type,r->type,seen))return false;
+    for(unsigned i=0;i<btf_vlen(l);++i)if(!sameType(b,btf_params(l)[i].type,btf_params(r)[i].type,seen))return false;
+    return true;
+  }
+  // Distinct nominal layouts/integers are not interchangeable contracts.
+  return false;
+}
+bool samePrototype(Analysis &a,Binding &b,Function *f) {
+  std::set<std::pair<unsigned,unsigned>> seen;
+  return b.tramp && f->getFunctionType()==b.tramp->getFunctionType() &&
+    f->getCallingConv()==b.tramp->getCallingConv() && sameType(a.btf,b.proto,a.prototype(f),seen);
+}
+bool abiType(ebpfos::BTF &b,Type *ir,unsigned id) {
+  if(!id)return ir->isVoidTy();auto *t=b.type(b.strip(id));if(!t)return false;
+  if(btf_is_ptr(t))return ir->isPointerTy() && ir->getPointerAddressSpace()==0;
+  if(btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t))return ir->isIntegerTy(t->size*8) ||
+    (btf_is_int(t) && (btf_int_encoding(t)&BTF_INT_BOOL) && ir->isIntegerTy(1));
+  return false;
+}
+bool abiPrototype(Analysis &a,Binding &b) {
+  auto *p=a.btf.type(b.proto);if(!p || !btf_is_func_proto(p) || !b.tramp)return false;
+  auto *ft=b.tramp->getFunctionType();
+  if(ft->isVarArg() || ft->getNumParams()!=btf_vlen(p) || !abiType(a.btf,ft->getReturnType(),p->type))return false;
+  for(unsigned i=0;i<btf_vlen(p);++i)if(!abiType(a.btf,ft->getParamType(i),btf_params(p)[i].type))return false;
+  return true;
+}
+struct Lower:PassInfoMixin<Lower> {
+  PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("static-call lowering needs source BTF");
+    if(m.getNamedMetadata("ebpfos.bindings"))report_fatal_error("static calls already lowered");
+    Analysis a(m,path);a.discover();auto &c=m.getContext();
+    auto *entries=m.getOrInsertNamedMetadata("ebpfos.bindings");
+    auto *excluded=m.getOrInsertNamedMetadata("ebpfos.static.calls");
+    auto integer=[&](unsigned n){return ConstantInt::get(Type::getInt32Ty(c),n);};
+    auto mdInt=[&](unsigned n)->Metadata *{return ConstantAsMetadata::get(integer(n));};
+    // Each table entry carries a function-typed declaration, the source key,
+    // BTF prototype, selected initial target and every candidate dependency.
+    // Publication consumes this data; calls do not load or look up the table.
+    auto *ptr=PointerType::getUnqual(c);
+    auto *record=StructType::create(c,{ptr,ptr,ptr,ptr,Type::getInt32Ty(c),Type::getInt32Ty(c),ptr,Type::getInt32Ty(c)},"ebpfos.binding.entry");
+    SmallVector<Constant *> table;
+    unsigned lowered=0,blocked=0;
+    for(auto &[key,b]:a.bindings) {
+      if(b.tramp)excluded->addOperand(MDNode::get(c,MDString::get(c,b.tramp->getName())));
+      if(!abiPrototype(a,b)){blocked+=b.calls.size();continue;}
+      auto *entry=Function::Create(b.tramp->getFunctionType(),GlobalValue::ExternalLinkage,
+        "__ebpfos_bound_"+key->getName().drop_front(7),m);
+      entry->setCallingConv(b.tramp->getCallingConv());
+      entry->addFnAttr("ebpfos.btf.prototype",std::to_string(b.proto));
+      bool complete=b.unknown.empty();SmallVector<Metadata *> targets;SmallVector<Constant *> pointers;
+      for(auto *f:b.targets){targets.push_back(ValueAsMetadata::get(f));pointers.push_back(f);complete &= samePrototype(a,b,f);}
+      // NULL has source-specific void/no-op/RET0 rules. Leave it open until
+      // these rules are represented by typed compiled targets, never bytes.
+      complete &= !b.null && !targets.empty();
+      auto *description=MDNode::get(c,{mdInt(complete),mdInt(b.proto),MDString::get(c,key->getName()),MDNode::get(c,targets)});
+      entry->setMetadata("ebpfos.binding",description);
+      entries->addOperand(MDNode::get(c,{ValueAsMetadata::get(entry),description}));
+      auto *targetType=ArrayType::get(ptr,pointers.size());
+      auto *targetTable=new GlobalVariable(m,targetType,true,GlobalValue::InternalLinkage,
+        ConstantArray::get(targetType,pointers),"__ebpfos_targets_"+key->getName());
+      targetTable->setSection(".ebpfos.binding.targets");
+      Constant *initial=b.initial && isa<Constant>(b.initial) ? cast<Constant>(b.initial) : ConstantPointerNull::get(ptr);
+      table.push_back(ConstantStruct::get(record,{entry,key,initial,initial,integer(b.proto),integer(complete),targetTable,integer(pointers.size())}));
+      for(auto *call:b.calls) {
+        if(call->getFunctionType()!=entry->getFunctionType() || call->getCallingConv()!=entry->getCallingConv())report_fatal_error("static-call site differs from binding prototype");
+        call->setCalledFunction(entry);call->setMetadata("ebpfos.binding",description);++lowered;
+      }
+    }
+    auto *type=ArrayType::get(record,table.size());auto *global=new GlobalVariable(m,type,true,GlobalValue::ExternalLinkage,
+      ConstantArray::get(type,table),"__ebpfos_binding_table");global->setSection(".ebpfos.bindings");appendToCompilerUsed(m,{global});
+    errs()<<"static_calls_lowered="<<lowered<<" blocked_prototypes="<<blocked<<" binding_entries="<<table.size()<<"\n";
+    return PreservedAnalyses::none();
+  }
+};
+// Resolve a publication's direct relocations before BPF code generation.
+// This selects code; stock admission must succeed before the runtime publishes
+// it at a drained epoch. This pass does not implement that runtime protocol.
+struct Bind:PassInfoMixin<Bind> {
+  PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_STATIC_CALL_SELECTION");if(!path)report_fatal_error("binding publication needs a JSON selection");
+    auto buffer=MemoryBuffer::getFile(path);if(!buffer)report_fatal_error("cannot read binding selection");
+    auto parsed=json::parse((*buffer)->getBuffer());if(!parsed)report_fatal_error("invalid binding selection JSON");
+    auto *selection=parsed->getAsObject();if(!selection)report_fatal_error("binding selection must be a JSON object");
+    std::vector<std::pair<Function *,Function *>> chosen;
+    for(auto &f:m)if(auto *md=ebpfos::binding(f)) {
+      auto key=cast<MDString>(md->getOperand(2))->getString();auto target=selection->getString(key);
+      if(!target)continue;
+      if(!ebpfos::bindingComplete(*md))report_fatal_error("cannot publish an unresolved static-call target set");
+      Function *callee=nullptr;for(auto *candidate:ebpfos::bindingTargets(*md))if(candidate->getName()==*target)callee=candidate;
+      if(!callee || callee->isDeclaration() || callee->getFunctionType()!=f.getFunctionType())report_fatal_error("binding selection is not a defined permitted target");
+      chosen.emplace_back(&f,callee);
+    }
+    for(auto &[entry,target]:chosen) {
+      for(auto &f:m)for(auto &i:instructions(f))if(auto *call=dyn_cast<CallBase>(&i))
+        if(function(call->getCalledOperand())==entry)call->setCalledFunction(target);
+      entry->addFnAttr("ebpfos.binding.selected",target->getName());
+      if(auto *table=m.getGlobalVariable("__ebpfos_binding_table")) {
+        auto *array=cast<ConstantArray>(table->getInitializer());SmallVector<Constant *> rows;
+        for(auto &row:array->operands()) {
+          auto *record=cast<ConstantStruct>(row);SmallVector<Constant *> fields;
+          for(auto &field:record->operands())fields.push_back(cast<Constant>(field));
+          if(fields[0]==entry)fields[3]=target;
+          rows.push_back(ConstantStruct::get(cast<StructType>(record->getType()),fields));
+        }
+        table->setInitializer(ConstantArray::get(cast<ArrayType>(array->getType()),rows));
+      }
+    }
+    errs()<<"static_binding_selections="<<chosen.size()<<"\n";
+    return PreservedAnalyses::none();
+  }
+};
+
 struct Discovery:PassInfoMixin<Discovery> {
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
     const char *btf=std::getenv("EBPFOS_STATIC_CALL_BTF"),*path=std::getenv("EBPFOS_STATIC_CALL_OUT");
@@ -269,7 +392,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"ebpfos-static-calls",LLVM_VERSION_STRING,[](PassBuilder &b){
     b.registerPipelineParsingCallback([](StringRef n,ModulePassManager &p,ArrayRef<PassBuilder::PipelineElement>){
       if(n=="ebpfos-static-call-discovery"){p.addPass(Discovery());return true;}
-      return false;
+      if(n=="ebpfos-static-call-lower"){p.addPass(Lower());return true;}
+      if(n=="ebpfos-static-call-bind"){p.addPass(Bind());return true;}return false;
     });
   }};
 }

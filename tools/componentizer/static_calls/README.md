@@ -1,0 +1,63 @@
+# Linux static-call bindings
+
+`pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`.
+`EBPFOS_STATIC_CALL_BTF` selects the saved matching-image BTF.
+
+* `ebpfos-static-call-discovery` writes structured JSON to
+  `EBPFOS_STATIC_CALL_OUT`, preserving the module.
+* `ebpfos-static-call-lower` replaces trampoline calls with direct calls to a
+  function-typed bound entry. It emits `ebpfos.binding` function/call metadata,
+  `ebpfos.bindings` module metadata and the constant IR registry
+  `__ebpfos_binding_table` in `.ebpfos.bindings`. Each registry row contains
+  entry, source key, source initial target, selected target, BTF FUNC_PROTO id,
+  completeness flag, candidate array and count. The entry declaration carries
+  its actual LLVM function prototype and BTF id. Candidate arrays include
+  mismatches as unresolved dependencies; they do not permit those links.
+* `ebpfos-static-call-bind` consumes a JSON object at
+  `EBPFOS_STATIC_CALL_SELECTION` mapping source key names to selected function
+  names. It resolves the calls and registry's selected target before codegen,
+  refusing incomplete sets, absent bodies and targets outside the set.
+
+M2's existing idiom census reads the binding metadata as candidate callee edges
+and an unresolved indirect edge when incomplete. Product `whole_kernel/split`
+retains every target body in closure extraction, including unselected targets.
+The `ebpfos.static.calls` list makes the module-assembly pass exclude these
+mutable entries from instruction lifting. No trampoline instructions are
+read, synthesized, compiled or emulated.
+
+The rewrite preserves call operands, calling convention, attributes, debug
+location and instruction position. The original trampoline declaration is
+Linux's `typeof` declaration; the compiler checks its IR ABI against the
+recovered BTF prototype and each call. A permitted target additionally has
+that BTF prototype, modulo qualifiers/typedefs, and the same IR prototype and
+calling convention. The bound call is a deferred direct relocation, not an
+indirect call or a runtime table lookup. At publication the selected compiled
+function receives the same arguments. This is a local call-lowering argument;
+stock admission of the entire linked closure remains required.
+
+Open parameter/memory flows, unassociated updates and mismatched prototypes
+cannot be selected. NULL/RET0 bindings remain open until their source rules
+are expressed as typed compiled targets. In particular, an int-returning
+tracepoint iterator and a void-returning probe are not silently conflated.
+
+This implements the compiler representation and relocation selection. There
+is no compiled runtime drain/publication/rollback implementation here. The
+runtime must admit the candidate closure before publishing the resolved
+relocations, close affected caller/updater entries, drain old calls, serialize
+source updates and preserve the post-drain state on rollback, following
+[the repository design](../../../docs/design.md) and
+[the switching argument](../../../docs/idioms/component-switching.md).
+The source `__static_call_update` implementation is not replaced with an
+x86 text patcher or a native callback. A closure containing that updater still
+needs compiled runtime publication semantics. Views bind at publication;
+shared bindings require the shared-state switching obligations in the design.
+
+Compiler controls:
+
+```
+python3 tools/componentizer/static_calls/test.py --plugin OUTPUT.so \
+  --census M2_CENSUS.so --splitter SPLIT --out results/sc-controls
+```
+
+Discovery results and reproduction commands:
+[DISCOVERY.md](../../../experiments/sc-static-calls/DISCOVERY.md).

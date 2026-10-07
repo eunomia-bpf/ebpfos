@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Per-function compilation units, or complete source closures for diagnostics.
+#include "../static_calls/binding.h"
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -30,7 +31,12 @@ static Function *direct(Value *value) {
   return dyn_cast_or_null<Function>(value);
 }
 static void visit(Function *function, DenseSet<const GlobalValue *> &members) {
-  if (!function || function->isDeclaration() || !members.insert(function).second) return;
+  if (!function || !members.insert(function).second) return;
+  if (auto *record = ebpfos::binding(*function)) {
+    for (auto *target : ebpfos::bindingTargets(*record)) visit(target, members);
+    return;
+  }
+  if (function->isDeclaration()) { members.erase(function); return; }
   for (Instruction &instruction : instructions(function))
     if (auto *call = dyn_cast<CallBase>(&instruction)) visit(direct(call->getCalledOperand()), members);
 }
@@ -89,7 +95,8 @@ int main(int argc, char **argv) {
     if (extract) {
       DenseSet<const GlobalValue *> members;
       if (Closure) visit(&root, members); else members.insert(&root);
-      definitions = members.size();
+      for (auto *member : members)
+        if (auto *function = dyn_cast<Function>(member)) definitions += !function->isDeclaration();
       ValueToValueMapTy map;
       auto module = CloneModule(*source, map, [&](const GlobalValue *global) {
         // Data belongs to component assembly. No absolute native address is

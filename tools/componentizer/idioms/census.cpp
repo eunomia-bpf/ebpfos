@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Measurement only: inspect the native IR; never change it or grant authority.
+#include "../static_calls/binding.h"
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
@@ -337,8 +338,13 @@ struct Census : PassInfoMixin<Census> {
           } else if (call->isInlineAsm()) ++assembly;
           else ++indirect;
         }
+      auto *binding = ebpfos::binding(f);
+      if (binding) {
+        for (auto *target : ebpfos::bindingTargets(*binding)) direct.insert(target->getName().str());
+        indirect += !ebpfos::bindingComplete(*binding);
+      }
       graph.push_back(json::Object{{"function", f.getName()},
-          {"declaration", f.isDeclaration()}, {"callees", strings(direct)},
+          {"declaration", f.isDeclaration() && !binding}, {"callees", strings(direct)},
           {"intrinsics", strings(intrinsic)}, {"indirect_sites", indirect},
           {"assembly_sites", assembly}});
       if (!selected.count(f.getName().str()) && !(wholeKernel && !f.isDeclaration())) continue;
