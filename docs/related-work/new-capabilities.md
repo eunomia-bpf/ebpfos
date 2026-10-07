@@ -325,6 +325,13 @@ and hot call paths, including guarded inlining of indirect calls. It rewrote
 application syscall numbers and evaluated rebuilt kernels after reboot
 ([Workshop on Binary Instrumentation and Applications, 2006, §§2, 4–5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
 Automatic application-directed Linux optimization is therefore also prior work.
+Cocoon compiles a hardware-tailored Linux or FreeBSD kernel during boot and
+starts it through a kexec-based handoff. Its Linux prototype uses configuration
+tailoring and patches for machine-specific optimization
+([PLOS 2019, §§3–4](https://www4.cs.fau.de/Publications/2019/heinloth_19_plos.pdf)).
+On-demand compilation of existing OS kernels is therefore a precedent; its
+prototype does not preserve running application/subsystem state across live
+replacement or statically admit the resulting kernel.
 AnyCall moved application control logic into verified eBPF to aggregate system
 calls; its modified Linux exposed native syscall implementations as helpers
 ([PLOS 2021, §§3–4](https://arxiv.org/pdf/2201.13160)).
@@ -335,6 +342,14 @@ implementation supported ext4
 Verified aggregation and avoiding repeated storage-stack traversal are therefore
 precedents. Neither demonstrates static admission of the complete Linux
 implementation behind those interfaces or live migration of its shared types.
+*Automatic Kernel Offload Using BPF* proposed splitting application code into
+userspace and BPF executables, selecting paths and hooks using feasibility,
+shared-state, synchronization and workload-benefit analyses. Validation of that
+compiler remained future work in the paper
+([HotOS 2023, §§2–4](https://sigops.org/s/conferences/hotos/2023/papers/shahinfar.pdf)).
+That is a proposal for application offload, not a demonstrated compiler for
+unchanged Linux implementation closures; it supplies no measured speedup to
+transfer to this capability.
 Morpheus automatically specializes LLVM IR for eBPF network programs using
 map contents and traffic measurements. It loads replacements through Linux's
 verifier, updates tail-call map entries, and invalidates specialization guards
@@ -437,6 +452,13 @@ instructions from `read` produced no noticeable time improvement** because data
 copying dominated ([WBIA 2006, §5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
 This closer Linux precedent supports measuring workload time, not inferring
 benefit from fewer instructions.
+Cocoon's Linux experiment reported **190 s build-to-login**, **3 s more** with
+optimization, and **33 s** for reuse versus **about 10 s** for direct boot, on a
+six-core i5-8400 with 16 GB RAM. Its Linux 5.0.0 microbenchmarks matched vanilla
+`memcpy` throughput at **42.5 GB/s** with an optimized C replacement
+([PLOS 2019, §5.2, Table 1](https://www4.cs.fau.de/Publications/2019/heinloth_19_plos.pdf)).
+These are boot-time preparation and native microbenchmark results, not live
+switch costs or BusyBox gains.
 AnyCall's file-search tool was **24% faster** than its fastest evaluated userspace
 variant when finding `/bin/sh` shebangs in Linux 5.0 sources. Directory traversal
 remained in userspace and was included; the host used Linux 5.11 on a 1.8 GHz
@@ -496,6 +518,9 @@ completed work fixed. Count internal kernel calls and user/kernel transitions
 separately. Any additional application batching needs its own comparison with
 the same batching on the native oracle; otherwise fewer transitions can obscure
 the contribution of kernel implementation specialization.
+For hardware tuning, compare a separately booted native kernel built with
+matched target options. CPU-specific code generation alone does not establish
+application-specific partial evaluation or live state-preserving replacement.
 For a layout variant, compare fixed generic, fixed optimized, and live switched
 execution with identical application inputs; include migration pauses and peak
 memory. A field-layout claim requires changed representation and every accessor
@@ -1423,7 +1448,7 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`c2ba866d`, reports **32/21,462 configured-image functions confirmed
+`40b30709`, reports **40/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
 The counter, record-cursor, NULL-write and borrowed/copied-descriptor additions concern
@@ -1431,6 +1456,13 @@ checked private allocations, not live-object ownership, concurrent publication
 or reclamation.
 Some smaller cursor/validator contexts have explicit retained stock rejections; success in
 one caller context does not admit every use of that source function.
+The eight additions since the 32-function report are two pipe-limit predicates,
+three inode byte-accounting functions and three VMA predicates/callees. Their
+recorded contexts cover private sequential globals, private integer accounting,
+and absent/readonly files with NULL mapping and no callback invocation,
+respectively. They do not establish live pipe accounting, inode locking or
+writeback, general union handling, or callback rebinding. The committed join
+still reports zero complete subsystem admissions and zero switching proofs.
 The report uses matching saved raw BTF/IR and
 the recorded ELF denominator because the persistent `vmlinux` was replaced;
 it does not infer a fresh matching-image census from that replaced file.
