@@ -1498,6 +1498,13 @@ combining static type checking with runtime bounds/indirect-call checks
 Virtual-ISA execution of an existing Linux kernel therefore has a direct
 precedent; the proposed delta requires automatic unchanged-source lowering,
 stock static admission and stateful replacement contracts together.
+Transkernel's ARK dynamically translated unmodified stateful Linux
+suspend/resume code from ARMv7-A to ARMv7-M, with stateless-service emulation
+and native fallback for cold paths. Its OMAP4460 prototype shifted the kernel
+address range and excluded devices with unrouted interrupts. Cross-ISA kernel
+execution therefore also predates eBPFOS; this is a DBT/emulation system, not
+stock static admission of complete replaceable closures
+([USENIX ATC 2019, §§3, 6, 7.5](https://www.usenix.org/system/files/atc19-guo_0.pdf)).
 BPF itself has a standardized ISA and named instruction conformance groups;
 implementations need not support every group, and instruction encoding depends
 on host endianness
@@ -1526,6 +1533,10 @@ target-specific recompilation, endian/word-size handling, source memory-model
 preservation, and target implementations/proofs for KOperations. Architecture
 assembly and hardware entry remain target-dependent. Do not promise one
 unchanged binary for every Linux architecture.
+Cross-ISA offloading additionally needs compatible shared-memory addressing,
+cache/coherence and interrupt routing, with target-supported stock execution.
+Bytecode portability alone supplies neither those facilities nor transfer of
+live execution contexts; the two-target experiment below tests separate kernels.
 Match the emitted instruction groups to each target's actual JIT support;
 standard ISA membership alone does not establish kernel program/context support.
 Bytecode admission and native-code correctness are separate obligations:
@@ -1547,6 +1558,13 @@ the LLVM virtual-ISA build was not performance-compared
 ([WIOSCA 2006, §V, Table VI](https://llvm.org/pubs/2006-06-18-WIOSCA-LLVAOS.pdf)).
 It motivates measuring hardware abstraction and user-copy cost separately from
 bytecode/JIT cost, not predicting eBPFOS overhead or a portability speedup.
+ARK reported a **2.7× average busy-execution cycle-count ratio** (Cortex-M3/A9)
+with a warm translation cache; an M3 cycle was **6× longer**. Its **34% lower
+device-suspend/resume energy** on OMAP4460 combines measured core energy with
+modeled DRAM/IO energy. Neither number is a whole-kernel latency or energy bound
+([USENIX ATC 2019, §§7.1, 7.3–7.4](https://www.usenix.org/system/files/atc19-guo_0.pdf)).
+This illustrates a prior energy use case for heterogeneous execution, not an
+eBPFOS benefit estimate or a supported offloading mechanism.
 
 **Demonstration.** Admit and exercise the same pipe-source closure under real
 x86-64 and arm64 KVM with corresponding native oracles. Claim byte-identical
@@ -1554,6 +1572,8 @@ reuse only after testing the same object on both targets with compatible
 layout/ABI/context contracts and instruction support; otherwise report target
 builds. Distinguish source reuse, target recompilation and unchanged bytecode,
 accounting separately for target-specific KOperations/assembly dependencies.
+Use both cold and reused load/admission cases, including JIT preparation in
+total cost. Executing an already prepared object alone hides deployment cost.
 Repeat switching and atomics/ordering tests on each. Use a 4 MB pipe workload
 with several buffer sizes to expose copy/entry costs; report per-target native
 ratios rather than interpreting different CPUs' absolute throughput as a compiler
