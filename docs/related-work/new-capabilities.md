@@ -315,6 +315,12 @@ its outermost commit freed the undo stack
 ([OSDI 1996, §3.1](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm)).
 Linux livepatch already provides state compatibility/restoration APIs, with
 callbacks responsible for cleanup ([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/system-state.html)).
+Linux devres already associates resources with a device and release function;
+managed interfaces clean up on detach, and resource groups support rollback of
+failed acquisitions. Concurrent resource use still requires caller synchronization
+([kernel documentation, 2007 draft; accessed 2026, §§2–4](https://docs.kernel.org/driver-api/driver-model/devres.html)).
+Automatic persistent-resource cleanup in Linux is therefore also a precedent;
+its device lifetime differs from the proposed compiled code-version lifetime.
 Cordis formalizes revertible effects and reactive dependencies for dynamic
 composition ([arXiv preprint, 2026; no conference venue asserted](https://arxiv.org/abs/2608.25512)).
 The candidate advance is **automatic lifetime management of implementation
@@ -328,10 +334,18 @@ effects; ownership by code version; cancellation/drain before retirement;
 dependency-aware removal and atomic rebinding. Effects without a valid inverse
 must block removal or require a specified handoff. Teardown must preserve shared
 objects and resources belonging to other versions.
+Existing managed resources must retain their device lifetime across code updates,
+with release targets kept live or rebound. Discovering an existing cleanup must
+not register a second release of the same resource.
 
 **Benefit.** Install a short-lived feature or diagnostic variant, then remove it
 without stale callbacks, leaked timers, or reboot. Measure cleanup completeness
-and pause time; the cited sources supply no transferable eBPFOS speedup.
+and pause time. Devres documentation reports **16 bytes of bookkeeping on 32-bit
+machines and 24 bytes on 64-bit**, with debugging disabled
+([kernel documentation, accessed 2026, §5](https://docs.kernel.org/driver-api/driver-model/devres.html)).
+These are resource-record costs, not ledger-size estimates or speedups. Measure
+ledger bytes per retained effect and peak overlap during switching; the cited
+sources supply no transferable eBPFOS speedup.
 
 **Demonstration.** The [candidate inventory](../../experiments/m2-busybox-set/MILESTONE.md)
 includes `pipe_fasync` in both pipe ops tables. Use it as a concrete registration
