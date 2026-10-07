@@ -988,3 +988,76 @@ Not yet measured to closure-completeness:
    (tagged/compound for `struct.page`, per-CPU for `task_struct` fields). It
    needs no entry of its own; it is the class whose volume motivates those
    entries.
+
+## Admitted closure pilots as evidence
+
+`experiments/m2-busybox-set/closure-outcomes.json` (50 component-closure
+results, 92 admitted source functions at the time of writing; the census below
+is over the admitted bodies in `census.json`) discharges the contract of a
+section only where an admitted closure actually contains the operations of
+that section. Grouping the 92 admitted bodies by census class gives:
+
+| Census class | Sites / roots in cohort | Admitted pilots carrying it |
+| --- | --- | ---: |
+| `kernel_field_write` | 3,579 / 597 | 29 |
+| `reference_count` | 5,169 / 131 | 6 |
+| `kernel_global_write` | 630 / 224 | 6 |
+| `container_of_candidate` | 318 / 122 | 3 |
+| `tagged_pointer_candidate` | 418 / 99 | 3 |
+| `list_or_tree` | 4,361 / 260 | 2 |
+| `per_cpu` | 1,846 / 460 | 2 |
+| `loop_no_static_bound` | 552 / 264 | 1 |
+| `lock_acquire` | 3,163 / 258 | 0 |
+| `lock_release` | 2,400 / 274 | 0 |
+| `rcu` | 2,491 / 97 | 0 |
+| `user_copy` | 2,380 / 34 | 0 |
+| `allocation` | 1,794 / 74 | 0 |
+| `free` | 2,074 / 93 | 0 |
+| `pointer_traversal_candidate` | 1,168 / 176 | 0 |
+| `lock_interrupt_state` | 787 / 100 | 0 |
+| `interrupt_state` | 578 / 42 | 0 |
+| `indirect_call` | 211 / 138 | 0 |
+| `rcu_pointer_load_candidate` | 119 / 51 | 0 |
+| `allocation_escape` | 102 / 28 | 0 |
+| `user_copy_candidate` | 101 / 33 | 0 |
+
+The pilots that do carry a class are named in `closure-outcomes.json`; e.g.
+`__file_ref_put`, `__file_ref_put_badval`, `refcount_dec_if_one`,
+`refcount_warn_saturate` and `rb_iter_head_event` for `reference_count`,
+`folio_anon_vma`/`folio_mapping`/`page_address_in_vma` for tagged pointers,
+`arch_scale_cpu_capacity`/`arch_set_cpu_capacity` for per-CPU addressing, and
+`__anon_vma_interval_tree_augment_rotate` / `free_vmap_area_rb_augment_cb_rotate`
+for `container_of` recovery. Six admitted bodies (`__sw_hweight32`,
+`__sw_hweight64`, `blake2s_compress_ssse3`, `copy_page`, `int3_selftest_callee`,
+`memset_orig`) are IR-only helpers with no census row and carry no class here.
+
+Neither column is a cohort-root admission. Only 18 of the 92 admitted bodies
+are roots of the 1,012-function cohort; re-grouping by the union closure of
+those 18 roots gives the reachable set that a cohort caller could actually be
+relieved by:
+
+| Census class | Admitted bodies carrying it | Of which reachable from an admitted cohort root |
+| --- | ---: | ---: |
+| `kernel_field_write` | 29 | 6 |
+| `reference_count` | 6 | 2 (`__file_ref_put`, `__file_ref_put_badval`) |
+| `kernel_global_write` | 6 | 2 (`calc_global_load`, `calc_global_load_tick`) |
+| `container_of_candidate` | 3 | 2 (rbtree augment callbacks) |
+| `list_or_tree` | 2 | 2 (`is_mergeable_anon_vma`, `reusable_anon_vma`) |
+| `loop_no_static_bound` | 1 | 1 (`set_normalized_timespec64`) |
+| `per_cpu`, `tagged_pointer_candidate` | 2, 3 | 0 (no admitted cohort root reaches them in this graph) |
+
+So `per_cpu` and `tagged_pointer_candidate` have admitted bodies but no
+admitted cohort-root path in the current graph, and `reference_count` reduces
+to the file-refcount pair once restricted to cohort roots. Every class at 0 in
+the first table is at 0 in both.
+
+Reading: the only classes any admitted closure *exercises* are list/tree
+recovery, refcount destruction, container-of recovery (rbtree augment
+callbacks), plain field writes and one unbounded loop; of those, only the
+list/tree, file-refcount, container-of and loop classes sit on an admitted
+cohort-root path. Lock, RCU, user-copy, allocation/free, interrupt state,
+indirect call, per-CPU addressing and the tagged/traversal candidates all have
+0 admitted closures exercising them, so their contracts are stated from the
+census and source and remain undischarged on this cohort. Each such section
+still needs its own closure pilot whose admitted body actually performs the
+operation; inheriting the header's inlines is not evidence.
