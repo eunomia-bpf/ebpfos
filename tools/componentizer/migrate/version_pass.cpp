@@ -53,7 +53,10 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
     p.copies.push_back({entry.second,it->second});
   }
   for(auto &entry:after) if(!before.count(entry.first)) p.added.push_back(entry.second);
-  if(p.added.empty()) fail("migration requires an added field");
+  bool moved=std::any_of(p.copies.begin(),p.copies.end(),
+      [](const Copy &copy){return copy.from.bits!=copy.to.bits;});
+  if(p.added.empty() && !moved)
+    fail("migration requires a changed layout");
   return p;
 }
 class VersionMigration : public PassInfoMixin<VersionMigration> {

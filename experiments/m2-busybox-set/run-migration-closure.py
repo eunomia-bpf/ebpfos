@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
-def compare(native, bpf, round_trip=False):
+def compare(native, bpf, round_trip=False, reorder=False):
     """Match every return and full post-state, including the independent check."""
     def rows(output):
         return [line.strip() for line in output.splitlines()
@@ -43,16 +43,37 @@ def compare(native, bpf, round_trip=False):
         raise ValueError("missing fixture input")
     for seed, state in states.items():
         mode = seed % 12
-        result = 0xffffffea if 1 <= mode <= 7 else 0
+        result = 0xffffffea if 1 <= mode <= 7 and (not reorder or seed>=384) else 0
         mode_word, result_word, differences_word = (30, 35, 36) if round_trip else (24, 29, 30)
         if (state[mode_word] != mode or state[result_word] != result or state[differences_word] or
                 (round_trip and state[37]) or
                 cases[seed] != result):
             raise ValueError("independent retained-field/default/guard check failed")
+        if reorder:
+            def original(byte): return ((seed*37+byte*13)^(seed>>3)) & 255
+            def current(byte): return original(16+(byte^4))^((0x5a+seed+byte*3)&255)
+            phase=seed//384
+            target = {5:96,6:97,7:95,8:104,9:88,10:105,11:87}.get(mode,16)
+            expected_bytes = bytearray(original(byte) for byte in range(240))
+            if not phase:
+                expected_bytes[96:104]=bytes(original(16+(byte^4)) for byte in range(8))
+                positions=[16,96,8,8]
+            else:
+                expected_bytes[96:104] = bytes(current(byte) for byte in range(8))
+                if not result:
+                    expected_bytes[target:target+8] = bytes(current(byte^4) for byte in range(8))
+                positions=[96,target,7 if mode==1 else 8,7 if mode==2 else 8]
+            actual_bytes = b''.join(word.to_bytes(8,'little') for word in state[:30])
+            if actual_bytes != expected_bytes or state[31:35]!=positions or state[39]!=phase:
+                raise ValueError("independent reordered retained-field/guard check failed")
     summary = {"paired_cases": 768, "post_state_words": 40, "differences": 0,
         "successful_projections" if round_trip else "successful_migrations": 320,
         "invalid_input_cases": 448}
     if round_trip: summary["forward_migrations_then_retained_state_changes"] = 768
+    if reorder:
+        summary.update(pure_reorder_full_forward_checks=384,
+            forward_migrations_then_retained_state_changes=384,
+            successful_projections=160,invalid_input_cases=224)
     return summary
 
 
@@ -63,9 +84,13 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/m2-migration-closure")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--round-trip", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--round-trip", action="store_true",
         help="Test retained-field reverse projection after current-state changes; no switching")
+    mode.add_argument("--reorder", action="store_true",
+        help="Test a pure retained-field reorder of canonical minmax_sample, forward and back")
     args = parser.parse_args()
+    if args.reorder: args.round_trip = True
     canonical, image, run, build = (value.resolve() for value in
         (args.canonical, args.test_image, args.out, args.build))
     run.mkdir(parents=True, exist_ok=True)
@@ -89,23 +114,30 @@ def main():
         *includes, ROOT / "tools/ownership/btf_model.cpp", migration / "version_pass.cpp",
         *flags("--ldflags", "--system-libs", "--libs", "core", "passes", "bitwriter", "support"),
         library, "-lelf", "-lz", "-lzstd", "-o", build / "version-pass"])
-    command("build-btf-addition", ["cc", "-O2", *includes, migration / "add_btf_field.c",
+    schema = HERE / "reorder_btf_fields.cpp" if args.reorder else migration / "add_btf_field.c"
+    command("build-btf-addition", ["clang++-18" if args.reorder else "cc", "-O2", *includes, schema,
         library, "-lelf", "-lz", "-lzstd", "-o", build / "add-btf-field"])
     command("build-graph-reader", ["clang++-18", "-O2", *flags("--cxxflags"), "-std=c++17",
         ROOT / "tools/componentizer/idioms/inlined_bodies.cpp",
         *flags("--ldflags", "--system-libs", "--libs", "core", "irreader"),
         "-o", build / "closure-graph"])
+    source_type = "minmax_sample" if args.reorder else "chacha_state"
+    target_type = source_type + "_migration_pilot"
     command("new-layout", [build / "add-btf-field", canonical / "vmlinux.btf",
-        "chacha_state", "chacha_state_migration_pilot", "migration_epoch", "8", build / "new.btf"])
+        source_type, target_type, *([] if args.reorder else ["migration_epoch", "8"]), build / "new.btf"])
+    # Read pointer ABI from the native generator ELF, not the replaced source ELF.
+    # Field identities/layouts come exclusively from saved canonical raw BTF.
     command("generate-migration", [build / "version-pass", "--old-btf", canonical / "vmlinux.btf",
-        "--new-btf", build / "new.btf", "--old-type", "chacha_state", "--new-type",
-        "chacha_state_migration_pilot", "--elf", canonical / "vmlinux", "--out",
+        "--new-btf", build / "new.btf", "--old-type", source_type, "--new-type",
+        target_type, "--elf", build / "version-pass", "--out",
         build / "layout.h", "--llvm-out", build / "migration.bc",
-        *(["--reverse-llvm-out", build / "reverse.bc"] if args.round_trip else [])])
+        *(["--reverse-llvm-out", build / "reverse.bc"] if args.round_trip else []),
+        *(["--observe-field", "t"] if args.reorder else [])])
     command("generated-closure-graph", [build / "closure-graph", "--graph", build / "migration.bc"])
     if args.round_trip:
         command("generated-reverse-graph", [build / "closure-graph", "--graph", build / "reverse.bc"])
-    fixture = HERE / ("migration_round_trip_driver.c" if args.round_trip else "migration_closure_driver.c")
+    fixture = HERE / ("migration_reorder_driver.c" if args.reorder else
+                      "migration_round_trip_driver.c" if args.round_trip else "migration_closure_driver.c")
     command("compile-driver", ["clang-18", "-target", "bpf", "-O2", "-g", "-emit-llvm",
         "-c", "-I", build, fixture, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "driver.bc", build / "migration.bc",
@@ -144,9 +176,9 @@ def main():
     command("revision", ["git", "rev-parse", "HEAD"])
     identities = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in
         (canonical / "vmlinux.btf", canonical / "kernel.config", canonical / "image.bzImage",
-         image, library, ROOT / "kernel/kernel/bpf/verifier.c")}
+         image, library, build / "version-pass", ROOT / "kernel/kernel/bpf/verifier.c")}
     (run / "inputs.json").write_text(json.dumps(identities, indent=2) + "\n")
-    for path in (fixture, Path(__file__), migration / "version_pass.cpp", migration / "add_btf_field.c",
+    for path in (fixture, Path(__file__), migration / "version_pass.cpp", schema,
                  ROOT / "tools/ownership/btf_model.cpp", ROOT / "tools/ownership/btf_model.h",
                  ROOT / "tools/componentizer/idioms/inlined_bodies.cpp",
                  ROOT / "experiments/v-verifier/list_closure_runner.c", HERE / "closure-load.c"):
@@ -223,13 +255,13 @@ while true; do /bin/busybox sleep 60; done
     native, native_ok = guest("native")
     canonical_output, canonical_ok = guest("canonical")
     bpf, bpf_ok = guest("bpf")
-    summary = {"kind": "private-allocation BTF " + ("forward/current-state/reverse projection" if args.round_trip else "migration")
+    summary = {"kind": "private-allocation BTF " + ("pure reorder/current-state/reverse" if args.reorder else "forward/current-state/reverse projection" if args.round_trip else "migration")
         + " prerequisite, not a component switch",
         "canonical_admission": canonical_ok and "LOAD_COMPLETE" in canonical_output,
         "testbed_admission_and_execution": bpf_ok and "CLOSURE_EXECUTED" in bpf,
         "kernel_headline_gain": 0, "switching_proofs": 0}
     if native_ok and canonical_ok and bpf_ok:
-        summary.update(compare(native, bpf, args.round_trip))
+        summary.update(compare(native, bpf, args.round_trip, args.reorder))
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)
     if not native_ok or not summary["canonical_admission"] or not summary["testbed_admission_and_execution"]:

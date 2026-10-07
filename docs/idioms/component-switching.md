@@ -152,7 +152,7 @@ valid widening rules and ownership/lifetime facts. Reorder/add/remove/rename
 cannot erase externally meaningful state. Removing meaningful state requires
 an abstraction/refinement argument, not just a generator flag. The current
 [BTF migration compiler](../../tools/componentizer/migrate/README.md) supports
-unchanged byte-aligned fields plus zeroed additions; it does not yet prove
+unchanged byte-aligned fields at moved offsets plus zeroed additions; it does not yet prove
 this protocol or all of the design's supported changes.
 
 Enumerate every live object, including per-CPU globals and objects reachable
@@ -444,3 +444,49 @@ do not prove live-object references, race-safe acquisition, destruction,
 quiescence or migration. The subsystem envelopes retain six scoped members
 each and no complete admission; concurrent switching remains untested. Raw:
 `results/m2-refcount32-join-20261007.tar.gz`.
+
+## Pure retained-field reorder prerequisite (2026-10-07)
+
+The C++ migration planner now accepts a genuine retained-field reorder with
+no added field. Both forward and reverse emission use the existing field copy
+algorithm; deletion, type/width changes, bitfields and overlapping members
+remain refused. The prior additive forward/reverse bitcode is byte-identical.
+This enables the supported layout-change case without an unrelated addition.
+It supplies no semantic field-identity, lifetime or publication authority.
+
+A libbpf C++ test schema builder reads the saved canonical raw BTF and swaps
+`t` and `v` in `minmax_sample`: both are retained four-byte integers, the
+extent remains eight bytes, and neither direction omits a field. A generated
+migration preserves the named field values at their new offsets. The private
+[test caller](../../experiments/m2-busybox-set/migration_reorder_driver.c)
+is fully inlined with both generated bodies; the final graph contains one
+entry and no external callee. Its known allocation does not prove migration
+of arbitrary/live kernel objects or separately callable unknown-pointer code.
+
+The exact program passes the canonical stock verifier in four-vCPU KVM,
+with 2,796 analyzed instructions under the unchanged 1,000,000 limit. Separate
+native and eBPF execution on the identified `7.1.8-00303-g48cdc9785170` test
+image matches **768 returns and forty-word post-states, zero differences**:
+384 complete forward snapshots, then 384 requests with changed current values
+and reverse projection (160 valid, 224 invalid). The report independently
+checks all 240 allocation bytes, guards and interval metadata in both phases.
+Alias, overlap, short sizes and null requests leave current state untouched;
+valid reverse projection preserves changes instead of restoring an old snapshot.
+
+The initial all-byte specification loops inside the driver reached the stock
+analysis limit; an unrolled diagnostic exceeded the BPF stack limit. Both
+failure logs are retained. The final driver returns complete storage snapshots
+for checking outside the verified body; no verifier budget/semantics, emitted
+migration body or codegen rule changes. Raw:
+`results/m2-reorder-migration-20261007.tar.gz`. Saved raw-BTF/image/config
+identities still match; the replaced persistent ELF is not used for field
+layouts. The generator's native ELF supplies only the known 64-bit pointer ABI.
+
+After U cleanup `33cec24b`, the full configured/cohort idiom and candidate
+joins rerun: **23/21,462 scoped source closures, unchanged**, candidate
+complete subsystem admissions zero, concurrent switching proofs zero. Raw:
+`results/m2-reorder-measurement-20261007.tar.gz`. All 72 measurement/model
+host controls and native migration/refusal controls pass; removed Python
+implementations present 0/82. This pilot does not close live-object enumeration,
+layout-user drain, concurrent text publication, registered-effect rebinding,
+rollback or self-handover; the requested switching experiment remains blocked.

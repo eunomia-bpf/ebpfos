@@ -102,6 +102,29 @@ def main():
         result_buffer = ctypes.create_string_buffer(b'\xff'*24,24)
         assert projection(next_state,24,result_buffer,16) == 0
         assert result_buffer.raw == bytes(range(16,20))+b'\0'*4+bytes(range(8,16))+b'\xff'*8
+        # A reorder with no additions is a genuine retained-state migration.
+        pure = fixture('pure-reorder','unsigned long token; unsigned value;')
+        result = generate(pure,reverse=True)
+        assert result.returncode == 0, result.stderr
+        pure_plan=json.loads(result.stdout)
+        assert pure_plan['added']==[] and pure_plan['reverse_projection']['omitted_fields']==[]
+        assert pure_plan['observed']['old_offset']==0 and pure_plan['observed']['new_offset']==8
+        for mode in ['migration','reverse']:
+            subprocess.run(['llc','-relocation-model=pic','-filetype=obj',work/(mode+'.bc'),
+                            '-o',work/(mode+'-pure.o')],check=True)
+            subprocess.run(['cc','-shared',work/(mode+'-pure.o'),'-o',work/(mode+'-pure.so')],check=True)
+        forward=ctypes.CDLL(str(work/'migration-pure.so')).gm_migrate_generated
+        backward=ctypes.CDLL(str(work/'reverse-pure.so')).gm_migrate_reverse_generated
+        for call in [forward,backward]:call.argtypes,call.restype=migrate.argtypes,migrate.restype
+        before=ctypes.create_string_buffer(bytes(range(16)),16)
+        evolved=ctypes.create_string_buffer(b'\xff'*16,16)
+        restored=ctypes.create_string_buffer(b'\xff'*16,16)
+        assert forward(before,16,evolved,16)==0
+        assert evolved.raw==bytes(range(8,16))+bytes(range(4))+b'\0'*4
+        # Preserve current progress, including full-width changed high bits.
+        evolved[0]=b'\xff'; evolved[8]=b'\x80'
+        assert backward(evolved,16,restored,16)==0
+        assert restored.raw==b'\x80'+bytes(range(1,4))+b'\0'*4+b'\xff'+bytes(range(9,16))
         for label, body in [('changed', 'unsigned long value; unsigned long token; unsigned added;'),
                             ('removed', 'unsigned value; unsigned added;'),
                             ('bitfield', 'unsigned value:16; unsigned long token; unsigned added;'),

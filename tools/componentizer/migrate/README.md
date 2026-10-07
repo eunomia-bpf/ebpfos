@@ -2,9 +2,11 @@
 
 `version_pass.cpp` reads old/new BTF through libbpf and emits
 `gm_migrate_generated` as LLVM bitcode. It copies unchanged byte-aligned
-fields and zeros added fields. Unsupported layout changes are refused.
+fields at their declared destination offsets and zeros added fields. Pure
+reorders need no added field; unchanged layouts and unsupported field changes
+are refused.
 
-For a supported additive change, optional `--reverse-llvm-out OUTPUT.bc`
+For a supported addition or retained-field reorder, optional `--reverse-llvm-out OUTPUT.bc`
 also emits `gm_migrate_reverse_generated`: it projects the **current**
 retained field values from the new layout back to their old offsets, zeros
 target padding, and omits the additions. The report names every omitted field.
@@ -46,3 +48,14 @@ projection pilot. Its raw results are
 
 Native arena migration/accessor routes have been removed. Their recorded
 measurements remain in `docs/history/`; see [design](../../../docs/design.md).
+
+The pure-reorder prerequisite swaps the two retained canonical `minmax_sample`
+fields without an addition/removal. The canonical stock verifier admits the
+same final program (2,796 analyzed instructions); separate four-vCPU native
+and eBPF guests match 768 returns/complete post-states with zero differences.
+There are 384 forward snapshots and 384 reverse requests after changing current
+retained values (160 valid, 224 invalid). The report independently checks all
+240 allocation bytes. Add `--reorder` with a fresh output directory; raw:
+`results/m2-reorder-migration-20261007.tar.gz`. The earlier additive forward
+and reverse bitcode remains byte-identical. This is a private migration
+prerequisite, not a source-function admission or a concurrent component switch.
