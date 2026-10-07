@@ -1510,6 +1510,71 @@
         "export_checks_use_reported_averages": true,
         "scope": "Archived private fixture reported words and zero untouched flags only; no raw queue snapshot, shared authority or guest SMP atomic proof."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "alps_decode_buttons_v3"
+      ],
+      "admitted_source_functions": [
+        "alps_decode_buttons_v3"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "bitfield_update_driver",
+      "verified_program_functions": [
+        "alps_decode_buttons_v3",
+        "alps_fixture",
+        "bitfield_update_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked complete private 40-byte ALPS object; 4096 disjoint packet inputs and 256 legal input/output byte aliases. No device input, shared lifetime, arbitrary callers or switching proof.",
+      "paired_cases": 4352,
+      "tested_source_functions": [
+        "alps_decode_buttons_v3"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 4352
+      },
+      "state_rows": 4352,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-alps-alias-updates-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-bitfield-update-round-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "3cdd3f5a55add4925926a52be58d6edd7d11dcdcd47fed555a282f989b898ebe",
+          "types.h": "ffc01dada3a4f1092bf0e698c78aaf075a6c104952eec5203c299fc00f29b26a",
+          "source-closure.tsv": "42566967cd8bcb206a1a8fc8fb7ea117f9664852265c246a0788eb35b9d654f9"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
+        "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
+      },
+      "canonical_admission_member": "m2-bitfield-update-round-20261007/alps-load",
+      "independent_reported_state_review": {
+        "kind": "alps",
+        "paired_cases": 4352,
+        "state_words_per_row": 40,
+        "differences": 0,
+        "fixture_expectations_match": true,
+        "scope": "Bounded reported private bytes and pointer identities; no shared lifetime, general bitfield or switching proof.",
+        "alias_cases": 256,
+        "alias_result_counts": {
+          "0": 64,
+          "245": 64,
+          "10": 64,
+          "255": 64
+        },
+        "initial_snapshot_counterexample_cases": 240,
+        "reported_byte_observations": 174080
+      }
     }
   ]
 }

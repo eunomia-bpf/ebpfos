@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 59/21,462 configured-image function symbols (0.2749% established; 30 end-state closure admission results supplied).** This is an evidence lower bound, not 21,403 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 60/21,462 configured-image function symbols (0.2796% established; 31 end-state closure admission results supplied).** This is an evidence lower bound, not 21,402 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-switching-preservation-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-bitfield-update-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -34,9 +34,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5868 |
+| closed_direct_graph_unverified | 5867 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 59 |
+| closed_direct_graph_admitted | 60 |
 
 ## Completed source closure pilots
 
@@ -46,6 +46,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `__file_ref_put_badval`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__inode_add_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__inode_sub_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `alps_decode_buttons_v3`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `arch_scale_cpu_capacity`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `arch_set_cpu_capacity`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_clone`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -112,6 +113,7 @@ These results remain visible without entering the admitted-function set or condi
 | `rb_next_postorder` | 1024 / 0 | measured source root absent from verified program | `results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz` |
 | `__init_waitqueue_head` | 1024 / 0 | measured source root absent from verified program | `results/u-queue-init-closures-20261007.tar.gz` |
 | `__init_swait_queue_head` | 1024 / 0 | measured source root absent from verified program | `results/u-queue-init-closures-20261007.tar.gz` |
+| `kset_init` | 1024 / 0 | measured source root absent from verified program | `results/v-kset-init-2d3e88d-20261007.tar.gz` |
 
 Diagnostic rows with the same shared_case_group use the same paired inputs and must not be summed as separate cases. The two wait/swait constructor rows share one 1,024-case fixture selection. Previous tree diagnostics remain in the ledger history.
 
@@ -130,6 +132,7 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `rb_first_postorder` | load/caller_stack_pointer_return | private four-node fixture; root prevented from inlining by attribute conflict; `cannot return stack pointer to the caller` | `results/v-tree-first-inline-2d3e88d-20261007.tar.gz` |
 | `rb_first_postorder` | load/caller_stack_pointer_return | private four-node fixture; builtin assumptions still prevent ordinary inlining; `cannot return stack pointer to the caller` | `results/v-tree-first-context-inline-2d3e88d-20261007.tar.gz` |
 | `rb_next_postorder` | load/source_parent_color_decode | private four-node fixture; ordinary root inlining retains encoded parent decoding; `R4 bitwise operator &= on pointer prohibited` | `results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz` |
+| `kset_init + alps_decode_buttons_v3 (one composed fixture)` | load/caller_frame_self_pointer_store | One private composed program; first kset self-link store in separately retained constructor. Native completed 5120 cases; no BPF admission/execution. Not two independent source-root failures.; `cannot spill pointers to stack into stack frame of the caller` | `results/v-bitfield-updates-2d3e88d-20261007-caller-frame-control.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 
@@ -137,6 +140,9 @@ Search covers every configured image function, including bodies outside the Busy
 
 | Root | Full closure | Missing function proofs | Own/closure idiom blockers | Fixture context / legacy outcome |
 | --- | --- | ---: | --- | --- |
+| `alps_decode_dolphin` | `alps_decode_buttons_v3`, `alps_decode_dolphin` | 1 | kernel_field_write; missing `alps_decode_dolphin` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `alps_decode_pinnacle` | `alps_decode_buttons_v3`, `alps_decode_pinnacle` | 1 | kernel_field_write; missing `alps_decode_pinnacle` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `alps_decode_rushmore` | `alps_decode_buttons_v3`, `alps_decode_rushmore` | 1 | kernel_field_write; missing `alps_decode_rushmore` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `check_vma_flags` | `check_vma_flags`, `vma_fs_can_writeback`, `vma_needs_dirty_tracking` | 1 | per_cpu; missing `check_vma_flags` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `crng_fast_key_erasure` | `chacha_block_generic`, `chacha_permute`, `crng_fast_key_erasure` | 1 | kernel_global_write; missing `crng_fast_key_erasure` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `ktime_get_coarse_ts64` | `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 1 | kernel_field_write, loop_no_static_bound; missing `ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |

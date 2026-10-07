@@ -229,6 +229,54 @@
       },
       "scope": "private self-pointer construction; lock acquisition/shared publication/ownership unproven",
       "headline_new_source_functions": 0
+    },
+    {
+      "function": "kset_init",
+      "paired_cases": 1024,
+      "differences": 0,
+      "state_rows": 1024,
+      "state_words_per_row": 40,
+      "reason": "measured source root absent from verified program",
+      "source_evidence": "results/v-kset-init-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-bitfield-update-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-bitfield-update-round-20261007/kset-load",
+      "object_sha256": "b8029b4833b0c40e61087a739f7979efd910a22af5c01dba75cf805706078713",
+      "verified_program_bodies": {
+        "bitfield_update_driver": [
+          "bitfield_update_driver",
+          "kset_fixture"
+        ]
+      },
+      "inlined_instruction_census": {
+        "kset_init": 12,
+        "kobject_init_internal": 8,
+        "INIT_LIST_HEAD": 6
+      },
+      "verifier_statistics": "processed 194 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0",
+      "independent_reported_state_review": {
+        "kind": "kset",
+        "paired_cases": 1024,
+        "state_words_per_row": 40,
+        "differences": 0,
+        "fixture_expectations_match": true,
+        "scope": "Bounded reported private bytes and pointer identities; no shared lifetime, general bitfield or switching proof.",
+        "reported_byte_observations": 16384,
+        "reported_pointer_identity_observations": 10240,
+        "prior_flag_patterns_per_bank": 256,
+        "banks": 4
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "c01f8ae21ed431becc6a15cf4ea034b9ef2be0845763611a5356dcff5e4978f5",
+          "types.h": "ffc01dada3a4f1092bf0e698c78aaf075a6c104952eec5203c299fc00f29b26a",
+          "source-closure.tsv": "716af1cbb8eaca835df7c2e1f4b9848bb4e7c0d477b49594d7201c6e542df03d"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned."
+      },
+      "scope": "Private complete 96-byte kset constructor ordinarily inlined into allocation owner; four observed self-links, six unchanged NULL pointers and sixteen observed integer/padding bytes per case. No registration/reference-transfer/shared publication, concurrency or switching proof.",
+      "headline_new_source_functions": 0
     }
   ]
 }

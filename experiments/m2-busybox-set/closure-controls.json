@@ -111,6 +111,26 @@
       "execution_image": ".build/kernel-x86_64/arch/x86/boot/bzImage",
       "execution_image_sha256": "7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b",
       "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
+    },
+    {
+      "function": "kset_init + alps_decode_buttons_v3 (one composed fixture)",
+      "functions": [
+        "kset_init",
+        "alps_decode_buttons_v3"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "caller_frame_self_pointer_store",
+      "scope": "One private composed program; first kset self-link store in separately retained constructor. Native completed 5120 cases; no BPF admission/execution. Not two independent source-root failures.",
+      "detail": "cannot spill pointers to stack into stack frame of the caller",
+      "verifier_statistics": "processed 119 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0",
+      "source_evidence": "results/v-bitfield-updates-2d3e88d-20261007-caller-frame-control.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "native_cases": 5120,
+      "bpf_cases": 0
     }
   ]
 }
