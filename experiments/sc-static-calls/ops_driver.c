@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+#define SEC(name) __attribute__((section(name), used))
+struct operations { long (*run)(long); };
+struct request { unsigned function, seed; };
+struct answer { long input, result, add, xor_value; };
+extern const struct operations *get_operations(unsigned);
+extern const struct operations *get_mutable_operations(unsigned);
+extern long ops_caller(const struct operations *,long);
+extern long stack_ops_caller(long);
+extern long target_add(long),target_xor(long);
+struct answer ops_answer SEC(".bss.answer");
+SEC("syscall") int ops_driver(const struct request *request)
+{
+    long x = (long)request->seed - 256;
+    ops_answer.input = x;
+    if (request->function == 6) ops_answer.result = stack_ops_caller(x);
+    else {
+        const struct operations *ops = request->function < 3 ?
+            get_operations(request->function) : get_mutable_operations(request->function - 3);
+        ops_answer.result = ops_caller(ops,x);
+    }
+    ops_answer.add = target_add(x);
+    ops_answer.xor_value = target_xor(x);
+    return 0;
+}
+char ops_license[] SEC("license") = "GPL";
+#ifdef NATIVE_ORACLE
+#include <stdio.h>
+int main(void)
+{
+    for (unsigned function = 0; function < 7; ++function)
+        for (unsigned seed = 0; seed < 512; ++seed) {
+            struct request request = {function,seed};
+            if (ops_driver(&request)) return 1;
+            printf("CASE %u %u %ld %ld %ld %ld\n",function,seed,
+                   ops_answer.input,ops_answer.result,ops_answer.add,ops_answer.xor_value);
+        }
+    return 0;
+}
+#endif
