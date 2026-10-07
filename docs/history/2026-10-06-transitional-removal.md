@@ -544,6 +544,7 @@ Inventory before removal, 2026-10-07:
 - `kernel/kernel/ebpfos/koperation.c: ebpfos_kprog_component_filter tracing/FENTRY alternative` — Grants component KOperations to that retired native-caller tracing route; remove the alternative without changing upstream verifier rules, limits or KOperation instruction semantics.
 - `tools/component-gen/elf_audit.py` — Orphaned retired generator/admission library: produces code through Python with regex inspection of IR and a synthetic ELF/map/tool identity contract; current code production and type analysis are C++ LLVM/libbpf.
 - `tools/componentizer/plan/x86_report_round.py` — Orphaned report for the deleted partial-import/native-entry codegen round; retains the takeover metric and cannot supply complete-closure evidence. Current closure accounting stays in lane M2.
+- `tools/componentizer/FOREIGN_HANDLES.md` — Advertises the deleted opaque native-handle lowering, arena compatibility and native network effect route; archive the report instead of presenting it as a current compiler interface.
 
 The generic compiled-component publication, type/layout compatibility,
 epochs, migration, rollback and single-instruction KOperations stay. These
