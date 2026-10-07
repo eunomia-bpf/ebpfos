@@ -36,7 +36,10 @@ precedents below; literature comparison does not establish an unrestricted
 - **BTF describes representation, not meaning.** Retaining fields does not prove
   a cross-version semantic migration. Pointer aliases, locks, reference counts,
   and external state also need preservation. Unsupported migrations must be
-  rejected; the design's migration-generator theorem is an obligation.
+  rejected; the design's migration-generator theorem is an obligation. The
+  update set includes transitive containing layouts and allocation/stride/copy
+  constants, even where a function never names a changed field; a direct
+  read/write census is insufficient ([switching analysis](../idioms/component-switching.md)).
 - **Verification is not functional correctness or recovery.** Permitted-field
   corruption, a wrong return value, or repeated bounded steps without global
   progress can still break a service. The ledger reverses registrations and
@@ -130,6 +133,11 @@ and state changes can make return to older code unsafe
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/livepatch/system-state.html)).
 Adding state to running native Linux therefore has a precedent; the distinction is
 automatic coordinated relayout and its admission/retirement contract.
+CO-RE already adapts BPF instruction offsets/immediates to target field/type/enum
+information at load time
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/bpf/llvm_reloc.html)).
+Offset adaptation alone does not establish live-object migration or an accessor-epoch
+protocol; these are additional eBPFOS obligations.
 The delta is the **combined automatic unchanged-Linux compilation, complete stock
 admission, coordinated function/type evolution, preserved live state and effect
 retirement inside the continuing kernel**. Function/data replacement alone is old.
@@ -267,6 +275,10 @@ resource limits; distinguish ring descriptors, payload pages and changed type la
 Exercise wrapped occupied rings, shrink refusal and allocation failure. The API may
 round requests upward and reports the actual capacity; shrinking below occupied space returns
 `EBUSY` ([Linux man-pages 6.19, accessed 2026](https://man7.org/linux/man-pages/man2/F_GETPIPE_SZ.2const.html)).
+For a supported internal descriptor relayout that changes extent, exercise array
+indexing, allocation and bulk copying on an occupied wrapped ring. Deliberately omit
+a size/stride-only user or a containing-layout user from the proposed update and
+require refusal before publication. Updating named-field readers alone must not pass.
 
 On the minimal kernel, retain a helper's mapped io_uring queue across an internal-only
 relayout, delayed consume, wraparound and mutable SQEs. Refuse exposed-offset changes
