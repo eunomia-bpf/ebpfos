@@ -42,12 +42,15 @@ def main():
     run('lift', [*opt, '-passes=ebpfos-hardware-fences,verify', out / 'input.ll', '-S', '-o', out / 'lifted.ll'])
     ir = (out / 'lifted.ll').read_text()
     assert ir.count(' asm ') == 11
-    assert ir.count('fence seq_cst') == 2
+    assert ir.count('fence seq_cst') == 3
     assert 'nosync' not in ir and 'memory(none)' not in ir
     run('lower', [*opt, '-passes=ebpfos-bpf-fences,verify', out / 'lifted.ll', '-S', '-o', out / 'lowered.ll'])
     ir = (out / 'lowered.ll').read_text()
-    assert ir.count('atomicrmw xchg') == 2
-    assert ir.count(' asm sideeffect "", "~{memory}"') == 4
+    assert ir.count('atomicrmw xchg') == 3
+    assert ir.count('alloca i32') == 2
+    stack = ir.split('define i64 @lift_stack')[1].split('\n}')[0]
+    assert stack.count('alloca i32') == 1 and stack.count('atomicrmw xchg') == 2
+    assert ir.count(' asm sideeffect "", "~{memory}"') == 6
     assert 'fence syncscope("singlethread") seq_cst' in ir
     assert all('fence ' + ordering in ir for ordering in ('acquire', 'release', 'acq_rel'))
     run('idempotence', [*opt, '-passes=ebpfos-hardware-fences,ebpfos-bpf-fences,verify', out / 'lowered.ll', '-S', '-o', out / 'twice.ll'])
@@ -63,12 +66,13 @@ def main():
     run('text', ['llvm-objcopy-18', '--dump-section', '.text=' + str(out / 'text.bin'), out / 'bpf.o', '/dev/null'])
     text = (out / 'text.bin').read_bytes()
     code = [struct.unpack('<BBhi', text[i:i + 8]) for i in range(0, len(text), 8)]
-    assert sum(op == 0xc3 and immediate == 0xe1 for op, _, _, immediate in code) == 2
+    assert sum(op == 0xc3 and immediate == 0xe1 for op, _, _, immediate in code) == 3
     run('plain-fence-rejection', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'fences.bc', '-o', out / 'unsupported.o'], failure=True)
     run('link', ['clang-18', '-O2', HERE / 'fixtures/hardware_fences_compare.c', out / 'native.o', out / 'lowered.o', '-o', out / 'compare'])
     run('compare', [out / 'compare'])
     summary = {'host_paired_cases': 200000, 'differences': 0, 'unsupported_assembly_forms_retained': 11,
-               'weaker_and_singlethread_fences_retained': 4, 'full_order_exchanges': 2,
+               'weaker_and_singlethread_fences_retained': 4, 'full_order_exchanges': 3,
+               'scratch_words': 2, 'shared_scratch_in_multiple_fence_function': True,
                'bpf_codegen': True, 'idempotent': True, 'stock_admission': False, 'kvm_execution': False}
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

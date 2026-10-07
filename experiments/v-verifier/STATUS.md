@@ -1,5 +1,14 @@
 # Verifier rejection lane, 2026-10-06
 
+## Whole-image type rules, 2026-10-07
+
+[Full-barrier rollout](WHOLE-IMAGE.md): all 20,965 IR bodies processed;
+374 barriers in 223 functions lowered, with one private scratch word per
+function. The representative Linux differential passes 2,048 paired KVM
+cases, zero differences. Admission gain awaits WK's full-run comparison;
+no whole-image admission increase is claimed yet. Earlier closure reports
+below record historical results.
+
 ## Current type-lane work, 2026-10-07
 
 The [full-window adjusted-view bound fix](TYPE-CLOSURE-DYNPTR-ACCESS.md)

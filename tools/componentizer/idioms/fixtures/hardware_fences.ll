@@ -7,6 +7,7 @@ define i64 @lift_stack(ptr %p, i64 %v) {
   call void asm sideeffect "lock addl $$0,-4(%rsp)", "~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"()
   %q = getelementptr i64, ptr %p, i64 1
   %c = load volatile i64, ptr %q, align 8
+  call void asm sideeffect "mfence", "~{memory},~{dirflag},~{fpsr},~{flags}"()
   %r = xor i64 %b, %c
   ret i64 %r
 }

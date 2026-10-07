@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Full x86 source barriers, then verifier-visible BPF full-order exchanges.
 #include "../plan/asm_lifter.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -30,13 +31,11 @@ void synchronizationEffects(Module &module, SmallPtrSetImpl<Function *> &sync) {
     }
   } while (changed);
 }
-bool fullBarrier(CallInst &call) {
-  auto *assembly = dyn_cast<InlineAsm>(call.getCalledOperand());
-  if (!assembly || !assembly->hasSideEffects() || assembly->canThrow() ||
-      assembly->getDialect() != InlineAsm::AD_ATT || !call.getType()->isVoidTy() ||
-      call.arg_size() || call.isMustTailCall() || call.getNumOperandBundles()) return false;
+bool fullBarrierAssembly(const InlineAsm &assembly) {
+  if (!assembly.hasSideEffects() || assembly.canThrow() ||
+      assembly.getDialect() != InlineAsm::AD_ATT) return false;
   bool memory = false;
-  for (const auto &constraint : assembly->ParseConstraints()) {
+  for (const auto &constraint : assembly.ParseConstraints()) {
     if (constraint.Type != InlineAsm::isClobber || constraint.isIndirect ||
         constraint.isMultipleAlternative || constraint.Codes.size() != 1) return false;
     StringRef code = constraint.Codes.front();
@@ -46,7 +45,7 @@ bool fullBarrier(CallInst &call) {
   }
   if (!memory) return false;
   std::string expanded;
-  if (!asm_lifter::expand(assembly->getAsmString(), {}, expanded)) return false;
+  if (!asm_lifter::expand(assembly.getAsmString(), {}, expanded)) return false;
   SmallVector<MCInst> code;
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> opcodes;
@@ -76,7 +75,16 @@ bool fullBarrier(CallInst &call) {
         reg(0, "RSP") && imm(1, 1) && zeroReg(2) && imm(3, -4) &&
         zeroReg(4) && imm(5, 0);
   }
-  if (!fence) return false;
+  return fence;
+}
+bool fullBarrier(CallInst &call, DenseMap<const InlineAsm *, bool> &templates) {
+  auto *assembly = dyn_cast<InlineAsm>(call.getCalledOperand());
+  if (!assembly || !call.getType()->isVoidTy() || call.arg_size() ||
+      call.isMustTailCall() || call.getNumOperandBundles()) return false;
+  auto found = templates.find(assembly);
+  if (found == templates.end())
+    found = templates.try_emplace(assembly, fullBarrierAssembly(*assembly)).first;
+  if (!found->second) return false;
   IRBuilder<> builder(&call);
   builder.SetCurrentDebugLocation(call.getDebugLoc());
   builder.CreateFence(AtomicOrdering::SequentiallyConsistent);
@@ -89,23 +97,29 @@ struct HardwareFences : PassInfoMixin<HardwareFences> {
     if (Triple(module.getTargetTriple()).getArch() != Triple::x86_64)
       return PreservedAnalyses::all();
     SmallVector<CallInst *> calls;
-    for (Function &function : module)
+    unsigned functions = 0;
+    for (Function &function : module) {
+      functions += !function.isDeclaration();
       for (Instruction &instruction : instructions(function))
         if (auto *call = dyn_cast<CallInst>(&instruction))
           if (call->isInlineAsm()) calls.push_back(call);
+    }
     unsigned count = 0;
+    DenseMap<const InlineAsm *, bool> templates;
     SmallPtrSet<Function *, 16> sync;
     for (CallInst *call : calls) {
       Function *function = call->getFunction();
       std::string name = call->getFunction()->getName().str();
-      if (fullBarrier(*call)) {
+      if (fullBarrier(*call, templates)) {
         sync.insert(function);
         ++count;
         errs() << "hardware_full_fence " << name << '\n';
       }
     }
     synchronizationEffects(module, sync);
-    errs() << "hardware_full_fences lowered=" << count << '\n';
+    errs() << "hardware_full_fences lowered=" << count
+           << " decoded_templates=" << templates.size()
+           << " functions_scanned=" << functions << '\n';
     return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
@@ -118,12 +132,17 @@ struct BPFFences : PassInfoMixin<BPFFences> {
           if (fence->getOrdering() == AtomicOrdering::SequentiallyConsistent &&
               fence->getSyncScopeID() == SyncScope::System) fences.push_back(fence);
     SmallPtrSet<Function *, 16> sync;
+    DenseMap<Function *, AllocaInst *> scratch;
+    DenseMap<Function *, unsigned> counts;
     for (FenceInst *fence : fences) {
       Function &function = *fence->getFunction();
-      IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
-      auto *word = entry.CreateAlloca(entry.getInt32Ty(), nullptr, "fence.scratch");
-      word->setAlignment(Align(4));
-      entry.CreateStore(entry.getInt32(0), word)->setAlignment(Align(4));
+      auto *&word = scratch[&function];
+      if (!word) {
+        IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+        word = entry.CreateAlloca(entry.getInt32Ty(), nullptr, "fence.scratch");
+        word->setAlignment(Align(4));
+        entry.CreateStore(entry.getInt32(0), word)->setAlignment(Align(4));
+      }
       IRBuilder<> builder(fence);
       builder.SetCurrentDebugLocation(fence->getDebugLoc());
       auto *barrier = InlineAsm::get(FunctionType::get(builder.getVoidTy(), false),
@@ -137,10 +156,17 @@ struct BPFFences : PassInfoMixin<BPFFences> {
                               Align(4), AtomicOrdering::SequentiallyConsistent);
       builder.CreateCall(barrier);
       sync.insert(&function);
+      ++counts[&function];
       fence->eraseFromParent();
     }
     synchronizationEffects(module, sync);
-    errs() << "bpf_full_fences lowered=" << fences.size() << '\n';
+    for (Function &function : module)
+      if (counts.count(&function))
+        errs() << "bpf_full_fence_function " << function.getName()
+               << " sites=" << counts[&function] << " scratch_bytes=4\n";
+    errs() << "bpf_full_fences lowered=" << fences.size()
+           << " functions=" << scratch.size()
+           << " scratch_bytes=" << 4 * scratch.size() << '\n';
     return fences.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
