@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 84/21,462 configured-image function symbols (0.3914% established; 45 end-state closure admission results supplied).** This is an evidence lower bound, not 21,378 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 85/21,462 configured-image function symbols (0.3960% established; 46 end-state closure admission results supplied).** This is an evidence lower bound, not 21,377 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-key-erasure-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-refcount-inc-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md), [partition diagnostic](PARTITION.md), [known-target census](CALL-TARGETS.md), [MC assembly census](ASSEMBLY-CALLS.md) and [file-assembly frontier](FILE-ASSEMBLY.md) retain their measured scopes. Matching assembly bytes and known target symbols alone earn no admission credit. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -41,10 +41,10 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | First structural barrier | Function symbols |
 | --- | ---: |
 | no_root_ir_body | 490 |
-| closed_direct_graph_unverified | 5855 |
+| closed_direct_graph_unverified | 5854 |
 | closure_reaches_unavailable_body | 13709 |
 | closure_reaches_unresolved_indirect_call | 1324 |
-| closed_direct_graph_admitted | 84 |
+| closed_direct_graph_admitted | 85 |
 
 ## Completed source closure pilots
 
@@ -112,6 +112,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `rb_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `rb_iter_head_event`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `refcount_dec_if_one`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `refcount_inc.3570`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `refcount_warn_saturate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `reusable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `ring_buffer_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -137,7 +138,7 @@ Admission was repeated on the canonical image. Paired execution used the produce
 
 ## Executed diagnostics outside the confirmed headline
 
-These results remain visible without entering the admitted-function set or conditional idiom coverage. The folded AVX512 object now passes stock admission, but its original native oracle traps on this CPU; [review](FOLDED-BLAKE-REVIEW.md) retains that distinction. Ordinary inlining is part of the design; the current body-evidence join cannot qualify a source root supported only by inline debug scopes. This is an accounting limitation, not a stock-verifier rejection or permission to infer an omitted source body. [Records](closure-diagnostics.json) retain the exact scope and reason.
+These results remain visible without entering the admitted-function set or conditional idiom coverage. Ordinary inlining is part of the design; the current body-evidence join cannot qualify a source root supported only by inline debug scopes. This is an accounting limitation, not a stock-verifier rejection or permission to infer an omitted source body. [Records](closure-diagnostics.json) retain the exact scope and reason.
 
 | Source root | Paired cases / differences | Why uncredited | Evidence |
 | --- | ---: | --- | --- |
@@ -146,7 +147,9 @@ These results remain visible without entering the admitted-function set or condi
 | `__init_waitqueue_head` | 1024 / 0 | measured source root absent from verified program | `results/u-queue-init-closures-20261007.tar.gz` |
 | `__init_swait_queue_head` | 1024 / 0 | measured source root absent from verified program | `results/u-queue-init-closures-20261007.tar.gz` |
 | `kset_init` | 1024 / 0 | measured source root absent from verified program | `results/v-kset-init-2d3e88d-20261007.tar.gz` |
-| `blake2s_compress_avx512` | 0 native/BPF pairs; 1024 BPF arithmetic cases / 0 numeric differences | original native AVX512 traps; CPU-feature/FPU entry contract unproved | `results/m2-folded-avx-review-20261007.tar.gz` |
+| `blake2s_compress_avx512` | 0 native pairs; 1024 BPF arithmetic cases / 0 numeric differences | original AVX512 native oracle traps; feature/FPU entry contract unproved | `results/m2-folded-avx-review-20261007.tar.gz` |
+
+A stock-admitted arithmetic diagnostic without a successful original native oracle supplies no qualified root or paired cases. The earlier compiler failure remains historical. See [folded assembly review](FOLDED-BLAKE-REVIEW.md).
 
 Diagnostic rows with the same shared_case_group use the same paired inputs and must not be summed as separate cases. The two wait/swait constructor rows share one 1,024-case fixture selection. Previous tree diagnostics remain in the ledger history.
 
@@ -166,7 +169,7 @@ These composed attempts stop during compilation, before stock admission and BPF 
 | Key erasure with previous argument declaration analysis: `crng_fast_key_erasure`, `chacha_block_generic`, `chacha_permute` | compile/source_write_declaration/specialized_debug_parameter_origin_not_resolved | write has no exact argument/extent contract | `results/u-key-erasure-closures-20261007.tar.gz` |
 | Configured AVX512 Blake2s scalar lift: `blake2s_compress_avx512` | compile/bpf_codegen/vector_scalarization_exceeds_stock_stack | Looks like the BPF stack limit is exceeded. | `results/p-asm-blake-avx-20261007` |
 
-A selected C-level IR graph is not a complete closure when calls remain inside assembly. RCU exposes two scheduler-thunk edges; user-memory exposes the alternative copy callee and fault fixups. Historical attempts remain separate from retries. The AVX512 stack failure predates `d19f47bb`; its folded retry generates BPF and loads, but remains unqualified for same-function native differential evidence. [RCU first attempt](RCU-COMPILATION.md) and [user-memory/retry review](USER-MEMORY-COMPILATION.md) preserve the actual pass order and limits: intrinsic-loop native code generation after a failed MC attempt is not BPF admission. No unsupported instruction is discarded based on an expected fixture counter or valid-only input, and no native wrapper supplies closure credit.
+A selected C-level IR graph is not a complete closure when calls remain inside assembly. RCU exposes two scheduler-thunk edges; user-memory exposes the alternative copy callee and fault fixups. Historical attempts remain separate from retries. [RCU first attempt](RCU-COMPILATION.md) and [user-memory/retry review](USER-MEMORY-COMPILATION.md) preserve the actual pass order and limits: intrinsic-loop native code generation after a failed MC attempt is not BPF admission. No unsupported instruction is discarded based on an expected fixture counter or valid-only input, and no native wrapper supplies closure credit.
 
 ## Rejected fixture contexts
 

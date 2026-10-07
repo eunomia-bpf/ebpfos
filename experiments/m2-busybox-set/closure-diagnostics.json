@@ -310,7 +310,8 @@
       "reason": "original AVX512 native oracle traps; feature/FPU entry contract unproved",
       "source_evidence": "results/p-asm-blake-avx-folded-20261007",
       "canonical_admission_evidence": "results/m2-folded-avx-review-20261007.tar.gz",
-      "canonical_admission_member": "m2-folded-avx-review-20261007/avx/canonical-load"
+      "canonical_admission_member": "m2-folded-avx-review-20261007/avx/canonical-load",
+      "differences": null
     }
   ]
 }

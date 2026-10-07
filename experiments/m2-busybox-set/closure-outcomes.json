@@ -2715,6 +2715,114 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
       }
+    },
+    {
+      "compiled_source_functions": [
+        "refcount_dec_if_one",
+        "refcount_inc.3570"
+      ],
+      "admitted_source_functions": [
+        "refcount_dec_if_one",
+        "refcount_inc.3570"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "refcount_dec_if_one",
+        "refcount_inc.3570",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private counter protocol only; ownership/destruction/concurrency unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "refcount_inc.3570",
+        "refcount_dec_if_one"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "increment-then-decrement",
+        "decrement-then-increment"
+      ],
+      "paired_cases_per_fixture_group": {
+        "increment-then-decrement": 512,
+        "decrement-then-increment": 512
+      },
+      "producer_revision": "cbced828",
+      "source_evidence": "results/u-refcount-inc-closures-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-refcount-inc-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-refcount-inc-round-20261007/refinc/canonical-load",
+      "object_sha256": "99322c009cb39f0d007f42d73d83eab5d4140b25a26866eb95327621b2f699f1",
+      "source_replay": {
+        "source.bc": {
+          "byte_identical": true,
+          "sha256": "016f5c1b6445c537b5329676dac022ea29202e02a2ad62f1460c815cfbac8c80"
+        },
+        "closure.bc": {
+          "byte_identical": true,
+          "sha256": "5c9c51d8f16cd4ffbb9cd428baf6f21f89e788a753e20467b88907a6e852cbe8"
+        },
+        "oracle.bc": {
+          "byte_identical": true,
+          "sha256": "cc05e00724362ccb3dc8a0e38a67785b3e641027fe57d469ac8e797794cd3fe4"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "9d6f6cad0d47a10923406cbdea190a19a118b69c69241eea03d63570f85e71b5"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "99322c009cb39f0d007f42d73d83eab5d4140b25a26866eb95327621b2f699f1"
+        },
+        "types.h": {
+          "byte_identical": true,
+          "sha256": "ae9ae834e23572151c2aaa4cfae09719266c5c00715b6367b65f83e7c73363cd"
+        },
+        "writes.tsv": {
+          "byte_identical": true,
+          "sha256": "c93bb52f5be841e5edf8652ceb687bdf1bec0b828d4a94097381c9b307785b99"
+        },
+        "oracle-abi.tsv": {
+          "byte_identical": true,
+          "sha256": "d1cc8bc69c01013690b324e7da7f92e03f7e4461beb0bccd0ee5c5e7502f147f"
+        },
+        "audit.tsv": {
+          "byte_identical": true,
+          "sha256": "d1cc8bc69c01013690b324e7da7f92e03f7e4461beb0bccd0ee5c5e7502f147f"
+        }
+      },
+      "verified_program_btf_functions": [
+        "write_closure_driver",
+        "refcount_inc",
+        "refcount_dec_if_one"
+      ],
+      "final_module_function_names": [
+        {
+          "symbol": "refcount_dec_if_one",
+          "btf_name": "refcount_dec_if_one"
+        },
+        {
+          "symbol": "refcount_inc.3570",
+          "btf_name": "refcount_inc"
+        },
+        {
+          "symbol": "write_closure_driver",
+          "btf_name": "write_closure_driver"
+        }
+      ],
+      "numeric_state_review": {
+        "cases": 1024,
+        "distinct_initial_counts": 171,
+        "successful_decrements": 4,
+        "saturated_final_counts": 526,
+        "matched_values": 6144
+      },
+      "execution_verifier": {
+        "source_revision": "e5604910b",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
+      }
     }
   ]
 }

@@ -47,6 +47,33 @@ def cases(text,marker='CASE',base=10):
     return result
 
 
+def loaded_symbols(final_graph, name_rows, verified_bodies):
+    """Join exact C++ final-module symbol/debug names to actual FUNC records.
+
+    LTO symbols can differ from emitted BTF debug names. Never strip a suffix
+    or match a whole-image name; this table belongs to the exact loaded IR.
+    """
+    definitions, _ = graph(final_graph)
+    by_name = {}
+    symbols = set()
+    for row in name_rows:
+        symbol, name = row['symbol'], row['btf_name']
+        if not symbol or not name or symbol in symbols or name in by_name:
+            raise ValueError('missing or ambiguous final-module function name')
+        symbols.add(symbol)
+        by_name[name] = symbol
+    if symbols != definitions:
+        raise ValueError('function-name table differs from final-module definitions')
+    mapped = {}
+    for entry, bodies in verified_bodies.items():
+        if entry not in by_name or any(body not in by_name for body in bodies):
+            raise ValueError('loaded FUNC name absent from final-module table')
+        if len(bodies) != len(set(bodies)):
+            raise ValueError('ambiguous duplicate loaded FUNC name')
+        mapped[by_name[entry]] = [by_name[body] for body in bodies]
+    return mapped
+
+
 def archived_inputs(path,names,anchor):
     with tarfile.open(path) as archive:
         prefix=next(m.name.rsplit('/',1)[0]+'/' for m in archive.getmembers()

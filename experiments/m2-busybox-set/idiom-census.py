@@ -149,7 +149,13 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
            'These results remain visible without entering the admitted-function set or conditional idiom coverage. Ordinary inlining is part of the design; the current body-evidence join cannot qualify a source root supported only by inline debug scopes. This is an accounting limitation, not a stock-verifier rejection or permission to infer an omitted source body. [Records](closure-diagnostics.json) retain the exact scope and reason.', '',
            '| Source root | Paired cases / differences | Why uncredited | Evidence |',
            '| --- | ---: | --- | --- |',
-           *[f"| `{r['function']}` | {r['paired_cases']} / {r['differences']} | {r['reason']} | `{r['source_evidence']}` |" for r in diagnostics], '',
+           *[f"| `{r['function']}` | " +
+             (f"{r['paired_cases']} native pairs; {r['bpf_execution_cases']} BPF arithmetic cases / {r['numeric_review_differences']} numeric differences"
+              if r.get('same_function_native_differential') is False else f"{r['paired_cases']} / {r['differences']}") +
+             f" | {r['reason']} | `" +
+             (r['canonical_admission_evidence'] if r.get('same_function_native_differential') is False else r['source_evidence']) +
+             "` |" for r in diagnostics], '',
+           *(['A stock-admitted arithmetic diagnostic without a successful original native oracle supplies no qualified root or paired cases. The earlier compiler failure remains historical. See [folded assembly review](FOLDED-BLAKE-REVIEW.md).', ''] if any(r.get('same_function_native_differential') is False for r in diagnostics) else []),
            *(['Diagnostic rows with the same shared_case_group use the same paired inputs and must not be summed as separate cases. The two wait/swait constructor rows share one 1,024-case fixture selection. Previous tree diagnostics remain in the ledger history.', ''] if any(r.get('shared_case_group') for r in diagnostics) else [])] if diagnostics else []),
         *(['## Source-selection compiler failures', '',
            'These composed attempts stop during compilation, before stock admission and BPF KVM execution. Their compiler substage distinguishes MC lowering from BPF aggregate-ABI code generation. Count selections, not each selected root or unsupported instruction as an independent failure. They supply no admissions or paired cases and do not enter the fixture load-control count. [Records](closure-compilation-attempts.json) retain source projection checks, command return codes and diagnostic clusters.', '',
