@@ -171,6 +171,46 @@
       },
       "native_cases": 2048,
       "bpf_cases": 0
+    },
+    {
+      "function": "__bitmap_shift_left + __bitmap_shift_right + __bitmap_complement (canonical-default fixture)",
+      "functions": [
+        "__bitmap_shift_left",
+        "__bitmap_shift_right",
+        "__bitmap_complement"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "source_word_loop_allocation_bound",
+      "scope": "One private three-root fixture; object variant canonical-default. Standard dynamic memset expansion emits all bodies, but source shift-right word read fails stock. Default repeats on execution and canonical images; counted once. Diagnostic no-LSR is a separate rejected object variant. Native 1024 cases, zero BPF cases; no paired differences measured.",
+      "detail": "invalid access to map value, value_size=144 off=144 size=8; R7 max value is outside of the allowed memory range",
+      "verifier_statistics": "processed 3622 insns (limit 1000000) max_states_per_insn 10 total_states 190 peak_states 158 mark_read 0",
+      "source_evidence": "results/u-bitmap-shift-closures-20261007.tar.gz",
+      "evidence_member": "u-bitmap-shift-closures-20261007/canonical-default",
+      "object_sha256": "99bd540663392658be83b06b09640cb3c20b913fc9faea1196036ca5c0b22b96",
+      "execution_image_sha256": "b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "fixture_case_scope": "The 1024 native cases are shared by this attempted selection; no-LSR was admission-only."
+    },
+    {
+      "function": "__bitmap_shift_left + __bitmap_shift_right + __bitmap_complement (lsr-control fixture)",
+      "functions": [
+        "__bitmap_shift_left",
+        "__bitmap_shift_right",
+        "__bitmap_complement"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "source_word_loop_allocation_bound",
+      "scope": "One private three-root fixture; object variant lsr-control. Standard dynamic memset expansion emits all bodies, but source shift-right word read fails stock. Default repeats on execution and canonical images; counted once. Diagnostic no-LSR is a separate rejected object variant. Native 1024 cases, zero BPF cases; no paired differences measured.",
+      "detail": "invalid access to map value, value_size=144 off=144 size=8; R2 min value is outside of the allowed memory range",
+      "verifier_statistics": "processed 4539 insns (limit 1000000) max_states_per_insn 8 total_states 202 peak_states 171 mark_read 0",
+      "source_evidence": "results/u-bitmap-shift-closures-20261007.tar.gz",
+      "evidence_member": "u-bitmap-shift-closures-20261007/lsr-control",
+      "object_sha256": "e2e8373020c0870de82c171eef08babaeaca721c6a45bb0d55957c5ec581d621",
+      "execution_image_sha256": "b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3",
+      "native_cases": 0,
+      "bpf_cases": 0,
+      "fixture_case_scope": "The 1024 native cases are shared by this attempted selection; no-LSR was admission-only."
     }
   ]
 }

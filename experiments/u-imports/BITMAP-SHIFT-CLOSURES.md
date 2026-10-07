@@ -4,11 +4,13 @@
 
 The generic C++ prototype replaces nonvolatile, nonconstant-length LLVM
 memset intrinsics with LLVM's standard byte-loop expansion. It removes the
-backend's variable-extent intrinsic failure for the three original leaf bodies
+write-contract pass's constant-extent refusal for the three original leaf bodies
 `__bitmap_shift_left`, `__bitmap_shift_right` and `__bitmap_complement`.
 The composed component still fails stock admission. This is a verified
 compile prototype with failure evidence, **not a completed idiom proof or a
-rollout**.
+rollout**. The retained first failure is `LLVM ERROR: memory intrinsic needs
+a constant extent contract` in `before-memory-loops/write-contract.log`,
+before codegen; that attempt does not establish a backend failure.
 
 | Attempted closure | Before clearing expansion | After |
 | --- | ---: | ---: |

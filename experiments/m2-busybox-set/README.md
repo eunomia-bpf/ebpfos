@@ -38,6 +38,9 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
 - [RANGE-DYNPTR.md](RANGE-DYNPTR.md): original range writers and private LOCAL
   descriptor transitions joined against fresh canonical KVM admission; adjusted
   returned-view dereference remains rejected.
+- [SHIFT-REJECTION.md](SHIFT-REJECTION.md): three-body failed clearing/shift
+  fixture, two rejected objects and corrected first compiler-stage attribution;
+  zero admission or differential-pair credit.
 
 ## Tools
 
