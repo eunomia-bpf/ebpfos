@@ -241,6 +241,9 @@ Synthetix used guarded invariants ([SOSP 1995](https://faculty.cc.gatech.edu/~ca
 Tempo partially evaluated OS code ([ACM TOCS 19(2), 2001](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
 Linux TCP/IP already supported live application-constant specialization with manual
 invariant handling ([LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
+L4Ka::Pistachio automated profile-guided field reordering in a source-to-source
+kernel build, including symbolic-offset assembly; fixed-layout types were excluded
+([MIKES 2007, §§I, III](https://os.itec.kit.edu/729.php)).
 PacketMill reordered FastClick metadata and repaired accesses; field removal was
 proposed, not implemented in that pass
 ([ASPLOS 2021, §3.2.2](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
@@ -265,6 +268,10 @@ together. Removing a field requires proving it unnecessary for every permitted f
 operation or reconstructing its state before changing invariants; invalidation cannot
 recover discarded information. Preserve authority provenance, faults/partial progress,
 ordering and required copies. Fusion alone removes neither syscalls nor user copies.
+Layout selection needs object alignment and CPU read/write-sharing profiles, not
+field frequency alone. Linux documents lock/data false sharing and the memory/TLB
+cost of padding; locality and cross-CPU sharing can favor different layouts
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/kernel-hacking/false-sharing.html)).
 Exclude fixed user/device/storage representations. For example, io_uring returns
 ring offsets and maps ring/SQE pages; recompiling kernel accessors does not update
 existing userspace offsets or mutable-input ordering
@@ -275,6 +282,15 @@ existing userspace offsets or mutable-input ordering
 **about 13% UDP throughput improvement** for “1Kb” packets, **up to 20× smaller
 specialized code**, and **285 ms warm/685 ms cold preparation** on Linux 2.4.20/
 700 MHz Pentium III ([LCN 2004, §IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
+Pistachio's reordered thread object reduced destination-object cache lines **3→2**
+and cut IPC fastpath cost by **21–25 cycles** on a 450 MHz Pentium III/32-byte cache-line
+pingpong test. The test flushed data caches with `WBINVD` at IPC entry; it is not
+a warm-cache application speedup or a live-update result
+([MIKES 2007, §V](https://os.itec.kit.edu/729.php)).
+Linux's `page_counter` field reorder changed `malloc1` per-process operations
+**+8.9% at half-thread load/−0.1% at full-thread load** on a 2-socket/48-core/
+96-thread machine against 5.11-rc1
+([Linux commit `802f1d522d5f`, 2021](https://github.com/torvalds/linux/commit/802f1d522d5f.patch)).
 PacketMill gained **up to 6.8%** router throughput from LTO plus reordering, with
 reordering contributing one third, on a single-core 3 GHz Xeon Gold 6140/DPDK
 campus-trace test ([ASPLOS 2021, §4.1](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
@@ -297,6 +313,10 @@ syscall interface constant. Report allocated bytes/cache traffic, not just struc
 measure another application's cost under the shared layout. Exercise a cold operation
 needing a removed field. Charge compilation/admission/migration/invalidation over app
 lifetime and sweep phase lengths; report negative net gains.
+For relayout, compare same-CPU and cross-CPU producer/consumer placement, competing
+pipes and warm/cold working sets. Report cache-line transfers and actual allocated
+memory; padding that improves throughput can increase footprint. Use fixed native
+builds with each layout as controls for the live eBPF transition.
 
 Include a native `F_SETPIPE_SZ` control with matched actual capacity, write sizes and
 resource limits; distinguish ring descriptors, payload pages and changed type layouts.
