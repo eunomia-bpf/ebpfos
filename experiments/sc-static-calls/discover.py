@@ -32,7 +32,14 @@ def render(data, output, raw):
             'Constant functions, NULL and every PHI/select alternative are retained. For loads '
             'the report records the producing instruction, address, base, constant byte offset '
             'and BTF field type. Mutable memory remains open even when an initializer names a '
-            'function. Argument flows retain the parameter and observed caller operands; '
+            'function. Typed field loads also retain matching global initializers and '
+            'pointer stores, including their source locations and stored operands. '
+            'Fields are distinguished by source record and byte offset; an explicit '
+            'global excludes stores to other explicit objects. Unknown object pointers '
+            'conservatively include every matching object/store. Optimized helper '
+            'arguments use debug value mappings to source parameters when their arity '
+            'changes; duplicate BTF function records must agree on the source prototype. '
+            'Argument flows retain the parameter and observed caller operands; '
             'external parameters, memory flows, cycles and analysis limits remain open. '
             'Observed functions are candidate dependencies, not an exhaustive permitted set.', '',
             'Tracepoints are associated through BTF tracepoint initializer fields '
@@ -46,7 +53,8 @@ def render(data, output, raw):
             'These remain a global uncertainty rather than being silently omitted.', '',
             '| Unresolved flow | Bindings |', '| --- | ---: |']
     text += [f'| `{name}` | {count} |' for name, count in sorted(unresolved.items())]
-    text += ['', 'Every key is listed below. Full instruction positions, debug locations, '
+    text += ['', 'Every key is listed below. Long candidate lists show the first twelve; '
+             'every candidate is retained in the raw JSON. Full instruction positions, debug locations, '
              'initializers, update operand provenance, direct stores, caller sites and probe '
              f'registration operands are in `{raw}/discovery.json`. '
              'The pass preserves the module; host controls compare bitcode before/after. '
@@ -55,7 +63,10 @@ def render(data, output, raw):
              '| --- | --- | --- | --- | --- | ---: | --- |']
     for r in rows:
         initial = r['initial']['operand'] if r['initial'] else 'missing'
-        targets = ', '.join('`'+t['function']+'`'+(' (ABI mismatch)' if not t['ir_prototype_matches'] else '') for t in sorted(r['known_targets'],key=lambda t:t['function']))
+        candidates = sorted(r['known_targets'],key=lambda t:t['function'])
+        targets = ', '.join('`'+t['function']+'`'+(' (ABI mismatch)' if not t['ir_prototype_matches'] else '') for t in candidates[:12])
+        if len(candidates) > 12:
+            targets += f", +{len(candidates)-12} in raw JSON ({len(candidates)} total)"
         updates = ', '.join('`'+n+'`' for n in sorted({s['function'] for s in r['update_sites']}))
         trace = ('`'+r['tracepoint']+'` / `'+r['iterator']+'`') if r['tracepoint'] else '—'
         text.append(f"| `{r['key']}` | {r['btf_variable']} / {r['btf_prototype'] or 'unresolved'} | `{initial}` | {targets or '—'} | {updates or '—'} | {len(r['call_sites'])} | {trace} |")

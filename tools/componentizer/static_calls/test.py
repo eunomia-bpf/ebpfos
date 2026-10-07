@@ -97,6 +97,45 @@ def main():
         (out/(key+'-rejection.log')).write_bytes(result.stderr)
     print('Typed lowering, permitted target selection, unpermitted/open refusals: pass')
     print('Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass')
+    field_fixture = Path(__file__).with_name('field_fixture.c')
+    run(['clang', '-O1', '-g', '-emit-llvm', '-c', field_fixture, '-o', out/'fields.bc'])
+    run(['clang', '-target', 'bpf', '-O1', '-g', '-c', field_fixture, '-o', out/'fields.o'])
+    field_env = {**env, 'EBPFOS_STATIC_CALL_BTF': str(out/'fields.o'),
+                 'EBPFOS_STATIC_CALL_OUT': str(out/'fields.json')}
+    run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-static-call-discovery,verify', out/'fields.bc',
+         '-disable-output'], env=field_env)
+    fields = {r['key']: r for r in json.loads((out/'fields.json').read_text())['bindings']}
+    table, specific = fields['__SCK__table'], fields['__SCK__specific']
+    assert {t['function'] for t in table['known_targets']} == {
+        'field_add', 'field_xor', 'field_stored', 'field_argument', 'other_object'}
+    assert {t['function'] for t in specific['known_targets']} == {
+        'field_add', 'field_stored', 'field_argument'}
+    assert {'memory_flow', 'mutable_memory', 'parameter_flow'} <= set(table['unknown'])
+    origins = table['update_sites'][0]['value']['origins']
+    assert {o['object'] for o in origins if o['kind'] == 'field_initializer'} == {'first', 'second'}
+    assert {'store_field', 'store_argument', 'store_other_object'} <= {
+        o['function'] for o in origins if o['kind'] == 'field_store'}
+    assert any(o['kind'] == 'field_store' and o['value'] == '@field_argument'
+               for o in origins), 'optimized field writer omitted'
+    run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-static-call-lower,verify', out/'fields.bc',
+         '-o', out/'fields-lowered.bc'], env=field_env)
+    (out/'selection.json').write_text(json.dumps({'__SCK__table': 'field_xor'}))
+    rejected = subprocess.run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes=ebpfos-static-call-bind,verify', str(out/'fields-lowered.bc'), '-disable-output'],
+        env={**field_env, 'EBPFOS_STATIC_CALL_SELECTION': str(out/'selection.json')},
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    assert rejected.returncode != 0, 'observed mutable field candidates treated as complete'
+    (out/'field-selection-rejection.log').write_bytes(rejected.stderr)
+    if args.census:
+        (out/'cohort').write_text('table_caller\nspecific_caller\n')
+        census_env.update(field_env)
+        fields_graph = graph(out/'fields-lowered.bc')
+        assert fields_graph['__ebpfos_bound_table']['callees'] == sorted(
+            t['function'] for t in table['known_targets'])
+        assert fields_graph['__ebpfos_bound_table']['indirect_sites'] == 1
+    print('Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass')
 
 if __name__ == '__main__':
     main()

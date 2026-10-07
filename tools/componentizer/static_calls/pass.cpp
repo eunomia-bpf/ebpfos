@@ -8,6 +8,7 @@
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -48,13 +49,20 @@ struct Binding {
   std::vector<StoreInst *> stores;
   std::vector<std::pair<CallBase *,Flow>> registrations;
 };
+bool sameType(ebpfos::BTF &,unsigned,unsigned,std::set<std::pair<unsigned,unsigned>> &);
 struct Analysis {
   Module &m;
   ebpfos::BTF btf;
   std::map<GlobalVariable *,Binding> bindings;
   std::map<Function *,Binding *> trampolines;
   std::map<Function *,std::vector<CallBase *>> callers;
+  std::map<Function *,unsigned> prototypes;
+  std::map<Value *,Flow> flows;
   DenseMap<const Instruction *,unsigned> positions;
+  using Field = std::pair<unsigned,int64_t>;
+  struct FieldStore { StoreInst *instruction; GlobalVariable *object; };
+  std::map<unsigned,std::vector<GlobalVariable *>> fieldObjects;
+  std::map<Field,std::vector<FieldStore>> fieldStores;
   std::vector<CallBase *> updateSites;
   json::Array unassociated;
   explicit Analysis(Module &mod,const char *path):m(mod),btf(path) {
@@ -64,6 +72,20 @@ struct Analysis {
         if(auto *c=dyn_cast<CallBase>(&i))if(auto *f=function(c->getCalledOperand()))callers[f].push_back(c);
       }
     }
+    // Index source storage, not function prototypes: two fields with the
+    // same function type need not carry the same functions.
+    for(auto &g:m.globals()) {
+      unsigned type=objectType(&g);if(!type)type=storageType(g.getValueType());
+      if(type)fieldObjects[type].push_back(&g);
+    }
+    for(auto &f:m)for(auto &i:instructions(f))if(auto *s=dyn_cast<StoreInst>(&i))
+      if(s->getValueOperand()->getType()->isPointerTy()) {
+        auto field=addressField(s->getPointerOperand());
+        if(field.first) {
+          int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(s->getPointerOperand(),offset,m.getDataLayout());
+          fieldStores[field].push_back({s,dyn_cast<GlobalVariable>(base)});
+        }
+      }
   }
   std::string operand(Value *v) {
     if(auto *i=dyn_cast<Instruction>(v))return i->getFunction()->getName().str()+":instruction:"+std::to_string(positions[i]);
@@ -78,9 +100,18 @@ struct Analysis {
     auto ids=btf.find(BTF_KIND_VAR,g->getName());return ids.size()==1 ? ids[0] : 0;
   }
   unsigned prototype(Function *f) {
+    auto cached=prototypes.find(f);if(cached!=prototypes.end())return cached->second;
     auto ids=btf.find(BTF_KIND_FUNC,f->getName());
     if(ids.empty() && f->getSubprogram())ids=btf.find(BTF_KIND_FUNC,f->getSubprogram()->getName());
-    return ids.size()==1 ? btf.strip(btf.type(ids[0])->type) : 0;
+    if(ids.empty())return prototypes[f]=0;
+    unsigned type=btf.strip(btf.type(ids[0])->type);
+    // Optimized clones can leave multiple FUNC records with the same source
+    // spelling. Accept them only when their source contracts agree.
+    for(auto id:ids) {
+      std::set<std::pair<unsigned,unsigned>> seen;
+      if(!sameType(btf,type,btf.type(id)->type,seen))return prototypes[f]=0;
+    }
+    return prototypes[f]=type;
   }
   unsigned atOffset(unsigned id,int64_t offset) {
     id=btf.strip(id);auto *t=btf.type(id);if(!t || offset<0)return 0;
@@ -94,22 +125,45 @@ struct Analysis {
       if(size>0 && offset<size*a->nelems)return atOffset(a->type,offset%size);}
     return offset==0 ? id : 0;
   }
-  unsigned objectType(Value *v) {
+  unsigned storageType(Type *type) {
+    if(auto *s=dyn_cast<StructType>(type)) {
+      StringRef n=s->getName();if(n.consume_front("struct.")) {
+        auto ids=btf.find(BTF_KIND_STRUCT,n);if(ids.size()==1)return ids[0];
+      }
+    }
+    return 0;
+  }
+  unsigned objectType(Value *v,unsigned depth=0) {
+    if(depth>24)return 0;
     v=v->stripPointerCasts();
     if(auto *g=dyn_cast<GlobalVariable>(v)){auto id=variable(g);return id ? btf.strip(btf.type(id)->type) : 0;}
     if(auto *a=dyn_cast<Argument>(v)) {auto id=prototype(a->getParent());auto *p=btf.type(id);
-      if(p && btf_is_func_proto(p) && a->getArgNo()<btf_vlen(p)) {
-        auto *t=btf.type(btf.strip(btf_params(p)[a->getArgNo()].type));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}}
-    if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand())));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}
+      unsigned parameter=a->getArgNo();
+      if(p && btf_is_func_proto(p) && btf_vlen(p)!=a->getParent()->arg_size()) {
+        // A clone may remove/reorder arguments. Use its actual debug value
+        // mapping to source parameters; never guess from the reduced index.
+        std::set<unsigned> sourceParameters;
+        for(auto &i:instructions(a->getParent()))if(auto *dbg=dyn_cast<DbgValueInst>(&i))
+          if(dbg->getVariable()->getArg() && dbg->getExpression()->getNumElements()==0 &&
+             dbg->getNumVariableLocationOps()==1 && dbg->getVariableLocationOp(0)==a)
+            sourceParameters.insert(dbg->getVariable()->getArg()-1);
+        if(sourceParameters.size()!=1)return 0;
+        parameter=*sourceParameters.begin();
+      }
+      if(p && btf_is_func_proto(p) && parameter<btf_vlen(p)) {
+        auto *t=btf.type(btf.strip(btf_params(p)[parameter].type));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}}
+    if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1)));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}
     return 0;
   }
-  unsigned addressType(Value *address) {
+  Field addressField(Value *address,unsigned depth=0) {
+    if(depth>24)return {0,0};
     int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
-    unsigned id=objectType(base);
-    if(!id)if(auto *gep=dyn_cast<GEPOperator>(address))if(auto *s=dyn_cast<StructType>(gep->getSourceElementType())) {
-      StringRef n=s->getName();if(n.consume_front("struct.")) {auto ids=btf.find(BTF_KIND_STRUCT,n);if(ids.size()==1)id=ids[0];}
-    }
-    return id ? atOffset(id,offset) : 0;
+    unsigned id=objectType(base,depth+1);
+    if(!id)if(auto *gep=dyn_cast<GEPOperator>(address))id=storageType(gep->getSourceElementType());
+    return id && atOffset(id,offset) ? Field{id,offset} : Field{0,0};
+  }
+  unsigned addressType(Value *address,unsigned depth=0) {
+    auto field=addressField(address,depth);return field.first ? atOffset(field.first,field.second) : 0;
   }
   Value *initialAt(GlobalVariable *g,int64_t offset) {
     if(!g->hasInitializer())return nullptr;
@@ -147,6 +201,25 @@ struct Analysis {
         if(auto *value=initialAt(g,off))flow(value,r,active,depth+1);
         if(!g->isConstant())r.unknown.insert("mutable_memory");
       } else r.unknown.insert("memory_flow");
+      auto field=addressField(l->getPointerOperand());
+      auto *object=dyn_cast<GlobalVariable>(base);
+      if(field.first) {
+        if(!object)for(auto *g:fieldObjects[field.first])if(auto *value=initialAt(g,field.second)) {
+          r.origins.push_back(json::Object{{"kind","field_initializer"},{"object",g->getName()},
+            {"record_type",field.first},{"byte_offset",field.second},{"value",operand(value)}});
+          flow(value,r,active,depth+1);
+        }
+        for(auto stored:fieldStores[field]) {
+          // An unknown source pointer may name this object. A different
+          // explicit global cannot name it, even if the storage types agree.
+          if(object && stored.object && object!=stored.object)continue;
+          auto *s=stored.instruction;auto source=site(s);source["kind"]="field_store";
+          source["address"]=operand(s->getPointerOperand());source["value"]=operand(s->getValueOperand());
+          source["record_type"]=field.first;source["byte_offset"]=field.second;
+          r.origins.push_back(std::move(source));flow(s->getValueOperand(),r,active,depth+1);
+          r.unknown.insert("mutable_memory");
+        }
+      }
     } else {
       auto source=json::Object{{"kind","value"},{"operand",operand(bare)}};
       if(auto *i=dyn_cast<Instruction>(bare)){source["site"]=site(i);source["opcode"]=i->getOpcodeName();}
@@ -154,7 +227,11 @@ struct Analysis {
     }
     active.erase(v);
   }
-  Flow flow(Value *v) {Flow r;std::set<Value *>active;flow(v,r,active);return r;}
+  const Flow &flow(Value *v) {
+    auto cached=flows.find(v);if(cached!=flows.end())return cached->second;
+    Flow r;std::set<Value *>active;flow(v,r,active);
+    return flows.emplace(v,std::move(r)).first->second;
+  }
   void merge(Binding &b,const Flow &r) {b.targets.insert(r.targets.begin(),r.targets.end());b.unknown.insert(r.unknown.begin(),r.unknown.end());b.null|=r.null;}
   json::Object flowJSON(Value *v) {
     auto r=flow(v);std::set<std::string> targets;for(auto *f:r.targets)targets.insert(f->getName().str());

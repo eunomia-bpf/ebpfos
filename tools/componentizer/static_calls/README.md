@@ -40,6 +40,16 @@ cannot be selected. NULL/RET0 bindings remain open until their source rules
 are expressed as typed compiled targets. In particular, an int-returning
 tracepoint iterator and a void-returning probe are not silently conflated.
 
+Discovery follows typed field loads to source global initializers and pointer
+stores, retaining the writer's location and value flow as well as candidates.
+The field identity is the BTF source record and constant byte offset, rather
+than a shared function prototype. A load from an explicit global excludes
+stores to a different explicit global; an unknown source object includes all
+matching objects and stores. Mutable storage remains unresolved: these are
+dependencies to retain, not permission to select a target. Optimized helper
+arguments with reduced arity use debug value mappings to source parameters.
+Duplicate BTF FUNC records are usable only if their source prototypes agree.
+
 This implements the compiler representation and relocation selection. There
 is no compiled runtime drain/publication/rollback implementation here. The
 runtime must admit the candidate closure before publishing the resolved
