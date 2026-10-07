@@ -12,6 +12,62 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_original_pointer_prototypes_and_linked_extent_function_records(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work/'fixture.S').write_text((HERE/'fixtures/asm_files.S').read_text() + '''
+.globl copy_alias
+.type copy_alias,@function
+.set copy_alias,rep_copy
+.text
+.globl return_only
+.type return_only,@function
+return_only: retq
+.size return_only,.-return_only
+''')
+            subprocess.run(['llvm-mc-18', '-triple=x86_64-pc-linux-gnu', '-filetype=obj',
+                            work/'fixture.S', '-o', work/'fixture.o'], check=True, capture_output=True)
+            (work/'input.ll').write_text('''
+target triple = "x86_64-pc-linux-gnu"
+target datalayout = "e-p:64:64-i64:64-n8:16:32:64-S128"
+declare !dbg !4 ptr @rep_copy(ptr, ptr, i64)
+declare void @linked_return()
+!llvm.dbg.cu = !{!1}
+!llvm.module.flags = !{!9}
+!0 = !DIFile(filename: "prototype.h", directory: "/")
+!1 = distinct !DICompileUnit(language: DW_LANG_C99, file: !0, producer: "fixture", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug)
+!2 = !DISubroutineType(types: !3)
+!3 = !{!5, !5, !6, !7}
+!4 = !DISubprogram(name: "rep_copy", scope: !0, file: !0, line: 1, type: !2, spFlags: 0)
+!5 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !8, size: 64)
+!6 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: null, size: 64)
+!7 = !DIBasicType(name: "size_t", size: 64, encoding: DW_ATE_unsigned)
+!8 = !DIBasicType(name: "declared_byte", size: 8, encoding: DW_ATE_unsigned_char)
+!9 = !{i32 2, !"Debug Info Version", i32 3}
+''')
+            symbols = subprocess.check_output(['llvm-nm-18', work/'fixture.o'], text=True)
+            address = next(line.split()[0] for line in symbols.splitlines() if line.endswith(' return_only'))
+            rows = [dict(function=name, size=1, source_candidates=[
+                dict(object=str(work/'fixture.o'), nonrelocated_bytes_match=True)])
+                for name in ('copy_alias', 'rep_copy')]
+            rows.append(dict(function='linked_return', size=1, address=address))
+            (work/'catalog.json').write_text(json.dumps(dict(functions=rows)))
+            (work/'features.tsv').write_text('7 0\n8 0\n')
+            subprocess.run([BUILD/'batch', work/'input.ll', work/'catalog.json', work/'features.tsv',
+                            work/'fixture.o', work/'overlay.bc', work/'report.json'], check=True, capture_output=True)
+            report = json.loads((work/'report.json').read_text())
+            self.assertEqual(report['lifted'], 3, report)
+            overlay = subprocess.check_output(['llvm-dis-18', work/'overlay.bc', '-o', '-'], text=True)
+            self.assertIn('name: "declared_byte"', overlay)
+            self.assertIn('baseType: null, size: 64', overlay)
+            # Pointee metadata reaches both function prototypes and parameters;
+            # the anonymous decoded extent also needs a BTF function record.
+            for name in ('copy_alias', 'rep_copy', 'linked_return'):
+                declaration = next(line for line in overlay.splitlines() if line.startswith('define ') and '@'+name+'(' in line)
+                self.assertIn('!dbg', declaration)
+            subprocess.run(['opt-18', '-passes=verify', '-disable-output', work/'overlay.bc'],
+                           check=True, capture_output=True)
+
     def test_partial_batch_predeclares_callees_and_preserves_original_callers(self):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)

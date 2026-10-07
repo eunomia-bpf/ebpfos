@@ -89,9 +89,10 @@ int main(int argc,char **argv) {
     if (!function && failure.empty()) failure="no observed caller ABI";
     bool success=false;
     if (failure.empty()) {
+      auto *prototype=function->getSubprogram()?function->getSubprogram()->getType():nullptr;
       success=liftObjectFunction(*function,object,*symbol,abi,decoder,failure,features?&*features:nullptr);
       if (success) {
-        debugInfo(*function,object,*symbol);
+        debugInfo(*function,object,*symbol,prototype);
         // Measurement may retain real subprogram bodies for stock function
         // records; normal product compilation is free to inline them.
         if (noInline) function->addFnAttr(Attribute::NoInline);

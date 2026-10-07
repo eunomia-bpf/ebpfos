@@ -73,6 +73,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   SourceDirectionFlags directions;
   struct Binding {
     Function *function=nullptr;FunctionRegisterABI abi;
+    DISubroutineType *prototype=nullptr;
     std::vector<CallInst *> calls;std::string failure;
     unsigned unresolved=0;bool created=false;
   };
@@ -82,6 +83,8 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   for (auto *row:rows) {
     std::string name=row->getString("function")->str();
     auto &binding=bindings[name];binding.function=module.getFunction(name);
+    if (binding.function && binding.function->getSubprogram())
+      binding.prototype=binding.function->getSubprogram()->getType();
     if (binding.function && !binding.function->isDeclaration()) continue;
     if (binding.function && !cABI(*binding.function,binding.abi)) binding.failure="unsupported declared ABI";
     for (auto *call:index.calls[name]) {
@@ -210,6 +213,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         if (prototype->hasFnAttribute("ebpfos.asm.register-abi"))
           binding.function->addFnAttr("ebpfos.asm.register-abi");
         binding.abi=std::move(prototypeABI);binding.created=true;binding.failure.clear();
+        if (prototype->getSubprogram()) binding.prototype=prototype->getSubprogram()->getType();
         changedBindings=true;
         outcome["abi_source"]=json::Object{{"kind","same ELF entry and extent"},{"function",prototype->getName().str()}};
       }
@@ -246,7 +250,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       success=emitter.emit(instructions,binding.abi,failure);
       if (!success) binding.function->setSubprogram(declarationDebug);
       else {
-        if (symbol) debugInfo(*binding.function,*object,*symbol);
+        debugInfo(*binding.function,*object,symbol,binding.prototype);
         result.definitions.push_back(binding.function);
         changedBindings=true;
         for (auto *call:binding.calls) {

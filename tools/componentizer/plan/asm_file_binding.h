@@ -40,11 +40,15 @@ inline bool cABI(Function &function,FunctionRegisterABI &abi) {
   abi.directionFlagClear=true;
   return true;
 }
-inline void debugInfo(Function &function,const object::ObjectFile &object,object::SymbolRef symbol) {
-  auto dwarf=DWARFContext::create(object);
-  auto section=cantFail(symbol.getSection());
-  DILineInfo line=dwarf->getLineInfoForAddress({cantFail(symbol.getAddress()),section->getIndex()},
-      DILineInfoSpecifier(DILineInfoSpecifier::FileLineInfoKind::AbsoluteFilePath));
+inline void debugInfo(Function &function,const object::ObjectFile &object,
+    std::optional<object::SymbolRef> symbol,DISubroutineType *prototype=nullptr) {
+  DILineInfo line;
+  if (symbol) {
+    auto dwarf=DWARFContext::create(object);
+    auto section=cantFail(symbol->getSection());
+    line=dwarf->getLineInfoForAddress({cantFail(symbol->getAddress()),section->getIndex()},
+        DILineInfoSpecifier(DILineInfoSpecifier::FileLineInfoKind::AbsoluteFilePath));
+  }
   DIBuilder debug(*function.getParent());
   auto *file=debug.createFile(line.FileName,"");
   auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C,file,"eBPFOS LLVM MC assembly lifter",false,"",0);
@@ -68,8 +72,15 @@ inline void debugInfo(Function &function,const object::ObjectFile &object,object
     }
     return nullptr;
   };
-  types.push_back(type(function.getReturnType()));
-  for (auto &arg:function.args()) types.push_back(type(arg.getType()));
+  // Opaque LLVM pointers cannot recover C pointee types. Keep the original
+  // declaration's debug prototype, including void/incomplete pointees; never
+  // manufacture a buffer type to make a global function pass admission.
+  if (prototype && prototype->getTypeArray().size()==function.arg_size()+1) {
+    for (auto *original:prototype->getTypeArray()) types.push_back(original);
+  } else {
+    types.push_back(type(function.getReturnType()));
+    for (auto &arg:function.args()) types.push_back(type(arg.getType()));
+  }
   auto *subroutine=debug.createSubroutineType(debug.getOrCreateTypeArray(types));
   auto *subprogram=debug.createFunction(unit,function.getName(),function.getName(),file,line.Line,
       subroutine,line.Line,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
@@ -77,7 +88,7 @@ inline void debugInfo(Function &function,const object::ObjectFile &object,object
   for (auto &arg:function.args()) {
     std::string name="arg"+std::to_string(arg.getArgNo());arg.setName(name);
     auto *parameter=debug.createParameterVariable(subprogram,name,arg.getArgNo()+1,
-        file,line.Line,type(arg.getType()),true);
+        file,line.Line,cast_or_null<DIType>(types[arg.getArgNo()+1]),true);
     debug.insertDbgValueIntrinsic(&arg,parameter,debug.createExpression(),
         DILocation::get(function.getContext(),line.Line,0,subprogram),
         &*function.getEntryBlock().getFirstInsertionPt());
