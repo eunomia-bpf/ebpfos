@@ -79,8 +79,9 @@ switching contract, which lowers their feasibility.
 | 7 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
 | 8 | Instrumented implementation variants on demand | 1 | 5 | 5 | Context safety and observer effects |
 | 9 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; compile/admit cost versus phase duration |
-| 10 | Function-granular containment and component micro-reboot | 4 | 1 | 4 | Recovery semantics extend beyond static memory safety |
-| 11 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
+| 10 | Live kernel data-layout diversification (added) | 2 | 2 | 4 | Generic relayout, fixed ABIs, and a residual threat model |
+| 11 | Function-granular containment and component micro-reboot | 4 | 1 | 4 | Recovery semantics extend beyond static memory safety |
+| 12 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
 
 ## 1. Stateful subsystem upgrade across Linux versions
 
@@ -111,6 +112,11 @@ accesses; quiesce calls and restart waits; migrate all live objects and aliases;
 publish the accessor closure atomically; rebind ledger entries. Layout-compatible
 interfaces to the rest of the kernel are required, or the update closure grows.
 A semantic change needs a refinement argument or explicitly specified migration.
+Restart contracts must preserve completed I/O, partial progress, signals, and
+timeout budgets; restarting at entry cannot simply repeat committed effects.
+If quiescence relies on stack walking, require complete relevant return targets
+or reject an unreliable trace, as Linux livepatch does
+([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/reliable-stacktrace.html)).
 
 **Benefit.** Preserve open descriptors, buffered data, and application progress
 during maintenance. Theseus's synchronous-to-asynchronous channel evolution had
@@ -450,7 +456,42 @@ Compare generic, offline PGO, and online PGO. Report end-to-end cycles, pause,
 compiler/admission cost, and break-even phase length; a faster hot loop alone is
 insufficient.
 
-## 10. Function-granular fault containment and micro-reboot
+## 10. Live kernel data-layout diversification (added)
+
+**Prior work and delta.** A MINIX-based system already permuted structure
+members and migrated live state between differently randomized OS-process
+variants ([USENIX Security 2012, §§5–6](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final181.pdf)).
+Adelie also continuously re-randomized native Linux modules, including stack
+and code-address protections ([ASPLOS 2022](https://www.ssrg.ece.vt.edu/papers/asplos22.pdf)).
+Live OS diversification is therefore prior work. The narrower opportunity is
+compiler-generated field-layout changes of shared monolithic Linux objects,
+with every accessor statically admitted and published in one type epoch.
+This is another use of migration, not a stronger paper headline than upgrading.
+
+**Needs.** A generic LLVM relayout pass with matching BTF, complete alias/object
+discovery, and regenerated accessors/migrations. Preserve semantic field identity
+and authority. Exclude hardware/wire/userspace ABIs and layout-dependent idioms
+unless their representation contract is preserved. The shared type changes for
+all tenants; this does not provide concurrent per-tenant layouts.
+
+**Benefit.** Refresh representations without reboot or lost buffered state.
+The 2012 ASR system reported **<5% average runtime overhead** on SPEC and
+syscall-intensive benchmarks and **around 15% memory increase** for its combined
+randomization mechanisms ([USENIX Security 2012, abstract](https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/giuffrida)).
+These are costs of that MINIX design, not predicted eBPFOS costs. Any additional
+security benefit needs a specified threat outside the established admission
+guarantees and its own evaluation; verifier-rejected memory errors are not a
+diversification result.
+
+**Demonstration.** After the complete pipe closure switches correctly, generate
+several supported internal field reorderings from the same unchanged source.
+Cycle epochs with live data, poll users, and blocked calls. Compare exported
+behavior and retained field values with the native oracle, not raw bytes between
+different layouts. Report changed offsets, migration/pause distributions, text
+and object bytes, and retained aliases. This demonstrates diversification's
+mechanism; it does not establish an attack-prevention rate.
+
+## 11. Function-granular fault containment and micro-reboot
 
 **Prior work and delta.** Nooks isolated/recovered existing Linux extensions;
 in **2,000 fault-injection tests** it automatically recovered **99% of faults
@@ -485,7 +526,7 @@ permits it. Check open descriptors, locks, references, and client errors. Losing
 buffered bytes must be reported. Treat broader micro-reboot as future work until
 the recovery mechanism exists.
 
-## 11. Architecture-portable kernel components
+## 12. Architecture-portable kernel components
 
 **Prior work and delta.** SVA already proposed a typed virtual ISA for kernel
 and application execution with abstract privileged operations
@@ -501,6 +542,11 @@ target-specific recompilation, endian/word-size handling, source memory-model
 preservation, and target implementations/proofs for KOperations. Architecture
 assembly and hardware entry remain target-dependent. Do not promise one
 unchanged binary for every Linux architecture.
+Bytecode admission and native-code correctness are separate obligations:
+Jitterbug's modeled BPF JIT checks found **16 previously unknown bugs in five
+deployed JITs** ([OSDI 2020](https://www.usenix.org/system/files/osdi20-nelson.pdf)).
+That work supplies a translation-checking precedent, not a proof of eBPFOS or
+all current stock JIT behavior.
 
 **Benefit.** Reuse compiler lowerings and hardware-independent component logic;
 reduce repeated implementation work. SVA's Linux port required **fewer than 300
