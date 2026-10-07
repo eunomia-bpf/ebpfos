@@ -1399,6 +1399,16 @@ Linux function-graph tracing already reports entry/return duration and optionall
 return values, with controls for counting scheduled-out time and nested-call time.
 Its documentation distinguishes buffer loss from graph-stack-depth overruns
 ([Linux 6.12 ftrace guide](https://docs.kernel.org/6.12/trace/ftrace.html)).
+KCSAN already enables/disables analysis at runtime and filters reports by function;
+its function/compilation-unit instrumentation exclusions are build-time controls.
+Report filtering is therefore a prior on-demand selection capability, distinct from
+regenerating a function body without access instrumentation
+([Linux 6.12 KCSAN guide, Selective analysis/DebugFS interface](https://docs.kernel.org/6.12/dev-tools/kcsan.html)).
+Lockdep already checks lock-class dependencies, IRQ usage and nested subclasses.
+Its documented locking-correctness argument is conditional on observing the relevant
+single-task acquisition chains and on validator/context assumptions; it is not a
+claim about all unobserved paths
+([Linux 6.12 lockdep guide, Lock-class/Proof of 100% correctness](https://docs.kernel.org/6.12/locking/lockdep-design.html)).
 DataCollider sampled kernel accesses using code/data breakpoints and value-change
 checks ([OSDI 2010](https://www.usenix.org/events/osdi10/tech/full_papers/Erickson.pdf)).
 Split Kernel selected hardened functions per process
@@ -1436,6 +1446,20 @@ ThreadSanitizer access instrumentation could miss a race involving an unchecked 
 Diagnostic metadata can outlive diagnostic code. Preserve bookkeeping across view changes,
 descriptor transfer, creator exit and asynchronous access until tracked objects drain;
 selected task entries alone do not cover these accessors.
+For lock-order diagnostics, cover acquisitions/releases in the participating callers
+and callbacks, preserve held-lock state at activation, and map migrated lock instances
+to justified logical classes/subclasses. The observed dependency graph is a separate
+diagnostic state, not the BTF field census or the switcher's registration ledger.
+Specify which old/new histories can participate in the same diagnostic model; address
+reuse must not merge unrelated classes or erase a still-live dependency. These are
+requirements for using the existing compiled diagnostic, not a new admission verifier.
+For sampled races, KCSAN can infer a value-changing conflict of unknown origin when
+the other thread is uninstrumented; that does not identify the missing accessor.
+Its weak-memory model also explicitly leaves some required ordering unchecked
+([Linux 6.12 KCSAN guide, Error reports/LKMM relationship](https://docs.kernel.org/6.12/dev-tools/kcsan.html)).
+Report observed conflicts, attribution and model coverage separately from proven
+ordering and service correctness. Ordinary branch/occupancy recording has fewer
+history obligations than either diagnostic; the F=5 score covers that bounded case.
 Observation needs its own consistency contract. Preserve the code/layout identity
 needed to decode records after replacement and address reuse; keep that decoding
 information until outstanding records drain. State the pairing rule when activation
@@ -1477,6 +1501,9 @@ memset-like accesses causing repeated page faults. Measure enabled
 cost by actual access/event pattern, rather than extrapolating from its cheap `write`
 case ([USENIX Security 2023, §5.2](https://www.usenix.org/system/files/usenixsecurity23-cho.pdf)).
 These costs predict no eBPFOS gain.
+KCSAN's dynamic report filter establishes no particular reduction in instrumentation
+cost. Measure runtime-disabled and report-filtered checks separately from regenerated
+plain bodies; charge metadata maintenance and diagnostic-model migration where required.
 
 **Demonstration.** Switch admitted pipes to branch/occupancy recording, including all
 inlined instances. Compare plain, disabled/enabled and retired variants with separate
@@ -1506,6 +1533,17 @@ and report both elapsed latency and the chosen execution-time accounting. Compar
 observations at invariant boundaries with deliberately intermediate observations,
 without calling legitimate transient state corruption. A correct byte-stream result
 does not by itself validate the trace decoder, pairing or duration calculation.
+For an expanded, admitted diagnostic closure, compare KCSAN runtime-off, report-filtered,
+instrumented and regenerated-plain cases on the same access workload. Instrument one
+side and both sides of a controlled conflicting-access case; distinguish attributed,
+unknown-origin and missed reports over repeated sampling windows. Preserve the source's
+atomic/barrier annotations rather than treating all overlapping accesses as bugs.
+For lockdep, exercise nested pipe locking through admitted source paths, activate only
+at a point with recoverable held-lock state, and retain diagnostic classes through
+object migration and reuse. Report acquisition-chain coverage and bookkeeping cost;
+an incomplete observation window or silent report filter does not establish locking
+correctness. These expanded closures are later experiments, beyond the first branch/
+occupancy-recording switch; native diagnostics remain separate comparison runs.
 
 ## 9. Profile-guided re-optimization while code runs
 
