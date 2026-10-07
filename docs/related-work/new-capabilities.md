@@ -201,9 +201,14 @@ calls can span epochs only through migrated restart continuations.
 The [migration compiler](../../tools/componentizer/migrate/README.md) currently
 supports same-name/type/width byte-aligned copies, zeroed additions and retained
 field reorders, declared defaults for added full-width integers, and explicit
-one-to-one renames of equal-type/width fields. BTF does not infer rename identity;
-the update contract must justify it. Arbitrary removal, widening, bitfield
-changes, spelling reuse and rename cycles remain unsupported.
+one-to-one renames of equal-type/width fields. Declared widening supports
+full-width 8/16/32/64-bit BTF integers with unchanged signedness. BTF does not
+infer retained-field identity; the update contract must justify it. Arbitrary removal, undeclared
+type/width changes, bitfield changes, spelling reuse and rename cycles remain
+unsupported. Reverse projection refuses any current widened value outside the
+old range before writing any target field; forward widening therefore does not
+guarantee a later downgrade. Stable source state must hold throughout validation
+and copying, independently of static pointer/extent admission.
 Zero may be invalid for a new lock or wait queue; copied pointer bytes do not
 repair relocated objects. Published [migration pilots](../idioms/component-switching.md)
 report stock admission and separate four-vCPU native/eBPF checks for an addition,
@@ -272,6 +277,8 @@ control: refuse publication. Exercise reverse migration after new work completes
 Check abstract pipe contents and waiter behavior, not just field-copy or
 forward/backward equality; TTST explicitly documents the latter's semantic limit
 ([LISA 2013, §4](https://www.usenix.org/system/files/conference/lisa13/lisa13-giuffrida.pdf)).
+For a supported integer-widening update, make current state exceed the old range;
+reverse update must refuse without truncating values or partially changing state.
 Include a fixture that changes a field's meaning while retaining its BTF: a
 successful byte-copy round trip must not be reported as semantic preservation.
 Vary live pipe count, buffered bytes and sleeping callers. Separate total upgrade
@@ -1300,6 +1307,14 @@ CuriOS kept client-specific server state in client-associated, client-inaccessib
 memory, granting write access during protected calls; server-supplied recovery
 methods reconstructed state after restart
 ([OSDI 2008, §§3–4](https://www.usenix.org/events/osdi08/tech/full_papers/david/david.pdf)).
+RedLeaf uses safe Rust domains, isolated private heaps and shared references
+whose ownership/immutable borrows are tracked across domain calls. Generated
+proxies capture continuations and return typed errors; driver-specific shadows
+record/replay initialization for restart. The microkernel, device crates and
+compilation environment remain trusted
+([OSDI 2020, §§3–4.4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
+Zero-copy language-based containment and transparent recovery are thus
+precedents; RedLeaf does not automatically admit original Linux functions.
 VampOS reboots Unikraft components using message-passing calls, interaction
 logging/replay, checkpoints and Intel MPK isolation. Its fault model excludes
 deterministic bugs/permanent failures and does not recover root-cause components
@@ -1339,6 +1354,13 @@ recovery after another thread consumed a write needs a dependency/commit protoco
 logging or another justified reconstruction mechanism, with measured costs.
 Repeated deterministic failures require correction, request rejection or a stated
 failure outcome, rather than claiming that the same-version restart cured them.
+Component membership is not a recovery heap boundary: objects referenced by
+surviving functions cannot be reclaimed merely because their allocating component
+restarts. Establish object/reference lifetimes separately from field authority.
+Per-call proxies/continuations as used by RedLeaf would require an explicit
+change to the present direct-call/quiescence contract, rather than following
+automatically from static admission
+([OSDI 2020, §3.1.4](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
 
 A bounded step does not bound total CPU time or a lock/RCU lifetime across
 re-entries. Require context-correct scheduling and quiescence that preserve
@@ -1370,6 +1392,11 @@ versus SVA without recovery, not native Linux; recovery latency was not reported
 ([ASPLOS 2009, §6, Table 4](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
 These results motivate recovery while showing its state-dependent costs; none
 predict eBPFOS latency, overhead or protection rates.
+RedLeaf's in-memory block-driver test crashed the driver every second during
+continuous 4K file I/O. Writes fell **423 → 356 MB/s (reported 16%)** and reads
+**2,164 → 2,062 MB/s (reported 5%)**. These include repeated recovery, not solely
+failure-free isolation overhead or arbitrary shared-state restoration
+([OSDI 2020, §5.4, Fig. 11](https://www.usenix.org/system/files/osdi20-narayanan_vikram.pdf)).
 
 kSFS NTFS sequential-write throughput was **1,220 MiB/s**, versus **1,005 MiB/s
 FUSE and 1,501 MiB/s Linux NTFS**: about 21% above FUSE and 19% below Linux.
@@ -1399,6 +1426,10 @@ have created live state and clients depend on it.
 Include a second consumer that already acted on the affected write; report the
 full dependent recovery set and unsupported failures. Contrast same-version
 restart with a corrected replacement for a deterministic permitted-write bug.
+Keep a surviving caller's references to shared objects across failure; check
+outstanding references, allocations, lock/reference balance and eventual
+reclamation.
+Measure failure-free recovery-support cost separately from outage and replay cost.
 Successful code retirement alone is not recovery. Until reconstruction exists,
 label the milestone as prevention, error handling or replacement, as appropriate.
 For resumable closures, run a long legitimate operation while another pipe
@@ -1532,7 +1563,7 @@ closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
 kernel; native Linux runs separately as the oracle.
 
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`eabb6872`, reports **50/21,462 configured-image functions closure-complete** in
+`e9f56ea6`, reports **50/21,462 configured-image functions closure-complete** in
 checked private caller contexts, **zero complete subsystem admissions and no KVM
 switching result**. The two time-output functions cover private bounded
 inputs/outputs, not shared clock state or general write authority. The prior
@@ -1561,6 +1592,14 @@ The [declared-rename prerequisite](../idioms/component-switching.md#declared-ret
 private fields and current-state reverse projection. Its final forward/reverse
 IR is byte-identical to the earlier pure reorder; declarations establish the
 chosen field correspondence, not inferred semantics, live roots or a switch.
+The [declared-widening prerequisite](../idioms/component-switching.md#declared-integer-widening-and-partial-reverse-projection)
+(`e9f56ea6`) widens two private `minmax_sample` fields from unsigned 32 to 64 bits.
+Its closed program passes stock admission; separate native-generated-algorithm
+and eBPF guests match **768 cases, zero differences**, including **80 successful
+current-state reverse projections and 80 range refusals**. Refusals preserve the
+entire target, including when the later field fails. This demonstrates a partial
+representation inverse, not Linux-subsystem semantic equivalence, live migration
+or unconditional rollback; the source-function headline remains unchanged.
 
 The [partition census](../../experiments/m2-busybox-set/PARTITION.md) shows why
 complete accessor/reference coverage matters: by-value containment expands known
