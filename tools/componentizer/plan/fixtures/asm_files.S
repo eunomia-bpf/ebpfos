@@ -202,3 +202,18 @@ broken_direction:
  std
  ret
 .size broken_direction,.-broken_direction
+
+.text
+.globl tail_forward
+.type tail_forward,@function
+tail_forward:
+ addq $3,%rdi
+ jmp tail_leaf
+.size tail_forward,.-tail_forward
+.globl tail_leaf
+.type tail_leaf,@function
+tail_leaf:
+ movq %rdi,%rax
+ addq %rsi,%rax
+ ret
+.size tail_leaf,.-tail_leaf

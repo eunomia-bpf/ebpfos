@@ -120,6 +120,16 @@ class AssemblyFiles(unittest.TestCase):
         record=self.lift('declare void @broken_direction()\n',['broken_direction'],False)[0]
         self.assertIn('direction flag',record['failure'])
 
+    def test_tail_transfer_uses_live_registers_and_links_real_body(self):
+        records=self.lift('declare i64 @tail_forward(i64,i64)\n',['tail_forward','tail_leaf'])
+        self.assertTrue(all(r['lifted'] for r in records))
+        ir=subprocess.check_output(['llvm-dis-18',self.work/'lifted.bc','-o','-'],text=True)
+        self.assertIn('call i64 @tail_leaf',ir)
+        subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'tail.so'],check=True,capture_output=True)
+        library=ctypes.CDLL(str(self.work/'tail.so'));library.tail_forward.argtypes=[ctypes.c_uint64]*2;library.tail_forward.restype=ctypes.c_uint64
+        for a,b in ((0,0),(17,42),((1<<64)-1,7)):
+            self.assertEqual(library.tail_forward(a,b),(a+b+3)&((1<<64)-1))
+
     def test_fixed_register_call_constraints_bind_directly(self):
         records=self.lift('''define {i64,i64} @caller(i64 %value,i64 %sp) {
  %result = call {i64,i64} asm sideeffect "call fixed", "={ax},={rsp},{di},{rsp},~{flags}"(i64 %value,i64 %sp)

@@ -62,7 +62,14 @@ loaded function records. Native code generation of lifted IR is an optional
 instruction-semantics diagnostic, never an eBPF result. `measure.py` joins the
 C++ emitted source graph and the measured assembly admissions with M2.
 
-Unsupported instructions, live unbound state, external/indirect assembly
+Direct assembly tail transfers use symbol/relocation targets and forward the
+current argument registers through the caller's C ABI. The separately lifted
+callee must satisfy that ABI and remains an ordinary linked-body obligation.
+Incompatible declarations, undefined targets, interior labels, conditional
+external branches and transfers with saved registers still on the stack are
+errors. Ordinary assembly CALLs and raw-register tail ABIs remain open.
+
+Unsupported instructions, live unbound state, unresolved external/indirect
 branches and architectural stack accesses remain compile errors. Exception
 records report their instruction, recovery target and type/data; jump-label
 records require mutable key bindings. Those semantics remain open. There is no native fallback or synthetic

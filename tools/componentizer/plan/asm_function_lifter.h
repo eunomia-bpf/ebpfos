@@ -13,7 +13,7 @@ struct FunctionInstruction {
   uint64_t offset=0, size=0;
   MCInst inst;
   std::optional<uint64_t> branch;
-  std::string relocationTarget;
+  std::string relocationTarget,externalFunction;
   bool hasRelocation=false;
 };
 
@@ -32,6 +32,15 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
       return address-functionStart.offset;
     return std::nullopt;
   };
+  auto namedFunction=[&](object::SectionRef section,uint64_t address)->std::string {
+    for (auto candidate:object.symbols()) {
+      if (cantFail(candidate.getType())!=object::SymbolRef::ST_Function || !object::ELFSymbolRef(candidate).getSize()) continue;
+      auto candidateSection=candidate.getSection();if (!candidateSection) {consumeError(candidateSection.takeError());continue;}
+      if (*candidateSection==object.section_end() || **candidateSection!=section) continue;
+      if (cantFail(candidate.getAddress())-section.getAddress()==address) return cantFail(candidate.getName()).str();
+    }
+    return {};
+  };
   std::vector<FunctionInstruction> instructions;
   for (uint64_t offset=0;offset<length;) {
     FunctionInstruction item;item.offset=logical+offset;
@@ -39,8 +48,10 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
       return createStringError(inconvertibleErrorCode(),"decode failed at logical offset %llu",
                                (unsigned long long)item.offset);
     uint64_t destination;
-    if (decoder.analysis->evaluateBranch(item.inst,physical.offset+offset,item.size,destination))
+    if (decoder.analysis->evaluateBranch(item.inst,physical.offset+offset,item.size,destination)) {
       item.branch=targetOffset(physical.section,destination);
+      if (!item.branch) item.externalFunction=namedFunction(physical.section,destination);
+    }
     for (auto relocSection:object.sections()) {
       auto relocated=relocSection.getRelocatedSection();
       if (!relocated) return relocated.takeError();
@@ -52,7 +63,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
         if (target==object.symbol_end())
           return createStringError(inconvertibleErrorCode(),"relocation has no symbol");
         item.relocationTarget=cantFail(target->getName()).str();
-        item.hasRelocation=true;item.branch.reset();
+        item.hasRelocation=true;item.branch.reset();item.externalFunction.clear();
         const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
         if (desc.isBranch() || desc.isCall()) {
           if (relocation.getType()!=2 && relocation.getType()!=4)
@@ -63,6 +74,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
           if (*targetSection!=object.section_end()) {
             uint64_t address=cantFail(target->getAddress())-(*targetSection)->getAddress()+*addend+bias;
             item.branch=targetOffset(**targetSection,address);
+            if (!item.branch) item.externalFunction=namedFunction(**targetSection,address);
           }
         }
       }
@@ -293,7 +305,8 @@ public:
       if ((desc.isBranch() || desc.isReturn()) && i+1<instructions.size())
         boundaries.insert(instructions[i+1].offset);
       if (desc.isCall()) return fail("call requires a linked register ABI");
-      if (desc.isBranch() && !item.branch)
+      if (desc.isBranch() && !item.branch &&
+          (desc.isConditionalBranch() || item.externalFunction.empty() || !abi.directionFlagClear))
         return fail(Twine("unresolved external/indirect branch: ")+item.relocationTarget);
       if (item.hasRelocation && !desc.isBranch())
         return fail("symbolic data relocation requires typed data binding");
@@ -351,6 +364,7 @@ public:
         if (depth<0 || depth>64) return fail("unsupported save-stack extent");
         if (desc.isReturn()) {if (depth) return fail("unbalanced save stack");break;}
         if (desc.isBranch()) {
+          if (!item.branch) {if (depth) return fail("tail call with an unbalanced save stack");break;}
           successors.push_back(*item.branch);
           if (desc.isConditionalBranch() && i+1<instructions.size())
             successors.push_back(instructions[i+1].offset);
@@ -440,6 +454,36 @@ public:
           break;
         }
         if (desc.isBranch()) {
+          if (!item.branch) {
+            // A direct tail transfer forwards the current argument registers
+            // and returns the callee's result in the caller's declared ABI.
+            // Its body is a separate ordinary compilation/link obligation.
+            auto *module=function.getParent();
+            auto *callee=module->getFunction(item.externalFunction);
+            if (callee && (callee->getFunctionType()!=function.getFunctionType() || callee->getCallingConv()!=CallingConv::C))
+              return fail("tail transfer has an incompatible declared ABI");
+            if (!callee) {
+              if (module->getNamedValue(item.externalFunction)) return fail("tail target is a non-function IR value");
+              callee=Function::Create(function.getFunctionType(),GlobalValue::ExternalLinkage,item.externalFunction,*module);
+            }
+            SmallVector<Value *> arguments;
+            for (auto &arg:function.args()) {
+              unsigned number=registerNumber(abi.inputs[arg.getArgNo()]);
+              if (arg.getType()->isIntegerTy() && arg.getType()->getIntegerBitWidth()<=32) {
+                auto base=machineRegister(decoder.registers->getName(number));
+                for (unsigned alias=1;alias<decoder.registers->getNumRegs();++alias) {
+                  auto info=machineRegister(decoder.registers->getName(alias));
+                  if (info && base && info->index==base->index && info->bits==32) {number=alias;break;}
+                }
+              }
+              Value *value=read(number);if (!value) return fail(error);
+              arguments.push_back(arg.getType()->isPointerTy()?builder.CreateIntToPtr(value,arg.getType()):builder.CreateZExtOrTrunc(value,arg.getType()));
+            }
+            returnDirections.emplace_back(flag(5)); // C callees also require DF=0 on entry
+            Value *result=builder.CreateCall(callee,arguments);
+            if (function.getReturnType()->isVoidTy()) builder.CreateRetVoid();else builder.CreateRet(result);
+            break;
+          }
           if (desc.isConditionalBranch()) {
             if (opcode!="JCC_1" && opcode!="JCC_4") return fail("unsupported conditional branch opcode");
             if (i+1>=instructions.size()) return fail("branch falls past function extent");
