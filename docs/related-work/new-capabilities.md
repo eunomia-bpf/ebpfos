@@ -507,6 +507,15 @@ no custom JIT/cache. Attribute samples before retired PCs are reused. Establish 
 hardware sampling or use admitted counters and charge their cost. Likelihood cannot
 justify unsafe assumptions. Inspect emitted code, discard stale candidates and charge
 profiling/preparation/interference/coexistence, even on background cores.
+LLVM branch weights are optimization metadata
+([LLVM 18.1 documentation, 2024](https://releases.llvm.org/18.1.1/docs/BranchWeightMetadata.html));
+the x86 BPF JIT computes native offsets and converges instruction sizes across passes
+([Linux 6.12 source, 2024, `do_jit`/`bpf_int_jit_compile`](https://raw.githubusercontent.com/torvalds/linux/v6.12/arch/x86/net/bpf_jit_comp.c)).
+Consequently, annotations alone do not establish the intended native layout or gain.
+Distinguish compiler inlining/block placement from placement of separate JIT images;
+neither nominal component grouping nor fewer BPF instructions proves hot-code locality.
+Use the stock compiler/JIT route; BOLT remains a native baseline, not permission to
+rewrite admitted bytecode or JIT output.
 
 **Benefit.** Adapt to changing phases. KernInst's Web-client time fell **36→33.6 s**
 ([WBT 2001, §6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
@@ -524,6 +533,9 @@ PGO, plus collection-only and unchanged-code replacement. Sweep phases shorter/l
 than preparation; report discarded variants, total workload time, tail latency, background
 CPU, emitted layout, text and break-even. Repeat via BusyBox on the minimal kernel and
 separate native PGO/BOLT boots. A fast hot loop excluding preparation is insufficient.
+For matched generic/profiled builds, inspect IR transformations, BPF and final native
+branches/calls/spills. Report optimized candidates refused by stock admission and continue
+the admitted generic variant; unchanged verifier limits are part of this comparison.
 
 ## 10. Live kernel data-layout diversification (added)
 
