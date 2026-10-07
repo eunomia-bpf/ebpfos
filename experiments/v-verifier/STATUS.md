@@ -1,5 +1,25 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: private encoded-parent relation (2026-10-07)
+
+The complete original `rb_next_postorder` algorithm now admits/runs inside its
+owning compiled fixture: **256 paired returns and forty-word states, zero
+differences** in separate four-vCPU KVM guests. The exact object also passes
+canonical stock admission. A generic C++ rule proves all private encoded-word
+producers and carries their actual bases as compiler temporaries; each original
+word store, field and layout remains. Unknown calls, escapes, partial/atomic/
+volatile writes and missing initialization are excluded. Host diagnostics
+compare 3,072 observations, with fourteen excluded controls and idempotence.
+[Proof, pilots and limits](TYPE-CLOSURE-PRIVATE-PARENTS.md).
+
+The unchanged checker excludes this inlined root. Together with the earlier
+first-node pilot, **two complete tree algorithms now admit/run on 512
+diagnostic inputs**. Confirmed V coverage remains **18 accepted/running
+configured-image functions, eight traced and 33,600 paired cases**. Selected
+final closure classes (a)/(b)/(c): **0/0/0**; prior successor control: **0/1/0**.
+All six designs are written, with confirmed per-idiom counts in the table
+below. No rollout, full-cohort recount or all-eBPF boot is claimed.
+
 ## End state: postorder inlining diagnostic (2026-10-07)
 
 Ordinary LLVM inlining admits the complete original `rb_first_postorder`

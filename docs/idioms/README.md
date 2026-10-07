@@ -207,3 +207,13 @@ differences. Exact-object canonical admission also passes. The source
 successor remains rejected at its parent/color mask. The unchanged coverage
 checker excludes the inlined root, so the confirmed V totals above remain
 18 functions and 33,600 paired cases; this diagnostic adds no headline count.
+
+The [private parent-word continuation](../../experiments/v-verifier/TYPE-CLOSURE-PRIVATE-PARENTS.md)
+also admits/runs the full original `rb_next_postorder` algorithm inside its
+owning fixture. C++ statically proves the decoded base for all four private
+cells and all eight source stores, preserving each complete encoded word.
+Another 256 paired inputs and forty-word states match native; exact-object
+canonical admission passes. This completes two scoped tree diagnostics with
+512 paired inputs, but the unchanged checker excludes both inlined roots.
+Confirmed counts remain 18 functions and 33,600 paired cases. RCU, user-copy
+closures and general shared-tree lifetime remain unproved.

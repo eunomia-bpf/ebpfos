@@ -1,0 +1,617 @@
+# Trusted primitive candidates
+
+Lane OM2 ([implementation.md:46](../implementation.md)). This file catalogues the
+runtime operations in the minimal BusyBox configuration whose safety rests on a
+global invariant no single function states, and whose smallest usable contract
+is a typed entry the caller already holds.
+
+It is the "contracts of the trusted primitives" term of
+[design.md:170](../design.md): memory safety and termination of every function is
+established by the stock verifier **assuming** those contracts. Every entry
+below is an operation for which that assumption is doing the work; none of them
+is a functional-correctness claim, and none is a stock-verifier permission
+annotation.
+
+## Scope and method
+
+Configuration: minimal BusyBox x86_64, canonical commit `2d3e88d9f`
+(`/workspaces/canonical/20261006-2d3e88d9f/kernel.config`). Kernel source:
+submodule `/workspaces/repository/kernel` at `29b9b93f`, byte-identical to
+`2d3e88d9f` for every file cited (verified with `git diff --quiet`).
+Relevant knobs: `CONFIG_SMP=y` (284), `CONFIG_PREEMPTION=y` (122, so
+`PREEMPT_RCU`; `kernel/rcu/Kconfig:19-22`), `CONFIG_PREEMPT_LAZY=y` (119),
+`CONFIG_PREEMPT_COUNT=y` (121), `CONFIG_PREEMPT_DYNAMIC` off (123),
+`CONFIG_NR_CPUS=8` (314), `CONFIG_SPARSEMEM=y` (751),
+`CONFIG_SPARSEMEM_VMEMMAP=y` (754), `CONFIG_SPARSEMEM_EXTREME=y` (752),
+`CONFIG_SLUB=y` + `CONFIG_SLUB_TINY=y` (744-745), HUGETLBFS off (1530),
+THP off (774), HIGHMEM off, `CONFIG_DEBUG_VM` off (1808), `CONFIG_PROVE_LOCKING`
+off (1858), `CONFIG_DEBUG_LIST` off (1882).
+
+Evidence: the closure-complete census of the same cohort
+(`experiments/m2-busybox-set/canonical-executed.tsv`, 1,012 roots; raw census in
+`results/m2-closure-census-20261006.tar.gz`). Two shapes are distinguished:
+
+* **Inlined primitives** have no call edge. The census records them as `sites`
+  with `evidence:"inlined debug scope"` and the *header* `file:line` of the
+  expanding scope (`arch/x86/include/asm/preempt.h:95`, `linux/page_ref.h:205`,
+  `linux/rcupdate.h:110`, `linux/mm.h:2128` …). They are invisible to
+  `call_graph` entirely; a closure containing only calls cannot see them.
+* **Out-of-line primitives** are real callees (`call_graph`), e.g. `kfree`,
+  `dput`, `fput`, `call_rcu`, `synchronize_rcu`, `_copy_from_user`,
+  `rb_insert_color`.
+
+The existing per-idiom designs ([lists-container-of](lists-container-of.md),
+[reference-counts](reference-counts.md), [per-cpu-pointers](per-cpu-pointers.md),
+[rcu-protected-pointers](rcu-protected-pointers.md),
+[user-copies](user-copies.md), [allocation](allocation.md),
+[tagged-pointers](tagged-pointers.md), [locking](locking.md)) state the lowering
+form. This file lists only the **global invariant** each lowering still leaves
+as an obligation, the cohort sites that depend on it, and the smallest contract
+that would let a caller be verified.
+
+Cohort call-site counts below are raw census numbers (per-idiom `sites` in
+cohort-owned bodies, or `call_graph` reach for out-of-line callees), not
+admission counts.
+
+## Per-CPU instance addressing
+
+### Invariant
+
+A per-CPU variable names one *object per CPU*, and an access must resolve to the
+instance of the CPU executing it and keep resolving to that instance for as long
+as the reference is live. x86_64 resolves it through the GS segment:
+`__percpu_arg(x)` is `__percpu_prefix "%" #x` (`arch/x86/include/asm/percpu.h:104`),
+and the read/write/RMW helpers emit a single `%gs:` operand
+(`:157,174,201,214,251,295,312`). Nothing in the instruction says *which* CPU
+that instance belongs to; that is GS, maintained per CPU by the kernel.
+
+The same object is the mechanism behind preemption and RCU.
+`raw_cpu_read_long(this_cpu_off)` (`arch/x86/include/asm/percpu.h:64`,
+`__my_cpu_offset` at `:56`) and `raw_smp_processor_id()` =
+`this_cpu_read(cpu_number)` (`arch/x86/include/asm/smp.h:138`) are the same
+pattern. `per_cpu_offset(x)` reads the global `__per_cpu_offset[NR_CPUS]`
+(`include/asm-generic/percpu.h:34-36`, defined
+`arch/x86/kernel/setup_percpu.c:32`), so a *computed* CPU index depends on the
+mapping table being consistent with every CPU's GS base.
+
+Census evidence in cohort bodies: 1,121 `explicit x86 GS memory operand`,
+577 `inlined debug scope`, 116 `__per_cpu_offset`, 22 `percpu_counter_add_batch`
+(`include/linux/percpu_counter.h:71`; roots `handle_mm_fault`, `copy_page_range`,
+`alloc_empty_file`, `finish_fault`, `__fput`, `__zap_vma_range`, `acct_arg_size`,
+`filemap_map_pages`). `preempt_disable` itself is one `%gs` RMW:
+`arch/x86/include/asm/preempt.h:78-80` (`__preempt_count_add`) called from
+`include/linux/preempt.h:211-215`, and the atomic decrement-and-test at
+`arch/x86/include/asm/preempt.h:93-95`. Cohort bodies carrying
+`arch/x86/include/asm/preempt.h:80` = 135 roots; `:95` = 130 roots.
+
+### Smallest contract
+
+The callee needs `__percpu T *` for the current CPU only, valid for the region
+in which preemption (or the relevant migration guard) is disabled; a
+`per_cpu_ptr(p, cpu)` form needs in addition that `cpu` is online and that the
+`__per_cpu_offset` entry for it is current. Both must be typed entries in the
+global-invariant table, because `gs:` names no allocation and no bounds.
+
+## RCU dereference and grace periods
+
+### Invariant
+
+Two separate global facts. (1) `rcu_dereference`/`rcu_dereference_check` are
+`READ_ONCE(p)` plus a lockdep/sparse check
+(`include/linux/rcupdate.h:499-510`, `:740`); with `CONFIG_PROVE_LOCKING` off
+the check compiles away (`:448-455`), so the compiler emits a plain load that
+carries **no evidence** that the object is alive — only that a read-side
+section is supposed to be active. (2) With `CONFIG_PREEMPTION=y` a read-side
+section is a non-preemptible region: `__rcu_read_lock()` is
+`preempt_disable()` (`:101-103`), `__rcu_read_unlock()` is `preempt_enable()`
+(`:105-110`, since `CONFIG_RCU_STRICT_GRACE_PERIOD` is off), and
+`preempt_disable()` is a `%gs` add of `1` with a compiler barrier
+(`include/linux/preempt.h:211-215`, `arch/x86/include/asm/preempt.h:78-80`).
+A reclaiming writer (`synchronize_rcu`, `call_rcu`, both in `kernel/rcu/tree.c`
+at `:3349` and `:3249`) may free only after every CPU has left a read-side
+section. The invariant is therefore *global across CPUs*, not visible in the
+reader's or the writer's body: an RCU read region and a grace period are
+matched only by the shared `__preempt_count`/RCU state.
+
+The same `__preempt_count` global is the whole measured mass of this cluster:
+cohort `kernel_global_write` sites on `global:__preempt_count` = 433,
+`inline-asm indirect output`, on top of the `per_cpu` sites above.
+
+### Cohort call sites
+
+* Inlined `rcu_read_lock`/`rcu_read_unlock` scopes, `include/linux/rcupdate.h:103`
+  and `:110`: 60 and 69 cohort roots respectively (`__d_lookup`,
+  `__get_user_pages`, `__page_cache_release`, `__pte_offset_map`,
+  `__ptrace_may_access`, `__send_signal_locked`, `__task_pid_nr_ns`,
+  `__x64_sys_dup2`, `__x64_sys_fcntl`, …).
+* `synchronize_rcu` reach: 487 cohort roots (direct callers `expand_files`,
+  `file.c:265`; `kvfree_call_rcu`). `call_rcu` reach: 616 roots (22 direct
+  callers, e.g. `free_pid` `kernel/pid.c:144`, `expand_files`
+  `fs/file.c:275`, `dentry_free`, `destroy_inode`, `put_task_stack`,
+  `tlb_remove_table`, `wait_consider_task`).
+* `srcutree.h:0` 69 and `srcu.h:0` 52 cohort sites — same shape over the SRCU
+  flavor (`kernel/rcu/srcutree.c` is in the image).
+* `rculist.h` mutations/iteration (`__list_add_rcu` `:97`, `list_add_rcu`
+  `:125`, `list_add_tail_rcu` `:146`) publish links whose readers are outside
+  the writer's body.
+
+### Smallest contract
+
+The reader needs a typed pointer that is valid for the duration of a declared
+read-side section, and the section itself must be an entry the closure can
+name (start/end pair). The writer needs the matching quiescence point at which
+the object may actually be reclaimed; `call_rcu`'s callback is a deferred
+entry whose argument must already be typed at the `call_rcu` site. Nothing in
+the load, the callback or the grace period states this — the contract is the
+read-side section, not a pointer annotation.
+
+## Page frame and address conversions
+
+### Invariant
+
+With `CONFIG_SPARSEMEM_VMEMMAP` the `struct page` for a physical frame is a
+pure index into one virtually-contiguous array: `__pfn_to_page(pfn)` is
+`vmemmap + (pfn)` and `__page_to_pfn(page)` is
+`(unsigned long)((page) - vmemmap)` (`include/asm-generic/memory_model.h:46-47`,
+aliased by `page_to_pfn`/`pfn_to_page` at `:73-74`). Two consequences the
+verifier cannot see from a single function:
+
+1. The page pointer is valid iff the frame is backed by a mem_map entry. With
+   `CONFIG_SPARSEMEM_EXTREME=y` even "contiguous" ranges need per-section checks
+   (`pfn_valid`, `include/linux/mmzone.h:2264-2280`).
+2. The virtual address is convertible iff it is a direct-map or kernel-image
+   address: `__pa`/`__phys_addr` (`arch/x86/include/asm/page.h:35`) selects
+   `phys_base` versus `__START_KERNEL_map - PAGE_OFFSET` by comparing against
+   `__START_KERNEL_map` (`arch/x86/include/asm/page_64.h:23-28`, out-of-line at
+   `arch/x86/mm/physaddr.c:15,61`), and `__va(x)` is
+   `(void *)((unsigned long)(x) + PAGE_OFFSET)` (`:52`). `virt_to_page(kaddr)`
+   is `pfn_to_page(__pa(kaddr) >> PAGE_SHIFT)` (`:62`).
+
+`page_address` is what concretely depends on this. With HIGHMEM off there is no
+`WANT_PAGE_VIRTUAL` and no `HASHED_PAGE_VIRTUAL`, so `page_address(page)` is
+`lowmem_page_address(page)` = `page_to_virt(page)` =
+`__va(PFN_PHYS(page_to_pfn(page)))` (`include/linux/mm.h:2985-3018`,
+`include/linux/mm.h:120`, `include/linux/pfn.h:12`). The reverse of the
+conversion is also used to obtain a page from a scattered virtual address:
+`vmalloc_to_page` walks the kernel page tables and `VIRTUAL_BUG_ON`s
+non-vmalloc addresses (`mm/vmalloc.c:799`); either direction is only defined
+for the address class the invariant names.
+
+### Cohort call sites
+
+`vmalloc_to_page` is reached from `free_percpu` (`mm/percpu.c:2232`), which is in
+the cohort. `page_address`/`page_to_virt` and `virt_to_page` appear as inlined
+sites in `handle_mm_fault`, `copy_page_range`, `__get_user_pages`,
+`shmem_get_folio_gfp`, `tlb_flush_mmu`, `release_pages`. The census records
+these as plain memory accesses (no dedicated idiom class), which is exactly the
+problem: the instruction is an add, and the invariant behind it is nowhere in
+the function.
+
+### Smallest contract
+
+One typed entry per conversion direction: `sparsemem_page(pfn)` valid for
+`pfn < max_pfn` and backed by a section (`pfn_valid`), and
+`direct_map_addr(va)` valid for direct-map/kernel-image addresses. The callee
+then needs only the integer, and the arithmetic stays as emitted.
+
+## Page and folio reference counts, and compound-page recovery
+
+### Invariant
+
+The reference count of a `struct page`/`struct folio` is the `_refcount` field
+(`include/linux/mm_types.h:184`; folio layout `:431`), and get/put do not by
+themselves tell the verifier anything about the object:
+
+* `page_ref_inc`/`folio_ref_inc` and `page_ref_dec`/`folio_ref_dec` are
+  `atomic_inc`/`atomic_dec` on that field (`include/linux/page_ref.h:151-175`);
+  `page_ref_dec_and_test` is `atomic_dec_and_test` (`:203`). Freeing is
+  separate: `folio_put` = `if (folio_put_testzero(folio)) __folio_put(folio)`
+  (`include/linux/mm.h:2126-2129`, `:1809-1811`), and `__folio_put`
+  (`mm/swap.c:97`, declared `include/linux/mm.h:1954`) ends in
+  `free_frozen_pages(&folio->page, folio_order(folio))` (`mm/swap.c:112`).
+* `get_page` (`include/linux/mm.h:2094`) and `put_page` (`:2191`) additionally
+  `page_folio(page)` first and warn (in DEBUG_VM builds) on slab/large-kmalloc
+  pages — off here (`CONFIG_DEBUG_VM` unset), so the WARN is not the safety
+  mechanism.
+
+The compound-page recovery is a global encoding invariant. `page_folio(p)` is
+`_compound_head(p)` (`include/linux/page-flags.h:300`), which reads
+`READ_ONCE(page->compound_info)` and, because
+`CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP` is off (HUGETLBFS off), uses the
+non-mask branch: bit 0 encodes `PageTail`, and a tail returns `info - 1`
+(`include/linux/page-flags.h:224-245`). Nothing about the *value* of
+`compound_info` is checkable from a callee: it is maintained by the page
+allocator for every mem_map entry, and a wrong entry yields a wild head pointer
+with no load-time evidence.
+
+### Cohort call sites
+
+* Inlined `folio_put` scope, `include/linux/mm.h:2128`/`:2129`: 15 cohort roots
+  each (`handle_mm_fault`, `copy_page_range`, `do_exit`, `filemap_get_entry`,
+  `filemap_map_pages`, `next_uptodate_folio`, `page_cache_pipe_buf_release`,
+  `free_pipe_info`, `anon_pipe_put_page`).
+* Inlined `page_ref` scope, `include/linux/page_ref.h:205` (`page_ref_dec_and_test`
+  via `put_page_testzero`): 15 roots including `__free_frozen_pages`,
+  `___free_pages`, `__pmd_alloc`, `__pud_alloc`,
+  `__vmalloc_node_range_noprof`. `include/linux/page_ref.h:0`: 35 roots (the
+  `page_ref_inc`/`atomic` inc/dec family).
+* Inlined compound recovery, `include/linux/page-flags.h:231`
+  (`_compound_head`): 23 roots (`__get_user_pages`, `__do_fault`,
+  `change_protection`, `__zap_vma_range`, `copy_page_range`,
+  `folio_add_file_rmap_ptes`, `folio_add_new_anon_rmap`,
+  `folio_remove_rmap_ptes`); `:718` (tagged folio test): 10 roots.
+* Out-of-line free reach: `free_unref_folios` (`mm/page_alloc.c:2987`, only
+  caller `folios_put_refs`, `mm/swap.c:957`) and `free_frozen_pages`
+  (`mm/page_alloc.c:2974`) are in the image; cohort allocation roots
+  (`handle_mm_fault` 513 events, `copy_page_range` 77) run the
+  `folio_put` path inline.
+
+### Smallest contract
+
+A typed folio entry: a head folio with `_refcount` observed positive, the
+allocation extent known from the allocator (order/compound state), and — for
+the put — the destruction entry `__folio_put`. The get/put arithmetic can stay
+as emitted; the contract replaces the missing "this is a live mem_map head".
+
+## Object reference counts (refcount_t, kref) and destruction
+
+### Invariant
+
+`refcount_t` get/put (`include/linux/refcount.h`) and `kref`
+(`include/linux/kref.h:19-23`) guarantee only that the count saturates rather
+than wraps. `refcount_inc`/`refcount_dec` are atomic RMWs (`:381`, `:474`);
+`refcount_dec_and_test` is `__refcount_dec_and_test` (`:448`, `:430`). The
+safety fact is external: a get implies a *live reference*, a put-to-zero
+implies *sole ownership*, and the destructor then frees an allocation whose
+extent, type and version were established when it was created.
+
+`kref_put` (`include/linux/kref.h:62-68`) calls the `release` function on zero
+— the release function's typing and the allocation it frees are not derivable
+from the `kref` word. `refcount_inc_not_zero` (`:333`) is a *test*, not a
+proof that the object survives to the next instruction; callers that use it
+for resurrection additionally depend on RCU or a lock (see the RCU section).
+
+Inlined `refcount.h` scope appears in 47 cohort roots: `alloc_pid`,
+`alloc_pipe_info`, `__cleanup_sighand`, `__vma_start_write`,
+`__vma_start_exclude_readers`, `commit_merge`, `__x64_sys_prlimit64`,
+`call_proc_get_link`, `prepare_creds`, … Raw inlined `refcount.h:0` sites in
+cohort bodies: 521; `refcount.h:290` (inside `__refcount_add`, `:281`): 86.
+
+### Cohort call sites (out-of-line)
+
+* `kref_put`: exactly 1 direct cohort caller, `vm_area_free` (`mm/vma.c`).
+* `dput`: 24 direct cohort callers (`__fput`, `__lookup_slow`,
+  `__traverse_mounts`, `d_alloc_parallel`, `d_invalidate`, `d_splice_alias_ops`,
+  `do_lock_mount`, `filename_create`, `lookup_fast`, `lookup_open`,
+  `path_openat`, `path_put`, `terminate_walk`, `end_creating_path`, …).
+* `fput`: 24 direct cohort callers (`__do_pipe_flags`, `__get_file_rcu`,
+  `__x64_sys_dup2`, `__x64_sys_fcntl`, `alloc_bprm`, `bprm_execve`,
+  `copy_process`, `do_pipe2`, `do_sendfile`, `ksys_mmap_pgoff`, `ksys_read`,
+  `load_elf_binary`, `mmap_region`, `vma_complete`, …).
+* `put_pid`: 6 (`delayed_put_pid`, `disassociate_ctty`, `file_f_owner_release`,
+  `kernel_clone`, `kernel_wait4`, `proc_free_inode`); `put_task_struct`: 1
+  (`wait_consider_task`).
+
+### Smallest contract
+
+A typed owned reference: `own* T` for a get, consumed by exactly one matching
+put, plus the destructor entry (a compiled `__put_*`/release closure) reachable
+only from the put-to-zero edge. The count word itself carries no type; the
+contract is ownership, and it has to be made an entry rather than read off the
+value.
+
+## List and tree link recovery (container_of)
+
+### Invariant
+
+`container_of(ptr, type, member)` is `(type *)((void *)(ptr) - offsetof(type, member))`
+(`include/linux/container_of.h:19-25`) — a bare subtraction. Its safety is the
+global fact that `ptr` really points at the `member` field of an object of
+`type`, i.e. that the node was embedded and is still linked. Nothing in the
+instruction distinguishes an embedded node from a stale or mis-typed one.
+The type mix is observable in the census: 205 distinct inlined GEP sites
+(`census`, `container_of_candidate`, cohort roots) with negative constant
+offsets from −8 to −3968 bytes.
+
+Three families matter, and they differ in what establishes the invariant:
+
+* **Statically verifiable by the frontend.** `real_mount(mnt)` =
+  `container_of(mnt, struct mount, mnt)` (`fs/mount.h:122-125`, offset −32; the
+  largest single group, 28 cohort sites). The member is a real field of the
+  declared type, so the offset is a constant the compiler can emit and the
+  stock verifier need not trust anything beyond the pointer being a live
+  `struct mount`.
+* **Macro-generated accessors.** The interval trees
+  `INTERVAL_TREE_DEFINE(struct vm_area_struct, shared.rb, …)`
+  (`mm/interval_tree.c:14`) and `INTERVAL_TREE_DEFINE(struct anon_vma_chain, rb, …)`
+  (`:60-70`) generate inlined node→object recovery; `mm/vmalloc.c:1051,1063`
+  do the same for `struct vmap_area` via `rb_entry_safe` (`:1048-1064`).
+* **Runtime-linked collections.** `PROC_I(inode)` =
+  `container_of(inode, struct proc_inode, vfs_inode)` (`fs/proc/internal.h:134`,
+  offset −72, 8 sites); `lruvec_pgdat` = `container_of(lruvec, struct pglist_data,
+  __lruvec)` (`include/linux/mmzone.h:1668`, offset −3968; `CONFIG_MEMCG` is
+  off, so this branch is live); `hlist_entry(first, struct task_struct,
+  pid_links[(type)])` (`kernel/pid.c:472`); `list_entry(next, struct mount,
+  mnt_child)` (`fs/namespace.c:1117`, offset from `skip_mnt_tree`); and
+  `__next_thread` via `list_next_or_null_rcu` (`include/linux/sched/signal.h:721`,
+  offset −1272, 5 sites).
+
+The invariant is not "the offset is a constant" (that is compile-time), but
+"the node is currently reachable inside a live enclosing object of the right
+type". For RCU lists that also requires the read-side section (previous
+section); for `pid_links[(type)]` it requires `type` to be a valid index.
+
+### Smallest contract
+
+A typed enclosing-object entry obtained from the collection traversal — the
+recovery itself is then conditional on a verified membership proof for that
+navigation. `CONFIG_DEBUG_LIST` is off (1882), so the kernel does not check
+link consistency at runtime either; the contract is the only check.
+
+## Linkage maintenance primitives (list/rbtree/hlist)
+
+### Invariant
+
+The mutation helpers are pure stores with no consistency obligation visible in
+the callee: `INIT_LIST_HEAD` (`include/linux/list.h:43`), `__list_add` (`:154`),
+`list_add` (`:175`), `list_add_tail` (`:189`), `__list_del_entry` (`:244`),
+`list_del` (`:258`), `list_del_init` (`:316`), `list_empty` (`:402`),
+`__hlist_del` (`:1024`), `hlist_del_init` (`:1054`), `hlist_add_head` (`:1070`).
+Their global invariant is that `new` is not already linked and `prev/next` are
+the live neighbours of `head`. Each store is a plain pointer write; a wrong
+argument corrupts the list silently.
+
+`rb_insert_color` (`include/linux/rbtree.h:44`, `lib/rbtree.c`) and `rb_erase`
+(`:45`, `lib/rbtree.c:440`) additionally depend on the tree being a valid
+rbtree and on `rb_entry`-recovered `type` being right. Cohort reach: 510 roots
+each (direct callers `insert_vmap_area` and `mnt_add_to_ns` for insert;
+`attach_recursive_mnt` for erase — `fs/namespace.c`).
+
+### Smallest contract
+
+The list/tree object with a single-owner invariant across the critical section
+plus a membership predicate (the node is linked exactly once in this
+collection). This is the ownership contract the existing
+[lists-container-of](lists-container-of.md) design already splits out; the
+trusted-primitive residue is that membership is a *global* fact, not a field
+the verifier can read.
+
+## Typed allocation and free
+
+### Invariant
+
+An allocator returns an untyped byte range; only the global allocator state
+knows its extent, cache/type, alignment and lifetime. Concretely:
+
+* `kmalloc`-family: `__kmalloc_noprof` (`include/linux/slab.h:882`),
+  `kmalloc_array`, `kmalloc_size_roundup` (`:1293`). The zero-size path returns
+  `ZERO_SIZE_PTR` (`(void *)16`, `include/linux/slab.h:268`); `ZERO_OR_NULL_PTR`
+  (`:270-271`) means `kfree`/`kvfree` accept a sentinel that is *not* a pointer.
+  A `ZERO_SIZE_PTR` dereference is a fault by construction — the extent
+  invariant is what makes the earlier NULL/size check sufficient.
+* `kmem_cache_alloc_noprof`/`kmem_cache_free` — the cache object's type is a
+  per-cache fact, not present in the returned pointer.
+* `kfree` (`mm/slub.c:6519`), `kvfree` (`mm/slub.c:6851`, dispatches on
+  `is_vmalloc_addr`), `kfree_nolock`, `kfree_sensitive`
+  (`include/linux/slab.h:522-526`), `kfree`'s `DEFINE_FREE` wrapper (`:526`).
+  Freeing an interior pointer or a different cache is undefined; `kfree` must
+  recover the slab from the address.
+* Page allocation: `alloc_pages`/`__alloc_pages_noprof` (`mm/page_alloc.c:5250`),
+  `__alloc_frozen_pages_noprof`, `alloc_pages_node_noprof`
+  (`include/linux/gfp.h:310-329`), `free_frozen_pages` (`mm/page_alloc.c:2974`),
+  `free_unref_folios` (`:2987`). The returned `struct page` is in the mem_map
+  and is a head folio of the requested order — the order is an argument, not a
+  property of the pointer.
+
+Census `allocation_sinks` (67 cohort roots have sinks) show what relies on
+this: `alloc_pid` (`kernel/pid.c`, cache alloc), `prepare_creds`
+(`kernel/cred.c`, copy + cache alloc), `dup_task_struct` (`kernel/fork.c`,
+`kmem_cache_alloc_node_noprof` + `__vmalloc_node_noprof` for the stack),
+`copy_signal`/`copy_sighand`/`copy_mm` (`kernel/fork.c`), `pte_alloc_one`,
+`pgd_alloc` (`__alloc_frozen_pages_noprof`), `mm_alloc`.
+
+Cohort out-of-line reach: `__kmalloc_noprof` 498, `kmem_cache_alloc_noprof`
+498, `kfree` 498, `kmem_cache_free` 498, `__alloc_frozen_pages_noprof` 498,
+`__vmalloc_node_noprof` 79. Direct cohort callers: `kmem_cache_alloc_noprof`
+19, `kfree` 35, `kmem_cache_free` 30.
+
+### Smallest contract
+
+An owned typed allocation entry: object type/version, extent, alignment, and
+the free entry that consumes exactly that entry. The sentinel path
+(`ZERO_OR_NULL_PTR`) and the `is_vmalloc_addr` dispatch in `kvfree` are the
+clearest proof that the extent/class is not recoverable from the pointer: the
+free primitive already consults global state to learn what it was given.
+
+## vmalloc/vmap address space
+
+### Invariant
+
+The vmalloc region is a separate virtual address space with its own bookkeeping.
+`__vmalloc_node_range_noprof` (`mm/vmalloc.c:3986`) builds a `struct vm_struct`
+and a `struct vmap_area`; the latter is tracked in
+`alloc_vmap_area` (`mm/vmalloc.c:2023`, callers `insert_vmap_area`) and the
+interval/rbtree indices. `is_vmalloc_addr(x)` (`mm/vmalloc.c:79`) is a range
+test against that space; `vmalloc_to_page` (`:799`) walks the kernel page
+tables to find the frame backing a vmalloc address. Freeing requires
+classifying the pointer first, which is why `kvfree` dispatches (previous
+section). `struct vm_struct`/`vmap_area` correctness also depends on their
+rbtree linkage, covered above.
+
+### Cohort call sites
+
+`__vmalloc_node_noprof` reach: 79 roots, direct callers
+`__vmalloc_node_range_noprof` and `dup_task_struct` (`kernel/fork.c`, the
+kernel stack — a case where the object's lifetime is tied to a task).
+`vfree` is reached via `kvfree` only. `vmalloc_to_page` from `free_percpu`
+(`mm/percpu.c:2232`).
+
+### Smallest contract
+
+A typed vmalloc-range entry: base/length in the vmalloc space, the `vm_struct`
+owner, and permission to free it. Because `vmalloc_to_page` resolves through
+page tables, the contract also fixes *which* address class the pointer is —
+the same distinction the page-frame section requires for `__pa`.
+
+## User-memory copies and user address validity
+
+### Invariant
+
+A user pointer is an integer that lies below `TASK_SIZE` for the current
+thread; whether it maps, and whether reading it faults and is fixed up, are
+global facts about the mm and the exception table.
+
+* `access_ok` is `likely(__access_ok(addr, size))`
+  (`include/asm-generic/access_ok.h:45`), where `__access_ok` is
+  `(size <= TASK_SIZE_MAX) && (addr <= limit - size)` (`:31-45`) — an overflow-
+  safe range test, with `TASK_SIZE_MAX = task_size_max()`
+  (`arch/x86/include/asm/page_64_types.h:53`). x86_64 overrides it with
+  `valid_user_address` (macro at `arch/x86/include/asm/uaccess_64.h:56`, used by
+  the `__access_ok` override at `:100-108`).
+* `get_user`/`__get_user` (`arch/x86/include/asm/uaccess.h:108`, `:131`) and
+  `__put_user` (`:230`) expand to `__get_user_asm` (`:297`) with an
+  exception-table fixup; the fixup is what makes a faulting user access a
+  *defined* result, and it is invisible in the emitted copy.
+* `raw_copy_from_user`/`raw_copy_to_user` →
+  `copy_user_generic` (`arch/x86/include/asm/uaccess_64.h:119-147`) emit a
+  `rep movsb` alternative with `call rep_movs_alternative` and are bracketed by
+  `stac()`/`clac()` SMAP toggles (`arch/x86/include/asm/smap.h:45-48`,
+  `:95-105`). No eBPF instruction enforces `TASK_SIZE`, the exception fixup,
+  or SMAP: if a caller passes a kernel pointer, the instruction still runs.
+
+### Cohort call sites
+
+* Inlined `copy_user_generic` scope, `arch/x86/include/asm/uaccess_64.h:126`:
+  16 cohort roots (`create_elf_tables`, `__x64_sys_fcntl`, `__x64_sys_newuname`,
+  `__x64_sys_prctl`, `__x64_sys_prlimit64`, `__x64_sys_rt_sigaction`,
+  `__x64_sys_wait4`, `copy_fpstate_to_sigframe`, `cp_new_stat`, `do_pipe2`,
+  `override_release`, …).
+* Inlined user-address check `uaccess_64.h:105`: 13 roots.
+* Inlined SMAP toggle `arch/x86/include/asm/smap.h:47`: 17 roots.
+* Out-of-line `_copy_from_user` (`include/linux/uaccess.h:208`): 14 cohort
+  callers (`__x64_sys_execve`, `__x64_sys_fcntl`, `__x64_sys_mount`,
+  `__x64_sys_prctl`; also `__x64_sys_prlimit64`, `__x64_sys_rt_sigaction`,
+  `__x64_sys_rt_sigreturn`, `__x64_sys_sendfile64`, `copy_strings`,
+  `memdup_user`, `restore_altstack`). `strncpy_from_user` 13
+  (`__x64_sys_prctl`, `do_getname`); `strnlen_user` 7 (`copy_strings`,
+  `create_elf_tables`, `strndup_user`).
+* `copy_from_kernel_nofault` reach: 498 roots (used for kernel-side faulting
+  probes).
+* Idem for writes: `uaccess.h:0` 215 sites, `ucopysize.h:0` 64.
+
+### Smallest contract
+
+A typed user range entry: base+length known `< TASK_SIZE` for the faulting
+task, plus the declared fault policy (fault-fixed-up vs fail). The copy
+instruction and the loop stay as emitted; the entry replaces the missing
+`TASK_SIZE` and exception-table facts.
+
+## Tagged and encoded pointers
+
+### Invariant
+
+Two live encodings in this configuration use the low bits of a pointer as
+flags, so the stored value is not a dereferenceable pointer until decoded.
+
+* **Encoded pages.** `encode_page(page, flags)` is
+  `(struct encoded_page *)(flags | (unsigned long)page)` with
+  `ENCODED_PAGE_BITS = 3` (`include/linux/mm_types.h:240-257`);
+  `encoded_page_flags`/`encoded_page_ptr` mask the bits back out (`:260-268`).
+  The invariant is that the page is at least 8-byte aligned and that the flags
+  occupy only the documented bits. Used in the TLB-gather batch:
+  cohort inlined sites `mm_types.h:257` (`__tlb_remove_folio_pages_size`, 3) and
+  `:262` (`tlb_flush_mmu` 2, `release_pages` 1).
+* **Folio mapping tag.** `folio_test_anon` is
+  `(folio->mapping & FOLIO_MAPPING_ANON) != 0` with `FOLIO_MAPPING_ANON = 0x1`
+  (`include/linux/page-flags.h:711`, `:715-718`). The low bit of `mapping` is
+  the discriminant; a raw `mapping` value is not a valid anon_vma pointer.
+
+### Smallest contract
+
+A producer/storage contract relating bits, alignment, mask, alternatives and
+pointee type, with a dominating discriminator selecting the pointer case — the
+form already stated in [tagged-pointers](tagged-pointers.md). The residue here
+is that the *alignment* (hence the number of free bits) is a global property of
+the allocator (`struct page` alignment, `mapping` alignment), which the decoder
+cannot check.
+
+## Preemption, barriers and atomic RMW
+
+### Invariant
+
+These are the lowest-level trusted primitives; the higher sections are built
+from them.
+
+* `preempt_disable`/`preempt_enable` are `preempt_count_inc()` + `barrier()`
+  (`include/linux/preempt.h:211-215`) implemented as a `%gs` add on
+  `__preempt_count` (`arch/x86/include/asm/preempt.h:78-80`); the
+  decrement-and-test that can reschedule is `GEN_UNARY_RMWcc("decl", …)`
+  (`:93-95`). The invariant is that the count is per-CPU, non-negative in the
+  balanced case, and that reaching zero is the only point at which preemption
+  is legal — none of which the RMW states.
+* Memory barriers: `smp_mb`/`smp_rmb`/`smp_wmb` (`include/asm-generic/barrier.h:99-107`)
+  compile to the locked-`addl` sequence `__smp_mb`
+  (`arch/x86/include/asm/barrier.h:53`) and to plain compiler barriers when
+  `CONFIG_SMP` is off. The invariant is ordering between CPUs, invisible to
+  both the stock verifier's memory model and (for the plain `barrier()` form)
+  the instruction stream.
+* Atomic RMW: `arch_atomic_inc`/`arch_atomic_dec` and
+  `arch_atomic_dec_and_test` (`arch/x86/include/asm/atomic.h:51-70`) are
+  `lock`-prefixed instructions returning condition codes. The invariant is
+  that the CAS loop or the locked RMW observes a value another CPU wrote —
+  atomicity is not a verifier-recognized property of the bytecode.
+* `test_bit`/`set_bit`/`clear_bit` (`include/linux/bitops.h:60`,
+  `arch/x86/include/asm/bitops.h:230`) — the invariant is that the bit index
+  is in range and that the word is the intended one; `bit_spin_lock`
+  (`include/linux/bit_spinlock.h:28-89`) additionally uses a bit as a spinlock,
+  so the word is both state and lock.
+
+### Smallest contract
+
+Per-primitive typed entries: the per-CPU counter location for
+preemption (`current CPU`, non-negative), the ordered-pair relation for
+barriers, and the shared-object identity for atomic RMW. These are the
+coarsest entries in the table and the ones every other section inherits, since
+RCU read-side sections, per-CPU references and refcounts all rest on them.
+
+## Index
+
+| Section | Operation | Global invariant (source) | Cohort exposure |
+| --- | --- | --- | --- |
+| Per-CPU instance addressing | `%gs` operand, `this_cpu_ptr`, `per_cpu_ptr` | `__per_cpu_offset`/GS base selects this CPU's instance | 1,121 explicit `%gs`; 116 `__per_cpu_offset` |
+| RCU dereference and grace periods | `rcu_dereference`, `rcu_read_lock/unlock`, `call_rcu`, `synchronize_rcu` | read side = non-preemptible region; grace period waits for all CPUs | 69 roots at `rcupdate.h:110`; 616 `call_rcu` reach |
+| Page frame and address conversions | `__pfn_to_page`, `page_to_pfn`, `__pa`, `__va`, `page_address` | vmemmap array + direct-map-address class | inlined in `handle_mm_fault`, `copy_page_range`, … |
+| Page/folio refcount and compound recovery | `folio_get/put`, `_compound_head` | live mem_map head; allocator-maintained `compound_info` | 15 roots at `mm.h:2128`; 23 at `page-flags.h:231` |
+| Object refcounts and destruction | `refcount_t`, `kref`, `dput`, `fput`, `put_pid` | ownership; destructor typing | `dput` 24, `fput` 24 direct callers |
+| List/tree link recovery | `container_of`, `list_entry`, `rb_entry` | node embedded in a live object of the right type | 205 inlined GEP sites |
+| Linkage maintenance | `list_add/del`, `rb_insert_color`, `rb_erase` | membership in the collection | `rb_insert_color`/`rb_erase` 510 roots each |
+| Typed allocation and free | `kmalloc`, `kmem_cache_alloc/free`, `kfree`, `alloc_pages` | allocator-side extent/type/order | 498 roots; 67 roots with sinks |
+| vmalloc/vmap | `__vmalloc_node_range`, `is_vmalloc_addr`, `vmalloc_to_page` | separate virtual space + page-table backing | `__vmalloc_node_noprof` 79 roots |
+| User copies | `get_user/put_user`, `copy_user_generic`, `access_ok` | `< TASK_SIZE` + exception-table fixup + SMAP | 16 roots at `uaccess_64.h:126`; `_copy_from_user` 14 |
+| Tagged/encoded pointers | `encode_page`, `folio_test_anon` | alignment frees the flag bits | `mm_types.h:257` 3, `:262` 3 |
+| Preemption, barriers, atomics | `preempt_disable`, `smp_mb`, locked RMW, `test_bit` | per-CPU count; cross-CPU ordering | `__preempt_count` 433 writes |
+
+## Open / incomplete
+
+Not yet measured to closure-completeness:
+
+1. **Interrupt-state primitives** (`local_irq_save`/`restore`, `CONFIG_PREEMPT_COUNT`
+   nesting) — census reports 323 whole-image `interrupt_state` sites; the
+   cohort-owned subset and its interaction with the preemption count are not
+   yet separated.
+2. **Per-subsystem lock release path** — the trusted residue of
+   `_raw_spin_unlock`/`raw_spin_unlock_irqrestore` (116/129 direct cohort call
+   edges) beyond the [locking](locking.md) design is not catalogued here;
+   locking.md owns it.
+3. **`use_mm`/`kthread_use_mm` and FPU owner** — `fpu_fpregs_owner_ctx` appears
+   as 7 cohort global writes; `struct mm_struct` ownership transfer to a
+   kernel thread is a global fact not yet written up.
+4. **`timekeeper_data`** (41 cohort writes) and seqcount/`read_seqbegin`
+   protocols are not covered.
+5. **`set_fs`-era style and `copy_from_kernel_nofault` exception-table
+   machinery** beyond the user-copy section — the kernel-side fault handler is
+   a trusted primitive reached by 498 roots but its contract is folded into
+   the user-copy entry above.
+6. Numeric cohort counts in this document are census counts, not closure
+   admission counts; per-primitive caller lists are exhaustive only for the
+   out-of-line callees enumerated with `call_graph` reach.

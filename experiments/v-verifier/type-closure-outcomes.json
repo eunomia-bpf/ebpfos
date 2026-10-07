@@ -731,6 +731,57 @@
           "paired_cases": 0
         }
       ]
+    },
+    {
+      "inlined_source_roots": [
+        "rb_next_postorder"
+      ],
+      "compiled_complete_source_closures": 1,
+      "admitted_closures": 1,
+      "running_closures": 1,
+      "entry": "tree_closure_driver",
+      "verified_program_functions": [
+        "tree_closure_driver",
+        "tree_fixture",
+        "__ebpfos_pointer_offset_index"
+      ],
+      "inlined_instruction_census": {
+        "rb_next_postorder": 21,
+        "rb_left_deepest_node": 9
+      },
+      "paired_cases": 256,
+      "state_words_per_row": 40,
+      "differences": 0,
+      "external_native_dependencies": [],
+      "vcpus": 4,
+      "scope": "Original successor and traversal, ordinarily inlined into its private whole-node fixture; statically proven encoded-parent producers, unchanged complete source words and BTF layout. No balancing, shared lifetime, public decoder, RCU or reclamation proof.",
+      "headline_new_source_functions": 0,
+      "coverage_join_rejection": "measured source root absent from verified program",
+      "coverage_checker_changed": false,
+      "source_abi_changed": false,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "private_encoded_slot_proof": {
+        "decoders": 1,
+        "cells": 4,
+        "source_producers": 8,
+        "low_mask": 3
+      },
+      "source_evidence": "results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-tree-next-private-slots-canonical-20261007.tar.gz",
+      "compiler_diagnostic_evidence": "results/v-private-encoded-slots-unit-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-PRIVATE-PARENTS.md",
+      "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
+      "baseline_evidence": "results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz",
+      "baseline_classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "baseline_is_recorded_reuse": true
     }
   ]
 }

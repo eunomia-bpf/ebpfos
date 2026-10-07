@@ -84,6 +84,8 @@ def main():
                         help="Pilot the C++ alignment/offset tag recovery pass")
     parser.add_argument("--private-tag-facts", action="store_true",
                         help="Pilot scalar tag facts across proven private read-only calls")
+    parser.add_argument("--private-encoded-slots", action="store_true",
+                        help="Carry decoded bases through proven private encoded-word stores")
     parser.add_argument("--private-argument-equalities", action="store_true",
                         help="Retain exact SSA pointer equality established by every private caller")
     parser.add_argument("--private-global-facts", action="store_true",
@@ -219,7 +221,7 @@ def main():
             "-passes=v-closure-inline-context,verify", build / "linked.bc", "-o",
             build / "inline-context.bc"])
         shutil.copy2(build / "inline-context.bc", build / "linked.bc")
-    if args.pointer_low_bits or args.private_tag_facts or args.private_argument_equalities:
+    if args.pointer_low_bits or args.private_tag_facts or args.private_argument_equalities or args.private_encoded_slots:
         command("build-pointer-low-bits", ["clang++-18", "-O2", "-shared", "-fPIC",
             *llvm_flags("--cxxflags"), "-std=c++17",
             ROOT / "tools/componentizer/idioms/pointer_low_bits.cpp",
@@ -248,6 +250,11 @@ def main():
         command("recover-private-global-facts", ["opt-18", "-load-pass-plugin",
             build / "private_global_facts.so", "-passes=ebpfos-private-global-facts,instcombine,dce,verify",
             build / "before-private-global-facts.bc", "-o", build / "final.bc"])
+    if args.private_encoded_slots:
+        shutil.copy2(build / "final.bc", build / "before-private-encoded-slots.bc")
+        command("recover-private-encoded-slots", ["opt-18", "-load-pass-plugin",
+            build / "pointer_low_bits.so", "-passes=ebpfos-private-encoded-slots,instcombine,dce,verify",
+            build / "before-private-encoded-slots.bc", "-o", build / "final.bc"])
     if args.private_tag_facts:
         shutil.copy2(build / "final.bc", build / "before-private-tag-facts.bc")
         command("transfer-private-tag-facts", ["opt-18", "-load-pass-plugin",
@@ -297,13 +304,15 @@ def main():
     shutil.copy2(ROOT / "tools/componentizer/plan/mc_bit_update.h", run / "mc_bit_update.h")
     for name in ("abi_debug_pass.cpp", "debug_linkage.h"):
         shutil.copy2(ROOT / "tools/componentizer" / name, run / name)
-    if args.pointer_low_bits or args.private_tag_facts or args.private_argument_equalities:
+    if args.pointer_low_bits or args.private_tag_facts or args.private_argument_equalities or args.private_encoded_slots:
         for name in ("pointer_low_bits.so",):
             shutil.copy2(build / name, run / name)
-        for name in ("pointer_low_bits.cpp", "private_tag_facts.h", "private_argument_equalities.h"):
+        for name in ("pointer_low_bits.cpp", "private_tag_facts.h", "private_argument_equalities.h", "private_encoded_slots.h"):
             shutil.copy2(ROOT / "tools/componentizer/idioms" / name, run / name)
     if args.pointer_low_bits:
         shutil.copy2(build / "before-pointer-low-bits.bc", run / "before-pointer-low-bits.bc")
+    if args.private_encoded_slots:
+        shutil.copy2(build / "before-private-encoded-slots.bc", run / "before-private-encoded-slots.bc")
     if args.private_tag_facts:
         shutil.copy2(build / "before-private-tag-facts.bc", run / "before-private-tag-facts.bc")
     if args.private_argument_equalities:

@@ -192,3 +192,17 @@ is inlined, despite actual source instruction scopes in the admitted fixture.
 The diagnostic is therefore excluded from confirmed source-function totals;
 five list/container/record functions remain counted. A successful inline
 fixture does not imply admission of the separately callable source root.
+
+The [private parent-word continuation](../../experiments/v-verifier/TYPE-CLOSURE-PRIVATE-PARENTS.md)
+now also admits and executes the complete original `rb_next_postorder`
+algorithm: **256 paired inputs and forty-word states, zero differences**,
+with exact-object canonical stock admission. The generic C++ compiler carries
+an actual base beside each proved private encoded-word store and selects that
+base on the same source address paths. The decoder's mask is lowered using
+this static relation; source word stores, fields, NULL branches and traversal
+backedges remain. See the [tag proof](tagged-pointers.md#decoded-bases-in-closed-private-word-slots).
+
+The two tree algorithms now have 512 diagnostic paired inputs. Both roots
+remain inlined and excluded by the unchanged coverage checker, so confirmed
+list/container/record counts stay five. Constructors, balancing, shared
+publication, public pointer returns and concurrent lifetime remain open.

@@ -228,3 +228,55 @@ object passes canonical stock admission and source/BTF/body/execution joining.
 Earlier mask and negative-offset rejection controls are retained. This adds
 one configured-image function outside the BusyBox trace. File-backed success,
 tail pages, independent public decoding and concurrent MM lifetime remain open.
+
+## Decoded bases in closed private word slots
+
+The [private parent-word pilot](../../experiments/v-verifier/TYPE-CLOSURE-PRIVATE-PARENTS.md)
+carries the actual base through local encoded storage. For `M = 2^k - 1`,
+an actual whole private allocation `p` aligned above `M`, and a complete
+tag `0 <= t <= M`, both `address(p) | t` and `address(p) + t` satisfy
+`word & ~M == address(p)`. A pure tag with no upper bits decodes to NULL.
+An arbitrary scalar or an alignment annotation on an unknown integer cannot
+establish the base.
+
+The opt-in C++ `ebpfos-private-encoded-slots` pass enumerates finite
+constant-offset private cells, including source PHI/select address choices.
+Every potential cell must have a known eight-byte producer dominating the
+read. Every overlapping writer must be an exact, nonvolatile, nonatomic
+eight-byte store with the proved expression. No unknown call is crossed,
+even if annotated read-only. Possible private-address bytes are followed
+through SSA and private stores/loads; storing them outside the private graph
+or returning them excludes the rule. Relational comparisons can remain
+scalar observations.
+
+Each original store remains at its original address with its complete word.
+The compiler carries its decoded base in a private temporary pointer slot,
+updated on the same source paths. A source-selected address selects the
+corresponding temporary slot. The masked result becomes the pointer's integer
+projection, so the existing source NULL tests and uses retain their value.
+This is executable LLVM lowering: the original mask operation is replaced,
+not merely decorated with a type. The source before/after IR and proof
+obligations are retained. There is no trusted decoder, added validation branch
+or change to the source object's fields, layout or public ABI.
+
+By induction over source stores, the carrier equals the decoded stored word
+on every supported path. Dominating initialization establishes the base case;
+complete writer and escape analysis preserves it. Pointer authority comes
+from the actual source allocation, and the stock verifier checks every
+temporary store/load, access, branch and traversal backedge. Compiler
+temporaries are not component data or an additional live type version.
+
+The complete original `rb_next_postorder` algorithm now admits and runs inside
+its owning fixture: **256 paired inputs and forty-word states, zero
+differences** in separate four-vCPU KVM guests; exact-object canonical
+admission also passes. Its four cells have eight source producers, including
+NULL-parent initialization. The original source word bytes remain intact.
+The source root is ordinarily inlined, so the unchanged coverage checker
+excludes it from headline function counts.
+
+This proves private acyclic-node inputs, not general shared red-black trees.
+Volatile/atomic encoded accesses, partial writes, overlapping memory fills,
+unknown writers, escaped graphs, missing dominating initialization, dynamic
+addresses, cyclic address PHIs, public/unknown bases and cross-call decoded
+returns remain excluded. Closure construction supplies lifetime; this creates
+neither `MEM_RCU` nor a reference, allocator, ownership or reclamation protocol.
