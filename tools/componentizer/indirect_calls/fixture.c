@@ -34,6 +34,26 @@ static __attribute__((noinline)) long callback_relay(long (*fn)(long),long x) {
 __attribute__((noinline)) long callback_caller(unsigned which,long x) {
     return callback_relay(which==2 ? 0 : which ? target_xor : target_add,x);
 }
+/* The source fields form a cycle; their initializers and stores seed the set. */
+struct copied_operations { long (*run)(long); };
+struct relay_operations { long (*invoke)(long); };
+struct copied_operations copied = {target_add};
+struct relay_operations relayed = {target_xor};
+static __attribute__((noinline)) void copy_forward(const struct copied_operations *src,struct relay_operations *dst) {
+    dst->invoke=src->run;
+}
+static __attribute__((noinline)) void copy_back(struct copied_operations *dst,const struct relay_operations *src) {
+    dst->run=src->invoke;
+}
+__attribute__((noinline)) const struct copied_operations *get_copied_operations(unsigned which) {
+    copied.run=which==2 ? 0 : which ? target_xor : target_add;
+    copy_forward(&copied,&relayed);
+    copy_back(&copied,&relayed);
+    return &copied;
+}
+__attribute__((noinline)) long copy_ops_caller(const struct copied_operations *ops,long x) {
+    return ops->run ? ops->run(x)*3 : -99;
+}
 struct one_operation { long (*run)(long); };
 const struct one_operation one = {target_add};
 long singleton_caller(const struct one_operation *ops,long x) { return ops->run(x); }

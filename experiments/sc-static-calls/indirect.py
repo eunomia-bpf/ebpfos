@@ -33,6 +33,11 @@ def main():
              'Externally supplied or address-taken helper parameters remain open. '
              'Static-call updates and tracepoint registrations keep the destination and '
              'stored callback paired through private wrappers.', '',
+             'Callback field copies form explicit source-effect dependencies. '
+             'Initializer/store targets, NULL and unresolved inputs propagate '
+             'through those dependencies to a fixed point, including cycles. '
+             'Partial callback loads/stores remain unresolved; field-copy '
+             'analysis does not remove unattributed write or registration obligations.', '',
              'Completeness is conservative. Unknown stored operands, parameters, unsupported '
              'encodings, cycles and analysis limits stay open. Erased store destinations '
              'and memory intrinsics or opaque call effects can clobber callback storage: until their source field/span '

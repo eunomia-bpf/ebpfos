@@ -2,31 +2,32 @@
 
 Saved canonical BusyBox `20261006-2d3e88d9f` linked IR and raw BTF; LLVM 18.1.3.
 
-**3,468 indirect call sites in 2,196 source functions. 2,253 sites have a recovered nominal field; 23 have a closed, prototype-compatible target set.**
+**3,468 indirect call sites in 2,196 source functions. 2,260 sites have a recovered nominal field; 23 have a closed, prototype-compatible target set.**
 
 The C++ pass reads LLVM operands and BTF records. A field is identified by its nominal BTF record and member, through nested records/constant array offsets. All matching global initializer leaves and IR stores (including atomic writes) contribute values. Every known function is checked against the field BTF prototype and the actual call ABI. Non-field calls retain their value flow. NULL values remain distinct from function candidates.
 
 Private helpers whose address is not taken have a closed set of direct IR callers. Their callback parameters collect the actual arguments from those callers. Call results follow the defined body’s return values using that call’s own actual arguments; constant conditions retain only their selected arm. Externally supplied or address-taken helper parameters remain open. Static-call updates and tracepoint registrations keep the destination and stored callback paired through private wrappers.
 
+Callback field copies form explicit source-effect dependencies. Initializer/store targets, NULL and unresolved inputs propagate through those dependencies to a fixed point, including cycles. Partial callback loads/stores remain unresolved; field-copy analysis does not remove unattributed write or registration obligations.
+
 Completeness is conservative. Unknown stored operands, parameters, unsupported encodings, cycles and analysis limits stay open. Erased store destinations and memory intrinsics or opaque call effects can clobber callback storage: until their source field/span effects are resolved, all field sets remain open. Direct callback arguments are recorded with their interface and producing value, but this is not a closed registration effect ledger. No observed target is granted permission by this report.
 
-1,541 nominal callback fields, 1,447 direct callback-argument sites, 79,360 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
+1,557 nominal callback fields, 1,447 direct callback-argument sites, 79,082 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
 
 | Open call-set reason | Sites |
 | --- | ---: |
-| `btf_prototype_mismatch` | 160 |
-| `call_prototype_mismatch` | 191 |
-| `cyclic_or_deep_value_flow` | 338 |
-| `memory_flow` | 1,352 |
-| `missing_btf_prototype` | 1,055 |
-| `mutable_memory` | 439 |
-| `no_function_targets` | 1,542 |
-| `parameter_flow` | 411 |
-| `unattributed_memory_writes` | 2,199 |
-| `unavailable_return_effect` | 3 |
-| `unresolved_value` | 117 |
+| `btf_prototype_mismatch` | 148 |
+| `call_prototype_mismatch` | 170 |
+| `cyclic_or_deep_value_flow` | 33 |
+| `memory_flow` | 992 |
+| `missing_btf_prototype` | 1,067 |
+| `mutable_memory` | 119 |
+| `no_function_targets` | 1,555 |
+| `parameter_flow` | 386 |
+| `unattributed_memory_writes` | 2,263 |
+| `unresolved_value` | 101 |
 
-Full per-site locations, value flows, fields, target compatibility, initializer/store sources, writers and callback arguments: `results/sc-source-effects-20261007/indirect-final.json`. This is discovery, not admission.
+Full per-site locations, value flows, fields, target compatibility, initializer/store sources, writers and callback arguments: `results/sc-field-effects-20261007/discovery-final.json`. This is discovery, not admission.
 
 | Source function | Indirect sites | Field sites | Closed sites |
 | --- | ---: | ---: | ---: |
@@ -168,7 +169,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `__smp_call_single_queue` | 1 | 1 | 0 |
 | `__smpboot_create_thread` | 1 | 1 | 0 |
 | `__sort_r` | 8 | 0 | 0 |
-| `__splice_from_pipe` | 3 | 0 | 0 |
+| `__splice_from_pipe` | 3 | 1 | 0 |
 | `__split_vma` | 2 | 2 | 0 |
 | `__start_tty` | 1 | 1 | 0 |
 | `__stop_tty` | 1 | 1 | 0 |
@@ -625,7 +626,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `amd_pmu_v2_enable_event` | 1 | 1 | 0 |
 | `amd_pstate_register_driver` | 1 | 0 | 0 |
 | `amd_pstate_update_status` | 1 | 0 | 0 |
-| `anon_pipe_read` | 2 | 0 | 0 |
+| `anon_pipe_read` | 2 | 1 | 0 |
 | `anon_pipe_write` | 1 | 0 | 0 |
 | `apic_free_vector` | 1 | 1 | 0 |
 | `apic_intr_mode_init` | 1 | 1 | 0 |
@@ -797,7 +798,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `card_suspend` | 1 | 1 | 0 |
 | `change_clocksource` | 2 | 2 | 0 |
 | `check_and_resolve_insns` | 1 | 0 | 0 |
-| `check_attach_btf_id` | 1 | 1 | 0 |
+| `check_attach_btf_id` | 1 | 0 | 0 |
 | `check_bpf_snprintf_call` | 1 | 0 | 0 |
 | `check_ctx_access` | 1 | 1 | 0 |
 | `check_helper_call` | 2 | 1 | 0 |
@@ -995,12 +996,12 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `do_sched_yield` | 1 | 1 | 0 |
 | `do_select` | 1 | 0 | 0 |
 | `do_set_cpus_allowed` | 1 | 1 | 0 |
-| `do_splice` | 2 | 1 | 0 |
+| `do_splice` | 2 | 2 | 0 |
 | `do_splice_read` | 1 | 1 | 0 |
 | `do_swap` | 2 | 0 | 0 |
 | `do_sys_poll` | 1 | 0 | 0 |
 | `do_take_over_console` | 4 | 4 | 0 |
-| `do_tee` | 1 | 0 | 0 |
+| `do_tee` | 1 | 1 | 0 |
 | `do_unblank_screen` | 3 | 2 | 0 |
 | `do_update_region` | 2 | 2 | 0 |
 | `do_writepages` | 1 | 1 | 0 |
@@ -1074,12 +1075,12 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `event_trigger_unregister` | 1 | 1 | 0 |
 | `event_triggers_call` | 4 | 4 | 0 |
 | `event_triggers_post_call` | 2 | 2 | 0 |
-| `eventfs_create_dir` | 1 | 1 | 0 |
-| `eventfs_create_events_dir` | 1 | 1 | 0 |
-| `eventfs_d_release` | 1 | 1 | 0 |
-| `eventfs_iterate` | 5 | 5 | 0 |
-| `eventfs_remove_rec` | 1 | 1 | 0 |
-| `eventfs_root_lookup` | 1 | 1 | 0 |
+| `eventfs_create_dir` | 1 | 0 | 0 |
+| `eventfs_create_events_dir` | 1 | 0 | 0 |
+| `eventfs_d_release` | 1 | 0 | 0 |
+| `eventfs_iterate` | 5 | 4 | 0 |
+| `eventfs_remove_rec` | 1 | 0 | 0 |
+| `eventfs_root_lookup` | 1 | 0 | 0 |
 | `events_sysfs_show` | 2 | 2 | 0 |
 | `evict` | 1 | 1 | 0 |
 | `execute_in_process_context` | 1 | 0 | 0 |
@@ -1127,7 +1128,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `free_mem_alloc_no_barrier` | 1 | 1 | 0 |
 | `free_nmi` | 1 | 1 | 0 |
 | `free_percpu_irq` | 2 | 2 | 0 |
-| `free_pipe_info` | 1 | 0 | 0 |
+| `free_pipe_info` | 1 | 1 | 0 |
 | `freeze_super` | 1 | 1 | 0 |
 | `fserror_worker` | 1 | 0 | 0 |
 | `ftrace_exports` | 1 | 1 | 0 |
@@ -1368,7 +1369,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `irq_work_single` | 1 | 0 | 0 |
 | `is_visible` | 1 | 1 | 0 |
 | `isig` | 1 | 1 | 0 |
-| `iter_file_splice_write` | 3 | 1 | 0 |
+| `iter_file_splice_write` | 3 | 2 | 0 |
 | `iter_release` | 1 | 0 | 0 |
 | `iterate_dir` | 1 | 1 | 0 |
 | `iterate_fd` | 1 | 0 | 0 |
@@ -1435,11 +1436,11 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `kthread` | 1 | 1 | 0 |
 | `kthread_worker_fn` | 1 | 0 | 0 |
 | `ktime_get` | 1 | 1 | 0 |
-| `ktime_get_mono_fast_ns` | 1 | 1 | 0 |
+| `ktime_get_mono_fast_ns` | 1 | 0 | 0 |
 | `ktime_get_raw` | 1 | 1 | 0 |
-| `ktime_get_raw_fast_ns` | 1 | 1 | 0 |
+| `ktime_get_raw_fast_ns` | 1 | 0 | 0 |
 | `ktime_get_raw_ts64` | 1 | 1 | 0 |
-| `ktime_get_real_fast_ns` | 1 | 1 | 0 |
+| `ktime_get_real_fast_ns` | 1 | 0 | 0 |
 | `ktime_get_real_ts64` | 1 | 1 | 0 |
 | `ktime_get_real_ts64_mg` | 1 | 1 | 0 |
 | `ktime_get_snapshot` | 1 | 1 | 0 |
@@ -1708,7 +1709,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `psmouse_try_protocol` | 3 | 0 | 0 |
 | `psy_for_each_psy_cb` | 1 | 0 | 0 |
 | `ptmx_open` | 1 | 1 | 0 |
-| `ptrace_regset` | 1 | 1 | 0 |
+| `ptrace_regset` | 1 | 0 | 0 |
 | `push_callback_call` | 1 | 0 | 1 |
 | `push_cpu_stop` | 2 | 2 | 0 |
 | `push_dl_task` | 1 | 1 | 0 |
@@ -1829,7 +1830,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `serial_base_ctrl_release` | 1 | 1 | 0 |
 | `serial_base_device_init` | 1 | 1 | 0 |
 | `serial_base_port_release` | 1 | 1 | 0 |
-| `serial_core_register_port` | 5 | 3 | 0 |
+| `serial_core_register_port` | 5 | 5 | 0 |
 | `serial_core_unregister_port` | 1 | 1 | 0 |
 | `serial_icr_read` | 6 | 6 | 0 |
 | `serio_close` | 1 | 1 | 0 |
@@ -1895,9 +1896,9 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `special_mapping_close` | 1 | 1 | 0 |
 | `special_mapping_fault` | 1 | 1 | 0 |
 | `special_mapping_mremap` | 1 | 1 | 0 |
-| `splice_direct_to_actor` | 3 | 1 | 0 |
+| `splice_direct_to_actor` | 3 | 2 | 0 |
 | `splice_file_range_actor` | 1 | 0 | 0 |
-| `splice_from_pipe_next` | 1 | 0 | 0 |
+| `splice_from_pipe_next` | 1 | 1 | 0 |
 | `splice_to_pipe` | 1 | 1 | 0 |
 | `srcu_invoke_callbacks` | 1 | 0 | 0 |
 | `start_kernel` | 2 | 1 | 0 |
@@ -2001,7 +2002,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `trace_init_iter` | 1 | 1 | 0 |
 | `trace_parse_run_command` | 1 | 0 | 0 |
 | `trace_probe_create` | 1 | 0 | 0 |
-| `trace_probe_print_args` | 2 | 1 | 0 |
+| `trace_probe_print_args` | 2 | 2 | 0 |
 | `trace_remove_event_call` | 1 | 1 | 0 |
 | `trace_user_fault_read` | 1 | 0 | 0 |
 | `tracefs_syscall_mkdir` | 1 | 0 | 0 |
@@ -2091,8 +2092,8 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `uart_hangup` | 1 | 1 | 0 |
 | `uart_ioctl` | 4 | 4 | 0 |
 | `uart_port_shutdown` | 1 | 1 | 0 |
-| `uart_proc_show` | 4 | 0 | 0 |
-| `uart_resume_port` | 8 | 6 | 0 |
+| `uart_proc_show` | 4 | 4 | 0 |
+| `uart_resume_port` | 8 | 8 | 0 |
 | `uart_rs485_config` | 1 | 1 | 0 |
 | `uart_send_xchar` | 2 | 2 | 0 |
 | `uart_set_info_user` | 1 | 1 | 0 |
@@ -2102,7 +2103,7 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 | `uart_set_rs485_config` | 2 | 2 | 0 |
 | `uart_startup` | 2 | 2 | 0 |
 | `uart_stop` | 1 | 1 | 0 |
-| `uart_suspend_port` | 8 | 7 | 0 |
+| `uart_suspend_port` | 8 | 8 | 0 |
 | `uart_throttle` | 1 | 1 | 0 |
 | `uart_tiocmget` | 1 | 1 | 0 |
 | `uart_tty_port_shutdown` | 2 | 2 | 0 |
@@ -2230,12 +2231,12 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 Reproduce:
 
 ```sh
-sh tools/componentizer/static_calls/build.sh results/sc-source-effects-20261007/lower.so
+sh tools/componentizer/static_calls/build.sh results/sc-field-effects-20261007/lower.so
 EBPFOS_STATIC_CALL_BTF=/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf \
-EBPFOS_INDIRECT_OUT=results/sc-source-effects-20261007/indirect-final.json \
-opt -load-pass-plugin=results/sc-source-effects-20261007/lower.so \
+EBPFOS_INDIRECT_OUT=results/sc-field-effects-20261007/discovery-final.json \
+opt -load-pass-plugin=results/sc-field-effects-20261007/lower.so \
   -passes=ebpfos-indirect-discovery,verify -disable-output \
   /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
 python3 experiments/sc-static-calls/indirect.py \
-  --data results/sc-source-effects-20261007/indirect-final.json
+  --data results/sc-field-effects-20261007/discovery-final.json
 ```

@@ -18,6 +18,13 @@ Unknown parameters, encoded addresses and incomplete registration effects
 also remain open. No set becomes closed merely because its observed members
 are finite. These obligations apply to tracepoint probe storage as well.
 
+Callback field copies are source-effect dependencies between nominal BTF
+record/member pairs. Initializers and stores seed their function/NULL sets;
+a worklist propagates those sets and unresolved inputs to a fixed point,
+including cycles. Partial callback loads or stores remain unresolved.
+This removes recursive-load uncertainty for supported copies while retaining
+all unresolved alias, write and registration effects.
+
 Private helpers with no address-taking have exactly their direct IR callers.
 Their callback parameters collect those actual arguments, including forwarding
 through other private helpers. Defined return values use the actual arguments
@@ -62,6 +69,14 @@ Unattributed reads and opaque call read effects prevent field encoding too.
 Atomic field updates are recorded by discovery but not encoded yet. Closed
 SSA PHI/select function values are encoded locally without changing their
 other uses. No function address relocation is needed by the dispatch.
+
+A selected field's copy sources must use the same entry representation.
+The compiler includes those source fields, including cyclic dependencies,
+and encodes the group only if every producer and reader is supported.
+Copies preserve their original load/store positions and synchronization.
+The field registry additionally records source record/member dependencies;
+changing a source target set requires republishing the dependent copy
+writers, dispatches and readers together.
 
 Closed private callback parameter channels use the same scalar identities.
 Every producer argument, private forwarding parameter, field store and reader

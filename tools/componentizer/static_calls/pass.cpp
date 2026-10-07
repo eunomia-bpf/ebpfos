@@ -170,7 +170,12 @@ struct Analysis {
     if(depth>24)return {0,0};
     int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
     unsigned id=objectType(base,depth+1);
-    if(!id)if(auto *gep=dyn_cast<GEPOperator>(address))id=storageType(gep->getSourceElementType());
+    if(!id)if(auto *gep=dyn_cast<GEPOperator>(address)) {
+      APInt localOffset(m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
+      if(gep->accumulateConstantOffset(m.getDataLayout(),localOffset)) {
+        id=storageType(gep->getSourceElementType());offset=localOffset.getSExtValue();
+      }
+    }
     return id && atOffset(id,offset) ? Field{id,offset} : Field{0,0};
   }
   unsigned addressType(Value *address,unsigned depth=0) {
@@ -192,6 +197,7 @@ struct Analysis {
     return nullptr;
   }
   struct CallContext { CallBase *call; const CallContext *parent; };
+  using LoadEffect=std::function<bool(LoadInst *,Flow &,const CallContext *)>;
   Constant *literal(Value *v,const CallContext *context,unsigned depth=0) {
     if(depth>24)return nullptr;
     if(auto *c=dyn_cast<Constant>(v))return c;
@@ -214,10 +220,11 @@ struct Analysis {
     });
     path.erase(f);
   }
-  Flow effectFlow(Value *v,const CallContext *context) {
-    Flow r;std::set<Value *> path;flow(v,r,path,0,context);return r;
+  Flow effectFlow(Value *v,const CallContext *context,const LoadEffect *loads=nullptr) {
+    Flow r;std::set<Value *> path;flow(v,r,path,0,context,loads);return r;
   }
-  void flow(Value *v,Flow &r,std::set<Value *> &active,unsigned depth=0,const CallContext *context=nullptr) {
+  void flow(Value *v,Flow &r,std::set<Value *> &active,unsigned depth=0,
+            const CallContext *context=nullptr,const LoadEffect *loads=nullptr) {
     if(depth>24 || ++r.visits>512 || !active.insert(v).second){r.unknown.insert("cyclic_or_deep_value_flow");return;}
     Value *bare=v->stripPointerCastsAndAliases();
     if(auto *f=dyn_cast<Function>(bare))r.targets.insert(f);
@@ -226,19 +233,20 @@ struct Analysis {
             zero->getBitWidth()==m.getDataLayout().getPointerSizeInBits())r.null=true;
     else if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt &&
             cast->getType()->isIntegerTy(m.getDataLayout().getPointerSizeInBits(
-              cast->getOperand(0)->getType()->getPointerAddressSpace())))flow(cast->getOperand(0),r,active,depth+1,context);
+              cast->getOperand(0)->getType()->getPointerAddressSpace())))flow(cast->getOperand(0),r,active,depth+1,context,loads);
     else if(auto *s=dyn_cast<SelectInst>(bare)) {
       auto *condition=dyn_cast_or_null<ConstantInt>(literal(s->getCondition(),context));
-      if(condition)flow(condition->isZero() ? s->getFalseValue() : s->getTrueValue(),r,active,depth+1,context);
-      else {flow(s->getTrueValue(),r,active,depth+1,context);flow(s->getFalseValue(),r,active,depth+1,context);}
+      if(condition)flow(condition->isZero() ? s->getFalseValue() : s->getTrueValue(),r,active,depth+1,context,loads);
+      else {flow(s->getTrueValue(),r,active,depth+1,context,loads);flow(s->getFalseValue(),r,active,depth+1,context,loads);}
     }
-    else if(auto *p=dyn_cast<PHINode>(bare))for(auto &in:p->incoming_values())flow(in,r,active,depth+1,context);
+    else if(auto *p=dyn_cast<PHINode>(bare))for(auto &in:p->incoming_values())flow(in,r,active,depth+1,context,loads);
+    else if(auto *freeze=dyn_cast<FreezeInst>(bare))flow(freeze->getOperand(0),r,active,depth+1,context,loads);
     else if(auto *a=dyn_cast<Argument>(bare)) {
       r.origins.push_back(json::Object{{"kind","argument"},{"function",a->getParent()->getName()},{"argument",a->getArgNo()}});
       if(context && function(context->call->getCalledOperand())==a->getParent() && a->getArgNo()<context->call->arg_size()) {
         auto source=site(context->call);source["kind"]="actual_argument";source["argument"]=a->getArgNo();
         source["value"]=operand(context->call->getArgOperand(a->getArgNo()));r.origins.push_back(std::move(source));
-        flow(context->call->getArgOperand(a->getArgNo()),r,active,depth+1,context->parent);
+        flow(context->call->getArgOperand(a->getArgNo()),r,active,depth+1,context->parent,loads);
       } else {
         // A private, non-address-taken helper has exactly these direct IR
         // callers. Other entry paths retain an externally supplied value.
@@ -246,7 +254,7 @@ struct Analysis {
         for(auto *c:callers[a->getParent()])if(a->getArgNo()<c->arg_size()) {
           auto source=site(c);source["kind"]="actual_argument";source["argument"]=a->getArgNo();
           source["closed_caller_set"]=closed;source["value"]=operand(c->getArgOperand(a->getArgNo()));
-          r.origins.push_back(std::move(source));flow(c->getArgOperand(a->getArgNo()),r,active,depth+1);
+          r.origins.push_back(std::move(source));flow(c->getArgOperand(a->getArgNo()),r,active,depth+1,nullptr,loads);
         }
       }
     } else if(auto *call=dyn_cast<CallBase>(bare)) {
@@ -258,17 +266,18 @@ struct Analysis {
         for(auto &block:*callee)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))if(auto *value=ret->getReturnValue()) {
           returned=true;auto source=site(ret);source["kind"]="return_value";source["call"]=site(call);
           source["value"]=operand(value);r.origins.push_back(std::move(source));
-          flow(value,r,active,depth+1,&frame);
+          flow(value,r,active,depth+1,&frame,loads);
         }
         if(!returned)r.unknown.insert("no_return_effect");
       }
     } else if(auto *l=dyn_cast<LoadInst>(bare)) {
+      if(loads && (*loads)(l,r,context)){active.erase(v);return;}
       int64_t off=0;auto *base=GetPointerBaseWithConstantOffset(l->getPointerOperand(),off,m.getDataLayout());
       unsigned type=addressType(l->getPointerOperand());
       auto source=site(l);source["kind"]="load";source["address"]=operand(l->getPointerOperand());source["base"]=operand(base);source["byte_offset"]=off;source["btf_type"]=type;
       r.origins.push_back(std::move(source));
       if(auto *g=dyn_cast<GlobalVariable>(base)) {
-        if(auto *value=initialAt(g,off))flow(value,r,active,depth+1,context);
+        if(auto *value=initialAt(g,off))flow(value,r,active,depth+1,context,loads);
         if(!g->isConstant())r.unknown.insert("mutable_memory");
       } else r.unknown.insert("memory_flow");
       auto field=addressField(l->getPointerOperand());
@@ -277,7 +286,7 @@ struct Analysis {
         if(!object)for(auto *g:fieldObjects[field.first])if(auto *value=initialAt(g,field.second)) {
           r.origins.push_back(json::Object{{"kind","field_initializer"},{"object",g->getName()},
             {"record_type",field.first},{"byte_offset",field.second},{"value",operand(value)}});
-          flow(value,r,active,depth+1,context);
+          flow(value,r,active,depth+1,context,loads);
         }
         for(auto stored:fieldStores[field]) {
           // An unknown source pointer may name this object. A different
@@ -286,7 +295,7 @@ struct Analysis {
           auto *s=stored.instruction;auto source=site(s);source["kind"]="field_store";
           source["address"]=operand(s->getPointerOperand());source["value"]=operand(s->getValueOperand());
           source["record_type"]=field.first;source["byte_offset"]=field.second;
-          r.origins.push_back(std::move(source));flow(s->getValueOperand(),r,active,depth+1);
+          r.origins.push_back(std::move(source));flow(s->getValueOperand(),r,active,depth+1,nullptr,loads);
           r.unknown.insert("mutable_memory");
         }
       }
@@ -326,12 +335,19 @@ struct Analysis {
     else if(auto *l=dyn_cast<LoadInst>(v)) {
       int64_t off=0;auto *base=GetPointerBaseWithConstantOffset(l->getPointerOperand(),off,m.getDataLayout());
       if(auto *g=dyn_cast<GlobalVariable>(base)){if(auto *init=initialAt(g,off)){auto s=keyFlow(init,active,context);out.insert(s.begin(),s.end());}}
-      else {auto type=objectType(base);auto *gep=dyn_cast<GEPOperator>(l->getPointerOperand());
+      else {auto field=addressField(l->getPointerOperand());auto type=field.first;
+        if(!type){active.erase(v);return out;}
+        off=field.second;
         // Some source objects have no image VAR record. A GEP still declares
         // their LLVM storage layout; scan every initializer of that layout.
-        for(auto &g:m.globals()) {auto id=variable(&g);
-          bool sameObject=type && id && btf.strip(btf.type(id)->type)==type;
-          sameObject |= gep && gep->getSourceElementType()==g.getValueType();
+        auto *gep=dyn_cast<GEPOperator>(l->getPointerOperand());
+        APInt localOffset(m.getDataLayout().getIndexTypeSizeInBits(l->getPointerOperand()->getType()),0);
+        bool exactLayout=gep && gep->accumulateConstantOffset(m.getDataLayout(),localOffset) &&
+          localOffset.getSExtValue()==off;
+        for(auto &g:m.globals()) {
+          auto object=objectType(&g);if(!object)object=storageType(g.getValueType());
+          bool sameObject=object==type;
+          sameObject |= exactLayout && gep->getSourceElementType()==g.getValueType();
           if(sameObject)if(auto *init=initialAt(&g,off)){auto s=keyFlow(init,active,context);out.insert(s.begin(),s.end());}}
       }
     }

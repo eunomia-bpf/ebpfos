@@ -6,6 +6,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
   std::map<uint64_t,Function *> identityOwners;
   std::set<Argument *> encodedArguments;
   std::map<Argument *,unsigned> argumentPrototypes;
+  std::set<Field> encodedFields;
+  IndirectAnalysis *sourceAnalysis=nullptr;
   bool representationABI(const AttributeSet &attributes) {
     for(auto kind:{Attribute::Alignment,Attribute::Dereferenceable,Attribute::DereferenceableOrNull,
                   Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,
@@ -45,6 +47,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     auto *bare=v->stripPointerCastsAndAliases();bool okay=false;
     if(function(bare) || isa<ConstantPointerNull>(bare))okay=true;
     else if(auto *arg=dyn_cast<Argument>(bare))okay=encodedArguments.count(arg);
+    else if(auto *load=dyn_cast<LoadInst>(bare))okay=sourceAnalysis &&
+      encodedFields.count(sourceAnalysis->residence(load->getPointerOperand())) &&
+      (load->getType()->isPointerTy() || load->getType()->isIntegerTy(64));
     else if(auto *zero=dyn_cast<ConstantInt>(bare))okay=zero->isZero() && zero->getBitWidth()==64;
     else if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt &&
             cast->getType()->isIntegerTy(64))okay=scalarFlow(cast->getOperand(0),path);
@@ -66,6 +71,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     IRBuilder<> builder(before);auto *type=builder.getInt64Ty();auto *bare=v->stripPointerCastsAndAliases();
     if(auto *f=function(bare))return ConstantInt::get(type,identity(f));
     if(auto *arg=dyn_cast<Argument>(bare);arg && encodedArguments.count(arg))return builder.CreatePtrToInt(arg,type,"entry.identity");
+    if(auto *load=dyn_cast<LoadInst>(bare);load && sourceAnalysis &&
+       encodedFields.count(sourceAnalysis->residence(load->getPointerOperand())))
+      return load->getType()->isIntegerTy(64) ? static_cast<Value *>(load) : builder.CreatePtrToInt(load,type,"entry.identity");
     if(isa<ConstantPointerNull>(bare))return ConstantInt::get(type,0);
     if(auto *zero=dyn_cast<ConstantInt>(bare);zero && zero->isZero())return ConstantInt::get(type,0);
     if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt)
@@ -159,6 +167,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     if(m.getDataLayout().getPointerSizeInBits()!=64)report_fatal_error("entry identities need 64-bit source pointer slots");
     if(m.getNamedMetadata("ebpfos.field.bindings"))report_fatal_error("indirect fields already lowered");
     Analysis a(m,path);IndirectAnalysis analysis(a);analysis.discover();
+    sourceAnalysis=&analysis;
     std::map<Field,std::set<Function *>> readers,dispatchers;
     for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
       auto field=analysis.residence(load->getPointerOperand());
@@ -168,6 +177,15 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     for(auto &s:analysis.sites)calls[s.call]=&s;
     std::set<Field> selected;
     for(auto &s:analysis.sites)if(s.closed && s.fields.size()==1)selected.insert(*s.fields.begin());
+    // Source fields feeding a selected field need the same representation,
+    // including fields that are copied but never called themselves.
+    bool added=true;
+    while(added) {
+      added=false;std::set<Field> dependencies;
+      for(auto field:selected)for(auto input:analysis.fields[field].dependencies)
+        if(analysis.fields[input].unknown.empty())dependencies.insert(input);
+      for(auto input:dependencies)added|=selected.insert(input).second;
+    }
     if(analysis.opaqueReads)selected.clear();
     for(auto &s:analysis.sites)if(s.closed && s.fields.empty()) {
       std::set<Value *> path;argumentSources(s.call->getCalledOperand(),a,s.prototype,path);
@@ -195,6 +213,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     // unresolved; a partial rewrite would silently change source behavior.
     bool changed=true;
     while(changed) {
+    encodedFields=selected;
     size_t oldFields=selected.size(),oldArguments=encodedArguments.size();
     for(auto it=selected.begin();it!=selected.end();) {
       auto field=*it;auto &r=analysis.fields[field];bool okay=true;
@@ -207,6 +226,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         if(analysis.residence(load->getPointerOperand())==field)for(auto *user:load->users()) {
           if(auto *call=dyn_cast<CallBase>(user))okay &= calls.count(call) && calls[call]->closed &&
             calls[call]->fields.size()==1 && call->getCalledOperand()==load;
+          else if(auto *store=dyn_cast<StoreInst>(user))okay &= store->getValueOperand()==load &&
+            selected.count(analysis.residence(store->getPointerOperand())) &&
+            m.getDataLayout().getTypeStoreSize(store->getValueOperand()->getType())==8;
           else if(auto *compare=dyn_cast<ICmpInst>(user)) {
             auto *other=compare->getOperand(compare->getOperand(0)==load ? 1 : 0);
             okay &= compare->isEquality() && (isa<ConstantPointerNull>(other) ||
@@ -307,7 +329,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     Type *ptr=PointerType::getUnqual(c),*i32=Type::getInt32Ty(c),*i64=Type::getInt64Ty(c);
     auto integer=[&](unsigned n){return ConstantInt::get(i32,n);};
     auto *targetType=StructType::get(c,{i64,ptr});
-    auto *rowType=StructType::create(c,{i32,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.field.binding.entry");
+    auto *sourceType=StructType::get(c,{i32,i32});
+    auto *rowType=StructType::create(c,{i32,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.field.binding.entry");
     SmallVector<Constant *> rows;
     json::Array publication;
     auto array=[&](ArrayRef<Constant *> values,Type *type,StringRef name)->GlobalVariable * {
@@ -315,8 +338,9 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         ConstantArray::get(storage,values),name);g->setSection(".ebpfos.field.binding.members");return g;
     };
     for(auto &[field,r]:analysis.fields) {
-      SmallVector<Constant *> targets,writers,owners,readerValues,dispatcherValues;
-      SmallVector<Metadata *> writerMetadata,ownerMetadata,readerMetadata,dispatcherMetadata;
+      SmallVector<Constant *> targets,writers,owners,readerValues,dispatcherValues,sourceValues;
+      SmallVector<Metadata *> writerMetadata,ownerMetadata,readerMetadata,dispatcherMetadata,sourceMetadata;
+      json::Array sourceFields;
       std::set<std::string> targetNames,writerNames,ownerNames,readerNames,dispatcherNames;
       std::set<GlobalVariable *> globals;
       for(auto *f:r.targets){targets.push_back(ConstantStruct::get(targetType,{ConstantInt::get(i64,identity(f)),f}));targetNames.insert(f->getName().str());}
@@ -325,18 +349,24 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       for(auto *g:globals){owners.push_back(g);ownerMetadata.push_back(ValueAsMetadata::get(g));ownerNames.insert(g->getName().str());}
       for(auto *f:readers[field]){readerValues.push_back(f);readerMetadata.push_back(ValueAsMetadata::get(f));readerNames.insert(f->getName().str());}
       for(auto *f:dispatchers[field]){dispatcherValues.push_back(f);dispatcherMetadata.push_back(ValueAsMetadata::get(f));dispatcherNames.insert(f->getName().str());}
+      for(auto input:r.dependencies) {
+        sourceValues.push_back(ConstantStruct::get(sourceType,{integer(input.first),integer(input.second)}));
+        sourceMetadata.push_back(MDNode::get(c,{ConstantAsMetadata::get(integer(input.first)),ConstantAsMetadata::get(integer(input.second))}));
+        sourceFields.push_back(json::Object{{"record",input.first},{"member",input.second},{"field",analysis.name(input)}});
+      }
       auto *md=description(a,r.prototype,analysis.name(field),r.targets,r.unknown.empty());
       metadata->addOperand(MDNode::get(c,{md,MDNode::get(c,writerMetadata),MDNode::get(c,ownerMetadata),
-        MDNode::get(c,readerMetadata),MDNode::get(c,dispatcherMetadata)}));
+        MDNode::get(c,readerMetadata),MDNode::get(c,dispatcherMetadata),MDNode::get(c,sourceMetadata)}));
       rows.push_back(ConstantStruct::get(rowType,{integer(field.first),integer(field.second),integer(r.prototype),
         integer((r.unknown.empty()?1:0)|(selected.count(field)?2:0)),array(targets,targetType,"__ebpfos_field_targets"),integer(targets.size()),
         array(writers,ptr,"__ebpfos_field_writers"),integer(writers.size()),array(owners,ptr,"__ebpfos_field_owners"),integer(owners.size()),
         array(readerValues,ptr,"__ebpfos_field_readers"),integer(readerValues.size()),
-        array(dispatcherValues,ptr,"__ebpfos_field_dispatchers"),integer(dispatcherValues.size())}));
+        array(dispatcherValues,ptr,"__ebpfos_field_dispatchers"),integer(dispatcherValues.size()),
+        array(sourceValues,sourceType,"__ebpfos_field_sources"),integer(sourceValues.size())}));
       publication.push_back(json::Object{{"record",field.first},{"member",field.second},{"field",analysis.name(field)},
         {"prototype",r.prototype},{"closed",r.unknown.empty()},{"encoded",bool(selected.count(field))},
         {"targets",strings(targetNames)},{"writers",strings(writerNames)},{"initializer_objects",strings(ownerNames)},
-        {"readers",strings(readerNames)},{"dispatchers",strings(dispatcherNames)}});
+        {"readers",strings(readerNames)},{"dispatchers",strings(dispatcherNames)},{"source_fields",std::move(sourceFields)}});
     }
     auto *tableType=ArrayType::get(rowType,rows.size());auto *table=new GlobalVariable(m,tableType,true,GlobalValue::ExternalLinkage,
       ConstantArray::get(tableType,rows),"__ebpfos_field_binding_table");table->setSection(".ebpfos.bindings.fields");appendToCompilerUsed(m,{table});

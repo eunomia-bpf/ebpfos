@@ -40,6 +40,16 @@ def main():
     stack = next(s for s in record['sources'] if s.get('function')=='stack_ops_caller')
     assert stack['value']['known_functions'] == ['target_xor'] and not stack['value']['unknown']
     assert calls['singleton_caller']['closed'] and len(calls['singleton_caller']['targets']) == 1
+    copies={r['name']:r for r in data['fields'] if r['name'] in ('struct copied_operations.run','struct relay_operations.invoke')}
+    assert len(copies)==2
+    assert all(r['closed'] and {t['function'] for t in r['targets']}=={'target_add','target_xor'} for r in copies.values())
+    assert copies['struct copied_operations.run']['dependencies'][0]['name']=='struct relay_operations.invoke'
+    assert copies['struct relay_operations.invoke']['dependencies'][0]['name']=='struct copied_operations.run'
+    copied_open=discover('copy_open_fixture')
+    assert all(not r['closed'] and 'parameter_flow' in r['unknown'] for r in copied_open['fields'])
+    indexed=discover('indexed_fixture')
+    assert indexed['calls'] and not indexed['calls'][0]['closed']
+    assert not indexed['calls'][0]['fields']
     opened = discover('open_fixture')
     assert not opened['calls'][0]['closed'] and 'parameter_flow' in opened['calls'][0]['unknown']
     erased = discover('clobber_fixture')
@@ -68,6 +78,16 @@ def main():
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-indirect-lower,verify', out/'masked_fixture.bc', '-o',
          out/'masked_fixture-lowered.bc'], env=env)
+    run(['llvm-as',here/'partial_store.ll','-o',out/'partial_store.bc'])
+    run(['llvm-link',out/'fixture.bc',out/'partial_store.bc','-o',out/'partial_fixture.bc'])
+    env['EBPFOS_INDIRECT_OUT']=str(out/'partial_fixture.json')
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-indirect-discovery,verify',
+         out/'partial_fixture.bc','-disable-output'],env=env)
+    partial=json.loads((out/'partial_fixture.json').read_text())
+    r=next(r for r in partial['fields'] if r['name']=='struct operations.run')
+    assert not r['closed'] and {'partial_callback_store','partial_callback_load'}<=set(r['unknown'])
+    run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=ebpfos-indirect-lower,verify',
+         out/'partial_fixture.bc','-o',out/'partial_fixture-lowered.bc'],env=env)
     arguments=discover('argument_fixture')
     assert len(arguments['calls'])==1 and arguments['calls'][0]['closed']
     assert {r['function'] for r in arguments['calls'][0]['targets']}=={'target_add','target_xor'}
@@ -79,7 +99,7 @@ def main():
     print('Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass')
     for stem in ('fixture', 'open_fixture', 'clobber_fixture', 'integer_fixture', 'escape_fixture',
                  'opaque_fixture', 'indirect_effect_fixture','argument_fixture','argument_taken_fixture',
-                 'argument_escape_fixture'):
+                 'argument_escape_fixture','copy_open_fixture','indexed_fixture'):
         if stem == 'escape_fixture':
             escape = discover(stem)
             assert escape['calls'][0]['closed']
@@ -94,6 +114,10 @@ def main():
     assert set(entry['writers'])=={'store_callback','stack_ops_caller'}
     assert set(entry['initializer_objects'])=={'add_operations','xor_operations','null_operations','mutable_operations'}
     assert entry['readers']==['ops_caller'] and entry['dispatchers']==['__ebpfos_dispatch_0']
+    copy_entries={r['field']:r for r in entries if r['field'] in copies}
+    assert all(r['encoded'] and r['source_fields'] for r in copy_entries.values())
+    assert set(copy_entries['struct relay_operations.invoke']['readers'])=={'copy_back'}
+    assert set(copy_entries['struct copied_operations.run']['readers'])=={'copy_forward','copy_ops_caller'}
     channels=json.loads((out/'fixture-bindings.json').read_text())['parameters']
     assert {r['function'] for r in channels}=={'store_callback','callback_relay','callback_invoke'}
     assert all(set(r['targets'])=={'target_add','target_xor'} for r in channels)
@@ -136,6 +160,10 @@ def main():
         assert graph(out/'opaque_fixture-lowered.bc')['caller']['indirect_sites'] == 1
         assert graph(out/'indirect_effect_fixture-lowered.bc')['caller']['indirect_sites'] == 1
         assert graph(out/'masked_fixture-lowered.bc')['ops_caller']['indirect_sites'] == 1
+        assert graph(out/'partial_fixture-lowered.bc')['ops_caller']['indirect_sites']==1
+        assert graph(out/'copy_open_fixture-lowered.bc')['caller']['indirect_sites']==1
+        assert graph(out/'indexed_fixture-lowered.bc')['caller']['indirect_sites']==1
+        assert not g['copy_ops_caller']['indirect_sites']
         assert not graph(out/'argument_fixture-lowered.bc')['invoke']['indirect_sites']
         assert graph(out/'argument_taken_fixture-lowered.bc')['invoke']['indirect_sites']==1
         assert graph(out/'argument_escape_fixture-lowered.bc')['invoke']['indirect_sites']==1

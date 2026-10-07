@@ -16,6 +16,15 @@ arguments are reported, but their registration effects are not assumed
 complete. Missing target bodies remain closure dependencies; prototype
 compatibility cannot supply a body or admission.
 
+Field-copy effects form a finite graph of nominal record/member pairs.
+Initializer/store values seed possible functions and NULL; unions of target
+sets and unresolved inputs propagate along copy edges to a fixed point.
+A cycle alone introduces no unknown value: its contents still come from its
+initializers and incoming stores. An unresolved input propagates through
+the cycle. Fields without any known function seed cannot supply an admitted
+call, and partial-width loads/stores remain unresolved. This source-value
+argument does not resolve unknown memory writes or registration effects.
+
 For supported closed flows, the compiler gives each function a distinct
 nonzero scalar identity and reserves zero for NULL. It rewrites initializer
 leaves and complete-width stores in their original slots, keeping the
@@ -40,6 +49,14 @@ the entire channel. The representation induction extends across each actual
 argument and forwarding parameter, so a field writer reached through a
 private callback constructor stores the identity of the original function.
 Defined return effects are discovered but not yet encoded.
+
+For supported field copies, the compiler encodes the whole dependency group
+or refuses it. Each copied load then carries the identity of its original
+function, and the destination stores that same identity at the original
+position and ordering. The argument holds inductively across any finite
+execution of a copy cycle. An unsupported reader, writer or source field
+prevents a partial encoding of the group. Registry source-field edges retain
+the publication dependency through copied callbacks.
 
 The local preservation argument is by induction over the supported value
 flow. A function constant encodes to its unique identity, NULL to zero, a

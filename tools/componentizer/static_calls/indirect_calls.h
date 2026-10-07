@@ -8,6 +8,7 @@ struct IndirectAnalysis {
     unsigned prototype=0;
     std::vector<Source> sources;
     std::set<Function *> targets,writers;
+    std::set<Field> dependencies;
     std::set<std::string> unknown;
     bool nullable=false;
   };
@@ -100,19 +101,67 @@ struct IndirectAnalysis {
     return target->getFunctionType()==type && target->getCallingConv()==convention &&
       sameType(a.btf,proto,a.prototype(target),seen);
   }
+  Flow sourceFlow(Value *v,std::set<Field> *dependencies=nullptr) {
+    Analysis::LoadEffect loads=[&](LoadInst *load,Flow &flow,const Analysis::CallContext *) {
+      auto field=residence(load->getPointerOperand());if(!field.first)return false;
+      auto source=a.site(load);source["kind"]="field_effect";
+      source["record"]=field.first;source["member"]=field.second;source["name"]=name(field);
+      flow.origins.push_back(std::move(source));
+      if(a.m.getDataLayout().getTypeStoreSize(load->getType())!=8) {
+        flow.unknown.insert("partial_callback_load");return true;
+      }
+      if(dependencies)dependencies->insert(field);
+      else {
+        auto &r=info(field);flow.targets.insert(r.targets.begin(),r.targets.end());
+        flow.unknown.insert(r.unknown.begin(),r.unknown.end());flow.null|=r.nullable;
+      }
+      return true;
+    };
+    return a.effectFlow(v,nullptr,&loads);
+  }
+  void solveFields() {
+    // A field copy is an edge, rather than a recursive load of mutable
+    // storage. Solve all initializer/store effects to their least fixed point.
+    for(auto &[field,r]:fields)for(auto &source:r.sources) {
+      auto values=sourceFlow(source.value,&r.dependencies);
+      r.targets.insert(values.targets.begin(),values.targets.end());
+      r.nullable|=values.null;r.unknown.insert(values.unknown.begin(),values.unknown.end());
+    }
+    std::map<Field,std::set<Field>> users;std::set<Field> work;
+    for(auto &[field,r]:fields){work.insert(field);for(auto input:r.dependencies)users[input].insert(field);}
+    while(!work.empty()) {
+      auto field=*work.begin();work.erase(work.begin());auto &input=info(field);
+      for(auto user:users[field]) {
+        auto &out=info(user);auto beforeTargets=out.targets.size(),beforeUnknown=out.unknown.size();
+        bool beforeNull=out.nullable;
+        out.targets.insert(input.targets.begin(),input.targets.end());
+        out.unknown.insert(input.unknown.begin(),input.unknown.end());out.nullable|=input.nullable;
+        if(beforeTargets!=out.targets.size() || beforeUnknown!=out.unknown.size() || beforeNull!=out.nullable)work.insert(user);
+      }
+    }
+    for(auto &[field,r]:fields) {
+      if(r.targets.empty())r.unknown.insert("no_function_targets");
+      for(auto *target:r.targets) {
+        std::set<std::pair<unsigned,unsigned>> seen;
+        if(!sameType(a.btf,r.prototype,a.prototype(target),seen))r.unknown.insert("btf_prototype_mismatch");
+      }
+    }
+  }
   void discover() {
     for(auto &g:a.m.globals())if(g.hasInitializer() && !g.getName().starts_with("llvm.")) {
       auto root=a.objectType(&g);if(!root)root=a.storageType(g.getValueType());
       if(root)initializer(g,g.getInitializer(),g.getValueType(),0,root);
     }
     for(auto &f:a.m)for(auto &i:instructions(f)) {
+      if(auto *load=dyn_cast<LoadInst>(&i)) {auto field=residence(load->getPointerOperand());if(field.first)info(field);}
       Value *value=nullptr,*address=nullptr;
       if(auto *store=dyn_cast<StoreInst>(&i)){value=store->getValueOperand();address=store->getPointerOperand();}
       if(auto *store=dyn_cast<AtomicRMWInst>(&i)){value=store->getValOperand();address=store->getPointerOperand();}
       if(auto *store=dyn_cast<AtomicCmpXchgInst>(&i)){value=store->getNewValOperand();address=store->getPointerOperand();}
       if(address) {
         auto field=residence(address);
-        if(field.first){auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);}
+        if(field.first){auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);
+          if(a.m.getDataLayout().getTypeStoreSize(value->getType())!=8)r.unknown.insert("partial_callback_store");}
         else {
           // Erased destinations may alias a callback residence. Do not
           // manufacture a closed field set by ignoring these assignments.
@@ -159,21 +208,11 @@ struct IndirectAnalysis {
             }
       }
     }
-    for(auto &[field,r]:fields) {
-      for(auto &source:r.sources) {
-        auto &values=a.flow(source.value);r.targets.insert(values.targets.begin(),values.targets.end());
-        r.nullable|=values.null;r.unknown.insert(values.unknown.begin(),values.unknown.end());
-      }
-      if(r.targets.empty())r.unknown.insert("no_function_targets");
-      for(auto *target:r.targets) {
-        std::set<std::pair<unsigned,unsigned>> seen;
-        if(!sameType(a.btf,r.prototype,a.prototype(target),seen))r.unknown.insert("btf_prototype_mismatch");
-      }
-    }
+    solveFields();
     // An unresolved callee can itself read or write any escaped/global
     // callback slot. Its observed store sites are not an exhaustive effect.
     for(auto &s:sites) {
-      auto values=a.flow(s.call->getCalledOperand());
+      auto values=sourceFlow(s.call->getCalledOperand());
       auto unknown=values.unknown;
       auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
       if(load && s.fields.size()==1) {
@@ -191,7 +230,7 @@ struct IndirectAnalysis {
     if(opaqueWrites)for(auto &[field,r]:fields)r.unknown.insert("unattributed_memory_writes");
     for(auto &s:sites) {
       std::set<Value *> active;locate(s.call->getCalledOperand(),s.fields,active);
-      s.values=a.flow(s.call->getCalledOperand());
+      s.values=sourceFlow(s.call->getCalledOperand());
       // A single direct field load uses the nominal field's whole target
       // set. Mixed PHI/select/value flows retain their own unresolved paths.
       auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
@@ -228,21 +267,22 @@ struct IndirectAnalysis {
   json::Object report() {
     json::Array fieldRows,callRows;
     for(auto &[field,r]:fields) {
-      json::Array sources;std::set<std::string> writers;
+      json::Array sources,dependencies;std::set<std::string> writers;
       for(auto &s:r.sources) {
         auto row=s.instruction ? a.site(s.instruction) : json::Object{{"global",s.global->getName()},{"byte_offset",s.offset}};
-        row["kind"]=s.instruction ? "store" : "initializer";row["value"]=a.flowJSON(s.value);sources.push_back(std::move(row));
+        row["kind"]=s.instruction ? "store" : "initializer";row["value"]=a.flowJSON(s.value,sourceFlow(s.value));sources.push_back(std::move(row));
       }
       for(auto *writer:r.writers)writers.insert(writer->getName().str());
+      for(auto input:r.dependencies)dependencies.push_back(json::Object{{"record",input.first},{"member",input.second},{"name",name(input)}});
       fieldRows.push_back(json::Object{{"record",field.first},{"member",field.second},{"name",name(field)},
         {"prototype",a.protoJSON(r.prototype)},{"targets",targets(r.prototype,r.targets)},
         {"closed",r.unknown.empty()},{"nullable",r.nullable},{"unknown",strings(r.unknown)},
-        {"sources",std::move(sources)},{"writers",strings(writers)}});
+        {"sources",std::move(sources)},{"writers",strings(writers)},{"dependencies",std::move(dependencies)}});
     }
     for(auto &s:sites) {
       auto row=a.site(s.call);json::Array origins;
       for(auto field:s.fields)origins.push_back(json::Object{{"record",field.first},{"member",field.second},{"name",name(field)}});
-      row["fields"]=std::move(origins);row["value_flow"]=a.flowJSON(s.call->getCalledOperand());
+      row["fields"]=std::move(origins);row["value_flow"]=a.flowJSON(s.call->getCalledOperand(),s.values);
       row["prototype"]=a.protoJSON(s.prototype);row["ir_prototype"]=spelling(s.call->getFunctionType());
       row["targets"]=targets(s.prototype,s.values.targets,s.call);row["closed"]=s.closed;
       row["nullable"]=s.values.null;row["unknown"]=strings(s.unknown);callRows.push_back(std::move(row));
