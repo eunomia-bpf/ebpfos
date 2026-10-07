@@ -129,6 +129,51 @@ An atomic write must still cover one field, since it is one indivisible source
 operation. No wider pointer permissions or ownership follow from enumerating
 the constituent fields.
 
+### Locked global counter update: pilot design
+
+The load-accounting closure's original `calc_global_load_tick` adds a numeric
+delta to `calc_load_tasks` using x86 `LOCK ADD`. LLVM MC must decode one
+32/64-bit locked memory arithmetic instruction, with matching output/input
+addresses, matching integer element types, source memory clobber, unused
+flags and proven natural alignment. Lower it to one sequentially consistent
+LLVM atomic RMW, preserving compiler barriers before and after the operation.
+Never split the locked operation into an ordinary load and store. Unknown
+alignment, segment overrides, unsupported prefixes or flag outputs remain
+unresolved in this rule. Integer operand constraints grant no permission to
+write pointer fields; the separate source/BTF write contract still applies.
+
+For ordinary coherent RAM, both operations update one naturally aligned
+word indivisibly, with identical arithmetic modulo the word width. Sequential
+consistency preserves the source locked instruction's ordering; the two
+compiler barriers preserve its full memory clobber. ADD/SUB/OR/INC/DEC share
+this numeric rule. This argument excludes MMIO and device ordering, which
+need their own typed KOperations and admission evidence.
+
+The source object has one numeric leaf and the stock verifier must track
+actual writable storage. The compiled driver owns a private source-layout
+run queue and the isolated globals already used by the timer/average pilot.
+It runs the original tick export, then its timer/average consumers in both
+orders, comparing the entire global state, affected run-queue leaves, every
+unrelated run-queue byte and guards against the separately run native source. This
+tests a numeric atomic effect, not acquisition/release of a lock, scheduler
+ownership or correct hardware interrupt context. Those protocols remain open.
+
+The three source bodies (`calc_global_load_tick`, `do_timer`,
+`calc_global_load`) compile, pass fresh canonical stock admission together
+and run: 1,024 paired cases in separate four-vCPU guests, zero differences.
+The 2,944-byte queue is private fixture storage, with every unrelated word
+checked and the remaining half-word/padding checked separately. No pointer
+cell is assigned a fabricated kernel address. The original tick contributes
+one new source proof; its two consumers repeat previously admitted bodies.
+The real-function evidence covers LOCK ADD64, not every opcode accepted by
+the numeric rule. Ten opcode/width combinations pass host differential and
+atomic-sum controls; those controls are diagnostics, not guest/SMP proofs.
+The canonical verifier analyzes 16,452 instructions (unchanged 1,000,000
+limit), retaining all three source bodies and the driver in loaded BTF.
+L1 adds no operation for this private RAM subset. Shared global authority,
+run-queue construction/lifetime and scheduler locking are still unproven.
+[Result and reproduction](../../experiments/u-imports/LOAD-TICK-CLOSURES.md).
+
 ### Private pointer clearing
 
 Clearing a field is a write of NULL, not a release of the object previously

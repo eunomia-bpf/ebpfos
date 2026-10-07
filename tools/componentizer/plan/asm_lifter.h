@@ -997,6 +997,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   Value *memory = nullptr, *duplicate = nullptr, *source = nullptr;
   bool sourceImmediate = false, signFlag = false, zeroFlag = false;
   bool memoryClobber = false;
+  SmallVector<unsigned, 2> memoryArguments;
   unsigned argument = 0, outputs = 0;
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
@@ -1027,6 +1028,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
           constraint.Codes.size() != 1 || constraint.Codes.front() != "m" ||
           argument >= call->arg_size())
         return false;
+      memoryArguments.push_back(argument);
       memory = call->getArgOperand(argument++);
       bound.text = "(%r11)";
     } else if (constraint.Type == InlineAsm::isInput) {
@@ -1034,6 +1036,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       Value *value = call->getArgOperand(argument++);
       if (constraint.isIndirect && constraint.Codes.size() == 1 &&
           constraint.Codes.front() == "m" && !duplicate) {
+        memoryArguments.push_back(argument - 1);
         duplicate = value;
         bound.text = "(%r11)";
       } else if (!constraint.isIndirect && !source &&
@@ -1071,7 +1074,6 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   }
   if (outputs != (signFlag || zeroFlag ? 2U : 1U) ||
       (signFlag || zeroFlag) != call->getType()->isIntegerTy(8) ||
-      (memoryClobber && !signFlag && !zeroFlag) ||
       !memory || !duplicate ||
       argument != call->arg_size() || !memory->getType()->isPointerTy() ||
       !duplicate->getType()->isPointerTy() ||
@@ -1103,7 +1105,9 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
                opcode == "OR32mi" ||
                opcode == "OR" + std::to_string(bits) + "mi32";
   bool binary = add || sub || bitOr;
-  if (instruction.getFlags() || !(increment || decrement || binary) ||
+  constexpr unsigned lockPrefix = 0x10;
+  bool locked = instruction.getFlags() == lockPrefix;
+  if ((instruction.getFlags() && !locked) || !(increment || decrement || binary) ||
       (source && !binary) ||
       instruction.getNumOperands() != (binary ? 6U : 5U) ||
       !instruction.getOperand(0).isReg() ||
@@ -1121,6 +1125,17 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(
           instruction.getOperand(4).getReg())) != "GS")
     return false;
+  // This rule consumes the source's full memory clobber and unused flags.
+  // A LOCK operation is one atomic effect, never a volatile load/store pair.
+  if (locked && (gs || !memoryClobber || signFlag || zeroFlag ||
+      memory->getType()->getPointerAddressSpace() != 0 ||
+      getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value() < bits / 8))
+    return false;
+  if (locked)
+    for (unsigned index : memoryArguments)
+      if (call->getParamElementType(index) != Type::getIntNTy(call->getContext(), bits))
+        return false;
+  if (memoryClobber && !signFlag && !zeroFlag && !locked) return false;
   Value *memoryBase = memory->stripPointerCasts();
   while (auto *ge = dyn_cast<GEPOperator>(memoryBase))
     memoryBase = ge->getPointerOperand()->stripPointerCasts();
@@ -1157,7 +1172,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       amount = builder.CreateZExtOrTrunc(source, integer);
   }
   Value *updated;
-  if (gs) {
+  if (gs || locked) {
     Value *old = builder.CreateAtomicRMW(
         (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
             AtomicRMWInst::Add, memory, amount,
