@@ -674,7 +674,13 @@ stock admission and 1,024 matched eight-update cases. The
 [NULL-write report](../../experiments/u-imports/NULL-WRITE-CLOSURES.md), `912991c3`,
 records stock admission and 1,024 matched cases for private pointer clearing.
 Clearing those pointers neither releases their pointees nor proves ownership
-transfer. Source-write descriptions and successful private-context admission
+transfer. The [borrowed descriptor pilot](../../experiments/u-imports/BORROW-WRITE-CLOSURES.md),
+`d05044d6`, additionally retains a real private payload pointer across unchanged
+`bpf_dynptr_init`, read-only flag setter/reader and NULL setter bodies. It reports
+canonical stock admission and **1,024 paired execution cases, zero differences**.
+The descriptor's read-only bit is source metadata; it does not restrict verifier
+write permissions. Private pointer retention establishes neither ownership
+transfer nor shared publication. Source-write descriptions and private-context admission
 still do not enforce shared-object field authority or reject an otherwise
 in-bounds unauthorized store.
 The [BTF write census](../../experiments/m2-busybox-set/PARTITION.md), committed
@@ -1233,6 +1239,12 @@ universal no-hang proof.
 **Prior work and delta.** SVA already proposed a typed virtual ISA for kernel
 and application execution with abstract privileged operations
 ([SOSP 2007](https://llvm.org/pubs/2007-SOSP-SVA.html)).
+BPF itself has a standardized ISA and named instruction conformance groups;
+implementations need not support every group, and instruction encoding depends
+on host endianness
+([IETF RFC 9669, 2024, §§2.4, 3.1](https://datatracker.ietf.org/doc/html/rfc9669)).
+ISA interoperability is therefore an existing substrate, not a new eBPFOS
+capability or a guarantee that a whole kernel object is portable.
 libbpf CO-RE already relocates BPF accesses across kernel layouts/configurations
 ([official documentation, accessed 2026](https://libbpf.readthedocs.io/en/latest/libbpf_overview.html)).
 Rump file systems reused unchanged kernel filesystem implementations; its Linux
@@ -1255,6 +1267,8 @@ target-specific recompilation, endian/word-size handling, source memory-model
 preservation, and target implementations/proofs for KOperations. Architecture
 assembly and hardware entry remain target-dependent. Do not promise one
 unchanged binary for every Linux architecture.
+Match the emitted instruction groups to each target's actual JIT support;
+standard ISA membership alone does not establish kernel program/context support.
 Bytecode admission and native-code correctness are separate obligations:
 Jitterbug's modeled BPF JIT checks found **16 previously unknown bugs in five
 deployed JITs** ([OSDI 2020](https://www.usenix.org/system/files/osdi20-nelson.pdf)).
@@ -1276,7 +1290,9 @@ eBPFOS work or the cost of verified KOperations.
 **Demonstration.** Admit and exercise the same pipe-source closure under real
 x86-64 and arm64 KVM with the corresponding native oracles. Publish byte-identical
 objects only when layout/ABI/operations allow it; otherwise report both target
-builds. Repeat switching and atomics/ordering tests on each. A host cross-build
+builds. Distinguish bytecode reused unchanged, bytecode recompiled for the target,
+and target-specific KOperations/assembly dependencies. Repeat switching and
+atomics/ordering tests on each. A host cross-build
 or software-emulated boot is only a diagnostic, not execution evidence.
 Report the common component code and target-specific dependencies separately;
 running reusable logic atop two host adapters does not establish portability
@@ -1330,11 +1346,12 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`11b75efa`, reports **26/21,462 configured-image functions confirmed
+`c0c6ae4f`, reports **29/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
-The counter, record-cursor and NULL-write additions concern checked private
-allocations, not live-object ownership, concurrent publication or reclamation.
+The counter, record-cursor, NULL-write and borrowed-descriptor additions concern
+checked private allocations, not live-object ownership, concurrent publication
+or reclamation.
 Some smaller cursor/validator contexts have explicit retained stock rejections; success in
 one caller context does not admit every use of that source function.
 The report uses matching saved raw BTF/IR and
@@ -1343,14 +1360,16 @@ it does not infer a fresh matching-image census from that replaced file.
 This scoped admission does not establish arbitrary caller contexts, subsystem
 switching, or all-eBPF BusyBox execution. The committed
 [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
-pipes: **3,060 names** in its static callback envelope, the smallest measured
-construction/lifecycle candidate envelope. Tmpfs file operations have **2,630**,
+pipes: **3,066 names** including supplementary assembly dependencies
+(**3,060** in its original static callback envelope), the smallest measured
+construction/lifecycle candidate envelope. Tmpfs file operations originally had **2,630**,
 but exclude filesystem construction/lifecycle. These are source inventories,
 not exact complete closures or admission results. Resolve indirect targets,
 unavailable bodies, and accessor dependencies before selecting the milestone;
 fixtures must construct objects through the admitted closure's own exports.
-The pipe envelope still has **139 unavailable bodies and 423 functions with
-indirect calls** in that census. Scoped leaf admissions do not discharge these
+The expanded pipe envelope has **145 unavailable bodies, 423 functions with
+indirect calls and 1,343 assembly-bearing bodies**; these obligations overlap.
+Scoped leaf admissions do not discharge these
 dependencies or establish the leaves in a pipe caller context.
 The [entry-frontier analysis](../../experiments/m2-busybox-set/MILESTONE.md),
 committed in `e66d9fc7`, attributes these barriers to **33 selected pipe entries**.
@@ -1364,6 +1383,11 @@ The [indirect-target census](../../experiments/m2-busybox-set/CALL-TARGETS.md),
 It measures immutable target flows; mutable ops tables and runtime registrations
 remain open. A known target set is a dependency inventory, not admission or proof
 of the call's context, authority or version binding.
+The [assembly census](../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md),
+`d83fb059`, records **2,150 named-transfer sites in 1,515 bodies**. It adds six
+names to the pipe envelope, without lifting assembly or admitting new code.
+Operand templates, partial parsing and encoded data remain open; seeing a named
+assembly target does not establish a complete call closure or KOperation proof.
 
 For each executed experiment preserve real KVM output under `results/<run>/`,
 compiler/verifier identities, raw rejections, source revisions, and the full
