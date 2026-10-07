@@ -744,6 +744,10 @@ Split Kernel selected hardened kernel functions per process
 ([CCS 2014](https://research.ibm.com/publications/a-tale-of-two-kernels-towards-ending-kernel-hardening-wars-with-split-kernel));
 PartiSan mixed instrumented/uninstrumented variants
 ([RAID 2018](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+KMSAN tracks initialization with shadow bytes and origins, propagating metadata
+through calls and copies. Its documentation warns that uninstrumented functions can
+supply incorrect stack/parameter metadata and cause false positives
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/dev-tools/kmsan.html)).
 The delta is **admitted Linux implementation variants under the same field/type and
 state/effect-retirement contract**. On-demand tracing and hardening are old capabilities.
 
@@ -755,14 +759,19 @@ static permission representation. Include every telemetry callee in the admitted
 closure and prevent recursive instrumentation of its dependencies. Bounded buffers
 need an explicit overflow policy that preserves kernel-operation semantics; telemetry
 must not introduce sleeping into non-sleepable contexts. Race/provenance claims need histories and
-metadata beyond branch recording. Pre-activation history is unknown; shared metadata
-outlives its last consumer. Full NMI/IRQ coverage cannot follow from task-only admission.
+metadata beyond branch recording, including allocation, copy and release paths.
+For pre-existing objects, initialize metadata from established invariants or explicitly
+report unavailable history; current payload bytes cannot reconstruct their origins.
+Shared metadata must remain valid until its last consumer finishes, including accesses
+after recording stops. Full NMI/IRQ coverage cannot follow from task-only admission.
 
 **Benefit.** Observe internal behavior without restarting workloads. KCSAN documents
 **5.0× boot slowdown**, **2.8× from its fast path alone**, with eight CPUs
 ([Linux 6.12 documentation, 2024](https://www.kernel.org/doc/html/v6.12/dev-tools/kcsan.html)).
 KFENCE's default pool is **2 MiB/255 objects with 4 KiB pages**, sampled rather than
-complete coverage ([Linux 6.12 documentation, 2024](https://www.kernel.org/doc/html/v6.12/dev-tools/kfence.html)).
+complete coverage; guarding is selected on allocation, so enabling sampling does not
+retroactively guard old objects
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/dev-tools/kfence.html)).
 These are diagnostic-specific costs, not bounded telemetry or eBPFOS predictions.
 DTrace's FBT reported **over 25,000 entry/return probes** even on its smallest
 systems: broad function coverage is already a precedent, not a performance estimate
@@ -776,7 +785,12 @@ Pause the consumer until the recording buffer fills, then confirm declared drop 
 pipeline progress and unchanged bytes/errors. Refuse publication if a telemetry callee
 is unadmitted; verify fixed original-field rejection still holds with recording enabled.
 For history-dependent diagnostics distinguish known postactivation from unavailable earlier
-history; race tests need all conflicting accessors. No report is not race freedom.
+history. Keep one pipe from before activation and create another afterwards; both may
+yield occupancy observations, but only recorded creations have an observed allocation
+history. Stop recording before closing the pipes and retain queued events through close;
+test address reuse without attributing an old event to a new object. Report observed
+lifetime coverage, metadata retained after code retirement and missing history separately.
+Race tests need all conflicting accessors. No report is not race freedom.
 
 ## 9. Profile-guided re-optimization while code runs
 
