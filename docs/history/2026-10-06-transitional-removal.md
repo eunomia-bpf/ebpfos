@@ -1449,3 +1449,17 @@ prior source-closure work, not this removal. Complete-subsystem/switching
 admissions remain zero; all-eBPF boot remains untested. No kernel change.
 The twelve foreign dirty performance recipes are still protected by the
 shared-checkout git rule; their removal is not claimed.
+
+## Remaining native-round replay adapter and callback metric — 2026-10-07
+
+Inventory before deletion:
+
+- `tools/componentizer/component_link/test-unified-subprograms.py` — Replays cached native-cut units by importing `build_one` from the removed `runtime/unified_cohort.py` and keeping its producer recipe; this is an orphaned adapter for the retired native-coexistence build, not a current compiled-closure regression.
+- `experiments/lk-component-linker/indirect-member-run.c`: `i_native_calls` name check and `native_target_transitions=0` result field — Rejects a map by the old counter's name and prints a constant coexistence metric. A name check cannot prove the absence of external source implementations; delete both while retaining actual stock admission, BTF member inspection and compiled fixture execution.
+
+Keep the current C++ compiled-call linker and subprogram placement pass,
+including direct-call, caller-context, scope, private-helper and BTF/layout
+host regressions. The lifter, section/idiom passes, compiled runtime
+algorithms, epochs, migration and KOperations remain. Historical raw round
+reports are not restored as executable recipes. The twelve foreign dirty
+performance recipes remain untouched under the shared-checkout git rule.
