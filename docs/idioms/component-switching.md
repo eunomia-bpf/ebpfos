@@ -362,6 +362,58 @@ exercise old-call drain, partial wait progress, reverse migration and abort,
 and include counterexamples to early patching and snapshot rollback. They
 are bounded host diagnostics, not stock admission or execution evidence.
 
+### Arrivals during migration, partial rebinding and abort
+
+An abort journal must distinguish **update-owned changes** from **accepted
+external events**. Restoring state and bindings from before preparation is
+valid only for the affected, quiesced state. Restoring the input/event queue
+from that snapshot would erase a timer or wakeup accepted after preparation.
+The journal therefore reverses the candidate's registrations and partial
+binding changes while retaining those accepted arrivals. Queued work names a
+stable registration/entry identity, not the concrete address of the old code.
+Once work is released, it resolves through the wholly published binding set.
+The parking queue must use unaffected handover storage/layout while arrivals
+are appended; changing that queue's own layout requires a separate complete
+drain/migration argument. The model's binding dictionaries are notation for
+the typed code-reference locations to rebind, not a proposed runtime lookup
+or ordinary-call dispatcher. These are protocol requirements; their compiled
+implementation remains open.
+
+The [event model](../../experiments/m2-busybox-set/switch_events.py) and
+[controls](../../experiments/m2-busybox-set/test_switch_events.py) enumerate
+**1,061 states and 3,050 transitions** in an explicit finite scenario: two old
+task calls, one source wait/restart point, one timer firing, one wakeup, a
+forward layout change and at most one reverse change. Four binding slots
+(entry, callee, timer and wait restart) patch in every order while admission
+is closed. Arrivals can occur during drain, migration, any partial patch or
+after publication. Abort is considered after preparation, migration and
+every patch subset in either direction.
+
+The twelve terminal states cover four observable output orders each for a
+successful forward/back update, forward abort and backward abort. Every one
+retains both arrivals, delivers each once, and completes exactly the four
+specified operation/progress pairs. The waiter resumes after its already
+completed first step. Reverse migration preserves progress made after the
+forward commit. The two retained scalar fields start with unequal values and
+change differently, so a swapped or stale migration cannot pass merely
+because their values happen to match. Candidate registration records are
+gone at every terminal state; the released bindings agree on one epoch.
+
+Counterexample controls reject queue-snapshot rollback, an old callback
+address used after publication, reopening a partially patched graph and
+restoring pre-forward state after new effects. Further controls require
+drain/admission before migration and prohibit dispatch while closed.
+
+This model assumes the quiescence certificate, layout-independent wait
+continuations, admission facts and a closed publication rendezvous. It does
+not implement or prove SMP/NMI rendezvous, physical instruction visibility,
+real registration inverses, arbitrary timer multiplicity, object/reference
+migration, the compiled handover closure or progress at unbounded concurrency.
+It is a host protocol diagnostic, not a KVM switch, native differential
+execution, a proof in Cordis or a replacement runtime. No production code,
+per-call accounting or synthetic BPF switching route is introduced. Raw:
+`results/m2-switch-events-20261007.tar.gz`.
+
 The real experiment must boot a four-vCPU KVM closure test with both compiled
 variants, the complete callee/handover/migration closure, and an eBPF test
 driver creating inputs through the subsystem's exports. Drive concurrent
@@ -375,8 +427,7 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Twenty-six source functions now have scoped stock admissions through V’s list/union/
-container/bitfield/event/tagged-reader closures and U’s scalar/buffer/HChaCha/counter-write/minmax/refcount32/NULL-clear closures
+Forty source functions have scoped stock admissions in private caller fixtures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,

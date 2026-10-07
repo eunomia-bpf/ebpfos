@@ -44,6 +44,11 @@ escaped-reference residence and sizeof-only constants remain untracked.
 
 Python scripts orchestrate and report:
 
+- `switch_model.py` and `switch_events.py` are finite host test models, never
+  the component runtime. The event model enumerates arrivals during migration
+  and partial rebinding, failure in either direction, wait progress and queued
+  callback identities. Its counterexample controls distinguish state/binding
+  rollback from erasing external events. No KVM switching proof follows.
 - `idiom-census.py` runs the read-only census or reuses the recorded census;
   it joins `closure-outcomes.json` and preserves historical failures as history.
 - `milestone.py` measures source entry/callback envelopes and joins admissions.
