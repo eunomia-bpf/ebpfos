@@ -481,6 +481,15 @@ Modula-3, while array bounds used a combination of static and runtime checks
 ([SOSP 1995, §3.1](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
 Language-enforced sharing inside one address space is therefore also a precedent;
 it is distinct from deriving fixed field authority for original Linux C functions.
+WIT automatically derived writable object sets **per instruction** from
+interprocedural points-to analysis of unmodified C/C++. It enforced colors at
+runtime for unsafe writes and elided checks for statically safe writes. Its
+implemented analysis was field-insensitive; write checks did not detect
+overwriting another field inside the same object
+([IEEE S&P 2008, §§1, 3, 6](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
+Automatic fine-grained writable-set inference and static check elimination are
+therefore also precedents; complete static field enforcement on Linux is the
+proposed advance.
 Mondrix enforced word-granularity permissions between Linux modules
 with modeled MMP hardware checking every access
 ([SOSP 2005, §§1–2](https://www.cs.utexas.edu/~witchel/pubs/witchel05sosp-mondrix.pdf)).
@@ -522,6 +531,9 @@ does not establish that the source has semantically minimal privilege.
 Field authority alone does not establish tenant/object isolation: restricting
 field names does not determine which tenant's correctly typed object may be
 supplied. Object authority and valid call arguments are separate obligations.
+Report the precision of authority discovery: a whole-object or whole-type
+permission inferred because aliases remain unresolved is weaker than an exact
+field contract. Reject unsupported authority rather than silently broadening it.
 
 **Benefit.** Restrict memory corruption's reach without a check on each write.
 “Near-zero overhead” is a hypothesis about incremental authority enforcement,
@@ -532,6 +544,11 @@ The PCC packet filters had **no runtime checking overhead**, with **1–3 ms
 one-time proof validation** on DEC Alpha
 ([OSDI 1996, abstract](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
 Those costs concern hand-written filters, not automatic Linux componentization.
+WIT's Windows/Phoenix evaluation reported **10% mean / 25% maximum runtime
+overhead** on nine SPEC CPU2000 programs, and **4% / 13%** on nine Olden programs
+([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
+These application instrumentation costs are not kernel measurements or a
+matched estimate of eBPFOS's incremental field-authority cost.
 Mondrix's full-system simulations reported **3.3–14.8% extra modeled cycles**
 in Table 5 and **1.1–10.2% less free kernel memory** in Table 7; stricter network
 buffer permission revocation increased the web-server cost to **19.1%**
@@ -561,6 +578,11 @@ in `2a76506e`, admit `bprm_stack_limits` and `vm_stat_account` in private caller
 contexts. They establish source writes within known writable objects; their
 source-field reports do not enforce a narrower fixed field authority on shared
 objects. They therefore do not yet meet this capability's demonstration.
+The subsequent [array/buffer-write pilots](../idioms/kernel-writes.md), through
+`97749915`, also cover the compiled ChaCha closures with original copies/scrubs
+and source write footprints. Their known private destination extents establish
+caller-context admission, not shared-object per-field authority or rejection
+of an otherwise in-bounds unauthorized field write.
 The [BTF write census](../../experiments/m2-busybox-set/PARTITION.md), committed
 in `c81104ad`, maps **15,866/65,590** recognized IR write sites to declared
 members; **738 members** have writers in multiple source groups. Those are
