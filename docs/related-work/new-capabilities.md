@@ -209,6 +209,11 @@ clean empty buffers and wake writers before returning bytes
 Preserve this committed prefix at restart, including work beyond byte delivery.
 Lazy conversion requires exactly-once alias handling and resources compatible with
 non-sleepable/infallible access; untouched objects retain conversion code.
+Cornucopia Reloaded quarantines freed addresses and explicitly handles kernel-hoarded
+user pointers/saved registers
+([ASPLOS 2024, §§2.2, 4.4](https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/202404asplos-cornucopia-reloaded.pdf)).
+eBPFOS likewise needs complete escaped-alias and storage-reuse reasoning; frame
+drain alone does not retire data references.
 The proposed pipe revision replaces `wait` with `rd_wait`/`wr_wait`, uses exclusive
 reader/writer waits, and changes pipe, splice and coredump accessors; poll registration
 selects queues by file mode ([Linux patch, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
@@ -522,6 +527,14 @@ LXFI enforced annotated object/call capabilities. Its e1000 driver wrote **5 of
 51 `sk_buff` fields** but received whole-object write rights; narrower APIs were
 recommended. Annotation mistakes preserved the mistaken policy
 ([SOSP 2011, §§2.2, 6](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf));
+CheriSH uses compiler-created CHERI subobject bounds and hardware enforcement;
+`container_of` needs opt-outs retaining enclosing bounds. Subobject protection is
+therefore established, but those bounds do not infer each original function's field
+authority ([Cambridge technical report 949, 2020, §§5.3–5.4](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-949.pdf)).
+Cornucopia Reloaded adds heap use-after-reallocation protection through quarantine,
+capability-load barriers and revocation. That is a lifetime mechanism, not a static
+per-function write policy
+([ASPLOS 2024, §§2–4](https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/202404asplos-cornucopia-reloaded.pdf)).
 KSplit derived shared-field interfaces with manual ambiguity handling
 ([OSDI 2022](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)).
 HAKC enforces annotated clique/compartment policies with runtime PAC/MTE checks
@@ -547,6 +560,10 @@ Static BPF calls carry caller argument register states, so a call boundary alone
 not narrow field authority ([Linux 6.12 verifier source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/verifier.c)).
 Separate direct-store authority from permitted delegation through exports;
 neither establishes instance isolation or permitted-value correctness.
+Prove lifetime validity separately: matching a field offset and type after storage
+reuse cannot establish that a pointer still refers to its original live object.
+Subobject narrowing must also preserve legal parent recovery without granting every
+function direct write access to every enclosing field.
 
 **Benefit.** Restrict writes without dynamic permission tests; near-zero incremental
 cost is unmeasured. WIT's nine SPEC CPU2000 cases cost **10% mean/25% maximum** on
@@ -559,6 +576,18 @@ LXFI's Linux 2.6.36 single-core e1000 TCP tests kept throughput near stock while
 CPU utilization rose **13→48% TX / 29→64% RX** on a 3.2 GHz i3-550/6 GB
 over switched Gigabit Ethernet
 ([SOSP 2011, §§7–8.4, Figure 12](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
+CheriSH's `container_of` compatibility required opt-out annotations in **22
+CheriBSD kernel files**, with not all drivers compiled/tested, plus **six userspace
+files**. These are source adaptations, not automatically preserved function rights
+([Cambridge technical report 949, 2020, §5.4.1.1](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-949.pdf)).
+Cornucopia Reloaded's gRPC 1.48.1 tests reduced mean stop-the-world time
+**8.7→0.3 ms** versus reimplemented Cornucopia, while throughput fell **12.82%**
+and p99.9 latency remained **9.6×** the no-revocation baseline. Tests used four-core
+2.5 GHz Morello, a pure-capability binary/snmalloc baseline, a hybrid CheriBSD kernel
+and 30-second asynchronous plaintext client/server runs
+([ASPLOS 2024, §§2.1.1, 5, 5.3](https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/202404asplos-cornucopia-reloaded.pdf)).
+Short revocation pauses do not establish low end-to-end cost; this hardware-assisted
+heap mechanism predicts no eBPFOS field-policy overhead.
 BULKHEAD's native page-granular PKS isolation averaged **2.44% Phoronix overhead** on
 Linux 6.1/i7-12700H: 160 modules, **18.46 compartments traversed per benchmark on average**
 ([NDSS 2025, §VII-B](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
@@ -582,6 +611,11 @@ original type and whole-object bounds valid.
 If stock admission accepts the mutant, report failed field confinement even if
 the compiler refuses the corresponding source. Exercise aliases, bulk stores,
 subprograms and inlining/regrouping. OOB/read-only-object rejection is insufficient.
+Repeat the forbidden store through a field-derived pointer and legal parent recovery;
+holding an enclosing pointer must not widen the function's fixed authority. Add
+separate stale-reference controls after free/reuse and migration; diagnose lifetime
+and field-policy failures independently. Neither successful current-object bounds
+checks nor code retirement establishes temporal safety.
 A valid typed call from A to B must retain B's own store authority without granting
 A direct-store rights; measure broader delegation claims separately. Include
 legal-but-wrong values. Report instructions/cycles/memory/admission and unsaturated
