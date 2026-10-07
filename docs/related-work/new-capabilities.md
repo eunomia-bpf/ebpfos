@@ -537,6 +537,12 @@ Cordis formalizes revertible effects/dependencies with inverse/commutativity obl
 The proposed delta is **automatically discovered version-lifetime rebinding/removal of
 persistent Linux effects after successful calls**, integrated with function/type epochs.
 Resource-pair inference, compensation records and automatic reclamation are established.
+Linux also already supplies terminal timer shutdown and reversible work-item
+disable counts. Safe asynchronous cancellation itself is not the novelty; the
+claim needs discovered version ownership and preserved obligations across abort,
+handoff and retirement
+([Linux 6.12 workqueue API](https://docs.kernel.org/6.12/core-api/workqueue.html),
+[timer source](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c)).
 
 **Needs.** Complete registrations, code/payload references, inverses/handoffs and
 dependency-aware producer shutdown/drain. Preserve app resources/owed work without
@@ -559,6 +565,24 @@ cancellation needs additional producer discipline
 ([Linux 6.12 source, 2024: timers](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c),
 [workqueues](https://github.com/torvalds/linux/blob/v6.12/kernel/workqueue.c)).
 Break producer cycles; terminal teardown differs from reversible replacement/abort.
+In particular, `timer_shutdown_sync()` clears the callback and ignores subsequent
+rearm attempts; Linux's timer/work-cycle teardown orders shutdown before destroying
+the queue, assuming later cleanup no longer needs that timer. Synchronous deletion/
+shutdown also requires a legal context and no locks preventing callback completion
+([Linux 6.12 timer shutdown contract](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c)).
+An abort needs an explicit restoration/handoff relation for canceled deadlines and
+work, including events arriving while producers are stopped; an acquisition/release
+pair alone does not supply it. Work disabling increments a count even when its
+return is false, which reports absence of pending work rather than failure to disable.
+Enabling decrements that count and does not restore a canceled request
+([Linux 6.12 work-item source](https://github.com/torvalds/linux/blob/v6.12/kernel/workqueue.c)).
+Linux documents that queueing only for events received while disabled needs separate
+event tracking; unconditional enable-and-queue instead schedules work whenever the
+count reaches zero
+([Linux 6.12 workqueue API](https://docs.kernel.org/6.12/core-api/workqueue.html)).
+Therefore record semantic obligations and the actual state transition, not a generic
+truthy-return acquisition rule. Completing a callback's registration lifetime does
+not establish completion of the request it represented.
 Bind callback code/payload together. Linux tracepoint transitions synchronize
 single and multiple probes, keeping callback code and data consistent
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/tracepoint.c)).
@@ -577,6 +601,9 @@ AutoRR's publisher abstract reports tolerating **40 detected bugs in 12 Linux
 drivers** ([JSS 2018](https://www.sciencedirect.com/science/article/pii/S0164121217301073)).
 Detection/reclamation counts establish neither exhaustive discovery nor retirement
 cost; no eBPFOS ledger estimate follows.
+The timer/work API contracts give no automatic inverse, deadline-preservation rate
+or completion-latency bound. Charge event/deadline tracking, restored or handed-off
+work and preparation failures when evaluating the proposed generic teardown capability.
 The BPF/RCU sources establish existing lifetime mechanisms, without a teardown
 latency bound. Report entry pause, producer shutdown, reader drain, callback
 drain and final reclamation separately; resource-detach return time alone does
@@ -603,6 +630,15 @@ exercise each admitted RCU flavor/domain. Confirm that the version remains live
 until all relevant readers and callbacks finish, while unrelated owners' work
 survives. Repeat replacement/removal cycles and check retained resources reach
 the baseline. Measure pause, deferred drain and retained memory against native cleanup.
+For that expanded closure, abort with initially idle, pending and executing work;
+also start with an independently disabled item, then apply/remove the update's own
+disable contribution. Deliver a new event and let a deadline pass during preparation.
+Check owed request/completion counts, disable depth, callback/payload binding and
+deadline semantics after abort or handoff; successful draining with lost work is a
+failure. Compare the inferred protocol with explicit native shutdown/restore code,
+reporting manually supplied semantic relations and unsupported cycles separately.
+Any timer/work demonstration expands the admitted subsystem closure; attaching a
+harness-owned cycle to a pipe does not establish inferred Linux version ownership.
 Without substantive version effects, this belongs within the update protocol.
 
 ## 4. Static least write privilege per function
