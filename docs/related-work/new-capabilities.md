@@ -732,7 +732,13 @@ not universal type relocation or measured security effectiveness.
 **Prior work and delta.** Nooks/shadow drivers isolated Linux extensions and
 reconstructed class-specific state ([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.pdf),
 [OSDI 2004](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
+Microreboot required important state in surviving stores and no direct pointers
+across application-component boundaries; non-idempotent retries needed rollback
+or compensation
+([OSDI 2004, §2](https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/candea/candea_html/index.html)).
 Akeso added Linux-core request rollback with compiler logging/dependency tracking
+but excluded device interaction and did not guarantee user-state consistency;
+some rolled-back syscalls that had already returned required killing the process
 ([ASPLOS 2009, §§3, 5–7](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
 Membrane restarted Linux ext2/ext3/VFAT with preserved sessions through checkpoint,
 replay and stack unwinding; transient fail-stop faults were favored, wild writes
@@ -753,12 +759,22 @@ lock/reference repair beyond static admission. Valid writes may violate abstract
 invariants; a ledger cannot undo consumed data or committed I/O. Recovery follows
 shared-state dependencies, not component names. Keep recovery code outside the
 failed set. Surviving references prevent reclaiming an allocating component's
-whole heap. A failed call that cannot finish cannot simply drain; per-call
+whole heap. Unchanged Linux's shared typed objects do not provide Microreboot's
+separation of restartable logic from surviving state; identify which fields and
+operations can be reconstructed before choosing a restart unit.
+A failed call that cannot finish cannot simply drain; per-call
 continuations/proxies would extend the present direct-call contract. Same-version
 restart does not cure deterministic bugs. Bounded steps do not prove total
 progress or bounded lock/RCU lifetimes across re-entries.
 
 **Benefit.** Limit disruption when state/dependencies permit reconstruction.
+Microreboot's stateless session EJBs recovered in **411–601 ms**, versus
+**19,083 ms** for JVM/JBoss restart (ten trials per component, 500 concurrent
+clients); these are application-server results
+([OSDI 2004, Table 3](https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/candea/candea_html/index.html)).
+Akeso reported fault-free benchmark runtime **1.08–5.6×**
+over its SVA-ported Linux 2.4.22 baseline; the Postmark case was **178 → 1,004 s**
+([ASPLOS 2009, §6.3, Table 4](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
 Membrane's controlled recovery costs were **8.6 ms** with empty tracked state,
 **22.0 ms** with 800 sessions and **25.2 ms** with 100,000 log records. Its VFAT
 sequential writes took **18.5 → 20.2 s (9.2%, calculated)** in the failure-free
@@ -774,7 +790,9 @@ errors handled and actual post-failure reconstruction. For the last, inject a
 specified transient fault leaving permitted pipe state inconsistent; detect and
 restore the service invariant while another pipe runs. Keep valid shared-object
 references across failure, and include a second consumer that already acted on
-the affected write. Report the dependent recovery set, lock/reference balance,
+the affected write. A pipe read that returned bytes before the fault must not
+silently deliver them again on retry; check byte identities/order as well as
+service resumption. Report the dependent recovery set, lock/reference balance,
 descriptor continuity, lost/duplicated bytes and unsupported failures. Compare
 same-version restart with corrected replacement for a deterministic bug. Measure
 failure-free recovery-support overhead separately from outage/replay. Discarded
