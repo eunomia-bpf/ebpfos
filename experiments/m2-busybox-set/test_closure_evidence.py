@@ -103,6 +103,20 @@ class Evidence(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'raw BTF'):
             source_btf_matches({'saved.btf':'wrong','elf':'elfhash'},manifest)
 
+    def test_fixture_modes_do_not_masquerade_as_source_function_indices(self):
+        summary={**SUMMARY,'functions':['root','leaf'],'compiled':2,'admitted':2,'running':2,
+                 'fixture_case_groups':['lifecycle']}
+        result=join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,LOG,summary)[0]
+        self.assertEqual(result['admitted_source_functions'],['leaf','root'])
+        self.assertEqual(result['paired_cases_per_fixture_group'],{'lifecycle':2})
+        self.assertNotIn('paired_cases_per_function_index',result)
+        for groups in [[],['mode','mode'],['mode',None],['mode','missing'],'mode']:
+            with self.assertRaises(ValueError):
+                join(SOURCE,FINAL,{'entry':['entry','root','leaf']},LOG,LOG,
+                     {**summary,'fixture_case_groups':groups})
+        with self.assertRaisesRegex(ValueError,'absent'):
+            join(SOURCE,FINAL,{'entry':['entry','root']},LOG,LOG,summary)
+
     def test_full_poststate_keeps_high_bits_and_requires_every_case(self):
         log=LOG+'STATE 0 0 8000000000000001 ffffffffffffffff\nSTATE 0 1 0000000000000003 0000000000000000\n'
         summary={**SUMMARY,'state_rows':2,'state_words_per_row':2,'state_differences':0}

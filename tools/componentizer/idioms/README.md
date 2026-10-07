@@ -139,6 +139,23 @@ audit control. `--canonical-load-archive` consumes completed compressed
 admission logs, and `--merge-existing` retains separate program results
 without inferring a caller from independently admitted callees.
 
+One linked fixture may exercise several source exports in each input mode.
+An explicit `fixture_case_groups` list then names its consecutive input indices;
+the report records cases per fixture group, never cases per source-function
+index. Original closure coverage, same-program reachability, actual verified
+source bodies and complete paired logs remain required. Neither a group label
+nor an admitted fixture without its source bodies contributes a function.
+
+`experiments/m2-busybox-set/collect-write-evidence.py` collects a recorded
+write-contract pilot. It checks the final object/IR/header against the producer's
+recorded hashes, rebuilds the recorded C++ analysis, re-extracts original IR and
+replays the saved-BTF declaration/write analysis. Source bitcode, normalized
+closure bitcode, declarations and write records must reproduce byte-for-byte.
+Read-only C++ produces the source/final graphs; Python only orchestrates and
+reports. `load-closure.py` then loads the exact object in canonical four-vCPU
+KVM before the evidence join. No native implementation is linked into that
+verified source closure; its differential oracle runs separately.
+
 For a recorded pilot whose source ELF was replaced, the evidence join can use
 `--source-btf-recheck DIR`. The archived C++ extractor is rebuilt and replayed
 on the saved matching IR/raw BTF; selected source bitcode, graph and fixture

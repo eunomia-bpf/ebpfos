@@ -77,7 +77,11 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inl
     native,bpf=cases(native_log),cases(bpf_log)
     if len(native)!=summary['cases'] or native!=bpf:
         raise ValueError('missing/different paired KVM cases')
-    if {function for function,_ in native}!=set(range(len(tested))):
+    groups=summary.get('fixture_case_groups')
+    if groups is not None and (not isinstance(groups,list) or not groups or
+            any(not isinstance(g,str) or not g for g in groups) or len(set(groups))!=len(groups)):
+        raise ValueError('invalid fixture case groups')
+    if {function for function,_ in native}!=set(range(len(groups) if groups is not None else len(tested))):
         raise ValueError('paired inputs omit a measured root')
     native_states,bpf_states=cases(native_log,'STATE',16),cases(bpf_log,'STATE',16)
     if native_states or bpf_states or summary.get('state_rows'):
@@ -110,9 +114,17 @@ def join(source_graph,final_graph,verified_bodies,native_log,bpf_log,summary,inl
             'scope':summary.get('scope','Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.'),
             'paired_cases':len(native),
             'tested_source_functions':tested,
-            'paired_cases_per_function_index':{str(index):sum(function==index for function,_ in native)
-                                               for index in range(len(tested))},
             'differences':0})
+        if groups is None:
+            accepted[-1]['paired_cases_per_function_index']={str(index):sum(function==index for function,_ in native)
+                                                             for index in range(len(tested))}
+        else:
+            # A linked fixture can call several source exports in one case.
+            # Keep its input modes distinct from the source-function census;
+            # same-program reachability and actual BTF bodies remain required.
+            accepted[-1]['fixture_case_groups']=groups
+            accepted[-1]['paired_cases_per_fixture_group']={group:sum(index==i for index,_ in native)
+                                                            for i,group in enumerate(groups)}
         if native_states:
             accepted[-1].update({'state_rows':len(native_states),'state_words_per_row':width,
                                  'state_differences':0})

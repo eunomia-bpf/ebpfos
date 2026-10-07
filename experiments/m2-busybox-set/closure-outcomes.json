@@ -530,6 +530,58 @@
         "evidence": "results/u-null-writes-closures-20261007.tar.gz:final-artifact/",
         "canonical_load_separate": true
       }
+    },
+    {
+      "compiled_source_functions": [
+        "__bpf_dynptr_is_rdonly",
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_null",
+        "bpf_dynptr_set_rdonly"
+      ],
+      "admitted_source_functions": [
+        "__bpf_dynptr_is_rdonly",
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_null",
+        "bpf_dynptr_set_rdonly"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__bpf_dynptr_is_rdonly",
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_null",
+        "bpf_dynptr_set_rdonly",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private pointer-argument borrowing; ownership/shared publication/destruction unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly",
+        "__bpf_dynptr_is_rdonly",
+        "bpf_dynptr_set_null"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "writable",
+        "readonly"
+      ],
+      "paired_cases_per_fixture_group": {
+        "writable": 512,
+        "readonly": 512
+      },
+      "source_evidence": "results/m2-borrow-write-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-borrow-write-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-borrow-writes-closures-20261007.tar.gz:final-artifact/",
+        "canonical_load_separate": true
+      }
     }
   ]
 }
