@@ -114,7 +114,11 @@ int main(int argc, char **argv) {
         } else {
           function.setLinkage(function.getName() == root.getName()
               ? GlobalValue::ExternalLinkage : GlobalValue::InternalLinkage);
-          function.setSection(".text");
+          // An existing entry section is part of the root's program type.
+          // In particular, a compiled eBPF test driver must remain a syscall
+          // program when its source closure is extracted.
+          function.setSection(function.getName() == root.getName() && root.hasSection()
+              ? root.getSection() : StringRef(".text"));
         }
       }
       for (StringRef name : {"llvm.used", "llvm.compiler.used"})
