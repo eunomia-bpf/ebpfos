@@ -103,7 +103,7 @@ every function or diagnostic.
 | 4 | Per-process implementation versions and private layouts | 3 | 3 | 9 | DynAMOS/K42 precedents; private access and coherent dispatch |
 | 5 | Static least write privilege for each function | 4 | 2 | 8 | Stock field-policy precedent; general representation unresolved |
 | 6 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
-| 7 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
+| 7 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Fixed function rights; actual rebuild/drain closure |
 | 8 | Instrumented implementation variants on demand | 1 | 5 | 5 | Split Kernel/PartiSan precedents; context and diagnostic history |
 | 9 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; strong native PGO/BOLT baseline and break-even |
 | 10 | Architecture-portable kernel components | 2 | 2 | 4 | LLVA/CO-RE precedents; target ABI, ordering and KOperations |
@@ -631,21 +631,35 @@ a one-target direct-call result does not establish multi-version routing cost.
 
 ## 7. Live component regrouping without changing authority (added)
 
-**Prior work and delta.** Knit flattened configured components
-([OSDI 2000](https://www.usenix.org/legacy/events/osdi2000/full_papers/reid/reid_html/));
-Click generated combined elements/direct calls
-([ASPLOS 2002](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)) and
-hot-swapped configurations with explicit state-transfer support; failed initialization
-left the old router running ([ACM TOCS 2000, §2.6](https://pdos.csail.mit.edu/papers/click:tocs00/paper.pdf)).
-The proposed delta is **live regrouping of unchanged-Linux functions with fixed
-function/type authority and retirement**, not live graph reconfiguration itself.
+**Prior work and delta.** Knit merged configured C components for compiler inlining;
+Clack configurations were resolved at link time, with dynamic linking future work
+([OSDI 2000, §§5.2, 6, 8](https://www.usenix.org/legacy/events/osdi2000/full_papers/reid/reid_html/)).
+Click generated direct-call element classes, but its combination-element optimization
+used programmer-written elements and replacement patterns
+([ASPLOS 2002, §§6.1–6.2](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
+Click also hot-swapped configurations; state transfer required explicit element support
+and matching names, while failed initialization left the old router running
+([ACM TOCS 2000, §2.6](https://pdos.csail.mit.edu/papers/click:tocs00/paper.pdf)).
+The proposed delta is **generic live regrouping of unchanged-Linux functions while
+preserving individual authority, state and retirement contracts**. Component flattening,
+direct-call specialization and live graph reconfiguration already have precedents.
 
 **Needs.** Standard LLVM rebuild/linking and coordinated publication of direct callers
 and inlined/duplicated owners. Preserve each original function's rights rather than
-assigning the group's union. Rebind effects to semantic owners after merge/split.
-Smaller named groups need not yield smaller replacement closures.
+assigning the group's union; the unresolved stock field-policy representation in §4
+also constrains this claim. Rebind effects to original semantic owners after merge/split,
+without replaying initialization or duplicating registrations. Preserve retained objects,
+callback payloads and typed dispatch targets. Smaller groups need not yield smaller
+replacement closures: a layout change still covers every accessor and containing layout.
 
-**Benefit.** Recover hot-edge inlining or reduce update scope. Click's combined-element,
+**Benefit.** Recover hot-edge inlining or reduce a code update's actual rebuild/drain scope.
+Cross-component calls are already bound direct calls in the design; regrouping cannot
+claim savings from removing a per-call lookup that is absent. Knit flattening cut Clack
+router-graph cost **2,411→1,574 cycles (35%)** on 200 MHz Pentium Pro/64 MB/OSKit;
+manual 24-to-2 component rewriting alone reached **1,897 cycles**, measured from graph
+entry to exit rather than end-to-end networking
+([OSDI 2000, §6, Table 1](https://www.usenix.org/legacy/events/osdi2000/full_papers/reid/reid_html/)).
+Click's combined-element,
 fast-classifier and devirtualization passes together cut forwarding cost
 **1,657→1,101 ns (34%)**, excluding device costs, on 700 MHz Pentium III/Linux 2.2.16/
 64-byte UDP; overlapping improvements cannot be added
@@ -653,10 +667,16 @@ fast-classifier and devirtualization passes together cut forwarding cost
 This is not a regrouping-only gain.
 
 **Demonstration.** Merge/split admitted pipes under retained data/waits, then replace
-a shared/inlined helper in each partition. Check authority rejection, every affected
-body's update/drain and abort preserving bytes/notifications. Compare matched native
-LTO/fixed partition/live regrouping; report actual call edges, source functions/JIT
-bodies, cycles, text overlap and rebuilt/admitted closure size, not nominal group count.
+a shared/inlined helper in each partition. Keep source, layouts and algorithms fixed
+to isolate grouping. Require admitted legal export calls before/after, and rejection of
+a direct store outside the original caller's rights even when its writer joins the group.
+Check every affected body's update/drain and abort preserving bytes/notifications;
+count registrations and retained targets through repeated merge/split. Compare matched
+native LTO, fixed split, fixed merged and live-regrouped closures. Report cycles, code
+size, actual call edges/inlining, rebuilt/admitted/drained bodies and total preparation/
+retirement cost. Include admission failure that leaves the old eBPF grouping usable.
+Separate code-only updates from layout updates; nominal group count proves neither
+a smaller safety unit nor a smaller update closure.
 
 ## 8. Instrumented variants of any function on demand
 
