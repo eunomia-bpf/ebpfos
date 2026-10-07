@@ -281,14 +281,23 @@ Synthetix used guarded invariants ([SOSP 1995](https://faculty.cc.gatech.edu/~ca
 Tempo partially evaluated OS code ([ACM TOCS 19(2), 2001](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
 Linux TCP/IP already supported live application-constant specialization with manual
 invariant handling ([LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
+That prototype rejected certain `setsockopt` changes and used an application-supplied
+send-size invariant. Applications requested/invoked specialized calls through a token
+interface; unchanged application calls and normally valid option changes are stronger
+requirements ([LCN 2004, §§II.B, III](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
 L4Ka::Pistachio automated profile-guided field reordering in a source-to-source
 kernel build, including symbolic-offset assembly; fixed-layout types were excluded
 ([MIKES 2007, §§I, III](https://os.itec.kit.edu/729.php)).
 PacketMill reordered FastClick metadata and repaired accesses; field removal was
 proposed, not implemented in that pass
 ([ASPLOS 2021, §3.2.2](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
-Morpheus specialized and reverified native-hosted eBPF IR with map-write invalidation
-([ASPLOS 2022](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+Morpheus specialized and reverified native-hosted eBPF IR, including table layout,
+size and lookup-algorithm selection. Control-plane changes use a program-entry guard;
+mutable maps use lookup-site guards, with downstream constant propagation/dead-code
+elimination suppressed because those guards do not protect the resulting changes
+([ASPLOS 2022, §§4.3.4, 4.3.6, 5.1](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+Runtime data-structure specialization itself is therefore also a precedent; the
+proposed extension covers live Linux objects and every affected source-type accessor.
 Xkernel tunes unchanged native Linux constants over dependent-work spans
 ([OSDI 2026, §§3–4](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
 Unikraft already composes application-specific OS images from selected libraries/APIs
@@ -308,9 +317,14 @@ persistent layout/accessor evolution and retirement**, rather than constants alo
 **Needs.** Generic LLVM partial evaluation, elimination, fusion and relayout passes;
 semantic validation, justified invariants and invalidation. Valid option/input changes
 must invalidate specialization rather than become unsupported. Guards preserve
-semantics; they do not substitute for static safety. All users of a shared type change
-together. Removing a field requires proving it unnecessary for every permitted future
-operation or reconstructing its state before changing invariants; invalidation cannot
+semantics; they do not substitute for static safety. A semantic fallback selects
+another admitted compiled variant. A profile is not an invariant, and a guard check
+does not freeze mutable shared state: preserve source synchronization and cover every
+mutator/alias that can invalidate the assumption, including other applications.
+Revalidate unguarded dependencies before publication if they change during preparation.
+All users of a shared type change together. Removing a field requires proving it
+unnecessary for every permitted future operation or reconstructing its state before
+changing invariants; invalidation cannot
 recover discarded information. Preserve authority provenance, faults/partial progress,
 ordering and required copies. Fusion alone removes neither syscalls nor user copies.
 Layout selection needs object alignment and CPU read/write-sharing profiles, not
@@ -358,6 +372,12 @@ syscall interface constant. Report allocated bytes/cache traffic, not just struc
 measure another application's cost under the shared layout. Exercise a cold operation
 needing a removed field. Charge compilation/admission/migration/invalidation over app
 lifetime and sweep phase lengths; report negative net gains.
+Delay specialization preparation while a second holder changes a pipe's capacity or
+options through admitted exports. Require unguarded candidates with invalidated
+assumptions to be discarded or rebuilt before publication; verify ordinary operations
+against the native oracle. Include
+rapidly alternating phases and report rejected work and generic-execution time;
+phase-change overhead belongs in the net benefit, even when each fixed variant is faster.
 For relayout, compare same-CPU and cross-CPU producer/consumer placement, competing
 pipes and warm/cold working sets. Report cache-line transfers and actual allocated
 memory; padding that improves throughput can increase footprint. Use fixed native
