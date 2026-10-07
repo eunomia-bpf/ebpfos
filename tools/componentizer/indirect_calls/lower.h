@@ -301,10 +301,13 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     for(auto &s:analysis.sites) {
       auto *old=dyn_cast<CallInst>(s.call);bool field=s.fields.size()==1 && selected.count(*s.fields.begin());
       if(!s.closed || !old || old->hasOperandBundles() || old->isMustTailCall() || s.call->getFunctionType()->isVarArg() || !scalarABI(*s.call) ||
-         (!field && !scalarFlow(s.call->getCalledOperand())) || (s.values.targets.size()>1 && s.call->arg_size()>=5)) {
+         (s.values.targets.size()>1 && ((!field && !scalarFlow(s.call->getCalledOperand())) || s.call->arg_size()>=5))) {
         ++blocked;continue;
       }
       auto *md=description(a,s.prototype,field ? analysis.name(*s.fields.begin()) : "value-flow",s.values.targets,true);
+      // A singleton needs no selector or rewritten storage representation.
+      // Keep producing loads/calls (including atomic/volatile effects) intact.
+      // Discovery has already checked the complete set and both prototypes.
       if(s.values.targets.size()==1) {old->setCalledFunction(*s.values.targets.begin());old->setMetadata("ebpfos.binding",md);}
       else {
         IRBuilder<> builder(old);Value *selector=nullptr;

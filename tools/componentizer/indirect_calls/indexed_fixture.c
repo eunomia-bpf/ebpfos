@@ -1,4 +1,4 @@
-/* An unresolved record index must not be mistaken for field zero. */
+/* A record index selects an instance; the following member stays second. */
 struct methods { long (*first)(long); long (*second)(long); };
 long first_target(long x) { return x+1; }
 long second_target(long x) { return x+2; }

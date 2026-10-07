@@ -68,6 +68,9 @@ None creates a false closed set.
 
 `ebpfos-indirect-lower` lowers closed, compatible calls to a direct target
 for a singleton, or an LLVM switch whose cases call every target directly.
+Singleton calls preserve the original storage representation and its readers.
+A typed GEP through a record array retains the following constant member;
+variable byte or scalar offsets remain unresolved.
 The source arguments, return value, calling convention and call attributes
 are preserved. Dispatch helpers have real debug/BTF parameters; they are
 ordinary compiled subprograms whose entire target closure needs stock

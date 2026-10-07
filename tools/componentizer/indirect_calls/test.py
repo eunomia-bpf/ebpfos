@@ -78,8 +78,9 @@ def main():
     object_prototype=discover('object_copy_prototype_fixture')
     assert all(not r['closed'] and 'btf_prototype_mismatch' in r['unknown'] for r in object_prototype['fields'])
     indexed=discover('indexed_fixture')
-    assert indexed['calls'] and not indexed['calls'][0]['closed']
-    assert not indexed['calls'][0]['fields']
+    assert indexed['calls'] and indexed['calls'][0]['closed']
+    assert indexed['calls'][0]['fields'][0]['name']=='struct methods.second'
+    assert {r['function'] for r in indexed['calls'][0]['targets']}=={'second_target'}
     opened = discover('open_fixture')
     assert not opened['calls'][0]['closed'] and 'parameter_flow' in opened['calls'][0]['unknown']
     erased = discover('clobber_fixture')
@@ -191,13 +192,22 @@ def main():
             assert all(not members[n]['declaration'] for n in bodies)
         assert graph(out/'clobber_fixture-lowered.bc')['caller']['indirect_sites'] == 1
         assert graph(out/'integer_fixture-lowered.bc')['caller']['indirect_sites'] == 1
-        assert graph(out/'escape_fixture-lowered.bc')['caller']['indirect_sites'] == 1
+        singleton = graph(out/'escape_fixture-lowered.bc')
+        assert not singleton['caller']['indirect_sites']
+        assert singleton['caller']['callees'] == ['target']
+        # The field remains a code address for its separate integer observer;
+        # selecting the only possible callee requires no storage rewrite.
+        entry = json.loads((out/'escape_fixture-bindings.json').read_text())['fields'][0]
+        assert entry['closed'] and not entry['encoded']
+        assert 'observe_address' in entry['readers']
         assert graph(out/'opaque_fixture-lowered.bc')['caller']['indirect_sites'] == 1
         assert graph(out/'indirect_effect_fixture-lowered.bc')['caller']['indirect_sites'] == 1
         assert graph(out/'masked_fixture-lowered.bc')['ops_caller']['indirect_sites'] == 1
         assert graph(out/'partial_fixture-lowered.bc')['ops_caller']['indirect_sites']==1
         assert graph(out/'copy_open_fixture-lowered.bc')['caller']['indirect_sites']==1
-        assert graph(out/'indexed_fixture-lowered.bc')['caller']['indirect_sites']==1
+        indexed_graph=graph(out/'indexed_fixture-lowered.bc')
+        assert not indexed_graph['caller']['indirect_sites']
+        assert indexed_graph['caller']['callees']==['second_target']
         object_graph=graph(out/'object_copy_fixture-lowered.bc')
         assert not object_graph['caller']['indirect_sites']
         assert 'add' in object_graph['caller']['callees'] and 'xor_value' not in object_graph['caller']['callees']
@@ -207,7 +217,7 @@ def main():
         assert not graph(out/'argument_fixture-lowered.bc')['invoke']['indirect_sites']
         assert graph(out/'argument_taken_fixture-lowered.bc')['invoke']['indirect_sites']==1
         assert graph(out/'argument_escape_fixture-lowered.bc')['invoke']['indirect_sites']==1
-    print('Direct dispatch/singleton; both target closures; erased writes/address observation left unresolved: pass')
+    print('Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass')
 
 
 if __name__ == '__main__':

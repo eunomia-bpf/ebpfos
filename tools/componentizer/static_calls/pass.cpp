@@ -202,6 +202,32 @@ struct Analysis {
       APInt localOffset(m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
       if(gep->accumulateConstantOffset(m.getDataLayout(),localOffset)) {
         id=storageType(gep->getSourceElementType());offset=localOffset.getSExtValue();
+      } else {
+        // A record/record-array index chooses an instance, not a member.
+        // Walk the typed GEP so a later constant member keeps its own
+        // nominal field. Never treat a variable byte/scalar index as zero.
+        Type *type=gep->getSourceElementType();id=storageType(type);offset=0;
+        if(!isa<StructType>(type) && !isa<ArrayType>(type))return {0,0};
+        bool first=true;
+        for(auto &index:gep->indices()) {
+          if(first){first=false;continue;}
+          if(auto *record=dyn_cast<StructType>(type)) {
+            auto *member=dyn_cast<ConstantInt>(index);
+            if(!member || member->getValue().getActiveBits()>32 ||
+               member->getZExtValue()>=record->getNumElements())return {0,0};
+            unsigned number=member->getZExtValue();
+            auto bytes=m.getDataLayout().getStructLayout(record)->getElementOffset(number);
+            if(bytes>uint64_t(INT64_MAX-offset))return {0,0};
+            offset+=bytes;type=record->getElementType(number);
+          } else if(auto *array=dyn_cast<ArrayType>(type)) {
+            type=array->getElementType();
+            // Only aggregate instance selection can forget an index. Scalar
+            // indexing could cross fields and has no such nominal identity.
+            if(!isa<StructType>(type) && !isa<ArrayType>(type))return {0,0};
+            id=0;offset=0;
+          } else return {0,0};
+          if(auto child=storageType(type)){id=child;offset=0;}
+        }
       }
     }
     return id && atOffset(id,offset) ? leafField(id,offset) : Field{0,0};
