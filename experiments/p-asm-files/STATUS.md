@@ -1,5 +1,83 @@
 # File assembly compilation
 
+**Latest batch: `sha256_ni_transform` passes stock admission and separate
+native/eBPF KVM differential tests.** The 761-byte body comes from the
+image-matching `lib/crypto/x86/sha256-ni-asm.S` object, with its observed C ABI
+`void (ptr, ptr, i64)`. LLVM MC rebuilds the control flow and emits ordinary
+scalar LLVM IR from the decoded instructions. Its local read-only table is
+retained with the ELF section alignment. No replacement body is linked.
+
+Compiler commit `9c0baeab` adds opcode rules for `SHA256MSG1rr`,
+`SHA256MSG2rr`, `SHA256RNDS2rr`, `PALIGNRrri`, `PUNPCKHQDQrr` and `PADDDrm`.
+Operands are read before overlapping register writes; arithmetic wraps at
+32 bits, integer flags and legacy upper vector lanes are preserved. Aligned
+loads are checked after register SSA construction, before attaching proved
+alignment metadata. Pointer-state recovery also handles constant-expression
+addresses of globals. The rules and their instruction definitions are in
+[assembly-sha256.md](../../docs/idioms/assembly-sha256.md).
+
+Compiler commit `dbb44386` expresses exact invariant loop counts proved by
+LLVM ScalarEvolution as scalar induction. The assembly's pointer-end loop
+has exact backedge count `((64*nblocks - 64) /u 64)`, including the original
+modular arithmetic. The lowering preserves this expression and every body
+execution; it introduces no assumed block count or execution cap. Its proof
+requirements and exclusions are in
+[exact-loop-counts.md](../../docs/idioms/exact-loop-counts.md).
+LLVM's source-order instruction scheduler keeps spills within the unchanged
+BPF stack limit. Pilot commit: `6e9da1d6`.
+
+Raw success: `results/p-asm-sha-ni-exact-20261007/`. **All 1,024 separate
+original native/eBPF pairs match**, with one or two 64-byte input blocks,
+state offsets 8–15, the complete 128-byte state/guard buffer and unchanged
+128-byte source. Independent SHA-256 compression review agrees on all cases;
+the review itself matches twelve complete `hashlib` hashes with standard
+padding. Separate LLVM-native KVM diagnostics also match all 1,024 cases.
+The original assembly oracle uses the unchanged object. Zero-block calls,
+larger buffers and original kernel caller/FPU contexts remain unmeasured.
+
+Canonical stock admission uses the original Linux 7.1.8 `#10` four-CPU KVM
+guest and LLVM 18.1.3 BPF v3: **12,770 instructions processed at the unchanged
+1,000,000 limit**, max/total/peak states 4/9/9, 19,487 JIT bytes and two
+retained subprograms, including `sha256_ni_transform`. Separate eBPF execution
+uses Linux `7.1.8-00269-gb809cfaaf37b-dirty #63`, four CPUs, with 19,495 JIT
+bytes. These are private fixture contexts, not admissions of the original
+kernel callers.
+
+Retained negative controls are `p-asm-sha-ni-initial-20261007` (missing
+opcode), `p-asm-sha-ni-pointer-20261007` (default scheduler exceeds the
+512-byte stack limit), and `p-asm-sha-ni-source-20261007` (stock verifier
+follows the pointer-end test into a third block and rejects offset 256/256).
+They have no qualified differential summary. Host diagnostics pass for 267
+assembled opcode fixtures and 1,376 native/lifted input pairs, all 256
+PALIGNR immediates, register aliases, flag consumers and alignment failures;
+the twelve existing lifter diagnostics pass. Pointer/global walks and 1,024
+exact-count buffer comparisons also pass as bounded compiler diagnostics.
+
+The C++ source graph was re-emitted with eleven added assembly definitions.
+Both measurements use the committed M2 ledger and analysis at
+`8898ef42adafa6c53b2328ff3255e7adbeff6054`; concurrent lane changes are excluded
+from this **lane-local original-graph comparison**:
+
+| First structural barrier | Previous ten definitions/admissions | With SHA-NI |
+| --- | ---: | ---: |
+| No root IR body | 487 | 486 |
+| Closure reaches unavailable body | 13,762 | 13,761 |
+| Closure reaches unresolved indirect call | 1,271 | 1,271 |
+| Closed direct graph, unverified | 5,850 | 5,851 |
+| Confirmed closure-complete | 92 | **93** |
+
+The headline is **93/21,462 (0.4333%)**. One additional existing caller,
+`sha256_blocks_ni`, leaves the unavailable-body barrier and reaches **closed
+direct graph, unverified**. Its next recorded requirements are source writes
+and unknown native effects; its actual context still needs compilation and
+admission. Only the tested assembly root receives new closure-complete
+credit. The six cumulative caller transitions include the previous three
+Blake2s wrappers, `fixup_bad_iret` and `folio_copy`. Raw commands, graph,
+same-ledger comparisons, incremental report, original object, compiler/runner
+binaries and guest logs are retained with the success run. The shared M2
+report is not overwritten. `__SCT__*` remains lane SC's runtime bindings;
+fault recovery, hardware entry and task-switch obligations remain below.
+
 **Latest batch: `memcpy_orig` now passes stock admission and separate
 native/eBPF KVM differential tests alongside `memset_orig`.** The complete
 MC-decoded bodies remain ordinary compiled subprograms. Generic C++ LLVM

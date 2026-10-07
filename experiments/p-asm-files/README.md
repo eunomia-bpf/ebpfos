@@ -234,6 +234,33 @@ The success run retains original native/eBPF differential output and canonical
 stock admission. It qualifies this bounded private fixture; original kernel
 callers and larger lengths have separate compilation/context obligations.
 
+The SHA-NI batch uses the same whole-function lifter and pipeline:
+
+```sh
+python3 tools/componentizer/plan/test_asm_sha256.py
+python3 tools/componentizer/idioms/test_exact_loop_counts.py
+python3 experiments/p-asm-files/test_sha256_review.py
+python3 experiments/p-asm-files/run-weights.py --pilot sha256 \
+  --scheduler source --pointer-state --diagnose-native-lift \
+  --lifter .build/p-asm-sha-ni/lift \
+  --object .build/u-endstate-kernel/lib/crypto/x86/sha256-ni-asm.o \
+  --canonical /workspaces/canonical/20261006-2d3e88d9f \
+  --test-image .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage \
+  --build .build/p-asm-sha-ni-exact \
+  --results results/p-asm-sha-ni-exact-20261007
+```
+
+SHA instruction opcodes lower to scalar lanes; no compression implementation
+replaces the source body. `--scheduler source` selects LLVM's source-order
+schedule to reduce spills. The runner applies `ebpfos-exact-loop-counts`
+after pointer recovery, expressing only exact counts proved by
+ScalarEvolution. The [opcode rules](../../docs/idioms/assembly-sha256.md) and
+[loop proof](../../docs/idioms/exact-loop-counts.md) describe their limits.
+The completed batch retains 1,024 separate native/eBPF pairs, full private
+state guards and input bytes, independent numerical review and original
+canonical stock admission. Counts are one or two blocks; zero blocks and
+original kernel caller contexts remain unmeasured.
+
 `--pilot blake --blake-symbol blake2s_compress_avx512` selects the other original
 ELF body. It uses the same private state/input fixtures and independent test
 review. The runner preserves native diagnostics even when BPF code generation

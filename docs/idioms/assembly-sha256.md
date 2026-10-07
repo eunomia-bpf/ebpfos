@@ -62,3 +62,12 @@ with standard initialization and padding, including empty and multi-block
 messages. It is never linked into the compiled program. Whole-body fixtures
 use one or two full blocks and retain the complete state/guard and input
 buffers; zero blocks and original kernel caller contexts remain unmeasured.
+
+The completed private fixture is
+`results/p-asm-sha-ni-exact-20261007/`: stock Linux 7.1.8 `#10` admission,
+12,770 instructions processed at the unchanged 1,000,000 limit, and 1,024
+separate original native/eBPF KVM comparisons with zero differences. The
+generic [exact-loop-count rule](exact-loop-counts.md) exposes the original
+pointer loop's proved iteration count to the verifier. Full state guards and
+source bytes agree with the independent review. Original kernel callers and
+their execution contexts are separate obligations.
