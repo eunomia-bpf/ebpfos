@@ -106,7 +106,7 @@ every function or diagnostic.
 | 7 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
 | 8 | Instrumented implementation variants on demand | 1 | 5 | 5 | Split Kernel/PartiSan precedents; context and diagnostic history |
 | 9 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; strong native PGO/BOLT baseline and break-even |
-| 10 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
+| 10 | Architecture-portable kernel components | 2 | 2 | 4 | LLVA/CO-RE precedents; target ABI, ordering and KOperations |
 | 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | SafeDrive/Akeso/Membrane precedents; recovery beyond admission/retirement |
 | 12 | Replace switching/admission machinery while applications run (added) | 3 | 1 | 3 | Independent handoff; correctness of the safety machinery |
 | 13 | Live kernel data-layout diversification (added) | 1 | 2 | 2 | SALADS precedent; generic relayout, fixed ABIs and a residual threat model |
@@ -884,10 +884,18 @@ returns do not establish reconstruction. Until recovery works, claim prevention/
 
 ## 12. Architecture-portable kernel components
 
-**Prior work and delta.** LLVA-OS manually replaced Linux assembly with a virtual ISA
-([WIOSCA 2006](https://llvm.org/pubs/2006-06-18-WIOSCA-LLVAOS.pdf));
+**Prior work and delta.** LLVA-OS manually ported Linux 2.4.22 to a virtual ISA;
+its LLVM-built kernel booted on x86, rather than demonstrating multiple ISAs
+([WIOSCA 2006, §§IV–V](https://llvm.org/pubs/2006-06-18-WIOSCA-LLVAOS.pdf));
 SVA ported Linux with static/dynamic checks
 ([SOSP 2007](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
+BPF CO-RE already adapts precompiled programs to target-kernel layouts using BTF;
+incompatible types/semantics can require explicit program alternatives
+([Andrii Nakryiko, BPF project article, 2020](https://facebookmicrosites.github.io/bpf/blog/2020/02/19/bpf-portability-and-co-re.html)).
+It patches instruction offsets/immediates at load time
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/bpf/llvm_reloc.html)).
+Thus layout-aware program adaptation is prior capability; the documented mechanism
+does not migrate live kernel objects or establish their abstract-state equivalence.
 ARK ran unchanged Linux suspend/resume across ARMv7-A/M using DBT/native cold fallback
 ([USENIX ATC 2019](https://www.usenix.org/system/files/atc19-guo_0.pdf)).
 hXDP compiled unmodified XDP programs to FPGA-specific VLIW operations/maps/helpers,
@@ -896,11 +904,14 @@ LineFS offloaded a purpose-built distributed filesystem's replication, indexing 
 consistency stages ([SOSP 2021](https://www.cs.utexas.edu/~witchel/pubs/kim21sosp-linefs.pdf));
 Wave offloaded existing userspace resource managers through a host–SmartNIC API
 ([ASPLOS 2025](https://www.cs.columbia.edu/~kkaffes/papers/wave-asplos25.pdf)).
-The proposed delta is **automatic unchanged-Linux lowering, stock admission and stateful
-replacement contracts**, not virtual-ISA or cross-ISA execution itself.
+The proposed delta is **automatic unchanged-Linux lowering and stock admission of
+complete closures, with stateful replacement contracts**. Virtual-ISA execution and
+load-time layout adaptation alone do not justify a novelty claim.
 
-**Needs.** Target JIT/context/ISA support, compatible representation/constants or
-recompilation, memory ordering and assembly/KOperation proofs. RFC 9669 requires only
+**Needs.** Target JIT/context/ISA support, compatible ABI/representation/constants or
+recompilation, memory ordering and assembly/KOperation proofs. CO-RE is a comparison,
+not a product route: [the design](../design.md) excludes post-codegen BPF rewriting.
+RFC 9669 requires only
 `base32`; other groups including atomics are optional and encoding is endian-dependent
 ([IETF RFC 9669, 2024](https://www.rfc-editor.org/rfc/rfc9669.html)).
 Equal BTF does not establish page-size assumptions or ordering. Arm64's JIT selects
@@ -929,18 +940,19 @@ Wave reported **1.1–7.4% degradation** against the same on-host userspace soft
 ([ASPLOS 2025](https://www.cs.columbia.edu/~kkaffes/papers/wave-asplos25.pdf)).
 These are redesigned DFS/resource-manager offloads, not compiled Linux-function results.
 
-**Demonstration.** Run/switch the same pipe-source closure in real x86-64 and arm64 KVM
-against each target's native oracle. Separate source reuse, target rebuilding and
-byte-identical object reuse. Vary page configurations and SMP producer/consumer placement;
-retain data/blocked calls and inspect synchronization. Report target work, admission/JIT
-cost and native ratios. Stress is not an ordering proof; cross-build/emulation is
-diagnostic. Two kernels do not demonstrate live cross-ISA migration or whole-kernel
-portability. Later offload measurements must include host crossings/state synchronization.
-Retain in-flight requests and effect-owned callbacks through a handoff; distinguish
-source reuse, steady-state offload and actual live placement changes. Compare equivalent
-native offload protocols, including fsync/permission semantics where relevant, and
-count late responses, duplicate work and failed preparation. A host-only pipe switch
-or two independent ISA runs do not establish device handoff.
+**Demonstration.** Run/switch the same complete pipe-source closure in real x86-64 and
+arm64 KVM against each target's native oracle. Separate unchanged-source reuse,
+target recompilation and identical instruction-byte reuse; loading alone is not execution
+evidence. Account for target layout, page-size constants, instruction features and
+KOperations before reusing bytes; report incompatibilities rather than silently adapting
+them. Vary page configurations and SMP placement; retain data/blocked calls and inspect
+synchronization. Report target-specific compiler work, admission/JIT cost and native
+ratios. Stress is not an ordering proof; cross-build/emulation is diagnostic.
+Independent ISA runs do not demonstrate live cross-ISA migration or whole-kernel
+portability. Later device handoff must retain outstanding requests/effect-owned callbacks,
+count late responses, duplicate work and failed preparation, and include host crossings/
+state synchronization. Compare equivalent native offload protocols, including fsync and
+permissions where relevant; a host-only pipe switch does not establish device handoff.
 
 ## 13. Replace the switching and admission machinery itself (added)
 
