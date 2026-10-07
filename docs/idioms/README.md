@@ -30,7 +30,7 @@ subsets separately from open stock-verifier representations.
 
 | Idiom | Design written | Completed closure pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
-| Scalar/array/buffer writes to private bounded storage | Yes | [U's scoped body list](../../experiments/u-imports/STATUS.md), including two inlined queue diagnostics | 66 | 66 |
+| Scalar/array/buffer writes to private bounded storage | Yes | [U's scoped body list](../../experiments/u-imports/STATUS.md), including two inlined queue diagnostics | 68 | 68 |
 | Private reference-counter protocol (no lifetime transfer) | Yes, scoped numeric subset | `__file_ref_put`, `__file_ref_put_badval`, `refcount_dec_if_one`, `refcount_warn_saturate`, `refcount_inc.3570` | 5 | 5 |
 | Locks/IRQ-saving/mutexes | Draft, producer/context mapping unresolved | None | 0 | 0 |
 | Allocation/free and ownership transfer | Draft, owned producer/slots unresolved | None | 0 | 0 |
@@ -60,6 +60,12 @@ constructs one- and two-byte headers; original consumers peek, truncate reads
 and skip whole records. All seven closure bodies pass stock admission and
 match 1,024 separate four-vCPU KVM pairs. This remains a private borrowed-buffer
 protocol; it adds no allocation, lock or lifetime-reference coverage.
+The [linear FIFO output pilot](../../experiments/u-imports/KFIFO-LINEAR-CLOSURES.md)
+links two more original exports into that same source-created record protocol.
+Both optional tail-pointer paths, masked physical offsets and unmasked record
+cursors pass stock admission and match 1,024 separate KVM pairs. Empty record
+tails remain untouched. This adds two private write bodies and no general
+contiguous-view, ownership or synchronization contract.
 
 ## Common pointer contract
 

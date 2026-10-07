@@ -25,6 +25,8 @@ def main():
                         help='add a fresh stock load of the exact object in this canonical image')
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
+    parser.add_argument('--libbpf',type=Path,
+                        help='static libbpf for BTF tools and the stock loader (default: saved canonical library)')
     parser.add_argument('--guest-memory', default='2048')
     parser.add_argument('--coupled-bounds', action='store_true',
                         help='pilot the guarded distance/index exit normalization')
@@ -44,7 +46,7 @@ def main():
                         help='compile the driver with the source x86 ABI, then inline local aggregate calls')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','refinc','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader','timespecarith','population','maskedwrites','keyerasure','kfifo','kfiforecords'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','refinc','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader','timespecarith','population','maskedwrites','keyerasure','kfifo','kfiforecords','kfifolinear'), default='fields')
     args = parser.parse_args()
     if args.private_scalar_plugin and not args.private_scalar_ranges:
         parser.error('--private-scalar-plugin requires --private-scalar-ranges')
@@ -59,8 +61,9 @@ def main():
     population = args.pilot=='population'
     maskedwrites = args.pilot=='maskedwrites'
     keyerasure = args.pilot=='keyerasure'
-    kfifo = args.pilot in ('kfifo','kfiforecords')
-    kfifo_records = args.pilot=='kfiforecords'
+    kfifo = args.pilot in ('kfifo','kfiforecords','kfifolinear')
+    kfifo_records = args.pilot in ('kfiforecords','kfifolinear')
+    kfifo_linear = args.pilot=='kfifolinear'
     hchacha = args.pilot == 'hchacha'
     counters = args.pilot in ('counters','refcount32','refinc')
     refinc = args.pilot == 'refinc'
@@ -160,6 +163,8 @@ def main():
             functions=('__kfifo_init','__kfifo_in_r','__kfifo_out_r','__kfifo_out_peek_r',
                        '__kfifo_len_r','__kfifo_skip_r','kfifo_out_copy_r')
             driver=HERE/'kfifo_record_closure_driver.c'
+            if kfifo_linear:
+                functions+=('__kfifo_out_linear','__kfifo_out_linear_r')
     if rtc:
         functions=('rtc_time64_to_tm','rtc_tm_to_time64','rtc_valid_tm')
         types=('rtc_time',)
@@ -213,7 +218,7 @@ def main():
     def flags(*args):
         return subprocess.check_output(['llvm-config-18', *args], text=True).split()
 
-    library = source / 'libbpf-current-cc0b.a'
+    library = args.libbpf.resolve() if args.libbpf else source / 'libbpf-current-cc0b.a'
     includes = ['-I', ROOT / 'kernel/tools/lib', '-I', ROOT / 'kernel/tools/include']
     command('build-contract', ['clang++-18', '-O2', *flags('--cxxflags'), '-std=c++17',
         *includes, ROOT / 'tools/componentizer/idioms/write_contract.cpp',
@@ -478,6 +483,8 @@ def main():
     driver_flags=['-DWRITE_BYTE_READ_DRIVER'] if kfifo else ['-DWRITE_VMA_DRIVER'] if population or maskedwrites or keyerasure else ['-DWRITE_LOAD_TICK_DRIVER'] if timespecarith else ['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload or timespecarith else []
     if kfifo:
         driver_flags.append('-DKFIFO_BACKING_BYTES='+str(args.kfifo_backing_bytes))
+    if kfifo_linear:
+        driver_flags.append('-DKFIFO_LINEAR')
     command('driver', ['clang-18', '-target', 'x86_64-linux-gnu' if args.source_abi_driver else 'bpf',
         *(['-mno-sse','-mno-sse2','-mno-mmx','-fno-vectorize','-fno-slp-vectorize'] if args.source_abi_driver else []),
         '-O2', '-g', '-fshort-wchar', *driver_flags,
@@ -535,7 +542,7 @@ def main():
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
     command('loader', ['cc', '-O2', '-static',
-        *(['-DWRITE_BYTE_READ_DRIVER'] if kfifo else ['-DWRITE_VMA_DRIVER'] if population or maskedwrites or keyerasure else ['-DWRITE_LOAD_TICK_DRIVER'] if timespecarith else ['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload or timespecarith else []),
+        *(['-DWRITE_VALUE_WORDS=72'] if kfifo_linear else ['-DWRITE_BYTE_READ_DRIVER'] if kfifo else ['-DWRITE_VMA_DRIVER'] if population or maskedwrites or keyerasure else ['-DWRITE_LOAD_TICK_DRIVER'] if timespecarith else ['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload or timespecarith else []),
         *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])

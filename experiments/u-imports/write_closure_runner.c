@@ -8,7 +8,9 @@
 #include <string.h>
 struct request { unsigned int function,seed; };
 struct answer { int result; unsigned int untouched;
-#ifdef WRITE_BYTE_READ_DRIVER
+#ifdef WRITE_VALUE_WORDS
+  unsigned long values[WRITE_VALUE_WORDS];
+#elif defined(WRITE_BYTE_READ_DRIVER)
   unsigned long values[48];
 #elif defined(WRITE_BUFFER_DRIVER)
   unsigned int state[16]; unsigned char output[64];
@@ -95,7 +97,9 @@ int main(int argc, char **argv) {
       unsigned int key=0; struct answer answer;
       if (bpf_map_lookup_elem(bpf_map__fd(answer_map),&key,&answer)) return 1;
       printf("CASE %u %u %d %u",function,seed,answer.result,answer.untouched);
-#ifdef WRITE_BYTE_READ_DRIVER
+#ifdef WRITE_VALUE_WORDS
+      for (unsigned int i=0;i<WRITE_VALUE_WORDS;++i) printf(" %lu",answer.values[i]);
+#elif defined(WRITE_BYTE_READ_DRIVER)
       for (unsigned int i=0;i<48;++i) printf(" %lu",answer.values[i]);
 #elif defined(WRITE_BUFFER_DRIVER)
       for (unsigned int i=0;i<16;++i) printf(" %u",answer.state[i]);

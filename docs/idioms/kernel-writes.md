@@ -1,5 +1,38 @@
 # Kernel field and global writes
 
+## Linear FIFO tail outputs: pilot design
+
+Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports
+with the existing complete record constructor/producer/consumer closure.
+Both write one caller-owned four-byte tail cell when it is supplied. The
+ordinary export reports a masked physical offset, including on an empty
+queue; the record export returns early on an empty queue without touching
+the tail and otherwise reports the **unmasked** cursor plus header size.
+Preserve those distinctions and the source's optional-pointer branches.
+
+The existing C++ write analysis declares the source unsigned-integer buffer
+write at offset zero and width four. It establishes neither a new allocation
+nor ownership. The verified caller supplies the actual live stack cell;
+static source subprograms are checked in that context. The descriptor and
+borrowed backing storage come from the original constructor, with the
+existing complete producer and consumers maintaining the record protocol.
+No source body, loop, barrier or signature is replaced. L1 needs no new
+primitive for this private context. Generic source BTF, ordinary linking and
+the existing compiler passes supply the representation.
+
+Exercise both optional-pointer branches before consumption, after peek and
+after draining, comparing every tail, result, guard and the unchanged
+descriptor/backing observations in separate four-vCPU native/BPF guests.
+The ordinary export is deliberately applied to the underlying encoded byte
+queue; its extent includes record headers. The record export's result alone
+does not grant a contiguous physical view of that length: payload may wrap.
+Do not turn this into permission to dereference an unmasked physical offset.
+The test does not claim shared publication, DMA, allocation/free, locking,
+arbitrary sizes or cross-component pointer lifetime.
+
+Admission and execution results are recorded in
+[`KFIFO-LINEAR-CLOSURES.md`](../../experiments/u-imports/KFIFO-LINEAR-CLOSURES.md).
+
 Status: sixty-six scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
