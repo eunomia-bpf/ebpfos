@@ -10,6 +10,7 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Transforms/Utils/Local.h"
 #include "llvm/BinaryFormat/Dwarf.h"
+#include "private_tag_facts.h"
 using namespace llvm;
 
 struct PointerLowBits : PassInfoMixin<PointerLowBits> {
@@ -148,6 +149,12 @@ struct PointerLowBits : PassInfoMixin<PointerLowBits> {
         body.SetCurrentDebugLocation(DILocation::get(context, 1, 0, scope));
         helper->getArg(0)->setName("byte_offset");
         body.CreateRet(helper->getArg(0));
+        auto *parameter = debug.createParameterVariable(scope, "byte_offset", 1,
+            file, 1, offsetType, true);
+        scope->replaceRetainedNodes(debug.getOrCreateArray({parameter}));
+        debug.insertDbgValueIntrinsic(helper->getArg(0), parameter,
+            debug.createExpression(), DILocation::get(context, 1, 0, scope),
+            &*helper->getEntryBlock().getFirstInsertionPt());
         debug.finalize();
       }
       IRBuilder<> builder(gep);
@@ -165,11 +172,20 @@ struct PointerLowBits : PassInfoMixin<PointerLowBits> {
     return recovered || encoded || outlined ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
+struct PrivateTagFacts : PassInfoMixin<PrivateTagFacts> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    return ebpfos::transferPrivateTagFacts(module) ? PreservedAnalyses::none()
+                                                : PreservedAnalyses::all();
+  }
+};
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "pointer-low-bits", LLVM_VERSION_STRING,
     [](PassBuilder &builder) {
       builder.registerPipelineParsingCallback([](StringRef name,
           ModulePassManager &manager, ArrayRef<PassBuilder::PipelineElement>) {
+        if (name == "ebpfos-private-tag-facts") {
+          manager.addPass(PrivateTagFacts()); return true;
+        }
         if (name != "ebpfos-pointer-low-bits") return false;
         manager.addPass(PointerLowBits()); return true;
       });

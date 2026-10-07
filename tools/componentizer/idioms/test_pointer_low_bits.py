@@ -28,7 +28,7 @@ def main():
 
     flags = subprocess.check_output(["llvm-config-18", "--cxxflags"], text=True).split()
     links = subprocess.check_output(["llvm-config-18", "--ldflags", "--system-libs",
-                                     "--libs", "core", "passes", "analysis"], text=True).split()
+                                     "--libs", "core", "passes", "analysis", "transformutils"], text=True).split()
     command("unit-build-plugin", ["clang++-18", "-O2", "-shared", "-fPIC", *flags,
         "-std=c++17", ROOT / "tools/componentizer/idioms/pointer_low_bits.cpp", *links,
         "-Wl,-z,defs", "-o", build / "pointer_low_bits.so"])

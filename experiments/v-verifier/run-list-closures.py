@@ -73,6 +73,8 @@ def main():
                         help="Preserve named source members for BTF body accounting")
     parser.add_argument("--pointer-low-bits", action="store_true",
                         help="Pilot the C++ alignment/offset tag recovery pass")
+    parser.add_argument("--private-tag-facts", action="store_true",
+                        help="Pilot scalar tag facts across proven private read-only calls")
     parser.add_argument("--image", type=Path,
                         help="KVM test bed with CONFIG_NET and syscall test_run")
     args = parser.parse_args()
@@ -166,16 +168,22 @@ def main():
     command("describe-final-abi", ["opt-18", "-load-pass-plugin", build / "abi_debug.so",
         "-passes=ebpfos-abi-debug,verify", build / "optimized.bc",
         "-o", build / "final.bc"])
-    if args.pointer_low_bits:
+    if args.pointer_low_bits or args.private_tag_facts:
         command("build-pointer-low-bits", ["clang++-18", "-O2", "-shared", "-fPIC",
             *llvm_flags("--cxxflags"), "-std=c++17",
             ROOT / "tools/componentizer/idioms/pointer_low_bits.cpp",
-            *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "analysis"),
+            *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "analysis", "transformutils"),
             "-Wl,-z,defs", "-o", build / "pointer_low_bits.so"])
+    if args.pointer_low_bits:
         shutil.copy2(build / "final.bc", build / "before-pointer-low-bits.bc")
         command("recover-pointer-low-bits", ["opt-18", "-load-pass-plugin",
             build / "pointer_low_bits.so", "-passes=ebpfos-pointer-low-bits,dce,verify",
             build / "before-pointer-low-bits.bc", "-o", build / "final.bc"])
+    if args.private_tag_facts:
+        shutil.copy2(build / "final.bc", build / "before-private-tag-facts.bc")
+        command("transfer-private-tag-facts", ["opt-18", "-load-pass-plugin",
+            build / "pointer_low_bits.so", "-passes=ebpfos-private-tag-facts,dce,verify",
+            build / "before-private-tag-facts.bc", "-o", build / "final.bc"])
     command("audit-final-closure", [build / "closure-tool", "--input", build / "final.bc",
         "--root", entry, "--out", build / "audit.bc", "--graph",
         run / "final-closure.tsv"])
@@ -203,11 +211,15 @@ def main():
     shutil.copy2(ROOT / "tools/componentizer/plan/mc_bit_update.h", run / "mc_bit_update.h")
     for name in ("abi_debug_pass.cpp", "debug_linkage.h"):
         shutil.copy2(ROOT / "tools/componentizer" / name, run / name)
-    if args.pointer_low_bits:
-        for name in ("pointer_low_bits.so", "before-pointer-low-bits.bc"):
+    if args.pointer_low_bits or args.private_tag_facts:
+        for name in ("pointer_low_bits.so",):
             shutil.copy2(build / name, run / name)
-        shutil.copy2(ROOT / "tools/componentizer/idioms/pointer_low_bits.cpp",
-                     run / "pointer_low_bits.cpp")
+        for name in ("pointer_low_bits.cpp", "private_tag_facts.h"):
+            shutil.copy2(ROOT / "tools/componentizer/idioms" / name, run / name)
+    if args.pointer_low_bits:
+        shutil.copy2(build / "before-pointer-low-bits.bc", run / "before-pointer-low-bits.bc")
+    if args.private_tag_facts:
+        shutil.copy2(build / "before-private-tag-facts.bc", run / "before-private-tag-facts.bc")
     command("compiler", ["clang-18", "--version"])
     command("source-revision", ["git", "rev-parse", "HEAD"])
     identities = {}

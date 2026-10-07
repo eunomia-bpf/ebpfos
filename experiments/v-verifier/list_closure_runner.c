@@ -18,11 +18,14 @@ int main(int argc, char **argv) {
     cases[0] = strtoul(argv[2], NULL, 10);
     cases[1] = strtoul(argv[3], NULL, 10);
   }
-  LIBBPF_OPTS(bpf_object_open_opts, options,
-    .kernel_log_buf = log_buffer, .kernel_log_size = sizeof(log_buffer),
-    .kernel_log_level = 1);
+  // Keep the BTF loader's own diagnostic buffer: sharing it with program
+  // loading overwrites the BTF failure before it can be reported.
+  LIBBPF_OPTS(bpf_object_open_opts, options, .kernel_log_level = 1);
   struct bpf_object *object = bpf_object__open_file("/closure.o", &options);
   if (!object || libbpf_get_error(object)) return 1;
+  struct bpf_program *program;
+  bpf_object__for_each_program(program, object)
+    bpf_program__set_log_buf(program, log_buffer, sizeof(log_buffer));
   int status = bpf_object__load(object);
   FILE *log = fopen("/verifier.log", "w");
   if (log) { fputs(log_buffer, log); fclose(log); }
@@ -30,12 +33,20 @@ int main(int argc, char **argv) {
   // megabytes of verifier state directly can exhaust the guest deadline.
   printf("VERIFIER_SAVED bytes=%zu\n", strlen(log_buffer));
   if (status) { printf("CLOSURE_REJECT status=%d errno=%d\n", status, errno); return 1; }
-  struct bpf_program *program = bpf_object__find_program_by_name(object, entry);
+  program = bpf_object__find_program_by_name(object, entry);
   if (!program) return 1;
   int fd = bpf_program__fd(program);
   struct bpf_prog_info info = {};
   unsigned int size = sizeof(info);
   if (bpf_obj_get_info_by_fd(fd, &info, &size)) return 1;
+  // libbpf can discard rejected optional BTF and still load the bytecode.
+  // That observed failure cannot count as a typed source-closure proof.
+  if (!info.btf_id || !info.nr_func_info) {
+    fprintf(stderr, "CLOSURE_MISSING_BTF btf_id=%u function_records=%u\n",
+            info.btf_id, info.nr_func_info);
+    bpf_object__close(object);
+    return 1;
+  }
   printf("CLOSURE_ADMITTED jited_len=%u subprograms=%u\n",
     info.jited_prog_len, info.nr_jited_func_lens);
   for (unsigned int function = 0; function < 2; ++function)

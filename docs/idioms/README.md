@@ -115,11 +115,15 @@ running, 16,384 paired cases, zero differences**. These two configured-image
 functions are outside the BusyBox trace and add zero traced coverage.
 There are now three unsigned bitfield-read pilots; updates, pointer unions
 and other extraction forms remain open.
-Per-CPU, RCU, user-copy and
-tagged-pointer designs have no completed end-state closure pilots yet.
-The [tagged mapping reader experiment](../../experiments/v-verifier/TYPE-CLOSURE-TAGS.md)
-compiles two actual source leaves and runs their native oracle, but stock
-admission rejects the loaded pointer's mask: **0 admitted / 0 running**.
-Its local alignment/offset prototype does not supply missing storage/call
-producer facts. It adds no BusyBox-traced coverage.
-Historical substitution results do not fill that gap.
+The [tagged mapping reader closure test](../../experiments/v-verifier/TYPE-CLOSURE-TAGS.md)
+adds `folio_anon_vma` and `folio_mapping`: **2 admitted / 2 running,
+64 paired cases, zero differences**. A C++ pass carries proven scalar tags
+through private read-only calls while preserving actual encoded fields and
+pointer capabilities. Unknown aliases, shared publication and general
+decoding authority remain open. These configured-image leaves add zero
+BusyBox-traced coverage. Per-CPU, RCU and user-copy designs still have no
+completed end-state closure pilots. Across V's type pilots there are
+**11 distinct configured-image roots, seven BusyBox-traced roots and
+22,336 paired cases**. The tagged pair is recorded separately pending M2's
+identity join after the shared source ELF/BTF changed; canonical headline
+coverage remains unchanged. These scoped closures do not establish an eBPF boot.

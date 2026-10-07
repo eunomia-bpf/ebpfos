@@ -51,7 +51,8 @@ references, locks and iteration. Prefer smaller real closures if these
 obligations are not covered; do not cut dependencies. Construct pointer,
 ID, value and sentinel cases through actual exports; compare outcomes and
 state with a separate native oracle. Keep actual source discriminators.
-No complete tagged closure has passed.
+Two private aligned-producer reader closures have passed; shared publication
+and general decoding authority remain open.
 [Status](../../experiments/v-verifier/STATUS.md).
 
 ## Aligned producer subset and the remaining boundary
@@ -85,20 +86,49 @@ The compiler-native form for a locally established aligned producer is:
    pointer kind and actual allocation bounds are unchanged. This is a
    compiler form, not an L1 decoder or runtime admission check.
 
-`pointer_low_bits.cpp` implements this narrow local subset. It uses existing
-LLVM alignment and known scalar bits, not record names or guessed BTF trust.
-Unknown bases, unsupported masks and loads whose producer relation is lost
-remain unchanged. The six negative compiler controls exercise that limit.
-Host differential tests are compiler diagnostics, not closure admission.
-The current [real-reader experiment](../../experiments/v-verifier/TYPE-CLOSURE-TAGS.md)
-records the stock failures and the measured boundary.
+`pointer_low_bits.cpp` implements this local subset. The optional
+`ebpfos-private-tag-facts` pass adds a scalar low-bit argument to private
+read-only leaves when all of these obligations hold:
 
-A load of an encoded pointer across a source field or call boundary must
-still retain the producer relation, tag SSA, nullable alternative and
-lifetime. An alignment annotation on the containing folio cannot establish
-those facts for `folio.mapping`. Generic recovery needs alias/reaching-store
-analysis and a private-call contract or an equivalent verified owner
-representation, preserving the real encoded word and atomic snapshots.
-Changing a callee's BTF type or introducing an arbitrary cast is unsound.
-The local producer form does not prove shared tagged storage, publication,
-reference acquisition, reclamation or generally decoded pointer exports.
+- The exact loaded pointer field is a constant offset from a source argument;
+  all masks use the same proper low-bit mask and ordinary nonvolatile,
+  nonatomic load.
+- Every direct caller supplies an uncaptured stack object. Every predecessor
+  path reaches the same definite pointer store without a possible intervening
+  overlapping write. Alias uncertainty, divergent stores and cycles reject
+  recovery.
+- The stored value has a scalar tag expression from an actually aligned
+  producer, an integral encoded word, or select/acyclic-PHI alternatives
+  whose tag expressions are all known. GEP index width, signed extension
+  and scaling are preserved.
+- The callee cannot mutate the field or call unknown code. Public entries,
+  address-taken functions, unknown callers, musttail calls, operand bundles
+  and functions already using all five BPF argument registers are excluded.
+
+For this subset, the loaded word equals the proven reaching store; hence
+its masked bits equal the extra scalar argument at every supported call.
+The source field's encoded bytes and actual pointer remain unchanged. Only
+its scalar discriminator projection uses the extra argument. The callee's
+original pointer return types, parameters and private visibility remain in
+BTF; the additional argument has its real unsigned 64-bit type. Whole
+caller/callee admission follows every compiled body. No L1 operation or
+runtime validation grants pointer trust.
+
+The [reader closure test](../../experiments/v-verifier/TYPE-CLOSURE-TAGS.md)
+executes `folio_anon_vma` and `folio_mapping`: **2 admitted / 2 running,
+64 paired cases, zero differences** in separate four-vCPU KVM guests. Their
+source masks are recovered across the actual field and direct call; the
+file reader also requires following the reaching store across slab-test
+branches. The exact object passes fresh canonical-image stock admission. M2's identity
+join remains pending because the shared source ELF/BTF changed; a fresh dump
+from pinned raw BTF confirms identical selected layouts and source bitcode. These
+configured-image leaves are outside the BusyBox trace. Compiler diagnostics
+add 254 host cases / 762 scalar results and twelve unsupported controls;
+they are separate from the real KVM proof.
+
+Both passes remain opt-in pilots. An alignment annotation on the containing
+folio cannot prove the pointee's alignment or lifetime. This proof covers
+private nonescaping storage and complete known callers. It does not cover
+shared tagged words, concurrent or atomic publication, reference acquisition,
+reclamation, unknown loaded producers or standalone public decoded-pointer
+exports. Recovering a scalar tag is not recovering pointer authority.

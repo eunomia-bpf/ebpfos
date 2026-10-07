@@ -1,5 +1,52 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: typed tagged-mapping closures (2026-10-07)
+
+`folio_anon_vma` and `folio_mapping` now pass as a complete typed closure:
+**2 admitted / 2 running, 64 paired cases, zero differences**, with all six
+compiled bodies retained in BTF. Both native and eBPF executions use separate
+four-vCPU KVM guests. Exact-object canonical stock admission succeeds. M2's evidence join is
+**pending**: the shared `vmlinux` hash differs from its pin (expected
+`c422a0f6…`, actual `ebbb08d1…`), and its BTF also changed. IR/image/config
+still match. A fresh libbpf dump from pinned raw BTF yields identical selected
+types and source bitcode. The checker/pin remain unchanged; see the
+[report](TYPE-CLOSURE-TAGS.md). The two roots are recorded separately under
+`pending_identity_joins`; **M2's canonical metric is unchanged**.
+
+An opt-in generic C++ LLVM pass carries proven scalar tags across private
+read-only calls and actual source fields. It requires a nonescaping private
+object, the same reaching pointer store on every CFG path, no uncertain
+alias/write, and known tag expressions for every caller. The pointer word,
+field layout, source pointer operations and lifetime remain unchanged.
+Public/unknown callers and shared/atomic publication are unsupported. Host
+diagnostics cover 254 cases / 762 scalar results and twelve excluded readers;
+the existing local-offset suite still passes 63 cases / 567 results.
+
+The first cross-call candidate ran without retained BTF because libbpf
+silently discarded an invalid helper prototype. It is **not counted** as a
+typed proof. Raw BTF diagnostics identify the unnamed scalar-index parameter;
+its C++ IR generation and the new tag parameter now retain real debug
+names/types. The final executable sections match that control byte for byte.
+The runner rejects missing BTF records and preserves separate BTF/program
+logs. Stock checker and limits are unchanged; broad rollout stays stopped.
+
+| Type idiom | Design written | Completed configured-image closure pilots | Admitted | Running |
+| --- | --- | --- | ---: | ---: |
+| Lists/container-of | Yes | Two predicates; two augmentation callbacks | 4 | 4 |
+| Per-CPU | Yes | None completed | 0 | 0 |
+| RCU | Yes | None completed | 0 | 0 |
+| User copies | Yes | None completed | 0 | 0 |
+| Tagged pointers | Yes | `folio_anon_vma`, `folio_mapping` | 2 | 2 |
+| Unions/bitfields | Yes | Two integer-union roots; three unsigned bitfield readers | 5 | 5 |
+
+These two readers are outside the BusyBox trace. **End counts: 2 new accepted;
+11 distinct configured-image accepted/running roots observed (nine previously
+identity-joined, two pending), seven BusyBox-traced roots unchanged; 22,336
+paired cases. Selected-pilot classes (a)/(b)/(c):
+0/0/0.** No whole-cohort recount or all-eBPF boot is claimed. Following
+sections are run history.
+
+
 ## End state: tagged mapping reader boundary (2026-10-07)
 
 `folio_anon_vma` and `folio_mapping` are complete two-leaf source selections
