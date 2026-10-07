@@ -1106,3 +1106,27 @@ other sections' own pilot tables already reaches.
 Note the direction: `ring_buffer_discard_commit` alone carries eight of the
 twenty-one classes, so a single root can demand several of the contracts above
 before its closure admits — the sections are not independent prerequisites.
+
+Each contract above has a recorded first stock-verifier failure at the same
+primitive; these rows are the raw stages from
+[IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) `## Source-selection
+compiler failures` and `## Rejected fixture contexts`, restated per section
+(the obligation names and raw failures are the file's, not paraphrases):
+
+| Section the failure pins | Recorded stage / raw failure | Root(s) |
+| --- | --- | --- |
+| RCU read side | `compile/mc_lowering/unsupported_inline_assembly`; obligations `current_cpu_storage` 4, `trap` 1, `atomic_cmpxchg` 1, `scheduler_assembly_call` 2; machine dependency `preempt_schedule_thunk` | `bpf_rcu_read_lock`, `get_task_cred`, `bpf_rcu_read_unlock` |
+| User-memory copies | `compile/mc_lowering/unsupported_inline_assembly`; obligations `runtime_user_address_limit` 2, `user_access_state` 5, `speculation_barrier` 1, `faulting_user_load` 2, `user_pointer_clipping` 1, `user_copy_alternative_and_fixup` 1; machine dependency `rep_movs_alternative` | `_copy_from_user`, `check_zeroed_user` |
+| Tagged/encoded pointers | `load/low_tag_projection_missing`; `` `R5 bitwise operator &= on pointer prohibited` `` (variant `load/decoded_pointer_offset_range`: `` `R4 min value is negative…` ``) | `page_address_in_vma` |
+| Tree link recovery (parent colour) | `load/source_parent_color_decode`; `` `R0`/`R4 bitwise operator &= on pointer prohibited` `` | `rb_next_postorder` |
+| Reference counts / unbounded loops | `load/record_cursor_alignment`; `` `misaligned stack access off (0xffffffffffffffc0; 0x7)+0 size 4` ``; `load/source_copy_bounds`: `` `invalid variable-offset read from stack…` `` | `rb_validate_buffer`, `rb_iter_head_event` |
+| Field writes | `compile/source_write_declaration/whole_bitfield_write_not_declared` | `alps_decode_pinnacle`, `alps_decode_rushmore`, `alps_decode_buttons_v3` |
+| Field-write argument extent | `compile/source_write_declaration/specialized_debug_parameter_origin_not_resolved` | `crng_fast_key_erasure`, `chacha_block_generic`, `chacha_permute` |
+| Loops with no static bound | `load/normalized_nanosecond_reload_range_lost`; `` `BPF program is too large. Processed 1000001 insn` ``; `load/constant_round_count_not_followed_in_pointer_loop` | `time arithmetic (map-backed operands)`, `blake2s_compress_ssse3` |
+| Dynamic dispatch / assembly callee | `compile/mc_lowering/c_abi_direction_flag_not_bound` (machine dependency `preempt_schedule`); `load/assembly_low_byte_pointer_arithmetic`: `` `R1 32-bit pointer arithmetic prohibited` `` | `preempt_schedule_thunk`; `__memcpy`, `memcpy_orig` |
+
+The lock, allocation/free, interrupt-state and sequenced-state sections have no
+row here: no rejected-context record in the census names a lock chain, an
+allocator or an EFLAGS save/restore as its first stage, which is consistent
+with those sections' 0 admitted closures — they are untested rather than
+failed.
