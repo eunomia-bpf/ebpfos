@@ -206,3 +206,24 @@ The two tree algorithms now have 512 diagnostic paired inputs. Both roots
 remain inlined and excluded by the unchanged coverage checker, so confirmed
 list/container/record counts stay five. Constructors, balancing, shared
 publication, public pointer returns and concurrent lifetime remain open.
+
+The [expanded topology pilot](../../experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md)
+extends both complete original algorithms to four private topology banks:
+**2,048 paired inputs and forty-word states, zero differences**, with
+exact-object canonical stock admission. The successor now returns the
+deepest sibling node through both left and right child paths. This is still
+a bounded private graph subset, not arbitrary list traversal.
+
+The source readonly contracts let LLVM fold the earlier fixtures' whole-word
+equality flags. The expanded fixture instead makes four volatile eight-byte
+observations of the original fields, with actual dependent equality flags in
+final IR. All 8,192 executed flags match the saved complete words. A read-only
+LLVM diagnostic rejects the archived constant-flag fixture. The compiler
+preserves these observations and the original source stores; a proved private
+RAM read is not an unknown writer. No runtime check controls admission.
+
+The four successful recorded tree selections now have 2,560 diagnostic paired
+inputs across two unique original algorithms. Their measured roots remain
+inlined, with no root replay supplied to the coverage join; confirmed
+list/container/record counts remain five. The initial expanded readonly
+inspection runs are archived separately and superseded for byte observation.

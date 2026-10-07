@@ -8,6 +8,14 @@ C++ LLVM rule now carries the actual private base from every source producer.
 The unchanged coverage checker excludes the inlined root, so headline gain
 is **zero**.
 
+The [expanded topology continuation](TYPE-CLOSURE-TREE-TOPOLOGIES.md)
+finds that LLVM folded this fixture's parent-word preservation flags under
+the readonly source contracts. The archived flags are logical equalities,
+not independently executed byte observations. That continuation uses
+volatile fixture reads and checks their actual full-word dataflow. The
+256-case return/state comparison and original admission above remain valid;
+neither establishes dynamic corruption detection by the folded flags.
+
 ## Source, construction and completeness
 
 Source/IR is pinned at `2d3e88d9fb7725029ffa85e56a6374b204d77a57`, cohort

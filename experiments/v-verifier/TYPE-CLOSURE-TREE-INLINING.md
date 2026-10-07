@@ -7,6 +7,12 @@ the canonical image. `rb_next_postorder` still rejects at its original
 parent/color decoder. The unchanged coverage checker excludes the inlined
 first-node root, so **zero new headline source functions** are claimed.
 
+The [expanded topology continuation](TYPE-CLOSURE-TREE-TOPOLOGIES.md)
+adds executable volatile parent-word observations. LLVM folded the word
+equality flags in this earlier readonly fixture; these archived logical
+post-states are not independent dynamic byte-preservation checks. Its return
+and normalized-state comparisons and stock admissions remain recorded.
+
 ## Source closure and verifier-native form
 
 The source/IR pin is `2d3e88d9fb7725029ffa85e56a6374b204d77a57`, canonical

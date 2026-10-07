@@ -19,9 +19,12 @@ int main(int argc, char **argv) {
     edit(*copy, *function);
     require(!verifyModule(*copy, &errs()), "invalid unsupported control");
     MapVector<StoreInst *, std::pair<Value *, Value *>> sourceStores;
+    MapVector<LoadInst *, Value *> volatileObservations;
     for (Instruction &instruction : instructions(*function))
       if (auto *store = dyn_cast<StoreInst>(&instruction))
         sourceStores[store] = {store->getValueOperand(), store->getPointerOperand()};
+      else if (auto *load = dyn_cast<LoadInst>(&instruction))
+        if (load->isVolatile()) volatileObservations[load] = load->getPointerOperand();
     unsigned changed = ebpfos::recoverPrivateEncodedSlots(*copy);
     require(changed == unsigned(expected), name);
     require(!verifyModule(*copy, &errs()), "invalid lowering");
@@ -30,6 +33,10 @@ int main(int argc, char **argv) {
         require(original.first->getValueOperand() == original.second.first &&
                 original.first->getPointerOperand() == original.second.second,
                 "source stored bytes or addresses changed");
+      for (auto &original : volatileObservations)
+        require(original.first->isVolatile() &&
+                original.first->getPointerOperand() == original.second,
+                "volatile observation or address changed");
       require(ebpfos::recoverPrivateEncodedSlots(*copy) == 0, "not idempotent");
       unsigned originalStores = 0;
       for (Instruction &instruction : instructions(*function))
@@ -46,6 +53,38 @@ int main(int argc, char **argv) {
     return static_cast<StoreInst *>(nullptr);
   };
   test("aligned private field with branch update and selected read", [](Module &, Function &) {}, true);
+  test("LLVM Boolean passthrough condition", [&](Module &m, Function &f) {
+    auto *branch = cast<BranchInst>(f.getEntryBlock().getTerminator());
+    IRBuilder<> b(branch);
+    auto *marker = Intrinsic::getDeclaration(&m, Intrinsic::bpf_passthrough,
+        {b.getInt1Ty(), b.getInt1Ty()});
+    branch->setCondition(b.CreateCall(marker, {b.getInt32(0), branch->getCondition()}));
+  }, true);
+  test("private full-word volatile observation", [&](Module &, Function &f) {
+    cast<LoadInst>(value(f,"post_a"))->setVolatile(true);
+    cast<LoadInst>(value(f,"post_b"))->setVolatile(true);
+  }, true);
+  test("public volatile observation", [&](Module &, Function &f) {
+    IRBuilder<> b(cast<Instruction>(value(f,"raw")));
+    b.CreateLoad(b.getInt64Ty(), f.getArg(1))->setVolatile(true);
+  }, false);
+  test("atomic private observation", [&](Module &, Function &f) {
+    cast<LoadInst>(value(f,"post_a"))->setAtomic(AtomicOrdering::Monotonic);
+  }, false);
+  test("address-carrying passthrough", [&](Module &m, Function &f) {
+    IRBuilder<> b(cast<Instruction>(value(f,"raw")));
+    auto *marker = Intrinsic::getDeclaration(&m, Intrinsic::bpf_passthrough,
+        {b.getPtrTy(), b.getPtrTy()});
+    b.CreateCall(marker, {b.getInt32(0), value(f,"a")});
+  }, false);
+  test("private address bit in Boolean passthrough", [&](Module &m, Function &f) {
+    auto *branch = cast<BranchInst>(f.getEntryBlock().getTerminator());
+    IRBuilder<> b(branch);
+    auto *marker = Intrinsic::getDeclaration(&m, Intrinsic::bpf_passthrough,
+        {b.getInt1Ty(), b.getInt1Ty()});
+    branch->setCondition(b.CreateCall(marker, {b.getInt32(0),
+        b.CreateTrunc(value(f,"a_integer"), b.getInt1Ty())}));
+  }, false);
   test("volatile decode", [&](Module &, Function &f) { cast<LoadInst>(value(f,"raw"))->setVolatile(true); }, false);
   test("atomic producer", [&](Module &, Function &f) { firstStore(f)->setAtomic(AtomicOrdering::Monotonic); }, false);
   test("unknown word", [&](Module &, Function &f) { firstStore(f)->setOperand(0, f.getArg(0)); }, false);

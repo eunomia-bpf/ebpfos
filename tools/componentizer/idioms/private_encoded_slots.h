@@ -7,6 +7,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/IntrinsicsBPF.h"
 #include "llvm/Support/KnownBits.h"
 #include "llvm/Support/MathExtras.h"
 #include "llvm/Transforms/Utils/Local.h"
@@ -86,6 +87,15 @@ inline bool closedEncodedSlotFunction(Function &function,
       case Intrinsic::dbg_value: case Intrinsic::dbg_declare:
       case Intrinsic::dbg_assign: case Intrinsic::dbg_label:
       case Intrinsic::lifetime_start: case Intrinsic::lifetime_end: break;
+      // LLVM inserts this target marker while preserving a Boolean branch
+      // condition. It has no memory effect; keep the marker itself intact.
+      // Address-carrying forms need propagation through the call and remain
+      // outside this proof, as do conditions containing private address bits.
+      case Intrinsic::bpf_passthrough:
+        if (!intrinsic->getType()->isIntegerTy(1) || intrinsic->arg_size() != 2 ||
+            !intrinsic->getArgOperand(1)->getType()->isIntegerTy(1) ||
+            addresses.contains(intrinsic->getArgOperand(1))) return false;
+        break;
       case Intrinsic::memset:
         if (addresses.contains(cast<MemSetInst>(intrinsic)->getValue())) return false;
         break;
@@ -199,6 +209,16 @@ inline unsigned recoverPrivateEncodedSlots(Module &module) {
           TypeSize bytes = layout.getTypeStoreSize(word->getType());
           if (bytes.isScalable()) { unsupported = true; break; }
           width = bytes.getFixedValue();
+        } else if (auto *read = dyn_cast<LoadInst>(&instruction)) {
+          // LLVM treats volatile reads as potential memory effects. A full
+          // word read of an unescaped ordinary alloca cannot modify its bytes;
+          // preserve its volatility and order. Public/MMIO and atomic reads
+          // have no such local contract here, and decoder reads stay ordinary.
+          SmallVector<EncodedSlot, 8> observed;
+          if (read->isVolatile() && !read->isAtomic() &&
+              read->getType()->isIntegerTy(64) &&
+              encodedSlotAddresses(read->getPointerOperand(), layout, observed)) continue;
+          unsupported = true; break;
         } else if (auto *set = dyn_cast<MemSetInst>(&instruction)) {
           target = set->getRawDest();
           auto *length = dyn_cast<ConstantInt>(set->getLength());

@@ -86,6 +86,8 @@ def main():
                         help="Pilot scalar tag facts across proven private read-only calls")
     parser.add_argument("--private-encoded-slots", action="store_true",
                         help="Carry decoded bases through proven private encoded-word stores")
+    parser.add_argument("--tree-expanded", action="store_true",
+                        help="Exercise four postorder topology banks (1,024 inputs)")
     parser.add_argument("--private-argument-equalities", action="store_true",
                         help="Retain exact SSA pointer equality established by every private caller")
     parser.add_argument("--private-global-facts", action="store_true",
@@ -95,6 +97,8 @@ def main():
     parser.add_argument("--image", type=Path,
                         help="KVM test bed with CONFIG_NET and syscall test_run")
     args = parser.parse_args()
+    if args.tree_expanded and args.fixture not in ("tree-first", "tree-next"):
+        parser.error("--tree-expanded requires a tree fixture")
     canonical, run, build = (path.resolve() for path in
                             (args.canonical, args.results, args.build))
     run.mkdir(parents=True, exist_ok=True)
@@ -125,7 +129,7 @@ def main():
         driver, entry, cases = "record_iterator_driver.c", "record_iterator_driver", [1024, 0]
     elif args.fixture in ("tree-first", "tree-next"):
         roots = ["rb_next_postorder" if args.fixture == "tree-next" else "rb_first_postorder"]
-        driver, entry, cases = "tree_closure_driver.c", "tree_closure_driver", [256, 0]
+        driver, entry, cases = "tree_closure_driver.c", "tree_closure_driver", [1024 if args.tree_expanded else 256, 0]
     elif args.fixture == "vma-notify":
         roots = ["vma_wants_writenotify", "vma_needs_dirty_tracking"]
         driver, entry, cases = "vma_notify_driver.c", "vma_notify_driver", [2048, 2048]
@@ -213,6 +217,7 @@ def main():
     command("build-driver", ["clang-18", "-target", "bpf", "-O2", "-g",
         "-fshort-wchar", "-fno-delete-null-pointer-checks", "-emit-llvm", "-c", "-I", build,
         *(["-DTREE_NEXT"] if args.fixture == "tree-next" else []),
+        *(["-DTREE_EXPANDED"] if args.tree_expanded else []),
         HERE / driver, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "closure-bpf.bc",
         build / "driver.bc", "-o", build / "linked.bc"])
@@ -285,6 +290,7 @@ def main():
         "-fno-delete-null-pointer-checks", "-mno-red-zone",
         "-DNATIVE_ORACLE", "-I", build, "-c", HERE / driver,
         *(["-DTREE_NEXT"] if args.fixture == "tree-next" else []),
+        *(["-DTREE_EXPANDED"] if args.tree_expanded else []),
         "-o", build / "oracle-driver.o"])
     # This is the original x86 IR, with original inline assembly, not the BPF lowering.
     command("build-native-closure", ["clang-18", "-O2", "-c", build / "closure.bc",

@@ -1,5 +1,34 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: sibling descent and live word observations (2026-10-07)
+
+The complete original `rb_first_postorder` and `rb_next_postorder` algorithms
+now admit/run on four banks of private tree inputs: **2,048 paired returns
+and forty-word states, zero differences**, in separate four-vCPU KVM guests.
+The successor reaches the deepest sibling node through both left and right
+paths. Both exact objects also pass canonical stock admission. Four volatile
+full-word equality observations survive in each final IR; all **8,192
+executed flags** equal one. Earlier readonly flags were optimized constants;
+their archived comparisons remain logical states rather than independent
+byte observations. [Proof, controls and results](TYPE-CLOSURE-TREE-TOPOLOGIES.md).
+
+C++ recognizes a pure Boolean LLVM condition marker and actual private-RAM
+volatile observations without changing their instructions. Unknown calls,
+address-carrying markers, public/atomic observations and volatile decoders
+remain excluded. Three supported host forms, eighteen exclusions, source
+store/read preservation and idempotence pass. A read-only LLVM regression
+rejects the earlier constant-flag fixture and finds four actual observations
+in each final IR.
+
+The checker is unchanged by V; the default coverage joins reject these
+inlined roots without a replay. **Confirmed V coverage stays at 18 accepted/
+running configured-image functions, eight traced and 33,600 paired cases.**
+The four successful recorded tree selections across two algorithms total
+2,560 diagnostic pairs. Selected final classes (a)/(b)/(c): **0/0/0**;
+two recorded failed controls: **0/2/0**. All six designs are written;
+confirmed per-idiom counts remain the table below. No rollout, cohort
+recount, shared lifetime proof or all-eBPF boot is claimed.
+
 ## End state: private encoded-parent relation (2026-10-07)
 
 The complete original `rb_next_postorder` algorithm now admits/runs inside its

@@ -666,6 +666,50 @@
       "failure": "R4 bitwise operator &= on pointer prohibited",
       "evidence": "results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-INLINING.md"
+    },
+    {
+      "functions": [
+        "rb_next_postorder"
+      ],
+      "source_closure_members": [
+        "rb_next_postorder"
+      ],
+      "compiled": 1,
+      "admitted": 0,
+      "running": 0,
+      "native_cases": 1024,
+      "paired_cases": 0,
+      "classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "failure": "R4 bitwise operator &= on pointer prohibited",
+      "compiler_limitation": "LLVM target-generated Boolean condition excluded from private proof.",
+      "evidence": "results/v-tree-next-expanded-2d3e88d-20261007-boolean-marker-control.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md"
+    },
+    {
+      "functions": [
+        "rb_next_postorder"
+      ],
+      "source_closure_members": [
+        "rb_next_postorder"
+      ],
+      "compiled": 1,
+      "admitted": 0,
+      "running": 0,
+      "native_cases": 1024,
+      "paired_cases": 0,
+      "classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "failure": "R4 bitwise operator &= on pointer prohibited",
+      "compiler_limitation": "Private volatile observation classified as an unsupported memory effect.",
+      "evidence": "results/v-tree-next-expanded-words-2d3e88d-20261007-volatile-effect-control.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md"
     }
   ],
   "diagnostic_pilots": [
@@ -782,6 +826,118 @@
         0
       ],
       "baseline_is_recorded_reuse": true
+    },
+    {
+      "inlined_source_roots": [
+        "rb_first_postorder"
+      ],
+      "compiled_complete_source_closures": 1,
+      "admitted_closures": 1,
+      "running_closures": 1,
+      "entry": "tree_closure_driver",
+      "verified_program_functions": [
+        "tree_closure_driver",
+        "tree_fixture",
+        "__ebpfos_pointer_offset_index"
+      ],
+      "inlined_instruction_census": {
+        "rb_first_postorder": 10,
+        "rb_left_deepest_node": 9
+      },
+      "paired_cases": 1024,
+      "state_words_per_row": 40,
+      "differences": 0,
+      "external_native_dependencies": [],
+      "vcpus": 4,
+      "scope": "Four private acyclic topology banks, original complete source ordinarily inlined; executable volatile full-word equality observations from all four actual node fields. No balancing, public return contract, shared lifetime or RCU proof.",
+      "headline_new_source_functions": 0,
+      "coverage_join_rejection": "measured source root absent from verified program",
+      "coverage_checker_modified_by_V": false,
+      "source_abi_changed": false,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "source_evidence": "results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-tree-first-expanded-words-canonical-20261007.tar.gz",
+      "compiler_diagnostic_evidence": "results/v-tree-expanded-observer-unit-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md",
+      "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
+      "closure_object_sha256": "06cbe66419b8c6fd3a92e3ddaad462527d6289ea0a003ad337da570834bc9781",
+      "topology_return_histogram": {
+        "1": 128,
+        "2": 160,
+        "3": 64,
+        "4": 160,
+        "0": 512
+      },
+      "original_256_records_identical": true,
+      "volatile_full_word_observations": 4,
+      "independent_output_flags": 4,
+      "previous_recorded_selection": "results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz"
+    },
+    {
+      "inlined_source_roots": [
+        "rb_next_postorder"
+      ],
+      "compiled_complete_source_closures": 1,
+      "admitted_closures": 1,
+      "running_closures": 1,
+      "entry": "tree_closure_driver",
+      "verified_program_functions": [
+        "tree_closure_driver",
+        "tree_fixture",
+        "__ebpfos_pointer_offset_index"
+      ],
+      "inlined_instruction_census": {
+        "rb_left_deepest_node": 9,
+        "rb_next_postorder": 21
+      },
+      "paired_cases": 1024,
+      "state_words_per_row": 40,
+      "differences": 0,
+      "external_native_dependencies": [],
+      "vcpus": 4,
+      "scope": "Four private acyclic topology banks, original complete source ordinarily inlined; executable volatile full-word equality observations from all four actual node fields. No balancing, public return contract, shared lifetime or RCU proof.",
+      "headline_new_source_functions": 0,
+      "coverage_join_rejection": "measured source root absent from verified program",
+      "coverage_checker_modified_by_V": false,
+      "source_abi_changed": false,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "source_evidence": "results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-tree-next-expanded-words-canonical-20261007.tar.gz",
+      "compiler_diagnostic_evidence": "results/v-tree-expanded-observer-unit-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md",
+      "native_oracle": "Original Linux x86 closure, run separately in four-vCPU KVM on identical whole-node logical inputs.",
+      "closure_object_sha256": "1107bb66c49b40a9f0d752c3d30200c29322de2736fcb3cb8601b97711b89a6f",
+      "topology_return_histogram": {
+        "0": 832,
+        "2": 48,
+        "3": 60,
+        "1": 80,
+        "4": 4
+      },
+      "original_256_records_identical": true,
+      "volatile_full_word_observations": 4,
+      "independent_output_flags": 4,
+      "previous_recorded_selection": "results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz",
+      "private_encoded_slot_proof": {
+        "decoders": 1,
+        "cells": 4,
+        "source_producers": 9,
+        "low_mask": 3
+      },
+      "sibling_deepest_node_seeds": [
+        391,
+        399,
+        647,
+        655
+      ]
     }
   ]
 }

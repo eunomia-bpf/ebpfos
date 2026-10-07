@@ -249,6 +249,21 @@ through SSA and private stores/loads; storing them outside the private graph
 or returning them excludes the rule. Relational comparisons can remain
 scalar observations.
 
+LLVM's Boolean `bpf.passthrough` condition marker is a supported pure
+intrinsic when its value contains no private-address bytes. It stays in the
+IR; it creates no pointer capability. Pointer-valued and address-carrying
+forms remain excluded. Recognizing this target-generated condition must not
+turn the unknown-call exclusion into a generic read-only-call allowance.
+
+LLVM also classifies volatile reads as possible memory effects. An exact
+eight-byte, nonatomic volatile read from a proved unescaped ordinary private
+cell observes its bytes without writing them. Such an observation can coexist
+with the producer proof, with the read, volatility and ordering unchanged.
+This does not permit a volatile decoder: the transformed masked load must
+still be nonvolatile. Public/MMIO, atomic and unresolved observations remain
+excluded. Private RAM provenance is the reason this read cannot supply an
+unknown writer; volatility alone is insufficient.
+
 Each original store remains at its original address with its complete word.
 The compiler carries its decoded base in a private temporary pointer slot,
 updated on the same source paths. A source-selected address selects the

@@ -97,7 +97,7 @@ All six type designs are written in end-state form. The
 [list-predicate closure test](../../experiments/v-verifier/TYPE-CLOSURE-LISTS.md)
 executes `is_mergeable_anon_vma` and `reusable_anon_vma`: **2 admitted / 2
 running, 768 paired cases, zero differences**. It covers list predicates;
-traversal remains unproven. The
+general linked-list traversal remains unproven. The
 [container callback test](../../experiments/v-verifier/TYPE-CLOSURE-CONTAINERS.md)
 executes two real augmentation callbacks: **2 admitted / 2 running,
 2,048 cases and post-states, zero differences**. It proves enclosing views
@@ -121,8 +121,9 @@ adds `folio_anon_vma` and `folio_mapping`: **2 admitted / 2 running,
 through private read-only calls while preserving actual encoded fields and
 pointer capabilities. Unknown aliases, shared publication and general
 decoding authority remain open. These configured-image leaves add zero
-BusyBox-traced coverage. Per-CPU, RCU and user-copy designs still have no
-completed end-state closure pilots. The [bounded record lookup/copy closure](../../experiments/v-verifier/TYPE-CLOSURE-RECORDS.md)
+BusyBox-traced coverage. RCU and user-copy designs still have no completed
+end-state closure pilots; explicit-index per-CPU pilots are recorded below,
+with current-CPU protection still open. The [bounded record lookup/copy closure](../../experiments/v-verifier/TYPE-CLOSURE-RECORDS.md)
 adds `rb_iter_head_event` with the already proved `rb_event_length` callee:
 **one new admitted / running function, 1,024 paired returns and forty-word
 post-states, zero differences**. This uses a real 96-byte private source tail
@@ -217,3 +218,14 @@ canonical admission passes. This completes two scoped tree diagnostics with
 512 paired inputs, but the unchanged checker excludes both inlined roots.
 Confirmed counts remain 18 functions and 33,600 paired cases. RCU, user-copy
 closures and general shared-tree lifetime remain unproved.
+
+The [expanded topology and word-observation continuation](../../experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md)
+executes both complete original postorder algorithms on 1,024 inputs each,
+including successor descent into both sides of a deeper sibling subtree.
+Four volatile full-word field observations survive in each final IR; all
+8,192 equality flags and 2,048 complete return/post-state pairs match native
+in separate four-vCPU KVM guests. Both exact objects pass canonical stock
+admission. This corrects the earlier readonly flags, which LLVM folded to
+constants. It adds zero confirmed coverage: both measured roots remain
+inlined and no coverage replay is supplied. RCU and user-copy closures
+remain open; the six written designs and confirmed type totals are unchanged.

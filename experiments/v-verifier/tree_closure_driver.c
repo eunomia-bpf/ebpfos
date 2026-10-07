@@ -5,6 +5,11 @@
 #include <stdio.h>
 #endif
 #define SEC(name) __attribute__((section(name), used))
+#ifdef TREE_EXPANDED
+#define TREE_CASES 1024
+#else
+#define TREE_CASES 256
+#endif
 extern struct rb_node *rb_first_postorder(const struct rb_root *);
 extern struct rb_node *rb_next_postorder(const struct rb_node *);
 struct request { unsigned int function, seed; unsigned long long state[40]; };
@@ -23,6 +28,9 @@ static __attribute__((noinline)) unsigned int tree_fixture(
   // Eight acyclic child topologies: leaves, either single edge, two-level
   // chains and both subtrees. Nodes are distinct whole source allocations.
   unsigned int shape = seed & 7;
+  // Bank zero preserves the original fixture. Other banks put the deepest
+  // node on either side of either subtree, including the successor's sibling.
+  unsigned int bank = (seed >> 8) & 3;
   unsigned long color = (seed >> 3) & 1;
   unsigned int parent_b = 0, parent_c = 0, parent_d = 0;
   a.__rb_parent_color = color;
@@ -40,8 +48,14 @@ static __attribute__((noinline)) unsigned int tree_fixture(
     parent_c = 1;
   }
   if (shape & 4) {
-    if (shape & 1) {
-      b.rb_right = &d;
+    if ((bank == 1 || bank == 2) && (shape & 2)) {
+      if (bank == 2) c.rb_right = &d;
+      else c.rb_left = &d;
+      d.__rb_parent_color = (unsigned long)&c + color;
+      parent_d = 3;
+    } else if (shape & 1) {
+      if (bank == 3) b.rb_left = &d;
+      else b.rb_right = &d;
       d.__rb_parent_color = (unsigned long)&b + color;
       parent_d = 2;
     } else if (shape & 2) {
@@ -68,6 +82,7 @@ static __attribute__((noinline)) unsigned int tree_fixture(
   request->state[2] = value;
   request->state[3] = shape;
   request->state[4] = color;
+  request->state[5] = bank;
   // Both source readers are readonly. Compare every full parent/color word
   // against its saved input, then report the known fixture parent identity.
   // This observes unchanged bytes without a second decoder in the reporter;
@@ -77,7 +92,10 @@ static __attribute__((noinline)) unsigned int tree_fixture(
   request->state[index + 1] = identity(node.rb_right, &a, &b, &c, &d); \
   request->state[index + 2] = parent; \
   request->state[index + 3] = color; \
-  request->state[24 + (index - 8) / 4] = node.__rb_parent_color == saved; \
+  /* Keep this observation executable despite the source reader's readonly */ \
+  /* contract. It is fixture instrumentation, not a source algorithm change. */ \
+  request->state[24 + (index - 8) / 4] = \
+      *(volatile unsigned long *)&node.__rb_parent_color == saved; \
 } while (0)
   STATE_NODE(a, 8, 0, saved_a);
   STATE_NODE(b, 12, parent_b, saved_b);
@@ -89,13 +107,13 @@ static __attribute__((noinline)) unsigned int tree_fixture(
 
 SEC("syscall") int tree_closure_driver(struct request *request) {
   for (unsigned int word = 0; word < 40; ++word) request->state[word] = 0;
-  return tree_fixture(request->seed & 255, request);
+  return tree_fixture(request->seed & (TREE_CASES - 1), request);
 }
 #ifndef NATIVE_ORACLE
 char closure_license[] SEC("license") = "GPL";
 #else
 int main(void) {
-  for (unsigned int seed = 0; seed < 256; ++seed) {
+  for (unsigned int seed = 0; seed < TREE_CASES; ++seed) {
     struct request request = {.seed = seed};
     unsigned int result = tree_closure_driver(&request);
     printf("CASE 0 %u %u\n", seed, result);
