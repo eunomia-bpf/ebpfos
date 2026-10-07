@@ -46,6 +46,7 @@ struct LowerCttz : PassInfoMixin<LowerCttz> {
       call->replaceAllUsesWith(count);
       call->eraseFromParent();
     }
+    errs() << "CTTZ_LOWERING lowered=" << calls.size() << '\n';
     return calls.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
@@ -54,6 +55,14 @@ struct LowerCttz : PassInfoMixin<LowerCttz> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "ebpfos-lower-cttz", LLVM_VERSION_STRING,
           [](PassBuilder &builder) {
+            // O2's loop-idiom recognition can introduce cttz from a bitmap
+            // scan after the explicit early lowering. BPF v3 cannot select
+            // that node. Lower again at the end of the optimizer pipeline;
+            // no bound, memory access, ordering or pointer contract changes.
+            builder.registerOptimizerLastEPCallback(
+                [](ModulePassManager &manager, OptimizationLevel) {
+                  manager.addPass(LowerCttz());
+                });
             builder.registerPipelineParsingCallback(
                 [](StringRef name, ModulePassManager &manager,
                    ArrayRef<PassBuilder::PipelineElement>) {

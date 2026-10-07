@@ -3,6 +3,14 @@
 | Rule / step | Whole-image output | Newly admitted | Differential test |
 | --- | --- | --- | --- |
 | C++ exact scalar field declarations, including loaded BTF pointer-field paths | 9,323 stores / 2,725 functions | Unmeasured; WK's first full table not yet published | 25 host controls; no new KVM/admission claim |
+| Late `cttz` lowering after O2's bitmap-scan recognition | Removes recreated 32/64-bit intrinsics; core RCU example reaches later assembly failures | Pending next full WK run; candidate, not accepted | Separate four-vCPU native/BPF KVM: 1,024 pairs, 4 values each, zero mismatches; unchanged `_find_first_bit` body; fresh canonical load passes |
+
+- Late rule: [compiler](../../tools/componentizer/whole_kernel/lower_cttz.cpp),
+  [8 host controls](../../tools/componentizer/whole_kernel/test_cttz.py).
+  Raw results/u-cttz-late-20261007.tar.gz. Same representative object fails
+  baseline codegen at LLVM opcode 191, then compiles and loads with this rule.
+- WK's interrupted diagnostic prefix had 70 such first errors among 7,580
+  measured rows. This is neither a full-image count nor 70 admissions.
 
 - [Build output and consuming API](../../tools/componentizer/idioms/field-write-table.md).
   All 20,965 canonical IR functions processed once; 65,590 write sites.
