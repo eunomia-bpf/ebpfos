@@ -306,6 +306,14 @@ and hot call paths, including guarded inlining of indirect calls. It rewrote
 application syscall numbers and evaluated rebuilt kernels after reboot
 ([Workshop on Binary Instrumentation and Applications, 2006, §§2, 4–5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
 Automatic application-directed Linux optimization is therefore also prior work.
+Morpheus automatically specializes LLVM IR for eBPF network programs using
+map contents and traffic measurements. It loads replacements through Linux's
+verifier, updates tail-call map entries, and invalidates specialization guards
+before map writes
+([ASPLOS 2022, §§4–5.1, 6.3](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+Automatic online specialization followed by verifier admission is therefore also
+prior work. The distinguishing experiment needs an unchanged-Linux subsystem
+closure and coordinated shared-type migration, authority and effect retirement.
 Xkernel already exposed Linux constants as live tuning points using symbolic
 analysis, synthesized state updates, kprobes and eBPF policies. Its transition
 analysis tracked the constant's dependent execution, rather than only replacing
@@ -968,9 +976,12 @@ retirement as well as restoration of the uninstrumented path's performance.
 running Solaris 7 TCP code, and could instrument/re-optimize installed versions
 ([Workshop on Binary Translation, 2001, §§2–3, 6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
 Online optimization of an existing commodity kernel is therefore demonstrated
-prior work. The remaining delta is static admission and function/type authority
-for automatically compiled Linux, with the shared state/effect retirement
-contract used for other updates. Online PGO alone should not define the paper.
+prior work. Morpheus adds automatic online LLVM specialization and verifier
+admission for Linux-hosted eBPF networking programs
+([ASPLOS 2022, §§4–6](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+The remaining delta is the complete automatically compiled Linux implementation
+closure with fixed function/type authority and shared state/effect retirement.
+Online PGO alone should not define the paper.
 Linux also documents production profiling, profile merging, and rebuilding with
 AutoFDO ([kernel documentation, accessed 2026](https://docs.kernel.org/dev-tools/autofdo.html));
 profile collection and recompilation themselves are available mechanisms.
@@ -988,6 +999,13 @@ shift that arrives before break-even should leave the generic version in place.
 KernInst reported **36.0 s → 33.6 s** Web-client benchmark time and **6.6 μs →
 5.44 μs** per invocation of `tcp_rput_data` and its callees on UltraSPARC Solaris
 ([WBT 2001, §6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
+Morpheus reported **2× Router throughput** with high-locality, single-core,
+64-byte traffic. Its Katran worst case took **569 ms** for analysis,
+instrumentation/optimization and map reading, **151 ms** for bytecode generation,
+and **6.1 ms** for injection
+([ASPLOS 2022, §§6.1, 6.3, Table 3](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+These networking results separate preparation from publication; they do not
+predict BusyBox gains or whole-subsystem admission cost.
 A Meta developer also reported **2% improvement for one production application**
 after kernel BOLT optimization ([LLVM developer report, 2024; not peer reviewed](https://discourse.llvm.org/t/optimizing-the-linux-kernel-with-autofdo-including-thinlto-and-propeller/79108)).
 *One Profile Fits All* reported **8.02% average end-to-end speedup with a pooled
@@ -1005,6 +1023,9 @@ Compare generic, pooled-profile offline PGO, application-specific offline PGO,
 and online PGO with matched compiler settings. Report end-to-end cycles, pause,
 compiler/admission cost, and break-even phase length; a faster hot loop alone is
 insufficient.
+Charge profiling and background compilation CPU to the result, even when they
+run on a separate core. Test phase lengths both above and below measured
+break-even and retain the unoptimized execution as a control.
 
 ## 10. Live kernel data-layout diversification (added)
 
