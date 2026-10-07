@@ -3,7 +3,10 @@
 #include <stdio.h>
 #endif
 #define SEC(name) __attribute__((section(name),used))
-extern void *memcpy_orig(void *,const void *,unsigned long) __attribute__((noinline));
+#ifndef MEMORY_COPY_SYMBOL
+#define MEMORY_COPY_SYMBOL memcpy_orig
+#endif
+extern void *MEMORY_COPY_SYMBOL(void *,const void *,unsigned long) __attribute__((noinline));
 extern void *memset_orig(void *,int,unsigned long) __attribute__((noinline));
 struct request {unsigned int function,seed;};
 struct answer {int result;unsigned int untouched;unsigned long values[32];};
@@ -25,7 +28,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
       memset_orig(destination.bytes+dst,seed,len);
 #else
       request->function?memset_orig(destination.bytes+dst,seed,len):
-      memcpy_orig(destination.bytes+dst,source.bytes+src,len);
+      MEMORY_COPY_SYMBOL(destination.bytes+dst,source.bytes+src,len);
 #endif
   closure_answer.result=result!=destination.bytes+dst;
   closure_answer.untouched=0;

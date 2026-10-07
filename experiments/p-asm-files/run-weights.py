@@ -21,6 +21,8 @@ def main():
     parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake','module','sha256'),default='weights')
     parser.add_argument('--blake-symbol',choices=('blake2s_compress_ssse3','blake2s_compress_avx512'),default='blake2s_compress_ssse3')
     parser.add_argument('--memory-set-only',action='store_true',help='test the original fill body on both input request series')
+    parser.add_argument('--memory-copy-symbol',choices=('memcpy_orig','__memcpy'),default='memcpy_orig',
+                        help='original copy entry; __memcpy also links its configured assembly callee')
     parser.add_argument('--memory-alignment',type=int,choices=(8,256),default=8,
                         help='actual private-buffer alignment in native and BPF fixtures')
     parser.add_argument('--pointer-state',action='store_true',help='recover typed pointers and exact private-call address projections')
@@ -52,12 +54,16 @@ def main():
     page=args.pilot=='page'
     module=args.pilot=='module'
     strings=args.pilot in ('strings','page')
-    feature_options=['--features',args.canonical/'feature-bits.tsv'] if strings else []
+    alternatives=strings or (memory and not args.memory_set_only and args.memory_copy_symbol=='__memcpy')
+    feature_options=['--features',args.canonical/'feature-bits.tsv'] if alternatives else []
     functions={'sha256_ni_transform'} if sha256 else {'int3_selftest_callee'} if module else {args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memset_orig'} if args.memory_set_only else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
     driver=HERE/('sha256_driver.c' if sha256 else 'module_driver.c' if module else 'blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
     (build/'selection.txt').write_text('sha256_ni_transform\n' if sha256 else 'int3_selftest_callee\n' if module else args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memset_orig\n' if args.memory_set_only else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
+    if memory and not args.memory_set_only and args.memory_copy_symbol=='__memcpy':
+        functions.add('__memcpy')
+        (build/'selection.txt').write_text('__memcpy\nmemcpy_orig\n')
     driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else ['-DMEMORY_SET_ONLY'] if args.memory_set_only else []
-    if memory: driver_options+=['-DMEMORY_ALIGNMENT='+str(args.memory_alignment)]
+    if memory: driver_options+=['-DMEMORY_ALIGNMENT='+str(args.memory_alignment),'-DMEMORY_COPY_SYMBOL='+args.memory_copy_symbol]
     command('driver', ['clang-18','-target','bpf','-O2','-g',*driver_options,'-emit-llvm','-c',driver,'-o',build/'driver.bc'])
     command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
     second_object=(memory and not args.memory_set_only) or (strings and not page)
@@ -135,8 +141,8 @@ def main():
         for source,dest,function in zip((args.object,) if args.memory_set_only else (args.object,args.set_object),native_objects,('memset_orig',) if args.memory_set_only else ('memcpy_orig','memset_orig')):
             command('oracle-symbol-'+function,['llvm-objcopy-18','--globalize-symbol='+function,source,dest])
     oracle_options=[]
-    if strings:
-        native_objects=[args.object] if page else [args.object,args.set_object]
+    if alternatives:
+        if strings: native_objects=[args.object] if page else [args.object,args.set_object]
         features={int(row.split()[0]):int(row.split()[1]) for row in (args.canonical/'feature-bits.tsv').read_text().splitlines() if row and not row.startswith('#')}
         (build/'machine_features.h').write_text('static const unsigned char asm_machine_features[]={'+','.join(str(features.get(i,255)) for i in range(max(features)+1))+'};\n')
         (build/'alternatives.ld').write_text('SECTIONS { .altinstructions : { asm_alternatives_start = .; KEEP(*(.altinstructions)) asm_alternatives_end = .; } } INSERT AFTER .text;\n')
@@ -303,7 +309,8 @@ while true; do /bin/busybox sleep 60; done
     summary={'selections':len(functions),'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
              'source_objects':list(map(str,(args.object,args.set_object) if second_object else (args.object,))),
              'functions':sorted(functions),'canonical_admission':True,
-             **({'memory_alignment':args.memory_alignment,'memory_lengths':[0,96]} if memory else {}),
+             **({'memory_alignment':args.memory_alignment,'memory_lengths':[0,96],
+                 'memory_copy_symbol':args.memory_copy_symbol} if memory else {}),
              'context':'private 128-byte state/guard and 128-byte source buffers; one/two full blocks; original caller contexts unmeasured' if sha256 else 'private 32-byte stack buffer for the plain module-assembly helper; INT3 exception caller unmeasured' if module else 'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary),flush=True)
