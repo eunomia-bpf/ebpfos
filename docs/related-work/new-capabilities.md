@@ -344,29 +344,41 @@ Rewritten/interposed aggregation is a separate control from unchanged BusyBox fu
 **Prior work and delta.** VINO paired accessor/undo calls per transaction
 ([OSDI 1996](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm));
 Nooks tracked resources ([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.pdf));
-devres manages device lifetimes ([Linux documentation, accessed 2026](https://docs.kernel.org/driver-api/driver-model/devres.html)).
+devres provides device-bound release functions and grouped rollback;
+resource synchronization remains the caller's responsibility
+([Linux 6.12 documentation, 2024, §§2–4](https://docs.kernel.org/6.12/driver-api/driver-model/devres.html)).
+Hector inferred missing releases from same-function error-handling exemplars
+([DSN 2013](https://who.paris.inria.fr/Julia.Lawall/dsn2013.pdf)).
+AutoRR mined acquisition/release pairs, tracked resource states and dependencies,
+and automatically reclaimed omitted driver resources
+([Journal of Systems and Software 137, 2018; online 2017](https://www.sciencedirect.com/science/article/pii/S0164121217301073)).
 Linux tracepoints pair registration/removal with explicit synchronization before probe
 code can unload ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/tracepoints.html)).
 Cordis formalizes revertible effects/dependencies with inverse/commutativity obligations
 ([arXiv preprint 2026](https://arxiv.org/pdf/2608.25512)).
 The proposed delta is **automatically discovered version-lifetime rebinding/removal of
 persistent Linux effects after successful calls**, integrated with function/type epochs.
+Resource-pair inference and automatic reclamation alone are established capabilities.
 
-**Needs.** Complete registrations, code/payload references, inverses or handoffs,
-producer shutdown and dependency-aware drain. Preserve app-owned resources/owed work;
-do not double-release or undo committed I/O. RCU reader grace periods and callback
-completion differ ([Linux 6.12 RCU guide, 2024](https://docs.kernel.org/6.12/RCU/rcubarrier.html)).
+**Needs.** Complete registrations, code/payload references, inverses/handoffs and
+dependency-aware producer shutdown/drain. Preserve app resources/owed work without
+double-release or undoing committed I/O. Include ops-pointer stores/list links;
+the [BusyBox effect catalog](../idioms/effect-ledger-catalog.md) identifies candidates,
+not proved inverses. Record nested acquisitions despite outer failure:
+`tracepoint_add_func` can invoke `regfunc` before probe-array allocation fails
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/tracepoint.c)).
+RCU grace periods do not imply callback completion
+([Linux 6.12 RCU guide, 2024](https://docs.kernel.org/6.12/RCU/rcubarrier.html)).
 Include unlinked objects and callbacks that enqueue more work. Timer shutdown prevents
 rearming; work disabling prevents queueing while disabled, whereas ordinary deletion/
 cancellation needs additional producer discipline
 ([Linux 6.12 source, 2024: timers](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c),
 [workqueues](https://github.com/torvalds/linux/blob/v6.12/kernel/workqueue.c)).
 Break producer cycles; terminal teardown differs from reversible replacement/abort.
-Record callback code and payload as one semantic binding. Linux tracepoint transitions
-coordinate a single direct probe versus the multi-probe iterator and synchronize to
-avoid calling new code with old data
+Bind callback code/payload together. Linux tracepoint transitions synchronize
+single and multiple probes, keeping callback code and data consistent
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/tracepoint.c)).
-Prototype compatibility alone does not establish payload identity, lifetime or authority.
+Preserve payload identity, lifetime and authority beyond prototype compatibility.
 
 **Benefit.** Temporary features without stale callbacks/leaks. VINO's four small grafts
 aborted in **36–50 µs** on 120 MHz Pentium, with **10–20 ms** resource-hoarding timeout:
@@ -374,13 +386,26 @@ invocation recovery, not version retirement
 ([OSDI 1996, Table 7](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm)).
 Devres bookkeeping costs **16/24 bytes on 32/64-bit**, debugging disabled
 ([Linux documentation, accessed 2026, §5](https://docs.kernel.org/driver-api/driver-model/devres.html)).
-Neither predicts ledger cost.
+Manual inspection confirmed **371 of Hector's 484 reports (23% false positives)** across
+six projects; **285** were in Linux 2.6.34's driver/sound/network/filesystem code
+([DSN 2013, Table III](https://who.paris.inria.fr/Julia.Lawall/dsn2013.pdf)).
+AutoRR's publisher abstract reports tolerating **40 detected bugs in 12 Linux
+drivers** ([JSS 2018](https://www.sciencedirect.com/science/article/pii/S0164121217301073)).
+Detection/reclamation counts establish neither exhaustive discovery nor retirement
+cost; no eBPFOS ledger estimate follows.
 
-**Demonstration.** Retain pipe fasync subscriptions through switch/close/abort;
-subscriptions belong to applications, so preserving them alone is not a version-owned
-effect demonstration. Use an actual persistent registration whose creating call has
-finished; hand off owed work, remove the version, and check reference balance and
-retired-target absence. On the minimal kernel, admitted dcache callbacks from BusyBox
+**Demonstration.** Preserve app-owned pipe fasync subscriptions through switch/close/abort;
+this alone does not demonstrate version-owned teardown. Use a registration that
+persists after its creating call returns; hand off owed work, remove its version
+and check references/retired targets.
+Fail preparation after each acquisition, including nested effects before outer failure.
+For an admitted tracepoint closure,
+test duplicate callback/payload registration (`-EEXIST`) and failed allocation
+without inventing a new subscription; retain another owner's probe through abort
+and version removal
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/tracepoint.c)).
+Compare callback/payload, references and owed work with native state. On the minimal
+kernel, admitted dcache callbacks from BusyBox
 create/remove can test deferred destruction
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/dcache.c)).
 A later admitted timer/work cycle should race rearming/removal and abort after producer
