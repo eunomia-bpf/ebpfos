@@ -220,9 +220,7 @@
         0,
         0
       ]
-    }
-  ],
-  "pending_identity_joins": [
+    },
     {
       "compiled_source_functions": [
         "folio_anon_vma",
@@ -240,12 +238,12 @@
       "unresolved_indirect_calls": 0,
       "entry": "tagged_closure_driver",
       "verified_program_functions": [
-        "tagged_closure_driver",
-        "mapping_fixture",
         "__ebpfos_pointer_offset_index",
-        "folio_mapping",
         "anon_fixture",
-        "folio_anon_vma"
+        "folio_anon_vma",
+        "folio_mapping",
+        "mapping_fixture",
+        "tagged_closure_driver"
       ],
       "paired_cases": 64,
       "paired_cases_per_function_index": {
@@ -274,22 +272,23 @@
       ],
       "result_kind": "pointer_identity_unsigned32",
       "canonical_stock_admission_complete": true,
-      "m2_identity_join_completed": false,
-      "included_in_m2_closure_metric": false,
-      "identity_join_blocker": {
-        "vmlinux_expected_sha256": "c422a0f6e274487378442e809df3cb4e5798f1f3aa2ceddaa4edd4840e9b6b9b",
-        "vmlinux_actual_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b",
-        "pinned_raw_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
-        "raw_btf_actual_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
-        "elf_btf_sha256": "33d4b0b76e3f22c8270c9fc677b3144689aa7dad20d0b2adf17021fae9226b7e",
-        "elf_btf_matches_pinned_raw_btf": false,
-        "m2_identity_join_completed": false,
-        "checker_failure": "ValueError: source evidence does not match canonical vmlinux",
-        "pin_or_checker_changed": false,
-        "selected_btf_header_identical_to_pinned_raw": true,
-        "source_closure_bitcode_identical": true,
-        "pinned_selected_btf_header_sha256": "b5a5c40fd1e84b49c63e5a06c1c35d84435c858b749638ae21d7784e15d5add4"
-      }
+      "m2_identity_join_completed": true,
+      "included_in_m2_closure_metric": true,
+      "inlined_source_functions": [],
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "290806d9d0fe4c0cb66939186cdfd29a8f96a84b50eb5c695e00c7366a823c01",
+          "types.h": "b5a5c40fd1e84b49c63e5a06c1c35d84435c858b749638ae21d7784e15d5add4",
+          "source-closure.tsv": "a4bad9874544f48f75649599c66bfe36b92333014e61ca4d5fdb793184bf68ae"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
+        "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
+      },
+      "source_btf_recheck_evidence": "results/v-tagged-source-join-20261007.tar.gz",
+      "caller_context_restrictions": "Private nonescaping full-layout folios, aligned persistent fixture targets, ordinary read-only tagged fields and complete direct callers. Shared or atomic publication, unknown producers, ownership escape and standalone decoded-pointer exports remain outside coverage."
     }
-  ]
+  ],
+  "pending_identity_joins": []
 }

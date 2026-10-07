@@ -124,6 +124,7 @@ decoding authority remain open. These configured-image leaves add zero
 BusyBox-traced coverage. Per-CPU, RCU and user-copy designs still have no
 completed end-state closure pilots. Across V's type pilots there are
 **11 distinct configured-image roots, seven BusyBox-traced roots and
-22,336 paired cases**. The tagged pair is recorded separately pending M2's
-identity join after the shared source ELF/BTF changed; canonical headline
-coverage remains unchanged. These scoped closures do not establish an eBPF boot.
+22,336 paired cases**. M2 joined the tagged pair after replaying the archived
+C++ extractor against pinned IR and raw BTF: the selected source bodies, graph
+and declarations are byte-identical. The changed ELF is not re-pinned. These
+scoped closures do not establish an eBPF boot.

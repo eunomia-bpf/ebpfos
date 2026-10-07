@@ -186,39 +186,36 @@ complete: **64 matched outputs**, four non-NULL anonymous identities and
 two file identities; no unexpected identity is returned. These bounded
 fixture cases are not a proof of live MM publication or concurrent lifetime.
 
-## Canonical load succeeded; identity join is pending
+## Canonical load and selected-source identity join succeeded
 
 The exact object also loads with all six function records in four-vCPU KVM
 on the pinned canonical image: **317 processed instructions, 28 total / peak
 states**, JIT 867 bytes. Execution comparisons above use the separately
 identified test bed; no canonical-image test-run claim is made.
 
-M2's unchanged evidence checker **rejects the identity join** because the
-shared `vmlinux` artifact differs from its pin:
+The initial join rejected the changed shared `vmlinux`: expected ELF SHA256
+`c422a0f6e274487378442e809df3cb4e5798f1f3aa2ceddaa4edd4840e9b6b9b`,
+observed `ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b`.
+Its `.BTF` also differs from the saved raw BTF. That failure remains archived;
+the changed ELF is not re-pinned and is not treated as the full source identity.
 
-- Expected ELF SHA256:
-  `c422a0f6e274487378442e809df3cb4e5798f1f3aa2ceddaa4edd4840e9b6b9b`.
-- Actual ELF SHA256:
-  `ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b`.
-- The changed ELF's `.BTF` SHA256 is
-  `33d4b0b76e3f22c8270c9fc677b3144689aa7dad20d0b2adf17021fae9226b7e`.
-  The separately retained raw BTF still matches its pin:
-  `2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798`.
+M2 added a selected-source recheck in `fb886038`. It rebuilds the archived
+C++ LLVM/libbpf extractor, extracts the same roots from the pinned original
+IR, and regenerates the same closure and fixture declarations from pinned
+raw BTF. This lane reproduced that audit: **closure bitcode, source graph and
+complete type header match byte for byte**. IR, image, config and raw BTF
+retain their recorded hashes. The recheck establishes exactly the selected
+source bodies and declarations; it makes no claim about unrelated changed
+ELF contents. Stock verifier semantics and limits remain unchanged.
 
-IR, image and config still match their recorded canonical hashes. A fresh
-libbpf C-API dump from the pinned raw BTF produces a **byte-identical complete
-selected type header** (SHA256
-`b5a5c40fd1e84b49c63e5a06c1c35d84435c858b749638ae21d7784e15d5add4`)
-and byte-identical source closure bitcode. This confirms the layouts used
-by these bounded pilot fixtures; it does not repair the full artifact join.
-The checker and pin are unchanged, and no successful join is claimed.
-
-The two measured roots are recorded under `pending_identity_joins` in
-[outcomes](type-closure-outcomes.json), separately from the nine previously
-joined V roots. **M2's canonical closure metric is unchanged.** Recovery of
-the full pinned ELF, or a coordinator decision about that changed artifact,
-is external to this verified compiler step. Raw mismatch, failed join,
-selected-header comparison and successful stock load are archived together.
+The successful audit joins both tagged readers. All **11 V configured-image
+roots are now identity-joined**, including seven BusyBox-traced roots. The
+tagged pair adds zero traced coverage. This audit reuses the exact object and
+separate four-vCPU execution evidence above; **no new KVM run** is claimed.
+Its source snapshots, commands, rebuilt projections and outcome are saved in
+`results/v-tagged-source-join-20261007.tar.gz` (16 checked payloads,
+20,661,915 bytes; SHA256
+`7671df12b318691981bdad3fb2a15b5001ae8b0620a449ee2b8169493e1101dd`).
 
 ## Execution identity, evidence and reproduction
 
@@ -276,8 +273,8 @@ python3 experiments/v-verifier/run-list-closures.py \
   --image .build/kernel-x86_64/arch/x86/boot/bzImage
 ```
 
-Successful type source-closure totals are now **11 configured-image roots observed (nine previously identity-joined,
-two pending), seven BusyBox-traced roots, 22,336 paired cases**. Tagged-pointer pilots
+Successful type source-closure totals are now **11 identity-joined configured-image roots,
+seven BusyBox-traced roots, 22,336 paired cases**. Tagged-pointer pilots
 are **2 admitted / 2 running**, scoped to private read-only aligned producers.
 **Final selected-pilot classes (a)/(b)/(c): 0/0/0.** The earlier same-block
 combined object had one measured class-(a) rejection. No full BusyBox-cohort

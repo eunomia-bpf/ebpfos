@@ -5,13 +5,13 @@
 `folio_anon_vma` and `folio_mapping` now pass as a complete typed closure:
 **2 admitted / 2 running, 64 paired cases, zero differences**, with all six
 compiled bodies retained in BTF. Both native and eBPF executions use separate
-four-vCPU KVM guests. Exact-object canonical stock admission succeeds. M2's evidence join is
-**pending**: the shared `vmlinux` hash differs from its pin (expected
-`c422a0f6…`, actual `ebbb08d1…`), and its BTF also changed. IR/image/config
-still match. A fresh libbpf dump from pinned raw BTF yields identical selected
-types and source bitcode. The checker/pin remain unchanged; see the
-[report](TYPE-CLOSURE-TAGS.md). The two roots are recorded separately under
-`pending_identity_joins`; **M2's canonical metric is unchanged**.
+four-vCPU KVM guests. Exact-object canonical stock admission succeeds. M2's selected-source join
+also succeeds: its archived C++ extractor replay against pinned IR/raw BTF
+reproduces the source bodies, graph and complete fixture declarations byte
+for byte. The changed shared ELF is not re-pinned. This lane repeated the
+audit and archived the commands/projections; see the
+[report](TYPE-CLOSURE-TAGS.md). Both roots now join the other nine V roots.
+This evidence audit adds no new KVM execution or BusyBox-traced coverage.
 
 An opt-in generic C++ LLVM pass carries proven scalar tags across private
 read-only calls and actual source fields. It requires a nonescaping private
@@ -40,8 +40,8 @@ logs. Stock checker and limits are unchanged; broad rollout stays stopped.
 | Unions/bitfields | Yes | Two integer-union roots; three unsigned bitfield readers | 5 | 5 |
 
 These two readers are outside the BusyBox trace. **End counts: 2 new accepted;
-11 distinct configured-image accepted/running roots observed (nine previously
-identity-joined, two pending), seven BusyBox-traced roots unchanged; 22,336
+11 distinct identity-joined configured-image accepted/running roots,
+seven BusyBox-traced roots unchanged; 22,336
 paired cases. Selected-pilot classes (a)/(b)/(c):
 0/0/0.** No whole-cohort recount or all-eBPF boot is claimed. Following
 sections are run history.

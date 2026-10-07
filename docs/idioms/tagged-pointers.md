@@ -119,9 +119,10 @@ executes `folio_anon_vma` and `folio_mapping`: **2 admitted / 2 running,
 64 paired cases, zero differences** in separate four-vCPU KVM guests. Their
 source masks are recovered across the actual field and direct call; the
 file reader also requires following the reaching store across slab-test
-branches. The exact object passes fresh canonical-image stock admission. M2's identity
-join remains pending because the shared source ELF/BTF changed; a fresh dump
-from pinned raw BTF confirms identical selected layouts and source bitcode. These
+branches. The exact object passes fresh canonical-image stock admission. M2
+joined these readers after replaying the archived C++ extractor against pinned
+IR and raw BTF: source bodies, graph and declarations match byte for byte.
+This verifies the selected closure without re-pinning the changed ELF. These
 configured-image leaves are outside the BusyBox trace. Compiler diagnostics
 add 254 host cases / 762 scalar results and twelve unsupported controls;
 they are separate from the real KVM proof.
