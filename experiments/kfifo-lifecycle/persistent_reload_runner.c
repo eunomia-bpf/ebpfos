@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+// Manual object-migration reference fixture, not an admitted switching runtime.
 #include "ebpfos-elf.h"
 #include <linux/bpf.h>
 #include <errno.h>
@@ -7,9 +8,6 @@
 #include <string.h>
 #include <sys/syscall.h>
 #include <unistd.h>
-#ifdef AUTO_LAYOUT_MIGRATION
-#include "migration_plan.h"
-#endif
 
 struct request {
 	uint32_t size, n, base, op;
@@ -23,20 +21,6 @@ struct state_value_v2 {
 	uint32_t generation, in, out, mask, esize;
 	uint8_t data[16], source[16], dest[16];
 };
-#ifdef RENAME_REPLACEMENT
-struct state_value_v3 {
-	uint32_t generation, consumed, produced, mask, esize;
-	uint8_t data[16], source[16], dest[16];
-};
-#endif
-#ifdef AUTO_LAYOUT_MIGRATION
-_Static_assert(OLD_VALUE_SIZE == sizeof(struct state_value), "old layout mismatch");
-#ifdef RENAME_REPLACEMENT
-_Static_assert(NEW_VALUE_SIZE == sizeof(struct state_value_v3), "new layout mismatch");
-#else
-_Static_assert(NEW_VALUE_SIZE == sizeof(struct state_value_v2), "new layout mismatch");
-#endif
-#endif
 #endif
 
 static int load(int map, int replacement)
@@ -88,9 +72,6 @@ static int check_state(int map, uint32_t in, uint32_t out,
 	union bpf_attr attr = {};
 #ifdef LAYOUT_REPLACEMENT
 	struct state_value_v2 changed = {};
-#ifdef RENAME_REPLACEMENT
-	struct state_value_v3 renamed = {};
-#endif
 #else
 	(void)replacement;
 #endif
@@ -101,10 +82,6 @@ static int check_state(int map, uint32_t in, uint32_t out,
 #ifdef LAYOUT_REPLACEMENT
 	if (replacement)
 		attr.value = (uintptr_t)&changed;
-#ifdef RENAME_REPLACEMENT
-	if (replacement)
-		attr.value = (uintptr_t)&renamed;
-#endif
 #endif
 	if (syscall(__NR_bpf, BPF_MAP_LOOKUP_ELEM, &attr, sizeof(attr))) {
 		printf("KFIFO_RELOAD_LOOKUP_FAIL errno=%d\n", errno);
@@ -112,15 +89,6 @@ static int check_state(int map, uint32_t in, uint32_t out,
 	}
 #ifdef LAYOUT_REPLACEMENT
 	if (replacement) {
-#ifdef RENAME_REPLACEMENT
-		if (renamed.generation != 2 || renamed.produced != in ||
-		    renamed.consumed != out || renamed.mask != 15 ||
-		    renamed.esize != 1 || renamed.data[index] != byte) {
-			printf("KFIFO_RELOAD_RENAME_STATE_MISMATCH expected_in=%u actual_in=%u expected_out=%u actual_out=%u\n",
-			       in, renamed.produced, out, renamed.consumed);
-			return 1;
-		}
-#else
 		if (changed.generation != 2 || changed.in != in ||
 		    changed.out != out || changed.mask != 15 ||
 		    changed.esize != 1 || changed.data[index] != byte) {
@@ -128,7 +96,6 @@ static int check_state(int map, uint32_t in, uint32_t out,
 			       in, changed.in, out, changed.out);
 			return 1;
 		}
-#endif
 		return 0;
 	}
 #endif
@@ -145,35 +112,17 @@ static int check_state(int map, uint32_t in, uint32_t out,
 static int copy_state(int source_map, int dest_map)
 {
 	uint32_t key = 0;
-#ifdef AUTO_LAYOUT_MIGRATION
-	uint8_t old_bytes[OLD_VALUE_SIZE] = {};
-	uint8_t new_bytes[NEW_VALUE_SIZE] = {};
-#else
 	struct state_value value = {};
-#endif
 	union bpf_attr attr = {};
 
 	attr.map_fd = source_map;
 	attr.key = (uintptr_t)&key;
-#ifdef AUTO_LAYOUT_MIGRATION
-	attr.value = (uintptr_t)old_bytes;
-#else
 	attr.value = (uintptr_t)&value;
-#endif
 	if (syscall(__NR_bpf, BPF_MAP_LOOKUP_ELEM, &attr, sizeof(attr))) {
 		printf("KFIFO_RELOAD_MIGRATE_FAIL step=lookup errno=%d\n", errno);
 		return 1;
 	}
-#ifdef AUTO_LAYOUT_MIGRATION
-	for (size_t i = 0; i < sizeof(migration_copies) / sizeof(migration_copies[0]); i++)
-		memcpy(new_bytes + migration_copies[i].new_offset,
-		       old_bytes + migration_copies[i].old_offset,
-		       migration_copies[i].size);
-	for (size_t i = 0; i < sizeof(migration_inits) / sizeof(migration_inits[0]); i++)
-		memcpy(new_bytes + migration_inits[i].new_offset,
-		       &migration_inits[i].value, sizeof(uint32_t));
-	attr.value = (uintptr_t)new_bytes;
-#elif defined(LAYOUT_REPLACEMENT)
+#ifdef LAYOUT_REPLACEMENT
 	struct state_value_v2 changed = {
 		.generation = 2,
 		.in = value.in, .out = value.out,
@@ -217,9 +166,7 @@ int main(void)
 		return 1;
 	}
 #ifdef MIGRATE_MAP
-#ifdef AUTO_LAYOUT_MIGRATION
-	int new_map = ebpfos_create_array_map(4, NEW_VALUE_SIZE, 1, 0);
-#elif defined(LAYOUT_REPLACEMENT)
+#ifdef LAYOUT_REPLACEMENT
 	int new_map = ebpfos_create_array_map(4, sizeof(struct state_value_v2), 1, 0);
 #else
 	int new_map = ebpfos_create_array_map(4, sizeof(struct state_value), 1, 0);
@@ -269,11 +216,7 @@ int main(void)
 		close(map);
 		return 1;
 	}
-#ifdef RENAME_REPLACEMENT
-	printf("KFIFO_RELOAD_RENAME_EXEC_PASS loads=2 calls=6 map_checks=3\n");
-#elif defined(AUTO_LAYOUT_MIGRATION)
-	printf("KFIFO_RELOAD_AUTO_EXEC_PASS loads=2 calls=6 map_checks=3\n");
-#elif defined(LAYOUT_REPLACEMENT)
+#ifdef LAYOUT_REPLACEMENT
 	printf("KFIFO_RELOAD_LAYOUT_EXEC_PASS loads=2 calls=6 map_checks=3\n");
 #elif defined(VERSION_TWO_REPLACEMENT)
 	printf("KFIFO_RELOAD_V2_EXEC_PASS loads=2 calls=6 map_checks=3\n");

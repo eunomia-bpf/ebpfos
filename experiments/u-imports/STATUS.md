@@ -5,9 +5,9 @@
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
-- Latest cleanup removes native cast replay regions from six host regression
-  families, keeping read-only source/BTF controls and 12,000 host inputs.
-  Raw: `results/u-native-view-removal-20261007.tar.gz`; producers 0/82.
+- Latest cleanup removes the Python migration producer, replay launchers
+  and generated-header consumers; C++ migration and reference models stay.
+  Raw: `results/u-lifecycle-route-removal-20261007.tar.gz`; producers 0/82.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
@@ -26,8 +26,8 @@
   actual admitted BTF retains all source bodies. 68 host contract controls pass.
 - Separate four-vCPU execution bed `e5604910b` differs explicitly from
   canonical `2d3e88d9f`; source uses saved raw BTF. No kernel change.
-- ELF/entrypoint, runtime model and 164 M2 host tests pass. Cleanup gain: 0.
-  Completed U logs compressed; obsolete type/view plugin copies deleted.
+- C++ migration, five fixture builds, ELF/entrypoint, runtime model and
+  169 M2 host tests pass. Cleanup gain: 0; completed logs/builds pruned.
 - Distinct U source pilots: compiled/admitted/running 23→26 (+3 each).
   [Result](FILE-MODE-CLOSURES.md); exact read-only fixture layouts from C++.
 - Raw: `results/u-file-mode-closures-20261007.tar.gz`; large artifacts in

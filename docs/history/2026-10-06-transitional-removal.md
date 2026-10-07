@@ -1632,3 +1632,36 @@ migration component or an end-state switching proof. Keep the lifter, idiom
 passes, compiled component linking, eBPF-to-eBPF runtime algorithms and
 KOperations. No native adapter or replacement generator is introduced.
 The twelve foreign dirty performance recipes remain untouched.
+
+
+Delivery: four obsolete producer/launcher/consumer files deleted. The retained
+reload fixture no longer includes Python-generated headers or automatic/rename
+branches. Two reports are archived byte-for-byte in
+[`toolchain-before-end-state/kfifo-lifecycle/`](toolchain-before-end-state/kfifo-lifecycle/README.md);
+current report paths explain their historical scope without replay commands.
+No kernel or C++ product compiler change, and no replacement adapter.
+
+Verification: five retained reload/migration fixture modes build and link
+against the current loader. The first build diagnostic referenced the already
+absent old SHA helper; corrected builds use only current `cmd/ebpfos-elf.c`.
+The C++ LLVM/libbpf migration pass builds; its retained-field forward/reverse,
+reordered layout, bounds/overlap, unsupported field-change and type/version
+controls pass. ELF/program-set and closure-entrypoint host checks, the
+100,000-call runtime reference model and 169 M2 working-checkout host tests
+pass. Removed Python producers remain 0/82. No retired producer or frozen
+loader is restored or run. Host diagnostics are not execution admissions.
+
+Raw: `results/u-lifecycle-route-removal-20261007.tar.gz`, including commands,
+initial diagnostic, final logs and report hashes. Five completed fixture
+binaries and one obsolete own migration-pass binary are deleted; the current
+pass reuses `.build/u-endstate-compiler/lifecycle-removal/`. Kernel is clean at
+`e5604910b`; no new guest is needed or claimed for this deletion. Latest actual
+U closure evidence remains 26 compiled/26 admitted/26 running (+0 cleanup):
+the latest three file-mode bodies pass stock admission at 7,467 analyzed
+instructions with four JIT subprograms and 1,024 identical paired four-vCPU
+KVM cases in `results/u-file-mode-closures-20261007.tar.gz`.
+[Result](../../experiments/u-imports/FILE-MODE-CLOSURES.md).
+Latest independently committed M2 headline is 40/21,462; the three file-mode
+joins remain pending. Complete-subsystem and switching admissions stay zero;
+all-eBPF boot is untested. Twelve foreign dirty performance recipes remain the
+external cleanup constraint and are not deleted or claimed removed.
