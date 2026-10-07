@@ -208,10 +208,10 @@ already in the new physical layout. A version tag alone cannot justify ordinary
 new-layout loads from an unmigrated object. Measure first-access latency and
 eventual migration completion if this extension is evaluated.
 The [layout-reader census](../../experiments/m2-busybox-set/PARTITION.md), committed
-in `c81104ad`, finds **24 known `pipe_inode_info` readers and 2 writers** across
-**4 reader groups and 1 writer group**. These are partial source-layout users,
-not a complete update set. Across the image it resolves **46,973/133,359 read
-sites**, leaving **79,228 unresolved**. Writer ownership cannot justify omitting
+in `c740d21a`, finds **25 known `pipe_inode_info` readers and 5 writers** across
+**4 reader groups and 2 writer groups**. These are partial source-layout users,
+not a complete update set. Across the image it resolves **49,624/133,359 read
+sites**, leaving **76,577 unresolved**. Writer ownership cannot justify omitting
 readers, enclosing-layout users, address-only uses, or escaped aliases from
 migration/drain. Absence from this partial inventory does not establish safety.
 Replacing the switching machinery additionally requires a handover point that
@@ -430,6 +430,13 @@ failed acquisitions. Concurrent resource use still requires caller synchronizati
 ([kernel documentation, 2007 draft; accessed 2026, §§2–4](https://docs.kernel.org/driver-api/driver-model/devres.html)).
 Automatic persistent-resource cleanup in Linux is therefore also a precedent;
 its device lifetime differs from the proposed compiled code-version lifetime.
+Linux already supplies asynchronous drain primitives. `cancel_work_sync()`
+requires absence of racing enqueues for its post-return guarantee;
+`disable_work_sync()` also prevents queueing while disabled
+([kernel documentation, accessed 2026](https://docs.kernel.org/core-api/workqueue.html)).
+`timer_shutdown_sync()` drains a callback and prevents rearming, addressing a
+timer/workqueue cycle that ordinary synchronous timer deletion cannot close
+([kernel documentation, accessed 2026](https://docs.kernel.org/driver-api/basics.html)).
 Cordis formalizes revertible effects and reactive dependencies for dynamic
 composition ([arXiv preprint, 2026; no conference venue asserted](https://arxiv.org/abs/2608.25512)).
 The candidate advance is **automatic lifetime management of implementation
@@ -446,6 +453,11 @@ objects and resources belonging to other versions.
 Existing managed resources must retain their device lifetime across code updates,
 with release targets kept live or rebound. Discovering an existing cleanup must
 not register a second release of the same resource.
+An inverse call alone is insufficient: close producers before draining callbacks,
+including cyclic producers, using admitted source/context-correct protocols.
+For replacement, hand off pending application work; final-teardown suppression
+must not silently discard work the new version owes. An empty ledger does not
+establish that an external producer can no longer rearm retired code.
 
 **Benefit.** Install a short-lived feature or diagnostic variant, then remove it
 without stale callbacks, leaked timers, or reboot. Measure cleanup completeness
@@ -468,6 +480,11 @@ preparation/migration/publication stages and confirm the
 old service remains usable. Repeated cycles must return live registration and
 allocation counts to the appropriate baseline. A timer/notifier absent from the
 pipe closure belongs in a separate closure test, not a fabricated pipe result.
+Where a genuine timer/work cycle exists, race rearming against retirement and
+abort. Require no retired callback after release and preserved pending work after
+handoff. Compare source cleanup with generated version cleanup under the same
+race; the result must demonstrate automatic lifetime handling, not invention of
+Linux's existing drain primitive.
 
 ## 4. Static least write privilege per function
 
@@ -590,8 +607,8 @@ describe each complete BTF leaf. They report canonical stock admission and
 extends private-storage compilation; it still supplies neither shared-object
 permissions nor rejection of an in-bounds unauthorized field write.
 The [BTF write census](../../experiments/m2-busybox-set/PARTITION.md), committed
-in `c81104ad`, maps **15,866/65,590** recognized IR write sites to declared
-members; **738 members** have writers in multiple source groups. Those are
+in `c740d21a`, maps **17,218/65,590** recognized IR write sites to declared
+members; **818 members** have writers in multiple source groups. Those are
 declaration-level facts across possible object instances, not shared-object
 ownership, enforced permissions, or complete migration roots. Unresolved writes
 prevent using this partial census to claim complete authority discovery; a
@@ -1184,9 +1201,13 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`288e6cf2`, reports **16/21,462 configured-image functions confirmed
+`c740d21a`, reports **23/21,462 configured-image functions confirmed
 closure-complete** in caller-checked private fixture contexts, with no complete
 subsystem admission.
+The latest additions check private numeric refcount behavior, not live-object
+ownership, destruction or races. The report uses matching saved raw BTF/IR and
+the recorded ELF denominator because the persistent `vmlinux` was replaced;
+it does not infer a fresh matching-image census from that replaced file.
 This scoped admission does not establish arbitrary caller contexts, subsystem
 switching, or all-eBPF BusyBox execution. The committed
 [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
