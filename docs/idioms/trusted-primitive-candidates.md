@@ -496,7 +496,16 @@ global facts about the mm and the exception table.
   (`__x64_sys_prctl`, `do_getname`); `strnlen_user` 7 (`copy_strings`,
   `create_elf_tables`, `strndup_user`).
 * `copy_from_kernel_nofault` reach: 498 roots (used for kernel-side faulting
-  probes).
+  probes); one cohort member calls it directly, `prepend` (`fs/d_path.c:57`,
+  via `prepend_copy` `:48`), which reads a name that a concurrent rename may
+  have unmapped. The kernel-side contract differs from the user-side one:
+  `copy_from_kernel_nofault_allowed` (`arch/x86/mm/maccess.c:9-37`) admits only
+  `vaddr >= TASK_SIZE_MAX + PAGE_SIZE`, non-vsyscall, canonical addresses, and
+  the body is a `pagefault_disable()` region (`mm/maccess.c:21-52`) whose
+  `__get_kernel_nofault` (`include/linux/uaccess.h:536-548`) is an
+  exception-table probe. So the kernel copy's trusted fact is "the *source
+  arithmetic* was checked once by the caller (`access_ok`-like `allowed`), and
+  every access inside is fault-tolerated", not a `TASK_SIZE` bound.
 * Idem for writes: `uaccess.h:0` 215 sites, `ucopysize.h:0` 64.
 
 ### Smallest contract
@@ -726,11 +735,11 @@ register image.
 
 Not yet measured to closure-completeness:
 
-1. **`copy_from_kernel_nofault`** kernel-side fault machinery is reached by 498
-   roots but its contract is folded into the user-copy section above; the
-   kernel-address exception-table entry is not separately stated.
-2. Numeric cohort counts in this document are census counts, not closure
+1. Numeric cohort counts in this document are census counts, not closure
    admission counts; per-primitive caller lists are exhaustive only for the
    out-of-line callees enumerated with `call_graph` reach. The census records
    inlined primitives via debug scopes, so a primitive inlined into a body
    without such a scope is counted only if some cohort body carries it.
+2. `copy_to_kernel_nofault` has 0 cohort callers in this image, so its
+   exception-table entry (mirror of `copy_from_kernel_nofault`) is stated only
+   by symmetry, not by a measured call site.
