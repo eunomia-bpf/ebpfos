@@ -757,6 +757,12 @@ structure.
 **Prior work and delta.** Nooks isolated/recovered existing Linux extensions;
 in **2,000 fault-injection tests** it automatically recovered **99% of faults
 that otherwise crashed Linux** ([SOSP 2003, abstract and §5](https://nooks.cs.washington.edu/nooks-sosp.pdf)).
+Shadow drivers subsequently preserved application service through selected
+Linux driver failures by recording configuration, servicing requests during
+recovery, and reconstructing class-specific driver state
+([OSDI 2004, §§3–4](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
+Transparent recovery of existing Linux implementations is also a precedent;
+safe code replacement alone does not supply that recovery machinery.
 LXFI enforced API integrity, but its checked policy violations panicked the
 kernel ([SOSP 2011, §3](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
 That is an integrity-enforcement precedent, not a micro-reboot result.
@@ -776,12 +782,21 @@ the affected closure, not the invention of kernel fault recovery.
 recoverable state, lock/reference repair, and defined client-visible recovery.
 Valid writes can corrupt abstract state. Restarting code without recovering that
 state is not a micro-reboot; hardware faults are not prevented by verification.
+Identify the recoverable failure class. Shadow drivers required transient,
+fail-stop faults; deterministic bugs could recur on replay
+([OSDI 2004, §3.1](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
 
 **Benefit.** Avoid system-wide disruption when a locally recoverable component
 fails. Theseus recovered **69% of manifested faults** among **800,000 injected
 faults**, of which **0.083% manifested**; it also reported recovery failures
 ([OSDI 2020, §7.2](https://www.usenix.org/system/files/osdi20-boos.pdf)).
 These conditional recovery percentages are not eBPFOS protection rates.
+The combined shadow-driver/isolation system retained **99% average native
+performance, never below 97%, across nine applications** in failure-free tests;
+network-send CPU utilization increased **28% → 57%** with isolation
+([OSDI 2004, §5.1](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
+These costs exclude recovery events; preserved throughput does not establish
+negligible CPU overhead or an eBPFOS recovery-cost estimate.
 
 **Demonstration.** First show unsafe function variants rejected before execution.
 Then test allocation failure and an explicit recoverable service error while
@@ -885,6 +900,12 @@ fixtures must construct objects through the admitted closure's own exports.
 The pipe envelope still has **139 unavailable bodies and 423 functions with
 indirect calls** in that census. Scoped leaf admissions do not discharge these
 dependencies or establish the leaves in a pipe caller context.
+The [entry-frontier analysis](../../experiments/m2-busybox-set/MILESTONE.md),
+committed in `e66d9fc7`, attributes these barriers to **33 selected pipe entries**.
+Small leaf frontiers are useful pilots, not substitutes for construction,
+I/O, wait, poll and release paths. Its referenced-table edges are conservative
+possibilities, not observed calls; barrier counts are neither verifier verdicts
+nor predicted admissions from fixing one helper.
 
 For each executed experiment preserve real KVM output under `results/<run>/`,
 compiler/verifier identities, raw rejections, source revisions, and the full
