@@ -452,13 +452,24 @@ recommended. Annotation mistakes preserved the mistaken policy
 ([SOSP 2011, §§2.2, 6](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf));
 KSplit derived shared-field interfaces with manual ambiguity handling
 ([OSDI 2022](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)).
+HAKC enforces annotated clique/compartment policies with runtime PAC/MTE checks
+([NDSS 2022, §§IV–V](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)).
+O2C already installs eBPF enforcement around native kernel instructions at runtime:
+private heap/stack regions, object-type checks and mediated interfaces. Its prototype
+adds register-setting and allocator helpers; untracked pre-transition objects undergo
+ML audition at free sites for asynchronous postmortem analysis
+([2024 preprint, §§5–7](https://arxiv.org/pdf/2401.05641)).
+Admitting these checking programs does not statically admit the native implementation
+they monitor; audition is not a proof of field authority.
 The proposed delta is **fixed original-function field authority, automatically derived
 and enforced by stock admission**, independent of grouping. Shared-heap field
-protection and mediated kernel-call authority already have precedents.
+protection, mediated calls and runtime deployment of enforcement already have precedents.
 
 **Needs.** A verifier-recognizable representation for live aliased objects; write-set/
 BTF annotations enforce nothing by themselves. This remains open in
-[kernel-writes.md](../idioms/kernel-writes.md). Prevent self-granted replacement rights;
+[kernel-writes.md](../idioms/kernel-writes.md): admission of private bounded caller
+storage and matching native post-state do not demonstrate field confinement.
+Prevent self-granted replacement rights;
 preserve provenance through inlining/fusion and packed/union/RMW accesses.
 Static BPF calls carry caller argument register states, so a call boundary alone does
 not narrow field authority ([Linux 6.12 verifier source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/verifier.c)).
@@ -477,8 +488,17 @@ CPU utilization rose **13→48% TX / 29→64% RX** on a 3.2 GHz i3-550/6 GB
 over switched Gigabit Ethernet
 ([SOSP 2011, §§7–8.4, Figure 12](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
 BULKHEAD's native page-granular PKS isolation averaged **2.44% Phoronix overhead** on
-Linux 6.1/i7-12700H: 160 modules, **18.46 active compartments on average**
+Linux 6.1/i7-12700H: 160 modules, **18.46 compartments traversed per benchmark on average**
 ([NDSS 2025, §VII-B](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
+HAKC's IPv6 ApacheBench tests estimated **20% request/transfer loss at 100KB,
+2–4% at 10MB** using instruction analogs on a Raspberry Pi 4/8 GB/Linux 5.10.24;
+functional checks used emulation, rather than real PAC/MTE performance measurement
+([NDSS 2022, §VI](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)).
+O2C reports roughly **20–35% performance loss** for whole-IPv6 1MB/10MB transfers,
+versus negligible single-file cost, on i9-13900HX/64 GB/Linux 6.1/local IPv6 ApacheBench
+(1,000 requests). Its three-subsystem configuration's Apache-IPv4 overhead is
+**7.23% with audition / 5.89% without**: a different, system-wide workload
+([2024 preprint, §8.3, Table 7/Figure 4](https://arxiv.org/pdf/2401.05641)).
 These scopes predict no static per-function field cost; saturated throughput
 alone can conceal substantial enforcement cost.
 
