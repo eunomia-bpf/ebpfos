@@ -37,14 +37,15 @@ int main(int argc,char **argv) {
   }
   for(auto name:{"ops_driver","ops_caller","stack_ops_caller","get_operations","get_mutable_operations",
                  "store_callback","callback_caller","callback_relay","callback_invoke",
-                 "target_add","target_xor","__ebpfos_dispatch_0","__ebpfos_dispatch_1"})
+                 "get_copied_operations","copy_forward","copy_back","copy_ops_caller",
+                 "target_add","target_xor","__ebpfos_dispatch_0","__ebpfos_dispatch_1","__ebpfos_dispatch_2"})
     if(!names.count(name)){std::printf("OPS_MISSING_BODY function=%s\n",name);return 1;}
   btf__free(types);std::printf("OPS_ADMITTED functions=%u jited=%u\n",bodies.nr_func_info,info.jited_prog_len);
   if(!loadOnly) {
     auto *answer=bpf_object__find_map_by_name(object,".bss.answer");
     if(!answer){bpf_map *map;bpf_object__for_each_map(map,object)if(bpf_map__value_size(map)==sizeof(Answer))answer=map;}
     if(!answer || bpf_map__value_size(answer)!=sizeof(Answer))return 1;
-    for(unsigned function=0;function<10;++function)for(unsigned seed=0;seed<512;++seed) {
+    for(unsigned function=0;function<13;++function)for(unsigned seed=0;seed<512;++seed) {
       Request request{function,seed};LIBBPF_OPTS(bpf_test_run_opts,run,.ctx_in=&request,.ctx_size_in=sizeof(request));
       if(bpf_prog_test_run_opts(fd,&run) || run.retval)return 1;
       unsigned key=0;Answer value;if(bpf_map_lookup_elem(bpf_map__fd(answer),&key,&value))return 1;
