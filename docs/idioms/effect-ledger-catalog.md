@@ -358,45 +358,42 @@ families with an in-cohort register half but a zero-cohort inverse are
 `percpu_counter_add_batch` (17 / 22) vs `percpu_counter_destroy_many` (0 / 0
 cohort, teardown-only).
 
+## 10. Deferred callbacks (RCU and cross-CPU)
+
+Register path: `call_rcu(&obj->rcu, fn)` publishes `callback_head.func`
+(BTF offset 8; `.next` at 0) into the current CPU's RCU queue and schedules the
+callback for after a grace period. `synchronize_rcu*` is the *wait* half, not
+the inverse: once queued, a callback cannot be cancelled — the inverse is the
+callback running. The ledger record therefore must name the container object and
+the `rcu_head` member offset, since the callback mutates the object.
+
+In the BusyBox cohort the callback registrations are the `kfree_rcu` macro
+sites (`include/linux/rcupdate.h:1099-1121`, `kvfree_call_rcu`); the census
+attributes them to `kvfree_call_rcu` (2 / 2 cohort) plus the inlined
+`call_rcu`-with-func form (22 / 23 cohort).
+
+| register | cohort roots / sites | closure roots / sites | release / inverse | storage (BTF offset) | notes |
+| --- | --- | --- | --- | --- | --- |
+| `call_rcu` (explicit callback) | 22 / 23 | 58 / 69 | callback itself (`func`) | `callback_head.func` (8) in the container object | cohort callers include `dentry_free`, `destroy_inode`, `put_task_struct_rcu_user`, `free_pid`, `__put_cred`, `free_slab`, `tlb_remove_table` |
+| `kvfree_call_rcu` (via `kfree_rcu`) | 2 / 2 | 13 / 15 | the queued free | `callback_head` member of the freed object | cohort roots: `put_ucounts` (`kernel/ucount.c:198`, `struct ucounts.rcu` at 32), `ri_free` (`kernel/events/uprobes.c:1966`, `struct return_instance.rcu` at 56) |
+| `synchronize_rcu` (wait, not inverse) | 2 / 2 | 6 / 6 | — | — | `expand_files`, `kvfree_call_rcu` |
+| `synchronize_rcu_expedited` (wait) | 1 / 1 | 2 / 2 | — | — | `namespace_unlock` |
+| `synchronize_srcu` (wait) | 0 / 0 | 1 / 1 | — | — | closure-only |
+| `smp_call_function_single` | 0 / 0 | 5 / 5 | the remote function returning | caller-supplied `csd` | closure-only; the cohort queues cross-CPU work through `irq_work_queue` instead (section 8) |
+
+`call_rcu_tasks` / `call_rcu_tasks_trace`, `queue_rcu_work`, `rcu_barrier`,
+`srcu_barrier`, `smp_call_function_many` and `on_each_cpu` are in the module IR
+but have 0 / 0 in both scopes. `init_rcu_head` is a `static inline` with no call
+site. Because every cohort `call_rcu` registration is released only by the timer
+of a grace period — never by the registering root — a component switch cannot
+wait for or cancel these effects; it must keep the object alive until the
+callback has run (the "escaped registration" case of component-switching.md
+24-26 in its purest form).
+
 ## Not yet catalogued
 
-Collected but not yet written into tables: RCU callback families (`call_rcu`,
-`kvfree_call_rcu`, `synchronize_rcu*`, `synchronize_srcu`) and cross-CPU
-callback queues (`smp_call_function*`).
-Appendix A holds the measured pairs and reachability for those families so the
-next section can cite them without re-deriving.
-
-### Appendix A — measured pairs pending write-up
-
-Counts are cohort roots / sites → closure roots / sites for register → inverse.
-`same caller` means a cohort root calls both operations for the same object.
-
-| register | inverse | cohort | closure | inverse cohort | inverse closure | inverse symbol |
-| --- | --- | --- | --- | --- | --- | --- |
-| `add_wait_queue` | `finish_wait` | 3 / 3 | 3 / 3 | 8 / 9 | 22 / 27 | in closure |
-| `prepare_to_wait_event` | `finish_wait` | 8 / 9 | 19 / 22 | 8 / 9 | 22 / 27 | in closure; same caller in all 8 cohort roots |
-| `fd_install` | `fput` / `__fput` | 5 / 7 | 5 / 7 | 24 / 32, 2 / 2 | 37 / 47, 2 / 2 | in closure; same caller `copy_process`, `do_pipe2` |
-| `alloc_fd` | `put_unused_fd` | 4 / 5 | 5 / 6 | 4 / 5 | 6 / 7 | in closure; same caller `__do_pipe_flags`, `do_sys_openat2` |
-| `fasync_insert_entry` | `fasync_remove_entry` | 0 / 0 | 1 / 1 | 0 / 0 | 2 / 2 | in closure |
-| `task_work_add` | `task_work_cancel_match` | 2 / 2 | 6 / 6 | 1 / 1 | 1 / 1 | in closure |
-| `wake_q_add` | `wake_up_q` | 0 / 0 | 4 / 4 | 1 / 1 | 9 / 14 | in closure |
-| `rb_insert_color` | `rb_erase` | 2 / 2 | 9 / 10 | 1 / 1 | 14 / 20 | in closure |
-| `d_add` / `__d_add` | `__d_lookup_unhash` | 1 / 1, 2 / 2 | 1 / 1, 2 / 2 | 1 / 1 | 4 / 4 | in closure; same caller `d_add` |
-| `d_lru_add` / `list_lru_add` | `d_lru_del` / `list_lru_del` | 1 / 1 | 2 / 2 | 2 / 2 | 2 / 2 | in closure |
-| `mas_store_gfp` | `mas_destroy` | 5 / 5 | 5 / 5 | 4 / 5 | 10 / 11 | in closure; same caller `dup_mmap`, `mmap_region` |
-| `mtree_alloc_cyclic` | `mtree_erase` | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | in closure |
-| `percpu_counter_add_batch` | `percpu_counter_destroy_many` | 17 / 22 | 26 / 32 | 1 / 1 | 1 / 1 | in closure |
-| `rhashtable_insert_slow` | `rhashtable_free_and_destroy` | 1 / 1 | 1 / 1 | 0 / 0 | 1 / 1 | in closure |
-| `idr_alloc` / `idr_alloc_cyclic` | `idr_destroy` | 1 / 1, 1 / 1 | 1 / 1, 2 / 2 | 0 / 0 | 1 / 1 | in closure |
-| `ida_alloc_range` | `ida_free` | 0 / 0 | 3 / 3 | 0 / 0 | 5 / 5 | in closure |
-| `timerqueue_linked_add` | `timerqueue_linked_del` | 1 / 1 | 2 / 2 | 0 / 0 | 0 / 0 | **absent from IR** |
-| `sysfs_create_file_ns` | `sysfs_remove_group` | 1 / 1 | 1 / 1 | 0 / 0 | 3 / 3 | in closure |
-| `__kernfs_create_file` / `kernfs_add_one` | `kernfs_remove` | 0 / 0 | 2 / 2 | 0 / 0 | 3 / 3 | in closure |
-| ops tables (`f_op`, `i_op`, `i_fop`, `s_op`, `a_ops`, `tty_ops`) | object lifetime / `fops_put` | 7 / 7 (`f_op`) | 7 / 7 | — | — | `fops_put` in closure |
-
-Zero-site families in the cohort (present in the module IR but never called by
-a cohort root): notifiers (`blocking/atomic/raw_notifier_chain_register`),
-IRQ handlers (`request_threaded_irq`, `free_irq`), device/class/bus/driver
-(`device_register`, `class_register`, `bus_register`, `driver_register`),
-kobject (`kobject_add`/`kobject_del`), procfs (`proc_create`/`proc_remove`).
-These are **not reached by this closure**, not absent from the kernel.
+All families the census exposes as paired registrations in the BusyBox closure
+are covered above (sections 1-10). Not yet written into a table: the
+`simple_xattr` cache and `notifier_block` users that appear only as zero-site
+rows in section 9, and per-subsystem `*_register`/`*_unregister` pairs whose
+bodies are in the module IR but which no cohort root calls.
