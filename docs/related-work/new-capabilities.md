@@ -663,7 +663,14 @@ Its module loader/unloader manages existing module units
 ([Linux source, accessed 2026](https://raw.githubusercontent.com/torvalds/linux/master/kernel/module/main.c)).
 Loading code only when needed is therefore also a basic kernel capability;
 automatic per-function verified closures and state/effect retirement are the
-proposed distinction. MultiK already supported function/basic-block kernel
+proposed distinction. Quach et al.'s piece-wise toolchain already retains
+compiler-derived function dependencies in ELF metadata for application-specific
+load-time selection. Its userspace prototype loads whole libraries, disables
+unused pages and overwrites unused functions; partial-page edits incur
+copy-on-write costs. Dynamically computed library names require training
+([USENIX Security 2018, §§3.2, 5](https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-quach.pdf)).
+Dependency-aware function loading itself therefore also has a compiler precedent.
+MultiK already supported function/basic-block kernel
 reduction. Its Apache example removed **93.68% of code and 19 of 23 evaluated
 known vulnerabilities** ([2019 preprint, abstract and §4](https://arxiv.org/pdf/1903.06889)).
 FACE-CHANGE already recovered missing code after incomplete profiling and could
@@ -717,6 +724,13 @@ in its study ([POMACS 2020, §§1.2, 7.1](https://tianyin.github.io/pub/cozart.p
 this is a coverage warning, not an eBPFOS missing-function estimate.
 
 **Benefit.** Less resident text and fewer reachable unused implementations.
+The piece-wise study's coreutils whole-process code reduction was **78.22%**
+with localized scanning versus **81.42%** with static linking. On Ubuntu 16.04,
+an i7-4790 and musl-libc, loader work added **20 ms per process on average**;
+running all **106** coreutils concurrently incurred **49 ms per process**
+([USENIX Security 2018, §§6.2.4–6.3, Table 8](https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-quach.pdf)).
+These are userspace code-exposure/startup results, not released physical memory
+or an eBPFOS loading-cost estimate.
 KASR reported **64% attack-surface reduction** and average overheads of **0.23%
 for SPECint and 0.90% for httperf** against its Xen baseline; respective maxima
 were **1.47% and 1.94%**, so “under 1%” is not a worst-case bound
@@ -765,7 +779,10 @@ enforcement. Measure both after one application exits.
 Account for JIT text, retained IR/bytecode,
 BTF, ledger/runtime allocations, and overlapping old/new versions; report peak
 and steady-state total memory. A smaller function inventory may still consume
-more memory. Exercise a cold legitimate dependency without retiring another
+more memory. Report freed physical JIT pages, retained executable bytes and
+allocation fragmentation separately; removing an entry or execute permission
+alone does not demonstrate freed storage.
+Exercise a cold legitimate dependency without retiring another
 tenant's still-referenced closure.
 Report both functions exercised by the workload and functions retained to close
 its possible calls. Their difference measures the cost of conservative loading;
@@ -1412,9 +1429,9 @@ closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
 kernel; native Linux runs separately as the oracle.
 
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`9e2df3d2`, reports **46/21,462 configured-image functions closure-complete** in
+`0a07940b`, reports **46/21,462 configured-image functions closure-complete** in
 checked private caller contexts, **zero complete subsystem admissions and no KVM
-switching result**. The two new time-output functions cover private bounded
+switching result**. The two time-output functions cover private bounded
 inputs/outputs, not shared clock state or general write authority. The prior
 `page_address_in_vma` admission covers a private head-page/same-address context,
 not general tagged pointers or live MM lifetime.
@@ -1443,7 +1460,11 @@ initializer slots in 7,654 globals and 2,798 operand sites**; **334 store bases
 and 248 declared callback operands** remain unresolved. These are potential
 holders, not live registrations. Initializers may change, stack-held references
 need call draining, and ordinary loads, encoded addresses and bulk copies can
-leave targets unknown. Counting entries or ledger records does not establish
+leave targets unknown. The [memory-copy census](../idioms/component-switching.md#callback-declaration-spans-copied-through-memory)
+(`0a07940b`) adds **23 copy sites intersecting 199 declared function-address
+spans**. Every runtime copy target set remains incomplete; declaration spans
+are seeds for residence analysis, not live bindings. It adds no KVM execution or
+admission result. Counting entries or ledger records does not establish
 complete residence/lifetime coverage, field authority or migration safety.
 
 The [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
