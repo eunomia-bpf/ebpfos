@@ -1152,3 +1152,25 @@ host checks and all 130 current M2 host tests pass; raw logs are
 `results/u-raw-loader-removal-20261007.tar.gz`. No kernel change or KVM run.
 U remains 7 compiled/admitted/running and M2 remains 16/21,462 closure-complete
 (+0 this cleanup). The previously listed foreign dirty recipes are preserved.
+
+## Remaining generator and arena recipes — 2026-10-07
+
+Inventory before deletion:
+
+- `experiments/u-imports/p-inventory.py` — Invokes the deleted native wrapper/registration and sleep-classification generators, emits native binding candidates and uses regular expressions to rewrite textual IR before compilation.
+- `experiments/m3-busybox-set/test-wide-mul.sh` — Builds the removed arena compatibility ABI producer to run its retired multiplication pass; there is no retained implementation behind this recipe.
+
+Archive M3's nine pre-end-state reports (`STATUS.md`, `wide-mul-round.md`,
+`WIDE-MUL-SHIFT.md`, `DYNAMIC-MEMORY.md`, `MAP-SECTION.md`,
+`SLICE-OR16.md`, `SLICE-RUNTIME-POINTER.md`, `entry-root-self-pointer.md`,
+`entry-root-cross-store.md`) under `docs/history/toolchain-before-end-state/`.
+They record native imports, arena translation and isolated-object admission;
+they are not current closure tests or runnable recipes.
+
+Retain the plain `wide-mul-input.c`/`wide-mul-test.c` source/oracle fixtures,
+LLVM MC arithmetic lifter and its differential controls. Retain Clang AST/BTF
+semantics discovery and the C++ spin/preemption analyses, which report source
+effects without replacing them or creating native services. Component linking,
+runtime reference algorithms, epochs/migration/rollback and KOperations stay.
+The twelve foreign dirty performance recipes remain a shared-checkout
+constraint and are not overwritten.
