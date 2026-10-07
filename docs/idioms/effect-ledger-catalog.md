@@ -466,10 +466,35 @@ that replays `tlb_remove_table` must reproduce both the array and the RCU
 callback identity, not just the page pointer — the freeing is deferred one grace
 period past the flush.
 
+## 14. Task-context pointer swaps (signal action, altstack, creds, comm)
+
+These registrations are `task_struct` (or `sighand_struct`) field stores whose
+inverse is either a second store in a paired syscall or the refcount drop on
+replacement. The stored value is a user-derived pointer or opaque handle, not a
+kernel function, so the effect is visible only as a store in the caller body —
+there is no register callee to count. Counts are for the *call site of the
+operation that performs the store*, and where the store is inlined that callee
+shows 0 / 0.
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `*k = *act` in `do_sigaction` (`kernel/signal.c`, `struct k_sigaction` copy incl. `sa_handler`/`sa_restorer`) | 1 / 1 | 1 / 1 | the next `*k = *act` store, or `flush_sigqueue_mask` when the new disposition is ignored | 2 / 6 (`__send_signal_locked`, `do_sigaction`) | 2 / 6 | `sighand_struct.action[64]` (32, 32 bytes each) | in closure | **yes** — `do_sigaction` installs the action and, when the handler becomes `SIG_IGN`, discards pending signals itself; `sighand_struct` teardown is `__cleanup_sighand` (3 / 3 cohort: `copy_process`, `release_task`, `unshare_sighand`) |
+| `sas_ss_*` store in `do_sigaltstack` | 1 / 1 | 1 / 1 | `do_sigaltstack` restore from the sigframe in `restore_altstack` | 1 / 1 | 1 / 1 | `task_struct.sas_ss_sp` (1552), `.sas_ss_size` (1560), `.sas_ss_flags` (1568) | in closure | no — install via `__x64_sys_sigaltstack` (`kernel/signal.c:4462`), restore via `__x64_sys_rt_sigreturn` (`arch/x86/kernel/signal_64.c:265`) in a *different* syscall; no cohort root does both |
+| `set_current_blocked(&kmask)` after `current->saved_sigmask = current->blocked` (`kernel/signal.c:3294,3314,4845`) | 0 / 0 (call site absent) | 0 / 0 | `restore_saved_sigmask` -> `__set_current_blocked(&current->saved_sigmask)` (`include/linux/sched/signal.h:541`) | 3 / 3 | 3 / 3 | `task_struct.blocked` (1504), `.real_blocked` (1512), `.saved_sigmask` (1520), `.restore_sigmask` bit (1032) | in closure (as `__set_current_blocked`) | no — `set_user_sigmask` (save) has no census call site, `__set_current_blocked` restore is reached from `__x64_sys_rt_sigreturn`, `arch_do_signal_or_restart`, `signal_setup_done`; register and restore never share a cohort root |
+| `rcu_assign_pointer(task->cred, new)` in `commit_creds` | 2 / 6 (`begin_new_exec`, `cap_task_prctl`) | 2 / 6 | the old credential's `put_cred_many(old, 2)` -> `__put_cred` -> `call_rcu` | 4 / 4 | 9 / 10 | `task_struct.cred` (1432), `.real_cred` (1424); old `struct cred` freed by `__put_cred` | in closure | **yes within `commit_creds`** — the same call that installs the new cred drops the two references on the old one (`kernel/cred.c:48,69`); `prepare_creds` 3 / 8 cohort |
+| `strscpy_pad` in `__set_task_comm` | 2 / 3 (`__x64_sys_prctl`, `begin_new_exec`) | 2 / 3 | none — the old comm is overwritten in place | 0 / 0 | 0 / 0 | `task_struct.comm[16]` (1440) | — | no — `prctl(PR_SET_NAME)` stores a user string with no release, and `begin_new_exec` overwrites it from the exec filename; the previous value is simply lost |
+
+The signal family is the one place where a *handle-bearing* store (the user
+`sa_handler`) and a *lifetime-bearing* store (the cred pointer) live in the same
+object: reverting a component switch that replayed `do_sigaction` requires
+restoring both the `k_sigaction` copy and any signals the install flushed, while
+reverting `commit_creds` requires the old `struct cred`, which is exactly the
+pointer the same call is about to free.
+
 ## Not yet catalogued
 
 All families the census exposes as paired registrations in the BusyBox closure
-are covered above (sections 1-13). Not yet written into a table: the
+are covered above (sections 1-14). Not yet written into a table: the
 `simple_xattr` cache and `notifier_block` users that appear only as zero-site
 rows in section 9, and per-subsystem `*_register`/`*_unregister` pairs whose
 bodies are in the module IR but which no cohort root calls.
