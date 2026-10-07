@@ -8,21 +8,22 @@ from pathlib import Path
 def render(data):
     rows = data['functions']
     matched = sum(any(c['nonrelocated_bytes_match'] for c in r['source_candidates']) for r in rows)
+    lane_rows=[r for r in rows if r.get('size') and not r['function'].startswith('__SCT__') and not r.get('ir_alias_source')]
     lines = [
         '# Configured-image functions without IR bodies', '',
         'Canonical BusyBox image: `20261006-2d3e88d9f`, Linux `2d3e88d9f`, LLVM 18.1.3.', '',
-        f"The read-only C++ census covers all {data['missing_ir_bodies']} missing bodies in the original {data['image_functions']:,}-function M2 denominator. {matched} have matching assembled-object source candidates. The table ranks each body by the number of original-IR image closures that reach it; counts overlap. Inline-assembly callers are reported separately because M2's headline graph does not include those edges. Intrinsic memory operations also do not add ordinary C call edges.", '',
-        '374 names are Linux static-call module-assembly entries emitted by `kernel/arch/x86/include/asm/static_call.h` (`STATIC_CALL_TRAMP_PREFIX` in `kernel/include/linux/static_call_types.h`). They dominate the ranking. The missing-body set therefore is not a set of 497 `.S` implementations. Their runtime-selected targets remain obligations; decoding the boot-time jump does not resolve a mutable static call.', '',
+        f"The read-only C++ census covers all {data['missing_ir_bodies']} missing bodies in the original {data['image_functions']:,}-function M2 denominator. {matched} have matching assembled-object source candidates. The lane table ranks the 66 assembled-source matches and 54 decoded but unattributed extents by the number of original-IR image closures that reach each body; counts overlap. Inline-assembly callers are reported separately because M2's headline graph does not include those edges. Intrinsic memory operations also do not add ordinary C call edges.", '',
+        'The 374 `__SCT__*` entries belong to lane SC. Under `docs/design.md` (commit `3ccb12e3`) they compile to typed runtime bindings; their trampoline bytes are not assembly bodies to lift. They remain in the raw 497-row census for denominator accounting and are excluded from the lane ranking below. Two explicit IR aliases (`cpu_show_ghostwrite`, `sched_clock_noinstr`) and the one zero-size extent are also accounted separately. The lane therefore covers 120 decoded real-body candidates, with unattributed origins still unresolved.', '',
         'The persistent canonical `vmlinux` has changed. Code and special sections below come from the ELF extracted from the original pinned `image.bzImage`, with addresses and exact extents from its saved LLD map. The stripped ELF has no symbol table. Ordinary object input uses ELF symbols and relocations. Source attribution compares every non-relocation byte and exact symbol size with the image; a candidate that differs is retained as unconfirmed. It is never used as an image replacement.', '',
-        'Rows without an object or IR-alias source remain explicitly unresolved. `module asm` in the source column identifies the static-call macro family, not its originating translation unit. An IR alias is reported separately from an assembly body. No source filename or ABI is inferred from an entry name.', '',
+        'Rows without a matching object remain explicitly unresolved. No source filename or ABI is inferred from an entry name. An unattributed extent is not asserted to originate in a `.S` file: boot-time C code outside the linked IR and compiler-generated code also need source attribution.', '',
         'Section records use the x86 Linux layouts: 14-byte `alt_instr`, 12-byte `exception_table_entry`, and 16-byte `jump_entry`, with each signed relative address based on its own field. The configured jump table is empty. The opcode histogram describes the original pre-boot bytes, including unreachable instructions and padding inside symbol extents; it does not claim that alternatives have been applied. Full records, caller constraints and blocked root names are in raw JSON.', '',
         f"Decode results: {len(rows)-data['missing_map_extents']-data['decode_failures']} complete symbol extents, {data['decode_failures']} decoding failures, {data['missing_map_extents']} missing sized extents (`ftrace_ops_list_func`, zero-size in the saved map).", '',
         'Raw: `results/p-asm-files-20261007/` (`census.json`, `objects.tsv`, extracted `image.elf`, build/census/extraction logs). Tool: `tools/componentizer/plan/asm_file_census.cpp`; shared decoder: `asm_object.h`.', '',
-        'No KVM execution or stock admission is established by this read-only measurement. The closure-complete headline remains **70/21,462 (0.3262%)**; no unavailable-body barrier is removed.', '',
+        'This read-only census establishes no KVM execution or stock admission and removes no unavailable-body barrier. Compilation batches and their measured headlines are in [STATUS.md](STATUS.md); the shared headline belongs to M2.', '',
         '| Function | Original closures blocked | Inline callers | Source / attribution | Bytes | Caller ABI | Sections | MC opcodes (count) |',
         '| --- | ---: | ---: | --- | ---: | --- | --- | --- |',
     ]
-    for row in rows:
+    for row in lane_rows:
         candidates = row['source_candidates']
         sources = sorted({c['source'].removeprefix('kernel/') for c in candidates if c['nonrelocated_bytes_match']})
         if not sources:
