@@ -18,7 +18,7 @@ def main():
     parser.add_argument('--lifter', type=Path, required=True)
     parser.add_argument('--object', type=Path, required=True)
     parser.add_argument('--set-object', type=Path)
-    parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake','module'),default='weights')
+    parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake','module','sha256'),default='weights')
     parser.add_argument('--blake-symbol',choices=('blake2s_compress_ssse3','blake2s_compress_avx512'),default='blake2s_compress_ssse3')
     parser.add_argument('--memory-set-only',action='store_true',help='test the original fill body on both input request series')
     parser.add_argument('--memory-alignment',type=int,choices=(8,256),default=8,
@@ -26,6 +26,8 @@ def main():
     parser.add_argument('--pointer-state',action='store_true',help='recover typed pointers and exact private-call address projections')
     parser.add_argument('--diagnose-native-lift',action='store_true',
                         help='also run LLVM-native output as an instruction-semantics diagnostic')
+    parser.add_argument('--scheduler',choices=('default','source','list-hybrid'),default='default',
+                        help='LLVM instruction scheduling strategy before register allocation')
     parser.add_argument('--canonical', type=Path, required=True)
     parser.add_argument('--test-image', type=Path, required=True)
     parser.add_argument('--results', type=Path, required=True)
@@ -45,14 +47,15 @@ def main():
             subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
 
     memory=args.pilot=='memory'
+    sha256=args.pilot=='sha256'
     blake=args.pilot=='blake'
     page=args.pilot=='page'
     module=args.pilot=='module'
     strings=args.pilot in ('strings','page')
     feature_options=['--features',args.canonical/'feature-bits.tsv'] if strings else []
-    functions={'int3_selftest_callee'} if module else {args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memset_orig'} if args.memory_set_only else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
-    driver=HERE/('module_driver.c' if module else 'blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
-    (build/'selection.txt').write_text('int3_selftest_callee\n' if module else args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memset_orig\n' if args.memory_set_only else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
+    functions={'sha256_ni_transform'} if sha256 else {'int3_selftest_callee'} if module else {args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memset_orig'} if args.memory_set_only else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
+    driver=HERE/('sha256_driver.c' if sha256 else 'module_driver.c' if module else 'blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
+    (build/'selection.txt').write_text('sha256_ni_transform\n' if sha256 else 'int3_selftest_callee\n' if module else args.blake_symbol+'\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memset_orig\n' if args.memory_set_only else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
     driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else ['-DMEMORY_SET_ONLY'] if args.memory_set_only else []
     if memory: driver_options+=['-DMEMORY_ALIGNMENT='+str(args.memory_alignment)]
     command('driver', ['clang-18','-target','bpf','-O2','-g',*driver_options,'-emit-llvm','-c',driver,'-o',build/'driver.bc'])
@@ -100,6 +103,8 @@ def main():
         command('pointer-induction-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/pointer_induction.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'pointer-induction.so'])
         command('pointer-induction',['opt-18','-load-pass-plugin='+str(build/'pointer-induction.so'),
             '-passes=function(ebpfos-pointer-induction,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
+    command('exact-loop-counts',['opt-18','-load-pass-plugin='+str(build/'constant-loop-counts.so'),
+        '-passes=function(loop-simplify,ebpfos-exact-loop-counts,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
     flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','--system-libs'],text=True).split()
     command('subprogram-plugin',['clang++-18','-shared','-fPIC',*flags,'-std=c++17',
         ROOT/'tools/componentizer/component_link/subprograms.cpp','-o',build/'subprograms.so'])
@@ -109,7 +114,7 @@ def main():
     try:
         # LLVM's late loop strength reduction restores separate pointer
         # recurrences. Preserve the count-derived addressing for BPF.
-        command('codegen', ['llc-18','-mtriple=bpf','-mcpu=v3',*(['-disable-lsr'] if args.pointer_state else []),'-filetype=obj',build/'final.bc','-o',build/'closure.o'])
+        command('codegen', ['llc-18','-mtriple=bpf','-mcpu=v3','-pre-RA-sched='+args.scheduler,*(['-disable-lsr'] if args.pointer_state else []),'-filetype=obj',build/'final.bc','-o',build/'closure.o'])
     except subprocess.CalledProcessError as failure:
         # Retain native diagnostics even when the BPF backend fails. Never
         # execute or count a stale/partial object from the failed codegen.
@@ -149,7 +154,7 @@ def main():
         command('memory-map-observer',['clang++-18','-O2','-DMEMORY_REQUIRED_ALIGNMENT='+str(args.memory_alignment),
             '-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-c',HERE/'memory_map_observer.cpp','-o',build/'memory-map-observer.o'])
         memory_runner_options=[build/'memory-map-observer.o','-Wl,--wrap=bpf_object__load','-lstdc++']
-    command('runner', ['clang++-18' if strings or blake else 'clang-18','-O2','-static',*(['-DASM_ANSWER_WORDS=48'] if blake else []),*(['-DWRITE_BITMAP_DRIVER'] if memory else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'string_runner.cpp' if strings or blake else ROOT/'experiments/u-imports/write_closure_runner.c',
+    command('runner', ['clang++-18' if strings or blake else 'clang-18','-O2','-static',*(['-DASM_ANSWER_WORDS=48'] if blake else []),*(['-DWRITE_BITMAP_DRIVER'] if memory or sha256 else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'string_runner.cpp' if strings or blake else ROOT/'experiments/u-imports/write_closure_runner.c',
         *memory_runner_options,args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     for name in ('lifted.bc','final.bc','selection.txt',*(['closure.o'] if codegen_error is None else [])):
         shutil.copy2(build/name,run/name)
@@ -250,7 +255,11 @@ while true; do /bin/busybox sleep 60; done
     # Independent mathematical review is a bounded test, not a proof.
     for line in bpf:
         _,function,seed,result,untouched,*values = line.split()
-        if module:
+        if sha256:
+            from sha256_review import expected_case
+            assert list(map(int,values))==expected_case(int(seed)+int(function)*512)
+            assert int(result)==int(untouched)==0
+        elif module:
             seed=int(seed);function=int(function)
             words=[((seed*0x01010101)^(i*0x1234567)^0xa5a5a5a5)&0xffffffff for i in range(8)]
             words[seed&7 if function else (seed>>3)&7]=0x1234
@@ -295,7 +304,7 @@ while true; do /bin/busybox sleep 60; done
              'source_objects':list(map(str,(args.object,args.set_object) if second_object else (args.object,))),
              'functions':sorted(functions),'canonical_admission':True,
              **({'memory_alignment':args.memory_alignment,'memory_lengths':[0,96]} if memory else {}),
-             'context':'private 32-byte stack buffer for the plain module-assembly helper; INT3 exception caller unmeasured' if module else 'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
+             'context':'private 128-byte state/guard and 128-byte source buffers; one/two full blocks; original caller contexts unmeasured' if sha256 else 'private 32-byte stack buffer for the plain module-assembly helper; INT3 exception caller unmeasured' if module else 'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary),flush=True)
 
