@@ -509,6 +509,18 @@ first pipe closure can test retirement, not whole-kernel savings.
 
 **Prior work and delta.** K42 selected/replaced per-resource implementations
 ([USENIX ATC 2005](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+Linux already selects TCP congestion-control implementations per socket and network
+namespace. Changing a socket's algorithm clears its private congestion-control state;
+updating the registry replaces the listed implementation, rather than migrating every
+existing socket
+([Linux 6.12 source, 2024, `tcp_set_default_congestion_control`/`tcp_reinit_congestion_control`/`tcp_update_congestion_control`](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_cong.c)).
+Linux livepatch permits old/new code during a per-task transition that converges to one
+patch state; this is not persistent independent tenant versioning
+([Linux 6.12 documentation, 2024, §3](https://docs.kernel.org/6.12/livepatch/livepatch.html)).
+Graphene supplied cooperating per-process Linux library OS instances, coordinating
+shared POSIX abstractions with RPC; its prototype lacked shared post-fork seek cursors
+and inter-instance shared memory
+([EuroSys 2014, §§2, 4.2](https://www.chiachetsai.com/files/eurosys14.pdf)).
 MultiK masked unneeded text while sharing unchanged kernel data and retaining the
 original text's virtual-address layout for shared function pointers
 ([arXiv preprint, 2019, §3.2](https://arxiv.org/pdf/1903.06889)).
@@ -536,10 +548,17 @@ Splice/tee also carry buffer ops and extra references into another pipe
 ([Linux 6.12 source, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/splice.c)).
 Multi-object operations need a compatible whole-call closure; refuse unsupported updates
 rather than break valid transfers. Tenant confidentiality/instance isolation is separate.
+A canary is not a fault domain: permitted writes and shared callees may affect other
+cohorts. Define object attribution and shared-state compatibility before promising
+limited regression exposure.
 
 **Benefit.** Canary updates and different compatible implementations on one host.
 K42 updated **100 dummy objects in 20 ms** on four 1.2 GHz POWER4+ processors
 ([USENIX ATC 2005, §5.1](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+Graphene's LMbench 2.5 `fork+exit` took **490 µs with reference monitoring**, versus
+**67 µs native**, on a four-core 3.40 GHz Core i7/4 GB, Ubuntu 12.04/Linux 3.5 host
+([EuroSys 2014, §6, Table 6](https://www.chiachetsai.com/files/eurosys14.pdf)).
+This process-creation result supplies no eBPFOS routing-cost estimate.
 MultiK needed **about 8 MB per customized kernel**
 ([arXiv preprint, 2019, §6.4.1](https://arxiv.org/pdf/1903.06889)).
 vKernel's default-profile instance build took **about 2.5 s offline**, excluded from
@@ -562,6 +581,11 @@ alias and with receiving-socket close before delivery. Compare object binding, b
 EOF and final release with native behavior; measure retirement delay/memory separately
 from pause. Use actual Linux revisions for the version claim. Cohorts alone are not
 container isolation, and compatible code variants do not establish divergent layouts.
+After the candidate commits work, switch back while preserving those completed bytes
+and live references; restoring a pre-canary snapshot would discard valid application work.
+Measure unaffected-cohort errors/tail latency as well as candidate performance. Later,
+with regular-file support admitted, check shared post-fork/dup seek cursors against native
+Linux; passing isolated per-process tests does not establish shared Linux semantics.
 
 ## 7. Live component regrouping without changing authority (added)
 
