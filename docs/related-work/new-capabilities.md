@@ -139,6 +139,15 @@ information at load time
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/bpf/llvm_reloc.html)).
 Offset adaptation alone does not establish live-object migration or an accessor-epoch
 protocol; these are additional eBPFOS obligations.
+BullFrog switches a PostgreSQL logical schema while migrating accessed rows lazily,
+with exactly-once concurrency tracking. Added constraints can require synchronous
+validation; pure lazy execution may discover invalid records only after publication
+([SIGMOD 2021, §§2–3](https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf)).
+Its §3.5 abort/recovery handling is described but marked unimplemented in the
+prototype; do not treat the successful-run evaluation as failure-recovery evidence
+([SIGMOD 2021, footnote 5](https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf)).
+Logical switching with deferred physical conversion is therefore also a precedent;
+kernel pointers, contexts and code retirement are additional obligations here.
 The delta is the **combined automatic unchanged-Linux compilation, complete stock
 admission, coordinated function/type evolution, preserved live state and effect
 retirement inside the continuing kernel**. Function/data replacement alone is old.
@@ -152,7 +161,12 @@ replay its committed prefix or claim that the entire syscall used one version.
 Rollback before publication must preserve the old state; reverse updates after new
 work require a new migration and may refuse out-of-range values. Lazy migration
 additionally needs exactly-once conversion, compatible aliases and post-publication
-failure handling. Stock admission proves converter safety, not abstract meaning.
+failure handling. Infallible/non-sleepable accessors require reserved conversion
+resources or an admitted nonallocating/non-sleeping conversion; the update must not
+add an allocation error or sleep to their source contract. Keep required conversion
+code/metadata until every remaining old representation can be handled, including
+objects destroyed without ordinary access. Stock admission proves converter safety,
+not abstract meaning.
 
 External holders matter: pipe poll exports embedded wait-queue addresses retained
 by epoll ([Linux 6.12 source, 2024: pipe](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/pipe.c),
@@ -174,6 +188,12 @@ whole-kernel checkpoint/restart downtime
 DynAMOS's same-capacity pipe adaptation cost **3.23%**, with no reported benefit
 from different pipe sizes ([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
 These establish opportunities and controls, not eBPFOS latency predictions.
+BullFrog's 1.5-million-row TPC-C customer-table split took **about 80 s eagerly**
+on PostgreSQL 11.0/eight-core 2.5 GHz i7/16 GB. Lazy throughput was unaffected at
+**450 transactions/s**, but degraded at the saturated **700 transactions/s**;
+without background work it did not finish within the experimental window
+([SIGMOD 2021, §4.1](https://www.cs.umd.edu/~abadi/papers/bullfrog-sigmod.pdf)).
+This supports measuring headroom and total conversion, not predicting kernel latency.
 
 **Demonstration.** Inspect actual revisions spanning pipe wait-queue split
 `0ddad21d3e99` ([Linux commit, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
@@ -192,6 +212,13 @@ lookup/storage cost and rollback behavior. A generated reorder is not a Linux-ve
 upgrade. A separate unchanged-layout control is `f6dd975583bd`, which changed
 mergeability from ops identity to a flag; it needs semantic transfer and every
 buffer producer/consumer ([Linux commit, 2020](https://github.com/torvalds/linux/commit/f6dd975583bd8ce088400648fd9819e4691c8958.patch)).
+
+Use eager migration for the first milestone. Once a lazy conversion closure is
+admitted, compare eager/lazy variants while varying population and touched fraction.
+Keep cold pipes across publication, race first accesses, exhaust allocation resources,
+and close untouched objects. Report publication pause, first-access tail latency,
+remaining old objects, conversion work and retirement time/memory separately;
+a short publication pause does not establish completed migration or zero downtime.
 
 Later, test a configured DMA driver's complete closure with outstanding requests,
 fixed hardware descriptors and a justified stop/drain/handoff; check exactly-once
