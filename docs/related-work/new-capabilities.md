@@ -134,6 +134,10 @@ not inventions here; neither establishes arbitrary Linux-code safety or semantic
 state preservation.
 Kitsune restored control at explicit update points after thread rendezvous
 ([OOPSLA 2012, §2](https://www.cs.umd.edu/~mwh/papers/kitsune.pdf)).
+Its generated heap traversal used programmer-supplied type annotations;
+custom allocators and interior pointers were stated migration limitations
+([OOPSLA 2012, §3.2](https://www.cs.umd.edu/~mwh/papers/kitsune.pdf)).
+Generating field copies does not by itself solve live-object/alias discovery.
 UpStare reconstructed active stacks and wrapped blocking I/O with interruptible
 nonblocking operations to reach update points
 ([USENIX ATC 2009, §§3, 4.3](https://www.usenix.org/legacy/event/usenix09/tech/full_papers/makris/makris.pdf)).
@@ -150,6 +154,13 @@ accesses; quiesce calls and restart waits; migrate all live objects and aliases;
 publish the accessor closure atomically; rebind ledger entries. Layout-compatible
 interfaces to the rest of the kernel are required, or the update closure grows.
 A semantic change needs a refinement argument or explicitly specified migration.
+The [layout-reader census](../../experiments/m2-busybox-set/PARTITION.md), committed
+in `48f53aa5`, finds **24 known `pipe_inode_info` readers and 2 writers** across
+**4 reader groups and 1 writer group**. These are partial source-layout users,
+not a complete update set. Across the image it resolves **39,649/133,359 read
+sites**, leaving **86,552 unresolved**. Writer ownership cannot justify omitting
+readers, enclosing-layout users, address-only uses, or escaped aliases from
+migration/drain. Absence from this partial inventory does not establish safety.
 Replacing the switching machinery additionally requires a handover point that
 does not execute through the dependency being replaced; a pipe switch alone
 does not demonstrate runtime/verifier/JIT replacement.
@@ -200,6 +211,9 @@ without losing its later wakeup. Repeat with a failed migration after partial
 progress; rollback must preserve the published prefix rather than replay it.
 These are proposed adversarial closure tests, not evidence of bounded update
 latency for every execution context.
+As a publication control, omit a known read-only layout user from an otherwise
+supported layout-change plan. The linker/runtime must refuse the incomplete
+epoch before publication; separately show the complete accessor set switching.
 Select revisions with relevant fixes: `472e5b056f00` subsequently fixed a splice
 wakeup race introduced by the split
 ([upstream fix and stable submission, 2020](https://lore-kernel.gnuweeb.org/lkml/20201005142118.388341339%40linuxfoundation.org/)).
