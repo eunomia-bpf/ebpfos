@@ -103,6 +103,10 @@ without its additional proof. View selection has strong precedents below.
 Instrumentation's F=5 covers bounded branch/occupancy recording in admitted contexts
 with telemetry authority and entry-ordering obligations satisfied; it does not cover
 every function or diagnostic.
+Temporary effects score N=3 only for discovered subsystem-wide effects tied to
+version retirement. Reference-counted BPF attachment/removal and supported
+`struct_ops` replacement alone score N=1; [§3](#3-temporary-kernel-capabilities-with-complete-teardown-added)
+distinguishes their existing lifetime guarantees.
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
@@ -454,6 +458,18 @@ and automatically reclaimed omitted driver resources
 ([Journal of Systems and Software 137, 2018; online 2017](https://www.sciencedirect.com/science/article/pii/S0164121217301073)).
 Linux tracepoints pair registration/removal with explicit synchronization before probe
 code can unload ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/tracepoints.html)).
+Linux BPF links already give attachments reference-counted lifetimes with
+type-specific release/deallocation
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/syscall.c)).
+Pins hold references independently of the creating process, so loader exit does
+not necessarily remove an attachment
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/inode.c)).
+Supported `struct_ops` links can replace their map: Linux requires the same ops
+type and a subsystem-supplied update method before publishing the new pointer.
+This is explicit subsystem integration, not inferred nested-effect discovery or
+arbitrary layout migration
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/bpf_struct_ops.c));
+see [RW2's interface comparison](extensibility-and-specialization.md#struct_ops).
 Cordis formalizes revertible effects/dependencies with inverse/commutativity obligations
 ([arXiv preprint 2026](https://arxiv.org/pdf/2608.25512)).
 The proposed delta is **automatically discovered version-lifetime rebinding/removal of
@@ -467,8 +483,14 @@ the [BusyBox effect catalog](../idioms/effect-ledger-catalog.md) identifies cand
 not proved inverses. Record nested acquisitions despite outer failure:
 `tracepoint_add_func` can invoke `regfunc` before probe-array allocation fails
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/tracepoint.c)).
-RCU grace periods do not imply callback completion
+RCU grace periods do not imply callback completion; conversely, `rcu_barrier()`
+need not wait for a grace period when no callbacks are queued. Stop callback
+producers first, then drain the applicable RCU flavors and each used SRCU domain
 ([Linux 6.12 RCU guide, 2024](https://docs.kernel.org/6.12/RCU/rcubarrier.html)).
+Distinguish detachment, final reference release and reclamation. Even BPF link
+cleanup can schedule work; deferred deallocation of sleepable links waits for
+RCU Tasks Trace and, when necessary, a subsequent classic RCU grace period
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/syscall.c)).
 Include unlinked objects and callbacks that enqueue more work. Timer shutdown prevents
 rearming; work disabling prevents queueing while disabled, whereas ordinary deletion/
 cancellation needs additional producer discipline
@@ -493,6 +515,10 @@ AutoRR's publisher abstract reports tolerating **40 detected bugs in 12 Linux
 drivers** ([JSS 2018](https://www.sciencedirect.com/science/article/pii/S0164121217301073)).
 Detection/reclamation counts establish neither exhaustive discovery nor retirement
 cost; no eBPFOS ledger estimate follows.
+The BPF/RCU sources establish existing lifetime mechanisms, without a teardown
+latency bound. Report entry pause, producer shutdown, reader drain, callback
+drain and final reclamation separately; resource-detach return time alone does
+not measure complete retirement.
 
 **Demonstration.** Preserve app-owned pipe fasync subscriptions through switch/close/abort;
 this alone does not demonstrate version-owned teardown. Use a registration that
@@ -509,7 +535,12 @@ kernel, admitted dcache callbacks from BusyBox
 create/remove can test deferred destruction
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/dcache.c)).
 A later admitted timer/work cycle should race rearming/removal and abort after producer
-disabling. Measure pause, deferred drain and retained memory against native cleanup.
+disabling. Hold a reader while no callbacks are queued, separately delay a queued
+callback, and permit callbacks to enqueue successors until producer shutdown;
+exercise each admitted RCU flavor/domain. Confirm that the version remains live
+until all relevant readers and callbacks finish, while unrelated owners' work
+survives. Repeat replacement/removal cycles and check retained resources reach
+the baseline. Measure pause, deferred drain and retained memory against native cleanup.
 Without substantive version effects, this belongs within the update protocol.
 
 ## 4. Static least write privilege per function
