@@ -98,7 +98,11 @@ when complete compiled callers retain the original region capability;
 general BTF-only casts and shared-object lifetime remain open. The
 [integer-union closure test](../../experiments/v-verifier/TYPE-CLOSURE-UNIONS.md)
 executes `can_vma_merge_left/right`, including their shared source callee:
-**2 admitted / 2 running, 2,048 paired cases, zero differences**. Pointer
-unions and bitfields remain unproven. Per-CPU, RCU, user-copy and
+**2 admitted / 2 running, 2,048 paired cases, zero differences**. The
+[bitfield closure test](../../experiments/v-verifier/TYPE-CLOSURE-BITFIELDS.md)
+adds `tracefs_d_revalidate`: **1 admitted / 1 running, 1,024 paired cases,
+zero differences**, for an unsigned read from bounded private storage.
+The second bitfield pilot, updates and pointer unions remain open.
+Per-CPU, RCU, user-copy and
 tagged-pointer designs have no completed end-state closure pilots yet.
 Historical substitution results do not fill that gap.

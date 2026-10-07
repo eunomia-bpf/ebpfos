@@ -62,7 +62,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields"), default="lists")
     parser.add_argument("--retain-members", action="store_true",
                         help="Preserve named source members for BTF body accounting")
     parser.add_argument("--image", type=Path,
@@ -80,12 +80,18 @@ def main():
     elif args.fixture == "flags":
         roots = ["can_vma_merge_left", "can_vma_merge_right"]
         driver, entry, cases = "flags_closure_driver.c", "flags_closure_driver", [1024, 1024]
-    else:
+    elif args.fixture == "containers":
         roots = ["free_vmap_area_rb_augment_cb_rotate", "__anon_vma_interval_tree_augment_rotate"]
         driver, entry, cases = "container_closure_driver.c", "container_closure_driver", [1024, 1024]
-    types = (["vm_area_struct", "vmap_area", "anon_vma_chain"]
-             if args.fixture == "containers" else
-             ["vm_area_struct", "vma_merge_struct", "anon_vma", "file"])
+    else:
+        roots = ["tracefs_d_revalidate"]
+        driver, entry, cases = "bitfield_closure_driver.c", "bitfield_closure_driver", [1024, 0]
+    if args.fixture == "containers":
+        types = ["vm_area_struct", "vmap_area", "anon_vma_chain"]
+    elif args.fixture == "bitfields":
+        types = ["eventfs_inode", "dentry"]
+    else:
+        types = ["vm_area_struct", "vma_merge_struct", "anon_vma", "file"]
 
     def command(label, argv, success=0):
         argv = [str(value) for value in argv]

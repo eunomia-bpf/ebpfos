@@ -41,9 +41,13 @@ clearing one verifier error does not prove a closure.
 
 ## Closure pilots
 
-`tracefs_d_revalidate` is a real bitfield-read candidate needing its full
-closure and valid eventfs fixture. Select a second small real bitfield
-reader. `can_vma_merge_left`/`can_vma_merge_right` are the integer-union
+`tracefs_d_revalidate` now has a complete bitfield-read closure pilot;
+select a second small real bitfield reader. The C++ LLVM/libbpf candidate
+scan finds 49 functions with storage loads containing bitfields, not an
+exhaustive count of selected fields. Its other leaf, `fpstate_reset`, imports
+external configuration storage; the small `__tlb_gather_mmu` imports actual
+per-CPU current-task state. Neither is claimed as a completed pilot.
+`can_vma_merge_left`/`can_vma_merge_right` are the integer-union
 pilots reported below, with actual fields and complete helper closures.
 Containing a union/bitfield that a function never reads does not count.
 
@@ -59,8 +63,13 @@ their shared `is_mergeable_anon_vma` callee: **2 admitted / 2 running,
 writes the integer alternative and the original bodies read its flag-struct
 view, preserving all storage bits. It supplies private live objects through
 direct calls; it requires no additional type rule. This proves the tested
-integer-storage subset. Pointer-union provenance and bitfields remain
-unproven by paired closure tests. The
+integer-storage subset. Pointer-union provenance remains unproven. The
+[bitfield closure test](../../experiments/v-verifier/TYPE-CLOSURE-BITFIELDS.md)
+adds **one admitted/running function, 1,024 paired cases, zero differences**:
+an unsigned one-bit read from its original 32-bit storage unit, with
+neighboring fields varied. This known-private-region subset needs no extra
+type rule; signed/spanning/volatile/atomic extraction and updates remain
+open, as does the second real bitfield pilot. The
 [container callback pilot](../../experiments/v-verifier/TYPE-CLOSURE-CONTAINERS.md)
 also preserves `vmap_area`'s active integer aggregate union through reads
 and writes, with full-width state comparison; it does not decode its pointer

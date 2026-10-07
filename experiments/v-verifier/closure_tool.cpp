@@ -68,13 +68,15 @@ int main(int argc, char **argv) {
         if (auto *call = dyn_cast<CallBase>(&instruction)) {
           if (call->isInlineAsm()) {
             graph << function->getName().str() << "\t\tinline_assembly\n";
-            continue; // Preserve it for the LLVM MC lowering, never erase it.
+            // Preserve it for MC lowering and visit its operands below.
+            // Assembly arguments can import storage just like C loads.
+          } else {
+            auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
+            if (!callee) report_fatal_error("closure needs indirect-call resolution");
+            if (!callee->isIntrinsic())
+              graph << function->getName().str() << '\t' << callee->getName().str()
+                    << "\tdirect\n";
           }
-          auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
-          if (!callee) report_fatal_error("closure needs indirect-call resolution");
-          if (!callee->isIntrinsic())
-            graph << function->getName().str() << '\t' << callee->getName().str()
-                  << "\tdirect\n";
         }
         for (const Use &operand : instruction.operands()) dependency(operand.get());
       }

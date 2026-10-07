@@ -55,6 +55,7 @@ int main(int argc, char **argv) {
       }
     }
   bpf_object__close(object);
-  printf("CLOSURE_EXECUTED functions=2 cases=%u\n", cases[0] + cases[1]);
+  printf("CLOSURE_EXECUTED functions=%u cases=%u\n",
+    (cases[0] != 0) + (cases[1] != 0), cases[0] + cases[1]);
   return 0;
 }

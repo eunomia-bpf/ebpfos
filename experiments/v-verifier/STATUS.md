@@ -1,5 +1,41 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: source bitfield read (2026-10-07)
+
+`tracefs_d_revalidate` compiles with its complete singleton source closure,
+passes stock admission and runs in four-vCPU KVM: **1 accepted / 1 running,
+1,024 paired cases / zero differences** against its original Linux body
+run separately. The exact object also loads on the canonical image, with
+all three program bodies retained in BTF; M2's evidence join passes.
+[Report](TYPE-CLOSURE-BITFIELDS.md), [outcomes](type-closure-outcomes.json).
+
+The source's 32-bit storage-unit load and one-bit mask remain. Neighboring
+fields and NULL/non-NULL object links vary. This proves one unsigned
+private-region read, not general eventfs lifetime or bitfield updates; the
+second real bitfield pilot remains open. The diagnostic candidate scan
+finds 49 functions / 116 load sites; the other leaf imports configuration
+storage. The MM constructor candidate imports per-CPU current-task state.
+Their honest selection failures are retained.
+
+The C++ source-closure extractor now visits inline-assembly operands:
+external storage passed only through assembly correctly rejects. Its
+regression passes, and the successful tracefs closure's bitcode is unchanged.
+No source code or stock checker is rewritten; broad rollout stays stopped.
+
+| Type idiom | Design written | Completed source-closure pilots | Admitted | Running |
+| --- | --- | --- | ---: | ---: |
+| Lists/container-of | Yes | Two predicates; two augmentation callbacks | 4 | 4 |
+| Per-CPU | Yes | None completed | 0 | 0 |
+| RCU | Yes | None completed | 0 | 0 |
+| User copies | Yes | None completed | 0 | 0 |
+| Tagged pointers | Yes | None completed | 0 | 0 |
+| Unions/bitfields | Yes | Two integer-union roots; one unsigned bitfield reader | 3 | 3 |
+
+**End counts: seven distinct accepted / running roots; selected-pilot
+classes (a)/(b)/(c) 0/0/0; 5,888 paired cases / zero differences.**
+General traversal, shared lifetime, pointer unions and the other type
+idiom closure proofs remain open. Earlier sections are incremental history.
+
 ## End state: complete container callback closures (2026-10-07)
 
 `free_vmap_area_rb_augment_cb_rotate` and
