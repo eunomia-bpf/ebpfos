@@ -109,6 +109,15 @@ state transfers and trapping writes to synchronize old/new representations
 Linux's Live Update Orchestrator also preserves selected resources across a
 whole-kernel kexec through explicit handlers
 ([kernel documentation, accessed 2026](https://docs.kernel.org/core-api/liveupdate.html)).
+KUP already preserved applications across Linux-version changes using
+checkpoint/restart and a whole-kernel switch; it inherits CRIU/resource and
+cross-version ABI compatibility limits
+([USENIX ATC 2016, §§3, 8](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
+PROTEOS also updated its own update manager, while its kernel-mode message-passing
+substrate remained outside implemented live update
+([ASPLOS 2013, §§3, 4.5](https://download.vusec.net/papers/asplos-2013.pdf)).
+Self-updating the manager is a precedent; replacing every compiled kernel
+dependency, including the admission/switching machinery, is the broader obligation.
 Proteus already proved type-safe, representation-consistent function/type
 updates in a C-like calculus, with one representation per named type
 ([POPL 2005, §§1, 3–4](https://www.cl.cam.ac.uk/~pes20/update-popl-2005.pdf)).
@@ -128,6 +137,9 @@ accesses; quiesce calls and restart waits; migrate all live objects and aliases;
 publish the accessor closure atomically; rebind ledger entries. Layout-compatible
 interfaces to the rest of the kernel are required, or the update closure grows.
 A semantic change needs a refinement argument or explicitly specified migration.
+Replacing the switching machinery additionally requires a handover point that
+does not execute through the dependency being replaced; a pipe switch alone
+does not demonstrate runtime/verifier/JIT replacement.
 Restart contracts must preserve completed I/O, partial progress, signals, and
 timeout budgets; restarting at entry cannot simply repeat committed effects.
 If quiescence relies on stack walking, require complete relevant return targets
@@ -138,6 +150,10 @@ or reject an unreliable trace, as Linux livepatch does
 during maintenance. Theseus's synchronous-to-asynchronous channel evolution had
 **385 μs median downtime**; that is an availability precedent, not a Linux or
 eBPFOS latency prediction ([OSDI 2020, §7.1](https://www.usenix.org/system/files/osdi20-boos.pdf)).
+KUP reported **3 s total downtime**, preserving **32 GB of memcached data**
+across Linux **3.17-rc7 → 4.1**
+([USENIX ATC 2016, abstract](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
+This is a whole-kernel application-preservation result, not a subsystem-switch cost.
 An upstream pipe improvement reported **14.62 s → 1.70 s elapsed time** and
 **11.25 million → 1.21 million context switches** for a 64-process token-passing
 test ([Linux commit report, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
@@ -153,6 +169,9 @@ and rebuild queue heads/registrations; copying their lock/list bytes is unsafe.
 Preserve buffered data, poll users, aliases, and concurrent-close semantics;
 admit every enabled accessor/callee and compare each revision with its native
 oracle. Rename/add-field migration alone does not specify waiter reconstruction.
+Reconstruction must follow generic compiler/runtime rules for the relevant
+wait/lock/reference idioms. A pipe-specific hand-written migration would not
+establish automatic handling of unchanged Linux source.
 Select revisions with relevant fixes: `472e5b056f00` subsequently fixed a splice
 wakeup race introduced by the split
 ([upstream fix and stable submission, 2020](https://lore-kernel.gnuweeb.org/lkml/20201005142118.388341339%40linuxfoundation.org/)).
