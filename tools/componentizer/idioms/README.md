@@ -92,6 +92,34 @@ graph. Known targets are neither direct BPF calls nor proof of ABI/context,
 compilation or admission; no dispatch is generated and no edge is deleted
 based on a mutable ops-table initializer.
 
+## Assembly control-transfer inventory
+
+`assembly_calls.cpp` reads the original x86_64 module without changing it.
+LLVM MC instruction descriptors identify calls and branches, including those
+in alternative sections. Single-symbol targets are recorded with their opcode
+and expression; register/memory/immediate/arithmetic targets remain unresolved.
+Local/temporary labels do not add callee edges. Module assembly is inventoried
+separately, without inventing an IR caller for its instructions.
+
+```sh
+python3 experiments/m2-busybox-set/assembly_calls.py \
+  --out results/m2-assembly-dependencies-20261007 --publish
+python3 tools/componentizer/idioms/test_assembly_calls.py \
+  --census .build/m2-idiom-census/assembly-calls
+```
+
+The milestone runner includes this census by default; `--reuse-assembly`
+uses a completed structured input. The supplemental dependency envelope adds
+observed named transfers and all of their known dependencies but leaves every
+assembly site open. Raw LLVM operand templates are not expanded or bound to
+fake registers or CPU state. Parser failure, unexpanded-template and data
+emission flags are retained; literal targets from partial blocks are possible
+dependencies only. Embedded bytes are not disassembled. Successful MC parsing
+is neither semantic instruction lifting nor a KOperation/stock admission proof.
+The original headline/conditional-coverage graph is unchanged. This repairs
+the observed omission of assembly callees from plain LLVM call-graph reports;
+it generates no code, dispatch, native binding or authority.
+
 ## Final source-body audit
 
 `inlined_bodies.cpp` reads final LLVM IR without changing it. Its default

@@ -12,6 +12,7 @@ import tarfile
 from canonical import digest, selection
 from closure_analysis import closure, admitted_closures
 from call_targets import target_graph, run_targets
+from assembly_calls import assembly_graph, run_assembly, named_dependencies
 
 ROOT = Path(__file__).resolve().parents[2]
 CANDIDATES = [
@@ -176,7 +177,7 @@ def entry_frontiers(graph, structure, roots, records, qualified):
     return entries, sorted(hubs, key=lambda h: (-len(h['entries_blocked']), h['function']))
 
 
-def measure(candidate, census, structure, outcomes, proofs=(), targets=None):
+def measure(candidate, census, structure, outcomes, proofs=(), targets=None, assembly=None):
     graph = {r['function']: r for r in census['call_graph']}
     records = {r['function']: r for r in census['functions']}
     functions = {f['function']: f for f in structure['functions']}
@@ -203,8 +204,21 @@ def measure(candidate, census, structure, outcomes, proofs=(), targets=None):
                             'shared_core':shared_core(expanded, records, functions),
                             'unavailable':sorted(n for n in expanded if n not in expanded_graph or expanded_graph[n]['declaration']),
                             'indirect_functions':sorted(n for n in expanded if expanded_graph.get(n, {}).get('indirect_sites'))}
+    assembly_expansion = None
+    if assembly is not None:
+        combined = assembly_graph(target_graph(census,targets) if targets is not None else graph,assembly)
+        expanded, _ = envelope(combined,structure,roots)
+        named_sites = [s for s in assembly['inline_sites'] if s['function'] in expanded and named_dependencies(s)]
+        assembly_expansion = {'members':sorted(expanded), 'additional_members':sorted(expanded-members),
+            'named_sites':named_sites,
+            'additional_member_idiom_candidates':{n:records.get(n,{}).get('idioms',[]) for n in sorted(expanded-members)},
+            'shared_core':shared_core(expanded,records,functions),
+            'unavailable':sorted(n for n in expanded if n not in combined or combined[n]['declaration']),
+            'indirect_functions':sorted(n for n in expanded if combined.get(n,{}).get('indirect_sites')),
+            'assembly_functions':sorted(n for n in expanded if combined.get(n,{}).get('assembly_sites'))}
     return {**candidate, 'entries': roots, 'entry_tables': tables, 'missing_tables': missing,
             'known_target_expansion':target_expansion,
+            'assembly_dependency_expansion':assembly_expansion,
             'configured': bool(roots), 'known_direct_functions': len(direct),
             'known_callback_envelope_functions': len(members), 'members': sorted(members),
             'referenced_callback_tables': callbacks,
@@ -220,7 +234,8 @@ def measure(candidate, census, structure, outcomes, proofs=(), targets=None):
 
 def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
     available = [r for r in rows if r['configured']]
-    smallest = min([r for r in available if r.get('milestone_boundary')], key=lambda r: (r['known_callback_envelope_functions'], r['known_direct_functions']))
+    envelope_size = lambda r: len(r['assembly_dependency_expansion']['members']) if r.get('assembly_dependency_expansion') is not None else r['known_callback_envelope_functions']
+    smallest = min([r for r in available if r.get('milestone_boundary')], key=lambda r: (envelope_size(r), r['known_direct_functions']))
     lines = ['# First complete BusyBox subsystem: candidates', '',
         f"Matching minimal configuration: `{manifest['cohort']}` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **{confirmed}/{denominator:,} confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.", '',
         '## Size and admission evidence', '',
@@ -236,7 +251,7 @@ def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
     lines += ['',
         'Legacy counts project the previous-cohort whole-round records by exact function name; they are not current-pin or end-state admissions, and may include test-entry plumbing. They cannot be subtracted from the closure as completed work. Unmeasured includes shared helpers outside that old census. Confirmed member counts join completed leaf closures in their checked fixture-entry contexts; they do not establish those leaves in this candidate caller context, or subtract them as completed subsystem work. A complete candidate needs every body, dependency and its linked entries admitted together with no native imports.', '',
         '## Recommendation', '',
-        f"**{smallest['name']} is the recommended full-feature candidate to resolve: it has the smallest measured static callback envelope among construction/lifecycle boundaries ({smallest['known_callback_envelope_functions']} function names; direct lower bound {smallest['known_direct_functions']}).** It is not yet a proven smallest complete closure. The exact ranking cannot be established until the open targets/bodies below are resolved. Eventfd is disabled and therefore not a BusyBox dependency of this image.", '',
+        f"**{smallest['name']} is the recommended full-feature candidate to resolve: it has the smallest measured dependency envelope among construction/lifecycle boundaries ({envelope_size(smallest)} function names including supplementary MC-observed targets; original static callback envelope {smallest['known_callback_envelope_functions']}, direct lower bound {smallest['known_direct_functions']}).** It is not yet a proven smallest complete closure. The exact ranking cannot be established until the open targets/bodies below are resolved. Eventfd is disabled and therefore not a BusyBox dependency of this image.", '',
         'Requested ramfs/tmpfs file-operation rows are supplemented with conservative construction/lifecycle boundaries: every defined function and declared callback table in fs/ramfs/, mm/shmem.c or drivers/tty/, respectively. This avoids recommending an isolated file-ops slice as a complete filesystem. Pipes include both ops tables and every nonlocal fs/pipe.c definition, including construction, buffer management and syscall entries. TTY requested path includes n_tty_ops, tty_fops, console_fops and the configured VT/8250 console write callbacks; the lifecycle row includes the configured tty driver bodies too. Source-scope seeding may include helpers unreachable from public entries; whole-subsystem entry/assembly resolution is still required.', '',
         '## Entry definitions', '',
         '| Candidate | Declared tables/members | Source entries (first 30 for lifecycle scopes) |', '| --- | --- | --- |']
@@ -276,6 +291,15 @@ def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
             expansion = r.get('known_target_expansion')
             if expansion is not None:
                 lines.append(f"| {r['name']} | {len(expansion['members'])} | {len(expansion['additional_members'])} | {len(expansion['resolved_sites'])} | {len(expansion['unavailable'])} / {len(expansion['indirect_functions'])} |")
+    if any(r.get('assembly_dependency_expansion') is not None for r in available):
+        lines += ['', '## MC-observed assembly dependencies', '',
+            'LLVM MC identifies calls and branches hidden from the IR call graph. The supplement adds observed external named transfers to the known-target/static-callback envelope, including literal targets from partial or unexpanded templates. Local labels and unnamed/register/memory/arithmetic targets do not supply a function edge. All assembly sites remain open; no byte sequence is certified, and module assembly remains separately unattributed. These are possible additional obligations, not exact closures or admissions. [Census, opcodes and limits](ASSEMBLY-CALLS.md).', '',
+            '| Candidate | Expanded names | Added names | Named transfer sites | Unavailable / indirect / assembly functions | Added dependencies |',
+            '| --- | ---: | ---: | ---: | --- | --- |']
+        for r in available:
+            extra = r.get('assembly_dependency_expansion')
+            if extra is not None:
+                lines.append(f"| {r['name']} | {len(extra['members'])} | {len(extra['additional_members'])} | {len(extra['named_sites'])} | {len(extra['unavailable'])} / {len(extra['indirect_functions'])} / {len(extra['assembly_functions'])} | {', '.join(extra['additional_members']) or 'None'} |")
     lines += ['', '## Blocking idiom candidates in the remaining envelope', '',
         'Counts include every body in the static envelope, not merely BusyBox-traced roots. Native_effect:* descriptions are excluded: actual callee code must compile. These are observed idiom candidates, not exhaustive causal proofs of every rejection.', '',
         '| Candidate | Idiom → number of bodies |', '| --- | --- |']
@@ -302,6 +326,7 @@ def main():
     parser.add_argument('--census-archive', type=Path, default=ROOT/'results/m2-closure-census-20261006.tar.gz')
     parser.add_argument('--reuse-structure', action='store_true')
     parser.add_argument('--reuse-call-targets', action='store_true')
+    parser.add_argument('--reuse-assembly', action='store_true')
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--closure-outcomes', type=Path, default=Path(__file__).with_name('closure-outcomes.json'))
     args = parser.parse_args()
@@ -332,6 +357,9 @@ def main():
     if not args.reuse_call_targets:
         run_targets(raw, manifest)
     targets = json.loads((raw/'call-targets.json').read_text())
+    if not args.reuse_assembly:
+        run_assembly(raw,manifest)
+    assembly = json.loads((raw/'assembly-calls.json').read_text())
     proofs=[]
     if args.closure_outcomes.exists():
         supplied=json.loads(args.closure_outcomes.read_text())
@@ -339,7 +367,7 @@ def main():
             raise ValueError('closure outcomes do not use the matching source cohort/component form')
         proofs=supplied['results']
     qualified=admitted_closures({r['function']:r for r in census['call_graph']},proofs)
-    rows = [measure(c, census, structure, outcomes, proofs, targets) for c in CANDIDATES]
+    rows = [measure(c, census, structure, outcomes, proofs, targets, assembly) for c in CANDIDATES]
     (raw/'milestone.json').write_text(json.dumps(rows,indent=2)+'\n')
     report = markdown(rows, manifest, raw, sum(n in qualified for n in census['image_functions']), len(census['image_functions']))
     (raw/'MILESTONE.md').write_text(report)

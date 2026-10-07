@@ -24,6 +24,19 @@ closed graph. Mutable registrations, partially known merges and cyclic flows
 remain open. Knowing a symbol does not establish a compiled typed link, a
 quiescent rebind or the absence of an escaped code address.
 
+The read-only [MC assembly inventory](../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md)
+now retains named call/branch targets absent from the IR graph. It adds six
+possible dependencies to the pipe envelope (3,060→3,066 names), including
+`preempt_schedule_thunk`, `preempt_schedule_notrace_thunk` and
+`rep_movs_alternative`. Original IR bodies are absent for those literal names;
+`write_ibpb` is declaration-only. Parser failures, unexpanded operand templates
+and encoded data remain open. The scheduler/thunk path cannot be excluded from
+a compiled drain/runtime closure merely because its call is hidden in assembly.
+No admitted pilot body contains an observed named transfer, but partial decoding
+cannot establish an exhaustive closure or a switching proof. The full subsystem
+experiment still requires the compiled scheduler, wait/restart and publication
+dependencies.
+
 ## Units, authority and dependency set
 
 A component names a functional group: configured build objects, exported
