@@ -269,3 +269,69 @@ relocated_constant:
  lea .Lrelocated_word(%rip),%rax
  ret
 .size relocated_constant,.-relocated_constant
+
+.globl vector_compute
+.type vector_compute,@function
+vector_compute:
+ movdqu (%rdi),%xmm0
+ movdqu (%rsi),%xmm1
+ movdqa %xmm0,%xmm2
+ cmpl $7,%ecx
+ paddd %xmm1,%xmm0
+ pshufb %xmm1,%xmm0
+ paddq %xmm1,%xmm2
+ pshufd $0x93,%xmm2,%xmm3
+ movdqa %xmm3,%xmm4
+ psrld $12,%xmm3
+ pslld $20,%xmm4
+ por %xmm4,%xmm3
+ pxor %xmm3,%xmm0
+ movd %ecx,%xmm5
+ punpckldq %xmm5,%xmm2
+ punpcklqdq %xmm2,%xmm0
+ movdqu %xmm0,(%rdx)
+ movdqu %xmm3,16(%rdx)
+ psrld $32,%xmm3
+ pslld $255,%xmm4
+ por %xmm4,%xmm3
+ movdqu %xmm3,32(%rdx)
+ movq %xmm5,48(%rdx)
+ je .Lvector_equal
+ mov $0,%eax
+ ret
+.Lvector_equal:
+ mov $1,%eax
+ ret
+.size vector_compute,.-vector_compute
+.globl vector_unbound
+.type vector_unbound,@function
+vector_unbound:
+ movdqu %xmm1,(%rdi)
+ ret
+.size vector_unbound,.-vector_unbound
+.globl defined_across_join
+.type defined_across_join,@function
+defined_across_join:
+ movzbl %dil,%edi
+ jmp .Ldefined_join
+.Ldefined_join:
+ movq %rdi,%rax
+ ret
+.size defined_across_join,.-defined_across_join
+.globl partial_across_join
+.type partial_across_join,@function
+partial_across_join:
+ testb %dil,%dil
+ je .Lpartial_join
+ movzbl %dil,%edi
+.Lpartial_join:
+ movq %rdi,%rax
+ ret
+.size partial_across_join,.-partial_across_join
+.globl vector_unaligned_fact
+.type vector_unaligned_fact,@function
+vector_unaligned_fact:
+ movdqa (%rdi),%xmm0
+ movdqu %xmm0,(%rsi)
+ ret
+.size vector_unaligned_fact,.-vector_unaligned_fact

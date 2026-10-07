@@ -75,6 +75,15 @@ different lifted functions share the same array and retain their offsets.
 Mutable, external and executable symbols require typed data/code bindings;
 constant sections containing relocations also remain binding obligations.
 
+SSE integer moves, packed dword/qword arithmetic, bitwise operations, byte
+and dword shuffles, shifts and low-lane unpacking use scalar IR lanes. Reads
+precede overlapping writes; legacy writes preserve upper vector-register
+state. These operations preserve integer flags. Aligned memory loads require
+an existing alignment fact. Narrow ABI inputs bind only their supplied bits;
+SSA carries later register definitions across branches and rejects any live
+unknown high bits at a join. Native host diagnostics cover randomized shuffle
+masks, carry, out-of-range shifts, flag preservation and register definitions.
+
 Unsupported instructions, live unbound state, unresolved external/indirect
 branches and architectural stack accesses remain compile errors. Exception
 records report their instruction, recovery target and type/data; jump-label

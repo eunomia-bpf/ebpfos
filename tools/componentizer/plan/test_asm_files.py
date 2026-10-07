@@ -67,7 +67,7 @@ class AssemblyFiles(unittest.TestCase):
             'declare i64 @inconsistent_stack(i64)\ndeclare i64 @instruction_middle(i64)\n',
             ['external_branch','unbound','narrow_input','undefined_flags','inconsistent_stack','instruction_middle'],False)
         expected={'external_branch':'external/indirect branch','unbound':'incoming state',
-            'narrow_input':'narrow caller operand','undefined_flags':'undefined flags',
+            'narrow_input':'incoming state','undefined_flags':'undefined flags',
             'inconsistent_stack':'stack','instruction_middle':'instruction boundary'}
         for record in records:
             self.assertFalse(record['lifted'])
@@ -166,6 +166,39 @@ class AssemblyFiles(unittest.TestCase):
             result=library.caller(value,sp)
             self.assertEqual(result.value,(value*7)&(2**64-1))
             self.assertEqual(result.sp,sp)
+
+    def test_scalar_vector_lanes_against_native_instructions(self):
+        self.lift('declare i32 @vector_compute(ptr,ptr,ptr,i32)\n',['vector_compute'])
+        (self.work/'external.c').write_text('void external_symbol(void) {}\n')
+        subprocess.run(['clang-18','-shared','-fPIC',self.work/'fixture.o',self.work/'external.c','-o',self.work/'native.so'],check=True,capture_output=True)
+        subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'vector.so'],check=True,capture_output=True)
+        libraries=[ctypes.CDLL(str(self.work/name)) for name in ('native.so','vector.so')]
+        for library in libraries:
+            library.vector_compute.argtypes=[ctypes.c_void_p]*3+[ctypes.c_uint32]
+            library.vector_compute.restype=ctypes.c_int
+        rng=random.Random(0x53534533)
+        masks=[bytes(range(16)),bytes(reversed(range(16))),bytes([128]*16),bytes([255]*16),bytes([0x70+i for i in range(16)])]
+        cases=[(bytes([255]*16),mask,7) for mask in masks]
+        cases += [(rng.randbytes(16),rng.randbytes(16),rng.getrandbits(32)) for _ in range(512)]
+        for a,b,inc in cases:
+            inputs=[ctypes.create_string_buffer(value) for value in (a,b)]
+            outputs=[ctypes.create_string_buffer(bytes([0xa5]*64)) for _ in libraries]
+            returns=[library.vector_compute(*inputs,output,inc) for library,output in zip(libraries,outputs)]
+            self.assertEqual(bytes(outputs[0]),bytes(outputs[1]),(a,b,inc))
+            self.assertEqual(returns,[int(inc==7)]*2)
+        record=self.lift('declare void @vector_unbound(ptr)\n',['vector_unbound'],False)[0]
+        self.assertIn('incoming state',record['failure'])
+        record=self.lift('declare void @vector_unaligned_fact(ptr,ptr)\n',['vector_unaligned_fact'],False)[0]
+        self.assertIn('alignment fact',record['failure'])
+
+    def test_narrow_abi_state_flows_through_cfg(self):
+        self.lift('declare i64 @defined_across_join(i8)\n',['defined_across_join'])
+        subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'joined.so'],check=True,capture_output=True)
+        library=ctypes.CDLL(str(self.work/'joined.so'))
+        library.defined_across_join.argtypes=[ctypes.c_uint8];library.defined_across_join.restype=ctypes.c_uint64
+        for value in range(256):self.assertEqual(library.defined_across_join(value),value)
+        record=self.lift('declare i64 @partial_across_join(i8)\n',['partial_across_join'],False)[0]
+        self.assertIn('incoming state',record['failure'])
 
 
 if __name__=='__main__':unittest.main()

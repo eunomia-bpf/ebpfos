@@ -7,6 +7,7 @@
 #include "llvm/IR/ValueHandle.h"
 #include "llvm/Analysis/InstructionSimplify.h"
 #include <optional>
+#include "asm_vector_state.h"
 
 namespace asm_lifter {
 struct FunctionInstruction {
@@ -173,7 +174,6 @@ class FunctionEmitter {
   std::array<AllocaInst *,16> registers;
   std::array<std::array<AllocaInst *,4>,16> aliases; // low8, high8, low16, low32
   std::array<AllocaInst *,6> flags; // CF,ZF,SF,OF,PF,DF
-  std::array<unsigned,16> initialWidths{}, boundWidths{};
   std::vector<AllocaInst *> stack;
   std::map<uint64_t,BasicBlock *> blocks;
   std::map<uint64_t,int> depths;
@@ -183,10 +183,6 @@ class FunctionEmitter {
   Value *read(unsigned number) {
     auto r=machineRegister(decoder.registers->getName(number));
     if (!r) {error="unsupported register";return nullptr;}
-    if (initialWidths[r->index] && initialWidths[r->index]<64 &&
-        boundWidths[r->index]<r->bits+r->shift) {
-      error="wider alias of a narrow caller operand is unbound";return nullptr;
-    }
     if (r->bits==64) return builder.CreateLoad(builder.getInt64Ty(),registers[r->index]);
     unsigned part=r->bits==32?3:r->bits==16?2:r->shift?1:0;
     return builder.CreateLoad(builder.getIntNTy(r->bits),aliases[r->index][part]);
@@ -194,7 +190,6 @@ class FunctionEmitter {
   bool write(unsigned number,Value *value) {
     auto r=machineRegister(decoder.registers->getName(number));
     if (!r) {error="unsupported destination register";return false;}
-    boundWidths[r->index]=r->bits>=32?64:std::max(boundWidths[r->index],r->bits+r->shift);
     value=builder.CreateZExtOrTrunc(value,builder.getIntNTy(r->bits));
     if (r->bits>=32) {
       Value *full=builder.CreateZExtOrTrunc(value,builder.getInt64Ty());
@@ -362,6 +357,7 @@ public:
       return fail("branch target is not an instruction boundary");
     BasicBlock *entry=BasicBlock::Create(function.getContext(),"machine.entry",&function);
     builder.SetInsertPoint(entry);
+    VectorState vectors(builder,function,decoder);
     for (unsigned index=0;index<registers.size();++index) {
       registers[index]=builder.CreateAlloca(builder.getInt64Ty());
       Value *unknown=builder.CreateFreeze(PoisonValue::get(builder.getInt64Ty()),"unbound.register");
@@ -385,9 +381,28 @@ public:
           !arg.getType()->isPointerTy()) return fail("unsupported input ABI type");
       unsigned number=registerNumber(abi.inputs[arg.getArgNo()]);
       Value *value=arg.getType()->isPointerTy()?builder.CreatePtrToInt(&arg,builder.getInt64Ty()):&arg;
-      if (!number || !write(number,value)) return fail("invalid input ABI register");
-      auto reg=*machineRegister(abi.inputs[arg.getArgNo()]);
-      initialWidths[reg.index]=arg.getType()->isPointerTy()?64:arg.getType()->getIntegerBitWidth();
+      auto reg=machineRegister(abi.inputs[arg.getArgNo()]);
+      unsigned bits=value->getType()->getIntegerBitWidth();
+      if (!number || !reg || bits>reg->bits) return fail("invalid input ABI register");
+      // Binding a narrow ABI value is not a machine MOV32 instruction. Only
+      // the caller's declared bits are available; preserve unknown high bits
+      // until a decoded instruction defines them, including across CFG joins.
+      for (unsigned part=0;part<5;++part) {
+        unsigned width=part==0?64:part==4?32:part==3?16:8;
+        unsigned shift=part==2?8:0;
+        auto *slot=part==0?registers[reg->index]:aliases[reg->index][part-1];
+        unsigned first=std::max(shift,reg->shift),last=std::min(shift+width,reg->shift+bits);
+        if (first>=last) continue;
+        unsigned count=last-first;
+        Value *piece=builder.CreateLShr(value,first-reg->shift);
+        piece=builder.CreateZExtOrTrunc(builder.CreateTrunc(piece,builder.getIntNTy(count)),builder.getIntNTy(width));
+        if (first>shift) piece=builder.CreateShl(piece,first-shift);
+        if (count!=width) {
+          APInt mask=APInt::getBitsSet(width,first-shift,last-shift);
+          piece=builder.CreateOr(builder.CreateAnd(builder.CreateLoad(builder.getIntNTy(width),slot),ConstantInt::get(builder.getIntNTy(width),~mask)),piece);
+        }
+        builder.CreateStore(piece,slot);
+      }
     }
     for (auto offset:boundaries) blocks[offset]=BasicBlock::Create(
         function.getContext(),"pc."+std::to_string(offset),&function);
@@ -426,10 +441,6 @@ public:
     }
     for (auto &[offset,block]:blocks) {
       builder.SetInsertPoint(block);
-      // Conservatively reset narrow incoming aliases at every block. A later
-      // revision can carry defined high bits through joins; it must never
-      // invent high bits from a narrow fixed-register input.
-      boundWidths=initialWidths;
       if (!reached.count(offset)) {builder.CreateUnreachable();continue;}
       int depth=depths[offset];
       for (unsigned i=indices[offset];i<instructions.size();++i) {
@@ -542,6 +553,10 @@ public:
           break;
         }
         if (opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" || opcode=="ENDBR64") continue;
+        int vector=vectors.emit(inst,opcode,[&](unsigned reg) {return read(reg);},
+            [&](unsigned first) {return memoryAddress(inst,first);},error);
+        if (vector<0) return fail(error);
+        if (vector) continue;
         if (opcode=="PUSH64r") {
           Value *value=read(inst.getOperand(0).getReg());if (!value) return fail(error);
           builder.CreateStore(value,stack[depth++]);
@@ -669,6 +684,7 @@ public:
     for (auto &parts:aliases) for (auto &slot:parts) promote.push_back(slot);
     for (auto &slot:flags) promote.push_back(slot);
     for (auto &slot:stack) promote.push_back(slot);
+    vectors.allocas(promote);
     PromoteMemToReg(promote,tree);
     bool deleted;
     do {
