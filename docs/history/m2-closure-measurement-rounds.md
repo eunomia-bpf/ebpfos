@@ -187,3 +187,12 @@ concurrent switching proof. Current headline: [STATUS.md](../../experiments/m2-b
 
 
 **2026-10-07 FIFO record join:** headline92→98; [FIFO-RECORD-REVIEW.md](FIFO-RECORD-REVIEW.md). Frozen C++ replay reproduces source/closure/final/native-oracle IR and complete ELF for the record and tighter byte-FIFO selections. Fresh canonical four-vCPU stock admission:39,939/25,093 instructions, unchanged1M limit, states9/1,328/282 and7/943/189. Separate recorded native/BPF guests match1,024 pairs per selection/all51,200 values per arm, including126 empty-payload records and277 truncated consuming reads. Totals52 selections/81,984 pairs/zero differences;34 distinct historical load controls/eleven compiler attempts. Finite16-byte backing still rejects on canonical reload (1,835 instructions). No general borrowed-storage ownership, arbitrary extent, lifetime or concurrency coverage inferred. Conditional gains518 then1,178 unchanged; complete subsystem/switch/two-view tests0. Removed Python0/82. Raw:`results/m2-fifo-record-round-20261007.tar.gz`; [history](../../docs/history/m2-closure-measurement-rounds.md).
+
+## 2026-10-07 whole-image course correction
+
+Completed pre-phase FIFO/SHA review:98→101/21,462 checked private-context roots,
+54 selections/84,032 pairs/zero differences; [review](../../experiments/m2-busybox-set/LINEAR-SHA-REVIEW.md),
+commitcff6f114, raw`results/m2-linear-sha-round-20261007.tar.gz`. These are not
+whole-image batch verdicts. Switching, preservation and wait-handover documents
+are consolidated into a frozen two-page obligation list; detailed versions
+remain atcff6f114. P10/VIEWS and further model/census extensions are deferred.
