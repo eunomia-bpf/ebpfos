@@ -534,13 +534,23 @@ KASR profiled native kernel code and changed executable-page permissions by
 execution phase through a trusted hypervisor. Incomplete profiles can cause EPT
 faults; the paper discusses stopping the guest or logging the violation
 ([RAID 2018, §§4, 7](https://arxiv.org/pdf/1802.07062)).
+Hacksaw used device inventory and dependency analysis to delete unused module
+files and patch built-in functions with returns/NOPs; it conservatively retained
+address-taken functions
+([CCS 2023, §§1, 5.4](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
+Temporal specialization already restricted syscall availability after server
+initialization using static application analysis and Seccomp BPF
+([USENIX Security 2020, §§1–2](https://www.usenix.org/system/files/sec20-ghavamnia.pdf)).
 The delta is **runtime loading/retirement of complete statically admitted Linux
 implementation closures with state/effect lifetimes**. Demand loading, kernel
 subsetting and sharing are not new; a training trace is not complete reachability.
 
 **Needs.** Conservative closure over indirect calls, interrupts, cleanup, cold
-errors and shared services. Every published entry retains all reachable admitted
-callees. Prepare a new entry/variant's entire closure before publication; evicting
+errors and shared services, under explicit supported applets, options, inputs,
+devices and future operations. Admission proves the retained kernel programs'
+safety, not that an application's trace exhausts its possible requests. Every
+published entry retains all reachable admitted callees. Prepare a new
+entry/variant's entire closure before publication; evicting
 arbitrary callees from an admitted program needs an additional mechanism.
 Interrupt paths cannot rely on a sleeping loader. Drain/rebind callers and all
 asynchronous references before freeing text. Distinguish global physical removal
@@ -567,10 +577,21 @@ SPECint's maximum was **1.47%**, and httperf's range reached **1.94%**
 ([RAID 2018, §§6.1, 6.3, Table 1](https://arxiv.org/pdf/1802.07062)).
 This is execution restriction over trained workloads, not physical text reclamation
 or static safety of retained code.
+Hacksaw reported **45% fewer module files and 30% fewer built-in functions on
+average** across twelve distribution images and seven VM device inventories;
+function-body patching does not establish freed resident text pages
+([CCS 2023, §§1, 5.4, 6.1–6.2](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
+Temporal specialization disabled **51% more security-critical syscalls** than its
+library-specialization baselines across six servers; this is a relative syscall
+restriction result, not kernel-code-size reduction
+([USENIX Security 2020, §1](https://www.usenix.org/system/files/sec20-ghavamnia.pdf)).
 These exposure/gadget counts establish neither freed pages nor eBPFOS savings.
 
 **Demonstration.** On the minimal BusyBox kernel, load the conservative union for
 selected applets plus boot/system services, then add an entry absent from training.
+BusyBox provides several applets in one executable
+([project manual, accessed 2026](https://busybox.net/BusyBox.html)); changing an
+applet or its supported options must not silently invalidate that union.
 Delay/fail preparation: existing pipelines continue, and the unpublished entry
 cannot run. Publish only after full admission/linking. Remove one application's
 variant while another retains shared callees. Exercise cold errors/interrupts.
@@ -582,8 +603,9 @@ bytecode/JIT/BTF/ledger memory, physical pages freed and peak old/new overlap.
 Include every statically retained cold/error path in the size denominator;
 report exposed, retained hardened and resident code separately.
 Removing execute permission or an entry does not demonstrate reclaimed storage.
-Compare a matched minimal native Kconfig kernel and fixed full/admitted closures;
-include load time and page fragmentation. The first subsystem milestone can
+Compare a matched native kernel trimmed for the same devices and supported
+workload, and fixed full/admitted closures; include load time and page
+fragmentation. The first subsystem milestone can
 exercise closure publication/retirement but cannot establish whole-kernel savings.
 
 ## 6. Different subsystem versions per container or tenant
