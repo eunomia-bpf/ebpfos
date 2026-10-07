@@ -718,8 +718,14 @@ Graphene's cooperating library OS instances provided shared POSIX abstractions b
 ([EuroSys 2014](https://oscarlab.github.io/papers/tsai14graphene.pdf)).
 vKernel supplied selected private container code/data in updatable Rust modules
 ([IEEE Transactions on Computers 73(7), 2024](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data));
-vBPF supplied tenant-specific eBPF dispatch/state
-([OSDI 2026](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
+vBPF supplied tenant-specific hook dispatch, declared private state and BTF-aware
+helper overlays that apply/revert tenant field changes. Resource mappings attribute
+interrupt events; merged I/O requests can carry namespace sets, while host-management
+interrupts remain host-owned
+([OSDI 2026, §§4.1–4.3](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
+This already goes beyond filtering by the interrupted task. These mechanisms do not
+demonstrate complete subsystem replacement or live conversion between incompatible
+Linux-release layouts; the proposed contribution needs those additional results.
 Native Linux selects TCP congestion control per socket/netns
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_cong.c)).
 The proposed delta is **automatically compiled, independently admitted unchanged-Linux
@@ -740,7 +746,11 @@ private layouts need every raw accessor routed to their owner. Default-view IRQ/
 work must use object operations or registered-version callbacks when required.
 Different shared-global algorithms require compatible locking/invariants under
 interleaving, beyond sequential-update equivalence. Coordinate shared callees and
-multi-object operations. Queued SCM_RIGHTS and MSG_PEEK references outlive
+multi-object operations. Tenant attribution, object implementation and callback version
+are distinct bindings: an event can concern several tenants while still requiring one
+object representation and the code retained by its registration. Routing an event to
+a tenant does not establish that its newly selected layout can access the old object.
+Queued SCM_RIGHTS and MSG_PEEK references outlive
 creator fd tables ([Linux 6.12 source, 2024: SCM](https://github.com/torvalds/linux/blob/v6.12/net/core/scm.c),
 [UNIX sockets](https://github.com/torvalds/linux/blob/v6.12/net/unix/af_unix.c)).
 Splice/tee carry page references/buffer ops into another pipe
@@ -769,6 +779,12 @@ a prebuilt instance; tests used Linux 6.0-rc7/dual-Xeon 2.30 GHz/128 GB
 vBPF's **up to 3.9× lower lmbench latency/29% higher PostgreSQL throughput** bypassed
 another tenant's sysdig, measuring interference reduction
 ([OSDI 2026, §6](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
+With sysdig co-located, vBPF instead added **up to 5.18% select latency** over native
+eBPF. The evaluation used Linux 6.12/Ubuntu 24.04, a 2.00 GHz Xeon Gold 6330/512 GB,
+and dedicated cores for single-thread microbenchmarks
+([OSDI 2026, §§6–6.1](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
+Compare matched tracing work as well as tenant bypass; avoiding unrelated work does
+not measure implementation-version routing or state migration cost.
 None predicts eBPFOS density/routing cost. Measure shared unchanged programs,
 changed code, per-view tables, retained versions, BTF and ledger memory separately.
 
@@ -789,6 +805,12 @@ exercise retained old targets and new objects through the republished dispatcher
 Failed preparation must leave old bindings usable and new targets unreachable.
 Measure unaffected-view pause and dispatch cost as the live target set grows;
 a one-target direct-call result does not establish multi-version routing cost.
+Register an admitted waitqueue callback before changing future task-entry selection;
+wake it from a CPU running the other view, after the pipe's creator exits. Check the
+retained callback and object version, not the interrupted task's view. Pipe wakeups and
+shared pages fit the first milestone; delayed device completions and merged-request
+attribution require a later admitted I/O closure.
+Do not dispatch a shared object's raw layout access once per attributed tenant.
 
 ## 7. Live component regrouping without changing authority (added)
 
