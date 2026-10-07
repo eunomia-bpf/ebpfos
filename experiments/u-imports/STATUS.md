@@ -4,13 +4,13 @@
   follow-ups remove native storage, takeover routes and native caller helpers.
 - Kernel `e5604910b`: FENTRY admission/permission removed; full LLVM18 build passes.
   Raw: `results/u-fentry-removal-20261007/` (compressed build log, host logs).
-- Latest: 160 obsolete native takeover/arena/producer/test paths removed;
-  98 reports archived. Retained BPF-call model metadata uses a plain C fixture.
-  C++ linking/BTF/migration builds and tests, runtime/ELF/entrypoint, 126 M2 tests
-  pass. Raw: `results/u-takeover-fixture-removal-20261007.tar.gz`; no new KVM.
+- Latest: 23 obsolete binding/package/slot/ELF paths removed; seven reports
+  archived. C++ linking/export/type-version and caller-context controls,
+  runtime/ELF/entrypoint and 127 M2 host tests pass; no new KVM. Raw:
+  `results/u-frozen-binding-removal-20261007.tar.gz`.
 - [Removal record and earlier raw evidence](../../docs/history/2026-10-06-transitional-removal.md).
 - Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
-  KOperations remain. Runtime still needs eBPF compilation. Native helper dropped.
+  KOperations remain. Runtime still needs eBPF compilation; native helper dropped.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |

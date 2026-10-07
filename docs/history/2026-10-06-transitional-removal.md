@@ -1105,3 +1105,34 @@ Additional orphan dependency inventory before deletion:
 - `experiments/lk-component-linker/test-cohort.py` — Requires that retired planner's native candidates and stub-first publication policy; current compiled-export/type-version controls stay.
 - `experiments/lk-component-linker/package-plan.py` — Compatibility consumer of the removed native package planner; current C++ compiled-component contracts stay.
 - `experiments/lk-component-linker/run-planned-components-kvm.py` — Consumes the removed native package collection/load-order planner; the generic compiled-object load harness stays.
+
+Delivery: 23 obsolete executable/producer/fixture paths removed, seven reports
+archived, current READMEs retain the source/BTF diagnostics and compiled linking.
+The cleanup removes the last clean recipes found calling saved native-import/
+arena plugins, post-codegen ELF repairs or the deleted Python compiler driver.
+It does not overwrite foreign dirty performance or M2 recipes. The core kernel,
+tools and runtime scan finds no remaining native import/registration/route
+definitions; the current kernel pin remains clean at `e5604910b`.
+
+Verification: the C++ linker and subprogram plugin rebuild. Direct/transitive
+compiled calls match 20,000 host results and emit BPF; unresolved imports stay
+ordinary declarations without `.ksyms`. Compiled export/type-version planning
+passes missing/ambiguous/prototype/layout refusal and SCC controls. Caller-context
+global/static placement emits BPF and matches four host calls. Per-function unit
+linking matches 20 host cases and refuses incompatible fields, packing and sizes.
+The retained generic C/libbpf compiled-object loader builds against current UAPI.
+An initial build omitted that header search path and failed to resolve the
+component flag; the documented recipe's UAPI flags fix that host command.
+
+The runtime model passes 100,000 calls with zero mixed versions and rollback/
+abort controls. The ELF mock rejection and closure-entrypoint host checks pass;
+neither is a real verifier admission. All 127 current M2 host tests pass,
+including concurrent measurement edits that are not staged here. Retained LK
+report controls pass. The generator-restoration report finds 0/82 removed
+Python paths present. Raw logs:
+`results/u-frozen-binding-removal-20261007.tar.gz`; build outputs stay in
+`.build/u-endstate-compiler/`. No new kernel image or KVM execution is claimed.
+U source pilots remain 7 compiled /7 admitted /7 running (+0); the latest M2
+canonical result remains 16/21,462 closure-complete (+0), complete subsystem/
+switching admissions zero, all-eBPF boot/BusyBox untested. The twelve previously
+inventoried foreign dirty performance recipes remain the cleanup constraint.

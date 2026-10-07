@@ -4,6 +4,9 @@ Rules: [AGENTS.md](../../AGENTS.md), [design](../../docs/design.md).
 Native caller entries, function routes, native bridges and their build/run
 drivers have been removed. Their documentation and measurements are
 [history](../../docs/history/toolchain-before-end-state/lk-native-routes/README.md).
+The orphaned native-import/arena census and freplace/stub recipe are also
+removed, together with the IR-text member ABI checker. Saved native binding
+plugins and post-codegen ELF repairs are not supported compiler inputs.
 
 Retained compiler implementation and host regressions are in
 [`tools/componentizer/component_link/`](../../tools/componentizer/component_link/README.md).
