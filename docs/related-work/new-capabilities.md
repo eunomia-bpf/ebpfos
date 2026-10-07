@@ -976,7 +976,12 @@ structure.
 
 ## 11. Function-granular fault containment and micro-reboot
 
-**Prior work and delta.** Nooks isolated/recovered existing Linux extensions;
+**Prior work and delta.** Microreboot already restarted individual JBoss
+application components or dependent groups, keeping important state in separate
+stores. Safe retries required idempotence, rollback, or compensation; restarting
+code did not repair arbitrary corrupted shared state
+([OSDI 2004, §§2, 3.2, 7](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/candea/candea_html/index.html)).
+Nooks isolated/recovered existing Linux extensions;
 in **2,000 fault-injection tests** it automatically recovered **99% of faults
 that otherwise crashed Linux** ([SOSP 2003, abstract and §5](https://nooks.cs.washington.edu/nooks-sosp.pdf)).
 Shadow drivers subsequently preserved application service through selected
@@ -1010,12 +1015,23 @@ the affected closure, not the invention of kernel fault recovery.
 recoverable state, lock/reference repair, and defined client-visible recovery.
 Valid writes can corrupt abstract state. Restarting code without recovering that
 state is not a micro-reboot; hardware faults are not prevented by verification.
+The recovery set follows shared-state and dependency obligations, rather than
+the failed function or named component alone. The recovery path must remain
+usable outside that set; waiting for a failed call to quiesce is not a recovery
+mechanism if the call cannot finish. An effect ledger cleans recorded resources,
+but does not make Linux's shared state a crash-only state store.
 Identify the recoverable failure class. Shadow drivers required transient,
 fail-stop faults; deterministic bugs could recur on replay
 ([OSDI 2004, §3.1](https://www.usenix.org/legacy/events/osdi04/tech/swift/swift_html/index.html)).
 
 **Benefit.** Avoid system-wide disruption when a locally recoverable component
-fails. Theseus recovered **69% of manifested faults** among **800,000 injected
+fails. Microreboot's auction-server experiment measured **411–825 ms** to
+restart an individual EJB or its dependent group versus **19,083 ms** for the
+JVM/JBoss process, averaged over ten trials under 500 concurrent clients
+([OSDI 2004, §5.2, Table 3](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/candea/candea_html/index.html)).
+This benefit depends on that application's state segregation and initialization;
+it does not predict Linux subsystem recovery time.
+Theseus recovered **69% of manifested faults** among **800,000 injected
 faults**, of which **0.083% manifested**; it also reported recovery failures
 ([OSDI 2020, §7.2](https://www.usenix.org/system/files/osdi20-boos.pdf)).
 These conditional recovery percentages are not eBPFOS protection rates.
@@ -1038,6 +1054,12 @@ another pipe remains active; switch/reinitialize only state whose contract
 permits it. Check open descriptors, locks, references, and client errors. Losing
 buffered bytes must be reported. Treat broader micro-reboot as future work until
 the recovery mechanism exists.
+An allocation-failure return demonstrates error handling. A recovery claim also
+needs a declared transient fault that leaves permitted state inconsistent, its
+detection, and restoration of the stated service invariant. Label the test
+injection separately; keep stock admission and fixed write authority. Measure
+lost/duplicated bytes, failed client operations, and recovery time while the
+unaffected pipe continues serving requests.
 
 ## 12. Architecture-portable kernel components
 
