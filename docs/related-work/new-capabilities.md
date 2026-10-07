@@ -137,6 +137,12 @@ versions without replaying its completed prefix. Rollback before commit restores
 state; switching back after new work requires a new migration. Lazy migration also
 needs exactly-once conversion, compatible aliases and conversion resources that preserve
 non-sleepable/infallible access contracts. Retain conversion code for untouched objects.
+The proposed pipe revision replaces `wait` with `rd_wait`/`wr_wait`, uses exclusive
+reader/writer waits, and changes pipe, splice and coredump accessors; poll registration
+selects queues by file mode ([Linux patch, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
+This implies a semantic one-to-two migration: preserve wait/poll intent and restart
+continuations, rather than copy a queue head or infer routing from field names.
+Generic lowering must establish that routing; reject an unsupported split.
 
 **Benefit.** Maintenance without losing descriptors, queued data or client progress.
 Bento reported **about 15 ms** filesystem unavailability when adding provenance
@@ -147,11 +153,22 @@ whole-kernel checkpoint/restart downtime
 DynAMOS's same-capacity pipe adaptation cost **3.23%**
 ([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
 These are different mechanisms/workloads, not eBPFOS latency predictions.
+The proposed pipe patch reported **14.62→1.70 s** elapsed time and **11.25→1.21 million
+context switches** for a 64-process, million-token test; hardware was unspecified
+([Linux commit report, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
+This motivates updating an implementation while retaining its live clients; it is
+neither BusyBox throughput nor a measured live-update gain.
 
 **Demonstration.** Admit actual revisions spanning the pipe wait-queue split
 `0ddad21d3e99` ([Linux commit, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
 Use eager migration first; retain wrapped/partly filled and untouched pipes, aliases,
 poll registrations, an empty-pipe reader and a writer blocked after a positive prefix.
+Exercise reader-only, writer-only and read/write poll registrations, plus an admitted
+FIFO-open wait that depends on both queues. Check exclusive-wait handoff with multiple
+blocked readers/writers, not only one producer and consumer. Include every configured
+accessor changed by the patch; a pipe-only edit omitting enabled splice/coredump users
+is incomplete. Run its token workload against both native revisions as a scoped
+performance control, separately from state-preserving switching.
 Retire old code before supplying data/space; compare bytes, wakeups, errors and progress
 with both revisions' separate native oracles. Abort after some objects migrate, then
 verify restored aliases/layouts. Reverse-update after committed new work. Test signals,
