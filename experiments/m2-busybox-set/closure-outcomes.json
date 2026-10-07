@@ -1312,6 +1312,94 @@
         "matches_published_and_recorded_source": true,
         "scope": "Build-time data alias witness only; no runtime native binding."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "calc_global_load",
+        "calc_global_load_tick",
+        "do_timer"
+      ],
+      "admitted_source_functions": [
+        "calc_global_load",
+        "calc_global_load_tick",
+        "do_timer"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "calc_global_load",
+        "calc_global_load_tick",
+        "do_timer",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "calc_global_load_tick",
+        "do_timer",
+        "calc_global_load"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "tick_timer_then_load",
+        "tick_load_then_timer"
+      ],
+      "paired_cases_per_fixture_group": {
+        "tick_timer_then_load": 512,
+        "tick_load_then_timer": 512
+      },
+      "source_evidence": "results/m2-load-tick-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-load-tick-canonical-20261007.tar.gz",
+      "execution_verifier": {
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-load-tick-closures-20261007.tar.gz:u-load-tick-closures-20261007/",
+        "canonical_load_separate": true
+      },
+      "source_replay": {
+        "producer_archive": "results/u-load-tick-closures-20261007.tar.gz",
+        "producer_prefix": "u-load-tick-closures-20261007",
+        "final_artifacts_match_recorded_hashes": true,
+        "byte_identical_original_source_replay": {
+          "source.bc": "7e64855e5eb8d0757fb4cb119707fab9eaa5abcfa2d2afbe1c72a400cb641ed8",
+          "types.h": "e1a330f336e28f4272b25ec2911f1d32ab281af6e6cd46de0b855375bb2f796b",
+          "writes.tsv": "5316e6b60b2c7f27333ac6eae154ef97cfdd672acba72d685e3843c7e7eaa249"
+        },
+        "producer_intermediate_IR_replayed": false,
+        "recorded_cpp_lifting_replayed": true,
+        "scope": "Selected original source and private fixture only; no caller/subsystem/switching coverage."
+      },
+      "data_alias_map_replay": {
+        "path": "/workspaces/canonical/20261006-2d3e88d9f/native-symbols.tsv",
+        "sha256": "eca3fccc9e8a6a8235cc174da7bcd363f6511cd1d067aa139390f30872c78d9c",
+        "canonical_and_producer_match": true
+      },
+      "independent_reported_word_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "observation_words_per_case": 16,
+        "independently_checked_words_per_case": 12,
+        "due_delta_wrap_counts": {
+          "0": {
+            "first_due": 272,
+            "first_nonzero_delta": 130,
+            "first_negative_delta": 19,
+            "second_due": 312,
+            "clock_wrap": 192
+          },
+          "1": {
+            "first_due": 272,
+            "first_nonzero_delta": 130,
+            "first_negative_delta": 19,
+            "clock_wrap": 192
+          }
+        },
+        "scope": "Archived private fixture reported words and zero untouched flags only; no raw queue snapshot, shared authority or guest SMP atomic proof."
+      }
     }
   ]
 }

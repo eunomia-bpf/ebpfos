@@ -73,6 +73,11 @@ Python scripts orchestrate and report:
   It records comparisons and syntactic integer address data flow; memory,
   callee-return and opaque-assembly gaps remain explicit. It changes no code
   and adds no admission, layout-user authority or switching credit.
+- `check-migration-lemmas.py` is an optional symbolic test of byte/frame
+  induction steps, supported integer-width pairs and reverse representability.
+  It emits test SMT-LIB and reports, with explicit missing-premise controls.
+  The emitter correspondence is manual; it admits no code and is never on
+  the product path. See the [argument](../../docs/idioms/migration-values.md).
 - `closure_evidence.py` joins original/final graphs, actual verified-program
   bodies and paired four-vCPU guest logs. It excludes absent bodies and native
   dependencies; repeated controls are not additional source functions.

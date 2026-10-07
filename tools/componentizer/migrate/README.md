@@ -68,6 +68,13 @@ The component runtime must quiesce every function touching the changed type,
 migrate all live objects, publish one layout version, and roll back on failure.
 This compiler alone establishes none of those runtime obligations.
 
+[Retained-value argument](../../../docs/idioms/migration-values.md) states a
+conditional byte/frame induction for arbitrary finite valid layouts and the
+integer widening/reverse domain. Symbolic tests check39 lemma negations and
+five missing-premise counterexamples. Their correspondence to this emitter is
+manual: no whole-compiler proof, generated-LLVM translation validation, live
+reference migration, abstract-state equivalence or switching proof follows.
+
 The M2 [migration prerequisite](../../../docs/idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07)
 stock-admits its generated canonical `chacha_state` copy/default body in a
 private-allocation caller. Separate four-vCPU native/eBPF guests match 768

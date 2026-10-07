@@ -204,6 +204,15 @@ unchanged byte-aligned fields at moved offsets plus zeroed additions or declared
 constant integer defaults, with explicit equal-type retained-field renames; it does not yet prove
 this protocol or all of the design's supported changes.
 
+The [retained-value argument](migration-values.md) now gives the conditional
+byte/frame induction and integer conversion domain for the current emitter.
+Thirty-nine symbolic lemma negations are UNSAT; five omitted-premise controls
+have counterexamples. They rely on valid disjoint extents, complete member
+mapping, stable source and specified memory operations. Correspondence to the
+emitter is manual; this does not verify the C++ generator, emitted LLVM,
+reference rebasing or `alpha_old = alpha_new`. No new KVM execution or admission
+is credited by those checks.
+
 Enumerate every live object, including per-CPU globals and objects reachable
 only through waits/registration effects. Growing or relocating an object must
 preserve identity and rewrite every typed reference/root before release;
@@ -452,7 +461,7 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Fifty-five source functions have scoped stock admissions in private caller fixtures
+Fifty-six source functions have scoped stock admissions in private caller fixtures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,
@@ -1464,3 +1473,38 @@ remain zero. [U scope](../../experiments/u-imports/GLOBAL-LOAD-CLOSURES.md).
 Raw: `results/m2-global-load-source-20261007.tar.gz`,
 `results/m2-global-load-canonical-20261007.tar.gz`,
 `results/m2-switch-references-round-20261007.tar.gz`.
+
+## Joined original load tick and migration lemmas (2026-10-07)
+
+U `f0751fd6` adds the original `calc_global_load_tick` alongside the previously
+admitted `do_timer` → `calc_global_load` pair. M2 reproduces the source/data
+selection, recorded C++ section/instruction chain and eight write/BTF leaves.
+Selected source bitcode, fixture declarations and write records match exactly;
+deleted intermediate IR is not claimed equal. The saved data-alias map matches
+the pin and producer. The recorded fixture source is read from the archive,
+not from the producer's later working edits.
+
+The exact object passes fresh canonical four-vCPU stock admission: all three
+source bodies and driver, 16,452 analyzed instructions, unchanged 1,000,000
+limit, states 10/763/168. Recorded separate native-source/BPF KVM guests match
+1,024 cases with sixteen reported words and zero untouched flags. Independent
+report checks cover twelve words per case: current/initial accounting values,
+both queue deadlines, unchanged input leaves, final clock and guard. Each
+order has 272 first due ticks, 130 nonzero first deltas, 19 negative deltas
+and 192 clock wraps; timer-first has 312 second due ticks. The original LOCK
+ADD64 stays one atomic RMW in private coherent storage. No scheduler-created
+run queue, shared authority, IRQ/SMP ordering or reference migration is proved.
+
+The tick body adds one scoped source function, 55→56/21,462 (0.2609%);
+29 source selections retain 53,056 recorded paired cases. Candidate-envelope
+counts and zero completed subsystems/switches are unchanged. The
+[migration argument](migration-values.md) adds 39 symbolic lemma checks and
+five missing-premise counterexamples with manual emitter correspondence, no
+KVM or source credit. Four new common-mode accounting controls bring the M2
+host suite to 223 passing tests. Python restoration remains 0/82. The full
+concurrent experiment still requires complete subsystem and compiled
+reference-migration/drain/publication/handover closures.
+Raw: `results/m2-load-tick-source-20261007.tar.gz`,
+`results/m2-load-tick-canonical-20261007.tar.gz`,
+`results/m2-migration-lemmas-20261007.tar.gz`,
+`results/m2-tick-migration-lemmas-round-20261007.tar.gz`.

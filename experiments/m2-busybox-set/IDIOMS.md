@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 55/21,462 configured-image function symbols (0.2563% established; 28 end-state closure admission results supplied).** This is an evidence lower bound, not 21,407 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 56/21,462 configured-image function symbols (0.2609% established; 29 end-state closure admission results supplied).** This is an evidence lower bound, not 21,406 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-switch-references-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-tick-migration-lemmas-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -32,9 +32,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5872 |
+| closed_direct_graph_unverified | 5871 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 55 |
+| closed_direct_graph_admitted | 56 |
 
 ## Completed source closure pilots
 
@@ -54,6 +54,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `bpf_dynptr_set_rdonly`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bprm_stack_limits`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `calc_global_load`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `calc_global_load_tick`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `can_vma_merge_left`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `can_vma_merge_right`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `chacha_block_generic`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
