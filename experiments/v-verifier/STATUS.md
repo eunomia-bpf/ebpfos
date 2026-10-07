@@ -52,6 +52,13 @@ selection gets past `__top_init_kernel_stack` and stops at `init_top_pgt`.
 Stronger stack alignment and current-CPU/scheduler context remain unresolved.
 Nine compiler controls, 10,000 host comparisons and 2,048 compiler-fixture
 KVM pairs pass, zero differences. No Linux function or pilot coverage is added.
+The [continued RCU dependency scan](TYPE-CLOSURE-RCU-DEPENDENCIES.md) reports
+the known failures after the first missing storage definition: 5,067 defined
+functions, fifty missing storage definitions and 1,052 unresolved indirect
+sites. The two-body SRCU pair still lacks an owner; retaining its real owner
+expands the conservative inventory to thousands of dependencies. Failed scans
+emit no closure or selection; successful extraction remains byte-identical.
+This adds compiler diagnostics, zero Linux admissions and zero KVM cases.
 Earlier sections record totals at their respective completed steps.
 
 

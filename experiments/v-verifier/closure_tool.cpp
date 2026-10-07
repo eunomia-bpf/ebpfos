@@ -38,6 +38,8 @@ static cl::opt<bool> LLVMOnly("llvm-only",
     cl::desc("Diagnostic LLVM projection only: do not follow assembly transfers"));
 static cl::opt<std::string> Selection("selection",
     cl::desc("Write dependency-selected source names only, before LLVM extraction"));
+static cl::opt<std::string> Diagnostics("diagnostics",
+    cl::desc("Report all known dependency failures; failed scans emit no selection or bitcode"));
 
 static void printType(void *context, const char *format, va_list args) {
   vfprintf(static_cast<FILE *>(context), format, args);
@@ -55,35 +57,58 @@ int main(int argc, char **argv) {
   std::unique_ptr<assembly_dependencies::Decoder> decoder;
   std::map<std::pair<std::string, unsigned>, assembly_dependencies::Decoded> assemblyCache;
   SmallPtrSet<const Function *, 16> assemblyTargets;
+  json::Array failures;
+  auto reject = [&](const Twine &message) {
+    if (Diagnostics.empty()) report_fatal_error(message);
+    std::string text = message.str();
+    errs() << text << '\n';
+    failures.push_back(std::move(text));
+  };
   auto add = [&](const GlobalValue *value) {
     if (needed.insert(value).second) work.push_back(value);
   };
   for (const auto &name : roots) {
     auto *function = source->getFunction(name);
-    if (!function || function->isDeclaration())
-      report_fatal_error(Twine("missing source body: ") + name);
+    if (!function || function->isDeclaration()) {
+      reject(Twine("missing source body: ") + name);
+      continue;
+    }
     add(function);
   }
   for (const auto &name : SeedGlobals) {
     auto *global = source->getGlobalVariable(name, true);
-    if (!global || !global->hasInitializer())
-      report_fatal_error(Twine("missing source storage: ") + name);
+    if (!global || !global->hasInitializer()) {
+      reject(Twine("missing source storage: ") + name);
+      continue;
+    }
     add(global);
   }
-  std::function<void(const Value *)> dependency = [&](const Value *value) {
-    if (auto *global = dyn_cast<GlobalValue>(value)) { add(global); return; }
-    if (auto *constant = dyn_cast<Constant>(value))
-      for (const Use &operand : constant->operands()) dependency(operand.get());
-  };
   std::ofstream graph(Graph);
   if (!graph) report_fatal_error("cannot write graph");
   graph << "caller\tcallee\tkind\n";
+  const GlobalValue *owner = nullptr;
+  std::set<std::pair<std::string, std::string>> references;
+  std::function<void(const Value *)> dependency = [&](const Value *value) {
+    if (auto *global = dyn_cast<GlobalValue>(value)) {
+      if (!Diagnostics.empty() && owner) {
+        auto edge = std::make_pair(owner->getName().str(), global->getName().str());
+        if (references.insert(edge).second)
+          graph << edge.first << '\t' << edge.second << "\tsource_reference\n";
+      }
+      add(global); return;
+    }
+    if (auto *constant = dyn_cast<Constant>(value))
+      for (const Use &operand : constant->operands()) dependency(operand.get());
+  };
   while (!work.empty()) {
     const GlobalValue *value = work.pop_back_val();
+    owner = value;
     if (auto *function = dyn_cast<Function>(value)) {
       if (function->isIntrinsic()) continue;
-      if (function->isDeclaration())
-        report_fatal_error(Twine("external source dependency: ") + function->getName());
+      if (function->isDeclaration()) {
+        reject(Twine("external source dependency: ") + function->getName());
+        continue;
+      }
       graph << function->getName().str() << "\t\tdefinition\n";
       for (const Instruction &instruction : instructions(function)) {
         if (auto *call = dyn_cast<CallBase>(&instruction)) {
@@ -94,8 +119,11 @@ int main(int argc, char **argv) {
             // ABI binding and full decoding still belong to MC lowering.
             auto *assembly = cast<InlineAsm>(call->getCalledOperand());
             if (!LLVMOnly && !StringRef(assembly->getAsmString()).trim().empty()) {
-              if (Triple(source->getTargetTriple()).getArch() != Triple::x86_64)
-                report_fatal_error("assembly dependency selection requires x86_64 source IR");
+              if (Triple(source->getTargetTriple()).getArch() != Triple::x86_64) {
+                reject("assembly dependency selection requires x86_64 source IR");
+                for (const Use &operand : instruction.operands()) dependency(operand.get());
+                continue;
+              }
               if (!decoder) decoder = std::make_unique<assembly_dependencies::Decoder>();
               auto key = std::make_pair(assembly->getAsmString(), unsigned(assembly->getDialect()));
               auto found = assemblyCache.find(key);
@@ -105,20 +133,23 @@ int main(int argc, char **argv) {
                 if (transfer.local) continue;
                 if (transfer.target.empty()) {
                   graph.flush();
-                  report_fatal_error(Twine("unresolved assembly transfer in ") + function->getName() +
+                  reject(Twine("unresolved assembly transfer in ") + function->getName() +
                       ": " + transfer.opcode + " " + transfer.expression);
+                  continue;
                 }
                 // Both C and machine direct calls use the existing edge kind.
                 graph << function->getName().str() << '\t' << transfer.target << "\tdirect\n";
                 graph.flush();
                 auto *target = source->getFunction(transfer.target);
-                if (!target || target->isDeclaration())
-                  report_fatal_error(Twine("missing assembly callee body: ") + function->getName() +
+                if (!target || target->isDeclaration()) {
+                  reject(Twine("missing assembly callee body: ") + function->getName() +
                       " -> " + transfer.target);
+                  continue;
+                }
                 // C-call convention normalization cannot update registers in
                 // a literal assembly caller. Such an ABI needs its own bind.
                 if (target->getCallingConv() != CallingConv::C)
-                  report_fatal_error(Twine("assembly callee requires calling-convention binding: ") +
+                  reject(Twine("assembly callee requires calling-convention binding: ") +
                       transfer.target);
                 assemblyTargets.insert(target);
                 add(target);
@@ -129,8 +160,8 @@ int main(int argc, char **argv) {
             // reject. Visit explicit operands for their storage dependencies.
           } else {
             auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
-            if (!callee) report_fatal_error("closure needs indirect-call resolution");
-            if (!callee->isIntrinsic())
+            if (!callee) reject(Twine("closure needs indirect-call resolution in ") + function->getName());
+            if (callee && !callee->isIntrinsic())
               graph << function->getName().str() << '\t' << callee->getName().str()
                     << "\tdirect\n";
           }
@@ -138,12 +169,44 @@ int main(int argc, char **argv) {
         for (const Use &operand : instruction.operands()) dependency(operand.get());
       }
     } else if (auto *global = dyn_cast<GlobalVariable>(value)) {
-      if (!global->hasInitializer())
-        report_fatal_error(Twine("external storage dependency: ") + global->getName());
+      if (!global->hasInitializer()) {
+        reject(Twine("external storage dependency: ") + global->getName());
+        continue;
+      }
       dependency(global->getInitializer());
     } else {
-      report_fatal_error("closure needs alias/ifunc resolution");
+      reject(Twine("closure needs alias/ifunc resolution: ") + value->getName());
+      // A diagnostic may inventory an alias's known operand without claiming
+      // that its linkage or ABI is resolved for extraction.
+      if (auto *alias = dyn_cast<GlobalAlias>(value)) dependency(alias->getAliasee());
     }
+  }
+  graph.flush();
+  if (!Diagnostics.empty()) {
+    unsigned functions = 0, declarations = 0, globals = 0, externalStorage = 0;
+    for (const GlobalValue *value : needed) {
+      if (auto *function = dyn_cast<Function>(value)) {
+        if (function->isIntrinsic()) continue;
+        if (function->isDeclaration()) ++declarations; else ++functions;
+      } else if (auto *global = dyn_cast<GlobalVariable>(value)) {
+        ++globals;
+        externalStorage += !global->hasInitializer();
+      }
+    }
+    bool failed = !failures.empty();
+    std::error_code error;
+    raw_fd_ostream report(Diagnostics, error, sys::fs::OF_None);
+    if (error) report_fatal_error(Twine(error.message()));
+    report << formatv("{0:2}\n", json::Value(json::Object{
+        {"defined_functions", functions}, {"declared_functions", declarations},
+        {"storage_objects", globals}, {"external_storage", externalStorage},
+        {"failures", std::move(failures)},
+        {"module_assembly_present", !source->getModuleInlineAsm().empty()},
+        {"complete_machine_decoding_claimed", false}}));
+    report.flush();
+    if (report.has_error()) report_fatal_error("cannot write dependency diagnostics");
+    // Never turn an incomplete inventory into an extraction/admission input.
+    if (failed) return 1;
   }
   if (!Selection.empty()) {
     // Standard recursive llvm-extract only follows LLVM operands. Discover

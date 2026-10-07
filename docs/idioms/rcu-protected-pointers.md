@@ -149,3 +149,11 @@ context. Whole-source selection gets past that symbol and stops at the
 assembly-defined `init_top_pgt` initializer. The storage compiler fixture
 passes 2,048 paired KVM cases with zero differences; no Linux read-side
 admission or execution is added.
+
+The [continued dependency scan](../../experiments/v-verifier/TYPE-CLOSURE-RCU-DEPENDENCIES.md)
+now reports the known failures past that first declaration. The conservative
+enter/read/exit inventory reaches 5,067 defined functions, fifty missing
+storage definitions and 1,052 unresolved indirect sites. The SRCU pair alone
+has two bodies, but adding its real static or dynamic owner again expands
+to thousands of dependencies. These inventories neither establish a minimum
+closure nor supply admission, current-CPU context or lifetime protection.
