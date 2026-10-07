@@ -1,7 +1,8 @@
 # Safe kernel extensibility, verification, compartmentalization and specialization
 
-Researched with live web search on 2026-10-06. This comparison uses primary
-papers and project sources; venues and years identify the cited versions.
+Researched with live web search on 2026-10-06 and 2026-10-07. This comparison
+uses primary papers and project sources; venues and years identify the cited
+versions.
 Linux mechanisms are described against Linux 6.12 (2024), rather than an
 unspecified moving mainline. Performance figures are the authors' results
 for their stated workloads, not measurements performed by this project.
@@ -214,6 +215,42 @@ defensive interpreter is meaningful implementation verification, but does not
 prove Linux's full verifier/JIT, remove runtime checking, or transform Linux's
 whole kernel into verified replaceable code.
 [CertrBPF paper, §§8–9, CAV 2022](https://link.springer.com/chapter/10.1007/978-3-031-13188-2_15).
+
+### Verified hybrid VM: HAVM
+
+**Capability, safety and granularity.** HAVM extends CertrBPF with a
+mechanically verified rBPF JIT for numerical ALU operations, using Coq
+refinement and CompCert semantics down to a C implementation. Memory operations
+retain defensive interpretation and runtime checking. The unit is an ALU
+instruction sequence within a hybrid RIOT VM, not a statically admitted
+arbitrary Linux function.
+[Yuan, Besson and Talpin, *End-to-End Mechanized Proof of a JIT-Accelerated eBPF Virtual Machine for IoT*, CAV 2024](https://link.springer.com/chapter/10.1007/978-3-031-65627-9_16).
+
+**Performance and limits.** The authors report MCU benchmark improvements
+over CertrBPF and vanilla rBPF, including memory-heavy cases (§7). The
+implementation accelerates only the ALU subset into ARM code; sensitive memory transactions remain
+interpreted. It requires substantial manual proof work and does not verify
+Linux's stock verifier/JIT or compile the whole kernel. Its mechanized hybrid
+runtime proof is distinct from eliminating runtime checks through static admission.
+[HAVM paper, §§7–8, CAV 2024](https://link.springer.com/chapter/10.1007/978-3-031-65627-9_16).
+
+### JIT correctness: Jitterbug
+
+**Capability, safety and granularity.** Jitterbug specifies stepwise
+equivalence between a BPF instruction and emitted native instructions, then
+uses symbolic evaluation and SMT to check modeled JIT implementations.
+It produced an RV32 BPF JIT and found 16 previously unknown bugs in five
+other Linux JITs. The verification unit is opcode translation, with explicit
+machine semantics and JIT-context assumptions; this complements program admission.
+[Nelson et al., *Specification and verification in the field: Applying formal methods to BPF just-in-time compilers in the Linux kernel*, OSDI 2020](https://www.usenix.org/conference/osdi20/presentation/nelson).
+
+**Performance and limits.** Per-opcode verification takes 4–7,542 seconds
+across six evaluated architectures (Figure 11); this is offline assurance cost.
+Existing JITs are manually transcribed into Rosette, and DSL-to-C extraction
+is unverified. The evaluated ports omit tail calls and some other features.
+Machine models, assumptions and the solver remain trusted. This is neither a
+whole Linux compiler proof nor a general function/type switching protocol.
+[Jitterbug paper, §§4, 6–7, OSDI 2020](https://www.usenix.org/system/files/osdi20-nelson.pdf).
 
 ### Verification of verifier analyses: Agni
 
@@ -641,7 +678,7 @@ identify the closest demonstrated pieces and their scopes.
 
 | eBPFOS requirement | Closest demonstrated pieces | Missing combination in the surveyed work |
 |---|---|---|
-| Automatically compile unmodified Linux, including entry, allocator, scheduler and verifier/JIT, entirely to verified eBPF except single-instruction KOperations (P1–P4, P8–P9) | [KSplit, OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe) analyzes legacy C; [Kops, preprint 2026](https://arxiv.org/abs/2606.24213) relates selected native operations to BPF sequences. | Whole-kernel compilation, stock admission and preserved Linux semantics together; neither scoped result establishes this. |
+| Automatically compile unmodified Linux, including entry, allocator, scheduler and verifier/JIT, entirely to verified eBPF except single-instruction KOperations (P1–P4, P8–P9) | [KSplit, OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe) analyzes legacy C; [Jitterbug, OSDI 2020](https://www.usenix.org/system/files/osdi20-nelson.pdf) checks BPF-to-native translation models; [Kops, preprint 2026](https://arxiv.org/abs/2606.24213) relates selected native operations to BPF sequences. | Whole-kernel compilation, stock admission and preserved Linux semantics together; these scoped results do not establish this combination. |
 | Functions and types as universal safety units, with source-derived field write authority; component grouping affects convenience/performance rather than safety | [SPIN, SOSP 1995](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf) protects language interfaces; [KSplit, OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe) discovers shared fields; [Rust for Linux, 2024](https://docs.kernel.org/6.12/rust/coding-guidelines.html) checks new safe code. | Automatic static authority for every original Linux function/type, independent of manually chosen isolation domains or rewritten source. |
 | Static safety before execution throughout the kernel, with unchanged stock-verifier rules/budgets (P3, P7) | [PREVAIL, PLDI 2019](https://doi.org/10.1145/3314221.3314590) verifies BPF programs; [Agni, CAV 2023](https://link.springer.com/chapter/10.1007/978-3-031-37709-9_12) checks selected verifier analyses; [CertrBPF, CAV 2022](https://link.springer.com/chapter/10.1007/978-3-031-13188-2_15) verifies a defensive VM; [BCF, SOSP 2025](https://haosun.info/assets/pdf/BCF.pdf) checks refinement proofs. | Stock admission of all automatically compiled kernel code and its contexts. Alternative analysis, verifier augmentation and verified runtime checking establish narrower properties. |
 | Replace any function while preserving whole-call versions, restarting sleeping calls, quiescing callers and rolling back (P5) | [SPIN, SOSP 1995](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf) loads handlers; [Tempo/toolkit, report 1997](https://web.cecs.pdx.edu/~black/publications/97-004.pdf) replugs specialized functions; [sched_ext, Linux 2024](https://docs.kernel.org/6.12/scheduler/sched-ext.html) switches scheduling policy. | One automatic protocol covering arbitrary original kernel functions, in-flight execution/waits and replacement of the switching machinery itself. |
