@@ -21,11 +21,15 @@ class AssemblyFiles(unittest.TestCase):
         subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             HERE/'fixtures/asm_files.S','-o',self.work/'fixture.o'],check=True,capture_output=True)
 
-    def lift(self,ir,names,success=True):
+    def lift(self,ir,names,success=True,features=None):
         (self.work/'input.ll').write_text('target triple = "x86_64-pc-linux-gnu"\n'+ir)
         (self.work/'names.txt').write_text('\n'.join(names)+'\n')
+        options=[]
+        if features is not None:
+            (self.work/"features.tsv").write_text(features)
+            options=["--features",self.work/"features.tsv"]
         run=subprocess.run([LIFTER,self.work/'input.ll',self.work/'fixture.o',self.work/'names.txt',
-            self.work/'lifted.bc',self.work/'report.json'],capture_output=True,text=True)
+            self.work/'lifted.bc',self.work/'report.json',*options],capture_output=True,text=True)
         self.assertEqual(run.returncode,0 if success else 3,run.stderr+(self.work/'report.json').read_text())
         return json.loads((self.work/'report.json').read_text())['functions']
 
@@ -69,6 +73,52 @@ class AssemblyFiles(unittest.TestCase):
             self.assertFalse(record['lifted'])
             self.assertIn(expected[record['function']],record['failure'])
         subprocess.run(['opt-18','-passes=verify','-disable-output',self.work/'lifted.bc'],check=True,capture_output=True)
+
+    def test_linux_alternative_selection_relocation_and_fault_records(self):
+        ir='declare i32 @alt_choice()\ndeclare i64 @alt_branch(i64)\n'
+        for features,expected,delta in [('7 0\n8 1\n',1,4),('7 1\n8 1\n',2,3),('7 1\n8 0\n',3,3)]:
+            records=self.lift(ir,['alt_choice','alt_branch'],features=features)
+            self.assertTrue(all(r['lifted'] for r in records))
+            subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'alt.so'],check=True,capture_output=True)
+            # Each dlopen needs a distinct file to avoid the process loader's cache.
+            path=self.work/f'choice-{expected}.so'
+            path.write_bytes((self.work/'alt.so').read_bytes())
+            library=ctypes.CDLL(str(path));library.alt_branch.argtypes=[ctypes.c_uint64];library.alt_branch.restype=ctypes.c_uint64
+            self.assertEqual(library.alt_choice(),expected)
+            self.assertEqual(library.alt_branch(17),17+delta)
+        record=self.lift(ir,['alt_choice'],False)[0]
+        self.assertIn('machine features required',record['failure'])
+        record=self.lift('declare i64 @fault_record(ptr)\n',['fault_record'],False)[0]
+        self.assertIn('type/data 14',record['failure'])
+        self.assertIn('offset 0',record['failure'])
+
+    def test_rep_strings_preserve_byte_order_and_direction(self):
+        self.lift('declare ptr @rep_copy(ptr,ptr,i64)\ndeclare ptr @rep_set(ptr,i32,i64)\n'
+                  'declare ptr @rep_reverse(ptr,ptr,i64)\n', ['rep_copy','rep_set','rep_reverse'])
+        (self.work/'external.c').write_text('void external_symbol(void) {}\n')
+        subprocess.run(['clang-18','-shared','-fPIC',self.work/'fixture.o',self.work/'external.c','-o',self.work/'native.so'],check=True,capture_output=True)
+        subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'strings.so'],check=True,capture_output=True)
+        native=ctypes.CDLL(str(self.work/'native.so'));lifted=ctypes.CDLL(str(self.work/'strings.so'))
+        for library in (native,lifted):
+            for name in ('rep_copy','rep_set','rep_reverse'):
+                function=getattr(library,name);function.argtypes=[ctypes.c_void_p,ctypes.c_int if name=='rep_set' else ctypes.c_void_p,ctypes.c_uint64];function.restype=ctypes.c_void_p
+        for length in range(0,33):
+            for offset in (0,1,3,8):
+                for name in ('rep_copy','rep_set','rep_reverse'):
+                    arrays=[];returns=[]
+                    for library in (native,lifted):
+                        array=(ctypes.c_ubyte*512)(*[i%251 for i in range(512)])
+                        base=ctypes.addressof(array)
+                        # Overlap deliberately checks sequential MOVS semantics,
+                        # including zero count and descending eight-byte elements.
+                        dest=base+256+offset if name=='rep_reverse' else base+8+offset
+                        src=base+248 if name=='rep_reverse' else base+8
+                        ret=getattr(library,name)(dest,0xa5 if name=='rep_set' else src,length)
+                        arrays.append(bytes(array));returns.append(ret-dest)
+                    self.assertEqual(arrays[0],arrays[1],(name,length,offset))
+                    self.assertEqual(returns,[0,0])
+        record=self.lift('declare void @broken_direction()\n',['broken_direction'],False)[0]
+        self.assertIn('direction flag',record['failure'])
 
     def test_fixed_register_call_constraints_bind_directly(self):
         records=self.lift('''define {i64,i64} @caller(i64 %value,i64 %sp) {

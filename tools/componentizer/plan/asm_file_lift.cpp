@@ -40,6 +40,7 @@ bool cABI(Function &function,FunctionRegisterABI &abi) {
   static const char *arguments[]={"RDI","RSI","RDX","RCX","R8","R9"};
   for (unsigned i=0;i<function.arg_size();++i) abi.inputs.push_back(arguments[i]);
   if (!function.getReturnType()->isVoidTy()) abi.outputs.push_back("RAX");
+  abi.directionFlagClear=true;
   return true;
 }
 void debugInfo(Function &function,const object::ObjectFile &object,object::SymbolRef symbol) {
@@ -90,8 +91,17 @@ void debugInfo(Function &function,const object::ObjectFile &object,object::Symbo
 }
 }
 int main(int argc,char **argv) {
-  if (argc!=6 && (argc!=7 || StringRef(argv[6])!="--no-inline")) {
-    errs()<<"usage: asm-file-lift INPUT.bc OBJECT.o SYMBOLS.txt OUTPUT.bc REPORT.json [--no-inline]\n";return 2;
+  if (argc<6) {
+    errs()<<"usage: asm-file-lift INPUT.bc OBJECT.o SYMBOLS.txt OUTPUT.bc REPORT.json [--no-inline] [--features FILE]\n";return 2;
+  }
+  bool noInline=false;std::optional<MachineFeatures> features;
+  for (int i=6;i<argc;++i) {
+    if (StringRef(argv[i])=="--no-inline") noInline=true;
+    else if (StringRef(argv[i])=="--features" && i+1<argc) {
+      auto parsed=readMachineFeatures(argv[++i]);
+      if (!parsed) {errs()<<toString(parsed.takeError());return 2;}
+      features=std::move(*parsed);
+    } else {errs()<<"unknown/missing option: "<<argv[i]<<"\n";return 2;}
   }
   LLVMContext context;SMDiagnostic error;
   auto module=parseIRFile(argv[1],error,context);
@@ -152,33 +162,12 @@ int main(int argc,char **argv) {
     if (!function && failure.empty()) failure="no observed caller ABI";
     bool success=false;
     if (failure.empty()) {
-      // Section-bearing objects cannot be treated as plain code. The image
-      // census retains their records; function lifting must implement their
-      // selected semantics before it can remove that obligation.
-      auto functionSection=cantFail(symbol->getSection());
-      uint64_t start=cantFail(symbol->getAddress());
-      uint64_t size=object::ELFSymbolRef(*symbol).getSize();
-      for (auto section:object.sections()) {
-        StringRef sectionName=cantFail(section.getName());
-        if (!sectionName.starts_with(".rela")) continue;
-        if (!sectionName.contains("altinstructions") && !sectionName.contains("__ex_table") && !sectionName.contains("__jump_table")) continue;
-        for (auto relocation:section.relocations()) {
-          auto target=relocation.getSymbol();
-          if (target==object.symbol_end()) continue;
-          auto targetSection=cantFail(target->getSection());
-          auto addend=object::ELFRelocationRef(relocation).getAddend();
-          if (!addend) {failure=toString(addend.takeError());break;}
-          uint64_t offset=cantFail(target->getAddress())+*addend;
-          if (targetSection==functionSection && offset>=start && offset<start+size)
-            failure="Linux section semantics remain open: "+sectionName.str();
-        }
-      }
-      if (failure.empty()) success=liftObjectFunction(*function,object,*symbol,abi,decoder,failure);
+      success=liftObjectFunction(*function,object,*symbol,abi,decoder,failure,features?&*features:nullptr);
       if (success) {
         debugInfo(*function,object,*symbol);
         // Measurement may retain real subprogram bodies for stock function
         // records; normal product compilation is free to inline them.
-        if (argc==7) function->addFnAttr(Attribute::NoInline);
+        if (noInline) function->addFnAttr(Attribute::NoInline);
         for (auto *call:callers) {
           IRBuilder<> builder(call);auto *direct=builder.CreateCall(function,SmallVector<Value *>(call->args()));
           direct->setDebugLoc(call->getDebugLoc());call->replaceAllUsesWith(direct);call->eraseFromParent();

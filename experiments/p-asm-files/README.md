@@ -14,6 +14,8 @@ and extra caller instructions are retained until their semantics are handled.
 sh tools/componentizer/plan/build-asm-files.sh .build/p-asm-files
 python3 tools/componentizer/plan/test_asm_files.py
 .build/p-asm-files/lift input.bc assembled.o symbols.txt lifted.bc report.json
+.build/p-asm-files/lift input.bc assembled.o symbols.txt lifted.bc report.json \
+  --features /workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
 ```
 
 `symbols.txt` selects compilation units, one ELF symbol per line. It does not
@@ -21,6 +23,24 @@ select replacement implementations. Every accepted body comes from decoded
 instructions. `--no-inline` retains subprograms for measurement; normal
 compilation may inline them. Output is ordinary LLVM IR for the existing
 idiom passes, component linker, BPF backend and stock admission.
+
+The `--features` input selects Linux alternatives for the configured machine.
+The C++ reader resolves the packed section fields through ELF PC32/PC64
+relocations, retains section coordinates, applies inverted feature tests and
+chooses the last eligible record at each site with the largest original span.
+Replacement instructions keep their logical code addresses; control transfers
+are resolved before rebuilding the CFG. Missing features, unsupported direct
+call alternatives and overlapping sites remain errors. No host CPUID default
+or instruction-text match determines the selection.
+
+MOVS/STOS are decoded instructions lowered to element loops, with REP count,
+pointer updates, zero count and ascending/descending direction preserved.
+Their ordinary memory effects have an IR meaning and need no KOperation.
+The C ABI supplies a clear direction flag on entry and requires it on return;
+raw register callers need their own bound state or an explicit CLD. Arithmetic
+flags are preserved by these instructions. Register aliases retain overlapping
+byte/word state without inventing their unused high bits. Faultable string
+instructions still need the recorded Linux exception recovery semantics.
 
 The census additionally accepts the saved M2 JSON graph, a machine ELF, an
 LLD map, the MC inline-call observations, an object/source TSV, and original
@@ -43,6 +63,7 @@ instruction-semantics diagnostic, never an eBPF result. `measure.py` joins the
 C++ emitted source graph and the measured assembly admissions with M2.
 
 Unsupported instructions, live unbound state, external/indirect assembly
-branches, architectural stack accesses and unimplemented Linux section
-semantics remain compile errors. There is no native fallback or synthetic
+branches and architectural stack accesses remain compile errors. Exception
+records report their instruction, recovery target and type/data; jump-label
+records require mutable key bindings. Those semantics remain open. There is no native fallback or synthetic
 KOperation declaration. [STATUS.md](STATUS.md) records the remaining work.

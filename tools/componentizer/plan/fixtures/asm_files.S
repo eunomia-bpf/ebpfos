@@ -103,3 +103,102 @@ instruction_middle:
 .size instruction_middle,.-instruction_middle
 
 .section .note.GNU-stack,"",@progbits
+
+// Linux's binary layouts; these are fixture records, not template matching.
+.text
+.globl alt_choice
+.type alt_choice,@function
+alt_choice:
+.Lchoice:
+ movl $1,%eax
+ nop
+ nop
+ ret
+.size alt_choice,.-alt_choice
+.section .altinstr_replacement,"ax"
+.Lchoice_two:
+ movl $2,%eax
+.Lchoice_three:
+ movl $3,%eax
+.section .altinstructions,"a"
+.long .Lchoice-.
+.long .Lchoice_two-.
+.long 7
+.byte 5,5
+.long .Lchoice-.
+.long .Lchoice_three-.
+.long (1<<16)|8
+.byte 7,5
+
+.text
+.globl alt_branch
+.type alt_branch,@function
+alt_branch:
+ movq %rdi,%rax
+.Lbranch_site:
+ addq $1,%rax
+ nop
+.Lbranch_tail:
+ addq $3,%rax
+ ret
+.size alt_branch,.-alt_branch
+.section .altinstr_replacement,"ax"
+.Lbranch_replace:
+ jmp .Lbranch_tail
+.section .altinstructions,"a"
+.long .Lbranch_site-.
+.long .Lbranch_replace-.
+.long 7
+.byte 5,5
+
+.text
+.globl fault_record
+.type fault_record,@function
+fault_record:
+.Lfault_load:
+ movq (%rdi),%rax
+ ret
+.Lfault_fixup:
+ movq $-1,%rax
+ ret
+.size fault_record,.-fault_record
+.section __ex_table,"a"
+.long .Lfault_load-.
+.long .Lfault_fixup-.
+.long 14
+
+.text
+.globl rep_copy
+.type rep_copy,@function
+rep_copy:
+ movq %rdi,%rax
+ movq %rdx,%rcx
+ rep movsb
+ ret
+.size rep_copy,.-rep_copy
+.globl rep_set
+.type rep_set,@function
+rep_set:
+ movq %rdi,%r9
+ movb %sil,%al
+ movq %rdx,%rcx
+ rep stosb
+ movq %r9,%rax
+ ret
+.size rep_set,.-rep_set
+.globl rep_reverse
+.type rep_reverse,@function
+rep_reverse:
+ movq %rdi,%rax
+ movq %rdx,%rcx
+ std
+ rep movsq
+ cld
+ ret
+.size rep_reverse,.-rep_reverse
+.globl broken_direction
+.type broken_direction,@function
+broken_direction:
+ std
+ ret
+.size broken_direction,.-broken_direction

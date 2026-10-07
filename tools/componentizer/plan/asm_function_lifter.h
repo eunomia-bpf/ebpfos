@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "asm_object.h"
+#include "asm_sections.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Transforms/Utils/PromoteMemToReg.h"
 #include "llvm/IR/Dominators.h"
+#include "llvm/IR/ValueHandle.h"
 #include "llvm/Analysis/InstructionSimplify.h"
 #include <optional>
 
@@ -16,61 +17,107 @@ struct FunctionInstruction {
   bool hasRelocation=false;
 };
 
-inline Expected<std::vector<FunctionInstruction>> decodeObjectFunction(
-    const object::ObjectFile &object, object::SymbolRef symbol,
+inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
+    const object::ObjectFile &object,SectionLocation physical,uint64_t length,
+    uint64_t logical,SectionLocation functionStart,uint64_t functionLength,
     ObjectDecoder &decoder) {
-  auto section=symbol.getSection();
-  if (!section) return section.takeError();
-  if (*section==object.section_end())
-    return createStringError(inconvertibleErrorCode(),"undefined object symbol");
-  auto data=(*section)->getContents(); if (!data) return data.takeError();
-  uint64_t start=cantFail(symbol.getAddress())-(*section)->getAddress();
-  uint64_t length=object::ELFSymbolRef(symbol).getSize();
-  if (!length || start>data->size() || length>data->size()-start)
-    return createStringError(inconvertibleErrorCode(),"missing/invalid function extent");
-  ArrayRef<uint8_t> bytes(reinterpret_cast<const uint8_t *>(data->data()+start),length);
+  auto data=physical.section.getContents();if (!data) return data.takeError();
+  if (physical.offset>data->size() || length>data->size()-physical.offset)
+    return createStringError(inconvertibleErrorCode(),"invalid code range");
+  ArrayRef<uint8_t> bytes(reinterpret_cast<const uint8_t *>(data->data()+physical.offset),length);
+  auto targetOffset=[&](object::SectionRef section,uint64_t address)->std::optional<uint64_t> {
+    if (section==physical.section && address>=physical.offset && address<physical.offset+length)
+      return logical+address-physical.offset;
+    if (section==functionStart.section && address>=functionStart.offset && address<functionStart.offset+functionLength)
+      return address-functionStart.offset;
+    return std::nullopt;
+  };
   std::vector<FunctionInstruction> instructions;
   for (uint64_t offset=0;offset<length;) {
-    FunctionInstruction item; item.offset=offset;
-    if (!decoder.decode(bytes.drop_front(offset),start+offset,item.inst,item.size))
-      return createStringError(inconvertibleErrorCode(),"decode failed at offset %llu",
-                               (unsigned long long)offset);
+    FunctionInstruction item;item.offset=logical+offset;
+    if (!decoder.decode(bytes.drop_front(offset),physical.offset+offset,item.inst,item.size) || item.size>length-offset)
+      return createStringError(inconvertibleErrorCode(),"decode failed at logical offset %llu",
+                               (unsigned long long)item.offset);
     uint64_t destination;
-    if (decoder.analysis->evaluateBranch(item.inst,start+offset,item.size,destination))
-      if (destination>=start && destination<start+length) item.branch=destination-start;
-    // Retain each relocation. A symbolic branch may leave this function even
-    // though its pre-link zero displacement appears to be an internal edge.
+    if (decoder.analysis->evaluateBranch(item.inst,physical.offset+offset,item.size,destination))
+      item.branch=targetOffset(physical.section,destination);
     for (auto relocSection:object.sections()) {
       auto relocated=relocSection.getRelocatedSection();
       if (!relocated) return relocated.takeError();
-      if (*relocated!=*section) continue;
+      if (*relocated==object.section_end() || **relocated!=physical.section) continue;
       for (auto relocation:relocSection.relocations()) {
-        if (relocation.getOffset()<start+offset ||
-            relocation.getOffset()>=start+offset+item.size) continue;
+        if (relocation.getOffset()<physical.offset+offset ||
+            relocation.getOffset()>=physical.offset+offset+item.size) continue;
         auto target=relocation.getSymbol();
         if (target==object.symbol_end())
           return createStringError(inconvertibleErrorCode(),"relocation has no symbol");
         item.relocationTarget=cantFail(target->getName()).str();
-        item.hasRelocation=true;
-        item.branch.reset();
+        item.hasRelocation=true;item.branch.reset();
         const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
         if (desc.isBranch() || desc.isCall()) {
           if (relocation.getType()!=2 && relocation.getType()!=4)
             return createStringError(inconvertibleErrorCode(),"unsupported control relocation");
-          auto targetSection=target->getSection(); if (!targetSection) return targetSection.takeError();
-          auto addend=object::ELFRelocationRef(relocation).getAddend();
-          if (!addend) return addend.takeError();
-          // PC32/PLT32 is relative to the displacement field. For a direct
-          // near branch that field ends at the end of the instruction.
-          int64_t bias=start+offset+item.size-relocation.getOffset();
-          uint64_t targetAddress=cantFail(target->getAddress())+*addend+bias;
-          if (*targetSection==*section && targetAddress>=start && targetAddress<start+length)
-            item.branch=targetAddress-start;
+          auto targetSection=target->getSection();if (!targetSection) return targetSection.takeError();
+          auto addend=object::ELFRelocationRef(relocation).getAddend();if (!addend) return addend.takeError();
+          int64_t bias=physical.offset+offset+item.size-relocation.getOffset();
+          if (*targetSection!=object.section_end()) {
+            uint64_t address=cantFail(target->getAddress())-(*targetSection)->getAddress()+*addend+bias;
+            item.branch=targetOffset(**targetSection,address);
+          }
         }
       }
     }
     instructions.push_back(std::move(item));offset+=instructions.back().size;
   }
+  return instructions;
+}
+
+inline Expected<std::vector<FunctionInstruction>> decodeObjectFunction(
+    const object::ObjectFile &object,object::SymbolRef symbol,ObjectDecoder &decoder,
+    const MachineFeatures *features=nullptr) {
+  auto section=symbol.getSection();if (!section) return section.takeError();
+  if (*section==object.section_end())
+    return createStringError(inconvertibleErrorCode(),"undefined object symbol");
+  SectionLocation start{**section,cantFail(symbol.getAddress())-(*section)->getAddress()};
+  uint64_t length=object::ELFSymbolRef(symbol).getSize();
+  if (!length) return createStringError(inconvertibleErrorCode(),"missing function extent");
+  auto records=readLinuxSections(object);if (!records) return records.takeError();
+  for (const auto &record:*records) {
+    if (record.original.section!=start.section || record.original.offset<start.offset || record.original.offset>=start.offset+length) continue;
+    if (record.kind=="__ex_table")
+      return createStringError(inconvertibleErrorCode(),
+          "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
+          (unsigned long long)(record.original.offset-start.offset),record.data,
+          cantFail(record.replacement.section.getName()).str().c_str(),
+          (unsigned long long)record.replacement.offset);
+    if (record.kind=="__jump_table")
+      return createStringError(inconvertibleErrorCode(),"jump-label site requires mutable typed key binding");
+  }
+  auto patches=selectAlternatives(*records,start.section,start.offset,length,features);
+  if (!patches) return patches.takeError();
+  std::vector<FunctionInstruction> instructions;
+  auto append=[&](SectionLocation physical,uint64_t span,uint64_t logical)->Error {
+    auto decoded=decodeFunctionRange(object,physical,span,logical,start,length,decoder);
+    if (!decoded) return decoded.takeError();
+    instructions.insert(instructions.end(),decoded->begin(),decoded->end());return Error::success();
+  };
+  uint64_t cursor=0;
+  for (const auto &patch:*patches) {
+    uint64_t site=patch.original.offset-start.offset;
+    if (auto error=append({start.section,start.offset+cursor},site-cursor,cursor)) return std::move(error);
+    if (auto error=append(patch.replacement,patch.replacementLength,site)) return std::move(error);
+    // Kernel prep_patch_site pads with NOPs; optimize_nops changes encoding,
+    // not behavior. The logical addresses of subsequent code stay fixed.
+    for (uint64_t n=patch.replacementLength;n<patch.length;++n) {
+      FunctionInstruction nop;nop.offset=site+n;
+      const uint8_t byte=0x90;
+      if (!decoder.decode(ArrayRef<uint8_t>(&byte,1),nop.offset,nop.inst,nop.size))
+        return createStringError(inconvertibleErrorCode(),"cannot decode alternative NOP");
+      instructions.push_back(nop);
+    }
+    cursor=site+patch.length;
+  }
+  if (auto error=append({start.section,start.offset+cursor},length-cursor,cursor)) return std::move(error);
   return instructions;
 }
 
@@ -100,7 +147,8 @@ class FunctionEmitter {
   ObjectDecoder &decoder;
   IRBuilder<> builder;
   std::array<AllocaInst *,16> registers;
-  std::array<AllocaInst *,5> flags; // CF,ZF,SF,OF,PF
+  std::array<std::array<AllocaInst *,4>,16> aliases; // low8, high8, low16, low32
+  std::array<AllocaInst *,6> flags; // CF,ZF,SF,OF,PF,DF
   std::array<unsigned,16> initialWidths{}, boundWidths{};
   std::vector<AllocaInst *> stack;
   std::map<uint64_t,BasicBlock *> blocks;
@@ -113,23 +161,46 @@ class FunctionEmitter {
         boundWidths[r->index]<r->bits+r->shift) {
       error="wider alias of a narrow caller operand is unbound";return nullptr;
     }
-    Value *value=builder.CreateLoad(builder.getInt64Ty(),registers[r->index]);
-    if (r->shift) value=builder.CreateLShr(value,r->shift);
-    return builder.CreateTruncOrBitCast(value,builder.getIntNTy(r->bits));
+    if (r->bits==64) return builder.CreateLoad(builder.getInt64Ty(),registers[r->index]);
+    unsigned part=r->bits==32?3:r->bits==16?2:r->shift?1:0;
+    return builder.CreateLoad(builder.getIntNTy(r->bits),aliases[r->index][part]);
   }
   bool write(unsigned number,Value *value) {
     auto r=machineRegister(decoder.registers->getName(number));
     if (!r) {error="unsupported destination register";return false;}
     boundWidths[r->index]=r->bits>=32?64:std::max(boundWidths[r->index],r->bits+r->shift);
-    value=builder.CreateZExtOrTrunc(value,builder.getInt64Ty());
-    if (r->bits<32) {
-      uint64_t mask=((uint64_t(1)<<r->bits)-1)<<r->shift;
-      Value *previous=builder.CreateLoad(builder.getInt64Ty(),registers[r->index]);
-      value=builder.CreateOr(builder.CreateAnd(previous,builder.getInt64(~mask)),
-                            builder.CreateShl(value,r->shift));
+    value=builder.CreateZExtOrTrunc(value,builder.getIntNTy(r->bits));
+    if (r->bits>=32) {
+      Value *full=builder.CreateZExtOrTrunc(value,builder.getInt64Ty());
+      builder.CreateStore(full,registers[r->index]);
+      for (unsigned part=0;part<4;++part) {
+        unsigned bits=part==3?32:part==2?16:8;
+        Value *piece=part==1?builder.CreateLShr(full,8):full;
+        builder.CreateStore(builder.CreateTrunc(piece,builder.getIntNTy(bits)),aliases[r->index][part]);
+      }
+    } else {
+      // Keep exact overlapping aliases. An AL write must not make an AL
+      // read depend on the unbound upper RAX bits; wider reads still do.
+      auto merge=[&](AllocaInst *slot,unsigned bits) {
+        uint64_t mask=((uint64_t(1)<<r->bits)-1)<<r->shift;
+        Value *previous=builder.CreateLoad(builder.getIntNTy(bits),slot);
+        Value *piece=builder.CreateZExtOrTrunc(value,builder.getIntNTy(bits));
+        if (r->shift) piece=builder.CreateShl(piece,r->shift);
+        builder.CreateStore(builder.CreateOr(builder.CreateAnd(previous,builder.getIntN(bits,~mask)),piece),slot);
+      };
+      merge(registers[r->index],64);merge(aliases[r->index][3],32);
+      if (r->bits==16) {
+        builder.CreateStore(value,aliases[r->index][2]);
+        builder.CreateStore(builder.CreateTrunc(value,builder.getInt8Ty()),aliases[r->index][0]);
+        builder.CreateStore(builder.CreateTrunc(builder.CreateLShr(value,8),builder.getInt8Ty()),aliases[r->index][1]);
+      } else {
+        merge(aliases[r->index][2],16);
+        builder.CreateStore(value,aliases[r->index][r->shift?1:0]);
+      }
     }
-    builder.CreateStore(value,registers[r->index]);return true;
+    return true;
   }
+
   Value *operand(const MCOperand &operand,unsigned bits) {
     if (operand.isImm()) return builder.getIntN(bits,operand.getImm());
     if (operand.isReg()) return read(operand.getReg());
@@ -231,14 +302,23 @@ public:
       return fail("branch target is not an instruction boundary");
     BasicBlock *entry=BasicBlock::Create(function.getContext(),"machine.entry",&function);
     builder.SetInsertPoint(entry);
-    for (auto &slot:registers) {
-      slot=builder.CreateAlloca(builder.getInt64Ty());
-      builder.CreateStore(builder.CreateFreeze(PoisonValue::get(builder.getInt64Ty()),"unbound.register"),slot);
+    for (unsigned index=0;index<registers.size();++index) {
+      registers[index]=builder.CreateAlloca(builder.getInt64Ty());
+      Value *unknown=builder.CreateFreeze(PoisonValue::get(builder.getInt64Ty()),"unbound.register");
+      builder.CreateStore(unknown,registers[index]);
+      for (unsigned part=0;part<4;++part) {
+        unsigned bits=part==3?32:part==2?16:8;
+        aliases[index][part]=builder.CreateAlloca(builder.getIntNTy(bits));
+        Value *piece=part==1?builder.CreateLShr(unknown,8):unknown;
+        builder.CreateStore(builder.CreateTrunc(piece,builder.getIntNTy(bits)),aliases[index][part]);
+      }
     }
     for (auto &slot:flags) {
       slot=builder.CreateAlloca(builder.getInt1Ty());
       builder.CreateStore(builder.CreateFreeze(PoisonValue::get(builder.getInt1Ty()),"unbound.flag"),slot);
     }
+    if (abi.directionFlagClear) flag(5,builder.getFalse());
+    std::vector<WeakTrackingVH> returnDirections;
     for (unsigned i=0;i<64;++i) stack.push_back(builder.CreateAlloca(builder.getInt64Ty()));
     for (auto &arg:function.args()) {
       if ((!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64) &&
@@ -296,8 +376,50 @@ public:
         if (item.offset!=offset && boundaries.count(item.offset)) {builder.CreateBr(blocks[item.offset]);break;}
         StringRef opcode=decoder.opcodes->getName(inst.getOpcode());
         const auto &desc=decoder.opcodes->get(inst.getOpcode());
-        if (inst.getFlags()) return fail(Twine("instruction prefixes require semantics: ")+opcode);
+        bool stringMove=opcode=="MOVSB" || opcode=="MOVSW" || opcode=="MOVSL" || opcode=="MOVSQ";
+        bool stringStore=opcode=="STOSB" || opcode=="STOSW" || opcode=="STOSL" || opcode=="STOSQ";
+        if (inst.getFlags() && (!(stringMove || stringStore) || inst.getFlags()!=decoder.repeatPrefix))
+          return fail(Twine("instruction prefixes require semantics: ")+opcode);
+        if (opcode=="CLD" || opcode=="STD") {flag(5,builder.getInt1(opcode=="STD"));continue;}
+        if (stringMove || stringStore) {
+          if (inst.getNumOperands()!=(stringMove?3U:1U) ||
+              StringRef(decoder.registers->getName(inst.getOperand(0).getReg()))!="RDI" ||
+              (stringMove && (StringRef(decoder.registers->getName(inst.getOperand(1).getReg()))!="RSI" ||
+                             !inst.getOperand(2).isReg() || inst.getOperand(2).getReg())))
+            return fail("string instruction needs a 64-bit flat address context");
+          unsigned bytes=opcode.ends_with("B")?1:opcode.ends_with("W")?2:opcode.ends_with("L")?4:8;
+          bool repeat=inst.getFlags()==decoder.repeatPrefix;
+          BasicBlock *loop=nullptr,*next=nullptr;
+          if (repeat) {
+            loop=BasicBlock::Create(function.getContext(),"rep.test",&function);
+            auto *body=BasicBlock::Create(function.getContext(),"rep.element",&function);
+            next=BasicBlock::Create(function.getContext(),"rep.done",&function);
+            builder.CreateBr(loop);builder.SetInsertPoint(loop);
+            Value *count=read(registerNumber("RCX"));if (!count) return fail(error);
+            builder.CreateCondBr(builder.CreateICmpNE(count,builder.getInt64(0)),body,next);
+            builder.SetInsertPoint(body);
+          }
+          Value *dest=read(registerNumber("RDI"));if (!dest) return fail(error);
+          Value *source=nullptr,*value=nullptr;
+          if (stringMove) {
+            source=read(registerNumber("RSI"));if (!source) return fail(error);
+            value=builder.CreateAlignedLoad(builder.getIntNTy(bytes*8),builder.CreateIntToPtr(source,builder.getPtrTy()),Align(1));
+          } else value=read(registerNumber(bytes==1?"AL":bytes==2?"AX":bytes==4?"EAX":"RAX"));
+          if (!value) return fail(error);
+          builder.CreateAlignedStore(value,builder.CreateIntToPtr(dest,builder.getPtrTy()),Align(1));
+          Value *step=builder.CreateSelect(flag(5),builder.getInt64(-int64_t(bytes)),builder.getInt64(bytes));
+          if (!write(registerNumber("RDI"),builder.CreateAdd(dest,step))) return fail(error);
+          if (source && !write(registerNumber("RSI"),builder.CreateAdd(source,step))) return fail(error);
+          if (repeat) {
+            Value *count=read(registerNumber("RCX"));if (!count) return fail(error);
+            if (!write(registerNumber("RCX"),builder.CreateSub(count,builder.getInt64(1)))) return fail(error);
+            builder.CreateBr(loop);builder.SetInsertPoint(next);
+          }
+          // MOVS/STOS preserve the arithmetic flags, including zero count.
+          continue;
+        }
         if (opcode=="RET64") {
+          if (abi.directionFlagClear) returnDirections.emplace_back(flag(5));
           Type *ret=function.getReturnType();
           if (ret->isVoidTy()) builder.CreateRetVoid();
           else if ((ret->isIntegerTy() || ret->isPointerTy()) && abi.outputs.size()==1) {
@@ -331,12 +453,12 @@ public:
         if (opcode=="PUSH64r") {
           Value *value=read(inst.getOperand(0).getReg());if (!value) return fail(error);
           builder.CreateStore(value,stack[depth++]);
-          builder.CreateStore(builder.CreateSub(builder.CreateLoad(builder.getInt64Ty(),registers[4]),builder.getInt64(8)),registers[4]);
+          write(registerNumber("RSP"),builder.CreateSub(builder.CreateLoad(builder.getInt64Ty(),registers[4]),builder.getInt64(8)));
           continue;
         }
         if (opcode=="POP64r") {
           if (!write(inst.getOperand(0).getReg(),builder.CreateLoad(builder.getInt64Ty(),stack[--depth]))) return fail(error);
-          builder.CreateStore(builder.CreateAdd(builder.CreateLoad(builder.getInt64Ty(),registers[4]),builder.getInt64(8)),registers[4]);
+          write(registerNumber("RSP"),builder.CreateAdd(builder.CreateLoad(builder.getInt64Ty(),registers[4]),builder.getInt64(8)));
           continue;
         }
         bool done=false;
@@ -390,7 +512,7 @@ public:
             bool compare=operation=="CMP" || operation=="TEST";
             bool accumulator=opcode==operation.str()+width+"i"+(bits==64?"32":width);
             if (!accumulator && opcode!=operation.str()+width+"rr" && opcode!=operation.str()+width+"ri" &&
-                opcode!=operation.str()+width+"ri8" && opcode!=operation.str()+width+"rri" &&
+                opcode!=operation.str()+width+"ri8" && opcode!=operation.str()+width+"ri32" && opcode!=operation.str()+width+"rri" &&
                 opcode!=operation.str()+width+"rri8" && !(shift && opcode==operation.str()+width+"r1")) continue;
             unsigned leftIndex=compare?0:1;
             unsigned destination=accumulator?registerNumber(bits==64?"RAX":bits==32?"EAX":bits==16?"AX":"AL"):inst.getOperand(0).getReg();
@@ -448,10 +570,11 @@ public:
         }
         if (!done) return fail(Twine("unsupported opcode (semantics or KOperation required): ")+opcode);
       }
-      if (!block->getTerminator()) return fail("function falls past its symbol extent");
+      if (!builder.GetInsertBlock()->getTerminator()) return fail("function falls past its symbol extent");
     }
     DominatorTree tree(function);SmallVector<AllocaInst *> promote;
     for (auto &slot:registers) promote.push_back(slot);
+    for (auto &parts:aliases) for (auto &slot:parts) promote.push_back(slot);
     for (auto &slot:flags) promote.push_back(slot);
     for (auto &slot:stack) promote.push_back(slot);
     PromoteMemToReg(promote,tree);
@@ -475,6 +598,10 @@ public:
         return fail(inst.getName().starts_with("undefined.flag")?
             "function uses architecturally undefined flags":
             "function reads incoming state not bound by its caller ABI");
+    for (auto &direction:returnDirections) {
+      auto *constant=dyn_cast_or_null<ConstantInt>(direction);
+      if (!constant || !constant->isZero()) return fail("C ABI return does not restore the direction flag");
+    }
     if (verifyFunction(function,&errs())) return fail("invalid lifted IR");
     return true;
   }
@@ -482,12 +609,12 @@ public:
 
 inline bool liftObjectFunction(Function &function,const object::ObjectFile &object,
                                object::SymbolRef symbol,const FunctionRegisterABI &abi,
-                               ObjectDecoder &decoder,std::string &failure) {
+                               ObjectDecoder &decoder,std::string &failure,const MachineFeatures *features=nullptr) {
   if (!function.isDeclaration()) {failure="existing body is not replaced";return false;}
   if (!isa<object::ELF64LEObjectFile>(object) || object.getArch()!=Triple::x86_64) {
     failure="whole-function decoder requires x86-64 ELF";return false;
   }
-  auto instructions=decodeObjectFunction(object,symbol,decoder);
+  auto instructions=decodeObjectFunction(object,symbol,decoder,features);
   if (!instructions) {failure=toString(instructions.takeError());return false;}
   auto *declarationDebug=function.getSubprogram();
   function.setSubprogram(nullptr); // a declaration's non-distinct node is not a definition

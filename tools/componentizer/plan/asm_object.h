@@ -24,6 +24,7 @@ public:
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> opcodes;
   std::unique_ptr<MCInstrAnalysis> analysis;
+  unsigned repeatPrefix=0;
   ObjectDecoder() {
     InitializeAllTargetInfos(); InitializeAllTargetMCs();
     InitializeAllDisassemblers();
@@ -39,6 +40,12 @@ public:
                                          subtarget.get(), nullptr, &options);
     disassembler.reset(target->createMCDisassembler(*subtarget, *context));
     if (!disassembler || !analysis) report_fatal_error("missing x86 decoder");
+    // Ask MC for its target-specific REP flag rather than copying a private
+    // LLVM enum value. The same decoder interprets the actual instructions.
+    const uint8_t repMovs[]={0xf3,0xa4};MCInst prototype;uint64_t size=0;
+    if (!decode(repMovs,0,prototype,size) || opcodes->getName(prototype.getOpcode())!="MOVSB" || !prototype.getFlags())
+      report_fatal_error("missing x86 REP decoding");
+    repeatPrefix=prototype.getFlags();
   }
   bool decode(ArrayRef<uint8_t> bytes, uint64_t address, MCInst &inst,
               uint64_t &size) {

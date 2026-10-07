@@ -42,6 +42,7 @@ using namespace llvm;
 struct FunctionRegisterABI {
   std::vector<std::string> inputs;
   std::vector<std::string> outputs;
+  bool directionFlagClear=false; // System V C ABI; raw register callers must bind it.
 };
 
 struct RecordingStreamer final : MCStreamer {
