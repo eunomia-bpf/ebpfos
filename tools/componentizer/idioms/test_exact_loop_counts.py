@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Host compiler diagnostics for exact variable loop counts, not KVM evidence."""
+import ctypes
+import random
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+class ExactLoops(unittest.TestCase):
+    def test_variable_count_effects_and_unproved_exits(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags', '--libs',
+                                            'core', 'passes', 'analysis', 'transformutils', '--system-libs'], text=True).split()
+            subprocess.run(['clang++-18', '-shared', '-fPIC', HERE/'constant_loop_counts.cpp',
+                            *flags, '-std=c++17', '-O2', '-o', work/'pass.so'], check=True)
+            subprocess.run(['clang-18', '-O2', '-emit-llvm', '-c', HERE/'exact-loop-counts-fixture.c',
+                            '-o', work/'original.bc'], check=True)
+            result = subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
+                '-passes=function(loop-simplify,ebpfos-exact-loop-counts,instcombine,simplifycfg,dce),verify',
+                work/'original.bc', '-o', work/'lowered.bc'], check=True, capture_output=True, text=True)
+            self.assertIn('exact_loop_count dynamic_pointer', result.stderr)
+            self.assertNotIn('loop_count data_dependent', result.stderr)
+            self.assertNotIn('loop_count early_exit', result.stderr)
+            libraries = []
+            for name in ('original', 'lowered'):
+                subprocess.run(['clang-18', '-shared', '-fPIC', '-O2', work/(name+'.bc'),
+                                '-o', work/(name+'.so')], check=True)
+                library = ctypes.CDLL(str(work/(name+'.so')))
+                library.dynamic_pointer.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32]
+                library.early_exit.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+                library.data_dependent.argtypes = [ctypes.c_void_p]
+                for function in ('dynamic_pointer', 'data_dependent', 'early_exit'):
+                    getattr(library, function).restype = ctypes.c_uint64
+                libraries.append(library)
+            rng = random.Random(0x4558414354)
+            for case in range(1024):
+                data = (ctypes.c_ubyte*256)(*[rng.randrange(1, 256) for _ in range(256)])
+                data[(case >> 1) & 127] = 0
+                data[(case >> 2) & 127] = 7
+                count = case%129
+                buffers = [(ctypes.c_ubyte*160)(*([0xa5]*160)) for _ in libraries]
+                values = [library.dynamic_pointer(data, ctypes.byref(buffer, 8), count)
+                          for library, buffer in zip(libraries, buffers)]
+                self.assertEqual(*values)
+                self.assertEqual(*map(bytes, buffers))
+                self.assertEqual(bytes(buffers[0])[:8]+bytes(buffers[0])[8+count:], bytes([0xa5]*(160-count)))
+                self.assertEqual(*[library.early_exit(data, count) for library in libraries])
+                self.assertEqual(*[library.data_dependent(data) for library in libraries])
+
+
+if __name__ == '__main__':
+    unittest.main()

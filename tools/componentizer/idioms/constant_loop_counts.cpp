@@ -4,15 +4,39 @@
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/Operator.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "llvm/Transforms/Utils/ScalarEvolutionExpander.h"
 using namespace llvm;
 namespace {
+bool integerCount(const SCEV *expression) {
+  if (isa<SCEVCouldNotCompute>(expression)) return false;
+  if (!expression->getType()->isIntegerTy()) return false;
+  if (isa<SCEVConstant>(expression)) return true;
+  if (auto *unknown=dyn_cast<SCEVUnknown>(expression)) {
+    // Scalar leaves must be actual integer values, not pointer conversions.
+    auto *operation=dyn_cast<Operator>(unknown->getValue());
+    return !operation || operation->getOpcode()!=Instruction::PtrToInt;
+  }
+  if (auto *cast=dyn_cast<SCEVCastExpr>(expression)) return integerCount(cast->getOperand());
+  if (auto *divide=dyn_cast<SCEVUDivExpr>(expression))
+    return integerCount(divide->getLHS()) && integerCount(divide->getRHS());
+  if (auto *operation=dyn_cast<SCEVNAryExpr>(expression)) {
+    if (isa<SCEVAddRecExpr>(operation)) return false;
+    for (auto *operand:operation->operands()) if (!integerCount(operand)) return false;
+    return true;
+  }
+  return false;
+}
 struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
+  bool symbolic;
+  explicit ConstantLoopCounts(bool symbolic=false):symbolic(symbolic) {}
   PreservedAnalyses run(Function &function,FunctionAnalysisManager &analyses) {
     auto &loops=analyses.getResult<LoopAnalysis>(function);
     auto &evolution=analyses.getResult<ScalarEvolutionAnalysis>(function);
-    struct Plan {Loop *loop;BranchInst *branch;uint64_t backedges;};
+    SCEVExpander expander(evolution,function.getParent()->getDataLayout(),"exact.loop.count");
+    struct Plan {Loop *loop;BranchInst *branch;const SCEV *backedges;Value *expanded=nullptr;};
     SmallVector<Plan> plans;
     for (auto *loop:loops.getLoopsInPreorder()) {
       auto *latch=loop->getLoopLatch(),*outside=loop->getLoopPreheader();
@@ -20,11 +44,23 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
       auto *branch=dyn_cast<BranchInst>(latch->getTerminator());
       if (!branch || !branch->isConditional() ||
           (branch->getSuccessor(0)!=loop->getHeader() && branch->getSuccessor(1)!=loop->getHeader())) continue;
-      auto *count=dyn_cast<SCEVConstant>(evolution.getBackedgeTakenCount(loop));
-      if (!count || count->getAPInt().getActiveBits()>63) continue;
-      plans.push_back({loop,branch,count->getAPInt().getZExtValue()});
+      const SCEV *count=evolution.getBackedgeTakenCount(loop);
+      auto *constant=dyn_cast<SCEVConstant>(count);
+      if (constant) {
+        if (constant->getAPInt().getActiveBits()>63) continue;
+      } else {
+        if (!symbolic || !integerCount(count) || count->getType()->getIntegerBitWidth()>64 ||
+            !evolution.isLoopInvariant(count,loop) || !expander.isSafeToExpandAt(count,outside->getTerminator())) continue;
+        auto *maximum=dyn_cast<SCEVConstant>(evolution.getConstantMaxBackedgeTakenCount(loop));
+        if (!maximum || maximum->getAPInt().getActiveBits()>63) continue;
+      }
+      plans.push_back({loop,branch,count});
     }
     // Collect every proof before modifying IR; do not reuse stale SCEVs.
+    // Expand the invariant arithmetic before changing any loop condition.
+    // integerCount excludes recurrence expansion that would edit other loops.
+    for (auto &plan:plans)
+      plan.expanded=expander.expandCodeFor(plan.backedges,plan.backedges->getType(),plan.loop->getLoopPreheader()->getTerminator());
     for (auto plan:plans) {
       auto *header=plan.loop->getHeader();
       auto *outside=plan.loop->getLoopPreheader(),*latch=plan.loop->getLoopLatch();
@@ -32,10 +68,12 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
       auto *counter=PHINode::Create(builder.getInt64Ty(),2,"constant.iteration",&*header->begin());
       counter->addIncoming(builder.getInt64(0),outside);
       counter->addIncoming(builder.CreateAdd(counter,builder.getInt64(1)),latch);
-      Value *again=builder.CreateICmpULT(counter,builder.getInt64(plan.backedges));
+      Value *backedges=builder.CreateZExtOrTrunc(plan.expanded,builder.getInt64Ty());
+      Value *again=builder.CreateICmpULT(counter,backedges);
       if (plan.branch->getSuccessor(0)!=header) again=builder.CreateNot(again);
       plan.branch->setCondition(again);
-      errs()<<"constant_loop_count "<<function.getName()<<" backedges="<<plan.backedges<<'\n';
+      errs()<<(isa<SCEVConstant>(plan.backedges)?"constant_loop_count ":"exact_loop_count ")
+          <<function.getName()<<" backedges="<<*plan.backedges<<'\n';
     }
     return plans.empty()?PreservedAnalyses::all():PreservedAnalyses::none();
   }
@@ -44,8 +82,8 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,FunctionPassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
-      if (name!="ebpfos-constant-loop-counts") return false;
-      passes.addPass(ConstantLoopCounts());return true;
+      if (name!="ebpfos-constant-loop-counts" && name!="ebpfos-exact-loop-counts") return false;
+      passes.addPass(ConstantLoopCounts(name=="ebpfos-exact-loop-counts"));return true;
     });
   }};
 }
