@@ -4,9 +4,9 @@
   adapters removed. [Inventory and results](../../docs/history/2026-10-06-transitional-removal.md).
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Raw: `results/u-fentry-removal-20261007/`.
-- Latest cleanup removes the kfifo arena pointer adapter and archives its
-  rejection report. ELF/entrypoint checks and 136 M2 host tests pass.
-  Raw: `results/u-kfifo-arena-removal-20261007.tar.gz`; no kernel change.
+- Latest cleanup removes kfifo arena/Python IR adapters; source recipes use
+  current C++ passes. Six LLVM18 codegen diagnostics and 137 M2 host tests pass.
+  Raw: `results/u-kfifo-compiler-removal-20261007.tar.gz`; no kernel change.
 - Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
 
@@ -37,4 +37,4 @@
 - M2's [latest headline](../m2-busybox-set/STATUS.md): 23/21,462; the counter pair is
   independently joined (+0 from this cleanup). Full-subsystem/switching admissions remain 0.
 - Remaining cleanup: 12 foreign dirty performance recipes are inventoried
-  and preserved. Next: retire orphan kfifo generation recipes, then ownership.
+  and preserved. Next: compiled ownership/lock producers and shared writes.

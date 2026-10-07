@@ -1,48 +1,48 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
+# The generic C++ LLVM MC lifter handles BSR; no textual IR substitution.
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
-clang_build=${1:?Clang Kbuild output required}
+canonical=${1:?canonical directory containing linked-ir.bc required}
 result=$(realpath -m "${2:?result directory required}")
-mkdir -p "$result"
-sh "$root/experiments/kfifo-source-closure/run.sh" "$clang_build" \
-	"$result/compiler" > "$result/compiler-summary.txt"
-input="$result/compiler/__kfifo_init/lowered.ll"
-python3 "$root/experiments/kfifo-bsr-lowering/lower_bsr.py" \
-	"$input" "$result/ctlz.ll"
-diff -u "$input" "$result/ctlz.ll" > "$result/ir.diff" || true
-llvm-as-18 "$result/ctlz.ll" -o "$result/ctlz.bc"
+build="$root/.build/u-kfifo-bsr-probe"
+mkdir -p "$result" "$build"
+exec 8>"$build/.output.lock"
+flock 8
+rm -f -- "$build/ctlz.bc" "$build/original.bpf.o" "$build/ctlz.bpf.o" \
+    "$build/original-llvm19.bpf.o" "$build/ctlz-llvm19.bpf.o"
+sh "$root/experiments/kfifo-source-closure/run.sh" "$canonical" \
+    "$result/compiler" > "$result/compiler-summary.txt"
+input="$result/compiler/__kfifo_init/source.ll"
+lifted="$result/compiler/__kfifo_init/lowered.ll"
+test -s "$input" && test -s "$lifted"
+# Kept filename is the diagnostic's output, never a Python transformation.
+ln -sfn "$(readlink -f "$lifted")" "$result/ctlz.ll"
+llvm-as-18 "$result/ctlz.ll" -o "$build/ctlz.bc"
+ln -sfn "$build/ctlz.bc" "$result/ctlz.bc"
 ulimit -c 0
 set +e
-llc-18 -march=bpf -filetype=obj "$input" -o "$result/original.bpf.o" \
-	> "$result/original-codegen.log" 2>&1
-original_status=$?
-llc-18 -march=bpf -filetype=obj "$result/ctlz.ll" \
-	-o "$result/ctlz.bpf.o" > "$result/ctlz-codegen.log" 2>&1
-ctlz_status=$?
-llc-19 -march=bpf -filetype=obj "$input" \
-	-o "$result/original-llvm19.bpf.o" \
-	> "$result/original-llvm19-codegen.log" 2>&1
-original_llvm19_status=$?
-llc-19 -march=bpf -filetype=obj "$result/ctlz.ll" \
-	-o "$result/ctlz-llvm19.bpf.o" \
-	> "$result/ctlz-llvm19-codegen.log" 2>&1
-ctlz_llvm19_status=$?
+llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj "$input" \
+    -o "$build/original.bpf.o" > "$result/original-codegen.log" 2>&1
+original18=$?
+llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj "$lifted" \
+    -o "$build/ctlz.bpf.o" > "$result/ctlz-codegen.log" 2>&1
+lifted18=$?
+original19=NA
+lifted19=NA
+if command -v llc-19 >/dev/null 2>&1; then
+    llc-19 -mtriple=bpf -mcpu=v3 -filetype=obj "$input" \
+        -o "$build/original-llvm19.bpf.o" > "$result/original-llvm19-codegen.log" 2>&1
+    original19=$?
+    llc-19 -mtriple=bpf -mcpu=v3 -filetype=obj "$lifted" \
+        -o "$build/ctlz-llvm19.bpf.o" > "$result/ctlz-llvm19-codegen.log" 2>&1
+    lifted19=$?
+fi
 set -e
-{
-	clang-18 --version | head -1
-	llc-18 --version | head -1
-	llc-19 --version | head -1
-	llvm-as-18 --version | head -1
-} > "$result/tools.txt"
-sha256sum "$input" "$result/ctlz.ll" "$result/ctlz.bc" \
-	> "$result/identity.txt"
-sha256sum "$result/ctlz-llvm19.bpf.o" >> "$result/identity.txt"
-printf 'llvm18_original_status=%s\nllvm18_ctlz_status=%s\nllvm19_original_status=%s\nllvm19_ctlz_status=%s\n' \
-	"$original_status" "$ctlz_status" \
-	"$original_llvm19_status" "$ctlz_llvm19_status" | tee "$result/summary.txt"
-test "$original_status" -ne 0
-test "$ctlz_status" -ne 0
-test "$original_llvm19_status" -ne 0
-test "$ctlz_llvm19_status" -eq 0
-test -s "$result/ctlz-llvm19.bpf.o"
+for artifact in original.bpf.o ctlz.bpf.o original-llvm19.bpf.o ctlz-llvm19.bpf.o; do
+    ln -sfn "$build/$artifact" "$result/$artifact"
+done
+printf 'llvm18_original_status=%s\nllvm18_lifted_status=%s\nllvm19_original_status=%s\nllvm19_lifted_status=%s\n' \
+    "$original18" "$lifted18" "$original19" "$lifted19" > "$result/summary.txt"
+sha256sum "$input" "$lifted" "$result/ctlz.bc" > "$result/identity.txt"
+cat "$result/summary.txt"

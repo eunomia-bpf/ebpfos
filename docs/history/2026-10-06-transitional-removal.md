@@ -1243,3 +1243,34 @@ Inventory before replacement/removal:
 Keep the original source bodies, independent scalar/native fixture inputs,
 stock-verifier test support, and the current C++ lifter. This is compiler
 orchestration repair, not a native import fallback or new admission evidence.
+
+Delivery: the Python BSR rewriter is deleted. The source/BSR compiler recipes
+now extract original closures from the pinned LTO directory and invoke the
+current C++ section/MC passes, with no deleted frontend or aggregate native
+import pass. Original source IR is retained for the native diagnostic. The
+scalar guest recipe drops its stale SHA256 source dependency and uses the
+LLVM18 native backend explicitly. Both old READMEs are archived under
+`toolchain-before-end-state/`. Generated IR/objects/plugins stay in the two
+active `.build/u-kfifo-*-probe` directories, protected only against writers
+to those same outputs. Old output files are removed before compilation, so
+failed rounds cannot expose stale objects through result links.
+
+Verification: all six selected source closures extract, lower and emit BPF
+with LLVM18. Original kfifo-init x86 IR still fails BPF codegen (status 1);
+the generic C++ BSR lowering emits successfully (status 0). LLVM19 is absent
+and recorded as unavailable, not as a compiler failure. These are compiler
+diagnostics, not stock-verifier admissions. Current init/scalar C loaders,
+source-derived native scalar oracle and differential runner build. The
+initial host command still referenced removed `cmd/ebpfos-sha256.c` and
+failed; the recipe/current host links omit it. Remaining ELF/entrypoint host
+checks and 137 current M2 host tests pass. The deleted-generator report finds
+0/82 Python paths present. Initial storage/tool-availability diagnostics are
+preserved, but only `final/` is the stable compiler run: the first run's
+orchestration changed mid-run and its mixed table is not a measured outcome.
+Completed initial build outputs and intermediate bitcode are deleted.
+
+Raw logs and artifact paths: `results/u-kfifo-compiler-removal-20261007.tar.gz`.
+No kernel change or new KVM run. U remains 12 compiled/admitted/running (+0);
+M2 remains 23/21,462 closure-complete (+0). Complete subsystem/switching
+admissions remain zero; all-eBPF boot/BusyBox remains untested. The twelve
+inventoried foreign dirty performance recipes remain the removal constraint.

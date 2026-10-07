@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
-clang_build=${1:?Clang Kbuild output required}
+canonical=${1:?canonical directory containing linked-ir.bc required}
 kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 mkdir -p "$result"
@@ -10,7 +10,7 @@ work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev" "$work/root/opt/kfifo" "$work/kernel"
 
-sh "$root/experiments/kfifo-source-closure/run.sh" "$clang_build" \
+sh "$root/experiments/kfifo-source-closure/run.sh" "$canonical" \
 	"$result/compiler" > "$result/compiler-summary.txt"
 raw="$result/compiler/__kfifo_out_linear/provider.o"
 test -s "$raw"
@@ -36,7 +36,7 @@ clang-18 -target bpf -O2 -g -Wall -Wextra -Werror \
 	"$work/root/opt/kfifo/differential.bpf.o" \
 	"$work/differential-probe.o" "$work/linear-method.o"
 
-llc -march=x86-64 -filetype=obj \
+llc-18 -mtriple=x86_64-linux-gnu -filetype=obj \
 	"$result/compiler/__kfifo_out_linear/lowered.ll" \
 	-o "$work/linear-native-raw.o"
 llvm-objcopy-18 --remove-section=.export_symbol \
@@ -50,13 +50,13 @@ cc -std=gnu11 -O2 -static -Wall -Wextra -Werror \
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-source-closure/differential_runner.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
+	"$root/cmd/ebpfos-elf.c" \
 	"$work/linear-native.o" -o "$work/root/bin/differential-runner"
 
 cc -std=gnu11 -O2 -static -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
 	-I"$root/cmd" -I"$root/kernel/include/uapi" \
 	"$root/experiments/kfifo-source-closure/linear_runner.c" \
-	"$root/cmd/ebpfos-elf.c" "$root/cmd/ebpfos-sha256.c" \
+	"$root/cmd/ebpfos-elf.c" \
 	-o "$work/root/bin/runner"
 cc -O2 -static -Wall -Wextra -Werror \
 	"$root/tests/component-call-execution/guest-debug-exit.c" \

@@ -1,100 +1,31 @@
-# Unchanged Linux kfifo C closure probe
+# Unchanged Linux kfifo compiler diagnostic
 
-This is a compiler feasibility probe for one small stateful Linux C object,
-not a component package or takeover. It leaves `kernel/lib/kfifo.c` and the
-shared componentizer untouched. The script replays a **Clang** Kbuild saved
-command for that unmodified source, uses the existing x86 LLVM front end to
-extract six method closures, then asks the LLVM BPF backend for objects.
-
-Run:
+`run.sh CANONICAL RESULTS [BUILD]` extracts six original kfifo function
+closures from `CANONICAL/linked-ir.bc` with LLVM, then runs the current C++
+section-convention and LLVM MC instruction passes. It records extraction,
+lowering and BPF codegen outcomes for LLVM 18 and 19 independently.
 
 ```sh
-sh experiments/kfifo-source-closure/run.sh .build/m3-nullblk-x86_64 results/kfifo-source-closure-<run>
+sh experiments/kfifo-source-closure/run.sh \
+  /workspaces/canonical/20261006-2d3e88d9f \
+  results/kfifo-source-compiler-<run>
 ```
 
-The output keeps the exact source, Kbuild command, front end and pass hashes;
-tool identities; generated IR; and raw compiler logs. The default
-`.build/kernel-x86_64` is a GCC build, so this script requires a Clang Kbuild
-output. It records compiler stages only: no BPF object was loaded by the
-verifier and no KVM execution is claimed unless code generation succeeds and
-a separate execution probe is added.
+The plugin and bitcode build directory defaults to `.build/u-kfifo-source-probe`.
+Only that shared output is locked. Generated IR, objects and plugins stay in
+`.build/`; result directories hold artifact links, input hashes, status tables
+and raw failure logs. No deleted Python frontend, textual rewrite or native import
+binding supplies code. Missing source bodies and lowering/backend failures
+remain recorded. Object emission alone is not complete closure admission.
 
-On 2026-10-01, the unmodified source reached LLVM IR and all six selected
-closures passed the generic x86 lowering pass. BPF code generation then
-failed on `__kfifo_init` because `bsrq` inline assembly remained, and on
-`__kfifo_in` and `__kfifo_out` because their runtime-length `memcpy` calls
-were unsupported by the backend. Three smaller closures
-(`__kfifo_out_linear`, `__kfifo_skip_r`, and `__kfifo_len_r`) emitted BPF
-objects. Those objects retain unrelated `.export_symbol` records with
-unresolved references, and none is a loadable program entry; code generation
-is not verifier admission. This exposes two generic compiler tasks for
-stateful C: a semantic lowering for bit scans and a verifier-compatible
-bounded memory-copy lowering. Neither is solved by hand-writing kfifo
-methods or by increasing verifier budgets. The raw run is
-`results/kfifo-source-closure-20261001-final/` (untracked).
+`run-kvm.sh CANONICAL KERNEL_OUT RESULTS` retains the private ARRAY-map scalar
+fixture and separate native scalar diagnostic. Its input is now the pinned
+LTO directory, not a Kbuild saved-command directory. This recipe has host
+build coverage after the replacement; no fresh execution is claimed here.
+The original source/oracle fixture files remain.
 
-LLVM 19.1.1's BPF backend was run on the same LLVM IR closures in
-`results/kfifo-source-closure-matrix-20261001/`. Its six codegen outcomes
-matched LLVM 18.1.3 exactly: `bsrq` and dynamic `memcpy` still failed; the
-other three closures emitted objects. This version check does not rule out
-other compilers or later LLVM releases.
-
-## One source method in KVM
-
-`run-kvm.sh` goes one stage further for `__kfifo_out_linear`. It links the
-BPF code emitted from the unchanged Linux C function with a small
-experiment-only syscall entry that stores a `struct __kfifo` in an ARRAY map.
-It removes the source object's unrelated Linux `.export_symbol` metadata and
-unused symbol entries for linking; it compares the `.text` bytes before and
-after this cleanup. The source method's BPF instructions are unchanged.
-
-Run:
-
-```sh
-sh experiments/kfifo-source-closure/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-source-linear-<run>
-```
-
-The four-vCPU KVM run in `results/kfifo-source-linear-final-20261001/` loaded
-the linked object as a component program. With `in=6`, `out=2`, `mask=7`,
-the unchanged source method returned `(count=2, tail=2)` for a 2-byte limit
-and `(count=4, tail=2)` for a 10-byte limit. The guest reported
-`KFIFO_SOURCE_METHOD_PASS`; `console.log`, object and image hashes, compiler
-logs, and unchanged `.text` byte dumps are in the result.
-
-This is a **single source-derived stateful method** with a hand-written
-experiment entry. It does not compile `__kfifo_init`, `__kfifo_in` or
-`__kfifo_out`; it uses map fields, never dereferences the `data` pointer,
-does not migrate a live kernel FIFO, and is not an automatically generated
-complete object. The metadata cleanup is diagnostic build plumbing, not a
-product componentizer step. Arena compat isolation is not involved in this
-ARRAY-map run.
-
-The same `run-kvm.sh` also emits an x86 object from the **same lowered LLVM
-IR** for `__kfifo_out_linear` and links it to a small static native oracle.
-The unchanged Kbuild IR calls `__x86_return_thunk`, so the oracle supplies a
-user-space return stub; it also drops unrelated export metadata before
-linking. In `results/kfifo-source-cross-target-20261001/`, both the native
-guest process and the BPF component program returned `(2, 2)` for a 2-byte
-limit and `(4, 2)` for a 10-byte limit on the same initial FIFO fields. The
-raw guest output, binaries, hashes, and compiler IR are retained. This is a
-two-case cross-target check of one source method. The x86 copy ran in guest
-**user space**, not as a live Linux kernel method, and the test does not
-establish full stateful-object takeover.
-
-`differential_probe.bpf.c` and `differential_runner.c` extend this check to
-512 deterministic valid FIFO states. The guest runner calls the x86 method
-and the loaded BPF component method for each state, then compares the count
-and tail. FIFO sizes range from 2 to 1024; the cases include empty and full
-states, variable read limits, and explicit unsigned counter wraparound.
-`results/kfifo-source-differential-20261001/console.log` records
-`KFIFO_DIFF_PASS cases=512 seed=0x6b666966` from a four-vCPU KVM run. Both
-copies still come from the same source closure, so agreement checks this
-compiler path across two targets; it does not independently prove the Linux
-method correct or solve pointer-bearing methods.
-
-## Retired pointer adapter
-
-The arena pointer adapter was removed. Its compiler/verifier rejection
-report is [archived](../../docs/history/toolchain-before-end-state/kfifo-source-closure-pointer.md).
-The source-only compiler probe and ARRAY-map scalar diagnostics remain; they
-do not implement general pointer ownership or an end-state object closure.
+The arena pointer adapter is removed; its failed admission is
+[archived](../../docs/history/toolchain-before-end-state/kfifo-source-closure-pointer.md).
+The [earlier compiler/scalar reports](../../docs/history/toolchain-before-end-state/kfifo-source-closure.md)
+are history. Pointer ownership, general object construction and a complete
+end-state kfifo closure remain unproven.

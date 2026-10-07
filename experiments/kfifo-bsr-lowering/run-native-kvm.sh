@@ -2,18 +2,18 @@
 # SPDX-License-Identifier: MIT
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
-clang_build=${1:?Clang Kbuild output required}
+canonical=${1:?canonical directory containing linked-ir.bc required}
 kernel_out=${2:?kernel output directory required}
 result=$(realpath -m "${3:?result directory required}")
 mkdir -p "$result"
 work=$(mktemp -d "$result/work.XXXXXX")
 trap '[ ! -e "$work" ] || find "$work" -depth -delete' EXIT HUP INT TERM
 mkdir -p "$work/root/bin" "$work/root/dev"
-sh "$root/experiments/kfifo-bsr-lowering/run.sh" "$clang_build" \
+sh "$root/experiments/kfifo-bsr-lowering/run.sh" "$canonical" \
 	"$result/compiler" > "$result/compiler-summary.txt"
 for variant in original ctlz; do
 	if [ "$variant" = original ]; then
-		input="$result/compiler/compiler/__kfifo_init/lowered.ll"
+		input="$result/compiler/compiler/__kfifo_init/source.ll"
 	else
 		input="$result/compiler/ctlz.ll"
 	fi
