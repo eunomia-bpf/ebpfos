@@ -314,6 +314,13 @@ before map writes
 Automatic online specialization followed by verifier admission is therefore also
 prior work. The distinguishing experiment needs an unchanged-Linux subsystem
 closure and coordinated shared-type migration, authority and effect retirement.
+K2 already synthesized optimized BPF bytecode, checked input/output equivalence
+with an SMT model, and filtered outputs through Linux's verifier. Its model
+targets loop-free programs, and its optimization is compile-time rather than
+dependent on a live configuration
+([SIGCOMM 2021, §§4–6, 10](https://conferences.sigcomm.org/sigcomm/2021/files/papers/3452296.3472929.pdf)).
+Semantics-checked BPF optimization is therefore also prior work. That model does
+not establish Linux concurrency, live-object migration or safe publication.
 Xkernel already exposed Linux constants as live tuning points using symbolic
 analysis, synthesized state updates, kprobes and eBPF policies. Its transition
 analysis tracked the constant's dependent execution, rather than only replacing
@@ -382,6 +389,13 @@ to 5,220 CPU cycles (26%)** on a dual-processor 96 MHz PA7100 server
 ([SOSP 1995, §4.1, Table 3](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
 This excludes cold-cache I/O and is not an application-throughput prediction;
 its faster relaxed-semantics variant is outside a Linux-equivalence claim.
+K2's 19-program evaluation reported **6–26% smaller BPF programs** and
+**0–4.75% higher throughput** than its best evaluated Clang variants. Table 1
+records **898 seconds to find the smallest `xdp_router_ipv4` variant**
+([SIGCOMM 2021, §§1, 8, Table 1](https://conferences.sigcomm.org/sigcomm/2021/files/papers/3452296.3472929.pdf)).
+These are offline packet-program results, not whole-kernel forecasts; smaller
+bytecode and successful admission do not by themselves establish a net runtime
+specialization benefit.
 The Linux protocol-specialization paper's abstract reports **about 25% faster
 code, up to 20× smaller code, and up to 21% higher throughput** in its three-platform
 experiments ([LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
@@ -440,6 +454,9 @@ updated, beyond better object placement or constant tuning.
 Report which transformations were checked, their preconditions and loop bounds,
 and any unsupported operations. Keep those diagnostics separate from stock
 admission and native-oracle execution outcomes.
+Include a separately labelled logical mutation of a permitted return value as a
+control. Report any stock admission separately from failure of source-equivalence
+validation: safety acceptance must not be counted as semantic preservation.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
