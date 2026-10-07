@@ -504,9 +504,13 @@ Inventory before removal, 2026-10-07:
 - `tools/difftest/packages.tsv` — Names native file-operations/netdev takeovers and their retired generation/driver pipeline; retain only its historical record.
 - `tools/difftest/composed-shapes.tsv` — Names native address-entry/callback-route provider selections and fallback counters; retain only its historical record.
 - `tools/difftest/check.sh: package coverage and driver invocations` — Runs the two retired route gates as part of an otherwise independent comparator self-test.
-- `tools/difftest/char_adapter_example.c: native file-operations routing instructions` — Proposes taking over a native device node; keep the inert host adapter interface without this route recipe.
-- `tools/difftest/net_adapter.h: component route and shared-native-stack instructions` — Advertises native netdev takeover; keep the separate native oracle engine and test interface.
+- `tools/difftest/char_adapter.h`, `char_adapter_example.c: native file-operations routing instructions` — Propose taking over a native device node; keep the inert host adapter interface without this route recipe.
+- `tools/difftest/net_adapter.h`, `linux_net_adapter.c: component route and shared-native-stack instructions` — Advertise native netdev takeover; keep the separate native oracle engine and test interface.
 - `tools/difftest/README.md`, `tools/difftest/STATUS.md` — Advertise retired generators, routes, masks and substitutions as current execution evidence; move those reports to history and document only retained diagnostics.
+- `experiments/modules/char/difftest-adapter.c` — Opens native device nodes and attaches a compiled provider through the removed fops route, then dispatches ordinary syscalls to the native object.
+- `experiments/modules/char/run-difftest-kvm.sh` — Builds generated native-route packages and invokes the retired KVM runner with the char takeover adapter.
+- `experiments/modules/net/difftest-adapter.c` — Opens native dummy/veth devices, installs compiled providers through the removed netdev route and reports native-route counters.
+- `experiments/modules/net/run-difftest-kvm.sh`, `run-difftest-veth-kvm.sh` — Build and launch those native netdev takeovers through retired package/route helpers.
 
 The seeded trace generator, byte-stream comparator, Linux syscall oracle,
 deliberately incorrect host adapters and optional host test interfaces remain.
