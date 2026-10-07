@@ -270,6 +270,21 @@ reader/writer waits, and changes pipe, splice and coredump accessors; poll regis
 selects queues by file mode ([Linux patch, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
 The one-to-two migration must preserve wait/poll intent and restart continuations;
 reject a split whose routing generic lowering cannot establish.
+In Linux 5.5, both pipe read and write use the common `wait_event_interruptible`
+path. Its entry initializer stores the task pointer and `autoremove_wake_function`;
+`wait_queue_entry` contains flags, a private pointer, a callback and list links,
+without an explicit read/write role
+([pipe source](https://github.com/torvalds/linux/blob/v5.5/fs/pipe.c),
+[wait initializer](https://github.com/torvalds/linux/blob/v5.5/kernel/sched/wait.c),
+[entry and wait macros](https://github.com/torvalds/linux/blob/v5.5/include/linux/wait.h)).
+Thus callback/type matching alone cannot establish the routing relation. Recover
+intent from the supported captured continuation and registration owner, including
+file mode for poll; reject an unsupported owner rather than guess from queue occupancy.
+The new `pipe_wait` registers two distinct entries, one on each queue
+([Linux patch, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
+One old registration can therefore require two new ones with corresponding cleanup.
+Reconstruct registrations under the new source protocol, including exclusive-wait
+flags and wake-next obligations; copying old list links/flags is not that conversion.
 
 **Benefit.** Maintenance without losing descriptors, queued data or client progress.
 Ksplice applied **56/64** significant x86-32 security patches from May 2005–May 2008
@@ -361,7 +376,17 @@ events. Cold objects may legitimately retain migration code; do not report publi
 as complete retirement or background conversion as free work.
 Document changed containing sizes/offsets and allocation dependencies; consuming
 reserved fields alone does not demonstrate that representation change.
-State the wait-queue relation and waiter-routing information.
+State the wait-queue relation and waiter-routing information. Cover an empty reader,
+a full-pipe writer and a FIFO-partner wait on separate objects with the same generic
+wake callback. Preserve the operation identity and completed prefix while rebuilding
+their different registration sets. Include read-only, write-only and read/write poll
+owners; report the rebuilt registrations and cleanup after signal, close and abort.
+Deliberately omit the continuation/owner information in a compiler diagnostic with
+nonempty registrations whose roles remain unresolved; require unsupported migration
+rather than callback-based routing. A supported mapping
+must also preserve a wakeup arriving during detachment/re-registration and the new
+exclusive handoff's progress; a migration with no blocked registrations is a separate,
+weaker control.
 Add a compiler diagnostic rejecting two indistinguishable histories requiring
 different new state. Keep it separate from the actual Linux-revision KVM switch;
 test-corpus success is not the migration argument.
@@ -2026,9 +2051,12 @@ failed candidates and retirement over the same interval. This is a measurement
 criterion, not a predicted speedup: nonpositive savings cannot amortize preparation.
 Latency, pause, memory and other-application costs remain separate outcomes.
 
-The committed [M2 census at `484e7558`](../../experiments/m2-busybox-set/STATUS.md)
-records **63/21,462 configured-image functions** admitted in private-fixture caller
+The committed [M2 census at `d0a17b51`](../../experiments/m2-busybox-set/STATUS.md)
+records **91/21,462 configured-image functions (0.4240%)** admitted in private-fixture caller
 contexts, **zero complete subsystems/KVM switches**, and untested all-eBPF BusyBox boot.
+Its latest four roots are `__kfifo_init`, `__kfifo_in`, `__kfifo_out` and
+`__kfifo_out_peek` in a private borrowed-buffer closure. These are generic FIFO-buffer
+operations, not the complete pipe/FIFO filesystem or its waiter-migration protocol.
 Its saved matching IR/BTF and recorded ELF denominator avoid the changed persistent
 vmlinux discrepancy. This is prerequisite evidence, not any capability result above.
 Consult that census and its linked raw audits for evolving pilots rather than treating
