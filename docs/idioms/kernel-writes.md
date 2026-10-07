@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: twenty-seven complete private write/descriptor/consumer source bodies pass; general shared-object
+Status: twenty-eight complete private write/descriptor/consumer source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -243,6 +243,42 @@ not bound a source parameter at runtime: the fixture supplies source-valid
 round counts and the stock verifier propagates them through compiled calls.
 Arbitrary loop inputs and shared/escaping buffers remain unproven.
 
+## Caller-owned aggregate return storage
+
+Clang lowers a C structure return to a hidden `sret` pointer supplied by its
+compiled caller. That pointer is real caller-owned storage, not a native
+argument helper. The C++ write pass maps it to the source BTF return record,
+requiring the LLVM allocation size, element types, member offsets and widths
+to agree. Original stores and zeroing remain; their write records identify
+the actual LLVM result argument. The compiler uses the same explicit
+pointer/void ABI in callers and callees, removes the target-specific `sret`
+marker and describes that physical signature in defined-function BTF. Source
+formal debug arguments move one position; source body/debug locations stay.
+The private caller's actual bounds and lifetime supply stock-verifier facts.
+
+Some matching-image encoders omit aggregate-return FUNC records. For that
+observed case, the source debug return record can select a unique complete
+BTF record only if its name, size, direct integer members, signedness, offsets
+and widths agree with both source debug information and LLVM storage.
+This fallback grants no contract to other pointer arguments and refuses
+ambiguous, differently signed, nested, pointer or incomplete records.
+Coerced aggregate returns and general by-value argument lowering remain
+outside this rule. No allocator, native binding, pointer cast or ownership
+transfer is supplied by it. L1 needs no new operation for private storage.
+
+Pilot: the original `rtc_ktime_to_tm` wrapper and its entire
+`rtc_time64_to_tm` closure, retaining source nanosecond ceiling and complete
+result zeroing. This pair has no external data dependency. The compiled owner supplies the
+result storage and separately calls the calendar export on an independently
+computed ceiling to check all nine fields. Both bodies pass fresh canonical
+stock admission (6,018 analyzed instructions, three JIT subprograms).
+Separate four-vCPU native/BPF guests match all 1,024 paired cases, including
+negative sub-seconds, signed timestamp extremes, every calendar byte, padding
+and guards. The callee was already counted; the wrapper adds one distinct
+source body. The missing-FUNC fallback describes only its private result
+storage; it grants no contract to other arguments. Seventy-four host contract
+controls pass. [Result and reproduction](../../experiments/u-imports/RTC-RETURN-CLOSURES.md).
+
 ## Closure pilots — 2026-10-07
 
 | Source function / complete closure | Scalar writes | Admitted | Running |
@@ -274,6 +310,7 @@ Arbitrary loop inputs and shared/escaping buffers remain unproven.
 | `rtc_time64_to_tm` / singleton | All nine original `rtc_time` stores | 1 | 1 |
 | `rtc_tm_to_time64` / singleton | Read-only consumer of the constructed RTC object | 1 | 1 |
 | `rtc_valid_tm` / singleton | Read-only validator, including original month-length table | 1 | 1 |
+| `rtc_ktime_to_tm` → `rtc_time64_to_tm` | Original aggregate-result zeroing and compiled callee stores | 1 | 1 |
 
 The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two

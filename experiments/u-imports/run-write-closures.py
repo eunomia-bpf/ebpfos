@@ -28,7 +28,7 @@ def main():
     parser.add_argument('--guest-memory', default='2048')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -47,7 +47,8 @@ def main():
     filemodes = args.pilot == 'filemodes'
     timewrites = args.pilot == 'timewrites'
     rtc = args.pilot == 'rtc'
-    lifted = counters or timewrites or rtc
+    rtcreturn = args.pilot == 'rtcreturn'
+    lifted = counters or timewrites or rtc or rtcreturn
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
@@ -94,6 +95,10 @@ def main():
         functions=('rtc_time64_to_tm','rtc_tm_to_time64','rtc_valid_tm')
         types=('rtc_time',)
         driver=HERE/'rtc_write_closure_driver.c'
+    if rtcreturn:
+        functions=('rtc_ktime_to_tm','rtc_time64_to_tm')
+        types=('rtc_time',)
+        driver=HERE/'rtc_return_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -228,6 +233,12 @@ def main():
             ('time64_to_tm',field,'8' if field=='tm_year' else '4')
             for field in ('tm_sec','tm_min','tm_hour','tm_mday','tm_mon','tm_year','tm_wday','tm_yday')}
         assert all(r['atomic']=='0' and r['volatile']=='0' for r in writes)
+    elif rtcreturn:
+        assert len(writes)==18 and {(r['function'],r['argument'],r['field'],r['bytes']) for r in writes}=={
+            (function,argument,field,'4') for function,argument in
+            (('rtc_ktime_to_tm','0'),('rtc_time64_to_tm','1')) for field in
+            ('tm_sec','tm_min','tm_hour','tm_mday','tm_mon','tm_year','tm_wday','tm_yday','tm_isdst')}
+        assert all(r['atomic']=='0' and r['volatile']=='0' for r in writes)
     elif rtc:
         assert len(writes)==9 and {(r['function'],r['type'],r['field'],r['bytes']) for r in writes}=={
             ('rtc_time64_to_tm','rtc_time',field,'4') for field in
@@ -249,7 +260,7 @@ def main():
         ROOT / 'tools/componentizer/component_link/subprograms.cpp',
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
-    driver_flags=['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc else []
+    driver_flags=['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn else []
     command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar', *driver_flags,
         '-emit-llvm', '-I', build, '-c', driver,
         '-o', build / 'driver.bc'])
@@ -276,7 +287,7 @@ def main():
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
     command('loader', ['cc', '-O2', '-static',
-        *(['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc else []),
+        *(['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn else []),
         *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])
@@ -287,6 +298,7 @@ def main():
                  library, image, build / 'closure.o', build / 'final.bc', build / 'types.h',
                  ROOT / 'kernel/kernel/bpf/verifier.c',
                  ROOT / 'tools/componentizer/idioms/write_contract.cpp',
+                 ROOT / 'tools/componentizer/idioms/aggregate_returns.h',
                  ROOT / 'tools/componentizer/component_link/subprograms.h',
                  ROOT / 'tools/componentizer/debug_linkage.h',
                  ROOT / 'tools/componentizer/idioms/inlined_bodies.cpp',

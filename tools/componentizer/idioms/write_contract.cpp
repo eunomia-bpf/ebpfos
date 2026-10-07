@@ -8,6 +8,7 @@
 #include "llvm/IR/Verifier.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
+#include "aggregate_returns.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
@@ -121,6 +122,74 @@ static void dump(void *context, const char *format, va_list args) {
   vfprintf(static_cast<FILE *>(context),format,args);
 }
 struct Footprint { uint64_t start,step,count,width; };
+// Structural agreement for the explicit result buffer, not a same-size cast.
+static bool aggregateLayout(const btf *image,unsigned id,Type *value,const DataLayout &layout) {
+  auto *type=btf__type_by_id(image,strip(image,id));
+  if (!type || !value || !value->isSized() || layout.getTypeAllocSize(value).isScalable() ||
+      btf__resolve_size(image,id)!=int64_t(layout.getTypeAllocSize(value).getFixedValue()))return false;
+  if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))
+    return value->isIntegerTy(type->size*8);
+  if (btf_is_ptr(type))return value->isPointerTy() && value->getPointerAddressSpace()==0;
+  if (btf_is_array(type)) {
+    auto *array=dyn_cast<ArrayType>(value);
+    return array && array->getNumElements()==btf_array(type)->nelems &&
+        aggregateLayout(image,btf_array(type)->type,array->getElementType(),layout);
+  }
+  auto *record=dyn_cast<StructType>(value);
+  if (!record || !btf_is_struct(type) || record->getNumElements()!=btf_vlen(type))return false;
+  auto *offsets=layout.getStructLayout(record);
+  for (unsigned i=0;i<btf_vlen(type);++i)
+    if (btf_member_bitfield_size(type,i) ||
+        btf_member_bit_offset(type,i)!=offsets->getElementOffsetInBits(i) ||
+        !aggregateLayout(image,btf_members(type)[i].type,record->getElementType(i),layout))return false;
+  return true;
+}
+// Some image encoders omit aggregate-return FUNCs. The source debug return
+// record can select a unique complete BTF layout without inventing a function
+// prototype. Initially support direct integer fields only; other arguments
+// of a missing prototype receive no pointer/write contract.
+static unsigned debugResult(const btf *image,Function &function) {
+  auto *scope=function.getSubprogram();
+  if (!scope || !scope->getType() || !scope->getType()->getTypeArray().size())return 0;
+  DIType *description=scope->getType()->getTypeArray()[0];
+  while (auto *alias=dyn_cast_or_null<DIDerivedType>(description)) {
+    if (alias->getTag()!=dwarf::DW_TAG_typedef && alias->getTag()!=dwarf::DW_TAG_const_type)return 0;
+    description=alias->getBaseType();
+  }
+  auto *record=dyn_cast_or_null<DICompositeType>(description);
+  if (!record || record->isForwardDecl() || record->getTag()!=dwarf::DW_TAG_structure_type)return 0;
+  SmallVector<DIDerivedType *> members;
+  for (DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if (!member || member->getTag()!=dwarf::DW_TAG_member)return 0;
+    members.push_back(member);
+  }
+  unsigned selected=0;
+  for (unsigned id=1;id<btf__type_cnt(image);++id) {
+    auto *type=btf__type_by_id(image,id);
+    if (!btf_is_struct(type) || record->getName()!=btf__name_by_offset(image,type->name_off) ||
+        record->getSizeInBits()!=type->size*8 || members.size()!=btf_vlen(type) ||
+        !aggregateLayout(image,id,function.getParamStructRetType(0),function.getParent()->getDataLayout()))continue;
+    bool same=true;
+    for (unsigned i=0;i<members.size();++i) {
+      auto member=btf_members(type)[i];
+      auto *scalar=btf__type_by_id(image,strip(image,member.type));
+      auto *source=members[i]->getBaseType();
+      while (auto *alias=dyn_cast_or_null<DIDerivedType>(source))source=alias->getBaseType();
+      auto *integer=dyn_cast_or_null<DIBasicType>(source);
+      same &= scalar && btf_is_int(scalar) && integer &&
+          (integer->getEncoding()==dwarf::DW_ATE_signed || integer->getEncoding()==dwarf::DW_ATE_unsigned) &&
+          bool(btf_int_encoding(scalar)&BTF_INT_SIGNED)==(integer->getEncoding()==dwarf::DW_ATE_signed) &&
+          members[i]->getName()==btf__name_by_offset(image,member.name_off) &&
+          members[i]->getOffsetInBits()==btf_member_bit_offset(type,i) &&
+          members[i]->getSizeInBits()==scalar->size*8;
+    }
+    if (!same)continue;
+    if (selected)report_fatal_error("ambiguous source debug aggregate result");
+    selected=id;
+  }
+  return selected;
+}
 static std::optional<Footprint> footprint(Value *pointer, Value *base,
                                           uint64_t width, ScalarEvolution &evolution) {
   auto *offset=evolution.getMinusSCEV(evolution.getSCEV(pointer),evolution.getSCEV(base));
@@ -194,21 +263,33 @@ int main(int argc,char **argv) {
     SmallVector<Metadata *,8> ranges;
     int id=AuditOnly || OracleABI?-1:unique(BTF_KIND_FUNC,function.getName().str());
     auto *signature=id>0?btf__type_by_id(image,btf__type_by_id(image,id)->type):nullptr;
+    unsigned resultArgument=function.arg_size() && function.getArg(0)->hasStructRetAttr()?1:0;
+    bool exact=signature && btf_is_func_proto(signature) &&
+        btf_vlen(signature)+resultArgument==function.arg_size();
+    if (exact && resultArgument &&
+        !aggregateLayout(image,signature->type,function.getParamStructRetType(0),module->getDataLayout()))
+      report_fatal_error("aggregate result layout differs from source BTF");
+    unsigned resultId=exact && resultArgument?signature->type:
+        resultArgument && !signature && !AuditOnly && !OracleABI?debugResult(image,function):0;
+    auto sourceParameter=[&](unsigned index)->const btf_type * {
+      return exact && index>=resultArgument ? btf__type_by_id(image,
+          strip(image,btf_params(signature)[index-resultArgument].type)):nullptr;
+    };
     // Read-only pointer arguments still need exact fixture layouts.
     // Their source prototype selects a type; its name grants no permission.
-    if (signature && btf_is_func_proto(signature) &&
-        btf_vlen(signature)==function.arg_size()) {
+    if (exact || resultId) {
       for (unsigned index=0;index<function.arg_size();++index) {
         auto *argument=function.getArg(index);
         if (!argument->getType()->isPointerTy() || argument->use_empty()) continue;
-        auto *pointer=btf__type_by_id(image,strip(image,btf_params(signature)[index].type));
-        if (!pointer || !btf_is_ptr(pointer)) continue;
-        unsigned target=strip(image,pointer->type);
+        auto *pointer=sourceParameter(index);
+        if (index>=resultArgument && (!pointer || !btf_is_ptr(pointer))) continue;
+        unsigned rootId=index<resultArgument?resultId:pointer->type;
+        unsigned target=strip(image,rootId);
         auto *record=btf__type_by_id(image,target);
         if (!record || !btf_is_struct(record)) continue;
         std::string name=btf__name_by_offset(image,record->name_off);
         if (!name.empty()) parameterTypes[name].insert(target);
-        for (unsigned alias=pointer->type;alias!=target;) {
+        for (unsigned alias=rootId;alias!=target;) {
           auto *type=btf__type_by_id(image,alias);
           if (btf_is_typedef(type))
             parameterTypes[btf__name_by_offset(image,type->name_off)].insert(alias);
@@ -310,13 +391,15 @@ int main(int argc,char **argv) {
         recordRange("stack","allocation",UINT64_MAX);
         continue;
       }
-      if (!argument || argument->getParent()!=&function || !signature ||
-          !btf_is_func_proto(signature) || btf_vlen(signature)!=function.arg_size() ||
+      if (!argument || argument->getParent()!=&function ||
+          (!exact && !(resultId && argument->getArgNo()==0)) ||
           !extent)
         report_fatal_error("write has no exact argument/extent contract");
-      auto *pointer=btf__type_by_id(image,strip(image,btf_params(signature)[argument->getArgNo()].type));
-      if (!pointer || !btf_is_ptr(pointer)) report_fatal_error("write argument is not a source pointer");
-      unsigned typeId=strip(image,pointer->type);
+      auto *pointer=sourceParameter(argument->getArgNo());
+      bool result=argument->getArgNo()<resultArgument;
+      if (!result && (!pointer || !btf_is_ptr(pointer))) report_fatal_error("write argument is not a source pointer");
+      unsigned rootId=result?resultId:pointer->type;
+      unsigned typeId=strip(image,rootId);
       auto *sourceType=btf__type_by_id(image,typeId);
       // An integer-element buffer has no enclosing record layout. Express
       // every footprint in bytes, including copies spanning several elements.
@@ -330,10 +413,8 @@ int main(int argc,char **argv) {
           module->getDataLayout().getPointerSize(0)==8 && btf__pointer_size(image)==8 &&
           !module->getDataLayout().isNonIntegralAddressSpace(0);
       std::optional<unsigned> pointee;
-      if (pointerLayout && pointerArgument && signature &&
-          pointerArgument->getArgNo()<btf_vlen(signature)) {
-        auto *source=btf__type_by_id(image,strip(image,
-            btf_params(signature)[pointerArgument->getArgNo()].type));
+      if (pointerLayout && pointerArgument) {
+        auto *source=sourceParameter(pointerArgument->getArgNo());
         if (source && btf_is_ptr(source)) pointee=strip(image,source->type);
       }
       auto selected=fields(image,typeId,extent->start,bytes,pointerLayout && zero,pointee);
@@ -347,7 +428,7 @@ int main(int argc,char **argv) {
       // Anonymous records obtain their public name from this exact prototype's
       // typedef chain. Never select a same-sized unrelated record by name.
       if (typeName.empty()) {
-        for (unsigned id=pointer->type;id!=typeId;) {
+        for (unsigned id=rootId;id!=typeId;) {
           auto *alias=btf__type_by_id(image,id);
           if (btf_is_typedef(alias)) {
             typeName=btf__name_by_offset(image,alias->name_off); namedId=id; break;
@@ -371,6 +452,7 @@ int main(int argc,char **argv) {
       function.setMetadata("ebpfos.source.write.fields",MDNode::get(context,authority));
       function.setMetadata("ebpfos.source.write.ranges",MDNode::get(context,ranges));
     }
+    if (!AuditOnly) explicitAggregateReturn(function);
   }
   if (!Header.empty()) {
     FILE *header=fopen(Header.c_str(),"w");

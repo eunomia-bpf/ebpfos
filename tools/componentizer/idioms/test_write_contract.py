@@ -299,6 +299,82 @@ def main():
             root/'.build/libbpf-syscall-probe/build/libbpf.a','-lelf','-lz','-lzstd',
             '-o',build/'fixture-types'],check=True)
         subprocess.run([build/'fixture-types',build/'duplicate.btf'],check=True)
+        # Aggregate results already have a caller-owned sret buffer in LLVM.
+        # Recover its source record, preserve stores and emit the physical ABI.
+        for name,members,error in (
+            ('aggregate_result','unsigned long a,b,c;',None),
+            ('aggregate_result_wrong_size','unsigned long a,b,c,d;',
+             'aggregate result layout differs from source BTF'),
+            ('aggregate_result_wrong_shape','unsigned int a,b; unsigned long c,d;',
+             'aggregate result layout differs from source BTF')):
+            source=build/(name+'.c')
+            source.write_text('struct returned {'+members+'};\n'
+                'struct returned construct(unsigned long value) {'
+                'struct returned r={0};r.a=value;r.b=value+1;r.c=value+2;return r;}\n')
+            subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,
+                '-o',build/'input.bc'],check=True)
+            result=subprocess.run([args.tool.resolve(),'--input',build/'input.bc',
+                '--out',build/'output.bc','--report',build/'fields.tsv',
+                '--btf',build/'duplicate.btf','--header',build/'types.h','--type','returned'],
+                capture_output=True,text=True)
+            if error:
+                assert result.returncode and error in result.stderr,(name,result)
+            else:
+                assert result.returncode==0,result.stderr
+                rows=list(csv.DictReader((build/'fields.tsv').read_text().splitlines(),delimiter='\t'))
+                assert {(r['argument'],r['field'],r['offset'],r['bytes']) for r in rows}=={
+                    ('0',field,str(offset),'8') for field,offset in (('a',0),('b',8),('c',16))},rows
+                before=subprocess.check_output(['llvm-dis-18',build/'input.bc','-o','-'],text=True)
+                after=subprocess.check_output(['llvm-dis-18',build/'output.bc','-o','-'],text=True)
+                stores=lambda text:[line.strip().split(', !dbg')[0] for line in text.splitlines()
+                    if line.lstrip().startswith('store ')]
+                assert stores(before)==stores(after) and 'sret(' not in after
+                subprocess.run(['llc-18','-mtriple=bpf','-filetype=obj',build/'output.bc',
+                    '-o',build/'aggregate.o'],check=True)
+                subprocess.run(['clang-18','-O2','-c',build/'output.bc','-o',build/'aggregate-native.o'],check=True)
+                harness=build/'aggregate-check.c'
+                harness.write_text('struct returned {unsigned long a,b,c;};\n'
+                    'extern void construct(struct returned *,unsigned long);\n'
+                    'int main(void) {for(unsigned long i=0;i<512;++i) {'
+                    'struct returned r;construct(&r,i);'
+                    'if(r.a!=i || r.b!=i+1 || r.c!=i+2)return 1;}return 0;}\n')
+                subprocess.run(['clang-18',harness,build/'aggregate-native.o','-o',build/'aggregate-check'],check=True)
+                subprocess.run([build/'aggregate-check'],check=True)
+            print(name,'PASS',flush=True)
+        subprocess.run([build/'fixture-types',build/'missing-function.btf','omit-aggregate-function'],check=True)
+        source=build/'aggregate_other.c'
+        source.write_text('struct returned {unsigned long a,b,c;};\n'
+            'struct record {unsigned long value,other;};\n'
+            'struct returned construct_other(unsigned long value,struct record *other) {'
+            'other->value=value;struct returned result={value,value+1,value+2};return result;}\n')
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,'-o',build/'input.bc'],check=True)
+        subprocess.run([args.tool.resolve(),'--input',build/'input.bc','--out',build/'output.bc',
+            '--report',build/'fields.tsv','--btf',build/'duplicate.btf'],check=True)
+        rows=list(csv.DictReader((build/'fields.tsv').read_text().splitlines(),delimiter='\t'))
+        assert {(r['argument'],r['type'],r['field']) for r in rows}=={
+            ('0','returned',field) for field in ('a','b','c')} | {('2','record','value')},rows
+        print('aggregate_shifted_pointer_argument PASS',flush=True)
+        for name,kind,error in (
+            ('aggregate_missing_function','unsigned long',None),
+            ('aggregate_missing_function_signed','long','write has no exact argument/extent contract')):
+            source=build/(name+'.c')
+            source.write_text('struct returned {'+kind+' a,b,c;};\n'
+                'struct returned construct(unsigned long value) {'
+                'struct returned r={0};r.a=value;r.b=value+1;r.c=value+2;return r;}\n')
+            subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,
+                '-o',build/'input.bc'],check=True)
+            result=subprocess.run([args.tool.resolve(),'--input',build/'input.bc',
+                '--out',build/'output.bc','--report',build/'fields.tsv',
+                '--btf',build/'missing-function.btf'],capture_output=True,text=True)
+            if error:
+                assert result.returncode and error in result.stderr,(name,result)
+            else:
+                assert result.returncode==0,result.stderr
+                rows=list(csv.DictReader((build/'fields.tsv').read_text().splitlines(),delimiter='\t'))
+                assert {r['type'] for r in rows}=={'returned'} and {
+                    (r['argument'],r['field'],r['offset'],r['bytes']) for r in rows}=={
+                    ('0',field,str(offset),'8') for field,offset in (('a',0),('b',8),('c',16))},rows
+            print(name,'PASS',flush=True)
         reader='define void @read(ptr %r) { %p=getelementptr i8,ptr %r,i64 8\n'
         reader+=' %v=load volatile i64,ptr %p,align 8\n ret void\n}\n'
         for name,ir,kind,error in (

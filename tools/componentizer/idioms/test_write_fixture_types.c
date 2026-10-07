@@ -12,7 +12,7 @@ static int function(struct btf *btf, const char *name, int pointer)
 
 int main(int argc,char **argv)
 {
-  if (argc!=2) return 2;
+  if (argc!=2 && argc!=3) return 2;
   struct btf *btf=btf__new_empty();
   if (!btf) return 1;
   int word=btf__add_int(btf,"unsigned long",8,0);
@@ -28,6 +28,19 @@ int main(int argc,char **argv)
       function(btf,"read",pointer)<0 || function(btf,"unused",old)<0 ||
       function(btf,"alias_read",alias_pointer)<0 ||
       function(btf,"conflict",old)<0 || function(btf,"write",pointer)<0) return 1;
+  int returned=btf__add_struct(btf,"returned",24);
+  if (returned<0 || btf__add_field(btf,"a",word,0,0)<0 ||
+      btf__add_field(btf,"b",word,64,0)<0 ||
+      btf__add_field(btf,"c",word,128,0)<0) return 1;
+  if (argc==2) {
+    int constructor=btf__add_func_proto(btf,returned);
+    if (constructor<0 || btf__add_func_param(btf,"value",word)<0 ||
+        btf__add_func(btf,"construct",BTF_FUNC_GLOBAL,constructor)<0) return 1;
+    constructor=btf__add_func_proto(btf,returned);
+    if (constructor<0 || btf__add_func_param(btf,"value",word)<0 ||
+        btf__add_func_param(btf,"other",pointer)<0 ||
+        btf__add_func(btf,"construct_other",BTF_FUNC_GLOBAL,constructor)<0) return 1;
+  }
   unsigned size;
   const void *data=btf__raw_data(btf,&size);
   FILE *output=fopen(argv[1],"wb");
