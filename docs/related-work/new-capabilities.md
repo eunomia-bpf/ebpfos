@@ -411,6 +411,9 @@ cost from BPF lowering/spills and switching. No dynamic checks does not prove ze
 ([USENIX Security 2018](https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-quach.pdf)).
 Kernel tailoring rebuilt reduced Kconfig selections from traces/dependencies
 ([NDSS 2013](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
+FACE-CHANGE dynamically loaded per-application native kernel views, recovering
+unprofiled functions from the full view on execution traps
+([DSN 2014, §III](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
 KRAZOR restricted native functions per process security context through Kprobes;
 hot functions remained unrestricted and violations logged or caused an oops
 ([DIMVA 2014, §4](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-dimva14.pdf)).
@@ -432,6 +435,10 @@ application's globally callable text defeats private exposure claims.
 `vmlinux` file size **56% LAMP/52% NFS**, with similar HTTPERF/BONNIE++ performance,
 on Ubuntu 12.04/Linux 3.2.0-26
 ([NDSS 2013, §IV, Table I](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
+FACE-CHANGE cost **5–7% in UnixBench**, mainly pipe context switching, in a
+2 GB Linux 2.6.32 i386 guest on an i7-3.10 GHz/8 GB host; this measures view
+switching overhead, not verified-code replacement or reclaimed global text
+([DSN 2014, §IV-B](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
 KRAZOR reported roughly **30–80% attack-surface reduction** across four server
 processes/groupings on Linux 2.6.32-131; five-run LMBENCH averages included **0.8%
 open/close, 14% fork/exec, 75% file-create overhead** on Xeon E5440
@@ -454,16 +461,21 @@ first pipe closure can test retirement, not whole-kernel savings.
 
 **Prior work and delta.** K42 selected/replaced per-resource implementations
 ([USENIX ATC 2005](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
-MultiK shared original kernel data while remapping customized text
-([arXiv preprint, 2019](https://arxiv.org/pdf/1903.06889));
-vKernel supplied private container code/data in Rust modules
-([IEEE Transactions on Computers 73(7), 2024](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
+MultiK masked unneeded text while sharing unchanged kernel data and retaining the
+original text's virtual-address layout for shared function pointers
+([arXiv preprint, 2019, §3.2](https://arxiv.org/pdf/1903.06889)).
+vKernel supplied selected private container code/data in dynamically loadable and
+updatable Rust modules while sharing the remainder with the host
+([IEEE Transactions on Computers 73(7), 2024, §§I, III](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
 vBPF supplies tenant-specific native-hosted eBPF dispatch/state, propagating namespace
 sets through block-request split/merge attribution
 ([OSDI 2026, §§4–5](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
 The delta is **independently admitted unchanged-Linux closures with compatible shared
 contracts and retirement**. Incompatible simultaneous layouts of one type per tenant
 are outside the present design; code compatibility also requires shared field meaning.
+Private/customized code alone therefore establishes neither a new per-tenant capability
+nor independent Linux-release subsystem versions; the latter requires actual revisions
+and demonstrated shared-contract compatibility.
 
 **Needs.** Bind retained objects and callbacks, not just current tasks; coordinate
 shared direct callees and preserve source ops identity/accounting. Queued SCM_RIGHTS
@@ -482,10 +494,15 @@ K42 updated **100 dummy objects in 20 ms** on four 1.2 GHz POWER4+ processors
 ([USENIX ATC 2005, §5.1](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
 MultiK needed **about 8 MB per customized kernel**
 ([arXiv preprint, 2019, §6.4.1](https://arxiv.org/pdf/1903.06889)).
+vKernel's default-profile instance build took **about 2.5 s offline**, excluded from
+its Alpine startup measurement, which included loading a prebuilt instance. Evaluation
+used Linux 6.0-rc7 on a dual-Xeon 2.30 GHz/128 GB server
+([IEEE Transactions on Computers 73(7), 2024, §V-A](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
 vBPF reported **up to 3.9× lower lmbench latency/29% higher PostgreSQL throughput**
 by bypassing another tenant's sysdig: interference reduction, not subsystem optimization
 ([OSDI 2026, §6](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
-No density or routing-cost prediction follows.
+No density or routing-cost prediction follows; charge compilation/admission as well
+as publication when measuring a new tenant's time to use its variant.
 
 **Demonstration.** Bind two admitted pipe cohorts to compatible variants; update one,
 retaining preexisting/new objects, shared pipes, sleeps and creator-exit references.
