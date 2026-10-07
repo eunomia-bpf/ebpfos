@@ -784,6 +784,11 @@ Linux functions or distinguish bits within an allowed byte
 ([Linux 6.12 access callback](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
 WIT inferred writable objects with field-insensitive analysis/runtime checks
 ([IEEE S&P 2008](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf));
+its policy was per instruction, not just per compartment. Conservative points-to
+sets could include extra objects, and objects sharing a color were not distinguished
+by write checks. Thus inference at finer-than-function granularity is already prior
+work; the proposed difference requires field precision and static admission
+([IEEE S&P 2008, §§2–3, 6](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
 BGI enforced byte/field permissions in a shared heap through instrumented stores
 and trusted wrappers that grant/revoke/check rights
 ([SOSP 2009, §§4, 6.3](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BGI-SOSP.pdf)).
@@ -829,6 +834,23 @@ Static BPF calls carry caller argument register states, so a call boundary alone
 not narrow field authority ([Linux 6.12 verifier source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/verifier.c)).
 Separate direct-store authority from permitted delegation through exports;
 neither establishes instance isolation or permitted-value correctness.
+Define “least” relative to the fixed original source's field policy, not the minimal
+authority required for a legitimate purpose. A conservative may-write analysis can
+over-approximate reachable writes; a source-written field can already contain an
+authorization or value bug. Report unresolved destinations and any policy widening;
+successful enforcement of an inferred set does not establish exact inference or
+correct intent. Profile-observed stores cannot replace the complete source policy.
+For delegated effects, list permitted exports and the objects/contexts their contracts
+accept. A valid typed call may let a narrow writer request broader writes by the
+callee; that is effective delegated authority, even when the caller cannot directly
+store those fields. BPF kfunc `__sz` annotations check memory extent, while
+`KF_TRUSTED_ARGS` restricts pointer validity/provenance; neither is an inferred
+original-function field policy or an application-specific object authorization
+([Linux 6.12 kfuncs, §§2.2.1, 2.4.4](https://docs.kernel.org/6.12/bpf/kfuncs.html)).
+This is an interpretation of those interface contracts, not a proposal to add native
+kfunc access to the product. Typed compiled exports need their own effect/ownership
+contracts; call-target compatibility alone cannot substantiate a broader least-authority
+claim. Preserve the source's credential and object-binding choices described in §6.
 Prove lifetime validity separately: matching a field offset and type after storage
 reuse cannot establish that a pointer still refers to its original live object.
 Subobject narrowing must also preserve legal parent recovery without granting every
@@ -856,7 +878,14 @@ call, on 133 MHz Alpha AXP 3000/400 with 64 MB. The null call measures control
 transfer, not field writes, and repeated-iteration averages may favor warm caches
 ([SOSP 1995, §§5–5.2, Table 2](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
 WIT's nine SPEC CPU2000 cases cost **10% mean/25% maximum** on
-Windows/Phoenix ([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
+Windows Vista Enterprise/Phoenix, using a **2.46 GHz Core 2/3 GB** and three-run
+means ([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
+WIT also quantified residual writable-object sets: its `bzip2` example placed
+**88%** of writes within a one-object bound and **99.5%** within two, assuming an
+unsafe instruction could reach any same-color object and ignoring code/guard
+constraints. These are observed-workload upper bounds on object exposure, not field
+precision or kernel exploit-prevention rates
+([IEEE S&P 2008, §6/Figure 5](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
 BGI's cached FAT PostMark test (10,000 files/one million transactions) increased
 kernel CPU time **10.01%** and reduced throughput **12.31%** on Vista Enterprise
 SP1/2.66 GHz Core2 Duo/4 GB, without recovery support
@@ -914,7 +943,15 @@ separate stale-reference controls after free/reuse and migration; diagnose lifet
 and field-policy failures independently. Neither successful current-object bounds
 checks nor code retirement establishes temporal safety.
 A valid typed call from A to B must retain B's own store authority without granting
-A direct-store rights; measure broader delegation claims separately. Include
+A direct-store rights; measure broader delegation claims separately. Enumerate
+direct fields and delegated export effects independently. Where the claimed contract
+limits object instances or callers, submit an otherwise live, correctly typed object
+or caller outside its permitted set and test that actual contract. Preserve §6's valid
+cross-view object transfers; field-policy rejection alone is not the criterion.
+Repeat through a callback/indirect export after rebinding,
+including an attempted new target with broader effects. If the implementation permits
+these effects, report them as delegated authority rather than claiming they were
+confined by A's direct write set. Include
 legal-but-wrong values. Report instructions/cycles/memory/admission and unsaturated
 workload CPU/tail latency against identical BPF lowering; zero overhead requires
 measurement. Report total compiled-kernel cost against native Linux separately from
