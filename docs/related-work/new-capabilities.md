@@ -724,6 +724,10 @@ Solaris 7 TCP code, including already optimized versions
 ([Workshop on Binary Translation 2001, §§2–3, 6](https://research.ac.upc.edu/pact01/wbt/tamches.pdf)).
 Morpheus optimized running eBPF network IR with admission
 ([ASPLOS 2022](https://sebymiano.github.io/publication/2022-morpheus/2022-morpheus_final.pdf)).
+Shadow Kernels implemented per-process kernel-text remapping over shared data
+through Xen and proposed per-process PGO with unchanged data sections. Its
+evaluation measured creation/remapping costs, not PGO gains
+([APSys 2015, §§2.1, 4–5](https://api.repository.cam.ac.uk/server/api/core/bitstreams/e809b028-293b-4820-a11f-ecca4990d6c4/content)).
 Linux AutoFDO documents profiling/merging/rebuilding
 ([kernel documentation, accessed 2026](https://docs.kernel.org/dev-tools/autofdo.html));
 BOLT optimizes linked `vmlinux` and requires boot-image repackaging
@@ -733,11 +737,13 @@ and safe live publication/retirement**. Neither online kernel optimization nor
 native offline optimization is new; PGO should not define the paper.
 
 **Needs.** Profiles, retained IR, standard LLVM passes and stock codegen/verifier/JIT.
-No project-specific JIT or code cache. Profile likelihood cannot justify unsafe
-assumptions. Inspect emitted native code: profile metadata alone does not prove
-that the stock JIT retains the intended layout improvement. Discard stale or
-unprofitable variants. Include profiling/background compilation, admission,
-publication, interference and old/new coexistence in total costs.
+No project-specific JIT or code cache. Attribute native-PC samples to the correct
+version's IR and inline sites before retired addresses can be reused. Establish
+that hardware sampling works in the KVM setup, or use an admitted counter variant
+and measure its cost. Profile likelihood cannot justify unsafe assumptions.
+Inspect emitted native code: metadata alone does not prove that the stock JIT
+retains the intended layout improvement. Discard stale or unprofitable variants.
+Charge profiling, compilation, admission, publication, interference and coexistence.
 
 **Benefit.** Adapt to workload phases without restarting applications. KernInst
 reported **36.0 → 33.6 s** for a Web-client benchmark and **6.6 → 5.44 μs** for
@@ -753,11 +759,17 @@ optimization removed the degradation
 average end-to-end speedup** over eight applications on Linux 5.11/LLVM 13,
 without live publication ([ACM SIGOPS OSR 56(1), 2022, §4](https://meugur.github.io/files/one-profile-fits-all-osr-22.pdf)).
 This motivates a strong shared PGO baseline, not a predicted online gain.
+Shadow Kernels measured **1.4 ± 0.1 ms** creation and **about 4.2 μs** extra
+switching cost for ten modified pages on Linux 3.19/Xen, Xeon E3-1230 V2 at
+3.3 GHz; these are text-view costs, not optimization benefit or upgrade downtime
+([APSys 2015, §§5.2–5.3](https://api.repository.cam.ac.uk/server/api/core/bitstreams/e809b028-293b-4820-a11f-ecca4990d6c4/content)).
 
 **Demonstration.** Alternate small-message/bulk pipe phases; profile, rebuild
 and switch the complete closure without changing layouts. Compare generic,
 pooled-profile offline PGO, application-specific offline PGO and online PGO.
-Include fixed phase-trained variants on matched/opposite phases. Report total
+Include profiling without optimization, and replacement with unchanged code,
+to expose collection and switching costs. Test fixed phase-trained variants on
+matched/opposite phases and a second pipeline retaining generic code. Report total
 workload time, tail latency, cycles, native instruction layout, text size,
 compile/admit/pause cost and break-even above/below different phase lengths.
 Charge preparation CPU even on separate cores. Repeat through BusyBox on the
