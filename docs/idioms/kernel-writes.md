@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: sixty scoped private write/descriptor/consumer source bodies pass,
+Status: sixty-six scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
@@ -1178,3 +1178,33 @@ admission. The 16-byte backing still fails: the stock checker loses a split
 copy's offset/length relation. Distinct U bodies remain 65/65/65; no new general
 ownership, shared/concurrent FIFO or arbitrary-extent proof is inferred.
 [Result and failed controls](../../experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md).
+
+### Record headers, truncated consumption and skip
+
+The same verifier-native form also admits the original record FIFO closure:
+`__kfifo_init`, `__kfifo_in_r`, `__kfifo_out_r`, `__kfifo_out_peek_r`,
+`__kfifo_len_r`, `__kfifo_skip_r` and the shared `kfifo_out_copy_r`.
+No additional compiler rule or L1 operation is required. Keep the one- or
+two-byte source header stores/loads, split payload copies, cursor updates
+and memory barriers. The original constructor binds the caller's private
+backing allocation; the original producer creates every observed record.
+The helper's original length-output pointer refers to its consumer's actual
+stack allocation. Ordinary BPF calls keep that pointer and its extent.
+
+Reading fewer payload bytes still consumes the entire record, including its
+header. Peek leaves the cursor unchanged; skip consumes the entire record
+without copying. Returning zero can mean an accepted empty payload, rejected
+insertion or empty read, so cursor/header observations distinguish these cases.
+Only the caller checks whether a record exists before the source length and
+skip exports; their original bodies are unchanged. This is a valid caller
+protocol, not a compiler-inserted runtime admission check.
+
+All seven complete bodies are stock admitted and run with 1,024 identical
+paired four-vCPU KVM cases; six are new distinct bodies. Both header widths,
+8/16-byte logical capacities and the full 64-byte physical backing are
+observed. Header/payload wrapping, truncated read/peek, rejected insertion,
+zero-length records, empty reads and skip are exercised. This proves a private
+nonaliasing borrowed-buffer protocol only. It creates no heap ownership,
+publication, lock, lifetime reference or shared/concurrent ring guarantee.
+Arbitrary extents/element sizes and independently verified public consumers
+remain open. [Result](../../experiments/u-imports/KFIFO-RECORD-CLOSURES.md).

@@ -30,7 +30,7 @@ subsets separately from open stock-verifier representations.
 
 | Idiom | Design written | Completed closure pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
-| Scalar/array/buffer writes to private bounded storage | Yes | [U's scoped body list](../../experiments/u-imports/STATUS.md), including two inlined queue diagnostics | 60 | 60 |
+| Scalar/array/buffer writes to private bounded storage | Yes | [U's scoped body list](../../experiments/u-imports/STATUS.md), including two inlined queue diagnostics | 66 | 66 |
 | Private reference-counter protocol (no lifetime transfer) | Yes, scoped numeric subset | `__file_ref_put`, `__file_ref_put_badval`, `refcount_dec_if_one`, `refcount_warn_saturate`, `refcount_inc.3570` | 5 | 5 |
 | Locks/IRQ-saving/mutexes | Draft, producer/context mapping unresolved | None | 0 | 0 |
 | Allocation/free and ownership transfer | Draft, owned producer/slots unresolved | None | 0 | 0 |
@@ -54,6 +54,12 @@ consumers keep their loops and barriers; the complete constructor is ordinarily
 inlined into its allocating caller frame. Its 1,024 paired cases include
 wrapped refill/read and peek without advancing. Allocation/free, shared
 publication, concurrency and the earlier smaller backing context remain open.
+The [record FIFO closure](../../experiments/u-imports/KFIFO-RECORD-CLOSURES.md)
+adds six distinct source bodies with the repeated constructor. The producer
+constructs one- and two-byte headers; original consumers peek, truncate reads
+and skip whole records. All seven closure bodies pass stock admission and
+match 1,024 separate four-vCPU KVM pairs. This remains a private borrowed-buffer
+protocol; it adds no allocation, lock or lifetime-reference coverage.
 
 ## Common pointer contract
 

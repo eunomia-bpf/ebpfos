@@ -44,7 +44,7 @@ def main():
                         help='compile the driver with the source x86 ABI, then inline local aggregate calls')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','refinc','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader','timespecarith','population','maskedwrites','keyerasure','kfifo'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','refinc','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader','timespecarith','population','maskedwrites','keyerasure','kfifo','kfiforecords'), default='fields')
     args = parser.parse_args()
     if args.private_scalar_plugin and not args.private_scalar_ranges:
         parser.error('--private-scalar-plugin requires --private-scalar-ranges')
@@ -59,7 +59,8 @@ def main():
     population = args.pilot=='population'
     maskedwrites = args.pilot=='maskedwrites'
     keyerasure = args.pilot=='keyerasure'
-    kfifo = args.pilot=='kfifo'
+    kfifo = args.pilot in ('kfifo','kfiforecords')
+    kfifo_records = args.pilot=='kfiforecords'
     hchacha = args.pilot == 'hchacha'
     counters = args.pilot in ('counters','refcount32','refinc')
     refinc = args.pilot == 'refinc'
@@ -155,6 +156,10 @@ def main():
         functions=('__kfifo_init','__kfifo_in','__kfifo_out','__kfifo_out_peek')
         types=('__kfifo',)
         driver=HERE/'kfifo_source_closure_driver.c'
+        if kfifo_records:
+            functions=('__kfifo_init','__kfifo_in_r','__kfifo_out_r','__kfifo_out_peek_r',
+                       '__kfifo_len_r','__kfifo_skip_r','kfifo_out_copy_r')
+            driver=HERE/'kfifo_record_closure_driver.c'
     if rtc:
         functions=('rtc_time64_to_tm','rtc_tm_to_time64','rtc_valid_tm')
         types=('rtc_time',)
@@ -379,6 +384,10 @@ def main():
             (function,'file','f_mode','4') for function in functions}
         assert all(r['argument']=='1' and r['atomic']=='0' and r['volatile']=='0' and
             r['pointer_clear']=='0' and r['pointer_argument']=='-1' for r in writes)
+    elif kfifo_records:
+        assert {r['function'] for r in writes} <= set(functions)
+        assert sum(r['pointer_argument']=='1' for r in writes)==1
+        assert any(r['type']=='borrowed-bytes' for r in writes)
     elif kfifo:
         assert len(writes)==13, writes
         assert sum(r['type']=='borrowed-bytes' for r in writes)==2
