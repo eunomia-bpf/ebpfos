@@ -39,6 +39,13 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "memory-loops", LLVM_VERSION_STRING,
     [](PassBuilder &builder) {
+      // Loop-idiom recognition in O2 can recreate dynamic memory intrinsics
+      // after the explicit early expansion. Keep the final BPF input as
+      // source-equivalent loops, rather than unsupported native libcalls.
+      builder.registerOptimizerLastEPCallback(
+          [](ModulePassManager &manager, OptimizationLevel) {
+            manager.addPass(MemoryLoops());
+          });
       builder.registerPipelineParsingCallback([](StringRef name,
           ModulePassManager &manager, ArrayRef<PassBuilder::PipelineElement>) {
         if (name != "ebpfos-memory-loops") return false;

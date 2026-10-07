@@ -97,12 +97,22 @@ int main(void) {
         subprocess.run(['opt-18', '-load-pass-plugin=' + str(plugin),
             '-passes=ebpfos-memory-loops,verify', source, '-o', lowered], check=True)
         outputs = []
-        for label, bitcode in (('baseline', baseline), ('lowered', lowered)):
+        late = build / 'late.bc'
+        subprocess.run(['opt-18', '-load-pass-plugin=' + str(plugin),
+            '-passes=ebpfos-memory-loops,default<O2>,verify', source,
+            '-o', late], check=True)
+        late_ir = subprocess.check_output(['llvm-dis-18', late, '-o', '-'], text=True)
+        assert not any('call' in line and ('@llvm.memcpy.' in line or '@llvm.memset.' in line)
+                       for line in late_ir.splitlines()), late_ir
+        subprocess.run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+                        late, '-o', build / 'late.o'], check=True)
+        for label, bitcode in (('baseline', baseline), ('lowered', lowered), ('late', late)):
             executable = build / label
             subprocess.run(['clang-18', '-O2', driver, bitcode, '-o', executable], check=True)
             outputs.append(subprocess.check_output([executable], text=True))
-        assert outputs == ['HOST_MEMORY cases=16705 PASS\n'] * 2, outputs
+        assert outputs == ['HOST_MEMORY cases=16705 PASS\n'] * 3, outputs
         print('host_byte_semantics PASS', flush=True)
+        print('late_O2_memory_loops BPF_CODEGEN_PASS', flush=True)
 
 
 if __name__ == '__main__':
