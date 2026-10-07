@@ -57,7 +57,7 @@ def crosscheck(record, outcome):
             'reason': 'structural family association, not a causal proof'}
 
 
-def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None):
+def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None, controls=()):
     from closure_analysis import analyze, conditional_greedy
     by_name = {r['function']: r for r in census['functions']}
     old = {r['function']: r for r in outcomes}
@@ -85,6 +85,8 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
                'confirmed_closure_complete': measured['confirmed_closure_complete'],
                'closure_tests_completed': measured['closure_tests_completed'],
                'configured_first_structural_barrier': measured['configured_first_structural_barrier'],
+               'rejected_fixture_contexts': len(controls),
+               'fixture_first_stages': dict(Counter(r['first_failure_stage'] for r in controls)),
                'traced_conditional_coverage': traced_coverage,
                'conditional_coverage': coverage}
     for filename, value in [('joined-idioms.json', records), ('summary.json', summary),
@@ -122,15 +124,23 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
         '## Completed source closure pilots', '',
         *[f"- `{name}`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions." for name in measured['qualified_functions']], '',
         'Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.', '',
+        '## Rejected fixture contexts', '',
+        'These are current-pin source tests on the separately identified stock-verifier execution image. Count contexts, not additional rejected kernel functions: a different context of the same root may pass. These records neither reduce a confirmed private-context admission nor establish a generally handled idiom. Exact diagnoses and image identities are in [closure-controls.json](closure-controls.json).', '',
+        '| Root | First stage / diagnosis | Checked context / raw failure | Evidence |',
+        '| --- | --- | --- | --- |',
+        *[f"| `{r['function']}` | {r['first_failure_stage']}/{r['diagnosis']} | {r['scope']}; `{r['detail']}` | `{r['source_evidence']}` |" for r in controls], '',
         '## Smallest closures missing one or two function proofs', '',
         'Search covers every configured image function, including bodies outside the BusyBox trace. Below are direct closures with one or two unadmitted source bodies. Previously admitted leaves do not establish their admission in an untested caller context; the whole caller closure still needs linking and admission together. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.', '',
-        '| Root | Full closure | Missing function proofs | Own/closure idiom blockers | Legacy first outcomes |',
+        '| Root | Full closure | Missing function proofs | Own/closure idiom blockers | Fixture context / legacy outcome |',
         '| --- | --- | ---: | --- | --- |']
     small = sorted(measured['configured_small_closures'],
                    key=lambda r: (len(r['requirements']), r['size'], r['function'] not in names, r['function']))
     almost=[r for r in small if set(r['members']) & set(measured['qualified_functions'])]
     if almost:
-        lines += [f"| `{r['function']}` | {', '.join('`'+n+'`' for n in r['members'])} | {len(r['missing_function_proofs'])} | {', '.join(r['requirements']) or 'None detected'}; missing `{', '.join(r['missing_function_proofs'])}` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |" for r in almost]
+        def current_context(name):
+            failures=[r for r in controls if r['function']==name]
+            return '; '.join(r['first_failure_stage']+'/'+r['diagnosis']+' in '+r['scope'] for r in failures) if failures else 'Callee has a scoped closure admission; caller remains unmeasured in this execution form'
+        lines += [f"| `{r['function']}` | {', '.join('`'+n+'`' for n in r['members'])} | {len(r['missing_function_proofs'])} | {', '.join(r['requirements']) or 'None detected'}; missing `{', '.join(r['missing_function_proofs'])}` and its caller-context/compiled-link proof | {current_context(r['function'])} |" for r in almost]
     for r in small[:12]:
         lines.append(f"| `{r['function']}` | {', '.join('`'+n+'`' for n in r['members'])} | {len(r['missing_function_proofs'])} | {', '.join(r['requirements']) or 'None detected; compilation/link/entry proof absent'} | {'; '.join(n+': '+historical_status(n, old) for n in r['members'])} |")
     lines += ['', 'Smallest nontrivial closures (two bodies) for compiled-call pilots:', '',
@@ -193,6 +203,8 @@ def main():
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--closure-outcomes', type=Path, default=Path(__file__).with_name('closure-outcomes.json'),
                         help='completed component closure admissions; no native callers/imports')
+    parser.add_argument('--closure-controls', type=Path, default=Path(__file__).with_name('closure-controls.json'),
+                        help='recorded rejected fixture contexts, never function-wide admission verdicts')
     parser.add_argument('--access-census-archive', type=Path,
                         help='recorded source-BTF access/partition diagnostic; supplies no admissions')
     args = parser.parse_args()
@@ -247,7 +259,14 @@ def main():
                      for row in users['fields'])
         access=(f"The source-BTF access census identifies nominal readers, writers and containing layouts: {users['mapped_read_sites']:,}/{users['read_sites']:,} mapped reads, {len(users['layouts']):,} layouts, and {crossing:,} written member declarations with readers outside writer groups. The {users['unresolved_read_sites']:,} unresolved reads and address-only/escape uses prevent a complete migration-user set. No pointer trust, bounds, lifetime, general idiom coverage or admission follows. Raw: `{args.access_census_archive}`; mapping scope is recorded in [PARTITION.md](PARTITION.md) and that archive.")
         (raw/'access-census-input.json').write_text(json.dumps({'archive':str(args.access_census_archive)},indent=2)+'\n')
-    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access)
+    controls=[]
+    if args.closure_controls.exists():
+        supplied=json.loads(args.closure_controls.read_text())
+        if supplied['canonical_cohort']!=manifest['cohort']:
+            raise SystemExit('fixture control source uses another cohort')
+        controls=supplied['results']
+        (raw/'closure-controls.json').write_text(json.dumps(supplied,indent=2)+'\n')
+    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access, controls)
     (raw / 'IDIOMS.md').write_text(markdown)
     if args.publish:
         Path(__file__).with_name('IDIOMS.md').write_text(markdown)

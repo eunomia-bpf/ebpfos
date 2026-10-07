@@ -440,6 +440,56 @@
         "evidence": "results/u-refcount32-closures-20261007.tar.gz:final/",
         "canonical_load_separate": true
       }
+    },
+    {
+      "compiled_source_functions": [
+        "rb_event_length",
+        "rb_iter_head_event"
+      ],
+      "admitted_source_functions": [
+        "rb_event_length",
+        "rb_iter_head_event"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "record_iterator_driver",
+      "verified_program_functions": [
+        "iterator_fixture",
+        "rb_event_length",
+        "rb_iter_head_event",
+        "record_iterator_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Private record iterator with exact BTF layouts, real 96-byte source backing, 64-byte persistent destination, original source checks and three compiler memory barriers; no live producer or independent public export proof.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "rb_iter_head_event"
+      ],
+      "paired_cases_per_function_index": {
+        "0": 1024
+      },
+      "differences": 0,
+      "state_rows": 1024,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-record-iterator-extent-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-record-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "1a01ccd921babbc770bd19b5ef89f995146e67c07f399d58f93601dc5038fc16",
+          "types.h": "84bd67b4e0bf94606201cfbff8204a160b03b074440aa6df44283d9b2a7775d1",
+          "source-closure.tsv": "1dbc95b813ec5b2465d1ca5f66bf4218e0d4f4f64be7068caacc2fe75e622dc8"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
+        "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
+      }
     }
   ]
 }

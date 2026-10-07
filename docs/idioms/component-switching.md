@@ -348,7 +348,7 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Twenty-three source functions now have scoped stock admissions through V’s list/union/
+Twenty-four source functions now have scoped stock admissions through V’s list/union/
 container/bitfield/event/tagged-reader closures and U’s scalar/buffer/HChaCha/counter-write/minmax/refcount32 closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
@@ -490,3 +490,28 @@ host controls and native migration/refusal controls pass; removed Python
 implementations present 0/82. This pilot does not close live-object enumeration,
 layout-user drain, concurrent text publication, registered-effect rebinding,
 rollback or self-handover; the requested switching experiment remains blocked.
+
+## Private record cursor and unchanged switching scope (2026-10-07)
+
+V `3437d229` supplies `rb_iter_head_event` with the original compiled decoder;
+M2 repeats exact-object stock admission on the canonical four-vCPU image and
+reproduces its selected original bitcode, graph and fixture declarations
+byte-for-byte from matching saved IR/raw BTF. The same four source/fixture
+bodies remain in the verified program (1,334 analyzed instructions). Recorded
+separate native/eBPF four-vCPU runs match 1,024 returns and complete forty-word
+post-states. The scoped source headline becomes 24/21,462; the decoder was
+already counted. Raw: `results/m2-record-closure-join-20261007.tar.gz`,
+`results/m2-record-source-replay-20261007.tar.gz`,
+`results/m2-record-canonical-load-20261007.tar.gz`.
+
+This pilot establishes the reader in a real private 96-byte source allocation
+with a persistent 64-byte destination, not live ring-buffer publication or
+reclamation. Its three compiler memory barriers survive compilation; sequential
+differential results do not prove concurrent producer ordering. The smaller
+64-byte source context still fails at a byte-copy range relation, and the
+separate validator still fails at cursor alignment. Those rejected contexts
+are now retained by the generic census report rather than described as
+unmeasured or projected as global function failures. No generally handled
+idiom, live-object migration authority or reader-drain completeness follows.
+Candidate subsystem envelopes still have six scoped admitted members each;
+complete subsystem admissions and concurrent switching proofs remain zero.

@@ -153,9 +153,11 @@ def main():
         if identities[manifest[key]]!=manifest[key+'_sha256']:
             raise ValueError('source evidence does not match canonical '+key)
     source_recheck=None
-    if not source_btf_matches(identities,manifest):
-        if not args.source_btf_recheck:
-            raise ValueError('source evidence does not match canonical vmlinux; saved-BTF projection recheck required')
+    if not source_btf_matches(identities,manifest) and not args.source_btf_recheck:
+        raise ValueError('source evidence does not match canonical vmlinux; saved-BTF projection recheck required')
+    # Honor an explicit replay even when the producer recorded matching raw
+    # BTF. Its selected source bodies still need comparison after ELF drift.
+    if args.source_btf_recheck:
         from source_btf_recheck import recheck
         projection=archived_inputs(args.archive,
             ['commands.json','closure_tool.cpp','closure.bc','types.h','source-closure.tsv'],'summary.json')

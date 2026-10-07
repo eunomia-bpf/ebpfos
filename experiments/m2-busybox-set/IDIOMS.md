@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 23/21,462 configured-image function symbols (0.1072% established; 12 end-state closure admission results supplied).** This is an evidence lower bound, not 21,439 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 24/21,462 configured-image function symbols (0.1118% established; 13 end-state closure admission results supplied).** This is an evidence lower bound, not 21,438 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-reorder-measurement-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-record-closure-join-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -32,9 +32,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5904 |
+| closed_direct_graph_unverified | 5903 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 23 |
+| closed_direct_graph_admitted | 24 |
 
 ## Completed source closure pilots
 
@@ -55,6 +55,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `minmax_running_min`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `minmax_subwin_update`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `rb_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `rb_iter_head_event`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `refcount_dec_if_one`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `refcount_warn_saturate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `reusable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -64,15 +65,23 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 
 Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.
 
+## Rejected fixture contexts
+
+These are current-pin source tests on the separately identified stock-verifier execution image. Count contexts, not additional rejected kernel functions: a different context of the same root may pass. These records neither reduce a confirmed private-context admission nor establish a generally handled idiom. Exact diagnoses and image identities are in [closure-controls.json](closure-controls.json).
+
+| Root | First stage / diagnosis | Checked context / raw failure | Evidence |
+| --- | --- | --- | --- |
+| `rb_validate_buffer` | load/record_cursor_alignment | private 64-byte record tail; cursor alignment unresolved; `misaligned stack access off (0xffffffffffffffc0; 0x7)+0 size 4` | `results/v-record-validation-2d3e88d-20261007.tar.gz` |
+| `rb_iter_head_event` | load/source_copy_bounds | private 64-byte source tail; source/length range relation unresolved; `invalid variable-offset read from stack R0 var_off=(0x0; 0xfffffffffffffff8) off=0 size=1` | `results/v-record-iterator-2d3e88d-20261007.tar.gz` |
+
 ## Smallest closures missing one or two function proofs
 
 Search covers every configured image function, including bodies outside the BusyBox trace. Below are direct closures with one or two unadmitted source bodies. Previously admitted leaves do not establish their admission in an untested caller context; the whole caller closure still needs linking and admission together. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.
 
-| Root | Full closure | Missing function proofs | Own/closure idiom blockers | Legacy first outcomes |
+| Root | Full closure | Missing function proofs | Own/closure idiom blockers | Fixture context / legacy outcome |
 | --- | --- | ---: | --- | --- |
 | `crng_fast_key_erasure` | `chacha_block_generic`, `chacha_permute`, `crng_fast_key_erasure` | 1 | kernel_global_write; missing `crng_fast_key_erasure` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
-| `rb_iter_head_event` | `rb_event_length`, `rb_iter_head_event` | 1 | kernel_field_write, reference_count; missing `rb_iter_head_event` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
-| `rb_validate_buffer` | `rb_event_length`, `rb_validate_buffer` | 1 | loop_no_static_bound, reference_count; missing `rb_validate_buffer` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `rb_validate_buffer` | `rb_event_length`, `rb_validate_buffer` | 1 | loop_no_static_bound, reference_count; missing `rb_validate_buffer` and its caller-context/compiled-link proof | load/record_cursor_alignment in private 64-byte record tail; cursor alignment unresolved |
 | `vrm_stat_account` | `vm_stat_account`, `vrm_stat_account` | 1 | kernel_field_write, per_cpu; missing `vrm_stat_account` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `ring_buffer_discard_commit` | `rb_event_length`, `ring_buffer_discard_commit` | 1 | kernel_field_write, kernel_global_write, list_or_tree, loop_no_static_bound, per_cpu, pointer_traversal_candidate, reference_count, tagged_pointer_candidate; missing `ring_buffer_discard_commit` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `__trace_event_discard_commit` | `__trace_event_discard_commit`, `rb_event_length`, `ring_buffer_discard_commit` | 2 | kernel_field_write, kernel_global_write, list_or_tree, loop_no_static_bound, per_cpu, pointer_traversal_candidate, reference_count, tagged_pointer_candidate; missing `__trace_event_discard_commit, ring_buffer_discard_commit` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |

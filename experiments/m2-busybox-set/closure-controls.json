@@ -1,0 +1,30 @@
+{
+  "canonical_cohort": "20261006-2d3e88d9f",
+  "scope": "Rejected caller contexts; not whole-function or whole-image verdicts. The 96-byte iterator fixture passes.",
+  "results": [
+    {
+      "function": "rb_validate_buffer",
+      "first_failure_stage": "load",
+      "diagnosis": "record_cursor_alignment",
+      "scope": "private 64-byte record tail; cursor alignment unresolved",
+      "detail": "misaligned stack access off (0xffffffffffffffc0; 0x7)+0 size 4",
+      "verifier_statistics": "processed 190 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0",
+      "source_evidence": "results/v-record-validation-2d3e88d-20261007.tar.gz",
+      "execution_image": ".build/kernel-x86_64/arch/x86/boot/bzImage",
+      "execution_image_sha256": "7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b",
+      "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
+    },
+    {
+      "function": "rb_iter_head_event",
+      "first_failure_stage": "load",
+      "diagnosis": "source_copy_bounds",
+      "scope": "private 64-byte source tail; source/length range relation unresolved",
+      "detail": "invalid variable-offset read from stack R0 var_off=(0x0; 0xfffffffffffffff8) off=0 size=1",
+      "verifier_statistics": "processed 934 insns (limit 1000000) max_states_per_insn 3 total_states 26 peak_states 26 mark_read 0",
+      "source_evidence": "results/v-record-iterator-2d3e88d-20261007.tar.gz",
+      "execution_image": ".build/kernel-x86_64/arch/x86/boot/bzImage",
+      "execution_image_sha256": "7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b",
+      "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
+    }
+  ]
+}

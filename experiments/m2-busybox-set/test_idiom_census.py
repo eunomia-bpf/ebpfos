@@ -2,6 +2,7 @@
 """Closure coverage accounting and conservative unresolved dependencies."""
 import importlib.util
 from pathlib import Path
+import tempfile
 import unittest
 from closure_analysis import admitted_closures, analyze, closure, conditional_greedy, dependency_order, configured_small_closures
 
@@ -37,6 +38,25 @@ class ConfiguredDeficits(unittest.TestCase):
 
 
 class Coverage(unittest.TestCase):
+    def test_rejected_context_does_not_erase_an_accepted_context_or_qualify_its_caller(self):
+        nodes=[node('root',['leaf']),node('leaf'),node('caller',['root'])]
+        result={'compiled_source_functions':['root','leaf'],
+                'admitted_source_functions':['root','leaf'],
+                'external_native_dependencies':[],'unresolved_indirect_calls':0}
+        controls=[{'function':name,'first_failure_stage':'load',
+                   'diagnosis':'alignment','scope':'smaller private fixture',
+                   'detail':'misaligned stack access','source_evidence':'recorded.tar.gz'}
+                  for name in ['root','caller']]
+        with tempfile.TemporaryDirectory() as raw:
+            summary,markdown=census.report(
+                {'functions':nodes,'call_graph':nodes,'image_functions':['root','leaf','caller']},
+                {'cohort':'test'},['root','leaf','caller'],[],{},Path(raw),[result],controls=controls)
+        self.assertEqual(summary['confirmed_closure_complete'],2)
+        self.assertEqual(summary['configured_first_structural_barrier'],
+                         {'closed_direct_graph_admitted':2,'closed_direct_graph_unverified':1})
+        self.assertEqual(summary['fixture_first_stages'],{'load':2})
+        self.assertIn('load/alignment in smaller private fixture',markdown)
+
     def test_complete_admission_requires_every_source_body_and_no_native_dependencies(self):
         graph = {r['function']: r for r in [node('root', ['leaf']), node('leaf')]}
         result = {'compiled_source_functions': ['root', 'leaf'],
