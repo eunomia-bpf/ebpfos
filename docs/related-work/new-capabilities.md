@@ -1104,12 +1104,20 @@ a smaller safety unit nor a smaller update closure.
 ([OSDI 1999](https://www.usenix.org/legacy/events/osdi99/full_papers/tamches/tamches_html/tamches.html));
 DTrace provided nonblocking probes with separate tracing storage and drop accounting
 ([USENIX ATC 2004](https://www.usenix.org/legacy/events/usenix04/tech/general/full_papers/cantrill/cantrill.pdf)).
+It also supported speculative tracing: retain intermediate events, then commit or
+discard them when a later return reveals whether the operation was interesting.
+Capturing a failing call's earlier path on demand is therefore established
+([USENIX ATC 2004, §8](https://www.usenix.org/legacy/events/usenix04/tech/general/full_papers/cantrill/cantrill.pdf)).
 Linux tracepoints already toggle runtime probes and use static keys/jump labels to
 avoid conditional branches when testing whether a probe is enabled
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/tracepoints.html)).
 Kprobes already supports observations within function bodies, not just existing hooks;
 it rejects blacklisted locations and does not find every inlined instance
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/kprobes.html)).
+Linux function-graph tracing already reports entry/return duration and optionally
+return values, with controls for counting scheduled-out time and nested-call time.
+Its documentation distinguishes buffer loss from graph-stack-depth overruns
+([Linux 6.12 ftrace guide](https://docs.kernel.org/6.12/trace/ftrace.html)).
 DataCollider sampled kernel accesses using code/data breakpoints and value-change
 checks ([OSDI 2010](https://www.usenix.org/events/osdi10/tech/full_papers/Erickson.pdf)).
 Split Kernel selected hardened functions per process
@@ -1147,6 +1155,18 @@ ThreadSanitizer access instrumentation could miss a race involving an unchecked 
 Diagnostic metadata can outlive diagnostic code. Preserve bookkeeping across view changes,
 descriptor transfer, creator exit and asynchronous access until tracked objects drain;
 selected task entries alone do not cover these accessors.
+Observation needs its own consistency contract. Preserve the code/layout identity
+needed to decode records after replacement and address reuse; keep that decoding
+information until outstanding records drain. State the pairing rule when activation
+starts inside an existing call or a sleeping call resumes under a new implementation:
+an observed suffix is not a complete old/new invocation history. For durations,
+separate elapsed, scheduled-out and nested-call time. Linux ftrace's default local
+clock can be unsynchronized across CPUs, whereas its global clock trades some speed
+for synchronization
+([Linux 6.12 ftrace clock/options guide](https://docs.kernel.org/6.12/trace/ftrace.html)).
+Clock order alone does not establish causality or a consistent multi-field snapshot.
+Record pipe invariants at a source-defined consistent point, or label observations
+as intermediate states; an admitted load can still observe a legitimate partial update.
 
 **Benefit.** Observe behavior without restart. Historical repeated-hit kprobe samples
 report **0.99 µs unoptimized/0.06 µs optimized** on a 2.33 GHz Xeon E5410/x86-64;
@@ -1171,6 +1191,10 @@ cost **0.338→0.349 µs**, on Linux 4.19 in one-vCPU/4 GB KVM guests hosted by
 dual 2.4 GHz Xeon Gold 6148/384 GB. Selectivity and access pattern dominate cost;
 fuzzing throughput does not predict application overhead
 ([USENIX Security 2023, §5, Table 7](https://www.usenix.org/system/files/usenixsecurity23-cho.pdf)).
+That open/close case costs about **950×** baseline; the paper attributes it to many
+memset-like accesses causing repeated page faults. Measure enabled
+cost by actual access/event pattern, rather than extrapolating from its cheap `write`
+case ([USENIX Security 2023, §5.2](https://www.usenix.org/system/files/usenixsecurity23-cho.pdf)).
 These costs predict no eBPFOS gain.
 
 **Demonstration.** Switch admitted pipes to branch/occupancy recording, including all
@@ -1191,6 +1215,16 @@ mutants rejected before execution are admission evidence, not runtime detections
 Switch task views and transfer tracked descriptors to a plain caller; remove checks
 while objects remain live, retain required bookkeeping, and measure its residual cost
 through last release. Do not report sampling savings as full diagnostic coverage.
+Start recording while a pipe call is blocked, replace/resume it, and disable recording
+before another call returns. Decode retained records after old-code retirement and
+object-address reuse; distinguish complete pairs, partial histories and lost records.
+Use an admitted error-return path to compare unconditional recording with retaining
+only failing-call histories, including temporary-buffer/drop costs; conditional retention
+is a DTrace precedent, not a new capability. Wake a blocked reader on another CPU
+and report both elapsed latency and the chosen execution-time accounting. Compare
+observations at invariant boundaries with deliberately intermediate observations,
+without calling legitimate transient state corruption. A correct byte-stream result
+does not by itself validate the trace decoder, pairing or duration calculation.
 
 ## 9. Profile-guided re-optimization while code runs
 
