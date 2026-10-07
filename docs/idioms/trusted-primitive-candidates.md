@@ -583,6 +583,42 @@ barriers, and the shared-object identity for atomic RMW. These are the
 coarsest entries in the table and the ones every other section inherits, since
 RCU read-side sections, per-CPU references and refcounts all rest on them.
 
+## Lock acquisition and release
+
+### Invariant
+
+3,163 census `lock_acquire` sites across 258 cohort roots and 2,400
+`lock_release` sites across 274 roots. The lowering itself is
+[locking.md](locking.md) (a compiled closure with stock guard state); what the
+census sees are the shapes it must cover, none of which states the property a
+caller needs:
+
+* **Spinlock word.** the `spin_lock`/`spin_lock_irq` inlines that call
+  `raw_spin_lock`/`raw_spin_lock_irq` (`include/linux/spinlock.h:342-372`,
+  130 + 27 inlined sites), qspinlock slowpath (`kernel/locking/qspinlock.c`,
+  60 sites; top root `queued_spin_lock_slowpath` 327) and `bit_spin_lock`
+  (`include/linux/bit_spinlock.h`).
+* **Sleeping locks.** `mutex_lock` (`kernel/locking/mutex.c:319`, 44 sites),
+  rwsem readers/writers (`kernel/locking/rwsem.c`, 85 sites; roots
+  `ldsem_down_read` 254, `down_read_killable` 133, `down_read` 129,
+  `down_write_killable` 79, `down_write` 75).
+* **Atomic-CAS loops used as locks** (`arch/x86/include/asm/atomic.h:107`, 50
+  sites) — counted here and in the unbounded-loop section below.
+
+The invariant the acquire instruction does not carry: the lock covers an
+object whose extent outlives the region, the acquisition is matched by a
+release (or `trylock`/killable failure path) on **every** path, and for the
+sleeping forms the acquiring context is sleepable. The mode (shared vs
+exclusive, interrupt-saving vs not) is part of the guard, not of the word.
+
+### Smallest contract
+
+A per-acquisition guard token naming `(lock object, mode)`, produced by the
+acquire and consumed exactly once by the matching release, with the extent and
+sleepability obligations attached to the guard rather than to the lock word.
+IRQ-saving modes reuse the interrupt-state depth token of the next section;
+their residue is that depth, not the lock.
+
 ## Interrupt state (IRQ flags)
 
 ### Invariant
@@ -865,6 +901,7 @@ they need a distinct primitive.
 | Tagged/encoded pointers | `encode_page`, `folio_test_anon` | alignment frees the flag bits | `mm_types.h:257` 3, `:262` 3 |
 | Interrupt state | `local_irq_save/restore`, `_raw_spin_lock_irq` | EFLAGS.IF depth; nested save/restore dominance | 206 irqflags sites; 206 lock_interrupt_state |
 | Preemption, barriers, atomics | `preempt_disable`, `smp_mb`, locked RMW, `test_bit` | per-CPU count; cross-CPU ordering | `__preempt_count` 433 writes |
+| Lock acquisition/release | `spin_lock`, `mutex_lock`, `down_read/write`, `bit_spin_lock` | guarded object outlives the region; release on every path; sleepable context for sleeping modes | 3,163 acquire / 2,400 release sites |
 | Sequenced global state | `read_seqcount_begin/retry`, `mount_lock`, `or_softirq_pending`, `set_irq_regs` | published sequence + retry; per-CPU bitmask under local IRQ-off | `mount_lock` 3 roots; `timekeeper_data` 41 writes |
 | Lazy TLB / FPU ownership | `kthread_use_mm`, `fpregs_activate`, `fpregs_state_valid` | per-CPU owner word paired with a task field; switch path is sole writer | 7 cohort writes to `fpu_fpregs_owner_ctx` |
 | Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | compiled: target set of `T.f` from stores + effect ledger; single member → direct call | 211 sites in 138 roots; lane SC 374 keys / 602 sites |
