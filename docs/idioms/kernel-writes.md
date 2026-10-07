@@ -174,6 +174,41 @@ L1 adds no operation for this private RAM subset. Shared global authority,
 run-queue construction/lifetime and scheduler locking are still unproven.
 [Result and reproduction](../../experiments/u-imports/LOAD-TICK-CLOSURES.md).
 
+### Folding and exporting the same private instance: pilot design
+
+Link the original `calc_load_fold_active` and `get_avenrun` exports with the
+tick/timer/average closure. Folding changes the exact `rq.calc_load_active`
+leaf and returns its numeric delta; it grants no reference or lock. The load
+export writes three eight-byte caller-owned buffer elements, whose complete
+extent, alignment and lifetime must be proved by the compiled caller.
+Retain its original offset addition and shift. The fixture supplies every
+defined shift count (0–63); it does not add a source guard or admit undefined
+shift inputs. The globals remain the same compiled objects used by the
+source producers and consumers.
+
+The fixture calls folding twice with opposite adjustments, then the
+tick/timer/average exports in both orders, and obtains the exported load array
+through `get_avenrun`. Include the original `calc_load_n` export as the
+numeric consumer: its power/rounding loop stays compiled, with zero, small
+and single-high-bit repetition counts. Compare full output words, counter returns, all global
+state, all queue leaves, unrelated queue bytes and guards with the separate
+native oracle. This extends a private construction/consumer test; it does
+not construct a scheduler-owned run queue or prove shared-object authority.
+No new L1 operation or broad rollout is proposed.
+
+All six original bodies pass fresh canonical stock admission in one caller
+context (21,572 analyzed instructions, seven loaded BTF/JIT functions).
+Separate four-vCPU native/BPF guests match 1,024 paired cases, zero
+differences. The tests cover every defined shift count, both folding branch
+outcomes, and zero through 32 original power-loop iterations. The array's
+complete 24 bytes and its guards are observed alongside the queue/global
+state. `calc_load_fold_active`, `get_avenrun` and `calc_load_n` add three
+distinct source proofs; the other bodies are repeated controls. None of the
+three new bodies occurs in the historical BusyBox trace; all have matching
+configured-image function symbols. This is not a general constructor,
+arbitrary entry-context or whole scheduler proof.
+[Result and reproduction](../../experiments/u-imports/LOAD-EXPORT-CLOSURES.md).
+
 ### Private pointer clearing
 
 Clearing a field is a write of NULL, not a release of the object previously

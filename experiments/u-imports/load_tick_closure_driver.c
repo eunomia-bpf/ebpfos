@@ -21,11 +21,26 @@ extern atomic_long_t calc_load_tasks;
 extern void do_timer(unsigned long);
 extern void calc_global_load(void);
 extern void calc_global_load_tick(struct rq *);
+#ifdef WRITE_LOAD_EXPORT_DRIVER
+extern long calc_load_fold_active(struct rq *,long);
+extern void get_avenrun(unsigned long *,unsigned long,int);
+extern unsigned long calc_load_n(unsigned long,unsigned long,unsigned long,unsigned int);
+#endif
 struct request { unsigned int function,seed; };
-struct answer { int result; unsigned int untouched; unsigned long values[16]; };
+enum { answer_words=
+#ifdef WRITE_LOAD_EXPORT_DRIVER
+24
+#else
+16
+#endif
+};
+struct answer { int result; unsigned int untouched; unsigned long values[answer_words]; };
 struct answer closure_answer SEC(".bss.answer");
 static struct { unsigned long before[8]; struct rq queue; unsigned long after[8]; } storage;
 typedef unsigned long source_word __attribute__((__may_alias__));
+#ifdef WRITE_LOAD_EXPORT_DRIVER
+static struct { unsigned long before[4],values[3],after[4]; } exported;
+#endif
 
 SEC("syscall") int write_closure_driver(const struct request *request)
 {
@@ -53,6 +68,11 @@ SEC("syscall") int write_closure_driver(const struct request *request)
   storage.queue.calc_load_update=now+lag;
   unsigned long initial_active=storage.queue.calc_load_active;
   unsigned long initial_tasks=calc_load_tasks.counter;
+#ifdef WRITE_LOAD_EXPORT_DRIVER
+  long adjust=(long)((seed>>4)&15)-8;
+  closure_answer.values[19]=calc_load_fold_active(&storage.queue,adjust);
+  closure_answer.values[20]=calc_load_fold_active(&storage.queue,-adjust);
+#endif
   calc_global_load_tick(&storage.queue);
   closure_answer.values[6]=storage.queue.calc_load_active;
   closure_answer.values[7]=calc_load_tasks.counter;
@@ -73,11 +93,27 @@ SEC("syscall") int write_closure_driver(const struct request *request)
   closure_answer.values[13]=initial_active;
   closure_answer.values[14]=initial_tasks;
   closure_answer.values[15]=guard;
+#ifdef WRITE_LOAD_EXPORT_DRIVER
+  unsigned int repetitions=(seed&128)?1U<<(seed&31):seed>>4;
+  unsigned long offset=(seed&256)?~0UL:(seed&127)*2048UL;
+  for (unsigned int i=0;i<4;++i) exported.before[i]=exported.after[i]=guard;
+  for (unsigned int i=0;i<3;++i) exported.values[i]=guard;
+  get_avenrun(exported.values,offset,seed&63);
+  for (unsigned int i=0;i<3;++i) closure_answer.values[16+i]=exported.values[i];
+  unsigned long active=(long)calc_load_tasks.counter>0?calc_load_tasks.counter*2048UL:0;
+  closure_answer.values[21]=calc_load_n(avenrun[0],1884UL,active,repetitions);
+  closure_answer.values[22]=repetitions;
+  closure_answer.values[23]=offset;
+#endif
   closure_answer.result=0;
   closure_answer.untouched=jiffies_64!=now+ticks || storage.queue.nr_running!=(seed&15) ||
       storage.queue.nr_uninterruptible!=(unsigned long)((long)((seed>>4)&15)-8);
   for (unsigned int i=0;i<8;++i)
     if (storage.before[i]!=guard || storage.after[i]!=guard) closure_answer.untouched=1;
+#ifdef WRITE_LOAD_EXPORT_DRIVER
+  for (unsigned int i=0;i<4;++i)
+    if (exported.before[i]!=guard || exported.after[i]!=guard) closure_answer.untouched=1;
+#endif
   /* Check every other byte, including padding and all untouched pointer cells. */
 #pragma clang loop unroll(disable)
   for (unsigned int i=0;i<sizeof(storage.queue)/sizeof(source_word);++i) {
@@ -101,7 +137,7 @@ int main(void)
       struct request request={function,seed};
       if (write_closure_driver(&request)) return 1;
       printf("CASE %u %u %d %u",function,seed,closure_answer.result,closure_answer.untouched);
-      for (unsigned int i=0;i<16;++i) printf(" %lu",closure_answer.values[i]);
+      for (unsigned int i=0;i<answer_words;++i) printf(" %lu",closure_answer.values[i]);
       puts("");
     }
   return 0;
