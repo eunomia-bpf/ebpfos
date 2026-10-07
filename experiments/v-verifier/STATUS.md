@@ -1,5 +1,46 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: VMA flag unions and callable identities (2026-10-07)
+
+The complete `vma_wants_writenotify` / `vma_needs_dirty_tracking` closure,
+including original `vma_fs_can_writeback`, now passes: **three new source
+functions admitted/running, 4,096 paired returns and forty-word post-states,
+zero differences**. Both execution guests use four vCPUs; the exact object
+also passes canonical stock admission with all six BTF bodies retained.
+The source/body/execution join succeeds. [Report](TYPE-CLOSURE-VMA-NOTIFY.md).
+
+A generic C++ MC repair retains the private-address fact across its own
+emitted volatile load/stores. Consecutive source private bit updates now
+lower without manufacturing a pointer kind or weakening capture checks for
+real escapes. The host suite passes 24,192 word-array comparisons; seven
+shared/escape/alignment/LOCK/original-volatile controls remain rejected.
+Source storage definitions are retained by LLVM extraction instead of being
+misreported as external declarations. No generator, native import or rollout
+is introduced.
+
+The fixture constructs whole VMA/ops objects, the actual flag union and a
+real compiled callback identity. It separately invokes that export; Linux
+source only tests its presence. The file is readonly with NULL mapping:
+this does not prove inode writeback, indirect faults, concurrent MM lifetime
+or independent public exports.
+
+| Type idiom | Design written | Admitted source functions | Running |
+| --- | --- | ---: | ---: |
+| Lists/container/record | Yes | 5 | 5 |
+| Per-CPU | Yes | 0 | 0 |
+| RCU | Yes | 0 | 0 |
+| User copies | Yes | 0 | 0 |
+| Tagged pointers | Yes | 2 | 2 |
+| Unions/bitfields; flag/callable predicates | Yes | 8 | 8 |
+
+**End counts: 15 distinct V configured-image accepted/running functions,
+eight BusyBox-traced functions, 27,456 paired cases. New selected closure
+classes (a)/(b)/(c): 0/0/0.** Previous tree classes remain 0/2/0; no full
+cohort recount or all-eBPF boot is claimed. Compressed source/execution,
+canonical admission, host regressions and failed build controls are cited
+in the report.
+
+
 ## End state: postorder tree contracts (2026-10-07)
 
 Two complete original-source tree closures compile but remain **0 admitted /

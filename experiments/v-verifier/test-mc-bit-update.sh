@@ -13,7 +13,7 @@ clang-18 -O2 -c "$build/lowered.bc" -o "$build/lowered.o"
 clang-18 -O2 -DDRIVER experiments/v-verifier/test_mc_bit_update.c \
   "$build/original.o" "$build/lowered.o" -o "$build/test-mc-bit-update"
 "$build/test-mc-bit-update"
-for mode in SHARED ESCAPED UNALIGNED LOCKED; do
+for mode in SHARED ESCAPED UNALIGNED LOCKED CHAIN_ESCAPE CHAIN_CALL ORIGINAL_VOLATILE; do
   clang-18 -O2 -DCASE_$mode -emit-llvm -c \
     experiments/v-verifier/test_mc_bit_update_reject.c -o "$build/reject-$mode.bc"
   if opt-18 -load-pass-plugin "$build/closure_asm.so" -passes=v-closure-asm,verify \

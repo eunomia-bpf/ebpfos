@@ -2,11 +2,42 @@
 #pragma once
 #include "llvm/ADT/STLExtras.h"
 #include "llvm/Analysis/CaptureTracking.h"
+#include "llvm/Analysis/CFG.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/Dominators.h"
 // Include after asm_lifter.h. Non-LOCK x86 bit-string updates, decoded by MC.
 namespace asm_lifter {
-static bool liftMemoryBitUpdate(CallBase *call, InlineAsm *assembly) {
+// Volatile address operands conservatively count as capture in LLVM. The
+// loads/stores emitted for an already-proved private update do not publish
+// that address. Retain precisely those facts for later updates in this pass;
+// original volatile accesses and actual escapes remain conservative.
+class BitUpdateCapture final : public CaptureTracker {
+  const Instruction *before;
+  const DominatorTree &dominators;
+  const SmallPtrSetImpl<const Instruction *> &generated;
+public:
+  bool escaped = false;
+  BitUpdateCapture(const Instruction *before, const DominatorTree &dominators,
+                   const SmallPtrSetImpl<const Instruction *> &generated)
+      : before(before), dominators(dominators), generated(generated) {}
+  void tooManyUses() override { escaped = true; }
+  bool captured(const Use *use) override {
+    auto *instruction = cast<Instruction>(use->getUser());
+    if (instruction == before ||
+        !isPotentiallyReachable(instruction, before, nullptr, &dominators))
+      return false;
+    if (generated.contains(instruction)) {
+      if (isa<LoadInst>(instruction) &&
+          use->getOperandNo() == LoadInst::getPointerOperandIndex()) return false;
+      if (isa<StoreInst>(instruction) &&
+          use->getOperandNo() == StoreInst::getPointerOperandIndex()) return false;
+    }
+    escaped = true;
+    return true;
+  }
+};
+static bool liftMemoryBitUpdate(CallBase *call, InlineAsm *assembly,
+    SmallPtrSetImpl<const Instruction *> *generated = nullptr) {
   if (!isa<CallInst>(call) || !call->getType()->isVoidTy() ||
       !assembly->hasSideEffects() || call->arg_size() != 2) return false;
   Value *memory = call->getArgOperand(0), *index = call->getArgOperand(1);
@@ -73,8 +104,12 @@ static bool liftMemoryBitUpdate(CallBase *call, InlineAsm *assembly) {
   if (!allocation || getKnownAlignment(memory, layout, call).value() < bits / 8)
     return false;
   DominatorTree dominators(*call->getFunction());
-  if (PointerMayBeCapturedBefore(allocation, true, true, call, &dominators))
-    return false;
+  if (generated) {
+    BitUpdateCapture tracker(call, dominators, *generated);
+    PointerMayBeCaptured(allocation, &tracker);
+    if (tracker.escaped) return false;
+  } else if (PointerMayBeCapturedBefore(allocation, true, true, call, &dominators))
+      return false;
   IRBuilder<> builder(call);
   // An LLVM memory-clobber barrier retains source compiler ordering, while
   // generating no hardware opcode. The decoded instruction's accesses are
@@ -94,6 +129,7 @@ static bool liftMemoryBitUpdate(CallBase *call, InlineAsm *assembly) {
       ? builder.CreateAnd(old, builder.CreateNot(mask)) : builder.CreateXor(old, mask);
   auto *store = builder.CreateStore(updated, address, true);
   store->setAlignment(Align(bits / 8));
+  if (generated) { generated->insert(old); generated->insert(store); }
   builder.CreateCall(barrier);
   call->eraseFromParent();
   return true;

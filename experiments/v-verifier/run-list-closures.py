@@ -68,7 +68,9 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify"), default="lists")
+    parser.add_argument("--source-global", action="append", default=[],
+                        help="Retain a source storage definition in LLVM extraction")
     parser.add_argument("--btf", type=Path,
                         help="Source BTF input; default is canonical/vmlinux")
     parser.add_argument("--retain-members", action="store_true",
@@ -113,6 +115,9 @@ def main():
     elif args.fixture in ("tree-first", "tree-next"):
         roots = ["rb_next_postorder" if args.fixture == "tree-next" else "rb_first_postorder"]
         driver, entry, cases = "tree_closure_driver.c", "tree_closure_driver", [256, 0]
+    elif args.fixture == "vma-notify":
+        roots = ["vma_wants_writenotify", "vma_needs_dirty_tracking"]
+        driver, entry, cases = "vma_notify_driver.c", "vma_notify_driver", [2048, 2048]
     else:
         roots = ["folio_anon_vma", "folio_mapping"]
         driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
@@ -130,6 +135,8 @@ def main():
         types = ["buffer_data_page", "buffer_page", "ring_buffer_iter", "ring_buffer_event"]
     elif args.fixture in ("tree-first", "tree-next"):
         types = ["rb_root", "rb_node"]
+    elif args.fixture == "vma-notify":
+        types = ["vm_area_struct", "vm_operations_struct", "file", "address_space"]
     else:
         types = ["vm_area_struct", "vma_merge_struct", "anon_vma", "file"]
 
@@ -167,6 +174,7 @@ def main():
     # Source instructions, including the btsq inside the selected body, remain.
     command("extract-source", ["llvm-extract-18", "--recursive",
         *("--func=" + name for name in roots),
+        *("--glob=" + name for name in args.source_global),
         canonical / "linked-ir.bc", "-o", build / "extracted.bc"])
     command("closure-and-types", [build / "closure-tool", "--input",
         build / "extracted.bc", *(value for name in roots for value in ("--root", name)),
@@ -279,7 +287,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next"):
+        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -350,7 +358,7 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next"),
+                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify"),
                                         "unsigned32" if args.fixture in ("events", "tagged") else "boolean")
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

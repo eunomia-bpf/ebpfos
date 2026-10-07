@@ -348,6 +348,83 @@
       ],
       "source_backing_bytes": 96,
       "destination_backing_bytes": 64
+    },
+    {
+      "compiled_source_functions": [
+        "vma_fs_can_writeback",
+        "vma_needs_dirty_tracking",
+        "vma_wants_writenotify"
+      ],
+      "admitted_source_functions": [
+        "vma_fs_can_writeback",
+        "vma_needs_dirty_tracking",
+        "vma_wants_writenotify"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "vma_notify_driver",
+      "verified_program_functions": [
+        "fixture_fault",
+        "vma_fixture",
+        "vma_fs_can_writeback",
+        "vma_needs_dirty_tracking",
+        "vma_notify_driver",
+        "vma_wants_writenotify"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Private whole VMA/ops inputs, real compiled callback identities, source flag union and original storage; file absent or readonly with NULL mapping. No inode writeback, callback invocation by Linux source, concurrency, public extent/lifetime or general pointer-union proof.",
+      "paired_cases": 4096,
+      "tested_source_functions": [
+        "vma_wants_writenotify",
+        "vma_needs_dirty_tracking"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 2048,
+        "1": 2048
+      },
+      "state_rows": 4096,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-vma-notify-typed-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "running_source_functions": [
+        "vma_fs_can_writeback",
+        "vma_needs_dirty_tracking",
+        "vma_wants_writenotify"
+      ],
+      "report": "experiments/v-verifier/TYPE-CLOSURE-VMA-NOTIFY.md",
+      "vcpus": 4,
+      "native_oracle": "Original x86 Linux source closure, identical source-layout fixtures and source storage definitions, statically linked and run in a separate four-vCPU KVM guest.",
+      "caller_context_restrictions": "Private whole VMA/ops inputs, real compiled callback identities, source flag union and original storage; file absent or readonly with NULL mapping. No inode writeback, callback invocation by Linux source, concurrency, public extent/lifetime or general pointer-union proof.",
+      "configured_image_members": true,
+      "busybox_traced_functions": [
+        "vma_wants_writenotify"
+      ],
+      "busybox_traced_admission_gain": 1,
+      "new_configured_image_functions": [
+        "vma_fs_can_writeback",
+        "vma_needs_dirty_tracking",
+        "vma_wants_writenotify"
+      ],
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "source_storage_definitions": [
+        "protection_map",
+        "__supported_pte_mask",
+        "noop_backing_dev_info"
+      ],
+      "source_callbacks_invoked": false,
+      "callback_identity_export": "fixture_fault",
+      "positive_cases_per_tested_root": 256
     }
   ],
   "pending_identity_joins": [],

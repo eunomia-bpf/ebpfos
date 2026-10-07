@@ -13,9 +13,10 @@ struct ClosureAsm : PassInfoMixin<ClosureAsm> {
       for (Instruction &instruction : instructions(function))
         if (auto *call = dyn_cast<CallBase>(&instruction))
           if (call->isInlineAsm()) sites.push_back(call);
+    SmallPtrSet<const Instruction *, 16> privateAccesses;
     for (CallBase *call : sites) {
       auto *assembly = cast<InlineAsm>(call->getCalledOperand());
-      if (!asm_lifter::liftMemoryBitUpdate(call, assembly) &&
+      if (!asm_lifter::liftMemoryBitUpdate(call, assembly, &privateAccesses) &&
           !asm_lifter::lift(call, assembly))
         report_fatal_error("unsupported closure instruction; original asm retained");
     }

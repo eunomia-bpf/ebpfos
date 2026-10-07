@@ -83,3 +83,52 @@ contract, and these tests do not prove live ring-buffer publication. The
 also preserves `vmap_area`'s active integer aggregate union through reads
 and writes, with full-width state comparison; it does not decode its pointer
 alternative.
+
+## Flag unions and compiled callable identities
+
+A complete compiled caller can construct the flag-array alternative of a
+VMA's union. Its legacy `vm_flags` view reads the same eight bytes; preserve
+all neighboring bits and the original protection-table lookup. A source
+function's temporary flag mask is a separate private object, not a write
+into that VMA. Non-LOCK x86 BTS/BTR/BTC on aligned unescaped private stack
+storage can become explicit BPF load/bit-operation/store sequences with the
+source compiler barriers. Signed bit-string indices retain their word offset
+and bit position. LOCKed or shared updates need different synchronization
+contracts and are excluded.
+
+The C++ lifter must retain its private-address fact across consecutive
+updates. LLVM conservatively calls a volatile memory-address use capture.
+The pilot therefore tracks only load/store instructions it just emitted for
+already-proved private updates; their address operands do not publish the
+pointer. It excludes those uses in the next capture query while leaving
+volatility and barriers intact in emitted IR. Source volatile accesses,
+pointer publication, unknown calls, unaligned storage and LOCK prefixes
+remain conservative. It trusts no metadata label and changes no verifier
+rule or budget. This corrects the observed second-update failure, not a
+whole-kernel privacy or synchronization analysis.
+
+An ops-field presence test uses an actual compiled export with the declared
+function-pointer prototype. Its private stack store/load retains the stock
+function-pointer kind through the source calls. A nonzero scalar is not a
+replacement function identity. This representation needs no L1 cast or native
+registration. Presence alone proves neither calling through the ops table nor
+publication/rebinding or old-code lifetime.
+
+The [VMA closure pilot](../../experiments/v-verifier/TYPE-CLOSURE-VMA-NOTIFY.md)
+admits and runs `vma_wants_writenotify`, `vma_needs_dirty_tracking` and their
+complete shared `vma_fs_can_writeback` body, with all six program bodies
+retained in BTF. Two separate four-vCPU execution guests compare **4,096
+returns and forty-word states, zero differences**; exact-object canonical
+stock admission and source/body/execution join succeed. The driver supplies
+whole 192-byte VMAs and 112-byte ops objects, NULL or an actual readonly file,
+and NULL/empty/page-callback/pfn-callback profiles. Its compiled callback is
+also directly exercised; the source predicates only inspect its identity.
+Original source globals and all source algorithms remain compiled.
+
+The readonly file's mapping is NULL. Inode/superblock/backing-device graphs,
+filesystem dirty-page behavior, real fault callback invocation, concurrent
+MM lifetime, inactive pointer-union alternatives and standalone public
+exports remain unproven. This adds three configured-image source functions
+and one BusyBox-traced function; it does not mark union idioms generally
+handled. There are now eight distinct V union/bitfield source functions
+admitted/running in their recorded caller contexts.
