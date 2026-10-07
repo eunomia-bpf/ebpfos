@@ -196,6 +196,13 @@ requires stock admission and supported migration of changed representations and 
 Linux livepatch adds shadow state while retaining parent layouts, and blocking frames
 can prevent transition indefinitely ([Linux 6.12, 2024: shadows](https://docs.kernel.org/6.12/livepatch/shadow-vars.html),
 [consistency](https://docs.kernel.org/6.12/livepatch/livepatch.html)).
+Its pre-patch callbacks can reject an unsafe request; paired cleanup depends on
+completed patch stages. An object whose pre-patch callback fails receives no later
+patch/unpatch callback, while another successfully prepared object can receive
+post-unpatch cleanup if the transition never starts
+([Linux 6.12 callback contract](https://docs.kernel.org/6.12/livepatch/callbacks.html)).
+Failure refusal and staged cleanup are established mechanisms; they do not by
+themselves establish atomic restoration of arbitrary changed subsystem state.
 LUO preserves selected resources across kexec through explicit handlers; KHO uses
 versioned serialization contracts, not automatic arbitrary-object migration
 ([Linux documentation, accessed 2026: LUO](https://docs.kernel.org/core-api/liveupdate.html),
@@ -268,6 +275,18 @@ user pointers/saved registers
 ([ASPLOS 2024, §§2.2, 4.4](https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/202404asplos-cornucopia-reloaded.pdf)).
 eBPFOS likewise needs complete escaped-alias and storage-reuse reasoning; frame
 drain alone does not retire data references.
+Specify failure atomicity across the complete update set. The current migration
+argument checks reverse representability before any target write, but covers one
+disjoint, unpublished destination under stable-source premises
+([migration values](../idioms/migration-values.md#integer-widening-and-reverse-representability)).
+A later object's failure must not expose earlier conversions or leave foreign
+registrations bound to discarded storage. Keep prepared destinations unpublished
+and old state valid, or justify restoration of each actual mutation and acquisition;
+a successful object-local check supplies neither cross-object publication atomicity
+nor an infallible cleanup path. Restore the quiescent old state after drain, preserving
+old work completed during close/drain and queued arrivals, rather than an earlier
+snapshot. If an effect cannot be undone or handed off, reject that update before
+performing it; §3's acquisition/release census alone does not establish this property.
 The proposed pipe revision replaces `wait` with `rd_wait`/`wr_wait`, uses exclusive
 reader/writer waits, and changes pipe, splice and coredump accessors; poll registration
 selects queues by file mode ([Linux patch, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
@@ -319,6 +338,10 @@ over tested sizes, using 10,000 repeated operations on a 12-core 1.3 GHz Opteron
 Update time grew approximately linearly with state bytes, dominated by transfer/checking
 ([ASPLOS 2013, §§6–6.4, Table 2/Figure 7](https://download.vusec.net/papers/asplos-2013.pdf)).
 These workloads predict no eBPFOS latency or slab cost.
+Report failed-attempt preparation, cleanup latency, retained storage and subsequent
+old-version progress as well as successful pauses. Linux's callback contract gives
+no numeric bound on compensation or state restoration; fast failure detection alone
+does not establish fast service recovery.
 BullFrog's PostgreSQL 11/TPC-C table split migrated **1.5 million customer records**:
 the eager comparator blocked affected requests for **about 80 s**, while lazy migration
 maintained throughput at **450 transactions/s** using spare capacity. At the maximum
@@ -355,6 +378,17 @@ be transferred, exercise pre-commit cancellation and verify subsequent old-versi
 progress without duplicated bytes, missing wakeups or changed errors. Report request
 to boundary/drain time separately from migration/publication pause and reclamation;
 stalled/cancelled attempts belong in the result, rather than only successful switches.
+Prepare multiple populated pipes and their retained observers, then fail a late
+allocation or registration preparation after an earlier destination is initialized.
+Before reopening entries, verify that no candidate accessor/foreign queue link became
+visible and that cleanup preserved each object's current old bytes, references and
+owed notifications. Separately let old segments finish during close/drain and deliver
+queued input while entries are closed; both must survive abort after preparation.
+Resume ordinary calls through the old graph, then retry successfully. Report the
+failure stage and cleanup work.
+Keep a migration-generator diagnostic with a later unrepresentable reverse field
+separate from this actual-revision experiment: object-local guard ordering is not
+evidence of the runtime's domain-wide abort behavior.
 Abort partway through migration, verify restored aliases/layouts, then reverse-update
 after committed new work. Exercise admitted signals, final-reader close and epoll
 relocation, including [§6's persistent foreign observers](#6-different-subsystem-versions-and-private-layouts-per-process-or-tenant);
@@ -2352,20 +2386,22 @@ failed candidates and retirement over the same interval. This is a measurement
 criterion, not a predicted speedup: nonpositive savings cannot amortize preparation.
 Latency, pause, memory and other-application costs remain separate outcomes.
 
-The committed [M2 census at `84b724b3`](../../experiments/m2-busybox-set/STATUS.md)
-records **92/21,462 configured-image functions (0.4287%)** admitted in private-fixture caller
+The committed [M2 census at `9249147d`](../../experiments/m2-busybox-set/STATUS.md)
+records **98/21,462 configured-image functions (0.4566%)** admitted in private-fixture caller
 contexts, **zero complete subsystems/KVM switches**, and untested all-eBPF BusyBox boot.
-The latest root is original `memcpy_orig`, with repeated fill in private copy/fill
-storage having actual 256-byte-aligned allocations. Canonical stock admission
-succeeded, but its execution attempt returned **`-524` before case 0**. The same
-object then matched **1,024 pairs** using a separately
-identified BPF test guest and the canonical native oracle
-([copy review](../../experiments/m2-busybox-set/COPY-REVIEW.md)).
-Admission and execution therefore have distinct guest scope; this is neither
-canonical-guest execution success nor an all-eBPF-kernel result.
-The preceding four roots are `__kfifo_init`, `__kfifo_in`, `__kfifo_out` and
-`__kfifo_out_peek` in a private borrowed-buffer closure. These are generic FIFO-buffer
-operations, not the complete pipe/FIFO filesystem or its waiter-migration protocol.
+The latest six roots are original `__kfifo_in_r`, `__kfifo_out_r`,
+`__kfifo_out_peek_r`, `__kfifo_len_r`, `__kfifo_skip_r` and their shared
+`kfifo_out_copy_r`, with the repeated source constructor in a private record-FIFO
+closure. A distinct tighter byte-FIFO context repeats previously admitted roots.
+Both exact objects passed fresh canonical stock admission; each selection matched
+**1,024 pairs** in separately recorded native/BPF guests
+([record-FIFO review](../../experiments/m2-busybox-set/FIFO-RECORD-REVIEW.md)).
+Admission and execution have distinct guest scope; no new canonical differential
+execution is claimed. Tests include zero-length records, truncated consuming reads,
+peek/skip and wrapped copies, but cover finite nonaliasing borrowed backing and
+source-created descriptors. They establish neither general allocation/ownership nor
+storage lifetime, concurrency or switching. These are generic FIFO-buffer operations,
+not the complete pipe/FIFO filesystem or its waiter-migration protocol.
 Its saved matching IR/BTF and recorded ELF denominator avoid the changed persistent
 vmlinux discrepancy. This is prerequisite evidence, not any capability result above.
 Consult that census and its linked raw audits for evolving pilots rather than treating
