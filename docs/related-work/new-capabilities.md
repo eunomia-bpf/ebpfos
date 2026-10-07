@@ -283,6 +283,13 @@ Static access restrictions without per-access checks are therefore a direct
 precedent. SVA compiled Linux to a typed virtual instruction set
 and combined analysis with runtime checks
 ([SOSP 2007, §§3–4](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
+LXFI enforced write/call capabilities, inferred initial call privileges from
+module imports, and partitioned a shared module into object-associated
+principals. Annotated interfaces and inserted runtime checks enforced its policy
+([SOSP 2011, §§2–5](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
+Source-derived privileges and finer-than-module principals are therefore
+precedents; static field authority for every compiled Linux function remains
+the proposed distinction.
 KSplit analyzed field sharing and synchronization for driver isolation
 ([OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe)).
 PerspicuOS mediated privileged writes in a nested kernel
@@ -306,6 +313,9 @@ stock-verifier enforcement of field bounds, lifetime, access kind, and call
 authority; no rights widening through casts, helpers, inlining, or regrouping.
 Computing permissions from trusted source limits accidental code behavior; it
 does not establish that the source has semantically minimal privilege.
+Field authority alone does not establish tenant/object isolation: restricting
+field names does not determine which tenant's correctly typed object may be
+supplied. Object authority and valid call arguments are separate obligations.
 
 **Benefit.** Restrict memory corruption's reach without a check on each write.
 “Near-zero overhead” is a hypothesis about incremental authority enforcement,
@@ -322,6 +332,11 @@ nginx setting, so the mean is not a worst-case bound
 ([NDSS 2025, §VII-B, Table V](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
 This supplies a closer low-cost native-isolation comparison, not an eBPFOS
 overhead forecast or evidence of identical protection scope.
+LXFI's stressed network-driver test preserved TCP throughput but reduced UDP
+throughput by **35%** and increased CPU utilization **2.2–3.7×**
+([SOSP 2011, abstract and §8.4](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
+This illustrates why throughput, CPU cost, and enforcement scope must be reported
+together rather than treating unchanged throughput as zero overhead.
 
 **Demonstration.** Within a complete pipe closure, grant a selected function its
 original field set and try mutations that write a neighboring valid field,
@@ -399,6 +414,12 @@ object. Tenant-specific incompatible versions of a shared type are outside the
 current one-layout design. Equal BTF layouts are insufficient when implementations
 assign incompatible meanings to shared fields or globals. A real cross-Linux-version
 tenant experiment must satisfy those semantic contracts, not just load two copies.
+Preserve source-observable identity tests too: Linux's `get_pipe_info` checks
+`file->f_op` against the anonymous/FIFO pipe tables
+([Linux source, accessed 2026](https://raw.githubusercontent.com/torvalds/linux/master/fs/pipe.c)).
+Cloning an ops table can break that check even when signatures/layouts match.
+Object-associated variants need a generic binding/identity argument covering
+such comparisons; equal BTF types alone cannot justify the transformation.
 
 **Benefit.** Roll out a compatible subsystem update to one tenant while keeping
 others on the old implementation; avoid separate whole-kernel instances. MultiK
@@ -411,6 +432,8 @@ implementations on one minimal kernel. Update one group's objects, transfer or
 inherit a descriptor between groups, and exercise deferred work. Compare both
 groups with their own native implementation oracles. Measure interference and
 variant text/state footprint. Namespace labels alone do not prove isolation.
+Include `F_GETPIPE_SZ` and splice lookup after publication and descriptor
+transfer, so the source's ops-table identity test is exercised too.
 
 ## 7. Live component regrouping without changing authority (added)
 
@@ -549,6 +572,9 @@ mechanism; it does not establish an attack-prevention rate.
 **Prior work and delta.** Nooks isolated/recovered existing Linux extensions;
 in **2,000 fault-injection tests** it automatically recovered **99% of faults
 that otherwise crashed Linux** ([SOSP 2003, abstract and §5](https://nooks.cs.washington.edu/nooks-sosp.pdf)).
+LXFI enforced API integrity, but its checked policy violations panicked the
+kernel ([SOSP 2011, §3](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
+That is an integrity-enforcement precedent, not a micro-reboot result.
 Theseus recovered core-component faults in a system designed for state control
 ([OSDI 2020, §7.2](https://www.usenix.org/system/files/osdi20-boos.pdf)).
 RedLeaf recovered failed safe-language driver domains through shadow drivers
