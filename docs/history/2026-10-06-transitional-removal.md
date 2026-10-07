@@ -493,3 +493,24 @@ The current field-pilot evidence stays available for the closure join.
 The retained section-feature capture orchestration also drops its stale global
 KVM lock, following the coordinator's superseding resource instructions.
 Shell syntax passes; feature capture is not rerun or newly claimed here.
+
+## Follow-up audit: differential takeover harness
+
+Inventory before removal, 2026-10-07:
+
+- `tools/difftest/check-coverage.sh` — Gates generated packages on old native-object takeover rows, route masks and retired generators; not closure-complete admission.
+- `tools/difftest/check-drivers.sh` — Validates only the retired native char/net/veth route drivers and their generated-package manifest.
+- `tools/difftest/kvm-run.sh` — Builds and launches the native-route adapter harness used by those substitution drivers; current closure pilots have independent BPF/native guests.
+- `tools/difftest/packages.tsv` — Names native file-operations/netdev takeovers and their retired generation/driver pipeline; retain only its historical record.
+- `tools/difftest/composed-shapes.tsv` — Names native address-entry/callback-route provider selections and fallback counters; retain only its historical record.
+- `tools/difftest/check.sh: package coverage and driver invocations` — Runs the two retired route gates as part of an otherwise independent comparator self-test.
+- `tools/difftest/char_adapter_example.c: native file-operations routing instructions` — Proposes taking over a native device node; keep the inert host adapter interface without this route recipe.
+- `tools/difftest/net_adapter.h: component route and shared-native-stack instructions` — Advertises native netdev takeover; keep the separate native oracle engine and test interface.
+- `tools/difftest/README.md`, `tools/difftest/STATUS.md` — Advertise retired generators, routes, masks and substitutions as current execution evidence; move those reports to history and document only retained diagnostics.
+
+The seeded trace generator, byte-stream comparator, Linux syscall oracle,
+deliberately incorrect host adapters and optional host test interfaces remain.
+They establish comparator diagnostics, not eBPF closure admission. The C++
+lifter, idiom passes, compiled linking/runtime, epochs, migration and
+single-instruction KOperations remain outside this removal. No new native
+caller helper or coexistence mechanism is introduced.
