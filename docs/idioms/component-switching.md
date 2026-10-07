@@ -10,8 +10,9 @@ recommend resolving pipes first; none of those subsystem closures is admitted.
 The milestone frontier now attributes blockers to each selected entry and
 records shortest paths with direct-call versus possible callback-table edges.
 For pipes, the capability tracepoint hub appears in 27 of 33 entry envelopes;
-two individual one-body graphs have no recorded structural barrier but remain
-unadmitted. These are static attribution facts, not exercised-call counts or
+two individual one-body limit graphs now have scoped stock admissions with
+private linked source globals. Their actual subsystem caller contexts remain
+unmeasured. These are static attribution facts, not exercised-call counts or
 proof that fixing one hub completes a subsystem. Conservative table expansion
 also reaches error/boot paths; choosing a smaller update group cannot justify
 omitting a possible dependency or an unresolved target.
@@ -584,3 +585,36 @@ subsystem admissions and concurrent switching proofs stay zero. Raw:
 `results/m2-clone-write-source-20261007.tar.gz`,
 `results/m2-clone-write-canonical-load-20261007.tar.gz`,
 `results/m2-clone-write-round-20261007.tar.gz`.
+
+## Pipe-limit and inode-accounting prerequisites (2026-10-07)
+
+The two smallest structurally closed pipe entries,
+`too_many_pipe_buffers_soft` and `too_many_pipe_buffers_hard`, now retain their
+original source global definitions in one admitted object. Fresh canonical
+four-vCPU stock admission retains both source bodies and the driver (340
+analyzed instructions). Separate native/eBPF guests match 2,048 returns and
+forty-word post-states, zero differences. This tests private sequential limit
+storage, not live shared sysctl/pipe accounting, quiescence or rebinding. It
+adds two source closures without a new compiler lowering. [Pilot](../../experiments/m2-busybox-set/PIPE-LIMITS.md).
+
+U `04b9d739` supplies three additional original-source singleton closures:
+`inode_set_bytes`, `__inode_add_bytes`, `__inode_sub_bytes`. Matching saved
+IR/raw-BTF/write records replay byte-for-byte; the exact object passes a fresh
+canonical four-vCPU stock load (6,690 analyzed instructions, all three source
+bodies and driver). Separate producer guests match 1,024 integer accounting
+and guard cases. The fixture has a private unpublished inode; shared locking,
+lifetime, concurrent observation and ownership transfer remain open. The
+locking `inode_get_bytes` closure is neither selected nor admitted.
+
+Full closure/idiom/milestone joins move the scoped source lower bound
+32→34→37/21,462, with no generally handled idiom or traced BusyBox gain.
+U’s subsequent native-adapter removal (`a4c18aed`) changes no admission; full
+joins are repeated after it. Pipes
+have nine scoped admitted members in their envelope; other candidate envelopes
+still have seven. These are private caller proofs, not completed subsystem
+work. Complete subsystem admissions and concurrent layout-changing switching
+proofs remain zero. No part of the requested switching experiment has been
+replaced with native substitution or a synthetic switch. Raw:
+`results/m2-pipe-limit-round-20261007.tar.gz`,
+`results/m2-inode-count-source-20261007.tar.gz`,
+`results/m2-inode-count-canonical-load-20261007.tar.gz`.

@@ -642,6 +642,108 @@
         "evidence": "results/u-dynptr-range-closures-20261007.tar.gz:final/",
         "canonical_load_separate": true
       }
+    },
+    {
+      "compiled_source_functions": [
+        "too_many_pipe_buffers_hard",
+        "too_many_pipe_buffers_soft"
+      ],
+      "admitted_source_functions": [
+        "too_many_pipe_buffers_hard",
+        "too_many_pipe_buffers_soft"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "pipe_limits_driver",
+      "verified_program_functions": [
+        "pipe_limits_driver",
+        "too_many_pipe_buffers_hard",
+        "too_many_pipe_buffers_soft"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Private compiled caller and linked source globals; no concurrency, arbitrary caller, complete subsystem or switching claim.",
+      "paired_cases": 2048,
+      "tested_source_functions": [
+        "too_many_pipe_buffers_soft",
+        "too_many_pipe_buffers_hard"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 1024,
+        "1": 1024
+      },
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/m2-pipe-limit-closures-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-pipe-limit-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-dynptr-range-closures-20261007.tar.gz:final/",
+        "canonical_load_separate": true
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "e410c70c79767baf8c3b9ad0b6f3d9c59844c5f78bbae49bc30d814b625a771a",
+          "types.h": "8ead0998483e5f8b0c4b4c8d2fed7cbac6096c72244f422883b8e5d7d5ffa933",
+          "source-closure.tsv": "91edcb3b7834ce046cfcb364e8d35472ec5c035171819a8b7468cca257b54b37"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
+        "observed_source_vmlinux_sha256": null
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "__inode_add_bytes",
+        "__inode_sub_bytes",
+        "inode_set_bytes"
+      ],
+      "admitted_source_functions": [
+        "__inode_add_bytes",
+        "__inode_sub_bytes",
+        "inode_set_bytes"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__inode_add_bytes",
+        "__inode_sub_bytes",
+        "inode_set_bytes",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "inode_set_bytes",
+        "__inode_add_bytes",
+        "__inode_sub_bytes"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "add_then_subtract",
+        "subtract_then_add"
+      ],
+      "paired_cases_per_fixture_group": {
+        "add_then_subtract": 512,
+        "subtract_then_add": 512
+      },
+      "source_evidence": "results/m2-inode-count-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-inode-count-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-inode-count-closures-20261007.tar.gz:u-inode-count-closures-20261007/",
+        "canonical_load_separate": true
+      }
     }
   ]
 }

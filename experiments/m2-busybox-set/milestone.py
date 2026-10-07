@@ -268,7 +268,10 @@ def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
     for r in available:
         for entry in sorted(r['entry_frontiers'], key=lambda e: (e['known_callback_envelope_functions'], e['entry']))[:8]:
             ids=[i for i in entry['own_idiom_candidates'] if not i.startswith('native_effect:')]
-            lines.append(f"| {r['name']} | `{entry['entry']}` | {entry['known_direct_functions']} / {entry['known_callback_envelope_functions']} | {len(entry['scoped_admitted_members'])} | {len(entry['unavailable'])} / {len(entry['indirect_functions'])} / {len(entry['assembly_functions'])} | {', '.join(ids) or 'None detected; entry proof unmeasured'} |")
+            no_idiom=('None detected; private fixture admitted, subsystem caller unmeasured'
+                      if entry['entry'] in entry['scoped_admitted_members'] else
+                      'None detected; entry proof unmeasured')
+            lines.append(f"| {r['name']} | `{entry['entry']}` | {entry['known_direct_functions']} / {entry['known_callback_envelope_functions']} | {len(entry['scoped_admitted_members'])} | {len(entry['unavailable'])} / {len(entry['indirect_functions'])} / {len(entry['assembly_functions'])} | {', '.join(ids) or no_idiom} |")
     lines += ['', '## Structural blocker hubs by entries affected', '',
         'A root is affected if its known callback envelope reaches the named barrier, including through a cycle. These counts rank attribution, not functions newly admitted by fixing one hub: other barriers and the entire caller-context proof remain. Witnesses are shortest paths in the direct-plus-static-callback graph; a callback edge records a possible referenced registration, not an observed invocation. Assembly counts include all inline assembly recorded by the census, which does not classify its semantics or already-supported compiler barriers; they are not verifier rejection counts. Top three hubs in each class per candidate are shown; complete counts, affected entry names and full witnesses are in raw JSON.', '',
         '| Candidate | Structural barrier class | Blocking function | Entries affected / selected | Witness |',

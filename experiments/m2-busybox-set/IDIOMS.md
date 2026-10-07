@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 32/21,462 configured-image function symbols (0.1491% established; 16 end-state closure admission results supplied).** This is an evidence lower bound, not 21,430 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 37/21,462 configured-image function symbols (0.1724% established; 18 end-state closure admission results supplied).** This is an evidence lower bound, not 21,425 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-clone-write-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-pipe-limit-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -32,9 +32,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5895 |
+| closed_direct_graph_unverified | 5890 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 32 |
+| closed_direct_graph_admitted | 37 |
 
 ## Completed source closure pilots
 
@@ -42,6 +42,8 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `__bpf_dynptr_is_rdonly`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__file_ref_put`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__file_ref_put_badval`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__inode_add_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__inode_sub_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_clone`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_init`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_is_null`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -57,6 +59,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `folio_mapping`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `free_vmap_area_rb_augment_cb_rotate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `hchacha_block_generic`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `inode_set_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `is_mergeable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `minmax_running_max`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `minmax_running_min`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -68,6 +71,8 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `refcount_warn_saturate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `reusable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `ring_buffer_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `too_many_pipe_buffers_hard`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `too_many_pipe_buffers_soft`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `tracefs_d_revalidate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `vm_stat_account`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 

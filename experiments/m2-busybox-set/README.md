@@ -60,7 +60,15 @@ Python scripts orchestrate and report:
   requires byte-identical selected bitcode, graph and fixture declarations;
   it does not validate or re-pin the rest of that ELF. The Python helper
   only invokes LLVM/C++ and compares recorded artifacts.
-- `load-closure.py` replays an exact recorded object on the canonical guest.
+- `run-source-closure.py` runs a C test fixture against an explicitly selected
+  original-source closure, using the retained C++ extractor, MC lifter, ABI
+  metadata pass and LLVM tools. Source global definitions are retained by
+  explicit LLVM extraction; no storage/service is supplied by a native callee.
+  Its current C loader has two test slots, with optional full forty-word states.
+  [Pipe limit pilot](PIPE-LIMITS.md) exercises the two smallest pipe entry graphs.
+- `load-closure.py` replays an exact recorded object on the canonical guest;
+  it can also copy a completed object directly before the producer's reports
+  are archived.
   Admission alone is not execution: this CONFIG_NET=n image lacks syscall
   test-run support, so paired execution uses separately identified test images.
 

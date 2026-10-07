@@ -1,6 +1,6 @@
 """Controls for the observed changed-ELF/source-declaration accounting error."""
 import unittest
-from source_btf_recheck import compare_projection, source_options
+from source_btf_recheck import compare_projection, source_options, source_globals
 
 
 class Projection(unittest.TestCase):
@@ -21,6 +21,20 @@ class Projection(unittest.TestCase):
                     [{'label':'closure-and-types','argv':command['argv']+['--unknown']}],
                     [{'label':'closure-and-types','argv':['tool','--root','a']}]]:
             with self.assertRaises(ValueError):source_options(bad)
+
+    def test_scalar_closure_needs_no_fabricated_struct_type(self):
+        command={'label':'closure-and-types','argv':['tool','--input','foreign.bc','--root','a',
+            '--out','foreign-out.bc','--graph','foreign.tsv','--btf','saved.btf','--header','foreign.h']}
+        self.assertEqual(source_options([command]),['--root','a'])
+        command['argv']+=['--type','actual_struct']
+        self.assertEqual(source_options([command]),['--root','a','--type','actual_struct'])
+
+    def test_explicit_global_definitions_survive_replay_without_foreign_output(self):
+        command={'label':'extract-source','argv':['llvm-extract-18','--recursive','--func=a',
+            '--glob=source_limit','canonical.bc','-o','foreign.bc']}
+        self.assertEqual(source_globals([command]),['--glob=source_limit'])
+        self.assertEqual(source_globals([]),[])
+        with self.assertRaises(ValueError):source_globals([command,command])
 
 
 if __name__=='__main__':unittest.main()

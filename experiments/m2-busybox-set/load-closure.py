@@ -17,16 +17,21 @@ HERE=Path(__file__).resolve().parent
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--archive',type=Path,required=True)
-    p.add_argument('--object-member',required=True)
+    source=p.add_mutually_exclusive_group(required=True)
+    source.add_argument('--archive',type=Path)
+    source.add_argument('--object',type=Path,help='completed compiler object; copied before loading')
+    p.add_argument('--object-member')
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--guest-memory',default='3072')
     p.add_argument('--build',type=Path,default=ROOT/'.build/m2-closure-load')
     args=p.parse_args(); run=args.out.resolve(); run.mkdir(parents=True,exist_ok=True)
     manifest,_=selection()
     build=args.build.resolve(); build.mkdir(parents=True,exist_ok=True)
-    with tarfile.open(args.archive) as archive:
-        (run/'closure.o').write_bytes(archive.extractfile(args.object_member).read())
+    if args.archive:
+        if not args.object_member:p.error('--object-member required with --archive')
+        with tarfile.open(args.archive) as archive:
+            (run/'closure.o').write_bytes(archive.extractfile(args.object_member).read())
+    else:shutil.copyfile(args.object,run/'closure.o')
     commands=[]
     def command(label,argv,**kwargs):
         argv=[str(v) for v in argv]; commands.append({'label':label,'argv':argv})

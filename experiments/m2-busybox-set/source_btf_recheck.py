@@ -28,6 +28,7 @@ def source_options(commands):
     if len(rows) != 1:
         raise ValueError('one recorded C++ closure-and-types command required')
     selection = []
+    paths = set()
     args = iter(rows[0][1:])
     for arg in args:
         if arg in ('--root', '--type'):
@@ -36,11 +37,20 @@ def source_options(commands):
             selection.append(arg)
         elif arg in ('--input', '--out', '--graph', '--btf', '--header'):
             next(args)
+            paths.add(arg)
         else:
             raise ValueError('unsupported source extraction option: '+arg)
-    if '--root' not in selection or '--type' not in selection:
-        raise ValueError('source roots and fixture BTF types required')
+    if '--root' not in selection or paths != {'--input','--out','--graph','--btf','--header'}:
+        raise ValueError('source roots and complete extraction paths required')
     return selection
+
+
+def source_globals(commands):
+    """Retain recorded source storage; never generate or invent its definition."""
+    rows=[r['argv'] for r in commands if r['label']=='extract-source']
+    if not rows:return []
+    if len(rows)!=1:raise ValueError('one source extraction command required')
+    return [word for word in rows[0][1:] if word.startswith('--glob=')]
 
 
 def recheck(manifest, recorded, raw):
@@ -48,7 +58,8 @@ def recheck(manifest, recorded, raw):
     for key in ('ir', 'btf'):
         if digest(Path(manifest[key])) != manifest[key+'_sha256']:
             raise ValueError('saved canonical '+key+' changed')
-    options = source_options(json.loads(recorded['commands.json']))
+    recorded_commands = json.loads(recorded['commands.json'])
+    options = source_options(recorded_commands)
     roots = [options[i+1] for i, word in enumerate(options) if word == '--root']
     source = raw/'closure_tool.cpp'; source.write_bytes(recorded['closure_tool.cpp'])
     flags = shlex.split(subprocess.check_output([
@@ -59,6 +70,7 @@ def recheck(manifest, recorded, raw):
          '-I', ROOT/'kernel/tools/include', source, manifest['libbpf_static'],
          '-lelf', '-lz', '-lzstd', '-o', raw/'closure-tool'],
         ['llvm-extract-18', '--recursive', *['--func='+name for name in roots],
+         *source_globals(recorded_commands),
          manifest['ir'], '-o', raw/'extracted.bc'],
         [raw/'closure-tool', '--input', raw/'extracted.bc', *options,
          '--out', raw/'closure.bc', '--graph', raw/'source-closure.tsv',
