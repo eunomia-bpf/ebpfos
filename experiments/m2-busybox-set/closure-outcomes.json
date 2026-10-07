@@ -3026,6 +3026,103 @@
       },
       "execution_scope": "Recorded separate native canonical #10 and BPF b809cfaaf37b-dirty #63 guests; BPF execution-image hash not recorded.",
       "context": "Private 128-byte destination and source buffers; fill lengths0..96 and eight offsets; both input banks repeat the same512 seeds. Complete buffer bytes and returned-pointer identity checked. Arbitrary lengths, kernel objects, exceptional accesses and concurrent contexts unmeasured."
+    },
+    {
+      "compiled_source_functions": [
+        "__kfifo_in",
+        "__kfifo_init",
+        "__kfifo_out",
+        "__kfifo_out_peek"
+      ],
+      "admitted_source_functions": [
+        "__kfifo_in",
+        "__kfifo_init",
+        "__kfifo_out",
+        "__kfifo_out_peek"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__kfifo_in",
+        "__kfifo_out",
+        "__kfifo_out_peek",
+        "observe",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [
+        "__kfifo_init",
+        "__kfifo_out_peek"
+      ],
+      "scope": "private caller-owned buffer constructed and consumed by source exports; allocation/ownership transfer/concurrency unproved",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "__kfifo_init",
+        "__kfifo_in",
+        "__kfifo_out",
+        "__kfifo_out_peek"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "capacity16",
+        "round15-to8"
+      ],
+      "paired_cases_per_fixture_group": {
+        "capacity16": 512,
+        "round15-to8": 512
+      },
+      "producer_revision": "0888ed23",
+      "source_evidence": "results/m2-kfifo-round-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-kfifo-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-kfifo-round-20261007/canonical-load",
+      "object_sha256": "b4942c0b173ca9c70d7dfde0eada17b7d86cf7f8cd8374af1256884384d980dd",
+      "source_replay": {
+        "source.bc": {
+          "byte_identical": true,
+          "sha256": "1c42dd009708e4c6aeb0d38c2609acdf534c0e4aa6dc6ea44ec6601ca4e90e38"
+        },
+        "closure.bc": {
+          "byte_identical": true,
+          "sha256": "80e630f1574df44e35d811c0a778f42b3531e6fc111d4ccfcfe394df7ab92b64"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "1c8b73687e62e0dd75f8d2f81ff80089e6f05ce3d8c7be888f851c9e15845287"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "b4942c0b173ca9c70d7dfde0eada17b7d86cf7f8cd8374af1256884384d980dd"
+        },
+        "types.h": {
+          "byte_identical": true,
+          "sha256": "46fa6b642f946f3e3cacefa55ae008711888a4b96b17dde8db4806ea5fbfebd3"
+        },
+        "oracle.bc": {
+          "byte_identical": true,
+          "sha256": "28f946256bb886fd6ebc3b542c86e788977a71ec608d209bdcddf0238355c067"
+        }
+      },
+      "numeric_state_review": {
+        "cases": 1024,
+        "reported_values_checked": 51200,
+        "logical_capacities": [
+          8,
+          16
+        ],
+        "backing_bytes": 64,
+        "differences": 0,
+        "coverage": {
+          "nonempty_put": 1922,
+          "wrapped_put": 338,
+          "clamped_put": 594,
+          "nonempty_get": 1898,
+          "wrapped_get": 680,
+          "clamped_get": 1904,
+          "nonempty_peek": 910
+        }
+      },
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "context": "Private source-constructed descriptor with nonaliasing caller-owned input/output and64-byte backing; logical capacities8/16, element size1. Three observed ring stages, five consumer calls, complete input/backing tails, cursors, returns and guards. No allocation/free, shared publication, synchronization or arbitrary-context proof."
     }
   ]
 }

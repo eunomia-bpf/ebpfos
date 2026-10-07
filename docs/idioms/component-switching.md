@@ -2019,3 +2019,43 @@ partition and view censuses retain their original-IR scopes. Complete pipe
 and compiled switching-runtime closures remain open; complete subsystem,
 concurrent migration-and-back and two-view KVM tests remain zero. Raw:
 `results/m2-fill-source-effects-round-20261007.tar.gz`.
+
+## Borrowed FIFO storage and inlined layout users (2026-10-07)
+
+The [original FIFO closure](../../experiments/m2-busybox-set/KFIFO-REVIEW.md)
+qualifies four source roots in one private producer/consumer context, including
+an ordinarily inlined constructor. Source-to-object replay, stock admission
+and sequential paired states establish that context only. They discharge no
+runtime publication, drain, storage-domain ownership or shared-state premise.
+
+For element size1, let `n = in - out` in source unsigned arithmetic and
+`c = mask + 1`. Under the source invariant `0 <= n <= c`, the queued bytes
+are `data[(out + i) & mask]`, for `0 <= i < n`. A migration must preserve
+this ordered queue, the allowed capacity/element-size observations and every
+other observation the actual interface exposes. Copying the descriptor
+without discovering its borrowed data referent does not preserve the queue
+or establish lifetime. Conversely, a queue-only repacking that changes cursor
+values, inactive bytes or pointer identity is allowed only when those
+observations are proved hidden from every source user. The fixture observes
+those additional values; its passing sequence is not such a hiding proof.
+
+The type update domain therefore includes the descriptor, complete backing
+span, retained aliases and all functions/frames that use either layout or
+operation binding. An erased `void *` BTF field is not a proof of that domain.
+The constructor's cloned layout operations belong to the containing function
+and its in-flight frame: a separate function name in the source census is not
+a separate loaded retirement unit. Any affected call must drain or have a
+verified continuation translation preserving both partial-copy progress and
+borrowed references before a layout publication; restart must not repeat a
+cursor advance or a consumed operation. A valid continuation translation
+does not itself prove the update reaches quiescence in finite time.
+
+Task-view changes still leave existing object operations bound to the object's
+creating implementation. Registered callbacks retain their registering
+version until their complete domain drains. A private FIFO implementation
+requires complete level-2 reachability; any shared descriptor/backing storage
+used concurrently by different versions requires the level-3 joint layout,
+locking and interleaving invariant, alongside the switching obligations.
+Sequential source fixtures establish neither condition. Complete subsystem
+and compiled runtime closures remain open, with zero full concurrent switch
+or two-view KVM tests. Raw:`results/m2-kfifo-round-20261007.tar.gz`.

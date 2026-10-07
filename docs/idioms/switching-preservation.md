@@ -402,3 +402,17 @@ views still require the joint shared-layout/lock/invariant interleaving
 premise in addition to switching preservation. The34 conditional queries and
 23 missing-premise controls are unchanged, and no full concurrent switch or
 two-view KVM test is claimed.
+
+The [borrowed FIFO closure](../../experiments/m2-busybox-set/KFIFO-REVIEW.md)
+supplies one additional concrete obligation for `alpha` and the reference
+graph: retain the ordered occupied ring bytes, capacity/element-size and all
+other permitted cursor, storage and pointer observations. Its erased backing
+pointer needs a complete storage-domain proof. Inlined constructor users and
+their containing frames belong to the update set; surviving debug scopes do
+not provide a distinct loaded retirement unit. A resumed partial copy must
+retain its operation identity, progress and referent without a repeated
+cursor effect. Continuation correctness is separate from finite update
+progress. Level-2 domain closure and level-3 joint interleaving remain supplied
+premises, alongside task/object/registering-callback bindings. The sequential
+private KVM result discharges none of these premises; the34 conditional
+queries and23 missing-premise controls are unchanged.

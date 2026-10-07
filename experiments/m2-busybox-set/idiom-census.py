@@ -73,7 +73,7 @@ def compiler_fixture_report(fixtures):
             '| Fixture selection | Admitted fixture bodies | Paired cases / differences | Scope |',
             '| --- | ---: | ---: | --- |',
             *[f"| {r['selection']} | {len(r['admitted_bodies'])} | {r['paired_cases']} / {r['differences']} | {r['scope']} |" for r in fixtures], '',
-            'The nested C-call fixture has byte-identical source/MC/final-IR/object replay and independently checked forty-word states. The original Linux scheduling thunk still refuses an unbound clear-direction-flag contract. [Review](ASSEMBLY-CALL-REVIEW.md).', '']
+            'The nested C-call fixture has byte-identical source/MC/final-IR/object replay and independently checked forty-word states. Its recorded scheduling-thunk control refused an unbound clear-direction-flag contract. V subsequently derived that state from selected original C callers; the complete scheduler/current-CPU/storage closure remains open and adds no admission. [Fixture review](ASSEMBLY-CALL-REVIEW.md), [source caller-state result](../v-verifier/TYPE-CLOSURE-RCU-DF.md).', '']
 
 
 def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None, controls=(), diagnostics=(), compilation_attempts=(), fixtures=()):

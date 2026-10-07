@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 87/21,462 configured-image function symbols (0.4054% established; 48 end-state closure admission results supplied).** This is an evidence lower bound, not 21,375 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 91/21,462 configured-image function symbols (0.4240% established; 49 end-state closure admission results supplied).** This is an evidence lower bound, not 21,371 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-fill-source-effects-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-kfifo-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md), [partition diagnostic](PARTITION.md), [known-target census](CALL-TARGETS.md), [MC assembly census](ASSEMBLY-CALLS.md) and [file-assembly frontier](FILE-ASSEMBLY.md) retain their measured scopes. Matching assembly bytes and known target symbols alone earn no admission credit. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -41,8 +41,8 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | First structural barrier | Function symbols |
 | --- | ---: |
 | no_root_ir_body | 487 |
-| closed_direct_graph_unverified | 5856 |
-| closed_direct_graph_admitted | 87 |
+| closed_direct_graph_unverified | 5852 |
+| closed_direct_graph_admitted | 91 |
 | closure_reaches_unavailable_body | 13716 |
 | closure_reaches_unresolved_indirect_call | 1316 |
 
@@ -62,6 +62,10 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `__file_ref_put_badval`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__inode_add_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__inode_sub_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_in`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_init`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_out`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__kfifo_out_peek`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__sw_hweight32`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__sw_hweight64`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `alps_decode_buttons_v3`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -163,7 +167,7 @@ These test call lowering on artificial bodies. They supply zero configured Linux
 | --- | ---: | ---: | --- |
 | saved-register nested nullary C-call compiler fixture | 5 | 2048 / 0 | Sequential private call counter and register preservation; not configured Linux bodies, RCU, scheduling, quiescence or switching. |
 
-The nested C-call fixture has byte-identical source/MC/final-IR/object replay and independently checked forty-word states. The original Linux scheduling thunk still refuses an unbound clear-direction-flag contract. [Review](ASSEMBLY-CALL-REVIEW.md).
+The nested C-call fixture has byte-identical source/MC/final-IR/object replay and independently checked forty-word states. Its recorded scheduling-thunk control refused an unbound clear-direction-flag contract. V subsequently derived that state from selected original C callers; the complete scheduler/current-CPU/storage closure remains open and adds no admission. [Fixture review](ASSEMBLY-CALL-REVIEW.md), [source caller-state result](../v-verifier/TYPE-CLOSURE-RCU-DF.md).
 
 ## Source-selection compiler failures
 
@@ -215,6 +219,10 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `blake2s_compress_ssse3 (pointer round loop)` | load/constant_round_count_not_followed_in_pointer_loop | Original table pointer-equality loop is compiler-proven ten rounds. Stock analysis follows an impossible extra iteration; scalar-count success is a separate object under unchanged budgets.; `invalid access to map value, value_size=160 off=162 size=1` | `results/p-asm-blake-20261007` |
 | `crng_fast_key_erasure (Boolean fixture comparisons)` | load/private_driver_boolean_checks_exceed_stock_budget | Same extracted source body instructions (llvm-diff exit0). Boolean fixture-byte comparisons exhaust the unchanged verifier budget; XOR differences give the admitted caller. No source rewrite or function-wide rejection.; `BPF program is too large. Processed 1000001 insn` | `results/u-key-erasure-closures-20261007.tar.gz` |
 | `memset_orig (pre-scaled zero guard)` | load/scaled_nonzero_countdown_loses_guard_relation | Same private fill context before generic scaled-nonzero guard lowering. Quotient interval loses the source nonzero fact and explores a wrapping countdown. Canonical four-vCPU stock load still rejects; successful object is a distinct sound lowering, not a budget increase or arbitrary-length proof.; `invalid access to map value, value_size=256 off=262 size=1` | `results/m2-fill-source-effects-round-20261007.tar.gz` |
+| `FIFO private closure (initial-reload-failure)` | load/fifo_reloaded_mask_size_range_lost | Historical caller/analysis context; not a whole-function rejection. Successful64-byte backing and sound minimum-distance identities do not establish the16-byte caller, arbitrary extent or shared synchronization.; `R9 unbounded memory access, make sure to bounds check any such access` | `results/m2-kfifo-round-20261007.tar.gz` |
+| `FIFO private closure (ranged-small-buffer-failure)` | load/fifo_coarse_bound_crosses_small_backing | Historical caller/analysis context; not a whole-function rejection. Successful64-byte backing and sound minimum-distance identities do not establish the16-byte caller, arbitrary extent or shared synchronization.; `invalid access to map value, value_size=96 off=103 size=1` | `results/m2-kfifo-round-20261007.tar.gz` |
+| `FIFO private closure (ranged-wide-buffer-failure)` | load/fifo_split_copy_unsigned_minimum_distance_lost | Historical caller/analysis context; not a whole-function rejection. Successful64-byte backing and sound minimum-distance identities do not establish the16-byte caller, arbitrary extent or shared synchronization.; `invalid access to map value, value_size=144 off=144 size=1` | `results/m2-kfifo-round-20261007.tar.gz` |
+| `FIFO private closure (dynamic-modulus-failure)` | load/fifo_variable_divisor_identity_does_not_communicate_range | Historical caller/analysis context; not a whole-function rejection. Successful64-byte backing and sound minimum-distance identities do not establish the16-byte caller, arbitrary extent or shared synchronization.; `invalid access to map value, value_size=144 off=144 size=1` | `results/m2-kfifo-round-20261007.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 

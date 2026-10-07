@@ -1,6 +1,6 @@
 # File-assembly obligations in subsystem closures — 2026-10-07
 
-**Headline unchanged: 87/21,462 confirmed closure-complete.** No new compiler/admission/execution result is inferred. Complete subsystem admissions / concurrent KVM switches remain **0/0**.
+**Headline unchanged: 91/21,462 confirmed closure-complete.** No new compiler/admission/execution result is inferred. Complete subsystem admissions / concurrent KVM switches remain **0/0**.
 
 This joins the original read-only LLVM census and the candidate MC dependency envelopes with P-ASM's structured original-image file-assembly census. The sets have exactly the same 497 image names without IR definitions; source aliases and names reached only in inline assembly are retained separately. The current persistent ELF discrepancy remains. P-ASM extracts the ELF from the pinned image and uses its saved linker-map extents; this report does not replace the ELF or denominator.
 
@@ -60,4 +60,4 @@ The pipe envelope includes matching source candidates for both preemption schedu
 
 Pipes remain the smallest measured construction/lifecycle envelope (3,066 known names); exact complete size remains unresolved. Eventfd stays disabled. Candidate sizes, original idiom coverage and admission evidence are unchanged. [MILESTONE.md](MILESTONE.md), [P-ASM census](../p-asm-files/CENSUS.md), [switching design](../../docs/idioms/component-switching.md).
 
-Raw: `results/m2-fill-source-effects-round-20261007.tar.gz`, containing the frozen structured source censuses, exact candidate member sets, source-attribution join and report script. Python reports structured C++ LLVM/MC output only; no source/IR text parsing or generation. No new KVM execution is claimed. Own compressed payloads are individually read back before expanded output removal.
+Raw: `results/m2-kfifo-round-20261007.tar.gz`, containing the frozen structured source censuses, exact candidate member sets, source-attribution join and report script. Python reports structured C++ LLVM/MC output only; no source/IR text parsing or generation. No new KVM execution is claimed. Own compressed payloads are individually read back before expanded output removal.
