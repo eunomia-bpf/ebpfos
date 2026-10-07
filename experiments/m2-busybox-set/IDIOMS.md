@@ -6,6 +6,8 @@ Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persiste
 
 Raw: `results/m2-closure-census-20261006.tar.gz`: full original-IR idioms and direct-call graph, image symbol census, per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
+The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
+
 ## What counts
 
 A root counts only after its full reachable closure is compiled, linked and admitted in its execution form, with no external native implementation. A native kfunc/helper that implements a Linux callee is an external dependency, regardless of whether the old loader admitted it. Only KOperations are the machine-code exception. Indirect targets must be resolved exhaustively; absence of a direct edge is not closure completeness. The original graph is conservative: no edge is dropped on the assumption that future optimization removes it.

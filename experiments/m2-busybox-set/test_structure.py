@@ -51,6 +51,12 @@ class Structure(unittest.TestCase):
         self.assertEqual(self.functions['stack_only']['unresolved_write_sites'], 0)
         self.assertEqual(self.functions['caller']['unresolved_write_sites'], 1)
 
+    def test_compilation_unit_and_global_base_are_separate(self):
+        writer = self.functions['writer']
+        self.assertEqual(writer['unit_file'], 'fs/fixture.c')
+        self.assertEqual(writer['written_globals'], ['counter'])
+        self.assertEqual(writer['ir_instructions'], 4)
+
     def test_references_stop_at_object(self):
         self.assertEqual(self.functions['caller']['referenced_globals'], ['ops'])
         self.assertEqual(self.functions['writer']['referenced_globals'], ['counter'])

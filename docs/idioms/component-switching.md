@@ -1,0 +1,229 @@
+# Switching compiled components
+
+Design status: **protocol and proof obligations; no admitted switching closure
+or KVM switching proof yet**. Applies to the end state in
+[design.md](../design.md): all runtime dependencies are compiled components;
+KOperations are the only machine-code exception. Native Linux runs separately
+as the differential oracle. [Milestone measurements](../../experiments/m2-busybox-set/MILESTONE.md)
+recommend resolving pipes first; none of those subsystem closures is admitted.
+
+## Units, authority and dependency set
+
+A component names a functional group: configured build objects, exported
+functions, syscall entries and implemented interfaces, refined by measured
+calls and co-writes. It does not enlarge write authority. The function and
+its inlined source bodies own their source-written field set; the type is
+the layout-version unit. Partitioning affects locality and update size.
+[PARTITION.md](../../experiments/m2-busybox-set/PARTITION.md) gives a source-object
+baseline, its call rate, sizes and write-sharing limits. Kconfig attribution
+and exact source/BTF co-write identity remain open in that baseline.
+
+Let `G` be the update set. Start with the replaced functions, then include:
+
+- every reader, writer, embedded-layout user and suspended continuation that
+  touches a changed type, including per-CPU instances;
+- all compiled caller/callee links and registered entries that must rebind;
+- dependency cycles that require publication together.
+
+A caller outside `G` may remain unchanged only if its ABI/layout assumptions
+are unchanged and its calls into `G` can be patched at a quiescent point.
+Indirect targets must be exhaustive. Address comparisons, code pointers
+stored in objects, work queues and callbacks cannot be silently omitted.
+Unknown targets or untracked state block this update, not the source program's
+ordinary execution. A component grouping never proves these obligations.
+
+## Verify before making the update visible
+
+Compile the replacement, its full dependencies, migrations, undo routines,
+restart continuations and handover code. Admit them in their actual entry
+contexts with the unchanged stock verifier. Compiled exports link by BTF
+signature, context and layout version; an external native implementation is
+not a completed dependency. No permission kfunc registers a Linux callee.
+
+Construct a publication plan containing the direct call relocations, changed
+types, live-object roots, registration effects and migration defaults. It must
+establish, statically, that every visible call target is admitted and typed,
+that all layout users move together, and that the handover has the authority
+it needs. Stock verification of individual programs alone does not establish
+these global composition facts; the compiler/linker proof and protocol proof
+are separate obligations. Prepare memory and code before quiescing; failure
+here leaves the active epoch unchanged.
+
+## Quiescence, direct calls and whole-call epochs
+
+Steady-state calls are direct: no lookup, wrapper, per-call counter or epoch
+check. Within a component they are BPF calls; across components their compiled
+call sites bind directly to compiled exports at publication. Text patching
+is publication of verifier-approved relocations, not post-codegen rewriting
+to evade admission. Executable text changes require an instruction-publication
+KOperation protocol valid for every CPU and execution context.
+
+There is a crucial ordering constraint. **Rebinding a shared callee and then
+waiting is insufficient**: an old caller may call that new callee after the
+rebind. An atomic entry store also does not atomically change all call sites,
+callbacks and layouts. The design's "rebind entries, then wait" wording needs
+this distinction: closing admission to affected entries may precede drain;
+exposing the new binding graph may not precede drain of calls using the old
+shared graph. With a layout change, no old layout user may coexist with a new
+layout user. Keeping two runnable layouts is not the protocol here.
+
+The general update sequence is:
+
+1. At existing hardware-entry/scheduling/step boundaries, park new work that
+   could enter `G`. This is a temporary update rendezvous, not an ordinary-call
+   trampoline. Unaffected work continues. Queue arriving input in order.
+2. Drain active calls through `G`. Every task/CPU reaches a certified boundary
+   outside `G`; task stacks, saved registers, interrupt/softirq/NMI frames and
+   suspended continuations carry no executable return into retired code.
+   Stack/continuation metadata comes from the compiler. An empty CPU sample
+   alone is insufficient: a preempted task may still hold an old frame.
+3. While admission is closed, migrate state and prepare all direct call-site,
+   ops/callback/timer and layout bindings. No running reader observes this
+   partially prepared graph.
+4. Publish the consistent graph and one type-version set; perform the required
+   instruction/data visibility synchronization on every CPU. Commit, then
+   release parked work into the new epoch.
+5. Retire old executable code, state storage and ledger records only after all
+   old execution/address references are proven absent. A final grace period
+   may protect publication metadata; it does not substitute for step 2.
+
+A whole call is an entry-to-return execution segment, including nested calls,
+preemption and interrupts within that segment. No segment crosses step 4.
+An interrupt/NMI cannot be assumed parked by a task scheduling boundary: its
+entry and outstanding frames need their own compiled rendezvous/KOperation
+argument. Updates involving an unquiesceable context are unsupported until
+that argument exists. The update cannot wait for a CPU while disabling the
+very progress it needs to reach the boundary.
+
+## Waits as restart points
+
+A blocking call is split only at a source-defined wait boundary, where it
+holds no nontransferable lock and its live continuation can be represented as
+typed state. Before parking it, preserve pending input, completed output,
+consumed bytes, return value/error progress and the wait-queue registration.
+A pipe write that already published bytes resumes after those bytes; rerunning
+the entry from byte zero would duplicate them. Restart is a continuation,
+not permission to replay earlier observable effects.
+
+The old code frame drains at that boundary. Its wait registration points at
+a published restart entry, which is rebound/migrated with the same epoch.
+Wakeups racing the switch remain recorded events; they are neither lost nor
+consumed twice. Recheck the source wait predicate after restoration. Every
+operation identifier is assigned once by the test/input source, not by a
+per-call switchability counter. An operation with an unrepresentable stack,
+lock state or irreversible partial effect must finish before switching.
+
+## Abstract-state-preserving migration and one layout version
+
+For an admitted migration `mu`, establish
+`alpha_old(x) = alpha_new(mu(x))` for the supported source state. For pipes,
+the abstraction includes ordered unread bytes, endpoint/lifetime state,
+completed partial operations, waiting continuations and wakeup/registration
+obligations. Copying all scalar fields is not by itself this theorem.
+
+BTF describes offsets and widths, not semantic field identity or defaults.
+Supported migration changes require retained-field identity, declared defaults,
+valid widening rules and ownership/lifetime facts. Reorder/add/remove/rename
+cannot erase externally meaningful state. Removing meaningful state requires
+an abstraction/refinement argument, not just a generator flag. The current
+[BTF migration compiler](../../tools/componentizer/migrate/README.md) supports
+unchanged byte-aligned fields plus zeroed additions; it does not yet prove
+this protocol or all of the design's supported changes.
+
+Enumerate every live object, including per-CPU globals and objects reachable
+only through waits/registration effects. Growing or relocating an object must
+preserve identity and rewrite every typed reference/root before release;
+unknown interior pointers or escaped addresses prevent that migration.
+Inactive old storage may be retained for abort, but it is not a second live
+layout. Every released function/continuation sees exactly one layout version.
+Lazy migration requires a separate verified typed access mechanism and its
+cost/proof; this first protocol uses eager migration during drain.
+
+## Registered entries and effect ledger
+
+Compile paired registration/unregistration idioms into version-owned ledger
+records. Each record names its typed published entry, its context, the concrete
+registration and its inverse. Include ops-table methods, callbacks, timers,
+work items, notifiers, IRQ handlers and sysfs entries. A raw code address
+without a rebinding/retirement path blocks replacement.
+
+Rebind existing registrations to the new compiled entries under the same
+closed epoch as direct calls. Preserve pending timers/work, deadlines, ordering
+and exactly-once execution; cancel/requeue cannot discard a firing already in
+flight. Inverses undo registrations made by a failed version. They do **not**
+undo bytes already sent to a device or returned to a user. External events
+arriving during drain must remain represented before reopening entries.
+
+## Commit, abort and switching back
+
+Until publication commits, affected input is parked and no replacement
+operation has become externally visible. Any failure restores the old graph,
+old layout/state, parked continuations and old ledger bindings, then resumes
+old work. Prepare or journal migration changes so partially migrated state is
+recoverable. Failure of instruction publication must leave a runnable old
+graph on every CPU; an assumed infallible multi-site patch is not a proof.
+
+After commit, going back is a **new update**, with a new drain and reverse
+migration of the current state. Restoring a pre-commit snapshot after new
+operations ran would lose those operations. Reverse migration must preserve
+new committed progress and reject any information-losing layout change it
+cannot translate. If an inverse effect cannot be made total, the unsupported
+update must be refused before publication. Safety does not assume reversing
+irreversible I/O.
+
+## Switching the switch's dependencies
+
+The runtime, scheduler, allocator, verifier and JIT follow the same rules.
+Before drain, admit a small handover closure with all its dependencies and
+reserve its memory, code and journal. It executes outside the affected code
+and layouts, uses only already admitted stable exports/KOperations, and
+performs no allocation or admission through the component being replaced.
+Any dependency cycle joins `G` or needs a separately admitted independent
+handover closure. If no such closure exists, self-replacement remains blocked;
+there is no permanent native island to break the cycle.
+
+The handover continuation must itself return/restart into the new admitted
+runtime after commit, or into the unchanged old runtime after abort. Updating
+the scheduler also transfers suspended tasks and prevents deadlock in drain;
+updating the allocator transfers all object/lifetime metadata; updating the
+verifier/JIT preserves the validity of the already admitted handover code.
+Verifying a replacement using the old compiled verifier is preparation, not
+concurrent use of retired verification code after publication.
+
+## Proof and differential experiment
+
+Required inductive invariants are: closed admission until all old frames
+leave; a complete typed binding graph at release; one live layout per type;
+abstract state and queued input preserved; committed operation progress
+monotone; no retired code/data reference; reversible unpublished effects;
+and a handover that does not call the changed dependency set. Compose these
+with the unchanged verifier's local safety/termination guarantees. A formal
+concurrent proof of quiescence, text visibility and ledger races is still
+required. Following the design, the intended proof extends the Cordis composition model with quiescent in-flight frames, versioned state and verifier-admitted bodies; that extension has not been formalized here. The finite model below is not such a proof.
+
+[Switch model tests](../../experiments/m2-busybox-set/test_switch_model.py)
+exercise old-call drain, partial wait progress, reverse migration and abort,
+and include counterexamples to early patching and snapshot rollback. They
+are bounded host diagnostics, not stock admission or execution evidence.
+
+The real experiment must boot a four-vCPU KVM closure test with both compiled
+variants, the complete callee/handover/migration closure, and an eBPF test
+driver creating inputs through the subsystem's exports. Drive concurrent
+identified pipe operations, blocked readers/writers, short/partial transfers
+and timer/work effects. Switch old→new with a genuine layout addition/reorder,
+inject a failure before commit, then switch committed new→old. Compare complete
+ordered outputs, return/error values and final abstract state with a separate
+native Linux run on the same inputs. Record per-operation commit multiplicity,
+version of each call segment and retired-entry reachability. No mixed-version
+segment, missing/duplicated operation or output difference is allowed.
+Instrumentation is test-only and does not implement steady-state dispatch.
+
+**Current blocker:** the pinned candidate closures have no end-state admission
+results; pipes have 139 unavailable bodies and 423 functions with unresolved
+indirect calls in their measured callback envelope. The retained host runtime
+uses pthread synchronization and per-call accounting; it is a reference model,
+not the compiled quiescent/direct-patched runtime required here. The component
+linker and migration generator provide host checks, not admitted publication,
+drain, typed-reference migration or self-handover closures. `/dev/kvm` exists,
+but exercising native substitution or a synthetic map-only switch would not
+prove the requested milestone. No KVM switching result is claimed.

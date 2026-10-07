@@ -133,7 +133,7 @@ struct Structure : PassInfoMixin<Structure> {
     }
     for (Function &function : module) {
       if (function.isIntrinsic()) continue;
-      Names fields, objects;
+      Names fields, objects, writtenGlobals;
       std::set<Constant *> constants;
       unsigned unknown = 0;
       for (Instruction &instruction : instructions(function)) {
@@ -144,7 +144,11 @@ struct Structure : PassInfoMixin<Structure> {
         else if (auto *atomic = dyn_cast<AtomicRMWInst>(&instruction)) pointer = atomic->getPointerOperand();
         else if (auto *atomic = dyn_cast<AtomicCmpXchgInst>(&instruction)) pointer = atomic->getPointerOperand();
         else if (auto *memory = dyn_cast<MemIntrinsic>(&instruction)) pointer = memory->getRawDest();
-        if (pointer) write(pointer, fields, unknown);
+        if (pointer) {
+          write(pointer, fields, unknown);
+          if (auto *global = dyn_cast<GlobalVariable>(getUnderlyingObject(pointer)))
+            writtenGlobals.insert(global->getName().str());
+        }
         if (auto *call = dyn_cast<CallBase>(&instruction))
           if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) {
             unsigned argument = 0;
@@ -153,10 +157,17 @@ struct Structure : PassInfoMixin<Structure> {
               Value *operand = call->getArgOperand(argument++);
               if (constraint.Type == InlineAsm::isOutput && constraint.isIndirect)
                 write(operand, fields, unknown);
+              if (constraint.Type == InlineAsm::isOutput && constraint.isIndirect)
+                if (auto *global = dyn_cast<GlobalVariable>(getUnderlyingObject(operand)))
+                  writtenGlobals.insert(global->getName().str());
             }
           }
       }
+      auto *debug = function.getSubprogram();
+      DIFile *unit = debug && debug->getUnit() ? debug->getUnit()->getFile() : nullptr;
       functions.push_back(json::Object{{"function", function.getName()},
+          {"unit_file", fileName(unit)}, {"ir_instructions", function.getInstructionCount()},
+          {"written_globals", names(writtenGlobals)},
           {"file", source(function)}, {"local", function.hasLocalLinkage()},
           {"declaration", function.isDeclaration()}, {"address_taken", function.hasAddressTaken()},
           {"written_fields", names(fields)}, {"unresolved_write_sites", unknown}});

@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Host checks of C++ analysis partition accounting."""
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+ROOT=Path(__file__).resolve().parents[2]
+BINARY=ROOT/'.build/m2-idiom-census/partition'
+spec=importlib.util.spec_from_file_location('check',Path(__file__).with_name('partition-check.py'))
+check=importlib.util.module_from_spec(spec); spec.loader.exec_module(check)
+
+
+def body(name,unit,fields=(),globals=()):
+    return {'function':name,'unit_file':unit,'declaration':False,'written_fields':list(fields),
+            'written_globals':list(globals),'ir_instructions':4,'unresolved_write_sites':0}
+
+
+def run(functions,edges):
+    with tempfile.TemporaryDirectory() as directory:
+        path=Path(directory)
+        (path/'input.json').write_text(json.dumps({'functions':functions,'interfaces':[]}))
+        (path/'edges.tsv').write_text(edges)
+        subprocess.run([str(BINARY),str(path/'input.json'),str(path/'edges.tsv'),str(path/'out.json')],check=True)
+        return json.loads((path/'out.json').read_text())
+
+
+class Partition(unittest.TestCase):
+    def test_mutually_hot_groups_merge_without_dropping_members(self):
+        result=run([body('a','x.c'),body('b','y.c')],'a\tb\t9\n')
+        self.assertEqual(len(result['initial']['components']),2)
+        self.assertEqual(len(result['refined']['components']),1)
+        self.assertEqual(result['refined']['components'][0]['functions'],['a','b'])
+        self.assertEqual(result['refined']['components'][0]['ir_instructions'],8)
+        self.assertEqual(result['refined']['cross_calls'],0)
+
+    def test_internal_calls_prevent_false_hot_majority(self):
+        result=run([body('a','x.c'),body('aa','x.c'),body('b','y.c')],
+                   'a\taa\t100\na\tb\t9\n')
+        self.assertEqual(len(result['refined']['components']),2)
+        self.assertEqual(result['refined']['cross_calls'],9)
+        self.assertEqual(result['refined']['mapped_calls'],109)
+
+    def test_shared_paths_global_objects_and_unknown_calls_separate(self):
+        result=run([body('a','x.c',['folded[0,1]'],['global']),
+                    body('b','y.c',['folded[0,1]'],['global'])],'a\tmissing\t7\n')
+        self.assertEqual(result['unmapped_calls'],7)
+        self.assertEqual(result['refined']['mapped_calls'],0)
+        self.assertEqual(len(result['refined']['shared_ir_paths']),1)
+        self.assertEqual(len(result['refined']['shared_global_objects']),1)
+
+    def test_trace_parse_preserves_counts_and_reports_omissions(self):
+        counts,bad=check.edges('# tracer: function\n t-1 [002] ..... 1.0: f <ffffffff00000000> <-g <ffffffff00000010>\nmalformed\n')
+        self.assertEqual(counts,{('g','f'):1})
+        self.assertEqual(bad,['malformed'])
+
+
+if __name__=='__main__': unittest.main()

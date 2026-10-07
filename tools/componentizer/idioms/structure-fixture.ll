@@ -6,9 +6,9 @@ target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"
 @leaf_alias = alias void (), ptr @leaf
 
 define void @leaf() { ret void }
-define void @writer(ptr %object) {
+define void @writer(ptr %object) !dbg !13 {
   %field = getelementptr %struct.state, ptr %object, i64 0, i32 1
-  store i32 7, ptr %field
+  store i32 7, ptr %field, !dbg !14
   %old = atomicrmw add ptr @counter, i32 1 monotonic
   ret void
 }
@@ -40,3 +40,6 @@ define void @stack_only() {
 !10 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !11, size: 64)
 !11 = !DISubroutineType(types: !12)
 !12 = !{null}
+
+!13 = distinct !DISubprogram(name: "writer", scope: !1, file: !1, line: 3, type: !11, scopeLine: 3, spFlags: DISPFlagDefinition, unit: !0)
+!14 = !DILocation(line: 4, column: 1, scope: !13)
