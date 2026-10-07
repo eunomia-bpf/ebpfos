@@ -55,6 +55,16 @@ historical fixture admissions are not mixed in.
 `auxiliary-functions.jsonl.gz` supplies measured assembly and compiler-generated
 dependencies for that fixed point; these rows never enlarge the denominator.
 
+The measurement driver discards unused image declarations and debug inventories
+before subsequent passes. A canonical leaf load unit shrank from 53 MB to
+165 KB; reachable signature and object types remain. Canonical KVM controls
+still admit the guarded object access and pure void export, and reject the
+out-of-bounds access and unresolved callee (`results/wk-compact-dce-controls-20261007/`).
+`--resume results/wk-<UTC>` recovers an interrupted load-preparation phase using
+that run's completed compilation outputs and plugins, rebuilding only the
+measurement driver. It preserves the interrupted outputs compressed. Subsequent
+watcher iterations rerun the complete image with current compiler sources.
+
 `--watch` commits and pushes each completed one-page report with its explicit
 pathspec, then reruns if compiler sources or
 batch orchestration changed. Reports include the admission delta from the

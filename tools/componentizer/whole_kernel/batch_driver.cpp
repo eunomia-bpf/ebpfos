@@ -9,6 +9,8 @@
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Transforms/IPO/GlobalDCE.h"
+#include "llvm/Transforms/IPO/StripSymbols.h"
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> Entry("entry", cl::Required), Btf("btf", cl::Required);
@@ -18,6 +20,15 @@ int main(int argc, char **argv) {
   LLVMContext c; SMDiagnostic diagnostic;
   auto m = parseIRFile(Input, diagnostic, c);
   if (!m) { diagnostic.print(argv[0], errs()); return 1; }
+  // The component linker clones the image's compile-unit debug inventories.
+  // Retain the loaded members' reachable types, variables and source locations
+  // without making every following pass parse unrelated image debug metadata.
+  if (auto *units = m->getNamedMetadata("llvm.dbg.cu"))
+    for (MDNode *node : units->operands()) if (auto *cu = dyn_cast<DICompileUnit>(node)) {
+      cu->replaceEnumTypes(nullptr); cu->replaceRetainedTypes(nullptr);
+      cu->replaceGlobalVariables(nullptr); cu->replaceImportedEntities(nullptr);
+      cu->replaceMacros(nullptr);
+    }
   if (Inspect) {
     for (Function &f : *m) if (!f.isIntrinsic())
       outs() << (f.isDeclaration() ? "U" : "T") << '\t' << f.getName() << '\n';
@@ -95,6 +106,9 @@ int main(int argc, char **argv) {
   debug.createParameterVariable(scope, "ctx", 1, file, 1, ptr, true);
   for (Instruction &i : entry->getEntryBlock()) i.setDebugLoc(DILocation::get(c, 1, 0, scope));
   debug.finalize();
+  ModuleAnalysisManager analyses;
+  GlobalDCEPass().run(*m, analyses);
+  StripDeadDebugInfoPass().run(*m, analyses);
   if (verifyModule(*m, &errs())) return 1;
   std::error_code ec; raw_fd_ostream out(Out, ec);
   if (ec) return 1;

@@ -274,7 +274,9 @@ def assemble_all(build, run, prepared, inventory, rows, jobs):
             else: row.update(verification='link_failure', verifier_class='linked_'+stage, verifier_message=message(text))
         shutil.rmtree(folder)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        for f in as_completed([pool.submit(assemble, i) for i in rows]): f.result()
+        for count, f in enumerate(as_completed([pool.submit(assemble, i) for i in rows]), 1):
+            f.result()
+            if count % 100 == 0: print(f'load preparation {count}/{len(rows)}', flush=True)
     return [i for i, r in rows.items() if r['verification'] == 'ready']
 
 
@@ -471,6 +473,10 @@ def run_once(args):
     if args.limit: inventory = inventory[:args.limit]
     packed(run/'functions.tsv.gz', (build/'inventory/functions-0.tsv').read_bytes())
     rows = compile_all(build, run, prepared, inventory, args.jobs, args.limit)
+    return finish_run(args, run, build, prepared, original, inventory, rows, key)
+
+
+def finish_run(args, run, build, prepared, original, inventory, rows, key):
     indices = assemble_all(build, run, prepared, inventory, rows, args.jobs)
     print(f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(indices)}', flush=True)
     verify_all(build, run, indices, rows, args.jobs, args.batch_size)
@@ -486,6 +492,41 @@ def run_once(args):
     return key
 
 
+def resume_loads(args):
+    """Recover a completed compilation phase after a batch-driver repair."""
+    run = args.resume.resolve()
+    build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
+    with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
+    with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
+        inventory = list(csv.DictReader(stream, delimiter='\t'))
+    original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
+    rows = {}
+    for record in inventory[:args.limit or None]:
+        index = int(record['id'])
+        with gzip.open(run/'rows'/f'{index}.json.gz', 'rt') as stream: rows[index] = json.load(stream)
+        rows[index].update(admitted=False, verification='pending')
+    # Preserve the interrupted preparation, then rebuild only the measurement
+    # driver. Linux compiler plugins and compiled units remain this run's inputs.
+    partial = run/('interrupted-load-preparation-'+datetime.now(timezone.utc).strftime('%H%M%S'))
+    partial.mkdir()
+    for name in ['link', 'load-objects']:
+        if (run/name).exists(): (run/name).rename(partial/name)
+    shutil.rmtree(build/'loads', ignore_errors=True)
+    packed(partial/'driver.gz', (build/'driver').read_bytes())
+    with gzip.open(run/'build/driver.gz', 'rt') as stream: argv = json.loads(stream.readline())['argv']
+    rc, text = invoke(argv, run/'build/driver-resume.gz', timeout=600)
+    if rc: raise RuntimeError('measurement driver rebuild: '+text)
+    packed(run/'compiler/driver.gz', (build/'driver').read_bytes())
+    identity.setdefault('batch_repairs', []).append(dict(
+        stage='load preparation', reason='discard unrelated debug inventories and declarations',
+        old_driver=identity['compiler']['driver'], new_driver=digest(build/'driver'),
+        git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(), raw=str(partial.relative_to(ROOT))))
+    identity['compiler']['driver'] = digest(build/'driver')
+    packed(run/'identity.json.gz', json.dumps(identity).encode())
+    print(f'resume {run}; completed compiler rows {len(rows)}', flush=True)
+    return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--jobs', type=int, default=os.cpu_count())
@@ -493,16 +534,21 @@ def main():
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
     p.add_argument('--publish', action='store_true', help='commit and push the completed one-page report; --watch does this automatically')
+    p.add_argument('--resume', type=Path, help='recover load preparation from a completed compilation checkpoint after a batch-driver repair')
     args = p.parse_args()
     if args.jobs < 1 or args.batch_size < 1: p.error('positive jobs and batch size required')
     os.chdir(ROOT)
     while True:
-        key = run_once(args)
+        key = resume_loads(args) if args.resume else run_once(args)
+        args.resume = None
         if not args.watch: break
         print('watching for compiler changes', flush=True)
         while source_key() == key: time.sleep(30)
         # Reload pass wiring and orchestration changes as well as C++ sources.
-        os.execv(sys.executable, [sys.executable, *sys.argv])
+        argv = [sys.executable, str(Path(__file__).resolve()), '--jobs', str(args.jobs), '--batch-size', str(args.batch_size), '--watch']
+        if args.limit: argv.extend(['--limit', str(args.limit)])
+        if args.publish: argv.append('--publish')
+        os.execv(sys.executable, argv)
 
 
 if __name__ == '__main__': main()
