@@ -75,7 +75,7 @@ def main():
                 field = 'items[2]\t32' if name=='array' else 'word\t48' if name=='atomic32' else 'value\t0'
                 width = 4 if name=='atomic32' else 8
                 atomic = int(name.startswith('atomic'))
-                assert '\t'+field+'\t'+str(width)+'\t0\t'+str(atomic)+'\t0\t1\n' in (build / 'fields.tsv').read_text()
+                assert '\t'+field+'\t'+str(width)+'\t0\t'+str(atomic)+'\t0\t1\t0\n' in (build / 'fields.tsv').read_text()
                 if atomic:
                     # Contract generation must keep the original atomic and
                     # its memory order, rather than rewriting it as a store.
@@ -185,6 +185,61 @@ def main():
         output=subprocess.check_output(['llvm-dis-18',build/'output.bc','-o','-'],text=True)
         assert 'call void @llvm.memcpy.p0.p0.i64(ptr align 4 %r, ptr align 8 %local, i64 8, i1 false)' in output
         print('record_memcpy PASS',flush=True)
+        null_cases={
+            'null_pointer': ('void *p;','r->p=0;',[('p',0,8,1)]),
+            'volatile_null': ('void *p;','*(void *volatile *)&r->p=0;',[('p',0,8,1)]),
+            'integer_zero_pointer': ('void *p;','*(unsigned long *)&r->p=0;',[('p',0,8,1)]),
+            'mixed_zero': ('void *p; unsigned int a,b;','__builtin_memset(r,0,16);',
+                [('p',0,8,1),('a',8,4,0),('b',12,4,0)]),
+            'nested_null_array': ('struct { void *p; } s[2];','__builtin_memset(r,0,16);',
+                [('s[0].p',0,8,1),('s[1].p',8,8,1)]),
+            'nonzero_pointer_bits': ('void *p;','*(unsigned long *)&r->p=1;',None),
+            'partial_null_pointer': ('void *p;','__builtin_memset(r,0,4);',None),
+            'pointer_memcpy': ('void *p;','__builtin_memcpy(r,&x,8);',None),
+            'nonzero_pointer_memset': ('void *p;','__builtin_memset(r,1,8);',None),
+            'atomic_pointer_zero': ('void *p;','__atomic_store_n((unsigned long *)r,0,__ATOMIC_RELEASE);',None),
+        }
+        for name,(members,body,expected) in null_cases.items():
+            source=build/(name+'.c')
+            source.write_text('struct record {'+members+'};\n'
+                'void write(struct record *r,unsigned long x){'+body+'}\n')
+            reference=build/'null-reference.c'
+            reference.write_text('struct record {'+members+'};\n'
+                'void write(struct record *r,unsigned long x){}\n')
+            subprocess.run(['clang-18','-target','bpf','-O1','-g','-c',reference,
+                '-o',build/'null-reference.o'],check=True)
+            subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,
+                '-o',build/'input.bc'],check=True)
+            result=subprocess.run([args.tool.resolve(),'--input',build/'input.bc',
+                '--out',build/'output.bc','--report',build/'fields.tsv',
+                '--btf',build/'null-reference.o'],capture_output=True,text=True)
+            if expected is None:
+                assert result.returncode and 'write is not an exact scalar BTF field' in result.stderr,(name,result)
+            else:
+                assert result.returncode==0,(name,result.stderr)
+                rows=list(csv.DictReader((build/'fields.tsv').read_text().splitlines(),delimiter='\t'))
+                assert [(r['field'],int(r['offset']),int(r['bytes']),int(r['pointer_clear'])) for r in rows]==expected,(name,rows)
+                if name=='volatile_null': assert rows[0]['volatile']=='1'
+                operations=[]
+                for path in ('input.bc','output.bc'):
+                    ir=subprocess.check_output(['llvm-dis-18',build/path,'-o','-'],text=True)
+                    operations.append([line.strip().split(', !dbg')[0] for line in ir.splitlines()
+                        if line.lstrip().startswith('store ') or 'call void @llvm.memset' in line])
+                assert operations[0]==operations[1],(name,operations)
+            print(name,'PASS',flush=True)
+        for name,layout,operation,failure in (
+            ('pointer_layout_mismatch','e-p:32:32','store i64 0, ptr %r, align 8',
+                'write is not an exact scalar BTF field'),
+            ('nondefault_null','e-p:64:64-p1:64:64','store ptr addrspace(1) null, ptr %r, align 8',
+                'non-scalar write needs a separate contract')):
+            source=build/(name+'.ll')
+            source.write_text('target datalayout = "'+layout+'"\n'
+                'define void @write(ptr %r,i64 %x) {\n'+operation+'\nret void\n}\n')
+            result=subprocess.run([args.tool.resolve(),'--input',source,
+                '--out',build/'output.bc','--report',build/'fields.tsv',
+                '--btf',build/'null-reference.o'],capture_output=True,text=True)
+            assert result.returncode and failure in result.stderr,(name,result)
+            print(name,'PASS',flush=True)
         oracle=build/'oracle.c'
         oracle.write_text(PREFIX+'void write(struct record *r,unsigned long x){'
             'asm volatile("pause":::"memory"); r->value=x;}\n')

@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: eight complete scalar/array/buffer-write source bodies pass; general shared-object
+Status: ten complete scalar/array/buffer/NULL-write source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -27,7 +27,12 @@ BTF. It records argument, enclosing type, member, byte offset and width in
 `ebpfos.source.write.fields` and a build report. Layouts come from each
 function's exact BTF prototype, not a first matching record name. It refuses
 ambiguous function names or conflicting accessed layouts, partial-field or
-unproved dynamic stores and pointer publication. Naturally aligned 32/64-bit
+unproved dynamic stores and pointer publication. Complete default-address-space
+NULL stores, constant integer zero stores and zero memset spans may also cover
+complete BTF pointer leaves on the matching 64-bit Linux/BPF layout. Their
+report entries carry `pointer_clear=1`; the original operations remain intact.
+Partial pointer clears, memcpy of pointer representations, nonzero pointer
+writes and pointer atomics remain refused. Naturally aligned 32/64-bit
 integer atomic stores, RMWs and compare-and-exchanges retain their original
 IR memory orders and conditional results and record the same exact scalar
 field footprint. Narrow/unaligned atomics and directly pointer-derived atomic
@@ -39,7 +44,7 @@ An ordinary integer store may span several adjacent integer fields when LLVM
 coalesces a source structure assignment. The analysis recursively enumerates
 exactly the complete BTF integer/enum leaves covered by that byte interval,
 including array indices and nested records. Every byte must belong to a
-complete leaf: padding, partial fields, pointers, unions and bitfields remain
+complete leaf: padding, partial fields, nonzero pointer writes, unions and bitfields remain
 refused. Fixed memcpy/memset intervals over records use the same rule. The
 original store or intrinsic, alignment, volatility and source order remain
 intact; only the source-write description gains multiple field entries.
@@ -47,6 +52,29 @@ Zero-length BTF layout markers cover no bytes and are skipped.
 An atomic write must still cover one field, since it is one indivisible source
 operation. No wider pointer permissions or ownership follow from enumerating
 the constituent fields.
+
+### Private pointer clearing
+
+Clearing a field is a write of NULL, not a release of the object previously
+named by the field. The supported caller either constructs unpublished private
+storage or clears a non-owning borrow while its separately held pointee stays
+live. The stock verifier follows the actual stack allocation and any borrowed
+stack pointer into the static callee; no kfunc, native entry or cast changes
+its permissions. An object carrying a verifier-owned reference must still
+have that reference released or transferred by a separately proven protocol.
+The write report neither consumes that obligation nor proves it absent.
+
+All-zero pointer representation is the matching Linux x86/default-address-space
+and BPF contract, with eight-byte pointers in the source IR and BTF. Non-integral
+address spaces receive no pointer-clear contract. A memset or integer zero
+span must enumerate complete pointer and scalar leaves with no padding. Source
+volatility, alignment, ordering and the store/intrinsic are preserved. This
+rule describes writes and relies on ordinary stock caller-context checking;
+it does not implement shared-field authority, lock pairing, publication or
+destruction. Full allocation/lifetime/reference handling is still required
+before applying it to an owning or shared object.
+
+### Buffer footprints and closure placement
 
 Array elements retain their BTF member and index. For integer-buffer arguments
 (including bytes and wider integer elements),
@@ -126,6 +154,8 @@ Arbitrary loop inputs and shared/escaping buffers remain unproven.
 | `minmax_running_max` → `minmax_subwin_update` | Complete `minmax.s[0..2]` sample fields | 1 | 1 |
 | `minmax_running_min` → `minmax_subwin_update` | Complete `minmax.s[0..2]` sample fields | 1 | 1 |
 | `minmax_subwin_update` / singleton | Complete `minmax.s[0..2]` sample fields | 1 | 1 |
+| `pidfs_prepare_pid` / singleton | `pid.ino`, complete NULL writes to `stashed` and `attr` | 1 | 1 |
+| `bpf_dynptr_set_null` / singleton | Complete zero descriptor: `data`, `size`, `offset` | 1 | 1 |
 
 The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two
@@ -190,3 +220,14 @@ pass; the original two scalar writers still match their 1,024 cases. Partial
 leaves, padding, pointers, unions, bitfields and multi-field atomics remain
 refused. This adds three scoped source bodies, not shared-object authority.
 [Min/max evidence and reproducer](../../experiments/u-imports/MINMAX-CLOSURES.md).
+
+The pointer-clear pilot links both intact source bodies with private stack
+construction/borrow fixtures. Separate four-vCPU native/BPF guests match all
+cleared fields, guards, unrelated pid bytes and the live borrowed pointee on
+**1,024 cases, zero differences**. The exact object passes a fresh canonical
+stock load, with all three source/driver BTF function records retained:
+5,977 analyzed instructions and three JIT subprograms. Execution uses the
+separate `e5604910b` test bed. All 53 host contract controls pass. This adds
+two scoped source bodies; owned-reference release, publication and general
+shared-field authority remain open.
+[Pointer-clear evidence and reproducer](../../experiments/u-imports/NULL-WRITE-CLOSURES.md).
