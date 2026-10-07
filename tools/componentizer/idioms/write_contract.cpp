@@ -507,8 +507,7 @@ int main(int argc,char **argv) {
         continue;
       }
       if (!argument || argument->getParent()!=&function ||
-          (!exact && !(resultId && argument->getArgNo()==0)) ||
-          !extent)
+          (!exact && !(resultId && argument->getArgNo()==0)))
         report_fatal_error("write has no exact argument/extent contract");
       auto *pointer=sourceParameter(argument->getArgNo());
       bool result=argument->getArgNo()<resultArgument;
@@ -516,6 +515,25 @@ int main(int argc,char **argv) {
       unsigned rootId=result?resultId:pointer->type;
       unsigned typeId=strip(image,rootId);
       auto *sourceType=btf__type_by_id(image,typeId);
+      if (!extent) {
+        // Source-dependent integer-buffer accesses retain their exact SSA
+        // address and width. This is a declaration, never an allocation or
+        // permission: the stock verifier must prove the actual caller bounds.
+        auto *offset=evolution.getMinusSCEV(evolution.getSCEV(destination),evolution.getSCEV(base));
+        if (!sourceType || !btf_is_int(sourceType) || isa<SCEVConstant>(offset) ||
+            argument->getType()->getPointerAddressSpace()!=0)
+          report_fatal_error("write has no exact argument/extent contract");
+        if (value && value->getType()->isPointerTy())
+          report_fatal_error("non-scalar write needs a separate contract");
+        report<<function.getName().str()<<'\t'<<argument->getArgNo()
+              <<"\tsymbolic-bytes\tbuffer\tdynamic\t"<<bytes<<'\t'<<isVolatile<<'\t'<<atomic
+              <<"\tdynamic\tdynamic\t0\t-1";
+        rowEnd();
+        instruction.setMetadata("ebpfos.source.write.symbolic",MDNode::get(context,{
+            number(argument->getArgNo()),number(sourceType->size*8),number(bytes)}));
+        ++writes;
+        continue;
+      }
       // An integer-element buffer has no enclosing record layout. Express
       // every footprint in bytes, including copies spanning several elements.
       // The caller must prove its actual allocation, alignment and lifetime.

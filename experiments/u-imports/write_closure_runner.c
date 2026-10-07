@@ -18,6 +18,8 @@ struct answer { int result; unsigned int untouched;
   unsigned long values[16];
 #elif defined(WRITE_VMA_DRIVER)
   unsigned long values[40];
+#elif defined(WRITE_BITMAP_DRIVER)
+  unsigned long values[32];
 #elif defined(WRITE_TIME_DRIVER)
   unsigned long values[8];
 #else
@@ -99,6 +101,8 @@ int main(int argc, char **argv) {
       for (unsigned int i=0;i<16;++i) printf(" %lu",answer.values[i]);
 #elif defined(WRITE_VMA_DRIVER)
       for (unsigned int i=0;i<40;++i) printf(" %lu",answer.values[i]);
+#elif defined(WRITE_BITMAP_DRIVER)
+      for (unsigned int i=0;i<32;++i) printf(" %lu",answer.values[i]);
 #elif defined(WRITE_TIME_DRIVER)
       for (unsigned int i=0;i<8;++i) printf(" %lu",answer.values[i]);
 #else

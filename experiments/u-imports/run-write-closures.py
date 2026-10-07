@@ -28,7 +28,7 @@ def main():
     parser.add_argument('--guest-memory', default='2048')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -51,6 +51,7 @@ def main():
     vmaprot = args.pilot == 'vmaprot'
     loadexports = args.pilot == 'loadexports'
     queueinit = args.pilot == 'queueinit'
+    bitmaps = args.pilot == 'bitmaps'
     loadtick = args.pilot in ('loadtick','loadexports')
     globalload = args.pilot in ('globalload','loadtick','loadexports')
     lifted = counters or timewrites or rtc or rtcreturn or vmaprot or loadtick
@@ -125,6 +126,10 @@ def main():
         functions=('__init_waitqueue_head','__init_swait_queue_head')
         types=('wait_queue_head','swait_queue_head')
         driver=HERE/'queue_init_closure_driver.c'
+    if bitmaps:
+        functions=('__bitmap_and','__bitmap_or','__bitmap_xor')
+        types=()
+        driver=HERE/'bitmap_write_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -211,6 +216,12 @@ def main():
             assert len(byte_writes)==1 and all(byte_writes[0][key]==value for key,value in
                 {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
         assert len([r for r in writes if r['type']=='stack'])==2
+    elif bitmaps:
+        assert len(writes)==4 and {r['function'] for r in writes}==set(functions)
+        assert all(r['type']=='symbolic-bytes' and r['argument']=='0' and r['bytes']=='8' and
+            r['offset']=='dynamic' and r['stride']=='dynamic' and r['count']=='dynamic' and
+            r['atomic']=='0' and r['volatile']=='0' and r['pointer_clear']=='0' and
+            r['pointer_argument']=='-1' for r in writes)
     elif queueinit:
         assert len(writes)==6 and {(r['function'],r['field'],r['bytes'],r['volatile'],
             r['pointer_argument'],r['pointer_offset']) for r in writes}=={
@@ -321,7 +332,7 @@ def main():
         ROOT / 'tools/componentizer/component_link/subprograms.cpp',
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
-    driver_flags=['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []
+    driver_flags=['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []
     command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar', *driver_flags,
         '-emit-llvm', '-I', build, '-c', driver,
         '-o', build / 'driver.bc'])
@@ -351,7 +362,7 @@ def main():
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
     command('loader', ['cc', '-O2', '-static',
-        *(['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []),
+        *(['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []),
         *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])
@@ -476,7 +487,7 @@ while true; do /bin/busybox sleep 60; done
     summary = {'functions': list(functions), 'pilot': args.pilot, 'compiled': len(functions),
         'admitted': len(functions), 'running': len(functions), 'cases': 1024, 'differences': 0,
         'external_source_implementations': 0,
-        'source_scalar_fields': len([r for r in writes if r['type'] not in ('bytes','stack') and r['pointer_clear']=='0' and r['pointer_argument']=='-1']),
+        'source_scalar_fields': len([r for r in writes if r['type'] not in ('bytes','symbolic-bytes','stack') and r['pointer_clear']=='0' and r['pointer_argument']=='-1']),
         'source_pointer_clears': len([r for r in writes if r['pointer_clear']=='1']),
         'source_pointer_arguments': len([r for r in writes if r['pointer_argument']!='-1']),
         'source_write_records': len(writes),
@@ -491,6 +502,9 @@ while true; do /bin/busybox sleep 60; done
         summary['source_scalar_fields']-=summary['source_numeric_zero_storage']
         summary['source_pointer_projections']=sum(r.get('pointer_offset','-1')!='-1' for r in writes)
         summary['inlined_source_functions']=sorted({r['inlined_source'] for r in inlined}&set(functions))
+    if bitmaps:
+        summary['source_symbolic_buffer_writes']=sum(r['type']=='symbolic-bytes' for r in writes)
+        summary['scope']='private integer-buffer loops and tail writes; shared authority and arbitrary sizes unproven'
     if args.admission_image:
         summary['canonical_admission_image']=str(args.admission_image.resolve())
     (run / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')

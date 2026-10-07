@@ -28,7 +28,7 @@ BUFFER_CASES = {
     'byte_word': ('*(unsigned int *)(r+4)=x;', None, (4,0,1,4)),
     'byte_loop': ('#pragma clang loop unroll(disable)\nfor(unsigned i=0;i<4;i++) *(unsigned int *)(r+4*i)=x;', None, (0,4,4,4)),
     'byte_gaps': ('#pragma clang loop unroll(disable)\nfor(unsigned i=0;i<4;i++) *(unsigned int *)(r+8*i)=x;', None, (0,8,4,4)),
-    'unknown_loop': ('for(unsigned long i=0;i<x;i++) r[i]=i;', 'write has no exact argument/extent contract', None),
+    'unknown_loop': ('for(unsigned long i=0;i<x;i++) r[i]=i;', None, ('dynamic','dynamic','dynamic',1)),
     'negative': ('r[-1]=x;', 'write has no exact argument/extent contract', None),
     'dynamic_memset': ('__builtin_memset(r,0,x);', 'memory intrinsic needs a constant extent contract', None),
     'stack_copy': ('char local[16]; __builtin_memcpy(local,r,16); asm volatile(""::"r"(local):"memory");', None, (0,0,1,16)),
@@ -39,7 +39,11 @@ INTEGER_CASES = {
     'word_gaps': ('unsigned int', '#pragma clang loop unroll(disable)\nfor(unsigned i=0;i<4;i++) r[2*i]=x;', None, (0,8,4,4)),
     'word_memset': ('unsigned int', '__builtin_memset(r+4,0,16);', None, (16,0,1,16)),
     'wide_element': ('unsigned long', 'r[2]=x;', None, (16,0,1,8)),
-    'word_unknown': ('unsigned int', 'for(unsigned long i=0;i<x;i++) r[i]=i;', 'write has no exact argument/extent contract', None),
+    'word_unknown': ('unsigned int', 'for(unsigned long i=0;i<x;i++) r[i]=i;', None, ('dynamic','dynamic','dynamic',4)),
+    'word_index': ('unsigned long', 'r[x]=x;', None, ('dynamic','dynamic','dynamic',8)),
+    'word_dynamic_pointer': ('unsigned long', '((void **)r)[x]=r;', 'non-scalar write needs a separate contract', None),
+    'word_dynamic_null': ('unsigned long', '((void **)r)[x]=0;', 'non-scalar write needs a separate contract', None),
+    'word_erased_address': ('unsigned long', '*(unsigned long *)x=x;', 'write has no exact argument/extent contract', None),
     'word_negative': ('unsigned int', 'r[-1]=x;', 'write has no exact argument/extent contract', None),
     'void_memset': ('void', '__builtin_memset(r,0,16);', 'write is not an exact scalar BTF field', None),
 }
@@ -101,7 +105,17 @@ def main():
                     rows=list(csv.DictReader(stream,delimiter='\t'))
                 assert len(rows)==1,(name,rows)
                 row=rows[0]
-                assert tuple(int(row[key]) for key in ('offset','stride','count','bytes'))==footprint,(name,row)
+                actual=tuple(row[key] for key in ('offset','stride','count','bytes'))
+                expected=tuple(map(str,footprint))
+                assert actual==expected,(name,row)
+                assert row['type']==('symbolic-bytes' if footprint[0]=='dynamic' else 'stack' if name=='stack_copy' else 'bytes'),(name,row)
+                if footprint[0]=='dynamic':
+                    before=subprocess.check_output(['llvm-dis-18',str(build/'input.bc'),'-o','-'],text=True)
+                    after=subprocess.check_output(['llvm-dis-18',str(build/'output.bc'),'-o','-'],text=True)
+                    stores=lambda text:[line.strip().split(', !dbg')[0].split(', !ebpfos.source.write.symbolic')[0]
+                        for line in text.splitlines() if line.strip().startswith('store ')]
+                    assert stores(before)==stores(after),(name,before,after)
+                    assert '!ebpfos.source.write.symbolic' in after,(name,after)
             print(name,'PASS',flush=True)
         for name,(element,body,failure,expected) in INTEGER_CASES.items():
             function={'unsigned int':'write_words','unsigned long':'write_longs','void':'write_void'}[element]
@@ -118,8 +132,15 @@ def main():
                 assert result.returncode==0,(name,result.stderr)
                 with (build/'fields.tsv').open() as stream:
                     rows=list(csv.DictReader(stream,delimiter='\t'))
-                assert len(rows)==1 and rows[0]['type']=='bytes',(name,rows)
-                assert tuple(int(rows[0][key]) for key in ('offset','stride','count','bytes'))==expected,(name,rows)
+                assert len(rows)==1 and rows[0]['type']==('symbolic-bytes' if expected[0]=='dynamic' else 'bytes'),(name,rows)
+                assert tuple(rows[0][key] for key in ('offset','stride','count','bytes'))==tuple(map(str,expected)),(name,rows)
+                if expected[0]=='dynamic':
+                    before=subprocess.check_output(['llvm-dis-18',str(build/'input.bc'),'-o','-'],text=True)
+                    after=subprocess.check_output(['llvm-dis-18',str(build/'output.bc'),'-o','-'],text=True)
+                    stores=lambda text:[line.strip().split(', !dbg')[0].split(', !ebpfos.source.write.symbolic')[0]
+                        for line in text.splitlines() if line.strip().startswith('store ')]
+                    assert stores(before)==stores(after),(name,before,after)
+                    assert '!ebpfos.source.write.symbolic' in after,(name,after)
             print(name,'PASS',flush=True)
         unaligned=build/'unaligned.ll'
         unaligned.write_text('define void @write(ptr %r,i64 %x) {\n'

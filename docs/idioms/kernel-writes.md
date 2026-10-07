@@ -1,6 +1,7 @@
 # Kernel field and global writes
 
-Status: thirty-seven complete private write/descriptor/consumer source bodies pass; general shared-object
+Status: forty scoped private write/descriptor/consumer source bodies pass,
+including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -678,3 +679,49 @@ and calendar-range controls pass, all output/padding bytes match, and guards
 and the unselected object remain unchanged. This adds two scoped bodies, not
 general clock state or arbitrary-input loop coverage.
 [Evidence and reproducer](../../experiments/u-imports/TIME-WRITE-CLOSURES.md).
+
+## Argument-dependent integer buffers
+
+Pilot design: original `__bitmap_and`, `__bitmap_or` and `__bitmap_xor`,
+each with a complete leaf closure. Their writes depend on the source `bits`
+argument, so a declaration with a constant offset/trip count cannot describe
+them. Keep their original loops, masks, source loads, destination stores and
+return values. No artificial source loop cap or substituted bitmap algorithm
+is emitted.
+
+The C++ analysis may record a **symbolic integer-buffer write** when its
+destination derives directly from an exact source-BTF integer-pointer
+argument. The actual instruction remains the expression for its address;
+the annotation identifies the source argument, integer element width and
+write width. Unknown extents are explicitly symbolic, never zero-length or
+an invented bound. Constant negative offsets, erased/integer-made pointers,
+pointer-valued stores, record/union fields and dynamic memory-copy lengths
+remain outside this subset. Fixed footprints retain their existing format.
+
+L1 supplies no additional service. An unpublished compiled fixture owns the
+complete buffers and constructs bounded inputs; stock verification of static
+source callees must track those allocations and scalar ranges through every
+loop and tail access. The annotation grants no allocation, writable kernel
+pointer, lifetime or general field authority. Shared bitmap synchronization,
+arbitrary bit counts and an independently admitted generic export remain
+unproven. A failed stock load stays a failed pilot.
+
+Use separate four-vCPU native/BPF guests to compare return values and all
+destination/input/guard bytes, including zero, word-boundary, partial-last-word,
+maximum-buffer and aliasing cases. Retain out-of-range rejection diagnostics;
+no compiler repair can make a bad access qualify. Admission and execution
+must be measured before counting these source bodies.
+
+Result: all three original bitmap bodies compile, pass fresh canonical stock
+admission and run in separate four-vCPU native/BPF guests: 1,024 paired cases,
+zero differences. The loaded BTF contains the driver and all three source
+functions; no inlined-only body credit is needed. Canonical admission analyzes
+5,110 instructions under the unchanged budget; four JIT subprograms total
+1,673 bytes. Four symbolic eight-byte source write sites remain, with no
+external source dependency. The 4,096-bit negative fixture fails stock load
+at the actual allocation boundary (`value_size=144 off=144 size=8`); no unsafe
+native case is executed. The private fixture covers all bit counts 0–256,
+both call orders and four alias modes, comparing the full 144-byte state and
+intermediate destination words. These are caller-context proofs, not an
+arbitrary-size, shared-ownership or synchronization result.
+[Evidence and reproducer](../../experiments/u-imports/BITMAP-WRITE-CLOSURES.md).
