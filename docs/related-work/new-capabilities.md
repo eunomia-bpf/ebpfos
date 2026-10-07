@@ -67,6 +67,9 @@ Code-only application-constant specialization would score N=1: Linux TCP/IP
 already supported it dynamically; the N=4 combination requires demonstrated
 live layout/accessor evolution and the stated safety/retirement contract
 ([LCN 2004, §§II–IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
+The initial data-layout experiment optimizes the single shared representation
+for a target workload; it does not assume concurrent private layouts per
+application. Application-specific code can share that published layout.
 The detailed comparisons below explain why tracing, PGO and debloating have low
 novelty scores, while tenant layout divergence, recovery and replacement of the
 safety machinery have low feasibility.
@@ -74,7 +77,7 @@ safety machinery have low feasibility.
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
 | 1 | Stateful subsystem upgrade, including layout changes | 5 | 3 | 15 | Semantic migration and complete accessor closure |
-| 2 | Application specialization, including data layouts | 4 | 3 | 12 | Valid constants; shared-layout migration |
+| 2 | Application specialization, including shared data layouts | 4 | 3 | 12 | Valid constants; migration of every layout user |
 | 3 | Temporary kernel capabilities with complete teardown (added) | 3 | 4 | 12 | Complete effect discovery and cancellation |
 | 4 | Static least write privilege for each function | 4 | 2 | 8 | Stock field-policy precedent; general representation unresolved |
 | 5 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
@@ -250,7 +253,9 @@ Click generated direct packet-transfer calls and substituted supplied combinatio
 elements, reducing a forwarding path from **ten elements to three**
 ([ASPLOS 2002, §§6.1–6.2](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
 PacketMill's LTO pass reordered FastClick metadata in its Copying model and
-repaired dependent accesses; it did not verify the transformation
+repaired dependent accesses. It sorted fields by estimated access counts;
+unused-field removal was proposed, not implemented in that pass. It did not
+verify the transformation
 ([ASPLOS 2021, §3.2.2](https://packetmill.github.io/docs/packetmill-asplos21.pdf)).
 Morpheus automatically specialized native-hosted eBPF network IR, verified
 replacements and invalidated guards before map writes
@@ -283,6 +288,12 @@ need distinct type identities and a design extension. Preserve source-function
 write provenance through fusion if retaining finer authority than the combined
 unit. A valid Linux operation must invalidate specialization rather than become
 unsupported just because its value was absent from training.
+Removing a persistent field requires that no permitted future operation needs
+its discarded state, or a justified reconstruction before changing invariants.
+Code invalidation cannot recover a discarded value. Preserve fixed user/device
+and persistent-storage representations; cover bulk, byte-offset and assembly
+accesses as well as typed GEPs. A smaller structure with repaired GEPs alone
+does not establish faithful lowering.
 Internal call fusion does not by itself remove source-required user copies or
 syscall crossings. Moving application computation into the kernel needs a
 separate interface and safety contract; ordinary replacement supplies neither.
@@ -331,8 +342,13 @@ and report executed call edges and copied bytes per operation. Savings from
 fewer application syscalls/copies would require a separate comparison and claim.
 For relayout compare fixed generic, fixed optimized and live-switched execution
 with every accessor updated, reporting object bytes, cache lines and coherence
-cost on one/separate vCPUs. Compare generic eBPFOS and separately run native
-Linux with matched minimal Kconfig, mitigations and privilege, plus native
+cost on one/separate vCPUs. Run a second application using the same shared type
+with a different access pattern; report its cost under the new global layout.
+For field removal, exercise a valid cold operation and invariant change that
+would need the old value; reconstruct justified state or refuse that reduction.
+Report byte size, allocated footprint and cache-line traffic separately: field
+reordering need not shrink an allocation. Compare generic eBPFOS and separately
+run native Linux with matched minimal Kconfig, mitigations and privilege, plus native
 configuration tuning, the same constants and pooled-profile PGO. A constant-only
 gain cannot establish the stronger specialization claim. Record configuration
 and execution settings alongside speedups. Charge compile/admit/switch cost over
@@ -1038,7 +1054,7 @@ Replacing switching/admission machinery is a later generality test.
 | Proposed headline | Required comparison | What the result would establish |
 |---|---|---|
 | Stateful Linux-version upgrade | Separate native runs of each source revision; admitted eBPF revisions with and without a switch; affected and unrelated workload latency | Preserved live state/operation progress, measured switch cost and disruption beyond the changed closure; the new revision's own speedup is separate |
-| Application specialization | Generic/specialized admitted closures; shared minimal Kconfig baseline; matched native settings/privilege; constant-only and pooled-profile PGO controls; code-only/layout-only variants | Net application benefit and which transformation pays, including preparation and guard/invalidation costs |
+| Application specialization | Generic/specialized admitted closures; matched minimal native configuration/privilege; constant-only, pooled-PGO and code/layout controls; another application's shared-layout cost | Net application benefit, including preparation, reconstruction and invalidation; coordinated shared relayout, with each transformation's contribution isolated |
 | Complete effect teardown | Matched registration workload and repeated replacement/removal with live subscriptions; separate native BPF-link lifetime control | Correct retained subscriptions, drained retired registrations, cleanup cost, and coverage beyond a supported attachment |
 
 A generated field reorder alone supports layout migration, not a real
