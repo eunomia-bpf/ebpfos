@@ -154,6 +154,17 @@ accesses; quiesce calls and restart waits; migrate all live objects and aliases;
 publish the accessor closure atomically; rebind ledger entries. Layout-compatible
 interfaces to the rest of the kernel are required, or the update closure grows.
 A semantic change needs a refinement argument or explicitly specified migration.
+The current [migration compiler](../../tools/componentizer/migrate/README.md)
+emits LLVM IR for same-name, same-type, same-width byte-aligned field copies
+and zeroed additions. Its [implementation](../../tools/componentizer/migrate/version_pass.cpp)
+requires at least one added field; a pure reorder, removal, rename, widening,
+overlap or bitfield change is not presently supported. Zero is not necessarily
+a valid semantic default, especially for locks or wait queues. Copied pointer
+bytes do not repair references to relocated objects. The CLI also requires the
+host's pointer ABI. Its native fixture is a host algorithm diagnostic, not
+stock eBPF admission or an executed switch. This subset falls short of the
+design's add/remove/reorder/rename/widen generator theorem and the complete
+runtime migration obligations.
 The [layout-reader census](../../experiments/m2-busybox-set/PARTITION.md), committed
 in `c81104ad`, finds **24 known `pipe_inode_info` readers and 2 writers** across
 **4 reader groups and 1 writer group**. These are partial source-layout users,
@@ -226,6 +237,14 @@ and union migration needs a justified generic lowering beyond the listed
 add/remove/reorder/rename/widen cases. For either candidate use unchanged source
 revisions, report unsupported migration, and measure rollback and pause
 distributions. A generated reorder is only a pilot for cross-version updating.
+Before that experiment, use the generator's supported added-field case as a
+separate migration pilot: admit the generated code with its caller/allocation
+closure, relocate multiple aliased live objects, and check retained values,
+valid defaults and every repaired root. Require unsupported changes to fail
+before publication. A synthetic type fixture tests this mechanism; it cannot
+substitute for an unchanged-source Linux subsystem update. Report peak memory
+while old and new objects coexist, as well as pause time: migration speed alone
+does not establish that the update fits the application's memory budget.
 
 ## 2. Specialize kernel paths and data for one application
 
