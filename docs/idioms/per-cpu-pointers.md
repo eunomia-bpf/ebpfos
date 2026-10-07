@@ -132,4 +132,25 @@ and creates no `MEM_PERCPU` kind. The initial scalar-field-only fixture is
 superseded by the whole-object fixture and excluded from the final totals.
 Current-CPU/GS contexts, preemption, migration, public caller contracts,
 shared publication, writes and the source owner/allocator remain unfinished.
-The related original setter's two-field writes require a separate closure.
+The related setter's two-field writes are now exercised by the composed
+update/query pilot below; this does not complete shared ownership.
+
+## Closed explicit-index update/query pilot
+
+The [update closure](../../experiments/v-verifier/TYPE-CLOSURE-PERCPU-UPDATE.md)
+admits `arch_set_cpu_capacity` together with `arch_scale_cpu_capacity`.
+The test driver initializes whole BTF-layout instances, then produces both
+selected field values through the original setter export and queries them
+through the original getter. All 2,048 paired inputs and forty-word states
+match a separate native four-vCPU KVM oracle. Canonical stock admission
+retains both original bodies and M2's closure evidence join succeeds.
+
+The generic C++ rule now proves every leaf store stays inside a distinct
+actual owned object's extent. It can cross such a leaf call while finding
+slot initialization, because that call cannot write the recovered slot or
+table. Unknown writers, unbounded offsets, atomics and escaping slots remain
+excluded. Original volatile stores/loads, arithmetic, field bytes, ordering
+and both source ABIs remain. No read-only attribute is invented for the setter.
+This adds no L1 operation or stock pointer kind. Shared publication,
+allocation, current-CPU state, migration and independent public contracts
+remain open; this is a scoped explicit-index pair, not a general per-CPU proof.

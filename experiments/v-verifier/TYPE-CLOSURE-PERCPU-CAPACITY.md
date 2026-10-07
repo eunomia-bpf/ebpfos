@@ -39,6 +39,8 @@ source division preconditions. It is outside this read-only rule and this
 completed query pilot. Its original selected IR is retained as a follow-up
 diagnostic, not counted as compiled/admitted/running. Shared initialization,
 the real allocator/owner API and a write-producing closure remain obligations.
+The later [composed update/query pilot](TYPE-CLOSURE-PERCPU-UPDATE.md) completes
+that scoped writer closure; the counts on this page describe the earlier step.
 
 CASE compares the default-capacity predicate; STATE keeps the full original
 64-bit result, selected index, key value, pointer identity, all sixteen field

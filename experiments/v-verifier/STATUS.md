@@ -1,5 +1,41 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: CPU-instance update/query (2026-10-07)
+
+The complete original `arch_set_cpu_capacity` and `arch_scale_cpu_capacity`
+closures are now admitted together: **one new configured-image source
+function, 2,048 paired inputs and forty-word states, zero differences**.
+Each input calls both exports; the source setter produces both selected
+fields and the source getter reads the result. Eight whole source-BTF objects
+retain their untouched fields and instances. Two separate four-vCPU KVM guests
+complete; exact-object canonical admission retains all three bodies and M2's
+source/body/execution join succeeds. [Report](TYPE-CLOSURE-PERCPU-UPDATE.md).
+
+The generic C++ slot rule now admits bounded stores into distinct actual
+owned objects and can preserve slot facts across that defined leaf call.
+Unknown effects, unbounded offsets, atomic writes and slot escapes remain
+excluded. The original five-/one-argument source ABIs, divisions, branches,
+volatile stores/loads and order remain. Host diagnostics compare 4,608
+observations with fourteen excluded controls, zero differences and idempotence.
+The final bounded compiler re-emits the byte-identical executed object and
+the prior read-only query object. Current-CPU state, migration, allocation,
+concurrent publication and public writer contracts remain unfinished.
+
+| Type idiom | Design written | Pilot source functions | Admitted/running |
+| --- | --- | --- | ---: |
+| Lists/container/record | Yes | VMA merge predicates, anonymous-list reuse, record iterator | 5/5 |
+| Per-CPU, scoped explicit indices | Yes | `arch_set_cpu_capacity`, `arch_scale_cpu_capacity` | 2/2 |
+| RCU | Yes | No completed closure | 0/0 |
+| User copies | Yes | No completed closure | 0/0 |
+| Tagged pointers | Yes | `folio_mapping`, `folio_anon_vma`, `page_address_in_vma` | 3/3 |
+| Unions/bitfields; flag/callable predicates | Yes | VMA flags, event fields, tree augmentation, dentry bitfields | 8/8 |
+
+**End counts: 18 distinct V accepted/running configured-image functions,
+eight BusyBox-traced functions, 33,600 paired cases. Final selected closure
+classes (a)/(b)/(c): 0/0/0; baseline composed-object classes: 1/0/0.**
+The getter is counted once. This adds zero traced coverage and no full-cohort
+recount or all-eBPF boot. Earlier failed and superseded pilots remain excluded.
+
 ## End state: explicit CPU-instance capacity (2026-10-07)
 
 The complete original `arch_scale_cpu_capacity` leaf passes in a closed

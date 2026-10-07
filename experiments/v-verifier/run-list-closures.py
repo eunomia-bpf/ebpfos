@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
-def compare_runs(native, bpf, roots, cases, require_state=False, result_kind="boolean"):
+def compare_runs(native, bpf, roots, cases, require_state=False, result_kind="boolean", case_groups=None):
     native_cases = [line for line in native if line.startswith("CASE ")]
     native_states = [line for line in native if line.startswith("STATE ")]
     if len(native_cases) != sum(cases) or bpf != native:
@@ -39,7 +39,8 @@ def compare_runs(native, bpf, roots, cases, require_state=False, result_kind="bo
                 set(state_inputs) != expected_inputs):
             raise RuntimeError("missing or duplicate closure post-state")
     for index, name in enumerate(roots):
-        rows = [line.split() for line in native_cases if int(line.split()[1]) == index]
+        rows = [line.split() for line in native_cases
+                if case_groups is not None or int(line.split()[1]) == index]
         outcome = {"function": name, "cases": len(rows), "differences": 0,
                    "admitted": True, "running": True}
         if require_state:
@@ -56,6 +57,8 @@ def compare_runs(native, bpf, roots, cases, require_state=False, result_kind="bo
     summary = {"functions": roots, "compiled": len(roots), "admitted": len(roots),
         "running": len(roots), "cases": sum(cases), "differences": 0,
         "external_source_dependencies": 0, "classes_a_b_c": [0, 0, 0]}
+    if case_groups is not None:
+        summary["fixture_case_groups"] = case_groups
     if require_state:
         summary.update({"state_rows": len(native_states), "state_words_per_row": 40,
                         "state_differences": 0})
@@ -68,7 +71,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"), default="lists")
     parser.add_argument("--source-global", action="append", default=[],
                         help="Retain a source storage definition in LLVM extraction")
     parser.add_argument("--btf", type=Path,
@@ -82,7 +85,7 @@ def main():
     parser.add_argument("--private-argument-equalities", action="store_true",
                         help="Retain exact SSA pointer equality established by every private caller")
     parser.add_argument("--private-global-facts", action="store_true",
-                        help="Recover fully initialized constant slots in closed read-only leaves")
+                        help="Recover initialized constant slots in closed leaves with disjoint effects")
     parser.add_argument("--memory-loops", action="store_true",
                         help="Expand dynamic nonvolatile memcpy with LLVM's scalar loop utility")
     parser.add_argument("--image", type=Path,
@@ -128,6 +131,9 @@ def main():
     elif args.fixture == "percpu-capacity":
         roots = ["arch_scale_cpu_capacity"]
         driver, entry, cases = "percpu_capacity_driver.c", "percpu_capacity_driver", [2048, 0]
+    elif args.fixture == "percpu-update":
+        roots = ["arch_set_cpu_capacity", "arch_scale_cpu_capacity"]
+        driver, entry, cases = "percpu_update_driver.c", "percpu_update_driver", [1024, 1024]
     else:
         roots = ["folio_anon_vma", "folio_mapping"]
         driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
@@ -141,7 +147,7 @@ def main():
         types = ["folio", "anon_vma", "address_space"]
     elif args.fixture == "page-address":
         types = ["folio", "anon_vma", "vm_area_struct"]
-    elif args.fixture == "percpu-capacity":
+    elif args.fixture in ("percpu-capacity", "percpu-update"):
         types = ["static_key_false", "arch_hybrid_cpu_scale"]
     elif args.fixture == "record-validation":
         types = ["buffer_data_page", "ring_buffer_event"]
@@ -324,7 +330,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity"):
+        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -395,8 +401,10 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity"),
-                                        "unsigned32" if args.fixture in ("events", "tagged") else "boolean")
+                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"),
+                                        "unsigned32" if args.fixture in ("events", "tagged") else "boolean",
+                                        ["capacity-low-half", "capacity-high-half"]
+                                        if args.fixture == "percpu-update" else None)
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)

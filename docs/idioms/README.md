@@ -129,8 +129,8 @@ post-states, zero differences**. This uses a real 96-byte private source tail
 and 64-byte persistent output; the 64-byte source control rejects. The
 validator `rb_validate_buffer` remains rejected at cursor alignment. This
 proves neither general record validation nor Linux linked-list traversal.
-Across V's type pilots there are **17 distinct configured-image source functions,
-eight BusyBox-traced functions and 31,552 paired cases**. M2 joined the tagged pair
+Across V's type pilots there are **18 distinct configured-image source functions,
+eight BusyBox-traced functions and 33,600 paired cases**. M2 joined the tagged pair
 after replaying the archived C++ extractor against pinned IR and raw BTF; the
 new record closure uses pinned raw BTF directly and its source/body/execution
 join succeeds. The changed ELF is not re-pinned. These scoped closures do not
@@ -184,6 +184,18 @@ source's volatile loads, branch and original prototype remain. Exact-object
 canonical admission and the source/BTF/body/execution join succeed. This is
 one scoped read-only explicit-index pilot, not a current-CPU/context,
 `MEM_PERCPU`, source-setter or concurrency proof. Superseded scalar-view
-fixtures are excluded. V totals **17 configured-image admitted/running source
+fixtures are excluded. At that step V totaled **17 configured-image admitted/running source
 functions, eight BusyBox-traced functions and 31,552 paired cases**. RCU and
 user copies remain zero; more complete per-CPU pilots remain unfinished.
+
+The [CPU-instance update/query closure](../../experiments/v-verifier/TYPE-CLOSURE-PERCPU-UPDATE.md)
+adds the original `arch_set_cpu_capacity` export alongside the already counted
+query. All 2,048 inputs execute both source bodies; the setter produces both
+selected fields, and the query observes them. Forty-word states include every
+untouched instance. Separate four-vCPU native/eBPF KVM runs match, canonical
+stock admission retains all three bodies, and M2's join succeeds. C++ proves
+bounded writes to distinct owned storage while preserving the initialized
+slot/table relation and original volatile effects. This is a scoped
+explicit-index pair; current-CPU state, migration, allocation, concurrent
+publication, RCU and user copies remain unfinished. V totals **18 admitted/
+running configured-image source functions, eight traced and 33,600 paired cases**.

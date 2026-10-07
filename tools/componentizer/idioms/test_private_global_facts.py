@@ -35,7 +35,11 @@ def main():
     assert (run/'recover.log').read_text().splitlines()==[
         'private_global_fact reader slot=base cells=1',
         'private_global_fact reader slot=offsets cells=4',
-        'PRIVATE_GLOBAL_FACTS changes=3']
+        'private_global_fact update_reader slot=update_base cells=1',
+        'private_global_fact updater slot=update_base cells=1',
+        'private_global_fact updater slot=update_offsets cells=4',
+        'private_global_fact update_reader slot=update_offsets cells=4',
+        'PRIVATE_GLOBAL_FACTS changes=9']
     command('idempotence',['opt-18','-load-pass-plugin',plugin,
         '-passes=ebpfos-private-global-facts,dce,verify',lowered,
         '-o',build/'private-globals-again.bc'])
@@ -45,9 +49,9 @@ def main():
         command('build-'+label,['clang-18','-O2',driver,ir,'-o',build/('globals-'+label)])
         command('run-'+label,[build/('globals-'+label)])
     original=(run/'run-original.log').read_text().splitlines()
-    assert original==(run/'run-candidate.log').read_text().splitlines() and len(original)==3328
-    summary={'host_inputs':256,'scalar_observations':3328,'differences':0,
-        'excluded_controls':10,'idempotent':True,'kvm_execution_claim':False}
+    assert original==(run/'run-candidate.log').read_text().splitlines() and len(original)==4608
+    summary={'host_inputs':256,'scalar_observations':4608,'differences':0,
+        'excluded_controls':14,'idempotent':True,'kvm_execution_claim':False}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     for source in [fixture,driver,Path(__file__),ROOT/'tools/componentizer/idioms/private_global_facts.cpp',
                    plugin,lowered,build/'private-globals-again.bc',build/'globals-original',build/'globals-candidate']:

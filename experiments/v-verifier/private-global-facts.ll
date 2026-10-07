@@ -15,6 +15,109 @@ target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"
 @partial = internal global [4 x i64] zeroinitializer
 @self_slot = internal global ptr null
 @signed_offsets = internal global [2 x i64] zeroinitializer
+@update_objects = internal global [4 x i64] zeroinitializer
+@update_base = internal global ptr null
+@update_offsets = internal global [4 x i64] zeroinitializer
+@unknown_base = internal global ptr null
+@atomic_base = internal global ptr null
+@wide_write_base = internal global ptr null
+@mixed_base = internal global ptr null
+@mixed_offsets = internal global [2 x i32] zeroinitializer
+
+define internal i64 @mixed_writer(i32 %cpu, i1 %write) noinline {
+  %p = load ptr, ptr @mixed_base
+  %word = ptrtoint ptr %p to i64
+  %i = zext i32 %cpu to i64
+  %slot = getelementptr [2 x i32], ptr @mixed_offsets, i64 0, i64 %i
+  %offset = load i64, ptr %slot, align 4
+  %address = add i64 %word, %offset
+  %actual = inttoptr i64 %address to ptr
+  br i1 %write, label %effect, label %done
+effect:
+  store volatile i64 7, ptr %actual
+  br label %done
+done:
+  %r = load i64, ptr %p
+  ret i64 %r
+}
+define i64 @mixed_write_control() {
+  store ptr @objects, ptr @mixed_base
+  store i32 0, ptr @mixed_offsets
+  store i32 1, ptr getelementptr ([2 x i32], ptr @mixed_offsets, i64 0, i64 1)
+  %r = call i64 @mixed_writer(i32 0, i1 false)
+  ret i64 %r
+}
+
+define internal i64 @wide_writer(i64 %offset, i64 %value) noinline {
+  %p = load ptr, ptr @wide_write_base
+  %word = ptrtoint ptr %p to i64
+  %address = add i64 %word, %offset
+  %actual = inttoptr i64 %address to ptr
+  store volatile i64 %value, ptr %actual
+  %r = load i64, ptr %p
+  ret i64 %r
+}
+define i64 @wide_write_control(i64 %offset, i64 %value) {
+  store ptr @objects, ptr @wide_write_base
+  %r = call i64 @wide_writer(i64 %offset, i64 %value)
+  ret i64 %r
+}
+
+define internal void @updater(i32 %cpu, i64 %value) noinline {
+  %p = load ptr, ptr @update_base
+  %word = ptrtoint ptr %p to i64
+  %index = zext i32 %cpu to i64
+  %slot = getelementptr [4 x i64], ptr @update_offsets, i64 0, i64 %index
+  %offset = load i64, ptr %slot
+  %address = add i64 %word, %offset
+  %actual = inttoptr i64 %address to ptr
+  store volatile i64 %value, ptr %actual
+  ret void
+}
+define internal i64 @update_reader(i32 %cpu) noinline {
+  %p = load ptr, ptr @update_base
+  %word = ptrtoint ptr %p to i64
+  %index = zext i32 %cpu to i64
+  %slot = getelementptr [4 x i64], ptr @update_offsets, i64 0, i64 %index
+  %offset = load i64, ptr %slot
+  %address = add i64 %word, %offset
+  %actual = inttoptr i64 %address to ptr
+  %r = load volatile i64, ptr %actual
+  ret i64 %r
+}
+define i64 @update_good(i64 %value, i32 %input) {
+  store i64 0, ptr @update_offsets
+  store i64 8, ptr getelementptr ([4 x i64], ptr @update_offsets, i64 0, i64 1)
+  store i64 16, ptr getelementptr ([4 x i64], ptr @update_offsets, i64 0, i64 2)
+  store i64 24, ptr getelementptr ([4 x i64], ptr @update_offsets, i64 0, i64 3)
+  store ptr @update_objects, ptr @update_base
+  %cpu = and i32 %input, 3
+  call void @updater(i32 %cpu, i64 %value)
+  %r = call i64 @update_reader(i32 %cpu)
+  ret i64 %r
+}
+define internal i64 @unknown_writer(ptr %unknown, i64 %value) noinline {
+  %p = load ptr, ptr @unknown_base
+  store i64 %value, ptr %unknown
+  %r = load i64, ptr %p
+  ret i64 %r
+}
+define i64 @unknown_write_control(ptr %unknown, i64 %value) {
+  store ptr @objects, ptr @unknown_base
+  %r = call i64 @unknown_writer(ptr %unknown, i64 %value)
+  ret i64 %r
+}
+define internal i64 @atomic_writer(i64 %value) noinline {
+  %p = load ptr, ptr @atomic_base
+  store atomic i64 %value, ptr %p monotonic, align 8
+  %r = load i64, ptr %p
+  ret i64 %r
+}
+define i64 @atomic_write_control(i64 %value) {
+  store ptr @objects, ptr @atomic_base
+  %r = call i64 @atomic_writer(i64 %value)
+  ret i64 %r
+}
 
 define internal i64 @signed_reader(i1 %cpu) noinline {
   %p = getelementptr [2 x i64], ptr @signed_offsets, i64 0, i1 %cpu
