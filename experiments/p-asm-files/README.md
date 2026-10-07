@@ -114,3 +114,19 @@ patches are rejected until oracle relocation support is implemented. This keeps
 the native oracle's configured instruction choice aligned with the lifter
 without replacing a function. Guest execution and verifier logs are compressed
 only for serial transport and restored unchanged into each raw run directory.
+
+The SSE Blake2s batch uses `--pilot blake` with the original
+`.build/u-endstate-kernel/lib/crypto/x86/blake2s-core.o`, build directory
+`.build/p-asm-blake-counted` and raw directory
+`results/p-asm-blake-counted-20261007`. Its driver retains the complete private
+state and input arrays. `--diagnose-native-lift` additionally checks native
+code generated from the lifted IR, with LLVM constant initializers retained.
+`blake_review.py` is an independent bounded test, not product code.
+
+The runner applies the C++ `ebpfos-constant-loop-counts` pass after ordinary
+optimization and before BPF code generation. It expresses exact constant loop
+counts from ScalarEvolution as scalar induction variables. It preserves body
+effects and leaves unknown/multiple-exit loops unchanged. The soundness
+argument and observed pointer-loop failure are in
+[constant-loop-counts.md](../../docs/idioms/constant-loop-counts.md).
+The compiler diagnostic is `python3 tools/componentizer/idioms/test_constant_loop_counts.py`.

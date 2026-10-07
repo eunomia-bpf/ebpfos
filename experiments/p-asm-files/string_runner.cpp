@@ -7,7 +7,10 @@
 #include <cstdlib>
 #include <cstring>
 struct request {unsigned int function,seed;};
-struct answer {int result;unsigned int untouched;unsigned long values[1024];};
+#ifndef ASM_ANSWER_WORDS
+#define ASM_ANSWER_WORDS 1024
+#endif
+struct answer {int result;unsigned int untouched;unsigned long values[ASM_ANSWER_WORDS];};
 static char log_buffer[4*1024*1024];
 int main(int argc,char **argv) {
   bool loadOnly=argc==2 && !std::strcmp(argv[1],"--load-only");

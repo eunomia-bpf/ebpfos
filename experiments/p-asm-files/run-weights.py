@@ -18,7 +18,7 @@ def main():
     parser.add_argument('--lifter', type=Path, required=True)
     parser.add_argument('--object', type=Path, required=True)
     parser.add_argument('--set-object', type=Path)
-    parser.add_argument('--pilot',choices=('weights','memory','strings','page'),default='weights')
+    parser.add_argument('--pilot',choices=('weights','memory','strings','page','blake'),default='weights')
     parser.add_argument('--diagnose-native-lift',action='store_true',
                         help='also run LLVM-native output as an instruction-semantics diagnostic')
     parser.add_argument('--canonical', type=Path, required=True)
@@ -39,12 +39,13 @@ def main():
             subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
 
     memory=args.pilot=='memory'
+    blake=args.pilot=='blake'
     page=args.pilot=='page'
     strings=args.pilot in ('strings','page')
     feature_options=['--features',args.canonical/'feature-bits.tsv'] if strings else []
-    functions={'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
-    driver=HERE/('page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
-    (build/'selection.txt').write_text('copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
+    functions={'blake2s_compress_ssse3'} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
+    driver=HERE/('blake_driver.c' if blake else 'page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
+    (build/'selection.txt').write_text('blake2s_compress_ssse3\n' if blake else 'copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
     command('driver', ['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',driver,'-o',build/'driver.bc'])
     command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
     if memory or (strings and not page):
@@ -54,6 +55,10 @@ def main():
     command('opt', ['opt-18','-passes=internalize,default<O2>,verify',
         '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer',
         build/('memory.bc' if memory or (strings and not page) else 'lifted.bc'),'-o',build/'final.bc'])
+    loop_flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','analysis','--system-libs'],text=True).split()
+    command('constant-loop-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/constant_loop_counts.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'constant-loop-counts.so'])
+    command('constant-loops',['opt-18','-load-pass-plugin='+str(build/'constant-loop-counts.so'),
+        '-passes=function(loop-simplify,ebpfos-constant-loop-counts,instcombine,simplifycfg,dce),verify',build/'final.bc','-o',build/'final.bc'])
     flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','--system-libs'],text=True).split()
     command('subprogram-plugin',['clang++-18','-shared','-fPIC',*flags,'-std=c++17',
         ROOT/'tools/componentizer/component_link/subprograms.cpp','-o',build/'subprograms.so'])
@@ -79,10 +84,10 @@ def main():
     command('native-link', ['clang-18','-static',build/'native-driver.o',*native_objects,*oracle_options,'-o',build/'oracle'])
     if args.diagnose_native_lift:
         source_functions=build/('memory.bc' if memory or (strings and not page) else 'lifted.bc')
-        command('extract-native-lift',['llvm-extract-18',*['--func='+f for f in sorted(functions)],source_functions,'-o',build/'native-functions.bc'])
+        command('extract-native-lift',['llvm-extract-18','--keep-const-init',*['--func='+f for f in sorted(functions)],source_functions,'-o',build/'native-functions.bc'])
         command('native-lift-codegen',['clang-18','-O2','-target','x86_64-linux-gnu','-c',build/'native-functions.bc','-o',build/'lifted-native.o'])
         command('native-lift-link',['clang-18','-static',build/'native-driver.o',build/'lifted-native.o','-o',build/'lifted-oracle'])
-    command('runner', ['clang++-18' if strings else 'clang-18','-O2','-static',*(['-DWRITE_BITMAP_DRIVER'] if memory else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'string_runner.cpp' if strings else ROOT/'experiments/u-imports/write_closure_runner.c',
+    command('runner', ['clang++-18' if strings or blake else 'clang-18','-O2','-static',*(['-DASM_ANSWER_WORDS=48'] if blake else []),*(['-DWRITE_BITMAP_DRIVER'] if memory else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'string_runner.cpp' if strings or blake else ROOT/'experiments/u-imports/write_closure_runner.c',
         args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     for name in ('closure.o','lifted.bc','final.bc','selection.txt'):
         shutil.copy2(build/name,run/name)
@@ -167,7 +172,11 @@ while true; do /bin/busybox sleep 60; done
     # Independent mathematical review is a bounded test, not a proof.
     for line in bpf:
         _,function,seed,result,untouched,*values = line.split()
-        if strings:
+        if blake:
+            from blake_review import expected_case
+            assert list(map(int,values))==expected_case(int(seed)+int(function)*512)
+            assert int(result)==0 and int(untouched)==0
+        elif strings:
             seed=int(seed);function=int(function);seed=seed+function*512 if page else seed;mask=(1<<64)-1
             expected=bytearray().join((((i*0x0102030405060708)&mask)^((seed*0x0101010101010101)&mask)^0xa5a5a5a5a5a5a5a5).to_bytes(8,'little') for i in range(512))
             source=b''.join((((i*0x0807060504030201)&mask)^((seed*0x1717171717171717)&mask)^0x5a5a5a5a5a5a5a5a).to_bytes(8,'little') for i in range(512))
@@ -190,7 +199,7 @@ while true; do /bin/busybox sleep 60; done
     summary={'selections':len(functions),'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
              'source_objects':list(map(str,(args.object,args.set_object) if memory or (strings and not page) else (args.object,))),
              'functions':sorted(functions),'canonical_admission':True,
-             'context':'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
+             'context':'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary),flush=True)
 

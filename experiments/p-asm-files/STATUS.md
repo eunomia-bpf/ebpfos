@@ -1,7 +1,71 @@
 # File assembly compilation
 
+**Latest batch: the real `blake2s_compress_ssse3` assembly body is admitted
+and executed as a BPF subprogram.** Local read-only ELF sections become shared
+LLVM constants. SSE moves, packed integer arithmetic, shifts, unpacking and
+byte/dword shuffles become scalar IR over overlapping vector-register state;
+integer flags are preserved. Only supplied ABI bits are initially defined,
+and SSA carries later definitions through loop joins. Aligned vector loads
+require an existing alignment fact. These are opcode rules, with no
+function-name cases or source-text matching.
 
-**Latest batch: `copy_page` is admitted and executed as a real assembly
+The original pointer-equality round loop first failed stock admission:
+
+```
+156: (71) r1 = *(u8 *)(r1 +2)
+invalid access to map value, value_size=160 off=162 size=1
+```
+
+LLVM ScalarEvolution computes exactly nine backedges (ten rounds). The generic
+[constant-loop-count lowering](../../docs/idioms/constant-loop-counts.md)
+expresses this exact count with a scalar induction variable, preserving all
+body operations and their order. No runtime cap, verifier change, budget
+increase or bytecode rewrite is involved. The failed object, 8,027-instruction
+verifier log and LLVM analysis remain in `results/p-asm-blake-20261007/`.
+The earlier stack failure and oracle-link failures remain separately named
+controls. Typed GEPs let LLVM fold constant shuffle masks and stay within the
+stock stack limit; the native diagnostic extractor now retains constant
+initializers.
+
+The completed batch is `results/p-asm-blake-counted-20261007/`. All **1,024
+separate native/eBPF KVM cases match** the full 128-byte state and unchanged
+256-byte source. Inputs cover one to four blocks, increments 0, 1, 64 and
+UINT32_MAX, counter carry and both finalization fields. An independent bounded
+Blake2s arithmetic review agrees. The optional LLVM-native diagnostic also
+matches on all cases; it is not counted as an additional BPF result. Loaded
+BTF function records retain the assembly body and driver. Canonical admission
+uses Linux 7.1.8 `#10`, four CPUs, LLVM 18.1.3, and processes **19,861
+instructions at the unchanged 1,000,000 limit**, max/total/peak states 4/65/62,
+2,716 JIT bytes and two subprograms. Execution uses the separately identified
+Linux `7.1.8-00269-gb809cfaaf37b-dirty #63` four-CPU test bed.
+
+The latest **lane-local** join uses the original M2 graph and a saved snapshot
+of 77 existing admissions, plus the four assembly admissions in this lane:
+
+| First structural barrier | Original graph | With six assembly definitions |
+| --- | ---: | ---: |
+| No root IR body | 497 | 491 |
+| Closure reaches unavailable body | 13,767 | 13,765 |
+| Closure reaches unresolved indirect call | 1,271 | 1,271 |
+| Closed direct graph, unverified | 5,850 | 5,854 |
+| Confirmed closure-complete | 77 | **81** |
+
+Headline: **81/21,462 (0.3774%)**, in the recorded private fixtures.
+This batch adds one admitted assembly function and removes **zero additional
+existing callers** from the unavailable-body barrier: the same 355 original
+closures still reach `blake2s_compress_avx512`. The two earlier page/copy caller
+transitions remain `folio_copy` and `fixup_bad_iret`, both closed direct graph,
+unverified. The snapshot and emitted source graph are retained in the raw run.
+SC's runtime bindings and other lanes' graph changes are outside this join;
+the shared M2 headline is not overwritten.
+
+Nine assembly-lifter diagnostic tests pass, including randomized byte shuffle
+masks, packed carry, large shift counts, flag preservation, unbound vector
+state and definitions across CFG joins. The constant-loop test additionally
+checks effects on 256 host input sets and leaves symbolic and early-exit loops
+unchanged. Host diagnostics are not additional kernel coverage.
+
+**Page-copy batch: `copy_page` is admitted and executed as a real assembly
 subprogram.** The lifter selects its empty REP_GOOD alternative from the
 canonical guest's recorded feature bits, decodes REP MOVSQ, and emits a
 512-element IR loop with the original register updates. Linux's ordinary C
@@ -77,7 +141,7 @@ lowering and its separate measurement. The shared M2 headline is not rewritten.
 Raw completed page batch and graph join: `results/p-asm-page-20261007/`.
 `canonical-source-graph.tsv`, `m2-outcomes-snapshot.json` and
 `closure-measurement.json` retain the counted definitions, barriers and
-caller transitions. The compiler diagnostic suite now has six tests,
+caller transitions. The compiler diagnostic suite for that batch had six tests,
 including alternatives, REP byte order/direction and linked tail transfers;
 host execution is not additional kernel coverage.
 
@@ -174,8 +238,8 @@ failures and requirements are:
 | Function/family | Observed first failure / required work |
 | --- | --- |
 | `copy_mc_enhanced_fast_string` (8,643 original closures) | Exception type/data 14 and recovery PC; faultable source/destination authority and machine-check context. REP MOVSB itself now has an IR loop meaning. No admission or caller improvement. |
-| `memcpy` / `memset` / `memmove` | Configured alternatives and C tail transfers now compile. Pointer-byte comparisons/alignment, memory bounds, remaining register ABIs and whole-closure admission remain. REP MOVS/STOS use IR loops. Intrinsic callers remain separate obligations. |
-| `blake2s_compress_avx512` / `blake2s_compress_ssse3` (355 original closures each) | Read-only ELF constants need typed IR data bindings; vector move/arithmetic/shuffle opcodes still need scalar IR semantics. |
+| `memcpy` / `memset` / `memmove` | Configured alternative selection and C tail-transfer lowering are implemented; these families are not fully compiled. Pointer-byte comparisons/alignment, memory bounds, remaining register ABIs and whole-closure admission remain. REP MOVS/STOS use IR loops. Intrinsic callers remain separate obligations. |
+| `blake2s_compress_avx512` / `blake2s_compress_ssse3` (355 original closures each) | Local read-only ELF constants are LLVM globals and the SSE body is admitted in its private fixture. AVX/EVEX vector opcode semantics remain open; the current KVM CPU lacks AVX512 for a same-function native oracle. |
 | `csum_partial_copy_generic` | Exception type/data 3 at PC 80 to fixup PC 460; faultable memory authority, carry/rotate opcodes and prefetch semantics remain. |
 | `copy_to_nontemporal` | Exception type/data 3 at PC 16; non-temporal stores, SFENCE and fault recovery semantics remain. |
 | `rdmsr_safe_regs` / `wrmsr_safe_regs` | Exception type/data 1 at PC 34; per-opcode RDMSR/WRMSR authority and execution context remain. |
@@ -191,8 +255,8 @@ failures and requirements are:
 | `__SCT__*` bindings | Lane SC; excluded from assembly lifting under design commit `3ccb12e3`. |
 
 These requirements do not add an entry mechanism, context-switch mechanism,
-native binding or fallback outside the design. SIMD/crypto opcode semantics,
-general assembly calls, symbolic data relocations, complete source attribution
+native binding or fallback outside the design. Remaining SIMD/crypto opcode semantics,
+general assembly calls, mutable/external data relocations, complete source attribution
 and all-eBPF bootstrap also remain open.
 
 Raw census/compiler/graph/controls: `results/p-asm-files-20261007/`.

@@ -1,0 +1,35 @@
+# Constant loop counts
+
+A pointer-equality loop may have a known constant number of iterations in
+LLVM while its BPF pointer comparison does not prune the backedge in the stock
+verifier. The observed assembly pilot is the ten-round table loop in
+`blake2s_compress_ssse3`. Its first BPF object reaches a table read at offset
+162 of a 160-byte read-only map after following an impossible eleventh round.
+LLVM ScalarEvolution reports nine backedges. Raw failure and analysis:
+`results/p-asm-blake-20261007/bpf-verifier.log` and `scalar-evolution.log`.
+
+The C++ pass `constant_loop_counts.cpp` uses ScalarEvolution's exact,
+unpredicated constant backedge count. It requires a loop preheader, one latch
+and that latch as the only exiting block. It keeps every source instruction
+and side effect, adds an unsigned 64-bit iteration PHI starting at zero, and
+replaces only the latch branch condition with `iteration < backedges` (or its
+inverse for the other branch orientation). Symbolic counts, multiple exits
+and noncanonical loops remain unchanged. Counts exceeding 63 active bits are
+left unchanged so the extra increment cannot wrap.
+
+For every execution reaching the preheader, the original loop traverses its
+backedge exactly N times, by the compiler's exact count analysis. Induction
+gives iteration k at the kth visit to the header: the PHI starts at zero and
+each backedge increments it once. The new condition takes the backedge for
+k=0 through N-1 and exits at k=N. Both loops therefore execute the same blocks
+in the same order N+1 times, preserving their memory operations, calls and
+other effects. An entry branch that skips the loop still skips it. No bound,
+runtime cap, failure path, verifier rule or instruction budget is changed.
+LLVM's usual dead-code removal can discard the old condition computation only
+where it has no other observable use.
+
+This is a scalar induction-variable transformation keyed by IR and an existing
+compiler analysis. It has no function-name cases or assembly-text matching.
+Its execution coverage is recorded in the assembly lane's
+[status](../../experiments/p-asm-files/STATUS.md); host tests alone are compiler
+diagnostics, not kernel admission or an equivalence proof.
