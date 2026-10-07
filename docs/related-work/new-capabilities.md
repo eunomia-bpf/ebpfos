@@ -348,6 +348,12 @@ and returned to the application on errors; compiler-tool integration remained
 future work. The experiments demonstrate aggregation, not automatic replacement
 of verified kernel implementation closures
 ([HotOS 2003, §§2, 4](https://www.usenix.org/events/hotos03/tech/full_papers/rajagopalan/rajagopalan.pdf)).
+Click automatically replaced packet-transfer virtual calls with direct calls
+and substituted programmer-supplied combination elements for matching graph
+fragments, reducing an IP forwarding path from **ten elements to three**
+([ASPLOS 2002, §§6.1–6.2](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
+Direct-call specialization and component-path fusion are therefore precedents;
+the latter relied on supplied patterns and combined implementations.
 AnyCall aggregates application control logic in eBPF using native syscall helpers
 ([PLOS 2021, §§3–4](https://arxiv.org/pdf/2201.13160)); XRP avoids repeated storage
 traversal through application continuations in the NVMe interrupt handler
@@ -1005,6 +1011,14 @@ SPIN's dynamic linker could combine existing domains into aggregate namespaces,
 without exporting additional symbols during resolution
 ([SOSP 1995, §3.1](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
 Runtime composition of groups is therefore also a precedent.
+Click's Linux kernel driver hot-swapped router configurations: initialization
+failure left the old configuration running, while successful installation
+transferred state such as queued packets for element classes explicitly
+supporting transfer. Element class definitions could also be loaded and removed
+([ACM TOCS 18(3), 2000, §2.6](https://read.seas.harvard.edu/~kohler/pubs/click-tocs00.pdf)).
+Live graph replacement with supported state transfer is therefore a direct
+precedent. Changing a graph's behavior differs from regrouping an unchanged
+implementation solely for optimization and update granularity.
 LibrettOS switches an application's networking between a server and direct
 SR-IOV access using NetBSD code. TCP state stays in the application; packets
 without acknowledgements are retransmitted rather than drained before switching.
@@ -1047,6 +1061,13 @@ Knit's Clack IP-router flattening reduced packet traversal from **2,411 to
 ([OSDI 2000, §6, Table 1](https://www.usenix.org/legacy/events/osdi2000/full_papers/reid/reid_html/)).
 This is a static composition result in an OSKit-derived kernel, not live Linux
 regrouping or an eBPFOS speedup forecast.
+Click reported installing a **50-element** configuration in **less than 0.1 s**
+on a 700 MHz Pentium III; this is installation time, not a bound on packet pause
+([ACM TOCS 18(3), 2000, §2.8](https://read.seas.harvard.edu/~kohler/pubs/click-tocs00.pdf)).
+Its later three local optimizations together reduced forwarding-path CPU time
+**1,657 → 1,101 ns (34%)**, using the same processor model and modified Linux
+2.2.16; the measurement excludes device interactions and does not isolate fusion
+([ASPLOS 2002, §§8.1–8.2](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
 CubicleOS's SQLite partition experiment reported **4.1× native-Linux query time
 with three cubicles and 5.4× with four**, separating RAMFS from the virtual file
 system in the latter configuration
@@ -1076,6 +1097,9 @@ demonstrate unchanged field authority. Compare fixed merged, fixed split, and
 live-regrouped closures under matched LLVM settings: faster merged code alone
 demonstrates inlining, while
 live regrouping must justify its preparation cost against the fixed choices.
+Fail preparation before publication and check that the original grouping,
+buffered data and entry bindings remain usable; repeat successful and aborted
+regrouping without accumulating old code or registrations.
 This is an optional extension after the main switch demonstration.
 
 ## 8. Instrumented variants of any function on demand
@@ -1586,73 +1610,35 @@ closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
 kernel; native Linux runs separately as the oracle.
 
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`995c0717`, reports **50/21,462 configured-image functions closure-complete** in
-checked private caller contexts, **zero complete subsystem admissions and no KVM
-switching result**. The two time-output functions cover private bounded
-inputs/outputs, not shared clock state or general write authority. The prior
-`page_address_in_vma` admission covers a private head-page/same-address context,
-not general tagged pointers or live MM lifetime.
-The [explicit-instance/RTC join](../idioms/component-switching.md#explicit-instance-query-admission-and-switching-limits)
-adds a private explicit-index capacity query and three RTC conversion/validation
-bodies. M2 reports fresh stock admission and **2,048 paired query/state cases plus
-1,024 complete RTC/output cases, zero differences**. These establish private
-whole-instance reads and a constructor/consumer relation; shared per-CPU/RTC
-state, current-CPU selection, general write authority and type-epoch publication
-remain unproven. They do not establish admission in the pipe callers.
-The [corrected pointer-slot recheck](../idioms/component-switching.md#corrected-pointer-slot-rule-replay-2026-10-07)
-(`995c0717`) reproduces the capacity pilot's previously executed object
-byte-for-byte and reports fresh stock admission. It adds no fresh paired
-execution, source closure or switching result.
-The census uses saved matching BTF/IR and a recorded ELF denominator after the
-persistent `vmlinux` changed; it is not a fresh matching-image census.
-The host-only bounded switching model (`9fb7ac8b`) assumes quiescence, typed
-continuations and stable parking storage. It supplies no KVM switching proof.
+`995c0717`, reports **50/21,462 configured-image functions closure-complete**
+in checked private caller contexts, **zero complete subsystem admissions and
+no KVM switching result**. Its saved matching BTF/IR and recorded ELF denominator
+are not a fresh census of the changed persistent `vmlinux`. Private capacity/RTC
+pilots and the [corrected pointer-slot recheck](../idioms/component-switching.md#corrected-pointer-slot-rule-replay-2026-10-07)
+provide restricted admission/execution evidence, not general per-CPU handling,
+shared-state authority or admission in pipe callers. The recheck adds no fresh
+paired execution or source closure.
 
-The [declared-default migration prerequisite](../idioms/component-switching.md#declared-integer-defaults-migration-prerequisite-2026-10-07)
-(`11e60aa2`) reports stock admission of private generated forward/round-trip
-migrations and **768 paired cases each, zero differences**, with forward state
-checked before mutation. Its native guest runs the generated algorithm, not a
-Linux subsystem oracle. It establishes no live-root discovery, concurrent
-publication or semantic cross-version migration.
-The [declared-rename prerequisite](../idioms/component-switching.md#declared-retained-field-identity-through-renaming)
-(`9e2df3d2`) reports **768 paired cases, zero differences**, for renamed/reordered
-private fields and current-state reverse projection. Its final forward/reverse
-IR is byte-identical to the earlier pure reorder; declarations establish the
-chosen field correspondence, not inferred semantics, live roots or a switch.
-The [declared-widening prerequisite](../idioms/component-switching.md#declared-integer-widening-and-partial-reverse-projection)
-(`e9f56ea6`) widens two private `minmax_sample` fields from unsigned 32 to 64 bits.
-Its closed program passes stock admission; separate native-generated-algorithm
-and eBPF guests match **768 cases, zero differences**, including **80 successful
-current-state reverse projections and 80 range refusals**. Refusals preserve the
-entire target, including when the later field fails. This demonstrates a partial
-representation inverse, not Linux-subsystem semantic equivalence, live migration
-or unconditional rollback; the source-function headline remains unchanged.
-
-The [partition census](../../experiments/m2-busybox-set/PARTITION.md) shows why
-complete accessor/reference coverage matters: by-value containment expands known
-`wait_queue_head` users **169 → 2,333**, a conservative update obligation rather
-than actual edit impact. The code-address census (`d7c883b8`) records **12,339
-initializer slots in 7,654 globals and 2,798 operand sites**; **334 store bases
-and 248 declared callback operands** remain unresolved. These are potential
-holders, not live registrations. Initializers may change, stack-held references
-need call draining, and ordinary loads, encoded addresses and bulk copies can
-leave targets unknown. The [memory-copy census](../idioms/component-switching.md#callback-declaration-spans-copied-through-memory)
-(`0a07940b`) adds **23 copy sites intersecting 199 declared function-address
-spans**. Every runtime copy target set remains incomplete; declaration spans
-are seeds for residence analysis, not live bindings. It adds no KVM execution or
-admission result. Counting entries or ledger records does not establish
-complete residence/lifetime coverage, field authority or migration safety.
+[Default](../idioms/component-switching.md#declared-integer-defaults-migration-prerequisite-2026-10-07),
+[rename](../idioms/component-switching.md#declared-retained-field-identity-through-renaming)
+and [widening](../idioms/component-switching.md#declared-integer-widening-and-partial-reverse-projection)
+migration pilots establish private representation prerequisites. Their native
+guests run generated algorithms, not Linux subsystem oracles. Widening's reverse
+projection can refuse a current value outside the old range; it is not
+unconditional rollback. Live-root discovery, semantic cross-version migration,
+concurrent publication and the compiled switching runtime remain obligations.
+The host-only switching model assumes quiescence and supplies no KVM result.
 
 The [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
-pipes: **3,066 names**, the smallest measured construction/lifecycle envelope,
-including supplementary assembly dependencies. Its **145 unavailable bodies,
-423 indirect-call functions and 1,343 assembly-bearing bodies** are overlapping
-obligations; this is not an exact admitted closure. Resolve the
+pipes with a **3,066-name** construction/lifecycle envelope, including assembly
+dependencies; this is not an exact admitted closure. Resolve missing bodies,
 [indirect targets](../../experiments/m2-busybox-set/CALL-TARGETS.md),
 [assembly dependencies](../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md),
-layout users and caller contexts before claiming complete admission. Known
-targets and independently admitted leaves do not establish the complete
-subsystem's context, authority or version binding.
+caller contexts and complete layout users before claiming that milestone.
+The [partition](../../experiments/m2-busybox-set/PARTITION.md) and
+[copy/reference censuses](../idioms/component-switching.md#callback-declaration-spans-copied-through-memory)
+still contain unresolved access and code-address holders. Counts of declarations
+or ledger records do not establish complete live-reference retirement coverage.
 
 For each executed experiment preserve real KVM output under `results/<run>/`,
 compiler/verifier identities, raw rejections, source revisions, and the full
