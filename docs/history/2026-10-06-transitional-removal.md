@@ -1022,3 +1022,10 @@ under `docs/history/toolchain-before-end-state/retired-takeover/`.
 Current brief READMEs identify retained diagnostic inputs and point at
 complete source-closure work. The foreign dirty performance launchers from
 the preceding inventory remain untouched.
+
+Additional dependency inventory before removal:
+
+- `tools/ownership/test_field_version_consumer.py` — Calls the removed native registration/grant producer; current type-version checks remain in C++ ownership and compiled-component link tests.
+- `experiments/m3-components/README.md` — Archive the mixed old source-analysis/native takeover recipe; retain a current source/BTF census README without native publication instructions.
+- `experiments/m3-components/CPP-PORT.md` — Archive the old port report that instructs generated native registrations and the removed grant-consumer test.
+- `experiments/m3-components/STATUS.md` — Remove claims/instructions for the deleted U native permission consumer; retain census counts and label old takeover evidence as history.
