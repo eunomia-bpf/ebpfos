@@ -253,9 +253,10 @@ int main(int argc,char **argv) {
       if (!pointer || !btf_is_ptr(pointer)) report_fatal_error("write argument is not a source pointer");
       unsigned typeId=strip(image,pointer->type);
       auto *sourceType=btf__type_by_id(image,typeId);
-      // A byte buffer has no enclosing record layout. Carry the exact source
-      // footprint; the caller must provide its actual allocation and lifetime.
-      if (sourceType && btf_is_int(sourceType) && btf__resolve_size(image,typeId)==1) {
+      // An integer-element buffer has no enclosing record layout. Express
+      // every footprint in bytes, including copies spanning several elements.
+      // The caller must prove its actual allocation, alignment and lifetime.
+      if (sourceType && btf_is_int(sourceType)) {
         recordRange("bytes","buffer",argument->getArgNo());
         continue;
       }

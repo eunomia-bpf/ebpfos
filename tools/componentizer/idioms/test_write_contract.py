@@ -34,6 +34,15 @@ BUFFER_CASES = {
     'stack_copy': ('char local[16]; __builtin_memcpy(local,r,16); asm volatile(""::"r"(local):"memory");', None, (0,0,1,16)),
     'stack_overflow': ('char local[16]; __builtin_memcpy(local,r,17); asm volatile(""::"r"(local):"memory");', 'stack write exceeds allocation', None),
 }
+INTEGER_CASES = {
+    'word_element': ('unsigned int', 'r[2]=x;', None, (8,0,1,4)),
+    'word_gaps': ('unsigned int', '#pragma clang loop unroll(disable)\nfor(unsigned i=0;i<4;i++) r[2*i]=x;', None, (0,8,4,4)),
+    'word_memset': ('unsigned int', '__builtin_memset(r+4,0,16);', None, (16,0,1,16)),
+    'wide_element': ('unsigned long', 'r[2]=x;', None, (16,0,1,8)),
+    'word_unknown': ('unsigned int', 'for(unsigned long i=0;i<x;i++) r[i]=i;', 'write has no exact argument/extent contract', None),
+    'word_negative': ('unsigned int', 'r[-1]=x;', 'write has no exact argument/extent contract', None),
+    'void_memset': ('void', '__builtin_memset(r,0,16);', 'write is not an exact scalar BTF field', None),
+}
 
 
 def main():
@@ -45,7 +54,10 @@ def main():
         build = Path(directory)
         reference = build / 'reference.c'
         reference.write_text(PREFIX + 'void write(struct record *r,unsigned long x){r->value=x;}\n'
-                             'void write_bytes(unsigned char *r,unsigned long x){r[0]=x;}\n')
+                             'void write_bytes(unsigned char *r,unsigned long x){r[0]=x;}\n'
+                             'void write_words(unsigned int *r,unsigned long x){r[0]=x;}\n'
+                             'void write_longs(unsigned long *r,unsigned long x){r[0]=x;}\n'
+                             'void write_void(void *r,unsigned long x){__builtin_memset(r,0,16);}\n')
         subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-c', str(reference),
                         '-o', str(build / 'reference.o')], check=True)
         for name, (body, failure) in CASES.items():
@@ -90,6 +102,24 @@ def main():
                 assert len(rows)==1,(name,rows)
                 row=rows[0]
                 assert tuple(int(row[key]) for key in ('offset','stride','count','bytes'))==footprint,(name,row)
+            print(name,'PASS',flush=True)
+        for name,(element,body,failure,expected) in INTEGER_CASES.items():
+            function={'unsigned int':'write_words','unsigned long':'write_longs','void':'write_void'}[element]
+            source=build/(name+'.c')
+            source.write_text('void '+function+'('+element+' *r,unsigned long x){\n'+body+'\n}\n')
+            subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',str(source),
+                            '-o',str(build/'input.bc')],check=True)
+            result=subprocess.run([str(args.tool.resolve()),'--input',str(build/'input.bc'),
+                '--out',str(build/'output.bc'),'--report',str(build/'fields.tsv'),
+                '--btf',str(build/'reference.o')],capture_output=True,text=True)
+            if failure:
+                assert result.returncode and failure in result.stderr,(name,result)
+            else:
+                assert result.returncode==0,(name,result.stderr)
+                with (build/'fields.tsv').open() as stream:
+                    rows=list(csv.DictReader(stream,delimiter='\t'))
+                assert len(rows)==1 and rows[0]['type']=='bytes',(name,rows)
+                assert tuple(int(rows[0][key]) for key in ('offset','stride','count','bytes'))==expected,(name,rows)
             print(name,'PASS',flush=True)
         unaligned=build/'unaligned.ll'
         unaligned.write_text('define void @write(ptr %r,i64 %x) {\n'

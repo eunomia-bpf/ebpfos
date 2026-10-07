@@ -24,18 +24,21 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
-    parser.add_argument('--pilot', choices=('fields','buffers','counters'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
     run.mkdir(parents=True, exist_ok=True)
     build.mkdir(parents=True, exist_ok=True)
     commands = []
-    buffers = args.pilot == 'buffers'
+    buffers = args.pilot in ('buffers','hchacha')
+    hchacha = args.pilot == 'hchacha'
     counters = args.pilot == 'counters'
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
+    if hchacha:
+        functions=('chacha_permute','hchacha_block_generic')
     if counters:
         functions=('__file_ref_put','__file_ref_put_badval')
         types=('file_ref_t',)
@@ -84,10 +87,17 @@ def main():
         writes = list(csv.DictReader(stream, delimiter='\t'))
     if buffers:
         fields = [r for r in writes if r['type']=='chacha_state']
-        assert len(fields)==17 and {r['field'] for r in fields}=={'x['+str(i)+']' for i in range(16)}
+        assert len(fields)==(16 if hchacha else 17) and {r['field'] for r in fields}=={'x['+str(i)+']' for i in range(16)}
         byte_writes = [r for r in writes if r['type']=='bytes']
-        assert len(byte_writes)==1 and all(byte_writes[0][key]==value for key,value in
-            {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
+        if hchacha:
+            assert len(byte_writes)==2 and {
+                tuple(r[key] for key in ('function','argument','offset','bytes','stride','count'))
+                for r in byte_writes}=={
+                    ('hchacha_block_generic','1','0','16','0','1'),
+                    ('hchacha_block_generic','1','16','16','0','1')}
+        else:
+            assert len(byte_writes)==1 and all(byte_writes[0][key]==value for key,value in
+                {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
         assert len([r for r in writes if r['type']=='stack'])==2
     elif counters:
         assert {(r['function'],r['field'],r['bytes'],r['atomic']) for r in writes}=={
@@ -104,7 +114,8 @@ def main():
         ROOT / 'tools/componentizer/component_link/subprograms.cpp',
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
-    command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar',
+    driver_flags=['-DWRITE_HCHACHA_DRIVER'] if hchacha else []
+    command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar', *driver_flags,
         '-emit-llvm', '-I', build, '-c', driver,
         '-o', build / 'driver.bc'])
     command('link', ['llvm-link-18', build / 'closure.bc', build / 'driver.bc',
@@ -119,7 +130,7 @@ def main():
     command('codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         build / 'final.bc', '-o', build / 'closure.o'])
     command('disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
-    command('native-driver', ['clang-18', '-O2', '-g', '-fshort-wchar', '-DNATIVE_ORACLE',
+    command('native-driver', ['clang-18', '-O2', '-g', '-fshort-wchar', '-DNATIVE_ORACLE', *driver_flags,
         '-I', build, '-c', driver, '-o', build / 'oracle-driver.o'])
     command('native-source', ['clang-18', '-O2', '-c', oracle_input,
         '-o', build / 'oracle-closure.o'])

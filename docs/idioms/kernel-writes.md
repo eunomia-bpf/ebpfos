@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: four complete scalar/array/buffer-write closure pilots pass; general shared-object
+Status: five complete scalar/array/buffer-write closure pilots pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -35,12 +35,18 @@ values are refused. Atomic writes create no owned references or synchronization
 guards. The report is a source contract, **not** a
 stock-verifier permission grant or an implemented shared-object authority table.
 
-Array elements retain their BTF member and index. For byte-buffer arguments,
+Array elements retain their BTF member and index. For integer-buffer arguments
+(including bytes and wider integer elements),
 LLVM ScalarEvolution supplies a finite affine source footprint (start, stride,
 count and store width); unknown recurrence counts and wrapping extents are
 refused. A strided footprint does not grant every byte between its endpoints.
 Conditional execution can reduce the set of actual writes. These are source
 analysis facts, not additional permission for the caller's pointer.
+Reports express these footprints in bytes regardless of the source element
+width. A fixed memcpy/memset to such a buffer retains its original extent and
+alignment; no record identity or enclosing allocation is inferred. The
+caller must establish the complete destination extent and source lifetime.
+Void, pointer-element and record buffers receive no integer-buffer contract.
 
 Fixed-size local memcpy/memset operations must fit their actual LLVM alloca.
 They remain intrinsics until ordinary backend lowering. Empty assembly keeps
@@ -103,6 +109,7 @@ Arbitrary loop inputs and shared/escaping buffers remain unproven.
 | `vm_stat_account` / singleton | `mm_struct.total_vm`, `exec_vm`, `stack_vm`, `data_vm` | 1 | 1 |
 | `chacha_permute` / singleton | All 16 `chacha_state.x` elements | 1 | 1 |
 | `chacha_block_generic` → `chacha_permute` | State counter, 64-byte output; private copy/scrub | 1 | 1 |
+| `hchacha_block_generic` → `chacha_permute` | Two 16-byte copies to `u32 *` output; private copy/scrub | 1 | 1 |
 
 The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two
@@ -136,3 +143,21 @@ Raw: `results/u-field-closures-20261007/` (initial rejection), `final/`
 [Buffer closure evidence](../../experiments/u-imports/BUFFER-CLOSURES.md)
 is in `results/u-buffer-closures-20261007/`.
 All-eBPF boot, broad rollout and shared-object authority remain untested.
+
+The integer-buffer extension admits the original `hchacha_block_generic`
+closure without changing its two output copies, local 64-byte state copy,
+scrub or compiler barrier. Its compiled caller supplies a writable, aligned
+32-byte output extent and live input state; the full closure is checked in
+that context. Separate four-vCPU native/BPF KVM guests compare **1,024 cases
+with zero differences** in all input/state words, output bytes and guards.
+The unchanged bytes beyond the 32-byte output are compared too. Rounds are
+8, 12 and 20; no arbitrary-round or shared-storage proof is claimed.
+
+The exact object additionally passes fresh stock admission in canonical
+`2d3e88d9f` four-vCPU KVM, with both source bodies in the checked program.
+Paired execution uses post-removal test bed `e5604910b`. The previous
+ChaCha buffer pilot still matches all 1,024 cases. Thirty-one host contract
+cases pass, including wider integer elements, gapped strides, fixed copies,
+unknown extents and void-buffer refusal. This is one additional scoped source
+function, not general shared-field authority or a rollout.
+[HChaCha evidence and reproducer](../../experiments/u-imports/HCHACHA-CLOSURES.md).

@@ -10,6 +10,7 @@ _Static_assert(__builtin_offsetof(struct chacha_state,x)==SOURCE_OFFSET_chacha_s
 _Static_assert(sizeof(((struct chacha_state *)0)->x)==64,"source word array");
 extern void chacha_permute(struct chacha_state *,int);
 extern void chacha_block_generic(struct chacha_state *,unsigned char *,int);
+extern void hchacha_block_generic(const struct chacha_state *,unsigned int *,int);
 struct request { unsigned int function,seed; };
 struct answer {
   int result; unsigned int untouched;
@@ -20,7 +21,9 @@ static struct {
   unsigned long before[2]; struct chacha_state state; unsigned long after[2];
 } words;
 static struct {
-  unsigned long before[2]; unsigned char bytes[64]; unsigned long after[2];
+  unsigned long before[2];
+  union { unsigned char bytes[64]; unsigned int output_words[16]; };
+  unsigned long after[2];
 } block;
 
 SEC("syscall") int write_closure_driver(const struct request *request) {
@@ -38,7 +41,13 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
   if (seed&1) rounds=12;
   if (seed&2) rounds=20;
   if (request->function==0) chacha_permute(&words.state,rounds);
-  else if (request->function==1) chacha_block_generic(&words.state,block.bytes,rounds);
+  else if (request->function==1) {
+#ifdef WRITE_HCHACHA_DRIVER
+    hchacha_block_generic(&words.state,block.output_words,rounds);
+#else
+    chacha_block_generic(&words.state,block.bytes,rounds);
+#endif
+  }
   else return 1;
   closure_answer.result=0;
   closure_answer.untouched=words.before[0]!=guard || words.before[1]!=guard ||
