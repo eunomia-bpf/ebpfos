@@ -263,6 +263,9 @@ def main():
         if 'btf_embedding_updates' in partition:
             embedding=partition['btf_embedding_updates']
             access += (f" By-value BTF containment has {len(embedding['records']):,} struct/union records and {len(embedding['embedding_edges']):,} member edges. Expanding users to transitive enclosing layouts adds {embedding['additional_function_layout_pairs']:,} potential function/layout obligations across {embedding['additional_function_count']:,} functions; {embedding['layouts_with_additional_known_users']:,} layout candidates gain known users. Pointer members do not embed their referents. These are conservative type-update obligations, not actual edit impact, complete live-root/user sets, field authority or admissions.")
+        if 'code_references' in partition:
+            code=partition['code_references']
+            access += (f" The code-address inventory records {len(code['initializer_slots']):,} non-metadata initializer slots in {code['initializer_globals']:,} globals and {len(code['instruction_sites']):,} instruction operand sites, retaining {len(code['targets']):,} known target names. {code['store_unknown_residences']:,} store bases and {code['unknown_declared_callback_sites']:,} declared callback operand sites with no known target remain unresolved. This partial residence inventory does not establish live registrations, inverse effects, complete retirement/rebinding sets or admission.")
         (raw/'access-census-input.json').write_text(json.dumps({'archive':str(args.access_census_archive)},indent=2)+'\n')
     controls=[]
     if args.closure_controls.exists():

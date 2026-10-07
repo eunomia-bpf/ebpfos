@@ -27,6 +27,35 @@ def run(functions,edges):
 
 
 class Partition(unittest.TestCase):
+    def test_code_reference_report_separates_metadata_and_unknown_callback_targets(self):
+        def slot(name,metadata=False):
+            return {'global':name,'known_targets':['leaf'],'compiler_metadata':metadata}
+        def site(name,kind,targets,complete=True,typed=False,location=None):
+            row={'function':name,'kind':kind,'known_targets':targets,'complete_targets':complete,
+                 'declared_function_pointer':typed,'encoded':False}
+            if location is not None:row['location']=location
+            return row
+        census={'code_references':{'scope':'partial inventory',
+            'initializer_slots':[slot('ops'),slot('llvm.used',True)],
+            'instruction_sites':[site('writer','store',['leaf'],location={'argument':0,
+                'declared_function_pointer':True,'btf_identity':'10:0'}),
+                site('unknown','store',[],False,True,{'reason':'no_unique_residence_base'}),
+                site('writer','call_argument',['leaf','other'],False)]}}
+        components=[{'id':'first','functions':['writer','leaf']},{'id':'second','functions':['unknown']}]
+        result=check.code_references(census,components)
+        self.assertEqual(result['compiler_metadata_slots'],1)
+        self.assertEqual(result['initializer_globals'],1)
+        self.assertEqual(result['unknown_declared_callback_sites'],1)
+        self.assertEqual(result['partial_known_target_sites'],1)
+        self.assertEqual(result['store_unknown_residences'],1)
+        self.assertEqual(result['store_btf_fields'],1)
+        rows={r['target']:r for r in result['targets']}
+        self.assertEqual(rows['leaf']['initializer_slots'],[0])
+        self.assertEqual(rows['leaf']['instruction_sites'],[0,2])
+        self.assertEqual(rows['leaf']['holder_functions'],['writer'])
+        self.assertEqual(rows['other']['target_group'],None)
+        self.assertEqual(result['instruction_kinds'],{'call_argument':1,'store':2})
+
     def test_saved_btf_is_used_even_when_vmlinux_was_replaced(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory);manifest={}

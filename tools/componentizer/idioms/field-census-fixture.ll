@@ -2,6 +2,13 @@ target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"
 %folded = type { i32, i32 }
 %outer = type { %folded }
 @shared = global %folded zeroinitializer
+%callback_owner = type {ptr, i64}
+@callback_global = global %callback_owner {ptr @callback_first, i64 1}
+@callback_array = global [2 x ptr] [ptr @callback_first,ptr @callback_second]
+@callback_alias = alias void (i32), ptr @callback_first
+@llvm.used = appending global [1 x ptr] [ptr @callback_first], section "llvm.metadata"
+@named_metadata = global ptr @callback_second, section "llvm.metadata"
+@table_address = global ptr @callback_global
 
 define void @alpha_writer(ptr %p) {
   %field = getelementptr %folded, ptr %p, i64 0, i32 1
@@ -282,4 +289,57 @@ define ptr @integer_address(i64 %p) {
   %base = inttoptr i64 %p to ptr
   %field = getelementptr i8, ptr %base, i64 4
   ret ptr %field
+}
+
+define void @callback_first(i32 %value) { ret void }
+define void @callback_second(i32 %value) { ret void }
+define void @callback_store(ptr %p) {
+  store ptr @callback_alias, ptr %p
+  ret void
+}
+define void @callback_select(ptr %p, i32 %choice) {
+  %condition = icmp ne i32 %choice, 0
+  %target = select i1 %condition, ptr @callback_first, ptr @callback_second
+  store ptr %target,ptr %p
+  ret void
+}
+define void @callback_unknown(ptr %p,ptr %callback) {
+  store ptr %callback,ptr %p
+  ret void
+}
+define void @callback_mixed(ptr %p,ptr %callback,i32 %choice) {
+  %condition = icmp ne i32 %choice,0
+  %target = select i1 %condition,ptr @callback_first,ptr %callback
+  store ptr %target,ptr %p
+  ret void
+}
+define void @callback_clear(ptr %p) {
+  store ptr null,ptr %p
+  ret void
+}
+define void @callback_atomic(ptr %p) {
+  %old = atomicrmw xchg ptr %p,ptr @callback_second monotonic
+  ret void
+}
+define void @callback_integer(ptr %p) {
+  %bits = ptrtoint ptr @callback_first to i64
+  %slot = getelementptr %callback_owner,ptr %p,i64 0,i32 1
+  store i64 %bits,ptr %slot
+  ret void
+}
+define ptr @callback_return() { ret ptr @callback_first }
+declare void @callback_register(ptr)
+define void @callback_pass() {
+  call void @callback_register(ptr @callback_first)
+  ret void
+}
+define void @callback_cycle(ptr %p,i32 %choice) {
+  br label %loop
+loop:
+  %target = phi ptr [@callback_first,%0],[%target,%loop]
+  %condition = icmp ne i32 %choice,0
+  store ptr %target,ptr %p
+  br i1 %condition,label %loop,label %exit
+exit:
+  ret void
 }

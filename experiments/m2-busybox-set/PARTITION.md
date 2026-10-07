@@ -155,4 +155,39 @@ A change to an embedded layout can change containing offsets, stride, size or la
 | union  | 63 | 262 | 0 / 6979 |
 | struct  | 228 | 360 | 2153 / 8409 |
 
-Raw: `results/m2-embedding-layout-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).
+## Potential code-address holders for switching
+
+Read-only C++ census: 12,339 non-metadata initializer slots in 7,654 globals, plus 2,798 instruction operand sites; 11,392 distinct known target names. Compiler metadata slots reported separately: 275.
+
+Instruction sites include 1,142 store/atomic/cmpxchg new-value sites, touching 195 known BTF callback member declarations. 334 store bases remain unresolved; 230 are alloca bases. 248 declared callback operand sites have no known target and an incomplete target set; 89 sites retain a known target seed but are incomplete. 88 sites involve encodings/arithmetic/aggregate forms. These are overlapping diagnostics, not a disjoint failure split.
+
+Initializer leaf byte offsets follow LLVM struct/array layouts. Direct function aliases and acyclic PHI/select alternatives retain named targets, but unknown/cyclic alternatives never become complete. NULL assignments to nominal callback members remain visible. Code addresses passed as helper arguments or returned are potential escape sites, not proofs that a registration retains them. Integer/address arithmetic is recorded as an incomplete encoded reference. A single instruction may have several operands; the target reverse index lists all observed holders, not all runtime references.
+
+No registered-entry or inverse-effect claim follows: assembly, bulk copies, indirect loads, erased BTF callbacks, live instances and reference lifetimes remain unresolved. Const initializer slots are source declarations, not proof that runtime storage retains the initializer. Compiler metadata is excluded from runtime-holder counts. Alloca holders must be covered by call drain, not guessed as persistent bindings. The switch must still establish the full residence/lifetime and paired-registration obligations in [the switching design](../../docs/idioms/component-switching.md#registered-entries-and-effect-ledger).
+
+| Instruction operand kind | Recorded sites |
+| --- | ---: |
+| call_argument | 1,640 |
+| ptrtoint | 5 |
+| return | 11 |
+| store | 1,142 |
+
+| Most referenced known target | Initializer slots | Instruction sites | Holder functions / source groups |
+| --- | ---: | ---: | ---: |
+| `trace_event_raw_init` | 207 | 0 | 0 / 0 |
+| `trace_event_reg` | 207 | 0 | 0 / 0 |
+| `__put_task_struct_rcu_cb` | 1 | 120 | 102 / 27 |
+| `__x64_sys_ni_syscall` | 104 | 0 | 0 / 0 |
+| `events_sysfs_show` | 69 | 0 | 0 / 0 |
+| `autoremove_wake_function` | 1 | 55 | 52 / 32 |
+| `seq_read` | 49 | 0 | 0 / 0 |
+| `seq_lseek` | 46 | 0 | 0 / 0 |
+| `proc_dointvec_minmax` | 33 | 0 | 0 / 0 |
+| `delayed_work_timer_fn` | 18 | 13 | 11 / 10 |
+| `generic_file_llseek` | 31 | 0 | 0 / 0 |
+| `events_hybrid_sysfs_show` | 30 | 0 | 0 / 0 |
+| `__wrmsr_on_cpu` | 0 | 29 | 26 / 5 |
+| `acpi_scan_drop_device` | 0 | 28 | 27 / 11 |
+| `proc_dointvec` | 26 | 0 | 0 / 0 |
+
+Raw: `results/m2-code-reference-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).

@@ -171,5 +171,61 @@ class Fields(unittest.TestCase):
         for name in ['struct pointer_carrier','struct link','union union_link']:
             self.assertFalse(any(r['container']==records[name] for r in graph['edges']),name)
 
+    def code_site(self,name,kind='store'):
+        return next(r for r in self.data['code_references']['instruction_sites']
+                    if r['function']==name and r['kind']==kind)
+
+    def test_code_initializer_residences_include_arrays_and_metadata(self):
+        rows=self.data['code_references']['initializer_slots']
+        global_slot=next(r for r in rows if r['global']=='callback_global')
+        self.assertEqual(global_slot['byte_offset'],0)
+        self.assertEqual(global_slot['known_targets'],['callback_first'])
+        self.assertEqual(global_slot['location']['btf_field'],'struct callback_owner.callback')
+        self.assertTrue(global_slot['location']['declared_function_pointer'])
+        array=sorted((r for r in rows if r['global']=='callback_array'),key=lambda r:r['byte_offset'])
+        self.assertEqual([r['byte_offset'] for r in array],[0,8])
+        self.assertEqual([r['known_targets'] for r in array],[['callback_first'],['callback_second']])
+        self.assertTrue(next(r for r in rows if r['global']=='llvm.used')['compiler_metadata'])
+        self.assertTrue(next(r for r in rows if r['global']=='named_metadata')['compiler_metadata'])
+        self.assertFalse(any(r['global']=='table_address' for r in rows))
+
+    def test_code_store_alias_and_all_select_targets_are_retained(self):
+        row=self.code_site('callback_store')
+        self.assertEqual(row['known_targets'],['callback_first'])
+        self.assertEqual(row['location']['argument'],0)
+        self.assertEqual(row['location']['btf_field'],'struct callback_owner.callback')
+        self.assertTrue(row['complete_targets'])
+        row=self.code_site('callback_select')
+        self.assertEqual(row['known_targets'],['callback_first','callback_second'])
+        self.assertTrue(row['complete_targets'])
+        self.assertEqual(self.code_site('callback_atomic','atomic_store')['known_targets'],['callback_second'])
+
+    def test_unknown_mixed_and_cyclic_targets_are_never_complete(self):
+        row=self.code_site('callback_unknown')
+        self.assertEqual(row['known_targets'],[])
+        self.assertTrue(row['declared_function_pointer'])
+        self.assertFalse(row['complete_targets'])
+        for name in ['callback_mixed','callback_cycle']:
+            row=self.code_site(name)
+            self.assertEqual(row['known_targets'],['callback_first'])
+            self.assertFalse(row['complete_targets'])
+
+    def test_callback_clear_return_pass_and_integer_encoding_are_distinct(self):
+        clear=self.code_site('callback_clear')
+        self.assertEqual(clear['known_targets'],[])
+        self.assertTrue(clear['may_be_null'])
+        self.assertTrue(clear['complete_targets'])
+        returned=self.code_site('callback_return','return')
+        self.assertEqual(returned['known_targets'],['callback_first'])
+        passed=self.code_site('callback_pass','call_argument')
+        self.assertEqual(passed['callee'],'callback_register')
+        self.assertEqual(passed['argument_index'],0)
+        self.assertEqual(passed['known_targets'],['callback_first'])
+        for kind in ['store','ptrtoint']:
+            row=self.code_site('callback_integer',kind)
+            self.assertEqual(row['known_targets'],['callback_first'])
+            self.assertTrue(row['encoded'])
+            self.assertFalse(row['complete_targets'])
+
 
 if __name__=='__main__': unittest.main()

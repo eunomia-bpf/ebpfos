@@ -88,6 +88,14 @@ public:
     auto *proto=fn && btf_is_func(fn) ? type(fn->type) : nullptr;
     return proto && btf_is_func_proto(proto) && btf_vlen(proto)==function.arg_size() ? proto : nullptr;
   }
+  bool isCodePointer(unsigned id) const {
+    auto *pointer=type(id);
+    auto *target=pointer && btf_is_ptr(pointer) ? type(pointer->type) : nullptr;
+    return target && btf_is_func_proto(target);
+  }
+  bool isCodeField(const Field &field) const {
+    return isCodePointer(btf_members(type(field.record))[field.member].type);
+  }
   unsigned object(const Value *base,const btf_type *proto,const DataLayout &layout) const {
     unsigned budget=64;
     return objectFlow(base,proto,layout,0,budget);
@@ -214,6 +222,8 @@ public:
   }
 };
 
+#include "code_references.h"
+
 struct Accesses {
   uint64_t sites=0, mapped=0, stack=0;
   std::map<std::string,Field> fields;
@@ -290,6 +300,7 @@ int main(int argc,char **argv) {
   if (!btf || libbpf_get_error(btf)) { errs()<<"cannot read source BTF\n"; return 1; }
   SourceTypes source(btf);
   const DataLayout &layout=module->getDataLayout();
+  CodeReferences code(*module,source);
   json::Array functions;
   Accesses totalWrites,totalReads,totalAddresses;
   for (Function &function:*module) {
@@ -300,6 +311,7 @@ int main(int argc,char **argv) {
     unsigned ordinal=0;
     for (Instruction &instruction:instructions(function)) {
       ++ordinal;
+      code.instruction(function,instruction,ordinal,signature);
       auto address=[&](Value *pointer,StringRef kind) {
         if (pointer && pointer->getType()->isPointerTy())
           addresses.record(pointer,kind,ordinal,layout,source,signature);
@@ -352,7 +364,8 @@ int main(int argc,char **argv) {
   std::error_code io;
   raw_fd_ostream output(argv[3],io);
   if (io) { errs()<<io.message(); btf__free(btf); return 1; }
-  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",4},{"functions",std::move(functions)},
+  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",5},{"functions",std::move(functions)},
+    {"code_references",code.report()},
     {"layout_dependencies",source.layoutDependencies()},
     {"write_sites",(int64_t)totalWrites.sites},{"mapped_sites",(int64_t)totalWrites.mapped},
     {"stack_sites",(int64_t)totalWrites.stack},

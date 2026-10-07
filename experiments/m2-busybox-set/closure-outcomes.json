@@ -858,6 +858,54 @@
         "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
         "scope": "Original selected source bodies, exact declaration projection and write records only; no ELF re-pin or caller-general admission."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "page_address_in_vma"
+      ],
+      "admitted_source_functions": [
+        "page_address_in_vma"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "page_address_driver",
+      "verified_program_functions": [
+        "__ebpfos_pointer_offset_index",
+        "page_address_driver",
+        "page_address_in_vma",
+        "page_fixture"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Closed private head-page caller; full source folio/VMA layouts, actual test-owned anonymous root identities, all four tags, source address errors/ranges. File-backed success, tail-page arguments, concurrency, RCU/refcount protocols and independent public decoding remain unproved.",
+      "paired_cases": 2048,
+      "tested_source_functions": [
+        "page_address_in_vma"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 2048
+      },
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-page-address-base-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "749c70cbf9782d384a09c192a5850c5f1fbae1c86c692620ea38519e02212858",
+          "types.h": "d0f22b33a63a5b6478cc57a7da96167135b7e827e40bf6c4627eb75d9414beab",
+          "source-closure.tsv": "e7923716aa2b2cfe9ea6aa59c580141057a5e046995aab15760153d72cadfa5c"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
+        "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
+      }
     }
   ]
 }

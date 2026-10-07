@@ -136,6 +136,42 @@ def embedding_updates(declarations,users,components):
             'scope':declarations['scope']}
 
 
+def code_references(census,components):
+    """Report potential holders of code addresses, never infer registration or liveness."""
+    code=census['code_references']
+    slots=[row for row in code['initializer_slots'] if not row['compiler_metadata']]
+    sites=code['instruction_sites']
+    owners={name:group['id'] for group in components for name in group['functions']}
+    targets={}
+    for rows,kind in [(slots,'initializer_slots'),(sites,'instruction_sites')]:
+        for index,row in enumerate(rows):
+            for name in row['known_targets']:
+                item=targets.setdefault(name,{'target':name,'initializer_slots':[],
+                    'instruction_sites':[],'holder_functions':set(),'holder_groups':set(),
+                    'target_group':owners.get(name)})
+                item[kind].append(index)
+                if 'function' in row:
+                    item['holder_functions'].add(row['function'])
+                    if row['function'] in owners:item['holder_groups'].add(owners[row['function']])
+    for row in targets.values():
+        for key in ('holder_functions','holder_groups'):row[key]=sorted(row[key])
+    writes=[row for row in sites if row['kind'] in ('store','atomic_store','cmpxchg_new_value')]
+    return {'initializer_slots':slots,'instruction_sites':sites,
+        'compiler_metadata_slots':sum(row['compiler_metadata'] for row in code['initializer_slots']),
+        'initializer_globals':len({r['global'] for r in slots}),
+        'instruction_kinds':dict(sorted(Counter(r['kind'] for r in sites).items())),
+        'unknown_declared_callback_sites':sum(r['declared_function_pointer'] and
+            not r['complete_targets'] and not r['known_targets'] for r in sites),
+        'partial_known_target_sites':sum(not r['complete_targets'] and bool(r['known_targets']) for r in sites),
+        'encoded_sites':sum(r['encoded'] for r in sites),
+        'store_sites':len(writes),
+        'store_btf_fields':len({r['location']['btf_identity'] for r in writes
+                               if r['location'].get('declared_function_pointer') and 'btf_identity' in r['location']}),
+        'store_unknown_residences':sum('reason' in r['location'] for r in writes),
+        'store_alloca_residences':sum(r['location'].get('alloca',False) for r in writes),
+        'targets':list(targets.values()),'scope':code['scope']}
+
+
 def markdown(data, manifest, raw):
     base, final = data['initial'], data['refined']
     lengths = sorted(len(c['functions']) for c in final['components'])
@@ -205,6 +241,19 @@ def markdown(data, manifest, raw):
                   '| --- | ---: | ---: | ---: |']
         for row in sorted(embedding['records'],key=lambda r:(-len(r['additional_known_users']),r['btf_record']))[:10]:
             lines.append(f"| {row['name']} | {row['btf_record']} | {len(row['containing_layouts'])} | {len(row['direct_known_users'])} / {len(row['required_known_users'])} |")
+    if 'code_references' in data:
+        code=data['code_references']
+        lines += ['', '## Potential code-address holders for switching', '',
+            f"Read-only C++ census: {len(code['initializer_slots']):,} non-metadata initializer slots in {code['initializer_globals']:,} globals, plus {len(code['instruction_sites']):,} instruction operand sites; {len(code['targets']):,} distinct known target names. Compiler metadata slots reported separately: {code['compiler_metadata_slots']:,}.", '',
+            f"Instruction sites include {code['store_sites']:,} store/atomic/cmpxchg new-value sites, touching {code['store_btf_fields']:,} known BTF callback member declarations. {code['store_unknown_residences']:,} store bases remain unresolved; {code['store_alloca_residences']:,} are alloca bases. {code['unknown_declared_callback_sites']:,} declared callback operand sites have no known target and an incomplete target set; {code['partial_known_target_sites']:,} sites retain a known target seed but are incomplete. {code['encoded_sites']:,} sites involve encodings/arithmetic/aggregate forms. These are overlapping diagnostics, not a disjoint failure split.", '',
+            'Initializer leaf byte offsets follow LLVM struct/array layouts. Direct function aliases and acyclic PHI/select alternatives retain named targets, but unknown/cyclic alternatives never become complete. NULL assignments to nominal callback members remain visible. Code addresses passed as helper arguments or returned are potential escape sites, not proofs that a registration retains them. Integer/address arithmetic is recorded as an incomplete encoded reference. A single instruction may have several operands; the target reverse index lists all observed holders, not all runtime references.', '',
+            'No registered-entry or inverse-effect claim follows: assembly, bulk copies, indirect loads, erased BTF callbacks, live instances and reference lifetimes remain unresolved. Const initializer slots are source declarations, not proof that runtime storage retains the initializer. Compiler metadata is excluded from runtime-holder counts. Alloca holders must be covered by call drain, not guessed as persistent bindings. The switch must still establish the full residence/lifetime and paired-registration obligations in [the switching design](../../docs/idioms/component-switching.md#registered-entries-and-effect-ledger).', '',
+            '| Instruction operand kind | Recorded sites |', '| --- | ---: |']
+        for kind,count in code['instruction_kinds'].items():lines.append(f'| {kind} | {count:,} |')
+        lines += ['', '| Most referenced known target | Initializer slots | Instruction sites | Holder functions / source groups |',
+                  '| --- | ---: | ---: | ---: |']
+        for row in sorted(code['targets'],key=lambda r:(-len(r['initializer_slots'])-len(r['instruction_sites']),r['target']))[:15]:
+            lines.append(f"| `{row['target']}` | {len(row['initializer_slots'])} | {len(row['instruction_sites'])} | {len(row['holder_functions'])} / {len(row['holder_groups'])} |")
     lines += ['', f"Raw: `results/{raw.name}.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).", '']
     return '\n'.join(lines)
 
@@ -253,6 +302,8 @@ def main():
     if 'layout_dependencies' in census:
         data['btf_embedding_updates']=embedding_updates(census['layout_dependencies'],
             data['btf_layout_users'],data['refined']['components'])
+    if 'code_references' in census:
+        data['code_references']=code_references(census,data['refined']['components'])
     (raw/'canonical.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (raw/'partition.json').write_text(json.dumps(data,indent=2)+'\n')
     report=markdown(data,manifest,raw)

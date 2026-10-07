@@ -221,3 +221,23 @@ without proving a dereference, an escape, field authority or stock admission.
 Escaped-reference residence, stack source layouts, sizeof-only constants and
 assembly remain outside the resolved inventory. No absence from the lists
 can certify the complete reader/layout/escape set required for switching.
+
+Schema4 adds the BTF by-value embedding graph through records and arrays,
+including flexible-array element types and unions. Pointer edges are excluded.
+Transitive enclosing layouts expand potential type-epoch users; this is not a
+complete live-object inventory or proof that every concrete edit changes all
+containers.
+
+Schema5 adds the read-only `code_references` census in `code_references.h`:
+constant initializer leaf offsets (structs and arrays), function-address
+store/atomic/cmpxchg values, callback arguments, returns and integer encodings.
+Direct aliases and acyclic PHI/select alternatives retain known target names;
+unknown/cyclic alternatives stay incomplete. Nominal source-BTF callback
+assignments retain unknown/NULL target sites. Compiler metadata is separated by
+LLVM names/metadata sections. Table addresses do not become their entries, and
+loads are not resolved from an initializer. The target reverse index records
+known holders and source groups only: no runtime liveness, registration inverse,
+reference lifetime, binding authority, complete escape set or admission follows.
+Assembly and bulk copies remain outside this inventory. Prior access and BTF
+containment rows are unchanged. See the switching section of
+[PARTITION.md](../../../experiments/m2-busybox-set/PARTITION.md).

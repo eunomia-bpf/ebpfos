@@ -65,3 +65,21 @@ void pass_address(struct alpha *p) { consume_address(&p->alpha); }
 void store_address(struct link *p, struct alpha *q) { p->target=q; }
 void *negative_address(struct alpha *p) { return (char *)p-1; }
 void *integer_address(unsigned long p) { return (char *)p+4; }
+
+typedef void (*callback_fn)(int);
+struct callback_owner { callback_fn callback; unsigned long cookie; };
+void callback_first(int value) {}
+void callback_second(int value) {}
+struct callback_owner callback_global = {callback_first,1};
+callback_fn callback_array[2] = {callback_first,callback_second};
+void callback_store(struct callback_owner *p) { p->callback=callback_first; }
+void callback_select(struct callback_owner *p,int choice) { p->callback=choice?callback_first:callback_second; }
+void callback_unknown(struct callback_owner *p,callback_fn callback) { p->callback=callback; }
+void callback_mixed(struct callback_owner *p,callback_fn callback,int choice) { p->callback=choice?callback_first:callback; }
+void callback_clear(struct callback_owner *p) { p->callback=0; }
+void callback_atomic(struct callback_owner *p) { p->callback=callback_second; }
+void callback_cycle(struct callback_owner *p,int choice) { p->callback=callback_first; }
+void callback_integer(struct callback_owner *p) { p->cookie=(unsigned long)callback_first; }
+callback_fn callback_return(void) { return callback_first; }
+extern void callback_register(callback_fn callback);
+void callback_pass(void) { callback_register(callback_first); }

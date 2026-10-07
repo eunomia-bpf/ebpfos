@@ -447,7 +447,7 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Forty-three source functions have scoped stock admissions in private caller fixtures
+Forty-four source functions have scoped stock admissions in private caller fixtures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,
@@ -768,3 +768,64 @@ Raw: `results/m2-declared-default-forward-20261007.tar.gz`,
 `results/m2-declared-default-round-20261007.tar.gz`. Reuse the
 [migration orchestration](../../experiments/m2-busybox-set/run-migration-closure.py)
 with `--nonzero-default` and optional `--round-trip`.
+
+## Potential residences of code addresses (2026-10-07)
+
+The read-only C++ LLVM/source-BTF census now supplements the registered-entry
+obligation with observed code-address locations. It walks constant initializer
+leaves using LLVM struct/array offsets and records store/atomic/cmpxchg new
+values, callback arguments, returns and pointer-to-integer uses. Direct aliases
+and acyclic PHI/select alternatives retain known names; unknown alternatives
+and cycles keep the target set incomplete. Integer/address arithmetic retains
+known seeds as encoded, incomplete references. A pointer to a table is not its
+entries. Ordinary loads are not resolved by assuming an initializer is still
+the runtime value. Resolved scalar source-BTF callback members also retain unknown assignments
+and NULL clears, even when no named target is recoverable.
+
+On the pinned minimal BusyBox configuration:
+
+| Observation | Count |
+| --- | ---: |
+| Non-metadata initializer slots / containing globals | 12,339 / 7,654 |
+| Instruction operand sites / distinct known target names | 2,798 / 11,392 |
+| Callback store sites / mapped BTF callback member declarations | 1,142 / 195 |
+| Store bases unresolved / alloca bases | 334 / 230 |
+| Declared callback operand sites with no known target | 248 |
+| Partial sites retaining known seeds / encoded sites | 89 / 88 |
+| Compiler metadata initializer slots, excluded above | 275 |
+
+The partial/encoded/unknown diagnostics overlap. There are 1,640 call-argument
+sites, 11 returns and 5 explicit pointer-to-integer sites in addition to the
+stores. One instruction can contribute several operand sites. For example,
+`__put_task_struct_rcu_cb` occurs in one initializer slot and 120 instruction
+sites in 102 holder functions across 27 source groups;
+`autoremove_wake_function` has one initializer and 55 instruction sites in 52
+holder functions across 32 groups. Those known holder functions belong in the
+reference investigation even if a component's entry list mentions neither.
+
+The [partition report](../../experiments/m2-busybox-set/PARTITION.md#potential-code-address-holders-for-switching)
+and raw target reverse index enumerate the known sites, offsets, nominal fields
+and holder groups. This is not an effect ledger or proof that an address is
+retained in a live registration. Constant slots are source declarations, not
+immutable runtime-state claims. Alloca holders are call-drain obligations, not
+persistent bindings. Unknown residences, bulk copies, assembly, erased BTF,
+indirect loads and live-object lifetimes prevent a complete retirement/rebind
+set. No site grants a published-entry address, write permission or exclusion
+from drain. The runtime must still derive paired registration effects and
+establish complete residence and lifetime facts before replacement.
+
+All prior field-access rows, totals and by-value containment facts reproduce
+exactly. Source grouping/call locality is unchanged. The 175 host controls
+include aliases, table arrays, metadata, NULL clears, conflicting/unknown/cyclic
+target flow, integer encodings and separation from ordinary data-table pointers.
+This analysis supplies no new KVM evidence or source admission. The accompanying
+V head-page evidence join raises scoped source admissions43→44/21,462;
+complete subsystem/KVM switching proofs stay zero. The original source and
+saved-BTF replay is byte-identical and the paired object equals the recorded
+canonical four-vCPU stock-admitted object (744 analyzed instructions). Separate
+recorded native/eBPF guests match2,048 returns and forty-word states. Only the
+private head-page/same-address caller context and decoded[0,3] tag base count;
+no general pointer/lifetime or switching coverage follows. Two earlier rejected
+caller contexts remain recorded controls. See the [V pilot](../../experiments/v-verifier/TYPE-CLOSURE-PAGE-ADDRESS.md)
+and [current round](../../experiments/m2-busybox-set/STATUS.md). Raw:
+`results/m2-code-reference-census-20261007.tar.gz`.
