@@ -70,6 +70,10 @@ Scores are conditional on that milestone, not estimates of current readiness.
 Ties favor a clearer BusyBox demonstration.
 Specialization's score concerns live admitted code/data evolution, rather than
 offline Kconfig reduction or running an application at kernel privilege.
+Code-only application-constant specialization would score N=1: Linux TCP/IP
+already supported it dynamically; the N=4 combination requires demonstrated
+live layout/accessor evolution and the stated safety/retirement contract
+([LCN 2004, §§II–IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
 The ranking favors shared-state migration and reversible implementation lifetimes;
 tracing, profile-guided optimization, and debloating have strong direct precedents.
 KernInst's demonstrated online kernel optimization
@@ -264,6 +268,12 @@ sharing through `dup`, `fork` or `sendmsg`
 ([SOSP 1995, §§3–5](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
 Tempo specialized Linux signal delivery and supported code replacement
 ([TOCS 2001, §§3–4](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
+Bhatia et al. dynamically generated and loaded specialized Linux 2.4.20 TCP/IP
+code using Tempo declarations and application requests. Tokens selected variants
+for the same socket; guards used semaphores, rejected some option changes, or
+re-specialized code. Guard sites were enumerated with LXR, without a completeness
+guarantee ([LCN 2004, §§II-B–III](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
+Live application-specific Linux paths are therefore a direct precedent.
 PLTO automatically optimized Linux binaries using syscall-value/path profiles,
 including guarded indirect-call inlining, then deployed through reboot
 ([WBIA 2006, §§2, 4–5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
@@ -282,6 +292,10 @@ Unikraft builds application images from selected libraries
 ([EuroSys 2021](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
 Those build/deployment models differ from admitted variants published into a
 continuing shared kernel with live state and fixed function authority.
+Wayfinder automatically searches compile-, boot- and runtime configuration
+parameters using application benchmarks; it targets configurations, rather than
+generating verified implementation/layout replacements
+([EuroSys 2026, §§2–3](https://arxiv.org/pdf/2603.23425)).
 
 AnyCall aggregates application control logic in eBPF using native syscall helpers
 ([PLOS 2021, §§3–4](https://arxiv.org/pdf/2201.13160)); XRP avoids repeated storage
@@ -342,9 +356,11 @@ limits; none predicts BusyBox/eBPFOS benefit.
 |---|---|
 | Synthetix: **7,039 → 5,220 cycles (26%)** for an 8 KiB read | Hot-cache HP-UX microbenchmark on a dual 96 MHz PA7100; relaxed-semantics variant excluded ([SOSP 1995, §4.1](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)). |
 | Tempo: **2×** application improvement | Signal-heavy application, distinct from packet-filter microbenchmarks ([TOCS 2001, §§4–5](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)). |
+| Bhatia et al.: **about 13%** higher UDP throughput for packets labeled “1Kb” on a 700 MHz Pentium III; specialized code **up to 20× smaller** | Non-preemptible Linux 2.4.20; modified Netperf and remote specialization. UDP preparation took **285 ms warm-cache / 685 ms cold-cache** in the reported setup; smaller code is not a whole-kernel memory reduction ([LCN 2004, §IV, Figs. 4–6](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)). |
 | PLTO: **6–8% faster `lseek`**, but **4% fewer `read` instructions** gave no noticeable timing gain | Linux binary specialization; copying dominated `read` ([WBIA 2006, §5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)). |
 | Lupine: NGINX connection throughput **1.33×** microVM for the application build, **1.29×** for the common build | One-vCPU tests; 19 added Kconfig options supported 20 tested applications. Authors attribute much of the gain over microVM to disabled security enhancements ([EuroSys 2020, §§4.1, 4.6, Table 4](https://people.cs.vt.edu/djwillia/papers/eurosys20-lupine.pdf)). |
 | UKL: **26%** higher Redis throughput, **22%** lower 99th-percentile latency | Bare-metal memtier test on Linux 5.14; optimized return/bypass mode plus a TCP shortcut requiring 10 Redis lines changed. Base UKL improved throughput **1.6%** ([EuroSys 2023, §5.5, Table 6](https://arxiv.org/pdf/2206.00789v2)). |
+| Wayfinder: Nginx **1.24×**, Redis **1.14×**, SQLite **1.00×**, NPB **1.02×** | Linux 4.19 runtime-parameter search, 250 iterations over **3.5–5.2 hours**, relative to Lupine's common configuration. A separate three-hour compile-time search reduced QEMU-emulated RISC-V Linux memory **210 → 192 MB (8.5%, smoothed)**; these are configuration results ([EuroSys 2026, §§4.1, 4.4, Table 2](https://arxiv.org/pdf/2603.23425)). |
 | AnyCall: **24%** faster shebang search; XRP: **up to 1.25×** WiredTiger throughput | Aggregation/storage offload, respectively; XRP's YCSB D/E showed little benefit ([PLOS 2021, §5](https://arxiv.org/pdf/2201.13160); [OSDI 2022, §6.4](https://www.cs.columbia.edu/~junfeng/papers/xrp-osdi22.pdf)). |
 | Xkernel: **1.2×** RocksDB throughput | Changed native block-request batching from 32 to 1 on a 32 GB multiread-random workload; tuning benefit rather than partial evaluation ([OSDI 2026, §§2.1, 6.3](https://tianyin.github.io/pub/xkernel.pdf)). |
 | Pistachio: **21–25 fewer IPC cycles**; touched TCB footprint **three → two cache lines** | 450 MHz Pentium III/32-byte lines; data caches deliberately flushed at entry, not a general application-speedup result ([MIKES 2007, §V](https://publikationen.bibliothek.kit.edu/1000027241/2058972)). |
@@ -359,6 +375,10 @@ At milestone one use the eBPF closure driver; descriptor sharing through
 `dup`, `fork` and `SCM_RIGHTS`, and actual BusyBox pipelines, require the
 corresponding minimal-kernel closures. Invalidating operations from another task
 must drain/de-specialize affected execution before assumptions change.
+Include a valid option change after specialization: rejecting it would change
+the Linux contract. The LCN prototype rejected some changes; eBPFOS must retain
+generic operation or safely invalidate before applying them
+([LCN 2004, §II-B](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
 
 Measure feature removal, fusion and data relayout separately. For fusion hold
 the application's syscall interface and completed work fixed; count internal
@@ -376,8 +396,15 @@ a meaningful specialization control. Match hardware options, mitigations and
 application privilege; gains from dropping protection or crossing privilege
 levels do not establish compiler specialization benefit. Include constant-only
 and pooled-profile PGO controls with identical values and workload.
+Compare against a configuration-tuned native baseline using the same workload
+and search budget, fixing security options; Wayfinder shows that a common
+minimal kernel can still leave substantial tuning gains
+([EuroSys 2026, §§3.5, 4.1](https://arxiv.org/pdf/2603.23425)).
 Report throughput, cycles/byte and total compile/admit/load/switch cost over the
-application's lifetime. Retain admission and semantic validation as separate
+application's lifetime. If preparation takes T seconds and each completed
+operation saves d seconds relative to the matched baseline, T/d is the break-even count
+when d > 0; report observed lifetime totals as well as this estimate.
+Retain admission and semantic validation as separate
 outcomes: a permitted but wrong return value can pass safety checks.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
