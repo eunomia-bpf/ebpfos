@@ -109,6 +109,9 @@ N=3/F=3 for per-process implementations/private layouts; shared-global interleav
 remains F=1 without its additional proof. A container claim additionally needs the
 configured namespace, credential and accounting semantics; a two-view pipe driver
 does not demonstrate those closures. View selection has strong precedents below.
+Per-container module replacement alone scores N=1: vKernel already rebinds a
+running container to a newly loaded private instance. The tenant score requires
+the admitted unchanged-Linux, live-state/layout and retirement combination in §6.
 Instrumentation's F=5 covers bounded branch/occupancy recording in admitted contexts
 with telemetry authority and entry-ordering obligations satisfied; it does not cover
 every function or diagnostic.
@@ -1327,8 +1330,14 @@ capabilities. The eBPFOS comparison must preserve the actual Linux contract:
 fork-inherited descriptors share an open file description, including status flags
 and offsets; independent per-process cursor copies are not equivalent
 ([Linux man-pages 6.19, fork](https://man7.org/linux/man-pages/man2/fork.2.html)).
-vKernel supplied selected private container code/data in updatable Rust modules
-([IEEE Transactions on Computers 73(7), 2024](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data));
+vKernel dispatches per-container Rust modules through inline hooks and PID namespaces.
+Its builder requires Rust compilation without unsafe code; a new instance can replace
+a running container's binding. Dedicated futex functions/queues demonstrate private
+code and state
+([IEEE TC 73(7), 2024, §§III-A–C, IV-B](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
+The paper describes rebinding, not incompatible live-layout conversion or stock
+admission of unchanged Linux. Instance fault/address-space isolation remains future work
+([IEEE TC 2024, §VI](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
 vBPF supplied tenant-specific hook dispatch, declared private state and BTF-aware
 helper overlays that apply/revert tenant field changes. Resource mappings attribute
 interrupt events; merged I/O requests can carry namespace sets, while host-management
@@ -1450,6 +1459,12 @@ This precedes cheap views; it is not live implementation or private-layout migra
 vKernel's **about 2.5 s offline build** was excluded from Alpine startup, which loaded
 a prebuilt instance; tests used Linux 6.0-rc7/dual-Xeon 2.30 GHz/128 GB
 ([IEEE TC 2024, §V-A](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
+Its futex interference experiment reports **10,000→100 ns** wake-up time with
+container-local queues: one target thread faced a neighboring container averaging
+**1 or 200 threads per bucket**. Evaluation results were **ten-run means**
+([IEEE TC 2024, §V-E/Figure 11](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
+This measures contention isolation, not update downtime. Controls below separate
+that benefit from evolution of already-private code/state; no pipe speedup is predicted.
 vBPF's **up to 3.9× lower lmbench latency/29% higher PostgreSQL throughput** bypassed
 another tenant's sysdig, measuring interference reduction
 ([OSDI 2026, §6](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
@@ -1486,6 +1501,17 @@ MSG_PEEK alias. Reverse-update after candidate work; preserve bytes/EOF/notifica
 and unaffected-view tail latency. Reject an unproven shared-global variant and raw
 access to another layout. Two cohorts do not establish container isolation; same-layout
 views do not establish private-layout evolution.
+Use matched controls to isolate that distinction: first run both cohorts with the
+same implementation/layout and the same private-object allocation, then replace
+only one cohort's implementation/layout while preserving its retained objects.
+Keep workload, CPU placement, offered load and resource limits fixed. Include an
+unchanged same-source republication to measure transition cost without an algorithm
+change, and compare native implementations separately. Vary unrelated-cohort load
+while reporting candidate-cohort benefit and unaffected-cohort tail latency. A
+faster run caused only by assigning separate objects/queues demonstrates resource
+partitioning, already represented by vKernel, rather than live implementation
+evolution. Pipes are naturally separate objects; do not manufacture a shared FIFO
+between unrelated clients and credit its removal as a versioning capability.
 Add a same-prototype ops target through an admitted initializer/store/registration:
 exercise retained old targets and new objects through the republished dispatchers.
 Failed preparation must leave old bindings usable and new targets unreachable.
