@@ -437,10 +437,39 @@ of an inline-heavy pair can outlive its inverse in the symbol table even when th
 source pairs them exactly one-to-one (`kernel/events/core.c:13487` init,
 `:5756`/`:12933` destroy).
 
+## 13. Per-CPU list and batch queues (writeback IO lists, TLB table batches)
+
+Two queue families where the registration is a local insert into a per-CPU or
+per-object list and the inverse is a detach that happens in a different function
+than the insert. Neither is a pointer store into a resettable ops field: the
+effect is list membership, so the ledger record must name the list head and the
+owning object.
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `inode_io_list_move_locked` (`list_move` onto a `bdi_writeback` IO list) | 1 / 1 (`__mark_inode_dirty`) | 3 / 3 | `inode_io_list_del` -> `list_del_init` + `inode_state_clear(I_SYNC_QUEUED)` | 1 / 1 (`evict`) | 1 / 1 | `inode.i_io_list` (192) on `bdi_writeback.b_dirty` (24) / `.b_io` (40) / `.b_more_io` (56) / `.b_dirty_time` (72) | in closure | no — register in `__mark_inode_dirty`, unlink in `evict`; both cohort but different roots. `wb_wakeup_delayed` (`fs/fs-writeback.c:154`) queues `wb->dwork` (392) on the same bdi |
+
+The second column of this family is the TLB table batch, which showed up as a
+`call_rcu` caller in section 10 and is broken out here because the *register*
+half is a local array fill, not a callback registration:
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tlb_remove_table` (batch a page-table page for free) | 2 / 5 (`__zap_vma_range`, `free_pgd_range`) | 2 / 5 | `tlb_table_flush` -> `tlb_remove_table_free` -> `call_rcu(&batch->rcu, tlb_remove_table_rcu)` | 2 / 2 (`tlb_flush_mmu`, `tlb_remove_table`) | 2 / 2 | `mmu_gather.batch` (8) -> `mmu_table_batch.tables[]` (24), `.nr` (16), `.rcu` (0) | in closure | **yes** — the register caller `free_pgd_range`/`__zap_vma_range` reaches `tlb_table_flush` through `tlb_finish_mmu`/`tlb_flush_mmu` (`mm/mmu_gather.c:294-296,377`) |
+
+The TLB batch is the cohort's only *pointer-array* registration: `tlb_remove_table`
+stores the raw table pointer into `mmu_table_batch.tables[i]` and `tlb_table_flush`
+hands the whole array to RCU (the cross-CPU inverse of section 10). Because the
+array is a `void *tables[]` member, BTF shows no fixed size, so the ledger must
+record the count (`.nr`, offset 16) alongside the pointer. A component switch
+that replays `tlb_remove_table` must reproduce both the array and the RCU
+callback identity, not just the page pointer — the freeing is deferred one grace
+period past the flush.
+
 ## Not yet catalogued
 
 All families the census exposes as paired registrations in the BusyBox closure
-are covered above (sections 1-12). Not yet written into a table: the
+are covered above (sections 1-13). Not yet written into a table: the
 `simple_xattr` cache and `notifier_block` users that appear only as zero-site
 rows in section 9, and per-subsystem `*_register`/`*_unregister` pairs whose
 bodies are in the module IR but which no cohort root calls.
