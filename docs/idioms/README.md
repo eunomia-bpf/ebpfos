@@ -1,4 +1,4 @@
-# Type idioms: end-state designs and closure tests
+# Kernel idioms: end-state designs and closure tests
 
 These notes implement the [end-state design](../design.md), especially
 P1–P4, typed shared data and versions, and closure testing. BTF proves
@@ -20,6 +20,24 @@ type prevalence on the 1,012-function `2d3e88d9f` cohort:
 The sets overlap. These are source measurements, not closure admission
 counts or predicted gains. A closure passes only when all its idioms have
 valid lowerings.
+
+## Effect designs and current pilots
+
+Lane U owns [locking](locking.md), [allocation/ownership](allocation.md),
+[reference counts](reference-counts.md) and [field writes](kernel-writes.md).
+M2 owns the component-switching safety design. Designs describe supported
+subsets separately from open stock-verifier representations.
+
+| Idiom | Design written | Completed closure pilot functions | Admitted | Running |
+| --- | --- | --- | ---: | ---: |
+| Scalar writes to private bounded storage | Yes | `bprm_stack_limits`, `vm_stat_account` | 2 | 2 |
+| Locks/IRQ-saving/mutexes | Draft, producer/context mapping unresolved | None | 0 | 0 |
+| Allocation/free and ownership transfer | Draft, owned producer/slots unresolved | None | 0 | 0 |
+| Reference counts | Draft, compiled ownership contract unresolved | None | 0 | 0 |
+
+Write pilots compare 1,024 cases in separate four-vCPU KVM guests; they do
+not establish general shared-object authority, type migration or switching.
+[Evidence](../../experiments/u-imports/WRITE-CLOSURES.md).
 
 ## Common pointer contract
 

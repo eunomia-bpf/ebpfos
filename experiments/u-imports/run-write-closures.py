@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Run original field-write closures and a separate native oracle in KVM."""
+import argparse
+import base64
+import csv
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--canonical', type=Path, required=True)
+    parser.add_argument('--image', type=Path, required=True,
+                        help='stock-verifier KVM test bed with CONFIG_NET/test_run')
+    parser.add_argument('--results', type=Path, required=True)
+    parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
+    parser.add_argument('--guest-memory', default='2048')
+    args = parser.parse_args()
+    source, image, run, build = [p.resolve() for p in
+        (args.canonical, args.image, args.results, args.build)]
+    run.mkdir(parents=True, exist_ok=True)
+    build.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def command(label, argv):
+        argv = list(map(str, argv))
+        commands.append({'label': label, 'argv': argv})
+        (run / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        with (run / (label + '.log')).open('w') as log:
+            subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+
+    def flags(*args):
+        return subprocess.check_output(['llvm-config-18', *args], text=True).split()
+
+    library = source / 'libbpf-current-cc0b.a'
+    includes = ['-I', ROOT / 'kernel/tools/lib', '-I', ROOT / 'kernel/tools/include']
+    command('build-contract', ['clang++-18', '-O2', *flags('--cxxflags'), '-std=c++17',
+        *includes, ROOT / 'tools/componentizer/idioms/write_contract.cpp',
+        *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader', 'bitwriter'),
+        library, '-lelf', '-lz', '-lzstd', '-o', build / 'write-contract'])
+    command('extract', ['llvm-extract-18', '--recursive', '--func=bprm_stack_limits',
+        '--func=vm_stat_account', source / 'linked-ir.bc', '-o', build / 'source.bc'])
+    command('write-contract', [build / 'write-contract', '--input', build / 'source.bc',
+        '--out', build / 'closure.bc', '--report', run / 'writes.tsv', '--btf',
+        source / 'vmlinux', '--header', build / 'types.h', '--type', 'linux_binprm',
+        '--type', 'mm_struct'])
+    with (run / 'writes.tsv').open() as stream:
+        writes = list(csv.DictReader(stream, delimiter='\t'))
+    assert {(r['function'], r['field'], r['bytes']) for r in writes} == {
+        ('bprm_stack_limits', 'argmin', '8'), ('vm_stat_account', 'total_vm', '8'),
+        ('vm_stat_account', 'data_vm', '8'), ('vm_stat_account', 'stack_vm', '8'),
+        ('vm_stat_account', 'exec_vm', '8')}
+    assert next(r for r in writes if r['field'] == 'total_vm')['volatile'] == '1'
+    command('build-subprograms', ['clang++-18', '-O2', '-shared', '-fPIC',
+        *flags('--cxxflags'), '-std=c++17',
+        ROOT / 'tools/componentizer/component_link/subprograms.cpp',
+        *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
+        '-Wl,-z,defs', '-o', build / 'subprograms.so'])
+    command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar',
+        '-emit-llvm', '-I', build, '-c', HERE / 'write_closure_driver.c',
+        '-o', build / 'driver.bc'])
+    command('link', ['llvm-link-18', build / 'closure.bc', build / 'driver.bc',
+        '-o', build / 'linked.bc'])
+    # Keep the original signatures: no IPO argument specialization into globals.
+    command('placement', ['opt-18', '-load-pass-plugin', build / 'subprograms.so',
+        '-passes=internalize,globaldce,ebpfos-component-subprograms,verify',
+        '-internalize-public-api-list=write_closure_driver,closure_license',
+        build / 'linked.bc', '-o', build / 'final.bc'])
+    command('audit', [build / 'write-contract', '--audit-only', '--input',
+        build / 'final.bc', '--out', build / 'audit.bc', '--report', run / 'audit.tsv'])
+    command('codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+        build / 'final.bc', '-o', build / 'closure.o'])
+    command('disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
+    command('native-driver', ['clang-18', '-O2', '-g', '-fshort-wchar', '-DNATIVE_ORACLE',
+        '-I', build, '-c', HERE / 'write_closure_driver.c', '-o', build / 'oracle-driver.o'])
+    command('native-source', ['clang-18', '-O2', '-c', build / 'closure.bc',
+        '-o', build / 'oracle-closure.o'])
+    command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
+        build / 'oracle-closure.o', '-o', build / 'oracle'])
+    command('loader', ['cc', '-O2', '-static', *includes, HERE / 'write_closure_runner.c',
+        library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
+    command('compiler', ['clang-18', '--version'])
+    command('kernel-pin', ['git', '-C', ROOT / 'kernel', 'rev-parse', 'HEAD'])
+    command('toolchain-pin', ['git', 'rev-parse', 'HEAD'])
+    identities = {}
+    for path in (source / 'linked-ir.bc', source / 'vmlinux', source / 'kernel.config',
+                 library, image, build / 'closure.o', build / 'final.bc', build / 'types.h',
+                 ROOT / 'kernel/kernel/bpf/verifier.c',
+                 ROOT / 'tools/componentizer/idioms/write_contract.cpp',
+                 ROOT / 'tools/componentizer/component_link/subprograms.h',
+                 ROOT / 'tools/componentizer/debug_linkage.h',
+                 HERE / 'write_closure_driver.c', HERE / 'write_closure_runner.c', Path(__file__)):
+        with path.open('rb') as stream:
+            identities[str(path)] = hashlib.file_digest(stream, 'sha256').hexdigest()
+    (run / 'identities.json').write_text(json.dumps(identities, indent=2) + '\n')
+
+    def guest(mode):
+        fs = build / 'rootfs'
+        if fs.exists():
+            shutil.rmtree(fs)
+        for directory in ('bin', 'dev', 'proc', 'sys'):
+            (fs / directory).mkdir(parents=True, exist_ok=True)
+        shutil.copy2('/bin/busybox', fs / 'bin/busybox')
+        shutil.copy2(build / ('oracle' if mode == 'native' else 'runner'), fs / 'run')
+        if mode == 'bpf':
+            shutil.copy2(build / 'closure.o', fs / 'closure.o')
+        init = fs / 'init'
+        init.write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+echo U_WRITE_CPUS=$(/bin/busybox nproc)
+/run
+status=$?
+if [ -f /verifier.log ]; then
+  echo VERIFIER_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo VERIFIER_END
+fi
+echo U_WRITE_RC=$status
+while true; do /bin/busybox sleep 60; done
+''')
+        init.chmod(0o755)
+        listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
+        archive = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'],
+            input=listing, cwd=fs, capture_output=True, check=True).stdout
+        with (build / 'initramfs.gz').open('wb') as output:
+            subprocess.run(['gzip', '-1'], input=archive, stdout=output, check=True)
+        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host',
+            '-smp', '4', '-m', args.guest_memory, '-kernel', image, '-initrd',
+            build / 'initramfs.gz', '-append',
+            'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
+            '-nographic', '-no-reboot']))
+        commands.append({'label': mode + '-kvm', 'argv': argv})
+        (run / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        path = run / (mode + '-kvm.log')
+        with path.open('w') as log:
+            process = subprocess.Popen(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic() + 180
+            try:
+                while process.poll() is None and time.monotonic() < deadline:
+                    if 'U_WRITE_RC=' in path.read_text():
+                        break
+                    time.sleep(0.2)
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
+        text = path.read_text()
+        if 'VERIFIER_BEGIN' in text:
+            encoded = text.split('VERIFIER_BEGIN', 1)[1].split('VERIFIER_END', 1)[0]
+            (run / 'stock-verifier.log').write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if 'U_WRITE_CPUS=4' not in text or 'U_WRITE_RC=0' not in text:
+            raise RuntimeError(f'{mode} guest did not complete successfully; raw failure in {path}')
+        return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
+
+    native = guest('native')
+    bpf = guest('bpf')
+    if len(native) != 1024 or bpf != native:
+        raise RuntimeError('field-write closure differential mismatch or missing cases')
+    summary = {'functions': ['bprm_stack_limits', 'vm_stat_account'], 'compiled': 2,
+        'admitted': 2, 'running': 2, 'cases': 1024, 'differences': 0,
+        'external_source_implementations': 0, 'source_scalar_fields': len(writes),
+        'scope': 'private source-layout fixtures in caller context; shared-object authority unproven'}
+    (run / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary), flush=True)
+    shutil.rmtree(build / 'rootfs')
+    (build / 'initramfs.gz').unlink()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,62 +1,98 @@
 # Kernel field and global writes
 
-Status: end-state design; previous substitution experiments are historical,
-not closure proofs. [Architecture](../design.md).
+Status: two complete scalar-write closure pilots pass; general shared-object
+write authority remains unproven. [Architecture](../design.md).
 
-## Authority and representation
+## Verifier-native form
 
-A verified constructor/export or typed hardware entry establishes a live
-pointer with its layout, bounds and lifetime. A recovered layout or integer
-address establishes no write authority. A function's authority is the exact
-field set its source writes, computed from IR; linking and type versions
-keep those layouts consistent. Component grouping does not manufacture
-additional rights.
+Keep the original stores and their addresses, widths, volatility, ordering
+and branches. A compiled caller supplies a writable allocation whose extent
+and lifetime the stock verifier already knows. Verify the source member as a
+static BPF subprogram in that caller context when its independent global
+signature loses those facts. This preserves the actual pointer; it creates
+no caller adapter, cast authority, copied object or staged writeback.
 
-The stock verifier still checks pointer kind, bounds, width and lifetime.
-Readonly, untrusted and nullable pointers cannot be upgraded by field
-declarations. A scalar-field contract cannot authorize pointer publication
-or reference transfer. Any program-type field-access interface must preserve
-those checks and the original type/width semantics; it is not permission to
-invent a new verifier analysis. A supported writable object representation
-for arbitrary shared Linux layouts remains an explicit design obligation.
+Private stack/global storage is the first supported subset. An independently
+verified global may otherwise receive `mem_or_null`, or a kernel BTF pointer
+that is not writable. A record name or source-field declaration changes
+neither state. Unknown addresses, readonly/untrusted pointers, nullable
+pointers without a source-established check, and unproved allocation or
+lifetime cannot be upgraded.
 
-## Compiler and runtime
+## Compiler and compiled runtime
 
-C++ LLVM passes preserve original loads/stores, addresses, widths,
-volatile/atomic behavior and control flow. Derive write sets from actual
-source operations and retain source synchronization; do not introduce staged
-writeback or copied object representations. Source members may verify in
-their checked eBPF caller context when global verification loses required
-pointer facts.
+The C++ [write analysis](../../tools/componentizer/idioms/write_contract.cpp)
+derives each function's scalar write set from LLVM stores and matching source
+BTF. It records argument, enclosing type, member, byte offset and width in
+`ebpfos.source.write.fields` and a build report. Layouts come from each
+function's exact BTF prototype, not a first matching record name. It refuses
+ambiguous function names or conflicting accessed layouts, partial/cross-field/
+dynamic stores, pointer publication and atomics;
+those need their own designs. The report is a source contract, **not** a
+stock-verifier permission grant or an implemented shared-object authority table.
 
-Compiled constructors and lifetime exports supply the objects. The runtime
-links version-compatible code and performs source-equal epoch migration;
-all functions accessing a changed layout switch together. Hardware atomics
-use KOperations when necessary. Permission acquires neither a lock nor an
-owned reference.
+The existing component subprogram pass makes LLVM linkage and emitted BTF
+linkage agree, so caller-context verification actually occurs. Its private
+placement preserves the source prototype and body; the pilot does not use
+IPO argument specialization into globals. Complete closure auditing rejects
+external implementations, unresolved indirect calls and unlifted assembly.
 
-Globals stay in the one shared representation and are initialized by
-compiled exports. Scalar/array buffers need bounded write authority rooted
-in that particular allocation, not an arbitrary integer address. Per-CPU
-writes additionally require genuine instance selection and CPU stability;
-preserve IRQ/preemption state and atomicity. Read-only selection grants no
-write permission.
+The compiled owner supplies construction and lifetime. The compiled runtime
+must bind type-compatible exports and enforce exactly each source function's
+field set for shared objects, while the upstream checker retains pointer kind,
+offsets, size, type, bounds and lifetime checks. A supported stock interface
+for arbitrary shared Linux layouts and per-function write authority is still
+an obligation; the private-storage pilots do not implement it. Grouping
+functions into a component grants no extra writes.
 
-## Soundness and limits
+Type changes migrate every live object and switch every function touching its
+layout in one epoch. Source locks, RCU and atomic ordering remain separate
+contracts. Permission neither acquires a lock nor creates an owned reference.
+Per-CPU writes additionally require real instance selection and CPU stability.
 
-Each write targets exactly the source field, with the same ordering and
-synchronization. A field-set declaration must not widen an access or allow
-unrelated memory. Pointer publication, bitfield read-modify-write, allocation,
-RCU protection and concurrent mutation are separate contracts. Version
-migration cannot leave readers compiled against retired layouts.
+## Soundness of the supported subset
 
-## Closure pilots
+1. The input is the original configured Linux IR, including all callees.
+2. Source-layout fixtures have checked sizes and accessed-field offsets;
+   allocation alignment also satisfies the original access alignment.
+3. The caller constructs private, live writable objects. Static subprogram
+   checking follows the same bounded pointers into every source load/store.
+4. No source computation, branch or write is substituted. Ordinary BPF
+   codegen implements the scalar operations; the volatile accounting access
+   is retained. Every access remains checked by the stock verifier.
+5. Differential execution compares returns, every initialized/result field,
+   and unchanged bytes outside those fields against the separate native arm.
 
-`bprm_stack_limits` and `vm_stat_account` are candidates for small scalar-field
-closures. The former writes `linux_binprm.argmin`; the latter updates MM
-accounting fields. Construct valid objects in an eBPF driver through exports
-where available. Admit all members and compare fields/returns on identical
-inputs with the native source closure run separately in four-vCPU KVM.
-Absent/wrong-width authority diagnostics complement, but do not replace,
-complete-function tests. No end-state closure proof is claimed here.
-Historical evidence: [history](../history/2026-10-06-effect-idiom-transitional-notes.md).
+This establishes the tested private-storage closures. It proves neither
+concurrent synchronization nor arbitrary allocation, ownership transfer,
+pointer publication, bitfield read-modify-write, migration or replacement.
+It is not a proof for every possible source calling context.
+
+## Closure pilots — 2026-10-07
+
+| Source function / complete closure | Scalar writes | Admitted | Running |
+| --- | --- | ---: | ---: |
+| `bprm_stack_limits` / singleton | `linux_binprm.argmin` | 1 | 1 |
+| `vm_stat_account` / singleton | `mm_struct.total_vm`, `exec_vm`, `stack_vm`, `data_vm` | 1 | 1 |
+
+Both are real BusyBox-traced cohort functions. One eBPF fixture entry links
+both complete source bodies as static members: three JIT subprograms, two
+compiled calls, zero external source implementations. Two separate four-vCPU
+KVM guests execute the BPF arm and native oracle. **1,024 cases, zero output
+or unrelated-byte differences.** Cases include negative/pathological argument
+counts, stack-size caps and insufficient space, each accounting classification,
+positive/negative page deltas and unsigned wraparound. No live Linux object
+is imported or taken over.
+
+The first placement attempt rejected `vm_stat_account` as `mem_or_null`:
+LLVM internalization left its debug linkage global. Applying the retained
+subprogram finalizer fixes the emitted linkage; the pointer checks remain.
+Seven host diagnostics cover the scalar contract and six refusals.
+
+Source: canonical `20261006-2d3e88d9f`, Linux 7.1.8/LLVM 18.1.3. Test bed:
+post-removal kernel `29b9b93fd`, with `CONFIG_NET=y` for syscall test-run;
+source layouts come from the canonical image, not the test-bed ABI.
+Raw: `results/u-field-closures-20261007/` (initial rejection), `final/`
+(successful final-artifact run). Images and IR stay in `.build/`.
+[Reproducer and limits](../../experiments/u-imports/WRITE-CLOSURES.md).
+All-eBPF boot, broad rollout and shared-object authority remain untested.
