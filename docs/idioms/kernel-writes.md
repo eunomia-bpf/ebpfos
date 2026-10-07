@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: forty-two scoped private write/descriptor/consumer source bodies pass,
+Status: forty-five scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
@@ -814,3 +814,50 @@ larger fixture allocation is used. This remains an explicit prototype, with
 no new idiom coverage or rollout. Next establish a generic, source-equivalent
 form that preserves the coupled word-index bound.
 [Failure evidence and reproducer](../../experiments/u-imports/BITMAP-SHIFT-CLOSURES.md).
+
+### Coupled distance/index exits: pilot design
+
+A loop can have two integer PHIs advanced by one on the same backedge: a
+counter starting at zero and an absolute index starting at `zext(start)`.
+The exit compares the next counter to `zext(end - start)`. A C++ LLVM pass may
+compare the existing next absolute index to `zext(end)` instead, only when a
+dominating unsigned condition proves `start < end`. Bounds must be invariant
+integer expressions with defined or frozen leaves, the widths and PHI edges must agree,
+and the next index must dominate the comparison. Signed, wrapping, unrelated
+and unknown forms stay unchanged. No new runtime guard or assumed equality
+is introduced, and no memory access, store, write authority or L1 service changes.
+
+Soundness follows by induction: after iteration `k`, the two PHIs are `k`
+and `start + k`. On the guarded path `N = end - start` is positive and has no
+unsigned subtraction wrap; zero extension therefore retains that distance.
+For every iteration through the original exit, `start + N = end`, with no
+wide overflow. Consequently the equality (or inequality) exits coincide.
+Potential poison in the original dominating comparison already makes that
+entry undefined; undef bound leaves are refused so they cannot make separate
+uses choose different values. Original arithmetic flags and other exits stay.
+
+Apply only as an explicit pilot to the three original bitmap-shift/complement
+bodies and the existing private fixture. Native oracle source stays unchanged.
+The stock verifier must establish the coupled index accesses and all clearing
+loops in the complete composed object; differential execution must cover the
+same 1,024 valid cases before any new source admission is counted.
+
+
+Result: all three original bodies compile, pass fresh canonical stock admission
+and run in separate four-vCPU native/BPF guests: **1,024 paired cases, zero
+differences**. The normalized exit matches only the right-shift body; both
+shifts retain their generated clearing loops and five source write records.
+The explicit pilot disables LLVM loop strength reduction for the whole BPF
+object to preserve integer indices. That optimization setting alone previously
+failed; the new exit with default pointer-strength-reduced codegen still fails.
+With both, canonical admission analyzes 3,904 instructions with unchanged
+limits (six states per instruction, 172 total/159 peak); loaded BTF includes
+all three source functions and the driver, four JIT subprograms/1,926 bytes.
+
+Thirteen host controls and all 65,536 eight-bit bound pairs pass, along with
+257 short 32-bit spans near signed/unsigned boundaries and equal/reversed
+bounds in both original/lowered arms. These bounded diagnostics support the
+induction argument; they are not a universal execution proof. Current M2 host
+tests: 271 pass. Completed scoped U bodies move 46→49, writes 42→45; no shared
+ownership, arbitrary-buffer admission, complete subsystem or boot is claimed.
+[Evidence and reproducer](../../experiments/u-imports/BITMAP-SHIFT-BOUNDS.md).

@@ -26,6 +26,10 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
+    parser.add_argument('--coupled-bounds', action='store_true',
+                        help='pilot the guarded distance/index exit normalization')
+    parser.add_argument('--preserve-loop-indices', action='store_true',
+                        help='disable LLVM loop strength reduction during BPF codegen')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
     parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts'), default='fields')
@@ -214,6 +218,18 @@ def main():
         oracle_input=build/'oracle.bc'
         command('oracle-abi',[build/'write-contract','--oracle-abi','--input',build/'source.bc',
             '--out',oracle_input,'--report',run/'oracle-abi.tsv'])
+    if args.coupled_bounds:
+        if oracle_input == build/'closure.bc':
+            oracle_input=build/'oracle.bc'
+            command('oracle-abi',[build/'write-contract','--oracle-abi','--input',build/'source.bc',
+                '--out',oracle_input,'--report',run/'oracle-abi.tsv'])
+        command('build-coupled-bounds',['clang++-18','-O2','-fPIC','-shared',
+            ROOT/'tools/componentizer/idioms/coupled_bounds.cpp',
+            *flags('--cxxflags','--ldflags','--system-libs','--libs','core','passes','analysis'),
+            '-Wl,-z,defs','-o',build/'coupled-bounds.so'])
+        command('coupled-bounds',['opt-18','-load-pass-plugin='+str(build/'coupled-bounds.so'),
+            '-passes=function(ebpfos-coupled-bounds),verify',contract_input,'-o',build/'coupled-source.bc'])
+        contract_input=build/'coupled-source.bc'
     command('write-contract', [build / 'write-contract', '--input', contract_input,
         '--out', build / 'closure.bc', '--report', run / 'writes.tsv', '--btf',
         source / 'vmlinux.btf', '--header', build / 'types.h',
@@ -368,7 +384,8 @@ def main():
     command('inlined-bodies', [build / 'body-report',build / 'final.bc'])
     with (run/'inlined-bodies.log').open() as stream:
         inlined=list(csv.DictReader(stream,delimiter='\t'))
-    command('codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+    command('codegen', ['llc-18', *(['-disable-lsr'] if args.preserve_loop_indices else []),
+        '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         build / 'final.bc', '-o', build / 'closure.o'])
     command('disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
     command('undefined-symbols', ['llvm-nm-18', '--undefined-only', build / 'closure.o'])
@@ -407,6 +424,9 @@ def main():
         identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     if args.pilot == 'bitmapshifts':
         for path in (ROOT/'tools/componentizer/idioms/memory_loops.cpp',build/'memory-loops.so',build/'oracle.bc'):
+            identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+    if args.coupled_bounds:
+        for path in (ROOT/'tools/componentizer/idioms/coupled_bounds.cpp',build/'coupled-bounds.so'):
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     if loadexports:
         path=HERE/'load_tick_closure_driver.c'

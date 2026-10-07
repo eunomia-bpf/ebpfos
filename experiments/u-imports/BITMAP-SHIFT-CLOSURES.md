@@ -102,7 +102,9 @@ manufacture a successful differential summary. Raw command vectors, host
 controls, native output, rejected-object logs and the reporting-only failed
 summary are archived at `results/u-bitmap-shift-closures-20261007.tar.gz`.
 Source/final bitcode, original oracle bitcode and the two rejected objects
-remain in `.build/u-bitmap-shift-closures/`; no large IR or image is in results.
+remain in `.build/u-bitmap-shift-closures/`; the original final bitcode and
+rejected objects are under `before-coupled/` after the next pilot reuses this
+build directory. No large IR or image is in results.
 
 - Source bitcode SHA-256: `83726a406806123d92a1d19e738e33b2788525794b650393cdffa6e8a8a555af`.
 - Final bitcode SHA-256: `84419f5f94ee84c527d1177f27da5bb0eec33a231fd40e18ac60d6c7aeb71707`.
