@@ -823,6 +823,14 @@ kernel instrumentation points** even on small systems
 ([USENIX ATC 2004](https://www.usenix.org/conference/2004-usenix-annual-technical-conference/dynamic-instrumentation-production-systems)).
 Linux Kprobes probes most kernel code but excludes blacklisted locations
 ([kernel documentation, accessed 2026](https://docs.kernel.org/trace/kprobes.html)).
+KCOV already uses compiler instrumentation for per-task coverage and comparison
+operands; remote coverage requires annotated kernel-thread or softirq sections.
+It deliberately excludes some nondeterministic execution
+([kernel documentation, accessed 2026](https://docs.kernel.org/dev-tools/kcov.html)).
+Dynamic ftrace already selects eligible functions and patches out disabled
+profiler calls. Its `tracing_on=0` control only stops buffer recording and may
+leave tracing overhead
+([kernel documentation, accessed 2026, “set_ftrace_filter” and “tracing_on”](https://docs.kernel.org/trace/ftrace.html)).
 KCSAN already combines compile-time race instrumentation with runtime on/off
 controls and function-level report filtering
 ([kernel documentation, accessed 2026, “Selective analysis” and “DebugFS interface”](https://docs.kernel.org/dev-tools/kcsan.html)).
@@ -837,18 +845,23 @@ the same switching contract. Internal-state/branch instrumentation and on-demand
 observability themselves are not new.
 
 **Needs.** Compiler insertion, bounded telemetry, context-correct instrumentation,
-and epoch retirement. Use a declared diagnostic export rather than enlarging
-the original function's authority over kernel fields. “Any function” requires
-solutions for entry/NMI paths and the verifier/runtime's own instrumentation;
-it is not established by a pipe demo.
+and epoch retirement. A proposed diagnostic helper must own its telemetry fields
+and be called through a typed, declared export; admit its complete closure too.
+Inserting counters cannot grant the instrumented function direct writes to
+diagnostic buffers or enlarge its original kernel-field authority. Authorizing
+the diagnostic call while preserving those rights is an implementation
+obligation. “Any function” is limited to admitted units, including inlined
+callees, in supported contexts. Entry/NMI paths and the verifier/runtime's own
+instrumentation require separate demonstrations.
 Semantic monitors need a specified observable invariant and a consistent snapshot
 under the source's synchronization. A diagnostic must preserve context/locking
 rules and report failure without crashing the service. Removing the code must
 also drain its telemetry users and release version-owned diagnostic state.
 
 **Benefit.** Diagnostics without permanently instrumenting every function.
-Disabled and enabled costs must both be measured; DTrace prevents claiming
-zero-disabled-overhead tracing as a new capability.
+Measure enabled, recording-disabled, and fully retired variants separately;
+DTrace and dynamic ftrace prevent claiming negligible disabled-probe overhead
+as a new capability.
 Monitoring permitted-field state transitions can help diagnose logical faults
 that memory-safety admission does not reject. This is runtime detection with
 measured coverage, not additional static proof or automatic recovery.
@@ -858,6 +871,10 @@ branches and ring occupancy, then remove them during workload execution.
 Compare stream semantics and poll/block behavior, count dropped telemetry, and
 measure enabled overhead plus performance after retirement. Claim the measured
 closure's coverage, not universal instrumentation.
+Once field authority is enforced, require the same unauthorized kernel-field
+store to fail admission in both ordinary and instrumented variants. Show that
+retirement releases observer buffers and callbacks after their last user drains;
+stopping recording alone does not demonstrate teardown.
 Optionally add a read-only monitor at a source-synchronized boundary for an
 explicit pipe invariant, such as occupancy not exceeding capacity. Compare
 counter-only and monitored variants, and test a separately labelled, statically
