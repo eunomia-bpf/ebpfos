@@ -75,7 +75,8 @@ already supported it dynamically; the N=4 combination requires demonstrated
 live layout/accessor evolution and the stated safety/retirement contract
 ([LCN 2004, §§II–IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
 The detailed comparisons below explain why tracing, PGO and debloating have low
-novelty scores, while tenant layout divergence and recovery have low feasibility.
+novelty scores, while tenant layout divergence, recovery and replacement of the
+safety machinery have low feasibility.
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
@@ -90,7 +91,8 @@ novelty scores, while tenant layout divergence and recovery have low feasibility
 | 9 | Compatible subsystem versions per tenant | 2 | 2 | 4 | vKernel/vBPF precedents; object attribution and shared types |
 | 10 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
 | 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso/Membrane precedents; recovery extends beyond admission/retirement |
-| 12 | Live kernel data-layout diversification (added) | 1 | 2 | 2 | SALADS precedent; generic relayout, fixed ABIs and a residual threat model |
+| 12 | Replace switching/admission machinery while applications run (added) | 3 | 1 | 3 | Independent handoff; correctness of the safety machinery |
+| 13 | Live kernel data-layout diversification (added) | 1 | 2 | 2 | SALADS precedent; generic relayout, fixed ABIs and a residual threat model |
 
 ## 1. Stateful subsystem upgrade across Linux versions
 
@@ -714,6 +716,41 @@ per-target native performance ratios. Host cross-build/software-emulated boot is
 diagnostic. Two separate kernels do not establish live cross-ISA migration,
 peripheral-core offloading or portability of hardware entry/the complete kernel.
 
+## 13. Replace the switching and admission machinery itself (added)
+
+**Prior work and delta.** Theseus jointly replaced its Ethernet driver and
+evolution client, using the client's own evolution features while preserving
+downloads ([OSDI 2020, §7.1](https://www.usenix.org/system/files/osdi20-boos.pdf)).
+Self-update therefore predates eBPFOS. The proposed delta is **replacement of
+automatically compiled switching machinery and stock verifier/JIT components
+under the same function/type, authority and retirement contracts**, inside a
+Linux-derived kernel. Updating a client application establishes a narrower scope.
+
+**Needs.** Admit replacements using the running admission machinery; prepare an
+eBPF handoff closure that does not depend on the component being replaced.
+Stop new update transactions, finish or abort existing ones, and preserve epoch,
+ledger, object and code-reference state. Resolve dependencies on the allocator
+and scheduler rather than making a permanent native updater an exception.
+Admission establishes code safety, not correctness of a replacement verifier or
+JIT. Preserve stock verifier semantics and separately establish faithful lowering
+and native-code correctness; the replacement cannot certify its own correctness.
+
+**Benefit.** Repair or optimize maintenance machinery without discarding live
+application state or leaving an unreplaceable runtime. Theseus's joint network
+update took **65.6 ms total** across loading, dependency/relocation handling,
+state transfer and cleanup; total time is not downtime
+([OSDI 2020, Figure 2(c)](https://www.usenix.org/system/files/osdi20-boos.pdf)).
+This supplies no latency estimate for eBPFOS verifier/JIT replacement.
+
+**Demonstration.** After a complete pipe switch works, replace one admitted
+layout-compatible runtime bookkeeping function, then perform another pipe
+switch with retained objects and waits. Fail preparation and verify that updates
+still work through the old runtime. On the minimal kernel, replace the complete
+runtime closure while BusyBox pipelines run, then exercise admission and another
+subsystem update. Verifier/JIT replacement requires its own complete closure and
+correctness evidence. Report pause, lost progress, pending-transaction handling
+and retired references; a changed host driver establishes none of these results.
+
 ## Recommended paper story and evidence
 
 Use **two central capabilities**: (1) state-preserving replacement of a complete
@@ -723,6 +760,9 @@ Use **complete effect teardown** as the third capability if the first closure
 has enough genuine asynchronous/registration effects to make it substantive;
 otherwise present it as a required part of safe replacement. Static write
 authority is a foundational safety contribution once enforcement is demonstrated.
+Replacing the switching/admission machinery is a later test of the design's
+generality; its additional correctness obligations make it unsuitable as an
+initial paper headline.
 
 The two main experiments must show more than a faster or newly configurable
 policy: an unchanged-source **complete implementation closure** must be compiled
