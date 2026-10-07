@@ -922,3 +922,13 @@ Not yet measured to closure-completeness:
 2. `copy_to_kernel_nofault` has 0 cohort callers in this image, so its
    exception-table entry (mirror of `copy_from_kernel_nofault`) is stated only
    by symmetry, not by a measured call site.
+3. `user_copy_candidate` (101 sites, 33 roots) is not given its own section:
+   its evidence is "inline exception-table access (may be a kernel probe)" and
+   the top roots are signal-frame and FPU paths (`x64_setup_rt_frame` 34,
+   `fpu__restore_sig` 7, `start_thread` 6) — the kernel probing a user frame,
+   i.e. the user-copies discipline, not a second primitive. Its 22 sites at
+   `arch/x86/include/asm/uaccess_64.h:126` are the ones already covered.
+4. `tagged_pointer_candidate` (418 sites, 99 roots) is covered by the
+   tagged/encoded pointers section; its top file
+   `include/linux/page-flags.h:231` (33 sites) is the bit-0 tail decode of
+   `_compound_head`, the same carrier recorded there.
