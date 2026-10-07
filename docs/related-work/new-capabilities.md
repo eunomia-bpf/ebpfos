@@ -343,6 +343,10 @@ Devres manages device resources ([Linux documentation, accessed 2026](https://do
 BPF links own supported attachments ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/syscall.c)).
 Linux livepatch pairs optional patch/unpatch resource callbacks, supplied by authors
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/livepatch/callbacks.html)).
+Linux already provides terminal timer shutdown that prevents rearming and work-item
+disabling that prevents queueing while disabled
+([Linux 6.12 source, 2024: `timer_shutdown_sync`](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c),
+[`disable_work_sync`](https://github.com/torvalds/linux/blob/v6.12/kernel/workqueue.c)).
 Cordis formalizes revertible effects/dependencies, with inverse correctness and
 commutativity obligations ([arXiv preprint, 2026, §§5–6](https://arxiv.org/pdf/2608.25512)).
 The delta is **automatic discovery and version-lifetime rebinding/removal of persistent
@@ -357,6 +361,15 @@ period when none are queued. SRCU needs the matching instance/barrier
 ([Linux 6.12 RCU documentation, 2024](https://docs.kernel.org/6.12/RCU/rcubarrier.html)).
 Include unlinked objects awaiting destruction and callbacks that enqueue more work.
 Drain before payload relayout or establish compatible code/payload handoff.
+`flush_work()` covers the last queueing instance; `cancel_work_sync()` requires no
+racing enqueues for its idle-on-return guarantee. Ordinary timer deletion does not
+prevent concurrent rearming
+([Linux 6.12 source, 2024: workqueue contracts](https://github.com/torvalds/linux/blob/v6.12/kernel/workqueue.c),
+[timer contracts](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c)).
+Break producer cycles before draining; a list of paired APIs or reverse creation order
+does not establish complete retirement. Terminal teardown and reversible replacement
+need different protocols: canceled owed work must survive handoff, and abort must
+restore the old version's ability to queue/arm work.
 
 **Benefit.** Temporary features without stale callbacks or leaked resources. VINO's
 four small grafts aborted in **36–50 µs** on 120 MHz Pentium, with **10–20 ms**
@@ -377,7 +390,14 @@ balance and absence of retired targets. On the minimal kernel with dcache/reclam
 admitted, exercise pending `__d_free`/`__d_free_external` from BusyBox create/remove,
 including long names ([Linux 6.12 source, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/dcache.c)).
 Verify callbacks are actually queued before switching, exactly-once destruction and
-abort with cleanup still owed. Without genuine version effects, keep this within the
+abort with cleanup still owed. Later, with the complete timer/work closure admitted,
+retain a version-owned timer that schedules work which rearms that timer; Linux documents
+this cycle as requiring shutdown before workqueue destruction
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c)).
+Race rearming against removal, and abort after producers were disabled; verify final
+removal leaves no future target, while abort/replacement preserves owed completions.
+Compare with separately run native cleanup under the same producer races.
+Without genuine version effects, keep this within the
 update protocol rather than headline a separate capability.
 
 ## 4. Static least write privilege per function
