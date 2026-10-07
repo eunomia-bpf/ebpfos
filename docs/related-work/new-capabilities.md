@@ -239,6 +239,23 @@ and support pre-commit cancellation that restores admission and preserves accept
 input/progress when transfer cannot complete. State any claimed latency bound's
 scheduling, lock-holder and external-event assumptions
 ([switching preservation](../idioms/switching-preservation.md#transition-system)).
+Elapsed-time-aware syscall restart is already a Linux capability: `restart_syscall`
+adjusts supported waits after stop/continue, including stopped time
+([Linux man-pages 6.19](https://man7.org/linux/man-pages/man2/restart_syscall.2.html)).
+Linux 6.12 poll converts a finite interval to an absolute end time, sleeps in
+absolute mode and stores that end time in its restart block
+([poll implementation](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/select.c)).
+The replacement obligation is to preserve the source wait's clock, expiry,
+restart state and signal disposition across code/layout transfer. Recreating the
+original relative interval after every transfer would extend an existing request.
+Update parking must not manufacture a user-visible signal or `EINTR`. Conversely,
+a real signal must retain its source-defined effect: `clock_nanosleep` returns
+`EINTR` for a signal handler even with `SA_RESTART`; an absolute sleep can be retried
+with the same target time
+([sleep contract](https://man7.org/linux/man-pages/man2/clock_nanosleep.2.html)).
+These contracts are comparison evidence, not permission to use native restart
+machinery as the compiled runtime's handoff implementation. Transfer must preserve
+the source continuation; it must not impose one generic restart rule on every wait.
 Frame absence needs complete accounting of runnable/suspended continuations and
 interrupt execution. Linux's livepatch stack contract reports all relevant return
 targets or rejects the trace; dynamic eBPF code and interrupt/trampoline states can
@@ -367,6 +384,8 @@ does not establish fast service recovery.
 For externally mapped interfaces, separately charge any representation adapter,
 copying or supported coordination needed to preserve the public protocol. The cited
 io_uring contracts provide no live-migration overhead or pause bound.
+Likewise, preserved expiry is a correctness property, not a real-time guarantee.
+Report deadline overrun separately from migration pause and admission latency.
 BullFrog's PostgreSQL 11/TPC-C table split migrated **1.5 million customer records**:
 the eager comparator blocked affected requests for **about 80 s**, while lazy migration
 maintained throughput at **450 transactions/s** using spare capacity. At the maximum
@@ -411,6 +430,20 @@ owed notifications. Separately let old segments finish during close/drain and de
 queued input while entries are closed; both must survive abort after preparation.
 Resume ordinary calls through the old graph, then retry successfully. Report the
 failure stage and cleanup work.
+Once the timed-poll caller, timekeeping and relevant signal/restart closure are
+admitted, retain an empty pipe with a live writer and a finite poll expiry. Switch
+before expiry, let expiry pass during parking/preparation, and abort after that
+expiry in a separate run. Verify that resumed processing uses the saved end time;
+repeat several switches to expose renewed-relative-timeout errors. Include zero
+and infinite waits, readiness delivered during parking, and separate genuine signal
+delivery. Compare source-permitted results and progress with matched native runs,
+recording submission, original expiry, publication/abort and return times. Poll's
+clock rounding and scheduling delays permit overrun
+([poll contract](https://man7.org/linux/man-pages/man2/poll.2.html)); exact timestamp
+equality is not the oracle. On the minimal kernel, test stop/continue separately from
+internal replacement and test the supported sleep API's actual signal disposition.
+This expands the pipe integration closure; an untimed pipe-read switch or a harness
+timer does not establish preservation of a Linux timed syscall.
 Keep a migration-generator diagnostic with a later unrepresentable reverse field
 separate from this actual-revision experiment: object-local guard ordering is not
 evidence of the runtime's domain-wide abort behavior.
@@ -2483,3 +2516,8 @@ lemmas do not establish abstract-state preservation or concurrent switching
 Execution claims require real KVM output under `results/<run>/`, honest compiler/verifier
 identities and raw failures. Separate steady-state cost from collection, compilation,
 admission, migration, publication and retirement. **This research lane ran no KVM experiment.**
+For future evidence, reference canonical IR/BTF/images by their `/workspaces/canonical/`
+paths rather than copying them into results or build directories. After committing a
+verified step, retain the report-cited files, compress its raw run directory to
+`.tar.gz`, and remove this lane's unused build directories. Reports should identify
+the archive and cited members so compression preserves reviewable raw evidence.
