@@ -599,3 +599,33 @@ The retained C++ `write_contract.cpp` computes source scalar/range facts from
 original LLVM/BTF and grants no verifier authority. Its private-storage
 closure pilots, current measurement, MC lifter, idiom analyses, compiled
 linking/runtime algorithms, epochs, migration and KOperations stay.
+
+The same dependency audit identifies these retired caller/recipe paths:
+
+- `experiments/m2-busybox-set/design-coverage.json` — Unused design list credits native-caller pilots as current effect designs; archive these historical scopes.
+- `experiments/m2-busybox-set/prepare-unified-round.py` — Prepares deleted native imports, typed native entries and native substitutions.
+- `experiments/m2-busybox-set/test_prepare_unified_round.py` — Tests that retired native recipe and has no retained pipeline consumer.
+- `experiments/m2-busybox-set/resume-unified-build.py` — Executes a frozen copy of the removed native-cohort compiler pipeline; recorded results remain readable without executing it.
+- `experiments/m2-busybox-set/composed-runner.c` — Installs native function routes and records fallback/native-import counters during BusyBox.
+- `experiments/m2-busybox-set/run-composed-kvm.sh` — Builds and launches that native substitution runner.
+- `experiments/m2-busybox-set/composed-oracle.md` — Advertises native-route execution and retired reproduction commands; archive the result.
+- `experiments/lk-component-linker/route.py` — Generates native-entry routing packages and staged writeback from the removed function-route pipeline.
+- `experiments/lk-component-linker/import-bridges.py` — Generates kfunc bridges to native fallback/stable native-entry stubs.
+- `experiments/lk-component-linker/build-component.py` — Uses the deleted native-cohort code-production recipe around the retained C++ linker.
+- `experiments/lk-component-linker/bundle-runner.c` — Installs function substitution routes and measures native calls/fallbacks.
+- `experiments/lk-component-linker/collection-runner.c` — Publishes collections behind the same native function routes.
+- `experiments/lk-component-linker/run-bundle-kvm.sh` — Launches those native substitution/bundle runners.
+- `experiments/lk-component-linker/slot-runner.c` — Calls compiled providers through a native direct-slot device and counts native caller invocations.
+- `experiments/lk-component-linker/run-slots-kvm.sh` — Builds and launches the deleted native slot-entry pipeline.
+- `experiments/lk-component-linker/native-context-run.c` — Reuses removed native caller entry/argument runners to execute compiled providers.
+- `experiments/lk-component-linker/run-native-context-kvm.sh` — Builds and launches that native caller context.
+- `experiments/lk-component-linker/run-source-caller-kvm.sh` — Runs substituted compiled functions from an unchanged native kernel caller.
+- `experiments/lk-component-linker/run-pointer-entry-kvm.sh` — Runs compiled pointer entries through a native caller object oracle.
+- `experiments/lk-component-linker/typed-export-refusal-run.c` — Uses the removed typed native-entry publication runner.
+- `experiments/lk-component-linker/typed-export-refusal.bpf.c` — Fixture tags target that deleted native-entry ABI and its publication controls.
+- `experiments/lk-component-linker/README.md` — Current instructions propose removed native routes, caller entries and generated bridges; archive and document retained diagnostics.
+- `experiments/lk-component-linker/STATUS.md` — Native coexistence rounds and counters belong in history, not current end-state status.
+- `experiments/lk-component-linker/COORDINATION.md` — Old native bridge/route implementation instructions belong in history.
+- `experiments/u-imports/raw_field_load.c` — Loads handwritten field grants through the removed native BTF-write/FENTRY interface.
+- `experiments/u-imports/run-raw-field-kvm.sh` — Builds and launches that retired field-permission probe.
+- `experiments/u-imports/ARGUMENT-WRITES-6531.md` — Advertises native argument-write admission and helpers; archive rather than retain the old route recipe.
