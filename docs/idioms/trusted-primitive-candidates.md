@@ -711,45 +711,61 @@ switch path is the only writer. For the lazy TLB the resource is the mm
 reference (the refcount entry of the refcount section); for the FPU it is the
 register image.
 
-## Dynamic dispatch (indirect calls)
+## Dynamic dispatch (indirect calls) — compiled, not trusted
 
 ### Invariant
 
-211 census `indirect_call` sites across 138 cohort roots are a call through a
-pointer field, not a direct edge; the census cannot see the target, so no
-closure that contains only direct edges can be complete through them. Six
-shapes cover the cohort's sites:
+**Not a trusted-primitive candidate.** 211 census `indirect_call` sites across
+138 cohort roots are calls through a pointer field that no direct-edge closure
+can see, but [design.md:91-100](../design.md) compiles them rather than
+assuming them: a call through field `f` of type `T` (an ops-table method, a
+stored callback) has as target set every function stored into `T.f` —
+initializers, stores found in the IR, and registrations recorded in the effect
+ledger — every target is verified against the BTF prototype of `T.f`, and the
+call compiles to a dispatch over that set (a bound direct call when the set has
+one member). Where stored values cannot be traced to a field, the same analysis
+applies to the value flow; a call whose target set is not closed is not
+admitted. Linux's own mutable bindings (static calls, including tracepoint call
+sites) are also runtime bindings, not trusted primitives
+([design.md:80-90](../design.md)): they compile to bound direct calls whose
+prototype is the BTF type of the definition, whose target set comes from the IR
+(initializer, every update site) plus the effect ledger, and whose update is
+published like a component switch. The 8-byte trampolines are not compiled.
+
+Cohort shapes and where their target sets come from:
 
 * **Operations/ops-table dispatch.** `ops->release(pipe, buf)`
   (`include/linux/pipe_fs_i.h:273`, 8 sites; `n_tty_write` 5 roots,
-  `do_output_char` 4) and `pipe_buf_operations` at `:286`; `desc->handle_irq(desc)`
-  (`include/linux/irqdesc.h:186`, `handle_edge_irq` 6). The invariant is that
-  the table pointer was installed by a `probe`/registration for this exact
-  object type and is still alive.
+  `do_output_char` 4) and `buf->ops->confirm(pipe, buf)` (`:286`);
+  `desc->handle_irq(desc)` (`include/linux/irqdesc.h:186`, `handle_edge_irq` 6).
+  Target set: `pipe_buf_operations.release` stores and `irq_desc.handle_irq`
+  stores.
 * **VFS method call.** `dentry->d_op->d_revalidate(dir, name, dentry, flags)`
-  (`fs/namei.c:1030`, 6 sites in the lookup paths `lookup_fast`, `lookup_open`,
-  `pick_link`, `vfs_readlink`). The invariant is the type of the object that
-  installed `d_op`.
+  (`fs/namei.c:1030`, 6 sites across `lookup_fast`, `lookup_open`, `pick_link`,
+  `vfs_readlink`). Target set: `dentry_operations.d_revalidate` stores.
 * **Callback stored in an object.** `call->fn(call->arg)`
   (`include/linux/delayed_call.h:28`, 4 sites); `data->func(data, rq_clock(rq),
-  flags)` (`kernel/sched/sched.h:3504`, 11 sites) for scheduler class ops. The
-  invariant is that the callback and its argument were set as a pair.
+  flags)` (`kernel/sched/sched.h:3504`, 11 sites) — the latter is a static
+  call (`sched_class` ops), so its binding is the runtime's.
 * **Architecture/indirect ops.** `smp_ops.smp_send_reschedule(cpu)`
   (`arch/x86/include/asm/smp.h:90`), `clock->read(clock)`
-  (`kernel/time/timekeeping.c:299`, the `struct clocksource` method). The
-  invariant is the runtime alternative chosen at boot.
+  (`kernel/time/timekeeping.c:299`, `struct clocksource` method).
 
-`STATUS.md`'s barrier table records 1,271 functions blocked by unresolved
-indirect calls, so this is the largest single structural barrier in the
-measurement, not a corner case.
+Lane SC owns the typed lowering: [DISCOVERY.md](../../experiments/sc-static-calls/DISCOVERY.md)
+(374 keys / 602 call sites / 104 source update sites discovered from canonical
+IR and BTF), [MEASUREMENT.md](../../experiments/sc-static-calls/MEASUREMENT.md)
+(53 functions still unresolved after adding target dependencies),
+[CLOSURE-TEST.md](../../experiments/sc-static-calls/CLOSURE-TEST.md) (both
+selections admitted, 1,024 cases match). Lane I (`experiments/i-indirect/`)
+covers the non-static indirect edges.
 
 ### Smallest contract
 
-An indirect-edge entry: the installed target symbol (or a closed set of
-targets) for a given `(object type, field)` pair, valid for the object's
-lifetime, carried across the call so the closure can be extended statically.
-Absent that, the call is an unresolved edge and any function containing it
-cannot be closure-complete.
+None on the callee; the contract is compiler-side. A `(T, f)` dispatch entry
+carries the verified target set and the BTF prototype of `T.f`, and publishing
+a component that stores a new function into `T.f` republishes the dispatch with
+it. This entry is produced by compilation, so it is not part of the trusted
+residue this document catalogues.
 
 ## Loops with no static bound, and unproven RCU pointer loads
 
@@ -808,9 +824,45 @@ from a nearby RCU call.
 | Preemption, barriers, atomics | `preempt_disable`, `smp_mb`, locked RMW, `test_bit` | per-CPU count; cross-CPU ordering | `__preempt_count` 433 writes |
 | Sequenced global state | `read_seqcount_begin/retry`, `mount_lock`, `or_softirq_pending`, `set_irq_regs` | published sequence + retry; per-CPU bitmask under local IRQ-off | `mount_lock` 3 roots; `timekeeper_data` 41 writes |
 | Lazy TLB / FPU ownership | `kthread_use_mm`, `fpregs_activate`, `fpregs_state_valid` | per-CPU owner word paired with a task field; switch path is sole writer | 7 cohort writes to `fpu_fpregs_owner_ctx` |
-| Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | installed target for `(object type, field)` during the object's lifetime | 211 sites in 138 roots; 1,271 functions blocked in STATUS |
+| Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | compiled: target set of `T.f` from stores + effect ledger; single member → direct call | 211 sites in 138 roots; lane SC 374 keys / 602 sites |
 | Unbounded loops | `cmpxchg` retry, `read_seqretry`, `find_next_bit`, `bit_spin_lock` | termination: the competing writer/bit eventually releases | 552 sites in 264 roots |
 | Unproven RCU loads | `READ_ONCE` pointer loads flagged with RCU evidence | the read-side validity window for this load | 119 sites in 51 roots |
+
+## Allocation escape and interior pointer traversal
+
+### Invariant
+
+Two census classes show the allocation and `container_of` contracts as they are
+actually consumed by a caller:
+
+* **`allocation_escape`** — 102 sites across 28 cohort roots, i.e. a fresh
+  allocation whose only surviving reference is an unresolved memory or object
+  field: `alloc_vfsmnt` (17), `copy_signal` (9), `dup_fd` (8),
+  `__anon_vma_prepare`/`anon_vma_fork` (7 each), `alloc_pipe_info` (7),
+  `__d_alloc` (6), `__send_signal_locked` (5). The census `unresolved_memory`
+  label means the escape target is not a named global; the invariant is that
+  the receiving field carries the same typed-allocation entry the allocator
+  issued, together with its free entry. This is precisely the typed
+  allocation/free contract, observed from the caller side.
+* **`pointer_traversal_candidate`** — 1,168 sites across 176 cohort roots:
+  loads through `field:struct.list_head[0,1]` (67),
+  `field:struct.anon.22.11076[0,2]` (64, the folio mapping encoding),
+  `field:struct.vm_area_struct[…]` (86 combined), `field:struct.zone[0,19,*]`
+  (33), plus 65 `stack` bases. Top carriers `sched_balance_rq` (96),
+  `copy_page_range` (68), `__zap_vma_range` (60), `get_page_from_freelist`
+  (57), `release_task` (52), `dereference`-style walks in `d_walk` (23). Each
+  is a pointer obtained by field projection and followed; the invariant is the
+  `container_of`/linkage one plus, for the folio case, the compound-page
+  encoding of the page/folio section.
+
+### Smallest contract
+
+The traversal class needs nothing new beyond the entries already catalogued
+(`container_of` recovery for the projected field, read-side window if the field
+is RCU-published); the escape class needs the allocation entry to travel with
+the stored field rather than dying at the function boundary. Both are listed
+here because the census classes exist and must be accounted for, not because
+they need a distinct primitive.
 
 ## Open / incomplete
 
