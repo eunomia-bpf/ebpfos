@@ -306,6 +306,16 @@ and hot call paths, including guarded inlining of indirect calls. It rewrote
 application syscall numbers and evaluated rebuilt kernels after reboot
 ([Workshop on Binary Instrumentation and Applications, 2006, §§2, 4–5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
 Automatic application-directed Linux optimization is therefore also prior work.
+AnyCall moved application control logic into verified eBPF to aggregate system
+calls; its modified Linux exposed native syscall implementations as helpers
+([PLOS 2021, §§3–4](https://arxiv.org/pdf/2201.13160)).
+XRP ran application storage continuations in the NVMe interrupt handler,
+resubmitting dependent reads through a filesystem metadata interface; its
+implementation supported ext4
+([OSDI 2022, §§3–4](https://www.cs.columbia.edu/~junfeng/papers/xrp-osdi22.pdf)).
+Verified aggregation and avoiding repeated storage-stack traversal are therefore
+precedents. Neither demonstrates static admission of the complete Linux
+implementation behind those interfaces or live migration of its shared types.
 Morpheus automatically specializes LLVM IR for eBPF network programs using
 map contents and traffic measurements. It loads replacements through Linux's
 verifier, updates tail-call map entries, and invalidates specialization guards
@@ -348,7 +358,11 @@ application state remains live, rather than a newly deployed image.
 invalidation on changes to those constants; object-associated entry binding;
 verified resulting closure. Removing a feature must preserve the application's
 contract and handle previously created objects. Fusion must preserve locking,
-fault handling, and observable ordering. A shared type's optimized layout switches
+fault handling, and observable ordering. Fusing kernel calls within an existing
+syscall does not reduce an unchanged application's user/kernel transitions.
+Aggregating several application calls additionally needs an application interface
+or control-flow transformation; separate that proposal from kernel replacement.
+A shared type's optimized layout switches
 for all its users; per-application layouts require private types or an extension.
 Object placement, field reorder, and splitting one object into several allocations
 need distinct transformations and migration/alias rules; none follows from BTF
@@ -404,6 +418,17 @@ instructions from `read` produced no noticeable time improvement** because data
 copying dominated ([WBIA 2006, §5](https://www.cs.arizona.edu/~debray/Publications/wbia-osspec.pdf)).
 This closer Linux precedent supports measuring workload time, not inferring
 benefit from fewer instructions.
+AnyCall's file-search tool was **24% faster** than its fastest evaluated userspace
+variant when finding `/bin/sh` shebangs in Linux 5.0 sources. Directory traversal
+remained in userspace and was included; the host used Linux 5.11 on a 1.8 GHz
+Core i5-6260U with KPTI/PTE inversion enabled
+([PLOS 2021, §§5, 5.3](https://arxiv.org/pdf/2201.13160)).
+XRP reported **up to 1.25× WiredTiger throughput** on YCSB with a **46 GB**
+database, **512 MB–4 GB** caches and up to three client threads; YCSB D/E showed
+little benefit
+([OSDI 2022, §6.4, Figure 9](https://www.cs.columbia.edu/~junfeng/papers/xrp-osdi22.pdf)).
+These are application aggregation/storage-offload results, not forecasts for
+unchanged BusyBox or evidence of kernel-layout optimization.
 Xkernel reported **1.2× RocksDB throughput** when lowering block-request batching
 from 32 to 1, for a 32 GB multiread-random dataset on a Toshiba XG3 NVMe SSD using
 io_uring MultiGet and direct I/O. Policy loading reached **542 ms** in its
@@ -447,6 +472,11 @@ Include a constant-only tuned admitted closure as a control: improvement from
 choosing a better batch/threshold value does not establish benefit from partial
 evaluation, fusion or relayout. Hold those values fixed when comparing compiler
 transformations.
+For a fusion-only comparison, hold the application syscall interface, input and
+completed work fixed. Count internal kernel calls and user/kernel transitions
+separately. Any additional application batching needs its own comparison with
+the same batching on the native oracle; otherwise fewer transitions can obscure
+the contribution of kernel implementation specialization.
 For a layout variant, compare fixed generic, fixed optimized, and live switched
 execution with identical application inputs; include migration pauses and peak
 memory. A field-layout claim requires changed representation and every accessor
