@@ -293,18 +293,12 @@ RESULT_HARNESS = r'''
 #include <stdio.h>
 #include <string.h>
 extern uint64_t baseline(volatile uint64_t *, volatile uint64_t *, uint64_t, uint64_t);
-extern int ebpfos_function_entry(uint64_t *);
+#include "step_entry.h"
 extern uint64_t prelude, baseline_prelude;
 static unsigned char frame[64];
 static unsigned frame_size, valid, pending, saves, publications;
 static uint64_t published;
-void *ebpfos_function_arg_0(uint64_t token) {
-  return (void *)(uintptr_t)((uint64_t *)(uintptr_t)token)[0];
-}
-void *ebpfos_function_arg_1(uint64_t token) {
-  return (void *)(uintptr_t)((uint64_t *)(uintptr_t)token)[1];
-}
-void ebpfos_function_output(uint64_t token, uint64_t value) {
+void step_fixture_publish(uint64_t value) {
   ++publications; published = value;
 }
 int bpf_ebpfos_function_step_read(void *dst, unsigned size, void *aux) {
@@ -324,13 +318,12 @@ int main(void) {
     uint64_t stop = n && case_id > 7 && case_id % 3 == 0 ? seed % n : 0;
     uint64_t a[2] = {77, n}, b[2] = {77, n};
     uint64_t x[2] = {99, 0}, y[2] = {99, 0};
-    uint64_t ctx[12] = {(uintptr_t)b, (uintptr_t)y, seed, stop};
-    ctx[11] = (uintptr_t)ctx;
+    struct step_context ctx = {b, y, seed, stop};
     prelude = baseline_prelude = valid = saves = publications = 0;
     uint64_t expected = baseline(a, x, seed, stop);
     do {
       pending = 0;
-      if (ebpfos_function_entry(ctx)) return 1;
+      if (step_fixture_entry(&ctx)) return 1;
       if (pending && publications) {
         fputs("yield published an incomplete result\n", stderr); return 1;
       }
@@ -350,7 +343,10 @@ int main(void) {
 
 
 def run(*args, **kwargs):
-    subprocess.run([str(arg) for arg in args], check=True, **kwargs)
+    command = [str(arg) for arg in args]
+    if command[0] == "clang" and any(arg.endswith(".c") for arg in command[1:]):
+        command.insert(1, "-I" + str(ROOT / "tools/componentizer/plan/fixtures"))
+    subprocess.run(command, check=True, **kwargs)
 
 
 def checkpoint_entry(source, plugin, root, output):
@@ -360,10 +356,10 @@ def checkpoint_entry(source, plugin, root, output):
 
 
 def compile_entry(output, scalar=False):
-    # The fixed C fixture replaces the deleted Python product generator.
+    # Fixed host model with direct typed storage; no native argument transport.
     run("clang", "-O1", "-g", "-emit-llvm", "-c",
         *(["-DSCALAR_RESULT"] if scalar else []),
-        ROOT / "experiments/p-planner/loop-steps/native-entry.c", "-o", output)
+        ROOT / "tools/componentizer/plan/fixtures/step_entry.c", "-o", output)
 
 
 def main():
@@ -404,21 +400,13 @@ def main():
         run("clang", "-O2", "-c", out / "entry-stepped.bc",
             "-o", out / "entry-stepped.o")
         helpers = r'''
-extern int ebpfos_function_entry(uint64_t *);
-void *ebpfos_function_arg_0(uint64_t token) {
-  return (void *)(uintptr_t)((uint64_t *)(uintptr_t)token)[0];
-}
-void *ebpfos_function_arg_1(uint64_t token) {
-  return (void *)(uintptr_t)((uint64_t *)(uintptr_t)token)[1];
-}
-void ebpfos_function_output(uint64_t token, uint64_t value) {}
+#include "step_entry.h"
 '''
         harness = HARNESS.replace("static unsigned char frame[64];",
                                   helpers + "\nstatic unsigned char frame[64];")
         harness = harness.replace("retry(b, y, seed);", r'''
-          uint64_t ctx[12] = {(uintptr_t)b, (uintptr_t)y, seed};
-          ctx[11] = (uintptr_t)ctx;
-          if (ebpfos_function_entry(ctx)) return 1;
+          struct step_context ctx = {b, y, seed, 0};
+          if (step_fixture_entry(&ctx)) return 1;
         ''')
         harness = harness.replace("LOOP_STEPS_DIFFERENTIAL_PASS",
                                   "LOOP_ENTRY_DIFFERENTIAL_PASS")

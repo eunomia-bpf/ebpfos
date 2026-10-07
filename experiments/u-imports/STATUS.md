@@ -4,10 +4,10 @@
   follow-ups remove native storage, takeover routes and native caller helpers.
 - Kernel `e5604910b`: FENTRY admission/permission removed; full LLVM18 build passes.
   Raw: `results/u-fentry-removal-20261007/` (compressed build log, host logs).
-- Latest: orphaned field grants and 24 native recipe/driver/test paths deleted;
-  nine old inputs/reports archived. Compiled linker, runtime, ELF, entrypoint
-  checks and 122 M2 host tests pass; no kernel change or new KVM claim.
-  Raw: `results/u-field-route-removal-20261007.tar.gz`.
+- Latest: 45 obsolete native entry/registration/slot driver/test paths removed;
+  25 reports archived. Typed host loop fixture replaces native argument helpers.
+  Loop C++ build/11,000 host cases, runtime/ELF/entrypoint and 122 M2 tests pass.
+  Raw: `results/u-native-test-removal-20261007.tar.gz`; no new kernel/KVM claim.
 - [Removal record and earlier raw evidence](../../docs/history/2026-10-06-transitional-removal.md).
 - Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations remain. Runtime still needs eBPF compilation. Native helper dropped.
@@ -36,5 +36,5 @@
   ownership transfer, SMP synchronization, migration and all-eBPF boot unproven.
 - M2's [canonical headline/join](../m2-busybox-set/STATUS.md): 16/21,462 after the
   HChaCha/event-reader join; +0 this cleanup. Subsystem/switching admissions 0.
-- Next: shared-object authority and compiled ownership/lock producer designs;
-  M2 owns switching safety. Native Linux stays a separate oracle.
+- Next: finish obsolete performance fixtures; their launchers have foreign dirty
+  edits. Then shared-object authority and compiled ownership/lock producers.

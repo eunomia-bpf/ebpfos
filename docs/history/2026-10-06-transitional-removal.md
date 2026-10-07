@@ -714,3 +714,31 @@ resume checks, using typed host fixture storage without native token argument
 helpers. It is a host model, not a KVM or ownership claim. The MC lifter,
 source/BTF/idiom analyses, complete compiled linking, component runtime
 algorithms, epochs, migration and KOperations stay.
+
+Delivery: all 45 code/driver/test paths in this follow-up inventory are
+deleted. Twenty-five old README/status/report paths move to history. Four
+current READMEs describe retained source-closure work and diagnostic inputs.
+The loop regression now passes its pointers through a typed host fixture
+context, with no native token argument/output helpers. The C++ loop pass
+rebuilds; all eleven 1,000-case host comparisons pass, including final-only
+result publication, resumable memory effects, snapshots, derived pointers,
+forward/reverse walks and copies. Existing unsupported-loop refusals and BPF
+codegen checks pass too. These are compiler/model diagnostics, not stock
+admission or KVM execution.
+
+Retained runtime, ELF program-set and compiled closure-entrypoint host checks
+pass, as do all 122 M2 host tests in the shared checkout. Raw logs:
+`results/u-native-test-removal-20261007.tar.gz`. Kernel code and the image
+are unchanged; the previous retained full LLVM 18 image build is cited above.
+The latest source metric stays U 7 compiled / 7 admitted / 7 running and M2
+16/21,462 closure-complete functions: +0 from this cleanup. Complete subsystem
+and switching counts remain zero; all-eBPF boot/BusyBox is untested.
+
+The dependency audit also finds remaining native performance launchers under
+`experiments/s-composed-perf/`, including `check-root-locator.sh`,
+`check-native-drain.sh` and `run-slot-kvm.sh`. Those launchers and the README
+already contain another lane's uncommitted edits. They are left untouched
+under the shared-checkout rule, and cannot run on the current kernel: the
+native route/caller APIs and the drivers they invoke have been removed.
+Their old native benchmark fixtures need a separate removal step; this
+follow-up does not claim that every experimental recipe is eliminated.
