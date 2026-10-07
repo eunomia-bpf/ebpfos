@@ -29,6 +29,18 @@ Six additional host controls cover nested caller values/results, alias paths,
 recursive witnesses, unresolved calls and selection scope; nineteen controls
 now cover both census modes. The original direct-only JSON stays unchanged.
 
+## Wait registration operands
+
+`wait_effects.cpp` provides the read-only LLVM18 pass `ebpfos-wait-effects`;
+set `EBPFOS_WAIT_EFFECTS_OUT` to its JSON destination. Thirteen wait/swait API
+names supply registration-candidate/cleanup roles with head/entry arguments.
+Same-function cast-stripped operand equality and CFG dominance/postdominance
+are observations, not temporal registration identity, inverse effects,
+lifetime, complete cleanup or a restart/drain proof. Alloca base hints grant
+no authority. The orchestration/report and eight controls are
+`wait_effects.py` / `test_wait_effects.py`; see
+[WAIT-EFFECTS.md](../../../experiments/m2-busybox-set/WAIT-EFFECTS.md).
+
 ## Known inline owners
 
 `inline_owners.cpp` is a read-only LLVM18 module pass. It records every level

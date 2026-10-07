@@ -294,6 +294,23 @@ or switching execution follows. The direct-only canonical JSON remains exactly
 identical to its prior 200-site inventory; nineteen host controls pass.
 Raw: `results/m2-wait-callers-20261007.tar.gz`.
 
+The [wait-operand census](../../experiments/m2-busybox-set/WAIT-EFFECTS.md)
+adds 86 registration-candidate calls and 85 cleanup calls in 84 source
+functions. Seventy-six candidates share exact cast-stripped head/entry
+operands with a same-function cleanup; 51 have an individual matching
+CFG-postdominant cleanup. The pipe dependency envelope contains 24 candidates,
+22 with nominal pairs and sixteen with individual postdominant pairs; all
+24 have alloca entry-base hints. In particular, the four pipe wait examples
+have nominal pairs without one postdominant cleanup. `prepare_to_wait_event`
+can itself remove an interrupted entry, so this absence is not a leak finding.
+It prevents treating register/unregister names alone as unconditional inverse
+semantics. Source predicates, partial progress, wake races and waiter-owned
+stack lifetimes still need proofs in the compiled restart/drain closure.
+Loop iterations may reuse the same SSA operands for distinct runtime effects.
+Eight host controls pass and fixture bitcode is unchanged. No ledger,
+continuation, admission or KVM execution follows. Raw:
+`results/m2-wait-effects-20261007.tar.gz`.
+
 ## Abstract-state-preserving migration and one layout version
 
 For an admitted migration `mu`, establish

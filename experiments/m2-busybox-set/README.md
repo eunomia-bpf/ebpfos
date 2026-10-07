@@ -148,6 +148,10 @@ Python scripts orchestrate and report:
   Admission alone is not execution: this CONFIG_NET=n image lacks syscall
   test-run support, so paired execution uses separately identified test images.
 
+- `wait_effects.py` runs the read-only C++ wait-operand census.
+  [WAIT-EFFECTS.md](WAIT-EFFECTS.md) records nominal head/entry pairs and CFG
+  cleanup paths; no inverse-effect, runtime registration or restart proof follows.
+
 - `wait_callers.py` runs the optional read-only C++ caller-liveness census
   on pipe/file-operation entries and switching-related roots.
   [WAIT-CALLERS.md](WAIT-CALLERS.md) retains helper paths and caller-local SSA
