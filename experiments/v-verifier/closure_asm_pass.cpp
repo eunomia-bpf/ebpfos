@@ -22,11 +22,21 @@ struct ClosureAsm : PassInfoMixin<ClosureAsm> {
         if (auto *call = dyn_cast<CallBase>(&instruction))
           if (call->isInlineAsm()) sites.push_back(call);
     SmallPtrSet<const Instruction *, 16> privateAccesses;
+    unsigned unsupported = 0;
     for (CallBase *call : sites) {
       auto *assembly = cast<InlineAsm>(call->getCalledOperand());
       if (!asm_lifter::liftMemoryBitUpdate(call, assembly, &privateAccesses) &&
-          !asm_lifter::lift(call, assembly))
-        report_fatal_error("unsupported closure instruction; original asm retained");
+          !asm_lifter::lift(call, assembly)) {
+        ++unsupported;
+        errs() << "CLOSURE_ASM_UNSUPPORTED function=" << call->getFunction()->getName()
+               << "\n";
+        call->print(errs());
+        errs() << '\n';
+      }
+    }
+    if (unsupported) {
+      errs() << "CLOSURE_ASM unsupported=" << unsupported << " total=" << sites.size() << '\n';
+      report_fatal_error("unsupported closure instructions; original unsupported asm retained; no object emitted");
     }
     errs() << "CLOSURE_ASM lifted=" << sites.size()
            << " codegen_attributes=" << codegenAttributes << '\n';

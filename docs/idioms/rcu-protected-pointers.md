@@ -78,3 +78,10 @@ machine-code complete. `__legitimize_mnt`'s source/storage expansion reaches
 many address-referenced functions and unresolved indirect sites; a small
 direct-call graph does not make that a completed closure. Neither is admitted
 or executed by this audit.
+
+The [read-side compilation attempt](../../experiments/v-verifier/TYPE-CLOSURE-RCU-READ-SIDE.md)
+selects original enter/read/exit bodies together. All eight unsupported
+assembly sites are now reported, and native code generation confirms live
+scheduler-thunk relocations missing from the IR call graph. This remains a
+compiler failure before admission or KVM execution; no complete RCU pilot
+is claimed.

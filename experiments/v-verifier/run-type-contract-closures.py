@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Preserve original small type closures and all compiler failures; no execution claim."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import resource
+import shutil
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument('--canonical', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--build', type=Path, required=True)
+    parser.add_argument('--fixture', choices=('rcu-read-side', 'user-memory'), required=True)
+    args = parser.parse_args()
+    canonical, out, build = (p.resolve() for p in (args.canonical, args.out, args.build))
+    out.mkdir(parents=True, exist_ok=True)
+    build.mkdir(parents=True, exist_ok=True)
+    roots = (['bpf_rcu_read_lock', 'get_task_cred', 'bpf_rcu_read_unlock']
+             if args.fixture == 'rcu-read-side' else ['_copy_from_user', 'check_zeroed_user'])
+    globals_ = ['__preempt_count'] if args.fixture == 'rcu-read-side' else []
+    types = ['task_struct', 'cred'] if args.fixture == 'rcu-read-side' else []
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    commands = []
+
+    def command(label, argv, allow_failure=False):
+        argv = list(map(str, argv))
+        record = {'label': label, 'argv': argv}
+        commands.append(record)
+        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        with (out / (label + '.log')).open('w') as log:
+            completed = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+        record['returncode'] = completed.returncode
+        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        if completed.returncode and not allow_failure:
+            raise subprocess.CalledProcessError(completed.returncode, argv)
+        return completed.returncode
+
+    def flags(*items):
+        return subprocess.check_output(['llvm-config-18', *items], text=True).split()
+
+    library = canonical / 'libbpf-current-cc0b.a'
+    includes = ['-I', ROOT / 'kernel/tools/lib', '-I', ROOT / 'kernel/tools/include']
+    command('build-extractor', ['clang++-18', '-O2', *flags('--cxxflags'), '-std=c++17',
+        *includes, HERE / 'closure_tool.cpp', *flags('--ldflags', '--system-libs', '--libs',
+        'core', 'irreader', 'bitwriter', 'transformutils'), library, '-lelf', '-lz', '-lzstd',
+        '-o', build / 'closure-tool'])
+    command('build-mc', ['clang++-18', '-O2', '-shared', '-fPIC', *flags('--cxxflags'),
+        '-std=c++17', HERE / 'closure_asm_pass.cpp', *flags('--ldflags', '--system-libs',
+        '--libs', 'core', 'passes', 'mc', 'mcparser', 'x86'), '-Wl,-z,defs',
+        '-o', build / 'closure_asm.so'])
+    command('extract-source', ['llvm-extract-18', '--recursive',
+        *('--func=' + name for name in roots), *('--glob=' + name for name in globals_),
+        canonical / 'linked-ir.bc', '-o', out / 'extracted.bc'])
+    command('select-closure', [build / 'closure-tool', '--input', out / 'extracted.bc',
+        *(v for name in roots for v in ('--root', name)), '--retain-members',
+        '--out', out / 'closure.bc', '--graph', out / 'source-closure.tsv',
+        '--btf', canonical / 'vmlinux.btf', '--header', out / 'types.h',
+        *(v for name in types for v in ('--type', name))])
+    command('original-ir', ['llvm-dis-18', out / 'closure.bc', '-o', out / 'closure.ll'])
+    lowered = command('lower-mc', ['opt-18', '-load-pass-plugin', build / 'closure_asm.so',
+        '-passes=v-closure-asm,verify', out / 'closure.bc', '-o', out / 'closure-bpf.bc'], True)
+    # Native code generation is diagnostic only. It exposes assembly callees
+    # that LLVM's C-level call graph does not contain; it is never executed.
+    command('native-codegen', ['clang-18', '-O2', '-c', out / 'closure.bc',
+        '-o', out / 'native-closure.o'])
+    command('native-disassembly', ['llvm-objdump-18', '-dr', out / 'native-closure.o'])
+    command('native-external-symbols', ['llvm-nm-18', '--undefined-only', out / 'native-closure.o'])
+    command('native-sections', ['llvm-readelf-18', '-S', out / 'native-closure.o'])
+    command('compiler', ['clang-18', '--version'])
+    command('source-revision', ['git', 'rev-parse', 'HEAD'])
+    for source in (Path(__file__), HERE / 'closure_tool.cpp', HERE / 'closure_asm_pass.cpp',
+                   ROOT / 'tools/componentizer/plan/asm_lifter.h',
+                   ROOT / 'tools/componentizer/plan/mc_bit_update.h'):
+        shutil.copy2(source, out / source.name)
+    missing = [line.split()[-1] for line in (out / 'native-external-symbols.log').read_text().splitlines()
+               if line.split()]
+    (out / 'summary.json').write_text(json.dumps({
+        'roots': roots, 'llvm_selection_completed': True, 'mc_lowering_completed': lowered == 0,
+        'external_machine_symbols': missing, 'complete_machine_closure_established': False,
+        'stock_admission_attempted': False, 'kvm_execution_attempted': False,
+        'new_admitted_functions': 0, 'paired_cases': 0,
+        'failed_stage': 'mc_lowering' if lowered else 'requires_complete_machine_closure_and_driver',
+    }, indent=2) + '\n')
+    paths = [canonical / name for name in ('linked-ir.bc', 'vmlinux.btf', 'kernel.config')]
+    (out / 'input-identities.json').write_text(json.dumps(
+        {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}, indent=2) + '\n')
+    print((out / 'summary.json').read_text(), end='')
+
+
+if __name__ == '__main__':
+    main()
