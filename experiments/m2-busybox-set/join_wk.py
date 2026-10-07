@@ -30,33 +30,46 @@ def closure_complete(rows, graph):
     return (admitted & set(graph)) - blocked
 
 
-def measure(rows, inventory, summary, core_names):
+def measure(rows, inventory, summary, core_names, auxiliary=(), image_names=None):
     names = [r['function'] for r in rows]
-    if len(set(names)) != len(names): raise ValueError('duplicate function result')
+    all_rows = [*rows, *auxiliary]
+    all_names = [r['function'] for r in all_rows]
+    if len(set(all_names)) != len(all_names): raise ValueError('duplicate function result')
     graph = {r['function']: r for r in inventory}
     if len(graph) != len(inventory): raise ValueError('duplicate graph function')
-    if not set(names) <= set(graph): raise ValueError('result function absent from batch graph')
+    if not set(all_names) <= set(graph): raise ValueError('result function absent from batch graph')
     full = (not summary['diagnostic'] and len(rows) == summary['denominator']
             and summary['measured'] == len(rows))
-    compiled = {r['function'] for r in rows if r['compiled']}
-    admitted = {r['function'] for r in rows if r['admitted']}
+    compiled = {r['function'] for r in all_rows if r['compiled']}
+    admitted = {r['function'] for r in all_rows if r['admitted']}
     if not admitted <= compiled: raise ValueError('admitted function has no compiled body')
-    complete = closure_complete(rows, graph)
+    all_complete = closure_complete(all_rows, graph)
+    complete = all_complete & set(names)
+    image_names = set(names) if image_names is None else image_names
     failures = Counter((r['compiler_stage'] if not r['compiled'] else r['verification'],
                         '' if not r['compiled'] else r.get('verifier_class', ''))
                        for r in rows if not r['admitted'])
     return {'full_batch': full, 'denominator': summary['denominator'], 'measured': len(rows),
-            'compiled': len(compiled), 'admitted': len(admitted), 'closure_complete': len(complete),
+            'compiled': len(compiled & set(names)), 'admitted': len(admitted & set(names)),
+            'closure_complete': len(complete),
             'wk_reported_closure_complete': summary['closure_complete'],
             'wk_closure_count_agrees': summary['closure_complete'] == len(complete),
             'complete_functions': sorted(complete),
+            'auxiliary': {'measured': len(auxiliary),
+                          'compiled': sum(r['compiled'] for r in auxiliary),
+                          'admitted': sum(r['admitted'] for r in auxiliary),
+                          'closure_complete': len(all_complete - set(names))},
+            'configured_image': {'total': len(image_names),
+                                 'measured': len(image_names & set(all_names)),
+                                 'admitted': len(image_names & admitted),
+                                 'closure_complete': len(image_names & all_complete)},
             'failures': [{'stage': s, 'class': c, 'functions': n}
                          for (s, c), n in failures.most_common()],
-            'core': {'total': len(core_names), 'measured': len(core_names & set(names)),
+            'core': {'total': len(core_names), 'measured': len(core_names & set(all_names)),
                      'compiled': len(core_names & compiled), 'admitted': len(core_names & admitted),
-                     'closure_complete': len(core_names & complete),
-                     'unmeasured': sorted(core_names - set(names))},
-            'unmeasured_graph_nodes': len(set(graph)-set(names)),
+                     'closure_complete': len(core_names & all_complete),
+                     'unmeasured': sorted(core_names - set(all_names))},
+            'unmeasured_graph_nodes': len(set(graph)-set(all_names)),
             'wk_delta': summary.get('delta'), 'previous': summary.get('previous')}
 
 
@@ -70,19 +83,24 @@ def read_run(run):
         rows = [json.loads(line) for line in stream if line.strip()]
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
         inventory = list(csv.DictReader(stream, delimiter='\t'))
-    return rows, inventory, summary
+    auxiliary = []
+    path = run/'auxiliary-functions.jsonl.gz'
+    if path.exists():
+        with gzip.open(path, 'rt') as stream:
+            auxiliary = [json.loads(line) for line in stream if line.strip()]
+    return rows, inventory, summary, auxiliary
 
 
-def core_names(archive):
+def image_names(archive, filename='common-core.tsv'):
     with tarfile.open(archive) as stream:
-        member = archive.name.removesuffix('.tar.gz')+'/common-core.tsv'
+        member = archive.name.removesuffix('.tar.gz')+'/'+filename
         with io.TextIOWrapper(stream.extractfile(member)) as data:
             return {r['function'] for r in csv.DictReader(data, delimiter='\t') if r['image_function']=='1'}
 
 
 def status(result, run):
     if not result['full_batch']: raise ValueError('diagnostic/incomplete batch cannot replace whole-image headline')
-    n = result['denominator']; c = result['core']
+    n = result['denominator']; c = result['core']; a = result['auxiliary']; image = result['configured_image']
     raw = str(run.relative_to(ROOT)) if run.is_relative_to(ROOT) else str(run)
     stages = '\n'.join(f'| {r["stage"]} / {r["class"] or "—"} | {r["functions"]} |'
                        for r in result['failures'][:5])
@@ -99,16 +117,17 @@ over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 | --- | ---: |
 | Original IR functions measured / compiled | {result['measured']} / {result['compiled']} |
 | Stock-admitted / closure-complete | {result['admitted']} / {result['closure_complete']} |
-| Common-core measured / compiled / admitted / closure-complete (of{c['total']}) | {c['measured']} / {c['compiled']} / {c['admitted']} / {c['closure_complete']} |
+| Auxiliary measured / compiled / admitted | {a['measured']} / {a['compiled']} / {a['admitted']} |
+| Common-core measured / compiled / admitted / closure-complete (of {c['total']}) | {c['measured']} / {c['compiled']} / {c['admitted']} / {c['closure_complete']} |
 
 Canonical IR/saved BTF; WK compiler:`{result.get('llvm_identity', 'see raw identity')}`;
 Linux`2d3e88d9f` stock KVM input image,
 unchanged verifier limits; inputs stay at`/workspaces/canonical/20261006-2d3e88d9f/`.
 [WK report](../wk-whole-kernel/STATUS.md). The IR denominator is{n}; the saved
 configured image has21,462 ELF functions (497 lack original IR bodies).
-The confirmed configured-image share from this batch is
-{result['closure_complete']}/21,462 ({100*result['closure_complete']/21462:.2f}%);
-assembly/aliases outside this batch remain unmeasured. The changed persistent
+The confirmed configured-image share, including measured auxiliary image bodies, is
+{image['closure_complete']}/{image['total']} ({100*image['closure_complete']/image['total']:.2f}%);
+{image['measured']} image names measured. Bodies outside this batch remain unmeasured. The changed persistent
 `vmlinux` is not recounted.
 
 ## Main failure stages
@@ -127,6 +146,7 @@ admission is in the recorded load context, not source execution equivalence.
 [CORE.md](CORE.md):1,821 image functions plus104 binding/helper nodes form the
 known common dependency closure, reached by63.70% of recorded image roots.
 Closure coverage conjoins current verdicts over every reachable batch member;
+auxiliary verdicts count in dependencies, never in the source denominator;
 external or unresolved indirect edges and unmeasured helpers block callers,
 including cycles. WK/M2 closure count agreement:{result['wk_closure_count_agrees']}.
 The graph records source binding alternatives; no target is removed using
@@ -151,14 +171,16 @@ def main():
     p.add_argument('--run', type=Path, required=True); p.add_argument('--out', type=Path, required=True)
     p.add_argument('--publish', action='store_true')
     args = p.parse_args(); run = args.run.resolve()
-    rows, inventory, summary = read_run(run)
+    rows, inventory, summary, auxiliary = read_run(run)
     identity = json_gz(run/'identity.json.gz')
     canonical = json.loads((HERE/'canonical.json').read_text())
     # The persistent ELF already drifted; never join another source image to
     # the frozen core or its configured-function denominator.
     if identity['input']['linked-ir.bc'] != canonical['ir_sha256']:
         raise ValueError('WK source IR differs from the recorded core image')
-    result = measure(rows, inventory, summary, core_names(ROOT/'results/m2-core-20261007.tar.gz'))
+    archive = ROOT/'results/m2-core-20261007.tar.gz'
+    result = measure(rows, inventory, summary, image_names(archive), auxiliary,
+                     image_names(archive, 'ranked-functions.tsv'))
     result['llvm_identity'] = next(line.strip() for line in identity['llvm'].splitlines() if line.strip())
     result['wk_run'] = str(run)
     args.out.mkdir(parents=True, exist_ok=True)

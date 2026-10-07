@@ -33,6 +33,37 @@ class JoinTests(unittest.TestCase):
         graph = {'caller':node('caller','helper'),'helper':node('helper')}
         self.assertEqual(closure_complete([row('caller')],graph),set())
 
+    def test_admitted_auxiliary_closes_caller_without_inflating_source_count(self):
+        result=measure([row('caller')],[node('caller','helper'),node('helper')],
+                       dict(denominator=1,measured=1,diagnostic=False,closure_complete=1),
+                       {'caller','helper'},[row('helper')],{'caller'})
+        self.assertTrue(result['full_batch'])
+        self.assertEqual((result['measured'],result['compiled'],result['admitted'],result['closure_complete']),(1,1,1,1))
+        self.assertEqual(result['core']['closure_complete'],2)
+        self.assertEqual(result['auxiliary']['closure_complete'],1)
+        self.assertEqual(result['configured_image']['closure_complete'],1)
+        self.assertEqual(result['unmeasured_graph_nodes'],0)
+        self.assertTrue(result['wk_closure_count_agrees'])
+
+    def test_auxiliary_assembly_image_body_counts_only_in_configured_share(self):
+        result=measure([row('caller')],[node('caller','assembly'),node('assembly')],
+                       dict(denominator=1,measured=1,diagnostic=False,closure_complete=1),
+                       set(),[row('assembly')],{'caller','assembly','missing'})
+        self.assertEqual(result['closure_complete'],1)
+        self.assertEqual(result['configured_image'],dict(total=3,measured=2,admitted=2,closure_complete=2))
+
+    def test_rejected_auxiliary_still_blocks_caller(self):
+        result=measure([row('caller')],[node('caller','helper'),node('helper')],
+                       dict(denominator=1,measured=1,diagnostic=False,closure_complete=0),
+                       set(),[row('helper',False)])
+        self.assertEqual(result['closure_complete'],0)
+
+    def test_duplicate_auxiliary_cannot_be_credited(self):
+        with self.assertRaises(ValueError):
+            measure([row('leaf')],[node('leaf')],
+                    dict(denominator=1,measured=1,diagnostic=False,closure_complete=1),
+                    set(),[row('leaf')])
+
     def test_partial_and_diagnostic_cannot_be_published(self):
         for denominator, diagnostic in [(2,False),(1,True)]:
             result=measure([row('leaf')],[node('leaf')],dict(denominator=denominator,measured=1,diagnostic=diagnostic,closure_complete=1),{'leaf'})

@@ -29,10 +29,11 @@ rejections or predicted admission gains.
 ## WK results join
 
 `python3 experiments/m2-busybox-set/join_wk.py --run results/wk-<UTC> --out results/m2-wk-join-20261007 --publish`
-recomputes closure conjunction from that batch's graph/verdicts, including
-cycles and missing/unadmitted helpers. It refuses a diagnostic/incomplete
-headline and a different source image. Six report controls pass. Historical
-fixtures do not enter this count. Keep dependency/link barriers separate
+recomputes closure conjunction from source and auxiliary verdicts; only source
+bodies enter the IR denominator. Missing/unadmitted helpers and open edges
+block callers. It refuses diagnostic/incomplete headlines and a different
+source image. Ten report controls pass. Historical fixtures are excluded.
+Keep dependency/link barriers separate
 from actual stock-verifier rejections.
 
 **Diagnostic only:**`results/wk-20261007T221831Z`:256 attempts,0 emitted,
@@ -45,7 +46,7 @@ run; its results are pending. Raw join/checks:
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| M2 structured results join; no compiler change | 0 | Six report controls; no execution claimed |
+| M2 source/auxiliary verdict join; no compiler change | 0 | Ten accounting controls; raw `results/m2-wk-auxiliary-join-20261007.tar.gz`; no execution claimed |
 | WK runner table configuration corrected | Full-rerun delta pending | No stock load in the failed prefix |
 
 ## History and deferred work
