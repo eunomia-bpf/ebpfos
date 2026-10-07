@@ -692,9 +692,20 @@ used programmer-written elements and replacement patterns
 Click also hot-swapped configurations; state transfer required explicit element support
 and matching names, while failed initialization left the old router running
 ([ACM TOCS 2000, §2.6](https://pdos.csail.mit.edu/papers/click:tocs00/paper.pdf)).
+FlexOS configures component placement, hardware isolation and sharing at build time
+using abstract gates and shared-data annotations; its isolation granularity is itself
+a safety/performance choice
+([ASPLOS 2022, §§2–3](https://owl.eu.com/papers/flexos-asplos22.pdf)).
+LibrettOS already switches applications between network-server and direct-I/O modes
+using the same NetBSD rump code and VM isolation. TCP/IP state stays with the
+application; changing interfaces preserves its IP and relies on TCP retransmission
+for in-flight packet loss. Its prototype does not implement `fork` or POSIX pipes
+([VEE 2020, §§3.3, 4.2](https://ssrg.ece.vt.edu/papers/vee20-librettos.pdf)).
 The proposed delta is **generic live regrouping of unchanged-Linux functions while
 preserving individual authority, state and retirement contracts**. Component flattening,
-direct-call specialization and live graph reconfiguration already have precedents.
+configurable isolation, direct-call specialization and live path reconfiguration
+already have precedents. eBPFOS groups must remain independent of field authority;
+merging away an isolation boundary is not evidence of this property.
 
 **Needs.** Standard LLVM rebuild/linking and coordinated publication of direct callers
 and inlined/duplicated owners. Preserve each original function's rights rather than
@@ -717,6 +728,16 @@ fast-classifier and devirtualization passes together cut forwarding cost
 64-byte UDP; overlapping improvements cannot be added
 ([ASPLOS 2002, §§8.1–8.2](https://read.seas.harvard.edu/~kohler/pubs/click-asplos02.pdf)).
 This is not a regrouping-only gain.
+FlexOS's Redis GET test lost **11% throughput** isolating LwIP, versus **over 43%**
+isolating the scheduler, with two MPK/protected-stack compartments and no hardening
+(2.2 GHz Xeon Silver 4114, QEMU/KVM). Splitting LwIP from the scheduler cost little
+more than keeping them together: communication placement matters, not group count
+([ASPLOS 2022, §6.1](https://owl.eu.com/papers/flexos-asplos22.pdf)).
+LibrettOS measured **56 ms server→direct / 69 ms direct→server** switching in an
+Nginx 1.8.0 test at concurrency 20, on dual 2.2 GHz Xeon Silver 4114/96 GB/Xen 4.10.1/
+NetBSD 8.0/10GbE. These are interface-mode switch costs without general code/layout
+migration; they predict no eBPFOS pause
+([VEE 2020, §5, Table 3/§5.5](https://ssrg.ece.vt.edu/papers/vee20-librettos.pdf)).
 
 **Demonstration.** Merge/split admitted pipes under retained data/waits, then replace
 a shared/inlined helper in each partition. Keep source, layouts and algorithms fixed
@@ -727,6 +748,9 @@ count registrations and retained targets through repeated merge/split. Compare m
 native LTO, fixed split, fixed merged and live-regrouped closures. Report cycles, code
 size, actual call edges/inlining, rebuilt/admitted/drained bodies and total preparation/
 retirement cost. Include admission failure that leaves the old eBPF grouping usable.
+Measure operation gaps during cutover; retaining an application or connection does
+not establish continuous progress. Pipes must preserve their byte/return/wake contract;
+packet loss hidden by transport retry is not an equivalent demonstration.
 Separate code-only updates from layout updates; nominal group count proves neither
 a smaller safety unit nor a smaller update closure.
 
