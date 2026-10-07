@@ -624,8 +624,10 @@ migration, not universal security effectiveness.
 Microreboot restarted crash-only application components with important state in
 separate stores, no direct cross-component pointers, and retry/compensation rules
 ([OSDI 2004, §§2–3](https://www.usenix.org/legacy/publications/library/proceedings/osdi04/tech/full_papers/candea/candea_html/index.html)).
-Akeso rolled back core requests, excluding device interaction and sometimes killing
-clients ([ASPLOS 2009](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf));
+Akeso logged core requests and cross-thread read/write dependencies, rolling back
+dependent requests rather than static components. Device interaction was excluded;
+rollback of a syscall already returned to userspace could require killing its process
+([ASPLOS 2009, §§4, 7](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf));
 Membrane restarted Linux filesystems with checkpoint/replay/unwinding
 ([FAST 2010](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
 RedLeaf used safe Rust domains, reference ownership, proxy continuations and
@@ -644,11 +646,20 @@ Field authority alone does not confine effects to one client's instances.
 The recovery set follows potentially corrupted data/dependencies, which can exceed
 the function's call closure or kernel view. Reconstruction needs a protocol beyond
 layout migration: retained bytes alone do not say which bytes were already delivered.
+The effect ledger does not supply request-level read/write logs or a user-state commit
+protocol; function write authority does not prevent another thread observing a bad
+value written to an authorized field.
 
 **Benefit.** Local recovery for a specified fault/state model. Membrane recovered in
 **22 ms with 800 sessions/25.2 ms with 100,000 log records**; VFAT failure-free sequential
 writes cost **9.2% (18.5→20.2 s, calculated)**
 ([FAST 2010, §5](https://www.usenix.org/event/fast10/tech/full_papers/sundararaman.pdf)).
+Akeso reported **97.2% survival of fatal faults injected only during logged intervals**
+over five boot/login/Postmark runs, averaging **35.4 survived faults before failure**.
+Fault-free benchmark runtimes were **1.08–5.6× the same SVA Linux 2.4.22 baseline**,
+not native Linux, in KVM on a 2.13 GHz Core2 6420. No cross-thread rollback was observed
+in that injection experiment, so it does not validate that recovery case
+([ASPLOS 2009, §§6.2–6.3](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
 In the JBoss/eBid auction system, microreboots recovered an order of magnitude faster
 with correspondingly less lost work; external session storage increased average
 latency **70–90%** over intra-JVM storage despite throughput differing by under 2%
@@ -669,6 +680,8 @@ already consumed. Add a dependent pipe sharing pages through admitted splice/tee
 Inject before/after externally visible read progress and shared-page transfer;
 identify the dependency-expanded recovery set. Also damage the proposed surviving
 state source and count recovery failures, rather than silently restoring harness data.
+Include a fault after another CPU observes the modified state, and after a dependent
+syscall returns to userspace; account for both kernel consistency and client continuity.
 Count injected, manifested, detected, system-recovered and client-preserved outcomes;
 report killed clients, recovery set, outage, steady-state support and peak memory.
 Harness snapshot restoration, ordinary errors and unsafe-program rejection do not
