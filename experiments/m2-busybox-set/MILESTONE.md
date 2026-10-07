@@ -1,6 +1,6 @@
 # First complete BusyBox subsystem: candidates
 
-Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **86/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
+Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **87/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
 
 ## Per-process part of the first milestone
 
@@ -25,13 +25,13 @@ This supplement joins typed static-call target bindings and the selected lifted 
 
 | Candidate | Known direct source functions | Compiler callback source envelope | Scoped admitted members | Unavailable bodies / unresolved source callers / unresolved bindings |
 | --- | ---: | ---: | ---: | --- |
-| pipes | 2000 | 3970 | 22 | 263 / 576 / 134 |
-| ramfs file operations | 1939 | 3590 | 20 | 268 / 538 / 139 |
-| tmpfs file operations | 1911 | 3540 | 21 | 262 / 525 / 133 |
-| tty line discipline + console write | 2237 | 4111 | 20 | 262 / 635 / 133 |
-| ramfs construction + lifecycle | 2210 | 4053 | 20 | 270 / 596 / 141 |
-| tmpfs construction + lifecycle | 2368 | 4095 | 21 | 264 / 592 / 135 |
-| tty + console construction + lifecycle | 3600 | 5055 | 20 | 262 / 821 / 134 |
+| pipes | 2025 | 4001 | 22 | 265 / 575 / 136 |
+| ramfs file operations | 1958 | 3615 | 20 | 270 / 538 / 141 |
+| tmpfs file operations | 1930 | 3565 | 21 | 264 / 525 / 135 |
+| tty line discipline + console write | 2256 | 4142 | 20 | 264 / 634 / 135 |
+| ramfs construction + lifecycle | 2236 | 4084 | 20 | 272 / 595 / 143 |
+| tmpfs construction + lifecycle | 2394 | 4126 | 21 | 266 / 591 / 137 |
+| tty + console construction + lifecycle | 3625 | 5086 | 20 | 264 / 819 / 136 |
 
 The compiler envelope is a separate graph: original known-target/MC site inventories cannot be applied as if those call sites were unchanged after lowering. They remain obligations in the original-IR tables below. The original MC construction/lifecycle ranking recommends pipes, with exact complete closure unresolved. Full compiler-envelope sets and idiom/shared-core lists are in compiled-milestone.json. These counts are structural obligations, not verifier outcomes.
 
@@ -319,4 +319,4 @@ The supplementary [file-assembly frontier](FILE-ASSEMBLY.md) attributes unavaila
 
 Counts use the supplementary MC dependency envelopes. Categories partition unavailable names, not all blocking functions. A matching assembled object is still uncompiled/unadmitted in these candidate contexts. None of these measurements removes a structural barrier or establishes a complete closure.
 
-Raw: `results/m2-module-store-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
+Raw: `results/m2-fill-source-effects-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.

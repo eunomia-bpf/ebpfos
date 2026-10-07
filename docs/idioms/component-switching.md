@@ -1991,3 +1991,31 @@ code-reference drain, abstract-state migration or level-3 interleaving proof.
 Complete candidate closures and the compiled scheduler/publication/handover
 runtime remain open, with zero full concurrent switch or two-view KVM tests.
 Raw: `results/m2-module-store-round-20261007.tar.gz`.
+
+## Fill and callback-flow prerequisites (2026-10-07)
+
+The [fill/source-effects review](../../experiments/m2-busybox-set/FILL-SOURCE-EFFECTS-REVIEW.md)
+adds `memset_orig` in one private buffer closure, after byte-identical committed
+C++ replay, fresh canonical four-vCPU stock admission and complete buffer
+checks across1,024 separately recorded native/BPF pairs. The earlier
+zero-quotient countdown object still rejects on the canonical stock verifier.
+The source-equivalent guard lowering establishes that caller context; it
+does not prove arbitrary object access, shared field authority or migration.
+
+The independent callback graph join resolves eight configured roots' indirect
+barriers but admits none: seven retain unavailable callees and one has an
+unverified closed graph. All permitted targets remain compiled-code
+dependencies. Typed callback encoding/dispatch is not live publication or
+retirement. For views, task entries still select the task view, object
+operations retain their creating implementation, and callbacks retain the
+registering version until their complete saved/queued/executing/rearm domain
+drains. Every reachable dispatch target must be verified and included in
+that binding domain before publication.
+
+A level-3 per-view implementation additionally needs the joint proof of
+layout, lock protocol and shared invariants under interleaving; sequential
+fill or callback fixtures supply none of those premises. The original
+partition and view censuses retain their original-IR scopes. Complete pipe
+and compiled switching-runtime closures remain open; complete subsystem,
+concurrent migration-and-back and two-view KVM tests remain zero. Raw:
+`results/m2-fill-source-effects-round-20261007.tar.gz`.

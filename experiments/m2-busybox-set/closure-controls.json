@@ -379,6 +379,23 @@
       "native_cases": 1024,
       "bpf_cases": 0,
       "scope": "Same extracted source body instructions (llvm-diff exit0). Boolean fixture-byte comparisons exhaust the unchanged verifier budget; XOR differences give the admitted caller. No source rewrite or function-wide rejection."
+    },
+    {
+      "function": "memset_orig (pre-scaled zero guard)",
+      "functions": [
+        "memset_orig"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "scaled_nonzero_countdown_loses_guard_relation",
+      "detail": "invalid access to map value, value_size=256 off=262 size=1",
+      "verifier_statistics": "processed 2982 insns (limit 1000000) max_states_per_insn 4 total_states 49 peak_states 42 mark_read 0",
+      "source_evidence": "results/m2-fill-source-effects-round-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-fill-source-effects-round-20261007.tar.gz",
+      "evidence_member": "m2-fill-source-effects-round-20261007/fill-zero-quotient-control/canonical-load",
+      "object_sha256": "f25ed92c8544c68e8bf24f07db78a20d3217a29c0c1af41580348c1c7f338071",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "scope": "Same private fill context before generic scaled-nonzero guard lowering. Quotient interval loses the source nonzero fact and explores a wrapping countdown. Canonical four-vCPU stock load still rejects; successful object is a distinct sound lowering, not a budget increase or arbitrary-length proof."
     }
   ]
 }

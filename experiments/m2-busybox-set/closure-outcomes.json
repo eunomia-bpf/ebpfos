@@ -2911,6 +2911,121 @@
       },
       "execution_scope": "Recorded separate native canonical #10 and BPF b809cfaaf37b-dirty #63 guests; BPF execution-image hash not recorded.",
       "context": "Private 32-byte buffer with eight store positions and unchanged surrounding words; INT3 exceptional entry and arbitrary kernel callers unmeasured."
+    },
+    {
+      "compiled_source_functions": [
+        "memset_orig"
+      ],
+      "admitted_source_functions": [
+        "memset_orig"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "memset_orig",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "memset_orig"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "fill-bank-0",
+        "fill-bank-1"
+      ],
+      "paired_cases_per_fixture_group": {
+        "fill-bank-0": 512,
+        "fill-bank-1": 512
+      },
+      "producer_revision": "0e7eaec0",
+      "source_evidence": "results/m2-fill-source-effects-round-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-fill-source-effects-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-fill-source-effects-round-20261007/p-asm-set-scaled-20261007/canonical-load",
+      "object_sha256": "c8b2170930be226100f4187f74008f11112e936dad6d0c35892eeebfdbf88b3a",
+      "source_replay": {
+        "lifted.bc": {
+          "byte_identical": true,
+          "sha256": "5fdc358932f014dd868a5db2ac7729bea4258d8f0e40818964ffba9e44d86858"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "5fd05b88428814cf08d7d6957c86b4ebecb47823f854b909bb183e00c91ae0a2"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "c8b2170930be226100f4187f74008f11112e936dad6d0c35892eeebfdbf88b3a"
+        }
+      },
+      "numeric_state_review": {
+        "cases": 1024,
+        "buffer_bytes_per_case": 256,
+        "buffer_bytes_checked": 262144,
+        "reported_values_checked": 34816,
+        "destination_offsets": 8,
+        "length_range": [
+          0,
+          96
+        ],
+        "differences": 0
+      },
+      "source_attribution": {
+        "address": "FFFFFFFF815BD6C0",
+        "blocked_roots": [],
+        "caller_constraints": [],
+        "calling_convention": "no observed IR caller ABI; entry/address-only/assembly calls unresolved",
+        "closures_blocked": 0,
+        "decoded_bytes": 172,
+        "direct_ir_callers": [],
+        "function": "memset_orig",
+        "inline_callers": [],
+        "instruction_count": 48,
+        "module_asm_label": false,
+        "opcodes": {
+          "ADD64rr": 1,
+          "AND32ri8": 3,
+          "CMP64ri8": 1,
+          "DEC32r": 2,
+          "DEC64r": 1,
+          "IMUL64rr": 1,
+          "JCC_1": 8,
+          "JMP_4": 1,
+          "LEA64r": 3,
+          "MOV32rr": 2,
+          "MOV64mr": 10,
+          "MOV64ri": 1,
+          "MOV64ri32": 1,
+          "MOV64rr": 3,
+          "MOV8mr": 1,
+          "MOVZX32rr8": 1,
+          "NOOPL": 1,
+          "NOOPW": 2,
+          "RET64": 1,
+          "SHR32ri": 1,
+          "SHR64ri": 1,
+          "SUB64rr": 2
+        },
+        "size": 172,
+        "source_candidates": [
+          {
+            "nonrelocated_bytes_match": true,
+            "object": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/lib/memset_64.o",
+            "source": "kernel/arch/x86/lib/memset_64.S"
+          },
+          {
+            "nonrelocated_bytes_match": false,
+            "object": "/workspaces/repository/.build/kernel-x86_64/arch/x86/lib/memset_64.o",
+            "source": "kernel/arch/x86/lib/memset_64.S"
+          }
+        ],
+        "source_status": "matching assembled function",
+        "special_sections": []
+      },
+      "execution_scope": "Recorded separate native canonical #10 and BPF b809cfaaf37b-dirty #63 guests; BPF execution-image hash not recorded.",
+      "context": "Private 128-byte destination and source buffers; fill lengths0..96 and eight offsets; both input banks repeat the same512 seeds. Complete buffer bytes and returned-pointer identity checked. Arbitrary lengths, kernel objects, exceptional accesses and concurrent contexts unmeasured."
     }
   ]
 }

@@ -390,3 +390,15 @@ discovery, concurrent drain, migration, publication or interleaving premises.
 The existing nominal IR/BTF inventories omit these assembly access semantics;
 their inclusion requires a complete typed use analysis. Solver query/control
 counts and full switching/view KVM test counts are unchanged.
+
+The [original fill/callback join](../../experiments/m2-busybox-set/FILL-SOURCE-EFFECTS-REVIEW.md)
+adds one private buffer root and retains every newly resolved callback target
+as a compiled closure dependency. It supplies no implementation of `Drain`,
+publication, migration, inverse effects or independent handover. The model's
+task-view entry, object-operation and registering-callback bindings require
+complete holder discovery and version-consistent dispatch; a closed compiler
+target set alone does not discharge that obligation. Level-3 concurrent
+views still require the joint shared-layout/lock/invariant interleaving
+premise in addition to switching preservation. The34 conditional queries and
+23 missing-premise controls are unchanged, and no full concurrent switch or
+two-view KVM test is claimed.
