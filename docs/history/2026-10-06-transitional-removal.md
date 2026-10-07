@@ -553,3 +553,35 @@ The generic compiled-component publication, type/layout compatibility,
 epochs, migration, rollback and single-instruction KOperations stay. These
 remaining context filters do not establish an all-eBPF runtime; the retained
 reference implementation still needs compilation and complete closure proofs.
+
+Delivery: kernel `e5604910b` removes both FENTRY alternatives and was pushed
+before the parent pin. The retired Python generator library and native-era
+round report are deleted. Foreign-handle and indirect-route documentation
+move to history; retained compiled-link and BTF documentation no longer
+advertise native import, caller-entry or arena fallbacks.
+
+The full LLVM 18 `bzImage` build passes in the reused
+`.build/u-endstate-kernel` directory. Retained runtime transaction,
+ELF program-set and component closure-entrypoint host checks pass. The ELF
+host test deliberately exercises a mock load rejection; that is not an
+admission claim. Old objects for previously deleted kernel routes and
+helpers were removed from this build directory. Raw build output is compressed
+at `results/u-fentry-removal-20261007/kernel-build.log.gz`; the same directory
+contains the host logs and exact test-bed configuration.
+
+The counter closure regression on the rebuilt image passes in separate real
+four-vCPU native/BPF KVM guests: `__file_ref_put` and
+`__file_ref_put_badval`, two compiled / two admitted / two running,
+1,024 paired cases and zero differences. Stock verification processes
+182 instructions. Source IR/BTF is the pinned `2d3e88d9f` configuration;
+the execution test bed is explicitly the rebuilt `e5604910b` image, not
+that canonical kernel revision. Exact identities, commands, closure audit,
+verifier output and both guest logs are under
+`results/u-fentry-removal-20261007/counter-regression/`. Images and IR remain
+in `.build/`. This proves only the existing private numeric-counter fixture;
+object ownership, destruction and concurrent synchronization remain open.
+
+This cleanup moves no coverage count: U remains six distinct scoped source
+pilots compiled / admitted / running (+0 each). M2's latest joined headline
+is 13/21,462 configured functions, with arbitrary kernel entry contexts,
+full subsystem admission and all-eBPF boot still unproven.

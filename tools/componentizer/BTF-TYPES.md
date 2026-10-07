@@ -17,7 +17,7 @@ another library directory as its second argument. Tests also use Clang and
 pahole to make native fixture BTF. Python invokes the compilers and reads
 results; it does not produce product source, IR or ELF.
 
-Run recovery before the entry/defined-call ABI passes, while native names and
+Run recovery before compiled-entry/defined-call lowering, while source names and
 signatures still exist. Missing source prototypes become ordinary LLVM debug
 types only when the unique matching BTF function has the actual LLVM ABI.
 Existing complete definition prototypes are retained. An outer forward-only
@@ -26,15 +26,15 @@ When its prototype changes, the C++ pass updates both
 retained parameter variables and debug-value uses to the new parameter types.
 It retains their names, scopes, source locations, flags and annotations;
 otherwise the global-call contract consumer can miss the recovered pointer.
-Native import declarations with absent prototypes, wrong/erased pointees,
+Source declarations with absent prototypes, wrong/erased pointees,
 lost qualifiers, incomplete records
 or missing pointer type tags recover the
-matching BTF signature after their actual LLVM ABI is checked. Imports match
-their actual ELF symbol; compiler adapters do not inherit a different native
-function's prototype through its debug name. Precise import declarations are
+matching BTF signature after their actual LLVM ABI is checked. Declarations match
+their actual source symbol; compiler adapters do not inherit another
+function's prototype through its debug name. Precise source declarations are
 retained. Recovered recursive records,
 qualifiers, pointer type tags and bitfields reach LLVM's normal BTF emitter
-and the existing argument-frame compiler. Unsupported signature declaration tags cause
+and ordinary compiled-call type checking. Unsupported signature declaration tags cause
 prototype recovery to be skipped, rather than silently losing annotations.
 The function-level, non-value `bpf_kfunc` registration marker is exempt;
 parameter, value and unknown declaration annotations remain unsupported.
@@ -91,7 +91,7 @@ ambiguous union fields do not establish a type. A negative container offset
 can describe its enclosing type only when the source destination and the
 matching BTF member layout agree. Descriptions are recomputed on each run.
 
-Native aggregate `.ksyms` declarations can also seed address descriptions.
+Source global storage declarations and definitions can seed address descriptions.
 The unique native VAR, actual LLVM storage size, every physical field/array
 bound and all available source fields/qualifiers must agree. Explicit LLVM
 byte padding is accepted only outside native fields; record names alone do
@@ -118,9 +118,8 @@ These annotations describe C layout; they supply no verifier provenance,
 allocation bounds, ownership, pointer trust or access authority. Their IDs
 belong to the supplied native BTF, not LLVM's newly emitted object BTF.
 Current consumers of recovered prototypes are the LLVM BTF emitter and
-defined-call frame compiler. Generated native-ABI exports with a matching
-stock fentry admission root, and original global definitions in that module,
-also carry named native struct-pointer parameters through global BPF calls
+compiled-call type analysis. Original global definitions can carry
+named source struct-pointer parameters through global BPF calls
 using the stock `arg:untrusted` declaration tag. Original definitions match
 their actual LLVM symbol and source debug name to a unique native FUNC; their
 native record names must also be unique. Compiler adapters with an inherited
@@ -167,27 +166,19 @@ See the [global-call measurement](../../experiments/v-verifier/BTF-CALL-TYPES.md
 The [original-global measurement](../../experiments/v-verifier/BTF-SOURCE-GLOBALS.md)
 records the definition-side recovery and its full canonical stock load.
 
-When native BTF has multiple struct records with the same essential name
-for a struct-pointer parameter (including CO-RE flavors), the C++ entry
-emitter uses the existing checked native-context ABI. Its source FUNC and
-parameter index identify the exact native BTF type. The context root is the
-actual export; the forwarding
-wrapper is inlined and its callees become real private functions, checked
-from their caller context. This avoids an unrepresentable global BPF
-reference-type contract without changing the type pass's uniqueness guards.
-Scalar and pointer results keep their L1 result channels. A matching image
-with those services and the normal component load flag is required.
-No pointer trust, write permission or enclosing-allocation extent is inferred.
-See the [paired d93 measurement](../../experiments/v-verifier/BTF-D93-CONTEXT.md).
+Multiple records with the same essential name do not establish a unique
+global struct-pointer contract. A closure may instead use private functions
+verified in its compiled caller context; it still needs complete admission
+and a closure test. No native caller entry, argument helper or result channel
+is generated. [Earlier native-context measurements](../../experiments/v-verifier/BTF-D93-CONTEXT.md)
+are historical evidence, not an available admission route.
 
 The additional value/access metadata is an analysis interface; no
 stock-verifier refinement consumes it yet. Type recovery itself changes only
 descriptions; the admission-module dead-argument rule above can change direct
-call operands. The prepared unified recipe runs
-it on each available cut unit before entry generation and again after indirect
-dispatch, before private ABI packing. `pre_entry_steps` carries the first
-invocation; `EBPFOS_TYPE_BTF` uses the recipe's matching BTF input. Python only
-invokes the compiler and records its output. See the
+call operands. `EBPFOS_TYPE_BTF` selects the matching source BTF input.
+Python only invokes the compiler and records its output. The deleted native
+dispatch and private ABI recipes are documented by the historical
 [unified measurement](../../experiments/v-verifier/BTF-UNIFIED.md) and
 [earlier standalone trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
 
