@@ -117,8 +117,9 @@ separates these claims from narrower demonstrations.
 ## 1. Stateful subsystem upgrade across Linux versions
 
 **Prior work and delta.** Linux function/data replacement is established:
-LUCOS changed IRQ data and thirteen accessors using manual patches/converters and
-VMM traps ([VEE 2006](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf));
+LUCOS synchronized coexisting old/new IRQ layouts and thirteen accessors through
+manual patches/converters and VMM write traps
+([VEE 2006, §§4.2, 5.1](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf));
 DynAMOS adapted live pipefs with a manual handler and no SMP support
 ([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
 Ksplice already generated rebootless Linux security updates from ordinary patches;
@@ -126,6 +127,11 @@ persistent-state semantic changes required programmer-supplied update code
 ([EuroSys 2009, §2](https://pdos.csail.mit.edu/papers/ksplice%3Aeurosys.pdf)).
 PROTEOS relocated typed allocations/interior pointers with ambiguity annotations and
 an event-loop update model ([ASPLOS 2013](https://download.vusec.net/papers/asplos-2013.pdf));
+POLUS generated C server patches from changed types/globals/functions, warning about
+aliases/void casts requiring source edits or annotations
+([ICSE 2007, §4.2](https://ipads.se.sjtu.edu.cn/_media/publications/chen-polus.pdf)).
+K42 supported lazy layout conversion and interface adapters with explicit state transfer
+([USENIX ATC 2007](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/));
 Bento replaced Rust filesystems using filesystem-defined state transfer
 ([FAST 2021](https://www.usenix.org/system/files/fast21-miller.pdf)).
 Linux livepatch adds shadow state while retaining parent layouts, and blocking frames
@@ -137,13 +143,16 @@ versioned serialization contracts, not automatic arbitrary-object migration
 [KHO ABI](https://docs.kernel.org/core-api/kho/abi.html)).
 The proposed delta is **automatic unchanged-Linux compilation and stock admission
 combined with coordinated function/type evolution, live-state preservation and effect
-retirement inside the continuing kernel**.
+retirement inside the continuing kernel**. Layout coexistence, compiler-discovered
+update dependencies and lazy conversion individually have these precedents.
 
 **Needs.** Semantic migration preconditions, complete live-object/alias discovery and
 all accessors, inlined owners, callbacks, continuations and containing/stride/copy
 dependencies. BTF field matching cannot preserve changed meanings. Preserve locks,
 references, identity and committed operation progress. Include allocation/free sites,
 cache sizes, alignment, constructors and usercopy regions in the layout dependency set.
+Internal export/signature changes need coordinated caller/ops-table updates or rejection;
+BTF prototype matching supplies no semantic adapter. Preserve application-visible ABIs.
 Slab frees use the originating cache; constructors run at page population, not each reuse
 ([Linux 6.12 memory API, 2024](https://docs.kernel.org/6.12/core-api/mm-api.html)).
 `SLAB_TYPESAFE_BY_RCU` protects backing pages while allowing immediate object reuse:
@@ -173,6 +182,11 @@ whole-kernel checkpoint/restart downtime
 ([USENIX ATC 2016](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
 DynAMOS's same-capacity pipe adaptation cost **3.23%**
 ([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+K42's queue-restructuring file-sync update used **53 lines of state-transfer code**:
+**241 ms module loading**, **7 ms factory conversion**, then **487 µs** to mark
+instances for lazy conversion. **170 objects** converted during the subsequent ReAIM
+run; these phases are not a single pause bound. Tests used dual 2 GHz G5/512 MB
+([USENIX ATC 2007, §§5–5.2](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/)).
 PROTEOS added **10 bytes per allocation**, averaging **18%** metadata/state and **35%**
 overall footprint overhead across its MINIX-derived OS processes
 ([ASPLOS 2013, §6.4](https://download.vusec.net/papers/asplos-2013.pdf)).
@@ -196,18 +210,17 @@ relocation; allocation/free/address reuse must preserve cache ownership and nati
 lifetime accounting. RCU identity tests apply only to closures using that idiom.
 Report preparation, pause, wait/retirement time, peak memory and unrelated stalls.
 Use §6's controls for per-view upgrades; retain BusyBox processes/descriptors on the
-minimal kernel. Field reordering alone is not a release upgrade. Later lazy tests add
+minimal kernel. Identify actual revision differences and unsupported authority,
+semantic-migration or export changes; one supported pair does not establish arbitrary
+release compatibility. Field reordering alone is not a release upgrade. Later lazy tests add
 cold-object conversion and allocation failure, separating pause from completion.
-Optional security repair uses the actual Dirty Pipe revision pair:
-`9d2231c5d74e` initializes `pipe_buffer.flags` in `copy_page_to_iter_pipe` and
-`push_pipe` ([Linux fix, 2022](https://github.com/torvalds/linux/commit/9d2231c5d74e13b2a0546fee6737ee4446017903.patch)).
-Both complete pipe/iov_iter closures must fit fixed authority, including added writes;
-otherwise report unsupported repair. Validate retained buffers' flags/page ownership:
-future initialization alone does not repair them. Compare test-owned file/pipe bytes
-and permissions with both native revisions. Cover every affected object/view;
-task-view switching alone is not host remediation. Rejection of the pre-fix closure
-is prevention; already corrupted data requires separate recovery. The vulnerability
-allowed read-only file writes through pipe/page-cache state
+Optional repair: Dirty Pipe fix `9d2231c5d74e` adds `pipe_buffer.flags` initialization
+in `copy_page_to_iter_pipe`/`push_pipe`
+([Linux patch, 2022](https://github.com/torvalds/linux/commit/9d2231c5d74e13b2a0546fee6737ee4446017903.patch)).
+Admit both complete closures under fixed rights or report unsupported repair. Test
+retained buffers and every affected view against native file/pipe bytes/permissions;
+future initialization or task-view switching alone does not establish remediation.
+Pre-fix rejection is prevention; prior read-only file corruption needs separate recovery
 ([discoverer's report, 2022](https://dirtypipe.cm4all.com/)).
 
 ## 2. Specialize kernel paths and data for one application
@@ -448,6 +461,9 @@ savings. Execute-permission revocation and fewer reachable functions are separat
 
 **Prior work and delta.** K42 replaced per-resource implementations
 ([USENIX ATC 2005](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+LUCOS's transient coexistence synchronized two representations of the same logical
+Linux state while old activations drained
+([VEE 2006, §4.2](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf)).
 FACE-CHANGE switched per-application native code views
 ([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf));
 MultiK mapped pruned native text per application while sharing unchanged kernel data
@@ -465,6 +481,8 @@ with per-view stateful evolution and private layouts over shared kernel services
 Actual release versions require actual revisions and supported semantic migrations.
 Shared global types retain one layout; incompatible private layouts require the
 design's ownership/reachability condition, not merely different task-entry tables.
+The proposed per-view capability preserves independently evolving object families,
+rather than keeping two representations coherent until one update completes.
 
 **Needs.** Implement task-entry views, inherited `fork`/selected `exec` views, object
 operation binding and callback-version retention. A view switch changes future task
