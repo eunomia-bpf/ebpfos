@@ -582,6 +582,10 @@ and delegated other writes through kernel operations, with dynamic checks
 LXFI enforced write/call capabilities and object-associated principals inside
 shared Linux modules using annotations and runtime checks
 ([SOSP 2011, §§2–5](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
+Its `pci_enable_device` example requires the driver's owned object, rather than
+any same-type or fabricated descriptor. Packet handoff revokes transferred
+permissions from all principals, including ones holding delegated copies
+([SOSP 2011, §§2.2, 3.3](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
 Fine-grained in-object permissions and delegated writes are therefore not new.
 
 O2C deploys eBPF runtime checks into running native Linux compartments, with
@@ -591,8 +595,13 @@ static proofs of object identity or authority
 ([arXiv preprint, 2024, §§4–7; no peer-reviewed venue asserted](https://arxiv.org/pdf/2401.05641)).
 Live deployment of eBPF-based kernel protection therefore also has a precedent.
 
-KSplit analyzed field sharing/synchronization for driver isolation
-([OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe));
+KSplit derives shared-field synchronization interfaces from Linux source; it
+analyzed **354 drivers and validated isolation for 10**. Ixgbe required manual
+changes to **53 of 2,476 generated IDL lines and 19 driver-source lines**.
+Ambiguous pointers still require developer intervention
+([OSDI 2022, §§7.1–7.2, Table 1](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)).
+Automatic sharing/interface discovery therefore also predates eBPFOS;
+these isolation interfaces are not stock admission of each function's stores.
 µSCOPE modeled privilege/performance tradeoffs from Linux instruction/object
 profiles, rather than implementing static enforcement
 ([RAID 2021, §§5–8, 11](https://www.seas.upenn.edu/~andre/pdf/uscope_raid2021.pdf)).
@@ -655,6 +664,9 @@ object/component, then through an alias; require actual stock rejection.
 Keep the original contract fixed during mutation. Recomputing authority from the
 candidate would authorize the very write the experiment intends to exclude.
 An out-of-bounds failure demonstrates ordinary memory safety, not field authority.
+Add a valid-contract control that changes payload values without changing
+permitted destinations, bounds or lifetimes. A resulting byte-stream mismatch
+is a functional-correctness failure, separate from field-authority enforcement.
 Also exercise a permitted field in two live same-type objects. State whether
 the entry contract restricts which object can be supplied; admitting both does
 not establish tenant/object isolation. If such a restriction is claimed, test
