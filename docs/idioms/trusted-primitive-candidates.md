@@ -1070,3 +1070,39 @@ indirect call, per-CPU addressing and the tagged/traversal candidates all have
 census and source and remain undischarged on this cohort. Each such section
 still needs its own closure pilot whose admitted body actually performs the
 operation; inheriting the header's inlines is not evidence.
+
+## Near-admission roots and their blocking primitive
+
+The same source closure view is recorded from the other end in
+[IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) `## Smallest closures
+missing one or two function proofs`: 240 candidate roots with a direct closure
+short of one or two source bodies. Of the 22 roots short exactly one proof, the
+9 whose `Own/closure idiom blockers` column names a class from this file are
+the concrete next contracts to discharge:
+
+| Root (one proof short) | Blocking primitive class |
+| --- | --- |
+| `alps_decode_dolphin` | `kernel_field_write` |
+| `check_vma_flags` | `per_cpu` |
+| `ktime_get_coarse_ts64` | `kernel_field_write`, `loop_no_static_bound` |
+| `rb_validate_buffer` | `loop_no_static_bound`, `reference_count` |
+| `sparse_init_subsection_map` | `loop_no_static_bound`, `pointer_traversal_candidate` |
+| `vrm_stat_account` | `kernel_field_write`, `per_cpu` |
+| `tk_set_wall_to_mono` | `kernel_field_write`, `kernel_global_write`, `loop_no_static_bound` |
+| `ring_buffer_discard_commit` | `kernel_field_write`, `kernel_global_write`, `list_or_tree`, `loop_no_static_bound`, `per_cpu`, `pointer_traversal_candidate`, `reference_count`, `tagged_pointer_candidate` |
+| `__memcpy` | `loop_no_static_bound`, `tagged_pointer_candidate` |
+
+Class frequency over those 9 rows: `loop_no_static_bound` 6,
+`kernel_field_write` 5, `per_cpu` 3, `tagged_pointer_candidate` 2,
+`reference_count` 2, `pointer_traversal_candidate` 2, `kernel_global_write` 2,
+`list_or_tree` 1. The remaining 13 one-proof-short roots name "None detected"
+(compilation/link/entry proof absent), and all three two-proof-short roots
+(`bpf_ktime_get_coarse_ns`, `__trace_event_discard_commit`, `fixup_bad_iret`)
+carry `loop_no_static_bound` among their blockers. This is the ordering signal
+for which primitive contract to write next: the unbounded-loop termination
+entry blocks the most near-admitted roots, and it is the one class each of the
+other sections' own pilot tables already reaches.
+
+Note the direction: `ring_buffer_discard_commit` alone carries eight of the
+twenty-one classes, so a single root can demand several of the contracts above
+before its closure admits — the sections are not independent prerequisites.
