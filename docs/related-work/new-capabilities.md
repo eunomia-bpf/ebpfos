@@ -784,7 +784,7 @@ a smaller safety unit nor a smaller update closure.
 DTrace provided nonblocking probes with separate tracing storage and drop accounting
 ([USENIX ATC 2004](https://www.usenix.org/legacy/events/usenix04/tech/general/full_papers/cantrill/cantrill.pdf)).
 Linux tracepoints already toggle runtime probes and use static keys/jump labels to
-avoid conditional branches in enabled checks
+avoid conditional branches when testing whether a probe is enabled
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/tracepoints.html)).
 Kprobes already supports observations within function bodies, not just existing hooks;
 it rejects blacklisted locations and does not find every inlined instance
@@ -793,12 +793,17 @@ DataCollider sampled kernel accesses using code/data breakpoints and value-chang
 checks ([OSDI 2010](https://www.usenix.org/events/osdi10/tech/full_papers/Erickson.pdf)).
 Split Kernel selected hardened functions per process
 ([CCS 2014](https://research.ibm.com/publications/a-tale-of-two-kernels-towards-ending-kernel-hardening-wars-with-split-kernel));
-PartiSan mixed instrumented/plain variants
+PartiSan precompiled instrumented/plain function variants and selected them at runtime
 ([RAID 2018](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+BoKASAN loaded into a running native Linux kernel without a KASAN build, using
+allocator hooks and page-fault/single-step instrumentation for selected processes'
+slab allocations. Stack/global sanitization remained unsupported
+([USENIX Security 2023, §§3–4, 6](https://www.usenix.org/system/files/usenixsecurity23-cho.pdf)).
 The proposed delta is **regenerated, admitted Linux implementation variants with fixed
 authority, state and retirement contracts**, including affected inlined bodies.
-On-demand internal observations are already possible; “any function” is a coverage
-target subject to admission and instrumentation-context requirements.
+On-demand internal observations and selective kernel sanitization are already possible;
+“any function” is a coverage target subject to admission and instrumentation-context
+requirements. Native hooking/emulation is a comparator, not a product mechanism.
 
 **Needs.** Generic instrumentation, fixed original-function rights, an admitted
 nonrecursive telemetry closure and bounded buffers. Logging cannot grant a replacement
@@ -815,6 +820,12 @@ Histories need allocation/copy/release coverage and retained metadata; uninstrum
 boundaries can leave incorrect KMSAN shadow/origin metadata
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/dev-tools/kmsan.html)).
 Preactivation history is unknown; task admission does not establish IRQ/NMI coverage.
+PartiSan retained allocation metadata maintenance even in unchecked variants; selective
+ThreadSanitizer access instrumentation could miss a race involving an unchecked function
+([RAID 2018, §§6.1, 8](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+Diagnostic metadata can outlive diagnostic code. Preserve bookkeeping across view changes,
+descriptor transfer, creator exit and asynchronous access until tracked objects drain;
+selected task entries alone do not cover these accessors.
 
 **Benefit.** Observe behavior without restart. Historical repeated-hit kprobe samples
 report **0.99 µs unoptimized/0.06 µs optimized** on a 2.33 GHz Xeon E5410/x86-64;
@@ -829,6 +840,16 @@ resources. This is sampling-dependent detection, not a complete race check
 KFENCE defaults to **2 MiB/255 objects with 4 KiB pages**, selecting guarded allocations
 rather than retroactively guarding old objects
 ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/dev-tools/kfence.html)).
+PartiSan reduced geometric-mean ASan overhead **103%→33%** on SPEC CPU2006 integer reference workloads,
+with PGO in all variants, a 1% expected-cost budget, and three-run medians on
+Xeon E5-2660/64 GB/Ubuntu 14.04. ASan without checks still cost **27%**; these
+are userspace sampling/bookkeeping costs, not complete checking or kernel gains
+([RAID 2018, §6, Table 3](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+BoKASAN's LMbench `open/close` cost **2.184→2,076 µs** versus baseline while `write`
+cost **0.338→0.349 µs**, on Linux 4.19 in one-vCPU/4 GB KVM guests hosted by
+dual 2.4 GHz Xeon Gold 6148/384 GB. Selectivity and access pattern dominate cost;
+fuzzing throughput does not predict application overhead
+([USENIX Security 2023, §5, Table 7](https://www.usenix.org/system/files/usenixsecurity23-cho.pdf)).
 These costs predict no eBPFOS gain.
 
 **Demonstration.** Switch admitted pipes to branch/occupancy recording, including all
@@ -843,6 +864,12 @@ history and metadata lifetime. State race detection/attribution coverage; absenc
 reports does not prove race freedom. Admitted tracepoint registration/removal uses §3's
 callback/payload handoff controls. Existing-hook activation and regenerated body
 instrumentation are distinct controls, neither an unconditional coverage guarantee.
+For diagnostic detection, compare admitted faults within existing authority, such as
+wrong legal counter values, against matched observation coverage/sampling. Bounds/field
+mutants rejected before execution are admission evidence, not runtime detections.
+Switch task views and transfer tracked descriptors to a plain caller; remove checks
+while objects remain live, retain required bookkeeping, and measure its residual cost
+through last release. Do not report sampling savings as full diagnostic coverage.
 
 ## 9. Profile-guided re-optimization while code runs
 
