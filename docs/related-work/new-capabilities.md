@@ -17,11 +17,18 @@ precedents below; literature comparison does not establish an unrestricted
 
 ## Constraints that change the claims
 
-- **One logical type version per epoch.** Code variants share the published
-  version. The design's lazy option may retain tagged old physical representations
-  behind a migration protocol; that temporary coexistence does not permit
-  independent incompatible layouts per tenant. Distinct variant-private type
-  identities require an extension and a safe boundary for shared objects.
+- **Shared types have one logical version per epoch; private types have one per
+  view.** The design's three levels distinguish same-source specialization,
+  different implementations/layouts reached through a view's object operations,
+  and interleaved implementations over shared global state. Private-layout
+  divergence requires ownership/reachability evidence for every direct accessor.
+  Shared global variants additionally need an interleaving proof preserving layout,
+  lock protocol and invariants. Tagged lazy migration is a separate mechanism.
+- **Task, object and callback binding differ.** Task entries use the task's view;
+  retained objects use their own implementation even after transfer to another
+  view. Registered callbacks retain their registering version; unbound interrupt/
+  kernel-thread work uses the default view. Creator exit or a task-view change
+  alone cannot retire objects, callbacks or their implementation.
 - **Direct calls require a coordinated publication.** Exposing new callees
   before draining old callers permits mixed-version calls; an entry-pointer
   store cannot publish every direct call, callback, and layout atomically.
@@ -70,11 +77,14 @@ Code-only application-constant specialization would score N=1: Linux TCP/IP
 already supported it dynamically; the N=4 combination requires demonstrated
 live layout/accessor evolution and the stated safety/retirement contract
 ([LCN 2004, §§II–IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
-The initial data-layout experiment optimizes the single shared representation
-for a target workload; it does not assume concurrent private layouts per
-application. Application-specific code can share that published layout.
+The first layout experiment can optimize a shared representation globally or a
+view-private representation with proven access boundaries. Concurrent private
+layouts are now in the design; compatible code alone does not establish those
+boundaries. The tenant-variant score is N=3/F=3 for its first two levels;
+different algorithms interleaving over shared global state remain F=1 without
+the additional proof. View selection itself has strong prior precedents below.
 The detailed comparisons below explain why tracing, PGO and debloating have low
-novelty scores, while tenant layout divergence, recovery and replacement of the
+novelty scores, while shared-global divergence, recovery and replacement of the
 safety machinery have low feasibility.
 Instrumentation's F=5 covers bounded branch/occupancy recording in admitted
 contexts with justified telemetry authority; provenance and race diagnostics
@@ -83,14 +93,14 @@ require broader mechanisms.
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
 | 1 | Stateful subsystem upgrade, including layout changes | 5 | 3 | 15 | Semantic migration and complete accessor closure |
-| 2 | Application specialization, including shared data layouts | 4 | 3 | 12 | Valid constants; migration of every layout user |
+| 2 | Application specialization, including data layouts | 4 | 3 | 12 | Valid constants; shared/private accessor closure |
 | 3 | Temporary kernel capabilities with complete teardown (added) | 3 | 4 | 12 | Complete effect discovery and cancellation |
-| 4 | Static least write privilege for each function | 4 | 2 | 8 | Stock field-policy precedent; general representation unresolved |
-| 5 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
-| 6 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
-| 7 | Instrumented implementation variants on demand | 1 | 5 | 5 | Split Kernel/PartiSan precedents; context and diagnostic history |
-| 8 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; strong native PGO/BOLT baseline and break-even |
-| 9 | Compatible subsystem versions per tenant | 2 | 2 | 4 | vKernel/vBPF precedents; object attribution and shared types |
+| 4 | Per-process implementation versions and private layouts | 3 | 3 | 9 | Prior kernel views; ownership and task/object/callback binding |
+| 5 | Static least write privilege for each function | 4 | 2 | 8 | Stock field-policy precedent; general representation unresolved |
+| 6 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
+| 7 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
+| 8 | Instrumented implementation variants on demand | 1 | 5 | 5 | Split Kernel/PartiSan precedents; context and diagnostic history |
+| 9 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; strong native PGO/BOLT baseline and break-even |
 | 10 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
 | 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso/Membrane precedents; recovery extends beyond admission/retirement |
 | 12 | Replace switching/admission machinery while applications run (added) | 3 | 1 | 3 | Independent handoff; correctness of the safety machinery |
@@ -98,7 +108,10 @@ require broader mechanisms.
 
 **Paper recommendation:** state-preserving replacement of a complete Linux
 subsystem with a supported layout change, and live application specialization
-with measured end-to-end benefit. Complete effect teardown is the third
+with measured end-to-end benefit, both exercised in concurrent kernel views.
+Per-view implementation/layout evolution supplies the distinguishing evidence
+for these claims; a task-entry table alone does not. Complete effect teardown is
+the third
 capability only if the closure has substantive version-owned effects; otherwise
 it is part of safe replacement. Static field authority is a foundation once
 enforcement works. The [evidence plan](#recommended-paper-story-and-evidence)
@@ -174,6 +187,7 @@ with both revisions' separate native oracles. Abort after some objects migrate, 
 verify restored aliases/layouts. Reverse-update after committed new work. Test signals,
 final-reader close and epoll relocation when those closures are admitted. Report
 preparation, pause, wait duration, retirement, peak memory and unrelated-workload stalls.
+For independent per-view upgrades, apply §6's private-access and retained-object controls.
 On the minimal kernel keep the same BusyBox processes/descriptors. Generated field
 reordering alone does not establish a Linux-version upgrade. Later lazy tests must
 include cold objects and allocation failure, reporting completion separately from pause.
@@ -206,8 +220,10 @@ semantic validation. Profiles are not invariants. Cover every invalidating mutat
 preserve synchronization, and revalidate unguarded dependencies before publication.
 Semantic fallback selects another admitted compiled variant. Removing a field requires
 proving it unnecessary for all permitted operations or retaining reconstructable state.
-All users of a shared type change together; per-application incompatible layouts need
-another architecture. Exclude fixed user/device/storage formats. Fusion alone removes
+All users of a shared type change together; view-private relayout requires proving
+every direct access stays in its owning implementation, including access initiated
+by another task. Shared-global algorithm variants need the design's interleaving proof.
+Exclude fixed user/device/storage formats. Fusion alone removes
 neither syscalls nor required copies. Optimize alignment/read-write sharing as well as
 locality; padding can increase memory/TLB cost
 ([Linux 6.12 false-sharing guide, 2024](https://docs.kernel.org/6.12/kernel-hacking/false-sharing.html)).
@@ -239,6 +255,10 @@ Delay preparation while another holder changes assumptions; discard/rebuild inva
 unguarded candidates. Test cold operations needing removed state, wrapped arrays and
 omitted size/stride-only users. Measure net lifetime cost, shared-layout impact on another
 app, cache traffic, actual allocation, phase changes and negative gains.
+Run a specialized view beside a default view; change one task's view while retaining
+old objects and send a specialized-layout object to the default-view caller.
+Its operations must still use the originating layout; reject unproven raw cross-view
+access. Count task-entry, object-dispatch and retained-view costs separately.
 On the minimal kernel use the same BusyBox binary for `cat input | cat | wc -c`
 and, with file support, `cat input | tee copy | wc -c`. BusyBox 1.36.1 `cat` may
 try sendfile before read/write; its `tee` uses userspace copying rather than `tee(2)`
@@ -346,6 +366,8 @@ from tenant reachability restrictions. Linux 6.12 packs JIT images in 64-byte ch
 backing memory is freed only when the pack becomes empty, so retiring one image may
 only create reusable space ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/core.c)).
 Use the stock allocator, not a custom cache/compactor.
+Retain the union of task-entry, object/callback-version and default-view dependencies;
+removing a task's view cannot free an implementation still serving retained objects.
 
 **Benefit.** Less resident text or exposure, measured separately. Tailoring reduced
 `vmlinux` file size **56% LAMP/52% NFS**, with similar HTTPERF/BONNIE++ performance
@@ -365,10 +387,16 @@ JIT pack, retire one, then drain/retire the survivor; report reusable chunks ver
 released backing memory. The first pipe closure establishes retirement, not whole-kernel
 savings. Execute-permission revocation and fewer reachable functions are separate metrics.
 
-## 6. Different subsystem versions per container or tenant
+## 6. Different subsystem versions and private layouts per process or tenant
 
 **Prior work and delta.** K42 replaced per-resource implementations
 ([USENIX ATC 2005](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+FACE-CHANGE switched per-application native code views
+([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf));
+MultiK mapped pruned native text per application while sharing unchanged kernel data
+and preserving code layout ([arXiv preprint 2019, §3](https://sibin.github.io/papers/2019_ArXiv_MultiK_AustinKuo.pdf)).
+Graphene's cooperating library OS instances provided shared POSIX abstractions by RPC
+([EuroSys 2014](https://oscarlab.github.io/papers/tsai14graphene.pdf)).
 vKernel supplied selected private container code/data in updatable Rust modules
 ([IEEE Transactions on Computers 73(7), 2024](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data));
 vBPF supplied tenant-specific eBPF dispatch/state
@@ -376,12 +404,20 @@ vBPF supplied tenant-specific eBPF dispatch/state
 Native Linux selects TCP congestion control per socket/netns
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_cong.c)).
 The proposed delta is **independently admitted unchanged-Linux implementation closures
-with compatible shared contracts and retirement**. Actual release versions require actual
-revisions and compatible field meanings. Simultaneously incompatible tenant layouts of
-one shared type are outside this design.
+with per-view stateful evolution and private layouts over shared kernel services**.
+Actual release versions require actual revisions and supported semantic migrations.
+Shared global types retain one layout; incompatible private layouts require the
+design's ownership/reachability condition, not merely different task-entry tables.
 
-**Needs.** Bind retained objects/callbacks rather than current tasks; coordinate shared
-callees and multi-object operations. Queued SCM_RIGHTS and MSG_PEEK references outlive
+**Needs.** Implement task-entry views, inherited `fork`/selected `exec` views, object
+operation binding and callback-version retention. A view switch changes future task
+entries; existing objects keep their implementation until separately migrated.
+Same-source specializations need valid assumptions and compatible shared-state behavior;
+private layouts need every raw accessor routed to their owner. Default-view IRQ/kernel
+work must use object operations or registered-version callbacks when required.
+Different shared-global algorithms require compatible locking/invariants under
+interleaving, beyond sequential-update equivalence. Coordinate shared callees and
+multi-object operations. Queued SCM_RIGHTS and MSG_PEEK references outlive
 creator fd tables ([Linux 6.12 source, 2024: SCM](https://github.com/torvalds/linux/blob/v6.12/net/core/scm.c),
 [UNIX sockets](https://github.com/torvalds/linux/blob/v6.12/net/unix/af_unix.c)).
 Splice/tee carry page references/buffer ops into another pipe
@@ -389,24 +425,33 @@ Splice/tee carry page references/buffer ops into another pipe
 Creator exit cannot cancel app-owned transfers or authorize retirement. A canary is
 not a fault domain: permitted writes/shared callees can affect other cohorts.
 
-**Benefit.** Compatible canary updates without whole-host replacement. K42 updated
-**100 dummy objects in 20 ms** on four 1.2 GHz POWER4+ processors
-([USENIX ATC 2005, §5.1](https://static.usenix.org/events/usenix05/tech/general/full_papers/baumann/baumann_html/index.html)).
+**Benefit.** Independent updates and specialization while other views continue.
+MultiK retained **about 8 MB additional text per specialized kernel**; its million-pipe-
+operation test changed **10.37→10.35–10.38 s** across three profiles on Linux 4.4.1,
+two-vCPU/8 GB KVM and a 4 GHz Core i7-8086K
+([arXiv preprint 2019, §§6.4–6.4.1](https://sibin.github.io/papers/2019_ArXiv_MultiK_AustinKuo.pdf)).
+This precedes cheap views; it is not live implementation or private-layout migration.
 vKernel's **about 2.5 s offline build** was excluded from Alpine startup, which loaded
 a prebuilt instance; tests used Linux 6.0-rc7/dual-Xeon 2.30 GHz/128 GB
 ([IEEE TC 2024, §V-A](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
 vBPF's **up to 3.9× lower lmbench latency/29% higher PostgreSQL throughput** bypassed
 another tenant's sysdig, measuring interference reduction
 ([OSDI 2026, §6](https://www.usenix.org/system/files/osdi26-zhang-jing.pdf)).
-None predicts eBPFOS density/routing cost.
+None predicts eBPFOS density/routing cost. Measure shared unchanged programs,
+changed code, per-view tables, retained versions, BTF and ledger memory separately.
 
-**Demonstration.** Update one of two compatible pipe cohorts with retained/shared
-objects and sleeps. Transfer buffers by splice/tee and close the source first; check
-release compatibility and reference balance. On the minimal kernel use BusyBox
-fork/dup groups and, once admitted, an SCM_RIGHTS helper: exit the sender before
-receive and retain a MSG_PEEK alias. Reverse-update after candidate work without
-restoring a stale snapshot. Compare bytes/EOF/release and unaffected-cohort errors/tail
-latency. Cohorts alone demonstrate neither container isolation nor divergent layouts.
+**Demonstration.** Run two admitted views concurrently and change only one task's
+view; keep its original pipes, then create new ones. Distinguish task-entry selection
+from retained-object dispatch. Relayout one proven-private pipe family while the other
+continues; pass its fd across views and verify owner operations, waits and release.
+For different Linux releases, use §1's actual-revision and semantic-migration controls.
+Transfer buffers by splice/tee, close the source first, and test shared-page lifetime
+and format compatibility. On the minimal kernel use BusyBox fork/exec/dup groups and,
+once admitted, an SCM_RIGHTS helper: exit the sender before receive and retain a
+MSG_PEEK alias. Reverse-update after candidate work; preserve bytes/EOF/notifications
+and unaffected-view tail latency. Reject an unproven shared-global variant and raw
+access to another layout. Two cohorts do not establish container isolation; same-layout
+views do not establish private-layout evolution.
 
 ## 7. Live component regrouping without changing authority (added)
 
@@ -515,7 +560,8 @@ SALADS randomized selected Linux object layouts with instrumented accesses
 SALADSPlus changed protected-type selection at runtime
 ([Cybersecurity 2018](https://link.springer.com/article/10.1186/s42400-018-0003-x)).
 The proposed delta is **stock-admitted regenerated accessors and coordinated epochs**.
-One shared layout offers less instance diversity than SALADS.
+A shared-layout prototype offers less instance diversity than SALADS; private views
+diversify families only after proving their access boundaries.
 
 **Needs.** Generic relayout, complete aliases/accessors and preserved field meaning/
 authority; exclude fixed ABIs/raw-offset dependencies. Shared types change globally.
@@ -629,8 +675,8 @@ the same function/type/retirement contracts**. Installer/client self-update alon
 
 **Needs.** Admit with current machinery, then use an independent compiled handoff closure
 without the component being replaced. Finish/abort transactions and preserve epochs,
-ledger, objects and code references. Resolve allocator/scheduler dependencies without a
-permanent native updater. Preserve stock semantics; code admission does not establish
+view tables, ledger, objects and code references. Resolve allocator/scheduler dependencies
+without a permanent native updater. Preserve stock semantics; code admission does not establish
 correctness of a replacement verifier/JIT, which cannot certify its own correctness.
 
 **Benefit.** Maintain the maintenance machinery without losing applications. Theseus's
@@ -648,8 +694,9 @@ are not this result.
 ## Recommended paper story and evidence
 
 Recommend **stateful Linux-version replacement** and **live application specialization
-including coordinated data evolution**. Add **complete effect teardown** only for a
-closure with substantive version-owned registrations. These are proposed combinations;
+including coordinated data evolution**, with **concurrent per-process views and
+retained-object dispatch** central to both demonstrations. Add **complete effect teardown**
+only for a closure with substantive version-owned registrations. These are proposed combinations;
 LUCOS/DynAMOS already establish Linux data/accessor or pipe adaptation, and Linux TCP/IP
 already establishes live constant specialization
 ([VEE 2006](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf),
@@ -657,15 +704,22 @@ already establishes live constant specialization
 [LCN 2004](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
 The distinguishing evidence must cover automatic compilation, stock admission,
 state/accessor coordination and retirement together.
+Per-view claims additionally require private-access evidence and cross-view object
+tests; kernel-view selection alone is established by FACE-CHANGE and MultiK
+([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf),
+[arXiv preprint 2019](https://sibin.github.io/papers/2019_ArXiv_MultiK_AustinKuo.pdf)).
 
 | Claim | Necessary controls | Report |
 |---|---|---|
 | Stateful version upgrade | Native runs of both actual revisions; fixed eBPF revisions and live switch; unrelated workload | Preserved state/progress, pause, preparation, retirement and remote stalls |
 | Application specialization | Matched native minimal configuration/privilege/LTO/PGO; constant-only, fused and relayout controls; second app | Net lifetime benefit, transformation contributions, memory and invalidation costs |
+| Per-process evolution, within both claims | Concurrent default/specialized views; one task switched with old objects retained; cross-view fd transfer; unproven shared-global variant rejected | Task/object/callback routing, private-access evidence, retained-view memory and unaffected-view latency |
 | Effect teardown, conditional | Genuine version-owned registrations persisting after creating calls; native cleanup; repeated abort/removal | Owed work, retained subscriptions, stale-target absence and deferred drain/memory |
 
 The first milestone is a **KVM closure test with an eBPF driver constructing objects
-through admitted exports**. Actual BusyBox syscall execution requires the minimal
+through admitted exports**, including two concurrently live views and a view change
+with retained objects. Driver-selected function calls alone do not establish runtime
+task/object binding. Actual BusyBox fork/exec/syscall execution requires the minimal
 all-eBPF kernel. One subsystem does not establish arbitrary migration, recovery or a
 whole verified kernel. Constant-only speedup cannot establish live layout optimization;
 preparation that never amortizes cannot support a net performance claim.
