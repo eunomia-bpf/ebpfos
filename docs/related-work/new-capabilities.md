@@ -75,6 +75,9 @@ KernInst's demonstrated online kernel optimization
 re-optimization's novelty score; admission/retirement is the remaining distinction.
 Tenant layout divergence and general recovery need mechanisms outside the current
 switching contract, which lowers their feasibility.
+vKernel's demonstrated per-container private code/data and instance replacement
+also lower tenant versions' novelty to 2
+([IEEE Transactions on Computers 73(7), 2024, §III-C](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
 
 | Rank | Capability | N | F | Product | Main constraint |
 |---|---|---:|---:|---:|---|
@@ -83,10 +86,10 @@ switching contract, which lowers their feasibility.
 | 3 | Temporary kernel capabilities with complete teardown (added) | 3 | 4 | 12 | Complete effect discovery and cancellation |
 | 4 | Static least write privilege for each function | 5 | 2 | 10 | Verifier-enforced representation is unresolved |
 | 5 | Per-application loading/debloating | 2 | 3 | 6 | Sound reachability; enforcement of tenant access |
-| 6 | Compatible subsystem versions per tenant | 3 | 2 | 6 | DynAMOS precedent; shared types and cross-tenant object transfer |
-| 7 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
-| 8 | Instrumented implementation variants on demand | 1 | 5 | 5 | Context safety and observer effects |
-| 9 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; compile/admit cost versus phase duration |
+| 6 | Live regrouping of components without changing authority (added) | 3 | 2 | 6 | Recompilation/inlining expands replacement closure |
+| 7 | Instrumented implementation variants on demand | 1 | 5 | 5 | Context safety and observer effects |
+| 8 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; compile/admit cost versus phase duration |
+| 9 | Compatible subsystem versions per tenant | 2 | 2 | 4 | vKernel/DynAMOS precedents; shared types and object transfer |
 | 10 | Live kernel data-layout diversification (added) | 2 | 2 | 4 | Generic relayout, fixed ABIs, and a residual threat model |
 | 11 | Function-granular containment and component micro-reboot | 4 | 1 | 4 | Recovery semantics extend beyond static memory safety |
 | 12 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
@@ -843,6 +846,14 @@ their LibOS shared a privilege level; the container supplied the isolation unit
 ([ASPLOS 2019, §§1–2](https://people.csail.mit.edu/delimitrou/papers/2019.asplos.xcontainer.pdf)).
 Per-container Linux implementation instances are therefore also a precedent,
 with a different isolation contract and separate kernel state.
+vKernel maintains private container code/data in Rust kernel modules while
+sharing the remaining host kernel. Inline hooks select a PID-namespace-associated
+instance, and rebinding a new module updates it without restarting the container;
+its case studies include private futex state and container-specific kernel parameters
+([IEEE Transactions on Computers 73(7), 2024, §§III–IV](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
+Selected private kernel code/data and live per-container replacement on one
+shared host are therefore direct precedents. That result does not establish
+automatic unchanged-Linux closure admission or shared-type migration/retirement.
 Thus “different kernels for applications on one host” is already possible.
 The proposed advance is independently verified **implementation versions of
 selected subsystems**, with generated authority and state/effect retirement
@@ -888,6 +899,12 @@ X-Containers' micropython memory breakdown attributed **8.8 MB to X-LibOS**,
 including kernel segments, stacks, page tables and slab allocations
 ([ASPLOS 2019, §5.7, Figure 9b](https://people.csail.mit.edu/delimitrou/papers/2019.asplos.xcontainer.pdf)).
 This is one instance's measured cost, not projected savings from shared variants.
+vKernel reported **about 2.5 s** to build an instance offline from its default
+security profile; its Alpine container-startup comparison included module loading
+but excluded that build
+([IEEE Transactions on Computers, 2024, §V-A](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
+Preparation outside a startup measurement is not free; distinguish prebuilt
+reuse from application-triggered compilation/admission and first-use delay.
 
 **Demonstration.** Run two BusyBox pipeline groups using distinct compatible pipe
 implementations on one minimal kernel. Update one group's objects, transfer or
@@ -912,6 +929,9 @@ minimal-kernel experiment, not evidence from a pipe-only closure.
 Compare total memory per tenant with separate kernel instances under matched
 workloads and stated isolation contracts; counting only extra variant text
 cannot establish a density benefit.
+Use container-associated code/data selection as a control, then exercise the
+shared-object transfer and retirement obligations that distinguish this design.
+Report cold preparation as well as reuse of an already admitted variant.
 
 ## 7. Live component regrouping without changing authority (added)
 
