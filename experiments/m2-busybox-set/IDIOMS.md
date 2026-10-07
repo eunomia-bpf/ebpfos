@@ -1,14 +1,14 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 13/21,462 configured-image function symbols (0.0606% established; 7 end-state closure admission results supplied).** This is an evidence lower bound, not 21,449 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 16/21,462 configured-image function symbols (0.0746% established; 9 end-state closure admission results supplied).** This is an evidence lower bound, not 21,446 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-latest-closures-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-hchacha-event-join-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
-The source-BTF access census identifies known readers, writers and containing layouts, including nominal targets of exact pointer-field loads. This grants no pointer bounds, trust or lifetime facts. It resolves 46,973/133,359 read sites; 1,141 written member declarations have readers outside their known writer groups. The 79,228 unresolved read sites and address-only/escape uses prevent treating this as a complete migration-user set. This diagnostic does not mark any idiom generally handled or change the closure-complete headline. Raw: `results/m2-pointer-layout-census-20261007.tar.gz`.
+The source-BTF access census identifies nominal readers, writers and containing layouts, including exact pointer-field loads: 46,973/133,359 mapped reads, 1,364 layouts, and 1,141 written member declarations with readers outside writer groups. The 79,228 unresolved reads and address-only/escape uses prevent a complete migration-user set. No pointer trust, bounds, lifetime, general idiom coverage or admission follows. Raw: `results/m2-pointer-layout-census-20261007.tar.gz`.
 
 ## What counts
 
@@ -32,9 +32,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5914 |
+| closed_direct_graph_unverified | 5911 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 13 |
+| closed_direct_graph_admitted | 16 |
 
 ## Completed source closure pilots
 
@@ -47,8 +47,11 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `chacha_block_generic`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `chacha_permute`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `free_vmap_area_rb_augment_cb_rotate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `hchacha_block_generic`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `is_mergeable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `rb_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `reusable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `ring_buffer_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `tracefs_d_revalidate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `vm_stat_account`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 
@@ -60,9 +63,12 @@ Search covers every configured image function, including bodies outside the Busy
 
 | Root | Full closure | Missing function proofs | Own/closure idiom blockers | Legacy first outcomes |
 | --- | --- | ---: | --- | --- |
-| `hchacha_block_generic` | `chacha_permute`, `hchacha_block_generic` | 1 | None detected; missing `hchacha_block_generic` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `crng_fast_key_erasure` | `chacha_block_generic`, `chacha_permute`, `crng_fast_key_erasure` | 1 | kernel_global_write; missing `crng_fast_key_erasure` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `rb_iter_head_event` | `rb_event_length`, `rb_iter_head_event` | 1 | kernel_field_write, reference_count; missing `rb_iter_head_event` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `rb_validate_buffer` | `rb_event_length`, `rb_validate_buffer` | 1 | loop_no_static_bound, reference_count; missing `rb_validate_buffer` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `vrm_stat_account` | `vm_stat_account`, `vrm_stat_account` | 1 | kernel_field_write, per_cpu; missing `vrm_stat_account` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `ring_buffer_discard_commit` | `rb_event_length`, `ring_buffer_discard_commit` | 1 | kernel_field_write, kernel_global_write, list_or_tree, loop_no_static_bound, per_cpu, pointer_traversal_candidate, reference_count, tagged_pointer_candidate; missing `ring_buffer_discard_commit` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `__trace_event_discard_commit` | `__trace_event_discard_commit`, `rb_event_length`, `ring_buffer_discard_commit` | 2 | kernel_field_write, kernel_global_write, list_or_tree, loop_no_static_bound, per_cpu, pointer_traversal_candidate, reference_count, tagged_pointer_candidate; missing `__trace_event_discard_commit, ring_buffer_discard_commit` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `__accumulate_pelt_segments` | `__accumulate_pelt_segments` | 1 | None detected; compilation/link/entry proof absent | __accumulate_pelt_segments: legacy emitted/loaded; not closure evidence |
 | `__x64_sys_rseq` | `__x64_sys_rseq` | 1 | None detected; compilation/link/entry proof absent | __x64_sys_rseq: legacy emitted/loaded; not closure evidence |
 | `arch_cpu_idle_exit` | `arch_cpu_idle_exit` | 1 | None detected; compilation/link/entry proof absent | arch_cpu_idle_exit: legacy emitted/loaded; not closure evidence |
@@ -122,7 +128,6 @@ Smallest nontrivial closures (two bodies) for compiled-call pilots:
 | `get_topology_cpu_type_name` | get_topology_cpu_type | None detected; compilation/link/typed-entry admission unmeasured |
 | `guid_parse` | __uuid_parse | None detected; compilation/link/typed-entry admission unmeasured |
 | `hash` | jhash.9831 | None detected; compilation/link/typed-entry admission unmeasured |
-| `hchacha_block_generic` | chacha_permute | None detected; compilation/link/typed-entry admission unmeasured |
 | `htab_map_hash` | jhash.9748 | None detected; compilation/link/typed-entry admission unmeasured |
 | `i8042_set_reset` | kstrtobool | None detected; compilation/link/typed-entry admission unmeasured |
 | `in_rbtree_lock_required_cb` | is_bpf_rbtree_api_kfunc | None detected; compilation/link/typed-entry admission unmeasured |
@@ -147,7 +152,6 @@ Smallest nontrivial closures (two bodies) for compiled-call pilots:
 | `ptr_to_hashval` | siphash_1u64 | None detected; compilation/link/typed-entry admission unmeasured |
 | `regex_match_front` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |
 | `restore_regs` | emit_ldx | None detected; compilation/link/typed-entry admission unmeasured |
-| `ring_buffer_event_length` | rb_event_length | None detected; compilation/link/typed-entry admission unmeasured |
 | `save_args` | emit_stx | None detected; compilation/link/typed-entry admission unmeasured |
 | `sel_pos` | screen_glyph_unicode | None detected; compilation/link/typed-entry admission unmeasured |
 | `serial_base_match` | strncmp | None detected; compilation/link/typed-entry admission unmeasured |

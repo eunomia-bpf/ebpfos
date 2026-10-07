@@ -57,7 +57,7 @@ def crosscheck(record, outcome):
             'reason': 'structural family association, not a causal proof'}
 
 
-def report(census, manifest, names, outcomes, prior, raw, closure_results=()):
+def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None):
     from closure_analysis import analyze, conditional_greedy
     by_name = {r['function']: r for r in census['functions']}
     old = {r['function']: r for r in outcomes}
@@ -106,6 +106,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=()):
         f"Configuration and original LLVM18.1.3 linked IR: `{manifest['cohort']}`, [persistent inputs](canonical.json). The image has {measured['unique_image_names']:,} unique function names, {measured['linked_ir_definitions']:,} linked-IR definitions, and {len(measured['image_names_without_ir_definition']):,} image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All {len(names)} BusyBox-traced roots have IR measurements.", '',
         f"Raw: `results/{raw.name}.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.", '',
         'The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.', '',
+        *([access, ''] if access else []),
         '## What counts', '',
         'A root counts only after its full reachable closure is compiled, linked and admitted in its execution form, with no external native implementation. A native kfunc/helper that implements a Linux callee is an external dependency, regardless of whether the old loader admitted it. Only KOperations are the machine-code exception. Indirect targets must be resolved exhaustively; absence of a direct edge is not closure completeness. The original graph is conservative: no edge is dropped on the assumption that future optimization removes it.', '',
         'Independent native-caller admission, paired in-place pilots and name-projected results do not establish component closure admission or verified compiled-to-compiled links. Their designs are not credited as generally handled idioms. Only explicitly supplied end-state component closure results qualify; this round supplies none. Native Linux remains a separately executed differential oracle.' if not closure_results else
@@ -192,6 +193,8 @@ def main():
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--closure-outcomes', type=Path, default=Path(__file__).with_name('closure-outcomes.json'),
                         help='completed component closure admissions; no native callers/imports')
+    parser.add_argument('--access-census-archive', type=Path,
+                        help='recorded source-BTF access/partition diagnostic; supplies no admissions')
     args = parser.parse_args()
     manifest, names = selection(args.canonical_manifest)
     if not args.reuse_census:
@@ -232,7 +235,19 @@ def main():
             raise SystemExit('closure outcomes must use the matching cohort and end-state component form')
         closure_results = supplied['results']
         (raw / 'closure-outcomes.json').write_text(json.dumps(supplied, indent=2) + '\n')
-    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results)
+    access=None
+    if args.access_census_archive:
+        with tarfile.open(args.access_census_archive) as archive:
+            access_manifest=json.loads(archived_table(archive, 'canonical.json'))
+            if access_manifest['vmlinux_sha256']!=manifest['vmlinux_sha256']:
+                raise SystemExit('layout-user BTF identities belong to another source image')
+            partition=json.loads(archived_table(archive, 'partition.json'))
+        users=partition['btf_layout_users']
+        crossing=sum(bool(row['writers'] and set(row['reader_components'])-set(row['writer_components']))
+                     for row in users['fields'])
+        access=(f"The source-BTF access census identifies nominal readers, writers and containing layouts, including exact pointer-field loads: {users['mapped_read_sites']:,}/{users['read_sites']:,} mapped reads, {len(users['layouts']):,} layouts, and {crossing:,} written member declarations with readers outside writer groups. The {users['unresolved_read_sites']:,} unresolved reads and address-only/escape uses prevent a complete migration-user set. No pointer trust, bounds, lifetime, general idiom coverage or admission follows. Raw: `{args.access_census_archive}`.")
+        (raw/'access-census-input.json').write_text(json.dumps({'archive':str(args.access_census_archive)},indent=2)+'\n')
+    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access)
     (raw / 'IDIOMS.md').write_text(markdown)
     if args.publish:
         Path(__file__).with_name('IDIOMS.md').write_text(markdown)

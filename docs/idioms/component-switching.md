@@ -231,8 +231,8 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Thirteen source functions now have scoped stock admissions through V’s list/union/
-container/bitfield closures and U’s scalar/buffer/counter-write closures
+Sixteen source functions now have scoped stock admissions through V’s list/union/
+container/bitfield/event-reader closures and U’s scalar/buffer/HChaCha/counter-write closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 738 member declarations written by multiple source groups,

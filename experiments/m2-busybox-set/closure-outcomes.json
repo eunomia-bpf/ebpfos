@@ -241,6 +241,75 @@
         "verifier_sha256_at_run": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
         "note": "Paired execution in separately identified producer test bed; canonical image identity is source/admission only."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "rb_event_length",
+        "ring_buffer_event_length"
+      ],
+      "admitted_source_functions": [
+        "rb_event_length",
+        "ring_buffer_event_length"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "event_bitfield_driver",
+      "verified_program_functions": [
+        "event_bitfield_driver",
+        "event_fixture",
+        "rb_event_length",
+        "ring_buffer_event_length"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 16384,
+      "paired_cases_per_function_index": {
+        "0": 8192,
+        "1": 8192
+      },
+      "differences": 0,
+      "source_evidence": "results/v-event-bitfield-closures-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      }
+    },
+    {
+      "compiled_source_functions": [
+        "chacha_permute",
+        "hchacha_block_generic"
+      ],
+      "admitted_source_functions": [
+        "chacha_permute",
+        "hchacha_block_generic"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "chacha_permute",
+        "hchacha_block_generic",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "paired_cases_per_function_index": {
+        "0": 512,
+        "1": 512
+      },
+      "differences": 0,
+      "source_evidence": "results/u-hchacha-closures-20261007.tar.gz",
+      "canonical_admission_evidence": "results/u-hchacha-closures-20261007.tar.gz#canonical-admission",
+      "analysis_evidence": "results/m2-hchacha-event-join-20261007.tar.gz",
+      "execution_verifier": {
+        "producer_kernel": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_sha256_at_run": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Source/admission uses canonical image; separate producer execution testbed differs."
+      }
     }
   ]
 }
