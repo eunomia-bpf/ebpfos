@@ -1372,7 +1372,8 @@ indirect calls and 1,343 assembly-bearing bodies**; these obligations overlap.
 Scoped leaf admissions do not discharge these
 dependencies or establish the leaves in a pipe caller context.
 The [entry-frontier analysis](../../experiments/m2-busybox-set/MILESTONE.md),
-committed in `e66d9fc7`, attributes these barriers to **33 selected pipe entries**.
+committed in `e66d9fc7`, maps the original unavailable-body/indirect-call
+frontier for **33 selected pipe entries**.
 Small leaf frontiers are useful pilots, not substitutes for construction,
 I/O, wait, poll and release paths. Its referenced-table edges are conservative
 possibilities, not observed calls; barrier counts are neither verifier verdicts
