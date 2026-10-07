@@ -107,7 +107,8 @@ using allocation/type metadata and dynamic points-to analysis. Integer-encoded
 pointers and pointer-containing unions required annotations or callbacks
 ([ASPLOS 2013, §§5.2–5.4](https://download.vusec.net/papers/asplos-2013.pdf)).
 DynAMOS already adapted live Linux pipefs capacity while preserving buffered
-data through a manual handler; its prototype lacked SMP support
+data through a manual handler. Shadow fields tracked traffic/adaptation;
+the handler resized under the pipe semaphore. Its prototype lacked SMP support
 ([EuroSys 2007, §§4, 5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
 Bento safely replaced Rust filesystems inside Linux with filesystem-defined
 state transfer ([FAST 2021, §3.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
@@ -151,6 +152,12 @@ interrupt context. Specify post-publication conversion failure separately from
 precommit rollback, preserving work already completed under the new version.
 
 **Benefit.** Preserve descriptors, buffered data and progress during maintenance.
+DynAMOS's same-size, one-page pipe adaptation incurred **3.23% overhead**;
+it reported **no performance benefit** from compiling Linux 2.4 pipefs with
+different buffer sizes
+([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+This is an adaptation-cost control, not evidence that migrating a live pipe
+improves throughput.
 Bento measured **about 15 ms** filesystem unavailability when adding provenance
 tracking ([FAST 2021, §5.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
 KUP preserved **32 GB** of memcached state across Linux **3.17-rc7 → 4.1** with
@@ -179,8 +186,11 @@ Report this observer closure explicitly; an idle subscriber is not drained
 merely because no old function is executing. Inject preparation and
 partial-migration failure; preserve already published data. Test reverse update
 after new work, including range refusal. Report pause distributions versus live
-state volume and total upgrade cost. On the minimal kernel, also run a workload
-whose admitted closure shares no changed functions/types; report its tail
+state volume and total upgrade cost. Include a same-capacity replacement with
+identical buffered data as a control for replacement overhead; attribute any
+capacity-change gain separately to the new implementation/configuration. On the
+minimal kernel, also run a workload whose admitted closure shares no changed
+functions/types; report its tail
 latency and progress during preparation, drain, migration and publication.
 Shared runtime resources may still cause stalls. Two pipe workloads do not
 provide this control when both use the changed type. A synthetic reorder
@@ -880,13 +890,19 @@ peripheral-core offloading or portability of hardware entry/the complete kernel.
 
 ## 13. Replace the switching and admission machinery itself (added)
 
-**Prior work and delta.** Theseus jointly replaced its Ethernet driver and
+**Prior work and delta.** DynAMOS replaced its own trampoline-installing function
+with an instrumented duplicate
+([EuroSys 2007, §6](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf)).
+Theseus jointly replaced its Ethernet driver and
 evolution client, using the client's own evolution features while preserving
 downloads ([OSDI 2020, §7.1](https://www.usenix.org/system/files/osdi20-boos.pdf)).
-Self-update therefore predates eBPFOS. The proposed delta is **replacement of
+Self-update, including an update mechanism's own function, therefore predates
+eBPFOS. The proposed delta is **replacement of
 automatically compiled switching machinery and stock verifier/JIT components
 under the same function/type, authority and retirement contracts**, inside a
 Linux-derived kernel. Updating a client application establishes a narrower scope.
+An instrumented duplicate installer likewise does not establish complete
+runtime-state migration or replacement of the verifier/JIT.
 
 **Needs.** Admit replacements using the running admission machinery; prepare an
 eBPF handoff closure that does not depend on the component being replaced.
