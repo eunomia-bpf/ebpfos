@@ -338,7 +338,12 @@ pipe closure belongs in a separate closure test, not a fabricated pipe result.
 packet-filter writes to scratch memory and enforced the policy before execution
 ([OSDI 1996, §3](https://www.usenix.org/legacy/publications/library/proceedings/osdi96/full_papers/necula/html/node11.html)).
 Static access restrictions without per-access checks are therefore a direct
-precedent. SVA compiled Linux to a typed virtual instruction set
+precedent. Mondrix enforced word-granularity permissions between Linux modules
+with modeled MMP hardware checking every access
+([SOSP 2005, §§1–2](https://www.cs.utexas.edu/~witchel/pubs/witchel05sosp-mondrix.pdf)).
+Fine-grained protection of legacy Linux is also a precedent; it does not establish
+static, source-derived authority for each function. SVA compiled Linux to a typed
+virtual instruction set
 and combined analysis with runtime checks
 ([SOSP 2007, §§3–4](https://llvm.org/pubs/2007-SOSP-SVA.pdf)).
 LXFI enforced write/call capabilities, inferred initial call privileges from
@@ -384,6 +389,11 @@ The PCC packet filters had **no runtime checking overhead**, with **1–3 ms
 one-time proof validation** on DEC Alpha
 ([OSDI 1996, abstract](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
 Those costs concern hand-written filters, not automatic Linux componentization.
+Mondrix's full-system simulations reported **3.3–14.8% extra modeled cycles**
+in Table 5 and **1.1–10.2% less free kernel memory** in Table 7; stricter network
+buffer permission revocation increased the web-server cost to **19.1%**
+([SOSP 2005, §5.2](https://www.cs.utexas.edu/~witchel/pubs/witchel05sosp-mondrix.pdf)).
+These are modeled hardware/software costs, not real-hardware or eBPFOS results.
 BULKHEAD reported **2.44% average overhead** across its Phoronix benchmarks
 with **160 isolated LKMs** on Linux 6.1; Table V includes **7.29%** for one
 nginx setting, so the mean is not a worst-case bound
@@ -408,6 +418,12 @@ in `2a76506e`, admit `bprm_stack_limits` and `vm_stat_account` in private caller
 contexts. They establish source writes within known writable objects; their
 source-field reports do not enforce a narrower fixed field authority on shared
 objects. They therefore do not yet meet this capability's demonstration.
+The [BTF write census](../../experiments/m2-busybox-set/PARTITION.md), committed
+in `828cbe27`, maps **14,186/65,590** recognized IR write sites to declared
+members; **673 members** have writers in multiple source groups. Those are
+declaration-level facts across possible object instances, not shared-object
+ownership, enforced permissions, or complete migration roots. Unresolved writes
+prevent using this partial census to claim complete authority discovery.
 Keep both fields inside the same live object and component: ordinary object
 bounds and component isolation should admit the valid comparison access, while
 the selected function's fixed field authority should reject it. Separate this
@@ -813,8 +829,9 @@ closure test. Actual BusyBox syscall execution through the eBPF kernel requires
 the minimal-kernel milestone; it must not be demonstrated by silently routing
 calls through native Linux. Native Linux runs separately as the semantic oracle.
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`3be4aaeb`, reports **6/21,462 source functions confirmed closure-complete** in
-caller-checked private fixture contexts, with no complete subsystem admission.
+`36d9febc`, reports **13/21,462 configured-image functions confirmed
+closure-complete** in caller-checked private fixture contexts, with no complete
+subsystem admission.
 This scoped admission does not establish arbitrary caller contexts, subsystem
 switching, or all-eBPF BusyBox execution. The committed
 [candidate census](../../experiments/m2-busybox-set/MILESTONE.md) recommends
