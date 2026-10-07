@@ -26,7 +26,9 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites'), default='fields')
+    parser.add_argument('--source-linker', type=Path,
+                        help='current C++ component linker; retain source data initializers for the extracted closure')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -44,6 +46,8 @@ def main():
     inodecounts = args.pilot == 'inodecounts'
     filemodes = args.pilot == 'filemodes'
     timewrites = args.pilot == 'timewrites'
+    rtc = args.pilot == 'rtc'
+    lifted = counters or timewrites or rtc
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
@@ -86,6 +90,10 @@ def main():
         functions=('set_normalized_timespec64','time64_to_tm')
         types=('timespec64','tm')
         driver=HERE/'time_write_closure_driver.c'
+    if rtc:
+        functions=('rtc_time64_to_tm','rtc_tm_to_time64','rtc_valid_tm')
+        types=('rtc_time',)
+        driver=HERE/'rtc_write_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -111,9 +119,32 @@ def main():
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader'),
         '-o', build / 'body-report'])
     command('source-closure', [build / 'body-report', '--graph', build / 'source.bc'])
+    if args.source_linker:
+        # LLVM extraction identifies the source bodies; the C++ linker follows
+        # their IR operands to retain actual data definitions and initializers.
+        # This parses only the graph report, never source or IR text.
+        with (run/'source-closure.log').open() as stream:
+            members=[row['caller'] for row in csv.DictReader(stream,delimiter='\t')
+                     if row['kind']=='definition']
+        (build/'members.txt').write_text('\n'.join(members)+'\n')
+        command('source-data', [args.source_linker.resolve(), '--input',source/'linked-ir.bc',
+            '--members',build/'members.txt', '--out',build/'source-data.bc',
+            '--graph',run/'source-data-calls.tsv',
+            *[item for name in functions for item in ('--entry',name)]])
+        command('source-data-symbols', [build/'body-report','--data',build/'source-data.bc'])
+        with (run/'source-data-symbols.log').open() as stream:
+            data=[row['symbol'] for row in csv.DictReader(stream,delimiter='\t')]
+        # Extract from the C++-selected module, keeping every retained data
+        # initializer. LLVM extraction omits unrelated module file assembly;
+        # source inline assembly and unresolved calls remain in the bodies.
+        command('extract-data', ['llvm-extract-18','--recursive',
+            *['--func='+name for name in members], *['--glob='+name for name in data],
+            build/'source-data.bc','-o',build/'source.bc'])
+        command('source-closure', [build/'body-report','--graph',build/'source.bc'])
+        command('source-symbols', ['llvm-nm-18',build/'source.bc'])
     contract_input=build/'source.bc'
     oracle_input=build/'closure.bc'
-    if counters or timewrites:
+    if lifted:
         plugin_flags=flags('--cxxflags','--ldflags','--system-libs','--libs','core','passes','mc','mcparser')
         for name,path in (('sections','sections/pass.cpp'),('x86','plan/x86_ir_pass.cpp')):
             command('build-'+name,['clang++-18','-O2','-fPIC','-shared',
@@ -197,6 +228,11 @@ def main():
             ('time64_to_tm',field,'8' if field=='tm_year' else '4')
             for field in ('tm_sec','tm_min','tm_hour','tm_mday','tm_mon','tm_year','tm_wday','tm_yday')}
         assert all(r['atomic']=='0' and r['volatile']=='0' for r in writes)
+    elif rtc:
+        assert len(writes)==9 and {(r['function'],r['type'],r['field'],r['bytes']) for r in writes}=={
+            ('rtc_time64_to_tm','rtc_time',field,'4') for field in
+            ('tm_sec','tm_min','tm_hour','tm_mday','tm_mon','tm_year','tm_wday','tm_yday','tm_isdst')}
+        assert all(r['atomic']=='0' and r['volatile']=='0' and r['argument']=='1' for r in writes)
     elif minmax:
         fields=[r for r in writes if r['type']=='minmax']
         assert {r['function'] for r in fields}==set(functions)
@@ -213,7 +249,7 @@ def main():
         ROOT / 'tools/componentizer/component_link/subprograms.cpp',
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
-    driver_flags=['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites else []
+    driver_flags=['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc else []
     command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar', *driver_flags,
         '-emit-llvm', '-I', build, '-c', driver,
         '-o', build / 'driver.bc'])
@@ -231,6 +267,8 @@ def main():
         build / 'final.bc', '-o', build / 'closure.o'])
     command('disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
     command('undefined-symbols', ['llvm-nm-18', '--undefined-only', build / 'closure.o'])
+    if (run/'undefined-symbols.log').read_text().strip():
+        raise RuntimeError('closure object still depends on external symbols; see undefined-symbols.log')
     command('native-driver', ['clang-18', '-O2', '-g', '-fshort-wchar', '-DNATIVE_ORACLE', *driver_flags,
         '-I', build, '-c', driver, '-o', build / 'oracle-driver.o'])
     command('native-source', ['clang-18', '-O2', '-c', oracle_input,
@@ -238,7 +276,7 @@ def main():
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
     command('loader', ['cc', '-O2', '-static',
-        *(['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites else []),
+        *(['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc else []),
         *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])
@@ -251,13 +289,20 @@ def main():
                  ROOT / 'tools/componentizer/idioms/write_contract.cpp',
                  ROOT / 'tools/componentizer/component_link/subprograms.h',
                  ROOT / 'tools/componentizer/debug_linkage.h',
+                 ROOT / 'tools/componentizer/idioms/inlined_bodies.cpp',
                  driver, HERE / 'write_closure_runner.c', Path(__file__)):
         with path.open('rb') as stream:
             identities[str(path)] = hashlib.file_digest(stream, 'sha256').hexdigest()
     if args.admission_image:
         path=args.admission_image.resolve()
         identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
-    if counters or timewrites:
+    if args.source_linker:
+        path=args.source_linker.resolve()
+        identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+        for relative in ('component_link/link.cpp','component_link/unit_types.h'):
+            path=ROOT/'tools/componentizer'/relative
+            identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+    if lifted:
         for relative in ('plan/x86_ir_pass.cpp','plan/asm_lifter.h','sections/pass.cpp'):
             path=ROOT/'tools/componentizer'/relative
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()

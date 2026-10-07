@@ -13,14 +13,22 @@ using namespace llvm;
 
 int main(int argc, char **argv) {
   bool graph = argc == 3 && StringRef(argv[1]) == "--graph";
-  if (argc != 2 && !graph) {
-    errs() << "usage: inlined-bodies [--graph] final.bc\n";
+  bool data = argc == 3 && StringRef(argv[1]) == "--data";
+  if (argc != 2 && !graph && !data) {
+    errs() << "usage: inlined-bodies [--graph|--data] final.bc\n";
     return 1;
   }
   LLVMContext context;
   SMDiagnostic error;
-  auto module = parseIRFile(argv[graph ? 2 : 1], error, context);
+  auto module = parseIRFile(argv[graph || data ? 2 : 1], error, context);
   if (!module) { error.print(argv[0], errs()); return 1; }
+  if (data) {
+    outs() << "symbol\tconstant\n";
+    for (const GlobalVariable &global : module->globals())
+      if (global.hasInitializer())
+        outs() << global.getName() << '\t' << global.isConstant() << '\n';
+    return 0;
+  }
   if (graph) {
     outs() << "caller\tcallee\tkind\n";
     for (const Function &function : *module) {

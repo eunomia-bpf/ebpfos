@@ -96,6 +96,6 @@ int main(int argc, char **argv) {
       puts("");
     }
   bpf_object__close(object);
-  puts("WRITE_EXECUTED functions=2 cases=1024");
+  puts("WRITE_EXECUTED selections=2 cases=1024");
   return 0;
 }

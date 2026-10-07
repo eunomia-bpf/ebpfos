@@ -1918,3 +1918,43 @@ U compiled/admitted/running move 26→28 from that pilot (+2 each); removal
 adds zero. M2 committed headline is 44/21,462, with these two bodies awaiting
 its join; subsystem/switching admissions remain zero and all-eBPF boot is
 untested. Fourteen foreign dirty cleanup regions remain pending and untouched.
+
+## Continued end-state field-write proof — 2026-10-07
+
+The clean executable-path audit finds retained source/BTF analyses, compiled
+linking and single-instruction KOperation emission rather than another native
+binding to remove. The fourteen inventoried foreign dirty cleanup regions
+remain an external git-workflow constraint; they and the associated foreign
+runner are not overwritten or claimed removed. No native argument helper,
+registration, fallback, object takeover or arena adapter is restored.
+
+Unblocked effect work now proves the original RTC constructor and its two
+consumers in one complete source closure. Current C++ linking retains the
+original month-length initializer; the C++ body report gains a read-only data
+listing for ordinary LLVM extraction. No source/IR regex producer or object
+repair is introduced. The first clone carried unrelated kernel file assembly
+and stopped before codegen; its diagnostic remains in raw output. Corrected
+extraction retains source bodies and data definitions, with inline assembly
+and unresolved calls still visible. The three RTC bodies have neither.
+
+Separate four-vCPU native/eBPF KVM guests match 1,024 paired cases, including
+all twelve months, century/leap boundaries, epoch zero/-1 and year 9999.
+The actual object has no undefined symbol and passes a fresh canonical stock
+load: 2,949 analyzed instructions, unchanged 1,000,000 limit, four JIT
+subprograms/1,858 JIT bytes with all three source bodies in loaded BTF.
+Original private stores and table checks remain. ELF/entrypoint, the
+100,000-call runtime reference model and 179 working-checkout M2 host tests
+pass; deleted Python producer presence stays 0/82. Kernel is clean at
+`e5604910b` and unchanged.
+
+U scoped compiled/admitted/running move 28→31 (+3 each); cleanup adds zero.
+M2 joined the prior time bodies in `9e2df3d2`, moving 44→46/21,462; the RTC
+bodies await its join. Private contexts only: shared authority, general
+locking/allocation/owned references, subsystem/switching and boot remain
+unproven. [Result](../../experiments/u-imports/RTC-WRITE-CLOSURES.md).
+Raw: `results/u-rtc-write-closures-20261007.tar.gz`, 66 byte-verified files,
+3,048,597 bytes, SHA-256
+`3c43e098e314536b3f4c2bb34d7d6e0035fcbf3c7ed8cf8fac1f66ac46cc3f05`.
+Large cited source/final/object artifacts stay in `.build/u-rtc-write-closures`;
+ten redundant own outputs (135,359,028 bytes) and expanded logs are deleted
+after hash recording and archive byte verification.

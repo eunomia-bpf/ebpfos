@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: twenty-two complete private write/descriptor source bodies pass; general shared-object
+Status: twenty-seven complete private write/descriptor/consumer source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -206,6 +206,37 @@ concurrent synchronization nor arbitrary allocation, ownership transfer,
 shared pointer publication, bitfield read-modify-write, migration or replacement.
 It is not a proof for every possible source calling context.
 
+### RTC constructor and read-only consumers
+
+The next closure pilot links the original `rtc_time64_to_tm`,
+`rtc_tm_to_time64` and `rtc_valid_tm` source bodies. The compiled owner
+constructs an unpublished, exact-layout `rtc_time` through the first export;
+the other exports consume that same allocation. Conversion writes its nine
+integer fields directly. The current C++ component linker follows the IR
+operands to retain the original month-length table and its initializer,
+rather than importing native data or recreating it in a fixture. LTO-inlined
+calendar arithmetic remains part of the original bodies.
+
+Static caller-context verification must prove all stores, subsequent reads
+and the source validator's table index against the actual allocations. The
+fixture compares round trips, valid/invalid returns, the entire output object,
+its surrounding guards and padding with the separately executed native arm.
+Its bounded date inputs and deliberate invalid field values are test inputs,
+not runtime guards inserted into source code. This is a private output and
+consumer protocol; it grants no shared RTC authority, hardware access,
+clock state, locking or general object lifetime proof.
+
+All three bodies are stock admitted and running: separate four-vCPU guests
+match 1,024 paired cases, including all twelve months, the epoch boundary,
+2000's leap day, the non-leap centuries 1900/2100 and year 9999. Fresh canonical
+stock admission analyzes 2,949 instructions with the unchanged 1,000,000
+limit; the actual loaded BTF retains all three bodies and the driver.
+The first attempt retained unrelated whole-kernel file assembly and stopped
+before codegen. The C++ data report plus ordinary LLVM extraction retains
+selected bodies and initializers; source inline assembly and unresolved calls
+remain visible. The three selected RTC bodies contain neither.
+[Result and reproduction](../../experiments/u-imports/RTC-WRITE-CLOSURES.md).
+
 For the buffer subset, caller-context verification must also establish the
 full allocation extent and the round/loop bounds. The footprint report does
 not bound a source parameter at runtime: the fixture supplies source-valid
@@ -232,9 +263,17 @@ Arbitrary loop inputs and shared/escaping buffers remain unproven.
 | `bpf_dynptr_clone` / singleton | Original complete opaque descriptor copy or rejected-NULL clearing | 1 | 1 |
 | `bpf_dynptr_is_null` / singleton | Source public-view pointer-state query | 1 | 1 |
 | `bpf_dynptr_is_rdonly` / singleton | Source public-view flag query, including NULL behavior | 1 | 1 |
+| `inode_set_bytes` / singleton | Original block/remainder stores | 1 | 1 |
+| `__inode_add_bytes` / singleton | Original carry and block/remainder updates | 1 | 1 |
+| `__inode_sub_bytes` / singleton | Original borrow and block/remainder updates | 1 | 1 |
 | `nonseekable_open` / singleton | Original `file.f_mode` clear of seek/pread/pwrite bits | 1 | 1 |
 | `stream_open` / singleton | Original `file.f_mode` stream/atomic-position update | 1 | 1 |
 | `shmem_file_open` / singleton | Original `file.f_mode` direct-I/O bit, including error path | 1 | 1 |
+| `set_normalized_timespec64` / singleton | Original normalized seconds/nanoseconds stores | 1 | 1 |
+| `time64_to_tm` / singleton | Original calendar output stores | 1 | 1 |
+| `rtc_time64_to_tm` / singleton | All nine original `rtc_time` stores | 1 | 1 |
+| `rtc_tm_to_time64` / singleton | Read-only consumer of the constructed RTC object | 1 | 1 |
+| `rtc_valid_tm` / singleton | Read-only validator, including original month-length table | 1 | 1 |
 
 The first two are real BusyBox-traced cohort functions. One eBPF fixture entry links
 both complete source bodies as static members: three JIT subprograms, two
