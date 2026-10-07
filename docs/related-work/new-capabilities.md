@@ -516,6 +516,12 @@ Without substantive version effects, this belongs within the update protocol.
 
 **Prior work and delta.** PCC admitted hand-written filters without runtime checks
 ([OSDI 1996](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
+SPIN's trusted Modula-3 compiler and dynamic linker enforced exported interfaces in
+one kernel address space, with protected calls between logical domains. Its protection
+policy followed language interfaces, rather than each original Linux function's inferred
+field writes ([SOSP 1995, §3.1](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
+Static protection with cheap communication is therefore established; eliminating
+permission checks alone is not the proposed novelty.
 TCP BPF enforces an interface field whitelist, not independently inferred authority
 for each original Linux function ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/bpf_tcp_ca.c)).
 WIT inferred writable objects with field-insensitive analysis/runtime checks
@@ -566,7 +572,17 @@ Subobject narrowing must also preserve legal parent recovery without granting ev
 function direct write access to every enclosing field.
 
 **Benefit.** Restrict writes without dynamic permission tests; near-zero incremental
-cost is unmeasured. WIT's nine SPEC CPU2000 cases cost **10% mean/25% maximum** on
+cost is unmeasured. PCC's four hand-tuned Alpha packet filters contained **8–47
+instructions** and required **780–2,350 µs proof validation**, then ran without added
+checks. Measurements used a 200,000-packet offline trace on 175 MHz DEC Alpha
+3000/600, 64 MB, OSF/1; this establishes a small-program admission/runtime tradeoff,
+not Linux field-policy cost
+([OSDI 1996, §3.1, Table 1, author-uploaded paper](https://www.researchgate.net/publication/2468079_Safe_kernel_extensions_without_run-time_checking)).
+SPIN's protected null in-kernel call cost **0.13 µs**, versus **4 µs** for its system
+call, on 133 MHz Alpha AXP 3000/400 with 64 MB. The null call measures control
+transfer, not field writes, and repeated-iteration averages may favor warm caches
+([SOSP 1995, §§5–5.2, Table 2](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
+WIT's nine SPEC CPU2000 cases cost **10% mean/25% maximum** on
 Windows/Phoenix ([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
 BGI's cached FAT PostMark test (10,000 files/one million transactions) increased
 kernel CPU time **10.01%** and reduced throughput **12.31%** on Vista Enterprise
@@ -620,7 +636,12 @@ A valid typed call from A to B must retain B's own store authority without grant
 A direct-store rights; measure broader delegation claims separately. Include
 legal-but-wrong values. Report instructions/cycles/memory/admission and unsaturated
 workload CPU/tail latency against identical BPF lowering; zero overhead requires
-measurement.
+measurement. Report total compiled-kernel cost against native Linux separately from
+incremental field-policy cost. If enforcement changes storage, calls or alias handling,
+charge those costs and say when an identical-lowering control is unavailable. Absence
+of dynamic permission branches does not establish equal JIT code, register pressure,
+cache behavior or preparation cost. Keep admission/compilation latency separate from
+steady execution, and report the workload range in which preparation is amortized.
 
 ## 5. Per-application debloating: load only needed functions
 
