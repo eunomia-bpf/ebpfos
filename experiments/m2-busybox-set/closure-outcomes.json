@@ -1400,6 +1400,116 @@
         },
         "scope": "Archived private fixture reported words and zero untouched flags only; no raw queue snapshot, shared authority or guest SMP atomic proof."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "calc_global_load",
+        "calc_global_load_tick",
+        "calc_load_fold_active",
+        "calc_load_n",
+        "do_timer",
+        "get_avenrun"
+      ],
+      "admitted_source_functions": [
+        "calc_global_load",
+        "calc_global_load_tick",
+        "calc_load_fold_active",
+        "calc_load_n",
+        "do_timer",
+        "get_avenrun"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "calc_global_load",
+        "calc_global_load_tick",
+        "calc_load_fold_active",
+        "calc_load_n",
+        "do_timer",
+        "get_avenrun",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "calc_global_load_tick",
+        "do_timer",
+        "calc_global_load",
+        "calc_load_fold_active",
+        "get_avenrun",
+        "calc_load_n"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "exported_tick_timer_then_load",
+        "exported_tick_load_then_timer"
+      ],
+      "paired_cases_per_fixture_group": {
+        "exported_tick_timer_then_load": 512,
+        "exported_tick_load_then_timer": 512
+      },
+      "source_evidence": "results/m2-load-export-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-load-export-canonical-20261007.tar.gz",
+      "execution_verifier": {
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-load-export-closures-20261007.tar.gz:u-load-export-closures-20261007/",
+        "canonical_load_separate": true
+      },
+      "source_replay": {
+        "producer_archive": "results/u-load-export-closures-20261007.tar.gz",
+        "producer_prefix": "u-load-export-closures-20261007",
+        "final_artifacts_match_recorded_hashes": true,
+        "byte_identical_original_source_replay": {
+          "source.bc": "7a706a657a53ef4fafe6892897223260bd9250f2ea1f1c727a0a879e897f3e9f",
+          "types.h": "e1a330f336e28f4272b25ec2911f1d32ab281af6e6cd46de0b855375bb2f796b",
+          "writes.tsv": "c30676ccd56b140812f254507ae924a436c6542b4d45df21d50c0e48d254d05d"
+        },
+        "producer_intermediate_IR_replayed": false,
+        "recorded_cpp_lifting_replayed": true,
+        "scope": "Selected original source and private fixture only; no caller/subsystem/switching coverage."
+      },
+      "data_alias_map_replay": {
+        "map": "/workspaces/canonical/20261006-2d3e88d9f/native-symbols.tsv",
+        "sha256": "eca3fccc9e8a6a8235cc174da7bcd363f6511cd1d067aa139390f30872c78d9c",
+        "matches_pin_and_producer": true,
+        "scope": "Build-time data alias witness only; no runtime native binding."
+      },
+      "independent_reported_word_review": {
+        "paired_cases": 1024,
+        "differences": 0,
+        "observation_words_per_case": 24,
+        "independently_checked_words_per_case": 20,
+        "due_delta_wrap_counts": {
+          "0": {
+            "first_due": 272,
+            "first_nonzero_delta": 240,
+            "first_fold_nonzero": 488,
+            "second_fold_nonzero": 480,
+            "second_due": 312,
+            "first_negative_delta": 104,
+            "power_32_iterations": 8,
+            "clock_wrap": 192
+          },
+          "1": {
+            "first_due": 272,
+            "first_nonzero_delta": 240,
+            "first_fold_nonzero": 488,
+            "second_fold_nonzero": 480,
+            "first_negative_delta": 104,
+            "power_32_iterations": 8,
+            "clock_wrap": 192
+          }
+        },
+        "distinct_defined_shifts": 64,
+        "distinct_repetition_values": 44,
+        "export_checks_use_reported_averages": true,
+        "scope": "Archived private fixture reported words and zero untouched flags only; no raw queue snapshot, shared authority or guest SMP atomic proof."
+      }
     }
   ]
 }

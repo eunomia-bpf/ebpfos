@@ -461,7 +461,7 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Fifty-six source functions have scoped stock admissions in private caller fixtures
+Fifty-nine source functions have scoped stock admissions in private caller fixtures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,
@@ -1508,3 +1508,38 @@ Raw: `results/m2-load-tick-source-20261007.tar.gz`,
 `results/m2-load-tick-canonical-20261007.tar.gz`,
 `results/m2-migration-lemmas-20261007.tar.gz`,
 `results/m2-tick-migration-lemmas-round-20261007.tar.gz`.
+
+
+## Joined original load exports (2026-10-07)
+
+U `fbefa687` links original `calc_load_fold_active`, `get_avenrun` and
+`calc_load_n` with the repeated tick/timer/average closure. M2 reproduces the
+original source/data selection, twelve write leaves and saved-BTF fixture
+declarations exactly, and replays the recorded C++ section/instruction chain.
+The data-alias witness matches the pin and producer. Archived fixture source
+matches its recorded identity; later shared driver edits are not substituted.
+
+Fresh canonical four-vCPU KVM admits the exact object with all six source
+bodies and driver: 21,572 analyzed instructions, unchanged 1,000,000 limit,
+max states 17 / total 957 / peak 257. The 1,024 recorded separate native-source
+and BPF cases match 24 reported words with zero untouched flags. Independent
+word review checks 20 values per case, including both folding deltas and
+modular export/power arithmetic. Export checks use the reported global
+averages; absolute averages remain the separate native/BPF oracle comparison.
+All 64 defined shifts and 44 repetition values occur; eight cases per order
+require 32 original power-loop iterations. No loop cap or source guard was
+added. These are input coverage observations, not exhaustive arithmetic tests.
+
+The three new configured-image bodies are outside the historical BusyBox
+trace. Scoped credit moves 56→59/21,462 (0.2749%); 30 selections retain
+54,080 paired cases. Candidate-envelope member counts do not change. All
+228 M2 host controls pass; restored product Python remains 0/82. The queue,
+source globals and guarded export buffer are isolated private instances.
+This supplies no scheduler construction, shared-object authority, IRQ/SMP
+ordering, reference-holder inventory, migration, quiescence or publication
+proof. Complete subsystem/switch counts stay zero; the actual concurrent
+switching experiment remains blocked by those compiled closures.
+
+Raw: `results/m2-load-export-source-20261007.tar.gz`,
+`results/m2-load-export-canonical-20261007.tar.gz`,
+`results/m2-load-export-round-20261007.tar.gz`.
