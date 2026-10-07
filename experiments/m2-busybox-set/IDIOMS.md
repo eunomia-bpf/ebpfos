@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 44/21,462 configured-image function symbols (0.2050% established; 21 end-state closure admission results supplied).** This is an evidence lower bound, not 21,418 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 46/21,462 configured-image function symbols (0.2143% established; 22 end-state closure admission results supplied).** This is an evidence lower bound, not 21,416 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-code-reference-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-renamed-migration-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -32,9 +32,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5883 |
+| closed_direct_graph_unverified | 5881 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 44 |
+| closed_direct_graph_admitted | 46 |
 
 ## Completed source closure pilots
 
@@ -73,8 +73,10 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `refcount_warn_saturate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `reusable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `ring_buffer_event_length`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `set_normalized_timespec64`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `shmem_file_open`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `stream_open`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `time64_to_tm`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `too_many_pipe_buffers_hard`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `too_many_pipe_buffers_soft`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `tracefs_d_revalidate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -107,8 +109,12 @@ Search covers every configured image function, including bodies outside the Busy
 | `check_vma_flags` | `check_vma_flags`, `vma_fs_can_writeback`, `vma_needs_dirty_tracking` | 1 | per_cpu; missing `check_vma_flags` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `vma_set_page_prot` | `vma_fs_can_writeback`, `vma_set_page_prot`, `vma_wants_writenotify` | 1 | kernel_field_write; missing `vma_set_page_prot` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `crng_fast_key_erasure` | `chacha_block_generic`, `chacha_permute`, `crng_fast_key_erasure` | 1 | kernel_global_write; missing `crng_fast_key_erasure` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `ktime_get_coarse_ts64` | `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 1 | kernel_field_write, loop_no_static_bound; missing `ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `rb_validate_buffer` | `rb_event_length`, `rb_validate_buffer` | 1 | loop_no_static_bound, reference_count; missing `rb_validate_buffer` and its caller-context/compiled-link proof | load/record_cursor_alignment in private 64-byte record tail; cursor alignment unresolved |
+| `timespec64_add_safe` | `set_normalized_timespec64`, `timespec64_add_safe` | 1 | kernel_field_write, loop_no_static_bound; missing `timespec64_add_safe` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `vrm_stat_account` | `vm_stat_account`, `vrm_stat_account` | 1 | kernel_field_write, per_cpu; missing `vrm_stat_account` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `bpf_ktime_get_coarse_ns` | `bpf_ktime_get_coarse_ns`, `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 2 | kernel_field_write, loop_no_static_bound; missing `bpf_ktime_get_coarse_ns, ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `tk_set_wall_to_mono` | `set_normalized_timespec64`, `tk_set_wall_to_mono` | 1 | kernel_field_write, kernel_global_write, loop_no_static_bound; missing `tk_set_wall_to_mono` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `ring_buffer_discard_commit` | `rb_event_length`, `ring_buffer_discard_commit` | 1 | kernel_field_write, kernel_global_write, list_or_tree, loop_no_static_bound, per_cpu, pointer_traversal_candidate, reference_count, tagged_pointer_candidate; missing `ring_buffer_discard_commit` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `__trace_event_discard_commit` | `__trace_event_discard_commit`, `rb_event_length`, `ring_buffer_discard_commit` | 2 | kernel_field_write, kernel_global_write, list_or_tree, loop_no_static_bound, per_cpu, pointer_traversal_candidate, reference_count, tagged_pointer_candidate; missing `__trace_event_discard_commit, ring_buffer_discard_commit` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `__accumulate_pelt_segments` | `__accumulate_pelt_segments` | 1 | None detected; compilation/link/entry proof absent | __accumulate_pelt_segments: legacy emitted/loaded; not closure evidence |

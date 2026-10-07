@@ -199,7 +199,7 @@ cannot erase externally meaningful state. Removing meaningful state requires
 an abstraction/refinement argument, not just a generator flag. The current
 [BTF migration compiler](../../tools/componentizer/migrate/README.md) supports
 unchanged byte-aligned fields at moved offsets plus zeroed additions or declared
-constant integer defaults; it does not yet prove
+constant integer defaults, with explicit equal-type retained-field renames; it does not yet prove
 this protocol or all of the design's supported changes.
 
 Enumerate every live object, including per-CPU globals and objects reachable
@@ -447,7 +447,7 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Forty-four source functions have scoped stock admissions in private caller fixtures
+Forty-six source functions have scoped stock admissions in private caller fixtures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,
@@ -829,3 +829,57 @@ no general pointer/lifetime or switching coverage follows. Two earlier rejected
 caller contexts remain recorded controls. See the [V pilot](../../experiments/v-verifier/TYPE-CLOSURE-PAGE-ADDRESS.md)
 and [current round](../../experiments/m2-busybox-set/STATUS.md). Raw:
 `results/m2-code-reference-census-20261007.tar.gz`.
+
+## Declared retained-field identity through renaming
+
+A spelling change is not an added field plus a default. The C++ BTF migration
+compiler accepts explicit `--field-rename OLD=NEW` declarations, pairing only
+equal source type/width declarations. The old spelling must disappear; the
+new spelling must be fresh in the old layout. Each source and destination is
+unique. Mapped targets belong to the retained set and cannot receive an added
+field default. All existing extent/overlap, bitfield, type/tag and deletion
+refusals remain. This restricted declaration language excludes spelling reuse
+and rename cycles; neither is inferred from byte offsets.
+
+For each accepted pair `(a,b)`, the generated migration copies every byte of
+`a` to the BTF offset of `b`, after zeroing target padding. Nonoverlapping
+source/target allocations and nonoverlapping declared members establish that
+each retained value is preserved independently. A rename-only layout also
+changes its BTF type version. Reverse projection reads the **current** `b`
+value and writes `a`; it never restores an old snapshot. This establishes
+retained byte values under the declared identity, not their semantic meaning:
+the update contract must prove that the rename preserves abstraction, and
+that the paired field's type equality covers the supported layout. No change
+grants live-object roots, publication authority or general switching safety.
+
+The private prerequisite renames canonical `minmax_sample.t/v` to
+`ticks/value` while reversing their offsets, then changes retained state
+before projecting it back. Independent byte/state comparison must include
+forward snapshots, current-state reverse values, target padding and invalid
+request guards. It supplies no source-function admission or subsystem-switch
+credit.
+
+Actual four-vCPU canonical and testbed KVM stock admission succeeds: 2,796
+analyzed instructions, unchanged1,000,000 limit, max/total/peak states4/42/42.
+Separate native-generated-algorithm/eBPF guests match768 returns and forty-word
+post-states, zero differences:384 full forward snapshots, then384 reverse
+requests after current retained-state changes (160 valid/224 invalid). The
+report independently reconstructs every240 allocation bytes. Forward/reverse
+bitcode is byte-identical to the prior final pure-reorder pilot; only the
+declared identity/BTF version changed. Generator host controls cover spelling-only
+changes, current-state reverse projection and missing, duplicate, colliding,
+malformed, wrong-type and default-over-retained declarations. The175 M2 host
+controls pass. This is not a native Linux subsystem oracle, live migration,
+quiescence, publication, rollback or switching proof; headline gain0. Raw:
+`results/m2-renamed-migration-20261007.tar.gz`. Reproduce the existing migration
+orchestrator with `--rename` and a fresh result directory.
+
+The accompanying U time-output join independently raises scoped source
+admissions44→46/21,462. Original source, write records and saved-BTF declarations
+reproduce byte-for-byte; the exact paired object passes fresh canonical
+four-vCPU stock load with both source bodies and driver present (1,809 analyzed
+instructions). Recorded native/eBPF guests match1,024 cases including all
+output/padding/guard bytes. The producer deleted its post-lifting intermediate;
+that intermediate is not replay-validated. Neither private normalization nor
+calendar output establishes shared clock state, general write authority,
+live-object migration or switching. [Latest measurement](../../experiments/m2-busybox-set/STATUS.md).

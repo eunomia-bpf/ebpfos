@@ -25,6 +25,8 @@ static cl::opt<std::string> reverseIrPath("reverse-llvm-out",
 static cl::opt<std::string> observedName("observe-field"),ownerName("owner-type"),manifestPath("component-manifest");
 static cl::list<std::string> fieldDefaults("field-default",
   cl::desc("Declared added integer field default: NAME=DECIMAL (repeatable)"));
+static cl::list<std::string> fieldRenames("field-rename",
+  cl::desc("Declared retained field identity: OLD=NEW (repeatable, fresh destination spelling)"));
 struct Copy { e2::Field from,to; };
 struct Default { e2::Field field; APInt bits; std::string value; };
 struct Plan {
@@ -50,16 +52,33 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
   std::map<std::string,e2::Field> before,after;
   for(auto &f:p.from.fields) if(!before.emplace(f.name,f).second) fail("duplicate old field: "+f.name);
   for(auto &f:p.to.fields) if(!after.emplace(f.name,f).second) fail("duplicate new field: "+f.name);
+  std::map<std::string,std::string> renames;
+  std::set<std::string> renameTargets;
+  for(const auto &declaration:fieldRenames) {
+    auto pair=StringRef(declaration).split('=');
+    auto from=pair.first.str(),to=pair.second.str();
+    if(from.empty() || to.empty() || pair.second.contains('=') || from==to)
+      fail("rename requires OLD=NEW with distinct field names: "+declaration);
+    if(!before.count(from)) fail("rename requires an old field: "+from);
+    if(!after.count(to)) fail("rename requires a new field: "+to);
+    if(after.count(from) || before.count(to))
+      fail("rename requires an absent old spelling and a fresh new spelling: "+declaration);
+    if(!renames.emplace(from,to).second) fail("duplicate rename source: "+from);
+    if(!renameTargets.insert(to).second) fail("duplicate rename destination: "+to);
+  }
+  std::set<std::string> retainedTargets;
   for(auto &entry:before) {
-    auto it=after.find(entry.first);
+    auto renamed=renames.find(entry.first);
+    auto it=after.find(renamed==renames.end()?entry.first:renamed->second);
     if(it==after.end()) fail("removed field needs migration policy: "+entry.first);
     if(entry.second.type!=it->second.type || entry.second.size!=it->second.size)
       fail("changed field needs migration policy: "+entry.first);
     p.copies.push_back({entry.second,it->second});
+    retainedTargets.insert(it->first);
   }
-  for(auto &entry:after) if(!before.count(entry.first)) p.added.push_back(entry.second);
+  for(auto &entry:after) if(!retainedTargets.count(entry.first)) p.added.push_back(entry.second);
   bool moved=std::any_of(p.copies.begin(),p.copies.end(),
-      [](const Copy &copy){return copy.from.bits!=copy.to.bits;});
+      [](const Copy &copy){return copy.from.bits!=copy.to.bits || copy.from.name!=copy.to.name;});
   if(p.added.empty() && !moved)
     fail("migration requires a changed layout");
   std::set<std::string> seen;
@@ -158,6 +177,11 @@ int main(int argc,char **argv) {
     defaults.push_back(json::Object{{"field",value.field.name},{"value",value.value},
       {"offset",value.field.bits/8},{"bytes",value.field.size/8}});
   report["declared_defaults"]=std::move(defaults);
+  json::Array renamed;
+  for(const auto &copy:p.copies) if(copy.from.name!=copy.to.name)
+    renamed.push_back(json::Object{{"old_field",copy.from.name},{"new_field",copy.to.name},
+      {"old_offset",copy.from.bits/8},{"new_offset",copy.to.bits/8},{"bytes",copy.from.size/8}});
+  report["declared_renames"]=std::move(renamed);
   if(!reverseIrPath.empty()) {
     json::Array omitted;
     for(auto &f:p.added) omitted.push_back(json::Array{f.name,f.bits/8,f.size/8});

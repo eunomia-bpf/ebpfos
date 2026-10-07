@@ -4,7 +4,15 @@
 `gm_migrate_generated` as LLVM bitcode. It copies unchanged byte-aligned
 fields at their declared destination offsets and initializes added fields. Pure
 reorders need no added field; unchanged layouts and unsupported field changes
-are refused.
+are refused. An explicit `--field-rename OLD=NEW` declaration retains an
+equal-type, equal-width field under a fresh spelling, with or without a reorder.
+Declarations must be one-to-one: unknown names, duplicate sources/destinations,
+unchanged spellings, a surviving old spelling, and a destination already used
+in the old layout are refused. A mapped destination is retained, not an
+addition eligible for a default. BTF does not infer semantic identity: the
+update contract must justify each declared rename. The report records old/new
+names, offsets and widths; reverse projection preserves the current renamed
+values. Width, type, tag, deletion and bitfield restrictions remain unchanged.
 
 An added full-width BTF integer can have a declared constant default:
 `--field-default NAME=DECIMAL` (repeat for different fields). The C++ compiler
@@ -81,3 +89,13 @@ so later writes cannot hide a wrong initialization. The report independently
 checks every final allocation byte. Raw:
 `results/m2-declared-default-forward-20261007.tar.gz` and
 `results/m2-declared-default-round-trip-20261007.tar.gz`.
+
+The renamed/reordered prerequisite adds explicit `t=ticks`, `v=value`
+identities to canonical `minmax_sample` without changing the already tested
+reorder geometry. Use `--rename` instead of `--reorder`. Its final forward and
+reverse IR are byte-identical to the prior final reorder; the BTF version and
+identity declarations differ. Canonical and testbed stock KVM admission use
+2,796 analyzed instructions; separate four-vCPU native-algorithm/eBPF guests
+match768 cases and complete post-states, zero differences. Raw:
+`results/m2-renamed-migration-20261007.tar.gz`. No source admission or live
+component-switching proof follows.

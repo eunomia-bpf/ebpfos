@@ -30,6 +30,8 @@ def main():
     p.add_argument('--producer-build',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--fixture-case-group',action='append')
+    p.add_argument('--source-only-replay',action='store_true',
+                   help='Replay source/write/BTF declarations when producer intermediate IR was deleted; no intermediate-lowering equality claim')
     p.add_argument('--build',type=Path,default=ROOT/'.build/m2-idiom-census')
     args=p.parse_args(); raw=args.out.resolve(); raw.mkdir(parents=True,exist_ok=True)
     build=args.build.resolve(); build.mkdir(parents=True,exist_ok=True)
@@ -40,7 +42,7 @@ def main():
     with tarfile.open(args.archive) as archive:
         for name in ['commands.json','identities.json','summary.json','native-kvm.log','bpf-kvm.log',
                      'compiler.log','kernel-pin.log','writes.tsv']:
-            member=next(m for m in archive.getmembers() if m.name.endswith('/'+args.prefix+'/'+name))
+            member=next(m for m in archive.getmembers() if m.name.endswith('/'+args.prefix+'/'+name) or m.name==args.prefix+'/'+name)
             (raw/name).write_bytes(archive.extractfile(member).read())
     recorded=json.loads((raw/'commands.json').read_text())
     identities=json.loads((raw/'identities.json').read_text())
@@ -51,7 +53,7 @@ def main():
     for name in ['closure.o','final.bc','types.h']:
         if digest(producer/name)!=identities[str(producer/name)]:
             raise ValueError('producer final artifact changed: '+name)
-    for name in ['closure.o','final.bc','types.h','source.bc','closure.bc']:
+    for name in ['closure.o','final.bc','types.h','source.bc']+([] if args.source_only_replay else ['closure.bc']):
         shutil.copyfile(producer/name,raw/name)
     source=ROOT/'tools/componentizer/idioms/write_contract.cpp'
     if digest(source)!=identities[str(source)]:
@@ -81,12 +83,15 @@ def main():
         '--out':raw/'replayed-closure.bc','--report':raw/'replayed-writes.tsv',
         '--btf':manifest['btf'],'--header':raw/'replayed-types.h'}))
     comparisons={}
-    for name,replayed in [('source.bc','replayed-source.bc'),('closure.bc','replayed-closure.bc'),
-                          ('types.h','replayed-types.h'),('writes.tsv','replayed-writes.tsv')]:
+    projections=[('source.bc','replayed-source.bc'),('types.h','replayed-types.h'),
+                 ('writes.tsv','replayed-writes.tsv')]
+    if not args.source_only_replay:projections.append(('closure.bc','replayed-closure.bc'))
+    for name,replayed in projections:
         before=digest(raw/name); after=digest(raw/replayed)
         if before!=after: raise ValueError('original-source replay differs: '+name)
         comparisons[name]=before
         (raw/replayed).unlink()
+    if args.source_only_replay:(raw/'replayed-closure.bc').unlink()
     flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags',
                                              '--libs','core','irreader'],text=True))
     body_source=ROOT/'tools/componentizer/idioms/inlined_bodies.cpp'
@@ -108,6 +113,7 @@ def main():
     (raw/'collection.json').write_text(json.dumps({'producer_archive':str(args.archive),
         'producer_prefix':args.prefix, 'final_artifacts_match_recorded_hashes':True,
         'byte_identical_original_source_replay':comparisons,
+        'producer_intermediate_IR_replayed':not args.source_only_replay,
         'scope':'Selected original source and private fixture only; no caller/subsystem/switching coverage.'},indent=2)+'\n')
     print(json.dumps({'source_replay':comparisons,'functions':summary['functions']}))
 

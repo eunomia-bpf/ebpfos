@@ -115,9 +115,12 @@ def main():
         help="Test retained-field reverse projection after current-state changes; no switching")
     mode.add_argument("--reorder", action="store_true",
         help="Test a pure retained-field reorder of canonical minmax_sample, forward and back")
+    mode.add_argument("--rename", action="store_true",
+        help="Test explicitly renamed and reordered canonical minmax_sample fields, forward and back")
     parser.add_argument("--nonzero-default",action="store_true",
         help="Declare an added unsigned 64-bit default with distinct nonzero bytes")
     args = parser.parse_args()
+    if args.rename: args.reorder = True
     if args.reorder: args.round_trip = True
     if args.reorder and args.nonzero_default: parser.error("reorder fixture has no added field")
     canonical, image, run, build = (value.resolve() for value in
@@ -153,7 +156,8 @@ def main():
     source_type = "minmax_sample" if args.reorder else "chacha_state"
     target_type = source_type + "_migration_pilot"
     command("new-layout", [build / "add-btf-field", canonical / "vmlinux.btf",
-        source_type, target_type, *([] if args.reorder else ["migration_epoch", "8"]), build / "new.btf"])
+        source_type, target_type, *([] if args.reorder else ["migration_epoch", "8"]), build / "new.btf",
+        *(["t=ticks", "v=value"] if args.rename else [])])
     # Read pointer ABI from the native generator ELF, not the replaced source ELF.
     # Field identities/layouts come exclusively from saved canonical raw BTF.
     command("generate-migration", [build / "version-pass", "--old-btf", canonical / "vmlinux.btf",
@@ -162,6 +166,7 @@ def main():
         build / "layout.h", "--llvm-out", build / "migration.bc",
         *(["--reverse-llvm-out", build / "reverse.bc"] if args.round_trip else []),
         *(["--observe-field", "t"] if args.reorder else []),
+        *(["--field-rename", "t=ticks", "--field-rename", "v=value"] if args.rename else []),
         *(["--field-default", "migration_epoch=18364758544493064720"] if args.nonzero_default else [])])
     command("generated-closure-graph", [build / "closure-graph", "--graph", build / "migration.bc"])
     if args.round_trip:
@@ -294,6 +299,7 @@ while true; do /bin/busybox sleep 60; done
         "kernel_headline_gain": 0, "switching_proofs": 0}
     if native_ok and canonical_ok and bpf_ok:
         summary.update(compare(native, bpf, args.round_trip, args.reorder,args.nonzero_default))
+        if args.rename: summary["declared_field_renames"] = {"t": "ticks", "v": "value"}
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)
     if not native_ok or not summary["canonical_admission"] or not summary["testbed_admission_and_execution"]:

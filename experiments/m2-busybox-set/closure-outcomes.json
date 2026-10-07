@@ -906,6 +906,58 @@
         "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
         "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
       }
+    },
+    {
+      "compiled_source_functions": [
+        "set_normalized_timespec64",
+        "time64_to_tm"
+      ],
+      "admitted_source_functions": [
+        "set_normalized_timespec64",
+        "time64_to_tm"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "set_normalized_timespec64",
+        "time64_to_tm",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "set_normalized_timespec64",
+        "time64_to_tm"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 512,
+        "1": 512
+      },
+      "source_evidence": "results/m2-time-write-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-time-write-canonical-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-time-write-closures-20261007.tar.gz:u-time-write-closures-20261007/",
+        "canonical_load_separate": true
+      },
+      "source_write_replay": {
+        "producer_archive": "results/u-time-write-closures-20261007.tar.gz",
+        "producer_prefix": "u-time-write-closures-20261007",
+        "final_artifacts_match_recorded_hashes": true,
+        "byte_identical_original_source_replay": {
+          "source.bc": "aa68e9c347c36f6b3d6a889af95128b4838cf082ea1bc71bc55bf736746a1691",
+          "types.h": "992804d85161117479839e2c0d73cfe75ca7ca53dabaf18895b0d115af450627",
+          "writes.tsv": "13987b528feb432fb9525ffe61d3ac7a8f1e1cba9a982196371bad76759aa362"
+        },
+        "producer_intermediate_IR_replayed": false,
+        "scope": "Selected original source and private fixture only; no caller/subsystem/switching coverage."
+      }
     }
   ]
 }

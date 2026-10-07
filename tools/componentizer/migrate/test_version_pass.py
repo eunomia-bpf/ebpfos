@@ -19,7 +19,7 @@ def main():
             return obj
         old = fixture('old', 'unsigned value; unsigned long token;')
         new = fixture('new', 'unsigned value; unsigned epoch; unsigned long token; unsigned long added;')
-        def generate(target, *, manifest=None, before=old, reverse=False, defaults=()):
+        def generate(target, *, manifest=None, before=old, reverse=False, defaults=(), renames=()):
             command = [binary, '--old-btf', before, '--new-btf', target, '--old-type', 'object',
                        '--new-type', 'object', '--elf', before, '--out', work/'layout.h',
                        '--llvm-out', work/'migration.bc', '--observe-field', 'value']
@@ -29,6 +29,8 @@ def main():
                 command += ['--reverse-llvm-out', work/'reverse.bc']
             for default in defaults:
                 command += ['--field-default', default]
+            for rename in renames:
+                command += ['--field-rename', rename]
             return subprocess.run(command, capture_output=True, text=True)
         result = generate(new, reverse=True)
         assert result.returncode == 0, result.stderr
@@ -135,6 +137,49 @@ def main():
             assert generate(rejected).returncode != 0, label
             assert generate(rejected,reverse=True).returncode != 0, label
         assert generate(old).returncode != 0
+        # BTF spelling alone does not establish retained identity. An explicit
+        # one-to-one declaration can retain equal-type fields through a rename
+        # and reorder; reverse still projects CURRENT state.
+        renamed = fixture('renamed', 'unsigned long handle; unsigned measurement;')
+        assert generate(renamed,reverse=True).returncode != 0
+        mappings=['value=measurement','token=handle']
+        result=generate(renamed,reverse=True,renames=mappings)
+        assert result.returncode==0,result.stderr
+        renamed_plan=json.loads(result.stdout)
+        assert renamed_plan['added']==[] and renamed_plan['reverse_projection']['omitted_fields']==[]
+        assert {r['old_field']:r['new_field'] for r in renamed_plan['declared_renames']}=={
+            'value':'measurement','token':'handle'}
+        for mode in ['migration','reverse']:
+            subprocess.run(['llc','-relocation-model=pic','-filetype=obj',work/(mode+'.bc'),
+                            '-o',work/(mode+'-renamed.o')],check=True)
+            subprocess.run(['cc','-shared',work/(mode+'-renamed.o'),'-o',work/(mode+'-renamed.so')],check=True)
+        forward=ctypes.CDLL(str(work/'migration-renamed.so')).gm_migrate_generated
+        backward=ctypes.CDLL(str(work/'reverse-renamed.so')).gm_migrate_reverse_generated
+        for call in [forward,backward]:call.argtypes,call.restype=migrate.argtypes,migrate.restype
+        evolved=ctypes.create_string_buffer(b'\xff'*16,16)
+        restored=ctypes.create_string_buffer(b'\xff'*16,16)
+        assert forward(before,16,evolved,16)==0
+        assert evolved.raw==before.raw[8:16]+before.raw[:4]+b'\0'*4
+        evolved[0]=b'\x81';evolved[8]=b'\xfe'
+        assert backward(evolved,16,restored,16)==0
+        assert restored.raw==b'\xfe'+before.raw[1:4]+b'\0'*4+b'\x81'+before.raw[9:16]
+        # A spelling-only change is still a type-version change, even if all
+        # byte offsets are equal. No field value or added default may be lost.
+        renamed_same = fixture('renamed-same', 'unsigned measurement; unsigned long handle;')
+        assert generate(renamed_same,renames=mappings).returncode==0
+        for declarations in [[],['value=measurement'],['missing=measurement'],
+                ['value=absent'],['value=value'],['value=measurement=other'],
+                ['=measurement'],['value='],['value'],
+                ['value=measurement','value=handle'],['value=handle','token=handle']]:
+            assert generate(renamed,renames=declarations).returncode!=0,declarations
+        assert generate(renamed,renames=mappings,defaults=['measurement=1']).returncode!=0
+        changed_rename=fixture('renamed-width','unsigned long measurement; unsigned long handle;')
+        assert generate(changed_rename,renames=mappings).returncode!=0
+        old_still_present=fixture('old-still-present',
+            'unsigned value; unsigned measurement; unsigned long token;')
+        assert generate(old_still_present,renames=['value=measurement']).returncode!=0
+        colliding=fixture('colliding-rename','unsigned token; unsigned long handle;')
+        assert generate(colliding,renames=['value=token','token=handle']).returncode!=0
         # Defaults are semantic declarations, not inferred from BTF. Exercise
         # every supported integer width, signed minima and full unsigned range.
         declared = fixture('declared', 'unsigned value; unsigned long token; '
@@ -195,7 +240,7 @@ def main():
         component['owned_type_version'] = plan['to']
         manifest.write_text(json.dumps(dict(components=[component])))
         assert generate(new, manifest=manifest).returncode != 0
-    print('LLVM migration: retained-field forward/reverse, current-state projection, range checks, declared integer defaults, refused changes and version binding: OK')
+    print('LLVM migration: retained-field forward/reverse, current-state projection, range checks, declared renames/integer defaults, refused changes and version binding: OK')
 
 
 if __name__ == '__main__':
