@@ -218,6 +218,11 @@ individually have precedents.
 **Needs.** Generic LLVM partial evaluation, elimination, fusion and relayout plus
 semantic validation. Profiles are not invariants. Cover every invalidating mutator/alias,
 preserve synchronization, and revalidate unguarded dependencies before publication.
+Mutable call targets are assumptions too: discover initializer/update/registration
+targets and rebind the complete affected closure. Linux static calls already replace
+function pointers with mutable direct branches; even NULL/return-zero targets retain
+argument evaluation ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/include/linux/static_call.h)).
+Eliminating the callee must preserve argument side effects and return semantics.
 Semantic fallback selects another admitted compiled variant. Removing a field requires
 proving it unnecessary for all permitted operations or retaining reconstructable state.
 All users of a shared type change together; view-private relayout requires proving
@@ -272,6 +277,8 @@ Record actual APIs/sizes/short returns; report application time/CPU, not only pi
 ([OSDI 1996](https://www.seltzer.com/assets/publications/Dealing-with-Disaster-Surviving-Misbehaving-Kernel-Extensions.htm));
 Nooks tracked resources ([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.pdf));
 devres manages device lifetimes ([Linux documentation, accessed 2026](https://docs.kernel.org/driver-api/driver-model/devres.html)).
+Linux tracepoints pair registration/removal with explicit synchronization before probe
+code can unload ([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/tracepoints.html)).
 Cordis formalizes revertible effects/dependencies with inverse/commutativity obligations
 ([arXiv preprint 2026](https://arxiv.org/pdf/2608.25512)).
 The proposed delta is **automatically discovered version-lifetime rebinding/removal of
@@ -287,6 +294,11 @@ cancellation needs additional producer discipline
 ([Linux 6.12 source, 2024: timers](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c),
 [workqueues](https://github.com/torvalds/linux/blob/v6.12/kernel/workqueue.c)).
 Break producer cycles; terminal teardown differs from reversible replacement/abort.
+Record callback code and payload as one semantic binding. Linux tracepoint transitions
+coordinate a single direct probe versus the multi-probe iterator and synchronize to
+avoid calling new code with old data
+([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/tracepoint.c)).
+Prototype compatibility alone does not establish payload identity, lifetime or authority.
 
 **Benefit.** Temporary features without stale callbacks/leaks. VINO's four small grafts
 aborted in **36–50 µs** on 120 MHz Pentium, with **10–20 ms** resource-hoarding timeout:
@@ -488,6 +500,9 @@ bodies, cycles, text overlap and rebuilt/admitted closure size, not nominal grou
 ([OSDI 1999](https://www.usenix.org/legacy/events/osdi99/full_papers/tamches/tamches_html/tamches.html));
 DTrace provided nonblocking probes with separate tracing storage and drop accounting
 ([USENIX ATC 2004](https://www.usenix.org/legacy/events/usenix04/tech/general/full_papers/cantrill/cantrill.pdf)).
+Linux tracepoints already toggle runtime probes and use static keys/jump labels to
+avoid conditional branches in enabled checks
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/trace/tracepoints.html)).
 Split Kernel selected hardened functions per process
 ([CCS 2014](https://research.ibm.com/publications/a-tale-of-two-kernels-towards-ending-kernel-hardening-wars-with-split-kernel));
 PartiSan mixed instrumented/plain variants
@@ -516,6 +531,11 @@ check drop counts, progress, bytes/errors and unchanged field rejection. Retain 
 events through retirement. For provenance, keep preactivation/new pipes, stop recording
 before close and exercise address reuse; report missing history and metadata lifetime.
 Race diagnostics need all conflicting accessors; no report does not prove race freedom.
+Once the compiled tracepoint closure is admitted, cycle zero/one/two/one/zero probes
+under events, remove and immediately re-register with a new payload. Check callback/
+payload pairing and post-retirement reference absence against native tracepoints.
+Distinguish existing-hook activation from replacement that adds internal observations
+to an otherwise uninstrumented function; both must retain the compiled closure.
 
 ## 9. Profile-guided re-optimization while code runs
 
