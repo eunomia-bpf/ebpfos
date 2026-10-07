@@ -1515,3 +1515,38 @@ and idiom passes, compiled linking and runtime algorithms, epochs, migration,
 rollback and KOperations. No native cast replacement is proposed. These
 optional trials had no end-state admission credit. The twelve foreign dirty
 performance recipes remain untouched under the shared-checkout git rule.
+
+Delivery: eleven producer, launcher and retired replay-fixture paths deleted.
+The four reports are preserved byte-for-byte in
+[`toolchain-before-end-state/v-native-read-trials/`](toolchain-before-end-state/v-native-read-trials/README.md);
+their current locations are historical pointers. The definition-parameter
+regression includes the current source/BTF analysis directly and has no native
+cast producer or stub. Its Python runner now uses the retained generic
+source-storage test helper rather than the already deleted native-global
+fixture module. No kernel or product compiler rule changes.
+
+Verification: the current C++ type plugin and compiled-call linker build;
+all nine definition-parameter modes and ten source-storage/layout modes pass.
+The retained controls check prototype ambiguity/tags, changed internal return
+ABI, incompatible source/IR layouts, bounds, source null guards, idempotence,
+unchanged executable/BTF bytes and compiled direct-call results. ELF/program-set
+and closure-entrypoint host checks, the 100,000-call runtime reference model
+and all 154 M2 host tests pass. The first retained test attempt exposed the
+orphaned Python import; a subsequent overly strict assertion conflated exact
+prototype matching with independent source-debug layout facts. Both diagnostics
+are retained, with the corrected final controls. Layout facts grant no pointer
+permission. No removed Python producer is restored or executed: 0/82 present.
+
+Raw: `results/u-native-read-removal-20261007.tar.gz`, including report archive
+hashes, commands, failures and final host logs. Three own completed diagnostic
+build directories were deleted. Kernel remains clean at `e5604910b`; no new
+KVM run is claimed for this deletion. Latest actual U closure evidence remains
+23 compiled/23 admitted/23 running (+0 cleanup), including the three inode
+accounting bodies at 6,690 canonical analyzed instructions and 1,024 paired
+native/eBPF cases with zero differences:
+[`INODE-COUNT-CLOSURES.md`](../../experiments/u-imports/INODE-COUNT-CLOSURES.md),
+`results/u-inode-count-closures-20261007.tar.gz`. Latest independently committed
+M2 headline at verification is 32/21,462; inode join remains pending. Complete
+subsystem/switching admissions stay zero and all-eBPF boot remains untested.
+The twelve foreign dirty performance recipes remain the external cleanup
+constraint; their removal is not claimed.

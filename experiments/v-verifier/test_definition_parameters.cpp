@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-#include "native_pointer_reads.cpp"
+#include "../../tools/componentizer/btf_type_pass.cpp"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/FileSystem.h"
@@ -42,23 +43,19 @@ int main(int argc,char **argv) {
   setenv("EBPFOS_TYPE_BTF",argv[2],1);ModuleAnalysisManager analysis;
   TypeRecovery().run(*module,analysis);
   auto attribute=copy->getAttributes().getParamAttr(0,"ebpfos.btf.pointee");
-  if(expect && !attribute.isStringAttribute())return 1;
-  NativePointerReads().run(*module,analysis);
-  unsigned count=0;
-  for(Instruction &instruction:instructions(copy))if(auto *call=dyn_cast<CallInst>(&instruction))
-    if(call->getCalledFunction() && call->getCalledFunction()->getName()=="bpf_rdonly_cast")++count;
-  if(count!=unsigned(expect) || verifyModule(*module,&errs()))return 1;
+  // Other cases can still have facts from their own source debug variables.
+  // The exact-prototype exclusions are checked above, independently of those
+  // descriptions; neither route changes the pointer's verifier authority.
+  if((expect && !attribute.isStringAttribute()) || verifyModule(*module,&errs()))return 1;
   if(expect) {
     bool guard=false;
     for(Instruction &instruction:instructions(copy))if(auto *cmp=dyn_cast<ICmpInst>(&instruction)) {
       if(isa<LoadInst>(cmp->getOperand(0)) && isa<ConstantPointerNull>(cmp->getOperand(1)))guard=true;
     }
     if(!guard)return 1;
-    TypeRecovery().run(*module,analysis);NativePointerReads().run(*module,analysis);
-    unsigned twice=0;
-    for(Instruction &instruction:instructions(copy))if(auto *call=dyn_cast<CallInst>(&instruction))
-      if(call->getCalledFunction() && call->getCalledFunction()->getName()=="bpf_rdonly_cast")++twice;
-    if(twice!=count || !copy->getAttributes().getParamAttr(0,"ebpfos.btf.pointee").isStringAttribute())return 1;
+    TypeRecovery().run(*module,analysis);
+    if(copy->getAttributes().getParamAttr(0,"ebpfos.btf.pointee")!=attribute ||
+        verifyModule(*module,&errs()))return 1;
   }
   outs()<<mode<<" PASS\n";
 }

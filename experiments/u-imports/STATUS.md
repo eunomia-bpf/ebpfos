@@ -5,9 +5,9 @@
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
-- Latest cleanup deletes the native-round replay test and constant callback
-  metric/name check; current linker/harness builds and host regressions pass.
-  Raw: `results/u-native-replay-removal-20261007.tar.gz`; producers 0/82.
+- Latest cleanup deletes 11 native pointer/storage cast producers, launchers
+  and replay fixtures; source/BTF and compiled-call host controls pass.
+  Raw: `results/u-native-read-removal-20261007.tar.gz`; producers 0/82.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
@@ -27,7 +27,7 @@
 - Separate four-vCPU execution bed `e5604910b` differs explicitly from
   canonical `2d3e88d9f`; source uses saved raw BTF. No kernel change.
 - ELF/entrypoint, runtime model and 154 M2 host tests pass. Cleanup gain: 0.
-  Completed U logs compressed; two unused kfifo builds deleted.
+  Completed U logs compressed; three old diagnostic build directories deleted.
 - Distinct U source pilots: compiled/admitted/running 20→23 (+3 each).
   [Result](INODE-COUNT-CLOSURES.md); existing C++ rule, no kernel change.
 - Raw: `results/u-inode-count-closures-20261007.tar.gz`; large artifacts in

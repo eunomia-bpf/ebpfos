@@ -4,7 +4,7 @@ import argparse,sys,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/componentizer'))
-from test_btf_globals import run
+from test_btf_storage import run
 SOURCE=r'''
 #ifdef NATIVE_BTF
 struct hidden { unsigned long value; };
@@ -25,9 +25,6 @@ unsigned long read(struct bank *p) {
 #endif
 struct leaf *q=p->pointer;return q ? q->value : 123;
 }
-#ifdef NATIVE_BTF
-void *bpf_rdonly_cast(const void *obj__ign,unsigned int btf_id__k) { return (void *)obj__ign; }
-#endif
 '''
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--build',type=Path,required=True);args=parser.parse_args()
