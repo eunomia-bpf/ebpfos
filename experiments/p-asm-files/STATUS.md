@@ -1,5 +1,82 @@
 # File assembly compilation
 
+**Latest batch: the original `memset_orig` body passes stock admission and
+separate native/eBPF KVM differential tests.** Three generic C++ compiler rules
+preserve pointer structure through its decoded register arithmetic:
+
+- [Pointer register state](../../docs/idioms/pointer-register-state.md) recovers
+  typed pointer PHIs, selects and non-inbounds byte GEPs from full-width integral
+  register graphs. Every incoming state must have a pointer seed; mixed scalar
+  arms and pointer-derived offsets remain excluded. Commit: `317df778`.
+- [Private-call address projections](../../docs/idioms/pointer-argument-bits.md)
+  pass the exact low address bits as a scalar argument when every compiled
+  caller already supplies a proved expression. The actual aligned allocation
+  and its byte offset prove the original `RDI & 7` predicate. No alignment or
+  memory authority is asserted. Commit: `bf7a54d6`.
+- [Scaled nonzero guards](../../docs/idioms/scaled-nonzero-guards.md) share the
+  original guarded quotient with its zero test when LLVM proves the discarded
+  bits zero. This prevents the verifier from following an impossible zero-count
+  countdown through wraparound. It changes neither the predicate nor the loop
+  count. Compiler/pilot commit: `0e7eaec0`.
+
+The existing `ebpfos-memory-loops` pass expands the variable LLVM memset that
+ordinary optimization recognizes after pointer recovery. The complete decoded
+assembly body remains compiled code; no per-function implementation, native
+binding, added runtime guard, bytecode rewrite or verifier change is involved.
+Host diagnostics pass for pointer recurrence loads, modular address choices,
+excluded forms, 1,024 private-call projection write sequences and 1,024 guarded
+countdown effects with guard bytes. These are bounded compiler diagnostics.
+
+Raw success is `results/p-asm-set-scaled-20261007/`. **1,024 separate original
+native/eBPF request pairs have zero differences**, comparing the complete
+128-byte destination, unchanged 128-byte source and return value. The fixture
+uses lengths 0–96 and all eight destination offsets 8–15; its two request tags
+repeat the 512-seed series. Native code generated from lifted IR also agrees,
+as a separate instruction diagnostic. The native oracle exposes the local
+symbol of the image-matching `arch/x86/lib/memset_64.o`; its bytes are unchanged.
+
+Canonical stock admission is the original Linux 7.1.8 `#10` four-CPU KVM guest:
+**4,184 instructions processed at the unchanged 1,000,000 limit**, max/total/peak
+states 4/118/51, 1,081 JIT bytes and two retained subprograms, including
+`memset_orig`. Execution uses the separately identified Linux
+`7.1.8-00269-gb809cfaaf37b-dirty #63` four-CPU guest, with 1,089 JIT bytes.
+The original kernel caller contexts and larger lengths remain unmeasured.
+
+The negative controls are retained. Pointer recovery initially exposes a
+variable `llvm.memset` unsupported by BPF code generation in
+`results/p-asm-set-pointer-clean-20261007/`; its native diagnostic passes but
+it has no BPF admission. After ordinary memory-loop expansion, the execution
+guest's stock verifier rejects an impossible wrapped qword-tail countdown
+at map offset 262/256 in `results/p-asm-set-pointer-visible-20261007/`.
+Its 2,982 processed instructions and raw rejection are retained. The quotient
+guard rule addresses that observed failure. Neither control is qualified.
+
+For source-graph measurement, the same MC body is lifted using a native-target
+C ABI fixture and linked into the prior canonical module. The fixture's
+`void *(void *, int, unsigned long)` declaration is an explicit private test
+boundary, not an ABI discovered in the original M2 callers: that graph has no
+direct call to this local assembly entry. This adds an ordinary source body
+without changing existing caller edges, inline assembly or indirect sites.
+Joining the committed M2 ledger at
+`0e7eaec0465c5549a53aaa187d10bd65d993304d` gives the **lane-local original-graph
+measurement** below; the raw directory records the full resolved revision.
+
+| First structural barrier | Original graph | Previous nine definitions | With ten definitions |
+| --- | ---: | ---: | ---: |
+| No root IR body | 497 | 488 | 487 |
+| Closure reaches unavailable body | 13,767 | 13,762 | 13,762 |
+| Closure reaches unresolved indirect call | 1,271 | 1,271 | 1,271 |
+| Closed direct graph, unverified | 5,846 | 5,855 | 5,855 |
+| Confirmed closure-complete | 81 | 86 | **87** |
+
+The saved headline is **87/21,462 (0.4054%)**. This batch adds one qualified
+private fill root and **zero additional existing callers leave the unavailable
+body barrier**. The same five cumulative caller transitions remain closed
+direct graph, unverified: the three Blake2s wrappers, `fixup_bad_iret` and
+`folio_copy`. The shared M2 report is not overwritten. Source graph, both
+same-ledger measurements, commands, ledger/analysis snapshot, LLVM diagnostics,
+raw guest output and verifier logs are retained with the success run.
+
 **Latest batch: module-assembly attribution and immediate stores.** The C++
 census now parses original module assembly through LLVM MC, including labels,
 weak attributes and single-symbol assignments. Of the original 54 decoded

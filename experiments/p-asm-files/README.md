@@ -176,6 +176,36 @@ its diagnostic is `python3 tools/componentizer/idioms/test_constant_pointer_offs
 The successful SSE regression with this pipeline is
 `results/p-asm-blake-sse-folded-20261007/`.
 
+`--pointer-state` enables the generic pointer-register SSA recovery, private
+compiled-call address projections and scaled nonzero-guard rules. It also uses
+the existing dynamic memory-loop expansion after optimization. Each rule has
+a soundness argument in `docs/idioms/`; the compiler diagnostics are:
+
+```sh
+python3 tools/componentizer/idioms/test_pointer_register_state.py
+python3 tools/componentizer/idioms/test_pointer_argument_bits.py
+python3 tools/componentizer/idioms/test_scaled_nonzero_guards.py
+```
+
+The original local fill entry is isolated by `--memory-set-only`. Both request
+tags test it on the same 512-seed input series, retaining every destination and
+source byte. Its declaration is an explicit standard C ABI test boundary; it
+does not infer original caller constraints where none are observed.
+
+```sh
+python3 experiments/p-asm-files/run-weights.py --pilot memory \
+  --memory-set-only --pointer-state --diagnose-native-lift \
+  --lifter .build/p-asm-files/lift \
+  --object .build/u-endstate-kernel/arch/x86/lib/memset_64.o \
+  --canonical /workspaces/canonical/20261006-2d3e88d9f \
+  --test-image .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage \
+  --build .build/p-asm-set-scaled --results results/p-asm-set-scaled-20261007
+```
+
+The success run retains original native/eBPF differential output and canonical
+stock admission. It qualifies this bounded private fixture; original kernel
+callers and larger lengths have separate compilation/context obligations.
+
 `--pilot blake --blake-symbol blake2s_compress_avx512` selects the other original
 ELF body. It uses the same private state/input fixtures and independent test
 review. The runner preserves native diagnostics even when BPF code generation
