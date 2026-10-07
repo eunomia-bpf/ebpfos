@@ -52,7 +52,7 @@ def markdown(data, manifest, raw):
         '| Known global object (first 20) | Writer groups |', '| --- | --- |']
     for item in final['shared_global_objects'][:20]:
         lines.append(f"| {item['global']} | {', '.join(item['components'][:8])}{' …' if len(item['components']) > 8 else ''} ({len(item['components'])} groups) |")
-    lines += ['', f"Raw: `results/{raw.name}.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. Closure admission remains 0 confirmed; this diagnostic creates no new admissions.", '']
+    lines += ['', f"Raw: `results/{raw.name}.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).", '']
     return '\n'.join(lines)
 
 

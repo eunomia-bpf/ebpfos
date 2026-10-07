@@ -1,0 +1,36 @@
+{
+  "canonical_cohort": "20261006-2d3e88d9f",
+  "execution_form": "component_closure",
+  "results": [
+    {
+      "compiled_source_functions": [
+        "is_mergeable_anon_vma",
+        "reusable_anon_vma"
+      ],
+      "admitted_source_functions": [
+        "is_mergeable_anon_vma",
+        "reusable_anon_vma"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "list_closure_driver",
+      "verified_program_functions": [
+        "is_mergeable_anon_vma",
+        "list_closure_driver",
+        "merge_fixture",
+        "reusable_anon_vma",
+        "reuse_fixture"
+      ],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 768,
+      "differences": 0,
+      "source_evidence": "results/v-type-closures-2d3e88d-20261006.tar.gz",
+      "canonical_admission_evidence": "results/m2-closure-admission-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      }
+    }
+  ]
+}

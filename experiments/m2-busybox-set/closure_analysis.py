@@ -69,7 +69,7 @@ def admitted_closures(graph, measurements):
     return accepted
 
 
-def configured_coverage(graph, records, image):
+def configured_coverage(graph, records, image, qualified=()):
     """Propagate open edges and idiom unions across the whole configured graph."""
     parents = defaultdict(set)
     for name, record in graph.items():
@@ -111,7 +111,7 @@ def configured_coverage(graph, records, image):
         elif name in indirect:
             classes['closure_reaches_unresolved_indirect_call'] += multiplicity
         else:
-            classes['closed_direct_graph_unverified'] += multiplicity
+            classes['closed_direct_graph_admitted' if name in qualified else 'closed_direct_graph_unverified'] += multiplicity
             closed.append({'function': name, 'requirements': sorted(requirements[name]),
                            'external_or_missing': [], 'unresolved_indirect': []})
     model = conditional_greedy(closed)
@@ -156,11 +156,12 @@ def analyze(census, roots, outcomes, closure_measurements=()):
                        'direct_rejected_callers': sum(name in graph[r]['callees'] for r in callers),
                        'callers': sorted(callers), 'legacy_status': historical_status(name, outcomes),
                        'own_idioms': sorted(i for i in records[name]['idioms'] if not i.startswith('native_effect:')),
-                       # No end-state closure certificates exist. A leaf's old
-                       # independent load cannot prove its callers or its links.
-                       'confirmed_callers_unblocked': 0})
+                       # A tested leaf does not establish an untested caller
+                       # context or its compiled link. Count only qualified roots.
+                       'confirmed_callers_unblocked': len(callers & qualified),
+                       'closure_compiled_admitted': name in qualified})
     leaves.sort(key=lambda r: (-r['rejected_callers_reached'], r['function']))
-    configured_classes, configured_model = configured_coverage(graph, records, image)
+    configured_classes, configured_model = configured_coverage(graph, records, image, qualified)
     return {'denominator': sum(image.values()), 'unique_image_names': len(image),
             'duplicate_image_names': {n: c for n, c in image.items() if c > 1},
             'image_names_without_ir_definition': sorted(n for n in image if n not in graph or graph[n]['declaration']),

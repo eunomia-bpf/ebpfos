@@ -218,8 +218,10 @@ version of each call segment and retired-entry reachability. No mixed-version
 segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
-**Current blocker:** the pinned candidate closures have no end-state admission
-results; pipes have 139 unavailable bodies and 423 functions with unresolved
+**Current blocker:** no complete pinned subsystem candidate is admitted.
+V’s two list-predicate leaf closures now have scoped stock admissions
+([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
+their larger caller/subsystem contexts or the handover runtime. In particular, pipes have 139 unavailable bodies and 423 functions with unresolved
 indirect calls in their measured callback envelope. The retained host runtime
 uses pthread synchronization and per-call accounting; it is a reference model,
 not the compiled quiescent/direct-patched runtime required here. The component

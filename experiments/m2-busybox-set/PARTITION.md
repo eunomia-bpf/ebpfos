@@ -64,4 +64,4 @@ Group sizes: minimum 1, median 9, maximum 331 source functions. Size below is so
 | acpi_disabled | __acpi_acquire_global_lock, __acpi_bus_register_driver (2 groups) |
 | acpi_fixed_event_count | acpi_any_fixed_event_status_set, acpi_ut_init_globals (2 groups) |
 
-Raw: `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. Closure admission remains 0 confirmed; this diagnostic creates no new admissions.
+Raw: `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).

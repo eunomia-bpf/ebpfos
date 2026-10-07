@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 0/21,462 configured-image function symbols (0.0% established; 0 end-state closure admission results supplied).** This is an evidence lower bound, not 21,462 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 2/21,462 configured-image function symbols (0.0093% established; 1 end-state closure admission results supplied).** This is an evidence lower bound, not 21,460 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-closure-census-20261006.tar.gz`: full original-IR idioms and direct-call graph, image symbol census, per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-closure-join-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -12,7 +12,7 @@ The [subsystem milestone census](MILESTONE.md) measures entry closures and callb
 
 A root counts only after its full reachable closure is compiled, linked and admitted in its execution form, with no external native implementation. A native kfunc/helper that implements a Linux callee is an external dependency, regardless of whether the old loader admitted it. Only KOperations are the machine-code exception. Indirect targets must be resolved exhaustively; absence of a direct edge is not closure completeness. The original graph is conservative: no edge is dropped on the assumption that future optimization removes it.
 
-Independent native-caller admission, paired in-place pilots and name-projected results do not establish component closure admission or verified compiled-to-compiled links. Their designs are not credited as generally handled idioms. Only explicitly supplied end-state component closure results qualify; this round supplies none. Native Linux remains a separately executed differential oracle.
+Supplied component closure results are in closure-outcomes.json. Native-caller/probe results are excluded. Native Linux remains a separately executed differential oracle.
 
 ## Detection and limits
 
@@ -24,21 +24,31 @@ Native-effect labels describe immediate callee bodies, not an independent loweri
 
 ## First structural barriers in the configured image
 
-These disjoint classes are call-graph obligations, not verifier rejections. Missing root body takes precedence, then a missing callee body, then an unresolved indirect call. A closed direct graph still lacks compilation, linking and admission evidence.
+These disjoint classes are call-graph obligations, not verifier rejections. Missing root body takes precedence, then a missing callee body, then an unresolved indirect call. An unverified closed direct graph still lacks compilation, linking and admission evidence.
 
 | First structural barrier | Function symbols |
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5927 |
+| closed_direct_graph_unverified | 5925 |
 | closure_reaches_unresolved_indirect_call | 1271 |
+| closed_direct_graph_admitted | 2 |
+
+## Completed source closure pilots
+
+- `is_mergeable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `reusable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+
+Admission was repeated on the canonical image. Paired execution used V’s separately identified stock-verifier test bed (the canonical image has CONFIG_NET=n and does not support this test_run). These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.
 
 ## Smallest closures missing one or two function proofs
 
-No root is certified almost complete by the new criterion. Below are small direct closures needing one or two function proofs, ordered by detected idiom count and size; every member still needs end-state admission. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.
+Below are direct closures with one or two unadmitted source bodies. Previously admitted leaves do not establish their admission in an untested caller context; the whole caller closure still needs linking and admission together. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.
 
 | Root | Full closure | Missing function proofs | Own/closure idiom blockers | Legacy first outcomes |
 | --- | --- | ---: | --- | --- |
+| `can_vma_merge_left` | `can_vma_merge_left`, `is_mergeable_anon_vma` | 1 | Missing `can_vma_merge_left`; caller-context list/argument and compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `can_vma_merge_right` | `can_vma_merge_right`, `is_mergeable_anon_vma` | 1 | Missing `can_vma_merge_right`; caller-context list/argument and compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `__accumulate_pelt_segments` | `__accumulate_pelt_segments` | 1 | None detected; compilation/link/entry proof absent | __accumulate_pelt_segments: legacy emitted/loaded; not closure evidence |
 | `__x64_sys_rseq` | `__x64_sys_rseq` | 1 | None detected; compilation/link/entry proof absent | __x64_sys_rseq: legacy emitted/loaded; not closure evidence |
 | `arch_cpu_idle_exit` | `arch_cpu_idle_exit` | 1 | None detected; compilation/link/entry proof absent | arch_cpu_idle_exit: legacy emitted/loaded; not closure evidence |
@@ -137,7 +147,7 @@ Conditional model: handle S → N additional roots have all observed idioms hand
 
 ## Bottom-up dependency ranking
 
-Leaf bodies first. Rank is distinct rejected traced callers that reach the leaf; direct callers are listed separately. This is potential design reach, **not confirmed callers unblocked** (zero). A caller still needs every other dependency and its own idioms handled and the complete component admitted. Raw closures.json retains all callers. Leaves with unresolved indirect sites are excluded. Cycles and functions depending on cycles are explicit residuals rather than falsely ordered leaves.
+Leaf bodies first. Rank is distinct rejected traced callers that reach the leaf; direct callers are listed separately. This is potential design reach, **not confirmed callers unblocked** (zero). A caller still needs every other dependency and its own idioms handled and the complete component admitted. Scoped accepted leaves are listed separately above; caller-context admission is not inferred. Raw closures.json retains all callers. Leaves with unresolved indirect sites are excluded. Cycles and functions depending on cycles are explicit residuals rather than falsely ordered leaves.
 
 | Leaf callee | Rejected callers reaching it | Direct rejected callers | Historical compilation/load | Own idioms |
 | --- | ---: | ---: | --- | --- |
@@ -1175,4 +1185,4 @@ Direct callee status uses the last recorded whole-cohort output by name (previou
 
 call_timer_fn, genius_detect, process_timeout, rcu_watching_snap_save
 
-No code generation, rollout, verifier change or execution occurred in this measurement. The all-eBPF boot and separate-native differential oracle remain pending.
+No code generation, rollout, verifier change or execution occurred in this measurement. The all-eBPF boot and whole-kernel differential oracle remain pending; the scoped paired predicate results are recorded above.

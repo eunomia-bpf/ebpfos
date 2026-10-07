@@ -102,9 +102,9 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=()):
     compared = supported['agreement'] + supported['disagreement']
     agreement = f"{supported['agreement']}/{compared} ({100 * supported['agreement'] / compared:.1f}%)" if compared else 'unmeasured'
     lines = ['# Closure-complete kernel idiom census', '',
-        f"**Confirmed closure-complete: {admitted}/{measured['denominator']:,} configured-image function symbols ({share:.1f}% established; {measured['closure_tests_completed']} end-state closure admission results supplied).** This is an evidence lower bound, not {measured['denominator'] - admitted:,} measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.", '',
+        f"**Confirmed closure-complete: {admitted}/{measured['denominator']:,} configured-image function symbols ({share:.4f}% established; {measured['closure_tests_completed']} end-state closure admission results supplied).** This is an evidence lower bound, not {measured['denominator'] - admitted:,} measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.", '',
         f"Configuration and original LLVM18.1.3 linked IR: `{manifest['cohort']}`, [persistent inputs](canonical.json). The image has {measured['unique_image_names']:,} unique function names, {measured['linked_ir_definitions']:,} linked-IR definitions, and {len(measured['image_names_without_ir_definition']):,} image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All {len(names)} BusyBox-traced roots have IR measurements.", '',
-        f"Raw: `results/{raw.name}.tar.gz`: full original-IR idioms and direct-call graph, image symbol census, per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.", '',
+        f"Raw: `results/{raw.name}.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.", '',
         'The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.', '',
         '## What counts', '',
         'A root counts only after its full reachable closure is compiled, linked and admitted in its execution form, with no external native implementation. A native kfunc/helper that implements a Linux callee is an external dependency, regardless of whether the old loader admitted it. Only KOperations are the machine-code exception. Indirect targets must be resolved exhaustively; absence of a direct edge is not closure completeness. The original graph is conservative: no edge is dropped on the assumption that future optimization removes it.', '',
@@ -115,16 +115,22 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=()):
         'Idiom candidates use API families, inlined debug scopes, typed GEPs, SSA value flow, parsed assembly output constraints and ScalarEvolution. Allocation sinks track selected values and GEP bases, excluding conditions/indexes. Lists/container offsets, RCU contexts, tags and unknown constant loop bounds are candidates, not complete ownership/lifetime proofs. Unknown untyped stores and erased macro evidence can be missed. See instruction locations and allocation sinks in census.json.', '',
         'Native-effect labels describe immediate callee bodies, not an independent lowering target. They are excluded from design bundles: the actual callee body and its own callees must be compiled and verified. No runtime native imports or fallback are proposed.', '',
         '## First structural barriers in the configured image', '',
-        'These disjoint classes are call-graph obligations, not verifier rejections. Missing root body takes precedence, then a missing callee body, then an unresolved indirect call. A closed direct graph still lacks compilation, linking and admission evidence.', '',
+        'These disjoint classes are call-graph obligations, not verifier rejections. Missing root body takes precedence, then a missing callee body, then an unresolved indirect call. An unverified closed direct graph still lacks compilation, linking and admission evidence.', '',
         '| First structural barrier | Function symbols |', '| --- | ---: |',
         *[f"| {name} | {count} |" for name, count in measured['configured_first_structural_barrier'].items()], '',
+        '## Completed source closure pilots', '',
+        *[f"- `{name}`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions." for name in measured['qualified_functions']], '',
+        'Admission was repeated on the canonical image. Paired execution used V’s separately identified stock-verifier test bed (the canonical image has CONFIG_NET=n and does not support this test_run). These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.', '',
         '## Smallest closures missing one or two function proofs', '',
-        'No root is certified almost complete by the new criterion. Below are small direct closures needing one or two function proofs, ordered by detected idiom count and size; every member still needs end-state admission. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.', '',
+        'Below are direct closures with one or two unadmitted source bodies. Previously admitted leaves do not establish their admission in an untested caller context; the whole caller closure still needs linking and admission together. Legacy independent-load progress is diagnostic only. Singleton leaves omit the compiled-call obligation. These examples are not one missing compiler fix away from admission.', '',
         '| Root | Full closure | Missing function proofs | Own/closure idiom blockers | Legacy first outcomes |',
         '| --- | --- | ---: | --- | --- |']
     small = sorted((r for r in measured['cohort_closures'] if 0 < len(r['missing_function_proofs']) <= 2 and
                     not r['external_or_missing'] and not r['unresolved_indirect']),
                    key=lambda r: (len(r['requirements']), r['size'], r['function']))
+    almost=[r for r in small if set(r['members']) & set(measured['qualified_functions'])]
+    if almost:
+        lines += [f"| `{r['function']}` | {', '.join('`'+n+'`' for n in r['members'])} | {len(r['missing_function_proofs'])} | Missing `{', '.join(r['missing_function_proofs'])}`; caller-context list/argument and compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |" for r in almost]
     for r in small[:12]:
         lines.append(f"| `{r['function']}` | {', '.join('`'+n+'`' for n in r['members'])} | {len(r['missing_function_proofs'])} | {', '.join(r['requirements']) or 'None detected; compilation/link/entry proof absent'} | {'; '.join(n+': '+historical_status(n, old) for n in r['members'])} |")
     lines += ['', 'Smallest nontrivial closures (two bodies) for compiled-call pilots:', '',
@@ -146,7 +152,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=()):
     for index, step in enumerate(coverage['steps'], 1):
         lines.append(f"| {index} | {', '.join('`'+i+'`' for i in step['added'])} | {step['more_functions']} | {step['covered']} |")
     lines += ['', '## Bottom-up dependency ranking', '',
-        'Leaf bodies first. Rank is distinct rejected traced callers that reach the leaf; direct callers are listed separately. This is potential design reach, **not confirmed callers unblocked** (zero). A caller still needs every other dependency and its own idioms handled and the complete component admitted. Raw closures.json retains all callers. Leaves with unresolved indirect sites are excluded. Cycles and functions depending on cycles are explicit residuals rather than falsely ordered leaves.', '',
+        'Leaf bodies first. Rank is distinct rejected traced callers that reach the leaf; direct callers are listed separately. This is potential design reach, **not confirmed callers unblocked** (zero). A caller still needs every other dependency and its own idioms handled and the complete component admitted. Scoped accepted leaves are listed separately above; caller-context admission is not inferred. Raw closures.json retains all callers. Leaves with unresolved indirect sites are excluded. Cycles and functions depending on cycles are explicit residuals rather than falsely ordered leaves.', '',
         '| Leaf callee | Rejected callers reaching it | Direct rejected callers | Historical compilation/load | Own idioms |', '| --- | ---: | ---: | --- | --- |']
     for r in measured['leaf_candidates'][:30]:
         lines.append(f"| `{r['function']}` | {r['rejected_callers_reached']} | {r['direct_rejected_callers']} | {r['legacy_status']} | {', '.join(r['own_idioms']) or 'None detected'} |")
@@ -174,7 +180,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=()):
         own = ', '.join(i for i in record['idioms'] if not i.startswith('native_effect:')) or 'None detected'
         lines.append(f"| `{r['function']}` ({r['size']}) | {outcome['first_failure_stage']}/{outcome['first_failure']} | {own} | {', '.join(r['requirements']) or 'None detected'} | {deps} | {order} |")
     lines += ['', '## Unmeasured current traced roots', '', ', '.join(summary['unmeasured']), '',
-              'No code generation, rollout, verifier change or execution occurred in this measurement. The all-eBPF boot and separate-native differential oracle remain pending.', '']
+              'No code generation, rollout, verifier change or execution occurred in this measurement. The all-eBPF boot and whole-kernel differential oracle remain pending; the scoped paired predicate results are recorded above.', '']
     return summary, '\n'.join(lines)
 
 def main():
@@ -185,7 +191,7 @@ def main():
     parser.add_argument('--build', type=Path, default=ROOT / '.build/m2-idiom-census')
     parser.add_argument('--reuse-census', action='store_true')
     parser.add_argument('--publish', action='store_true')
-    parser.add_argument('--closure-outcomes', type=Path,
+    parser.add_argument('--closure-outcomes', type=Path, default=Path(__file__).with_name('closure-outcomes.json'),
                         help='completed component closure admissions; no native callers/imports')
     args = parser.parse_args()
     manifest, names = selection(args.canonical_manifest)
@@ -221,7 +227,7 @@ def main():
     if census.get('schema') != 2 or not census.get('image_functions'):
         raise SystemExit('whole-kernel schema2 census with matching ELF functions required')
     closure_results = []
-    if args.closure_outcomes:
+    if args.closure_outcomes and args.closure_outcomes.exists():
         supplied = json.loads(args.closure_outcomes.read_text())
         if supplied['canonical_cohort'] != manifest['cohort'] or supplied['execution_form'] != 'component_closure':
             raise SystemExit('closure outcomes must use the matching cohort and end-state component form')

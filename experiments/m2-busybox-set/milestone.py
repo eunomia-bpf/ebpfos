@@ -133,11 +133,11 @@ def measure(candidate, census, structure, outcomes, proofs=()):
             'blocking_idiom_candidates': dict(idioms), 'shared_core': shared_core(members, records, functions)}
 
 
-def markdown(rows, manifest, raw):
+def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
     available = [r for r in rows if r['configured']]
     smallest = min([r for r in available if r.get('milestone_boundary')], key=lambda r: (r['known_callback_envelope_functions'], r['known_direct_functions']))
     lines = ['# First complete BusyBox subsystem: candidates', '',
-        f"Matching minimal configuration: `{manifest['cohort']}` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline remains **0/21,462 confirmed closure-complete**. No candidate has a completed end-state closure admission test.", '',
+        f"Matching minimal configuration: `{manifest['cohort']}` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **{confirmed}/{denominator:,} confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.", '',
         '## Size and admission evidence', '',
         'The exact complete closure is **unresolved** whenever an indirect target, unavailable body or opaque assembly remains. Known direct counts include unavailable function names. They omit unresolved call targets. The callback envelope additionally includes every callback in a statically referenced table, recursively; it can include unused callbacks and is not an exact dynamic call set. It still cannot resolve callbacks supplied at run time or calls hidden in assembly. An absent feature is N/A, never a zero-sized winning candidate.', '',
         '| Candidate | Entries | Known direct closure | Static callback envelope | Exact complete closure | Confirmed compiled + admitted closure members | Legacy individually emitted / loaded / unmeasured | Unavailable / indirect functions |',
@@ -149,7 +149,7 @@ def markdown(rows, manifest, raw):
         exact = r['complete_closure_size'] if r['complete_closure_size'] is not None else 'Unresolved'
         lines.append(f"| {r['name']} | {len(r['entries'])} | {r['known_direct_functions']} | {r['known_callback_envelope_functions']} | {exact} | {len(r['closure_complete_admitted'])} | {len(r['legacy_compiled'])} / {len(r['legacy_loaded'])} / {len(r['legacy_unmeasured'])} | {len(r['unavailable'])} / {len(r['indirect_functions'])} |")
     lines += ['',
-        'Legacy counts project the previous-cohort whole-round records by exact function name; they are not current-pin or end-state admissions, and may include test-entry plumbing. They cannot be subtracted from the closure as completed work. Unmeasured includes shared helpers outside that old census. Compiled + admitted means complete source bodies and all dependencies, no native imports, linked and admitted in the execution form.', '',
+        'Legacy counts project the previous-cohort whole-round records by exact function name; they are not current-pin or end-state admissions, and may include test-entry plumbing. They cannot be subtracted from the closure as completed work. Unmeasured includes shared helpers outside that old census. Confirmed member counts join completed leaf closures in their checked fixture-entry contexts; they do not establish those leaves in this candidate caller context, or subtract them as completed subsystem work. A complete candidate needs every body, dependency and its linked entries admitted together with no native imports.', '',
         '## Recommendation', '',
         f"**{smallest['name']} is the recommended full-feature candidate to resolve: it has the smallest measured static callback envelope among construction/lifecycle boundaries ({smallest['known_callback_envelope_functions']} function names; direct lower bound {smallest['known_direct_functions']}).** It is not yet a proven smallest complete closure. The exact ranking cannot be established until the open targets/bodies below are resolved. Eventfd is disabled and therefore not a BusyBox dependency of this image.", '',
         'Requested ramfs/tmpfs file-operation rows are supplemented with conservative construction/lifecycle boundaries: every defined function and declared callback table in fs/ramfs/, mm/shmem.c or drivers/tty/, respectively. This avoids recommending an isolated file-ops slice as a complete filesystem. Pipes include both ops tables and every nonlocal fs/pipe.c definition, including construction, buffer management and syscall entries. TTY requested path includes n_tty_ops, tty_fops, console_fops and the configured VT/8250 console write callbacks; the lifecycle row includes the configured tty driver bodies too. Source-scope seeding may include helpers unreachable from public entries; whole-subsystem entry/assembly resolution is still required.', '',
@@ -177,7 +177,7 @@ def markdown(rows, manifest, raw):
     for r in available:
         lines.append(f"| {r['name']} | {', '.join(r['unavailable'][:20])} | {', '.join(r['indirect_functions'][:20])} | {len(r['assembly_functions'])} |")
     lines += ['',
-        f"Raw: `results/{raw.name}.tar.gz` and input `results/m2-closure-census-20261006.tar.gz` retain exact entry/table selection, all closure members and blockers, original census inputs, source structure, configured feature evidence and legacy outcomes. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. No compilation/admission or KVM switching result is claimed by this census.", '']
+        f"Raw: `results/{raw.name}.tar.gz` and input `results/m2-closure-census-20261006.tar.gz` retain exact entry/table selection, all closure members and blockers, original census inputs, source structure, configured feature evidence and legacy outcomes. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.", '']
     return '\n'.join(lines)
 
 
@@ -187,6 +187,7 @@ def main():
     parser.add_argument('--census-archive', type=Path, default=ROOT/'results/m2-closure-census-20261006.tar.gz')
     parser.add_argument('--reuse-structure', action='store_true')
     parser.add_argument('--publish', action='store_true')
+    parser.add_argument('--closure-outcomes', type=Path, default=Path(__file__).with_name('closure-outcomes.json'))
     args = parser.parse_args()
     raw = args.out.resolve(); raw.mkdir(parents=True, exist_ok=True)
     manifest, _ = selection()
@@ -212,9 +213,16 @@ def main():
             with (raw/('build.log' if command[0]=='clang++-18' else 'structure.log')).open('w') as log:
                 subprocess.run(command,env={**os.environ,'EBPFOS_STRUCTURE_OUT':str(raw/'structure.json')},stdout=log,stderr=subprocess.STDOUT,check=True)
     structure = json.loads((raw/'structure.json').read_text())
-    rows = [measure(c, census, structure, outcomes) for c in CANDIDATES]
+    proofs=[]
+    if args.closure_outcomes.exists():
+        supplied=json.loads(args.closure_outcomes.read_text())
+        if supplied['canonical_cohort']!=manifest['cohort'] or supplied['execution_form']!='component_closure':
+            raise ValueError('closure outcomes do not use the matching source cohort/component form')
+        proofs=supplied['results']
+    qualified=admitted_closures({r['function']:r for r in census['call_graph']},proofs)
+    rows = [measure(c, census, structure, outcomes, proofs) for c in CANDIDATES]
     (raw/'milestone.json').write_text(json.dumps(rows,indent=2)+'\n')
-    report = markdown(rows, manifest, raw)
+    report = markdown(rows, manifest, raw, sum(n in qualified for n in census['image_functions']), len(census['image_functions']))
     (raw/'MILESTONE.md').write_text(report)
     if args.publish:
         Path(__file__).with_name('MILESTONE.md').write_text(report)
