@@ -69,6 +69,7 @@ def main():
     driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else ['-DMEMORY_SET_ONLY'] if args.memory_set_only else []
     if args.memory_copy_only: driver_options+=['-DMEMORY_COPY_ONLY']
     if memory: driver_options+=['-DMEMORY_ALIGNMENT='+str(args.memory_alignment),'-DMEMORY_COPY_SYMBOL='+args.memory_copy_symbol]
+    if args.assembly_overlay and args.pilot=='weights': driver_options+=['-DREGISTER_ARGUMENTS']
     command('driver', ['clang-18','-target','bpf','-O2','-g',*driver_options,'-emit-llvm','-c',driver,'-o',build/'driver.bc'])
     if args.assembly_overlay:
         command('assembly-batch-link',['llvm-link-18',build/'driver.bc',args.assembly_overlay,'-o',build/'lifted.bc'])

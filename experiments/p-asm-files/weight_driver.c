@@ -4,8 +4,19 @@
 #include <stdio.h>
 #endif
 #define SEC(name) __attribute__((section(name), used))
+#if defined(REGISTER_ARGUMENTS) && !defined(NATIVE_ORACLE)
+/* Whole-batch exports retain the constraint-bound stack input. The compiler
+ * proves that its result is unchanged and reconstructs that caller output. */
+extern unsigned int __sw_hweight32(unsigned int,unsigned long) __attribute__((noinline));
+extern unsigned long __sw_hweight64(unsigned long,unsigned long) __attribute__((noinline));
+#define COUNT32(v) __sw_hweight32(v,(v)^0x7318273645abcdefUL)
+#define COUNT64(v) __sw_hweight64(v,(v)^0x7318273645abcdefUL)
+#else
 extern unsigned int __sw_hweight32(unsigned int) __attribute__((noinline));
 extern unsigned long __sw_hweight64(unsigned long) __attribute__((noinline));
+#define COUNT32(v) __sw_hweight32(v)
+#define COUNT64(v) __sw_hweight64(v)
+#endif
 struct request {unsigned int function,seed;};
 struct answer {int result;unsigned int untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
@@ -21,7 +32,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
     value=(value^(value>>29))*0xbf58476d1ce4e5b9UL;
     value^=value>>31;
   }
-  closure_answer.result=request->function ? __sw_hweight64(value) : __sw_hweight32(value);
+  closure_answer.result=request->function ? COUNT64(value) : COUNT32(value);
   closure_answer.untouched=0;
   closure_answer.values[0]=value;
   closure_answer.values[1]=closure_answer.values[2]=closure_answer.values[3]=0;

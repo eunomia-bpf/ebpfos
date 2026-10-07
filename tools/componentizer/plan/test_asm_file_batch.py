@@ -12,6 +12,87 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_sectioned_register_calls_and_unchanged_result_projection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work/'fixture.S').write_text(''.join(f'''
+.text
+.globl {name}
+.type {name},@function
+{name}:
+ movl %edi,%eax
+ shrl $1,%eax
+ retq
+.size {name},.-{name}
+''' for name in ('plain_helper', 'alternative_helper', 'side_helper'))+'''
+.globl changed_helper
+.type changed_helper,@function
+changed_helper:
+ movl %edi,%eax
+ shrl $1,%eax
+ addq $1,%rsi
+ retq
+.size changed_helper,.-changed_helper
+''')
+            subprocess.run(['llvm-mc-18', '-triple=x86_64-pc-linux-gnu', '-filetype=obj',
+                            work/'fixture.S', '-o', work/'fixture.o'], check=True, capture_output=True)
+            def sectioned(name, prefix=''):
+                return prefix+f'''661:
+call {name}
+662:
+.skip 5-(662b-661b),0x90
+663:
+.pushsection .altinstructions,"a"
+.long 661b-.
+.long 664f-.
+.long 7
+.byte 663b-661b,665f-664f
+.popsection
+.pushsection .altinstr_replacement,"ax"
+664: movl ${{2:k}},${{0:k}}
+665:
+.popsection
+'''
+            templates = ('call plain_helper', sectioned('alternative_helper'),
+                         sectioned('side_helper', '.byte 0x31,0xff\n'), 'call changed_helper')
+            ir = 'target triple = "x86_64-pc-linux-gnu"\n'
+            for i,text in enumerate(templates):
+                escaped=text.replace('"','\\22').replace('\n','\\0A')
+                preserved='si' if i==3 else 'rsp'
+                ir += f'''define {{ i32, i64 }} @caller{i}(i32 %value, i64 %stack) {{
+ %r = call {{ i32, i64 }} asm sideeffect "{escaped}", "={{ax}},={{{preserved}}},{{di}},{{{preserved}}},~{{flags}}"(i32 %value, i64 %stack)
+ ret {{ i32, i64 }} %r
+}}
+'''
+            (work/'input.ll').write_text(ir)
+            (work/'catalog.json').write_text(json.dumps(dict(functions=[
+                dict(function=name, size=1, source_candidates=[dict(
+                    object=str(work/'fixture.o'), nonrelocated_bytes_match=True)])
+                for name in ('plain_helper', 'alternative_helper', 'side_helper', 'changed_helper')])))
+            (work/'features.tsv').write_text('7 0\n')
+            env = dict(os.environ, EBPFOS_ASM_FILES_CATALOG=str(work/'catalog.json'),
+                       EBPFOS_ASM_FILES_FEATURES=str(work/'features.tsv'), EBPFOS_ASM_FILES_IMAGE='none',
+                       EBPFOS_ASM_FILES_REPORT=str(work/'report.json'))
+            subprocess.run(['opt-18', '-load-pass-plugin', BUILD/'batch.so',
+                            '-passes=ebpfos-asm-file-batch,verify', work/'input.ll',
+                            '-S', '-o', work/'prepared.ll'], check=True, env=env, capture_output=True)
+            report = json.loads((work/'report.json').read_text())
+            self.assertEqual(report['lifted'], 3, report)
+            outcomes = {r['function']:r for r in report['functions']}
+            for name in ('plain_helper', 'alternative_helper'):
+                self.assertEqual(outcomes[name]['result_identity_inputs'], [-1, 1])
+            self.assertEqual(outcomes['side_helper']['abi_failure'], 'no observed caller ABI')
+            self.assertNotIn('result_identity_inputs', outcomes['changed_helper'])
+            prepared = (work/'prepared.ll').read_text()
+            self.assertIn('call i32 @plain_helper(i32 %value, i64 %stack)', prepared)
+            self.assertIn(', i64 %stack, 1', prepared)
+            self.assertIn('asm sideeffect "661:', prepared)
+            self.assertIn('call alternative_helper', prepared)
+            self.assertIn('define { i32, i64 } @changed_helper(', prepared)
+            # The real byte instruction before side_helper prevents binding;
+            # metadata and CPU alternatives are retained, never deleted.
+            self.assertIn('.byte 0x31,0xff', prepared)
+
     def test_original_pointer_prototypes_and_linked_extent_function_records(self):
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)

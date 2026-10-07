@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_file_binding.h"
+#include "asm_object_assembler.h"
+#include "asm_register_results.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/Cloning.h"
@@ -20,7 +22,10 @@ struct AssemblyCallIndex {
   StringMap<Template> templates;
   std::map<std::string,std::vector<CallInst *>> calls;
   std::set<CallInst *> singleCalls;
+  std::map<CallInst *,std::string> abiCalls;
   explicit AssemblyCallIndex(Module &module,const std::set<std::string> &selection) {
+    StringMap<std::string> objectCalls;
+    ObjectDecoder decoder;
     for (auto &owner:module) for (auto &block:owner) for (auto &instruction:block) {
       auto *call=dyn_cast<CallInst>(&instruction);
       auto *assembly=call?dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;
@@ -44,7 +49,43 @@ struct AssemblyCallIndex {
             !instructions.front().getFlags() && item.targets.size()==1;
       }
       for (auto &name:item.targets) calls[name].push_back(call);
-      if (item.singleCall) singleCalls.insert(call);
+      if (item.singleCall) {
+        singleCalls.insert(call);abiCalls[call]=*item.targets.begin();
+      } else if (!item.targets.empty()) {
+        // Metadata sections and replacement instructions are not additional
+        // instructions before the original CALL. Assemble the complete
+        // constraint-expanded template and inspect its original .text bytes.
+        // This discovers a prototype only; alternatives remain in the caller.
+        std::string text;
+        if (!directionAssembly(*call,*assembly,text)) continue;
+        auto [found,added]=objectCalls.try_emplace(text);
+        if (added) {
+          auto assembled=assembleTemplate(text);
+          if (!assembled) {consumeError(assembled.takeError());continue;}
+          auto &object=*assembled->getBinary();
+          auto records=readLinuxSections(object);
+          if (!records) {consumeError(records.takeError());continue;}
+          bool recovery=false;
+          for (const auto &record:*records) recovery|=record.kind!=".altinstructions";
+          if (recovery) continue;
+          for (auto section:object.sections()) {
+            if (!section.isText() || cantFail(section.getName())!=".text" || !section.getSize()) continue;
+            auto decoded=decodeFunctionRange(object,{section,0},section.getSize(),0,
+                {section,0},section.getSize(),decoder);
+            if (!decoded) {consumeError(decoded.takeError());continue;}
+            std::string target;bool pure=true;
+            for (const auto &instruction:*decoded) {
+              StringRef opcode=decoder.opcodes->getName(instruction.inst.getOpcode());
+              if ((opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW") && !instruction.hasRelocation) continue;
+              if (opcode!="CALL64pcrel32" || instruction.inst.getFlags() || !target.empty() ||
+                  instruction.branch || !selection.count(instruction.externalFunction)) {pure=false;break;}
+              target=instruction.externalFunction;
+            }
+            if (pure) found->second=std::move(target);
+          }
+        }
+        if (!found->second.empty()) abiCalls[call]=found->second;
+      }
     }
   }
 };
@@ -89,7 +130,8 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     if (binding.function && !cABI(*binding.function,binding.abi)) binding.failure="unsupported declared ABI";
     for (auto *call:index.calls[name]) {
       FunctionRegisterABI observed;
-      if (!index.singleCalls.count(call) || !inlineABI(*call,observed)) {++binding.unresolved;continue;}
+      auto eligible=index.abiCalls.find(call);
+      if (eligible==index.abiCalls.end() || eligible->second!=name || !inlineABI(*call,observed)) {++binding.unresolved;continue;}
       observed.directionFlagClear=directions.clearBefore(*call);
       auto *assembly=cast<InlineAsm>(call->getCalledOperand());
       if (!binding.function) {
@@ -105,7 +147,8 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         continue;
       }
       binding.abi.directionFlagClear&=observed.directionFlagClear;
-      binding.calls.push_back(call);
+      if (index.singleCalls.count(call)) binding.calls.push_back(call);
+      else ++binding.unresolved;
     }
     if (!binding.function && binding.failure.empty()) binding.failure="no observed caller ABI";
   }
@@ -250,6 +293,8 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       success=emitter.emit(instructions,binding.abi,failure);
       if (!success) binding.function->setSubprogram(declarationDebug);
       else {
+        auto projection=binding.prototype?RegisterResultProjection{}:
+            projectRegisterResults(binding.function,binding.abi);
         debugInfo(*binding.function,*object,symbol,binding.prototype);
         result.definitions.push_back(binding.function);
         changedBindings=true;
@@ -257,7 +302,13 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
           reboundOwners.insert(call->getFunction()->getName().str());
           IRBuilder<> builder(call);
           auto *direct=builder.CreateCall(binding.function,SmallVector<Value *>(call->args()));
-          direct->setDebugLoc(call->getDebugLoc());call->replaceAllUsesWith(direct);call->eraseFromParent();
+          direct->setDebugLoc(call->getDebugLoc());
+          call->replaceAllUsesWith(projection.reconstruct(builder,*call,direct));call->eraseFromParent();
+        }
+        if (!projection.inputs.empty()) {
+          json::Array identity;
+          for (int input:projection.inputs) identity.push_back(input);
+          outcome["result_identity_inputs"]=std::move(identity);
         }
       }
     }

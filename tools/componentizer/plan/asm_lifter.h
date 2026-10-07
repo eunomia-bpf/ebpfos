@@ -78,6 +78,12 @@ struct BoundOperand {
 
 
 static std::string registerText(unsigned number, unsigned bits) {
+  static const char *legacy[][4] = {
+      {"al","ax","eax","rax"}, {"cl","cx","ecx","rcx"},
+      {"dl","dx","edx","rdx"}, {"bl","bx","ebx","rbx"},
+      {"spl","sp","esp","rsp"}, {"bpl","bp","ebp","rbp"},
+      {"sil","si","esi","rsi"}, {"dil","di","edi","rdi"}};
+  if (number<8) return "%"+std::string(legacy[number][bits==8?0:bits==16?1:bits==32?2:3]);
   std::string base = "r" + std::to_string(number);
   return "%" + base + (bits == 8 ? "b" : bits == 16 ? "w" :
                         bits == 32 ? "d" : "");

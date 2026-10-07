@@ -35,12 +35,11 @@ inline bool directionAssembly(CallBase &call,InlineAsm &assembly,std::string &te
     }
     if (!code.consume_front("{") || !code.consume_back("}")) return false;
     auto fixed=machineRegister(code.upper());if (!fixed) return false;
-    static const char *names[]={"rax","rcx","rdx","rbx","rsp","rbp","rsi","rdi"};
-    std::string name=fixed->index<8?names[fixed->index]:"r"+std::to_string(fixed->index);
-    // This subset uses full-width fixed registers (including Clang's {ax}
-    // spelling). Narrow fixed-register bindings need their own alias syntax.
-    if (bits!=64) return false;
-    bound.text="%"+name;return true;
+    if (fixed->shift) return false;
+    // Clang's {ax}/{di} constraints name a register bank. The LLVM value
+    // type selects the width, including 32-bit alternative instructions.
+    bound.reg="r"+std::to_string(fixed->index);
+    bound.text=registerText(fixed->index,bits);return true;
   };
   for (const auto &constraint:assembly.ParseConstraints()) {
     if (constraint.Type==InlineAsm::isClobber) continue;
