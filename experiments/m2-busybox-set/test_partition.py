@@ -27,6 +27,21 @@ def run(functions,edges):
 
 
 class Partition(unittest.TestCase):
+    def test_saved_btf_is_used_even_when_vmlinux_was_replaced(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory);manifest={}
+            for key in ('ir','btf'):
+                item=path/key;item.write_bytes(key.encode())
+                manifest[key]=str(item);manifest[key+'_sha256']=check.digest(item)
+            manifest['vmlinux']=str(path/'missing-replaced-vmlinux')
+            self.assertEqual(check.access_inputs(manifest),{key:path/key for key in ('ir','btf')})
+            for key in ('ir','btf'):
+                with self.subTest(key=key):
+                    item=path/key;before=item.read_bytes();item.write_bytes(b'changed')
+                    with self.assertRaisesRegex(SystemExit,'canonical '+key+' changed'):
+                        check.access_inputs(manifest)
+                    item.write_bytes(before)
+
     def test_read_only_layout_users_are_not_lost_from_writer_groups(self):
         layout={'btf_record':10,'name':'struct alpha'}
         field={'identity':'10:1','name':'alpha.a','btf_record':10,'member_index':1}

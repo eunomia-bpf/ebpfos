@@ -43,15 +43,19 @@ Unknown targets or untracked state block this update, not the source program's
 ordinary execution. A component grouping never proves these obligations.
 
 The current census exposes why writer ownership alone cannot choose `G`:
-1,141 written member declarations have known readers in a source group with no
+1,190 written member declarations have known readers in a source group with no
 known writer of that member. For `pipe_inode_info`, the resolved subset has
-24 reader functions in four groups and two writer functions in one group.
-Exact pointer-field loads now retain their nominal BTF target layouts without granting bounds, lifetime or verifier trust. Nested accesses also record the enclosing layouts, so moving an embedded
+24 reader functions in four groups and five writer functions in two groups.
+Exact pointer-field loads and direct pointer-returning callees with unique,
+matching source declarations retain their nominal BTF target layouts without
+granting bounds, lifetime or verifier trust. Nested accesses also record the
+enclosing layouts, so moving an embedded
 member cannot omit functions accessing the containing object. These counts
-are partial access users, not a certified update set: 79,228 recognized read
+are partial access users, not a certified update set: 77,246 recognized read
 sites remain unresolved, and address-only/layout arithmetic, assembly,
-integer/PHI/call-result pointer flow, stack objects and escaped references are outside the
-resolved subset. No function may be excluded on the basis of those omissions.
+integer/PHI/indirect or ABI-erased call-result pointer flow, stack objects and
+escaped references are outside the resolved subset. No function may be excluded
+on the basis of those omissions.
 
 ## Verify before making the update visible
 
@@ -348,9 +352,9 @@ Sixteen source functions now have scoped stock admissions through V’s list/uni
 container/bitfield/event-reader closures and U’s scalar/buffer/HChaCha/counter-write closures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
-census now identifies 738 member declarations written by multiple source groups,
-with 35,718 recognized IR write sites unresolved. The access census adds
-46,973 exact read spans and known users of 1,364 containing layouts; 79,228
+census now identifies 814 member declarations written by multiple source groups,
+with 34,620 recognized IR write sites unresolved. The access census adds
+48,955 exact read spans and known users of 1,385 containing layouts; 77,246
 read sites remain unresolved. These are declaration-level
 observations across possible object instances, not all readers, exact ownership
 or a complete object/migration-root inventory. In particular, pipes have 139 unavailable bodies and 423 functions with unresolved
@@ -362,3 +366,17 @@ copy/default pilot above; neither admits publication, drain, typed-reference
 migration or self-handover closures. `/dev/kvm` exists,
 but exercising native substitution or a synthetic map-only switch would not
 prove the requested milestone. No KVM switching result is claimed.
+
+## Access-user census input correction (2026-10-07)
+
+The persistent canonical `vmlinux` was replaced: its observed hash no longer
+matches the published input, and reading its BTF changed declaration IDs and
+lost previously measured facts. The saved raw BTF, linked IR and guest image
+remain unchanged. The access runner now reads that saved BTF and checks its
+identity against the linked-IR pin. On those inputs, generic direct-return
+tracking adds 1,982 resolved reads and 1,098 writes across 793 functions while
+retaining all earlier member/layout facts. `pipe_inode_info` gains three known
+writer functions, showing why a partial census cannot freeze a drain set.
+These are nominal declaration users, not proof of all object instances or
+verified pointer access. Raw: `results/m2-call-layout-census-20261007.tar.gz`.
+No additional source admission or concurrent switching proof follows.

@@ -90,5 +90,23 @@ class Fields(unittest.TestCase):
 
     def test_original_ir_unchanged(self): self.assertEqual(self.before,self.ir.read_bytes())
 
+    def test_direct_returns_use_source_btf_not_folded_ir_spelling(self):
+        self.assertEqual(self.functions['alpha_result_reader']['read_fields'],
+                         self.functions['alpha_writer']['fields'])
+        self.assertEqual(self.functions['alias_result_reader']['read_fields'],
+                         self.functions['alpha_writer']['fields'])
+        self.assertEqual(self.functions['beta_result_writer']['fields'],
+                         self.functions['beta_writer']['fields'])
+        linked=self.functions['linked_result_reader']
+        self.assertEqual(linked['mapped_read_sites'],2)
+        self.assertEqual({r['name'] for r in linked['read_layouts']},{'struct link','struct alpha'})
+
+    def test_unknown_or_erased_return_declarations_remain_unresolved(self):
+        for name in ['void_result_reader','integer_result_reader','erased_result_reader',
+                     'unknown_result_reader','indirect_result_reader','mismatched_call_reader']:
+            row=self.functions[name]
+            self.assertEqual(row['read_fields'],[],name)
+            self.assertEqual(sum(row['unresolved_reads'].values()),1,name)
+
 
 if __name__=='__main__': unittest.main()

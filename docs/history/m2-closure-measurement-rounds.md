@@ -1,0 +1,9 @@
+# Closure measurement: completed prerequisite rounds
+
+Historical execution diagnostics below do not add source admissions or a
+concurrent switching proof. Current headline: [STATUS.md](../../experiments/m2-busybox-set/STATUS.md).
+
+**2026-10-07 migration prerequisite:** headline16/21,462→16/21,462 (0.0746%); subsystem/switching0→0. The existing C++ BTF generator's canonical64→72-byte `chacha_state` copy/default body is stock-admitted in a private-allocation test entry; four-vCPU separate native/eBPF guests match768 returns/full post-states,0 differences (320 valid/448 invalid). No compiler/kernel/verifier change, arbitrary-object migration, reverse migration or concurrent switching claimed. [Scope and blockers](../idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07). Census/milestone joins rerun after V `583e7f29`: unchanged; its two tagged readers remain unadmitted and no general tagged coverage is inferred.61 host tests pass; deleted Python generators present0/82. Raw:`results/m2-migration-closure-20261007.tar.gz`.
+
+**2026-10-07 reverse projection prerequisite:** headline16/21,462→16/21,462 (0.0746%); subsystem/switching0→0. Optional C++ `--reverse-llvm-out` projects current retained fields for a valid additive BTF change, explicitly reports omitted additions and leaves forward deletion/type restrictions intact. Canonical stock load passes; separate four-vCPU native/eBPF guests match768 returns/full post-states after retained-state changes,0 differences (320 projections/448 invalid requests). Forward IR unchanged; moved-field/range/refusal host controls pass, with62 measurement/model tests. [Scope](../idioms/component-switching.md#remaining-protocol-proof-and-full-experiment): no semantic permission to discard meaningful fields, live-object migration, concurrent switch or headline gain. Raw:`results/m2-reverse-migration-20261007.tar.gz`.
+

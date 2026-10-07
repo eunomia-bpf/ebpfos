@@ -59,6 +59,17 @@ public:
       auto *variable=type(id);
       return variable && btf_is_var(variable) ? strip(variable->type) : 0;
     }
+    // A direct callee's source declaration supplies a nominal return layout,
+    // even when LLVM folded its struct spelling. It proves no object identity,
+    // nullability, bounds, ownership or lifetime. Do not guess void* payloads
+    // or reinterpret an ABI-erased/indirect call as this declaration.
+    if (auto *call=dyn_cast<CallBase>(base); call && call->getType()->isPointerTy()) {
+      auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+      auto *declared=callee && call->getFunctionType()==callee->getFunctionType()
+                        ? signature(*callee) : nullptr;
+      auto *result=declared ? type(declared->type) : nullptr;
+      return result && btf_is_ptr(result) ? strip(result->type) : 0;
+    }
     if (auto *load=dyn_cast<LoadInst>(base); load && load->getType()->isPointerTy()) {
       int64_t offset=0;
       auto *origin=GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,layout)
@@ -149,7 +160,7 @@ struct Accesses {
 };
 
 int main(int argc,char **argv) {
-  if (argc!=4) { errs()<<"usage: field-census ORIGINAL.bc SOURCE-BTF-ELF OUTPUT.json\n"; return 1; }
+  if (argc!=4) { errs()<<"usage: field-census ORIGINAL.bc SOURCE-BTF OUTPUT.json\n"; return 1; }
   LLVMContext context; SMDiagnostic error;
   auto module=parseIRFile(argv[1],error,context);
   if (!module) { error.print(argv[0],errs()); return 1; }
@@ -209,6 +220,6 @@ int main(int argc,char **argv) {
     {"read_sites",(int64_t)totalReads.sites},{"mapped_read_sites",(int64_t)totalReads.mapped},
     {"stack_read_sites",(int64_t)totalReads.stack},
     {"unresolved_read_sites",(int64_t)(totalReads.sites-totalReads.mapped-totalReads.stack)},
-    {"scope","Nominal declared field spans and containing layouts through unique source-BTF arguments, named globals and exact pointer-field loads; no union, bitfield, dynamic-offset, address-only, integer-pointer, PHI or call-result inference. Assembly accesses are outside this census; not pointer authority or a complete migration-user inventory."}}));
+    {"scope","Nominal declared field spans and containing layouts through unique source-BTF arguments, named globals, direct-callee pointer returns with matching declarations and exact pointer-field loads; no union, bitfield, dynamic-offset, address-only, integer-pointer, PHI, indirect-result or void-pointer payload inference. Assembly accesses are outside this census; not pointer authority or a complete migration-user inventory."}}));
   btf__free(btf);
 }

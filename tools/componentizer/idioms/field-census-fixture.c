@@ -29,3 +29,10 @@ int union_pointer_reader(union union_link *p) { return p->target->alpha; }
 int dynamic_reader(struct alpha *p, long index) { return p[index].alpha; }
 int bit_reader(struct bits *p) { return p->flag; }
 void field_copy(struct alpha *p,struct beta *q) { __builtin_memcpy(&p->alpha,&q->beta,4); }
+struct alpha *alpha_factory(void) { return &shared; }
+struct alpha *alpha_factory_body(void) { return &shared; }
+struct beta *beta_factory(void) { return (struct beta *)&shared; }
+struct link *link_factory(struct link *p) { return p; }
+void *void_factory(void) { return &shared; }
+unsigned long integer_factory(void) { return (unsigned long)&shared; }
+struct alpha *erased_factory(struct alpha *p, long unused) { return p; }

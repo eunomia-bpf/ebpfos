@@ -109,3 +109,75 @@ define void @field_copy(ptr %p, ptr %q) {
   call void @llvm.memcpy.p0.p0.i64(ptr %to, ptr %from, i64 4, i1 false)
   ret void
 }
+declare ptr @alpha_factory()
+declare ptr @beta_factory()
+declare ptr @link_factory(ptr)
+declare ptr @void_factory()
+declare i64 @integer_factory()
+declare ptr @erased_factory(ptr)
+declare ptr @unknown_factory()
+@factory_alias = alias ptr (), ptr @alpha_factory_body
+define ptr @alpha_factory_body() { ret ptr null }
+
+define i32 @alpha_result_reader() {
+  %p = call ptr @alpha_factory()
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @alias_result_reader() {
+  %p = call ptr @factory_alias()
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define void @beta_result_writer() {
+  %p = call ptr @beta_factory()
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  store i32 1, ptr %field
+  ret void
+}
+define i32 @linked_result_reader(ptr %input) {
+  %p = call ptr @link_factory(ptr %input)
+  %target = load ptr, ptr %p
+  %field = getelementptr %folded, ptr %target, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @void_result_reader() {
+  %p = call ptr @void_factory()
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @integer_result_reader() {
+  %bits = call i64 @integer_factory()
+  %p = inttoptr i64 %bits to ptr
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @erased_result_reader(ptr %input) {
+  %p = call ptr @erased_factory(ptr %input)
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @unknown_result_reader() {
+  %p = call ptr @unknown_factory()
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @indirect_result_reader(ptr %fn) {
+  %p = call ptr %fn()
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}
+define i32 @mismatched_call_reader() {
+  %p = call ptr @alpha_factory(ptr null)
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  %value = load i32, ptr %field
+  ret i32 %value
+}

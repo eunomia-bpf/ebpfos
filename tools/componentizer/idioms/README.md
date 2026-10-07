@@ -82,25 +82,35 @@ audit control. `--canonical-load-archive` consumes completed compressed
 admission logs, and `--merge-existing` retains separate program results
 without inferring a caller from independently admitted callees.
 
-## Source-BTF field writer census
+## Source-BTF access census
 
-`field_census.cpp` reads original LLVM IR and source ELF BTF through libbpf C.
+`field_census.cpp` reads original LLVM IR and source BTF (raw or ELF) through libbpf C.
 It emits measurements only; it never grants write authority or modifies IR.
 `partition-check.py` builds it and joins its member declarations with the
 source groups and recorded call graph. Usage:
 
 ```sh
-.build/m2-idiom-census/field-census ORIGINAL.bc SOURCE-BTF-ELF fields.json
+.build/m2-idiom-census/field-census ORIGINAL.bc SOURCE-BTF fields.json
 python3 experiments/m2-busybox-set/test_field_census.py
 ```
 
-Unique source function prototypes and directly named globals anchor constant,
-exact-width writes. Member identity is the BTF struct ID plus member index;
+Unique source function prototypes, directly named globals, exact pointer-field
+loads and direct pointer-returning callees anchor constant, exact-width accesses.
+Direct returns require the call and callee IR signatures to agree and a unique
+BTF declaration with matching parameter count. The callee's BTF return type,
+not its folded LLVM struct spelling, supplies the nominal pointee layout;
+indirect/erased results and `void *` payloads remain unknown. This does not
+establish actual object type, bounds, nullability, lifetime or verifier trust.
+Member identity is the BTF struct ID plus member index;
 unrelated C types folded into one LLVM type remain separate. Nested members
 and array-of-struct elements join the same declaration. Scalar arrays,
-spanning/partial writes, unions, bitfields, dynamic offsets and pointer
-load/call-result flow remain unresolved; assembly outputs are excluded.
+spanning/partial accesses, unions, bitfields, dynamic offsets, PHIs and
+integer-to-pointer conversions remain unresolved; assembly outputs are excluded.
 Alloca sites are counted separately without an escape/lifetime claim.
+
+The canonical runner uses the saved raw BTF and matching linked IR, rather than
+re-reading BTF from an overwritten `vmlinux`. Their identities are checked
+because a real replacement changed member IDs and lost prior census facts.
 
 The resulting co-write edges count field declarations with writers in both
 groups. Different object instances may have different owners. This is neither

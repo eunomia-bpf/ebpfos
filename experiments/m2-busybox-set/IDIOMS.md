@@ -4,11 +4,11 @@
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-migration-closure-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-call-layout-census-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. Neither supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
-The source-BTF access census identifies nominal readers, writers and containing layouts, including exact pointer-field loads: 46,973/133,359 mapped reads, 1,364 layouts, and 1,141 written member declarations with readers outside writer groups. The 79,228 unresolved reads and address-only/escape uses prevent a complete migration-user set. No pointer trust, bounds, lifetime, general idiom coverage or admission follows. Raw: `results/m2-pointer-layout-census-20261007.tar.gz`.
+The source-BTF access census identifies nominal readers, writers and containing layouts: 48,955/133,359 mapped reads, 1,385 layouts, and 1,190 written member declarations with readers outside writer groups. The 77,246 unresolved reads and address-only/escape uses prevent a complete migration-user set. No pointer trust, bounds, lifetime, general idiom coverage or admission follows. Raw: `results/m2-call-layout-census-20261007.tar.gz`; mapping scope is recorded in [PARTITION.md](PARTITION.md) and that archive.
 
 ## What counts
 

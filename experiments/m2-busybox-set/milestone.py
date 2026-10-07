@@ -268,7 +268,7 @@ def markdown(rows, manifest, raw, confirmed=0, denominator=21462):
     for r in available:
         lines.append(f"| {r['name']} | {', '.join(r['unavailable'][:20])} | {', '.join(r['indirect_functions'][:20])} | {len(r['assembly_functions'])} |")
     lines += ['',
-        f"Raw: `results/{raw.name}.tar.gz` and input `results/m2-closure-census-20261006.tar.gz` retain exact entry/table selection, all closure members and blockers, original census inputs, source structure, configured feature evidence and legacy outcomes. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.", '']
+        f"Raw: `results/{raw.name}.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.", '']
     return '\n'.join(lines)
 
 

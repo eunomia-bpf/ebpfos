@@ -8,9 +8,18 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
-from canonical import selection
+from canonical import digest, selection
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def access_inputs(manifest):
+    """Use saved source BTF: a replaced vmlinux changed declaration identities."""
+    paths={key:Path(manifest[key]) for key in ('ir','btf')}
+    for key,path in paths.items():
+        if digest(path)!=manifest[key+'_sha256']:
+            raise SystemExit(f'canonical {key} changed; cannot assign source layout users')
+    return paths
 
 
 def edges(trace):
@@ -114,7 +123,7 @@ def markdown(data, manifest, raw):
         lines += ['', '## Source-BTF field declarations', '',
             f"Read-only LLVM/libbpf census: **{fields['mapped_sites']:,}/{fields['write_sites']:,} recognized IR write sites map to exact declared BTF field spans**, {fields['stack_sites']:,} have alloca bases, and {fields['unresolved_sites']:,} remain unresolved. Across the mapped sites, {fields['declared_fields']:,} member declarations are written; **{len(fields['shared_fields']):,} are written by more than one source group**. The known co-write graph has {len(fields['co_write_edges']):,} group-pair edges; {len(fields['unmapped_functions'])} functions lack a group.", '',
             'Identity is the declaring BTF struct ID and member index in this pinned image, not the folded LLVM struct spelling. Nested/global views of the same member join; unrelated source structs with identical LLVM layouts stay separate. Counts describe writes to field declarations across possible object instances, not concurrent writes to the same object or a permission/ownership proof. Array-of-struct elements share their declared member identity; scalar-array writes remain unresolved.', '',
-            'The census handles stores, atomics and constant-length memory intrinsics through unique BTF function-argument prototypes, directly named BTF globals, and exact pointer-typed field loads, at constant nonnegative offsets and exact member widths. Loaded pointers retain only their nominal BTF target layout; this establishes neither actual object type nor bounds, lifetime or verifier trust. Whole/spanning writes, partial fields, unions, bitfields, dynamic offsets, erased/ambiguous prototypes, integer-to-pointer conversions, PHIs and call-result flow remain unresolved. Assembly-output writes are outside this census. Alloca classification is not an escape/lifetime proof. This partial set cannot establish exclusive ownership, all layout users, complete migration roots or a zero-conflict partition.', '',
+            'The census handles stores, atomics and constant-length memory intrinsics through unique BTF function-argument prototypes, directly named BTF globals, exact pointer-typed field loads and direct pointer-returning callees with matching source declarations, at constant nonnegative offsets and exact member widths. Loaded/returned pointers retain only their nominal BTF target layout; this establishes neither actual object type nor bounds, lifetime or verifier trust. Whole/spanning writes, partial fields, unions, bitfields, dynamic offsets, erased/ambiguous prototypes, integer-to-pointer conversions, PHIs, indirect call results and void-pointer payloads remain unresolved. Assembly-output writes are outside this census. Alloca classification is not an escape/lifetime proof. This partial set cannot establish exclusive ownership, all layout users, complete migration roots or a zero-conflict partition.', '',
             '| Known shared member (first 20) | Writer source groups | Source functions |',
             '| --- | ---: | ---: |']
         for row in sorted(fields['shared_fields'],key=lambda r:(-len(r['components']),r['identity']))[:20]:
@@ -125,7 +134,7 @@ def markdown(data, manifest, raw):
                   set(row['reader_components'])-set(row['writer_components'])]
         lines += ['', '## Known readers and containing layouts', '',
             f"**{users['mapped_read_sites']:,}/{users['read_sites']:,} recognized IR read sites map to exact BTF member spans**; {users['stack_read_sites']:,} have alloca bases and {users['unresolved_read_sites']:,} remain unresolved. The known access users cover {len(users['layouts']):,} struct layouts, including enclosing structs for nested fields. **{len(crossing):,} written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.", '',
-            'Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes use the same nominal field mapping. This is a partial access-user inventory, not the complete layout-user set required for switching: address-only uses, escaped addresses, ambiguous pointer loads, integer conversions, PHIs/call-result flow, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout reader/writer lists are in the raw JSON.', '',
+            'Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes use the same nominal field mapping. This is a partial access-user inventory, not the complete layout-user set required for switching: address-only uses, escaped addresses, ambiguous pointer loads, integer conversions, PHIs, indirect/ABI-erased call results, void-pointer payloads, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout reader/writer lists are in the raw JSON.', '',
             '| Milestone layout | BTF ID | Known reader / writer functions | Reader / writer source groups |',
             '| --- | ---: | ---: | ---: |']
         candidates={'struct pipe_inode_info','struct pipe_buffer','struct inode','struct file',
@@ -156,13 +165,17 @@ def main():
         with (raw/('partition-build.log' if command[0]=='clang++-18' else 'partition.log')).open('w') as log:
             subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,check=True)
     if not args.reuse_fields:
+        inputs=access_inputs(manifest)
+        (raw/'access-inputs.json').write_text(json.dumps({
+            key:{'path':str(path),'sha256':manifest[key+'_sha256']} for key,path in inputs.items()
+        },indent=2)+'\n')
         binary=ROOT/'.build/m2-idiom-census/field-census'
         flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs',
                                                   '--libs','core','irreader','analysis','support'],text=True))
         commands=[['clang++-18',ROOT/'tools/componentizer/idioms/field_census.cpp',*flags,
                    '-std=c++17','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',manifest['libbpf_static'],
                    '-lelf','-lz','-lzstd','-o',binary],
-                  [binary,manifest['ir'],manifest['vmlinux'],raw/'fields.json']]
+                  [binary,inputs['ir'],inputs['btf'],raw/'fields.json']]
         (raw/'field-commands.json').write_text(json.dumps(commands,default=str,indent=2)+'\n')
         for command in commands:
             with (raw/('field-build.log' if command[0]=='clang++-18' else 'field-census.log')).open('w') as log:

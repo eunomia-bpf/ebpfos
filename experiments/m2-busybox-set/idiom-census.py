@@ -239,13 +239,13 @@ def main():
     if args.access_census_archive:
         with tarfile.open(args.access_census_archive) as archive:
             access_manifest=json.loads(archived_table(archive, 'canonical.json'))
-            if access_manifest['vmlinux_sha256']!=manifest['vmlinux_sha256']:
+            if any(access_manifest[key+'_sha256']!=manifest[key+'_sha256'] for key in ('btf','ir')):
                 raise SystemExit('layout-user BTF identities belong to another source image')
             partition=json.loads(archived_table(archive, 'partition.json'))
         users=partition['btf_layout_users']
         crossing=sum(bool(row['writers'] and set(row['reader_components'])-set(row['writer_components']))
                      for row in users['fields'])
-        access=(f"The source-BTF access census identifies nominal readers, writers and containing layouts, including exact pointer-field loads: {users['mapped_read_sites']:,}/{users['read_sites']:,} mapped reads, {len(users['layouts']):,} layouts, and {crossing:,} written member declarations with readers outside writer groups. The {users['unresolved_read_sites']:,} unresolved reads and address-only/escape uses prevent a complete migration-user set. No pointer trust, bounds, lifetime, general idiom coverage or admission follows. Raw: `{args.access_census_archive}`.")
+        access=(f"The source-BTF access census identifies nominal readers, writers and containing layouts: {users['mapped_read_sites']:,}/{users['read_sites']:,} mapped reads, {len(users['layouts']):,} layouts, and {crossing:,} written member declarations with readers outside writer groups. The {users['unresolved_read_sites']:,} unresolved reads and address-only/escape uses prevent a complete migration-user set. No pointer trust, bounds, lifetime, general idiom coverage or admission follows. Raw: `{args.access_census_archive}`; mapping scope is recorded in [PARTITION.md](PARTITION.md) and that archive.")
         (raw/'access-census-input.json').write_text(json.dumps({'archive':str(args.access_census_archive)},indent=2)+'\n')
     summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access)
     (raw / 'IDIOMS.md').write_text(markdown)
