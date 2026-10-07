@@ -1972,3 +1972,22 @@ not establish quiescence, whole-call epochs, callback retirement, migration,
 view interleaving or direct-patch publication. Complete subsystem admissions,
 concurrent migration-and-back tests and two-view tests remain zero. Raw:
 `results/m2-assembly-calls-review-20261007.tar.gz`.
+
+## Original module-store prerequisite (2026-10-07)
+
+The [module-store review](../../experiments/m2-busybox-set/MODULE-STORE-REVIEW.md)
+qualifies `int3_selftest_callee` in a private32-byte buffer closure, after
+committed C++ replay, fresh four-vCPU canonical stock admission and1,024
+separate recorded native/BPF pairs. All eight store positions and surrounding
+words agree. This raises scoped configured coverage to86/21,462. Its INT3
+exception caller, no-op body retention and arbitrary kernel contexts remain
+unqualified;47 source-attributed weak aliases add no admission.
+
+The original partition/view and nominal field-user inventories retain their
+source scopes. The newly lifted assembly bodies need their own complete
+object-domain, field authority and migration-user analysis when included in a
+switch. A private buffer store establishes no concurrent ownership, retired
+code-reference drain, abstract-state migration or level-3 interleaving proof.
+Complete candidate closures and the compiled scheduler/publication/handover
+runtime remain open, with zero full concurrent switch or two-view KVM tests.
+Raw: `results/m2-module-store-round-20261007.tar.gz`.

@@ -2823,6 +2823,94 @@
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
       }
+    },
+    {
+      "compiled_source_functions": [
+        "int3_selftest_callee"
+      ],
+      "admitted_source_functions": [
+        "int3_selftest_callee"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "int3_selftest_callee",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "int3_selftest_callee"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "low-seed-index",
+        "high-seed-index"
+      ],
+      "paired_cases_per_fixture_group": {
+        "low-seed-index": 512,
+        "high-seed-index": 512
+      },
+      "producer_revision": "4ce8299f",
+      "source_evidence": "results/m2-module-store-round-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-module-store-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-module-store-round-20261007/p-asm-module-store-20261007/canonical-load",
+      "object_sha256": "d551aeb1b8adced9d37b1463826b283b0e1c59ca2d77f0622ddaf5259782454f",
+      "source_replay": {
+        "lifted.bc": {
+          "byte_identical": true,
+          "sha256": "bc29fbc3ce125c7985adb6c0c59fe526a46493e9ecab46258f8b453b273ff1a6"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "4d2e72bb544a8de6c6317b031815fb76f365623a842a6ff540ab06d72ed6feab"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "d551aeb1b8adced9d37b1463826b283b0e1c59ca2d77f0622ddaf5259782454f"
+        }
+      },
+      "numeric_state_review": {
+        "cases": 1024,
+        "buffer_bytes_per_case": 32,
+        "buffer_bytes_checked": 32768,
+        "reported_values_checked": 6144,
+        "store_positions": 8,
+        "differences": 0
+      },
+      "source_attribution": {
+        "address": "FFFFFFFF81AEA566",
+        "blocked_roots": [],
+        "caller_constraints": [],
+        "calling_convention": "no observed IR caller ABI; entry/address-only/assembly calls unresolved",
+        "closures_blocked": 0,
+        "decoded_bytes": 7,
+        "direct_ir_callers": [],
+        "function": "int3_selftest_callee",
+        "inline_callers": [],
+        "instruction_count": 2,
+        "ir_signature": "void (ptr)",
+        "llvm_calling_convention": 0,
+        "module_asm_label": true,
+        "opcodes": {
+          "MOV32mi": 1,
+          "RET64": 1
+        },
+        "size": 7,
+        "source_candidates": [
+          {
+            "nonrelocated_bytes_match": true,
+            "object": ".build/p-asm-files/alternative-module.o",
+            "source": "kernel/arch/x86/kernel/alternative.c"
+          }
+        ],
+        "source_status": "matching assembled function",
+        "special_sections": []
+      },
+      "execution_scope": "Recorded separate native canonical #10 and BPF b809cfaaf37b-dirty #63 guests; BPF execution-image hash not recorded.",
+      "context": "Private 32-byte buffer with eight store positions and unchanged surrounding words; INT3 exceptional entry and arbitrary kernel callers unmeasured."
     }
   ]
 }

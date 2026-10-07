@@ -16,6 +16,8 @@ def attribution(row):
         return 'mutable_static_call_entry'
     if row.get('ir_alias_target_has_body'):
         return 'ir_alias_with_body'
+    if row.get('module_asm_alias_target_has_body') and row.get('module_asm_alias_matches_image_extent'):
+        return 'module_alias_with_body'
     if any(c['nonrelocated_bytes_match'] for c in row['source_candidates']):
         return 'matching_object_source'
     if row.get('decoded_bytes') == row.get('size') and row.get('size', 0) > 0:
@@ -50,6 +52,7 @@ def measure(census, assembly, candidates):
                      'attribution_counts':dict(counts),
                      'matched_object_sources':{r['function']:sorted({c['source'] for c in r['source_candidates'] if c['nonrelocated_bytes_match']}) for r in image_rows if attribution(r)=='matching_object_source'},
                      'ir_aliases':{r['function']:r['ir_alias_target'] for r in image_rows if attribution(r)=='ir_alias_with_body'},
+                     'module_aliases':{r['function']:r['module_asm_alias_target'] for r in image_rows if attribution(r)=='module_alias_with_body'},
                      'mutable_static_call_names':[r['function'] for r in image_rows if attribution(r)=='mutable_static_call_entry'],
                      'no_complete_extent':[r['function'] for r in image_rows if attribution(r)=='no_complete_extent']})
     ranked = sorted(asm_rows.values(), key=lambda r:(-r['closures_blocked'],r['function']))
@@ -60,15 +63,15 @@ def measure(census, assembly, candidates):
 
 
 def candidate_table(rows):
-    lines = ['| Candidate | MC envelope names | Unavailable | Static-call entries | Matched object sources | IR aliases | Decoded, source unresolved | No extent | Outside image set |',
-             '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
+    lines = ['| Candidate | MC envelope names | Unavailable | Static-call entries | Matched object sources | IR aliases | Module aliases | Decoded, source unresolved | No extent | Outside image set |',
+             '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
     for row in rows:
         if not row['configured']:
-            lines.append('| '+row['candidate']+' | N/A: disabled | — | — | — | — | — | — | — |')
+            lines.append('| '+row['candidate']+' | N/A: disabled | — | — | — | — | — | — | — | — |')
             continue
         counts = row['attribution_counts']
         values = [row['known_envelope_names'],len(row['unavailable_names']),
-                  *[counts.get(k,0) for k in ['mutable_static_call_entry','matching_object_source','ir_alias_with_body','decoded_unattributed_extent','no_complete_extent']],
+                  *[counts.get(k,0) for k in ['mutable_static_call_entry','matching_object_source','ir_alias_with_body','module_alias_with_body','decoded_unattributed_extent','no_complete_extent']],
                   len(row['unavailable_outside_original_image_set'])]
         lines.append('| '+row['candidate']+' | '+' | '.join(map(str,values))+' |')
     return '\n'.join(lines)
@@ -82,6 +85,7 @@ def markdown(data, confirmed, raw):
              'Columns partition each candidate\'s unavailable names. They do not remove an unavailable-body barrier: an assembled source match, IR alias or decoded extent still requires complete semantic compilation, typed entry/callee links and stock admission in the actual caller context. Names outside the original image set remain obligations too. Rows overlap; static callback/assembly expansion is conservative and incomplete, not an exact dynamic call closure.', '',
              '## Original image-wide attribution', '', '| Attribution | Missing image bodies |', '| --- | ---: |']
     for k,v in data['attribution_counts'].items():lines.append(f'| {k} | {v} |')
+    lines += ['', 'Module-assembly aliases have an existing C IR target and a recorded equal address/size in the saved image. They are additional names, not additional implementations or admissions; configured alias linking and entry ABI remain open. [Module-store review](MODULE-STORE-REVIEW.md) qualifies only the original plain store helper in a private buffer context. Exception entry, no-op body retention and existing callers retain their own obligations. This attribution table retains the original missing-IR set; the compiled-body overlay is measured separately in IDIOMS.md.', '']
     lines += ['', 'The 374 `__SCT__` names are Linux module-assembly static-call entries, not 374 ordinary `.S` implementations. Their macro-family attribution comes from the P-ASM source census; a display name does not identify the originating translation unit. Decoding the initial jump does not exhaust its runtime-selected target set. Source candidates compare exact sizes and every non-relocation byte; relocation targets and runtime alternative selection remain separate obligations.', '',
               '| Missing image name | Original direct closures reaching it | Attribution |', '| --- | ---: | --- |']
     for r in data['top_missing_bodies']:lines.append(f"| `{r['function']}` | {r['original_direct_closures_reaching']} | {r['attribution']} |")

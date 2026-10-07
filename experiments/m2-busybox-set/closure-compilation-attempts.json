@@ -651,6 +651,31 @@
       "compiler": "LLVM 18.1.3",
       "review_member": "m2-assembly-calls-review-20261007/rcu/replayed-rcu-thunk.json",
       "scope": "One original machine-dependency retry, not a full RCU source-group load attempt. C ABI entry direction state is unbound; scheduler body/context/current-CPU/lifetime closure remains open. No synthetic counter substitutes for the source scheduler call."
+    },
+    {
+      "selection": "Original module-assembly helper before immediate-store lowering",
+      "functions": [
+        "int3_selftest_callee",
+        "nop_func"
+      ],
+      "first_failure_stage": "compile",
+      "compiler_substage": "mc_lowering",
+      "diagnosis": "unsupported_mov32mi",
+      "first_unsupported_function": "int3_selftest_callee",
+      "unsupported_site_clusters": {
+        "immediate_memory_store_MOV32mi": 1
+      },
+      "native_machine_dependencies": [],
+      "complete_machine_closure_established": false,
+      "stock_admission_attempted": false,
+      "kvm_execution_attempted": false,
+      "new_admitted_functions": 0,
+      "paired_cases": 0,
+      "compiler_returncode": null,
+      "source_evidence": "results/m2-module-store-round-20261007.tar.gz",
+      "review_member": "m2-module-store-round-20261007/p-asm-module-helper-20261007/lift.json",
+      "detail": "unsupported opcode (semantics or KOperation required): MOV32mi",
+      "scope": "Recorded producer failure JSON for one two-body selection; return status was not recorded. The later generic immediate-store rule and store-only admission are separate outcomes; nop_func retention remains unqualified."
     }
   ]
 }

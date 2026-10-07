@@ -1,6 +1,6 @@
 # First complete BusyBox subsystem: candidates
 
-Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **85/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
+Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **86/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
 
 ## Per-process part of the first milestone
 
@@ -306,17 +306,17 @@ The supplementary [file-assembly frontier](FILE-ASSEMBLY.md) attributes unavaila
 
 ## File-assembly attribution of unavailable names
 
-| Candidate | MC envelope names | Unavailable | Static-call entries | Matched object sources | IR aliases | Decoded, source unresolved | No extent | Outside image set |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| pipes | 3066 | 145 | 134 | 11 | 0 | 0 | 0 | 0 |
-| ramfs file operations | 2686 | 150 | 139 | 11 | 0 | 0 | 0 | 0 |
-| tmpfs file operations | 2637 | 145 | 133 | 12 | 0 | 0 | 0 | 0 |
-| tty line discipline + console write | 3207 | 144 | 133 | 11 | 0 | 0 | 0 | 0 |
-| ramfs construction + lifecycle | 3149 | 152 | 141 | 11 | 0 | 0 | 0 | 0 |
-| tmpfs construction + lifecycle | 3192 | 147 | 135 | 12 | 0 | 0 | 0 | 0 |
-| tty + console construction + lifecycle | 4173 | 145 | 134 | 11 | 0 | 0 | 0 | 0 |
-| eventfd | N/A: disabled | — | — | — | — | — | — | — |
+| Candidate | MC envelope names | Unavailable | Static-call entries | Matched object sources | IR aliases | Module aliases | Decoded, source unresolved | No extent | Outside image set |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| pipes | 3066 | 145 | 134 | 11 | 0 | 0 | 0 | 0 | 0 |
+| ramfs file operations | 2686 | 150 | 139 | 11 | 0 | 0 | 0 | 0 | 0 |
+| tmpfs file operations | 2637 | 145 | 133 | 12 | 0 | 0 | 0 | 0 | 0 |
+| tty line discipline + console write | 3207 | 144 | 133 | 11 | 0 | 0 | 0 | 0 | 0 |
+| ramfs construction + lifecycle | 3149 | 152 | 141 | 11 | 0 | 0 | 0 | 0 | 0 |
+| tmpfs construction + lifecycle | 3192 | 147 | 135 | 12 | 0 | 0 | 0 | 0 | 0 |
+| tty + console construction + lifecycle | 4173 | 145 | 134 | 11 | 0 | 0 | 0 | 0 | 0 |
+| eventfd | N/A: disabled | — | — | — | — | — | — | — | — |
 
 Counts use the supplementary MC dependency envelopes. Categories partition unavailable names, not all blocking functions. A matching assembled object is still uncompiled/unadmitted in these candidate contexts. None of these measurements removes a structural barrier or establishes a complete closure.
 
-Raw: `results/m2-refcount-inc-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
+Raw: `results/m2-module-store-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.

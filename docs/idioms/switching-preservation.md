@@ -381,3 +381,12 @@ current-CPU storage, scheduler closure and lifetime/progress are required
 when refining `Drain` to compiled code. The fixture counter is outside that
 refinement. The 34 conditional queries and 23 missing-premise controls above
 are unchanged; no new proof or switching KVM execution is claimed.
+
+The [original module-store closure](../../experiments/m2-busybox-set/MODULE-STORE-REVIEW.md)
+adds one configured assembly root in a private buffer context. It preserves
+the observed single write and surrounding state across1,024 separate
+native/BPF cases. It does not discharge the model's complete user/holder
+discovery, concurrent drain, migration, publication or interleaving premises.
+The existing nominal IR/BTF inventories omit these assembly access semantics;
+their inclusion requires a complete typed use analysis. Solver query/control
+counts and full switching/view KVM test counts are unchanged.
