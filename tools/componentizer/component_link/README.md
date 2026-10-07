@@ -18,6 +18,22 @@ The complete source body stays in the allocating frame, where stock BPF can
 check the self-pointer spill. This grants no pointer lifetime or ownership.
 Surviving inlined source attribution and loaded containing-function BTF must
 be reported; no separate JIT function is claimed for an inlined constructor.
+
+The plugin also exposes `ebpfos-inline-register-results`: after internalization,
+ordinary LLVM inlining removes local aggregate-return call interfaces inside
+an acyclic, fully defined direct LLVM call graph. Assembly stays in the body
+and still needs instruction lifting and complete dependency resolution. Callers
+and callees must already use the same source-target LLVM ABI. Escaping/public interfaces, indirect or
+unresolved callees, recursion, variadic/noinline functions and musttail calls
+remain unsupported; there is no guessed by-value ABI conversion. Complete
+bodies, debug scopes and field/range/global write declarations stay on cloned
+operations. Loaded containing-function BTF plus surviving source scopes must
+establish admission of an inlined body. This creates no native caller entry,
+result buffer, ownership fact or pointer permission. The private time-arithmetic
+[pilot](../../../experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md) exercises
+small register results and flattened by-value inputs. Cross-component aggregate
+exports still need a separately proven linked ABI.
+
 `--data-symbols SYMBOLS.tsv` optionally resolves linker-declared data aliases:
 one initialized IR definition must have the exact same nonzero linker address
 and LLVM storage type/address space as the required declaration. Ambiguous or

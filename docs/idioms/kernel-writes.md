@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: forty-eight scoped private write/descriptor/consumer source bodies pass,
+Status: fifty scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
@@ -956,3 +956,33 @@ length and cursor relation is not proved by the stock verifier. Narrowing the
 pilot caller to constant windows does not establish that broader context.
 No inferred buffer permission, added bounds guard or native effect is used.
 [Evidence and reproducer](../../experiments/u-imports/BYTE-READ-CLOSURES.md).
+
+### Closed aggregate register results
+
+Small source-target record results and flattened by-value operands are not
+necessarily the BPF frontend's ABI. Inside a closed component keep the
+original source LLVM signatures and use ordinary `InlineFunction` on local
+aggregate-return calls. Require exact direct call types, no escaped/public
+interface, no variadic or musttail call and an acyclic defined direct LLVM call graph;
+respect noinline. Assembly stays and needs lifting/dependency resolution.
+Missing/indirect dependencies stay unresolved. This is not
+a general by-value ABI converter or an adapter for native callers.
+
+LLVM inlining substitutes the complete original body, including its stores,
+control flow, saturation decisions, atomics and ordering; it creates no
+result buffer, pointer authority, ownership transition or bounds guard.
+Preserve debug scopes and original field/range/global write declarations on
+cloned writes. Inlined bodies count only with the containing program's loaded
+BTF and surviving source instruction scopes. The canonical record layout and
+LLVM source ABI remain unchanged in both compilation and the separate oracle.
+
+Pilot `timespec64_add_safe`, `ns_to_timespec64` and their original normalization
+callee together. The caller constructs positive normalized operands through
+`set_normalized_timespec64`, observes saturation/carry at TIME64_MAX and
+exercises signed nanosecond conversion including S64_MIN. All private operands,
+results and guards remain in one live caller frame and are observed. Source
+loops stay; the fixture's finite value ranges are not assumed for other entries.
+The earlier map-backed operands lose nanosecond bounds and hit the stock
+instruction budget. Their failure remains a control; stack admission does
+not prove general shared-field ranges or independently callable exports.
+[Evidence and reproducer](../../experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md).

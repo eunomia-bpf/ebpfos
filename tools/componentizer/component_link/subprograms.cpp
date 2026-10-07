@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "subprograms.h"
 #include "stack_borrows.h"
+#include "register_results.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 
@@ -8,6 +9,12 @@ namespace {
 struct Subprograms : llvm::PassInfoMixin<Subprograms> {
   llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
     return component_link::finalizeSubprograms(module)
+      ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
+  }
+};
+struct RegisterResults : llvm::PassInfoMixin<RegisterResults> {
+  llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
+    return component_link::inlineRegisterResults(module)
       ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
   }
 };
@@ -24,6 +31,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK llvm::PassPluginLibraryInfo llvmGetPassPluginInfo
       builder.registerPipelineParsingCallback([](llvm::StringRef name, llvm::ModulePassManager &passes,
           llvm::ArrayRef<llvm::PassBuilder::PipelineElement>) {
         if (name == "ebpfos-component-subprograms")passes.addPass(Subprograms());
+        else if (name == "ebpfos-inline-register-results")passes.addPass(RegisterResults());
         else if (name == "ebpfos-inline-stack-borrows")passes.addPass(StackBorrows());
         else return false;
         return true;
