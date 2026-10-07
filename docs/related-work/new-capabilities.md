@@ -708,13 +708,16 @@ steady execution, and report the workload range in which preparation is amortize
 **Prior work and delta.** Kernel tailoring reduced configured native images
 ([NDSS 2013](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf));
 FACE-CHANGE loaded per-application views with execution-trap recovery of unprofiled
-functions ([DSN 2014](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
+functions. It unloads a view's duplicate pages and restores the full kernel view;
+the original code remains available for recovery. Suspicious executions are logged
+but missing code is still restored
+([DSN 2014, §§III-B3–B4](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
 Cozart composes offline application/environment configurations and incrementally
 rebuilds kernels ([POMACS 2020](https://tianyin.github.io/pub/cozart.pdf));
 Hacksaw removes hardware-unneeded drivers/dependents using device inventory and
 static dependency analysis, including binary rewriting
 ([CCS 2023](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
-KASR restricted executable pages but retained code in memory
+KASR restricted executable pages by startup/runtime/shutdown phase but retained code in memory
 ([RAID 2018](https://arxiv.org/pdf/1802.07062));
 SHARD specialized app/syscall views with a resident hardened version for potentially
 reachable paths
@@ -740,6 +743,12 @@ cannot retire an object-serving implementation. Distinguish physical removal fro
 tenant reachability restrictions. View omission alone does not revoke authority obtained
 through a passed object's operations, or remove default-view work. Required closures
 span live view, object, callback and runtime dependencies ([design](../design.md)).
+Include saved return targets and restart continuations in the retained closure.
+FACE-CHANGE reported a `pipe_poll` cross-view bug: restoring the callee alone left
+callers' return destinations absent, requiring stack-guided caller restoration
+([DSN 2014, §III-B3, Figure 3](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
+eBPFOS must retain/admit the continuation's dependencies under its switching contract;
+blind trap-based restoration is not stock admission of the complete closure.
 Linux 6.12's `bpf_prog_pack` allocator places small images in 64-byte chunks;
 pack backing memory is freed only when the pack becomes empty, so retiring one image may
 only create reusable space ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/core.c)).
@@ -749,6 +758,16 @@ Use the stock allocator, not a custom cache/compactor.
 `vmlinux` file size **56% LAMP/52% NFS**, with similar HTTPERF/BONNIE++ performance
 on Ubuntu 12.04/Linux 3.2.0-26
 ([NDSS 2013, Table I](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
+FACE-CHANGE's UnixBench scores lost **5–7%** against its unchanged-VM baseline,
+with pipe context switching the prominent cost. Tests used a 3.10 GHz Core i7/8 GB
+host and a 2 GB Ubuntu 10.04 i386/Linux 2.6.32 guest
+([DSN 2014, §§IV, IV-B1](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
+KASR's SPECint executable pages fell **2,227→1,034→808** after permission restriction
+then phase segmentation (**54%→64% reduction**). Mean overhead was **0.23% SPECint,
+0.90% httperf and 0.49% bonnie++**; reported maxima were **1.47% SPECint/1.94% httperf**.
+Tests used Xen 4.8.2/Linux 4.4.0-87, four vCPUs/4 GB on a 2.40 GHz Xeon E5620
+host. These page-permission reductions do not free text or prove coverage
+([RAID 2018, §6, Table 1](https://arxiv.org/pdf/1802.07062)).
 SHARD's **181× average exposed-code reduction** excluded the hardened code version;
 views/tables occupied **78.4–82 MB**, including 8 MB unrestricted text
 ([USENIX Security 2021, §§9–10](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
@@ -769,6 +788,11 @@ union; admit new entries before publication. Prepare a view for another applet n
 an absent closure; measure preparation/admission-to-publication latency and failed preparation
 without exposing missing calls. Exercise untrained errors/cleanup and preloaded IRQ
 paths; retire while another variant retains shared callees.
+Switch a view while an admitted pipe poll/read is blocked, then wake it and verify
+its retained or captured continuation can reach every required caller/cleanup path.
+Delay final retirement until those dependencies are gone. On the minimal kernel,
+change supported BusyBox applets/options and device-backed versus memory-backed I/O;
+record any closure expansion before exposure, including default-view callbacks.
 For an access-reduction claim, exercise allowed syscall alternatives and transferred
 objects; test a genuinely prohibited entry separately from a legitimate cold path.
 The latter must be preloaded or admitted before a supported transition can expose it.
