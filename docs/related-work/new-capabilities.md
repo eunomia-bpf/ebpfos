@@ -846,6 +846,13 @@ load new views without restarting the guest
 ([DSN 2014, §§I, III](https://www.cs.purdue.edu/homes/dxu/pubs/DSN14.pdf)).
 KASR already restricted execution by lifetime phase
 ([RAID 2018, §4](https://arxiv.org/pdf/1802.07062)).
+SHARD combines static reachability and profiling to restrict kernel execution
+for each application/syscall using VMX/EPT code views. Potentially reachable
+unprofiled paths run through a hardened CFI variant, while unreachable paths
+terminate the application
+([USENIX Security 2021, §§7–8](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
+Fine-grained dynamic code exposure is therefore also demonstrated prior work;
+view switching does not statically admit the implementation or migrate its state.
 Compile-time Linux tailoring also predates this proposal
 ([NDSS 2013](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
 Chanet et al. already used whole-system link-time rewriting to remove unused
@@ -855,6 +862,12 @@ two embedded systems ran statically linked BusyBox/uClibc
 Cozart composed offline application/environment configurations and incrementally
 built kernels when requirements changed
 ([POMACS 4(1), 2020, §§4.4–4.5](https://tianyin.github.io/pub/cozart.pdf)).
+Hacksaw removes drivers and dependent functions according to hardware inventory
+and dependency analyses. It deletes module files and patches built-in functions
+with returns/NOPs in offline images
+([CCS 2023, §§4–5](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
+Hardware-dependent kernel reduction is therefore another baseline; patched-out
+function counts do not establish released resident text memory.
 The candidate delta is loading and retiring dependency-complete verified
 functions with their state/effects as an application's needs change, without
 rebuilding or rebooting the whole kernel. Composing application requirements,
@@ -886,6 +899,18 @@ were **1.47% and 1.94%**, so “under 1%” is not a worst-case bound
 These counts apply to those profiles/kernels, not to verified BusyBox or present
 Linux vulnerability coverage. eBPFOS must measure reachable code and resource
 cost, not simply count unloaded functions.
+SHARD reported **181× less exposed kernel code on average**; its metric excludes
+potentially reachable CFI-hardened code. In a single-thread Linux 4.14 VM, it
+measured **6.83% average Redis overhead** and **22.21% average NGINX latency
+increase**
+([USENIX Security 2021, §§9.1, 10.1, 10.3](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
+These are code-exposure and runtime-cost results, not resident-memory savings.
+Hacksaw reported averages of **45.0% fewer module files and 30.0% fewer
+kernel-image functions** across twelve Linux images and seven virtual hardware
+inventories
+([CCS 2023, §§6.1–6.2](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/07/hacksaw-ccs23.pdf)).
+Those hardware-based removal counts do not predict application-specific savings
+on an already minimal BusyBox configuration.
 Cozart's six server workloads saved **4,012–4,016 KB** of kernel-binary memory
 and reduced boot time **13.00–13.93%** against Ubuntu 18.10's Linux 4.18.0
 ([POMACS 2020, §5, Table 3](https://tianyin.github.io/pub/cozart.pdf)).
@@ -906,6 +931,12 @@ entry reachability, and behavior on paths not observed during training.
 Compare with a statically linked kernel built for the same requirements, as
 well as the generic admitted kernel. Static size reduction alone cannot establish
 the benefit of changing application requirements while running.
+Hold the hardware inventory fixed and use an already hardware-tailored native
+baseline, so removing irrelevant drivers does not inflate the application's
+contribution. Run two applications with overlapping closures and report shared
+physical text versus each application's allowed entries: total memory follows
+the union of retained dependencies, while tenant exposure needs separate
+enforcement. Measure both after one application exits.
 Account for JIT text, retained IR/bytecode,
 BTF, ledger/runtime allocations, and overlapping old/new versions; report peak
 and steady-state total memory. A smaller function inventory may still consume
