@@ -1,11 +1,9 @@
 # Generic x86 bit scan compiler diagnostic
 
-The observed kfifo BSR instruction is handled by the existing C++ LLVM MC
-lifter. `lower_bsr.py` and its textual IR substitution are removed.
-`run.sh CANONICAL RESULTS` uses the current kfifo source-closure compiler
-probe, retaining both original source IR and lifted IR, and records each
-LLVM 18/19 backend outcome without assuming historical failures still occur.
-The legacy `ctlz.ll` filename names the C++ pass output only.
+The existing C++ LLVM MC lifter handles the observed BSR instruction.
+`lower_bsr.py` and textual IR substitution are removed. `run.sh` consumes the
+pinned LTO directory, keeps original and lifted source IR and records each
+available backend outcome without assuming historical failures still occur.
 
 ```sh
 sh experiments/kfifo-bsr-lowering/run.sh \
@@ -13,13 +11,9 @@ sh experiments/kfifo-bsr-lowering/run.sh \
   results/kfifo-bsr-compiler-<run>
 ```
 
-The existing native/BPF fixture recipes accept the same pinned LTO directory
-as their first argument. The native diagnostic's original arm uses original
-source IR; the BPF arm uses the C++ lowering. This replacement has compiler
-and host fixture build coverage, with no new verifier admission or KVM
-execution claimed. Full pointer-bearing ownership and kfifo lifecycle
-closures remain unproven.
-
-[Historical substitution experiment and execution reports](../../docs/history/toolchain-before-end-state/kfifo-bsr-lowering.md)
-are retained as history, not current closure evidence. The MC instruction
-lifter and its existing differential controls stay.
+The frozen-loader BPF guest recipe is removed. Native-only source-versus-lifted
+compiler oracle fixtures remain diagnostics; they provide no eBPF admission
+or complete kfifo lifecycle credit.
+[Previous description](../../docs/history/toolchain-before-end-state/kfifo-postcodegen/BSR-COMPILER.md)
+and [earlier measurements](../../docs/history/toolchain-before-end-state/kfifo-bsr-lowering.md)
+remain history. No new KVM result is claimed by the recipe removal.

@@ -1755,3 +1755,34 @@ object takeover or runtime fallback. Keep the source fixture C bodies, idiom
 passes, compiled linking/runtime algorithms, epochs/migration/rollback and
 KOperations. No object-repair producer or native adapter replaces the removed
 recipes. The fourteen inventoried foreign dirty cleanup regions remain untouched.
+
+
+Delivery: seven legacy guest recipes deleted. The three current descriptions
+are archived byte-for-byte in
+[`toolchain-before-end-state/kfifo-postcodegen/`](toolchain-before-end-state/kfifo-postcodegen/COPY-LOWERING.md);
+current paths describe only retained compiler/host diagnostics. The standalone
+memory-copy host recipe now uses installed LLVM18 and keeps IR/plugin outputs
+under `.build/u-kfifo-copy-host`, with only its output writer lock. Current C++
+passes and source/oracle fixture bodies remain. No new native route or object
+repair, and no kernel change.
+
+Verification: the retained C++ copy plugin builds on LLVM18.1.3; the original
+and lowered memmove host fixtures each pass all 4,352 cases. ELF/program-set
+and closure-entrypoint host checks, the 100,000-call runtime reference model
+and 170 M2 working-checkout host tests pass. Removed Python generators remain
+0/82. No retired producer or frozen loader is restored or run. Host checks and
+LLVM fixture execution are not KVM or admission claims.
+
+Raw: `results/u-postcodegen-route-removal-20261007.tar.gz`, with current commands,
+compiler/fixture output, identities and report archive hashes. Completed own
+fixture IR/bitcode is deleted after recording hashes; the active copy plugin
+remains in `.build/u-kfifo-copy-host`. Kernel stays clean at `e5604910b`; no
+new guest is run for deletion. U remains 26 compiled/26 admitted/26 running
+(+0 cleanup). Latest actual U file-mode evidence has three stock-admitted
+source bodies, 7,467 canonical analyzed instructions/four JIT subprograms and
+1,024 identical paired four-vCPU KVM cases:
+[report](../../experiments/u-imports/FILE-MODE-CLOSURES.md),
+`results/u-file-mode-closures-20261007.tar.gz`. M2 headline remains
+43/21,462 (+0 cleanup). Complete-subsystem and switching admissions stay zero;
+all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup paths
+remain untouched under the shared-checkout rule; their removal is not claimed.

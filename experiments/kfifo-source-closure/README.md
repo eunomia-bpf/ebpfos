@@ -1,9 +1,10 @@
 # Unchanged Linux kfifo compiler diagnostic
 
-`run.sh CANONICAL RESULTS [BUILD]` extracts six original kfifo function
-closures from `CANONICAL/linked-ir.bc` with LLVM, then runs the current C++
-section-convention and LLVM MC instruction passes. It records extraction,
-lowering and BPF codegen outcomes for LLVM 18 and 19 independently.
+`run.sh CANONICAL RESULTS [BUILD]` extracts six original closures from pinned
+`linked-ir.bc`, runs the current C++ section and LLVM MC instruction passes,
+and records extraction/lowering/BPF codegen outcomes independently for each
+available backend. IR, plugins and objects stay under `.build/`; results hold
+logs, hashes and artifact links. Only shared output writers are locked.
 
 ```sh
 sh experiments/kfifo-source-closure/run.sh \
@@ -11,21 +12,11 @@ sh experiments/kfifo-source-closure/run.sh \
   results/kfifo-source-compiler-<run>
 ```
 
-The plugin and bitcode build directory defaults to `.build/u-kfifo-source-probe`.
-Only that shared output is locked. Generated IR, objects and plugins stay in
-`.build/`; result directories hold artifact links, input hashes, status tables
-and raw failure logs. No deleted Python frontend, textual rewrite or native import
-binding supplies code. Missing source bodies and lowering/backend failures
-remain recorded. Object emission alone is not complete closure admission.
+The old guest launcher rewrote BPF ELF sections after codegen and is removed.
+Standalone fixture/oracle C bodies remain diagnostics; no kfifo ownership or
+complete lifecycle admission is claimed. Missing bodies and compiler failures
+remain visible. The lifter and section passes stay.
 
-`run-kvm.sh CANONICAL KERNEL_OUT RESULTS` retains the private ARRAY-map scalar
-fixture and separate native scalar diagnostic. Its input is now the pinned
-LTO directory, not a Kbuild saved-command directory. This recipe has host
-build coverage after the replacement; no fresh execution is claimed here.
-The original source/oracle fixture files remain.
-
-The arena pointer adapter is removed; its failed admission is
-[archived](../../docs/history/toolchain-before-end-state/kfifo-source-closure-pointer.md).
-The [earlier compiler/scalar reports](../../docs/history/toolchain-before-end-state/kfifo-source-closure.md)
-are history. Pointer ownership, general object construction and a complete
-end-state kfifo closure remain unproven.
+[Previous description](../../docs/history/toolchain-before-end-state/kfifo-postcodegen/SOURCE-COMPILER.md)
+and [earlier measurements](../../docs/history/toolchain-before-end-state/kfifo-source-closure.md)
+are historical; their guest recipes are not current instructions.
