@@ -13,5 +13,9 @@ returns. `canonical-nsecs` accepts an explicit resolved LLVM path for the
 source-derived `nsecs_to_jiffies64` body. It does not depend on the removed
 successor generator or publisher manifests.
 
-The authoritative current evidence is the raw guest output under the latest
-`results/kvm-test-<timestamp>/` directory created by `make kvm-test`.
+The retained recipes build their metadata fixture from `package.c` against
+the current UAPI; they use no Python package producer or native import binding.
+These are component-runtime model diagnostics. The runtime reference code
+still needs eBPF compilation; these tests do not count as complete Linux source
+closures or an all-eBPF kernel. The metadata repair has host build coverage;
+no new KVM execution is claimed for the removal step.

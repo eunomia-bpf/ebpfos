@@ -15,14 +15,13 @@
 - Field publication for U: 9,743 rows (+3), 6,460 candidates,
   2,409 ambiguous (+3), 874 no-writer. No ambiguous owner selected.
   Six runtime layout versions change; 3,362 type-name records refresh image
-  bindings. U/LK must regenerate declarations for this pin.
+  bindings. These are analysis candidates, not write authority.
 - Raw census: `results/m3-census-2d3e-20261006.tar.gz`; counts/deltas and input
   pin in census.json. Large facts/JSON stay in reused `.build/` directories.
 - Removed 428 MiB of obsolete M3 outputs and archived completed results;
   retained only m3-cpp-port and m3-discovery-inputs under .build.
 - Real Clang IR/BTF regressions previously passed registration, offset bounds,
-  tagged type versions and ambiguity. U consumer binds field versions to BTF;
-  stale-version fixture emits zero declarations, valid same-input rows unchanged.
+  tagged type versions and ambiguity. The native permission consumer is removed.
 - Four-vCPU migration evidence is historical, on the earlier pin:
   `results/m3-tag-contract-20261005.tar.gz`, member
   `m3-tag-contract-20261005/kvm/guest.log`. Sixteen live pipe buffers migrate
@@ -30,5 +29,6 @@
   Arena compatibility isolates; it does not verify the migrated graph.
   Original pipe methods stay native; aliases/lifetime/synchronization unproved.
 - No new KVM or unified running gain measured in this census; zero credited.
-- Next: consume refreshed component/type versions in U/LK. M3 port and its
-  versioned migration outcome are complete; README.md/CPP-PORT.md reproduce it.
+- Native graph export/arena takeover recipes and their grant-consumer test are
+  removed; old port/live-upgrade reports are in docs/history/.
+- Next: use census facts in complete compiled closures and type-version linking.

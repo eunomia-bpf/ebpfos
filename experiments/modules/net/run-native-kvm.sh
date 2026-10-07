@@ -13,8 +13,6 @@ RUN=$(CDPATH='' cd -- "$RUN" && pwd)
 cp /usr/bin/busybox "$RUN/rootfs/bin/busybox"
 ln -s busybox "$RUN/rootfs/bin/sh"
 cp /usr/sbin/ip "$RUN/rootfs/sbin/ip"
-if [ -n "${M2_EXTRA_BIN:-}" ]; then cp "$M2_EXTRA_BIN" "$RUN/rootfs/bin/route-control"; fi
-if [ -n "${M2_EXTRA_TREE:-}" ]; then cp -a "$M2_EXTRA_TREE"/. "$RUN/rootfs"/; fi
 cp "$MODULE_BUILD/drivers/net/dummy.ko" "$RUN/rootfs/dummy.ko"
 cp "$MODULE_BUILD/drivers/net/veth.ko" "$RUN/rootfs/veth.ko"
 # A stale module/vmlinux BTF mismatch was observed in native-kvm-2. Keep the
@@ -73,10 +71,6 @@ printf 'M2_NATIVE_END\n'
 /exit
 INIT
 chmod +x "$RUN/rootfs/init"
-if [ -n "${M2_INIT_SCRIPT:-}" ]; then
-    cp "$M2_INIT_SCRIPT" "$RUN/rootfs/init"
-    chmod +x "$RUN/rootfs/init"
-fi
 mknod "$RUN/rootfs/dev/console" c 5 1
 mknod "$RUN/rootfs/dev/null" c 1 3
 (cd "$RUN/rootfs" && find . -print | cpio -o -H newc 2> "$RUN/cpio.log" | gzip -1 > "$RUN/initramfs.cpio.gz")
@@ -91,7 +85,6 @@ set -e
 printf '%s\n' "$rc" > "$RUN/qemu-exit-code.txt"
 printf 'M2_RUN=%s QEMU_RC=%s\n' "$RUN" "$rc"
 test "$rc" -eq 1
-if [ "${M2_ASSERT_NATIVE:-1}" = 0 ]; then exit 0; fi
 grep -q '^M2_NATIVE_END' "$RUN/guest.log"
 grep -q '^DUMMY_INSMOD_RC=0' "$RUN/guest.log"
 grep -q '^DUMMY_TX_PACKETS=5' "$RUN/guest.log"

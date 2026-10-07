@@ -4,10 +4,10 @@
   follow-ups remove native storage, takeover routes and native caller helpers.
 - Kernel `e5604910b`: FENTRY admission/permission removed; full LLVM18 build passes.
   Raw: `results/u-fentry-removal-20261007/` (compressed build log, host logs).
-- Latest: 25 native performance fixture/producer/transport paths removed;
-  native ioctl mode, arena map adapter and aggregate binding counters dropped.
-  C++ linker/timer/ABI builds, BPF codegen, runtime/ELF/entrypoint, 7 report tests
-  and 122 M2 tests pass. Raw: `results/u-perf-route-removal-20261007.tar.gz`.
+- Latest: 160 obsolete native takeover/arena/producer/test paths removed;
+  98 reports archived. Retained BPF-call model metadata uses a plain C fixture.
+  C++ linking/BTF/migration builds and tests, runtime/ELF/entrypoint, 126 M2 tests
+  pass. Raw: `results/u-takeover-fixture-removal-20261007.tar.gz`; no new KVM.
 - [Removal record and earlier raw evidence](../../docs/history/2026-10-06-transitional-removal.md).
 - Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations remain. Runtime still needs eBPF compilation. Native helper dropped.

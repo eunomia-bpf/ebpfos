@@ -36,8 +36,10 @@ btf=$($bpftool btf dump file "$kernel_out/vmlinux" format raw)
 call_id=$(printf '%s\n' "$btf" | awk '$2=="FUNC"&&$3=="\047bpf_ebpfos_executor_root_call\047"{gsub(/[][]/,"",$1);print $1}')
 test -n "$call_id"
 
-python3 "$root/tests/component-call-execution/package.py" \
-	--output "$work/package" --names entry-one entry-two
+cc -O2 -Wall -Wextra -Werror -D__EXPORTED_HEADERS__ \
+	-I"$root/kernel/include/uapi" \
+	"$root/tests/component-call-execution/package.c" -o "$work/package-fixture"
+"$work/package-fixture" "$work/package" entry-one entry-two
 
 if [ "$mode" = api ]; then
 	cc -O2 -static -Wall -Wextra -Werror -pthread -D__EXPORTED_HEADERS__ \

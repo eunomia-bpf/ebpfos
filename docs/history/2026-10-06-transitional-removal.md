@@ -1029,3 +1029,40 @@ Additional dependency inventory before removal:
 - `experiments/m3-components/README.md` — Archive the mixed old source-analysis/native takeover recipe; retain a current source/BTF census README without native publication instructions.
 - `experiments/m3-components/CPP-PORT.md` — Archive the old port report that instructs generated native registrations and the removed grant-consumer test.
 - `experiments/m3-components/STATUS.md` — Remove claims/instructions for the deleted U native permission consumer; retain census counts and label old takeover evidence as history.
+
+Delivery: 160 obsolete code/producer/test paths are deleted and 98 old reports
+are archived. Fourteen current READMEs identify retained inputs and source
+analysis. The brd/net workload baselines retain their independent native
+oracles with optional takeover/overlay hooks removed. M3's source/BTF census,
+ownership tables and C++ migration/version tools remain. The sole native
+field-grant consumer regression is removed with its deleted producer.
+
+The retained eBPF-to-eBPF model test recipes now compile `package.c` for plain
+typed-ABI metadata and initial private state; no code, native binding or write
+authority is generated. The call, dispatch and replacement runners compile,
+as do their BPF caller/provider fixtures, independent guest exit and compiled
+XDP inputs. The read-only libbpf object audit compiles. Shell syntax checks pass
+for all five changed recipes. Generic compiled linking passes 20 host cases
+and incompatible aggregate layout/packing/size refusal. C++ BTF/version and
+field ownership tools rebuild and pass their existing real-Clang layout and
+ambiguity tests. The migration tool rebuilds and passes retained-field
+forward/reverse projection, current-state/range checks and version refusal.
+These builds/tests include concurrent M2 migration edits in the shared
+checkout, which are not staged in the removal commit.
+
+Retained runtime checks pass 100,000 calls with no mixed versions. The ELF
+program-set mock rejection and compiled closure-entrypoint checks pass;
+neither is a stock-admission claim. All 126 current M2 host tests pass. Raw:
+`results/u-takeover-fixture-removal-20261007.tar.gz`; code/IR outputs stay in
+`.build/u-endstate-compiler/takeover-host/`. No new kernel image or KVM run is
+claimed; the retained kernel `e5604910b` full LLVM 18 build remains the latest
+removal build. U stays 7 compiled / 7 admitted / 7 running (+0); M2's latest
+canonical headline remains 16/21,462 closure-complete (+0 this cleanup), with
+complete subsystem/switching admissions zero and all-eBPF boot/BusyBox untested.
+
+The dependency audit now finds the removed native route/slot/generated-binding
+symbols only in the previously listed foreign dirty performance launchers.
+Those twelve launchers/documents and the untracked runner environment are
+preserved under the shared-checkout rule; their removal remains an external
+constraint. Current source/BTF analysis, MC/idiom passes, complete compiled
+linking, epochs, migration, runtime reference algorithms and KOperations stay.
