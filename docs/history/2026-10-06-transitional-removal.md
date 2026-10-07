@@ -1408,3 +1408,18 @@ zero additional admissions. Complete subsystem/switching admissions remain
 zero, and all-eBPF boot/BusyBox is untested. Latest U execution is still the
 four-body descriptor pilot: 1,024 paired four-vCPU KVM cases, zero differences,
 at `results/u-borrow-writes-closures-20261007.tar.gz`.
+
+## Remaining native-call counter reader — 2026-10-07
+
+Inventory before deletion:
+
+- `experiments/lk-component-linker/component-admit.c`: `native_transitions()` and its invocation after fixture execution — Reads the retired `i_native_calls` map and reports native-call transitions; it is a remaining consumer of the removed D_L/coexistence metric, not an end-state closure property.
+
+Keep the rest of this C/libbpf harness: ordinary stock admission, inspection
+of actual admitted function BTF, and standalone compiled fixture invocation.
+It neither attaches to nor replaces native Linux functions. The instruction
+lifter, section/idiom passes, BTF analyses, compiled linking, compiled runtime
+algorithms, epochs, migration and KOperations remain. Recorded-result report
+scripts remain historical diagnostics; they generate no product code and
+supply no runtime native implementation. The twelve previously inventoried
+foreign dirty performance recipes remain untouched under AGENTS.md.
