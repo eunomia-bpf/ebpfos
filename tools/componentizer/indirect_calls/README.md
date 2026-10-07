@@ -11,7 +11,8 @@ atomic assignments and direct callback arguments retain their source values.
 The report checks each candidate's BTF prototype and call ABI separately from
 body availability and completeness. Discovery preserves the module.
 
-Unmapped pointer writes and memory intrinsics may change callback storage;
+Unmapped writes (including integer representations), memory intrinsics and
+opaque direct/indirect call effects may change callback storage;
 until their alias/span effects are resolved, nominal field sets remain open.
 Unknown parameters, encoded addresses and incomplete registration effects
 also remain open. No set becomes closed merely because its observed members
@@ -24,9 +25,59 @@ python3 tools/componentizer/indirect_calls/test.py --plugin OUTPUT.so \
   --out results/sc-indirect-controls
 ```
 
-The synthetic fixture has two compatible ops methods, a singleton field,
-NULL storage with a source guard, an unrelated field with the same prototype,
-and a field written from an unresolved parameter. A separate erased-store
-fixture checks that unknown writes do not create false closed sets.
+The synthetic fixture has two compatible ops methods, a closed store and
+stack initializer, a singleton field, NULL storage with a source guard and
+an unrelated field with the same prototype. Separate fixtures check an
+unresolved stored parameter, erased pointer/integer stores, address observation,
+and opaque direct/indirect call effects. None creates a false closed set.
 
 [Canonical discovery](../../../experiments/sc-static-calls/INDIRECT.md).
+
+`ebpfos-indirect-lower` lowers closed, compatible calls to a direct target
+for a singleton, or an LLVM switch whose cases call every target directly.
+The source arguments, return value, calling convention and call attributes
+are preserved. Dispatch helpers have real debug/BTF parameters; they are
+ordinary compiled subprograms whose entire target closure needs stock
+admission. Their generated selector argument currently limits multi-target
+calls to four source arguments. Varargs, musttail/invoke, operand bundles and aggregate ABIs
+remain unsupported.
+
+Function values used by a lowered field become scalar entry identities in
+the same pointer-sized storage. Initializer leaves and closed stores are
+rewritten; full-width pointer-to-integer stores are recognized as exact
+representations too, without accepting integer arithmetic or partial writes.
+Source pointer slots must be 64 bits. The load and existing source NULL guards remain. Equality with a
+known function is rewritten to equality with that identity. A field is only
+rewritten if every reader is a handled call or equality test: address
+observations, escapes and unsupported merges prevent a partial rewrite.
+Unattributed reads and opaque call read effects prevent field encoding too.
+Atomic field updates are recorded by discovery but not encoded yet. Closed
+SSA PHI/select function values are encoded locally without changing their
+other uses. No function address relocation is needed by the dispatch.
+
+For this linked source image, distinct function symbols have distinct scalar
+identities; a collision is a compiler error. The source's function equality
+and NULL equality are preserved. Closed initializer/store flows ensure each
+defined source call selects exactly the same function. The switch default
+is unreachable because a call of NULL or a value outside the closed set is
+undefined in the source; it is not a native fallback or an admission check.
+Unknown writes/values are rejected by completeness analysis before this
+rewrite. Whole-program write attribution and source pointer idiom proofs
+remain necessary; the canonical open fields are not encoded.
+
+The compiler adds `__ebpfos_field_binding_table` in `.ebpfos.bindings.fields`,
+alongside the static-call registry. Each typed row names BTF record/member,
+FUNC_PROTO, closed/encoded flags, an array of identity/compiled-function
+pairs, source store-writing functions and initializer objects. The matching
+`ebpfos.field.bindings` metadata supplies these dependencies to component
+assembly. Publishing a new writer/initializer with another target requires
+republishing its field dispatch and all relevant components. The compiled
+runtime must maintain entry identities and object/view ownership across
+versions and serialize publication at the design's drained epoch; this pass
+does not implement or test that protocol.
+
+M2 and product closure extraction read the retained call binding metadata,
+including the whole target set. The dispatch itself is an executable body,
+so its verification cannot be omitted as if it were a source binding node.
+[Measurement](../../../experiments/sc-static-calls/INDIRECT-MEASUREMENT.md).
+[KVM closure test](../../../experiments/sc-static-calls/OPS-CLOSURE-TEST.md).

@@ -1,0 +1,252 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Included after IndirectAnalysis in the source-BTF compiler plugin.
+struct IndirectLower:PassInfoMixin<IndirectLower> {
+  using Field=IndirectAnalysis::Field;
+  std::map<Function *,uint64_t> identities;
+  std::map<uint64_t,Function *> identityOwners;
+  uint64_t identity(Function *f) {
+    auto old=identities.find(f);if(old!=identities.end())return old->second;
+    uint64_t id=14695981039346656037ULL;
+    for(unsigned char ch:f->getName()){id^=ch;id*=1099511628211ULL;}
+    if(!id || (identityOwners.count(id) && identityOwners[id]!=f))
+      report_fatal_error("function entry identity collision");
+    identityOwners[id]=f;return identities[f]=id;
+  }
+  bool scalarFlow(Value *v,std::set<Value *> &path) {
+    if(!path.insert(v).second)return false;
+    auto *bare=v->stripPointerCastsAndAliases();bool okay=false;
+    if(function(bare) || isa<ConstantPointerNull>(bare))okay=true;
+    else if(auto *zero=dyn_cast<ConstantInt>(bare))okay=zero->isZero() && zero->getBitWidth()==64;
+    else if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt &&
+            cast->getType()->isIntegerTy(64))okay=scalarFlow(cast->getOperand(0),path);
+    else if(auto *s=dyn_cast<SelectInst>(bare))okay=scalarFlow(s->getTrueValue(),path) && scalarFlow(s->getFalseValue(),path);
+    else if(auto *p=dyn_cast<PHINode>(bare)){okay=true;for(auto &in:p->incoming_values())okay &= scalarFlow(in,path);}
+    else if(auto *f=dyn_cast<FreezeInst>(bare))okay=scalarFlow(f->getOperand(0),path);
+    path.erase(v);return okay;
+  }
+  bool scalarFlow(Value *v) {std::set<Value *> path;return scalarFlow(v,path);}
+  bool scalarABI(CallBase &call) {
+    auto simple=[](Type *t){return t->isIntegerTy() || (t->isPointerTy() && t->getPointerAddressSpace()==0);};
+    auto *type=call.getFunctionType();
+    if(!type->getReturnType()->isVoidTy() && !simple(type->getReturnType()))return false;
+    for(auto *p:type->params())if(!simple(p))return false;
+    return true;
+  }
+  Value *encode(Value *v,Instruction *before,DenseMap<Value *,Value *> &cache) {
+    auto cached=cache.find(v);if(cached!=cache.end())return cached->second;
+    IRBuilder<> builder(before);auto *type=builder.getInt64Ty();auto *bare=v->stripPointerCastsAndAliases();
+    if(auto *f=function(bare))return ConstantInt::get(type,identity(f));
+    if(isa<ConstantPointerNull>(bare))return ConstantInt::get(type,0);
+    if(auto *zero=dyn_cast<ConstantInt>(bare);zero && zero->isZero())return ConstantInt::get(type,0);
+    if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt)
+      return encode(cast->getOperand(0),before,cache);
+    if(auto *s=dyn_cast<SelectInst>(bare)) {
+      auto *left=encode(s->getTrueValue(),before,cache),*right=encode(s->getFalseValue(),before,cache);
+      return cache[v]=builder.CreateSelect(s->getCondition(),left,right,"entry.identity");
+    }
+    if(auto *p=dyn_cast<PHINode>(bare)) {
+      auto *out=PHINode::Create(type,p->getNumIncomingValues(),"entry.identity",p);
+      cache[v]=out;
+      for(unsigned i=0;i<p->getNumIncomingValues();++i)out->addIncoming(
+        encode(p->getIncomingValue(i),p->getIncomingBlock(i)->getTerminator(),cache),p->getIncomingBlock(i));
+      return out;
+    }
+    if(auto *f=dyn_cast<FreezeInst>(bare))return cache[v]=builder.CreateFreeze(encode(f->getOperand(0),before,cache));
+    report_fatal_error("unsupported closed function-value representation");
+  }
+  Constant *encoded(Constant *v) {
+    auto *pointer=dyn_cast<PointerType>(v->getType());
+    if(!pointer || pointer->getAddressSpace()!=0)report_fatal_error("entry storage must be an ordinary source pointer");
+    if(isa<ConstantPointerNull>(v))return v;
+    auto *f=function(v);if(!f)report_fatal_error("initializer is not a closed function value");
+    return ConstantExpr::getIntToPtr(ConstantInt::get(Type::getInt64Ty(v->getContext()),identity(f)),pointer);
+  }
+  Constant *replaceLeaf(Constant *v,Type *type,uint64_t offset,Constant *replacement,const DataLayout &layout) {
+    if(auto *s=dyn_cast<StructType>(type)) {
+      auto *span=layout.getStructLayout(s);unsigned index=span->getElementContainingOffset(offset);
+      SmallVector<Constant *> values;for(unsigned i=0;i<s->getNumElements();++i)values.push_back(v->getAggregateElement(i));
+      values[index]=replaceLeaf(values[index],s->getElementType(index),offset-span->getElementOffset(index),replacement,layout);
+      return ConstantStruct::get(s,values);
+    }
+    if(auto *array=dyn_cast<ArrayType>(type)) {
+      uint64_t bytes=layout.getTypeAllocSize(array->getElementType());unsigned index=offset/bytes;
+      SmallVector<Constant *> values;for(unsigned i=0;i<array->getNumElements();++i)values.push_back(v->getAggregateElement(i));
+      values[index]=replaceLeaf(values[index],array->getElementType(),offset%bytes,replacement,layout);
+      return ConstantArray::get(array,values);
+    }
+    if(offset || type!=replacement->getType())report_fatal_error("entry initializer leaf differs from its source layout");
+    return replacement;
+  }
+  MDNode *description(Analysis &a,unsigned proto,StringRef name,const std::set<Function *> &targets,bool complete) {
+    auto &c=a.m.getContext();SmallVector<Metadata *> members;
+    for(auto *f:targets)members.push_back(ValueAsMetadata::get(f));
+    auto mdInt=[&](unsigned n)->Metadata *{return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(c),n));};
+    return MDNode::get(c,{mdInt(complete),mdInt(proto),MDString::get(c,name),MDNode::get(c,members)});
+  }
+  Function *dispatch(Analysis &a,IndirectAnalysis::Site &s,unsigned ordinal) {
+    auto &c=a.m.getContext();auto *source=s.call->getFunctionType();
+    SmallVector<Type *> params{Type::getInt64Ty(c)};for(auto *type:source->params())params.push_back(type);
+    auto *f=Function::Create(FunctionType::get(source->getReturnType(),params,false),
+      GlobalValue::InternalLinkage,"__ebpfos_dispatch_"+std::to_string(ordinal),a.m);
+    f->addFnAttr(Attribute::NoInline);f->addFnAttr("ebpfos.generated","indirect-dispatch");
+    f->addFnAttr("ebpfos.btf.prototype",std::to_string(s.prototype));
+    // Compiler-generated code has real debug/BTF function information too.
+    DIBuilder debug(a.m);auto *file=debug.createFile("indirect_calls","compiler");
+    debug.createCompileUnit(dwarf::DW_LANG_C,file,"eBPFOS indirect-call lowering",true,"",0);
+    auto debugType=[&](Type *type)->DIType * {
+      if(type->isVoidTy())return nullptr;
+      if(type->isPointerTy())return debug.createPointerType(nullptr,a.m.getDataLayout().getPointerSizeInBits());
+      return debug.createBasicType("integer",type->getIntegerBitWidth(),dwarf::DW_ATE_signed);
+    };
+    SmallVector<Metadata *> types{debugType(source->getReturnType())};
+    for(auto *type:params)types.push_back(debugType(type));
+    auto *sp=debug.createFunction(file,f->getName(),f->getName(),file,0,
+      debug.createSubroutineType(debug.getOrCreateTypeArray(types)),0,DINode::FlagPrototyped,
+      DISubprogram::SPFlagDefinition|DISubprogram::SPFlagLocalToUnit);
+    f->setSubprogram(sp);
+    auto *entry=BasicBlock::Create(c,"entry",f),*invalid=BasicBlock::Create(c,"undefined.source.call",f);
+    IRBuilder<> builder(entry);builder.SetCurrentDebugLocation(DILocation::get(c,0,0,sp));
+    auto *choose=builder.CreateSwitch(f->getArg(0),invalid,s.values.targets.size());
+    for(unsigned index=0;index<f->arg_size();++index) {
+      std::string name=index ? "argument"+std::to_string(index) : "entry_identity";
+      f->getArg(index)->setName(name);
+      auto *variable=debug.createParameterVariable(sp,name,index+1,file,0,
+        debugType(params[index]),true);
+      debug.insertDbgValueIntrinsic(f->getArg(index),variable,debug.createExpression(),
+        DILocation::get(c,0,0,sp),choose);
+    }
+    SmallVector<Value *> arguments;for(unsigned i=1;i<f->arg_size();++i)arguments.push_back(f->getArg(i));
+    for(auto *target:s.values.targets) {
+      auto *block=BasicBlock::Create(c,"target",f);choose->addCase(builder.getInt64(identity(target)),block);
+      builder.SetInsertPoint(block);auto *call=builder.CreateCall(target,arguments);
+      call->setCallingConv(s.call->getCallingConv());call->setAttributes(s.call->getAttributes());
+      if(source->getReturnType()->isVoidTy())builder.CreateRetVoid();else builder.CreateRet(call);
+    }
+    builder.SetInsertPoint(invalid);builder.CreateUnreachable();debug.finalize();return f;
+  }
+  PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
+    const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("indirect lowering needs source BTF");
+    if(m.getDataLayout().getPointerSizeInBits()!=64)report_fatal_error("entry identities need 64-bit source pointer slots");
+    if(m.getNamedMetadata("ebpfos.field.bindings"))report_fatal_error("indirect fields already lowered");
+    Analysis a(m,path);IndirectAnalysis analysis(a);analysis.discover();
+    std::map<CallBase *,IndirectAnalysis::Site *> calls;
+    for(auto &s:analysis.sites)calls[s.call]=&s;
+    std::set<Field> selected;
+    for(auto &s:analysis.sites)if(s.closed && s.fields.size()==1)selected.insert(*s.fields.begin());
+    if(analysis.opaqueReads)selected.clear();
+    // A byte/erased reader could observe the old code-address representation.
+    // Nominally attributed non-code fields are separate source storage; all
+    // other reads and memory-effecting assembly keep field encoding open.
+    for(auto &f:m)for(auto &i:instructions(f)) {
+      if(auto *call=dyn_cast<CallBase>(&i)) {
+        auto *callee=function(call->getCalledOperand());
+        bool opaque=call->isInlineAsm() || (callee && callee->isDeclaration() && !callee->isIntrinsic());
+        if(opaque && call->mayReadOrWriteMemory())selected.clear();
+      }
+      if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand()).first) {
+        auto raw=a.addressField(load->getPointerOperand());auto *root=a.btf.type(raw.first);
+        unsigned leaf=a.addressType(load->getPointerOperand());auto *t=a.btf.type(a.btf.strip(leaf));
+        bool known=root && btf_is_struct(root) && t && !btf_is_struct(t) && !btf_is_union(t) &&
+          !btf_is_array(t) && !analysis.codePrototype(leaf);
+        if(!known)selected.clear();
+      }
+    }
+    // Rewrite a field representation only when every source reader is handled.
+    // Returning, passing, integer-observing or merging a raw code address stays
+    // unresolved; a partial rewrite would silently change source behavior.
+    for(auto it=selected.begin();it!=selected.end();) {
+      auto field=*it;auto &r=analysis.fields[field];bool okay=true;
+      for(auto &source:r.sources) {
+        if(source.instruction)okay &= isa<StoreInst>(source.instruction) && scalarFlow(source.value);
+        else okay &= isa<Constant>(source.value) &&
+          (function(source.value) || isa<ConstantPointerNull>(source.value));
+      }
+      for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
+        if(analysis.residence(load->getPointerOperand())==field)for(auto *user:load->users()) {
+          if(auto *call=dyn_cast<CallBase>(user))okay &= calls.count(call) && calls[call]->closed &&
+            calls[call]->fields.size()==1 && call->getCalledOperand()==load;
+          else if(auto *compare=dyn_cast<ICmpInst>(user)) {
+            auto *other=compare->getOperand(compare->getOperand(0)==load ? 1 : 0);
+            okay &= compare->isEquality() && (isa<ConstantPointerNull>(other) ||
+              (function(other) && r.targets.count(function(other))));
+          } else okay=false;
+        }
+      for(auto &s:analysis.sites)if(s.fields.count(field))
+        okay &= isa<CallInst>(s.call) && !s.call->hasOperandBundles() && !cast<CallInst>(s.call)->isMustTailCall() &&
+          !s.call->getFunctionType()->isVarArg() && scalarABI(*s.call) && s.call->arg_size()<5;
+      if(okay)++it;else it=selected.erase(it);
+    }
+    for(auto field:selected) {
+      auto &r=analysis.fields[field];
+      for(auto &source:r.sources) {
+        if(auto *store=dyn_cast_or_null<StoreInst>(source.instruction)) {
+          DenseMap<Value *,Value *> cache;IRBuilder<> builder(store);
+          auto *value=encode(source.value,store,cache);
+          store->setOperand(0,source.value->getType()->isPointerTy() ?
+            builder.CreateIntToPtr(value,source.value->getType()) : value);
+        } else if(source.global) {
+          auto *g=source.global;g->setInitializer(replaceLeaf(g->getInitializer(),g->getValueType(),source.offset,
+            encoded(cast<Constant>(source.value)),m.getDataLayout()));
+        }
+      }
+      for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
+        if(analysis.residence(load->getPointerOperand())==field)for(auto *user:load->users())
+          if(auto *compare=dyn_cast<ICmpInst>(user))for(unsigned index=0;index<2;++index)
+            if(function(compare->getOperand(index)))compare->setOperand(index,encoded(cast<Constant>(compare->getOperand(index))));
+    }
+    unsigned lowered=0,blocked=0,ordinal=0;
+    for(auto &s:analysis.sites) {
+      auto *old=dyn_cast<CallInst>(s.call);bool field=s.fields.size()==1 && selected.count(*s.fields.begin());
+      if(!s.closed || !old || old->hasOperandBundles() || old->isMustTailCall() || s.call->getFunctionType()->isVarArg() || !scalarABI(*s.call) ||
+         (!field && !scalarFlow(s.call->getCalledOperand())) || (s.values.targets.size()>1 && s.call->arg_size()>=5)) {
+        ++blocked;continue;
+      }
+      auto *md=description(a,s.prototype,field ? analysis.name(*s.fields.begin()) : "value-flow",s.values.targets,true);
+      if(s.values.targets.size()==1) {old->setCalledFunction(*s.values.targets.begin());old->setMetadata("ebpfos.binding",md);}
+      else {
+        IRBuilder<> builder(old);Value *selector=nullptr;
+        if(field)selector=builder.CreatePtrToInt(old->getCalledOperand(),builder.getInt64Ty(),"entry.identity");
+        else {DenseMap<Value *,Value *> cache;selector=encode(old->getCalledOperand(),old,cache);}
+        auto *entry=dispatch(a,s,ordinal++);SmallVector<Value *> arguments{selector};
+        for(auto &arg:old->args())arguments.push_back(arg);
+        auto *call=builder.CreateCall(entry,arguments);call->setDebugLoc(old->getDebugLoc());
+        SmallVector<AttributeSet> attributes{AttributeSet()};
+        for(unsigned i=0;i<old->arg_size();++i)attributes.push_back(old->getAttributes().getParamAttrs(i));
+        call->setAttributes(AttributeList::get(m.getContext(),old->getAttributes().getFnAttrs(),
+          old->getAttributes().getRetAttrs(),attributes));
+        call->setMetadata("ebpfos.binding",md);old->replaceAllUsesWith(call);old->eraseFromParent();
+      }
+      ++lowered;
+    }
+    // Typed compiler registry: a field publication depends on its target code,
+    // every source store writer and the components owning initializer objects.
+    auto &c=m.getContext();auto *metadata=m.getOrInsertNamedMetadata("ebpfos.field.bindings");
+    Type *ptr=PointerType::getUnqual(c),*i32=Type::getInt32Ty(c),*i64=Type::getInt64Ty(c);
+    auto integer=[&](unsigned n){return ConstantInt::get(i32,n);};
+    auto *targetType=StructType::get(c,{i64,ptr});
+    auto *rowType=StructType::create(c,{i32,i32,i32,i32,ptr,i32,ptr,i32,ptr,i32},"ebpfos.field.binding.entry");
+    SmallVector<Constant *> rows;
+    auto array=[&](ArrayRef<Constant *> values,Type *type,StringRef name)->GlobalVariable * {
+      auto *storage=ArrayType::get(type,values.size());auto *g=new GlobalVariable(m,storage,true,GlobalValue::InternalLinkage,
+        ConstantArray::get(storage,values),name);g->setSection(".ebpfos.field.binding.members");return g;
+    };
+    for(auto &[field,r]:analysis.fields) {
+      SmallVector<Constant *> targets,writers,owners;SmallVector<Metadata *> writerMetadata,ownerMetadata;
+      std::set<GlobalVariable *> globals;
+      for(auto *f:r.targets)targets.push_back(ConstantStruct::get(targetType,{ConstantInt::get(i64,identity(f)),f}));
+      for(auto *f:r.writers){writers.push_back(f);writerMetadata.push_back(ValueAsMetadata::get(f));}
+      for(auto &source:r.sources)if(source.global)globals.insert(source.global);
+      for(auto *g:globals){owners.push_back(g);ownerMetadata.push_back(ValueAsMetadata::get(g));}
+      auto *md=description(a,r.prototype,analysis.name(field),r.targets,r.unknown.empty());
+      metadata->addOperand(MDNode::get(c,{md,MDNode::get(c,writerMetadata),MDNode::get(c,ownerMetadata)}));
+      rows.push_back(ConstantStruct::get(rowType,{integer(field.first),integer(field.second),integer(r.prototype),
+        integer((r.unknown.empty()?1:0)|(selected.count(field)?2:0)),array(targets,targetType,"__ebpfos_field_targets"),integer(targets.size()),
+        array(writers,ptr,"__ebpfos_field_writers"),integer(writers.size()),array(owners,ptr,"__ebpfos_field_owners"),integer(owners.size())}));
+    }
+    auto *tableType=ArrayType::get(rowType,rows.size());auto *table=new GlobalVariable(m,tableType,true,GlobalValue::ExternalLinkage,
+      ConstantArray::get(tableType,rows),"__ebpfos_field_binding_table");table->setSection(".ebpfos.bindings.fields");appendToCompilerUsed(m,{table});
+    errs()<<"indirect_calls_lowered="<<lowered<<" unresolved_or_unsupported="<<blocked<<" encoded_fields="<<selected.size()
+      <<" field_binding_entries="<<rows.size()<<"\n";
+    return PreservedAnalyses::none();
+  }
+};

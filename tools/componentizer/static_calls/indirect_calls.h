@@ -22,7 +22,7 @@ struct IndirectAnalysis {
   std::map<Field,FieldInfo> fields;
   std::vector<Site> sites;
   json::Array unattributedWrites,registrations;
-  bool opaqueWrites=false;
+  bool opaqueWrites=false,opaqueReads=false;
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
   unsigned codePrototype(unsigned type) {
     auto *pointer=a.btf.type(a.btf.strip(type));
@@ -105,7 +105,7 @@ struct IndirectAnalysis {
       if(address) {
         auto field=residence(address);
         if(field.first){auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);}
-        else if(value->getType()->isPointerTy() || isa<PtrToIntInst>(value)) {
+        else {
           // Erased destinations may alias a callback residence. Do not
           // manufacture a closed field set by ignoring these assignments.
           int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
@@ -114,7 +114,7 @@ struct IndirectAnalysis {
           unsigned leaf=a.addressType(address);auto *l=a.btf.type(a.btf.strip(leaf));
           bool nonCode=t && btf_is_struct(t) && leaf && l && !btf_is_struct(l) &&
             !btf_is_union(l) && !btf_is_array(l) && !codePrototype(leaf);
-          if(!nonCode && !isa<AllocaInst>(base)) {
+          if(!nonCode) {
             auto r=a.site(&i);r["address"]=a.operand(address);r["value"]=a.operand(value);
             r["btf_object"]=root;r["reason"]=t ? "unmapped_code_residence" : "erased_pointer_store";
             unattributedWrites.push_back(std::move(r));opaqueWrites=true;
@@ -128,6 +128,16 @@ struct IndirectAnalysis {
         unattributedWrites.push_back(std::move(r));opaqueWrites=true;
       }
       if(auto *c=dyn_cast<CallBase>(&i)) {
+        auto *callee=function(c->getCalledOperand());
+        // Unavailable code and assembly can write callback storage too. A
+        // lifetime/debug intrinsic does not change the stored source value.
+        bool opaque=c->isInlineAsm() || (callee && callee->isDeclaration() && !callee->isIntrinsic());
+        if(opaque && c->mayReadFromMemory())opaqueReads=true;
+        if(opaque && c->mayWriteToMemory()) {
+          auto r=a.site(c);r["reason"]="opaque_call_memory_effect";
+          r["callee"]=a.operand(c->getCalledOperand());
+          unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+        }
         if(!c->isInlineAsm() && !function(c->getCalledOperand())) {
           Site s{c,{},{},0,{},false};std::set<Value *> active;locate(c->getCalledOperand(),s.fields,active);
           for(auto field:s.fields)info(field);
@@ -147,13 +157,31 @@ struct IndirectAnalysis {
         auto &values=a.flow(source.value);r.targets.insert(values.targets.begin(),values.targets.end());
         r.nullable|=values.null;r.unknown.insert(values.unknown.begin(),values.unknown.end());
       }
-      if(opaqueWrites)r.unknown.insert("unattributed_memory_writes");
       if(r.targets.empty())r.unknown.insert("no_function_targets");
       for(auto *target:r.targets) {
         std::set<std::pair<unsigned,unsigned>> seen;
         if(!sameType(a.btf,r.prototype,a.prototype(target),seen))r.unknown.insert("btf_prototype_mismatch");
       }
     }
+    // An unresolved callee can itself read or write any escaped/global
+    // callback slot. Its observed store sites are not an exhaustive effect.
+    for(auto &s:sites) {
+      auto values=a.flow(s.call->getCalledOperand());
+      auto unknown=values.unknown;
+      auto *load=dyn_cast<LoadInst>(s.call->getCalledOperand()->stripPointerCastsAndAliases());
+      if(load && s.fields.size()==1) {
+        auto &r=info(*s.fields.begin());values.targets=r.targets;unknown=r.unknown;
+      }
+      bool opaque=!unknown.empty() || values.targets.empty();
+      for(auto *target:values.targets)opaque |= target->isDeclaration();
+      if(opaque && s.call->mayReadFromMemory())opaqueReads=true;
+      if(opaque && s.call->mayWriteToMemory()) {
+        auto r=a.site(s.call);r["reason"]="opaque_indirect_memory_effect";
+        r["callee"]=a.operand(s.call->getCalledOperand());
+        unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+      }
+    }
+    if(opaqueWrites)for(auto &[field,r]:fields)r.unknown.insert("unattributed_memory_writes");
     for(auto &s:sites) {
       std::set<Value *> active;locate(s.call->getCalledOperand(),s.fields,active);
       s.values=a.flow(s.call->getCalledOperand());

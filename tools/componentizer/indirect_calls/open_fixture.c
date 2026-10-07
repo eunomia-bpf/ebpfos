@@ -1,0 +1,5 @@
+struct mutable_operation { long (*run)(long); };
+long target_add(long x) { return x + 7; }
+struct mutable_operation dynamic = {target_add};
+void unknown_store(struct mutable_operation *ops,long (*value)(long)) { ops->run = value; }
+long open_caller(struct mutable_operation *ops,long x) { return ops->run(x); }

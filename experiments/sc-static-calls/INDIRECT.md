@@ -6,22 +6,22 @@ Saved canonical BusyBox `20261006-2d3e88d9f` linked IR and raw BTF; LLVM 18.1.3.
 
 The C++ pass reads LLVM operands and BTF records. A field is identified by its nominal BTF record and member, through nested records/constant array offsets. All matching global initializer leaves and IR stores (including atomic writes) contribute values. Every known function is checked against the field BTF prototype and the actual call ABI. Non-field calls retain their value flow. NULL values remain distinct from function candidates.
 
-Completeness is conservative. Unknown stored operands, parameters, unsupported encodings, cycles and analysis limits stay open. Erased pointer-store destinations and memory intrinsics can clobber callback storage: until their source field/span effects are resolved, all field sets remain open. Direct callback arguments are recorded with their interface and producing value, but this is not a closed registration effect ledger. No observed target is granted permission by this report.
+Completeness is conservative. Unknown stored operands, parameters, unsupported encodings, cycles and analysis limits stay open. Erased store destinations and memory intrinsics or opaque call effects can clobber callback storage: until their source field/span effects are resolved, all field sets remain open. Direct callback arguments are recorded with their interface and producing value, but this is not a closed registration effect ledger. No observed target is granted permission by this report.
 
-1,540 nominal callback fields, 1,447 direct callback-argument sites, 14,162 unresolved write/copy sites.
+1,541 nominal callback fields, 1,447 direct callback-argument sites, 70,999 unresolved write/copy/call-effect sites (including integer writes that can carry encoded code values).
 
 | Open call-set reason | Sites |
 | --- | ---: |
-| `btf_prototype_mismatch` | 134 |
-| `call_prototype_mismatch` | 165 |
-| `cyclic_or_deep_value_flow` | 310 |
-| `memory_flow` | 1,344 |
-| `missing_btf_prototype` | 1,074 |
-| `mutable_memory` | 421 |
-| `no_function_targets` | 1,621 |
-| `parameter_flow` | 407 |
+| `btf_prototype_mismatch` | 148 |
+| `call_prototype_mismatch` | 170 |
+| `cyclic_or_deep_value_flow` | 320 |
+| `memory_flow` | 1,352 |
+| `missing_btf_prototype` | 1,072 |
+| `mutable_memory` | 434 |
+| `no_function_targets` | 1,584 |
+| `parameter_flow` | 418 |
 | `unattributed_memory_writes` | 2,199 |
-| `unresolved_value` | 139 |
+| `unresolved_value` | 141 |
 
 Full per-site locations, value flows, fields, target compatibility, initializer/store sources, writers and callback arguments: `results/sc-indirect-20261007/discovery.json`. This is discovery, not admission.
 
@@ -2227,10 +2227,10 @@ Full per-site locations, value flows, fields, target compatibility, initializer/
 Reproduce:
 
 ```sh
-sh tools/componentizer/static_calls/build.sh results/sc-indirect-20261007/static_calls.so
+sh tools/componentizer/static_calls/build.sh results/sc-indirect-20261007/lower.so
 EBPFOS_STATIC_CALL_BTF=/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf \
 EBPFOS_INDIRECT_OUT=results/sc-indirect-20261007/discovery.json \
-opt -load-pass-plugin=results/sc-indirect-20261007/static_calls.so \
+opt -load-pass-plugin=results/sc-indirect-20261007/lower.so \
   -passes=ebpfos-indirect-discovery,verify -disable-output \
   /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
 python3 experiments/sc-static-calls/indirect.py \

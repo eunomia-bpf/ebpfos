@@ -10,6 +10,9 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -137,6 +140,7 @@ struct Analysis {
     if(depth>24)return 0;
     v=v->stripPointerCasts();
     if(auto *g=dyn_cast<GlobalVariable>(v)){auto id=variable(g);return id ? btf.strip(btf.type(id)->type) : 0;}
+    if(auto *local=dyn_cast<AllocaInst>(v))return storageType(local->getAllocatedType());
     if(auto *a=dyn_cast<Argument>(v)) {auto id=prototype(a->getParent());auto *p=btf.type(id);
       unsigned parameter=a->getArgNo();
       if(p && btf_is_func_proto(p) && btf_vlen(p)!=a->getParent()->arg_size()) {
@@ -189,6 +193,11 @@ struct Analysis {
     Value *bare=v->stripPointerCastsAndAliases();
     if(auto *f=dyn_cast<Function>(bare))r.targets.insert(f);
     else if(isa<ConstantPointerNull>(bare))r.null=true;
+    else if(auto *zero=dyn_cast<ConstantInt>(bare);zero && zero->isZero() &&
+            zero->getBitWidth()==m.getDataLayout().getPointerSizeInBits())r.null=true;
+    else if(auto *cast=dyn_cast<Operator>(bare);cast && cast->getOpcode()==Instruction::PtrToInt &&
+            cast->getType()->isIntegerTy(m.getDataLayout().getPointerSizeInBits(
+              cast->getOperand(0)->getType()->getPointerAddressSpace())))flow(cast->getOperand(0),r,active,depth+1);
     else if(auto *s=dyn_cast<SelectInst>(bare)){flow(s->getTrueValue(),r,active,depth+1);flow(s->getFalseValue(),r,active,depth+1);}
     else if(auto *p=dyn_cast<PHINode>(bare))for(auto &in:p->incoming_values())flow(in,r,active,depth+1);
     else if(auto *a=dyn_cast<Argument>(bare)) {
@@ -383,6 +392,7 @@ bool abiPrototype(Analysis &a,Binding &b) {
   return true;
 }
 #include "indirect_calls.h"
+#include "../indirect_calls/lower.h"
 struct Lower:PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &m,ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_STATIC_CALL_BTF");if(!path)report_fatal_error("static-call lowering needs source BTF");
@@ -482,6 +492,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
     b.registerPipelineParsingCallback([](StringRef n,ModulePassManager &p,ArrayRef<PassBuilder::PipelineElement>){
       if(n=="ebpfos-static-call-discovery"){p.addPass(Discovery());return true;}
       if(n=="ebpfos-indirect-discovery"){p.addPass(IndirectDiscovery());return true;}
+      if(n=="ebpfos-indirect-lower"){p.addPass(IndirectLower());return true;}
       if(n=="ebpfos-static-call-lower"){p.addPass(Lower());return true;}
       if(n=="ebpfos-static-call-bind"){p.addPass(Bind());return true;}return false;
     });

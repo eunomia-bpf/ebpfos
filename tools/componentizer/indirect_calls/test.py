@@ -11,6 +11,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--plugin', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--census', type=Path)
+    p.add_argument('--splitter', type=Path)
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     out = args.out.resolve()
@@ -33,13 +35,72 @@ def main():
     assert field['closed'] and field['fields'][0]['name'] == 'struct operations.run'
     assert {t['function'] for t in field['targets']} == {'target_add', 'target_xor'}
     assert field['nullable'] and all(t['btf_compatible'] and t['ir_compatible'] for t in field['targets'])
+    record = next(r for r in data['fields'] if r['name']=='struct operations.run')
+    assert set(record['writers']) == {'get_mutable_operations', 'stack_ops_caller'}
+    stack = next(s for s in record['sources'] if s.get('function')=='stack_ops_caller')
+    assert stack['value']['known_functions'] == ['target_xor'] and not stack['value']['unknown']
     assert calls['singleton_caller']['closed'] and len(calls['singleton_caller']['targets']) == 1
-    assert not calls['open_caller']['closed'] and 'parameter_flow' in calls['open_caller']['unknown']
+    opened = discover('open_fixture')
+    assert not opened['calls'][0]['closed'] and 'parameter_flow' in opened['calls'][0]['unknown']
     erased = discover('clobber_fixture')
     assert not erased['calls'][0]['closed']
     assert 'unattributed_memory_writes' in erased['calls'][0]['unknown']
     assert erased['unattributed_writes']
+    bits = discover('integer_fixture')
+    assert not bits['calls'][0]['closed']
+    assert 'unattributed_memory_writes' in bits['calls'][0]['unknown']
+    opaque = discover('opaque_fixture')
+    assert not opaque['calls'][0]['closed']
+    assert 'unattributed_memory_writes' in opaque['calls'][0]['unknown']
+    assert any(r['reason']=='opaque_call_memory_effect' for r in opaque['unattributed_writes'])
+    effects = discover('indirect_effect_fixture')
+    assert all(not c['closed'] for c in effects['calls'])
+    assert any(r['reason']=='opaque_indirect_memory_effect' for r in effects['unattributed_writes'])
     print('Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass')
+    for stem in ('fixture', 'open_fixture', 'clobber_fixture', 'integer_fixture', 'escape_fixture',
+                 'opaque_fixture', 'indirect_effect_fixture'):
+        if stem == 'escape_fixture':
+            escape = discover(stem)
+            assert escape['calls'][0]['closed']
+        env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(out/(stem+'.o'))}
+        run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-lower,verify', out/(stem+'.bc'), '-o', out/(stem+'-lowered.bc')], env=env)
+    if args.census:
+        (out/'cohort').write_text('ops_caller\nsingleton_caller\nopen_caller\ncaller\n')
+        (out/'symbols').write_text('')
+        env = {**os.environ, 'EBPFOS_IDIOM_COHORT': str(out/'cohort'),
+               'EBPFOS_IDIOM_NATIVE_SYMBOLS': str(out/'symbols'), 'EBPFOS_IDIOM_OUT': str(out/'graph.json')}
+        def graph(path):
+            run(['opt', '-load-pass-plugin='+str(args.census.resolve()),
+                 '-passes=ebpfos-idiom-census,verify', path, '-disable-output'], env=env)
+            return {r['function']: r for r in json.loads((out/'graph.json').read_text())['call_graph']}
+        g = graph(out/'fixture-lowered.bc')
+        assert not g['ops_caller']['indirect_sites'] and not g['singleton_caller']['indirect_sites']
+        assert graph(out/'open_fixture-lowered.bc')['open_caller']['indirect_sites'] == 1
+        assert set(g['__ebpfos_dispatch_0']['callees']) == {'target_add', 'target_xor'}
+        assert not g['__ebpfos_dispatch_0']['declaration']
+        import sys
+        sys.path.insert(0, str(here.parents[2]/'experiments/m2-busybox-set'))
+        from closure_analysis import admitted_closures
+        bodies = ['ops_caller', '__ebpfos_dispatch_0', 'target_add', 'target_xor']
+        evidence = {'compiled_source_functions': bodies, 'admitted_source_functions': bodies[:],
+                    'external_native_dependencies': [], 'unresolved_indirect_calls': 0}
+        assert 'ops_caller' in admitted_closures(g, [evidence])
+        evidence['admitted_source_functions'].remove('target_xor')
+        assert 'ops_caller' not in admitted_closures(g, [evidence])
+        if args.splitter:
+            run([args.splitter.resolve(), '--input', out/'fixture-lowered.bc', '--out', out/'units', '--closure'])
+            import csv
+            rows = list(csv.DictReader((out/'units/functions.tsv').open(), delimiter='\t'))
+            unit = next(r['unit'] for r in rows if r['function'] == 'ops_caller')
+            members = graph(unit)
+            assert all(not members[n]['declaration'] for n in bodies)
+        assert graph(out/'clobber_fixture-lowered.bc')['caller']['indirect_sites'] == 1
+        assert graph(out/'integer_fixture-lowered.bc')['caller']['indirect_sites'] == 1
+        assert graph(out/'escape_fixture-lowered.bc')['caller']['indirect_sites'] == 1
+        assert graph(out/'opaque_fixture-lowered.bc')['caller']['indirect_sites'] == 1
+        assert graph(out/'indirect_effect_fixture-lowered.bc')['caller']['indirect_sites'] == 1
+    print('Direct dispatch/singleton; both target closures; erased writes/address observation left unresolved: pass')
 
 
 if __name__ == '__main__':
