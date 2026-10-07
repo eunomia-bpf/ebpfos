@@ -77,6 +77,17 @@ Python scripts orchestrate and report:
   explicit LLVM extraction; no storage/service is supplied by a native callee.
   Its current C loader has two test slots, with optional full forty-word states.
   [Pipe limit pilot](PIPE-LIMITS.md) exercises the two smallest pipe entry graphs.
+- `collect-write-evidence.py` replays original LLVM extraction, C++ data
+  selection and write/BTF declarations. For assembly-bearing selections,
+  `--replay-lifting` rebuilds and runs the producer's recorded C++ section and
+  instruction passes before write analysis. It checks that their outputs feed
+  that analysis; sending unlifted source directly to it caused an actual LLVM
+  refusal in the VMA protection replay. Recorded pass/header hashes are checked;
+  local headers absent from the old producer report are retained with current
+  hashes and explicitly have no historical comparison. `--source-only-replay`
+  compares source bitcode, write records and fixture types, without claiming
+  equality for deleted intermediate IR. `--tested-function` names the actual
+  called source export; its helpers remain same-program closure members.
 - `load-closure.py` replays an exact recorded object on the canonical guest;
   it can also copy a completed object directly before the producer's reports
   are archived.

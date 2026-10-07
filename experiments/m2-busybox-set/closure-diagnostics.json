@@ -1,0 +1,30 @@
+{
+  "canonical_cohort": "20261006-2d3e88d9f",
+  "scope": "Recorded executions excluded by the current source-body join; never input to admitted closure accounting.",
+  "results": [
+    {
+      "function": "rb_first_postorder",
+      "paired_cases": 256,
+      "differences": 0,
+      "state_rows": 256,
+      "state_words_per_row": 40,
+      "reason": "measured source root absent from verified program",
+      "source_evidence": "results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-tree-first-library-inline-canonical-20261007.tar.gz",
+      "object_sha256": "8b8050da6aef87102ffb742e9942c20dd9b743af73722b32ea945f2a56dde160",
+      "verified_program_bodies": {
+        "tree_closure_driver": [
+          "tree_closure_driver",
+          "tree_fixture"
+        ]
+      },
+      "scope": "Original source traversal ordinarily inlined into its owning private whole-node fixture. Eight acyclic child topologies; no balancing, parent decoding, shared lifetime or concurrent protocol proof.",
+      "inlined_instruction_census": {
+        "rb_first_postorder": 10,
+        "rb_left_deepest_node": 9
+      },
+      "verifier_statistics": "processed 4240 insns (limit 1000000) max_states_per_insn 25 total_states 352 peak_states 143 mark_read 0",
+      "headline_new_source_functions": 0
+    }
+  ]
+}

@@ -57,7 +57,7 @@ def crosscheck(record, outcome):
             'reason': 'structural family association, not a causal proof'}
 
 
-def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None, controls=()):
+def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None, controls=(), diagnostics=()):
     from closure_analysis import analyze, conditional_greedy
     by_name = {r['function']: r for r in census['functions']}
     old = {r['function']: r for r in outcomes}
@@ -87,6 +87,7 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
                'configured_first_structural_barrier': measured['configured_first_structural_barrier'],
                'rejected_fixture_contexts': len(controls),
                'fixture_first_stages': dict(Counter(r['first_failure_stage'] for r in controls)),
+               'uncredited_diagnostic_closures':len(diagnostics),
                'traced_conditional_coverage': traced_coverage,
                'conditional_coverage': coverage}
     for filename, value in [('joined-idioms.json', records), ('summary.json', summary),
@@ -124,6 +125,11 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
         '## Completed source closure pilots', '',
         *[f"- `{name}`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions." for name in measured['qualified_functions']], '',
         'Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.', '',
+        *(['## Executed diagnostics outside the confirmed headline', '',
+           'These results remain visible without entering the admitted-function set or conditional idiom coverage. Ordinary inlining is part of the design; the current body-evidence join cannot qualify a source root supported only by inline debug scopes. This is an accounting limitation, not a stock-verifier rejection or permission to infer an omitted source body. [Records](closure-diagnostics.json) retain the exact scope and reason.', '',
+           '| Source root | Paired cases / differences | Why uncredited | Evidence |',
+           '| --- | ---: | --- | --- |',
+           *[f"| `{r['function']}` | {r['paired_cases']} / {r['differences']} | {r['reason']} | `{r['source_evidence']}` |" for r in diagnostics], ''] if diagnostics else []),
         '## Rejected fixture contexts', '',
         'These are current-pin source tests on the separately identified stock-verifier execution image. Count contexts, not additional rejected kernel functions: a different context of the same root may pass. These records neither reduce a confirmed private-context admission nor establish a generally handled idiom. Exact diagnoses and image identities are in [closure-controls.json](closure-controls.json).', '',
         '| Root | First stage / diagnosis | Checked context / raw failure | Evidence |',
@@ -286,7 +292,15 @@ def main():
             raise SystemExit('fixture control source uses another cohort')
         controls=supplied['results']
         (raw/'closure-controls.json').write_text(json.dumps(supplied,indent=2)+'\n')
-    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access, controls)
+    diagnostics=[]
+    diagnostic_file=Path(__file__).with_name('closure-diagnostics.json')
+    if diagnostic_file.exists():
+        supplied=json.loads(diagnostic_file.read_text())
+        if supplied['canonical_cohort']!=manifest['cohort']:
+            raise SystemExit('diagnostic source uses another cohort')
+        diagnostics=supplied['results']
+        (raw/'closure-diagnostics.json').write_text(json.dumps(supplied,indent=2)+'\n')
+    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access, controls, diagnostics)
     (raw / 'IDIOMS.md').write_text(markdown)
     if args.publish:
         Path(__file__).with_name('IDIOMS.md').write_text(markdown)

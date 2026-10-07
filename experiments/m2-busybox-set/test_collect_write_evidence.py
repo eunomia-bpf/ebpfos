@@ -37,4 +37,27 @@ class DataReplay(unittest.TestCase):
             with self.assertRaises(ValueError):collect.data_replay(rows,'canonical.bc')
 
 
+class LiftingReplay(unittest.TestCase):
+    def chain(self):
+        return [{'label':'build-sections','argv':['clang++-18','section.cpp','-o','sections.so']},
+                {'label':'build-x86','argv':['clang++-18','x86.cpp','-o','x86.so']},
+                {'label':'sections','argv':['opt-18','-load-pass-plugin=sections.so',
+                    '-passes=u-section-conventions,verify','source.bc','-o','sections.bc']},
+                {'label':'lift','argv':['opt-18','-load-pass-plugin=x86.so',
+                    '-passes=p-x86-lower,verify','sections.bc','-o','lifted.bc']}]
+
+    def test_replay_follows_pass_outputs_into_write_analysis(self):
+        chain=collect.lifting_replay(self.chain(),'source.bc','lifted.bc')
+        self.assertEqual(chain['lift'][-3],chain['sections'][-1])
+        self.assertEqual(chain['lift'][-1],'lifted.bc')
+
+    def test_missing_or_disconnected_pass_cannot_claim_source_replay(self):
+        variants=[self.chain()[:-1],self.chain()+[self.chain()[-1]]]
+        for row,index,value in [(2,-3,'foreign-source.bc'),(3,-3,'foreign-sections.bc'),
+                                (3,-1,'foreign-contract.bc'),(3,1,'-load-pass-plugin=other.so')]:
+            chain=self.chain();chain[row]['argv'][index]=value;variants.append(chain)
+        for chain in variants:
+            with self.assertRaises(ValueError):collect.lifting_replay(chain,'source.bc','lifted.bc')
+
+
 if __name__=='__main__':unittest.main()

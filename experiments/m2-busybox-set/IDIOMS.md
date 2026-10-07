@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 52/21,462 configured-image function symbols (0.2423% established; 26 end-state closure admission results supplied).** This is an evidence lower bound, not 21,410 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 53/21,462 configured-image function symbols (0.2469% established; 27 end-state closure admission results supplied).** This is an evidence lower bound, not 21,409 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-local-layout-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-vma-protection-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -32,9 +32,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5875 |
+| closed_direct_graph_unverified | 5874 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 52 |
+| closed_direct_graph_admitted | 53 |
 
 ## Completed source closure pilots
 
@@ -89,9 +89,18 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `vm_stat_account`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `vma_fs_can_writeback`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `vma_needs_dirty_tracking`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `vma_set_page_prot`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `vma_wants_writenotify`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 
 Admission was repeated on the canonical image. Paired execution used the producers’ separately identified stock-verifier test beds (the canonical image has CONFIG_NET=n and does not support this test_run). Source callees inlined by ordinary optimization require surviving instruction/debug-scope evidence in verified subprograms. These scoped pilots do not mark an idiom generally handled in every caller. The conditional idiom table remains a design ranking; it does not project pilot success into arbitrary pointer/lifetime contexts.
+
+## Executed diagnostics outside the confirmed headline
+
+These results remain visible without entering the admitted-function set or conditional idiom coverage. Ordinary inlining is part of the design; the current body-evidence join cannot qualify a source root supported only by inline debug scopes. This is an accounting limitation, not a stock-verifier rejection or permission to infer an omitted source body. [Records](closure-diagnostics.json) retain the exact scope and reason.
+
+| Source root | Paired cases / differences | Why uncredited | Evidence |
+| --- | ---: | --- | --- |
+| `rb_first_postorder` | 256 / 0 | measured source root absent from verified program | `results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz` |
 
 ## Rejected fixture contexts
 
@@ -105,6 +114,9 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `rb_next_postorder` | load/source_parent_color_decode | private four-node postorder fixture; original retained source root, caller-owned stack nodes; `R0 bitwise operator &= on pointer prohibited` | `results/v-tree-contracts-2d3e88d-20261007.tar.gz` |
 | `page_address_in_vma` | load/low_tag_projection_missing | private head-page folio/VMA caller without the proven common argument/scalar tag relation; `R5 bitwise operator &= on pointer prohibited` | `results/v-page-address-type-controls-2d3e88d-20261007.tar.gz` |
 | `page_address_in_vma` | load/decoded_pointer_offset_range | private head-page folio/VMA caller with argument equality and scalar masks, without the proven decoded base capability; `R4 min value is negative, either use unsigned index or do a if (index >=0) check.` | `results/v-page-address-type-controls-2d3e88d-20261007.tar.gz` |
+| `rb_first_postorder` | load/caller_stack_pointer_return | private four-node fixture; root prevented from inlining by attribute conflict; `cannot return stack pointer to the caller` | `results/v-tree-first-inline-2d3e88d-20261007.tar.gz` |
+| `rb_first_postorder` | load/caller_stack_pointer_return | private four-node fixture; builtin assumptions still prevent ordinary inlining; `cannot return stack pointer to the caller` | `results/v-tree-first-context-inline-2d3e88d-20261007.tar.gz` |
+| `rb_next_postorder` | load/source_parent_color_decode | private four-node fixture; ordinary root inlining retains encoded parent decoding; `R4 bitwise operator &= on pointer prohibited` | `results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 
@@ -113,7 +125,6 @@ Search covers every configured image function, including bodies outside the Busy
 | Root | Full closure | Missing function proofs | Own/closure idiom blockers | Fixture context / legacy outcome |
 | --- | --- | ---: | --- | --- |
 | `check_vma_flags` | `check_vma_flags`, `vma_fs_can_writeback`, `vma_needs_dirty_tracking` | 1 | per_cpu; missing `check_vma_flags` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
-| `vma_set_page_prot` | `vma_fs_can_writeback`, `vma_set_page_prot`, `vma_wants_writenotify` | 1 | kernel_field_write; missing `vma_set_page_prot` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `crng_fast_key_erasure` | `chacha_block_generic`, `chacha_permute`, `crng_fast_key_erasure` | 1 | kernel_global_write; missing `crng_fast_key_erasure` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `ktime_get_coarse_ts64` | `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 1 | kernel_field_write, loop_no_static_bound; missing `ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `rb_validate_buffer` | `rb_event_length`, `rb_validate_buffer` | 1 | loop_no_static_bound, reference_count; missing `rb_validate_buffer` and its caller-context/compiled-link proof | load/record_cursor_alignment in private 64-byte record tail; cursor alignment unresolved |

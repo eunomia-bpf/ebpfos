@@ -38,6 +38,24 @@ class ConfiguredDeficits(unittest.TestCase):
 
 
 class Coverage(unittest.TestCase):
+    def test_diagnostic_execution_cannot_change_source_admission_or_idiom_coverage(self):
+        nodes=[node('root',ids=['kernel_field_write'])]
+        diagnostic={'function':'root','paired_cases':256,'differences':0,
+                    'reason':'inlined root has no qualified body attestation',
+                    'source_evidence':'recorded.tar.gz',
+                    'compiled_source_functions':['root'],'admitted_source_functions':['root'],
+                    'external_native_dependencies':[],'unresolved_indirect_calls':0}
+        with tempfile.TemporaryDirectory() as raw:
+            summary,markdown=census.report(
+                {'functions':nodes,'call_graph':nodes,'image_functions':['root']},
+                {'cohort':'test'},['root'],[],{},Path(raw),diagnostics=[diagnostic])
+        self.assertEqual(summary['confirmed_closure_complete'],0)
+        self.assertEqual(summary['closure_tests_completed'],0)
+        self.assertEqual(summary['configured_first_structural_barrier'],{'closed_direct_graph_unverified':1})
+        self.assertEqual(summary['conditional_coverage']['initial_idiom_free_closures'],[])
+        self.assertEqual(summary['uncredited_diagnostic_closures'],1)
+        self.assertIn('256 / 0',markdown)
+
     def test_rejected_context_does_not_erase_an_accepted_context_or_qualify_its_caller(self):
         nodes=[node('root',['leaf']),node('leaf'),node('caller',['root'])]
         result={'compiled_source_functions':['root','leaf'],

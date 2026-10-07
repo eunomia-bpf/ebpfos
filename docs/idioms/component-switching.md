@@ -449,7 +449,7 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Forty-six source functions have scoped stock admissions in private caller fixtures
+Fifty-three source functions have scoped stock admissions in private caller fixtures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,
@@ -1239,3 +1239,54 @@ The complete subsystem closure and compiled quiescence/direct-patch/ledger/
 migration/handover runtime still block the concurrent test. Raw:
 `results/m2-local-layouts-20261007.tar.gz`, refreshed joins:
 `results/m2-local-layout-round-20261007.tar.gz`.
+
+
+## VMA protection and inlined tree evidence (2026-10-07)
+
+After U `6f324cda`, the exact original `vma_set_page_prot` closure with
+`vma_wants_writenotify` and `vma_fs_can_writeback` has been joined. Original
+selected source bitcode, retained global initializers, six write declarations
+and fixture BTF layouts reproduce byte-for-byte against saved matching IR/BTF.
+The recorded C++ section/instruction chain lifts two private non-LOCK bit
+updates before write analysis. An initial orchestration attempt skipped that
+chain and LLVM refused unlifted instructions; the repaired orchestration
+retains the failure. The producer omitted hashes for several local pass
+headers, so replay snapshots record their current hashes with historical
+comparison explicitly unavailable. Deleted intermediate IR is not claimed
+byte-identical. The exact paired final object is checked against its recorded
+hash and reloaded independently on the canonical four-vCPU guest.
+
+Stock admission retains the writer, both helpers, driver and compiled fixture
+callback:10,352 analyzed instructions, unchanged1,000,000 limit, states13/413/114.
+Recorded separate native Linux source/BPF KVM guests agree on1,024 returns
+and forty-word normalized states, zero differences. The four callback-presence
+profiles have256 cases each;760 cases change protection, with six initial and
+five final values. The fixture checks pointer identity before normalization
+and every private VMA/ops byte. Source globals are linked Linux definitions.
+The file/mapping fields stay NULL; the source does not call the fixture's
+callbacks. Public write authority, live mmap/page-table state, synchronization,
+object roots, reference rebasing and a type epoch remain unproved. Only the
+new writer adds source credit:52→53; repeated helpers count once.
+[U scope](../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md).
+
+V `63448dd1` supplies another representation diagnostic: ordinary LLVM
+inlining admits `rb_first_postorder` in its private whole-node owner. Its
+recorded native/BPF four-vCPU guests match256 returns and forty-word states;
+the exact executed object also matches V's canonical admission. M2 reproduced
+the unchanged evidence check's rejection:the root has inline instruction/debug
+scope evidence but no separately attested source-root body. Consequently this
+result is retained in [closure-diagnostics.json](../../experiments/m2-busybox-set/closure-diagnostics.json),
+outside confirmed source/idiom counts. This accounting limit does not prohibit
+ordinary component-local inlining. Two earlier inlining attempts retain the
+stock stack-return rejection; the ordinarily inlined successor still rejects
+its original parent/color mask. All three failure contexts enter the census.
+[Recorded scope](../../experiments/v-verifier/TYPE-CLOSURE-TREE-INLINING.md).
+
+These joins give no complete subsystem, reference-holder migration, drain,
+publication or handover proof. The concurrent switching experiment remains
+blocked by those closures and the compiled runtime. No new switch or paired
+execution is claimed; M2's fresh execution is canonical stock admission of
+U's exact object.197 host accounting/model controls pass. Raw:
+`results/m2-vma-protection-source-20261007.tar.gz`,
+`results/m2-vma-protection-load-20261007.tar.gz`,
+`results/m2-vma-protection-round-20261007.tar.gz`.

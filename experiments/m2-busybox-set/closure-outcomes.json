@@ -1189,6 +1189,66 @@
         "fresh_paired_execution": false,
         "evidence": "results/m2-percpu-update-final-rule-20261007.tar.gz"
       }
+    },
+    {
+      "compiled_source_functions": [
+        "vma_fs_can_writeback",
+        "vma_set_page_prot",
+        "vma_wants_writenotify"
+      ],
+      "admitted_source_functions": [
+        "vma_fs_can_writeback",
+        "vma_set_page_prot",
+        "vma_wants_writenotify"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "fixture_fault",
+        "vma_fs_can_writeback",
+        "vma_set_page_prot",
+        "vma_wants_writenotify",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private source-layout fixtures in caller context; shared-object authority unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "vma_set_page_prot"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "base_protection",
+        "uffd_wp_high_protection"
+      ],
+      "paired_cases_per_fixture_group": {
+        "base_protection": 512,
+        "uffd_wp_high_protection": 512
+      },
+      "source_evidence": "results/m2-vma-protection-source-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-vma-protection-load-20261007.tar.gz",
+      "execution_verifier": {
+        "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "source_revision": "e5604910b9cd2999d749654d202118fa727c1c83",
+        "verifier_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "evidence": "results/u-vma-protection-closures-20261007.tar.gz:u-vma-protection-closures-20261007/",
+        "canonical_load_separate": true
+      },
+      "source_replay": {
+        "producer_archive": "results/u-vma-protection-closures-20261007.tar.gz",
+        "producer_prefix": "u-vma-protection-closures-20261007",
+        "final_artifacts_match_recorded_hashes": true,
+        "byte_identical_original_source_replay": {
+          "source.bc": "419613a5e4fac04a5df02fed807131d30947a7dad9358d4202e83cc0158c4734",
+          "types.h": "6051afea73591f93b7c1ccda7099da9e68d994430e8fc85f062cf019e45252d4",
+          "writes.tsv": "96e06d0a4933de55f42bce4987afa1af67473e81d69439bcf07d7cf357421aaa"
+        },
+        "producer_intermediate_IR_replayed": false,
+        "recorded_cpp_lifting_replayed": true,
+        "scope": "Selected original source and private fixture only; no caller/subsystem/switching coverage."
+      }
     }
   ]
 }
