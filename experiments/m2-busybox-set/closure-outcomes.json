@@ -3123,6 +3123,88 @@
       },
       "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
       "context": "Private source-constructed descriptor with nonaliasing caller-owned input/output and64-byte backing; logical capacities8/16, element size1. Three observed ring stages, five consumer calls, complete input/backing tails, cursors, returns and guards. No allocation/free, shared publication, synchronization or arbitrary-context proof."
+    },
+    {
+      "compiled_source_functions": [
+        "memcpy_orig",
+        "memset_orig"
+      ],
+      "admitted_source_functions": [
+        "memcpy_orig",
+        "memset_orig"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "memcpy_orig",
+        "memset_orig",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "memcpy_orig",
+        "memset_orig"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "copy",
+        "fill"
+      ],
+      "paired_cases_per_fixture_group": {
+        "copy": 512,
+        "fill": 512
+      },
+      "producer_revision": "48e6f072",
+      "source_evidence": "results/m2-copy-round-20261007.tar.gz",
+      "canonical_admission_evidence": "results/m2-copy-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-copy-round-20261007/canonical-execution-unavailable",
+      "object_sha256": "946084c3e5c0f822a75e9152b4451f17d8e1ba203206a46f5c54c2f60423957b",
+      "source_replay": {
+        "driver.bc": {
+          "byte_identical": true,
+          "sha256": "05e90994c961df31c99e85d9ccbeda53920b5ce2ff7a301609fd818ed27c9f28"
+        },
+        "memory.bc": {
+          "byte_identical": true,
+          "sha256": "016e053c4a16253e420c318b3c631723395f106e40d9dc76402bfc44efad1213"
+        },
+        "lifted.bc": {
+          "byte_identical": true,
+          "sha256": "e917b71f1562ee979b62dcbac791e8b4227cfd3e11258a0ebe0bc220ad96a894"
+        },
+        "final.bc": {
+          "byte_identical": true,
+          "sha256": "83b5b082a9ccda207771bff4c01cc5391db2d658e285f8685e875f45d6c6364a"
+        },
+        "closure.o": {
+          "byte_identical": true,
+          "sha256": "946084c3e5c0f822a75e9152b4451f17d8e1ba203206a46f5c54c2f60423957b"
+        }
+      },
+      "numeric_state_review": {
+        "cases": 1024,
+        "buffer_bytes_per_case": 256,
+        "buffer_bytes_checked": 262144,
+        "reported_values_checked": 34816,
+        "length_range": [
+          0,
+          96
+        ],
+        "differences": 0,
+        "coverage": {
+          "copy": 512,
+          "zero_length": 12,
+          "source_offset_less_than_destination": 224,
+          "source_offset_equal_to_destination": 64,
+          "source_offset_greater_than_destination": 224,
+          "fill": 512
+        }
+      },
+      "execution_image_sha256": "af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39",
+      "context": "Two nonaliasing private128-byte buffers with actual256-byte-aligned native allocations and page-aligned mmapable BPF data. Copy/fill lengths0..96 and offsets8..15; all buffer bytes and return identity checked. Original kernel callers, overlapping buffers, arbitrary sizes, fault recovery and concurrency unmeasured."
     }
   ]
 }

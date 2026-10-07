@@ -484,6 +484,80 @@
       "bpf_cases": 0,
       "repeated_control_labels": [],
       "scope": "Historical caller/analysis context; not a whole-function rejection. Successful64-byte backing and sound minimum-distance identities do not establish the16-byte caller, arbitrary extent or shared synchronization."
+    },
+    {
+      "function": "Original copy/fill private closure (projections)",
+      "functions": [
+        "memcpy_orig",
+        "memset_orig"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "restored_narrow_full_count_relation_lost",
+      "detail": "R1 min value is negative, either use unsigned index or do a if (index >=0) check.",
+      "verifier_statistics": "processed 5484 insns (limit 1000000) max_states_per_insn 4 total_states 134 peak_states 67 mark_read 0",
+      "source_evidence": "results/m2-copy-round-20261007.tar.gz",
+      "evidence_member": "m2-copy-round-20261007/p-asm-memory-projections-20261007",
+      "object_sha256": "85aa43cddb399714887f13c27672dd30269ef7ed6bf80cfffc77d5846411c405",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "repeated_control_labels": [],
+      "scope": "Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain."
+    },
+    {
+      "function": "Original copy/fill private closure (roundtrips)",
+      "functions": [
+        "memcpy_orig",
+        "memset_orig"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "independent_pointer_count_cancellation_lost",
+      "detail": "R9 min value is negative, either use unsigned index or do a if (index >=0) check.",
+      "verifier_statistics": "processed 5441 insns (limit 1000000) max_states_per_insn 4 total_states 134 peak_states 67 mark_read 0",
+      "source_evidence": "results/m2-copy-round-20261007.tar.gz",
+      "evidence_member": "m2-copy-round-20261007/p-asm-memory-roundtrips-20261007",
+      "object_sha256": "1d4179dadf4fdc7f00158de9415401481d7a1518042a2095bbd8507dc39a8e79",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "repeated_control_labels": [],
+      "scope": "Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain."
+    },
+    {
+      "function": "Original copy/fill private closure (identities)",
+      "functions": [
+        "memcpy_orig",
+        "memset_orig"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "backward_copy_pointer_count_relation_lost",
+      "detail": "R1 min value is outside of the allowed memory range",
+      "verifier_statistics": "processed 5664 insns (limit 1000000) max_states_per_insn 4 total_states 138 peak_states 71 mark_read 0",
+      "source_evidence": "results/m2-copy-round-20261007.tar.gz",
+      "evidence_member": "m2-copy-round-20261007/p-asm-memory-identities-20261007",
+      "object_sha256": "c23145853d0e6a085a33ef22f668060f29ea28e0d1ff6d574535527d56a30f23",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "repeated_control_labels": [
+        "induction"
+      ],
+      "scope": "Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain."
+    },
+    {
+      "function": "Original copy/fill private closure (count-addresses)",
+      "functions": [
+        "memcpy_orig",
+        "memset_orig"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "reconstructed_narrow_tail_count_relation_lost",
+      "detail": "R6 min value is negative, either use unsigned index or do a if (index >=0) check.",
+      "verifier_statistics": "processed 5766 insns (limit 1000000) max_states_per_insn 4 total_states 137 peak_states 70 mark_read 0",
+      "source_evidence": "results/m2-copy-round-20261007.tar.gz",
+      "evidence_member": "m2-copy-round-20261007/p-asm-memory-count-addresses-20261007",
+      "object_sha256": "ce43303548ee7a619a2d82120a438d471b6662bbd8c7b3a49f88b4b66e9d7853",
+      "native_cases": 1024,
+      "bpf_cases": 0,
+      "repeated_control_labels": [],
+      "scope": "Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain."
     }
   ]
 }

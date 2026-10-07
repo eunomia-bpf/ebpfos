@@ -416,3 +416,17 @@ progress. Level-2 domain closure and level-3 joint interleaving remain supplied
 premises, alongside task/object/registering-callback bindings. The sequential
 private KVM result discharges none of these premises; the34 conditional
 queries and23 missing-premise controls are unchanged.
+
+The [original copy closure](../../experiments/m2-busybox-set/COPY-REVIEW.md)
+adds an allocation/address obligation to consistent preparation. Every
+destination representation needs an actual allocation satisfying its extent,
+alignment and lifetime; a declared alignment does not supply that premise.
+Rebased pointer projections are computed from the new references, and `alpha`
+must preserve all permitted address observations. A translated partial copy
+keeps its operation identity, completed progress, logical cursor offsets,
+remaining count, referents and ordering without repeating observable writes.
+Disjoint private buffers do not prove overlapping, faulting or shared access
+semantics. These are additional concrete premises of the existing argument,
+not new executed migration/model queries. Whole-domain/view binding and
+level-3 interleaving obligations still apply; the34 conditional checks and23
+missing-premise controls remain unchanged.

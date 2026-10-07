@@ -2059,3 +2059,47 @@ locking and interleaving invariant, alongside the switching obligations.
 Sequential source fixtures establish neither condition. Complete subsystem
 and compiled runtime closures remain open, with zero full concurrent switch
 or two-view KVM tests. Raw:`results/m2-kfifo-round-20261007.tar.gz`.
+
+## Allocation and address facts during migration (2026-10-07)
+
+The [original copy/fill closure](../../experiments/m2-busybox-set/COPY-REVIEW.md)
+adds the original copy leaf in a private caller context. Both source bodies
+remain compiled subprograms. A fresh canonical load succeeds; that image's
+syscall test-run operation returns `-EOPNOTSUPP`, so differential execution
+uses the separately identified existing test image. No full subsystem,
+concurrent migration or view switch is inferred from these sequential states.
+
+The test exposes an allocation obligation relevant to migration: an LLVM or
+BTF alignment declaration is not itself a guarantee about a live allocation.
+The earlier non-mmapable BPF backing did not satisfy its fixture's requested
+alignment. The admitted fixture obtains actual page-aligned mmapable storage,
+and its libbpf observer checks that allocation. A generated migration must
+similarly satisfy the destination representation's real allocation, extent
+and lifetime requirements before publishing any reference to it. Typed field
+declarations alone neither allocate memory nor establish the live referent.
+
+Address projections passed to private compiled callees are exact facts about
+their actual pointer values. Reallocating/rebasing an object requires deriving
+those facts from its new references; cached low address bits cannot be copied
+from the old base. The abstraction must retain every permitted pointer/address
+observation or prove that the interface hides it. Any alignment-dependent
+source path, overlapping range or fault/exception behavior remains a separate
+source-semantic obligation. The copy fixture tests disjoint buffers and cannot
+discharge those obligations for kernel callers or migrations.
+
+A suspended copy's continuation includes the original operation identity,
+completed byte progress, remaining count, source/destination referents and
+source ordering obligations. After rebase, each cursor must represent the
+same logical offset in a valid destination domain. Restarting the entire copy
+instead of preserving progress can repeat an externally observed write, and
+neither a scalar recurrence identity nor a passing private buffer test permits
+that replay. Live aliases, layout users, source bindings and callbacks in all
+views still participate in the complete drain or verified continuation
+translation. Level-2 reachability and level-3 common-layout/synchronization
+interleaving remain unproved premises. Existing34 conditional model queries
+and23 missing-premise controls are unchanged.
+
+The complete compiled allocation, publication, quiescence and handover
+closures remain required for updating the runtime's own dependencies. The
+private copy/fill leaf supplies none of those closures; complete switch and
+two-view KVM tests remain zero. Raw:`results/m2-copy-round-20261007.tar.gz`.

@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 91/21,462 configured-image function symbols (0.4240% established; 49 end-state closure admission results supplied).** This is an evidence lower bound, not 21,371 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 92/21,462 configured-image function symbols (0.4287% established; 50 end-state closure admission results supplied).** This is an evidence lower bound, not 21,370 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-kfifo-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-copy-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md), [partition diagnostic](PARTITION.md), [known-target census](CALL-TARGETS.md), [MC assembly census](ASSEMBLY-CALLS.md) and [file-assembly frontier](FILE-ASSEMBLY.md) retain their measured scopes. Matching assembly bytes and known target symbols alone earn no admission credit. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -41,9 +41,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | First structural barrier | Function symbols |
 | --- | ---: |
 | no_root_ir_body | 487 |
-| closed_direct_graph_unverified | 5852 |
-| closed_direct_graph_admitted | 91 |
+| closed_direct_graph_admitted | 92 |
 | closure_reaches_unavailable_body | 13716 |
+| closed_direct_graph_unverified | 5851 |
 | closure_reaches_unresolved_indirect_call | 1316 |
 
 ## Completed source closure pilots
@@ -104,6 +104,7 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `inode_set_bytes`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `int3_selftest_callee`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `is_mergeable_anon_vma`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `memcpy_orig`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `memory_read_from_buffer`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `memset_orig`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `minmax_running_max`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -223,6 +224,10 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `FIFO private closure (ranged-small-buffer-failure)` | load/fifo_coarse_bound_crosses_small_backing | Historical caller/analysis context; not a whole-function rejection. Successful64-byte backing and sound minimum-distance identities do not establish the16-byte caller, arbitrary extent or shared synchronization.; `invalid access to map value, value_size=96 off=103 size=1` | `results/m2-kfifo-round-20261007.tar.gz` |
 | `FIFO private closure (ranged-wide-buffer-failure)` | load/fifo_split_copy_unsigned_minimum_distance_lost | Historical caller/analysis context; not a whole-function rejection. Successful64-byte backing and sound minimum-distance identities do not establish the16-byte caller, arbitrary extent or shared synchronization.; `invalid access to map value, value_size=144 off=144 size=1` | `results/m2-kfifo-round-20261007.tar.gz` |
 | `FIFO private closure (dynamic-modulus-failure)` | load/fifo_variable_divisor_identity_does_not_communicate_range | Historical caller/analysis context; not a whole-function rejection. Successful64-byte backing and sound minimum-distance identities do not establish the16-byte caller, arbitrary extent or shared synchronization.; `invalid access to map value, value_size=144 off=144 size=1` | `results/m2-kfifo-round-20261007.tar.gz` |
+| `Original copy/fill private closure (projections)` | load/restored_narrow_full_count_relation_lost | Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain.; `R1 min value is negative, either use unsigned index or do a if (index >=0) check.` | `results/m2-copy-round-20261007.tar.gz` |
+| `Original copy/fill private closure (roundtrips)` | load/independent_pointer_count_cancellation_lost | Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain.; `R9 min value is negative, either use unsigned index or do a if (index >=0) check.` | `results/m2-copy-round-20261007.tar.gz` |
+| `Original copy/fill private closure (identities)` | load/backward_copy_pointer_count_relation_lost | Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain.; `R1 min value is outside of the allowed memory range` | `results/m2-copy-round-20261007.tar.gz` |
+| `Original copy/fill private closure (count-addresses)` | load/reconstructed_narrow_tail_count_relation_lost | Historical caller/analysis and allocation context, not whole-function rejections. These failures do not execute BPF cases or validate the old non-mmapable allocation; the successful aligned copy/fill object is distinct. Original caller, arbitrary extent and fault/concurrency obligations remain.; `R6 min value is negative, either use unsigned index or do a if (index >=0) check.` | `results/m2-copy-round-20261007.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 
@@ -233,12 +238,14 @@ Search covers every configured image function, including bodies outside the Busy
 | `folio_copy` | `copy_page`, `folio_copy` | 1 | None detected; missing `folio_copy` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `alps_decode_dolphin` | `alps_decode_buttons_v3`, `alps_decode_dolphin` | 1 | kernel_field_write; missing `alps_decode_dolphin` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `check_vma_flags` | `check_vma_flags`, `vma_fs_can_writeback`, `vma_needs_dirty_tracking` | 1 | per_cpu; missing `check_vma_flags` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `__memcpy` | `__memcpy`, `memcpy_orig` | 1 | loop_no_static_bound, tagged_pointer_candidate; missing `__memcpy` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `ktime_get_coarse_ts64` | `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 1 | kernel_field_write, loop_no_static_bound; missing `ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `rb_validate_buffer` | `rb_event_length`, `rb_validate_buffer` | 1 | loop_no_static_bound, reference_count; missing `rb_validate_buffer` and its caller-context/compiled-link proof | load/record_cursor_alignment in private 64-byte record tail; cursor alignment unresolved |
 | `sparse_init_subsection_map` | `__bitmap_set`, `sparse_init_subsection_map` | 1 | loop_no_static_bound, pointer_traversal_candidate; missing `sparse_init_subsection_map` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `vrm_stat_account` | `vm_stat_account`, `vrm_stat_account` | 1 | kernel_field_write, per_cpu; missing `vrm_stat_account` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `bpf_ktime_get_coarse_ns` | `bpf_ktime_get_coarse_ns`, `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 2 | kernel_field_write, loop_no_static_bound; missing `bpf_ktime_get_coarse_ns, ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `tk_set_wall_to_mono` | `set_normalized_timespec64`, `tk_set_wall_to_mono` | 1 | kernel_field_write, kernel_global_write, loop_no_static_bound; missing `tk_set_wall_to_mono` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `fixup_bad_iret` | `__memcpy`, `fixup_bad_iret`, `memcpy_orig` | 2 | container_of_candidate, loop_no_static_bound, per_cpu, tagged_pointer_candidate; missing `__memcpy, fixup_bad_iret` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `ring_buffer_discard_commit` | `rb_event_length`, `ring_buffer_discard_commit` | 1 | kernel_field_write, kernel_global_write, list_or_tree, loop_no_static_bound, per_cpu, pointer_traversal_candidate, reference_count, tagged_pointer_candidate; missing `ring_buffer_discard_commit` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `__trace_event_discard_commit` | `__trace_event_discard_commit`, `rb_event_length`, `ring_buffer_discard_commit` | 2 | kernel_field_write, kernel_global_write, list_or_tree, loop_no_static_bound, per_cpu, pointer_traversal_candidate, reference_count, tagged_pointer_candidate; missing `__trace_event_discard_commit, ring_buffer_discard_commit` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `__accumulate_pelt_segments` | `__accumulate_pelt_segments` | 1 | None detected; compilation/link/entry proof absent | __accumulate_pelt_segments: legacy emitted/loaded; not closure evidence |
