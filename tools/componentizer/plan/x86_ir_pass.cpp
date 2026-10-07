@@ -1816,12 +1816,6 @@ struct Lower : PassInfoMixin<Lower> {
                 builder.CreatePtrToInt(address, builder.getInt64Ty()), limit);
             replacement = builder.CreateSelect(above,
                 builder.CreateIntToPtr(limit, call->getType()), address);
-          } else if (rule.starts_with("import:") && isa<CallInst>(call)) {
-            FunctionCallee effect = M.getOrInsertFunction(
-                rule.drop_front(sizeof("import:") - 1), call->getFunctionType());
-            SmallVector<Value *> args;
-            for (Use &arg : call->args()) args.push_back(arg.get());
-            replacement = builder.CreateCall(effect, args);
           }
           if (replacement) {
             call->replaceAllUsesWith(replacement);

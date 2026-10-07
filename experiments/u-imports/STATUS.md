@@ -5,9 +5,9 @@
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
-- Latest cleanup removes the orphan native first-fault fixture; current
+- Latest cleanup removes assembly-to-native-effect fallback; current
   C++ linking, lifter/idiom passes and separate oracle fixtures stay.
-  Raw: `results/u-first-fault-removal-20261007.tar.gz`; producers 0/82.
+  Raw: `results/u-asm-effect-removal-20261007.tar.gz`; producers 0/82.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |

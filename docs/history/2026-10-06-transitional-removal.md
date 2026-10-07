@@ -1887,3 +1887,34 @@ native oracle. Historical trial TSVs remain recorded measurements, not native
 service producer inputs. Unmapped assembly stays visible as assembly rather
 than acquiring a native implementation. The fourteen foreign dirty cleanup
 regions remain untouched.
+
+Delivery: the six-line fallback is removed after inventory `b4a92ebf` was
+pushed. The current C++ LLVM18.1.3 lifter rebuilds. A host regression using
+the recorded RDMSR native-effect rule produces `changed=0 unmapped=1`, no
+native effect declaration/call, and visible original assembly/exception
+metadata. No retired service or Python producer is restored or run.
+The current time pilot's prepared closure bitcode, write report and fixture
+declarations remain byte-identical to the recorded `b2ef82be` result; its
+actual stock-admitted object is unchanged. Existing compiled imports and
+single-instruction KOperation emission remain. ELF/entrypoint host checks,
+the 100,000-call runtime reference model and 175 current M2 working-checkout
+host tests pass; host permission failures remain diagnostics, not admissions.
+Removed Python product generators remain absent (0/82).
+
+Raw: `results/u-asm-effect-removal-20261007.tar.gz`, 15 byte-verified files,
+5,602 bytes, SHA-256
+`ad21b0551bfbef94c78202f2c721ca72897c1e720c9a55ed975d49e8e493ac0d`.
+The active compiler variant reuses `.build/u-time-write-closures`; temporary
+comparison bitcode and expanded raw logs are deleted. Kernel stays clean at
+`e5604910b`; no kernel change or additional guest for this removal. Latest
+real execution evidence is the preceding private time-output pilot: two
+source bodies, 1,024 identical paired four-vCPU KVM cases and fresh canonical
+stock admission (1,809 analyzed instructions, three JIT subprograms):
+[result](../../experiments/u-imports/TIME-WRITE-CLOSURES.md),
+`results/u-time-write-closures-20261007.tar.gz` (47 byte-verified files,
+344,717 bytes; SHA-256
+`8bbd570fd52c3b427992907f9c5c6315eec72a53fefebce365f0fa2bb9155104`).
+U compiled/admitted/running move 26→28 from that pilot (+2 each); removal
+adds zero. M2 committed headline is 44/21,462, with these two bodies awaiting
+its join; subsystem/switching admissions remain zero and all-eBPF boot is
+untested. Fourteen foreign dirty cleanup regions remain pending and untouched.
