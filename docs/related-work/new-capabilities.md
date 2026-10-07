@@ -771,6 +771,16 @@ alone does not establish unchanged code quality or workload performance.
 **Prior work and delta.** Piece-wise compilation/loading already extracted
 function dependencies and removed unused library code
 ([USENIX Security 2018, §§3, 5](https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-quach.pdf)).
+Automated kernel tailoring derived smaller Kconfig selections from workload
+traces and feature dependencies, then rebuilt Linux
+([NDSS 2013, §III](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
+KRAZOR restricted individual kernel functions per process security context using
+learned sets and Kprobes. Frequently called functions remained unrestricted;
+violations were logged or triggered an oops, potentially crashing the kernel
+([DIMVA 2014, §4](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-dimva14.pdf)).
+Function-level application restriction is therefore already a runtime capability;
+it does not establish safe handling of legitimate untrained requests, static
+safety of retained implementations or reclamation of their text.
 BlankIt predicted library function sets per call and unloaded them on return
 ([PLDI 2020, author abstract](https://compilerlab.cc.gatech.edu/publications/)).
 K-Polarizer loaded needed shared-library functions into page-cache contents while
@@ -813,6 +823,18 @@ gadgets** and **18% runtime overhead** across SPEC CPU2006
 ([PLDI 2020, author abstract](https://compilerlab.cc.gatech.edu/publications/)).
 K-Polarizer's abstract reports **76.1% gadget reduction on musl-libc**
 ([ICSE 2026, conference abstract](https://conf.researchr.org/details/icse-2026/icse-2026-research-track/110/One-Size-Does-Fit-All-Kernel-Assisted-Fine-Grained-Debloating-and-Layout-Randomizati)).
+Kernel tailoring reduced the `vmlinux` file size **56% for LAMP / 52% for NFS**
+on Ubuntu 12.04/Linux 3.2.0-26, with similar HTTPERF/BONNIE++ performance.
+These file-size reductions are neither resident-page savings nor speedups
+([NDSS 2013, §IV, Table I, Figures 7–8](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-ndss13.pdf)).
+KRAZOR's four server-process cases on RHEL 6.1/Linux 2.6.32-131 produced roughly
+**30–80% attack-surface reduction**, depending on grouping and metric. On its
+Xeon E5440 host, five-run-average LMBENCH overhead included **0.8% open/close**,
+**14% fork/exec** and **75% empty-file creation**. Its mysqlslap test measured
+**0.4% overhead with pre-learning / 103% without it**
+([DIMVA 2014, §§5.1–5.4, Tables 3, 5–6](https://www.ibr.cs.tu-bs.de/users/kurmus/papers/kurmus-dimva14.pdf)).
+Restriction cost can be workload-sensitive; none of these measurements predicts
+eBPFOS loading, admission or retirement cost.
 SHARD's **181× average exposed-code reduction** excludes potentially reachable
 CFI-hardened code; single-thread Linux 4.14 tests measured **6.83% average Redis
 cost and 22.21% average NGINX latency increase**
