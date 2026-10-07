@@ -261,6 +261,53 @@ abstract argument supplies no replacement for that oracle.
 
 ### Retirement and switching the switch
 
+Retirement excludes live code/data holders and future old-code producers;
+the handover must also be independent of the code being changed. The timer
+example below makes the holder and producer premises explicit.
+
+### Queued effects, saved callbacks and rearm
+
+For a callback-bearing source object, distinguish its queue membership `Q`,
+its registration selection `C`, and executing/suspended holders `H` with
+saved callable selections `S`. These are specification populations, not
+runtime per-call counters. Pending occurrence/order state remains distinct
+from the code address in the object's callback field.
+
+The source expiry step transfers a selected occurrence out of `Q` into `H`
+and captures `S = C` before invoking it. Subsequent changes to the stored
+field do not alter that saved selection. Thus retirement quantifies over
+both queued registrations and executing/suspended holders; `Q = empty`
+does not imply absence of an old-code holder. Linux's pinned `expire_timers`
+detaches the timer and saves its function locally before calling it.
+
+A synchronized delete additionally leaves future producers as an obligation.
+The pinned `timer_delete_sync` contract explicitly requires prevention of
+concurrent restart. A producer which remains runnable can rearm the old
+target after delete returns. Closing/draining or parking every affected
+producer, including timer/work cycles, is required before retirement;
+register/remove names or an empty queue snapshot cannot establish this.
+Source shutdown-and-ignore behavior is not temporary switch parking.
+
+At publication, assume complete holder/producer discovery, correct source
+synchronization and context, whole-call drain and typed abstract-state
+preservation. Rebinding a pending registration changes its selected code
+without deleting or duplicating its accepted occurrence or changing its
+source deadline/progress. Active saved holders drain first. Abort uses the
+post-drain state and retains completed callback output and accepted arrivals;
+it never treats unregister as undo of an already completed source action.
+The obligation includes other-view object operations and taskless callbacks
+bound to their registering version. Shared variants retain the separate
+level-3 joint-interleaving premise.
+
+Two added conditional assignment queries check saved-version capture and
+pending-order preservation. Two SAT controls exhibit an executing old
+callback after queue detach, and a rearmed old target after synchronized
+delete with an open producer. These abstract states are allowed by the
+pinned source contracts, not observed KVM failures. They establish no Linux
+queue implementation, memory-ordering proof, liveness or compiled runtime.
+
+### Complete retirement and independent handover
+
 Complete rebind plus absent old frames excludes executable references to the
 retired epoch. The reference-graph premise separately excludes old data
 references, including external aliases and address-bearing values. Rebinding
@@ -302,9 +349,13 @@ holders, shared code-site patching and lost interleaved increments. New raw
 SMT-LIB, models, exact script and summary:
 `results/m2-switching-views-20261007.tar.gz`. Zero KVM runs/admissions result.
 
-With field-dispatch publication, the current script returns **32 UNSAT
-conditional lemma queries and 21 SAT missing-premise controls**, including
-the preceding queries. These host checks add zero KVM runs or source admissions.
+With field-dispatch publication, the preceding script returned **32 UNSAT
+conditional lemma queries and 21 SAT missing-premise controls**. Separating
+queued effects, saved callback holders and open rearm producers brings the
+current script to **34 UNSAT conditional queries and 23 SAT missing-premise
+controls**. These host checks add zero KVM runs or source admissions.
+Raw: `results/m2-effect-lifecycle-switching-20261007.tar.gz`, with pinned
+timer source excerpts, exact script, SMT-LIB queries and counterexample models.
 
 ```sh
 python3 experiments/m2-busybox-set/check-switching-lemmas.py \

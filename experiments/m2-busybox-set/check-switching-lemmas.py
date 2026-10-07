@@ -295,11 +295,50 @@ def main():
           z.Select(z.Store(target_set,target,False),
                    z.Select(pointer_cells,cell)),True)
 
+    # Linux timer expiry detaches the queued object and saves its function
+    # pointer before calling it. The queue and executing holder are distinct
+    # specification populations; neither is a runtime switch counter.
+    queued_callbacks=z.Array('queued_callback_occurrences',integer,boolean)
+    running_callbacks=z.Array('executing_callback_holders',integer,boolean)
+    saved_callback_versions=z.Array('saved_callback_versions',integer,integer)
+    detached_queue=z.Store(queued_callbacks,callback,False)
+    executing=z.Store(running_callbacks,callback,True)
+    captured_callback=z.Store(saved_callback_versions,callback,
+                              z.Select(callback_code,callback))
+    check('effect-detach-captures-registering-version-in-executing-holder', [],
+          z.And(z.Not(z.Select(detached_queue,callback)),
+                z.Select(executing,callback),
+                z.Select(captured_callback,callback)==z.Select(callback_code,callback)))
+    # Rebinding a still-pending registration changes its code binding, not
+    # its accepted occurrence/order. Observers remain closed until publication.
+    rebound_callback=z.Store(callback_code,callback,new_epoch)
+    callback_pending=z.Const('callback_pending_occurrences',sequence)
+    after_rebind_pending=callback_pending
+    check('effect-rebind-preserves-pending-occurrences-and-order', [closed],
+          z.And(after_rebind_pending==callback_pending,
+                z.Select(rebound_callback,callback)==new_epoch))
+    check('control-effect-unlinked-queue-still-has-executing-old-callback',
+          [epoch!=new_epoch,queued_callbacks==empty,
+           z.Select(running_callbacks,callback),
+           z.Select(saved_callback_versions,callback)==epoch],
+          z.Not(z.And(z.Select(running_callbacks,callback),
+                      z.Select(saved_callback_versions,callback)==epoch)),True)
+    # timer_delete_sync does not stop another producer from rearming after
+    # the synchronized delete returns. The source producer must be drained
+    # or its operation parked; shutdown-and-drop is not a switch protocol.
+    producer_open=z.Bool('old_callback_producer_open')
+    after_rearm=z.Store(queued_callbacks,callback,True)
+    check('control-effect-sync-delete-with-open-producer-can-rearm-old-code',
+          [producer_open,epoch!=new_epoch,queued_callbacks==empty,
+           running_callbacks==empty,z.Select(callback_code,callback)==epoch],
+          z.Not(z.And(z.Select(after_rearm,callback),
+                      z.Select(callback_code,callback)==epoch)),True)
+
     summary={'z3_version':z.get_version_string(),
         'unsat_lemmas':sum(r['result']=='unsat' for r in rows),
         'sat_counterexample_controls':sum(r['result']=='sat' for r in rows),
         'new_kvm_runs':0,'source_admission_gain':0,
-        'scope':'Conditional abstract transition preservation including kernel-view entry/object/callback bindings and field-dispatch publication over unbounded integer identities, arrays and finite sequences. Complete target discovery, BTF prototype/context agreement and Level-3 joint invariant preservation are assumed obligations, not proven properties of Linux variants. Manual trace induction; not an implementation, compiled runtime proof, Cordis extension, hardware memory proof, liveness theorem or KVM switching result.'}
+        'scope':'Conditional abstract transition preservation including kernel-view entry/object/callback bindings, field-dispatch publication and separate queued/executing callback holders over unbounded integer identities, arrays and finite sequences. Complete target/producer/holder discovery, BTF prototype/context agreement, source synchronization and Level-3 joint invariant preservation are assumed obligations, not proven properties of Linux variants. Manual trace induction; not an implementation, compiled runtime proof, Cordis extension, hardware memory proof, liveness theorem or KVM switching result.'}
     (raw/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     (raw/Path(__file__).name).write_bytes(Path(__file__).read_bytes())
     print(json.dumps(summary))

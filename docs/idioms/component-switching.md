@@ -107,6 +107,61 @@ proof or KVM switching execution is established by those host checks.
 
 ## Measured source operations for runtime duties (2026-10-07)
 
+### An inverse name does not establish callback retirement
+
+The [effect catalog](effect-ledger-catalog.md) identifies source registration
+and removal families, including timer/work/wait callback stores that were
+inlined into their callers. Those observations supply candidates for discovery;
+same-caller names do not establish runtime object identity, synchronization,
+postdominance, cancellation semantics or complete producer/holder sets.
+
+The pinned timer implementation exposes two distinct hazards. In
+`kernel/time/timer.c`, `expire_timers` detaches a queued timer, saves its
+function in a local `fn`, then invokes that saved function through
+`call_timer_fn`. An empty queue or overwritten `timer->function` cannot
+exclude that executing/suspended code holder. Also, the documented
+`timer_delete_sync` contract requires callers to prevent restarting:
+another producer can rearm after the synchronized deletion returns.
+Work which rearms a timer and a timer which queues work form a producer
+cycle. Removing one ledger entry cannot break this cycle safely.
+
+Discovery and drain must therefore include, separately:
+
+- queued registration occurrences and their owning object/domain;
+- saved callable values, executing callback frames and restart continuations;
+- every producer able to register, rearm, copy or restore the old target,
+  including producers reached from another view or from taskless contexts.
+
+Close or park new affected producer operations at the existing entry/step
+boundaries; preserve their inputs and source ordering. Old producer segments
+may finish while draining, so their new pending effects also enter discovery
+and the post-drain checkpoint. Drain saved callback frames before changing
+their call/layout graph. Rebind surviving pending registrations with their
+original object identity, progress, deadline and source multiplicity; the
+registration's selected version follows its owning object/frame, not the
+task which later happens to trigger it. A task-view change alone retires none
+of these holders. Type/layout changes still drain every actual user across
+all views, with the level-3 interleaving obligation for shared-state variants.
+
+Do not replace temporary switch parking with `timer_shutdown_sync` semantics:
+the source permanently ignores rearm attempts until reinitialization. Dropping
+such an operation would change behavior. Source cancellation may itself
+change pending state; the switch must justify that effect and its inverse
+against the current abstract state. Undo preserves already completed callback
+effects and accepted arrivals, rather than replaying callbacks or restoring a
+pre-drain queue snapshot. Removal of a registration is not an inverse of
+every observable action its callback previously performed.
+
+These source routines are measurement examples; any runtime use requires
+their complete compiled/admitted closures and source context/lock contracts.
+No native timer/work helper is a publication or drain implementation. The
+[formal model](switching-preservation.md#queued-effects-saved-callbacks-and-rearm)
+now separates queued and executing holders and retains two concrete
+missing-premise controls. Its conditional assignments do not prove actual
+producer discovery, concurrent source synchronization or eventual drain.
+Raw: `results/m2-effect-lifecycle-switching-20261007.tar.gz`; KVM switching
+runs and admission gain from this model remain zero.
+
 [SWITCHING-CLOSURES.md](../../experiments/m2-busybox-set/SWITCHING-CLOSURES.md)
 measures twenty original Linux operations relevant to scheduling, RCU, timers,
 work, instruction publication, allocation, verification and JIT compilation.
