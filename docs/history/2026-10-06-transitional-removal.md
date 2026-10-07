@@ -1096,3 +1096,8 @@ passes, source/BTF global-variable diagnostics, read-only historical reports,
 private compiled-call fixtures and eBPF-to-eBPF runtime reference tests. The
 independent native oracle inputs remain; no saved native-import/arena plugin
 or deleted Python compiler driver may supply an implementation.
+
+Additional orphan dependency inventory before deletion:
+
+- `experiments/lk-component-linker/slot-fixture.c` — Includes the removed native slot benchmark header and retains the retired native IRQ frame ABI; current compiled-call fixtures stay.
+- `experiments/v-verifier/run_static_stack.py` — Wraps the deleted native cut/compiler driver (including an optional external saved driver); the C++ static-stack idiom pass and its current host tests stay.
