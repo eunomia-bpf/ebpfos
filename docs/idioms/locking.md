@@ -43,6 +43,19 @@ mutexes require sleepable context. A reference token alone does not set the
 verifier's preemption state, so sleeping exclusions need a genuine supported
 context/state proof over the whole closure.
 
+The retained `u-entry-context` analysis reports **declared preemption calls**,
+not a hardware-context proof. An unresolved external callee, numeric helper,
+callback or nonempty assembly leaves its caller unresolved; memory-effect
+attributes do not establish an execution-context contract. Known stock
+primitive declarations need the exact void/no-argument signature, and compiled
+definitions are inspected rather than bypassed by their names. Empty compiler
+barriers and the listed debug/lifetime/memory intrinsics add no declared
+preemption calls. Their memory operations can still affect source state;
+ordinary writes to the source preemption count are outside this analysis.
+No summary grants sleeping permission, manufactures a guard, balances a
+source region, or authorizes an external implementation. Cyclic or unequal
+exit effects remain unresolved. The analysis preserves the complete input IR.
+
 The compiled runtime supplies context and re-entry. Lock loops, lockdep,
 contention and scheduling callees remain in the closure. MC lowering supplies
 atomic/barrier instructions or single-opcode KOperations. Re-entry cannot

@@ -17,19 +17,14 @@
 | Allocation / ownership | Draft; compiled producers/slots open | None | 0 | 0 |
 | Reference counts | Draft; ownership handoff open | None | 0 | 0 |
 
-- Typed arguments and bounded subobjects retain their original pointer store
-  into compatible BTF fields; stock verification tracks actual private borrows.
-  Type records grant no lifetime or ownership; opaque copies stay private.
+- Typed private borrows retain original stores; types grant no ownership.
 - Latest original queue constructors: 2 compiled/2 admitted/2 running;
   1,024 paired cases identical in separate four-vCPU native/BPF guests.
-- Two lock-zero and four volatile self-pointer stores remain. Full private
-  state/guards match; stored links dereferenced in the allocating frame.
 - Fresh canonical stock load: 6,430 analyzed instructions/1 JIT subprogram;
   both source bodies survive inlined in the loaded driver. No undefined symbol.
-- Execution bed `e5604910b` differs from canonical `2d3e88d9f`; saved IR/raw
-  BTF/config/map used. No kernel change or native binding.
-- Host: 76 prior/18 subobject/11 global-write/8 placement controls and
-  237 M2 tests pass; initial caller-frame spill refusals preserved.
+- Bed `e5604910b`/canonical `2d3e88d9f`; saved IR/BTF/config/map, no binding.
+- Host: 113 write/placement controls and 237 M2 tests passed in the queue run;
+  initial caller-frame spill refusals preserved.
 - U source contributions: compiled/admitted/running 39→41 (+2 each).
   [Result](QUEUE-INIT-CLOSURES.md); writes subset 35→37. No new traced credit.
 - Raw: `results/u-queue-init-closures-20261007.tar.gz`; cited artifacts in
@@ -37,4 +32,9 @@
 - Private instances only; shared authority, ownership transfer, SMP and boot
   remain unproven. M2: 59/21,462 (`b9c45460`); its current join excludes
   inlined roots. Complete subsystem/switching admissions: 0; boot untested.
+- Latest: read-only preemption analysis stops assuming opaque calls/assembly
+  have no effect; two real lock summaries now unresolved, source unchanged.
+  [Diagnostic](CONTEXT-DIAGNOSTIC.md): 18 controls, retained ELF/entry/runtime
+  checks pass. Raw: `results/u-context-diagnostic-20261007.tar.gz`.
+- This step adds 0 compiled/admitted/running; latest KVM evidence stays queue.
 - Next: compiled locking/ownership protocols beyond private construction.
