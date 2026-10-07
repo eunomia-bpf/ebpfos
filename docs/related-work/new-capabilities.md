@@ -380,6 +380,14 @@ Pre-fix rejection is prevention; prior read-only file corruption needs separate 
 ([Computing Systems 1988](https://www.usenix.org/publications/compsystems/1988/win_pu.pdf));
 Tempo partially evaluated OS code
 ([ACM TOCS 2001](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
+Its analyses already propagated aliases, side effects and partially static structures;
+compile-time templates supported runtime specialization
+([ACM Computing Surveys 1998](https://imagine.enpc.fr/~marletr/LaBRI/papers/SOPE98-Consel-et-al-2.pdf)).
+Sun RPC specialization eliminated encoding dispatch, statically determined buffer-space
+checks and known return-status tests while retaining dynamic data copying and reply
+validation. These reductions are prior capabilities, beyond scalar constant folding
+([ICDCS 1998, §§3–4](https://faculty.cc.gatech.edu/~calton/publications/dcs-98.pdf));
+see [RW2's comparison](extensibility-and-specialization.md#tempo-and-partial-evaluation-of-os-code).
 Synthetix manually specialized HP-UX 9.04 reads per process/file. Guards on
 `dup`, `fork`, descriptor passing and other invalidators restored generic code,
 draining the active reader before rebinding. Its protocol assumed non-aborting
@@ -430,7 +438,24 @@ Dependent specialized execution must quiesce before the invalidator's visible ef
 merely scheduling recompilation leaves an unsafe interval. View privacy does not
 establish single-reader/writer execution or justify removing locks.
 Classify each constant as an invocation argument, a protected object invariant or
-a mutable dependency with a coordinated invalidation path. For example, packet
+a mutable dependency with a coordinated invalidation path. A fixed argument length
+or pointer address does not fix pointed-to contents, accessibility or fault outcomes.
+Constant propagation through user memory needs a source-valid captured value or
+actual exclusion of all writers for its use interval, including aliases outside the
+specialized task. An extra whole-buffer snapshot can change the source's observation
+timing; it is not a free correctness repair. Pinning uses page lifetime/reference
+tracking and explicitly supports writing the pinned data; it does not establish
+immutable contents
+([Linux 6.12 pin_user_pages, basic description and case 5](https://docs.kernel.org/6.12/core-api/pin_user_pages.html)).
+This is an inference from the API contract, not a new protection mechanism.
+Known bounds alone cannot remove user-access faults: raw user copies return uncopied
+bytes; `copy_from_user` zero-pads a short copy's tail, whereas the `__copy_from_user`
+variants do not. Preserve the actual source helper's checks, return and padding
+semantics, including faulting paths
+([Linux 6.12 uaccess source](https://raw.githubusercontent.com/torvalds/linux/v6.12/include/linux/uaccess.h)).
+Retain generic accesses when an application constant has no sufficient validity
+argument; neither profiles nor stock memory-safety admission supply that argument.
+For example, packet
 mode is not fixed by pipe creation: Linux permits changing `O_DIRECT` with `fcntl`
 since 4.5. Packet reads with undersized buffers discard the unread remainder
 ([Linux man-pages 6.19, pipe(2)](https://man7.org/linux/man-pages/man2/pipe.2.html)).
@@ -474,6 +499,14 @@ Open without inode traversal increased **5,227→5,582 cycles**; tests used dual
 in single-user mode. These read-path costs do not include open/close or predict
 BusyBox performance
 ([SOSP 1995, §§4.1–4.2, Table 3](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf)).
+Tempo's integer-array RPC experiment reported client marshaling **3.75×** faster
+on Sun IPX/SunOS and **3.3×** on PC/Linux, versus round-trip RPC gains of
+**1.55×/1.35×**, respectively. Means used **10,000 iterations**, GCC 2.7.2 `-O2`,
+SunOS 4.1.4/32 MB/100 Mbit/s ATM or 166 MHz Pentium/Linux/96 MB/Fast Ethernet.
+Copying remained; fully unrolled SunOS client binaries grew **20,004→111,348 bytes**
+at a 2,000-integer array. This illustrates both end-to-end dilution and code expansion,
+rather than predicting BusyBox gains or smaller kernels
+([ICDCS 1998, §5, Figure 7/Table 1](https://faculty.cc.gatech.edu/~calton/publications/dcs-98.pdf)).
 The TCP/IP prototype reported **about 13% UDP throughput improvement** for “1Kb” packets,
 **up to 20× smaller code**, and **285 ms warm/685 ms cold preparation** on
 Linux 2.4.20/700 MHz Pentium III
@@ -531,6 +564,19 @@ with matched search/preparation budgets and required semantics/security settings
 `F_SETPIPE_SZ` already relocates occupied ring descriptors without changing their type
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/fs/pipe.c)).
 Change assumptions during preparation; discard/rebuild invalid unguarded candidates.
+At the first closure milestone, distinguish specializing a scalar length from any
+claim about pointed-to data or faults; kernel-resident driver buffers cannot establish
+userspace-access preservation. On the minimal kernel, add an admitted syscall
+exerciser with stable lengths but changed payloads, a separately writable mapping
+alias, and buffers crossing from accessible into inaccessible pages. Exercise faults
+before progress and after earlier successful work, including a switch across a wait.
+Compare source-permitted return values, queued bytes and user-buffer modifications
+with the separate native oracle; do not impose an atomic snapshot on racing copies.
+Report the added user-access/MM closure and unsupported fault/alias cases. Compare
+code-only length specialization with any supported copy-elimination variant, charging
+snapshot/protection/pinning costs and retained generic error paths. Record generated
+code size and actual copy bytes as well as elapsed time; changing the copy contract
+is a separate interface experiment.
 Use admitted flag/size mutators through a duplicated descriptor in the default view.
 Queue a packet, coordinate fallback before clearing packet mode, then read with a
 smaller buffer; also enable packet mode while stream data remains buffered. Compare retained bytes,
