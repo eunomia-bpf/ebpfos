@@ -5,6 +5,13 @@ match, with zero differences.** This is a synthetic compiler fixture, adding
 zero configured-image source admissions. The static-call measurement remains
 73/21,462 for its frozen M2 admission snapshot.
 
+The closure test was rebuilt and rerun after discovery began following typed
+source field initializers and stores. Compiler controls also retain constants
+from an optimized field-writing helper, distinguish another field with the
+same function prototype and another explicit object, and refuse selection
+from mutable field candidates. These field controls are host compiler tests;
+the KVM execution below still uses the small two-target closure.
+
 The source fixture defines a key initially bound to `target_add`, a source
 update selecting `target_add` or `target_xor`, and `caller`, which calls the
 static-call declaration and multiplies its result by three. Both targets have
@@ -66,11 +73,12 @@ Reproduce:
 ```sh
 python3 experiments/sc-static-calls/run-closure.py \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
-  --out results/sc-static-calls-kvm-final-20261007
+  --out results/sc-static-fields-kvm-20261007
 ```
 
-Raw: `results/sc-static-calls-kvm-final-20261007/`: commands, compiler logs,
+Raw: `results/sc-static-fields-kvm-20261007/`: commands, compiler logs,
 binding selections, product-extracted units, BPF objects, native oracle,
 three serial logs, four raw verifier logs and summary.
+Host field-flow controls: `results/sc-static-fields-20261007/controls/`.
 [Discovery](DISCOVERY.md), [measurement](MEASUREMENT.md),
 [compiler](../../tools/componentizer/static_calls/README.md).
