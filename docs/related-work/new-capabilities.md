@@ -401,7 +401,9 @@ checks for unsafe writes; its implemented analysis was field-insensitive
 ([IEEE S&P 2008, §§3, 6](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
 LXFI enforced in-object write/call capabilities and object-associated principals
 using annotations/runtime checks; transfer revoked permissions including delegated
-copies ([SOSP 2011, §§2–5](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
+copies. Its API contracts also constrained object arguments and callback targets;
+memory safety and legitimate call targets alone did not establish API integrity
+([SOSP 2011, §§2.2–5](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
 CHERI provided byte-granular hardware bounds and permissions, monotonic authority
 reduction and controlled capability delegation; its prototype focused on
 application compartments, not automatically verifying Linux functions
@@ -427,8 +429,10 @@ BTF member names alone enforce nothing; [kernel-writes.md](../idioms/kernel-writ
 records the unresolved general representation. A replacement cannot authorize
 itself by declaring a larger set. Inlining must preserve write provenance for
 finer original-function claims; unioning permissions supports only the combined
-safety unit. Field authority does not establish which same-type object a caller
-may pass, tenant isolation, permitted-value correctness or delegated-effect bounds.
+safety unit. A direct-store policy does not bound all writes requested through
+exports. Typed calls alone do not establish which same-type object a caller may
+pass, tenant isolation, permitted-value correctness or delegated-effect bounds;
+stronger claims need those interface contracts separately enforced.
 
 **Benefit.** Reduce unauthorized writes without dynamic permission checks.
 “Near-zero” means incremental authority-enforcement cost, not total eBPFOS
@@ -457,8 +461,10 @@ Where the source layout permits, also select fields within one aligned 16-byte
 region to distinguish field authority from memory-tag ownership without padding
 or separate allocations.
 Admit valid delegated writes that the caller cannot perform directly;
-repeat with/without inlining and after regrouping/replacement. Test same-type
-object substitution and retained aliases if object-specific rights are claimed.
+repeat with/without inlining and after regrouping/replacement. If object-specific
+rights are claimed, pass another retained pipe of the correct type to a mutating
+export and test retained aliases. Record whether the interface rejects the call;
+direct-store rejection does not establish this property.
 A permitted-destination mutation producing a wrong byte stream is a functional
 failure, not authority failure. Use separate native TCP-BPF whitelist controls.
 Include recycled-buffer state in semantic testing: Dirty Pipe arose when missing
@@ -469,7 +475,10 @@ In-bounds writes to authorized fields alone do not prove the backing page's
 ownership or valid flag state; do not infer prevention from a field-write set.
 Measure allowed function/field pairs versus component unions, unresolved aliases,
 added JIT instructions/cycles, admission time and memory with matched code.
-Only actual enforcement plus measured incremental cost supports the headline.
+Attribute permission-representation costs separately from ordinary BPF lowering,
+spills, calls and epoch machinery. If attribution is unavailable, report total
+cost and leave “near-zero” unestablished. Absence of runtime permission checks
+alone does not establish unchanged code quality or workload performance.
 
 ## 5. Per-application debloating: load only needed functions
 
@@ -1030,8 +1039,8 @@ actual BusyBox syscall execution requires the minimal all-eBPF kernel. A pipe
 result establishes one subsystem, not a whole verified kernel or arbitrary
 migration/recovery.
 
-Current evidence is prerequisite work. The [census at `bb364a4f`](../../experiments/m2-busybox-set/STATUS.md)
-reports **55/21,462 configured-image functions closure-complete** in private
+Current evidence is prerequisite work. The [census at `599d04b9`](../../experiments/m2-busybox-set/STATUS.md)
+reports **56/21,462 configured-image functions closure-complete** in private
 caller contexts, **zero complete subsystems and no KVM switch**, using saved
 matching IR/BTF and the recorded
 ELF denominator rather than the changed persistent `vmlinux`. The joined
@@ -1040,13 +1049,21 @@ ELF denominator rather than the changed persistent `vmlinux`. The joined
 each report **1,024 paired KVM cases / zero differences**. These private-storage
 results do not establish field-authority enforcement, shared lifetimes,
 interrupt/SMP contexts or switching. Both pilots are joined in the census.
+The joined [original load-tick closure](../../experiments/u-imports/LOAD-TICK-CLOSURES.md)
+adds `calc_global_load_tick` in private run-queue/global storage; its recorded
+**1,024 paired cases** and fresh four-vCPU admission establish neither scheduler
+ownership nor shared-object/SMP correctness.
 The new [pointer-observation inventory](../../experiments/m2-busybox-set/POINTER-OBSERVATIONS.md)
 records potential equality/ordering and encoded-address flows; it does not
 attribute them to live objects of a changed type or grant relocation permission.
 
 [Migration pilots](../idioms/component-switching.md) test private generated
 algorithms, not Linux subsystem oracles; reverse widening may refuse out-of-range
-values. The host switching model assumes quiescence. The
+values. The new [migration-value argument](../idioms/migration-values.md) states
+conditional retained-byte/frame lemmas with symbolic checks, assuming stable
+source memory and disjoint unpublished destination storage. It does not establish
+compiler conformance, abstract-state preservation or concurrent switching.
+The host switching model assumes quiescence. The
 [3,066-name pipe envelope](../../experiments/m2-busybox-set/MILESTONE.md) remains
 incomplete: missing bodies, indirect targets, assembly, caller contexts and
 layout/reference holders must be resolved. Declaration/ledger counts do not prove
