@@ -210,5 +210,14 @@ reads and memory-transfer sources, with the same conservative source roots.
 `write_layouts` include both declaring and enclosing struct IDs for resolved
 nested accesses; they do not merge different BTF IDs by name. The partition
 report retains the known reader/writer function and group lists.
-Address-only uses and unresolved accesses are outside this subset. It cannot
-certify the complete reader/layout/escape set required for migration or drain.
+Schema3 adds `address_layouts` and per-instruction `address_locations` for GEP
+results, non-intrinsic call pointer arguments, returned/stored pointer values
+and pointer-to-integer inputs. Sites are counted separately from deduplicated
+function/layout obligations. Nominal roots remain obligations at negative or
+out-of-range constant offsets, without bounds or container-of inference.
+Known in-range nested positions add enclosing structs; dynamic/unknown flow
+remains unresolved. These potential users expand migration/drain obligations
+without proving a dereference, an escape, field authority or stock admission.
+Escaped-reference residence, stack source layouts, sizeof-only constants and
+assembly remain outside the resolved inventory. No absence from the lists
+can certify the complete reader/layout/escape set required for switching.

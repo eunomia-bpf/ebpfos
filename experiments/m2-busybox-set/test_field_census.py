@@ -124,5 +124,29 @@ class Fields(unittest.TestCase):
             self.assertEqual(row['read_fields'],[],name)
             self.assertEqual(sum(row['unresolved_reads'].values()),1,name)
 
+    def test_address_only_functions_keep_nominal_and_containing_layout_obligations(self):
+        for name in ['alpha_address','beta_address','nested_address','pass_address']:
+            row=self.functions[name]
+            self.assertEqual(row['read_fields'],[])
+            self.assertEqual(row['fields'],[])
+            self.assertEqual(row['address_sites'],2)
+            self.assertEqual(row['mapped_address_sites'],2)
+        self.assertEqual({r['name'] for r in self.functions['alpha_address']['address_layouts']},{'struct alpha'})
+        self.assertEqual({r['name'] for r in self.functions['beta_address']['address_layouts']},{'struct beta'})
+        self.assertEqual({r['name'] for r in self.functions['nested_address']['address_layouts']},
+                         {'struct outer','struct alpha'})
+        self.assertEqual(self.functions['pass_address']['address_locations'][1]['kind'],'call_argument')
+        self.assertEqual({r['name'] for r in self.functions['store_address']['address_layouts']},{'struct alpha'})
+
+    def test_address_declarations_never_supply_bounds_or_integer_pointer_types(self):
+        row=self.functions['negative_address']
+        self.assertEqual({r['name'] for r in row['address_layouts']},{'struct alpha'})
+        self.assertEqual([r['constant_offset'] for r in row['address_locations']],[-1,-1])
+        row=self.functions['integer_address']
+        self.assertEqual(row['address_layouts'],[])
+        self.assertEqual(sum(row['unresolved_addresses'].values()),2)
+        self.assertEqual(self.data['address_sites'],self.data['mapped_address_sites']+
+                         self.data['stack_address_sites']+self.data['unresolved_address_sites'])
+
 
 if __name__=='__main__': unittest.main()

@@ -1,5 +1,6 @@
 target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"
 %folded = type { i32, i32 }
+%outer = type { %folded }
 @shared = global %folded zeroinitializer
 
 define void @alpha_writer(ptr %p) {
@@ -249,4 +250,36 @@ define i32 @merged_link_reader(ptr %p, ptr %q, i32 %which) {
   %field = getelementptr %folded, ptr %target, i64 0, i32 1
   %value = load i32, ptr %field
   ret i32 %value
+}
+
+declare void @consume_address(ptr)
+define ptr @alpha_address(ptr %p) {
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  ret ptr %field
+}
+define ptr @beta_address(ptr %p) {
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  ret ptr %field
+}
+define ptr @nested_address(ptr %p) {
+  %field = getelementptr %outer, ptr %p, i64 0, i32 0, i32 1
+  ret ptr %field
+}
+define void @pass_address(ptr %p) {
+  %field = getelementptr %folded, ptr %p, i64 0, i32 1
+  call void @consume_address(ptr %field)
+  ret void
+}
+define void @store_address(ptr %p, ptr %q) {
+  store ptr %q, ptr %p
+  ret void
+}
+define ptr @negative_address(ptr %p) {
+  %field = getelementptr i8, ptr %p, i64 -1
+  ret ptr %field
+}
+define ptr @integer_address(i64 %p) {
+  %base = inttoptr i64 %p to ptr
+  %field = getelementptr i8, ptr %base, i64 4
+  ret ptr %field
 }

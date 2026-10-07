@@ -45,3 +45,12 @@ int cyclic_merge_reader(struct alpha *p, int iterations) { while(iterations--) p
 int null_merge_reader(struct alpha *p, int which) { return (which?p:(struct alpha *)0)->alpha; }
 int mixed_local_reader(struct alpha *p, int which) { struct alpha local={0};return (which?p:&local)->alpha; }
 int merged_link_reader(struct link *p, struct link *q, int which) { return (which?p:q)->target->alpha; }
+
+extern void consume_address(void *);
+void *alpha_address(struct alpha *p) { return &p->alpha; }
+void *beta_address(struct beta *p) { return &p->beta; }
+void *nested_address(struct outer *p) { return &p->nested.alpha; }
+void pass_address(struct alpha *p) { consume_address(&p->alpha); }
+void store_address(struct link *p, struct alpha *q) { p->target=q; }
+void *negative_address(struct alpha *p) { return (char *)p-1; }
+void *integer_address(unsigned long p) { return (char *)p+4; }

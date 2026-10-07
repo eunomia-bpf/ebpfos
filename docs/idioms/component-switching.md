@@ -67,13 +67,18 @@ The current census exposes why writer ownership alone cannot choose `G`:
 1,206 written member declarations have known readers in a source group with no
 known writer of that member. For `pipe_inode_info`, the resolved subset has
 25 reader functions in four groups and five writer functions in two groups.
+The nominal address-reference inventory adds ten functions absent from those
+read/write lists: 38 address users in six groups. Those potential update
+obligations must also be resolved before selecting the drain set.
 Exact pointer-field loads and direct pointer-returning callees with unique,
 matching source declarations retain their nominal BTF target layouts without
 granting bounds, lifetime or verifier trust. Nested accesses also record the
 enclosing layouts, so moving an embedded
 member cannot omit functions accessing the containing object. These counts
 are partial access users, not a certified update set: 76,577 recognized read
-sites remain unresolved, and address-only/layout arithmetic, assembly,
+sites remain unresolved; the address inventory leaves 138,659 sites unknown
+and 16,299 with alloca bases. Escaped-reference residence, sizeof-only layout
+constants, assembly,
 integer/conflicting-or-cyclic-merge/indirect or ABI-erased call-result pointer flow, stack objects and
 escaped references are outside the resolved subset. No function may be excluded
 on the basis of those omissions.
@@ -536,3 +541,46 @@ unmeasured or projected as global function failures. No generally handled
 idiom, live-object migration authority or reader-drain completeness follows.
 Candidate subsystem envelopes still have six scoped admitted members each;
 complete subsystem admissions and concurrent switching proofs remain zero.
+
+## Nominal address-reference inventory (2026-10-07)
+
+A read-only LLVM/libbpf census adds address obligations to the known access
+users. It records GEP results, non-intrinsic call pointer arguments,
+returned/stored pointer values and pointer-to-integer inputs, following only
+the existing nominal source-BTF roots. Of 247,229 sites, 92,271 retain a
+nominal declaration; 138,659 remain unresolved and 16,299 have alloca bases.
+Read/write mappings are unchanged. Combined lists cover 1,627 layouts rather
+than the 1,388 with mapped reads/writes; 24,005 additional function/layout
+pairs across 10,290 functions would be omitted by read/write lists alone.
+
+These are conservative potential update obligations, not an exact census of
+layout-sensitive execution: pointer passing does not prove a dereference or
+escape. A known nominal root survives negative/out-of-range constant offsets
+without establishing bounds or inferring the enclosing object of container-of.
+Known nested byte positions add enclosing layouts. No residence/lifetime
+analysis, stack source layout, sizeof-only constants or hidden assembly is
+claimed. Lack of a mapped use cannot justify leaving a function out of a
+layout-change epoch. No declaration grants field authority or an admission.
+
+After V `05ca9496`, the two postorder tree source closures still fail stock
+admission: caller-owned stack pointer return and the original parent/color
+mask. They add no source admission or generally handled traversal/tag idiom.
+The new inventory changes no compiled code. The existing headline remains
+29 scoped source closures; complete subsystem admissions and concurrent
+switching proofs remain zero. Raw census and join:
+`results/m2-address-layout-census-20261007.tar.gz`,
+`results/m2-address-layout-round-20261007.tar.gz`.
+
+The subsequent U `2bfa58d4` descriptor-copy/query evidence joins three new
+scoped source closures: 29→32/21,462. Fresh canonical four-vCPU stock load
+retains six original source bodies plus the driver (573 analyzed instructions,
+unchanged limit); recorded separate native/eBPF guests match 1,024 returns,
+descriptor/query state, payload words and guards. Three constructor/setter
+controls were already admitted. This private non-owning alias copy and clear
+does not establish shared publication, reference consumption or destruction;
+no generally handled layout/ownership idiom follows. The additional nominal
+address obligations above remain unresolved before drain selection. Complete
+subsystem admissions and concurrent switching proofs stay zero. Raw:
+`results/m2-clone-write-source-20261007.tar.gz`,
+`results/m2-clone-write-canonical-load-20261007.tar.gz`,
+`results/m2-clone-write-round-20261007.tar.gz`.

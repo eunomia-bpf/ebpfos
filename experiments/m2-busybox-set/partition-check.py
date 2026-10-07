@@ -68,11 +68,11 @@ def layout_users(census,components):
     for function in census['functions']:
         name=function['function']
         if name not in owners:continue
-        for mode,key in [('readers','read_layouts'),('writers','write_layouts')]:
+        for mode,key in [('readers','read_layouts'),('writers','write_layouts'),('addresses','address_layouts')]:
             for layout in function.get(key,[]):
                 record=layout['btf_record']
                 users.setdefault(record,{'btf_record':record,'name':layout['name'],
-                                         'readers':set(),'writers':set()})[mode].add(name)
+                                         'readers':set(),'writers':set(),'addresses':set()})[mode].add(name)
         for field in function.get('read_fields',[]):
             declarations[field['identity']]=field; readers[field['identity']].add(name)
         for field in function['fields']:
@@ -81,14 +81,23 @@ def layout_users(census,components):
     for record,row in sorted(users.items()):
         reads=sorted({owners[name] for name in row['readers']})
         writes=sorted({owners[name] for name in row['writers']})
+        addresses=sorted({owners[name] for name in row['addresses']})
+        address_only=sorted(row['addresses']-row['readers']-row['writers'])
         layouts.append({**row,'readers':sorted(row['readers']),'writers':sorted(row['writers']),
-                        'reader_components':reads,'writer_components':writes})
+                        'addresses':sorted(row['addresses']),'address_only_users':address_only,
+                        'reader_components':reads,'writer_components':writes,'address_components':addresses})
     fields=[]
     for key,field in sorted(declarations.items()):
         fields.append({**field,'readers':sorted(readers[key]),'writers':sorted(writers[key]),
             'reader_components':sorted({owners[name] for name in readers[key]}),
             'writer_components':sorted({owners[name] for name in writers[key]})})
     return {'layouts':layouts,'fields':fields,
+            'access_layout_count':sum(bool(r['readers'] or r['writers']) for r in layouts),
+            'layouts_with_address_only_users':sum(bool(r['address_only_users']) for r in layouts),
+            'address_only_function_layout_pairs':sum(len(r['address_only_users']) for r in layouts),
+            'address_only_function_count':len({n for r in layouts for n in r['address_only_users']}),
+            **{key:census[key] for key in ['address_sites','mapped_address_sites','stack_address_sites',
+                                         'unresolved_address_sites'] if key in census},
             **{key:census[key] for key in ['read_sites','mapped_read_sites','stack_read_sites','unresolved_read_sites']}}
 
 
@@ -133,15 +142,19 @@ def markdown(data, manifest, raw):
         crossing=[row for row in users['fields'] if row['writers'] and
                   set(row['reader_components'])-set(row['writer_components'])]
         lines += ['', '## Known readers and containing layouts', '',
-            f"**{users['mapped_read_sites']:,}/{users['read_sites']:,} recognized IR read sites map to exact BTF member spans**; {users['stack_read_sites']:,} have alloca bases and {users['unresolved_read_sites']:,} remain unresolved. The known access users cover {len(users['layouts']):,} struct layouts, including enclosing structs for nested fields. **{len(crossing):,} written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.", '',
-            'Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes use the same nominal field mapping. This is a partial access-user inventory, not the complete layout-user set required for switching: address-only uses, escaped addresses, ambiguous pointer loads, integer conversions, PHIs, indirect/ABI-erased call results, void-pointer payloads, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout reader/writer lists are in the raw JSON.', '',
-            '| Milestone layout | BTF ID | Known reader / writer functions | Reader / writer source groups |',
-            '| --- | ---: | ---: | ---: |']
+            f"**{users['mapped_read_sites']:,}/{users['read_sites']:,} recognized IR read sites map to exact BTF member spans**; {users['stack_read_sites']:,} have alloca bases and {users['unresolved_read_sites']:,} remain unresolved. The known read/write users cover {users['access_layout_count']:,} struct layouts, including enclosing structs for nested fields. **{len(crossing):,} written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.", '',
+            'Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes use the same nominal field mapping. This is a partial access-user inventory, not the complete layout-user set required for switching: unresolved address uses, escaped-reference residence, ambiguous pointer loads, integer conversions, PHIs, indirect/ABI-erased call results, void-pointer payloads, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout user lists are in the raw JSON.', '']
+        if 'address_sites' in users:
+            lines += ['## Nominal address-reference obligations', '',
+                f"**{users['mapped_address_sites']:,}/{users['address_sites']:,} recognized address-reference sites retain nominal containing struct declarations**; {users['stack_address_sites']:,} have alloca bases, {users['unresolved_address_sites']:,} remain unresolved. Combined read/write/address lists cover {len(users['layouts']):,} layouts. {users['layouts_with_address_only_users']:,} layouts have additional address-only functions: {users['address_only_function_layout_pairs']:,} function/layout pairs across {users['address_only_function_count']:,} distinct functions would be omitted by the read/write lists alone.", '',
+                'Sites include GEP results, non-intrinsic call pointer arguments, returned/stored pointer values and pointer-to-integer inputs. A single instruction can contribute multiple sites; repeated sites do not multiply the function sets. Declared roots are potential update obligations even for negative/out-of-range constant offsets, without bounds or inference of an enclosing object. Nested byte positions add only known containing structs. Passing a pointer is not proof of layout-sensitive machine code or an actual escape; this conservative superset is not an exact migration-user set. It does not track every residence of a code/data address, stack layouts, sizeof-only constants or hidden assembly. No address record becomes a field write permission or source admission.', '']
+        lines += ['| Milestone layout | BTF ID | Known reader / writer functions | Nominal address / additional address-only functions | Reader / writer / address source groups |',
+                  '| --- | ---: | ---: | ---: | ---: |']
         candidates={'struct pipe_inode_info','struct pipe_buffer','struct inode','struct file',
                     'struct super_block','struct shmem_inode_info','struct tty_struct','struct tty_ldisc'}
         for row in users['layouts']:
             if row['name'] in candidates:
-                lines.append(f"| {row['name']} | {row['btf_record']} | {len(row['readers'])} / {len(row['writers'])} | {len(row['reader_components'])} / {len(row['writer_components'])} |")
+                lines.append(f"| {row['name']} | {row['btf_record']} | {len(row['readers'])} / {len(row['writers'])} | {len(row['addresses'])} / {len(row['address_only_users'])} | {len(row['reader_components'])} / {len(row['writer_components'])} / {len(row['address_components'])} |")
     lines += ['', f"Raw: `results/{raw.name}.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).", '']
     return '\n'.join(lines)
 

@@ -20,7 +20,7 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
 - [MILESTONE.md](MILESTONE.md): pipes, file operations, tty/console and eventfd;
   construction and callback envelopes remain explicitly incomplete.
 - [PARTITION.md](PARTITION.md): source grouping, measured cross-group calls,
-  nominal BTF field readers/writers and containing-layout users.
+  nominal BTF field readers/writers, address references and containing-layout users.
 - [Switching design](../../docs/idioms/component-switching.md): quiescence,
   migration, rebinding and rollback obligations; no KVM switching proof yet.
 
@@ -34,7 +34,13 @@ nominal layout only when every input resolves to the same BTF declaration
 with zero offset; cyclic, conflicting or unknown input flow remains unknown. Its nominal target layout is not pointer trust, bounds, lifetime, authority or a complete layout-user
 inventory. Unions, bitfields, dynamic offsets, integer-to-pointer conversions,
 conflicting/cyclic/interior-pointer merges, erased/indirect call results,
-address-only uses and assembly remain unresolved.
+unresolved address references and assembly remain outside the mapped subset.
+Schema3 additionally records GEP results, non-intrinsic call pointer arguments,
+returned/stored pointers and pointer-to-integer inputs. Nominal roots remain
+update obligations even at negative/out-of-range offsets, without bounds or
+a containing-object inference. Address-only functions expand the potential
+layout update set; they grant no read/write authority. Stack layouts,
+escaped-reference residence and sizeof-only constants remain untracked.
 
 Python scripts orchestrate and report:
 

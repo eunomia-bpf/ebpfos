@@ -71,6 +71,22 @@ class Partition(unittest.TestCase):
         self.assertEqual(result['shared_fields'][0]['functions'],['a','aa','b'])
         self.assertEqual(result['co_write_edges'],[{'first':'x','second':'y','shared_declarations':1}])
 
+    def test_address_only_users_add_obligations_without_becoming_readers_or_writers(self):
+        layout={'btf_record':10,'name':'struct alpha'}
+        census={'functions':[{'function':'writer','fields':[],'write_layouts':[layout],'address_layouts':[layout]},
+                             {'function':'address','fields':[],'address_layouts':[layout]}],
+                'read_sites':0,'mapped_read_sites':0,'stack_read_sites':0,'unresolved_read_sites':0,
+                'address_sites':3,'mapped_address_sites':2,'stack_address_sites':0,'unresolved_address_sites':1}
+        result=check.layout_users(census,[{'id':'x','functions':['writer']},{'id':'y','functions':['address']}])
+        row=result['layouts'][0]
+        self.assertEqual(row['address_only_users'],['address'])
+        self.assertEqual(row['address_components'],['x','y'])
+        self.assertEqual(row['readers'],[])
+        self.assertEqual(row['writers'],['writer'])
+        self.assertEqual(result['address_only_function_layout_pairs'],1)
+        self.assertEqual(result['address_only_function_count'],1)
+        self.assertEqual(result['unresolved_address_sites'],1)
+
     def test_fields_from_ungrouped_functions_are_not_assigned(self):
         census={'functions':[{'function':'missing','fields':[{'identity':'1:0'}]}],
                 'write_sites':1,'mapped_sites':1,'stack_sites':0,'unresolved_sites':0,'scope':'fixture'}

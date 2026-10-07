@@ -1,14 +1,14 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 29/21,462 configured-image function symbols (0.1351% established; 15 end-state closure admission results supplied).** This is an evidence lower bound, not 21,433 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 32/21,462 configured-image function symbols (0.1491% established; 16 end-state closure admission results supplied).** This is an evidence lower bound, not 21,430 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-borrow-write-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-clone-write-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
-The source-BTF access census identifies nominal readers, writers and containing layouts: 49,624/133,359 mapped reads, 1,388 layouts, and 1,206 written member declarations with readers outside writer groups. The 76,577 unresolved reads and address-only/escape uses prevent a complete migration-user set. No pointer trust, bounds, lifetime, general idiom coverage or admission follows. Raw: `results/m2-merge-layout-census-20261007.tar.gz`; mapping scope is recorded in [PARTITION.md](PARTITION.md) and that archive.
+The source-BTF access census identifies nominal readers, writers and containing layouts: 49,624/133,359 mapped reads, 1,388 read/write layouts, and 1,206 written member declarations with readers outside writer groups. The 76,577 unresolved reads and unresolved address/escape uses prevent a complete migration-user set. No pointer trust, bounds, lifetime, general idiom coverage or admission follows. Raw: `results/m2-address-layout-census-20261007.tar.gz`; mapping scope is recorded in [PARTITION.md](PARTITION.md) and that archive. The address-reference inventory maps 92,271/247,229 sites to nominal layouts; combined lists cover 1,627 layouts. It adds 24,005 function/layout obligations across 10,290 functions omitted by read/write lists; 138,659 sites stay unresolved and 16,299 have alloca bases. Pointer passing is a potential layout obligation, not proof of an escape or layout-sensitive execution. Negative offsets retain a nominal root without bounds or container-of inference. Stack layouts, sizeof-only constants and assembly remain outside the resolved inventory.
 
 ## What counts
 
@@ -32,9 +32,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5898 |
+| closed_direct_graph_unverified | 5895 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 29 |
+| closed_direct_graph_admitted | 32 |
 
 ## Completed source closure pilots
 
@@ -42,7 +42,10 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `__bpf_dynptr_is_rdonly`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__file_ref_put`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__file_ref_put_badval`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `bpf_dynptr_clone`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_init`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `bpf_dynptr_is_null`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `bpf_dynptr_is_rdonly`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_set_null`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_set_rdonly`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bprm_stack_limits`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -78,6 +81,8 @@ These are current-pin source tests on the separately identified stock-verifier e
 | --- | --- | --- | --- |
 | `rb_validate_buffer` | load/record_cursor_alignment | private 64-byte record tail; cursor alignment unresolved; `misaligned stack access off (0xffffffffffffffc0; 0x7)+0 size 4` | `results/v-record-validation-2d3e88d-20261007.tar.gz` |
 | `rb_iter_head_event` | load/source_copy_bounds | private 64-byte source tail; source/length range relation unresolved; `invalid variable-offset read from stack R0 var_off=(0x0; 0xfffffffffffffff8) off=0 size=1` | `results/v-record-iterator-2d3e88d-20261007.tar.gz` |
+| `rb_first_postorder` | load/caller_stack_pointer_return | private four-node postorder fixture; original retained source root, caller-owned stack nodes; `cannot return stack pointer to the caller` | `results/v-tree-contracts-2d3e88d-20261007.tar.gz` |
+| `rb_next_postorder` | load/source_parent_color_decode | private four-node postorder fixture; original retained source root, caller-owned stack nodes; `R0 bitwise operator &= on pointer prohibited` | `results/v-tree-contracts-2d3e88d-20261007.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 

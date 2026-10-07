@@ -97,21 +97,27 @@ The census handles stores, atomics and constant-length memory intrinsics through
 
 ## Known readers and containing layouts
 
-**49,624/133,359 recognized IR read sites map to exact BTF member spans**; 7,158 have alloca bases and 76,577 remain unresolved. The known access users cover 1,388 struct layouts, including enclosing structs for nested fields. **1,206 written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.
+**49,624/133,359 recognized IR read sites map to exact BTF member spans**; 7,158 have alloca bases and 76,577 remain unresolved. The known read/write users cover 1,388 struct layouts, including enclosing structs for nested fields. **1,206 written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.
 
-Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes use the same nominal field mapping. This is a partial access-user inventory, not the complete layout-user set required for switching: address-only uses, escaped addresses, ambiguous pointer loads, integer conversions, PHIs, indirect/ABI-erased call results, void-pointer payloads, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout reader/writer lists are in the raw JSON.
+Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes use the same nominal field mapping. This is a partial access-user inventory, not the complete layout-user set required for switching: unresolved address uses, escaped-reference residence, ambiguous pointer loads, integer conversions, PHIs, indirect/ABI-erased call results, void-pointer payloads, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout user lists are in the raw JSON.
 
-| Milestone layout | BTF ID | Known reader / writer functions | Reader / writer source groups |
-| --- | ---: | ---: | ---: |
-| struct file | 40520 | 385 / 54 | 70 / 25 |
-| struct file | 40521 | 113 / 26 | 30 / 15 |
-| struct inode | 43313 | 200 / 24 | 38 / 8 |
-| struct inode | 43314 | 298 / 98 | 60 / 32 |
-| struct pipe_buffer | 48807 | 13 / 5 | 3 / 2 |
-| struct pipe_inode_info | 48815 | 25 / 5 | 4 / 2 |
-| struct super_block | 53907 | 76 / 11 | 24 / 8 |
-| struct super_block | 53908 | 169 / 36 | 36 / 11 |
-| struct tty_ldisc | 57184 | 24 / 0 | 7 / 0 |
-| struct tty_struct | 57279 | 167 / 50 | 17 / 11 |
+## Nominal address-reference obligations
 
-Raw: `results/m2-merge-layout-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).
+**92,271/247,229 recognized address-reference sites retain nominal containing struct declarations**; 16,299 have alloca bases, 138,659 remain unresolved. Combined read/write/address lists cover 1,627 layouts. 1,062 layouts have additional address-only functions: 24,005 function/layout pairs across 10,290 distinct functions would be omitted by the read/write lists alone.
+
+Sites include GEP results, non-intrinsic call pointer arguments, returned/stored pointer values and pointer-to-integer inputs. A single instruction can contribute multiple sites; repeated sites do not multiply the function sets. Declared roots are potential update obligations even for negative/out-of-range constant offsets, without bounds or inference of an enclosing object. Nested byte positions add only known containing structs. Passing a pointer is not proof of layout-sensitive machine code or an actual escape; this conservative superset is not an exact migration-user set. It does not track every residence of a code/data address, stack layouts, sizeof-only constants or hidden assembly. No address record becomes a field write permission or source admission.
+
+| Milestone layout | BTF ID | Known reader / writer functions | Nominal address / additional address-only functions | Reader / writer / address source groups |
+| --- | ---: | ---: | ---: | ---: |
+| struct file | 40520 | 385 / 54 | 575 / 177 | 70 / 25 / 92 |
+| struct file | 40521 | 113 / 26 | 194 / 74 | 30 / 15 / 43 |
+| struct inode | 43313 | 200 / 24 | 246 / 48 | 38 / 8 / 44 |
+| struct inode | 43314 | 298 / 98 | 533 / 216 | 60 / 32 / 66 |
+| struct pipe_buffer | 48807 | 13 / 5 | 9 / 2 | 3 / 2 / 3 |
+| struct pipe_inode_info | 48815 | 25 / 5 | 38 / 10 | 4 / 2 / 6 |
+| struct super_block | 53907 | 76 / 11 | 108 / 31 | 24 / 8 / 29 |
+| struct super_block | 53908 | 169 / 36 | 260 / 86 | 36 / 11 / 47 |
+| struct tty_ldisc | 57184 | 24 / 0 | 27 / 6 | 7 / 0 / 7 |
+| struct tty_struct | 57279 | 167 / 50 | 236 / 57 | 17 / 11 / 20 |
+
+Raw: `results/m2-address-layout-census-20261007.tar.gz`; original structure inventory in `results/m2-switching-design-20261006.tar.gz`; matching IR/config/trace in [canonical inputs](canonical.json). Product-path partition analysis is C++; Python only parses the recorded trace, invokes tools and reports. This diagnostic supplies no admission evidence; the current closure headline is in [STATUS.md](STATUS.md).

@@ -145,6 +145,33 @@ public:
     }
     return {};
   }
+  // Nominal address users are update obligations, not exact field accesses.
+  // Retain the root struct even for an out-of-range offset: that does not
+  // grant bounds or infer a containing object from container-of arithmetic.
+  void addressLayouts(unsigned id,int64_t offset,std::set<unsigned> &out,unsigned depth=0) const {
+    if (depth>16) return;
+    id=strip(id); auto *record=type(id);
+    if (!record) return;
+    if (btf_is_array(record)) {
+      auto *array=btf_array(record); auto size=btf__resolve_size(types,array->type);
+      if (offset>=0 && size>0 && uint64_t(offset)/size<array->nelems)
+        addressLayouts(array->type,offset%size,out,depth+1);
+      return;
+    }
+    if (!btf_is_struct(record)) return;
+    out.insert(id);
+    if (offset<0 || uint64_t(offset)>=record->size) return;
+    for (unsigned index=0;index<btf_vlen(record);++index) {
+      if (btf_member_bitfield_size(record,index) || btf_member_bit_offset(record,index)%8) continue;
+      const auto &member=btf_members(record)[index];
+      uint64_t start=btf_member_bit_offset(record,index)/8;
+      auto size=btf__resolve_size(types,member.type);
+      if (size>0 && uint64_t(offset)>=start && uint64_t(offset)-start<uint64_t(size)) {
+        addressLayouts(member.type,uint64_t(offset)-start,out,depth+1);
+        return;
+      }
+    }
+  }
 };
 
 struct Accesses {
@@ -188,6 +215,32 @@ struct Accesses {
   void add(const Accesses &other) { sites+=other.sites; mapped+=other.mapped; stack+=other.stack; }
 };
 
+struct AddressUses : Accesses {
+  json::Array locations;
+  void record(Value *pointer,StringRef kind,unsigned ordinal,const DataLayout &layout,
+              const SourceTypes &source,const btf_type *signature) {
+    ++sites;
+    json::Object site{{"instruction",ordinal},{"kind",kind}};
+    if (isa<AllocaInst>(getUnderlyingObject(pointer))) {
+      ++stack; site["reason"]="alloca_without_source_btf_root";
+    } else {
+      int64_t offset=0;
+      auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout)->stripPointerCastsAndAliases();
+      unsigned object=source.object(base,signature,layout);
+      std::set<unsigned> found;
+      if (object) source.addressLayouts(object,offset,found);
+      if (found.empty()) {
+        ++reasons["no_nominal_containing_struct"]; site["reason"]="no_nominal_containing_struct";
+      } else {
+        ++mapped; layouts.insert(found.begin(),found.end());
+        json::Array records; for (unsigned id:found) records.push_back(id);
+        site["nominal_layouts"]=std::move(records); site["constant_offset"]=offset;
+      }
+    }
+    locations.push_back(std::move(site));
+  }
+};
+
 int main(int argc,char **argv) {
   if (argc!=4) { errs()<<"usage: field-census ORIGINAL.bc SOURCE-BTF OUTPUT.json\n"; return 1; }
   LLVMContext context; SMDiagnostic error;
@@ -198,12 +251,25 @@ int main(int argc,char **argv) {
   SourceTypes source(btf);
   const DataLayout &layout=module->getDataLayout();
   json::Array functions;
-  Accesses totalWrites,totalReads;
+  Accesses totalWrites,totalReads,totalAddresses;
   for (Function &function:*module) {
     if (function.isDeclaration()) continue;
     const auto *signature=source.signature(function);
     Accesses writes,reads;
+    AddressUses addresses;
+    unsigned ordinal=0;
     for (Instruction &instruction:instructions(function)) {
+      ++ordinal;
+      auto address=[&](Value *pointer,StringRef kind) {
+        if (pointer && pointer->getType()->isPointerTy())
+          addresses.record(pointer,kind,ordinal,layout,source,signature);
+      };
+      if (isa<GetElementPtrInst>(instruction)) address(&instruction,"gep_result");
+      if (auto *convert=dyn_cast<PtrToIntInst>(&instruction)) address(convert->getPointerOperand(),"ptrtoint_input");
+      if (auto *result=dyn_cast<ReturnInst>(&instruction)) address(result->getReturnValue(),"returned_pointer");
+      if (auto *store=dyn_cast<StoreInst>(&instruction)) address(store->getValueOperand(),"stored_pointer");
+      if (auto *call=dyn_cast<CallBase>(&instruction); call && !call->isInlineAsm() && !isa<IntrinsicInst>(call))
+        for (Value *argument:call->args()) address(argument,"call_argument");
       Value *destination=nullptr;
       Value *origin=nullptr;
       Type *valueType=nullptr;
@@ -236,19 +302,26 @@ int main(int argc,char **argv) {
       {"unresolved",writes.unresolved()},{"write_layouts",writes.layoutNames(source)},
       {"read_fields",reads.declarations()},{"read_layouts",reads.layoutNames(source)},
       {"read_sites",(int64_t)reads.sites},{"mapped_read_sites",(int64_t)reads.mapped},
-      {"stack_read_sites",(int64_t)reads.stack},{"unresolved_reads",reads.unresolved()}});
+      {"stack_read_sites",(int64_t)reads.stack},{"unresolved_reads",reads.unresolved()},
+      {"address_layouts",addresses.layoutNames(source)},{"address_locations",std::move(addresses.locations)},
+      {"address_sites",(int64_t)addresses.sites},{"mapped_address_sites",(int64_t)addresses.mapped},
+      {"stack_address_sites",(int64_t)addresses.stack},{"unresolved_addresses",addresses.unresolved()}});
     totalWrites.add(writes); totalReads.add(reads);
+    totalAddresses.add(addresses);
   }
   std::error_code io;
   raw_fd_ostream output(argv[3],io);
   if (io) { errs()<<io.message(); btf__free(btf); return 1; }
-  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",2},{"functions",std::move(functions)},
+  output<<formatv("{0:2}\n",json::Value(json::Object{{"schema",3},{"functions",std::move(functions)},
     {"write_sites",(int64_t)totalWrites.sites},{"mapped_sites",(int64_t)totalWrites.mapped},
     {"stack_sites",(int64_t)totalWrites.stack},
     {"unresolved_sites",(int64_t)(totalWrites.sites-totalWrites.mapped-totalWrites.stack)},
     {"read_sites",(int64_t)totalReads.sites},{"mapped_read_sites",(int64_t)totalReads.mapped},
     {"stack_read_sites",(int64_t)totalReads.stack},
     {"unresolved_read_sites",(int64_t)(totalReads.sites-totalReads.mapped-totalReads.stack)},
-    {"scope","Nominal declared field spans and containing layouts through unique source-BTF arguments, named globals, direct-callee pointer returns with matching declarations and exact pointer-field loads, with unanimous zero-offset acyclic PHI/select declarations; no union, bitfield, dynamic-offset, address-only, integer-pointer, conflicting/cyclic merge, indirect-result or void-pointer payload inference. Assembly accesses are outside this census; not pointer authority or a complete migration-user inventory."}}));
+    {"address_sites",(int64_t)totalAddresses.sites},{"mapped_address_sites",(int64_t)totalAddresses.mapped},
+    {"stack_address_sites",(int64_t)totalAddresses.stack},
+    {"unresolved_address_sites",(int64_t)(totalAddresses.sites-totalAddresses.mapped-totalAddresses.stack)},
+    {"scope","Nominal declared field spans and containing layouts through unique source-BTF arguments, named globals, direct-callee pointer returns with matching declarations and exact pointer-field loads, with unanimous zero-offset acyclic PHI/select declarations. Address obligations separately record GEP results, pointer call/return/store operands and pointer-to-integer inputs; mapped root declarations are not bounds, field permissions, escaped-reference tracking or complete layout dependency proofs. No union, bitfield, dynamic-offset, integer-pointer, conflicting/cyclic merge, indirect-result or void-pointer payload inference. Assembly accesses and stack source layouts remain outside this census; not pointer authority or a complete migration-user inventory."}}));
   btf__free(btf);
 }
