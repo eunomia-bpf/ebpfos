@@ -438,9 +438,10 @@ BlankIt predicted library function sets per call and unloaded them on return
 K-Polarizer loaded needed shared-library functions into page-cache contents while
 sharing code between processes ([ICSE 2026, conference abstract](https://conf.researchr.org/details/icse-2026/icse-2026-research-track/110/One-Size-Does-Fit-All-Kernel-Assisted-Fine-Grained-Debloating-and-Layout-Randomizati)).
 MultiK already reduced kernel text at function/basic-block granularity
-([arXiv preprint, 2019](https://arxiv.org/pdf/1903.06889)); SHARD combined static
-reachability, profiling and kernel execute views
-([USENIX Security 2021, §§5–7](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
+([arXiv preprint, 2019](https://arxiv.org/pdf/1903.06889)). SHARD specialized
+kernel views per application and syscall, switching to a resident CFI-hardened
+view when execution reached statically possible paths absent from profiling
+([USENIX Security 2021, §§4, 7](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
 KASR profiled native kernel code and changed executable-page permissions by
 execution phase through a trusted hypervisor. Incomplete profiles can cause EPT
 faults; the paper discusses stopping the guest or logging the violation
@@ -468,6 +469,9 @@ SHARD's **181× average exposed-code reduction** excludes potentially reachable
 CFI-hardened code; single-thread Linux 4.14 tests measured **6.83% average Redis
 cost and 22.21% average NGINX latency increase**
 ([USENIX Security 2021, §§9–10](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
+Its code views and CFI tables required **78.4–82.0 MB**, including **8 MB** of
+unrestricted text; this is their footprint, not total kernel RAM or reclaimed
+storage ([USENIX Security 2021, §10.2, Table 8](https://www.usenix.org/system/files/sec21-abubakar.pdf)).
 KASR reported **61–66% fewer executable kernel pages** across SPECint, httperf,
 bonnie++, LAMP and NFS on Xen 4.8.2/Linux 4.4.0-87. Average overhead was
 **0.23% / 0.90% / 0.49%** for the first three benchmarks, respectively;
@@ -487,6 +491,8 @@ its reachable original error/cleanup callees must already be admitted and retain
 That case must work without on-demand callee loading or stopping the kernel.
 Report exercised versus retained functions, reachable versus resident text,
 bytecode/JIT/BTF/ledger memory, physical pages freed and peak old/new overlap.
+Include every statically retained cold/error path in the size denominator;
+report exposed, retained hardened and resident code separately.
 Removing execute permission or an entry does not demonstrate reclaimed storage.
 Compare a matched minimal native Kconfig kernel and fixed full/admitted closures;
 include load time and page fragmentation. The first subsystem milestone can
