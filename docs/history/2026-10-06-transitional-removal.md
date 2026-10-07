@@ -1292,3 +1292,22 @@ they grant no admission, select no live native implementation and supply no
 runtime fallback. No executable caller of the three deleted recipes exists
 in the remaining tracked Python/shell/build files. The twelve foreign dirty
 performance recipes remain protected by the shared-checkout git rule.
+
+Delivery: the three Python recipes are deleted. The three associated reports
+are archived unchanged under `toolchain-before-end-state/u-imports-native/`,
+with explicit historical pointers at the former paths. U's README now lists
+the current NULL-write closure pilot too. No product code, kernel change or
+native replacement is added. The post-removal dependency audit finds no
+executable caller of the retired recipes and 0/82 restored Python generators.
+
+Verification: the ELF/program-set and closure-entrypoint host checks pass,
+as do all 142 current M2 host tests and 53 U write-contract controls. The
+retained component-runtime transaction model builds and passes its host
+tests; that is a reference-model diagnostic, not an eBPF execution claim.
+Raw logs: `results/u-cut-selector-removal-20261007.tar.gz`. No new KVM run or
+source-function gain is claimed for this deletion. U remains 14 compiled /
+14 admitted /14 running (+0); its latest two complete NULL-write bodies have
+separate canonical stock admission and 1,024 paired KVM cases recorded in
+`results/u-null-writes-closures-20261007.tar.gz`. M2's independently published
+headline at this cleanup is 24/21,462, pending the pointer-clear pair's join.
+Complete-subsystem/switching admissions remain zero; all-eBPF boot is untested.
