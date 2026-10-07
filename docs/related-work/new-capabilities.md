@@ -645,6 +645,10 @@ ARK ran unchanged Linux suspend/resume across ARMv7-A/M using DBT/native cold fa
 ([USENIX ATC 2019](https://www.usenix.org/system/files/atc19-guo_0.pdf)).
 hXDP compiled unmodified XDP programs to FPGA-specific VLIW operations/maps/helpers,
 without transparent offloading ([OSDI 2020](https://www.usenix.org/system/files/osdi20-brunella.pdf)).
+LineFS offloaded a purpose-built distributed filesystem's replication, indexing and
+consistency stages ([SOSP 2021](https://www.cs.utexas.edu/~witchel/pubs/kim21sosp-linefs.pdf));
+Wave offloaded existing userspace resource managers through a host–SmartNIC API
+([ASPLOS 2025](https://www.cs.columbia.edu/~kkaffes/papers/wave-asplos25.pdf)).
 The proposed delta is **automatic unchanged-Linux lowering, stock admission and stateful
 replacement contracts**, not virtual-ISA or cross-ISA execution itself.
 
@@ -657,6 +661,9 @@ LSE or LL/SC atomics; LL/SC fetch-add expands to a retry loop plus barrier
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/arch/arm64/net/bpf_jit_comp.c)).
 One BPF operation need not be one native instruction. Device offload additionally needs
 coherence, interrupts and shared-state handoff; hXDP's custom executor is not a product route.
+Moving code does not move its live pointers, waiters, DMA ownership or persistence
+obligations. Any offload needs an explicit access/communication protocol and a
+handoff that accounts for outstanding operations, beyond cross-target compilation.
 
 **Benefit.** Reuse component/compiler logic; no speedup prediction. SVA's port changed
 **288 architecture-independent/4,778 dependent lines**; its SVA-Safe 64k pipe test lost **66.5%
@@ -667,6 +674,13 @@ Xeon E5-1630 v3/Linux 5.6.4 core, with default 64-byte single-flow tests. Its **
 10× lower forwarding latency** avoided PCIe; host-bound tests were excluded
 ([OSDI 2020, §5.2](https://www.usenix.org/system/files/osdi20-brunella.pdf)).
 Packet-only results do not predict shared-state kernel offload.
+LineFS's Filebench Fileserver throughput was **79% higher** than Assise, but Varmail
+was **21% slower**: frequent fsync limited pipelining and file-open permission checks
+crossed PCIe. Tests used three Linux 5.3/Xeon Gold 5220R hosts with persistent memory
+and 16-core ARM BlueField NICs ([SOSP 2021, §§5.1, 5.3](https://www.cs.utexas.edu/~witchel/pubs/kim21sosp-linefs.pdf)).
+Wave reported **1.1–7.4% degradation** against the same on-host userspace software
+([ASPLOS 2025](https://www.cs.columbia.edu/~kkaffes/papers/wave-asplos25.pdf)).
+These are redesigned DFS/resource-manager offloads, not compiled Linux-function results.
 
 **Demonstration.** Run/switch the same pipe-source closure in real x86-64 and arm64 KVM
 against each target's native oracle. Separate source reuse, target rebuilding and
@@ -675,6 +689,11 @@ retain data/blocked calls and inspect synchronization. Report target work, admis
 cost and native ratios. Stress is not an ordering proof; cross-build/emulation is
 diagnostic. Two kernels do not demonstrate live cross-ISA migration or whole-kernel
 portability. Later offload measurements must include host crossings/state synchronization.
+Retain in-flight requests and effect-owned callbacks through a handoff; distinguish
+source reuse, steady-state offload and actual live placement changes. Compare equivalent
+native offload protocols, including fsync/permission semantics where relevant, and
+count late responses, duplicate work and failed preparation. A host-only pipe switch
+or two independent ISA runs do not establish device handoff.
 
 ## 13. Replace the switching and admission machinery itself (added)
 
