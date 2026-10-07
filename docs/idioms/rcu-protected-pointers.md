@@ -141,3 +141,11 @@ reject. The compiler fixture passes stock admission and 2,048 paired KVM
 cases, zero differences; it provides no RCU protection or Linux closure
 coverage. Genuine current-CPU storage, scheduler execution and owner/context
 construction remain required.
+
+The [linker-storage prerequisite](../../experiments/v-verifier/TYPE-CLOSURE-RCU-STORAGE.md)
+now supplies the original zero-filled reservation and the frame view at its
+source offset. It does not supply an aligned hardware stack or execution
+context. Whole-source selection gets past that symbol and stops at the
+assembly-defined `init_top_pgt` initializer. The storage compiler fixture
+passes 2,048 paired KVM cases with zero differences; no Linux read-side
+admission or execution is added.

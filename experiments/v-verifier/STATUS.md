@@ -46,6 +46,12 @@ zero differences. Whole-source selection gets past the thunk and stops at
 unresolved `__top_init_kernel_stack` storage. Current-CPU and scheduler
 context remain open; neither requested Linux pilot is complete. Totals stay
 unchanged.
+The [linker-storage prerequisite](TYPE-CLOSURE-RCU-STORAGE.md) retains the
+original zero-filled reservation and its stack-frame view. Whole-source
+selection gets past `__top_init_kernel_stack` and stops at `init_top_pgt`.
+Stronger stack alignment and current-CPU/scheduler context remain unresolved.
+Nine compiler controls, 10,000 host comparisons and 2,048 compiler-fixture
+KVM pairs pass, zero differences. No Linux function or pilot coverage is added.
 Earlier sections record totals at their respective completed steps.
 
 
