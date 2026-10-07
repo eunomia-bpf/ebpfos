@@ -214,7 +214,13 @@ it is additional to the supported layout-change experiment.
 
 ## 2. Specialize kernel paths and data for one application
 
-**Prior work and delta.** Synthetix specialized OS paths using guarded invariants
+**Prior work and delta.** Synthesis generated object-specific kernel routines at
+run time and proposed layer collapse by inline substitution
+([Computing Systems 1(1), 1988, §§2–3](https://www.usenix.org/publications/compsystems/1988/win_pu.pdf)).
+Generated per-open-object paths and the layer-fusion proposal therefore have
+precedents; the prototype's message-passing layer collapse was still being
+designed ([Computing Systems 1988, §4.2](https://www.usenix.org/publications/compsystems/1988/win_pu.pdf)).
+Synthetix specialized OS paths using guarded invariants
 ([SOSP 1995](https://faculty.cc.gatech.edu/~calton/publications/6A-sosp-95.pdf));
 Tempo partially evaluated OS code ([ACM TOCS 19(2), 2001](https://imagine.enpc.fr/~marletr/LaBRI/papers/TOCS01-McNamee-et-al.pdf)).
 Linux TCP/IP already supported live application-constant specialization, with
@@ -257,9 +263,18 @@ need distinct type identities and a design extension. Preserve source-function
 write provenance through fusion if retaining finer authority than the combined
 unit. A valid Linux operation must invalidate specialization rather than become
 unsupported just because its value was absent from training.
+Internal call fusion does not by itself remove source-required user copies or
+syscall crossings. Moving application computation into the kernel needs a
+separate interface and safety contract; ordinary replacement supplies neither.
 
 **Benefit.** Reduce executed work or object footprint while preserving application
-behavior. The LCN prototype reported **about 13% higher UDP throughput** for
+behavior. Synthesis's one-byte memory-device read took **about 15 µs** on its
+68020 prototype; compared HP-UX/Masscomp RTU calls took hundreds of microseconds
+on similar hardware. Table 2 separates prototype measurements from
+hand-counted cycle corrections for comparative hardware. This measures a
+designed-for-synthesis OS, not live Linux replacement
+([Computing Systems 1988, §§4, 6](https://www.usenix.org/publications/compsystems/1988/win_pu.pdf)).
+The LCN prototype reported **about 13% higher UDP throughput** for
 “1Kb” packets and **up to 20× smaller specialized code** on non-preemptible
 Linux 2.4.20/700 MHz Pentium III; UDP preparation took **285 ms warm / 685 ms
 cold** ([LCN 2004, §IV](https://faculty.cc.gatech.edu/~calton/publications/lcn-04.pdf)).
@@ -276,13 +291,13 @@ io_uring-backed MultiGet and Direct I/O on NVMe, gained **1.2× throughput** by
 changing `BLK_MAX_REQUEST_COUNT` **32 → 1**
 ([OSDI 2026, §2.1](https://www.usenix.org/system/files/osdi26-chen-zhongjie.pdf)).
 This is a constant-tuning benefit, not evidence for code elimination or relayout.
-Lupine's nginx connection throughput was **1.33× MicroVM** for its application
-configuration versus **1.29×** for its general configuration and **1.29×** for
-the application configuration without KML
+Lupine's nginx connection throughput was **1.33× MicroVM** with its application
+configuration/KML, versus **1.29×** for both the general configuration and
+application configuration without KML
 ([EuroSys 2020, §4.6, Table 4](https://people.cs.vt.edu/djwillia/papers/eurosys20-lupine.pdf)).
-Unikraft's manually ported nginx/Redis tests reported **1.7–2.7×** throughput
-over Linux VMs; its native-Linux gap narrowed to **0–50% without KPTI**, and
-the authors also identified syscall and allocator differences
+Unikraft's ported nginx/Redis tests reported **1.7–2.7×** throughput over Linux
+VMs; its native-Linux gap narrowed to **0–50% without KPTI**, with
+syscall/allocator differences
 ([EuroSys 2021, §5.3](https://orbi.uliege.be/bitstream/2268/259437/1/unikraft_eurosys2021.pdf)).
 These whole-system comparisons do not isolate partial evaluation or live relayout.
 
@@ -291,7 +306,9 @@ request path; mix other sizes, capacity changes, competing writers and valid
 option changes. Linux's 4,096-byte `PIPE_BUF` atomicity rule must remain intact
 ([Linux man-pages, accessed 2026](https://man7.org/linux/man-pages/man7/pipe.7.html)).
 Use separate constant-only, feature-removal, fused and relayout variants. Hold
-syscall interface/work fixed for fusion; compare equal LTO/inlining settings.
+syscall interface/work fixed for fusion; compare equal LTO/inlining settings,
+and report executed call edges and copied bytes per operation. Savings from
+fewer application syscalls/copies would require a separate comparison and claim.
 For relayout compare fixed generic, fixed optimized and live-switched execution
 with every accessor updated, reporting object bytes, cache lines and coherence
 cost on one/separate vCPUs. Compare generic eBPFOS and separately run native
