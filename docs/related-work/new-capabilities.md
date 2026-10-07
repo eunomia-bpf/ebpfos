@@ -106,6 +106,10 @@ PROTEOS generated type-changing transfers and relocated base/interior pointers
 using allocation/type metadata and dynamic points-to analysis. Integer-encoded
 pointers and pointer-containing unions required annotations or callbacks
 ([ASPLOS 2013, §§5.2–5.4](https://download.vusec.net/papers/asplos-2013.pdf)).
+Its evaluated event-loop model left no state objects on the stack at update
+time; supported local-variable metadata instrumentation was disabled. This
+simplifies migration compared with retained kernel waits and continuations
+([ASPLOS 2013, §5.1](https://download.vusec.net/papers/asplos-2013.pdf)).
 DynAMOS already adapted live Linux pipefs capacity while preserving buffered
 data through a manual handler. Shadow fields tracked traffic/adaptation;
 the handler resized under the pipe semaphore. Its prototype lacked SMP support
@@ -132,7 +136,12 @@ and retired effects**. Neither pipe adaptation nor code/data update alone is new
 contexts, whole-call epochs, restartable waits, coordinated direct-call and
 callback rebinding, and a verified migration preserving abstract state. BTF
 field correspondence cannot infer changed field meaning, lock/list invariants
-or wait registrations. Reference discovery must include holders that never
+or wait registrations. A type/accessor census does not enumerate live instances.
+Discovery must cover supported allocation/free paths, embedded objects and
+roots in globals, per-CPU storage and parked continuations. Close publication
+and construction paths consistently with the epoch so new objects cannot
+escape migration. Drain or transform live local pointers before their old
+storage is retired. Reference discovery must include holders that never
 access the changed parent type directly: Linux's `pipe_poll` exports embedded
 wait-queue addresses, and epoll stores `eppoll_entry.whead` for later removal
 ([Linux v6.12 source, 2024: pipe](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/pipe.c),
@@ -164,6 +173,12 @@ KUP preserved **32 GB** of memcached state across Linux **3.17-rc7 → 4.1** wit
 **3 s** total downtime using whole-kernel checkpoint/restart
 ([USENIX ATC 2016](https://www.usenix.org/system/files/conference/atc16/atc16_paper-kashyap.pdf)).
 These show availability opportunities, not predicted eBPFOS downtime.
+PROTEOS's metadata instrumentation increased median `malloc` time to **2.30×**
+baseline in its repeated allocator microbenchmark, while its SPEC/sdtools
+macrobenchmarks showed no noticeable instrumentation degradation
+([ASPLOS 2013, §6.2, Table 2](https://download.vusec.net/papers/asplos-2013.pdf)).
+Measure live-object tracking on allocation/free paths separately from update
+pause; absence of per-call switching counters does not remove this possible cost.
 Selective replacement could reduce disruption to unrelated services; measure
 their stalls rather than infer zero host downtime from replacement granularity.
 
@@ -177,7 +192,12 @@ its separate native oracle. Switch with partly filled pipes, an empty-pipe
 reader and a capacity-exceeding writer asleep after publishing a prefix. Check
 wakeups, aliases, returned progress, byte order and concurrent close. Refuse
 publication when a known read-only accessor or persistent reference holder is
-omitted. Include an exported poll registration retained across a supported move
+omitted. Keep an idle pipe untouched since construction, and race new construction
+and last close against the epoch. Check that every retained instance, including
+the cold pipe, receives the published representation and that freed objects are
+excluded. Inspect restored local pointers and iterator progress in parked calls;
+draining executing CPUs alone does not establish their safety.
+Include an exported poll registration retained across a supported move
 of its embedded wait queue, then trigger notification and unregister it. On the
 minimal kernel, when epoll and its full closure are configured/admitted, retain
 an epoll watch across the switch and race notification, watch deletion and
