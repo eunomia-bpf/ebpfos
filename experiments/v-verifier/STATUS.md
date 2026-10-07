@@ -1,5 +1,42 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: byte updates and source-created lists (2026-10-07)
+
+The original `alps_decode_buttons_v3` and `kset_init` closures admit/run in
+four-vCPU KVM: **5,376 paired returns and forty-word states, zero differences**.
+ALPS includes 256 overlapping packet/output inputs and retains all six
+source rereads and stores. Kset's export constructs its own two lists in
+the allocating frame after ordinary LLVM inlining; the named-callee control
+retains its stock cross-frame pointer-store rejection. Final IR retains live
+byte/pointer observations. Both exact objects pass canonical stock admission.
+[Proof, controls, census and evidence](TYPE-CLOSURE-BITFIELD-UPDATES.md).
+
+ALPS passes the unchanged source/body/execution join and adds one confirmed
+configured-image function. The inlined constructor stays diagnostic. Neither
+is in the BusyBox trace. **V totals: 19 confirmed accepted/running functions,
+eight traced, 37,952 paired cases.** The earlier 4,096-case ALPS selection is
+retained as a disjoint baseline and counted through the expanded selection
+once. Selected final program classes (a)/(b)/(c): **0/0/0**; one composed
+control program: **0/1/0**. The optional read-only C++ storage scan finds
+596 bitfield-containing store sites in 297 configured functions; it adds no
+admission claim or broad rollout.
+
+| Type idiom | Design written | Confirmed pilot functions | Admitted/running |
+| --- | --- | --- | ---: |
+| Lists/container/record | Yes | Two VMA/list predicates, two container rotations, record iterator | 5/5 |
+| Per-CPU, explicit-index subset | Yes | `arch_set_cpu_capacity`, `arch_scale_cpu_capacity` | 2/2 |
+| RCU | Yes | No completed closure | 0/0 |
+| User copies | Yes | No completed closure | 0/0 |
+| Tagged pointers | Yes | `folio_mapping`, `folio_anon_vma`, `page_address_in_vma` | 3/3 |
+| Unions/bitfields | Yes | Prior eight source functions plus `alps_decode_buttons_v3` | 9/9 |
+
+Additional diagnostic algorithms: two postorder tree algorithms and the kset
+constructor. Their five successful selections total 3,584 paired cases and
+add zero confirmed coverage. Current-CPU/RCU/user-fault contracts, shared
+updates, general pointer unions and public constructors remain unproven.
+No cohort recount or all-eBPF boot is claimed. Earlier sections record the
+counts at their respective completed steps.
+
 ## End state: sibling descent and live word observations (2026-10-07)
 
 The complete original `rb_first_postorder` and `rb_next_postorder` algorithms

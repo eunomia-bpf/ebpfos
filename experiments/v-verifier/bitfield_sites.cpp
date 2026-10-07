@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Diagnostic only: source loads overlapping BTF bitfields, not a lowering.
+// Diagnostic only: source integer accesses overlapping BTF bitfields.
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/InlineAsm.h"
@@ -115,7 +115,11 @@ public:
   }
 };
 int main(int argc,char **argv) {
-  if (argc!=4) { errs()<<"usage: bitfield-sites ORIGINAL.bc SOURCE-BTF COHORT.tsv\n"; return 1; }
+  bool writes=argc==5 && StringRef(argv[4])=="--include-stores";
+  if (argc!=4 && !writes) {
+    errs()<<"usage: bitfield-sites ORIGINAL.bc SOURCE-BTF COHORT.tsv [--include-stores]\n";
+    return 1;
+  }
   std::set<std::string> cohort;
   std::ifstream input(argv[3]); std::string row;
   if (!input) { errs()<<"cannot read cohort\n"; return 1; }
@@ -127,7 +131,8 @@ int main(int argc,char **argv) {
   if (!btf || libbpf_get_error(btf)) return 1;
   Types types(btf,module->getDataLayout());
   ModuleSlotTracker slots(module.get());
-  outs()<<"function\tinstructions\tcalls\tbyte_offset\tload_bits\tcontained_bitfields\n";
+  outs()<<"function\tinstructions\tcalls\tbyte_offset\t"
+        <<(writes ? "storage_bits\taccess" : "load_bits")<<"\tcontained_bitfields\n";
   for (Function &f:*module) {
     if (!cohort.count(f.getName().str()) || f.isDeclaration()) continue;
     slots.incorporateFunction(f);
@@ -143,21 +148,25 @@ int main(int argc,char **argv) {
     }
     for (Instruction &i:instructions(f)) {
       auto *l=dyn_cast<LoadInst>(&i);
-      if (!l || !l->getType()->isIntegerTy()) continue;
-      auto found=types.view(l->getPointerOperand());
+      auto *s=writes ? dyn_cast<StoreInst>(&i) : nullptr;
+      if (!l && !s) continue;
+      Type *storage=l ? l->getType() : s->getValueOperand()->getType();
+      if (!storage->isIntegerTy()) continue;
+      auto found=types.view(l ? l->getPointerOperand() : s->getPointerOperand());
       if (!found || found->offset<0) continue;
-      unsigned bits=l->getType()->getIntegerBitWidth();
+      unsigned bits=storage->getIntegerBitWidth();
       std::vector<std::string> fields;
       types.overlaps(found->type,found->offset*8,bits,"",fields);
       if (fields.empty()) continue;
       outs()<<f.getName()<<'\t'<<count<<'\t';
       for (auto &c:calls) outs()<<c<<',';
       outs()<<'\t'<<found->offset<<'\t'<<bits<<'\t';
+      if (writes) outs()<<(l ? "load" : "store")<<'\t';
       for (auto &field:fields) outs()<<field<<',';
       outs()<<'\n';
       errs()<<f.getName()<<":\n";
-      l->print(errs(),slots); errs()<<'\n';
-      for (const User *user:l->users()) { user->print(errs(),slots); errs()<<'\n'; }
+      i.print(errs(),slots); errs()<<'\n';
+      for (const User *user:i.users()) { user->print(errs(),slots); errs()<<'\n'; }
     }
   }
   btf__free(btf);

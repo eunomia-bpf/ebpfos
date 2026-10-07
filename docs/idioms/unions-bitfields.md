@@ -17,6 +17,11 @@ Bitfields retain source storage-unit loads, endian offsets, masks, shifts,
 signedness and extensions. BTF and LLVM bitfield layouts must agree.
 Preserve volatile widths and tearing; do not split atomic/packed loads.
 Writes need equivalent read-modify-write, field ownership and synchronization.
+For a private nonvolatile storage byte, retain each source
+`(old & ~mask) | selected_bits` operation at that byte's width. Do not merge
+successive updates across an input reload without proving it cannot alias
+the updated bytes. Source volatile pointer/scalar stores retain their widths
+and order; their presence does not establish synchronization for shared data.
 
 ## Compiler and runtime responsibilities
 
@@ -35,7 +40,7 @@ lifetime and atomicity. Layout compatibility cannot validate an inactive
 pointer alternative.
 
 Padding/spanning accesses, packed/unaligned fields, partial pointers,
-missing discriminants, atomics, alternative lifetimes and stores remain
+missing discriminants, atomics, alternative lifetimes and shared stores remain
 obligations. A bitfield reader does not prove union pointer recovery;
 clearing one verifier error does not prove a closure.
 
@@ -46,9 +51,9 @@ now have complete unsigned bitfield-read closure pilots. The two event
 readers belong to the configured image but are outside the BusyBox trace.
 The C++ LLVM/libbpf candidate
 scan finds 49 functions with storage loads containing bitfields, not an
-exhaustive count of selected fields. Its other leaf, `fpstate_reset`, imports
-external configuration storage; the small `__tlb_gather_mmu` imports actual
-per-CPU current-task state. Neither is claimed as a completed pilot.
+exhaustive count of selected fields. The `fpstate_reset` closure needs its
+original configuration storage; `__tlb_gather_mmu` needs actual per-CPU
+current-task state. Neither is claimed as a completed pilot.
 `can_vma_merge_left`/`can_vma_merge_right` are the integer-union
 pilots reported below, with actual fields and complete helper closures.
 Containing a union/bitfield that a function never reads does not count.
@@ -132,3 +137,31 @@ exports remain unproven. This adds three configured-image source functions
 and one BusyBox-traced function; it does not mark union idioms generally
 handled. There are now eight distinct V union/bitfield source functions
 admitted/running in their recorded caller contexts.
+
+## Private byte updates and source initialization
+
+The [update closure test](../../experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md)
+adds the complete original `alps_decode_buttons_v3`: **4,352 paired cases,
+zero return/state differences**, with its named body retained in stock
+execution and canonical admission. Six source byte updates preserve the two
+untouched low bits, neighboring fields and padding. Two hundred fifty-six
+inputs alias the packet read to the updated byte; the original six rereads
+and six stores remain. A single aggregate mask against the initial byte
+would change those results. There are now **nine confirmed V union/bitfield
+source functions** in their recorded private caller contexts.
+
+The same report proves the original `kset_init` constructor after ordinary
+LLVM inlining: **1,024 paired cases, zero differences**. It creates its own
+two empty lists, retains its volatile pointer/counter stores, updates four
+lifecycle bits and preserves the suppression bit and padding. Sixteen actual
+volatile byte loads and ten volatile pointer loads observe post-state.
+The named-callee control rejects cross-frame stack-pointer stores; no
+verifier restriction is relaxed. The inlined constructor passes canonical
+admission but remains diagnostic under the unchanged coverage join.
+It adds no confirmed function, shared-write authority or lifetime protocol.
+
+The configured-image storage diagnostic now includes **596 store sites in
+297 functions**; loads and stores together touch bitfield-containing storage
+in 744 functions. These are source candidate overlaps, not an exhaustive
+union/bitfield census or handled-function counts. Signed/spanning/packed
+fields, atomic/shared updates and pointer alternatives remain open.

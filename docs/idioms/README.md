@@ -113,8 +113,15 @@ The [event-reader closure test](../../experiments/v-verifier/TYPE-CLOSURE-EVENTS
 adds `rb_event_length` and `ring_buffer_event_length`: **2 admitted / 2
 running, 16,384 paired cases, zero differences**. These two configured-image
 functions are outside the BusyBox trace and add zero traced coverage.
-There are now three unsigned bitfield-read pilots; updates, pointer unions
-and other extraction forms remain open.
+There are now three unsigned bitfield-read pilots. The
+[private update pilots](../../experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md)
+add `alps_decode_buttons_v3` and the diagnostic inlined `kset_init` constructor:
+**5,376 paired cases, zero differences**. ALPS retains its named body and
+adds one confirmed function; its 256 overlapping packet/output cases retain
+all source rereads between updates. Kset's source export creates its own
+lists in the allocating frame, with live byte/pointer observations; the
+unchanged join excludes its inlined root. Shared/atomic updates, pointer
+unions and other extraction forms remain open.
 The [tagged mapping reader closure test](../../experiments/v-verifier/TYPE-CLOSURE-TAGS.md)
 adds `folio_anon_vma` and `folio_mapping`: **2 admitted / 2 running,
 64 paired cases, zero differences**. A C++ pass carries proven scalar tags
@@ -130,8 +137,8 @@ post-states, zero differences**. This uses a real 96-byte private source tail
 and 64-byte persistent output; the 64-byte source control rejects. The
 validator `rb_validate_buffer` remains rejected at cursor alignment. This
 proves neither general record validation nor Linux linked-list traversal.
-Across V's type pilots there are **18 distinct configured-image source functions,
-eight BusyBox-traced functions and 33,600 paired cases**. M2 joined the tagged pair
+Across V's type pilots there are **19 distinct confirmed configured-image source functions,
+eight BusyBox-traced functions and 37,952 paired cases**. M2 joined the tagged pair
 after replaying the archived C++ extractor against pinned IR and raw BTF; the
 new record closure uses pinned raw BTF directly and its source/body/execution
 join succeeds. The changed ELF is not re-pinned. These scoped closures do not

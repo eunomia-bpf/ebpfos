@@ -71,7 +71,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"), default="lists")
     parser.add_argument("--source-global", action="append", default=[],
                         help="Retain a source storage definition in LLVM extraction")
     parser.add_argument("--btf", type=Path,
@@ -118,6 +118,12 @@ def main():
     elif args.fixture == "bitfields":
         roots = ["tracefs_d_revalidate"]
         driver, entry, cases = "bitfield_closure_driver.c", "bitfield_closure_driver", [1024, 0]
+    elif args.fixture == "bitfield-updates":
+        roots = ["kset_init", "alps_decode_buttons_v3"]
+        driver, entry, cases = "bitfield_update_driver.c", "bitfield_update_driver", [1024, 4096]
+    elif args.fixture in ("alps-updates", "alps-alias-updates", "kset-init"):
+        roots = ["kset_init" if args.fixture == "kset-init" else "alps_decode_buttons_v3"]
+        driver, entry, cases = "bitfield_update_driver.c", "bitfield_update_driver", [1024 if args.fixture == "kset-init" else 4352 if args.fixture == "alps-alias-updates" else 4096, 0]
     elif args.fixture == "events":
         roots = ["rb_event_length", "ring_buffer_event_length"]
         driver, entry, cases = "event_bitfield_driver.c", "event_bitfield_driver", [8192, 8192]
@@ -149,6 +155,8 @@ def main():
         types = ["vm_area_struct", "vmap_area", "anon_vma_chain"]
     elif args.fixture == "bitfields":
         types = ["eventfs_inode", "dentry"]
+    elif args.fixture in ("bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init"):
+        types = ["kset", "alps_fields"]
     elif args.fixture == "events":
         types = ["ring_buffer_event"]
     elif args.fixture == "tagged":
@@ -218,6 +226,9 @@ def main():
         "-fshort-wchar", "-fno-delete-null-pointer-checks", "-emit-llvm", "-c", "-I", build,
         *(["-DTREE_NEXT"] if args.fixture == "tree-next" else []),
         *(["-DTREE_EXPANDED"] if args.tree_expanded else []),
+        *(["-DALPS_ONLY"] if args.fixture in ("alps-updates", "alps-alias-updates") else []),
+        *(["-DALPS_ALIASES"] if args.fixture == "alps-alias-updates" else []),
+        *(["-DKSET_ONLY"] if args.fixture == "kset-init" else []),
         HERE / driver, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "closure-bpf.bc",
         build / "driver.bc", "-o", build / "linked.bc"])
@@ -291,6 +302,9 @@ def main():
         "-DNATIVE_ORACLE", "-I", build, "-c", HERE / driver,
         *(["-DTREE_NEXT"] if args.fixture == "tree-next" else []),
         *(["-DTREE_EXPANDED"] if args.tree_expanded else []),
+        *(["-DALPS_ONLY"] if args.fixture in ("alps-updates", "alps-alias-updates") else []),
+        *(["-DALPS_ALIASES"] if args.fixture == "alps-alias-updates" else []),
+        *(["-DKSET_ONLY"] if args.fixture == "kset-init" else []),
         "-o", build / "oracle-driver.o"])
     # This is the original x86 IR, with original inline assembly, not the BPF lowering.
     command("build-native-closure", ["clang-18", "-O2", "-c", build / "closure.bc",
@@ -354,7 +368,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"):
+        if mode == "bpf" and args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -425,7 +439,7 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"),
+                                        args.fixture in ("containers", "bitfield-updates", "alps-updates", "alps-alias-updates", "kset-init", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address", "percpu-capacity", "percpu-update"),
                                         "unsigned32" if args.fixture in ("events", "tagged") else "boolean",
                                         ["capacity-low-half", "capacity-high-half"]
                                         if args.fixture == "percpu-update" else None)

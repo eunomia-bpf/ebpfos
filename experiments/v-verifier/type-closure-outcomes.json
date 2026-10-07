@@ -619,6 +619,57 @@
         "freq_ratio"
       ],
       "source_abi_changed": false
+    },
+    {
+      "compiled_source_functions": [
+        "alps_decode_buttons_v3"
+      ],
+      "admitted_source_functions": [
+        "alps_decode_buttons_v3"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "bitfield_update_driver",
+      "verified_program_functions": [
+        "alps_decode_buttons_v3",
+        "alps_fixture",
+        "bitfield_update_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Caller-checked private fixtures; no claim of general MM lifetime or admission in other caller contexts.",
+      "paired_cases": 4352,
+      "tested_source_functions": [
+        "alps_decode_buttons_v3"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 4352
+      },
+      "state_rows": 4352,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-alps-alias-updates-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-alps-alias-updates-canonical-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "running_source_functions": [
+        "alps_decode_buttons_v3"
+      ],
+      "vcpus": 4,
+      "report": "experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md",
+      "native_oracle": "Original Linux x86 source closure, statically linked with the same fixtures, run in a separate four-vCPU KVM guest.",
+      "caller_context_restrictions": "Complete private 40-byte fields allocation and initialized packet. 4,096 disjoint inputs plus all 256 initial storage bytes with packet[3] aliasing the output flag byte. Six rereads and six byte stores remain; no shared/atomic or hardware protocol proof.",
+      "closure_object_sha256": "337b562581554234f51c642feff7b60cd82740141a777cafed392fdbe68349f8",
+      "alias_cases": 256,
+      "volatile_byte_observations_per_case": 40,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ]
     }
   ],
   "pending_identity_joins": [],
@@ -710,6 +761,31 @@
       "compiler_limitation": "Private volatile observation classified as an unsupported memory effect.",
       "evidence": "results/v-tree-next-expanded-words-2d3e88d-20261007-volatile-effect-control.tar.gz",
       "report": "experiments/v-verifier/TYPE-CLOSURE-TREE-TOPOLOGIES.md"
+    },
+    {
+      "functions": [
+        "kset_init",
+        "alps_decode_buttons_v3"
+      ],
+      "source_closure_members": [
+        "kset_init",
+        "alps_decode_buttons_v3"
+      ],
+      "compiled": 2,
+      "admitted": 0,
+      "running": 0,
+      "native_cases": 5120,
+      "paired_cases": 0,
+      "classes_a_b_c": [
+        0,
+        1,
+        0
+      ],
+      "class_unit": "One composed program, not two independently established root failures.",
+      "failure": "cannot spill pointers to stack into stack frame of the caller",
+      "compiler_limitation": "Separate source constructor attempts to store caller-frame private stack pointers into the caller frame.",
+      "evidence": "results/v-bitfield-updates-2d3e88d-20261007-caller-frame-control.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md"
     }
   ],
   "diagnostic_pilots": [
@@ -938,6 +1014,46 @@
         647,
         655
       ]
+    },
+    {
+      "inlined_source_roots": [
+        "kset_init"
+      ],
+      "compiled_complete_source_closures": 1,
+      "admitted_closures": 1,
+      "running_closures": 1,
+      "entry": "bitfield_update_driver",
+      "verified_program_functions": [
+        "bitfield_update_driver",
+        "kset_fixture"
+      ],
+      "inlined_instruction_census": {
+        "kset_init": 12
+      },
+      "paired_cases": 1024,
+      "state_words_per_row": 40,
+      "differences": 0,
+      "external_native_dependencies": [],
+      "vcpus": 4,
+      "scope": "Original constructor creates its own two private self-linked lists after ordinary LLVM inlining into the allocating frame. Full scalar/padding bytes and actual volatile pointer identities are observed. No allocation/registration/shared-lifetime protocol or public entry contract.",
+      "headline_new_source_functions": 0,
+      "coverage_join_rejection": "measured source root absent from verified program",
+      "coverage_checker_modified_by_V": false,
+      "source_abi_changed": false,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "source_evidence": "results/v-kset-init-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-kset-init-canonical-20261007.tar.gz",
+      "report": "experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md",
+      "native_oracle": "Original Linux x86 closure run separately in four-vCPU KVM on identical complete private inputs.",
+      "closure_object_sha256": "b8029b4833b0c40e61087a739f7979efd910a22af5c01dba75cf805706078713",
+      "volatile_byte_observations": 16,
+      "volatile_pointer_observations": 10,
+      "source_volatile_pointer_stores": 4,
+      "source_volatile_i32_stores": 1
     }
   ]
 }

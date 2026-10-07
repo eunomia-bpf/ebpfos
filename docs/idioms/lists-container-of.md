@@ -227,3 +227,15 @@ inputs across two unique original algorithms. Their measured roots remain
 inlined, with no root replay supplied to the coverage join; confirmed
 list/container/record counts remain five. The initial expanded readonly
 inspection runs are archived separately and superseded for byte observation.
+
+The [source-constructor pilot](../../experiments/v-verifier/TYPE-CLOSURE-BITFIELD-UPDATES.md)
+adds `kset_init` as a diagnostic: **1,024 paired cases, zero differences**.
+The original export creates both private self-linked lists. Ordinary LLVM
+inlining keeps its four volatile pointer stores in the allocating frame;
+ten volatile pointer observations retain actual identity comparisons.
+The separate-callee control fails the stock prohibition on spilling stack
+pointers into a caller's frame. Both exact-object canonical admission and
+four-vCPU execution succeed for the inlined closure, but the unchanged join
+excludes its source root. Confirmed list/container/record coverage remains
+five. This proves construction of private empty lists, not traversal,
+registration, allocation or concurrent ownership.
