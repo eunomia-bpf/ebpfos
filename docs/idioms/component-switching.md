@@ -208,6 +208,9 @@ Enumerate every live object, including per-CPU globals and objects reachable
 only through waits/registration effects. Growing or relocating an object must
 preserve identity and rewrite every typed reference/root before release;
 unknown interior pointers or escaped addresses prevent that migration.
+The [reference-graph argument](#reference-graph-preservation-and-relocated-objects)
+below distinguishes named subobjects from raw offsets and separates graph
+preservation from observable pointer comparisons.
 Inactive old storage may be retained for abort, but it is not a second live
 layout. Every released function/continuation sees exactly one layout version.
 Lazy migration requires a separate verified typed access mechanism and its
@@ -449,7 +452,7 @@ segment, missing/duplicated operation or output difference is allowed.
 Instrumentation is test-only and does not implement steady-state dispatch.
 
 **Current blocker:** no complete pinned subsystem candidate is admitted.
-Fifty-three source functions have scoped stock admissions in private caller fixtures
+Fifty-five source functions have scoped stock admissions in private caller fixtures
 ([measurement](../../experiments/m2-busybox-set/STATUS.md)); they do not admit
 their larger caller/subsystem contexts or the handover runtime. The BTF writer
 census now identifies 818 member declarations written by multiple source groups,
@@ -1290,3 +1293,159 @@ U's exact object.197 host accounting/model controls pass. Raw:
 `results/m2-vma-protection-source-20261007.tar.gz`,
 `results/m2-vma-protection-load-20261007.tar.gz`,
 `results/m2-vma-protection-round-20261007.tar.gz`.
+
+## Reference graph preservation and relocated objects
+
+Scalar migration and drained code frames do not establish safe object
+retirement. An unchanged object, global slot, per-CPU instance or parked wait
+may still hold an address into the old storage. A holder belongs to the update
+obligation even when it never dereferences the changed layout itself. Its
+source field authority and synchronization remain necessary for rebinding.
+The nominal access/local/copy censuses do not enumerate these live holders.
+
+### Conditional argument for a known typed graph
+
+This is a mathematical representation argument under explicit premises,
+not the Cordis protocol proof, a proof of the current migration compiler or
+an implemented reference-discovery mechanism.
+
+Let `O` contain every live object involved in the edit. Let `R` contain every
+reference cell in those objects and every external root pointing into them:
+global slots, other objects, per-CPU roots, saved continuations and pending
+effects. A non-NULL reference denotes an object identity `o` and a typed
+subobject selector `p`; `addr_old(o,p)` is its concrete address. A selector
+identifies a retained field/array element through the layout declaration,
+not an old byte offset. Object identities are specification names for existing
+lifetimes; they are not runtime handles, tags or an ordinary-call lookup table.
+
+Assume all of the following before publication:
+
+- Old/new object correspondence `phi` is a bijection, preserving distinct
+  lifetimes and per-CPU instances. Every destination extent is established.
+- Reference-cell correspondence `psi` includes cells whose own containing
+  object moves. Roots in unchanged storage still need their values rebound.
+  Retained selectors have an explicit type-compatible correspondence `pi`.
+- All old layout users and holder mutations have drained or parked. Every
+  live reference has been enumerated; no erased, encoded, interior, stack,
+  assembly or device address is silently outside `R`.
+- Scalar migration preserves the contract's retained values, and pointer
+  migration writes, for every non-NULL cell `r`,
+  `new[psi(r)] = addr_new(phi(o),pi(p))` whenever
+  `old[r] = addr_old(o,p)`. NULL remains NULL.
+- Every observer and entry that could use the changed graph stays parked
+  until all cells, code bindings and type versions are consistently published.
+
+Then each reference edge in the old typed graph has exactly one corresponding
+edge in the new graph with the same logical target. Substitution of the
+cell/object correspondences establishes this separately for every cell.
+Two cells denoting the same object/selector still denote the same target;
+distinct object identities stay distinct. Applying the relation to every
+edge also preserves cycles and self references: no acyclic traversal premise
+is needed. Allocate all destination objects and establish `phi` first, then
+write their scalar state and rebase cells. Recursively copying a target before
+recording its identity can duplicate an aliased object or fail on a cycle.
+
+An interior reference requires the new selector offset:
+`base_new(phi(o)) + offset_new(pi(p))`. Merely adding
+`base_new(phi(o)) - base_old(o)` to the old pointer retains the old offset
+and therefore fails on a field reorder. `container_of` paths, array strides,
+flexible extents and union arms need their own complete correspondence;
+this argument does not manufacture it. A live reference to a removed field
+has no retained selector unless a separate contract supplies a valid target.
+Keeping its old numeric address is not a migration.
+
+If `R` really is exhaustive and old frames are absent, the released graph
+has no edge into retired storage. This conclusion fails immediately when
+one external alias is omitted. Reference counts, ownership tokens, allocator
+metadata, RCU grace periods, MMIO/DMA addresses and address-bearing integer
+values need additional lifetime/encoding arguments; BTF names alone supply
+none. Preserving a pointer field's bytes in the scalar migration does not
+establish the required rebasing relation.
+
+### Pointer observations, arrivals and reverse updates
+
+Graph preservation alone is weaker than `alpha_old = alpha_new`. For
+example, moving a member to offset zero can make its address compare equal
+to its containing object's address when converted to a common pointer type.
+That equality may have been false before the edit. Preserving every named
+target and scalar value still leaves an observable change. The abstraction
+and implementation contract must account for allowed pointer equality,
+ordering, subtraction, hashing, integer encodings and externally published
+addresses. An edit that cannot preserve the required observations is not
+justified by the graph argument. The host control below deliberately shows
+this case passing graph preservation while changing cross-selector equality.
+
+A reference accepted into a parked input/effect after preparation must join
+the candidate's reference set before commit. This enrollment must serialize
+with publication through the existing closed rendezvous; no work may dispatch
+against a partial graph. On abort, retain the newly accepted old-layout root
+and revert only the candidate's changes. Restoring a pre-prepare root snapshot
+would erase that accepted reference. The compiler/runtime must provide the
+actual typed enrollment, storage and lifetime argument; the symbolic set in
+the diagnostic is not a proposed dispatcher or runtime identifier scheme.
+
+After a successful forward update, switching back maps the **current** objects,
+values, references and pending roots through a new correspondence. Restoring
+old pointer bytes or a pre-forward scalar snapshot loses new state or exposes
+retired storage. Rebinding roots must include unchanged-layout holders outside
+the named component, and the relevant quiescent update set must include their
+users. This does not expand any function's field-write authority.
+
+### Bounded diagnostic and remaining execution obligation
+
+[Model](../../experiments/m2-busybox-set/switch_references.py) and
+[controls](../../experiments/m2-busybox-set/test_switch_references.py) enumerate
+5,138 states and 31,259 transitions for four logical objects: two ordinary
+objects and two distinct per-CPU instances. Nine initial reference cells
+include two global/holder aliases, a two-object cycle, a self reference,
+per-CPU field references, a parked interior wait reference and NULL. One
+additional root can arrive before preparation, during any rebase subset or
+after publication; it is delivered once. Forward and reverse layout edits
+move fields and allocate disjoint diagnostic addresses. A mutation after the
+forward commit changes retained state before the reverse edit. Every rebase
+order and abort point is included; three terminal results cover forward abort,
+backward abort and successful forward/back publication.
+
+Controls detect a stale interior offset, omitted alias, coalesced per-CPU
+identities, root-snapshot loss, incomplete rebinding and publication before
+drain/admission. Another control records changed pointer equality despite a
+preserved graph. Eleven controls pass. They assert the model's assumed
+completeness and publication premises; they do not discover kernel roots or
+establish hardware visibility, actual storage bounds, reference ownership,
+unbounded concurrency, semantic equivalence or a compiled switching closure.
+This diagnostic changes no production migration/lowering and adds no KVM
+execution or source admission. The separately joined global pilot below moves
+scoped source compiled/admitted to 55/21,462; complete subsystem/switch tests
+remain zero. The real concurrent KVM experiment still requires the
+complete subsystem, reference migration and compiled handover runtime.
+Raw: `results/m2-switch-references-20261007.tar.gz`.
+
+### Joined source-global pilot (2026-10-07)
+
+U `29770186` supplies the original `do_timer` → `calc_global_load` closure
+with its actual initialized source globals. M2 replays the source selection,
+five scalar write declarations and saved-BTF fixture types byte-for-byte.
+The saved symbol map also matches its published and producer hashes: the
+linker uses it only to establish that the source data declaration `jiffies`
+aliases the initialized `jiffies_64` definition of the same storage shape.
+No native function or object is imported at execution.
+
+The exact object passes fresh canonical four-vCPU stock admission: both source
+bodies and driver, 430 analyzed instructions, unchanged 1,000,000 limit,
+states 2/28/28. Recorded separate native-source/BPF KVM guests match 1,024
+returns and all eight observation words, zero differences. Both source exports
+run in each case; each call order has 512 cases. Independent report checks
+confirm the clock increment and unchanged active counter on every case.
+The linked source globals belong to one isolated fixture instance; no shared
+timer, interrupt/scheduler context, SMP ordering or live-object relocation
+is proven. In particular, the build-time alias witness is not an inventory
+of runtime pointer holders. It supplies neither `R` nor the reference
+correspondence required above.
+
+Only this source pilot changes the headline: 53→55 (+2); recorded source total
+28 selections/52,032 paired cases. The eleven new reference controls and
+208 total host accounting/model tests pass; complete subsystem/switch counts
+remain zero. [U scope](../../experiments/u-imports/GLOBAL-LOAD-CLOSURES.md).
+Raw: `results/m2-global-load-source-20261007.tar.gz`,
+`results/m2-global-load-canonical-20261007.tar.gz`,
+`results/m2-switch-references-round-20261007.tar.gz`.

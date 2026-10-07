@@ -55,6 +55,11 @@ Python scripts orchestrate and report:
   and partial rebinding, failure in either direction, wait progress and queued
   callback identities. Its counterexample controls distinguish state/binding
   rollback from erasing external events. No KVM switching proof follows.
+- `switch_references.py` is a finite host model of relocated object graphs,
+  interior selectors, cycles, aliases, per-CPU instances and arriving roots.
+  It assumes complete reference discovery and quiescence. Counterexamples
+  distinguish graph preservation from preserving observable pointer equality;
+  no product pointer representation or KVM switching proof follows.
 - `idiom-census.py` runs the read-only census or reuses the recorded census;
   it joins `closure-outcomes.json` and preserves historical failures as history.
 - `milestone.py` measures source entry/callback envelopes and joins admissions.
