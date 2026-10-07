@@ -1786,6 +1786,7 @@ source bodies, 7,467 canonical analyzed instructions/four JIT subprograms and
 43/21,462 (+0 cleanup). Complete-subsystem and switching admissions stay zero;
 all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup paths
 remain untouched under the shared-checkout rule; their removal is not claimed.
+
 ## Remaining planner and native-entry cohort recipes — 2026-10-07
 
 Inventory before removal:
@@ -1804,3 +1805,29 @@ idiom analyses and KOperations. `apply-lowerings.py` changes report labels in a
 TSV, not code; `call_abi_pack_trial.py` orchestrates the C++ LLVM pass without
 editing its IR. Neither replaces a removed producer. The fourteen previously
 inventoried foreign dirty cleanup regions remain untouched.
+
+Delivery: all five clean recipes deleted after inventory `771bb058` was pushed.
+The two planner summaries explicitly mark their old execution records as
+history. No replacement producer, frozen loader or native route is introduced.
+The current C++ LLVM MC lifter builds on LLVM18.1.3; its 47 lifted opcode
+fixtures have no unmapped forms and match the native host fixtures. ELF/program
+set and closure-entrypoint host checks, the 100,000-call runtime reference
+model and 170 current M2 host tests pass. Host BPF load permission failures
+remain diagnostics, not admissions. No executable references to the five
+deleted recipes remain; removed Python product producers remain absent (0/82).
+
+Raw: `results/u-planner-cohort-removal-20261007.tar.gz`, nine byte-verified
+files/3,009 bytes, SHA-256
+`9d5d285fcb524c979705c57b7d30e5b2c4d5b59e3939a879fe34345432a82599`.
+Temporary lifter build outputs were removed by its host harness, and expanded
+logs removed after archive verification. No kernel change or new KVM run.
+Kernel stays clean at `e5604910b`; U remains 26 compiled/26 admitted/26 running
+(+0 cleanup). Latest actual U evidence is the three file-mode source closures,
+1,024 identical paired four-vCPU KVM cases, 7,467 canonical analyzed
+instructions and four JIT subprograms:
+[result](../../experiments/u-imports/FILE-MODE-CLOSURES.md),
+`results/u-file-mode-closures-20261007.tar.gz`. M2 committed headline remains
+43/21,462 (+0 cleanup); complete-subsystem and switching admissions stay zero,
+and all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup
+regions remain pending under the shared-checkout rule; their removal is not
+claimed.

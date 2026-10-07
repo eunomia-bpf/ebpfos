@@ -5,9 +5,9 @@
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
-- Latest cleanup deletes seven BPF object-rewrite/frozen-loader guest
-  recipes; current C++ compiler/copy passes and oracle fixtures stay.
-  Raw: `results/u-postcodegen-route-removal-20261007.tar.gz`; producers 0/82.
+- Latest cleanup deletes five frozen-loader/Python IR-edit/native-entry
+  cohort recipes; current C++ lifter/copy passes and oracle fixtures stay.
+  Raw: `results/u-planner-cohort-removal-20261007.tar.gz`; producers 0/82.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
@@ -26,8 +26,8 @@
   actual admitted BTF retains all source bodies. 68 host contract controls pass.
 - Separate four-vCPU execution bed `e5604910b` differs explicitly from
   canonical `2d3e88d9f`; source uses saved raw BTF. No kernel change.
-- LLVM18 copy host diagnostic: 4,352 cases pass; ELF/entrypoint, runtime
-  model and 170 M2 host tests pass. Cleanup gain: 0; logs/builds pruned.
+- Current C++ MC lifter builds; opcode host differential fixtures match.
+  ELF/entrypoint, runtime and 170 M2 host tests pass. Cleanup gain: 0.
 - Distinct U source pilots: compiled/admitted/running 23→26 (+3 each).
   [Result](FILE-MODE-CLOSURES.md); exact read-only fixture layouts from C++.
 - Raw: `results/u-file-mode-closures-20261007.tar.gz`; large artifacts in

@@ -1,5 +1,10 @@
 # Bounded dynamic memcpy lowering (2026-10-02)
 
+Historical result: its Python IR-editing guest recipe was removed in the
+[end-state cleanup](../../../docs/history/2026-10-06-transitional-removal.md).
+The current C++ LLVM copy lowering and source fixtures remain; the results
+below are not current closure-complete admissions.
+
 The saved whole-LTO `mpi_read_buffer` closure stopped at LLVM 18.1.3 BPF
 codegen: its source-derived `llvm.memcpy` has a dynamic length. LLVM
 ScalarEvolution gives that length the unsigned range `[1,17)`, so the
