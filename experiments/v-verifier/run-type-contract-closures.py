@@ -73,6 +73,21 @@ def main():
     command('native-disassembly', ['llvm-objdump-18', '-dr', out / 'native-closure.o'])
     command('native-external-symbols', ['llvm-nm-18', '--undefined-only', out / 'native-closure.o'])
     command('native-sections', ['llvm-readelf-18', '-S', out / 'native-closure.o'])
+    # Intrinsic lowering can introduce a native memset libcall that is not a
+    # source assembly dependency. Emit a second diagnostic with the product
+    # scalar memory-loop lowering, preserving all original assembly/fixups.
+    if args.fixture == 'user-memory':
+        command('build-memory-loops', ['clang++-18', '-O2', '-shared', '-fPIC',
+            *flags('--cxxflags'), '-std=c++17', ROOT / 'tools/componentizer/idioms/memory_loops.cpp',
+            *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes', 'analysis', 'transformutils'),
+            '-Wl,-z,defs', '-o', build / 'memory_loops.so'])
+        command('lower-intrinsic-loops', ['opt-18', '-load-pass-plugin', build / 'memory_loops.so',
+            '-passes=ebpfos-memory-loops,verify', out / 'closure.bc', '-o', out / 'intrinsic-loops.bc'])
+        command('native-loops-codegen', ['llc-18', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj',
+            out / 'intrinsic-loops.bc', '-o', out / 'native-loops.o'])
+        command('native-loops-external-symbols', ['llvm-nm-18', '--undefined-only', out / 'native-loops.o'])
+        command('native-loops-disassembly', ['llvm-objdump-18', '-dr', out / 'native-loops.o'])
+        shutil.copy2(ROOT / 'tools/componentizer/idioms/memory_loops.cpp', out / 'memory_loops.cpp')
     command('compiler', ['clang-18', '--version'])
     command('source-revision', ['git', 'rev-parse', 'HEAD'])
     for source in (Path(__file__), HERE / 'closure_tool.cpp', HERE / 'closure_asm_pass.cpp',
@@ -81,9 +96,12 @@ def main():
         shutil.copy2(source, out / source.name)
     missing = [line.split()[-1] for line in (out / 'native-external-symbols.log').read_text().splitlines()
                if line.split()]
+    after_loops = ([line.split()[-1] for line in (out / 'native-loops-external-symbols.log').read_text().splitlines()
+                    if line.split()] if args.fixture == 'user-memory' else missing)
     (out / 'summary.json').write_text(json.dumps({
         'roots': roots, 'llvm_selection_completed': True, 'mc_lowering_completed': lowered == 0,
-        'external_machine_symbols': missing, 'complete_machine_closure_established': False,
+        'external_machine_symbols': missing, 'external_symbols_after_intrinsic_loops': after_loops,
+        'complete_machine_closure_established': False,
         'stock_admission_attempted': False, 'kvm_execution_attempted': False,
         'new_admitted_functions': 0, 'paired_cases': 0,
         'failed_stage': 'mc_lowering' if lowered else 'requires_complete_machine_closure_and_driver',

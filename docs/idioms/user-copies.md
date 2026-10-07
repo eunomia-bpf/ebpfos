@@ -84,3 +84,11 @@ still stop MC lowering. The original assembly, including fault/alternative
 sections and the `_copy_from_user` alternative's `rep_movs_alternative`
 call, is retained in the audit; these are not
 complete machine-code closures and have no new stock admission or KVM result.
+
+The [smaller source compilation attempt](../../experiments/v-verifier/TYPE-CLOSURE-USER-MEMORY.md)
+reports all twelve unsupported sites of `_copy_from_user` and
+`check_zeroed_user`. Original native emission confirms the runtime limit,
+alternative/fault sections and `rep_movs_alternative` relocation. The existing
+generic dynamic-memset loop removes the generated zero-fill libcall while
+retaining all source assembly and constraints. User/fault contracts still
+stop BPF lowering; no stock admission or KVM result is claimed.
