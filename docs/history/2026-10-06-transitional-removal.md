@@ -1992,3 +1992,40 @@ performance fixtures and reports are diagnostics, not live native/eBPF
 coexistence. The manual kfifo descriptor/map-state model is not an end-state
 ownership, shared-data or switching proof. Prior performance evidence stays
 in Git history and the archived raw results; no retired recipe is replayed.
+
+
+Delivery: inventory `0cba2c9d` was pushed before the authorized edits were
+discarded. Twelve tracked launch recipes and the untracked S environment
+bootstrap are deleted; four generated-binding regions in the variable-element
+probe are removed. S's README now describes only retained compiled-call,
+ABI/layout, timing and reference-model diagnostics. The kfifo README records
+the remaining independent manual fixture's limits. The stopped runner's
+uncommitted edits were discarded; its tracked explicit-loader fixture stays.
+There is no remaining foreign-edit constraint on this inventoried removal.
+Other lanes' uncommitted paths remain untouched.
+
+LLVM18.1.3 compiles all six manual variable-element fixture modes; each bitcode
+is byte-identical to its pre-removal HEAD counterpart. The explicit-loader
+runner compiles against the current headers. Current C++ compiled linking
+rebuilds and passes direct, transitive and multiple-import/ambiguity controls.
+ELF/program-set and closure-entrypoint host checks, the 100,000-call runtime
+reference model, seven timing-parser tests, the boundary report control and
+181 current M2 host tests pass. Host BPF permission failures remain diagnostics,
+not admissions. The deleted Python producers remain absent (0/82).
+
+Raw: `results/u-final-route-removal-20261007.tar.gz`, 17 byte-verified files,
+9,332 payload bytes, SHA-256
+`b65ea311af29f80dc83eb8f2a7d91cdf20db271f678900a0c56d4fd3573e3de1`.
+No kernel change or extra guest is needed for deletion. Kernel remains clean
+at `e5604910b`; retained L1, lifter, idiom and compiled runtime/linking parts
+are unchanged. U compiled/admitted/running remain 31/31/31 (+0 cleanup).
+Latest actual execution remains the RTC three-body closure with 1,024
+identical paired four-vCPU cases and fresh canonical stock admission; its
+object/final bitcode/type declaration hashes still match `1fb61c9c`.
+[Result](../../experiments/u-imports/RTC-WRITE-CLOSURES.md).
+M2 joined that evidence and V's explicit-instance capacity query in
+`eabb6872`, moving 46→50/21,462 (+4 from those pilots, zero from this cleanup).
+Complete-subsystem/switching admissions remain zero and all-eBPF boot remains
+untested. Next U work is the complete compiled producer/caller protocol for
+locking, allocation/ownership, reference counts and field writes, without
+native acquire services or argument-access helpers.

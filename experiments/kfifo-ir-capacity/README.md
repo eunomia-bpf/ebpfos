@@ -33,6 +33,9 @@ clang -target bpf -O2 -emit-llvm -c \
 
 The bounded fixture reports 32 bytes and two-byte elements. Unbounded input,
 a wrong offset and a missing initializer are refused. Generated bind/commit
-branches and the clean generator-dependent recipes have been removed; the
-foreign-edited variable-element launcher and probe remain a shared-checkout
-constraint recorded in the [inventory](../../docs/history/2026-10-06-transitional-removal.md).
+branches and every generator-dependent recipe have been removed, including
+the stopped lane's variable-element KVM recipe. The independent manual
+variable-element probe and explicit-loader driver remain diagnostic fixtures;
+they provide no native route or generated binding. Their map-state descriptor
+model is not an end-state shared-object ownership or switching proof.
+See the [inventory](../../docs/history/2026-10-06-transitional-removal.md).

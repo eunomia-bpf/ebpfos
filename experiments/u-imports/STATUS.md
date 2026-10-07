@@ -5,9 +5,9 @@
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
-- Latest cleanup removes assembly-to-native-effect fallback; current
+- Final stopped-lane route recipes and generated kfifo bindings removed;
   C++ linking, lifter/idiom passes and separate oracle fixtures stay.
-  Raw: `results/u-asm-effect-removal-20261007.tar.gz`; producers 0/82.
+  Raw: `results/u-final-route-removal-20261007.tar.gz`; producers 0/82.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
@@ -27,14 +27,14 @@
 - Separate four-vCPU execution bed `e5604910b` differs explicitly from
   canonical `2d3e88d9f`; source uses saved raw BTF. No kernel change.
 - Round-trip/validation controls pass; no undefined object symbols.
-  ELF/entrypoint, runtime and 179 M2 host tests pass. Cleanup gain: 0.
+  ELF/entrypoint, runtime and 181 M2 host tests pass. Cleanup gain: 0.
 - Distinct U source pilots: compiled/admitted/running 28→31 (+3 each).
   [Result](RTC-WRITE-CLOSURES.md); exact layouts and table from source.
 - Raw: `results/u-rtc-write-closures-20261007.tar.gz`; large artifacts in
   `.build/u-rtc-write-closures/`. No kernel change or broad rollout.
 - Private caller contexts only; shared authority, ownership transfer, SMP
-  synchronization and boot remain unproven. M2: 46/21,462 configured
-  functions; three RTC bodies await its join. Subsystem/switching: 0.
+  synchronization and boot remain unproven. M2: 50/21,462 configured
+  functions, including the RTC join. Subsystem/switching: 0.
 - Next: ownership/locking producers and complete compiled caller protocols.
-  Cleanup constraint: 12 dirty performance recipes and two dirty generated-
-  route consumers preserved; associated foreign runner also untouched.
+  Coordinator authorized discarding stopped S/kfifo edits; the recorded
+  cleanup constraint is resolved. Other lanes' edits stay untouched.
