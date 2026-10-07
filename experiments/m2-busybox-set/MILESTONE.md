@@ -25,13 +25,13 @@ This supplement joins typed static-call target bindings and the two lifted popul
 
 | Candidate | Known direct source functions | Compiler callback source envelope | Scoped admitted members | Unavailable bodies / unresolved source callers / unresolved bindings |
 | --- | ---: | ---: | ---: | --- |
-| pipes | 1392 | 3062 | 18 | 128 / 423 / 134 |
-| ramfs file operations | 1331 | 2682 | 16 | 133 / 385 / 139 |
-| tmpfs file operations | 1303 | 2632 | 17 | 127 / 372 / 133 |
-| tty line discipline + console write | 1629 | 3203 | 16 | 127 / 482 / 133 |
-| ramfs construction + lifecycle | 1606 | 3145 | 16 | 135 / 443 / 141 |
-| tmpfs construction + lifecycle | 1764 | 3187 | 17 | 129 / 439 / 135 |
-| tty + console construction + lifecycle | 3004 | 4169 | 16 | 128 / 672 / 134 |
+| pipes | 2000 | 3970 | 18 | 265 / 576 / 134 |
+| ramfs file operations | 1939 | 3590 | 16 | 270 / 538 / 139 |
+| tmpfs file operations | 1911 | 3540 | 17 | 264 / 525 / 133 |
+| tty line discipline + console write | 2237 | 4111 | 16 | 264 / 635 / 133 |
+| ramfs construction + lifecycle | 2210 | 4053 | 16 | 272 / 596 / 141 |
+| tmpfs construction + lifecycle | 2368 | 4095 | 17 | 266 / 592 / 135 |
+| tty + console construction + lifecycle | 3600 | 5055 | 16 | 264 / 821 / 134 |
 
 The compiler envelope is a separate graph: original known-target/MC site inventories cannot be applied as if those call sites were unchanged after lowering. They remain obligations in the original-IR tables below. The original MC construction/lifecycle ranking recommends pipes, with exact complete closure unresolved. Full compiler-envelope sets and idiom/shared-core lists are in compiled-milestone.json. These counts are structural obligations, not verifier outcomes.
 
@@ -319,4 +319,4 @@ The supplementary [file-assembly frontier](FILE-ASSEMBLY.md) attributes unavaila
 
 Counts use the supplementary MC dependency envelopes. Categories partition unavailable names, not all blocking functions. A matching assembled object is still uncompiled/unadmitted in these candidate contexts. None of these measurements removes a structural barrier or establishes a complete closure.
 
-Raw: `results/m2-assembly-bindings-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
+Raw: `results/m2-static-field-correction-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.

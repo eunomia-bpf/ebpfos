@@ -42,6 +42,18 @@ class GraphJoin(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'changed an original body'):
             combine(self.original,self.bound,self.lifted,rows)
 
+    def test_candidate_target_missing_body_survives_open_binding_join(self):
+        # Typed source fields restored missing dependencies in 4,945 real
+        # roots. An unresolved binding cannot hide its known candidate edges.
+        bound=copy.deepcopy(self.bound)
+        bound['call_graph'][-1]['callees'].append('missing_target')
+        bound['call_graph'].append(node('missing_target',declaration=True))
+        result=combine(self.original,bound,self.lifted,self.emitted)
+        graph={r['function']:r for r in result['call_graph']}
+        self.assertIn('missing_target',graph['binding']['callees'])
+        barriers=configured_barriers(graph,result['image_functions'],set())
+        self.assertEqual(barriers['caller'],'closure_reaches_unavailable_body')
+
     def test_missing_lifted_idiom_row_refused(self):
         lifted=copy.deepcopy(self.lifted);lifted['functions']=[]
         with self.assertRaisesRegex(ValueError,'selected idiom census'):
