@@ -747,6 +747,15 @@ unused pages and overwrites unused functions; partial-page edits incur
 copy-on-write costs. Dynamically computed library names require training
 ([USENIX Security 2018, §§3.2, 5](https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-quach.pdf)).
 Dependency-aware function loading itself therefore also has a compiler precedent.
+BlankIt predicts library functions needed at each application call site, loads
+them on demand and unloads them on return
+([PLDI 2020, author abstract](https://compilerlab.cc.gatech.edu/publications/)).
+K-Polarizer adds needed functions to shared-library page-cache contents on demand
+from offline-reconstructed libraries, sharing code between processes while
+limiting each process's visible code
+([ICSE 2026, conference abstract](https://conf.researchr.org/details/icse-2026/icse-2026-research-track/110/One-Size-Does-Fit-All-Kernel-Assisted-Fine-Grained-Debloating-and-Layout-Randomizati)).
+Demand loading with cross-process code sharing therefore also has a precedent;
+these systems target library code, not admitted Linux implementation closures.
 MultiK already supported function/basic-block kernel
 reduction. Its Apache example removed **93.68% of code and 19 of 23 evaluated
 known vulnerabilities** ([2019 preprint, abstract and §4](https://arxiv.org/pdf/1903.06889)).
@@ -791,8 +800,11 @@ reachable code are different properties. If another tenant's code remains
 globally callable, per-application attack-surface reduction is unproven.
 Every published entry still requires its complete admitted call closure,
 including cold callees. A missing profiling observation cannot justify evicting
-a reachable callee. Prepare dependencies before enabling a new entry/path;
-retirement must remove or rebind all callers and asynchronous references before
+a reachable callee. Prepare dependencies before enabling a new entry/path.
+The feasible first claim is loading a new entry/variant with its entire closure
+before publication. Paging arbitrary callees out of an admitted program requires
+an additional mechanism; entry replacement does not establish it.
+Retirement must remove or rebind all callers and asynchronous references before
 freeing code. Interrupt-context paths must retain their required admitted
 closures rather than depend on a loader that may sleep.
 Keep boot/hardware and shared-service requirements separate from application
@@ -808,6 +820,13 @@ running all **106** coreutils concurrently incurred **49 ms per process**
 ([USENIX Security 2018, §§6.2.4–6.3, Table 8](https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-quach.pdf)).
 These are userspace code-exposure/startup results, not released physical memory
 or an eBPFOS loading-cost estimate.
+BlankIt's author abstract reports averages of **97.2% less exposed library code**,
+**97.9% fewer ROP gadgets** and **18% runtime overhead** across SPEC CPU 2006
+([PLDI 2020, author abstract](https://compilerlab.cc.gatech.edu/publications/)).
+K-Polarizer's conference abstract reports **76.1% gadget reduction on musl-libc**
+([ICSE 2026, conference abstract](https://conf.researchr.org/details/icse-2026/icse-2026-research-track/110/One-Size-Does-Fit-All-Kernel-Assisted-Fine-Grained-Debloating-and-Layout-Randomizati)).
+Gadget/code-exposure counts do not establish freed pages or memory-safety proofs;
+neither abstract supplies an eBPFOS benefit estimate.
 KASR reported **64% attack-surface reduction** and average overheads of **0.23%
 for SPECint and 0.90% for httperf** against its Xen baseline; respective maxima
 were **1.47% and 1.94%**, so “under 1%” is not a worst-case bound
@@ -861,6 +880,10 @@ allocation fragmentation separately; removing an entry or execute permission
 alone does not demonstrate freed storage.
 Exercise a cold legitimate dependency without retiring another
 tenant's still-referenced closure.
+Request a new entry not observed during training, delay/fail preparation, and
+check that existing pipes keep working while the unpublished entry cannot run.
+Retry only after its whole closure is admitted and linked; then exercise it and
+repeat load/removal with another application retaining shared callees.
 Report both functions exercised by the workload and functions retained to close
 its possible calls. Their difference measures the cost of conservative loading;
 it is not evidence of removable code.
@@ -1563,7 +1586,7 @@ closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
 kernel; native Linux runs separately as the oracle.
 
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`e9f56ea6`, reports **50/21,462 configured-image functions closure-complete** in
+`995c0717`, reports **50/21,462 configured-image functions closure-complete** in
 checked private caller contexts, **zero complete subsystem admissions and no KVM
 switching result**. The two time-output functions cover private bounded
 inputs/outputs, not shared clock state or general write authority. The prior
@@ -1576,6 +1599,10 @@ bodies. M2 reports fresh stock admission and **2,048 paired query/state cases pl
 whole-instance reads and a constructor/consumer relation; shared per-CPU/RTC
 state, current-CPU selection, general write authority and type-epoch publication
 remain unproven. They do not establish admission in the pipe callers.
+The [corrected pointer-slot recheck](../idioms/component-switching.md#corrected-pointer-slot-rule-replay-2026-10-07)
+(`995c0717`) reproduces the capacity pilot's previously executed object
+byte-for-byte and reports fresh stock admission. It adds no fresh paired
+execution, source closure or switching result.
 The census uses saved matching BTF/IR and a recorded ELF denominator after the
 persistent `vmlinux` changed; it is not a fresh matching-image census.
 The host-only bounded switching model (`9fb7ac8b`) assumes quiescence, typed
