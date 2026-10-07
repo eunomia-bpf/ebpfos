@@ -75,6 +75,10 @@ KernInst's demonstrated online kernel optimization
 re-optimization's novelty score; admission/retirement is the remaining distinction.
 Tenant layout divergence and general recovery need mechanisms outside the current
 switching contract, which lowers their feasibility.
+Akeso's Linux-core request rollback also lowers recovery's novelty to 3;
+static admission and component retirement supply a different contract, not the
+first fine-grained recovery of an existing monolithic kernel
+([ASPLOS 2009](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
 vKernel's demonstrated per-container private code/data and instance replacement
 also lower tenant versions' novelty to 2
 ([IEEE Transactions on Computers 73(7), 2024, §III-C](https://www.researchgate.net/publication/379678807_vKernel_Enhancing_Container_Isolation_via_Private_Code_and_Data)).
@@ -91,8 +95,8 @@ also lower tenant versions' novelty to 2
 | 8 | Profile-guided re-optimization while running | 1 | 4 | 4 | KernInst precedent; compile/admit cost versus phase duration |
 | 9 | Compatible subsystem versions per tenant | 2 | 2 | 4 | vKernel/DynAMOS precedents; shared types and object transfer |
 | 10 | Live kernel data-layout diversification (added) | 2 | 2 | 4 | Generic relayout, fixed ABIs, and a residual threat model |
-| 11 | Function-granular containment and component micro-reboot | 4 | 1 | 4 | Recovery semantics extend beyond static memory safety |
-| 12 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
+| 11 | Architecture-portable kernel components | 2 | 2 | 4 | Layout, memory model, hardware and KOperations |
+| 12 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | Akeso precedent; recovery extends beyond admission/retirement |
 
 ## 1. Stateful subsystem upgrade across Linux versions
 
@@ -1277,6 +1281,15 @@ and restarted failed drivers. Its prototype did not restore driver state or
 sessions ([OSDI 2006, §§2–4](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
 Fine-grained language-based Linux containment and compensation-based recovery
 are therefore also precedents.
+Akeso retrofitted request-level recovery into Linux using compiler-inserted
+state logging and cross-thread dependency tracking, with **132 changed/added
+source lines** in its port. Rollback includes dependent requests; it is not
+restricted to driver or extension code. Fault detection is supplied separately,
+and device/user-space consistency remain limitations
+([ASPLOS 2009, §§3, 5–7](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
+Recovery of existing Linux core code therefore has a direct precedent; the
+proposed distinction needs both static admission and safe implementation
+retirement, plus an actual state-recovery mechanism.
 LXFI enforced API integrity, but its checked policy violations panicked the
 kernel ([SOSP 2011, §3](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
 That is an integrity-enforcement precedent, not a micro-reboot result.
@@ -1315,6 +1328,9 @@ the failed function or named component alone. The recovery path must remain
 usable outside that set; waiting for a failed call to quiesce is not a recovery
 mechanism if the call cannot finish. An effect ledger cleans recorded resources,
 but does not make Linux's shared state a crash-only state store.
+Recovering a request after another thread consumed its writes requires a defined
+dependency/commit protocol. Registration inverses alone do not provide one;
+request undo logging would be an additional mechanism with its own measured cost.
 State the remaining trusted KOperation contracts. A bounded step's termination
 does not bound total CPU time or the lifetime of a lock/RCU section carried across
 re-entries. Require a context-correct scheduling/quiescence argument for those
@@ -1348,6 +1364,14 @@ kernel CPU utilization increases were **4–23%**, without noticeable end-to-end
 performance degradation ([OSDI 2006, abstract; §5, Tables 3–6](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
 Its injection occurred before instrumentation, so these results do not establish
 protection against arbitrary post-admission machine-code corruption.
+Akeso reported **over 97.2% survival of injected faults in logged execution**, averaging
+**35.4 faults before failure over five boot/login/Postmark runs**. Injection
+excluded unlogged regions; no cross-thread rollback was observed. Its Linux
+2.4.22 KVM benchmark runtime ratios versus SVA without recovery were **1.08×
+bzip2, 1.26× gcc, and 5.6× Postmark**, not ratios versus native Linux. Recovery
+latency was not reported
+([ASPLOS 2009, §6, Table 4](https://llvm.org/pubs/2009-03-ASPLOS-Recovery.pdf)).
+These are recovery costs and conditional fault results, not eBPFOS predictions.
 
 **Demonstration.** First show unsafe function variants rejected before execution.
 Then test allocation failure and an explicit recoverable service error while
@@ -1362,7 +1386,10 @@ injection separately; keep stock admission and fixed write authority. Measure
 lost/duplicated bytes, failed client operations, and recovery time while the
 unaffected pipe continues serving requests.
 Include a second consumer of the affected shared state and report the full
-dependent recovery set. Removing dependents or discarding buffered data must
+dependent recovery set, including a fault after that consumer has acted on a
+permitted write. If state recovery cannot restore the invariant, report that
+unsupported failure class rather than count successful code retirement as
+recovery. Removing dependents or discarding buffered data must
 count as interrupted service/lost state, even if the kernel continues running.
 For any admitted closure using resumable loops, also run a long legitimate
 operation across many steps while another pipe makes progress and an update is
