@@ -6,6 +6,7 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -23,7 +24,7 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
-    parser.add_argument('--pilot', choices=('fields','buffers'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','counters'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -31,16 +32,21 @@ def main():
     build.mkdir(parents=True, exist_ok=True)
     commands = []
     buffers = args.pilot == 'buffers'
+    counters = args.pilot == 'counters'
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
+    if counters:
+        functions=('__file_ref_put','__file_ref_put_badval')
+        types=('file_ref_t',)
+        driver=HERE/'reference_closure_driver.c'
 
-    def command(label, argv):
+    def command(label, argv, **kwargs):
         argv = list(map(str, argv))
         commands.append({'label': label, 'argv': argv})
         (run / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         with (run / (label + '.log')).open('w') as log:
-            subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+            subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True, **kwargs)
 
     def flags(*args):
         return subprocess.check_output(['llvm-config-18', *args], text=True).split()
@@ -53,7 +59,24 @@ def main():
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'write-contract'])
     command('extract', ['llvm-extract-18', '--recursive',
         *['--func='+function for function in functions], source / 'linked-ir.bc', '-o', build / 'source.bc'])
-    command('write-contract', [build / 'write-contract', '--input', build / 'source.bc',
+    contract_input=build/'source.bc'
+    oracle_input=build/'closure.bc'
+    if counters:
+        plugin_flags=flags('--cxxflags','--ldflags','--system-libs','--libs','core','passes','mc','mcparser')
+        for name,path in (('sections','sections/pass.cpp'),('x86','plan/x86_ir_pass.cpp')):
+            command('build-'+name,['clang++-18','-O2','-fPIC','-shared',
+                ROOT/'tools/componentizer'/path,*plugin_flags,'-Wl,-z,defs','-o',build/(name+'.so')])
+        command('sections',['opt-18','-load-pass-plugin='+str(build/'sections.so'),
+            '-passes=u-section-conventions,verify',build/'source.bc','-o',build/'sections.bc'])
+        (build/'opcodes.tsv').write_text('')
+        command('lift',['opt-18','-load-pass-plugin='+str(build/'x86.so'),
+            '-passes=p-x86-lower,verify',build/'sections.bc','-o',build/'lifted.bc'],
+            env=dict(os.environ,P_X86_TABLE=str(build/'opcodes.tsv')))
+        contract_input=build/'lifted.bc'
+        oracle_input=build/'oracle.bc'
+        command('oracle-abi',[build/'write-contract','--oracle-abi','--input',build/'source.bc',
+            '--out',oracle_input,'--report',run/'oracle-abi.tsv'])
+    command('write-contract', [build / 'write-contract', '--input', contract_input,
         '--out', build / 'closure.bc', '--report', run / 'writes.tsv', '--btf',
         source / 'vmlinux', '--header', build / 'types.h',
         *[item for name in types for item in ('--type',name)]])
@@ -66,6 +89,10 @@ def main():
         assert len(byte_writes)==1 and all(byte_writes[0][key]==value for key,value in
             {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
         assert len([r for r in writes if r['type']=='stack'])==2
+    elif counters:
+        assert {(r['function'],r['field'],r['bytes'],r['atomic']) for r in writes}=={
+            ('__file_ref_put','refcnt.counter','8','1'),
+            ('__file_ref_put_badval','refcnt.counter','8','0')}
     else:
         assert {(r['function'], r['field'], r['bytes']) for r in writes} == {
             ('bprm_stack_limits', 'argmin', '8'), ('vm_stat_account', 'total_vm', '8'),
@@ -94,7 +121,7 @@ def main():
     command('disassembly', ['llvm-objdump-18', '-dr', build / 'closure.o'])
     command('native-driver', ['clang-18', '-O2', '-g', '-fshort-wchar', '-DNATIVE_ORACLE',
         '-I', build, '-c', driver, '-o', build / 'oracle-driver.o'])
-    command('native-source', ['clang-18', '-O2', '-c', build / 'closure.bc',
+    command('native-source', ['clang-18', '-O2', '-c', oracle_input,
         '-o', build / 'oracle-closure.o'])
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
@@ -114,6 +141,10 @@ def main():
                  driver, HERE / 'write_closure_runner.c', Path(__file__)):
         with path.open('rb') as stream:
             identities[str(path)] = hashlib.file_digest(stream, 'sha256').hexdigest()
+    if counters:
+        for relative in ('plan/x86_ir_pass.cpp','plan/asm_lifter.h','sections/pass.cpp'):
+            path=ROOT/'tools/componentizer'/relative
+            identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     (run / 'identities.json').write_text(json.dumps(identities, indent=2) + '\n')
 
     def guest(mode):
@@ -184,12 +215,13 @@ while true; do /bin/busybox sleep 60; done
     native = guest('native')
     bpf = guest('bpf')
     if len(native) != 1024 or bpf != native:
-        raise RuntimeError('field-write closure differential mismatch or missing cases')
+        raise RuntimeError('source closure differential mismatch or missing cases')
     summary = {'functions': list(functions), 'pilot': args.pilot, 'compiled': 2,
         'admitted': 2, 'running': 2, 'cases': 1024, 'differences': 0,
         'external_source_implementations': 0, 'source_scalar_fields': len([r for r in writes if r['type'] not in ('bytes','stack')]),
         'source_write_operations': len(writes),
-        'scope': 'private source-layout fixtures in caller context; shared-object authority unproven'}
+        'scope': ('private counter protocol only; ownership/destruction/concurrency unproven' if counters else
+            'private source-layout fixtures in caller context; shared-object authority unproven')}
     (run / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary), flush=True)
     shutil.rmtree(build / 'rootfs')

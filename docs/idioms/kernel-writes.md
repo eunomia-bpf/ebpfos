@@ -27,8 +27,12 @@ BTF. It records argument, enclosing type, member, byte offset and width in
 `ebpfos.source.write.fields` and a build report. Layouts come from each
 function's exact BTF prototype, not a first matching record name. It refuses
 ambiguous function names or conflicting accessed layouts, partial/cross-field/
-unproved dynamic stores, pointer publication and atomics;
-those need their own designs. The report is a source contract, **not** a
+unproved dynamic stores and pointer publication. Naturally aligned 32/64-bit
+integer atomic stores, RMWs and compare-and-exchanges retain their original
+IR memory orders and conditional results and record the same exact scalar
+field footprint. Narrow/unaligned atomics and directly pointer-derived atomic
+values are refused. Atomic writes create no owned references or synchronization
+guards. The report is a source contract, **not** a
 stock-verifier permission grant or an implemented shared-object authority table.
 
 Array elements retain their BTF member and index. For byte-buffer arguments,
@@ -41,7 +45,8 @@ analysis facts, not additional permission for the caller's pointer.
 Fixed-size local memcpy/memset operations must fit their actual LLVM alloca.
 They remain intrinsics until ordinary backend lowering. Empty assembly keeps
 its LLVM operands and memory clobbers; nonempty unlifted instructions and
-other effectful intrinsics remain explicit failures. The source scrub and
+other effectful intrinsics remain explicit failures; original LLVM assumptions
+are retained without granting write authority. The source scrub and
 compiler barrier in the buffer pilot are retained.
 
 The existing component subprogram pass makes LLVM linkage and emitted BTF
@@ -49,6 +54,9 @@ linkage agree, so caller-context verification actually occurs. Its private
 placement preserves the source prototype and body; the pilot does not use
 IPO argument specialization into globals. Complete closure auditing rejects
 external implementations, unresolved indirect calls and unlifted assembly.
+Anonymous source records use the typedef from the exact BTF prototype;
+the fixture header does not guess an unrelated record layout. The oracle-only
+ABI preparation retains the original assembly and emits no write contracts.
 
 The compiled owner supplies construction and lifetime. The compiled runtime
 must bind type-compatible exports and enforce exactly each source function's

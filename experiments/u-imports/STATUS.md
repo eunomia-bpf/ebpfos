@@ -13,23 +13,25 @@
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
 | Private scalar/array/buffer writes | Written | bprm_stack_limits, vm_stat_account, chacha_permute, chacha_block_generic | 4 | 4 |
+| Private reference-counter protocol | Written; numeric subset only | __file_ref_put, __file_ref_put_badval | 2 | 2 |
 | Locking / IRQ / mutex | Draft; producer/context mapping open | None | 0 | 0 |
 | Allocation / ownership | Draft; compiled producers/slots open | None | 0 | 0 |
 | Reference counts | Draft; ownership handoff open | None | 0 | 0 |
 
-- New buffer closure: 2 compiled/2 admitted/2 running, 1,024 identical cases
-  in separate four-vCPU BPF/native KVM guests. Full source bodies/direct call;
-  scalar arrays, finite strided output, private memcpy/scrub and barrier retained.
-- Sixteen host contract cases pass, including unknown extents and overflow.
-  C++ range facts grant no authority; stock pointer/access/loop checks remain.
-- Earlier field pilot rerun: 2/2/2, 1,024 identical cases; no regression.
-- Total distinct U write pilots: compiled/admitted/running 2->4, +2 each.
-- [Design](../../docs/idioms/kernel-writes.md), [scalar result](WRITE-CLOSURES.md),
-  [buffer result](BUFFER-CLOSURES.md). Raw: `results/u-buffer-closures-20261007/`.
-  Prior raw: `results/u-field-closures-20261007/`. Images/IR stay in `.build/`.
+- New counter closure: 2 compiled/2 admitted/2 running, 1,024 identical cases
+  in separate four-vCPU BPF/native KVM guests. Original CAS, volatile recovery
+  store, barrier and direct callee retained; three actual JIT subprograms.
+- Twenty-four host contract cases pass, including atomic memory-order retention,
+  natural alignment, source typedefs, unknown extents and overflow.
+  C++ source facts grant no authority or reference ownership.
+- Total distinct U source pilots: compiled/admitted/running 4->6, +2 each.
+- [Counter design](../../docs/idioms/reference-counts.md), [result](COUNTER-CLOSURES.md).
+  Raw: `results/u-reference-closures-20261007/`; images/IR stay in `.build/`.
+- Prior: [scalar](WRITE-CLOSURES.md), [buffers](BUFFER-CLOSURES.md).
+  Raw: `results/u-field-closures-20261007/`, `results/u-buffer-closures-20261007/`.
 - Scope: private fixtures in checked caller contexts. Shared-object authority,
   ownership transfer, SMP synchronization, migration and all-eBPF boot unproven.
-- Latest M2 published headline 6/21,462 (`3be4aaeb`); two new closures supplied
-  for its next canonical join, with no broad rollout or further root gains claimed.
+- M2 owns the [canonical headline/join](../m2-busybox-set/STATUS.md); these two
+  counter closures await its pinned-image admission. No broad rollout claimed.
 - Next: shared-object authority and compiled ownership/lock producer designs;
   M2 owns switching safety. Native Linux stays a separate oracle.

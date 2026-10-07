@@ -7,14 +7,20 @@ import resource
 import tempfile
 from pathlib import Path
 
-PREFIX = 'struct record { unsigned long value, other, items[4]; };\n'
+PREFIX = 'struct record { unsigned long value, other, items[4]; unsigned int word; };\n'
 CASES = {
     'scalar': ('r->value=x;', None),
     'partial': ('*(unsigned int *)&r->value=x;', 'write is not an exact scalar BTF field'),
     'span': ('*(__int128 *)r=x;', 'write is not an exact scalar BTF field'),
     'dynamic': ('((unsigned long *)r)[x]=x;', 'write has no exact argument/extent contract'),
-    'pointer': ('*(void **)&r->value=r;', 'non-scalar or atomic store needs a separate contract'),
-    'atomic': ('__atomic_store_n(&r->value,x,__ATOMIC_RELEASE);', 'non-scalar or atomic store needs a separate contract'),
+    'pointer': ('*(void **)&r->value=r;', 'non-scalar write needs a separate contract'),
+    'atomic': ('__atomic_store_n(&r->value,x,__ATOMIC_RELEASE);', None),
+    'atomic_add': ('__atomic_fetch_add(&r->value,x,__ATOMIC_ACQ_REL);', None),
+    'atomic_exchange': ('__atomic_exchange_n(&r->value,x,__ATOMIC_SEQ_CST);', None),
+    'atomic_compare': ('__atomic_compare_exchange_n(&r->value,&x,7,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE);', None),
+    'atomic32': ('__atomic_fetch_add(&r->word,x,__ATOMIC_SEQ_CST);', None),
+    'atomic_narrow': ('__atomic_store_n((unsigned short *)&r->value,x,__ATOMIC_RELEASE);', 'atomic width needs a separate contract'),
+    'atomic_pointer': ('__atomic_exchange_n((void **)&r->value,r,__ATOMIC_SEQ_CST);', 'pointer-derived atomic value needs a separate contract'),
     'external': ('extern void outside(struct record *); outside(r);', 'closure has an external implementation'),
     'array': ('r->items[2]=x;', None),
 }
@@ -54,8 +60,18 @@ def main():
                 assert result.returncode and failure in result.stderr, (name, result)
             else:
                 assert result.returncode == 0, result.stderr
-                field = 'items[2]\t32' if name=='array' else 'value\t0'
-                assert '\t'+field+'\t8\t0\t0\t0\t1\n' in (build / 'fields.tsv').read_text()
+                field = 'items[2]\t32' if name=='array' else 'word\t48' if name=='atomic32' else 'value\t0'
+                width = 4 if name=='atomic32' else 8
+                atomic = int(name.startswith('atomic'))
+                assert '\t'+field+'\t'+str(width)+'\t0\t'+str(atomic)+'\t0\t1\n' in (build / 'fields.tsv').read_text()
+                if atomic:
+                    # Contract generation must keep the original atomic and
+                    # its memory order, rather than rewriting it as a store.
+                    before=subprocess.check_output(['llvm-dis-18',str(build/'input.bc'),'-o','-'],text=True)
+                    after=subprocess.check_output(['llvm-dis-18',str(build/'output.bc'),'-o','-'],text=True)
+                    operations=lambda text:[line.strip().split(', !dbg')[0] for line in text.splitlines()
+                        if any(word in line for word in ('store atomic','atomicrmw','cmpxchg'))]
+                    assert operations(before)==operations(after),(name,operations(before),operations(after))
             print(name, 'PASS', flush=True)
         for name,(body,failure,footprint) in BUFFER_CASES.items():
             source=build / (name+'.c')
@@ -75,6 +91,26 @@ def main():
                 row=rows[0]
                 assert tuple(int(row[key]) for key in ('offset','stride','count','bytes'))==footprint,(name,row)
             print(name,'PASS',flush=True)
+        unaligned=build/'unaligned.ll'
+        unaligned.write_text('define void @write(ptr %r,i64 %x) {\n'
+            'store atomic i64 %x, ptr %r release, align 1\nret void\n}\n')
+        result=subprocess.run([str(args.tool.resolve()),'--input',str(unaligned),
+            '--out',str(build/'output.bc'),'--report',str(build/'fields.tsv'),
+            '--btf',str(build/'reference.o')],capture_output=True,text=True)
+        assert result.returncode and 'atomic write lacks natural alignment' in result.stderr
+        print('atomic_alignment PASS',flush=True)
+        oracle=build/'oracle.c'
+        oracle.write_text(PREFIX+'void write(struct record *r,unsigned long x){'
+            'asm volatile("pause":::"memory"); r->value=x;}\n')
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',str(oracle),
+            '-o',str(build/'input.bc')],check=True)
+        result=subprocess.run([str(args.tool.resolve()),'--oracle-abi','--input',str(build/'input.bc'),
+            '--out',str(build/'output.bc'),'--report',str(build/'fields.tsv')],capture_output=True,text=True)
+        assert result.returncode==0,result.stderr
+        output=subprocess.check_output(['llvm-dis-18',str(build/'output.bc'),'-o','-'],text=True)
+        assert 'asm sideeffect "pause"' in output and 'store i64' in output
+        assert len((build/'fields.tsv').read_text().splitlines())==1
+        print('oracle_original_instruction PASS',flush=True)
 
 
 if __name__ == '__main__':

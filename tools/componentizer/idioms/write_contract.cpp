@@ -27,6 +27,9 @@ static cl::opt<std::string> Input("input", cl::Required), Output("out", cl::Requ
     Report("report", cl::Required), Image("btf"), Header("header");
 static cl::list<std::string> Types("type", cl::ZeroOrMore);
 static cl::opt<bool> AuditOnly("audit-only");
+// The differential oracle executes the original x86 instructions. It needs
+// the same component ABI preparation but produces no BPF write contract.
+static cl::opt<bool> OracleABI("oracle-abi");
 static unsigned strip(const btf *image, unsigned id) {
   while (auto *type=btf__type_by_id(image,id)) {
     if (!btf_is_mod(type) && !btf_is_typedef(type) && !btf_is_type_tag(type)) break;
@@ -118,13 +121,13 @@ int main(int argc,char **argv) {
   if (!module) { diagnostic.print(argv[0],errs()); return 1; }
   if (!module->getModuleInlineAsm().empty()) report_fatal_error("unresolved file assembly in closure");
   btf *image=Image.empty()?nullptr:btf__parse(Image.c_str(),nullptr);
-  if ((!AuditOnly || !Header.empty()) && (!image || libbpf_get_error(image)))
+  if (((!AuditOnly && !OracleABI) || !Header.empty()) && (!image || libbpf_get_error(image)))
     report_fatal_error("source BTF required");
   std::map<std::pair<unsigned,std::string>,std::vector<unsigned>> ids;
   if (image && !libbpf_get_error(image))
     for (unsigned id=1;id<btf__type_cnt(image);++id) {
       auto *type=btf__type_by_id(image,id);
-      if (btf_is_func(type) || btf_is_struct(type))
+      if (btf_is_func(type) || btf_is_struct(type) || btf_is_typedef(type))
         ids[{btf_kind(type),btf__name_by_offset(image,type->name_off)}].push_back(id);
     }
   auto unique=[&](unsigned kind,const std::string &name) -> int {
@@ -156,13 +159,13 @@ int main(int argc,char **argv) {
     }
     SmallVector<Metadata *,8> authority;
     SmallVector<Metadata *,8> ranges;
-    int id=AuditOnly?-1:unique(BTF_KIND_FUNC,function.getName().str());
+    int id=AuditOnly || OracleABI?-1:unique(BTF_KIND_FUNC,function.getName().str());
     auto *signature=id>0?btf__type_by_id(image,btf__type_by_id(image,id)->type):nullptr;
     for (Instruction &instruction:instructions(function)) {
       if (auto *call=dyn_cast<CallBase>(&instruction)) {
         if (call->isInlineAsm()) {
           // Empty templates retain operand/clobber semantics in LLVM/BPF.
-          if (!cast<InlineAsm>(call->getCalledOperand())->getAsmString().empty())
+          if (!OracleABI && !cast<InlineAsm>(call->getCalledOperand())->getAsmString().empty())
             report_fatal_error("closure has an unlifted instruction");
           continue;
         }
@@ -173,21 +176,33 @@ int main(int argc,char **argv) {
           if (!AuditOnly) call->setCallingConv(CallingConv::C);
           ++calls;
         }
-        if (!AuditOnly && call->mayWriteToMemory() && callee->isIntrinsic() &&
+        if (!AuditOnly && !OracleABI && call->mayWriteToMemory() && callee->isIntrinsic() &&
             !isa<MemIntrinsic>(call) && !isa<DbgInfoIntrinsic>(call) &&
+            callee->getIntrinsicID()!=Intrinsic::assume &&
             callee->getIntrinsicID()!=Intrinsic::lifetime_start &&
             callee->getIntrinsicID()!=Intrinsic::lifetime_end)
           report_fatal_error("effectful intrinsic needs its own write contract");
       }
-      if (AuditOnly) continue;
+      if (AuditOnly || OracleABI) continue;
       auto *store=dyn_cast<StoreInst>(&instruction);
       auto *memory=dyn_cast<MemIntrinsic>(&instruction);
-      if (isa<AtomicRMWInst>(instruction) || isa<AtomicCmpXchgInst>(instruction))
-        report_fatal_error("atomic effect needs its own write contract");
-      if (!store && !memory) continue;
-      if (store && (!store->getValueOperand()->getType()->isIntegerTy() || store->isAtomic()))
-        report_fatal_error("non-scalar or atomic store needs a separate contract");
-      Value *destination=store?store->getPointerOperand():memory->getDest();
+      auto *rmw=dyn_cast<AtomicRMWInst>(&instruction);
+      auto *exchange=dyn_cast<AtomicCmpXchgInst>(&instruction);
+      if (!store && !memory && !rmw && !exchange) continue;
+      Value *value=store?store->getValueOperand():rmw?rmw->getValOperand():
+          exchange?exchange->getNewValOperand():nullptr;
+      bool atomic=rmw || exchange || (store && store->isAtomic());
+      if (value && !value->getType()->isIntegerTy())
+        report_fatal_error("non-scalar write needs a separate contract");
+      if (atomic && !value->getType()->isIntegerTy(32) && !value->getType()->isIntegerTy(64))
+        report_fatal_error("atomic width needs a separate contract");
+      if (atomic && (isa<PtrToIntInst>(value) ||
+          (exchange && isa<PtrToIntInst>(exchange->getCompareOperand()))))
+        report_fatal_error("pointer-derived atomic value needs a separate contract");
+      Value *destination=store?store->getPointerOperand():rmw?rmw->getPointerOperand():
+          exchange?exchange->getPointerOperand():memory->getDest();
+      bool isVolatile=store?store->isVolatile():rmw?rmw->isVolatile():
+          exchange?exchange->isVolatile():memory->isVolatile();
       uint64_t bytes;
       if (memory) {
         auto *length=dyn_cast<ConstantInt>(memory->getLength());
@@ -195,10 +210,14 @@ int main(int argc,char **argv) {
           report_fatal_error("memory intrinsic needs a constant extent contract");
         bytes=length->getZExtValue();
       } else {
-        auto size=module->getDataLayout().getTypeStoreSize(store->getValueOperand()->getType());
+        auto size=module->getDataLayout().getTypeStoreSize(value->getType());
         if (size.isScalable()) report_fatal_error("scalable write needs a separate contract");
         bytes=size.getFixedValue();
       }
+      // Retain the instruction, ordering and success/failure semantics. These
+      // are source footprints, not ownership transfers or verifier references.
+      if (atomic && (store?store->getAlign():rmw?rmw->getAlign():exchange->getAlign()).value()<bytes)
+        report_fatal_error("atomic write lacks natural alignment");
       Value *base=getUnderlyingObject(destination);
       auto &evolution=analyses.getResult<ScalarEvolutionAnalysis>(function);
       auto extent=footprint(destination,base,bytes,evolution);
@@ -207,9 +226,8 @@ int main(int argc,char **argv) {
       auto *argument=dyn_cast<Argument>(base);
       auto number=[&](uint64_t value){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
       auto recordRange=[&](StringRef type, StringRef name, uint64_t argumentIndex) {
-        bool isVolatile=store?store->isVolatile():memory->isVolatile();
         report<<function.getName().str()<<'\t'<<argumentIndex<<'\t'<<type.str()<<'\t'
-              <<name.str()<<'\t'<<extent->start<<'\t'<<bytes<<'\t'<<isVolatile<<"\t0\t"
+              <<name.str()<<'\t'<<extent->start<<'\t'<<bytes<<'\t'<<isVolatile<<'\t'<<atomic<<'\t'
               <<extent->step<<'\t'<<extent->count<<'\n';
         ranges.push_back(MDNode::get(context,{number(argumentIndex),MDString::get(context,type),
             number(extent->start),number(extent->step),number(extent->count),number(bytes)}));
@@ -244,16 +262,28 @@ int main(int argc,char **argv) {
       if (memory || extent->count!=1) report_fatal_error("write is not an exact scalar BTF field");
       auto selected=field(image,typeId,extent->start,bytes);
       if (!selected) report_fatal_error("write is not an exact scalar BTF field");
-      auto typeName=btf__name_by_offset(image,btf__type_by_id(image,typeId)->name_off);
-      accessedTypes[typeName].insert(typeId);
+      std::string typeName=btf__name_by_offset(image,btf__type_by_id(image,typeId)->name_off);
+      unsigned namedId=typeId;
+      // Anonymous records obtain their public name from this exact prototype's
+      // typedef chain. Never select a same-sized unrelated record by name.
+      if (typeName.empty()) {
+        for (unsigned id=pointer->type;id!=typeId;) {
+          auto *alias=btf__type_by_id(image,id);
+          if (btf_is_typedef(alias)) {
+            typeName=btf__name_by_offset(image,alias->name_off); namedId=id; break;
+          }
+          id=alias->type;
+        }
+      }
+      accessedTypes[typeName].insert(namedId);
       report<<function.getName().str()<<'\t'<<argument->getArgNo()<<'\t'<<typeName<<'\t'
             <<selected->name<<'\t'<<extent->start<<'\t'<<bytes<<'\t'
-            <<store->isVolatile()<<'\t'<<store->isAtomic()<<"\t0\t1\n";
+            <<isVolatile<<'\t'<<atomic<<"\t0\t1\n";
       authority.push_back(MDNode::get(context,{number(argument->getArgNo()),MDString::get(context,typeName),
           MDString::get(context,selected->name),number(extent->start),number(bytes)}));
       ++writes;
     }
-    if (!AuditOnly) {
+    if (!AuditOnly && !OracleABI) {
       function.setMetadata("ebpfos.source.write.fields",MDNode::get(context,authority));
       function.setMetadata("ebpfos.source.write.ranges",MDNode::get(context,ranges));
     }
@@ -269,15 +299,19 @@ int main(int argc,char **argv) {
       // source function's prototype selects its layout, not the first name.
       auto accessed=accessedTypes.find(name);
       int id;
-      if (accessed==accessedTypes.end()) id=unique(BTF_KIND_STRUCT,name);
+      if (accessed==accessedTypes.end()) {
+        id=unique(BTF_KIND_STRUCT,name);
+        if (id<=0) id=unique(BTF_KIND_TYPEDEF,name);
+      }
       else {
         if (accessed->second.size()!=1)
           report_fatal_error(Twine("conflicting accessed BTF layouts: ")+name);
         id=*accessed->second.begin();
       }
       if (id<=0 || btf_dump__dump_type(printer,id)) report_fatal_error("missing fixture type");
-      auto *type=btf__type_by_id(image,id);
-      fprintf(header,"enum { SOURCE_SIZE_%s = %u };\n",name.c_str(),type->size);
+      auto size=btf__resolve_size(image,id);
+      if (size<0) report_fatal_error("fixture type has no fixed size");
+      fprintf(header,"enum { SOURCE_SIZE_%s = %llu };\n",name.c_str(),(unsigned long long)size);
       offsets(image,id,header,name);
     }
     btf_dump__free(printer); fclose(header);

@@ -1,6 +1,8 @@
 # Reference counts
 
-Status: end-state draft; no complete closure proof.
+Status: ownership/lifetime design remains a draft. The private numeric
+counter subset is tested as a complete two-function source closure below;
+it does not implement acquire/release ownership tracking.
 
 ## Verifier-native representation
 
@@ -52,5 +54,47 @@ candidates. Construct resources through closure exports, admit the entire
 closure and compare success/failure, reference state and destruction in
 four-vCPU KVM with a separate native oracle. Include double-put, leak and
 use-after-put rejection diagnostics. Stress cannot prove every race.
-No complete closure admission/execution is claimed.
+No complete ownership closure admission/execution is claimed.
+The ownership-producing/get/put/destructor closure described above remains
+unproven; the narrower counter experiment below does not discharge it.
 Historical evidence: [history](../history/2026-10-06-effect-idiom-transitional-notes.md).
+
+## Private counter protocol subset
+
+The configured source `__file_ref_put` has one direct callee,
+`__file_ref_put_badval`. The complete bodies implement a locked compare-and-
+exchange from `FILE_REF_NOREF` to `FILE_REF_DEAD`, its success result and
+acquire compiler barrier, plus the saturation/dead-zone recovery store.
+Neither body allocates, destroys or publishes a file object. The canonical
+configuration has `CONFIG_BUG=n`; its warning is already absent from the
+input IR, rather than deleted by this test.
+
+A verified fixture caller owns a private, naturally aligned, full-layout
+`file_ref_t` counter for the entire call. Both source bodies verify as static
+subprograms in that caller context. The existing C++ section pass removes
+`.smp_locks` metadata, and the MC lifter emits the atomic compare-and-exchange
+and its flags as LLVM IR; no instruction-level lifter changes are needed.
+The write analysis records `refcnt.counter`, retaining the CAS and volatile
+recovery store. Stock pointer, alignment and atomic-access checks still apply.
+The separately run native oracle keeps the original x86 instruction.
+
+The fixture provides observations at valid, saturation, released/dead and
+no-reference boundaries, including matching and mismatching CAS values.
+It compares the actual return, resulting counter and surrounding guard
+words. This tests the numeric protocol, including recovery from imbalanced
+inputs; it does not establish that a caller owns a reference for every input.
+Independent observations exercise both CAS outcomes without claiming an
+SMP schedule. No guarded allocator, file teardown, RCU reuse, preemption
+scope, race coverage or alias invalidation follows from a private counter.
+
+The soundness boundary is therefore precise: the original source closure
+operates on a live bounded allocation, and every source memory operation is
+checked. A successful numeric CAS is **not** relabelled as a verifier-owned
+reference. General reference acquisition/release and destruction still need
+the compiled producer and ownership handoff described above.
+
+Result: **two compiled / two admitted / two running**, 1,024 paired cases,
+zero differences in separate four-vCPU KVM guests. The object retains three
+JIT subprograms (fixture plus both source bodies), and the verifier processes
+182 instructions under its unchanged budget.
+[Result and reproduction](../../experiments/u-imports/COUNTER-CLOSURES.md).

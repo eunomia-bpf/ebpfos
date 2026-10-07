@@ -31,6 +31,7 @@ subsets separately from open stock-verifier representations.
 | Idiom | Design written | Completed closure pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
 | Scalar/array/buffer writes to private bounded storage | Yes | `bprm_stack_limits`, `vm_stat_account`, `chacha_permute`, `chacha_block_generic` | 4 | 4 |
+| Private reference-counter protocol (no lifetime transfer) | Yes, scoped numeric subset | `__file_ref_put`, `__file_ref_put_badval` | 2 | 2 |
 | Locks/IRQ-saving/mutexes | Draft, producer/context mapping unresolved | None | 0 | 0 |
 | Allocation/free and ownership transfer | Draft, owned producer/slots unresolved | None | 0 | 0 |
 | Reference counts | Draft, compiled ownership contract unresolved | None | 0 | 0 |
@@ -39,6 +40,10 @@ Write pilots compare 2,048 distinct cases in separate four-vCPU KVM guests; they
 not establish general shared-object authority, type migration or switching.
 [Evidence](../../experiments/u-imports/WRITE-CLOSURES.md).
 [Full buffer closure](../../experiments/u-imports/BUFFER-CLOSURES.md).
+The [counter closure](../../experiments/u-imports/COUNTER-CLOSURES.md) adds
+1,024 identical cases for the original CAS/saturation/dead-zone bodies.
+Ownership-producing gets/puts, destruction and concurrency remain unproven;
+numeric atomic success does not create a verifier reference.
 
 ## Common pointer contract
 
