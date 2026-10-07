@@ -1,6 +1,6 @@
 # Related work: live update and hot-swappable OS components
 
-Sources checked on 2026-10-06. This comparison uses the end state in
+Sources checked on 2026-10-06–07. This comparison uses the end state in
 [`../design.md`](../design.md): automatic compilation of unmodified Linux into
 statically verified eBPF; functions and types as safety units; components as
 groups; replacement with state migration, whole-call epochs, restartable
@@ -156,10 +156,10 @@ An Introduction* (Linux Foundation mentorship webinar, 2024).
 
 ### Linux livepatch — consistency, shadow variables, and callbacks
 
-Sources: *Livepatch*, *Shadow Variables*, *(Un)patching Callbacks*, and *System
-State Changes* (Linux kernel documentation, accessed 2026).
+Sources: *Livepatch*, *Reliable Stacktrace*, *Shadow Variables*, *(Un)patching
+Callbacks*, and *System State Changes* (Linux kernel documentation, accessed 2026).
 [Consistency][livepatch]; [shadows][shadows]; [callbacks][callbacks];
-[system state][system-state].
+[system state][system-state]; [stacktrace requirements][reliable-stacktrace].
 
 - **Unit/consistency:** Replace ftrace-eligible functions, grouped in a patch.
   The consistency model combines kGraft's per-task state and kernel-exit
@@ -168,8 +168,11 @@ State Changes* (Linux kernel documentation, accessed 2026).
   points provide other opportunities. Interrupt handlers inherit the interrupted
   task's patch state. Old and new tasks coexist during transition: this is not
   instantaneous global publication. A transition can remain incomplete
-  indefinitely; reversal is supported. Forcing completion can prevent later
-  module removal. [Linux documentation, 2026][livepatch]
+  indefinitely; reversal is supported. Forcing completion permanently disables
+  patch-module removal. [Linux documentation, 2026][livepatch]
+  Stack-based switching requires reliable unwinding that reports all relevant
+  return targets or rejects the trace; best-effort diagnostic traces are
+  insufficient. [Linux documentation, 2026][reliable-stacktrace]
 - **Layout:** Shadow variables store extra data separately in a hash table
   indexed by parent address and an identifier. Original layout stays intact;
   a patch may allocate shadows lazily. Patch authors manage synchronization,
@@ -180,10 +183,12 @@ State Changes* (Linux kernel documentation, accessed 2026).
 - **Safety/proof/limits:** Patch/unpatch callbacks support global-state repair
   and paired cleanup, with author-selected barriers, locks, or `stop_machine()`.
   System-state identifiers/versioning help manage cumulative patches' state
-  changes. These mechanisms do not prove semantic correctness or generate an
-  exhaustive registration-effect ledger. Function tracing eligibility also
-  excludes the livepatch/ftrace machinery itself. No formal complete-protocol
-  proof is provided by these documents.
+  changes; callbacks/shadows may make reverting to older code unsafe, so code
+  redirection reversal alone does not establish state rollback.
+  [System state, 2026][system-state]. These mechanisms do not prove semantic
+  correctness or generate an exhaustive registration-effect ledger. Function
+  tracing eligibility also excludes the livepatch/ftrace machinery itself.
+  No formal complete-protocol proof is provided by these documents.
   [Callbacks][callbacks], [system state][system-state], [limitations][livepatch].
 
 ### Linux Live Update Orchestrator (LUO) and Kexec HandOver (KHO)
@@ -552,6 +557,7 @@ registration cannot undo an externally observed I/O effect.
 [kpatch-guide]: https://github.com/dynup/kpatch/blob/master/doc/patch-author-guide.md
 [livepatch-history]: https://events.linuxfoundation.org/wp-content/uploads/2024/05/Linux-Livepatch_-Introduction-Mentorship-Webinar-5-22-24.pdf
 [livepatch]: https://docs.kernel.org/livepatch/livepatch.html
+[reliable-stacktrace]: https://docs.kernel.org/livepatch/reliable-stacktrace.html
 [shadows]: https://docs.kernel.org/livepatch/shadow-vars.html
 [callbacks]: https://docs.kernel.org/livepatch/callbacks.html
 [system-state]: https://docs.kernel.org/livepatch/system-state.html
