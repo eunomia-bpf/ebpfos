@@ -1190,3 +1190,24 @@ running (+0 this cleanup); latest M2 headline is 18/21,462 closure-complete,
 pending U's preceding three-body min/max join. Full subsystem/switching
 admissions remain zero; all-eBPF boot/BusyBox remains untested. The twelve
 previously listed foreign dirty recipes remain the removal constraint.
+
+## Remaining kfifo arena pointer adapter — 2026-10-07
+
+Inventory before deletion:
+
+- `experiments/kfifo-source-closure/pointer_probe.bpf.c` — Constructs Linux objects at fixed arena addresses, emits an address-space cast as raw BPF bytes, and passes an arena pointer to an unchanged method as an ordinary Linux pointer; this is the retired arena compatibility route.
+- `experiments/kfifo-source-closure/pointer_runner.c` — Supplies the arena base and allocation binding to load and run that compatibility fixture.
+- `experiments/kfifo-source-closure/run-pointer-kvm.sh` — Builds and launches the arena pointer adapter; no retained end-state closure test uses it.
+- `experiments/kfifo-source-closure/README.md`, "Pointer-bearing source method" — Archive the old adapter recipe and rejection report, rather than keep current instructions to build it.
+
+Retain the source-only kfifo compiler probe, its ARRAY-map scalar diagnostics,
+LLVM MC lifter, idiom passes, component linking, runtime reference algorithms,
+epochs, migration and KOperations. Ordinary stock arena API diagnostics do
+not adapt Linux pointers and remain test support. The ELF loader's remaining
+kfunc relocation users are stock API probes and the retained eBPF-to-eBPF
+runtime reference tests; no native Linux import resolver or registration
+generator remains behind that API. These reference tests are not completed
+Linux source closures or an all-eBPF runtime.
+
+The twelve foreign dirty performance recipes remain a shared-checkout
+constraint under `AGENTS.md` and are not overwritten.
