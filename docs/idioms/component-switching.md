@@ -99,8 +99,10 @@ These counts are partial access users, not a certified update set: 76,577 recogn
 sites remain unresolved; the address inventory leaves 138,659 sites unknown
 and 16,299 with alloca bases. Escaped-reference residence, sizeof-only layout
 constants, assembly,
-integer/conflicting-or-cyclic-merge/indirect or ABI-erased call-result pointer flow, stack objects and
-escaped references are outside the resolved subset. No function may be excluded
+integer/conflicting-or-cyclic-merge/indirect or ABI-erased call-result pointer flow,
+actual stack storage/liveness and escaped references are outside the resolved
+subset. The local debug-aggregate supplement below adds nominal layout users,
+not a stack-object or escape proof. No function may be excluded
 on the basis of those omissions.
 
 ## Verify before making the update visible
@@ -1184,3 +1186,56 @@ RTC:`results/m2-rtc-return-source-20261007.tar.gz`,
 instance:`results/m2-percpu-update-source-recheck-20261007.tar.gz`,
 `results/m2-percpu-update-final-rule-20261007.tar.gz`,
 `results/m2-percpu-update-load-20261007.tar.gz`.
+
+## Local aggregate layout users and frame drain
+
+A type's layout affects by-value locals and arguments as well as memory
+accesses whose root can be recovered from a BTF prototype. A compiler may
+scalarize such an object into registers or retain only debug fragments.
+An old frame can therefore depend on a layout even when the original
+read/write/address census contains no matched member access. For a changed
+type `T`, add functions with local `T` values and with local values of every
+by-value container of `T` to the potential layout-user set. Ordinary pointer
+declarations do not embed their referents and are not this evidence.
+
+The read-only C++ LLVM/libbpf [local inventory](../../experiments/m2-busybox-set/LOCAL-LAYOUTS.md)
+examines source debug declare/value/assign locations in their actual containing
+LLVM function, including inlined variables. It requires one complete matching
+BTF tag/kind/size/member geometry and integer encoding; duplicate records and
+wrong offsets stay unresolved. Qualifiers/typedefs do not change the underlying
+layout. Pointer members retain nominal referent agreement without traversing
+or adding the referent's layout users. Unsupported enum/bitfield/callback and
+multidimensional-array members, anonymous roots and incomplete declarations
+remain unknown. No folded LLVM struct spelling establishes source identity.
+
+On the saved canonical IR/BTF,3,663/10,399 debug aggregate variables match
+across2,156 functions and659 root layouts;6,736 remain unresolved.
+196,469 pointer variables are excluded. Compared with the earlier access
+lists, matched locals add2,444 direct function/layout pairs. Joining the
+declared by-value containment graph adds3,909 potential layout-update pairs
+across1,907 functions beyond the previous containment-expanded sets.
+For example, `timespec64` gains83 functions, `fd`76 and
+`trace_event_buffer`208. These are conservative compilation/quiescence
+obligations; they do not assert that every edit affects each listed function.
+
+The drain argument is unchanged: every frame that could interpret the old
+layout must finish or reach its supported restart point before migration and
+publication of the new layout. A restart continuation must preserve operation
+progress in layout-independent state or migrate it with the same type epoch;
+an escaped address of an old local cannot survive unnoticed. This census
+neither identifies live frames nor proves restartability, stack escape,
+object identity, reference residence or complete source users. Debug values
+can be fragments, undef or optimized out, and missing debug records remain
+gaps. Thus these additions cannot certify quiescence, authorize migration or
+exclude an unresolved function from the update set.
+
+Nine host controls cover distinct equal-geometry tags, qualified/nested/array
+locals, recursive pointer members, unions, unsupported shapes, wrong offsets,
+ambiguous records, scalarized debug values and containment accounting.
+The194 host accounting/model tests pass. These are read-only analysis
+diagnostics; no KVM execution or switching proof was added. Source count
+52→52/21,462 (0.2423%), complete subsystem admissions/switches0→0.
+The complete subsystem closure and compiled quiescence/direct-patch/ledger/
+migration/handover runtime still block the concurrent test. Raw:
+`results/m2-local-layouts-20261007.tar.gz`, refreshed joins:
+`results/m2-local-layout-round-20261007.tar.gz`.

@@ -92,6 +92,30 @@ graph. Known targets are neither direct BPF calls nor proof of ABI/context,
 compilation or admission; no dispatch is generated and no edge is deleted
 based on a mutable ops-table initializer.
 
+## Nominal local aggregate layouts
+
+`local_layouts.cpp` reads the original LLVM module's debug declare/value/assign
+locations and saved BTF with libbpf. Unique complete record geometry and
+integer encoding are required; wrong offsets, unsupported types and multiple
+matching BTF records remain unresolved. Containing functions include inlined
+variables and scalarized/optimized-out locations. These are potential layout
+quiescence obligations, not actual stack allocations, live roots or admission.
+Pointer variables do not imply referent-layout use. Python joins the structured
+results with the earlier by-value containment graph; no source/IR text parsing
+or production code generation occurs.
+
+```sh
+python3 experiments/m2-busybox-set/local-layouts.py \
+  --out results/m2-local-layouts-20261007 --publish
+python3 -m unittest discover -s experiments/m2-busybox-set \
+  -p 'test_local_layouts.py'
+```
+
+[LOCAL-LAYOUTS.md](../../../experiments/m2-busybox-set/LOCAL-LAYOUTS.md) records
+the partial inventory and its omissions. Supply `--local-layouts-archive` to
+the idiom reporter to retain this supplement across measurement rounds; it
+does not grant any handled idiom or source admission.
+
 ## Assembly control-transfer inventory
 
 `assembly_calls.cpp` reads the original x86_64 module without changing it.

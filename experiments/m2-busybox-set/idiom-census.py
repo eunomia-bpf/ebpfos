@@ -207,6 +207,8 @@ def main():
                         help='recorded rejected fixture contexts, never function-wide admission verdicts')
     parser.add_argument('--access-census-archive', type=Path,
                         help='recorded source-BTF access/partition diagnostic; supplies no admissions')
+    parser.add_argument('--local-layouts-archive', type=Path,
+                        help='recorded debug aggregate/containment diagnostic; supplies no admissions')
     args = parser.parse_args()
     manifest, names = selection(args.canonical_manifest)
     if not args.reuse_census:
@@ -269,6 +271,14 @@ def main():
             if code.get('memory_transfers'):
                 access += (f" The intrinsic-copy census records {len(code['memory_transfers']):,} transfers, with {code['transfer_sites_with_initializer_intersections']:,} sites intersecting {code['initializer_copy_intersections']:,} declared address slots ({code['partial_initializer_copy_intersections']:,} partial). {code['dynamic_or_oversized_transfer_sites']:,} lengths, {code['transfer_unknown_source_bases']:,} source bases and {code['transfer_unknown_destination_bases']:,} destination bases remain unresolved for this accounting. Every runtime copy target set remains incomplete; source declarations do not become runtime values or closure/admission credit.")
         (raw/'access-census-input.json').write_text(json.dumps({'archive':str(args.access_census_archive)},indent=2)+'\n')
+    if args.local_layouts_archive:
+        with tarfile.open(args.local_layouts_archive) as archive:
+            local_manifest=json.loads(archived_table(archive,'canonical.json'))
+            local=json.loads(archived_table(archive,'summary.json'))
+        if any(local_manifest[key+'_sha256']!=manifest[key+'_sha256'] for key in ('ir','btf')):
+            raise SystemExit('local layout census belongs to another source image')
+        access=(access or '')+(f" The supplementary [local aggregate inventory](LOCAL-LAYOUTS.md) matches {local['mapped_variables']:,}/{local['aggregate_variables']:,} debug variables in {local['mapped_function_count']:,} functions to {local['direct_local_layouts']:,} unique complete BTF layouts; {local['unresolved_variables']:,} remain unresolved. Joining local/containing layouts adds {local['additional_required_pairs']:,} potential type-update pairs across {local['additional_required_function_count']:,} functions beyond the earlier containment-expanded users. Debug locations can be scalarized, fragmented or optimized out; these are not live objects, complete drain sets, authority or admission. Raw:`{args.local_layouts_archive}`.")
+        (raw/'local-layouts-input.json').write_text(json.dumps({'archive':str(args.local_layouts_archive)},indent=2)+'\n')
     controls=[]
     if args.closure_controls.exists():
         supplied=json.loads(args.closure_controls.read_text())

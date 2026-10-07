@@ -99,6 +99,17 @@ The census handles stores, atomics and constant-length memory intrinsics through
 
 **49,624/133,359 recognized IR read sites map to exact BTF member spans**; 7,158 have alloca bases and 76,577 remain unresolved. The known read/write users cover 1,388 struct layouts, including enclosing structs for nested fields. **1,206 written member declarations have readers in a group with no known writer of that member.** Switching only writer groups would omit those known readers.
 
+The [local aggregate supplement](LOCAL-LAYOUTS.md) matches3,663/10,399
+debug variables to659 complete BTF root layouts across2,156 functions.
+6,736 remain unresolved; pointer variables do not imply referent-layout use.
+Joining local and by-value-containing types adds3,909 potential layout-update
+pairs across1,907 functions beyond the earlier containment-expanded users.
+These are nominal function/type obligations, including scalarized or
+optimized-out debug values; they are not live stack objects or a complete
+drain/migration set. The source-group sizes, measured cross-group call rate,
+write declarations and co-write graph above are unchanged. Raw:
+`results/m2-local-layouts-20261007.tar.gz`.
+
 Reads include loads, atomic read-modify-write/compare-and-exchange and memory-transfer sources; writes use the same nominal field mapping. This is a partial access-user inventory, not the complete layout-user set required for switching: unresolved address uses, escaped-reference residence, ambiguous pointer loads, integer conversions, PHIs, indirect/ABI-erased call results, void-pointer payloads, unions, bitfields, dynamic offsets and assembly remain outside the resolved subset. Stack accesses lack a source-BTF root. Absence from the lists never permits excluding a function from migration/drain. The full field and containing-layout user lists are in the raw JSON.
 
 ## Nominal address-reference obligations
