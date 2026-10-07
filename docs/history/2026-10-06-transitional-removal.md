@@ -857,7 +857,6 @@ Reports are retained in history; no frozen producer is executed.
 - `experiments/e1-carrier/entry_write.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
 - `experiments/e1-carrier/execute.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
 - `experiments/e1-carrier/execute.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/exit.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
 - `experiments/e1-carrier/extract.py` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
 - `experiments/e1-carrier/l1_effects.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
 - `experiments/e1-carrier/load.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
@@ -902,7 +901,7 @@ Reports are retained in history; no frozen producer is executed.
 - `experiments/modules/block/fixed-arena-root.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
 - `experiments/modules/block/generate-bops-route.py` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
 - `experiments/modules/block/route-native-test.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/block/run-brd-native.sh` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/run-brd-native.sh` — Remove the optional native-route caller branch; retain the independent native brd workload oracle.
 - `experiments/modules/block/run-effect-load.sh` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
 - `experiments/modules/char/absent-lifecycle.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
 - `experiments/modules/char/build-source-provider.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
@@ -925,7 +924,7 @@ Reports are retained in history; no frozen producer is executed.
 - `experiments/modules/net/oracle.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
 - `experiments/modules/net/package.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
 - `experiments/modules/net/route-control.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/run-native-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/run-native-kvm.sh` — Remove native route-control/provider overlay and substituted-init hooks; retain the independent dummy/veth workload oracle.
 - `experiments/modules/net/run-route-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
 - `experiments/modules/net/run-takeover-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
 - `experiments/modules/net/run-veth-takeover-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
@@ -1009,6 +1008,7 @@ ownership tables/census and C++ migration/version passes stay: removing its
 native object export/workload adapters does not remove layout analysis.
 Read-only libbpf open audits, stock verifier pointer/loop diagnostics,
 independent native tracing/control utilities and compiled XDP inputs stay.
+The plain E1 guest-exit utility stays because the separate net oracle uses it.
 
 The retained component-call, closure-dispatch and replacement model test
 recipes use only compiled BPF callers/providers; their orphaned Python
