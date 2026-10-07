@@ -4,18 +4,15 @@
 #include <bpf/libbpf.h>
 #include <errno.h>
 #include <fcntl.h>
-#include <limits.h>
 #include <sched.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
-#include <sys/ioctl.h>
 #include <sys/syscall.h>
 #include <time.h>
 #include <unistd.h>
-#include "bench.h"
 #include "timer-state.h"
 
 struct sample { uint64_t seed, result, elapsed_ns; };
@@ -154,74 +151,6 @@ static int busybox_samples(const char *label)
     }
     return 0;
 }
-static int await_kernel_start(void)
-{
-    const char *directory = getenv("S_BENCH_SYNC");
-    if (!directory) return 0;
-    char ready[PATH_MAX], go[PATH_MAX];
-    if (snprintf(ready, sizeof(ready), "%s/ready-%d", directory, sched_getcpu()) >= (int)sizeof(ready) ||
-        snprintf(go, sizeof(go), "%s/go", directory) >= (int)sizeof(go)) return 1;
-    int ready_fd = open(ready, O_WRONLY | O_CREAT | O_EXCL, 0600);
-    if (ready_fd < 0) { perror("benchmark ready"); return 1; }
-    close(ready_fd);
-    struct timespec pause = {.tv_nsec = 1000000};
-    for (unsigned attempt = 0; attempt < 10000; attempt++) {
-        if (!access(go, F_OK)) {
-            printf("S_KERNEL_SYNC cpu=%d ready=1 released=1\n", sched_getcpu());
-            return 0;
-        }
-        if (errno != ENOENT) { perror("benchmark release"); return 1; }
-        nanosleep(&pause, NULL);
-    }
-    fprintf(stderr, "benchmark start timed out\n");
-    return 1;
-}
-static int kernel_samples(int argc, char **argv)
-{
-    struct s_bench_request request = {};
-    if (argc < 5 || argc > 17) return 2;
-    const char *label = argv[2];
-    unsigned profile = !strncmp(label, "stages_", 7);
-    request.calls = strtoul(argv[3], NULL, 0);
-    request.target = strtoul(argv[4], NULL, 0);
-    for (int i = 5; i < argc; i++) request.args[i - 5] = strtoull(argv[i], NULL, 0);
-    if (pin_bench_cpu()) return 1;
-    int fd = open("/dev/s-composed-bench", O_RDWR);
-    if (fd < 0) { perror("open s-composed-bench"); return 1; }
-    if (await_kernel_start()) { close(fd); return 1; }
-    uint64_t checksum = 0;
-    uint64_t group_start = now();
-    for (unsigned i = 0; i < 33; i++) {
-        request.profile = profile;
-        request.stamp_cycles = 0;
-        memset(request.stage_cycles, 0, sizeof(request.stage_cycles));
-        if (ioctl(fd, S_BENCH_CALL, &request)) { perror("S_BENCH_CALL"); close(fd); return 1; }
-        if (profile && (request.profile != 1 || !request.tsc_khz)) {
-            fprintf(stderr, "incomplete stage profile or missing TSC calibration\n");
-            close(fd); return 1;
-        }
-        if (i && request.checksum != checksum) {
-            fprintf(stderr, "nonconstant scalar benchmark result\n"); close(fd); return 1;
-        }
-        checksum = request.checksum;
-        printf("S_KERNEL_SAMPLE mode=%s sample=%u calls=%u body_ns=%llu checksum=%llu result=%llu cpu=%d target=%u\n",
-               label, i, request.calls, (unsigned long long)request.elapsed_ns,
-               (unsigned long long)request.checksum, (unsigned long long)request.result, sched_getcpu(), request.target);
-        if (profile) {
-            printf("S_STAGES mode=%s sample=%u calls=%u tsc_khz=%u stamp_cycles=%llu deltas=",
-                   label, i, request.calls, request.tsc_khz,
-                   (unsigned long long)request.stamp_cycles);
-            for (unsigned j = 0; j < 13; j++)
-                printf("%s%llu", j ? "," : "", (unsigned long long)request.stage_cycles[j]);
-            putchar('\n');
-        }
-    }
-    printf("S_KERNEL_GROUP mode=%s cpu=%d start_ns=%llu end_ns=%llu\n",
-           label, sched_getcpu(), (unsigned long long)group_start,
-           (unsigned long long)now());
-    close(fd);
-    return 0;
-}
 static int source_samples(int argc, char **argv)
 {
     if (argc < 4 || argc > 16) return 2;
@@ -230,13 +159,6 @@ static int source_samples(int argc, char **argv)
     for (int i = 4; i < argc; i++) input.args[i - 4] = strtoull(argv[i], NULL, 0);
     struct bpf_object *object = bpf_object__open_file(argv[2], NULL);
     if (libbpf_get_error(object)) return 1;
-    struct bpf_map *map;
-    bpf_object__for_each_map(map, object) {
-        if (bpf_map__type(map) == (enum bpf_map_type)33 && !bpf_map__map_extra(map) &&
-            bpf_map__set_map_extra(map, 1ULL << 44)) {
-            bpf_object__close(object); return 1;
-        }
-    }
     struct bpf_program *program = bpf_object__next_program(object, NULL);
     if (!program) { bpf_object__close(object); return 1; }
     bpf_program__set_log_level(program, 1);
@@ -297,8 +219,6 @@ int main(int argc, char **argv)
     setbuf(stdout, NULL);
     printf("S_CPUS %ld\n", sysconf(_SC_NPROCESSORS_ONLN));
     if (sysconf(_SC_NPROCESSORS_ONLN) != 4) return 1;
-    if (argc >= 2 && !strcmp(argv[1], "--kernel-call"))
-        return kernel_samples(argc, argv);
     if (argc >= 2 && !strcmp(argv[1], "--source-direct"))
         return source_samples(argc, argv);
     if (argc == 3 && !strcmp(argv[1], "--busybox"))

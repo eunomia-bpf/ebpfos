@@ -806,3 +806,29 @@ they are not runnable product paths on the current kernel, and this inventory
 does not claim their deletion. The untracked `runner-env.sh` is also foreign.
 The end-state lifter, idiom passes, complete compiled linking, runtime reference
 algorithms, epochs, migration and single-instruction KOperations remain.
+
+Delivery: all 25 clean code/producer/transport paths in this performance
+inventory are deleted. The measurement driver retains only plain BPF timing,
+compiled source timers and separate BusyBox oracle invocation; its native
+ioctl mode and arena map adapter are gone. Aggregate layouts stay as plain
+ABI diagnostic inputs, without native binding or fallback-counter transport.
+
+Retained C++ scalar linking passes direct, transitive, ABI-mismatch and
+ambiguous-provider checks and BPF codegen. The C++ timer rebuilds and produces
+both standalone and directly linked timer objects. The BTF/Clang ABI diagnostic
+rebuilds and confirms its five layout-equality/ABI-difference cases; the plain
+aggregate header and libbpf measurement driver compile. Seven historical timing
+report tests and the trace-boundary diagnostic pass. Retained runtime tests
+pass 100,000 calls with no mixed versions, and the ELF program-set and compiled
+closure-entrypoint host checks pass. All 122 M2 host tests pass in the shared
+checkout. Raw logs: `results/u-perf-route-removal-20261007.tar.gz`; build
+outputs stay under `.build/u-endstate-compiler/perf-host/`.
+
+No kernel change, new KVM execution or admission gain is claimed. The retained
+kernel `e5604910b` full LLVM 18 build remains the latest removal build. U's
+scoped compiled/admitted/running count remains 7 -> 7; the canonical M2
+closure-complete headline remains 16/21,462 (+0 this cleanup), with zero
+complete subsystem/switching admissions and all-eBPF boot/BusyBox untested.
+The twelve foreign dirty launchers/documents listed above and untracked
+runner environment are preserved; their removal remains blocked by the
+shared-checkout no-overwrite rule, not by a retained native runtime API.

@@ -19,7 +19,7 @@ noinline __used struct s_result_wide s_return_wide(__u64 seed)
 {
     return (struct s_result_wide){.first = seed, .second = (seed >> 17) ^ (seed * 7)};
 }
-/* Publication/load must reject these actual native ABI shapes. */
+/* Pointer and packed result shapes for separate frontend ABI diagnostics. */
 noinline __used struct s_result_pointer s_return_pointer_record(void *value)
 {
     return (struct s_result_pointer){.value = value};
