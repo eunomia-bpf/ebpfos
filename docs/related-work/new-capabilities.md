@@ -105,6 +105,13 @@ x86-32 Linux security patches in its study; its common automatic case excluded
 semantic changes to persistent state ([EuroSys 2009, §6](https://ksplice.oracle.com/doc/ksplice.pdf)).
 K42 supported manual state transfer and limited interface adaptation, including
 lazy object conversion ([USENIX ATC 2007, §§4–6](https://www.usenix.org/legacy/event/usenix07/tech/full_papers/baumann/baumann_html/)).
+LUCOS already applied selected patches to Xen-Linux functions and data: its
+IRQ-descriptor change added a pointer and replaced thirteen accessor functions.
+Old/new arrays coexisted under VMM write traps with developer-provided state transfer. Patch
+generation was manual and safety assumed tested, bug-free replacements
+([VEE 2006, §§4.2, 4.4, 5.1](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf)).
+Function granularity, Linux data changes and coordinated accessor replacement
+therefore have precedents.
 PROTEOS generated type-changing transfers and relocated base/interior pointers
 using allocation/type metadata and dynamic points-to analysis. Integer-encoded
 pointers and pointer-containing unions required annotations or callbacks
@@ -164,6 +171,13 @@ interrupt context. Specify post-publication conversion failure separately from
 precommit rollback, preserving work already completed under the new version.
 
 **Benefit.** Preserve descriptors, buffered data and progress during maintenance.
+LUCOS reported **less than 1% degradation versus Xen-Linux**, rather than native
+Linux, in its benchmark suite. Its thirteen-function IRQ update's reported apply
+time was **215,921 ns (about 0.216 ms)**, the median of five trials during OSDB
+OLTP, on a 3 GHz Pentium IV with Linux 2.6.10/Xen 2.0.5
+([VEE 2006, §5.2, Table 1](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf)).
+This prepared-patch apply timing does not establish end-to-end compilation/load
+cost or tail service outage.
 DynAMOS's same-size, one-page pipe adaptation incurred **3.23% overhead**;
 it reported **no performance benefit** from compiling Linux 2.4 pipefs with
 different buffer sizes
@@ -209,10 +223,11 @@ Report this observer closure explicitly; an idle subscriber is not drained
 merely because no old function is executing. Inject preparation and
 partial-migration failure; preserve already published data. Test reverse update
 after new work, including range refusal. Report pause distributions versus live
-state volume and total upgrade cost. Include a same-capacity replacement with
-identical buffered data as a control for replacement overhead; attribute any
-capacity-change gain separately to the new implementation/configuration. On the
-minimal kernel, also run a workload whose admitted closure shares no changed
+state volume and total upgrade cost, separating preparation, publication and
+the completion of all migration/retirement work. Include a same-capacity
+replacement with identical buffered data as a control for replacement overhead;
+attribute any capacity-change gain separately to the new implementation/configuration.
+On the minimal kernel, also run a workload whose admitted closure shares no changed
 functions/types; report its tail
 latency and progress during preparation, drain, migration and publication.
 Shared runtime resources may still cause stalls. Two pipe workloads do not
@@ -1100,6 +1115,9 @@ does not repay preparation within the measured application lifetime, report the
 mechanism and cost rather than headline a net speedup. These distinctions matter
 because the close live-update and specialization precedents above already
 establish the individual mechanisms.
+LUCOS's Linux data/accessor updates already precede a cross-version layout
+demonstration ([VEE 2006, §5.1](https://www.usenix.org/event/vee06/full_papers/p35-chen.pdf));
+that headline must establish the full compilation/admission/state/effect contract.
 In particular, DynAMOS's pipefs adaptation predates the proposed pipe milestone
 ([EuroSys 2007, §5.5](https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf));
 the subsystem choice alone supplies no novelty. Show the automatic compilation,
