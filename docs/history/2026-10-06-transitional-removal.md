@@ -1488,3 +1488,30 @@ M2 independently joined the earlier descriptor pilot in `c2ba866d`: the
 latest committed headline is 32/21,462, not a gain from this deletion.
 Complete-subsystem/switching admissions stay zero; all-eBPF boot is untested.
 The twelve foreign dirty performance recipes remain the removal constraint.
+
+## Remaining native pointer-read trial producers — 2026-10-07
+
+Inventory before deletion:
+
+- `experiments/v-verifier/native_pointer_reads.cpp` — Inserts external native `bpf_rdonly_cast` calls for reads recovered from native parameters, imports and `.ksyms` storage; this is a native/eBPF boundary adapter, not a compiled source closure.
+- `experiments/v-verifier/native_storage_reads.cpp` — Registers the native-storage read adapter as an executable LLVM pass.
+- `experiments/v-verifier/native_storage_reads.h` — Rebuilds reads through that native cast using native allocated-storage identities; no compiled producer or caller establishes those allocations.
+- `experiments/v-verifier/build-native-pointer-reads.sh` — Builds the retired pointer-read adapter.
+- `experiments/v-verifier/build-native-storage-reads.sh` — Builds the retired storage-read adapter.
+- `experiments/v-verifier/test_native_pointer_reads.cpp` — Inspects and replays reads rewritten through native imports, including the retired trial's oracle renaming.
+- `experiments/v-verifier/test_native_pointer_reads.py` — Runs that native-import producer and a deleted native-storage fixture producer; not an end-state closure test.
+- `experiments/v-verifier/test_btf_storage_reads.cpp` — Generates and inspects native storage/cast trial fixtures using an already removed native-import producer.
+- `experiments/v-verifier/test_btf_storage_reads.py` — Replays the native-storage consumer and its import fixtures.
+- `experiments/v-verifier/test_btf_percpu_storage.cpp` — Constructs an external per-CPU `.ksyms` slot and consumes it through the native cast adapter; its original native storage analysis was already removed.
+- `experiments/v-verifier/test_btf_percpu_storage.py` — Builds and launches that retired native per-CPU import fixture.
+- `experiments/v-verifier/test_definition_parameters.cpp`: native read-consumer calls and cast-count assertions — Remove these while retaining the independent source/BTF argument-layout analysis, changed internal return-ABI controls, exclusions, null-guard preservation and idempotence checks.
+- `experiments/v-verifier/test_definition_parameters.py`: native cast stub — Remove the unnecessary helper definition from the retained source/BTF analysis fixture.
+- `experiments/v-verifier/BTF-POINTER-READS.md`, `BTF-STORAGE-READS.md`, `BTF-POINTER-JOINS.md`, `BTF-PERCPU-STORAGE.md` — Archive unchanged as historical trial reports; their current paths become pointers, with no runnable native-adapter recipe.
+
+Keep `tools/componentizer/btf_type_pass.cpp`, its source storage/type facts,
+and the source definition-parameter regression: metadata describes source
+layouts and does not manufacture pointer authority. Keep the lifter, section
+and idiom passes, compiled linking and runtime algorithms, epochs, migration,
+rollback and KOperations. No native cast replacement is proposed. These
+optional trials had no end-state admission credit. The twelve foreign dirty
+performance recipes remain untouched under the shared-checkout git rule.
