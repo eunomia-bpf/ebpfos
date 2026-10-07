@@ -20,7 +20,7 @@ int main(int argc,char **argv) {
  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
  if(!module)return 2;
  ImageTypes types(argv[2],module->getDataLayout());bool candidate=StringRef(argv[3])=="candidate";
- unsigned casts=0,proved=0,dynamicLoads=0;
+ unsigned proved=0,dynamicLoads=0;
  for(Function &function:*module) {
   if(function.isDeclaration())continue;
   bool positive=function.getName()=="offset_read" || function.getName()=="scaled_read";
@@ -50,9 +50,7 @@ int main(int argc,char **argv) {
    }
    if(auto *call=dyn_cast<CallInst>(&i))if(auto *callee=call->getCalledFunction())
     if(callee->getName()=="bpf_rdonly_cast") {
-     if(!candidate || !(positive || finite))return 1;++casts;
-     auto *id=dyn_cast<ConstantInt>(call->getArgOperand(1));
-     if(!id || types.image.name(id->getZExtValue())!="parent")return 1;
+     return 1;
     }
    if(auto *compare=dyn_cast<ICmpInst>(&i))for(Value *operand:compare->operands())
     if(auto *call=dyn_cast<CallInst>(operand))if(auto *callee=call->getCalledFunction())
@@ -60,8 +58,8 @@ int main(int argc,char **argv) {
   }
   if(loopProved)++proved;
  }
- errs()<<"loads="<<dynamicLoads<<" casts="<<casts<<" proved="<<proved<<'\n';
- if(dynamicLoads!=3 || casts!=(candidate?3u:0u) || proved!=(candidate?2u:0u))return 1;
+ errs()<<"loads="<<dynamicLoads<<" described_loops="<<proved<<'\n';
+ if(dynamicLoads!=3 || proved!=(candidate?2u:0u))return 1;
  // Exercise index PHIs, scaling, signed offsets, overflow and cyclic choices
  // independently of Clang's choice to produce selects in the C fixture.
  auto ids=types.image.find(BTF_KIND_STRUCT,"node");if(ids.size()!=1)return 2;

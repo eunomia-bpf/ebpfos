@@ -6,7 +6,7 @@
 int main(int argc,char **argv) {
  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
  if(!module)return 2;ImageTypes types(argv[2],module->getDataLayout());
- bool candidate=StringRef(argv[3])=="candidate";unsigned origins=0,casts=0;
+ bool candidate=StringRef(argv[3])=="candidate";unsigned origins=0;
  for(auto name:{"field_alias","return_alias"}) {
   auto *function=module->getFunction(name);if(!function || function->isDeclaration())return 1;
   for(Instruction &instruction:instructions(function)) {
@@ -15,8 +15,7 @@ int main(int argc,char **argv) {
     auto *callee=call->getCalledFunction();
     if(callee && callee->getName()=="native_child")origin=true;
     if(callee && callee->getName()=="bpf_rdonly_cast") {
-     ++casts;auto *id=dyn_cast<ConstantInt>(call->getArgOperand(1));
-     if(!id || types.image.name(id->getZExtValue())!="parent")return 1;
+     return 1;
     }
    }
    if(!origin)continue;++origins;
@@ -34,5 +33,5 @@ int main(int argc,char **argv) {
   auto *fact=i.getMetadata("ebpfos.btf.pointee");
   if(fact) {auto *id=mdconst::dyn_extract<ConstantInt>(fact->getOperand(0));if(!id || !id->isZero())return 1;}
  }
- return origins==2 && casts==(candidate?2:0)?0:1;
+ return origins==2?0:1;
 }

@@ -1575,3 +1575,37 @@ native route or replacement helper is introduced. Keep the lifter, idiom
 passes, compiled linking/runtime algorithms, epochs, migration, rollback and
 KOperations. These are host diagnostics with no new closure-admission credit.
 The twelve foreign dirty performance recipes remain untouched.
+
+Delivery: all six host regression families now use only the current C++
+source/type and read-only enclosing-view analyses. Frozen native-cast control
+plugins, helper stubs and cast insertion/count expectations are gone. Source
+type facts, LLVM alias/finite-index fixtures, union/bitfield exclusions,
+anchored-loop/atomic/tag controls, opaque-return exclusions and source
+return-view metadata checks remain. The source return carrier still preserves
+executable instructions and is idempotent. Read-only candidate discovery
+preserves its input bitcode byte-for-byte, also on a repeated run. Three old
+constant-zero cast-count variables were removed. No product compiler or kernel
+rule changes. Six reports are archived unchanged with historical pointers.
+
+Verification: current C++ type, enclosing-view and source-return plugins build.
+All six regression families pass, including 12,000 host input cases comparing
+unchanged source behavior; these are not KVM or admission claims. ELF/program-set
+and closure-entrypoint checks, the 100,000-call runtime reference model and all
+154 M2 host tests pass. Current recipes are in
+[`TYPE-ANALYSIS-HOST.md`](../../experiments/v-verifier/TYPE-ANALYSIS-HOST.md).
+The removed Python generator presence audit remains 0/82. No native cast
+producer or frozen native producer binary is run or restored.
+
+Raw: `results/u-native-view-removal-20261007.tar.gz`, including current build/test
+commands, report archive hashes and final logs (25 byte-verified files).
+Three obsolete own type/view plugin copies were deleted; current variants
+reuse `.build/u-endstate-compiler/native-read-removal/`. Kernel stays clean at
+`e5604910b`; this removal runs no new guest. Latest real U closure evidence is
+still 23 compiled/23 admitted/23 running (+0 cleanup), with the inode pilot's
+three complete bodies stock admitted at 6,690 analyzed instructions and 1,024
+identical paired KVM cases in `results/u-inode-count-closures-20261007.tar.gz`.
+M2 independently joined the prior U inode pilot and its own pipe-limit bodies,
+then V's prior VMA closures: the committed headline is now 40/21,462. That +8
+over the previous 32 is prior closure work, not this removal. Complete-subsystem
+and switching admissions stay zero; all-eBPF boot is untested. The twelve
+foreign dirty performance recipes remain the external cleanup constraint.

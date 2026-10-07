@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test finite native field choices; source addresses and guards remain raw."""
+"""Test finite source field choices; no permission casts or address changes."""
 import argparse,ctypes,json,os,random,subprocess,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -9,7 +9,6 @@ struct opaque;
 #ifdef NATIVE_BTF
 struct opaque { word state; };
 word expose_opaque(struct opaque *p) { return p->state; }
-void *bpf_rdonly_cast(const void *p,unsigned id) { return (void *)p; }
 #endif
 struct node { struct node *next,*right; struct opaque *other; word scalar; };
 struct parent { word prefix; struct node node; word tail; };
@@ -45,32 +44,34 @@ def run(*args,**kwargs):
  if r.returncode:raise RuntimeError(r.stdout+r.stderr)
  return r
 def main():
- p=argparse.ArgumentParser();p.add_argument('--types',type=Path,required=True);p.add_argument('--control-types',type=Path,required=True);p.add_argument('--container',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--types',type=Path,required=True);p.add_argument('--container',type=Path,required=True);a=p.parse_args()
  with tempfile.TemporaryDirectory(prefix='member-facts-',dir=a.types.resolve().parent) as tmp:
   w=Path(tmp);(w/'fixture.c').write_text(SOURCE)
   run('clang','-O1','-g','-target','bpf','-DNATIVE_BTF','-c',w/'fixture.c','-o',w/'native.o')
   run('clang','-O1','-g','-emit-llvm','-c',w/'fixture.c','-o',w/'source.bc')
   env={**os.environ,'EBPFOS_TYPE_BTF':str(w/'native.o')}
   flags=run('llvm-config','--cxxflags','--ldflags','--libs','core','passes','irreader').stdout.split()
-  lib=ROOT/'.build/v-container-6531'
+  lib=ROOT/'.build/libbpf-syscall-probe/build'
   run('clang++','-O1',ROOT/'experiments/v-verifier/test_member_pointer_facts.cpp','-I',ROOT/'kernel/tools/lib','-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',w/'inspect',*flags)
-  for arm,plugin in [('control',a.control_types),('candidate',a.types)]:
-   facts=run('opt','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/(arm+'-facts.bc'),env=env)
-   casts=run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/(arm+'-facts.bc'),'-o',w/(arm+'.bc'),env=env)
-   print(arm,json.loads(facts.stdout),json.loads(casts.stdout),flush=True)
-   run(w/'inspect',w/(arm+'.bc'),w/'native.o',arm)
-  twice=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate.bc','-o',w/'twice.bc',env=env).stdout)
-  assert twice['container_reads']==0,twice
+  (w/'control.bc').write_bytes((w/'source.bc').read_bytes())
+  facts=run('opt','-load-pass-plugin='+str(a.types.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/'candidate-facts.bc',env=env)
+  report=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate-facts.bc','-o',w/'candidate.bc',env=env).stdout)
+  assert report['container_read_candidates']==3,report
+  assert (w/'candidate-facts.bc').read_bytes()==(w/'candidate.bc').read_bytes()
+  print('source facts',json.loads(facts.stdout),'read-only candidates',report,flush=True)
+  run(w/'inspect',w/'candidate.bc',w/'native.o','candidate')
+  second=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate.bc','-o',w/'twice.bc',env=env).stdout)
+  assert second==report and (w/'candidate.bc').read_bytes()==(w/'twice.bc').read_bytes(),second
   run(w/'inspect','tag-next',w/'native.o',w/'tagged.btf')
   tagged_env={**env,'EBPFOS_TYPE_BTF':str(w/'tagged.btf')}
   tagged=json.loads(run('opt','-load-pass-plugin='+str(a.types.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/'tagged.bc',env=tagged_env).stdout)
   assert tagged['loop_pointer_values']==0,tagged
-  tagged_casts=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'tagged.bc','-o',w/'tagged-casts.bc',env=tagged_env).stdout)
-  assert tagged_casts['container_reads']==0,tagged_casts
-  (w/'cast.c').write_text('void *bpf_rdonly_cast(const void *p,unsigned id){return (void *)p;}\n')
+  tagged_views=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'tagged.bc','-o',w/'tagged-views.bc',env=tagged_env).stdout)
+  assert tagged_views['container_read_candidates']==0,tagged_views
+  assert (w/'tagged.bc').read_bytes()==(w/'tagged-views.bc').read_bytes()
   libraries=[]
   for arm in ['control','candidate']:
-   run('clang','-O2','-shared','-fPIC',w/(arm+'.bc'),w/'cast.c','-o',w/(arm+'.so'))
+   run('clang','-O2','-shared','-fPIC',w/(arm+'.bc'),'-o',w/(arm+'.so'))
    lib=ctypes.CDLL(str(w/(arm+'.so')))
    for name in ['offset_read','scaled_read']:
     fn=getattr(lib,name);fn.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_int];fn.restype=ctypes.c_ulong

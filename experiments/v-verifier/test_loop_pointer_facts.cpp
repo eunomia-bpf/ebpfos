@@ -30,7 +30,7 @@ int main(int argc,char **argv) {
   std::error_code ec;raw_fd_ostream out(argv[3],ec);if(ec)return 2;WriteBitcodeToFile(*module,out);return 0;
  }
  ImageTypes types(argv[2],module->getDataLayout());bool candidate=StringRef(argv[3])=="candidate";
- unsigned casts=0,provedFunctions=0;
+ unsigned provedFunctions=0;
  for(Function &function:*module) {
   if(function.isDeclaration())continue;
   bool positive=function.getName()=="loop_read" || function.getName()=="nullable_read" || function.getName()=="branch_read";
@@ -48,9 +48,7 @@ int main(int argc,char **argv) {
    }
    if(auto *call=dyn_cast<CallInst>(&i))if(auto *callee=call->getCalledFunction())
     if(callee->getName()=="bpf_rdonly_cast") {
-     if(!candidate || !positive)return 1;++casts;
-     auto *id=dyn_cast<ConstantInt>(call->getArgOperand(1));
-     if(!id || types.image.name(id->getZExtValue())!="parent")return 1;
+     return 1;
     }
    if(auto *compare=dyn_cast<ICmpInst>(&i))
     for(Value *operand:compare->operands())if(auto *call=dyn_cast<CallInst>(operand))
@@ -58,5 +56,5 @@ int main(int argc,char **argv) {
   }
   if(proved)++provedFunctions;
  }
- return candidate ? (provedFunctions==3 && casts==3?0:1) : (casts==0?0:1);
+ return candidate && provedFunctions!=3?1:0;
 }

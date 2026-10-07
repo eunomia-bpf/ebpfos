@@ -5,9 +5,9 @@
 - Kernel `e5604910b`: FENTRY admission removed; full LLVM18 build passes.
   Lifter, source/BTF analyses, compiled linking, epochs/migration/rollback and
   KOperations stay. The reference runtime still needs eBPF compilation.
-- Latest cleanup deletes 11 native pointer/storage cast producers, launchers
-  and replay fixtures; source/BTF and compiled-call host controls pass.
-  Raw: `results/u-native-read-removal-20261007.tar.gz`; producers 0/82.
+- Latest cleanup removes native cast replay regions from six host regression
+  families, keeping read-only source/BTF controls and 12,000 host inputs.
+  Raw: `results/u-native-view-removal-20261007.tar.gz`; producers 0/82.
 
 | Effect idiom | Design | Complete pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
@@ -27,13 +27,13 @@
 - Separate four-vCPU execution bed `e5604910b` differs explicitly from
   canonical `2d3e88d9f`; source uses saved raw BTF. No kernel change.
 - ELF/entrypoint, runtime model and 154 M2 host tests pass. Cleanup gain: 0.
-  Completed U logs compressed; three old diagnostic build directories deleted.
+  Completed U logs compressed; obsolete type/view plugin copies deleted.
 - Distinct U source pilots: compiled/admitted/running 20→23 (+3 each).
   [Result](INODE-COUNT-CLOSURES.md); existing C++ rule, no kernel change.
 - Raw: `results/u-inode-count-closures-20261007.tar.gz`; large artifacts in
   `.build/u-inode-count-closures/`. No broad rollout.
 - Private caller contexts only; shared authority, ownership transfer, SMP
-  synchronization and boot remain unproven. M2 independently joined the
-  descriptor pilot: 32/21,462; inode join pending. Subsystem/switching: 0.
+  synchronization and boot remain unproven. M2 independently joined all U
+  pilots: 40/21,462 configured functions total. Subsystem/switching: 0.
 - Next: ownership/locking producers and complete compiled caller protocols.
   Remaining cleanup: 12 foreign dirty performance recipes preserved.

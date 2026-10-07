@@ -9,7 +9,6 @@ struct opaque;
 #ifdef NATIVE_BTF
 struct opaque { word state; };
 word expose_opaque(struct opaque *p) { return p->state; }
-void *bpf_rdonly_cast(const void *p,unsigned id) { return (void *)p; }
 #endif
 struct child { word value; struct opaque *other; };
 struct shadow { word value; struct opaque *other; };
@@ -48,25 +47,28 @@ def run(*args,**kwargs):
  if r.returncode:raise RuntimeError(r.stdout+r.stderr)
  return r
 def main():
- p=argparse.ArgumentParser();p.add_argument('--types',type=Path,required=True);p.add_argument('--container',type=Path,required=True);p.add_argument('--control',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--types',type=Path,required=True);p.add_argument('--container',type=Path,required=True);a=p.parse_args()
  with tempfile.TemporaryDirectory(prefix='union-container-',dir=a.types.resolve().parent) as tmp:
   w=Path(tmp);(w/'fixture.c').write_text(SOURCE)
   run('clang','-O1','-g','-target','bpf','-DNATIVE_BTF','-c',w/'fixture.c','-o',w/'native.o')
   run('clang','-O1','-g','-emit-llvm','-c',w/'fixture.c','-o',w/'source.bc')
-  env={**os.environ,'EBPFOS_TYPE_BTF':str(w/'native.o')};lib=a.types.resolve().parent
+  env={**os.environ,'EBPFOS_TYPE_BTF':str(w/'native.o')};lib=ROOT/'.build/libbpf-syscall-probe/build'
   flags=run('llvm-config','--cxxflags','--ldflags','--libs','core','passes','irreader').stdout.split()
   run('clang++','-O1',ROOT/'experiments/v-verifier/test_union_containers.cpp','-I',ROOT/'kernel/tools/lib','-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',w/'inspect',*flags)
   facts=run('opt','-load-pass-plugin='+str(a.types.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/'facts.bc',env=env)
   print('types',json.loads(facts.stdout),flush=True)
-  for arm,plugin in [('control',a.control),('candidate',a.container)]:
-   report=json.loads(run('opt','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'facts.bc','-o',w/(arm+'.bc'),env=env).stdout)
-   print(arm,report,flush=True);run(w/'inspect',w/'facts.bc',w/(arm+'.bc'),w/'native.o',arm)
-  twice=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate.bc','-o',w/'twice.bc',env=env).stdout)
-  assert twice['container_reads']==0,twice
-  (w/'cast.c').write_text('void *bpf_rdonly_cast(const void *p,unsigned id){return (void *)p;}\n');libraries=[]
+  (w/'control.bc').write_bytes((w/'facts.bc').read_bytes())
+  report=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'facts.bc','-o',w/'candidate.bc',env=env).stdout)
+  assert report['container_read_candidates']==5,report
+  assert (w/'facts.bc').read_bytes()==(w/'candidate.bc').read_bytes()
+  print('read-only candidates',report,flush=True)
+  run(w/'inspect',w/'facts.bc',w/'candidate.bc',w/'native.o','candidate')
+  second=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate.bc','-o',w/'twice.bc',env=env).stdout)
+  assert second==report and (w/'candidate.bc').read_bytes()==(w/'twice.bc').read_bytes(),second
+  libraries=[]
   names=['direct','nested','zero','volatile_read','stored','atomic_read']
   for arm in ['control','candidate']:
-   run('clang','-O2','-shared','-fPIC',w/(arm+'.bc'),w/'cast.c','-o',w/(arm+'.so'))
+   run('clang','-O2','-shared','-fPIC',w/(arm+'.bc'),'-o',w/(arm+'.so'))
    lib=ctypes.CDLL(str(w/(arm+'.so')))
    for name in names:
     fn=getattr(lib,name);fn.argtypes=[ctypes.c_void_p];fn.restype=ctypes.c_ulong

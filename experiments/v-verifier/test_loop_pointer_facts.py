@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prove native loop-carried types and retain guards and exact addresses."""
+"""Check source loop-carried layout facts without granting pointer authority."""
 import argparse,ctypes,json,os,random,subprocess,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -9,7 +9,6 @@ struct opaque;
 #ifdef NATIVE_BTF
 struct opaque { word state; };
 word expose_opaque(struct opaque *p) { return p->state; }
-void *bpf_rdonly_cast(const void *obj__ign,unsigned int btf_id__k) { return (void *)obj__ign; }
 #endif
 struct node { struct node *next, *right; struct opaque *other; };
 struct parent { word prefix; struct node node; word tail; };
@@ -86,7 +85,7 @@ def run(*args,**kwargs):
  return r
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--types',type=Path,required=True);p.add_argument('--control-types',type=Path,required=True);p.add_argument('--container',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--types',type=Path,required=True);p.add_argument('--container',type=Path,required=True);a=p.parse_args()
  with tempfile.TemporaryDirectory(prefix='loop-facts-',dir=a.types.resolve().parent) as tmp:
   w=Path(tmp);(w/'fixture.c').write_text(SOURCE)
   run('clang','-O1','-g','-target','bpf','-DNATIVE_BTF','-c',w/'fixture.c','-o',w/'native.o')
@@ -95,13 +94,15 @@ def main():
   flags=run('llvm-config','--cxxflags','--ldflags','--libs','core','passes','irreader','bitwriter').stdout.split()
   lib=ROOT/'.build/libbpf-syscall-probe/build'
   run('clang++','-O1',ROOT/'experiments/v-verifier/test_loop_pointer_facts.cpp','-I',ROOT/'kernel/tools/lib','-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',w/'inspect',*flags)
-  for arm,plugin in [('control',a.control_types),('candidate',a.types)]:
-   facts=run('opt','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/(arm+'-facts.bc'),env=env)
-   report=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/(arm+'-facts.bc'),'-o',w/(arm+'.bc'),env=env).stdout)
-   print(arm,json.loads(facts.stdout),report,flush=True)
-   run(w/'inspect',w/(arm+'.bc'),w/'native.o',arm)
-  twice=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate.bc','-o',w/'twice.bc',env=env).stdout)
-  assert twice['container_reads']==0,twice
+  (w/'control.bc').write_bytes((w/'source.bc').read_bytes())
+  facts=run('opt','-load-pass-plugin='+str(a.types.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/'candidate-facts.bc',env=env)
+  report=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate-facts.bc','-o',w/'candidate.bc',env=env).stdout)
+  assert report['container_read_candidates']==3,report
+  assert (w/'candidate-facts.bc').read_bytes()==(w/'candidate.bc').read_bytes()
+  print('source facts',json.loads(facts.stdout),'read-only candidates',report,flush=True)
+  run(w/'inspect',w/'candidate.bc',w/'native.o','candidate')
+  second=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate.bc','-o',w/'twice.bc',env=env).stdout)
+  assert second==report and (w/'candidate.bc').read_bytes()==(w/'twice.bc').read_bytes(),second
   run(w/'inspect',w/'source.bc','atomic',w/'atomic.bc',w/'native.o')
   atomic=json.loads(run('opt','-load-pass-plugin='+str(a.types.resolve()),'-passes=ebpfos-btf-types,verify',w/'atomic.bc','-o',w/'atomic-facts.bc',env=env).stdout)
   assert atomic['loop_pointer_values']==2,atomic
@@ -109,11 +110,10 @@ def main():
   tagged_env={**env,'EBPFOS_TYPE_BTF':str(w/'tagged.btf')}
   tagged=json.loads(run('opt','-load-pass-plugin='+str(a.types.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/'tagged.bc',env=tagged_env).stdout)
   assert tagged['loop_pointer_values']==0,tagged
-  # Readonly casts retain raw null guards. The chain is real allocated storage.
-  (w/'cast.c').write_text('void *bpf_rdonly_cast(const void *p,unsigned id){return (void *)p;}\n')
+  # Source facts retain raw null guards. The host owns the complete chain.
   libs=[]
   for arm in ['control','candidate']:
-   run('clang','-O2','-shared','-fPIC',w/(arm+'.bc'),w/'cast.c','-o',w/(arm+'.so'))
+   run('clang','-O2','-shared','-fPIC',w/(arm+'.bc'),'-o',w/(arm+'.so'))
    lib=ctypes.CDLL(str(w/(arm+'.so')))
    lib.branch_read.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_int];lib.branch_read.restype=ctypes.c_ulong
    lib.loop_read.argtypes=[ctypes.c_void_p,ctypes.c_uint];lib.loop_read.restype=ctypes.c_ulong
@@ -132,5 +132,5 @@ def main():
     assert lib.branch_read(ctypes.byref(holder),n,0)==lib.branch_read(ctypes.byref(holder),n,1)==want
     assert lib.nullable_read(ctypes.byref(holder),n,1)==(parents[0].tail if n else 0)
     empty=ctypes.c_void_p(None);assert lib.loop_read(ctypes.byref(empty),n)==0
-  print('anchored native field cycles, selected field addresses and nullable edges proved; unknown, different, variable, shifted, narrow, atomic and differing-tag edges excluded; idempotent; 2000 native differential chains PASS; host diagnostic only')
+  print('anchored source field cycles, selected addresses and nullable edges described; unknown, different, variable, shifted, narrow, atomic and differing-tag edges excluded; IR unchanged; 2000 host source comparisons PASS; no KVM/admission claim')
 if __name__=='__main__':main()

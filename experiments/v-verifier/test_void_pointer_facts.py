@@ -11,7 +11,6 @@ struct holder { struct child *node; };
 #ifdef NATIVE_BTF
 struct child *native_child(void) { return (void *)0; }
 void *native_void(void) { return (void *)0; }
-void *bpf_rdonly_cast(const void *obj__ign,unsigned int btf_id__k) { return (void *)obj__ign; }
 #else
 extern struct child *native_child(void);
 extern void *native_void(void);
@@ -35,7 +34,7 @@ def run(*args,**kwargs):
  return r
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--types',type=Path,required=True);p.add_argument('--control-types',type=Path,required=True);p.add_argument('--container',type=Path,required=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--types',type=Path,required=True);p.add_argument('--container',type=Path,required=True);a=p.parse_args()
  with tempfile.TemporaryDirectory(prefix='void-origins-',dir=a.types.resolve().parent) as tmp:
   w=Path(tmp);(w/'fixture.c').write_text(SOURCE)
   run('clang','-O1','-g','-target','bpf','-DNATIVE_BTF','-c',w/'fixture.c','-o',w/'native.o')
@@ -44,13 +43,17 @@ def main():
   flags=run('llvm-config','--cxxflags','--ldflags','--libs','core','passes','irreader').stdout.split()
   lib=ROOT/'.build/libbpf-syscall-probe/build'
   run('clang++','-O1',ROOT/'experiments/v-verifier/test_void_pointer_facts.cpp','-I',ROOT/'kernel/tools/lib','-L',lib,'-lbpf','-Wl,-rpath,'+str(lib),'-o',w/'inspect',*flags)
-  for arm,plugin in [('control',a.control_types),('candidate',a.types)]:
-   run('opt','-load-pass-plugin='+str(plugin.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/(arm+'-facts.bc'),env=env)
-   report=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/(arm+'-facts.bc'),'-o',w/(arm+'.bc'),env=env).stdout)
-   print(arm,report,flush=True)
-   run(w/'inspect',w/(arm+'.bc'),w/'native.o',arm)
-  # Both typed reads retain the exact native address and returned value.
-  (w/'helpers.c').write_text('void *child;void set_child(void *p){child=p;}void *native_child(void){return child;}void *native_void(void){return child;}void *bpf_rdonly_cast(const void *p,unsigned id){return (void *)p;}\n')
+  (w/'control.bc').write_bytes((w/'source.bc').read_bytes())
+  facts=run('opt','-load-pass-plugin='+str(a.types.resolve()),'-passes=ebpfos-btf-types,verify',w/'source.bc','-o',w/'candidate-facts.bc',env=env)
+  report=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate-facts.bc','-o',w/'candidate.bc',env=env).stdout)
+  assert report['container_read_candidates']==2,report
+  assert (w/'candidate-facts.bc').read_bytes()==(w/'candidate.bc').read_bytes()
+  print('source facts',json.loads(facts.stdout),'read-only candidates',report,flush=True)
+  run(w/'inspect',w/'candidate.bc',w/'native.o','candidate')
+  second=json.loads(run('opt','-load-pass-plugin='+str(a.container.resolve()),'-passes=ebpfos-btf-container-reads,verify',w/'candidate.bc','-o',w/'twice.bc',env=env).stdout)
+  assert second==report and (w/'candidate.bc').read_bytes()==(w/'twice.bc').read_bytes(),second
+  # Source facts leave the actual addresses and values unchanged.
+  (w/'helpers.c').write_text('void *child;void set_child(void *p){child=p;}void *native_child(void){return child;}void *native_void(void){return child;}\n')
   libs=[]
   for arm in ['control','candidate']:
    run('clang','-O2','-shared','-fPIC',w/(arm+'.bc'),w/'helpers.c','-o',w/(arm+'.so'))

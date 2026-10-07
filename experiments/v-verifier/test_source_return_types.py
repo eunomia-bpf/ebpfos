@@ -16,7 +16,6 @@ union alternative *union_result(struct child *c) { return (void *)c; }
 word *scalar_result(struct child *c) { return &c->value; }
 #ifdef NATIVE_BTF
 word expose(struct parent *p) { return p->tail; }
-void *bpf_rdonly_cast(const void *p,unsigned id) { return (void *)p; }
 #endif
 '''
 def run(*args,**kw):
@@ -34,7 +33,6 @@ def main():
   run('clang++','-O1',ROOT/'experiments/v-verifier/test_source_return_types.cpp',*flags,'-o',w/'inspect')
   print(run(w/'inspect',w/'frontend.bc').stdout.strip(),flush=True)
   env={**os.environ,'EBPFOS_TYPE_BTF':str(w/'native.o')};libraries=[]
-  (w/'cast.c').write_text('void *bpf_rdonly_cast(const void *p,unsigned id){return (void *)p;}\n')
   for arm in ['control','typed']:
    plugins=[] if arm=='control' else ['-load-pass-plugin='+str(b/'source_return_types.so')]
    pipeline='default<O2>,verify' if arm=='control' else 'ebpfos-source-return-types,default<O2>,verify'
@@ -42,10 +40,12 @@ def main():
    # An explicit second producer invocation is idempotent before optimization.
    if arm=='typed':
     run('opt',*plugins,'-passes=ebpfos-source-return-types,ebpfos-source-return-types,verify',w/'frontend.bc','-o',w/'twice.bc')
-   report=run('opt','-load-pass-plugin='+str(b/'btf_types.so'),'-load-pass-plugin='+str(b/'container-reads.so'),'-passes=ebpfos-btf-types,ebpfos-btf-container-reads,verify',w/(arm+'.bc'),'-o',w/(arm+'-container.bc'),env=env)
-   rows=[json.loads(line) for line in report.stdout.splitlines()];assert rows[-1]['container_reads']==(arm=='typed'),rows
+   facts=run('opt','-load-pass-plugin='+str(b/'btf-types.so'),'-passes=ebpfos-btf-types,verify',w/(arm+'.bc'),'-o',w/(arm+'-facts.bc'),env=env)
+   report=run('opt','-load-pass-plugin='+str(b/'container-reads.so'),'-passes=ebpfos-btf-container-reads,verify',w/(arm+'-facts.bc'),'-o',w/(arm+'-container.bc'),env=env)
+   rows=[json.loads(facts.stdout),json.loads(report.stdout)];assert rows[-1]['container_read_candidates']==(arm=='typed'),rows
+   assert (w/(arm+'-facts.bc')).read_bytes()==(w/(arm+'-container.bc')).read_bytes()
    print(arm,rows,flush=True)
-   run('clang','-O2','-shared','-fPIC',w/(arm+'-container.bc'),w/'cast.c','-o',w/(arm+'.so'))
+   run('clang','-O2','-shared','-fPIC',w/(arm+'-container.bc'),'-o',w/(arm+'.so'))
    library=ctypes.CDLL(str(w/(arm+'.so')));library.source_return.argtypes=[ctypes.c_void_p];library.source_return.restype=ctypes.c_ulong;libraries.append(library)
   class Child(ctypes.Structure):_fields_=[('value',ctypes.c_ulong)]
   class Parent(ctypes.Structure):_fields_=[('prefix',ctypes.c_ulong),('child',Child),('tail',ctypes.c_ulong)]
@@ -56,5 +56,5 @@ def main():
     assert library.source_return(address)==value
     assert library.source_return(None)==123
     assert parent.prefix==7 and parent.child.value==99 and parent.tail==value
-  print('ordinary O2 inlining retains caller-scoped view; BTF read-only cast recovered; 2000 native differential pairs and null guards PASS; host diagnostic only',flush=True)
+  print('ordinary O2 inlining retains caller-scoped view; read-only candidates leave IR unchanged; 2000 host source comparisons and null guards PASS; no KVM/admission claim',flush=True)
 if __name__=='__main__':main()
