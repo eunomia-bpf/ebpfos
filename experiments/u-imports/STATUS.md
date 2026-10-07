@@ -1,4 +1,4 @@
-# U status — 2026-10-06
+# U status — 2026-10-07
 
 - Transitional removal completed against the end-state design.
 - Inventory/result: [removal record](../../docs/history/2026-10-06-transitional-removal.md).
@@ -22,5 +22,10 @@
   Unfinished borrowed native-argument work dropped; obsolete own caches removed.
 - Headline unchanged: latest M2 establishes 0/21,462 closure-complete functions;
   admission share and all-eBPF BusyBox boot unmeasured. Cleanup adds no admission.
-- Next: effect idiom designs/pilots in compiled full closures, with separate
-  native Linux differential oracles; no transitional rollout.
+- Follow-up: native pointer-global/per-CPU storage recovery and stale arena/
+  binding drivers removed; exact compiled storage definitions remain.
+- Ten storage diagnostics, BTF/KOperation idempotence and 20,000-call compiled
+  linking pass. Raw: `results/u-endstate-storage-20261007/`; no KVM gain.
+- Field writes join U's effect idioms; M2 owns switching safety design.
+- Next: effect idiom closure pilots (writes first), with separate native
+  Linux differential oracles; general owned shared-object writes unresolved.

@@ -8,22 +8,22 @@
 static bool write(Module &module,char *path){if(verifyModule(module,&errs()))return false;std::error_code e;raw_fd_ostream out(path,e);if(e)return false;WriteBitcodeToFile(module,out);return true;}
 int main(int argc,char **argv){
   if(argc==4 && StringRef(argv[1])=="--duplicate"){
-    ebpfos::BTF image(argv[2]);auto ids=image.find(BTF_KIND_VAR,"native_records");
-    if(ids.size()!=1 || btf__add_var(image.data,"native_records",BTF_VAR_GLOBAL_ALLOCATED,image.type(ids[0])->type)<0)return 1;
+    ebpfos::BTF image(argv[2]);auto ids=image.find(BTF_KIND_VAR,"source_records");
+    if(ids.size()!=1 || btf__add_var(image.data,"source_records",BTF_VAR_GLOBAL_ALLOCATED,image.type(ids[0])->type)<0)return 1;
     __u32 bytes;auto*raw=btf__raw_data(image.data,&bytes);std::error_code e;raw_fd_ostream out(argv[3],e);if(e||!raw)return 1;out.write(static_cast<const char*>(raw),bytes);return 0;
   }
   LLVMContext c;SMDiagnostic e;auto m=parseIRFile(argv[2],e,c);if(!m)return 2;
   if(argc==5 && StringRef(argv[1])=="--prepare"){
     StringRef mode=argv[4];
-    for(GlobalVariable&g:m->globals())if(g.getName().starts_with("native_")){
-      g.setInitializer(nullptr);g.setLinkage(GlobalValue::ExternalLinkage);g.setSection(".ksyms");
+    for(GlobalVariable&g:m->globals())if(g.getName().starts_with("source_")){
+      if(mode=="extern"){g.setInitializer(nullptr);g.setSection(".ksyms");}
       if(mode=="missing")g.eraseMetadata(LLVMContext::MD_dbg);
       if(mode=="expression"){
         SmallVector<DIGlobalVariableExpression*,2>d;g.getDebugInfo(d);g.eraseMetadata(LLVMContext::MD_dbg);
         for(auto*x:d)g.addDebugInfo(DIGlobalVariableExpression::get(c,x->getVariable(),DIExpression::get(c,{dwarf::DW_OP_plus_uconst,8})));
       }
     }
-    auto*g=m->getGlobalVariable("native_records");auto*array=dyn_cast<ArrayType>(g->getValueType());if(!array)return 1;
+    auto*g=m->getGlobalVariable("source_records");auto*array=dyn_cast<ArrayType>(g->getValueType());if(!array)return 1;
     auto*record=dyn_cast<StructType>(array->getElementType());if(!record || record->getNumElements()!=3)return 1;
     if(mode=="integer-expression"){
       auto*f=m->getFunction("load_record");if(!f)return 1;
@@ -35,20 +35,20 @@ int main(int argc,char **argv){
     }
     if(mode=="wrong-ir")record->setBody({PointerType::get(c,0),Type::getInt32Ty(c),record->getElementType(2)});
     if(mode=="wrong-bound"){
-      auto*n=new GlobalVariable(*m,ArrayType::get(array->getElementType(),1),g->isConstant(),g->getLinkage(),nullptr,"short_array");
+      auto*n=new GlobalVariable(*m,ArrayType::get(array->getElementType(),1),g->isConstant(),g->getLinkage(),ConstantAggregateZero::get(ArrayType::get(array->getElementType(),1)),"short_array");
       n->setSection(g->getSection());n->setAlignment(g->getAlign());SmallVector<DIGlobalVariableExpression*,2>d;g->getDebugInfo(d);for(auto*x:d)n->addDebugInfo(x);
       n->takeName(g);g->replaceAllUsesWith(n);g->eraseFromParent();
     }
     return write(*m,argv[3])?0:1;
   }
   if(argc==5 && StringRef(argv[1])=="--check"){
-    ebpfos::BTF image(argv[3]);if(!image.data)return 2;bool records=StringRef(argv[4])=="records",single=StringRef(argv[4])!="none";
+    ebpfos::BTF image(argv[3]);if(!image.data)return 2;bool records=StringRef(argv[4])=="records",single=records || StringRef(argv[4])=="single";
     unsigned pointer=0;for(auto id:image.find(BTF_KIND_STRUCT,"bank"))for(unsigned i=0;i<btf_vlen(image.type(id));i++){
       auto field=btf_members(image.type(id))[i];if(StringRef(btf__name_by_offset(image.data,field.name_off))=="p")pointer=field.type;
     }
     if(!pointer)return 1;unsigned pointee=image.type(image.strip(pointer))->type;
     for(Function&f:*m)if(!f.isDeclaration())for(Instruction&i:instructions(f)){
-      bool expected=f.getName()=="load_record"?records:f.getName()=="load_single"?single:(f.getName()=="load_bits" || f.getName()=="load_truncated")?records:false;
+      bool expected=f.getName()=="load_component"?(StringRef(argv[4])!="all-invalid"):f.getName()=="load_record"?records:f.getName()=="load_single"?single:(f.getName()=="load_bits" || f.getName()=="load_truncated")?records:false;
       if(auto*load=dyn_cast<LoadInst>(&i)){
         if(bool(load->getMetadata("ebpfos.btf.access"))!=expected){errs()<<f.getName()<<": wrong access description\n";return 1;}
         auto*node=load->getMetadata("ebpfos.btf.pointee");if(bool(node)!=expected)return 1;

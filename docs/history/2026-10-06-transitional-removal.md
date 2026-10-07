@@ -440,3 +440,16 @@ no additional confirmed closure; prior native-route counts remain historical.
 
 This is a removal/build follow-up, not an admission or running gain. The current
 confirmed closure-complete count remains 0/21,462 before this step.
+
+Follow-up result (2026-10-07): native pointer-global imports and per-CPU helper
+154 recovery are removed. Storage facts require an allocated compiled
+definition with exact source BTF and debug layout; extern/native slots produce
+no facts. Ten storage diagnostics pass (layout/bounds/ambiguity/extern/metadata
+refusals), along with source BTF and KOperation type tests and the repaired
+20,000-call compiled-link host test. Executable bytes remain unchanged.
+A first/second-pass annotation difference was fixed by completing DIBuilder's
+retained parameters before annotating ordinary BPF calls. Old arena/native
+round drivers and service comparison were deleted. Migration instructions
+now describe only the retained C++ generator. Raw:
+`results/u-endstate-storage-20261007/`. No kernel change or KVM gain;
+confirmed closure count remains 0/21,462.

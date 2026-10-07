@@ -1,35 +1,18 @@
 # BTF migration compiler
 
-`version_pass.cpp` reads old/new BTF through libbpf and applies an LLVM module
-pass to emit a native `gm_migrate_generated` function as bitcode. LLVM's native
-backend produces executable code. Generated headers contain layout constants
-and a function declaration, with no generated C implementation.
+`version_pass.cpp` reads old/new BTF through libbpf and emits
+`gm_migrate_generated` as LLVM bitcode. It copies unchanged byte-aligned
+fields and zeros added fields. Unsupported layout changes are refused.
 
-```sh
-sh tools/componentizer/migrate/build-version-pass.sh .build/m3-cpp-port/version-pass
-.build/m3-cpp-port/version-pass --old-btf OLD.btf --new-btf NEW.btf \
-  --old-type TYPE --new-type TYPE --elf MATCHING-IMAGE \
-  --out .build/layout.h --llvm-out .build/migration.bc
-llc -filetype=obj .build/migration.bc -o .build/migration.o
-python3 tools/componentizer/migrate/test_version_pass.py .build/m3-cpp-port/version-pass
-```
+Build with `build-version-pass.sh OUTPUT`. Test with
+`python3 test_version_pass.py OUTPUT`. Native execution in this test is a
+host diagnostic of the generated algorithm; end-state migration must be
+compiled to eBPF and admitted with its complete runtime closure.
 
-This policy handles added byte-aligned fields: unchanged named fields are copied
-and additions are zeroed. Removed/changed types, overlapping members, bitfields,
-unknown extents and duplicate names require a migration policy and are rejected.
-Runtime null, length and overlap checks leave the destination unchanged on
-failure. Source and destination allocations must be valid in the calling G
-transaction; this function does not establish lifetime or graph ownership.
-`--component-manifest` binds the old layout hash to one discovered object type.
-`--observe-field` and `--owner-type` emit optional layout data for diagnostics.
-The current command targets the host's native pointer ABI for the quiesce
-fixture; cross-architecture native lowering needs the matching target ABI.
+The caller must establish allocation extents, object identity and lifetime.
+The component runtime must quiesce every function touching the changed type,
+migrate all live objects, publish one layout version, and roll back on failure.
+This compiler alone establishes none of those runtime obligations.
 
-`add_btf_field.c` changes a BTF schema through libbpf. `version_provider.bpf.c`
-is a static diagnostic accessor compiled against emitted layout constants,
-using G's shared arena fixture definitions. It is not a translated kernel
-method. Arena compat provides isolation, not verification of the exported graph.
-`run-pipe-version-kvm.sh` uses the existing G quiesce, relayout, publication and
-rollback path in a four-vCPU KVM guest. See `experiments/m3-components/CPP-PORT.md`
-for versions, compiler identities, measured results and limits. Python report
-renderers consume result JSON and logs; they do not produce executable code.
+Native arena migration/accessor routes have been removed. Their recorded
+measurements remain in `docs/history/`; see [design](../../../docs/design.md).

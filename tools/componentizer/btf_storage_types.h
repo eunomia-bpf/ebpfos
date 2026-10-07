@@ -2,7 +2,7 @@
 // Internal helpers for the LLVM matching-image BTF analysis.
 #ifndef EBPFOS_BTF_STORAGE_TYPES_H
 #define EBPFOS_BTF_STORAGE_TYPES_H
-// Native VARs describe allocated storage, not a function's register ABI.
+// Source VARs describe allocated storage, not a function's register ABI.
 // Check every physical field and array bound; LLVM may include explicit byte
 // padding and merge identified records with identical physical layouts.
 static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
@@ -60,12 +60,12 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
   }
   return true;
 }
-static unsigned nativeStorageRoots(Module &module,ImageTypes &types,
+static unsigned sourceStorageRoots(Module &module,ImageTypes &types,
                                    DenseMap<GlobalVariable *,Address> &facts) {
   unsigned count=0;
   for (GlobalVariable &global:module.globals()) {
-    if (!global.isDeclaration() || !global.hasExternalLinkage() ||
-        global.getSection()!=".ksyms" || global.getAddressSpace()!=0)continue;
+    if (global.isDeclaration() || global.getSection()==".ksyms" ||
+        global.getAddressSpace()!=0)continue;
     auto ids=types.image.find(BTF_KIND_VAR,global.getName());
     if (ids.size()!=1 || types.declarationTags.count(ids[0]))continue;
     unsigned id=types.image.type(ids[0])->type;
@@ -114,27 +114,5 @@ static std::optional<Address> constantAddress(ImageTypes &types,Value *value,
     if (!overflow) {result->offset=next;return result;}
   }
   return std::nullopt;
-}
-// bpf_this_cpu_ptr changes the CPU instance of native storage, not its VAR
-// type. In particular, pointer-valued VARs are pointer *storage*: loading
-// them produces the pointee, whereas the helper result still addresses a slot.
-static std::optional<Address> nativePerCpuStorage(ImageTypes &types,
-    Instruction &instruction,const DenseMap<Value *,Address> &facts) {
-  auto *call=dyn_cast<CallInst>(&instruction);
-  if (!call || !call->getType()->isPointerTy() ||
-      call->getType()->getPointerAddressSpace()!=0 || call->arg_size()!=1 ||
-      call->getFunctionType()->isVarArg() || call->getFunctionType()->getNumParams()!=1 ||
-      !call->getArgOperand(0)->getType()->isPointerTy() ||
-      call->getArgOperand(0)->getType()->getPointerAddressSpace()!=0 || call->isInlineAsm())return std::nullopt;
-  auto *helper=dyn_cast<ConstantExpr>(call->getCalledOperand());
-  auto *id=helper && helper->getOpcode()==Instruction::IntToPtr ?
-      dyn_cast<ConstantInt>(helper->getOperand(0)) : nullptr;
-  if (!id || !id->getType()->isIntegerTy(64) || id->getZExtValue()!=154)return std::nullopt;
-  // The machine lowering declares the actual native per-CPU ksym. Do not
-  // transfer a type from a loaded pointer, arbitrary address or another helper.
-  auto *global=dyn_cast<GlobalVariable>(call->getArgOperand(0));
-  if (!global || !global->isDeclaration() || !global->hasExternalLinkage() ||
-      global->getSection()!=".ksyms" || !global->getMetadata("ebpfos.percpu_ksym"))return std::nullopt;
-  return constantAddress(types,global,facts);
 }
 #endif

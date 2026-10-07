@@ -711,7 +711,7 @@ static const btf_type *nativeDefinitionParameters(ImageTypes &types,Function &fu
   }
   return proto;
 }
-// Import declarations name the native function directly. If their generic IR
+// Import declarations retain the source function signature. If their generic IR
 // fallback describes a native typed pointer as void*, recover the authoritative
 // source prototype rather than emitting the erased pointee into object BTF.
 // Definitions retain their source debug types, even after a source-level cast.
@@ -967,92 +967,11 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     auto &context=module.getContext();DIBuilder debug(module,true);
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
-    DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,globals=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0;
+    DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0;
     bool changed=false;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
-    unsigned storageRoots=nativeStorageRoots(module,types,globalFacts);
-    DenseMap<DIGlobalVariableExpression *,DIGlobalVariableExpression *> replacements;
-    // Section/runtime-pointer lowering can introduce a native pointer-valued
-    // variable with a void* debug fallback. The actual extern symbol, unique
-    // image VAR and pointer storage ABI identify its type, not its spelling.
-    for (GlobalVariable &global:module.globals()) {
-      if (!global.isDeclaration() || !global.hasExternalLinkage() ||
-          global.getSection()!=".ksyms" || global.getAddressSpace()!=0)continue;
-      auto ids=types.image.find(BTF_KIND_VAR,global.getName());
-      if (ids.size()!=1 || types.declarationTags.count(ids[0]))continue;
-      unsigned id=types.image.type(ids[0])->type;
-      auto *native=types.image.type(types.image.strip(id));
-      if (!native || !btf_is_ptr(native) || !matches(types,global.getValueType(),id))continue;
-      globalFacts[&global]={id,0};
-      SmallVector<DIGlobalVariableExpression *,2> descriptions;
-      global.getDebugInfo(descriptions);
-      bool precise=!descriptions.empty();
-      for (auto *expression:descriptions) {
-        auto *variable=expression->getVariable();
-        DIType *source=variable->getType();
-        // A recovered declaration may intentionally stop at pointers stored
-        // in its complete outer record. Recognize that imported graph only
-        // after checking it against this exact VAR again.
-        while (auto *wrapper=dyn_cast_or_null<DIDerivedType>(source))
-          source=wrapper->getBaseType();
-        auto *record=dyn_cast_or_null<DICompositeType>(source);
-        bool importedRecord=record && !record->isForwardDecl() && record->getFile() &&
-            record->getFile()->getFilename()=="matching-image-btf";
-        precise &= types.describes(id,variable->getType()) ||
-            (importedRecord && types.describesParameter(id,variable->getType()));
-      }
-      if (precise)continue;
-      imported.supported=true;
-      DIType *type=imported.get(id);
-      if (!imported.supported) {
-        declarations.supported=true;
-        type=declarations.get(id);
-        if (!declarations.supported)continue;
-      }
-      if (!type)continue;
-      if (descriptions.empty()) {
-        if (!unit)unit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"eBPFOS matching BTF",true,"",0);
-        global.addDebugInfo(debug.createGlobalVariableExpression(unit,global.getName(),
-            global.getName(),file,0,type,false,false));
-      } else {
-        global.eraseMetadata(LLVMContext::MD_dbg);
-        for (auto *expression:descriptions) {
-          auto *variable=expression->getVariable();
-          // A cut can retain an extern's source scope without listing its
-          // CU as a module root. Once the recovered type makes that scope
-          // reachable, the backend rejects the dangling CU and drops BTF.
-          // Preserve the real source scope and retain its existing CU.
-          DIScope *scope=variable->getScope();
-          while (scope && !isa<DICompileUnit>(scope))scope=scope->getScope();
-          if (auto *cu=dyn_cast_or_null<DICompileUnit>(scope)) {
-            auto *units=module.getOrInsertNamedMetadata("llvm.dbg.cu");
-            bool listed=false;
-            for (auto *existing:units->operands())listed |= existing==cu;
-            if (!listed)units->addOperand(cu);
-          }
-          // Keep source scopes, locations, alignment and declaration tags.
-          // Only the extern's lost type changes; executable storage does not.
-          auto *replacement=debug.createGlobalVariableExpression(variable->getScope(),
-              variable->getName(),global.getName(),variable->getFile(),variable->getLine(),
-              type,false,false,expression->getExpression(),variable->getStaticDataMemberDeclaration(),
-              variable->getTemplateParams(),variable->getAlignInBits(),variable->getAnnotations());
-          replacements[expression]=replacement;
-          global.addDebugInfo(replacement);
-        }
-      }
-      ++globals;changed=true;
-    }
-    if (auto *units=module.getNamedMetadata("llvm.dbg.cu"))
-      for (auto *operand:units->operands())if (auto *cu=dyn_cast<DICompileUnit>(operand)) {
-        SmallVector<Metadata *,16> retained;bool replaced=false;
-        for (auto *expression:cu->getGlobalVariables()) {
-          auto found=replacements.find(expression);
-          retained.push_back(found==replacements.end() ? expression : found->second);
-          replaced |= found!=replacements.end();
-        }
-        if (replaced)cu->replaceGlobalVariables(DIGlobalVariableExpressionArray(debug.getOrCreateArray(retained)));
-      }
+    unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);
     for (Function &function:module) {
       if (function.isIntrinsic())continue;
       auto *proto=prototype(types,function);
@@ -1067,7 +986,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
                 btf_params(proto)[arg.getArgNo()].type,
                 dyn_cast_or_null<DIType>(description[arg.getArgNo()+1]));
       }
-      // Repair erased native declarations and incomplete outer records of
+      // Repair erased source declarations and incomplete outer records of
       // definitions from the matching FUNC, keeping body debug scopes intact.
       if (exact && (!function.getSubprogram() ||
           incomplete ||
@@ -1076,7 +995,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         SmallVector<Metadata *,8> signature{imported.get(proto->type)};
         for (Argument &arg:function.args())signature.push_back(imported.get(btf_params(proto)[arg.getArgNo()].type));
         DebugTypes *target=&imported;
-        // Retain complete native types whenever they import cleanly. Only a
+        // Retain complete source types whenever they import cleanly. Only a
         // declaration whose unrelated nested graph cannot be represented
         // needs incomplete types behind its record members' pointers.
         if ((function.isDeclaration() || incomplete) && !imported.supported) {
@@ -1143,8 +1062,6 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
       for (Instruction &instruction:instructions(function))
         if (auto fact=koperationResult(types,instruction)) {
           facts[&instruction]=*fact;++koperationReturns;
-        } else if (auto fact=nativePerCpuStorage(types,instruction,facts)) {
-          facts[&instruction]=*fact;
         }
       DenseMap<Value *,Address> descriptions;
       SmallPtrSet<Value *,16> ambiguous;
@@ -1298,13 +1215,15 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
         }
       }
     }
+    // Finish retained parameter nodes before annotating ordinary BPF calls.
+    // Otherwise a second pass sees parameters absent on the first pass.
+    debug.finalize();
     unsigned unused=0,callTypes=callParameters(module,types,unused);
     changed |= callTypes!=0 || unused!=0;
-    debug.finalize();
-    if ((recovered || imports || globals) && !module.getModuleFlag("Debug Info Version"))
+    if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
     if (verifyModule(module,&errs()))report_fatal_error("BTF recovery produced invalid LLVM debug information");
-    outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_import_types",globals},{"global_storage_roots",storageRoots},{"pointer_values",values},
+    outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_storage_roots",storageRoots},{"pointer_values",values},
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
         {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns}})<<'\n';
@@ -1435,7 +1354,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           }
         if (existing) {retained.push_back(node);continue;}
         // Stock arg:untrusted excludes NULL. An unused pointer needs no
-        // record access contract. Keep the published native signature, but
+        // record access contract. Keep the published source signature, but
         // canonicalize direct compiled-call operands to NULL so stock's
         // generic memory-argument check need not read the unused record.
         // Source contracts and all observable uses remain unchanged.

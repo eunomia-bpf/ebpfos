@@ -35,9 +35,9 @@ BusyBox as eBPF.
 
 | Lane | Model | Work | Oracle |
 |---|---|---|---|
-| U | assistant (assistant model) | Remove transitional code (inventory first in `docs/history/2026-10-06-transitional-removal.md`), then effect idiom designs (locking, allocation and ownership, reference counts) in end-state form | Removal list and passing build/tests; closure tests per idiom |
+| U | assistant (assistant model) | Remove transitional code (inventory first in `docs/history/2026-10-06-transitional-removal.md`), then effect idiom designs (locking, allocation and ownership, reference counts, field writes) in end-state form | Removal list and passing build/tests; closure tests per idiom |
 | V | assistant (assistant model) | Type idiom designs (lists and container-of, per-CPU, RCU, user copies, tagged pointers, unions/bitfields) proven by closure tests | Closure tests per idiom |
-| M2 | assistant (assistant model) | Closure-complete measurement and the field-write idiom design | STATUS.md headline; closure tests for writes |
+| M2 | assistant (assistant model) | Closure-complete measurement and component-switching safety design | STATUS.md headline; switching model and closure tests |
 | RW1 | assistant (assistant model, web search) | Related work: live update and hot-swappable OS components | `docs/related-work/live-update.md` with citations |
 | RW2 | assistant (assistant model, web search) | Related work: safe extensibility, verification, compartmentalization, specialization | `docs/related-work/extensibility-and-specialization.md` |
 | RW3 | assistant (assistant model, web search) | New capabilities that were not possible before, ranked; recommends the paper's core | `docs/related-work/new-capabilities.md` |
