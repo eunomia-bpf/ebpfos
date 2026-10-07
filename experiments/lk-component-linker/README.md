@@ -9,6 +9,8 @@ removed, together with the IR-text member ABI checker. Saved native binding
 plugins and post-codegen ELF repairs are not supported compiler inputs.
 The retained admission harness no longer reads native-call counter maps.
 Its ordinary compiled-program loading and admitted BTF inspection remain.
+The orphan native first-fault pointer-return fixture is also removed; a native
+fault helper is not a compiled provider or an end-state error protocol.
 The removal's before/after canonical KVM load preserves all six descriptor
 pilot bodies: [inventory/result](../../docs/history/2026-10-06-transitional-removal.md#remaining-native-call-counter-reader--2026-10-07).
 

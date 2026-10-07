@@ -1844,3 +1844,32 @@ provider linking and BTF records, LLVM MC lifter, idiom analyses, separate
 native oracle, component runtime reference algorithms, epochs/migration/
 rollback and KOperations. The fourteen foreign dirty cleanup regions remain
 untouched. No new native fault or argument adapter replaces the fixture.
+
+Delivery: the orphan fixture is deleted after inventory `a66bd4d4` was pushed;
+the linking README records the removal. Current C++ component linker and
+subprogram plugin rebuild on LLVM18.1.3. Whole-module and cached-unit host
+controls retain ordinary unresolved compiled declarations (no `.ksyms`
+conversion); linked compiled providers retain defined function BTF and exact
+scalar prototypes, and their actual objects open in libbpf. Input source
+bitcode stays unchanged. ELF/program-set and closure-entrypoint host checks,
+the 100,000-call runtime reference model and 174 current M2 working-checkout
+host tests pass. Host permission failures are diagnostics, not admissions.
+Removed Python product producers remain absent (0/82).
+
+Raw: `results/u-first-fault-removal-20261007.tar.gz`, 17 byte-verified
+files/12,787 bytes, SHA-256
+`a4f9c3285102cbf918543e772fdcca6efa2c7ee3cca683525e538d95e99c7bb9`.
+The active linker/plugin reuse `.build/u-endstate-compiler`; temporary test
+builds and expanded logs are deleted. The inspected `file_close_fd_locked`
+closure reaches `__put_unused_fd` and writes through loaded fdtable/bitmap
+pointers, outside the current exact-argument write-contract model. This is
+source inspection only, with no pilot, admission or general ownership claim;
+its temporary 56 MiB IR outputs are deleted. No kernel change or new guest.
+Kernel remains clean at `e5604910b`. U compiled/admitted/running remain
+26/26/26 (+0); latest actual file-mode evidence still has three admitted
+original bodies and 1,024 identical paired four-vCPU KVM cases:
+[report](../../experiments/u-imports/FILE-MODE-CLOSURES.md),
+`results/u-file-mode-closures-20261007.tar.gz`. M2 committed headline stays
+43/21,462 (+0 cleanup); complete-subsystem/switching admissions stay zero,
+and all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup
+regions remain pending and untouched; their removal is not claimed.
