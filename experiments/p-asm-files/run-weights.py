@@ -18,7 +18,7 @@ def main():
     parser.add_argument('--lifter', type=Path, required=True)
     parser.add_argument('--object', type=Path, required=True)
     parser.add_argument('--set-object', type=Path)
-    parser.add_argument('--pilot',choices=('weights','memory'),default='weights')
+    parser.add_argument('--pilot',choices=('weights','memory','strings','page'),default='weights')
     parser.add_argument('--diagnose-native-lift',action='store_true',
                         help='also run LLVM-native output as an instruction-semantics diagnostic')
     parser.add_argument('--canonical', type=Path, required=True)
@@ -39,18 +39,21 @@ def main():
             subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
 
     memory=args.pilot=='memory'
-    functions={'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
-    driver=HERE/('memory_driver.c' if memory else 'weight_driver.c')
-    (build/'selection.txt').write_text('memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
+    page=args.pilot=='page'
+    strings=args.pilot in ('strings','page')
+    feature_options=['--features',args.canonical/'feature-bits.tsv'] if strings else []
+    functions={'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
+    driver=HERE/('page_driver.c' if page else 'string_driver.c' if strings else 'memory_driver.c' if memory else 'weight_driver.c')
+    (build/'selection.txt').write_text('copy_page\n' if page else '__memcpy\nmemcpy_orig\n' if strings else 'memcpy_orig\n' if memory else '__sw_hweight32\n__sw_hweight64\n')
     command('driver', ['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',driver,'-o',build/'driver.bc'])
-    command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline'])
-    if memory:
+    command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
+    if memory or (strings and not page):
         if not args.set_object: raise ValueError('--set-object required for memory pilot')
-        (build/'set-selection.txt').write_text('memset_orig\n')
-        command('lift-set', [args.lifter,build/'lifted.bc',args.set_object,build/'set-selection.txt',build/'memory.bc',run/'lift-set.json','--no-inline'])
+        (build/'set-selection.txt').write_text('copy_page\n' if strings else 'memset_orig\n')
+        command('lift-set', [args.lifter,build/'lifted.bc',args.set_object,build/'set-selection.txt',build/'memory.bc',run/'lift-set.json','--no-inline',*feature_options])
     command('opt', ['opt-18','-passes=internalize,default<O2>,verify',
         '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer',
-        build/('memory.bc' if memory else 'lifted.bc'),'-o',build/'final.bc'])
+        build/('memory.bc' if memory or (strings and not page) else 'lifted.bc'),'-o',build/'final.bc'])
     flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','--system-libs'],text=True).split()
     command('subprogram-plugin',['clang++-18','-shared','-fPIC',*flags,'-std=c++17',
         ROOT/'tools/componentizer/component_link/subprograms.cpp','-o',build/'subprograms.so'])
@@ -64,13 +67,22 @@ def main():
         native_objects=[build/'copy-native.o',build/'set-native.o']
         for source,dest,function in zip((args.object,args.set_object),native_objects,('memcpy_orig','memset_orig')):
             command('oracle-symbol-'+function,['llvm-objcopy-18','--globalize-symbol='+function,source,dest])
-    command('native-link', ['clang-18','-static',build/'native-driver.o',*native_objects,'-o',build/'oracle'])
+    oracle_options=[]
+    if strings:
+        native_objects=[args.object] if page else [args.object,args.set_object]
+        features={int(row.split()[0]):int(row.split()[1]) for row in (args.canonical/'feature-bits.tsv').read_text().splitlines() if row and not row.startswith('#')}
+        (build/'machine_features.h').write_text('static const unsigned char asm_machine_features[]={'+','.join(str(features.get(i,255)) for i in range(max(features)+1))+'};\n')
+        (build/'alternatives.ld').write_text('SECTIONS { .altinstructions : { asm_alternatives_start = .; KEEP(*(.altinstructions)) asm_alternatives_end = .; } } INSERT AFTER .text;\n')
+        command('native-alternatives',['clang++-18','-O2','-I',build,'-c',HERE/'native_alternatives.cpp','-o',build/'native-alternatives.o'])
+        native_objects.append(build/'native-alternatives.o')
+        oracle_options=['-Wl,-T,'+str(build/'alternatives.ld')]
+    command('native-link', ['clang-18','-static',build/'native-driver.o',*native_objects,*oracle_options,'-o',build/'oracle'])
     if args.diagnose_native_lift:
-        source_functions=build/('memory.bc' if memory else 'lifted.bc')
+        source_functions=build/('memory.bc' if memory or (strings and not page) else 'lifted.bc')
         command('extract-native-lift',['llvm-extract-18',*['--func='+f for f in sorted(functions)],source_functions,'-o',build/'native-functions.bc'])
         command('native-lift-codegen',['clang-18','-O2','-target','x86_64-linux-gnu','-c',build/'native-functions.bc','-o',build/'lifted-native.o'])
         command('native-lift-link',['clang-18','-static',build/'native-driver.o',build/'lifted-native.o','-o',build/'lifted-oracle'])
-    command('runner', ['clang-18','-O2','-static',*(['-DWRITE_BITMAP_DRIVER'] if memory else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',ROOT/'experiments/u-imports/write_closure_runner.c',
+    command('runner', ['clang++-18' if strings else 'clang-18','-O2','-static',*(['-DWRITE_BITMAP_DRIVER'] if memory else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'string_runner.cpp' if strings else ROOT/'experiments/u-imports/write_closure_runner.c',
         args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     for name in ('closure.o','lifted.bc','final.bc','selection.txt'):
         shutil.copy2(build/name,run/name)
@@ -89,8 +101,11 @@ def main():
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox uname -a
 echo ASM_CPUS=$(/bin/busybox nproc)
-/run RUN_ARGUMENT
+/run RUN_ARGUMENT > /execution.log 2>&1
 status=$?
+echo EXECUTION_BEGIN
+/bin/busybox gzip -c /execution.log | /bin/busybox base64
+echo EXECUTION_END
 if [ -f /verifier.log ]; then
  echo VERIFIER_BEGIN
  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
@@ -112,7 +127,7 @@ while true; do /bin/busybox sleep 60; done
         with path.open('w') as log:
             process=subprocess.Popen(argv,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
             try:
-                deadline=time.monotonic()+180
+                deadline=time.monotonic()+600
                 while process.poll() is None and time.monotonic()<deadline:
                     if 'ASM_RC=' in path.read_text(): break
                     time.sleep(.2)
@@ -124,14 +139,19 @@ while true; do /bin/busybox sleep 60; done
         if 'VERIFIER_BEGIN' in text:
             encoded=text.split('VERIFIER_BEGIN',1)[1].split('VERIFIER_END',1)[0]
             (run/(mode+'-verifier.log')).write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        execution=''
+        if 'EXECUTION_END' in text:
+            encoded_execution=text.split('EXECUTION_BEGIN',1)[1].split('EXECUTION_END',1)[0]
+            execution=gzip.decompress(base64.b64decode(encoded_execution)).decode()
+            (run/(mode+'-execution.log')).write_text(execution)
         if 'ASM_RC=0' not in text or 'ASM_CPUS=4' not in text:
             raise RuntimeError(f'{mode} failed; see {path}')
         if not native_mode:
-            bodies={line.split('=',1)[1].strip() for line in text.splitlines() if line.startswith('WRITE_BODY name=')}
+            bodies={line.split('=',1)[1].strip() for line in execution.splitlines() if line.startswith('WRITE_BODY name=')}
             if not functions<=bodies:
-                raise RuntimeError(f'{mode} did not retain both lifted bodies: {bodies}')
+                raise RuntimeError(f'{mode} did not retain the lifted bodies: {bodies}')
             (run/(mode+'-bodies.json')).write_text(json.dumps(sorted(bodies),indent=2)+'\n')
-        return [line.strip() for line in text.splitlines() if line.startswith('CASE ')]
+        return [line.strip() for line in execution.splitlines() if line.startswith('CASE ')]
 
     native=guest('native',args.canonical/'image.bzImage')
     if args.diagnose_native_lift:
@@ -147,7 +167,16 @@ while true; do /bin/busybox sleep 60; done
     # Independent mathematical review is a bounded test, not a proof.
     for line in bpf:
         _,function,seed,result,untouched,*values = line.split()
-        if memory:
+        if strings:
+            seed=int(seed);function=int(function);seed=seed+function*512 if page else seed;mask=(1<<64)-1
+            expected=bytearray().join((((i*0x0102030405060708)&mask)^((seed*0x0101010101010101)&mask)^0xa5a5a5a5a5a5a5a5).to_bytes(8,'little') for i in range(512))
+            source=b''.join((((i*0x0807060504030201)&mask)^((seed*0x1717171717171717)&mask)^0x5a5a5a5a5a5a5a5a).to_bytes(8,'little') for i in range(512))
+            dst=8+((seed>>4)&7);src=8+(seed&7);length=seed%97
+            if page or function: expected[:]=source
+            else: expected[dst:dst+length]=source[src:src+length]
+            observed=b''.join(int(v).to_bytes(8,'little') for v in values)
+            assert observed==expected+source and int(result)==0 and int(untouched)==0
+        elif memory:
             seed=int(seed);function=int(function)
             expected=bytearray(((i*3+seed*7)^0xa5)&255 for i in range(128))
             source=bytes(((i*17+seed*11)^0x5a)&255 for i in range(128))
@@ -158,9 +187,10 @@ while true; do /bin/busybox sleep 60; done
         else:
             expected=(int(values[0])&(0xffffffff if int(function)==0 else 0xffffffffffffffff)).bit_count()
             assert int(result)==expected and int(untouched)==0
-    summary={'selections':2,'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
-             'source_objects':list(map(str,(args.object,args.set_object) if memory else (args.object,))),
-             'functions':sorted(functions),'canonical_admission':True}
+    summary={'selections':len(functions),'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
+             'source_objects':list(map(str,(args.object,args.set_object) if memory or (strings and not page) else (args.object,))),
+             'functions':sorted(functions),'canonical_admission':True,
+             'context':'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}
     (run/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary),flush=True)
 

@@ -1,9 +1,90 @@
-# File assembly: first compilation batch
+# File assembly compilation
+
+
+**Latest batch: `copy_page` is admitted and executed as a real assembly
+subprogram.** The lifter selects its empty REP_GOOD alternative from the
+canonical guest's recorded feature bits, decodes REP MOVSQ, and emits a
+512-element IR loop with the original register updates. Linux's ordinary C
+ABI supplies DF=0. The separate native oracle links the original configured
+object and applies the same binary alternative records before calling it;
+its raw log records feature 112, two bytes of original code, zero replacement
+bytes. All 1,024 paired cases match every destination and source byte (4 KiB
+each). An independent array comparison also agrees. Loaded function records
+retain `copy_page` and the driver. The exact object loads in the canonical
+four-CPU guest: 19,995 processed instructions at the unchanged 1,000,000 limit,
+max/total/peak states 4/195/195, 388 JIT bytes and two subprograms. The execution
+test guest remains the separately identified `#63` test bed.
+
+The C++ section reader now resolves relocatable alternative, exception and
+jump-table fields with their target sections and PC32/PC64 relocations.
+Alternative selection follows `alternative.c`: inverted features, the last
+eligible replacement at a site, maximum original padding, and re-based
+replacement branches. Unsupported direct-call alternatives and mutable
+jump-label bindings remain open. Exception sites report their type/data and
+recovery address; they are not silently discarded. REP MOVS/STOS have ordinary
+IR memory semantics, including zero count, direction and preserved arithmetic
+flags; they do **not** require KOperations merely because they use REP.
+Fault recovery still requires the relevant context and operation semantics.
+
+Direct assembly tail jumps now link to separately lifted bodies through the
+current C argument registers. In the configured CPU vector, FSRM (580) is off:
+`__memcpy` therefore retains its tail jump to `memcpy_orig`. Both bodies lift
+from the object and occur in the full emitted source graph. This is compilation
+evidence, not an admission of that memory closure. Ordinary assembly CALLs,
+nonstandard tail ABIs and pointer-address byte comparisons remain open.
+
+
+The configured `__memcpy` → `memcpy_orig` link reaches BPF code generation.
+The native diagnostic generated from its lifted IR matches the original object
+on 1,024 KVM cases (including the repeated page-copy control), with complete
+4 KiB source/destination arrays. The eBPF object is **rejected before execution**:
+
+```
+110: (bc) w1 = w2
+111: (ac) w1 ^= w0
+R1 32-bit pointer arithmetic prohibited
+```
+
+This is the source/destination low-byte comparison in `memcpy_orig`, compiled
+from CMP8rr; pointer bits have not yet been projected to scalar address data.
+The stock test guest processes 20,021 instructions at the unchanged limit.
+No eBPF differential result or admission is claimed for these copy bodies.
+Raw: `results/p-asm-copy-tail-20261007/`. The initial unresolved-tail control
+is retained in `results/p-asm-strings-20261007/`.
+
+The new **lane-local** source-graph/admission join uses a saved snapshot of
+M2's 73 admissions, the prior two population-count admissions and this page
+copy admission. It includes the two compiled but unadmitted copy bodies:
+
+| First structural barrier | Original graph | With five assembly definitions |
+| --- | ---: | ---: |
+| No root IR body | 497 | 492 |
+| Closure reaches unavailable body | 13,767 | 13,765 |
+| Closure reaches unresolved indirect call | 1,271 | 1,271 |
+| Closed direct graph, unverified | 5,854 | 5,858 |
+| Confirmed closure-complete | 73 | **76** |
+
+Headline: **76/21,462 (0.3541%)**, in the recorded private fixtures.
+Two existing image functions leave the unavailable-body barrier:
+`folio_copy` and `fixup_bad_iret` both reach **closed direct graph, unverified**.
+`folio_copy` still needs typed page/PFN-to-memory mapping, its original source
+caller and its whole closure admitted. `fixup_bad_iret` still needs the P7
+exception/return context, per-CPU stack fields and admission of its entire
+memory-copy closure. Neither caller is credited as admitted. This join keeps
+the original graph's static-call obligations: lane SC owns their binding
+lowering and its separate measurement. The shared M2 headline is not rewritten.
+
+Raw completed page batch and graph join: `results/p-asm-page-20261007/`.
+`canonical-source-graph.tsv`, `m2-outcomes-snapshot.json` and
+`closure-measurement.json` retain the counted definitions, barriers and
+caller transitions. The compiler diagnostic suite now has six tests,
+including alternatives, REP byte order/direction and linked tail transfers;
+host execution is not additional kernel coverage.
 
 The census is complete for the original M2 missing-body set: **497 rows,
 496 decoded extents, one zero-size symbol**. Source attribution is partial:
-66 matching `.S` object candidates, 374 generated static-call assembly entries,
-two explicit IR aliases and unresolved remaining origins. See [CENSUS.md](CENSUS.md).
+66 matching `.S` object candidates, 54 decoded but unattributed extents,
+374 lane-SC bindings, two explicit IR aliases and one zero-size extent. See [CENSUS.md](CENSUS.md).
 The reverse graph reproduces all 13,767 image roots behind the unavailable-body
 barrier. Native bytes come from the pinned boot image, not the replaced
 persistent `vmlinux`.
@@ -85,25 +166,29 @@ coverage. Unbound state is never initialized to an invented zero. No verifier
 semantics or budgets changed; no KOperation without its instruction semantics
 and proof was introduced.
 
-Remaining work is substantial. The section reader records the kernel's packed
-alternative, exception and jump-table layouts, but function lifting currently
-rejects affected sites until their full semantics are implemented. The first
+Remaining work is substantial. Function lifting selects configured ordinary
+alternatives; exception recovery, direct-call alternatives and jump-label
+bindings remain open. The first
 failures and requirements are:
 
 | Function/family | Observed first failure / required work |
 | --- | --- |
-| `copy_mc_enhanced_fast_string` (8,643 original closures) | `__ex_table`; one-opcode REP MOVSB operation with source/destination bounds and machine-check recovery semantics. No admission or caller improvement. |
-| `memcpy` / `memset` / `memmove` | Interpret configured alternatives, propagate ABI through assembly tail calls, compile scalar fallbacks and provide REP MOVS/STOS instruction KOperations. Their LLVM intrinsic callers remain separate obligations. |
+| `copy_mc_enhanced_fast_string` (8,643 original closures) | Exception type/data 14 and recovery PC; faultable source/destination authority and machine-check context. REP MOVSB itself now has an IR loop meaning. No admission or caller improvement. |
+| `memcpy` / `memset` / `memmove` | Configured alternatives and C tail transfers now compile. Pointer-byte comparisons/alignment, memory bounds, remaining register ABIs and whole-closure admission remain. REP MOVS/STOS use IR loops. Intrinsic callers remain separate obligations. |
+| `blake2s_compress_avx512` / `blake2s_compress_ssse3` (355 original closures each) | Read-only ELF constants need typed IR data bindings; vector move/arithmetic/shuffle opcodes still need scalar IR semantics. |
+| `csum_partial_copy_generic` | Exception type/data 3 at PC 80 to fixup PC 460; faultable memory authority, carry/rotate opcodes and prefetch semantics remain. |
+| `copy_to_nontemporal` | Exception type/data 3 at PC 16; non-temporal stores, SFENCE and fault recovery semantics remain. |
+| `rdmsr_safe_regs` / `wrmsr_safe_regs` | Exception type/data 1 at PC 34; per-opcode RDMSR/WRMSR authority and execution context remain. |
 | `__clear_pages_unrolled` | Caller's AX operand is narrow; its wider store read needs the caller's actual materialization facts. No invented high bits. |
 | `copy_page_regs` | Register ABI from assembly callers; ordinary copy computation plus prefetch instruction semantics. |
 | `rep_movs_alternative` / `rep_stos_alternative` | Register tuples, alternatives, exception recovery and REP instruction semantics. |
-| `__switch_to_asm` | Alternatives; P7 task context, typed saved task stack/register state, GS per-CPU fields and architectural SP changes. |
-| `asm_load_gs_index` | Exception table; GS/segment state and the applicable P7 execution context. |
+| `__switch_to_asm` | Configured alternatives decoded; external `__switch_to` transfer, P7 task context, typed saved stack/register state, GS per-CPU fields and architectural SP changes remain. |
+| `asm_load_gs_index` | Exception type/data 1 at PC 3; GS/segment state and the applicable P7 execution context. |
 | `clear_bhb_loop` | Assembly CALL needs linked register ABI; architectural stack and speculation-barrier semantics. |
 | `write_ibpb` / `native_save_fl` | Per-opcode WRMSR / flag-state instruction proofs and typed execution context. |
 | Syscall, exception, IRQ/NMI entry and return-to-user code | P7/P8 context records and single-instruction operations for entry/return, interrupt state, segment/control registers and stack transitions. Many are ELF code labels outside the STT_FUNC headline denominator. |
 | Startup/PI code | Boot context, page-table/control-register operations and complete code-symbol/source attribution. |
-| Generated static calls | Compile the kernel's mutable target/typed-export semantics; a boot-time direct jump alone is insufficient. |
+| `__SCT__*` bindings | Lane SC; excluded from assembly lifting under design commit `3ccb12e3`. |
 
 These requirements do not add an entry mechanism, context-switch mechanism,
 native binding or fallback outside the design. SIMD/crypto opcode semantics,
@@ -116,3 +201,11 @@ Memory diagnostic/rejection: `results/p-asm-memory-20261007/`.
 The initial BTF failure, inlined control and global-BTF/mask controls remain in
 their separately named `results/p-asm-*-20261007/` directories. All are
 untracked. Reproduction commands and tools are in [README.md](README.md).
+
+Highest-ranked open-body probes with the configured feature vector and explicit
+exception records: `results/p-asm-lifter-sections-20261007/open-*.json` and
+`open-commands.json`. The zero-size/unattributed extents still need their real
+symbol/source and ABI attribution; no guessed C prototype is used to lift them.
+The page observation-loop codegen failure and interrupted serial-only control
+remain in `results/p-asm-page-codegen-control-20261007/` and
+`results/p-asm-page-serial-control-20261007/`. Neither is counted as a result.

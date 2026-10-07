@@ -74,3 +74,28 @@ branches and architectural stack accesses remain compile errors. Exception
 records report their instruction, recovery target and type/data; jump-label
 records require mutable key bindings. Those semantics remain open. There is no native fallback or synthetic
 KOperation declaration. [STATUS.md](STATUS.md) records the remaining work.
+
+The page-copy batch is reproducible with:
+
+```sh
+python3 experiments/p-asm-files/run-weights.py --pilot page \
+  --lifter .build/p-asm-files/lift \
+  --object .build/u-endstate-kernel/arch/x86/lib/copy_page_64.o \
+  --canonical /workspaces/canonical/20261006-2d3e88d9f \
+  --test-image .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage \
+  --build .build/p-asm-page --results results/p-asm-page-20261007
+python3 experiments/p-asm-files/measure.py \
+  --census .build/p-asm-files/m2-census.json \
+  --emitted-graph results/p-asm-page-20261007/canonical-source-graph.tsv \
+  --outcomes results/p-asm-page-20261007/m2-outcomes-snapshot.json \
+  --run results/p-asm-weights-final-20261007 --run results/p-asm-page-20261007 \
+  --output results/p-asm-page-20261007/closure-measurement.json
+```
+
+`native_alternatives.cpp` is oracle support, not product code. It reads resolved
+Linux records linked into the native executable and applies the saved machine
+features. These pilots select empty replacements; nonempty/native direct-call
+patches are rejected until oracle relocation support is implemented. This keeps
+the native oracle's configured instruction choice aligned with the lifter
+without replacing a function. Guest execution and verifier logs are compressed
+only for serial transport and restored unchanged into each raw run directory.
