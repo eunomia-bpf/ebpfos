@@ -832,3 +832,193 @@ complete subsystem/switching admissions and all-eBPF boot/BusyBox untested.
 The twelve foreign dirty launchers/documents listed above and untracked
 runner environment are preserved; their removal remains blocked by the
 shared-checkout no-overwrite rule, not by a retained native runtime API.
+
+## Follow-up audit: orphaned native takeover experiments
+
+Inventory before removal, 2026-10-07. These are clean, tracked callers,
+producers and test adapters for APIs already removed from the current kernel.
+Reports are retained in history; no frozen producer is executed.
+
+- `experiments/e1-carrier/arena_entry.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/arena_services.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/difftest_adapter.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_component.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_poll.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_probe_arena_from.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_probe_from.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_probe_irq_arena.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_probe_lock_arena.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_probe_lock_map.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_probe_locked_section.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_probe_signal.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_probe_to.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_read.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_release.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/entry_write.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/execute.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/execute.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/exit.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/extract.py` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/l1_effects.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/load.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/pipe_shim.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/run-difftest.sh` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/e1-carrier/run.sh` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `experiments/g-migrate/arena-probe.bpf.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/g-migrate/arena-workload.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/g-migrate/brd-oracle.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/g-migrate/char-rollback.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/g-migrate/live.h` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/g-migrate/oracle.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/g-migrate/quiesce-workload.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/g-migrate/run-char-smoke.sh` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/g-migrate/run-kvm.sh` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/g-migrate/workload.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `experiments/i-indirect/slot/fixture.c` — Native caller slot binding, invocation transport or its retired test fixture.
+- `experiments/i-indirect/slot/fixture.h` — Native caller slot binding, invocation transport or its retired test fixture.
+- `experiments/i-indirect/slot/run-kvm.sh` — Native caller slot binding, invocation transport or its retired test fixture.
+- `experiments/i-indirect/slot/run.c` — Native caller slot binding, invocation transport or its retired test fixture.
+- `experiments/i-indirect/typed-entry/fault.bpf.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/fixture.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/fixture.h` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/pointer-fault.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/pointer-run.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/run-kvm.sh` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/run-pointer-kvm.sh` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/run-wide-kvm.sh` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/run.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/wide-fault.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/i-indirect/typed-entry/wide-run.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `experiments/modules/batch/admit.py` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `experiments/modules/batch/load-admission.c` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `experiments/modules/batch/prepare-admission.py` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `experiments/modules/batch/run-admission-kvm.sh` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `experiments/modules/batch/run.py` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `experiments/modules/block/arena-load.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/arena-string-probe.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/audit-foreign.sh` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/compile-brd.py` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/effect-probe.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/fixed-arena-root.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/generate-bops-route.py` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/route-native-test.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/run-brd-native.sh` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/block/run-effect-load.sh` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `experiments/modules/char/absent-lifecycle.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `experiments/modules/char/build-source-provider.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `experiments/modules/char/oracle.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `experiments/modules/char/package.py` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `experiments/modules/char/provider-wrapper.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `experiments/modules/char/run-absent-lifecycle-kvm.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `experiments/modules/char/run-native-kvm.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `experiments/modules/fs/oracle.c` — Native file-operation takeover and its native/compiled caller comparison fixture.
+- `experiments/modules/fs/run-native-kvm.sh` — Native file-operation takeover and its native/compiled caller comparison fixture.
+- `experiments/modules/net/abi_fixture.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/arena-runtime.h` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/build-abi-pass.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/build-source-provider.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/build-veth-source-provider.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/compile.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/dummy-provider.bpf.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/dummy-source-wrapper.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/generate-netdev-route.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/oracle.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/package.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/route-control.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/run-native-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/run-route-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/run-takeover-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/run-veth-takeover-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/net/veth-provider.bpf.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `experiments/modules/null_blk/bops-postentry-oracle.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `experiments/modules/null_blk/build-source-provider.sh` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `experiments/modules/null_blk/generate-mqops-route.py` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `experiments/modules/null_blk/oracle.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `experiments/modules/null_blk/package.py` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `experiments/modules/null_blk/postentry-fault.bpf.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `experiments/modules/null_blk/provider-wrapper.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `experiments/modules/null_blk/run-bops-postentry-kvm.sh` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `experiments/modules/null_blk/run-native-kvm.sh` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `experiments/modules/restricted/bandwidth-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/config-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/fault.bpf.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/hpet-fault.bpf.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/hpet-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/load.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/nbd-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-bandwidth-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-hpet-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-load-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-nbd-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vblk-config-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vblk-drain-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vconsole-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vnet-config-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vnet-rx-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vnet-tx-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vnet-tx-zero-weight-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vq-control-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vq-drain-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vq-event-drain-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vq-rng-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vq-stats-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/run-vq-wake-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-balloon-stats-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-balloon-wake-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-blk-config-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-blk-request-drain-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-console-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-control-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-net-config-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-net-rx-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-net-rx-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-net-tx-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-rng-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-scsi-control-drain-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/virtio-scsi-event-drain-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/vq-drain-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/vq-event-drain-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/modules/restricted/vq-request-drain-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `experiments/w-blocking/eventfd-oracle.c` — Exercises removed native eventfd blocking routes or native wait services.
+- `experiments/w-blocking/run-eventfd-kvm.sh` — Exercises removed native eventfd blocking routes or native wait services.
+- `experiments/w-blocking/run-kunit-kvm.sh` — Exercises removed native eventfd blocking routes or native wait services.
+- `experiments/z-componentizer/arena-root-probe.bpf.c` — Native eventfd takeover or arena compatibility build/load fixture.
+- `experiments/z-componentizer/load.c` — Native eventfd takeover or arena compatibility build/load fixture.
+- `experiments/z-componentizer/route-eventfd.c` — Native eventfd takeover or arena compatibility build/load fixture.
+- `experiments/z-componentizer/run-kvm.sh` — Native eventfd takeover or arena compatibility build/load fixture.
+- `experiments/z-componentizer/run-route-kvm.sh` — Native eventfd takeover or arena compatibility build/load fixture.
+- `experiments/m3-components/pipe-version-workload.c` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `experiments/m3-components/version-workload.c` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `experiments/m3-components/version-publication.c` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `experiments/m3-components/version-publication.h` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `experiments/m3-components/run-pipe-version-kvm.sh` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `experiments/m3-components/run-version-kvm.sh` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `tests/component-irq-admission/irq-test-module.c` — Native timer-to-provider IRQ route or its retired publication/admission fixture; the IRQ route ABI is removed.
+- `tests/component-irq-admission/run-kvm.sh` — Native timer-to-provider IRQ route or its retired publication/admission fixture; the IRQ route ABI is removed.
+- `tests/component-irq-admission/runner.c` — Native timer-to-provider IRQ route or its retired publication/admission fixture; the IRQ route ABI is removed.
+- `tests/component-irq-admission/provider.bpf.c` — Native timer-to-provider IRQ route or its retired publication/admission fixture; the IRQ route ABI is removed.
+- `tests/component-irq-admission/import-fault.bpf.c` — Native timer-to-provider IRQ route or its retired publication/admission fixture; the IRQ route ABI is removed.
+- `tests/component-call-execution/package.py` — Imports the removed Python package producer; replace only its retained eBPF-to-eBPF test fixture metadata with a C fixture using current UAPI declarations.
+
+Retain the current C++ MC lifter, idiom/source/BTF/ownership passes, complete
+compiled component linking and runtime reference algorithms for eBPF-to-eBPF
+calls, epochs, migration, rollback and KOperations. In particular, M3's
+ownership tables/census and C++ migration/version passes stay: removing its
+native object export/workload adapters does not remove layout analysis.
+Read-only libbpf open audits, stock verifier pointer/loop diagnostics,
+independent native tracing/control utilities and compiled XDP inputs stay.
+
+The retained component-call, closure-dispatch and replacement model test
+recipes use only compiled BPF callers/providers; their orphaned Python
+package dependency is replaced with a C metadata fixture built against the
+current UAPI. This fixture is not a product code producer or native caller
+adapter. No full source-kernel closure, end-state compiled runtime or boot
+proof is inferred from these model tests.
+
+Old READMEs/status and reports from the retired experiment directories move
+under `docs/history/toolchain-before-end-state/retired-takeover/`.
+Current brief READMEs identify retained diagnostic inputs and point at
+complete source-closure work. The foreign dirty performance launchers from
+the preceding inventory remain untouched.
