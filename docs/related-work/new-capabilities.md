@@ -135,6 +135,14 @@ changing capacity through a manual handler; its prototype lacked SMP support
 Bento replaced safe Rust filesystems inside Linux, draining calls and transferring
 filesystem-defined state ([FAST 2021, §3.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
 Neither pipe adaptation nor safe Linux subsystem replacement is new by itself.
+Snap preserved authenticated connections and message streams while replacing
+user-space networking engines one at a time. Background descriptor/mapping
+transfer precedes a blackout for state serialization and NIC-filter handoff;
+its custom application interface runs alongside Linux
+([SOSP 2019, §§2, 4](https://storage.googleapis.com/gweb-research2023-media/pubtools/pdf/36f0f9b41e969a00d75da7693571e988996c9f4c.pdf)).
+Stateful service continuity through an upgrade is thus also a production
+precedent; eBPFOS's distinction must include admission and Linux implementation
+coverage.
 Current Linux LUO/KHO preserves selected resources across a full-kernel kexec
 using explicit preservation/retrieval handlers and a versioned serialization ABI;
 freeze failure invokes unfreeze callbacks
@@ -224,6 +232,11 @@ TTST's synthetic type-change tests on four user-space servers measured
 its nginx peak aggregate virtual memory was **7.340×** baseline, including
 transient processes ([LISA 2013, §6, Fig. 5 and Table 3](https://www.usenix.org/system/files/conference/lisa13/lisa13-giuffrida.pdf)).
 These establish availability and migration-cost precedents, not eBPFOS predictions.
+Snap's January 2019 production-cell upgrade had **250 ms median blackout**, above
+its **200 ms target**, with a heavy tail correlated with checkpointed state
+([SOSP 2019, §5.5, Fig. 9](https://storage.googleapis.com/gweb-research2023-media/pubtools/pdf/36f0f9b41e969a00d75da7693571e988996c9f4c.pdf)).
+This is measured networking unavailability, not a worst-case bound or
+Linux-subsystem migration latency.
 
 **Demonstration.** Prefer unchanged source revisions spanning `0ddad21d3e99`:
 the pipe change splits `wait` into `rd_wait, wr_wait` ahead of the indexes and
@@ -247,6 +260,10 @@ forward/backward equality; TTST explicitly documents the latter's semantic limit
 ([LISA 2013, §4](https://www.usenix.org/system/files/conference/lisa13/lisa13-giuffrida.pdf)).
 Include a fixture that changes a field's meaning while retaining its BTF: a
 successful byte-copy round trip must not be reported as semantic preservation.
+Vary live pipe count, buffered bytes and sleeping callers. Separate total upgrade
+time from service unavailability; report median, tail and maximum observed pause
+alongside migrated state volume. A small median does not establish bounded
+availability at larger live-state sizes.
 
 Choose revisions with relevant fixes: `472e5b056f00` repaired a splice wakeup race
 introduced by the split ([upstream stable submission, 2020](https://lore-kernel.gnuweeb.org/lkml/20201005142118.388341339%40linuxfoundation.org/)).
@@ -1456,12 +1473,19 @@ closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
 kernel; native Linux runs separately as the oracle.
 
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`0a07940b`, reports **46/21,462 configured-image functions closure-complete** in
+`eabb6872`, reports **50/21,462 configured-image functions closure-complete** in
 checked private caller contexts, **zero complete subsystem admissions and no KVM
 switching result**. The two time-output functions cover private bounded
 inputs/outputs, not shared clock state or general write authority. The prior
 `page_address_in_vma` admission covers a private head-page/same-address context,
 not general tagged pointers or live MM lifetime.
+The [explicit-instance/RTC join](../idioms/component-switching.md#explicit-instance-query-admission-and-switching-limits)
+adds a private explicit-index capacity query and three RTC conversion/validation
+bodies. M2 reports fresh stock admission and **2,048 paired query/state cases plus
+1,024 complete RTC/output cases, zero differences**. These establish private
+whole-instance reads and a constructor/consumer relation; shared per-CPU/RTC
+state, current-CPU selection, general write authority and type-epoch publication
+remain unproven. They do not establish admission in the pipe callers.
 The census uses saved matching BTF/IR and a recorded ELF denominator after the
 persistent `vmlinux` changed; it is not a fresh matching-image census.
 The host-only bounded switching model (`9fb7ac8b`) assumes quiescence, typed
