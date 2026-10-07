@@ -49,6 +49,13 @@ INTEGER_CASES = {
     'word_erased_address': ('unsigned long', '*(unsigned long *)x=x;', 'write has no exact argument/extent contract', None),
     'word_negative': ('unsigned int', 'r[-1]=x;', 'write has no exact argument/extent contract', None),
     'void_memset': ('void', '__builtin_memset(r,0,16);', 'write is not an exact scalar BTF field', None),
+    'void_byte': ('void', '((unsigned char *)r)[3]=x;', None, (3,0,1,1)),
+    'void_byte_dynamic': ('void', '((unsigned char *)r)[x]=x;', None, ('dynamic','dynamic','dynamic',1)),
+    'void_byte_advance': ('void', 'unsigned char *p=r;\n#pragma clang loop unroll(disable)\nfor(unsigned long i=0;i<x;++i) {*p=i;++p;}', None, ('dynamic','dynamic','dynamic',1)),
+    'void_wide_dynamic': ('void', '((unsigned long *)r)[x]=x;', 'write has no exact argument/extent contract', None),
+    'void_loaded_byte_root': ('void', 'unsigned char *p=*(unsigned char **)r;p[x]=x;', 'write has no exact argument/extent contract', None),
+    'void_erased_byte': ('void', '*(unsigned char *)x=x;', 'write has no exact argument/extent contract', None),
+    'void_negative_byte': ('void', '((unsigned char *)r)[-1]=x;', 'write has no exact argument/extent contract', None),
 }
 
 
@@ -147,6 +154,10 @@ def main():
                     assert '!ebpfos.source.write.symbolic' in after,(name,after)
             print(name,'PASS',flush=True)
         for name,ir in (
+            ('void_record_projection','%record = type { i64, i8 }\n'
+                'define void @write_void(ptr %r,i64 %x) {\n'
+                '%p=getelementptr %record,ptr %r,i64 0,i32 1\n'
+                'store i8 7,ptr %p,align 1\nret void\n}\n'),
             ('different_argument_roots','define void @write_pair(ptr %r,ptr %s,i64 %x) {\n'
                 '%c=icmp eq i64 %x,0\n%p=select i1 %c,ptr %r,ptr %s\n'
                 'store i64 %x,ptr %p,align 8\nret void\n}\n'),
@@ -158,7 +169,8 @@ def main():
             result=subprocess.run([str(args.tool.resolve()),'--input',str(source),
                 '--out',str(build/'output.bc'),'--report',str(build/'fields.tsv'),
                 '--btf',str(build/'reference.o')],capture_output=True,text=True)
-            assert result.returncode and 'write has no exact argument/extent contract' in result.stderr,(name,result)
+            failure='write is not an exact scalar BTF field' if name=='void_record_projection' else 'write has no exact argument/extent contract'
+            assert result.returncode and failure in result.stderr,(name,result)
             print(name,'PASS',flush=True)
         unaligned=build/'unaligned.ll'
         unaligned.write_text('define void @write(ptr %r,i64 %x) {\n'

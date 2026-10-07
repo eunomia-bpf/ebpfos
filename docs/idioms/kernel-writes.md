@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: forty-five scoped private write/descriptor/consumer source bodies pass,
+Status: forty-eight scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
@@ -921,3 +921,38 @@ buffer extents, isolated subobject bounds inside map storage and shared
 ownership/context remain unproven. The pass is an explicit closed-component
 pilot, not a permission for independently callable arbitrary-buffer exports.
 [Evidence and reproducer](../../experiments/u-imports/BITMAP-ARRAY-CLOSURES.md).
+
+### Explicit void byte streams: pilot design
+
+A source `void *` argument supplies no BTF object layout. Declare only original
+non-atomic integer-byte stores whose destination graph consists of default
+address-space byte GEPs, PHIs/selects and bitcasts ending at that one argument.
+Reject loaded/erased/mixed roots, record projections, larger stores and pointer
+representations. Exact scalar pointers retain their existing declarations.
+No typed object, allocation extent, field authority or lifetime is inferred
+from the void signature; stock caller-context allocation checks remain required.
+LLVM's standard expansion of a nonvolatile dynamic memcpy retains its source
+length and destinations as ordinary byte stores. The native oracle retains
+its original intrinsic. Byte views have the same address/value/order as the
+source operations, so they add no behavioral or permission change. Source
+memcpy's non-overlap precondition still applies.
+
+Pilot the complete `memory_read_from_buffer` body with the original compiled
+ChaCha pair as its input producer. A private driver owns distinct 64-byte
+source/output buffers, the original state object and a typed 64-bit cursor;
+observe all 264 state/guard bytes, the full intermediate destination, both
+reads' returns and cursor values. Available data is a constant 0, 32 or 64
+bytes in each caller branch. Exercise
+zero/full/partial copies, requests clamped to available data, exhausted offsets,
+negative offsets and the maximum signed offset in two selections/1,024 cases.
+Compare against native source in a separate four-vCPU guest, then freshly admit
+the exact object on the canonical stock image. Shared publication, arbitrary
+extents and isolated C subobject bounds remain outside this pilot.
+
+The complete three-body closure is admitted and runs on 1,024 paired cases
+with zero differences. The earlier broader variable-window caller also
+compiles all three bodies but is rejected at a map boundary: its remaining
+length and cursor relation is not proved by the stock verifier. Narrowing the
+pilot caller to constant windows does not establish that broader context.
+No inferred buffer permission, added bounds guard or native effect is used.
+[Evidence and reproducer](../../experiments/u-imports/BYTE-READ-CLOSURES.md).

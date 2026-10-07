@@ -196,7 +196,7 @@ struct Footprint { uint64_t start,step,count,width; };
 // Follow the pointer graph, including advancing loop PHIs and exit PHIs.
 // Every terminal must be the same source argument. Cycles add no authority:
 // the unchanged address expression still needs stock caller-context bounds.
-static Argument *pointerArgumentRoot(Value *pointer) {
+static Argument *pointerArgumentRoot(Value *pointer,bool bytesOnly=false) {
   SmallVector<Value *> pending{pointer};
   SmallPtrSet<Value *,16> seen;
   Argument *root=nullptr;
@@ -208,8 +208,10 @@ static Argument *pointerArgumentRoot(Value *pointer) {
     if (auto *argument=dyn_cast<Argument>(value)) {
       if (root && root!=argument)return nullptr;
       root=argument;
-    } else if (auto *gep=dyn_cast<GEPOperator>(value))
+    } else if (auto *gep=dyn_cast<GEPOperator>(value)) {
+      if (bytesOnly && !gep->getSourceElementType()->isIntegerTy(8))return nullptr;
       pending.push_back(gep->getPointerOperand());
+    }
     else if (auto *phi=dyn_cast<PHINode>(value)) {
       for (Value *incoming:phi->incoming_values())pending.push_back(incoming);
     } else if (auto *select=dyn_cast<SelectInst>(value)) {
@@ -545,12 +547,19 @@ int main(int argc,char **argv) {
       unsigned rootId=result?resultId:pointer->type;
       unsigned typeId=strip(image,rootId);
       auto *sourceType=btf__type_by_id(image,typeId);
+      // A source void* byte stream has no BTF object layout. Declare only
+      // existing non-atomic i8 stores reached through byte GEPs/PHIs from
+      // that same formal pointer. No erased addresses, loaded pointers,
+      // record projections, larger stores or pointer representations.
+      // The stock verifier must still prove actual caller storage/bounds.
+      bool rawByte=typeId==0 && value && value->getType()->isIntegerTy(8) &&
+          !atomic && pointerArgumentRoot(destination,true)==argument;
       if (!extent) {
         // Source-dependent integer-buffer accesses retain their exact SSA
         // address and width. This is a declaration, never an allocation or
         // permission: the stock verifier must prove the actual caller bounds.
         auto *offset=evolution.getMinusSCEV(evolution.getSCEV(destination),evolution.getSCEV(base));
-        if (!sourceType || !btf_is_int(sourceType) || isa<SCEVConstant>(offset) ||
+        if ((!rawByte && (!sourceType || !btf_is_int(sourceType))) || isa<SCEVConstant>(offset) ||
             argument->getType()->getPointerAddressSpace()!=0)
           report_fatal_error("write has no exact argument/extent contract");
         if (value && value->getType()->isPointerTy())
@@ -560,14 +569,14 @@ int main(int argc,char **argv) {
               <<"\tdynamic\tdynamic\t0\t-1";
         rowEnd();
         instruction.setMetadata("ebpfos.source.write.symbolic",MDNode::get(context,{
-            number(argument->getArgNo()),number(sourceType->size*8),number(bytes)}));
+            number(argument->getArgNo()),number(rawByte?8:sourceType->size*8),number(bytes)}));
         ++writes;
         continue;
       }
       // An integer-element buffer has no enclosing record layout. Express
       // every footprint in bytes, including copies spanning several elements.
       // The caller must prove its actual allocation, alignment and lifetime.
-      if (sourceType && btf_is_int(sourceType)) {
+      if (rawByte || (sourceType && btf_is_int(sourceType))) {
         recordRange("bytes","buffer",argument->getArgNo());
         continue;
       }

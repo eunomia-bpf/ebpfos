@@ -32,16 +32,19 @@ def main():
                         help='disable LLVM loop strength reduction during BPF codegen')
     parser.add_argument('--rounded-indices', action='store_true',
                         help='pilot closed-caller nonnegative rounded-index normalization')
+    parser.add_argument('--memory-loops', action='store_true',
+                        help='expand dynamic nonvolatile memory intrinsics with LLVM loops')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload','loadtick','loadexports','queueinit','bitmaps','bitmapranges','bitmapshifts','bitmaparrays','bytereader'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
     run.mkdir(parents=True, exist_ok=True)
     build.mkdir(parents=True, exist_ok=True)
     commands = []
-    buffers = args.pilot in ('buffers','hchacha')
+    buffers = args.pilot in ('buffers','hchacha','bytereader')
+    byte_reads = args.pilot=='bytereader'
     hchacha = args.pilot == 'hchacha'
     counters = args.pilot in ('counters','refcount32')
     refcount32 = args.pilot == 'refcount32'
@@ -66,6 +69,9 @@ def main():
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
     if hchacha:
         functions=('chacha_permute','hchacha_block_generic')
+    if byte_reads:
+        functions=('memory_read_from_buffer','chacha_permute','chacha_block_generic')
+        driver=HERE/'byte_read_closure_driver.c'
     if counters:
         functions=('__file_ref_put','__file_ref_put_badval')
         types=('file_ref_t',)
@@ -211,7 +217,7 @@ def main():
         oracle_input=build/'oracle.bc'
         command('oracle-abi',[build/'write-contract','--oracle-abi','--input',build/'source.bc',
             '--out',oracle_input,'--report',run/'oracle-abi.tsv'])
-    if args.pilot == 'bitmapshifts':
+    if args.pilot == 'bitmapshifts' or args.memory_loops:
         command('build-memory-loops',['clang++-18','-O2','-fPIC','-shared',
             ROOT/'tools/componentizer/idioms/memory_loops.cpp',
             *flags('--cxxflags','--ldflags','--system-libs','--libs','core','passes','transformutils'),
@@ -244,7 +250,7 @@ def main():
     if buffers:
         fields = [r for r in writes if r['type']=='chacha_state']
         assert len(fields)==(16 if hchacha else 17) and {r['field'] for r in fields}=={'x['+str(i)+']' for i in range(16)}
-        byte_writes = [r for r in writes if r['type']=='bytes']
+        byte_writes = [r for r in writes if r['type']=='bytes' and r['function']!='memory_read_from_buffer']
         if hchacha:
             assert len(byte_writes)==2 and {
                 tuple(r[key] for key in ('function','argument','offset','bytes','stride','count'))
@@ -255,6 +261,10 @@ def main():
             assert len(byte_writes)==1 and all(byte_writes[0][key]==value for key,value in
                 {'function':'chacha_block_generic','offset':'0','bytes':'4','stride':'4','count':'16'}.items())
         assert len([r for r in writes if r['type']=='stack'])==2
+        if byte_reads:
+            assert {(r['argument'],r['type'],r['bytes'],r['atomic'],r['volatile'])
+                for r in writes if r['function']=='memory_read_from_buffer'}=={
+                    ('0','symbolic-bytes','1','0','0'),('2','bytes','8','0','0')}
     elif bitmaps:
         widths=(['4']*3+['8']*4 if args.pilot=='bitmaparrays' else
                 ['1','1','8','8','8'] if args.pilot=='bitmapshifts' else ['8']*4)
@@ -374,7 +384,7 @@ def main():
         ROOT / 'tools/componentizer/component_link/subprograms.cpp',
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
-    driver_flags=['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []
+    driver_flags=['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []
     command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar', *driver_flags,
         '-emit-llvm', '-I', build, '-c', driver,
         '-o', build / 'driver.bc'])
@@ -413,7 +423,7 @@ def main():
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
     command('loader', ['cc', '-O2', '-static',
-        *(['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []),
+        *(['-DWRITE_BYTE_READ_DRIVER'] if byte_reads else ['-DWRITE_LOAD_EXPORT_DRIVER'] if loadexports else ['-DWRITE_LOAD_TICK_DRIVER'] if loadtick else ['-DWRITE_VMA_DRIVER'] if vmaprot or byte_reads else ['-DWRITE_BITMAP_DRIVER'] if bitmaps else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []),
         *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])
@@ -437,7 +447,7 @@ def main():
     if args.admission_image:
         path=args.admission_image.resolve()
         identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
-    if args.pilot == 'bitmapshifts':
+    if args.pilot == 'bitmapshifts' or args.memory_loops:
         for path in (ROOT/'tools/componentizer/idioms/memory_loops.cpp',build/'memory-loops.so',build/'oracle.bc'):
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     if args.coupled_bounds:
@@ -565,6 +575,8 @@ while true; do /bin/busybox sleep 60; done
     if bitmaps:
         summary['source_symbolic_buffer_writes']=sum(r['type']=='symbolic-bytes' for r in writes)
         summary['scope']='private integer-buffer loops and tail writes; shared authority and arbitrary sizes unproven'
+    if byte_reads:
+        summary['scope']='private source byte copy and cursor writes; shared authority/ownership/arbitrary extents unproven'
     if args.admission_image:
         summary['canonical_admission_image']=str(args.admission_image.resolve())
     (run / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
