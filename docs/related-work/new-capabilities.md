@@ -280,6 +280,10 @@ using annotations/runtime checks; transfer revoked permissions including delegat
 copies ([SOSP 2011, §§2–5](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)).
 KSplit derived Linux shared-field interfaces, with manual treatment of ambiguous
 pointers ([OSDI 2022, §§7.1–7.2](https://www.usenix.org/system/files/osdi22-huang-yongzhe.pdf)).
+BULKHEAD isolates native Linux modules using PKS, a runtime monitor and switch
+gates; memory protection/ownership transfer operates at page granularity,
+generally 4 KiB, with policy-defined interface checks
+([NDSS 2025, §§V–VI](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
 The delta is **automatically derived, fixed original-source-function field
 contracts enforced by stock static admission** across implementation closures.
 Static restriction, inferred permissions and field granularity individually exist.
@@ -299,12 +303,19 @@ cost. PCC reported **1–3 ms proof validation and no runtime checking** for
 hand-written DEC Alpha filters ([OSDI 1996](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)).
 WIT's nine SPEC CPU2000 programs incurred **10% mean / 25% maximum** overhead
 on Windows/Phoenix, three-run means ([IEEE S&P 2008, §7.1](https://conferences.computer.org/sp/pdfs/sp/2008/3168A263.pdf)).
-These different scopes provide no eBPFOS cost prediction.
+BULKHEAD reported **2.44% average** Phoronix overhead with **160** modules
+compartmentalized on Linux 6.1/Core i7-12700H; those benchmarks traversed
+**18.46 compartments on average**, not all 160
+([NDSS 2025, §VII-B, Table V](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
+Low-cost compartment isolation is already demonstrated. These different scopes
+provide no eBPFOS cost prediction or per-function field-enforcement result.
 
 **Demonstration.** Keep an original pipe function's contract fixed; change a store
 to a neighboring valid field in the same object/component and through an alias.
 Require actual stock rejection; out-of-bounds rejection or compiler refusal is
-insufficient. Admit valid delegated writes that the caller cannot perform directly;
+insufficient. Keep the unauthorized field within the same physical page and
+allocation, so the test distinguishes function/field rights from page ownership.
+Admit valid delegated writes that the caller cannot perform directly;
 repeat with/without inlining and after regrouping/replacement. Test same-type
 object substitution and retained aliases if object-specific rights are claimed.
 A permitted-destination mutation producing a wrong byte stream is a functional
