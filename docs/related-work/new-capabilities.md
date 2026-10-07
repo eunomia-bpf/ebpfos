@@ -1653,6 +1653,10 @@ BOLT optimizes linked vmlinux and repackages the boot image
 Propeller's compiler/linker approach already avoids binary disassembly and supports
 distributed preparation; source-level layout optimization is not itself the delta
 ([ASPLOS 2023, §§3–4](https://snehasish.net/assets/pdf/shen-asplos23.pdf)).
+Stale Profile Matching already matches changed basic blocks and infers frequencies
+to reuse older profiles in BOLT; cross-revision profile reuse is not a new capability
+([CC 2024, §§3–4](https://arxiv.org/pdf/2401.17168)). Its native post-link implementation
+is a comparison, not permission to rewrite admitted eBPF or native JIT output.
 Alive2 already validates LLVM optimization refinement using SMT, including return
 values and memory. Its loop unrolling bounds coverage; a successful bounded check
 can miss failures requiring more iterations
@@ -1665,9 +1669,19 @@ The proposed delta is **automatically compiled Linux closures with closed typed 
 fixed authority and live state/effect retirement**. Online native optimization and
 reverified BPF optimization have precedents; this should not define the paper.
 
-**Needs.** Version-correct profiles/IR, standard LLVM and stock verifier/JIT; attribute
-samples before retired PCs are reused. Charge collection, preparation, interference
-and overlap. Likelihood does not justify unsafe assumptions. Branch weights alone do
+**Needs.** Profiles mapped to the executing body and candidate IR, standard LLVM and
+stock verifier/JIT; attribute samples before retired PCs are reused. Older frequency
+data may remain usable through supported matching/remapping: profile age alone
+does not invalidate a semantics-preserving code-only optimization. Report unmatched
+or discarded data and charge remapping, collection, preparation, interference and
+overlap. Distinguish changed code mappings from changed workload distributions;
+neither establishes that an unobserved path is impossible. LLVM branch weights
+encode relative likelihood in successor order, so transformations changing that
+order must maintain their meaning
+([LLVM metadata documentation, accessed 2026](https://llvm.org/docs/BranchWeightMetadata.html)).
+Compiler acceptance of a profile does not establish accurate attribution or a
+profitable candidate. Source-valid conditions for feature removal/layout
+specialization remain separate from frequency estimates. Branch weights alone do
 not establish final native layout; x86 BPF JIT iterates native instruction sizes/offsets
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/arch/x86/net/bpf_jit_comp.c)).
 Distinguish compiler placement from separate-image allocation. BOLT is a native control,
@@ -1718,6 +1732,14 @@ PGO/ThinLTO. The x86/Linux evaluation used identical hardware profiles for Prope
 and BOLT; Clang profiles were collected on Skylake. These are userspace results
 ([ASPLOS 2023, §§5–5.4, Table 3](https://snehasish.net/assets/pdf/shen-asplos23.pdf)).
 These results predict no kernel-wide gain or eBPFOS break-even interval.
+Stale Profile Matching's HHVM production A/B comparison used consecutive releases
+built with O3/LTO/compiler PGO. With **64% stale samples**, ordinary stale-profile
+BOLT improved performance **3.1%**, versus **4.5%** with matching and **5.7%±0.2%**
+with fresh profiles, all over the non-BOLT baseline. Matching recovered **0.79 of
+the fresh-profile benefit**, not a 79% application speedup. Matching 21K HHVM
+functions took **under 20 s** in its processing evaluation; neither figure predicts
+a live kernel update's cost or benefit
+([CC 2024, §§4.1–4.4](https://arxiv.org/pdf/2401.17168)).
 Alive2's 2021 LLVM-unit-test deployment reported **47 new miscompilation bugs**,
 with **28 fixed** by publication; running the suite took **about 2.5 h** on an
 eight-core Intel workstation. These are diagnostic counts and whole-suite cost,
@@ -1734,6 +1756,15 @@ from total BusyBox completion time; vary the amount of userspace work between pi
 operations. This resolves whether code-layout gains survive application-level costs.
 Use equal CPU budgets, including optimizer cores; add collection-only and separately
 trained phase-specific fixed variants. Report advance preparation separately from online learning.
+Compare fresh profiles, older correctly mapped profiles, supported remapping and
+no profile after changing the pipe implementation. Keep old objects/callbacks live:
+samples belong to their executing body, even when the task's current view has
+changed. Delay sample-buffer consumption across retirement/address reuse and
+report mapped, unmatched and discarded records; do not assign old PCs to new code
+by function name alone. Use the same stale-profile comparison for native controls
+where supported. Test on held-out workload intervals/seeds, including legal cold
+paths; report profile mismatch/distribution drift separately from specialization
+condition invalidation. Charge collection and remapping even for discarded data.
 Change phase before compilation finishes and rapidly invalidate assumptions: measure
 discarded candidates and a decision to keep generic code. Compare total completion time
 for identical work from collection onset, plus application/optimizer CPU time and
