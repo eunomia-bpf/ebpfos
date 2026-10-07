@@ -1,5 +1,38 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: complete list-predicate source closures (2026-10-07)
+
+The end-state [design](../../docs/design.md) supersedes the earlier native
+substitution experiments recorded below. All six type idiom notes now
+describe compiled closures and a separate native oracle; the remaining four
+effect notes also have their coexistence contracts retired to history.
+
+`is_mergeable_anon_vma` and `reusable_anon_vma` retain their complete source
+closures, with no external source callee. Both are admitted and running as
+direct BPF subprograms in four-vCPU KVM: **768 paired cases / zero
+differences** against the original source bodies in a separate native
+guest. Generic LLVM MC lowering handles the private local bit-mask update;
+shared, escaped, unaligned and LOCK updates reject. The stock verifier and
+its limits are unchanged. [Report](TYPE-CLOSURE-LISTS.md).
+
+| Type idiom | Design written | End-state pilot functions | Admitted | Running |
+| --- | --- | --- | ---: | ---: |
+| Lists/container-of | Yes | `is_mergeable_anon_vma`, `reusable_anon_vma` (predicates only) | 2 | 2 |
+| Per-CPU | Yes | None completed | 0 | 0 |
+| RCU | Yes | None completed | 0 | 0 |
+| User copies | Yes | None completed | 0 | 0 |
+| Tagged pointers | Yes | None completed | 0 | 0 |
+| Unions/bitfields | Yes | None completed | 0 | 0 |
+
+Traversal, container conversions, concurrent lifetime and the other five
+idioms remain unproven by closure tests. No broad rollout or whole-cohort
+gain is claimed. Actual compiler/test-image identities, fixture restrictions
+and all failed controls are reported. Obsolete owned build outputs are
+removed; finished raw evidence is compressed with checked payloads.
+
+**End counts: 2 compiled / 2 accepted / 2 running; classes (a)/(b)/(c)
+0/0/0.**
+
 ## Design phase: actual source return views (2026-10-06)
 
 The pilot-only C++ frontend pass carries actual struct-pointer call results

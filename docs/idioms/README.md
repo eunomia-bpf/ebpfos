@@ -59,3 +59,14 @@ differences and raw failures. Empty objects, uncalled members, truncated
 loops and unresolved callees prove nothing. Historical substitution
 experiments are not closure proofs. Current evidence and unproven subsets:
 [lane V status](../../experiments/v-verifier/STATUS.md).
+
+## Current closure evidence
+
+All six type designs are written in end-state form. The
+[list-predicate closure test](../../experiments/v-verifier/TYPE-CLOSURE-LISTS.md)
+executes `is_mergeable_anon_vma` and `reusable_anon_vma`: **2 admitted / 2
+running, 768 paired cases, zero differences**. It covers list predicates;
+traversal and container conversions are still unproven. Per-CPU, RCU,
+user-copy, tagged-pointer and union/bitfield designs have no completed
+end-state closure pilots yet. Historical substitution results do not fill
+that gap.

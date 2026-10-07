@@ -68,3 +68,11 @@ owner-created enclosing objects. The latter's mutable `vm_flags_t *` output
 requires separate extent/write authority; an enclosing read cast cannot
 supply it. No paired container closure proof exists yet.
 [Evidence](../../experiments/v-verifier/STATUS.md).
+
+The [first source-closure test](../../experiments/v-verifier/TYPE-CLOSURE-LISTS.md)
+admits and executes both predicate functions: **2 admitted / 2 running,
+768 cases / zero differences** against their original native source bodies
+in a separate four-vCPU guest. Their complete source closures contain no
+external dependencies. Fixture scope and failed controls are explicit in
+the report. Traversal, container conversion and concurrent MM lifetime
+remain unproven; these two predicates authorize no broad rollout.

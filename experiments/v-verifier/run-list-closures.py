@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Orchestrate original-IR closure tests; this script produces no code."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument("--canonical", type=Path, required=True)
+    parser.add_argument("--results", type=Path, required=True)
+    parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
+    parser.add_argument("--guest-memory", default="3072")
+    parser.add_argument("--image", type=Path,
+                        help="KVM test bed with CONFIG_NET and syscall test_run")
+    args = parser.parse_args()
+    canonical, run, build = (path.resolve() for path in
+                            (args.canonical, args.results, args.build))
+    run.mkdir(parents=True, exist_ok=True)
+    build.mkdir(parents=True, exist_ok=True)
+    commands = []
+    image = args.image.resolve() if args.image else canonical / "image.bzImage"
+
+    def command(label, argv, success=0):
+        argv = [str(value) for value in argv]
+        commands.append({"label": label, "argv": argv})
+        (run / "commands.json").write_text(json.dumps(commands, indent=2) + "\n")
+        with (run / (label + ".log")).open("w") as log:
+            completed = subprocess.run(argv, cwd=ROOT, stdout=log,
+                                       stderr=subprocess.STDOUT)
+            if completed.returncode != success:
+                raise subprocess.CalledProcessError(completed.returncode, argv)
+
+    def llvm_flags(*flags):
+        return subprocess.check_output(["llvm-config-18", *flags], text=True).split()
+
+    library = canonical / "libbpf-current-cc0b.a"
+    includes = ["-I", ROOT / "kernel/tools/lib", "-I", ROOT / "kernel/tools/include"]
+    command("build-extractor", ["clang++-18", "-O2", *llvm_flags("--cxxflags"),
+        "-std=c++17", *includes, HERE / "closure_tool.cpp",
+        *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "irreader",
+                    "bitwriter", "transformutils"), library, "-lelf", "-lz", "-lzstd",
+        "-o", build / "closure-tool"])
+    command("build-mc", ["clang++-18", "-O2", "-shared", "-fPIC",
+        *llvm_flags("--cxxflags"), "-std=c++17", HERE / "closure_asm_pass.cpp",
+        *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes",
+                    "mc", "mcparser", "x86"), "-Wl,-z,defs",
+        "-o", build / "closure_asm.so"])
+    # LLVM's standard function extraction removes unrelated file assembly.
+    # Source instructions, including the btsq inside the selected body, remain.
+    command("extract-source", ["llvm-extract-18", "--recursive",
+        "--func=is_mergeable_anon_vma", "--func=reusable_anon_vma",
+        canonical / "linked-ir.bc", "-o", build / "extracted.bc"])
+    command("closure-and-types", [build / "closure-tool", "--input",
+        build / "extracted.bc", "--root", "is_mergeable_anon_vma", "--root",
+        "reusable_anon_vma", "--out", build / "closure.bc", "--graph",
+        run / "source-closure.tsv", "--btf", canonical / "vmlinux", "--header",
+        build / "types.h", "--type", "vm_area_struct", "--type", "vma_merge_struct",
+        "--type", "anon_vma", "--type", "file"])
+    command("lower-mc", ["opt-18", "-load-pass-plugin", build / "closure_asm.so",
+        "-passes=v-closure-asm,verify", build / "closure.bc", "-o",
+        build / "closure-bpf.bc"])
+    command("build-driver", ["clang-18", "-target", "bpf", "-O2", "-g",
+        "-fshort-wchar", "-emit-llvm", "-c", "-I", build,
+        HERE / "list_closure_driver.c", "-o", build / "driver.bc"])
+    command("link-driver", ["llvm-link-18", build / "closure-bpf.bc",
+        build / "driver.bc", "-o", build / "linked.bc"])
+    command("optimize", ["opt-18", "-passes=internalize,globaldce,default<O2>,verify",
+        "-internalize-public-api-list=list_closure_driver,closure_license",
+        build / "linked.bc", "-o", build / "final.bc"])
+    command("audit-final-closure", [build / "closure-tool", "--input", build / "final.bc",
+        "--root", "list_closure_driver", "--out", build / "audit.bc", "--graph",
+        run / "final-closure.tsv"])
+    command("emit-bpf", ["llc-18", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+        build / "final.bc", "-o", build / "closure.o"])
+    command("disassemble", ["llvm-objdump-18", "-dr", build / "closure.o"])
+    command("build-native-driver", ["clang-18", "-O2", "-g", "-fshort-wchar",
+        "-DNATIVE_ORACLE", "-I", build, "-c", HERE / "list_closure_driver.c",
+        "-o", build / "oracle-driver.o"])
+    # This is the original x86 IR, with original inline assembly, not the BPF lowering.
+    command("build-native-closure", ["clang-18", "-O2", "-c", build / "closure.bc",
+        "-o", build / "oracle-closure.o"])
+    command("link-native", ["clang-18", "-static", build / "oracle-driver.o",
+        build / "oracle-closure.o", "-o", build / "oracle"])
+    command("build-loader", ["cc", "-O2", "-static", *includes,
+        HERE / "list_closure_runner.c", library, "-lelf", "-lz", "-lzstd",
+        "-o", build / "runner"])
+    for name in ("closure.bc", "closure-bpf.bc", "final.bc", "types.h", "closure.o",
+                 "oracle", "runner", "closure-tool", "closure_asm.so"):
+        shutil.copy2(build / name, run / name)
+    for source in (HERE / "closure_tool.cpp", HERE / "closure_asm_pass.cpp",
+                   HERE / "list_closure_driver.c", HERE / "list_closure_runner.c",
+                   Path(__file__), ROOT / "tools/componentizer/plan/asm_lifter.h"):
+        shutil.copy2(source, run / source.name)
+    shutil.copy2(ROOT / "tools/componentizer/plan/mc_bit_update.h", run / "mc_bit_update.h")
+    command("compiler", ["clang-18", "--version"])
+    command("source-revision", ["git", "rev-parse", "HEAD"])
+    identities = {}
+    for path in (canonical / "image.bzImage", canonical / "linked-ir.bc",
+                 canonical / "vmlinux", canonical / "kernel.config", library,
+                 ROOT / "kernel/kernel/bpf/verifier.c"):
+        identities[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+    identities[str(image)] = hashlib.sha256(image.read_bytes()).hexdigest()
+    (run / "input-identities.json").write_text(json.dumps(identities, indent=2) + "\n")
+
+    def guest(mode):
+        fs = build / "rootfs"
+        if fs.exists():
+            shutil.rmtree(fs)
+        for directory in ("bin", "dev", "proc", "sys"):
+            (fs / directory).mkdir(parents=True, exist_ok=True)
+        shutil.copy2("/bin/busybox", fs / "bin/busybox")
+        shutil.copy2(build / ("oracle" if mode == "native" else "runner"), fs / "run")
+        if mode == "bpf":
+            shutil.copy2(build / "closure.o", fs / "closure.o")
+        init = fs / "init"
+        init.write_text("""#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+echo V_CPUS=$(/bin/busybox nproc)
+/run
+status=$?
+if [ -f /verifier.log ]; then
+  echo VERIFIER_GZIP_BASE64_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo VERIFIER_GZIP_BASE64_END
+fi
+echo V_CLOSURE_RC=$status
+# The host stops this VM after the marker. A reboot printk can split pending
+# serial CASE lines, so do not start shutdown while those bytes are queued.
+while true; do /bin/busybox sleep 60; done
+""")
+        init.chmod(0o755)
+        with (build / "initramfs.gz").open("wb") as archive:
+            listing = subprocess.run(["find", ".", "-print0"], cwd=fs,
+                                     stdout=subprocess.PIPE, check=True)
+            cpio = subprocess.run(["cpio", "--null", "-o", "-H", "newc", "--quiet"],
+                cwd=fs, input=listing.stdout, stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE, check=True)
+            subprocess.run(["gzip", "-1"], input=cpio.stdout, stdout=archive, check=True)
+        argv = ["qemu-system-x86_64", "-enable-kvm",
+            "-cpu", "host", "-smp", "4", "-m", args.guest_memory,
+            "-kernel", image, "-initrd", build / "initramfs.gz",
+            "-append", "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init",
+            "-nographic", "-no-reboot"]
+        commands.append({"label": mode + "-kvm", "argv": [str(v) for v in argv]})
+        (run / "commands.json").write_text(json.dumps(commands, indent=2) + "\n")
+        log_path = run / (mode + "-kvm.log")
+        with log_path.open("w") as log:
+            process = subprocess.Popen([str(v) for v in argv], cwd=ROOT,
+                stdout=log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic() + 180
+            completed = False
+            try:
+                while process.poll() is None and time.monotonic() < deadline:
+                    if "V_CLOSURE_RC=" in log_path.read_text():
+                        completed = True
+                        break
+                    time.sleep(0.2)
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=10)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
+        (run / (mode + "-guest-status.json")).write_text(json.dumps({
+            "completed_marker": completed, "qemu_returncode": process.returncode,
+            "host_stopped_after_marker": completed}, indent=2) + "\n")
+        output = log_path.read_text()
+        if mode == "bpf" and "VERIFIER_GZIP_BASE64_BEGIN" in output:
+            encoded = output.split("VERIFIER_GZIP_BASE64_BEGIN", 1)[1].split(
+                "VERIFIER_GZIP_BASE64_END", 1)[0]
+            (run / "stock-verifier.log").write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        if "V_CPUS=4" not in output or "V_CLOSURE_RC=0" not in output:
+            raise RuntimeError(f"{mode} guest did not complete successfully")
+        return [line.strip() for line in output.splitlines() if line.startswith("CASE ")]
+
+    native = guest("native")
+    bpf = guest("bpf")
+    if len(native) != 768 or bpf != native:
+        raise RuntimeError("closure differential mismatch or missing cases")
+    summary = {"functions": ["is_mergeable_anon_vma", "reusable_anon_vma"],
+        "compiled": 2, "admitted": 2, "running": 2, "cases": 768,
+        "differences": 0, "external_source_dependencies": 0,
+        "classes_a_b_c": [0, 0, 0]}
+    (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(json.dumps(summary), flush=True)
+    shutil.rmtree(build / "rootfs")
+    (build / "initramfs.gz").unlink()
+
+
+if __name__ == "__main__":
+    main()
