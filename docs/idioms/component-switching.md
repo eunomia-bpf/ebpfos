@@ -618,3 +618,28 @@ replaced with native substitution or a synthetic switch. Raw:
 `results/m2-pipe-limit-round-20261007.tar.gz`,
 `results/m2-inode-count-source-20261007.tar.gz`,
 `results/m2-inode-count-canonical-load-20261007.tar.gz`.
+
+## VMA closure evidence (2026-10-07)
+
+After V `57687ac4`, the two original VMA predicate roots and shared
+`vma_fs_can_writeback` callee qualify in one private compiled caller. M2's
+saved-IR/raw-BTF replay, actual verified-body join and exact paired/canonical
+object comparison pass. V's four-vCPU stock load analyzes 1,563 instructions
+under the unchanged limit; its separately run native/eBPF guests match 4,096
+returns and forty-word post-states with zero differences. The source globals
+retain their original initialized values, not general CPU-dependent later
+initialization. Actual compiled callback identities are installed in private
+ops objects, but the Linux source does not invoke those callbacks. The file
+is absent or readonly with NULL mapping; inode writeback, shared MM lifetime
+and public pointer contexts remain unmeasured.
+
+These three source admissions move the scoped lower bound 37→40/21,462,
+including one previously traced source. That intersection does not prove
+its actual BusyBox caller context. Candidate envelopes retain their previous
+sizes and open dependencies; scoped member counts are now eleven for pipes
+and nine for the other envelopes, without any completed subsystem proof.
+No union, pointer, callback rebinding, layout migration or quiescent switching
+idiom is marked generally handled. U's inventory-only `d8a84517` changes no
+admission. Full joins after both landings retain zero completed subsystem
+admissions and zero concurrent switching proofs. [V pilot](../../experiments/v-verifier/TYPE-CLOSURE-VMA-NOTIFY.md).
+Raw: `results/m2-vma-notify-round-20261007.tar.gz`.

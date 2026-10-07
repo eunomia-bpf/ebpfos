@@ -744,6 +744,62 @@
         "evidence": "results/u-inode-count-closures-20261007.tar.gz:u-inode-count-closures-20261007/",
         "canonical_load_separate": true
       }
+    },
+    {
+      "compiled_source_functions": [
+        "vma_fs_can_writeback",
+        "vma_needs_dirty_tracking",
+        "vma_wants_writenotify"
+      ],
+      "admitted_source_functions": [
+        "vma_fs_can_writeback",
+        "vma_needs_dirty_tracking",
+        "vma_wants_writenotify"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "vma_notify_driver",
+      "verified_program_functions": [
+        "fixture_fault",
+        "vma_fixture",
+        "vma_fs_can_writeback",
+        "vma_needs_dirty_tracking",
+        "vma_notify_driver",
+        "vma_wants_writenotify"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Private whole VMA/ops inputs, real compiled callback identities, source flag union and original storage; file absent or readonly with NULL mapping. No inode writeback, callback invocation by Linux source, concurrency, public extent/lifetime or general pointer-union proof.",
+      "paired_cases": 4096,
+      "tested_source_functions": [
+        "vma_wants_writenotify",
+        "vma_needs_dirty_tracking"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 2048,
+        "1": 2048
+      },
+      "state_rows": 4096,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-vma-notify-typed-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "source_btf_recheck": {
+        "source_ir_sha256": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "source_btf_sha256": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "byte_identical_projections": {
+          "closure.bc": "a36b87aca06e41a8f220e62d1d49abddc5618ea64a246c78629adcfc2ad48b73",
+          "types.h": "08158aaf062d9b11d68d378cb7cbd180222cbe5a744287880bcb4658c76c86dc",
+          "source-closure.tsv": "fb0fe753292749329e4b9e6006281a303f4de3fcb00f0930904b9bdc97f71d23"
+        },
+        "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
+        "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b"
+      }
     }
   ]
 }

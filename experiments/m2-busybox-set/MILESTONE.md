@@ -1,6 +1,6 @@
 # First complete BusyBox subsystem: candidates
 
-Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **37/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
+Matching minimal configuration: `20261006-2d3e88d9f` ([inputs](canonical.json)); original LLVM18.1.3 linked IR. Headline: **40/21,462 confirmed closure-complete** (checked entry contexts). No complete candidate subsystem has a completed end-state closure admission test.
 
 ## Size and admission evidence
 
@@ -8,13 +8,13 @@ The exact complete closure is **unresolved** whenever an indirect target, unavai
 
 | Candidate | Entries | Known direct closure | Static callback envelope | Exact complete closure | Confirmed compiled + admitted closure members | Legacy individually emitted / loaded / unmeasured | Unavailable / indirect functions |
 | --- | ---: | ---: | ---: | --- | ---: | --- | --- |
-| pipes | 33 | 1381 | 3060 | Unresolved | 9 | 334 / 11 / 2648 | 139 / 423 |
-| ramfs file operations | 8 | 1320 | 2680 | Unresolved | 7 | 316 / 11 / 2297 | 144 / 385 |
-| tmpfs file operations | 11 | 1292 | 2630 | Unresolved | 7 | 319 / 11 / 2245 | 138 / 372 |
-| tty line discipline + console write | 25 | 1618 | 3201 | Unresolved | 7 | 355 / 11 / 2766 | 138 / 482 |
-| ramfs construction + lifecycle | 31 | 1595 | 3143 | Unresolved | 7 | 337 / 12 / 2731 | 146 / 443 |
-| tmpfs construction + lifecycle | 96 | 1753 | 3185 | Unresolved | 7 | 365 / 12 / 2741 | 140 / 439 |
-| tty + console construction + lifecycle | 795 | 2993 | 4167 | Unresolved | 7 | 377 / 13 / 3705 | 139 / 672 |
+| pipes | 33 | 1381 | 3060 | Unresolved | 11 | 334 / 11 / 2648 | 139 / 423 |
+| ramfs file operations | 8 | 1320 | 2680 | Unresolved | 9 | 316 / 11 / 2297 | 144 / 385 |
+| tmpfs file operations | 11 | 1292 | 2630 | Unresolved | 9 | 319 / 11 / 2245 | 138 / 372 |
+| tty line discipline + console write | 25 | 1618 | 3201 | Unresolved | 9 | 355 / 11 / 2766 | 138 / 482 |
+| ramfs construction + lifecycle | 31 | 1595 | 3143 | Unresolved | 9 | 337 / 12 / 2731 | 146 / 443 |
+| tmpfs construction + lifecycle | 96 | 1753 | 3185 | Unresolved | 9 | 365 / 12 / 2741 | 140 / 439 |
+| tty + console construction + lifecycle | 795 | 2993 | 4167 | Unresolved | 9 | 377 / 13 / 3705 | 139 / 672 |
 | eventfd | — | — | — | N/A: CONFIG_EVENTFD=n | — | — | — |
 
 Legacy counts project the previous-cohort whole-round records by exact function name; they are not current-pin or end-state admissions, and may include test-entry plumbing. They cannot be subtracted from the closure as completed work. Unmeasured includes shared helpers outside that old census. Confirmed member counts join completed leaf closures in their checked fixture-entry contexts; they do not establish those leaves in this candidate caller context, or subtract them as completed subsystem work. A complete candidate needs every body, dependency and its linked entries admitted together with no native imports.
@@ -51,31 +51,31 @@ Each row is one selected source entry, not the complete subsystem. Counts use th
 | pipes | `too_many_pipe_buffers_hard` | 1 / 1 | 1 | 0 / 0 / 0 | None detected; private fixture admitted, subsystem caller unmeasured |
 | pipes | `too_many_pipe_buffers_soft` | 1 / 1 | 1 | 0 / 0 / 0 | None detected; private fixture admitted, subsystem caller unmeasured |
 | pipes | `pipe_is_unprivileged_user` | 4 / 6 | 0 | 1 / 1 / 2 | kernel_field_write, per_cpu |
-| pipes | `generic_pipe_buf_release` | 1184 / 2564 | 7 | 137 / 363 / 1166 | free, kernel_field_write, reference_count, tagged_pointer_candidate |
+| pipes | `generic_pipe_buf_release` | 1184 / 2564 | 9 | 137 / 363 / 1166 | free, kernel_field_write, reference_count, tagged_pointer_candidate |
 | ramfs file operations | `noop_fsync` | 1 / 1 | 0 | 0 / 0 / 0 | None detected; entry proof unmeasured |
 | ramfs file operations | `generic_file_llseek` | 9 / 13 | 0 | 2 / 2 / 6 | None detected; entry proof unmeasured |
 | ramfs file operations | `ramfs_mmu_get_unmapped_area` | 53 / 61 | 2 | 6 / 4 / 39 | None detected; entry proof unmeasured |
-| ramfs file operations | `iter_file_splice_write` | 1194 / 2573 | 7 | 137 / 365 / 1175 | allocation, free, indirect_call, kernel_field_write, loop_no_static_bound, per_cpu, pointer_traversal_candidate |
-| ramfs file operations | `generic_file_write_iter` | 1237 / 2606 | 7 | 137 / 371 / 1187 | lock_acquire, lock_release |
-| ramfs file operations | `filemap_splice_read` | 1213 / 2607 | 7 | 142 / 372 / 1188 | kernel_field_write, loop_no_static_bound, per_cpu, pointer_traversal_candidate |
-| ramfs file operations | `generic_file_mmap_prepare` | 269 / 2611 | 7 | 143 / 372 / 1187 | kernel_field_write |
-| ramfs file operations | `generic_file_read_iter` | 1223 / 2611 | 7 | 142 / 374 / 1188 | indirect_call, kernel_field_write |
+| ramfs file operations | `iter_file_splice_write` | 1194 / 2573 | 9 | 137 / 365 / 1175 | allocation, free, indirect_call, kernel_field_write, loop_no_static_bound, per_cpu, pointer_traversal_candidate |
+| ramfs file operations | `generic_file_write_iter` | 1237 / 2606 | 9 | 137 / 371 / 1187 | lock_acquire, lock_release |
+| ramfs file operations | `filemap_splice_read` | 1213 / 2607 | 9 | 142 / 372 / 1188 | kernel_field_write, loop_no_static_bound, per_cpu, pointer_traversal_candidate |
+| ramfs file operations | `generic_file_mmap_prepare` | 269 / 2611 | 9 | 143 / 372 / 1187 | kernel_field_write |
+| ramfs file operations | `generic_file_read_iter` | 1223 / 2611 | 9 | 142 / 374 / 1188 | indirect_call, kernel_field_write |
 | tmpfs file operations | `generic_setlease` | 1 / 1 | 0 | 0 / 0 / 0 | None detected; entry proof unmeasured |
 | tmpfs file operations | `noop_fsync` | 1 / 1 | 0 | 0 / 0 / 0 | None detected; entry proof unmeasured |
 | tmpfs file operations | `shmem_file_open` | 1 / 1 | 0 | 0 / 0 / 1 | kernel_field_write |
 | tmpfs file operations | `shmem_get_unmapped_area` | 53 / 61 | 2 | 6 / 4 / 40 | per_cpu |
-| tmpfs file operations | `shmem_file_llseek` | 1187 / 2567 | 7 | 137 / 364 / 1168 | kernel_field_write, lock_acquire, lock_release |
-| tmpfs file operations | `shmem_file_read_iter` | 1201 / 2569 | 7 | 137 / 364 / 1169 | free, kernel_field_write, loop_no_static_bound, pointer_traversal_candidate, reference_count |
-| tmpfs file operations | `iter_file_splice_write` | 1194 / 2573 | 7 | 137 / 365 / 1175 | allocation, free, indirect_call, kernel_field_write, loop_no_static_bound, per_cpu, pointer_traversal_candidate |
-| tmpfs file operations | `shmem_file_splice_read` | 1198 / 2575 | 7 | 137 / 364 / 1173 | free, kernel_field_write, loop_no_static_bound, pointer_traversal_candidate, reference_count |
+| tmpfs file operations | `shmem_file_llseek` | 1187 / 2567 | 9 | 137 / 364 / 1168 | kernel_field_write, lock_acquire, lock_release |
+| tmpfs file operations | `shmem_file_read_iter` | 1201 / 2569 | 9 | 137 / 364 / 1169 | free, kernel_field_write, loop_no_static_bound, pointer_traversal_candidate, reference_count |
+| tmpfs file operations | `iter_file_splice_write` | 1194 / 2573 | 9 | 137 / 365 / 1175 | allocation, free, indirect_call, kernel_field_write, loop_no_static_bound, per_cpu, pointer_traversal_candidate |
+| tmpfs file operations | `shmem_file_splice_read` | 1198 / 2575 | 9 | 137 / 364 / 1173 | free, kernel_field_write, loop_no_static_bound, pointer_traversal_candidate, reference_count |
 | tty line discipline + console write | `tty_show_fdinfo` | 1 / 1 | 0 | 0 / 1 / 0 | indirect_call |
 | tty line discipline + console write | `vt_console_print` | 18 / 20 | 0 | 1 / 10 / 6 | indirect_call, kernel_field_write, lock_acquire, lock_release, pointer_traversal_candidate |
-| tty line discipline + console write | `copy_splice_read` | 1185 / 2564 | 7 | 137 / 363 / 1166 | allocation, free, indirect_call, kernel_field_write, loop_no_static_bound, per_cpu, pointer_traversal_candidate |
-| tty line discipline + console write | `n_tty_close` | 1185 / 2566 | 7 | 137 / 363 / 1166 | free, kernel_field_write, lock_acquire, lock_release |
-| tty line discipline + console write | `n_tty_flush_buffer` | 1186 / 2567 | 7 | 137 / 363 / 1166 | kernel_field_write, lock_acquire, lock_release |
-| tty line discipline + console write | `n_tty_write_wakeup` | 1189 / 2568 | 7 | 137 / 363 / 1170 | kernel_field_write |
-| tty line discipline + console write | `tty_poll` | 1189 / 2570 | 7 | 137 / 364 / 1170 | indirect_call, kernel_field_write, list_or_tree |
-| tty line discipline + console write | `tty_read` | 1192 / 2571 | 7 | 137 / 364 / 1170 | indirect_call, kernel_field_write, list_or_tree, loop_no_static_bound, pointer_traversal_candidate |
+| tty line discipline + console write | `copy_splice_read` | 1185 / 2564 | 9 | 137 / 363 / 1166 | allocation, free, indirect_call, kernel_field_write, loop_no_static_bound, per_cpu, pointer_traversal_candidate |
+| tty line discipline + console write | `n_tty_close` | 1185 / 2566 | 9 | 137 / 363 / 1166 | free, kernel_field_write, lock_acquire, lock_release |
+| tty line discipline + console write | `n_tty_flush_buffer` | 1186 / 2567 | 9 | 137 / 363 / 1166 | kernel_field_write, lock_acquire, lock_release |
+| tty line discipline + console write | `n_tty_write_wakeup` | 1189 / 2568 | 9 | 137 / 363 / 1170 | kernel_field_write |
+| tty line discipline + console write | `tty_poll` | 1189 / 2570 | 9 | 137 / 364 / 1170 | indirect_call, kernel_field_write, list_or_tree |
+| tty line discipline + console write | `tty_read` | 1192 / 2571 | 9 | 137 / 364 / 1170 | indirect_call, kernel_field_write, list_or_tree, loop_no_static_bound, pointer_traversal_candidate |
 | ramfs construction + lifecycle | `inode_just_drop` | 1 / 1 | 0 | 0 / 0 / 0 | None detected; entry proof unmeasured |
 | ramfs construction + lifecycle | `noop_fsync` | 1 / 1 | 0 | 0 / 0 / 0 | None detected; entry proof unmeasured |
 | ramfs construction + lifecycle | `simple_statfs` | 1 / 1 | 0 | 0 / 0 / 0 | kernel_field_write |
@@ -267,4 +267,4 @@ API/debug-scope classifications come from IDIOMS.md's C++ census. Scheduling and
 | tmpfs construction + lifecycle | __SCT__apic_call_eoi, __SCT__apic_call_icr_write, __SCT__apic_call_read, __SCT__apic_call_send_IPI, __SCT__apic_call_send_IPI_all, __SCT__apic_call_send_IPI_allbutself, __SCT__apic_call_send_IPI_mask, __SCT__apic_call_send_IPI_mask_allbutself, __SCT__apic_call_send_IPI_self, __SCT__apic_call_wait_icr_idle, __SCT__apic_call_write, __SCT__tp_func_alloc_vmap_area, __SCT__tp_func_balance_dirty_pages, __SCT__tp_func_bdi_dirty_ratelimit, __SCT__tp_func_cap_capable, __SCT__tp_func_console, __SCT__tp_func_contention_begin, __SCT__tp_func_contention_end, __SCT__tp_func_csd_function_entry, __SCT__tp_func_csd_function_exit | __const_udelay, __d_alloc, __d_unalias, __dentry_kill, __do_fault, __eoi_ioapic_pin, __fput, __fs_parse, __irq_disable, __irq_do_set_handler, __irq_domain_activate_irq, __irq_domain_instantiate, __irq_get_desc_lock, __irq_set_handler, __irq_set_trigger, __irq_startup, __mark_inode_dirty, __ns_tree_remove, __perf_event_header__init_id, __perf_event_overflow | 1402 |
 | tty + console construction + lifecycle | __SCT__apic_call_eoi, __SCT__apic_call_icr_write, __SCT__apic_call_read, __SCT__apic_call_send_IPI, __SCT__apic_call_send_IPI_all, __SCT__apic_call_send_IPI_allbutself, __SCT__apic_call_send_IPI_mask, __SCT__apic_call_send_IPI_mask_allbutself, __SCT__apic_call_send_IPI_self, __SCT__apic_call_wait_icr_idle, __SCT__apic_call_write, __SCT__tp_func_alloc_vmap_area, __SCT__tp_func_balance_dirty_pages, __SCT__tp_func_bdi_dirty_ratelimit, __SCT__tp_func_cap_capable, __SCT__tp_func_console, __SCT__tp_func_contention_begin, __SCT__tp_func_contention_end, __SCT__tp_func_csd_function_entry, __SCT__tp_func_csd_function_exit | __const_udelay, __d_alloc, __d_lookup_rcu_op_compare, __d_unalias, __dentry_kill, __disable_irq_nosync, __do_SAK, __do_fault, __eoi_ioapic_pin, __follow_mount_rcu, __fput, __input_release_device, __irq_disable, __irq_do_set_handler, __irq_domain_activate_irq, __irq_domain_instantiate, __irq_get_desc_lock, __irq_set_handler, __irq_set_trigger, __irq_startup | 1747 |
 
-Raw: `results/m2-pipe-limit-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
+Raw: `results/m2-vma-notify-round-20261007.tar.gz` retains exact entry/table selection, all closure members and blockers, configured feature evidence and legacy outcomes. Original graph/ELF census: `results/m2-closure-census-20261006.tar.gz`; original source-structure inventory: `results/m2-switching-design-20261006.tar.gz`. Product-path inventory is a read-only C++ LLVM pass; Python only orchestrates and reports. No native binding, substitution, fallback or generator is used. Admission columns join recorded end-state closure outcomes (caller-checked fixture scopes), not a fresh candidate compile/load. KVM switching remains untested.
