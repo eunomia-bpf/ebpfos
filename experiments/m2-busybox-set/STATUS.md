@@ -1,12 +1,16 @@
 # BusyBox kernel: whole-image measurement
 
 **Current headline: WK individual admission pending; closure-complete pending.**
-WK has completed a256-function diagnostic prefix, not a whole-image batch.
+WK's compiler stage covers all 20,965 source functions; stock-load preparation
+is ongoing. The full compilation/admission batch remains unfinished.
 All-eBPF kernel boot/BusyBox remains untested.
 
 | Metric | Current result | Denominator / evidence |
 | --- | --- | --- |
-| Source IR functions compiled / stock-admitted | Pending WK full batch | 20,965 original canonical IR definitions; [WK running baseline](../wk-whole-kernel/STATUS.md) |
+| Source IR functions emitted | 13,623/20,965 (64.98%) | Complete compiler stage; 7,342 codegen failures |
+| Auxiliary bodies emitted | 40/42 | Separate from the source denominator |
+| Common core measured / emitted | 1,819 / 728 | Of 1,821 image functions; 1,091 compiler failures, two unmeasured |
+| Stock-admitted | Pending WK full batch | [WK running baseline](../wk-whole-kernel/STATUS.md) |
 | Closure-complete | Pending join of that batch | Every reachable body admitted; no external native implementation or open target set |
 | All-eBPF boot and BusyBox | Untested | Requires the whole kernel and compiled runtime |
 
@@ -36,28 +40,25 @@ source image. Ten report controls pass. Historical fixtures are excluded.
 Keep dependency/link barriers separate
 from actual stock-verifier rejections.
 
-**Diagnostic only:**`results/wk-20261007T221831Z`:256 attempts,0 emitted,
-0 admitted,0 stock loads; all stop at`LLVM ERROR: P_X86_TABLE is required`.
-Seventeen core members were attempted; none compiled. M2's independent join
-agrees with WK (0 closure-complete in the prefix). This is runner configuration,
-not256 idiom failures. WK has since wired the table and started its full watch
-run; its results are pending. Raw join/checks:
+**Compiler-stage join:** `results/wk-20261007T223250Z/rows/*.json.gz` contains
+one compiler outcome for each original source function. The snapshot separates
+source and auxiliary names using the saved census; its rows retain compilation
+outcomes only. Admission and closure-complete are unknown until KVM loading
+finishes. Raw: `results/m2-wk-compiler-join-20261007.tar.gz`.
+The earlier failed runner diagnostic is retained in
 `results/m2-wk-join-checks-20261007.tar.gz`.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | M2 source/auxiliary verdict join; no compiler change | 0 | Ten accounting controls; raw `results/m2-wk-auxiliary-join-20261007.tar.gz`; no execution claimed |
-| WK runner table configuration corrected | Full-rerun delta pending | No stock load in the failed prefix |
+| WK compiler batch | Full-rerun admission delta pending | Stock-load preparation ongoing; no differential execution claimed |
 
 ## History and deferred work
 
-Pre-phase review finished at101/21,462 roots in checked private caller contexts:
-54 selections/84,032 paired cases/zero differences. This is **not** the new
-whole-image headline. [Review](LINEAR-SHA-REVIEW.md),
-[history](../../docs/history/m2-closure-measurement-rounds.md),
-raw`results/m2-linear-sha-round-20261007.tar.gz`.
-[Prior running/D_L results](../../docs/history/m2-busybox-native-route-measurements.md)
-remain historical. [IDIOMS.md](IDIOMS.md) is the frozen pre-batch census.
-[Switching](../../docs/idioms/component-switching.md) is a two-page obligation
-list; P10/VIEWS and model extensions are deferred per the
+Private-context results (101/21,462) and
+[running/D_L](../../docs/history/m2-busybox-native-route-measurements.md) stay in
+[history](../../docs/history/m2-closure-measurement-rounds.md).
+[IDIOMS.md](IDIOMS.md) stays frozen.
+[Switching](../../docs/idioms/component-switching.md) remains obligations only;
+P10/VIEWS/model extensions are deferred under the
 [current phase](../../docs/implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
