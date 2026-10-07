@@ -711,6 +711,46 @@ switch path is the only writer. For the lazy TLB the resource is the mm
 reference (the refcount entry of the refcount section); for the FPU it is the
 register image.
 
+## Dynamic dispatch (indirect calls)
+
+### Invariant
+
+211 census `indirect_call` sites across 138 cohort roots are a call through a
+pointer field, not a direct edge; the census cannot see the target, so no
+closure that contains only direct edges can be complete through them. Six
+shapes cover the cohort's sites:
+
+* **Operations/ops-table dispatch.** `ops->release(pipe, buf)`
+  (`include/linux/pipe_fs_i.h:273`, 8 sites; `n_tty_write` 5 roots,
+  `do_output_char` 4) and `pipe_buf_operations` at `:286`; `desc->handle_irq(desc)`
+  (`include/linux/irqdesc.h:186`, `handle_edge_irq` 6). The invariant is that
+  the table pointer was installed by a `probe`/registration for this exact
+  object type and is still alive.
+* **VFS method call.** `dentry->d_op->d_revalidate(dir, name, dentry, flags)`
+  (`fs/namei.c:1030`, 6 sites in the lookup paths `lookup_fast`, `lookup_open`,
+  `pick_link`, `vfs_readlink`). The invariant is the type of the object that
+  installed `d_op`.
+* **Callback stored in an object.** `call->fn(call->arg)`
+  (`include/linux/delayed_call.h:28`, 4 sites); `data->func(data, rq_clock(rq),
+  flags)` (`kernel/sched/sched.h:3504`, 11 sites) for scheduler class ops. The
+  invariant is that the callback and its argument were set as a pair.
+* **Architecture/indirect ops.** `smp_ops.smp_send_reschedule(cpu)`
+  (`arch/x86/include/asm/smp.h:90`), `clock->read(clock)`
+  (`kernel/time/timekeeping.c:299`, the `struct clocksource` method). The
+  invariant is the runtime alternative chosen at boot.
+
+`STATUS.md`'s barrier table records 1,271 functions blocked by unresolved
+indirect calls, so this is the largest single structural barrier in the
+measurement, not a corner case.
+
+### Smallest contract
+
+An indirect-edge entry: the installed target symbol (or a closed set of
+targets) for a given `(object type, field)` pair, valid for the object's
+lifetime, carried across the call so the closure can be extended statically.
+Absent that, the call is an unresolved edge and any function containing it
+cannot be closure-complete.
+
 ## Index
 
 | Section | Operation | Global invariant (source) | Cohort exposure |
@@ -730,6 +770,7 @@ register image.
 | Preemption, barriers, atomics | `preempt_disable`, `smp_mb`, locked RMW, `test_bit` | per-CPU count; cross-CPU ordering | `__preempt_count` 433 writes |
 | Sequenced global state | `read_seqcount_begin/retry`, `mount_lock`, `or_softirq_pending`, `set_irq_regs` | published sequence + retry; per-CPU bitmask under local IRQ-off | `mount_lock` 3 roots; `timekeeper_data` 41 writes |
 | Lazy TLB / FPU ownership | `kthread_use_mm`, `fpregs_activate`, `fpregs_state_valid` | per-CPU owner word paired with a task field; switch path is sole writer | 7 cohort writes to `fpu_fpregs_owner_ctx` |
+| Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | installed target for `(object type, field)` during the object's lifetime | 211 sites in 138 roots; 1,271 functions blocked in STATUS |
 
 ## Open / incomplete
 
