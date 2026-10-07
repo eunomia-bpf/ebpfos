@@ -909,13 +909,21 @@ composition analyses checked declared constraints, not every memory access;
 it explicitly targeted configuration-time composition rather than live updates
 ([OSDI 2000, §§1, 4, 6](https://www.usenix.org/legacy/events/osdi2000/full_papers/reid/reid_html/)).
 Recovering optimization across component boundaries is therefore prior work.
-FlexOS decouples OS protection choices from its
-implementation and explores configurable compartmentalization
-([ASPLOS 2022, §§3–4](https://owl.eu.com/papers/flexos-asplos22.pdf)).
+FlexOS selects compartment mappings, protection mechanisms and sharing strategies
+at build/deployment time, using shared-data annotations and generated call gates
+([ASPLOS 2022, §§1–4](https://owl.eu.com/papers/flexos-asplos22.pdf)).
 SPIN's dynamic linker could combine existing domains into aggregate namespaces,
 without exporting additional symbols during resolution
 ([SOSP 1995, §3.1](https://cseweb.ucsd.edu/~savage/papers/Sosp95.pdf)).
-Runtime composition of groups is therefore also a precedent. CubicleOS separated
+Runtime composition of groups is therefore also a precedent.
+LibrettOS switches an application's networking between a server and direct
+SR-IOV access using NetBSD code. TCP state stays in the application; packets
+without acknowledgements are retransmitted rather than drained before switching.
+The prototype implements network mode switching; storage mode switching requires
+further mechanisms
+([VEE 2020, §§3.2–3.3](https://rusnikola.github.io/files/librettos-vee20.pdf)).
+Live adaptation of an OS's service path therefore also predates eBPFOS.
+CubicleOS separated
 existing Unikraft/application components using MPK and developer-managed sharing
 windows, retaining zero-copy ordinary call interfaces
 ([ASPLOS 2021, §§3–5](https://www.doc.ic.ac.uk/~lvilanov/publications/files/asplos21_cubicleos.pdf)).
@@ -928,7 +936,8 @@ The eBPFOS-specific opportunity is to change **performance/update grouping** at
 run time while keeping function write contracts and type epochs authoritative.
 This is not changing isolation strength: groups are not safety boundaries.
 Novelty is tentative and rests on demonstrating live regrouping of automatically
-compiled Linux, rather than selectable OS modularity generally.
+compiled Linux under fixed function authority, rather than selectable OS
+modularity or live I/O-path adaptation generally.
 
 **Needs.** Rebuild/link groups through ordinary LLVM passes, retain authority
 and type contracts, and switch the resulting replacement closure. Inlining must
@@ -956,6 +965,12 @@ system in the latter configuration
 That measures a protection-domain partition change across deployments, not live
 regrouping or an expected eBPFOS speedup. Compare optimization gains with the
 cost of rebuilding/admitting the larger update closure.
+LibrettOS measured **56 ms server → direct and 69 ms direct → server** switching
+with Nginx at concurrency 20, spending half the test in each mode, on Xen 4.10.1
+and 10GbE hardware
+([VEE 2020, §5, Table 3, §5.5](https://rusnikola.github.io/files/librettos-vee20.pdf)).
+These are network-mode handoff costs, not code-regrouping costs or a prediction
+for eBPFOS.
 The current [partition diagnostic](../../experiments/m2-busybox-set/PARTITION.md)
 has 972 source groups and 63.24% cross-group calls among mapped ftrace-visible
 calls. That motivates measuring locality; omitted inlined/notrace calls prevent
@@ -963,7 +978,8 @@ treating it as all-call frequency or a predicted optimization gain.
 
 **Demonstration.** Build the complete pipe closure in two legal groupings, one
 favoring a measured hot edge and one allowing a smaller cold-path update.
-Switch under load with unchanged layouts. Report instructions/cycles, rebuilt
+Switch under load with unchanged layouts and service paths; retain buffered data
+and operation progress through regrouping. Report instructions/cycles, rebuilt
 functions, verification time, text bytes, and repeated unauthorized-write
 rejections. Include a write that only another group member may perform, checking
 rejection before and after inlining; ordinary out-of-bounds rejection does not
