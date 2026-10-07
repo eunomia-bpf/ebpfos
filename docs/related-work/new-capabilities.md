@@ -282,6 +282,11 @@ Linux already resizes a live pipe's descriptor ring with `F_SETPIPE_SZ`, copying
 occupied descriptors and adjusting indices without changing their type layout
 ([Linux 6.12 source, 2024, `pipe_resize_ring`/`pipe_fcntl`](https://raw.githubusercontent.com/torvalds/linux/v6.12/fs/pipe.c)).
 Capacity tuning and ring relocation therefore do not establish new layout specialization.
+Linux's `splice`/`tee`/`vmsplice` interfaces already transfer pipe-backed data while
+generally avoiding payload copies through reference-counted pages; `splice` avoids
+kernel/userspace copying, but `SPLICE_F_MOVE` is only a hint and has been a no-op
+since Linux 2.6.21 ([Linux man-pages 6.19, 2026](https://man7.org/linux/man-pages/man2/splice.2.html)).
+Zero-copy transfer is therefore a native control, not a consequence of function fusion.
 The stronger delta is **live admitted Linux implementation specialization, including
 persistent layout/accessor evolution and retirement**, rather than constants alone.
 
@@ -357,6 +362,25 @@ On the minimal kernel, retain a helper's mapped io_uring queue across an interna
 relayout, delayed consume, wraparound and mutable SQEs. Refuse exposed-offset changes
 while ordinary operations continue. That needs io_uring's full closure and is additional
 to the pipe milestone.
+
+For an application-facing result on the minimal kernel, keep the same BusyBox binary
+and enabled applets in native, fixed-eBPF and live-switched runs. In BusyBox 1.36.1,
+plain `cat` uses `bb_copyfd_eof`; with `FEATURE_USE_SENDFILE` it tries `sendfile` and
+falls back to read/write on failure. Its default copy buffer is **4 KiB**, which does
+not imply every request has that size
+([BusyBox source, 2023: caller](https://github.com/mirror/busybox/blob/1_36_1/libbb/bb_cat.c),
+[copy loop](https://github.com/mirror/busybox/blob/1_36_1/libbb/copyfd.c),
+[configuration](https://github.com/mirror/busybox/blob/1_36_1/libbb/Config.src)).
+BusyBox's `tee` applet reads into userspace and writes each output; it does not call
+Linux `tee(2)` ([BusyBox 1.36.1 source, 2023](https://github.com/mirror/busybox/blob/1_36_1/coreutils/tee.c)).
+Exercise `cat input | cat | wc -c` and, with file operations admitted,
+`cat input | tee copy | wc -c`; check counts, copied bytes and applet statuses.
+Sweep small/large inputs, slow consumers and competing pipelines. Record actual
+transfer APIs, request sizes and short returns; hold sendfile/copy-buffer configuration
+fixed within each comparison. A separate splice-based helper is a native transfer-API
+control, not the unchanged-BusyBox result. Report total application time and CPU,
+pipe-path contribution and net lifetime cost; a kernel microbenchmark gain need not
+improve a pipeline limited by userspace processing or downstream I/O.
 
 ## 3. Temporary kernel capabilities with complete teardown (added)
 
