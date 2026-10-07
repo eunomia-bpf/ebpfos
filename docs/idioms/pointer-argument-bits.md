@@ -14,6 +14,16 @@ bundles, mandatory tail calls and signatures already using five argument
 registers are excluded. Nested masks on one argument use the largest mask,
 then retain each original mask in the callee. It has no function-name cases.
 
+Truncating a full-width address to `k < 64` bits is also its exact low-bit
+projection, with mask `2^k - 1`. The caller must prove this larger projection;
+for example, a byte projection from a GEP requires a base aligned to at least
+256 bytes. A 32-bit projection is not proved by that alignment. The original
+truncated width and every subsequent arithmetic/flag computation are retained.
+Repeated invocations can project a second pointer argument, subject to the
+same complete caller proof and the five-register argument limit. This lets
+decoded comparisons of two byte registers use scalar inputs while both full
+pointer arguments still serve their original memory operations.
+
 The proof and expression emitter are the existing `tagExpression` and
 `emitTagExpression` in `private_tag_facts.h`. For a known aligned base `p`,
 alignment greater than mask `M` proves `address(p) & M == 0`. For a GEP from
@@ -37,3 +47,6 @@ Host tests compare 1,024 write sequences with distinct real aligned allocations
 and multiple callers/masks. They also check that one unknown caller blocks
 specialization, and that public, escaped and full-register signatures stay
 unchanged. The assembly lane records real KVM outcomes separately.
+Another 1,024 comparisons exercise two byte-address projections, all 256 low
+byte values, signed byte differences and both memory loads. Insufficient
+alignment for a wider projection remains excluded.

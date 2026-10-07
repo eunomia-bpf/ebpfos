@@ -30,25 +30,36 @@ struct PointerArgumentBits : PassInfoMixin<PointerArgumentBits> {
       // largest exact projection. A later pipeline invocation can do another.
       Argument *argument = nullptr;
       APInt mask(64, 0);
-      SmallVector<BinaryOperator *> sites;
+      struct Site { Instruction *instruction; APInt mask; };
+      SmallVector<Site> sites;
       for (auto &inst : instructions(*function)) {
         auto *binary = dyn_cast<BinaryOperator>(&inst);
-        if (!binary || binary->getOpcode() != Instruction::And || !binary->getType()->isIntegerTy(64)) continue;
-        auto *integer = dyn_cast<PtrToIntInst>(binary->getOperand(0));
-        auto *constant = dyn_cast<ConstantInt>(binary->getOperand(1));
-        if (!integer || !constant) {
-          integer = dyn_cast<PtrToIntInst>(binary->getOperand(1));
-          constant = dyn_cast<ConstantInt>(binary->getOperand(0));
+        PtrToIntInst *integer = nullptr;
+        APInt bits(64, 0);
+        if (binary && binary->getOpcode() == Instruction::And && binary->getType()->isIntegerTy(64)) {
+          integer = dyn_cast<PtrToIntInst>(binary->getOperand(0));
+          auto *constant = dyn_cast<ConstantInt>(binary->getOperand(1));
+          if (!integer || !constant) {
+            integer = dyn_cast<PtrToIntInst>(binary->getOperand(1));
+            constant = dyn_cast<ConstantInt>(binary->getOperand(0));
+          }
+          if (!integer || !constant) continue;
+          bits = constant->getValue();
+        } else if (auto *truncation = dyn_cast<TruncInst>(&inst)) {
+          integer = dyn_cast<PtrToIntInst>(truncation->getOperand(0));
+          unsigned width = truncation->getType()->getIntegerBitWidth();
+          if (!integer || !integer->getType()->isIntegerTy(64) || width >= 64) continue;
+          bits = APInt::getLowBitsSet(64, width);
+        } else {
+          continue;
         }
-        if (!integer || !constant) continue;
         auto *candidate = dyn_cast<Argument>(integer->getPointerOperand());
         if (!candidate || candidate->getParent() != function ||
             (argument && argument != candidate) || layout.isNonIntegralPointerType(candidate->getType()) ||
             layout.getPointerTypeSizeInBits(candidate->getType()) != 64 ||
             layout.getIndexTypeSizeInBits(candidate->getType()) != 64) continue;
-        const auto &bits = constant->getValue();
         if (bits.isZero() || bits.isAllOnes() || !bits.isMask()) continue;
-        argument = candidate; mask = mask.ugt(bits) ? mask : bits; sites.push_back(binary);
+        argument = candidate; mask = mask.ugt(bits) ? mask : bits; sites.push_back({&inst, bits});
       }
       if (sites.empty()) continue;
       SmallVector<std::shared_ptr<ebpfos::TagExpression>> facts;
@@ -72,12 +83,13 @@ struct PointerArgumentBits : PassInfoMixin<PointerArgumentBits> {
       SmallVector<ReturnInst *> returns;
       CloneFunctionInto(replacement, function, mapping, CloneFunctionChangeType::LocalChangesOnly, returns);
       ebpfos::appendTagDebugType(*replacement, false);
-      for (auto *site : sites) {
-        auto *copy = cast<Instruction>(mapping[site]);
-        auto *constant = dyn_cast<ConstantInt>(site->getOperand(1));
-        if (!constant) constant = cast<ConstantInt>(site->getOperand(0));
+      for (auto site : sites) {
+        auto *copy = cast<Instruction>(mapping[site.instruction]);
         IRBuilder<> builder(copy); builder.SetCurrentDebugLocation(copy->getDebugLoc());
-        copy->replaceAllUsesWith(builder.CreateAnd(projection, constant)); copy->eraseFromParent();
+        Value *bits = isa<TruncInst>(site.instruction)
+            ? builder.CreateTrunc(projection, copy->getType())
+            : builder.CreateAnd(projection, ConstantInt::get(module.getContext(), site.mask));
+        copy->replaceAllUsesWith(bits); copy->eraseFromParent();
       }
       for (unsigned i = 0; i < calls.size(); ++i) {
         auto *call = calls[i];

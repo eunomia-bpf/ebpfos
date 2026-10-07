@@ -18,7 +18,7 @@ class PointerArgumentBits(unittest.TestCase):
             subprocess.run(['clang++-18', '-shared', '-fPIC', HERE/'pointer_argument_bits.cpp',
                             *flags, '-std=c++17', '-O2', '-o', work/'pass.so'], check=True)
             subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
-                            '-passes=ebpfos-pointer-argument-bits,verify', '-S',
+                            '-passes=ebpfos-pointer-argument-bits,ebpfos-pointer-argument-bits,verify', '-S',
                             HERE/'pointer-argument-bits-fixture.ll', '-o', work/'lowered.ll'], check=True)
             text = (work/'lowered.ll').read_text()
             body = text.split('define internal i64 @project(', 1)[1].split('\n}', 1)[0]
@@ -30,18 +30,32 @@ class PointerArgumentBits(unittest.TestCase):
                 body = text.split('i64 @'+name+'(', 1)[1].split('\n}', 1)[0]
                 self.assertNotIn('address_low_bits', body)
                 self.assertIn('and i64 %address, 7', body)
+            byte = text.split('define internal i64 @project_bytes(', 1)[1].split('\n}', 1)[0]
+            self.assertNotIn('trunc i64 %a ', byte)
+            self.assertNotIn('trunc i64 %b ', byte)
+            self.assertEqual(byte.split(')')[0].count('i64 '), 3)
+            wide = text.split('define internal i32 @too_wide(', 1)[1].split('\n}', 1)[0]
+            self.assertNotIn('address_low_bits', wide)
+            self.assertIn('trunc i64 %a to i32', wide)
             libraries = []
             for name, source in [('original', HERE/'pointer-argument-bits-fixture.ll'), ('lowered', work/'lowered.ll')]:
                 subprocess.run(['clang-18', '-shared', '-fPIC', '-O2', source, '-o', work/(name+'.so')], check=True)
                 library = ctypes.CDLL(str(work/(name+'.so')))
                 library.entry.argtypes = [ctypes.c_uint64, ctypes.c_uint8]
                 library.entry.restype = ctypes.c_uint64
+                library.wide_entry.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+                library.wide_entry.restype = ctypes.c_uint64
                 libraries.append(library)
             # Both libraries have distinct real aligned allocations. Compare
             # results over identical write sequences, including the second call.
             for seed in range(1024):
                 index, value = seed&63, (seed*37+11)&255
                 self.assertEqual(libraries[0].entry(index, value), libraries[1].entry(index, value))
+                left, right = (seed*37)&255, (seed*17+11)&255
+                difference = ((left-right+128)&255)-128
+                expected = left+right+difference+77
+                for library in libraries:
+                    self.assertEqual(library.wide_entry(left, right), expected)
 
 
 if __name__ == '__main__':
