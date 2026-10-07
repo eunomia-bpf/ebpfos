@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
+clang++ -O2 -shared -fPIC -I"$root/kernel/tools/lib" \
+  "$root/tools/componentizer/static_calls/pass.cpp" -o "${1:?plugin output required}" \
+  $(llvm-config --cxxflags --ldflags --libs core analysis passes transformutils) \
+  -Wall -Wextra -Wno-unused-parameter -Wl,-z,defs -l:libbpf.so.1 -lelf -lz
