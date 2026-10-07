@@ -186,13 +186,15 @@ calls can span epochs only through migrated restart continuations.
 
 The [migration compiler](../../tools/componentizer/migrate/README.md) currently
 supports same-name/type/width byte-aligned copies, zeroed additions and retained
-field reorders, with declared defaults for added full-width integers; arbitrary
-removal, rename, widening and bitfield changes remain unsupported.
+field reorders, declared defaults for added full-width integers, and explicit
+one-to-one renames of equal-type/width fields. BTF does not infer rename identity;
+the update contract must justify it. Arbitrary removal, widening, bitfield
+changes, spelling reuse and rename cycles remain unsupported.
 Zero may be invalid for a new lock or wait queue; copied pointer bytes do not
 repair relocated objects. Published [migration pilots](../idioms/component-switching.md)
 report stock admission and separate four-vCPU native/eBPF checks for an addition,
-reverse projection, reorder and declared integer defaults, **768 cases per caller
-with zero differences**.
+reverse projection, reorder, declared integer defaults and a declared rename,
+**768 cases per caller with zero differences**.
 They establish private-allocation prerequisites, not live roots, aliases,
 accessor publication or concurrent switching. The partial
 [reader/address census](../../experiments/m2-busybox-set/PARTITION.md) cannot
@@ -567,6 +569,10 @@ ARM pointer authentication/tagging in HAKC
 ([NDSS 2022](https://www.ndss-symposium.org/wp-content/uploads/2022-26-paper.pdf)),
 and automated module isolation with PKS/ownership transfer in BULKHEAD
 ([NDSS 2025](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)).
+HAKC uses developer-defined partitions and compiler-inserted runtime checks;
+transfers re-sign/recolor argument pointers, while programmers must invalidate
+lingering aliases. It does not solve general aliasing
+([NDSS 2022, §§IV–V](https://web.mit.edu/ha22286/www/papers/NDSS22_2.pdf)).
 The proposed delta is **fixed source-derived authority for each automatically
 compiled Linux function, enforced statically independently of grouping**, rather
 than new field protection or least privilege generally.
@@ -604,6 +610,7 @@ performance prediction.
 | BGI: **6.4% mean CPU overhead** | 16 Windows Vista extensions, normally without recovery; Xframe UDP-send throughput fell **10.26%** ([SOSP 2009, §8, Table 6](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BGI-SOSP.pdf)). |
 | LXFI: TCP throughput retained; UDP **35%** lower, CPU **2.2–3.7×** | Stressed network-driver test; unchanged throughput is not zero cost ([SOSP 2011, §8.4](https://pdos.csail.mit.edu/papers/lxfi%3Asosp11.pdf)). |
 | µSCOPE: up to **500× (99.8%)** aggregate privilege reduction at **15%** kernel-time cost | Modeled PageTable+EPT profile, neither implemented overhead nor write-only privilege ([RAID 2021, §8.3](https://www.seas.upenn.edu/~andre/pdf/uscope_raid2021.pdf)). |
+| HAKC: IPv6 request/transfer throughput **about 20% lower** for 100 KB payloads | Linux 5.10.24 on Raspberry Pi 4; ApacheBench, ten trials. Performance used PAC/MTE instruction analogs that perform no actual checks; correctness was evaluated with emulation. These are estimates, not measurements on enforcing PAC/MTE hardware ([NDSS 2022, §VI-A–B, Fig. 7](https://web.mit.edu/ha22286/www/papers/NDSS22_2.pdf)). |
 | BULKHEAD: **2.44%** average overhead; one NGINX setting **7.29%** | Phoronix tests with 160 isolated Linux 6.1 modules; mean is not a bound ([NDSS 2025, §VII-B, Table V](https://www.ndss-symposium.org/wp-content/uploads/2025-s328-paper.pdf)). |
 
 **Demonstration.** Use a complete admitted pipe closure and a fixed original
@@ -612,6 +619,10 @@ object/component, then through an alias; require actual stock rejection.
 Keep the original contract fixed during mutation. Recomputing authority from the
 candidate would authorize the very write the experiment intends to exclude.
 An out-of-bounds failure demonstrates ordinary memory safety, not field authority.
+Also exercise a permitted field in two live same-type objects. State whether
+the entry contract restricts which object can be supplied; admitting both does
+not establish tenant/object isolation. If such a restriction is claimed, test
+retained aliases after transfer or retirement, rather than only direct arguments.
 
 As a separate native-host API control, load TCP `struct_ops` probes that write
 one allowed member and one disallowed member, retaining the raw stock verdicts.
@@ -1370,10 +1381,12 @@ closure test. Actual BusyBox syscall execution requires the minimal all-eBPF
 kernel; native Linux runs separately as the oracle.
 
 The [closure census](../../experiments/m2-busybox-set/STATUS.md), at commit
-`d7c883b8`, reports **44/21,462 configured-image functions closure-complete** in
+`9e2df3d2`, reports **46/21,462 configured-image functions closure-complete** in
 checked private caller contexts, **zero complete subsystem admissions and no KVM
-switching result**. The added `page_address_in_vma` admission covers a private
-head-page/same-address context, not general tagged pointers or live MM lifetime.
+switching result**. The two new time-output functions cover private bounded
+inputs/outputs, not shared clock state or general write authority. The prior
+`page_address_in_vma` admission covers a private head-page/same-address context,
+not general tagged pointers or live MM lifetime.
 The census uses saved matching BTF/IR and a recorded ELF denominator after the
 persistent `vmlinux` changed; it is not a fresh matching-image census.
 The host-only bounded switching model (`9fb7ac8b`) assumes quiescence, typed
@@ -1385,6 +1398,11 @@ migrations and **768 paired cases each, zero differences**, with forward state
 checked before mutation. Its native guest runs the generated algorithm, not a
 Linux subsystem oracle. It establishes no live-root discovery, concurrent
 publication or semantic cross-version migration.
+The [declared-rename prerequisite](../idioms/component-switching.md#declared-retained-field-identity-through-renaming)
+(`9e2df3d2`) reports **768 paired cases, zero differences**, for renamed/reordered
+private fields and current-state reverse projection. Its final forward/reverse
+IR is byte-identical to the earlier pure reorder; declarations establish the
+chosen field correspondence, not inferred semantics, live roots or a switch.
 
 The [partition census](../../experiments/m2-busybox-set/PARTITION.md) shows why
 complete accessor/reference coverage matters: by-value containment expands known
