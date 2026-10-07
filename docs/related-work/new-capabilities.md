@@ -533,7 +533,14 @@ and test the corresponding combined contract.
 
 ## 5. Per-application debloating: load only needed functions
 
-**Prior work and delta.** MultiK already supported function/basic-block kernel
+**Prior work and delta.** Ordinary Linux already auto-loads modules through
+`request_module`; callers must check that the requested service became available
+([kernel API documentation, accessed 2026](https://docs.kernel.org/core-api/kernel-api.html#kernel-module-auto-loading)).
+Its module loader/unloader manages existing module units
+([Linux source, accessed 2026](https://raw.githubusercontent.com/torvalds/linux/master/kernel/module/main.c)).
+Loading code only when needed is therefore also a basic kernel capability;
+automatic per-function verified closures and state/effect retirement are the
+proposed distinction. MultiK already supported function/basic-block kernel
 reduction. Its Apache example removed **93.68% of code and 19 of 23 evaluated
 known vulnerabilities** ([2019 preprint, abstract and §4](https://arxiv.org/pdf/1903.06889)).
 FACE-CHANGE already recovered missing code after incomplete profiling and could
@@ -558,6 +565,12 @@ cleanup, uncommon error paths, and shared system services; generic safe loading
 on legitimate new demand. Global removal and restricting one application's
 reachable code are different properties. If another tenant's code remains
 globally callable, per-application attack-surface reduction is unproven.
+Every published entry still requires its complete admitted call closure,
+including cold callees. A missing profiling observation cannot justify evicting
+a reachable callee. Prepare dependencies before enabling a new entry/path;
+retirement must remove or rebind all callers and asynchronous references before
+freeing code. Interrupt-context paths must retain their required admitted
+closures rather than depend on a loader that may sleep.
 Keep boot/hardware and shared-service requirements separate from application
 traces. Cozart found up to **79% of observed kernel features** only during boot
 in its study ([POMACS 2020, §§1.2, 7.1](https://tianyin.github.io/pub/cozart.pdf));
@@ -587,6 +600,9 @@ BTF, ledger/runtime allocations, and overlapping old/new versions; report peak
 and steady-state total memory. A smaller function inventory may still consume
 more memory. Exercise a cold legitimate dependency without retiring another
 tenant's still-referenced closure.
+Report both functions exercised by the workload and functions retained to close
+its possible calls. Their difference measures the cost of conservative loading;
+it is not evidence of removable code.
 
 ## 6. Different subsystem versions per container or tenant
 
@@ -899,9 +915,20 @@ and application execution with abstract privileged operations
 ([SOSP 2007](https://llvm.org/pubs/2007-SOSP-SVA.html)).
 libbpf CO-RE already relocates BPF accesses across kernel layouts/configurations
 ([official documentation, accessed 2026](https://libbpf.readthedocs.io/en/latest/libbpf_overview.html)).
-Neither concept is novel here. The candidate advance is reusable automatically
-compiled, verified Linux implementation components together with compatible
-replacement contracts. CO-RE access relocation does not migrate live kernel state.
+Rump file systems reused unchanged kernel filesystem implementations; its Linux
+prototype mounted JFFS2 on NetBSD, while other more complex Linux filesystems
+would require additional framework work
+([USENIX ATC 2009, §1](https://www.usenix.org/legacy/event/usenix09/tech/full_papers/kantee/kantee_html/)).
+Later rump kernels packaged unchanged NetBSD drivers as components above a
+documented host interface
+([USENIX ;login: 39(5), 2014](https://www.usenix.org/system/files/login/articles/login_1410_03_kantee.pdf)).
+LKL compiles Linux into a linkable object behind a syscall API, using an
+`arch/lkl` port and host operations
+([project documentation, accessed 2026](https://github.com/lkl/linux#introduction)).
+Reusing original kernel code across environments is therefore also a precedent;
+it differs from CPU-independent bytecode reuse. The candidate advance is
+automatically compiled, verified Linux components with compatible replacement
+contracts. CO-RE access relocation does not migrate live kernel state.
 
 **Needs.** Host JIT support, identical compatible type representations or
 target-specific recompilation, endian/word-size handling, source memory-model
@@ -920,12 +947,20 @@ changed lines in machine-independent kernel/driver code**, alongside treating
 SVA as a new architecture ([SOSP 2007, abstract](https://llvm.org/pubs/2007-SOSP-SVA.html)).
 That demonstrates a prior virtual-ISA port, not cross-architecture binary reuse
 or an eBPFOS engineering-effort estimate.
+The rump-kernel authors estimated **approximately 1,000 lines of C** to implement
+their host interface for an unsupported platform
+([USENIX ;login: 2014, p.12](https://www.usenix.org/system/files/login/articles/login_1410_03_kantee.pdf)).
+That is a framework-specific porting estimate, not a measured reduction in
+eBPFOS work or the cost of verified KOperations.
 
 **Demonstration.** Admit and exercise the same pipe-source closure under real
 x86-64 and arm64 KVM with the corresponding native oracles. Publish byte-identical
 objects only when layout/ABI/operations allow it; otherwise report both target
 builds. Repeat switching and atomics/ordering tests on each. A host cross-build
 or software-emulated boot is only a diagnostic, not execution evidence.
+Report the common component code and target-specific dependencies separately;
+running reusable logic atop two host adapters does not establish portability
+of hardware entry, privileged operations or the complete kernel.
 
 ## Recommended paper story and evidence
 
