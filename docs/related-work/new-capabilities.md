@@ -83,6 +83,8 @@ Feasibility (F): 1 requires substantial additional mechanisms, 5 fits a small
 extension once the first complete subsystem and its switching runtime work.
 Scores are conditional on that milestone, not estimates of current readiness.
 Ties favor a clearer BusyBox demonstration.
+Upgrade's N=5 concerns the combined admitted-Linux contract; automatic semantic
+conversion alone has the synthesis precedents in [§1](#1-stateful-subsystem-upgrade-across-linux-versions).
 Specialization's score concerns live admitted code/data evolution, rather than
 offline Kconfig reduction or running an application at kernel privilege.
 Code-only application-constant specialization would score N=1: Linux TCP/IP
@@ -168,12 +170,30 @@ The proposed delta is **automatic unchanged-Linux compilation and stock admissio
 combined with coordinated function/type evolution, live-state preservation and effect
 retirement inside the continuing kernel**. Layout coexistence, compiler-discovered
 update dependencies and lazy conversion individually have these precedents.
+Automatic semantic-transformer generation also has precedents. Targeted Object
+Synthesis (TOS) matched old/new Java test-run heap snapshots and synthesized
+transformers consistent with those examples; matching required corresponding
+objects and update points, not merely changed field types
+([OOPSLA 2012, §§2.3–2.5, 4](https://www.cs.umd.edu/~mwh/papers/tos.pdf)).
+AOTES synthesized an equivalent object-method history from Java bytecode and live
+state, replaying matched new-version methods under assumptions about unchanged
+object roles and supported native calls
+([ECOOP 2018, §§2, 6](https://drops.dagstuhl.de/storage/00lipics/lipics-vol109-ecoop2018/LIPIcs.ECOOP.2018.19/LIPIcs.ECOOP.2018.19.pdf)).
+The proposed contribution therefore requires a supported Linux migration domain and
+its correctness argument, beyond producing conversion code automatically.
 
 **Needs.** Semantic migration preconditions, complete live-object/alias discovery and
 all accessors, inlined owners, callbacks, continuations and containing/stride/copy
 dependencies. BTF field matching cannot preserve changed meanings. Preserve locks,
 references, identity and committed operation progress. Include unchanged callers spanning
 changed callees; preserve source operation order and multiplicity, not just callee stacks.
+AOTES's constructor/setter example gives identical old state but different required
+new state
+([ECOOP 2018, §7.1.1](https://drops.dagstuhl.de/storage/00lipics/lipics-vol109-ecoop2018/LIPIcs.ECOOP.2018.19/LIPIcs.ECOOP.2018.19.pdf)).
+eBPFOS must prove its chosen abstract-state migration valid for every history
+consistent with available state, or reject.
+Example fitting cannot establish it; the ledger need not retain distinguishing
+history. Inferred method replay must not repeat kernel I/O or registrations.
 Include allocation/free sites,
 cache sizes, alignment, constructors and usercopy regions in the layout dependency set.
 Internal export/signature changes need coordinated caller/ops-table updates or rejection;
@@ -219,6 +239,13 @@ over tested sizes, using 10,000 repeated operations on a 12-core 1.3 GHz Opteron
 Update time grew approximately linearly with state bytes, dominated by transfer/checking
 ([ASPLOS 2013, §§6–6.4, Table 2/Figure 7](https://download.vusec.net/papers/asplos-2013.pdf)).
 These workloads predict no eBPFOS latency or slab cost.
+AOTES passed **51/61 tests across 21 changed classes** in four Apache projects,
+measuring test cases, not patches. Selection excluded unsupported native calls and
+known information-deficient updates; tests were augmented. The setup was 3.4 GHz
+Core i7/20 GB, Windows 10, JDK 1.8.0_65/Javelus
+([ECOOP 2018, §7.1, Table 3](https://drops.dagstuhl.de/storage/00lipics/lipics-vol109-ecoop2018/LIPIcs.ECOOP.2018.19/LIPIcs.ECOOP.2018.19.pdf)).
+This supports feasibility of some inferred conversions, not a kernel safety or
+latency guarantee.
 The proposed pipe patch reported **14.62→1.70 s** elapsed time and **11.25→1.21 million
 context switches** for a 64-process, million-token test; hardware was unspecified
 ([Linux commit report, 2020](https://git.zx2c4.com/wireguard-linux/commit/?id=0ddad21d3e99c743a3aa473121dc5561679e26bb)).
@@ -248,6 +275,10 @@ release compatibility. Field reordering alone is not a release upgrade. Later la
 cold-object conversion and allocation failure, separating pause from completion.
 Document changed containing sizes/offsets and allocation dependencies; consuming
 reserved fields alone does not demonstrate that representation change.
+State the wait-queue relation and waiter-routing information.
+Add a compiler diagnostic rejecting two indistinguishable histories requiring
+different new state. Keep it separate from the actual Linux-revision KVM switch;
+test-corpus success is not the migration argument.
 Optional repair: Dirty Pipe fix `9d2231c5d74e` adds `pipe_buffer.flags` initialization
 in `copy_page_to_iter_pipe`/`push_pipe`
 ([Linux patch, 2022](https://github.com/torvalds/linux/commit/9d2231c5d74e13b2a0546fee6737ee4446017903.patch)).
@@ -1220,7 +1251,7 @@ FACE-CHANGE/MultiK's native views
 
 | Claim | Necessary controls | Report |
 |---|---|---|
-| Stateful version upgrade | Native runs of both actual revisions; fixed eBPF revisions and live switch; unrelated workload | Preserved state/progress, pause, preparation, retirement and remote stalls |
+| Stateful version upgrade | Native runs of both actual revisions; fixed eBPF revisions and live switch; unrelated workload; migration relation and an ambiguous-state rejection diagnostic | Preserved state/progress, supported migration domain, pause, preparation, retirement and remote stalls |
 | Application specialization | Same BusyBox binary; matched native minimal configuration/privilege/LTO/PGO and boot/run search budgets; constant-only, intra-invocation fusion and relayout controls; second app | Net lifetime benefit, transitions/copy bytes, transformation contributions, memory and invalidation costs |
 | Task-view change, within both claims | Concurrent views; switch one task, retain its old objects, create new ones; transfer an fd and exit its creator | Future-entry versus object/callback routing; legitimate old-code retention, retained-view memory and unaffected-view latency |
 | Object-family/type migration, within both claims | Domain-wide accessor/continuation drain; migrate existing objects and aliases; rebind ops and all affected dispatchers; reject an unproven shared-global variant | Preserved identity/state, private-access evidence, complete update scope, last old holder and actual code retirement |
