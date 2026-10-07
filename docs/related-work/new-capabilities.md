@@ -132,6 +132,13 @@ with runtime support ([PLDI 2006, §§3–5](https://www.cl.cam.ac.uk/~pes20/gro
 Single-version type evolution and static updateability analysis are precedents,
 not inventions here; neither establishes arbitrary Linux-code safety or semantic
 state preservation.
+Kitsune restored control at explicit update points after thread rendezvous
+([OOPSLA 2012, §2](https://www.cs.umd.edu/~mwh/papers/kitsune.pdf)).
+UpStare reconstructed active stacks and wrapped blocking I/O with interruptible
+nonblocking operations to reach update points
+([USENIX ATC 2009, §§3, 4.3](https://www.usenix.org/legacy/event/usenix09/tech/full_papers/makris/makris.pdf)).
+Continuation migration and escaping blocked calls are also precedents; the
+proposed advance requires generic lowering of Linux's own waits and effects.
 The proposed advance is their combination with automatic componentization of
 unmodified Linux and statically admitted replacements/migrations, with one typed
 epoch inside the continuing kernel. Updating existing Linux state is already
@@ -148,6 +155,9 @@ does not execute through the dependency being replaced; a pipe switch alone
 does not demonstrate runtime/verifier/JIT replacement.
 Restart contracts must preserve completed I/O, partial progress, signals, and
 timeout budgets; restarting at entry cannot simply repeat committed effects.
+Distinguish a syscall's lifetime from the entry-to-wait execution segments in
+the [switching protocol](../idioms/component-switching.md): a blocked syscall
+may span epochs only through an admitted, migrated restart continuation.
 If quiescence relies on stack walking, require complete relevant return targets
 or reject an unreliable trace, as Linux livepatch does
 ([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/reliable-stacktrace.html)).
@@ -182,6 +192,14 @@ oracle. Rename/add-field migration alone does not specify waiter reconstruction.
 Reconstruction must follow generic compiler/runtime rules for the relevant
 wait/lock/reference idioms. A pipe-specific hand-written migration would not
 establish automatic handling of unchanged Linux source.
+Include a tagged write larger than pipe capacity: confirm a prefix is published,
+switch while the writer sleeps, then drain and resume. Check byte order/count
+and return progress against the separate native oracle. Also leave an empty-pipe
+reader asleep across publication: old code must retire before input arrives,
+without losing its later wakeup. Repeat with a failed migration after partial
+progress; rollback must preserve the published prefix rather than replay it.
+These are proposed adversarial closure tests, not evidence of bounded update
+latency for every execution context.
 Select revisions with relevant fixes: `472e5b056f00` subsequently fixed a splice
 wakeup race introduced by the split
 ([upstream fix and stable submission, 2020](https://lore-kernel.gnuweeb.org/lkml/20201005142118.388341339%40linuxfoundation.org/)).
