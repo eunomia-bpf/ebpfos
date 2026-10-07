@@ -46,6 +46,10 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
   joined with fresh stock admission, independent numeric state review and
   retained failed object variants; no complete subsystem credited.
 
+- [WAIT-HANDOVER.md](WAIT-HANDOVER.md): wait/wakeup source closures and
+  conditional readiness/ownership formulas; coalescing notifications remain
+  separate from operation progress, with no admitted wait or switch credited.
+
 ## Tools
 
 C++ LLVM/libbpf analyses in `tools/componentizer/idioms/` inspect original IR

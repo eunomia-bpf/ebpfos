@@ -311,6 +311,18 @@ Eight host controls pass and fixture bitcode is unchanged. No ledger,
 continuation, admission or KVM execution follows. Raw:
 `results/m2-wait-effects-20261007.tar.gz`.
 
+The [wait-handover argument](wait-handover.md) distinguishes task-readiness
+notifications, which can coalesce, from preserved source inputs and completed
+operation progress. Its scoped non-exclusive predicate/registration ordering
+argument and ten symbolic formulas assume the source synchronization; four
+omitted-premise controls expose lost notifications and duplicate resume owners.
+It does not simplify exclusive wake quotas, callback keys, signals or timeouts.
+All ten reviewed wait/wakeup source-operation closures remain open: the
+`try_to_wake_up` direct envelope has 203 names and `wait_woken` has 1,184.
+No compiled restart/handover, memory-ordering proof, admission or KVM switch
+follows. [Source counts and witnesses](../../experiments/m2-busybox-set/WAIT-HANDOVER.md);
+raw: `results/m2-wait-handover-20261007.tar.gz`.
+
 ## Abstract-state-preserving migration and one layout version
 
 For an admitted migration `mu`, establish

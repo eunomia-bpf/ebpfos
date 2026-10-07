@@ -48,9 +48,9 @@ def witness(graph, root, targets):
     return []
 
 
-def measure(graph, records, qualified, candidates):
+def measure(graph, records, qualified, candidates, operations=OPERATIONS):
     rows = []
-    for duty, roots in OPERATIONS.items():
+    for duty, roots in operations.items():
         for root in roots:
             members = closure(graph, root)
             unavailable = sorted(n for n in members if n not in graph or graph[n]['declaration'])
