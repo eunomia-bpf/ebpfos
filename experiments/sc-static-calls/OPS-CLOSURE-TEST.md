@@ -1,20 +1,24 @@
 # Ops-table closure test
 
-**Stock KVM admission succeeds; 3,584 separate native/eBPF cases match with
+**Stock KVM admission succeeds; 5,120 separate native/eBPF cases match with
 zero differences.** This synthetic source closure adds zero configured-image
 admissions. No pipe subsystem closure or live component switch is claimed.
 
 The source defines `struct operations.run`, two compatible `long (long)`
 methods, immutable tables for either method and NULL, a mutable table and a
 stack initializer. The caller preserves its source NULL guard and multiplies
-the method result by three. A source helper stores either method or NULL into
-the mutable table before calling it. Discovery includes those global
+the method result by three. A source helper passes either method or NULL to
+a private callback constructor, which stores it in the mutable table before
+calling it. A second source export passes the same choices through two
+private helpers to another callback call. Discovery includes those global
 initializers, the helper store and Clang's full-width pointer-to-integer
 stack store. Its closed set is exactly both methods plus NULL; a different
 record with the same prototype remains separate.
 
 The C++ pass encodes stored function values and compiles the method call as
-a switch with direct calls to both methods. The field registry records its
+a switch with direct calls to both methods. It encodes three private callback
+parameters, including the constructor and forwarding helper, with all their
+actual producer arguments. The field registry records its
 prototype, target code, store writers, initializer objects, readers and
 dispatch code. The eBPF
 driver, caller, dispatch and targets are extracted with product
@@ -23,18 +27,21 @@ retain referenced source data. The existing component-subprogram pass marks
 helpers private in BTF so the stock verifier checks them in caller context.
 No function body is supplied by extraction or by a native call import.
 
-Both loaded programs report these eight executable bodies through kernel
+Both loaded programs report these thirteen executable bodies through kernel
 function information: `ops_driver`, `get_operations`,
 `get_mutable_operations`, `stack_ops_caller`, `ops_caller`,
-`__ebpfos_dispatch_0`, `target_add` and `target_xor`. JIT length is 503 bytes.
-Both verifier logs report 151 processed instructions, unchanged 1,000,000
-limit, maximum states per instruction 2, total states 17 and peak states 17.
+`store_callback`, `callback_caller`, `callback_relay`, `callback_invoke`,
+`__ebpfos_dispatch_0`, `__ebpfos_dispatch_1`, `target_add` and `target_xor`.
+JIT length is 740 bytes.
+Both verifier logs report 220 processed instructions, unchanged 1,000,000
+limit, maximum states per instruction 1, total states 25 and peak states 25.
 The selector and every target belong to the same admitted closure.
 
 Native Linux runs the original C fixture in a separate four-vCPU KVM guest.
 Another guest runs the compiled eBPF driver through `BPF_PROG_TEST_RUN`.
-For each integer -256 through 255, seven cases exercise immutable add, xor
-and NULL; source-stored add, xor and NULL; and stack-initialized xor. All
+For each integer -256 through 255, ten cases exercise immutable add, xor
+and NULL; source-stored add, xor and NULL; stack-initialized xor; and
+forwarded callback arguments selecting add, xor and NULL. All
 four observation words (input, caller result and both method results) match.
 Report arithmetic independently checks those results. Ordinary source stores
 selecting the two already-compiled methods execute in one admitted program;
@@ -72,12 +79,14 @@ Reproduce:
 ```sh
 python3 experiments/sc-static-calls/run-ops.py \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
-  --out results/sc-ops-kvm-publication-20261007
+  --out results/sc-source-effects-kvm-20261007
 ```
 
-Raw: `results/sc-ops-kvm-publication-20261007/`: build commands, compiler logs,
+Raw: `results/sc-source-effects-kvm-20261007/`: build commands, compiler logs,
 product closure units, BPF object, separate native oracle, three KVM serial
 logs, typed publication dependencies, two verifier logs and summary. Compiler controls and canonical discovery:
-`results/sc-indirect-20261007/`.
+`results/sc-source-effects-20261007/`. The earlier seven-case run remains
+under `results/sc-ops-kvm-publication-20261007/` (3,584 matches, eight bodies,
+151 verifier instructions).
 [Discovery](INDIRECT.md), [M2 measurement](INDIRECT-MEASUREMENT.md),
 [compiler argument](../../docs/idioms/function-pointer-calls.md).
