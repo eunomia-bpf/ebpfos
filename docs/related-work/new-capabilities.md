@@ -122,6 +122,14 @@ and automatic semantic safety analysis
 ([USENIX ATC 2009, §§3–4](https://www.usenix.org/event/usenix09/tech/full_papers/makris/makris.pdf)).
 Bento replaced Rust filesystems with filesystem-defined state transfer
 ([FAST 2021, §3.4](https://www.usenix.org/system/files/fast21-miller.pdf)).
+Linux livepatch adds per-object state in an address/id-indexed shadow hash table,
+leaving parent layouts intact and synchronization to callers
+([Linux 6.12 documentation, 2024](https://raw.githubusercontent.com/torvalds/linux/v6.12/Documentation/livepatch/shadow-vars.rst)).
+Its author-defined state identifiers/versions reject incompatible patches; callbacks
+and state changes can make return to older code unsafe
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/livepatch/system-state.html)).
+Adding state to running native Linux therefore has a precedent; the distinction is
+automatic coordinated relayout and its admission/retirement contract.
 The delta is the **combined automatic unchanged-Linux compilation, complete stock
 admission, coordinated function/type evolution, preserved live state and effect
 retirement inside the continuing kernel**. Function/data replacement alone is old.
@@ -167,7 +175,11 @@ update after new work. Check bytes, progress, wakeups, aliases and concurrent cl
 against each revision's separate native oracle. Wake a retained reader only after
 old storage/code retirement. With epoll configured/admitted, retain and delete a
 watch across relocation. Measure preparation, pause, completion, peak memory and
-unrelated-workload stalls separately. A generated reorder is not a Linux-version
+unrelated-workload stalls separately. Inject failure after a strict subset of objects
+has migrated, then verify restored layouts/aliases and resumed old operations; failure
+before any state mutation tests only preparation cleanup. Where shadow state can express
+the selected change, compare a separately run native livepatch, including manual code,
+lookup/storage cost and rollback behavior. A generated reorder is not a Linux-version
 upgrade. A separate unchanged-layout control is `f6dd975583bd`, which changed
 mergeability from ops identity to a flag; it needs semantic transfer and every
 buffer producer/consumer ([Linux commit, 2020](https://github.com/torvalds/linux/commit/f6dd975583bd8ce088400648fd9819e4691c8958.patch)).
@@ -269,6 +281,8 @@ Nooks tracked resources ([SOSP 2003](https://nooks.cs.washington.edu/nooks-sosp.
 SafeDrive used compensation wrappers ([OSDI 2006](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
 Devres manages device resources ([Linux documentation, accessed 2026](https://docs.kernel.org/driver-api/driver-model/devres.html));
 BPF links own supported attachments ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/syscall.c)).
+Linux livepatch pairs optional patch/unpatch resource callbacks, supplied by authors
+([Linux 6.12 documentation, 2024](https://docs.kernel.org/6.12/livepatch/callbacks.html)).
 Cordis formalizes revertible effects/dependencies, with inverse correctness and
 commutativity obligations ([arXiv preprint, 2026, §§5–6](https://arxiv.org/pdf/2608.25512)).
 The delta is **automatic discovery and version-lifetime rebinding/removal of persistent
