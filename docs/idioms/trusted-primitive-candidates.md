@@ -827,6 +827,8 @@ from a nearby RCU call.
 | Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | compiled: target set of `T.f` from stores + effect ledger; single member → direct call | 211 sites in 138 roots; lane SC 374 keys / 602 sites |
 | Unbounded loops | `cmpxchg` retry, `read_seqretry`, `find_next_bit`, `bit_spin_lock` | termination: the competing writer/bit eventually releases | 552 sites in 264 roots |
 | Unproven RCU loads | `READ_ONCE` pointer loads flagged with RCU evidence | the read-side validity window for this load | 119 sites in 51 roots |
+| Allocation escape | fresh allocation stored only into an unresolved field | typed allocation entry travels with the stored field | 102 sites in 28 roots |
+| Interior pointer traversal | projections through `list_head`, `vm_area_struct`, folio/zone encodings | `container_of`/linkage recovery; read-side window if RCU-published | 1,168 sites in 176 roots |
 
 ## Allocation escape and interior pointer traversal
 
