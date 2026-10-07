@@ -249,6 +249,44 @@
       "execution_image_sha256": "7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b",
       "native_cases": 2048,
       "bpf_cases": 0
+    },
+    {
+      "function": "bitmap_from_arr32 + bitmap_to_arr32 + __bitmap_complement (default-control)",
+      "functions": [
+        "bitmap_from_arr32",
+        "bitmap_to_arr32",
+        "__bitmap_complement"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "rounded_tail_index_range_lost",
+      "scope": "One composed private mixed-width conversion program; original narrow tail or discarded signed-index prototype. Native 1024 cases, zero BPF cases. Successful widened unsigned count is a separate object/context selection.",
+      "detail": "R1 unbounded memory access, make sure to bounds check any such access",
+      "verifier_statistics": "processed 763 insns (limit 1000000) max_states_per_insn 3 total_states 42 peak_states 42 mark_read 0",
+      "source_evidence": "results/u-bitmap-array-closures-20261007.tar.gz",
+      "evidence_member": "u-bitmap-array-closures-20261007/default-control",
+      "object_sha256": "00a1774fb1259a60e2d2c6689b03a2a4f78062db29dffe3964911dd778848d66",
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "native_cases": 1024,
+      "bpf_cases": 0
+    },
+    {
+      "function": "bitmap_from_arr32 + bitmap_to_arr32 + __bitmap_complement (signed-control)",
+      "functions": [
+        "bitmap_from_arr32",
+        "bitmap_to_arr32",
+        "__bitmap_complement"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "rounded_tail_index_range_lost",
+      "scope": "One composed private mixed-width conversion program; original narrow tail or discarded signed-index prototype. Native 1024 cases, zero BPF cases. Successful widened unsigned count is a separate object/context selection.",
+      "detail": "math between map_value pointer and register with unbounded min value is not allowed",
+      "verifier_statistics": "processed 777 insns (limit 1000000) max_states_per_insn 3 total_states 42 peak_states 42 mark_read 0",
+      "source_evidence": "results/u-bitmap-array-closures-20261007.tar.gz",
+      "evidence_member": "u-bitmap-array-closures-20261007/signed-control",
+      "object_sha256": "f0cac5b71ff5096b2c4f04b435713a1221b9dc87be118de363ae51f1f4ac75b3",
+      "execution_image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+      "native_cases": 1024,
+      "bpf_cases": 0
     }
   ]
 }

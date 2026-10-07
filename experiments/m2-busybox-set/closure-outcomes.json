@@ -1971,6 +1971,71 @@
         "dereferenced_view_byte_observations": 448,
         "scope": "Private LOCAL adjusted view byte access, descriptor transitions, pointer identities and original backing bytes; other kinds, authority and concurrency unproven."
       }
+    },
+    {
+      "compiled_source_functions": [
+        "__bitmap_complement",
+        "bitmap_from_arr32",
+        "bitmap_to_arr32"
+      ],
+      "admitted_source_functions": [
+        "__bitmap_complement",
+        "bitmap_from_arr32",
+        "bitmap_to_arr32"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "write_closure_driver",
+      "verified_program_functions": [
+        "__bitmap_complement",
+        "bitmap_from_arr32",
+        "bitmap_to_arr32",
+        "write_closure_driver"
+      ],
+      "inlined_source_functions": [],
+      "scope": "private integer-buffer loops and tail writes; shared authority and arbitrary sizes unproven",
+      "paired_cases": 1024,
+      "tested_source_functions": [
+        "bitmap_from_arr32",
+        "bitmap_to_arr32",
+        "__bitmap_complement"
+      ],
+      "differences": 0,
+      "fixture_case_groups": [
+        "to32-then-from32",
+        "from32-then-to32"
+      ],
+      "paired_cases_per_fixture_group": {
+        "to32-then-from32": 512,
+        "from32-then-to32": 512
+      },
+      "source_evidence": "results/u-bitmap-array-closures-20261007.tar.gz",
+      "producer_revision": "fb0ab0cc",
+      "canonical_admission_evidence": "results/m2-bitmap-arrays-round-20261007.tar.gz",
+      "canonical_admission_member": "m2-bitmap-arrays-round-20261007/canonical-load",
+      "object_sha256": "952d31f886bddb794bd8076637e1d5f98a3f01e1f8b83247ffe570c5dbedaaac",
+      "source_replay": {
+        "original_source_byte_identical": "a7d02708463c60b7224d22a96ba3261ff19e6ae1e18261e65028448ef5ce77c1",
+        "seven_write_records_byte_identical": "03521c612bdfb62a33bf7d44522c165fa8718da29adc442b233d577f4412a3ec",
+        "fixture_header_byte_identical": "2734a2cf91b3d927cd111bf03cb9b48621f4de5736efcca85404ce572e126b78",
+        "source_and_final_graphs_byte_identical": true,
+        "scope": "Selected original source and write declarations; no translation or arbitrary caller proof."
+      },
+      "numeric_state_review": {
+        "paired_case_rows_reviewed": 1024,
+        "expected_numeric_words_per_case": 34,
+        "state_differences": 0,
+        "distinct_bit_lengths": 257,
+        "conversion_orders": 2,
+        "final_buffer_and_guard_bytes_per_case": 192,
+        "scope": "Private distinct 256-bit buffers: integer prefix/tail semantics, unchanged elements, source buffers, intermediate/final words and all guards; no arbitrary caller, alias or shared authority proof."
+      },
+      "execution_verifier": {
+        "source_revision": "e5604910b",
+        "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Paired execution uses separately identified producer image; fresh admission uses saved canonical image, both four-vCPU KVM."
+      }
     }
   ]
 }
