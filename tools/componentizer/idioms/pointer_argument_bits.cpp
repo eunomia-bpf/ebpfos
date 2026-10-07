@@ -7,13 +7,118 @@
 #include "llvm/Passes/PassPlugin.h"
 using namespace llvm;
 namespace {
+// Plan the complete private caller graph before changing any signature. An
+// identity-forwarded pointer parameter carries the same projection only when
+// every path to it ultimately has an existing scalar/alignment proof.
+struct ProjectionPlan {
+  Function *original;
+  unsigned parameter;
+  bool complete = false;
+  Function *replacement = nullptr;
+  Argument *projection = nullptr;
+  ValueToValueMapTy mapping;
+  struct Input {
+    CallInst *call;
+    std::shared_ptr<ebpfos::TagExpression> fact;
+    ProjectionPlan *forwarded = nullptr;
+    Value *value = nullptr;
+  };
+  SmallVector<Input> inputs;
+  ProjectionPlan(Function *function, unsigned parameter)
+      : original(function), parameter(parameter) {}
+};
+struct ProjectionGraph {
+  const DataLayout &layout;
+  APInt mask;
+  SmallVector<std::unique_ptr<ProjectionPlan>> plans;
+  DenseMap<Function *, ProjectionPlan *> byFunction;
+  ProjectionGraph(const DataLayout &layout, const APInt &mask) : layout(layout), mask(mask) {}
+  bool require(Function *function, unsigned parameter) {
+    if (auto found = byFunction.find(function); found != byFunction.end())
+      return found->second->complete && found->second->parameter == parameter;
+    if (function->isDeclaration() || !function->hasLocalLinkage() ||
+        function->isVarArg() || function->arg_size() >= 5) return false;
+    auto *type = function->getArg(parameter)->getType();
+    if (!type->isPointerTy() || layout.isNonIntegralPointerType(type) ||
+        layout.getPointerTypeSizeInBits(type) != 64 ||
+        layout.getIndexTypeSizeInBits(type) != 64) return false;
+    auto plan = std::make_unique<ProjectionPlan>(function, parameter);
+    auto *current = plan.get();
+    plans.push_back(std::move(plan)); byFunction[function] = current;
+    for (User *user : function->users()) {
+      auto *call = dyn_cast<CallInst>(user);
+      if (!call || call->getCalledFunction() != function || call->isMustTailCall() ||
+          call->hasOperandBundles() || call->getFunction() == function) return false;
+      SmallPtrSet<Value *, 16> path;
+      auto fact = ebpfos::tagExpression(call->getArgOperand(parameter), mask, layout, path);
+      ProjectionPlan *forwarded = nullptr;
+      if (!fact) {
+        auto *argument = dyn_cast<Argument>(call->getArgOperand(parameter));
+        if (!argument || argument->getParent() != call->getFunction() ||
+            !require(argument->getParent(), argument->getArgNo())) return false;
+        forwarded = byFunction.lookup(argument->getParent());
+      }
+      current->inputs.push_back({call, fact, forwarded});
+    }
+    if (current->inputs.empty()) return false;
+    current->complete = true; return true;
+  }
+  void clone(Module &module) {
+    // Materialize established facts in the original callers before cloning,
+    // so expressions referring to their local SSA values are remapped too.
+    for (auto &plan : plans) for (auto &input : plan->inputs)
+      if (input.fact) input.value = ebpfos::emitTagExpression(input.fact, input.call);
+    for (auto &plan : plans) {
+      auto *function = plan->original;
+      SmallVector<Type *> parameters(function->getFunctionType()->params());
+      parameters.push_back(Type::getInt64Ty(module.getContext()));
+      plan->replacement = Function::Create(FunctionType::get(function->getReturnType(), parameters, false),
+                                            function->getLinkage(), "", module);
+      plan->replacement->copyAttributesFrom(function);
+      for (auto &old : function->args()) {
+        auto *copy = plan->replacement->getArg(old.getArgNo());
+        copy->setName(old.getName()); plan->mapping[&old] = copy;
+      }
+      plan->projection = plan->replacement->getArg(function->arg_size());
+      plan->projection->setName("address_low_bits");
+      SmallVector<ReturnInst *> returns;
+      CloneFunctionInto(plan->replacement, function, plan->mapping,
+                        CloneFunctionChangeType::LocalChangesOnly, returns);
+      ebpfos::appendTagDebugType(*plan->replacement, false);
+    }
+  }
+  void rewriteCalls() {
+    for (auto &plan : plans) for (auto &input : plan->inputs) {
+      auto *caller = byFunction.lookup(input.call->getFunction());
+      auto *call = caller ? cast<CallInst>(caller->mapping[input.call]) : input.call;
+      Value *value = input.forwarded ? input.forwarded->projection : input.value;
+      if (caller && !input.forwarded) value = MapValue(value, caller->mapping);
+      SmallVector<Value *> values(call->args()); values.push_back(value);
+      IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
+      auto *updated = builder.CreateCall(plan->replacement, values);
+      updated->setCallingConv(call->getCallingConv()); updated->setAttributes(call->getAttributes());
+      updated->setTailCallKind(call->getTailCallKind());
+      call->replaceAllUsesWith(updated); call->eraseFromParent();
+    }
+    // Old caller bodies still contain old calls; discard all of those bodies
+    // before removing any declaration. Only the new linked graph remains.
+    for (auto &plan : plans) plan->original->deleteBody();
+    for (auto &plan : plans) {
+      plan->replacement->takeName(plan->original);
+      errs() << "pointer_argument_bits " << plan->replacement->getName()
+             << " mask=" << mask << " callers=" << plan->inputs.size() << '\n';
+      plan->original->eraseFromParent();
+    }
+  }
+};
 struct PointerArgumentBits : PassInfoMixin<PointerArgumentBits> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const auto &layout = module.getDataLayout();
-    SmallVector<Function *> functions;
-    for (auto &function : module) if (!function.isDeclaration()) functions.push_back(&function);
+    SmallVector<std::string> functions;
+    for (auto &function : module) if (!function.isDeclaration()) functions.push_back(function.getName().str());
     bool changed = false;
-    for (auto *function : functions) {
+    for (auto &name : functions) {
+      auto *function = module.getFunction(name);
       // All callers must be available and rewritten. Keep the ordinary BPF
       // five-register ABI; do not alter externally visible entry signatures.
       if (!function->hasLocalLinkage() || function->isVarArg() || function->arg_size() >= 5) continue;
@@ -62,48 +167,20 @@ struct PointerArgumentBits : PassInfoMixin<PointerArgumentBits> {
         argument = candidate; mask = mask.ugt(bits) ? mask : bits; sites.push_back({&inst, bits});
       }
       if (sites.empty()) continue;
-      SmallVector<std::shared_ptr<ebpfos::TagExpression>> facts;
-      for (auto *call : calls) {
-        SmallPtrSet<Value *, 16> path;
-        auto fact = ebpfos::tagExpression(call->getArgOperand(argument->getArgNo()), mask, layout, path);
-        if (!fact) { unsupported = true; break; }
-        facts.push_back(fact);
-      }
-      if (unsupported) continue;
-      SmallVector<Type *> parameters(function->getFunctionType()->params());
-      parameters.push_back(Type::getInt64Ty(module.getContext()));
-      auto *replacement = Function::Create(FunctionType::get(function->getReturnType(), parameters, false),
-                                           function->getLinkage(), "", module);
-      replacement->copyAttributesFrom(function);
-      ValueToValueMapTy mapping;
-      for (auto &old : function->args()) {
-        auto *copy = replacement->getArg(old.getArgNo()); copy->setName(old.getName()); mapping[&old] = copy;
-      }
-      auto *projection = replacement->getArg(function->arg_size()); projection->setName("address_low_bits");
-      SmallVector<ReturnInst *> returns;
-      CloneFunctionInto(replacement, function, mapping, CloneFunctionChangeType::LocalChangesOnly, returns);
-      ebpfos::appendTagDebugType(*replacement, false);
+      ProjectionGraph graph(layout, mask);
+      if (!graph.require(function, argument->getArgNo())) continue;
+      graph.clone(module);
+      auto *plan = graph.byFunction.lookup(function);
+      auto *projection = plan->projection;
       for (auto site : sites) {
-        auto *copy = cast<Instruction>(mapping[site.instruction]);
+        auto *copy = cast<Instruction>(plan->mapping[site.instruction]);
         IRBuilder<> builder(copy); builder.SetCurrentDebugLocation(copy->getDebugLoc());
         Value *bits = isa<TruncInst>(site.instruction)
             ? builder.CreateTrunc(projection, copy->getType())
             : builder.CreateAnd(projection, ConstantInt::get(module.getContext(), site.mask));
         copy->replaceAllUsesWith(bits); copy->eraseFromParent();
       }
-      for (unsigned i = 0; i < calls.size(); ++i) {
-        auto *call = calls[i];
-        SmallVector<Value *> values(call->args());
-        values.push_back(ebpfos::emitTagExpression(facts[i], call));
-        IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
-        auto *updated = builder.CreateCall(replacement, values);
-        updated->setCallingConv(call->getCallingConv()); updated->setAttributes(call->getAttributes());
-        updated->setTailCallKind(call->getTailCallKind());
-        call->replaceAllUsesWith(updated); call->eraseFromParent();
-      }
-      replacement->takeName(function); function->eraseFromParent(); changed = true;
-      errs() << "pointer_argument_bits " << replacement->getName() << " mask=" << mask
-             << " callers=" << calls.size() << '\n';
+      graph.rewriteCalls(); changed = true;
     }
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }

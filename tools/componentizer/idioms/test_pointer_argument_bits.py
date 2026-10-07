@@ -57,6 +57,42 @@ class PointerArgumentBits(unittest.TestCase):
                 for library in libraries:
                     self.assertEqual(library.wide_entry(left, right), expected)
 
+            subprocess.run(['opt-18', '-load-pass-plugin='+str(work/'pass.so'),
+                            '-passes=ebpfos-pointer-argument-bits,ebpfos-pointer-argument-bits,function(dce),verify', '-S',
+                            HERE/'pointer-argument-chain-fixture.ll', '-o', work/'chain.ll'], check=True)
+            text = (work/'chain.ll').read_text()
+            for name in ('chain_leaf', 'chain_middle', 'chain_outer'):
+                body = text.split('define internal i64 @'+name+'(', 1)[1].split('\n}', 1)[0]
+                self.assertIn('address_low_bits', body)
+                self.assertEqual(len(body.split(')')[0].split(',')), 5)
+                self.assertNotIn('ptrtoint', body)
+            for name in ('unknown_leaf', 'unknown_forward', 'limited_leaf', 'limited_forward', 'cycle_a', 'cycle_b'):
+                body = text.split('define internal i64 @'+name+'(', 1)[1].split('\n}', 1)[0]
+                self.assertNotIn('address_low_bits', body)
+            chains = []
+            for name, source in [('original', HERE/'pointer-argument-chain-fixture.ll'), ('lowered', work/'chain.ll')]:
+                subprocess.run(['clang-18', '-shared', '-fPIC', '-O2', source, '-o', work/(name+'-chain.so')], check=True)
+                library = ctypes.CDLL(str(work/(name+'-chain.so')))
+                library.chain_entry.argtypes = [ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint8, ctypes.c_void_p]
+                library.chain_entry.restype = ctypes.c_uint64
+                library.unknown_entry.argtypes = [ctypes.c_void_p]
+                library.unknown_entry.restype = ctypes.c_uint64
+                chains.append(library)
+            for seed in range(1024):
+                left, right, value = (seed*37)&255, (seed*17+11)&255, (seed*19)&255
+                if seed&7 == 0: right = left
+                buffers = [(ctypes.c_ubyte*288)(*([0xa5]*288)) for _ in chains]
+                results = [library.chain_entry(left, right, value, ctypes.byref(buffer, 16))
+                           for library, buffer in zip(chains, buffers)]
+                difference = ((left-right+128)&255)-128
+                expected = left+right+difference+(value^85)+(value^85 if left==right else value)
+                second_difference = ((value-right+128)&255)-128
+                expected += value+right+second_difference+(value^85)+(value^85 if value==right else value)
+                self.assertEqual(results, [expected]*2)
+                self.assertEqual(*map(bytes, buffers))
+                self.assertEqual(bytes(buffers[0])[:16]+bytes(buffers[0])[272:], bytes([0xa5]*32))
+                self.assertEqual(*[library.unknown_entry(ctypes.byref(buffers[0], seed&15)) for library in chains])
+
 
 if __name__ == '__main__':
     unittest.main()

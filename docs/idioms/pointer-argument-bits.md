@@ -33,6 +33,23 @@ and acyclic PHIs retain their original choice; an existing integral `inttoptr`
 has exactly its existing integer's low bits. Unknown pointer origins fail
 the proof. Integer projections grant no pointer authority.
 
+An identity-forwarded pointer parameter can also carry its projection through
+private direct callers. Before changing any IR, the pass plans all required
+caller signatures and recursively proves each boundary input with the same
+expression rule. Every intermediate function must have only available direct
+callers and a spare argument register. Public boundaries, escapes, incompatible
+parameter requests, unknown inputs and cycles of forwarded parameters reject
+the whole plan. The current extension handles exact parameter forwarding;
+arithmetic on an unproved parameter remains excluded.
+
+For a forwarded pointer `p`, the caller's extra scalar is already proved equal
+to `address(p) & M`; forwarding that same scalar establishes the identical
+fact for the callee. Induction over the acyclic proof graph reduces every
+callee projection to the original boundary proofs. Original pointers and
+memory effects remain unchanged. All planned functions are cloned together;
+local proof expressions are remapped with their callers, and every active
+direct call and debug prototype is updated before the old graph is removed.
+
 Each rewritten direct call supplies the exact original projection computed
 from these expressions. The compiled callee retains its pointer argument
 for memory operations and uses the scalar only for its original predicate.
@@ -50,3 +67,12 @@ unchanged. The assembly lane records real KVM outcomes separately.
 Another 1,024 comparisons exercise two byte-address projections, all 256 low
 byte values, signed byte differences and both memory loads. Insufficient
 alignment for a wider projection remains excluded.
+
+Another 1,024 host cases compare a three-function private chain over every
+byte offset, overlapping writes, return values, complete 256-byte post-states
+and guard bytes. A second call in an intermediate function also exercises
+locally proved projections remapped during cloning. One unknown boundary
+caller, a full intermediate signature and a forwarding cycle stay unchanged.
+The initial assembly-chain rejection is retained in
+`results/p-asm-copy-entry-20261007/bpf-verifier.log`; execution results require
+the lane's separate completed KVM batch.
