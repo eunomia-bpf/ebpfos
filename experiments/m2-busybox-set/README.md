@@ -35,6 +35,9 @@ roots. Unavailable bodies and unresolved indirect targets prevent completeness.
 - [WAIT-CONTINUATIONS.md](WAIT-CONTINUATIONS.md): selected scheduling calls,
   local SSA liveness and separate alloca observations in the candidate
   envelopes; no restart lowering, memory-liveness or drain certificate.
+- [RANGE-DYNPTR.md](RANGE-DYNPTR.md): original range writers and private LOCAL
+  descriptor transitions joined against fresh canonical KVM admission; adjusted
+  returned-view dereference remains rejected.
 
 ## Tools
 

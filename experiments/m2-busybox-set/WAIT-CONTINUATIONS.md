@@ -1,6 +1,6 @@
 # Scheduling-call continuation census — 2026-10-07
 
-**200 selected direct-call sites in 183 original IR functions; 1423 live-across SSA occurrences, including 1128 pointers.** These are continuation obligations to investigate, not certified restart points. Closure admission remains 63/21,462; complete subsystems and concurrent KVM switches remain zero.
+**200 selected direct-call sites in 183 original IR functions; 1423 live-across SSA occurrences, including 1128 pointers.** These are continuation obligations to investigate, not certified restart points. At census time closure admission was 63/21,462; see [STATUS.md](STATUS.md) for the current join. Complete subsystems and concurrent KVM switches remain zero.
 
 ## Scope and algorithm
 

@@ -149,6 +149,28 @@
       "execution_image_sha256": "b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3",
       "native_cases": 0,
       "bpf_cases": 0
+    },
+    {
+      "function": "bpf_dynptr_init + bpf_dynptr_set_rdonly + bpf_dynptr_adjust + bpf_dynptr_data (one returned-view access fixture)",
+      "functions": [
+        "bpf_dynptr_init",
+        "bpf_dynptr_set_rdonly",
+        "bpf_dynptr_adjust",
+        "bpf_dynptr_data"
+      ],
+      "first_failure_stage": "load",
+      "diagnosis": "returned_view_offset_relation_lost",
+      "scope": "One source-created private LOCAL descriptor program; pointer identity/transition fixture passes separately. Adjusted returned-byte access is not admitted. Native 2048 cases; no BPF execution. Not four independent source-root failures.",
+      "detail": "R0 unbounded memory access, make sure to bounds check any such access",
+      "verifier_statistics": "processed 3072 insns (limit 1000000) max_states_per_insn 7 total_states 204 peak_states 128 mark_read 0",
+      "source_evidence": "results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "native_cases": 2048,
+      "bpf_cases": 0
     }
   ]
 }

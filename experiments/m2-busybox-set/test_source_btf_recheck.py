@@ -35,6 +35,12 @@ class Projection(unittest.TestCase):
             '--btf','saved.btf','--header','types.h']}
         self.assertEqual(source_options([command]),['--root','a','--allow-root-inlining'])
 
+    def test_enum_selection_comes_from_recorded_cpp_command(self):
+        command={'label':'closure-and-types','argv':['tool','--input','foreign.bc','--root','a',
+            '--out','out.bc','--graph','graph.tsv','--btf','saved.btf','--header','types.h',
+            '--enum','descriptor_kind']}
+        self.assertEqual(source_options([command]),['--root','a','--enum','descriptor_kind'])
+
     def test_explicit_global_definitions_survive_replay_without_foreign_output(self):
         command={'label':'extract-source','argv':['llvm-extract-18','--recursive','--func=a',
             '--glob=source_limit','canonical.bc','-o','foreign.bc']}

@@ -1,10 +1,10 @@
 # Closure-complete kernel idiom census
 
-**Confirmed closure-complete: 63/21,462 configured-image function symbols (0.2935% established; 32 end-state closure admission results supplied).** This is an evidence lower bound, not 21,399 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
+**Confirmed closure-complete: 67/21,462 configured-image function symbols (0.3122% established; 34 end-state closure admission results supplied).** This is an evidence lower bound, not 21,395 measured rejections. Boot/BusyBox as an all-eBPF kernel is untested.
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-bitmap-write-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-range-dynptr-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -34,15 +34,17 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 | --- | ---: |
 | no_root_ir_body | 497 |
 | closure_reaches_unavailable_body | 13767 |
-| closed_direct_graph_unverified | 5864 |
+| closed_direct_graph_unverified | 5860 |
 | closure_reaches_unresolved_indirect_call | 1271 |
-| closed_direct_graph_admitted | 63 |
+| closed_direct_graph_admitted | 67 |
 
 ## Completed source closure pilots
 
 - `__anon_vma_interval_tree_augment_rotate`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bitmap_and`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__bitmap_clear`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bitmap_or`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `__bitmap_set`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bitmap_xor`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__bpf_dynptr_is_rdonly`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `__file_ref_put`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -52,7 +54,9 @@ These disjoint classes are call-graph obligations, not verifier rejections. Miss
 - `alps_decode_buttons_v3`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `arch_scale_cpu_capacity`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `arch_set_cpu_capacity`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `bpf_dynptr_adjust`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_clone`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
+- `bpf_dynptr_data`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_init`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_is_null`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
 - `bpf_dynptr_is_rdonly`: source body and complete direct closure present in one admitted program; see closure-outcomes.json for caller/context restrictions.
@@ -137,6 +141,7 @@ These are current-pin source tests on the separately identified stock-verifier e
 | `rb_next_postorder` | load/source_parent_color_decode | private four-node fixture; ordinary root inlining retains encoded parent decoding; `R4 bitwise operator &= on pointer prohibited` | `results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz` |
 | `kset_init + alps_decode_buttons_v3 (one composed fixture)` | load/caller_frame_self_pointer_store | One private composed program; first kset self-link store in separately retained constructor. Native completed 5120 cases; no BPF admission/execution. Not two independent source-root failures.; `cannot spill pointers to stack into stack frame of the caller` | `results/v-bitfield-updates-2d3e88d-20261007-caller-frame-control.tar.gz` |
 | `__bitmap_and + __bitmap_or + __bitmap_xor (one out-of-allocation fixture)` | load/out_of_allocation_read | Admission-only private 4-word buffers; source bits=4096. One fixture program, never executed as native/BPF differential input. No C subobject-boundary enforcement inferred.; `invalid access to map value, value_size=144 off=144 size=8; R0 min value is outside of the allowed memory range` | `results/u-bitmap-write-closures-20261007.tar.gz` |
+| `bpf_dynptr_init + bpf_dynptr_set_rdonly + bpf_dynptr_adjust + bpf_dynptr_data (one returned-view access fixture)` | load/returned_view_offset_relation_lost | One source-created private LOCAL descriptor program; pointer identity/transition fixture passes separately. Adjusted returned-byte access is not admitted. Native 2048 cases; no BPF execution. Not four independent source-root failures.; `R0 unbounded memory access, make sure to bounds check any such access` | `results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz` |
 
 ## Smallest closures missing one or two function proofs
 
@@ -150,7 +155,10 @@ Search covers every configured image function, including bodies outside the Busy
 | `check_vma_flags` | `check_vma_flags`, `vma_fs_can_writeback`, `vma_needs_dirty_tracking` | 1 | per_cpu; missing `check_vma_flags` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `crng_fast_key_erasure` | `chacha_block_generic`, `chacha_permute`, `crng_fast_key_erasure` | 1 | kernel_global_write; missing `crng_fast_key_erasure` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `ktime_get_coarse_ts64` | `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 1 | kernel_field_write, loop_no_static_bound; missing `ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `pcpu_chunk_depopulated` | `__bitmap_clear`, `pcpu_chunk_depopulated` | 1 | kernel_field_write, kernel_global_write; missing `pcpu_chunk_depopulated` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
+| `pcpu_chunk_populated` | `__bitmap_set`, `pcpu_chunk_populated` | 1 | kernel_field_write, kernel_global_write; missing `pcpu_chunk_populated` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `rb_validate_buffer` | `rb_event_length`, `rb_validate_buffer` | 1 | loop_no_static_bound, reference_count; missing `rb_validate_buffer` and its caller-context/compiled-link proof | load/record_cursor_alignment in private 64-byte record tail; cursor alignment unresolved |
+| `sparse_init_subsection_map` | `__bitmap_set`, `sparse_init_subsection_map` | 1 | loop_no_static_bound, pointer_traversal_candidate; missing `sparse_init_subsection_map` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `timespec64_add_safe` | `set_normalized_timespec64`, `timespec64_add_safe` | 1 | kernel_field_write, loop_no_static_bound; missing `timespec64_add_safe` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `vrm_stat_account` | `vm_stat_account`, `vrm_stat_account` | 1 | kernel_field_write, per_cpu; missing `vrm_stat_account` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |
 | `bpf_ktime_get_coarse_ns` | `bpf_ktime_get_coarse_ns`, `ktime_get_coarse_ts64`, `set_normalized_timespec64` | 2 | kernel_field_write, loop_no_static_bound; missing `bpf_ktime_get_coarse_ns, ktime_get_coarse_ts64` and its caller-context/compiled-link proof | Callee has a scoped closure admission; caller remains unmeasured in this execution form |

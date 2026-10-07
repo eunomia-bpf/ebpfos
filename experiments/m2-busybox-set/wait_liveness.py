@@ -99,7 +99,8 @@ def markdown(data, summary):
         f"**{whole['sites']} selected direct-call sites in {whole['functions']} original IR functions; "
         f"{whole['live_values']} live-across SSA occurrences, including {whole['live_pointers']} pointers.** "
         'These are continuation obligations to investigate, not certified restart points. '
-        'Closure admission remains 63/21,462; complete subsystems and concurrent KVM switches remain zero.', '',
+        'At census time closure admission was 63/21,462; see [STATUS.md](STATUS.md) for the current join. '
+        'Complete subsystems and concurrent KVM switches remain zero.', '',
         '## Scope and algorithm', '',
         '`wait_liveness.cpp` is a read-only LLVM18 pass on the saved canonical '
         '`20261006-2d3e88d9f/linked-ir.bc`. It selects sixteen explicitly declared scheduling '

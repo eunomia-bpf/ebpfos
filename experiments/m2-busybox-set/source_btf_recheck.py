@@ -31,7 +31,7 @@ def source_options(commands):
     paths = set()
     args = iter(rows[0][1:])
     for arg in args:
-        if arg in ('--root', '--type'):
+        if arg in ('--root', '--type', '--enum'):
             selection.extend((arg, next(args)))
         elif arg in ('--retain-members', '--allow-root-inlining'):
             selection.append(arg)
