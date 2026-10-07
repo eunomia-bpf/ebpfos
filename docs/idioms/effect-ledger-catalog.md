@@ -1,0 +1,182 @@
+# Effect-ledger catalog: paired registration operations in the BusyBox closure
+
+Safe component switching requires every registration `M` performs to be compiled
+from the kernel's paired register/unregister idiom into a recorded effect owned
+by the version that made it, pointing at `M`'s published entries:
+[`docs/design.md`](../design.md:141-147) and
+[`component-switching.md`](component-switching.md:219-225) ("Include ops-table
+methods, callbacks, timers, work items, notifiers, IRQ handlers and sysfs
+entries"). This file enumerates those pairs as they occur in the
+minimal-BusyBox configuration: registering operation, concrete inverse, the
+object field that stores the registered pointer, and call-site counts.
+
+## Method and caveats
+
+Inputs: canonical `2d3e88d9fb7725029ffa85e56a6374b204d77a57` (clang 18.1.3),
+source/IR census in `results/m2-closure-census-20261006/` (`census.json`,
+schema 2; `selection.txt` = 1,012 BusyBox-executed roots), the forward closure of
+those roots (2,907 functions), and `vmlinux` BTF for offsets. Call counts are
+direct calls; a call inside an inlined callee is counted only where the census
+attributes it to the caller body. BTF offsets are byte offsets in `vmlinux`.
+
+Terms:
+
+* **register roots / sites** — distinct cohort (or closure) functions whose
+  compiled body calls the operation / total direct call sites.
+* **inverse** — `in closure` if a body inside the 2,907-function closure defines
+  it; `outside closure` if defined in the module IR but not reached; `absent` if
+  no body exists in the module IR.
+* **storage** — the C object and member receiving the registered pointer or link.
+* **pairable** — whether a cohort root calls an inverse for the same object;
+  an inverse symbol existing elsewhere does not by itself return the object to
+  its pre-registration state (component-switching.md:24-26).
+
+Closure-admission caveat ([README.md](README.md:5-6,20-22)): BTF proves layout,
+not allocation, lifetime, ownership, RCU protection, CPU instance or permission
+to write. These are source/IR measurements — not closure admission counts and not
+predicted gains. A listed pair is an idiom to compile, not a proved revertible
+effect. For inlined helpers the cited `file:line` is the helper/macro body.
+
+Roots/sites are given as **cohort** then **closure**; e.g. `2 / 2` then `7 / 7`.
+
+## 1. Timers (`timer_list`)
+
+Register path: `timer_init_key` / `__init_timer` installs the callback into
+`struct timer_list.function` (BTF offset 24) at `kernel/time/timer.c:857`
+(`timer->function = func`; also `:854` `entry.pprev = NULL`). Arming is
+`__mod_timer` (reached through `add_timer`, `add_timer_local`,
+`add_timer_global` — `kernel/time/timer.c:1247,1265,1283` — and `mod_timer`,
+all outside the closure and inlined/not directly called from cohort roots),
+which links `struct timer_list.entry` (hlist_node, offset 0) into the per-CPU
+base and sets `expires` (offset 16) and `flags` (offset 32).
+
+Inverse: `__timer_delete(timer, shutdown)` at `kernel/time/timer.c:1362`
+deactivates via `detach_if_pending` and, when `shutdown`, clears
+`timer->function = NULL` (`:1383`); `__try_to_del_timer_sync` does the same at
+`:1464`. `timer_delete` / `timer_delete_sync` / `del_timer_sync` are the public
+wrappers; they are defined in the module IR but outside the closure.
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `__mod_timer` (via `add_timer`, `add_timer_local`, `add_timer_global`, `mod_timer`) | 2 / 2 | 7 / 7 | `__timer_delete` | 0 / 0 | 2 / 2 | `timer_list.entry` hlist_node (0), `.expires` (16), `.flags` (32) | in closure | no |
+| `add_timer_on` | 1 / 1 | 4 / 5 | `__timer_delete` | 0 / 0 | 2 / 2 | `timer_list.entry` hlist_node (0), `.expires` (16) | in closure | no |
+| `enqueue_timer` (inner step of `internal_add_timer`, `kernel/time/timer.c:645`) | 1 / 1 | 2 / 2 | `__timer_delete` / `detach_if_pending` | 0 / 0, 1 / 1 | 2 / 2, 3 / 3 | `timer_list.entry` hlist_node (0) | in closure | no (different caller) |
+
+Cohort register callers: `note_interrupt` (`kernel/irq/spurious.c:377`,
+`mod_timer`) and `schedule_timeout` (`kernel/time/sleep_timeout.c:98`,
+`add_timer`) for `__mod_timer`; `add_interrupt_randomness`
+(`drivers/char/random.c:1120`, `add_timer_on`); `internal_add_timer` for
+`enqueue_timer`. `schedule_timeout` is the only cohort root that pairs arming
+with a retirement: it calls `timer_delete_sync` on the same stack timer at
+`kernel/time/sleep_timeout.c:100`, but that inverse is outside the closure and
+is reached only through `__mod_timer`'s callee `__try_to_del_timer_sync`, which
+*is* in the closure (2 / 2 cohort roots, 3 / 4 closure). So the ledger record
+must bind the timer to its owning object (`fast_pool->mix`, `timer.timer` on
+`schedule_timeout`'s stack) — the inverse has no pointer of its own.
+
+## 2. High-resolution timers (`hrtimer`)
+
+Register path: `__hrtimer_setup` (`kernel/time/hrtimer.c:1780`) sets
+`struct hrtimer.base` (offset 48) at `:1797`, links `struct hrtimer.node`
+(timerqueue_linked_node, offset 0) via `timerqueue_linked_init` at `:1798`
+(`include/linux/timerqueue.h:69`), and stores the callback with
+`ACCESS_PRIVATE(timer, function) = fn / hrtimer_dummy_timeout` at `:1800-1803`
+(`struct hrtimer.function`, offset 72). `hrtimer_setup` is the public wrapper
+(cohort 1 / 2, closure 1 / 2). Arming is `hrtimer_start_range_ns` (offset 0/48
+via `enqueue_hrtimer`).
+
+Inverse: `hrtimer_try_to_cancel` (`kernel/time/hrtimer.c:1509`) removes the
+timer via `__remove_hrtimer`; `hrtimer_cancel` is its public wrapper and is
+outside the closure (0 / 0 both scopes).
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `__hrtimer_setup` (via `hrtimer_setup`) | 1 / 1 | 1 / 1 | `hrtimer_try_to_cancel` | 2 / 2 | 7 / 7 | `hrtimer.node` (0), `.base` (48), `.function` (72) | in closure | no |
+| `hrtimer_start_range_ns` | 2 / 2 | 6 / 6 | `hrtimer_try_to_cancel` | 2 / 2 | 7 / 7 | `hrtimer.node` (0), `.base` (48) | in closure | **yes** — `serial8250_start_tx` |
+| `enqueue_hrtimer` (inner step) | 2 / 2 | 2 / 2 | `__remove_hrtimer` | 2 / 2 | 3 / 3 | `hrtimer.node` (0), `.base` (48) | in closure | **yes** — `__hrtimer_run_queues` (expiry path) |
+
+`serial8250_start_tx` (`drivers/tty/serial/8250/8250_port.c`) is the one cohort
+root that both starts and cancels a hrtimer: it cancels the transmit-stop timer
+at `:1483` and starts it later; the object is `em485->stop_tx_timer`. This is the
+only timer-family pair in the BusyBox closure where register and inverse are in
+the same cohort caller, i.e. the only one whose revert is demonstrably reachable
+without identity escape.
+
+## 3. Work items (`work_struct`, `delayed_work`)
+
+Register path: `__INIT_WORK` *(inlined)* stores the callback into
+`struct work_struct.func` (BTF offset 24) at `include/linux/workqueue.h:284-310`
+(`_work->func = _func`); it is inlined into its callers, so it has no direct call
+sites in either scope. `INIT_DELAYED_WORK` similarly initialises
+`struct delayed_work.work` (offset 0) plus its embedded
+`struct timer_list.timer` (offset 32). Queueing is `queue_work_on` (links
+`struct work_struct.entry`, list_head, offset 8; `work_struct.data` at offset 0
+carries the pool id) and `queue_delayed_work_on` (also arms
+`delayed_work.timer`, 32). `__queue_work` / `__queue_delayed_work` are the inner
+steps; `cpu_stop_queue_work` queues on the local stopper's per-CPU work list.
+
+Inverse: `__flush_work` (`kernel/workqueue.c`) waits for and returns the work to
+idle; `cancel_work_sync` / `flush_work` / `flush_workqueue` are the public
+wrappers and are outside the closure (0 / 0 both scopes).
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `__INIT_WORK` *(inlined)* | 0 / 0 | 0 / 0 | `__flush_work` | 0 / 0 | 3 / 3 | `work_struct.func` (24) | in closure | no |
+| `queue_work_on` (via inlined `queue_work`, `schedule_work`) | 9 / 10 | 26 / 27 | `__flush_work` | 0 / 0 | 3 / 3 | `work_struct.entry` list_head (8); `work_struct.data` (0) | in closure | no |
+| `queue_delayed_work_on` | 1 / 1 | 5 / 5 | `__flush_work` | 0 / 0 | 3 / 3 | `delayed_work.work` (0) + `delayed_work.timer` (32) | in closure | no |
+| `__queue_work` (inner step) | 0 / 0 | 2 / 2 | `__flush_work` | 0 / 0 | 3 / 3 | `work_struct.entry` list_head (8) | in closure | no |
+| `__queue_delayed_work` (inner step) | 0 / 0 | 2 / 2 | `__flush_work` | 0 / 0 | 3 / 3 | `delayed_work.work` (0) + `delayed_work.timer` (32) | in closure | no |
+| `cpu_stop_queue_work` | 1 / 1 | 2 / 2 | `__flush_work` | 0 / 0 | 3 / 3 | `cpu_stopper.works` (per-CPU struct member) | in closure | no |
+
+Cohort `queue_work_on` callers: `arch_scale_freq_tick`, `rcu_gp_cleanup`,
+`update_wall_time`, `pcpu_alloc_noprof` (×2), `free_percpu`,
+`__vmalloc_node_range_noprof`, `pidfs_remove_pid`, `pidfs_free_pid`,
+`tty_kref_put`. No cohort root both queues and flushes a work item; the three
+closure `__flush_work` sites are teardown paths in the closure only, so every
+work-item registration in the BusyBox closure currently escapes its inverse.
+
+## Not yet catalogued
+
+Collected but not yet written into tables: wait queues, fd table / fasync /
+task_work / wake_q, ops-table (`f_op`, `i_op`, `i_fop`, `s_op`, `a_ops`,
+`d_op`, `tty_ops`) install sites, inlined callback stores (`__INIT_WORK` covered
+above; `init_irq_work` shares the work-item mechanism), irq_work, notifiers,
+IRQ handlers, sysfs/kernfs/kobject, device/class/bus/driver, procfs/debugfs,
+rbtree/maple/xarray/list_lru/dcache, percpu_counter, rhashtable, idr/ida.
+Appendix A records the measured pairs and reachability for those families so the
+next section can cite them without re-deriving.
+
+### Appendix A — measured pairs pending write-up
+
+Counts are cohort roots / sites → closure roots / sites for register → inverse.
+`same caller` means a cohort root calls both operations for the same object.
+
+| register | inverse | cohort | closure | inverse cohort | inverse closure | inverse symbol |
+| --- | --- | --- | --- | --- | --- | --- |
+| `add_wait_queue` | `finish_wait` | 3 / 3 | 3 / 3 | 8 / 9 | 22 / 27 | in closure |
+| `prepare_to_wait_event` | `finish_wait` | 8 / 9 | 19 / 22 | 8 / 9 | 22 / 27 | in closure; same caller in all 8 cohort roots |
+| `fd_install` | `fput` / `__fput` | 5 / 7 | 5 / 7 | 24 / 32, 2 / 2 | 37 / 47, 2 / 2 | in closure; same caller `copy_process`, `do_pipe2` |
+| `alloc_fd` | `put_unused_fd` | 4 / 5 | 5 / 6 | 4 / 5 | 6 / 7 | in closure; same caller `__do_pipe_flags`, `do_sys_openat2` |
+| `fasync_insert_entry` | `fasync_remove_entry` | 0 / 0 | 1 / 1 | 0 / 0 | 2 / 2 | in closure |
+| `task_work_add` | `task_work_cancel_match` | 2 / 2 | 6 / 6 | 1 / 1 | 1 / 1 | in closure |
+| `wake_q_add` | `wake_up_q` | 0 / 0 | 4 / 4 | 1 / 1 | 9 / 14 | in closure |
+| `rb_insert_color` | `rb_erase` | 2 / 2 | 9 / 10 | 1 / 1 | 14 / 20 | in closure |
+| `d_add` / `__d_add` | `__d_lookup_unhash` | 1 / 1, 2 / 2 | 1 / 1, 2 / 2 | 1 / 1 | 4 / 4 | in closure; same caller `d_add` |
+| `d_lru_add` / `list_lru_add` | `d_lru_del` / `list_lru_del` | 1 / 1 | 2 / 2 | 2 / 2 | 2 / 2 | in closure |
+| `mas_store_gfp` | `mas_destroy` | 5 / 5 | 5 / 5 | 4 / 5 | 10 / 11 | in closure; same caller `dup_mmap`, `mmap_region` |
+| `mtree_alloc_cyclic` | `mtree_erase` | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 | in closure |
+| `percpu_counter_add_batch` | `percpu_counter_destroy_many` | 17 / 22 | 26 / 32 | 1 / 1 | 1 / 1 | in closure |
+| `rhashtable_insert_slow` | `rhashtable_free_and_destroy` | 1 / 1 | 1 / 1 | 0 / 0 | 1 / 1 | in closure |
+| `idr_alloc` / `idr_alloc_cyclic` | `idr_destroy` | 1 / 1, 1 / 1 | 1 / 1, 2 / 2 | 0 / 0 | 1 / 1 | in closure |
+| `ida_alloc_range` | `ida_free` | 0 / 0 | 3 / 3 | 0 / 0 | 5 / 5 | in closure |
+| `timerqueue_linked_add` | `timerqueue_linked_del` | 1 / 1 | 2 / 2 | 0 / 0 | 0 / 0 | **absent from IR** |
+| `sysfs_create_file_ns` | `sysfs_remove_group` | 1 / 1 | 1 / 1 | 0 / 0 | 3 / 3 | in closure |
+| `__kernfs_create_file` / `kernfs_add_one` | `kernfs_remove` | 0 / 0 | 2 / 2 | 0 / 0 | 3 / 3 | in closure |
+| ops tables (`f_op`, `i_op`, `i_fop`, `s_op`, `a_ops`, `tty_ops`) | object lifetime / `fops_put` | 7 / 7 (`f_op`) | 7 / 7 | — | — | `fops_put` in closure |
+
+Zero-site families in the cohort (present in the module IR but never called by
+a cohort root): notifiers (`blocking/atomic/raw_notifier_chain_register`),
+IRQ handlers (`request_threaded_irq`, `free_irq`), device/class/bus/driver
+(`device_register`, `class_register`, `bus_register`, `driver_register`),
+kobject (`kobject_add`/`kobject_del`), procfs (`proc_create`/`proc_remove`).
+These are **not reached by this closure**, not absent from the kernel.
