@@ -603,17 +603,24 @@ Split Kernel selected hardened/unhardened Linux functions by process partition
 ([CCS 2014, author abstract](https://research.ibm.com/publications/a-tale-of-two-kernels-towards-ending-kernel-hardening-wars-with-split-kernel)).
 PartiSan generated instrumented/uninstrumented function variants and selected
 between invocations ([RAID 2018, §§3, 8](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+Linux KCSAN already offers runtime on/off, report filtering and sampling controls
+for compiler-instrumented kernel code
+([Linux v6.12 documentation, 2024](https://www.kernel.org/doc/html/v6.12/dev-tools/kcsan.html)).
 The increment is **admission under fixed source-function authority and complete
 code/effect retirement of instrumented Linux implementations**. On-demand
-observability and instrumented variants themselves are not new.
+observability and instrumented variants themselves are not new. Removing
+diagnostic code/state must be demonstrated separately from toggling checks.
 
 **Needs.** Generic instrumentation, admitted context-correct diagnostic exports,
 bounded telemetry and observer retirement. Helpers own their buffers; instrumentation
 cannot grant the source function additional direct write rights. Establish
 metadata for already-live objects or limit coverage to activation onward.
-Partial race instrumentation is insufficient when a conflicting access remains
-uninstrumented, as PartiSan notes for ThreadSanitizer
+A ThreadSanitizer-like diagnostic can miss a race when one conflicting access
+remains uninstrumented, as PartiSan notes
 ([RAID 2018, §8](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+KCSAN can infer unknown-origin races from changing values, but sampling and
+partial memory-order coverage still miss races
+([Linux v6.12 documentation, 2024, Implementation Details/Key Properties](https://www.kernel.org/doc/html/v6.12/dev-tools/kcsan.html)).
 “Any function” must be scoped to admitted units/contexts, including inlined code;
 NMI, hardware entry and runtime/verifier instrumentation need separate evidence.
 Diagnostic checks supplement safety admission, not replace it.
@@ -625,6 +632,10 @@ ASan overhead fell **103% → 33%**, UBSan **59% → 14%** using matched PGO and
 bookkeeping without checks **27%**. These sampled user-program measurements do
 not establish complete detection or eBPFOS cost
 ([RAID 2018, §6](https://people.cs.kuleuven.be/~stijn.volckaert/papers/2018_RAID_PartiSan.pdf)).
+KCSAN documents **5.0× kernel-boot slowdown** with its default configuration on
+eight CPUs and **2.8×** from runtime fast-path overhead alone. These are boot
+measurements, not BusyBox steady-state estimates
+([Linux v6.12 documentation, 2024, Key Properties](https://www.kernel.org/doc/html/v6.12/dev-tools/kcsan.html)).
 
 **Demonstration.** Switch a complete pipe closure to variants recording branch
 and occupancy events, then retire under load. Test new and already-live partly
@@ -634,7 +645,11 @@ report drops, semantic differences, cycles and reclaimed state. Both ordinary
 and instrumented variants must reject the same unauthorized write under fixed
 rights. For an admitted permitted-write logical mutation, report detection,
 misses and false alarms under valid concurrency. Scope the result to this closure
-and recorded history; stopping telemetry alone does not demonstrate retirement.
+and recorded history. For race diagnostics include conflicting accessors and
+ordering events outside the nominal subsystem in the admitted test closure;
+report instrumented access sites, sampling settings and observed reproductions.
+No report does not establish race freedom.
+Stopping telemetry alone does not demonstrate retirement.
 
 ## 9. Profile-guided re-optimization while code runs
 
@@ -952,6 +967,12 @@ The census joins its one new writer; the two helpers were already counted.
 This is bounded-storage admission, not enforcement of the writer's field set,
 shared VMA lifetime/locking, hardware
 page-table updates or a live subsystem switch.
+
+The [global-load pilot](../../experiments/u-imports/GLOBAL-LOAD-CLOSURES.md) at
+`29770186` reports **1,024 paired KVM cases / zero differences** for original
+`do_timer`/`calc_global_load` with private source-global storage. Its two new
+bodies await the census join; it does not establish shared-global authority,
+timer interrupt context, SMP synchronization or switching.
 
 [Default](../idioms/component-switching.md#declared-integer-defaults-migration-prerequisite-2026-10-07),
 [rename](../idioms/component-switching.md#declared-retained-field-identity-through-renaming)
