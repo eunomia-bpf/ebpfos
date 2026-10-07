@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: sixteen complete private write/descriptor source bodies pass; general shared-object
+Status: nineteen complete private write/descriptor source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -18,6 +18,19 @@ that is not writable. A record name or source-field declaration changes
 neither state. Unknown addresses, readonly/untrusted pointers, nullable
 pointers without a source-established check, and unproved allocation or
 lifetime cannot be upgraded.
+
+The inode byte-accounting pilot links the original `inode_set_bytes`,
+`__inode_add_bytes` and `__inode_sub_bytes` bodies in a caller that owns an
+unpublished source-layout inode. The source setter constructs both numeric
+fields. Keep the eight-byte block stores and two-byte remainder stores,
+including carry/borrow branches and arithmetic shifts. Actual bounded caller
+storage, rather than a declared field name, makes these stores writable.
+Both operation orders restore the initial state; separate native/eBPF
+four-vCPU guests compare intermediate/full post-state, every untouched inode
+byte and guards on 1,024 cases. All three complete bodies are stock admitted.
+[Result and reproduction](../../experiments/u-imports/INODE-COUNT-CLOSURES.md).
+This does not prove shared inode locking, object lifetime or ownership.
+The locking getter's separate closure is not admitted by this pilot.
 
 ## Compiler and compiled runtime
 

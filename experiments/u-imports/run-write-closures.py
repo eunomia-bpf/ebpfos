@@ -26,7 +26,7 @@ def main():
     parser.add_argument('--results', type=Path, required=True)
     parser.add_argument('--build', type=Path, default=ROOT / '.build/u-field-closures')
     parser.add_argument('--guest-memory', default='2048')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -41,6 +41,7 @@ def main():
     nullwrites = args.pilot == 'nullwrites'
     borrows = args.pilot == 'borrows'
     clone = args.pilot == 'clone'
+    inodecounts = args.pilot == 'inodecounts'
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
     driver = HERE / ('buffer_closure_driver.c' if buffers else 'write_closure_driver.c')
@@ -71,6 +72,10 @@ def main():
             'bpf_dynptr_is_rdonly','bpf_dynptr_set_rdonly','bpf_dynptr_set_null')
         types=('bpf_dynptr','bpf_dynptr_kern','bpf_dynptr_type')
         driver=HERE/'clone_write_closure_driver.c'
+    if inodecounts:
+        functions=('inode_set_bytes','__inode_add_bytes','__inode_sub_bytes')
+        types=('inode',)
+        driver=HERE/'inode_count_closure_driver.c'
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -160,6 +165,11 @@ def main():
         assert {(r['function'],r['field'],r['bytes'],r['atomic']) for r in writes}=={
             ('__file_ref_put','refcnt.counter','8','1'),
             ('__file_ref_put_badval','refcnt.counter','8','0')}
+    elif inodecounts:
+        assert len(writes)==9 and {(r['function'],r['field'],r['bytes']) for r in writes}=={
+            (function,field,width) for function in functions
+            for field,width in (('i_blocks','8'),('i_bytes','2'))}
+        assert all(r['atomic']=='0' and r['volatile']=='0' for r in writes)
     elif minmax:
         fields=[r for r in writes if r['type']=='minmax']
         assert {r['function'] for r in fields}==set(functions)
