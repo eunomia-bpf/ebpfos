@@ -213,6 +213,57 @@ concurrent use of retired verification code after publication.
 
 ## Proof and differential experiment
 
+### Admitted migration prerequisite (2026-10-07)
+
+The existing C++ BTF migration compiler now has a bounded eBPF execution
+pilot. It reads the canonical `chacha_state` declaration (`x[16]`, 64 bytes)
+and a BTF-generated successor retaining that field and adding an unused
+zero-default 64-bit `migration_epoch` at offset 64 (72 bytes total).
+The generated migration copies the retained field and defaults the addition;
+no migration-generator, kernel or verifier rule was changed for this pilot.
+
+The [test caller](../../experiments/m2-busybox-set/migration_closure_driver.c)
+establishes source/target extents inside one private 192-byte allocation.
+Ordinary LLVM O2 inlines the generated migration into this caller, retaining
+its observable copies/defaults; the final graph has one entry and no external
+callee. The allocation spans are statically known. This does not turn its
+null/size/overlap checks into authority for an unknown pointer, and does not
+establish a separately callable migration over arbitrary kernel objects.
+
+The exact object is admitted by the canonical stock verifier in four-vCPU
+KVM. A separate native guest executes the x86 compilation of the same
+generated algorithm; the eBPF execution uses the retained stock test kernel
+whose syscall test-run supports execution (the canonical configuration does
+not). Both guests report four CPUs. Native and eBPF return values and forty
+full-width post-state words match in **768 paired cases, zero differences**.
+The post-state contains every byte of the source/target allocation and its
+guards, plus the result of an independent fixture specification: preserve the
+64 retained bytes, zero the addition, and leave all other bytes unchanged.
+Both guests satisfy that specification in every case. The 12 interval forms
+cover 320 valid migrations (disjoint, exact adjacency in both directions,
+one-byte gaps) and 448 invalid cases (short sizes, null, alias, overlap), with
+invalid requests returning `-22` without modifying storage.
+
+Raw records and reproduction commands are in
+`results/m2-migration-closure-20261007.tar.gz`;
+[orchestration](../../experiments/m2-busybox-set/run-migration-closure.py)
+produces no source/IR/ELF and records the generator output, final call graph,
+exact object, guest releases, image/config/compiler identities and stock logs.
+The canonical image is `20261006-2d3e88d9f`; execution uses the separately
+identified `7.1.8-00303-g48cdc9785170` test image. Both stock logs report
+101,504 analyzed instructions under the unchanged 1,000,000 limit.
+
+For this schema, the fixture abstraction is precisely the retained 16-word
+state, and the added field is not observed by a source operation. The result
+supports this generated copy/default body in this caller context. It is not
+a theorem over all migrations, a native Linux subsystem comparison, live
+object/reference migration, rollback or a concurrent switching test. Reverse
+migration remains unsupported by the generator's addition-only policy.
+No configured-image source function or generally handled idiom is added to
+the closure headline; complete subsystem and switching admissions remain zero.
+
+### Remaining protocol proof and full experiment
+
 Required inductive invariants are: closed admission until all old frames
 leave; a complete typed binding graph at release; one live layout per type;
 abstract state and queued input preserved; committed operation progress
@@ -253,7 +304,8 @@ or a complete object/migration-root inventory. In particular, pipes have 139 una
 indirect calls in their measured callback envelope. The retained host runtime
 uses pthread synchronization and per-call accounting; it is a reference model,
 not the compiled quiescent/direct-patched runtime required here. The component
-linker and migration generator provide host checks, not admitted publication,
-drain, typed-reference migration or self-handover closures. `/dev/kvm` exists,
+linker supplies host checks and the migration generator now has the private
+copy/default pilot above; neither admits publication, drain, typed-reference
+migration or self-handover closures. `/dev/kvm` exists,
 but exercising native substitution or a synthetic map-only switch would not
 prove the requested milestone. No KVM switching result is claimed.

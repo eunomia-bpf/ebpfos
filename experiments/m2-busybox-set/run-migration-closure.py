@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Orchestrate a BTF migration prerequisite; generate no product code here."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
+
+def compare(native, bpf):
+    """Match every return and full post-state, including the independent check."""
+    def rows(output):
+        return [line.strip() for line in output.splitlines()
+                if line.startswith(("CASE ", "STATE "))]
+    expected = rows(native)
+    if expected != rows(bpf):
+        raise ValueError("native/BPF return or post-state differs")
+    cases, states = {}, {}
+    for line in expected:
+        row = line.split()
+        kind, function, seed = row[:3]
+        if function != "0" or not 0 <= int(seed) < 768:
+            raise ValueError("unexpected fixture input")
+        table = cases if kind == "CASE" else states
+        if int(seed) in table:
+            raise ValueError("duplicate fixture input")
+        if kind == "CASE":
+            if len(row) != 4:
+                raise ValueError("incomplete return")
+            table[int(seed)] = int(row[3])
+        else:
+            if len(row) != 43 or any(len(word) != 16 for word in row[3:]):
+                raise ValueError("incomplete post-state")
+            table[int(seed)] = [int(word, 16) for word in row[3:]]
+    if set(cases) != set(range(768)) or set(states) != set(cases):
+        raise ValueError("missing fixture input")
+    for seed, state in states.items():
+        mode = seed % 12
+        result = 0xffffffea if 1 <= mode <= 7 else 0
+        if (state[24] != mode or state[29] != result or state[30] or
+                cases[seed] != result):
+            raise ValueError("independent retained-field/default/guard check failed")
+    return {"paired_cases": 768, "post_state_words": 40, "differences": 0,
+            "successful_migrations": 320, "invalid_input_cases": 448}
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument("--canonical", type=Path, required=True)
+    parser.add_argument("--test-image", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--build", type=Path, default=ROOT / ".build/m2-migration-closure")
+    parser.add_argument("--guest-memory", default="3072")
+    args = parser.parse_args()
+    canonical, image, run, build = (value.resolve() for value in
+        (args.canonical, args.test_image, args.out, args.build))
+    run.mkdir(parents=True, exist_ok=True)
+    build.mkdir(parents=True, exist_ok=True)
+    library = canonical / "libbpf-current-cc0b.a"
+    commands = []
+
+    def command(label, argv):
+        argv = [str(value) for value in argv]
+        commands.append({"label": label, "argv": argv})
+        (run / "commands.json").write_text(json.dumps(commands, indent=2) + "\n")
+        with (run / (label + ".log")).open("w") as log:
+            subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+
+    def flags(*values):
+        return subprocess.check_output(["llvm-config-18", *values], text=True).split()
+
+    includes = ["-I", ROOT / "kernel/tools/lib", "-I", ROOT / "kernel/tools/include"]
+    migration = ROOT / "tools/componentizer/migrate"
+    command("build-generator", ["clang++-18", "-O2", *flags("--cxxflags"), "-std=c++17",
+        *includes, ROOT / "tools/ownership/btf_model.cpp", migration / "version_pass.cpp",
+        *flags("--ldflags", "--system-libs", "--libs", "core", "passes", "bitwriter", "support"),
+        library, "-lelf", "-lz", "-lzstd", "-o", build / "version-pass"])
+    command("build-btf-addition", ["cc", "-O2", *includes, migration / "add_btf_field.c",
+        library, "-lelf", "-lz", "-lzstd", "-o", build / "add-btf-field"])
+    command("build-graph-reader", ["clang++-18", "-O2", *flags("--cxxflags"), "-std=c++17",
+        ROOT / "tools/componentizer/idioms/inlined_bodies.cpp",
+        *flags("--ldflags", "--system-libs", "--libs", "core", "irreader"),
+        "-o", build / "closure-graph"])
+    command("new-layout", [build / "add-btf-field", canonical / "vmlinux.btf",
+        "chacha_state", "chacha_state_migration_pilot", "migration_epoch", "8", build / "new.btf"])
+    command("generate-migration", [build / "version-pass", "--old-btf", canonical / "vmlinux.btf",
+        "--new-btf", build / "new.btf", "--old-type", "chacha_state", "--new-type",
+        "chacha_state_migration_pilot", "--elf", canonical / "vmlinux", "--out",
+        build / "layout.h", "--llvm-out", build / "migration.bc"])
+    command("generated-closure-graph", [build / "closure-graph", "--graph", build / "migration.bc"])
+    fixture = HERE / "migration_closure_driver.c"
+    command("compile-driver", ["clang-18", "-target", "bpf", "-O2", "-g", "-emit-llvm",
+        "-c", "-I", build, fixture, "-o", build / "driver.bc"])
+    command("link-driver", ["llvm-link-18", build / "driver.bc", build / "migration.bc",
+        "-o", build / "linked.bc"])
+    command("optimize", ["opt-18", "-passes=internalize,globaldce,default<O2>,verify",
+        "-internalize-public-api-list=migration_closure_driver,closure_license",
+        build / "linked.bc", "-o", build / "final.bc"])
+    command("closure-graph", [build / "closure-graph", "--graph", build / "final.bc"])
+    # This prerequisite has one fully inlined test entry. A missing/foreign
+    # callee would invalidate its closed-program admission claim.
+    for label, entry in (("generated-closure-graph", "gm_migrate_generated"),
+                         ("closure-graph", "migration_closure_driver")):
+        graph = (run / (label + ".log")).read_text().splitlines()
+        if graph != ["caller\tcallee\tkind", entry + "\t\tdefinition"]:
+            raise RuntimeError("migration prerequisite has an unexpected callee")
+    command("emit-bpf", ["llc-18", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
+        build / "final.bc", "-o", build / "closure.o"])
+    command("disassembly", ["llvm-objdump-18", "-dr", build / "closure.o"])
+    command("native-migration", ["clang-18", "-O2", "-c", build / "migration.bc",
+        "-o", build / "native-migration.o"])
+    command("native-fixture", ["clang-18", "-O2", "-static", "-DNATIVE_ORACLE", "-I", build,
+        fixture, build / "native-migration.o", "-o", build / "oracle"])
+    command("build-runner", ["cc", "-O2", "-static", *includes,
+        ROOT / "experiments/v-verifier/list_closure_runner.c", library,
+        "-lelf", "-lz", "-lzstd", "-o", build / "runner"])
+    command("build-loader", ["cc", "-O2", "-static", *includes, HERE / "closure-load.c",
+        library, "-lelf", "-lz", "-lzstd", "-o", build / "loader"])
+    command("compiler", ["clang-18", "--version"])
+    command("revision", ["git", "rev-parse", "HEAD"])
+    identities = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in
+        (canonical / "vmlinux.btf", canonical / "kernel.config", canonical / "image.bzImage",
+         image, library, ROOT / "kernel/kernel/bpf/verifier.c")}
+    (run / "inputs.json").write_text(json.dumps(identities, indent=2) + "\n")
+    for path in (fixture, Path(__file__), migration / "version_pass.cpp", migration / "add_btf_field.c",
+                 ROOT / "tools/ownership/btf_model.cpp", ROOT / "tools/ownership/btf_model.h",
+                 ROOT / "tools/componentizer/idioms/inlined_bodies.cpp",
+                 ROOT / "experiments/v-verifier/list_closure_runner.c", HERE / "closure-load.c"):
+        shutil.copy2(path, run / path.name)
+    for name in ("layout.h", "migration.bc", "driver.bc", "final.bc", "closure.o", "oracle", "runner", "loader", "new.btf"):
+        shutil.copy2(build / name, run / name)
+    (run / "layout-plan.json").write_text((run / "generate-migration.log").read_text())
+
+    def guest(mode):
+        fs = build / "rootfs"
+        if fs.exists(): shutil.rmtree(fs)
+        for name in ("bin", "dev", "proc", "sys"): (fs / name).mkdir(parents=True, exist_ok=True)
+        shutil.copy2("/bin/busybox", fs / "bin/busybox")
+        executable = {"native": "oracle", "bpf": "runner", "canonical": "loader"}[mode]
+        shutil.copy2(build / executable, fs / "run")
+        if mode != "native": shutil.copy2(build / "closure.o", fs / "closure.o")
+        invocation = {"native": "/run", "bpf": "/run migration_closure_driver 768 0 --state",
+                      "canonical": "/run /closure.o"}[mode]
+        init = fs / "init"
+        init.write_text("""#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+echo M2_CPUS=$(/bin/busybox nproc)
+""" + invocation + """
+status=$?
+if [ -f /verifier.log ]; then
+  echo VERIFIER_BEGIN
+  /bin/busybox gzip -c /verifier.log | /bin/busybox base64
+  echo VERIFIER_END
+fi
+echo M2_MIGRATION_RC=$status
+while true; do /bin/busybox sleep 60; done
+""")
+        init.chmod(0o755)
+        listing = subprocess.check_output(["find", ".", "-print0"], cwd=fs)
+        cpio = subprocess.run(["cpio", "--null", "-o", "-H", "newc", "--quiet"], cwd=fs,
+            input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
+        with (build / "initramfs.gz").open("wb") as archive:
+            subprocess.run(["gzip", "-1"], input=cpio, stdout=archive, check=True)
+        argv = ["qemu-system-x86_64", "-enable-kvm", "-cpu", "host", "-smp", "4", "-m",
+            args.guest_memory, "-kernel", canonical / "image.bzImage" if mode == "canonical" else image,
+            "-initrd", build / "initramfs.gz", "-append",
+            "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init", "-nographic", "-no-reboot"]
+        commands.append({"label": mode + "-kvm", "argv": [str(value) for value in argv]})
+        (run / "commands.json").write_text(json.dumps(commands, indent=2) + "\n")
+        log_path = run / (mode + "-kvm.log")
+        with log_path.open("w") as log:
+            process = subprocess.Popen([str(value) for value in argv], stdout=log, stderr=subprocess.STDOUT)
+            deadline = time.monotonic() + 180
+            try:
+                while process.poll() is None and time.monotonic() < deadline:
+                    if "M2_MIGRATION_RC=" in log_path.read_text(): break
+                    time.sleep(.2)
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    try: process.wait(timeout=10)
+                    except subprocess.TimeoutExpired: process.kill(); process.wait()
+        output = log_path.read_text()
+        if "VERIFIER_BEGIN" in output and "VERIFIER_END" in output:
+            encoded = output.split("VERIFIER_BEGIN", 1)[1].split("VERIFIER_END", 1)[0]
+            (run / (mode + "-stock-verifier.log")).write_bytes(gzip.decompress(base64.b64decode(encoded)))
+        successful = "M2_CPUS=4" in output and "M2_MIGRATION_RC=0" in output
+        (run / (mode + "-status.json")).write_text(json.dumps({"successful": successful,
+            "qemu_returncode": process.returncode, "marker_seen": "M2_MIGRATION_RC=" in output}, indent=2) + "\n")
+        shutil.rmtree(fs)
+        (build / "initramfs.gz").unlink()
+        return output, successful
+
+    native, native_ok = guest("native")
+    canonical_output, canonical_ok = guest("canonical")
+    bpf, bpf_ok = guest("bpf")
+    summary = {"kind": "private-allocation BTF migration prerequisite, not a component switch",
+        "canonical_admission": canonical_ok and "LOAD_COMPLETE" in canonical_output,
+        "testbed_admission_and_execution": bpf_ok and "CLOSURE_EXECUTED" in bpf,
+        "kernel_headline_gain": 0, "switching_proofs": 0}
+    if native_ok and canonical_ok and bpf_ok:
+        summary.update(compare(native, bpf))
+    (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(json.dumps(summary), flush=True)
+    if not native_ok or not summary["canonical_admission"] or not summary["testbed_admission_and_execution"]:
+        raise SystemExit("migration prerequisite did not complete; raw failures retained")
+
+
+if __name__ == "__main__": main()
