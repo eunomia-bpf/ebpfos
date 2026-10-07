@@ -1831,3 +1831,16 @@ instructions and four JIT subprograms:
 and all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup
 regions remain pending under the shared-checkout rule; their removal is not
 claimed.
+
+## Orphan native first-fault fixture — 2026-10-07
+
+Inventory before removal:
+
+- `experiments/lk-component-linker/pointer-storage-fault.c` — Calls the removed native `bpf_ebpfos_component_fault` helper from a synthetic native-slot pointer-return body; delete this orphan executable fixture.
+
+No tracked executable recipe or test references this fixture. Keep the current
+C++ component linker, ordinary unresolved compiled declarations, compiled
+provider linking and BTF records, LLVM MC lifter, idiom analyses, separate
+native oracle, component runtime reference algorithms, epochs/migration/
+rollback and KOperations. The fourteen foreign dirty cleanup regions remain
+untouched. No new native fault or argument adapter replaces the fixture.
