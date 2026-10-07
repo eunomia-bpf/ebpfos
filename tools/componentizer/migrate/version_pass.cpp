@@ -19,6 +19,8 @@ static cl::opt<std::string> oldPath("old-btf",cl::Required),newPath("new-btf",cl
 static cl::opt<std::string> oldName("old-type",cl::Required),newName("new-type",cl::Required);
 static cl::opt<std::string> elfPath("elf",cl::Required),headerPath("out",cl::Required);
 static cl::opt<std::string> irPath("llvm-out",cl::Required),bpfHeader("bpf-out");
+static cl::opt<std::string> reverseIrPath("reverse-llvm-out",
+  cl::desc("Emit retained-field reverse projection; caller proves omitted fields unobservable"));
 static cl::opt<std::string> observedName("observe-field"),ownerName("owner-type"),manifestPath("component-manifest");
 struct Copy { e2::Field from,to; };
 struct Plan {
@@ -56,15 +58,18 @@ static Plan plan(e2::BtfModel &old,e2::BtfModel &next) {
 }
 class VersionMigration : public PassInfoMixin<VersionMigration> {
   const Plan &p;
+  bool reverse;
 public:
-  explicit VersionMigration(const Plan &p):p(p) {}
+  explicit VersionMigration(const Plan &p,bool reverse=false):p(p),reverse(reverse) {}
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    const auto &from=reverse?p.to:p.from, &to=reverse?p.from:p.to;
     auto &ctx=module.getContext(); IRBuilder<> b(ctx);
     unsigned bits=module.getDataLayout().getPointerSizeInBits();
     auto *word=IntegerType::get(ctx,bits);
     auto *ptr=PointerType::getUnqual(ctx);
     auto *f=Function::Create(FunctionType::get(b.getInt32Ty(),{ptr,word,ptr,word},false),
-                             GlobalValue::ExternalLinkage,"gm_migrate_generated",module);
+                             GlobalValue::ExternalLinkage,
+                             reverse?"gm_migrate_reverse_generated":"gm_migrate_generated",module);
     auto *source=f->getArg(0),*sourceSize=f->getArg(1),*target=f->getArg(2),*targetSize=f->getArg(3);
     source->setName("source");target->setName("target");
     auto *entry=BasicBlock::Create(ctx,"entry",f), *copy=BasicBlock::Create(ctx,"copy",f),
@@ -73,18 +78,20 @@ public:
     auto *a=b.CreatePtrToInt(source,word),*z=b.CreatePtrToInt(target,word);
     auto *bad=b.CreateOr(b.CreateICmpEQ(source,ConstantPointerNull::get(ptr)),
                          b.CreateICmpEQ(target,ConstantPointerNull::get(ptr)));
-    bad=b.CreateOr(bad,b.CreateICmpULT(sourceSize,ConstantInt::get(word,p.from.size)));
-    bad=b.CreateOr(bad,b.CreateICmpULT(targetSize,ConstantInt::get(word,p.to.size)));
+    bad=b.CreateOr(bad,b.CreateICmpULT(sourceSize,ConstantInt::get(word,from.size)));
+    bad=b.CreateOr(bad,b.CreateICmpULT(targetSize,ConstantInt::get(word,to.size)));
     // Subtractions on the ordered endpoints avoid address-addition overflow.
     auto *overlap=b.CreateSelect(b.CreateICmpULE(a,z),
-      b.CreateICmpULT(b.CreateSub(z,a),ConstantInt::get(word,p.from.size)),
-      b.CreateICmpULT(b.CreateSub(a,z),ConstantInt::get(word,p.to.size)));
+      b.CreateICmpULT(b.CreateSub(z,a),ConstantInt::get(word,from.size)),
+      b.CreateICmpULT(b.CreateSub(a,z),ConstantInt::get(word,to.size)));
     b.CreateCondBr(b.CreateOr(bad,overlap),invalid,copy);
     b.SetInsertPoint(copy);
-    b.CreateMemSet(target,b.getInt8(0),p.to.size,MaybeAlign(1));
+    b.CreateMemSet(target,b.getInt8(0),to.size,MaybeAlign(1));
     for(auto &field:p.copies) {
-      auto *src=b.CreateConstGEP1_64(b.getInt8Ty(),source,field.from.bits/8);
-      auto *dst=b.CreateConstGEP1_64(b.getInt8Ty(),target,field.to.bits/8);
+      const auto &sourceField=reverse?field.to:field.from;
+      const auto &targetField=reverse?field.from:field.to;
+      auto *src=b.CreateConstGEP1_64(b.getInt8Ty(),source,sourceField.bits/8);
+      auto *dst=b.CreateConstGEP1_64(b.getInt8Ty(),target,targetField.bits/8);
       b.CreateMemCpy(dst,MaybeAlign(1),src,MaybeAlign(1),field.from.size/8);
     }
     b.CreateRet(b.getInt32(0));
@@ -102,6 +109,13 @@ int main(int argc,char **argv) {
   json::Object report{{"old_type",oldName.getValue()},{"new_type",newName.getValue()},
     {"from",p.from.version},{"to",p.to.version},{"old_size",p.from.size},{"new_size",p.to.size},
     {"copied",int64_t(p.copies.size())},{"added",std::move(added)},{"observed",nullptr},{"owner",nullptr}};
+  if(!reverseIrPath.empty()) {
+    json::Array omitted;
+    for(auto &f:p.added) omitted.push_back(json::Array{f.name,f.bits/8,f.size/8});
+    report["reverse_projection"]=json::Object{{"from",p.to.version},{"to",p.from.version},
+      {"source_size",p.to.size},{"target_size",p.from.size},
+      {"copied",int64_t(p.copies.size())},{"omitted_fields",std::move(omitted)}};
+  }
   if(!manifestPath.empty()) {
     auto manifest=e2::readJson(manifestPath);auto *root=manifest.getAsObject();
     auto *components=root?root->getArray("components"):nullptr;unsigned matches=0;
@@ -146,14 +160,27 @@ int main(int argc,char **argv) {
     std::map<std::string,std::string> sorted;
     for(auto &constant:constants) sorted[constant.first.str()]=e2::canonical(constant.second);
     for(auto &constant:sorted) header<<"#define "<<constant.first<<' '<<constant.second<<'\n';
-    if(path==headerPath) header<<"#include <stddef.h>\nint gm_migrate_generated(const void *,size_t,void *,size_t);\n";
+    if(path==headerPath) {
+      header<<"#include <stddef.h>\nint gm_migrate_generated(const void *,size_t,void *,size_t);\n";
+      if(!reverseIrPath.empty())
+        header<<"int gm_migrate_reverse_generated(const void *,size_t,void *,size_t);\n";
+    }
   }
-  LLVMContext ctx;Module module("btf-migration",ctx);module.setTargetTriple(sys::getDefaultTargetTriple());
-  module.setDataLayout(pointerBytes==8?"e-p:64:64":"e-p:32:32");
-  ModuleAnalysisManager analyses;PassBuilder pb;pb.registerModuleAnalyses(analyses);
-  ModulePassManager passes;passes.addPass(VersionMigration(p));passes.run(module,analyses);
-  if(verifyModule(module,&errs())) fail("invalid generated migration IR");
-  std::error_code error;raw_fd_ostream output(irPath,error,sys::fs::OF_None);
-  if(error) fail(error.message());WriteBitcodeToFile(module,output);
+  auto emit=[&](const std::string &path,bool reverse) {
+    LLVMContext ctx;Module module(reverse?"btf-reverse-projection":"btf-migration",ctx);
+    module.setTargetTriple(sys::getDefaultTargetTriple());
+    module.setDataLayout(pointerBytes==8?"e-p:64:64":"e-p:32:32");
+    ModuleAnalysisManager analyses;PassBuilder pb;pb.registerModuleAnalyses(analyses);
+    ModulePassManager passes;passes.addPass(VersionMigration(p,reverse));passes.run(module,analyses);
+    if(verifyModule(module,&errs())) fail("invalid generated migration IR");
+    std::error_code error;raw_fd_ostream output(path,error,sys::fs::OF_None);
+    if(error) fail(error.message());WriteBitcodeToFile(module,output);
+  };
+  // Plan the original additive change first. Reverse output does not relax
+  // forward deletion/type/bitfield checks or authorize dropping semantic state.
+  if(!reverseIrPath.empty() && reverseIrPath.getValue()==irPath.getValue())
+    fail("forward and reverse output paths coincide");
+  emit(irPath,false);
+  if(!reverseIrPath.empty()) emit(reverseIrPath,true);
   outs()<<e2::canonical(e2::Json(std::move(report)))<<'\n';
 }

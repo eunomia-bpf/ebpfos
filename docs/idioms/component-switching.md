@@ -258,11 +258,64 @@ state, and the added field is not observed by a source operation. The result
 supports this generated copy/default body in this caller context. It is not
 a theorem over all migrations, a native Linux subsystem comparison, live
 object/reference migration, rollback or a concurrent switching test. Reverse
-migration remains unsupported by the generator's addition-only policy.
+migration was unsupported at this point; the subsequent retained-field
+projection below does not supply a general semantic removal policy.
 No configured-image source function or generally handled idiom is added to
 the closure headline; complete subsystem and switching admissions remain zero.
 
 ### Remaining protocol proof and full experiment
+
+The next migration prerequisite is a generated **retained-field reverse
+projection** for an already supported additive layout change. If forward
+`mu` copies each old field `f` to its new offset and defaults the additions,
+the reverse `rho` copies each retained field at its current new value back to
+its old offset. For any valid new object `y`,
+`rho(y).f = y.f`; hence `rho(mu(x)).f = x.f`. Padding and new fields are not
+retained, so this is not a bytewise inverse. This property follows from the
+generator's nonoverlapping, byte-aligned field spans, identical retained field
+types/sizes and disjoint source/target allocations. Neither direction changes
+the source. Invalid null/size/overlap inputs leave the target unchanged.
+
+Projection is not authorization to remove meaningful state. Switching back
+requires the caller's abstraction/refinement argument that the omitted fields
+are unobservable or represented in the old abstraction, and the full set of
+layout users and live references must move together. BTF alone cannot establish
+that argument. The generator should report every omitted field; it must not
+accept arbitrary forward field deletion, reinterpretation or information-losing
+casts merely because a reverse-output option is requested. In particular,
+restoring the old pre-switch snapshot is wrong after new operations commit:
+the reverse must preserve the current retained values, including that progress.
+
+The C++ generator now emits this projection only with `--reverse-llvm-out`;
+the original additive plan must still pass all forward checks. It emits the
+inverse retained-field offsets/sizes and reports each omitted addition.
+The old forward bitcode is byte-identical to the preceding pilot. Changed
+types, removed old fields, overlaps and bitfields remain refused; no semantic
+removal policy is inferred from BTF or this flag.
+
+The [bounded private fixture](../../experiments/m2-busybox-set/migration_round_trip_driver.c)
+updates the actual retained array after forward migration, then applies the
+generated reverse. It also changes the explicitly ignored new tail, which
+remains in the untouched source allocation. A separate native execution of
+the generated algorithm and an independent complete 240-byte allocation
+specification catch restoring the old snapshot, copying wrong offsets,
+losing current retained values or touching guards.
+
+The exact program is stock-admitted on the canonical four-vCPU KVM image;
+separate native/eBPF four-vCPU execution on the identified test image matches
+**768 returns and forty-word post-states, zero differences**. All 768 cases
+perform forward migration and the retained-state mutation; 320 valid reverse
+projections preserve that current state, while 448 invalid requests leave the
+post-mutation state untouched. The cases include both adjacency directions,
+one-byte gaps, null, short sizes, alias and overlap. Both stock logs record
+208,091 analyzed instructions under the unchanged 1,000,000 limit. Host tests
+also exercise moved retained fields, padding, tagged field types and rejection
+of unsupported changes in both output modes.
+
+Raw: `results/m2-reverse-migration-20261007.tar.gz`. This adds no kernel source
+function admission or general idiom coverage. It does not exercise concurrent
+publication, object identity migration, layout-user quiescence or an admitted
+kernel subsystem; full switching and complete subsystem admissions remain zero.
 
 Required inductive invariants are: closed admission until all old frames
 leave; a complete typed binding graph at release; one live layout per type;

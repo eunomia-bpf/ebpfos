@@ -19,19 +19,25 @@ def main():
             return obj
         old = fixture('old', 'unsigned value; unsigned long token;')
         new = fixture('new', 'unsigned value; unsigned epoch; unsigned long token; unsigned long added;')
-        def generate(target, *, manifest=None, before=old):
+        def generate(target, *, manifest=None, before=old, reverse=False):
             command = [binary, '--old-btf', before, '--new-btf', target, '--old-type', 'object',
                        '--new-type', 'object', '--elf', before, '--out', work/'layout.h',
                        '--llvm-out', work/'migration.bc', '--observe-field', 'value']
             if manifest:
                 command += ['--component-manifest', manifest]
+            if reverse:
+                command += ['--reverse-llvm-out', work/'reverse.bc']
             return subprocess.run(command, capture_output=True, text=True)
-        result = generate(new)
+        result = generate(new, reverse=True)
         assert result.returncode == 0, result.stderr
         plan = json.loads(result.stdout)
         assert plan['old_size'] == 16 and plan['new_size'] == 24
         assert plan['added'] == [['added', 16, 8], ['epoch', 4, 4]]
         assert plan['from'] != plan['to']
+        inverse = plan['reverse_projection']
+        assert inverse['from'] == plan['to'] and inverse['to'] == plan['from']
+        assert inverse['source_size'] == 24 and inverse['target_size'] == 16
+        assert inverse['omitted_fields'] == [['added',16,8],['epoch',4,4]]
         subprocess.run(['llc', '-relocation-model=pic', '-filetype=obj', work/'migration.bc',
                         '-o', work/'migration.o'], check=True)
         subprocess.run(['cc', '-shared', work/'migration.o', '-o', work/'migration.so'], check=True)
@@ -54,11 +60,55 @@ def main():
         adjacent = ctypes.create_string_buffer(bytes(range(40)), 40)
         assert migrate(adjacent, 16, ctypes.addressof(adjacent)+16, 24) == 0
         assert adjacent.raw[:16] == bytes(range(16))
+        subprocess.run(['llc', '-relocation-model=pic', '-filetype=obj', work/'reverse.bc',
+                        '-o', work/'reverse.o'], check=True)
+        subprocess.run(['cc','-shared',work/'reverse.o','-o',work/'reverse.so'],check=True)
+        reverse = ctypes.CDLL(str(work/'reverse.so')).gm_migrate_reverse_generated
+        reverse.argtypes, reverse.restype = migrate.argtypes, migrate.restype
+        # Current retained fields change after forward migration. Projection
+        # must preserve those values, not return the original snapshot; omitted
+        # fields intentionally differ too. No arbitrary deletion is authorized.
+        next_state = ctypes.create_string_buffer(bytes(range(24)),24)
+        previous = ctypes.create_string_buffer(b'\xff'*24,24)
+        assert reverse(next_state,24,previous,16) == 0
+        assert previous.raw == bytes(range(4))+b'\0'*4+bytes(range(8,16))+b'\xff'*8
+        unchanged = previous.raw
+        for a,an,b,bn in [(None,24,previous,16),(next_state,23,previous,16),
+                          (next_state,24,None,16),(next_state,24,previous,15),
+                          (previous,24,previous,16),
+                          (previous,24,ctypes.addressof(previous)+8,16),
+                          (ctypes.addressof(previous)+8,24,previous,16)]:
+            assert reverse(a,an,b,bn) == -22 and previous.raw == unchanged
+        for source_offset,target_offset in [(0,24),(16,0)]:
+            region=ctypes.create_string_buffer(bytes(range(40)),40)
+            assert reverse(ctypes.addressof(region)+source_offset,24,
+                           ctypes.addressof(region)+target_offset,16) == 0
+            assert region.raw[target_offset:target_offset+16] == (
+                bytes(range(source_offset,source_offset+4))+b'\0'*4+
+                bytes(range(source_offset+8,source_offset+16)))
+        # Retained fields may move: projection must reverse each field's
+        # offsets, rather than assume the old layout is a prefix of the new.
+        reordered = fixture('reordered',
+            'unsigned long added; unsigned long token; unsigned value; unsigned epoch;')
+        result = generate(reordered,reverse=True)
+        assert result.returncode == 0, result.stderr
+        moved = json.loads(result.stdout)
+        assert moved['observed']['old_offset'] == 0 and moved['observed']['new_offset'] == 16
+        subprocess.run(['llc','-relocation-model=pic','-filetype=obj',work/'reverse.bc',
+                        '-o',work/'moved.o'],check=True)
+        subprocess.run(['cc','-shared',work/'moved.o','-o',work/'moved.so'],check=True)
+        projection = ctypes.CDLL(str(work/'moved.so')).gm_migrate_reverse_generated
+        projection.argtypes, projection.restype = migrate.argtypes, migrate.restype
+        result_buffer = ctypes.create_string_buffer(b'\xff'*24,24)
+        assert projection(next_state,24,result_buffer,16) == 0
+        assert result_buffer.raw == bytes(range(16,20))+b'\0'*4+bytes(range(8,16))+b'\xff'*8
         for label, body in [('changed', 'unsigned long value; unsigned long token; unsigned added;'),
                             ('removed', 'unsigned value; unsigned added;'),
                             ('bitfield', 'unsigned value:16; unsigned long token; unsigned added;'),
                             ('overlap', 'union { unsigned value; unsigned alias; }; unsigned long token; unsigned added;')]:
-            assert generate(fixture(label, body)).returncode != 0, label
+            rejected = fixture(label, body)
+            assert generate(rejected).returncode != 0, label
+            assert generate(rejected,reverse=True).returncode != 0, label
         assert generate(old).returncode != 0
         tagged_old = fixture('tagged-old',
             'unsigned value; unsigned long __attribute__((btf_type_tag("user"))) *token;')
@@ -78,7 +128,7 @@ def main():
         component['owned_type_version'] = plan['to']
         manifest.write_text(json.dumps(dict(components=[component])))
         assert generate(new, manifest=manifest).returncode != 0
-    print('LLVM migration: copied fields, zero additions, range checks, ambiguity and version binding: OK')
+    print('LLVM migration: retained-field forward/reverse, current-state projection, range checks, refused changes and version binding: OK')
 
 
 if __name__ == '__main__':

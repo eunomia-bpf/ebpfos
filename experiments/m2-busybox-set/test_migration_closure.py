@@ -8,13 +8,13 @@ report = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(report)
 
 
-def records():
+def records(round_trip=False):
     lines = []
     for seed in range(768):
         mode = seed % 12
         result = 0xffffffea if 1 <= mode <= 7 else 0
         state = [0] * 40
-        state[24], state[29] = mode, result
+        state[30 if round_trip else 24], state[35 if round_trip else 29] = mode, result
         lines.extend([f"CASE 0 {seed} {result}",
             f"STATE 0 {seed} " + " ".join(f"{word:016x}" for word in state)])
     return "\n".join(lines)
@@ -40,6 +40,15 @@ class MigrationEvidence(unittest.TestCase):
         words[3 + 30] = "0000000000000001"
         changed[1] = " ".join(words)
         with self.assertRaises(ValueError): report.compare("\n".join(changed), "\n".join(changed))
+
+    def test_reverse_projection_checks_current_state_and_forward_result(self):
+        self.assertEqual(report.compare(records(True), records(True), True)["successful_projections"],320)
+        for position in (36,37):
+            changed=records(True).splitlines()
+            words=changed[1].split()
+            words[3+position]="0000000000000001"
+            changed[1]=" ".join(words)
+            with self.assertRaises(ValueError): report.compare("\n".join(changed),"\n".join(changed),True)
 
 
 if __name__ == "__main__": unittest.main()

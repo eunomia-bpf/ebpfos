@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 
 
-def compare(native, bpf):
+def compare(native, bpf, round_trip=False):
     """Match every return and full post-state, including the independent check."""
     def rows(output):
         return [line.strip() for line in output.splitlines()
@@ -44,11 +44,16 @@ def compare(native, bpf):
     for seed, state in states.items():
         mode = seed % 12
         result = 0xffffffea if 1 <= mode <= 7 else 0
-        if (state[24] != mode or state[29] != result or state[30] or
+        mode_word, result_word, differences_word = (30, 35, 36) if round_trip else (24, 29, 30)
+        if (state[mode_word] != mode or state[result_word] != result or state[differences_word] or
+                (round_trip and state[37]) or
                 cases[seed] != result):
             raise ValueError("independent retained-field/default/guard check failed")
-    return {"paired_cases": 768, "post_state_words": 40, "differences": 0,
-            "successful_migrations": 320, "invalid_input_cases": 448}
+    summary = {"paired_cases": 768, "post_state_words": 40, "differences": 0,
+        "successful_projections" if round_trip else "successful_migrations": 320,
+        "invalid_input_cases": 448}
+    if round_trip: summary["forward_migrations_then_retained_state_changes"] = 768
+    return summary
 
 
 def main():
@@ -58,6 +63,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/m2-migration-closure")
     parser.add_argument("--guest-memory", default="3072")
+    parser.add_argument("--round-trip", action="store_true",
+        help="Test retained-field reverse projection after current-state changes; no switching")
     args = parser.parse_args()
     canonical, image, run, build = (value.resolve() for value in
         (args.canonical, args.test_image, args.out, args.build))
@@ -93,12 +100,16 @@ def main():
     command("generate-migration", [build / "version-pass", "--old-btf", canonical / "vmlinux.btf",
         "--new-btf", build / "new.btf", "--old-type", "chacha_state", "--new-type",
         "chacha_state_migration_pilot", "--elf", canonical / "vmlinux", "--out",
-        build / "layout.h", "--llvm-out", build / "migration.bc"])
+        build / "layout.h", "--llvm-out", build / "migration.bc",
+        *(["--reverse-llvm-out", build / "reverse.bc"] if args.round_trip else [])])
     command("generated-closure-graph", [build / "closure-graph", "--graph", build / "migration.bc"])
-    fixture = HERE / "migration_closure_driver.c"
+    if args.round_trip:
+        command("generated-reverse-graph", [build / "closure-graph", "--graph", build / "reverse.bc"])
+    fixture = HERE / ("migration_round_trip_driver.c" if args.round_trip else "migration_closure_driver.c")
     command("compile-driver", ["clang-18", "-target", "bpf", "-O2", "-g", "-emit-llvm",
         "-c", "-I", build, fixture, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "driver.bc", build / "migration.bc",
+        *([build / "reverse.bc"] if args.round_trip else []),
         "-o", build / "linked.bc"])
     command("optimize", ["opt-18", "-passes=internalize,globaldce,default<O2>,verify",
         "-internalize-public-api-list=migration_closure_driver,closure_license",
@@ -106,8 +117,10 @@ def main():
     command("closure-graph", [build / "closure-graph", "--graph", build / "final.bc"])
     # This prerequisite has one fully inlined test entry. A missing/foreign
     # callee would invalidate its closed-program admission claim.
-    for label, entry in (("generated-closure-graph", "gm_migrate_generated"),
-                         ("closure-graph", "migration_closure_driver")):
+    graphs = [("generated-closure-graph", "gm_migrate_generated"),
+              ("closure-graph", "migration_closure_driver")]
+    if args.round_trip: graphs.append(("generated-reverse-graph", "gm_migrate_reverse_generated"))
+    for label, entry in graphs:
         graph = (run / (label + ".log")).read_text().splitlines()
         if graph != ["caller\tcallee\tkind", entry + "\t\tdefinition"]:
             raise RuntimeError("migration prerequisite has an unexpected callee")
@@ -116,8 +129,12 @@ def main():
     command("disassembly", ["llvm-objdump-18", "-dr", build / "closure.o"])
     command("native-migration", ["clang-18", "-O2", "-c", build / "migration.bc",
         "-o", build / "native-migration.o"])
+    if args.round_trip:
+        command("native-reverse", ["clang-18", "-O2", "-c", build / "reverse.bc",
+            "-o", build / "native-reverse.o"])
     command("native-fixture", ["clang-18", "-O2", "-static", "-DNATIVE_ORACLE", "-I", build,
-        fixture, build / "native-migration.o", "-o", build / "oracle"])
+        fixture, build / "native-migration.o", *([build / "native-reverse.o"] if args.round_trip else []),
+        "-o", build / "oracle"])
     command("build-runner", ["cc", "-O2", "-static", *includes,
         ROOT / "experiments/v-verifier/list_closure_runner.c", library,
         "-lelf", "-lz", "-lzstd", "-o", build / "runner"])
@@ -134,7 +151,9 @@ def main():
                  ROOT / "tools/componentizer/idioms/inlined_bodies.cpp",
                  ROOT / "experiments/v-verifier/list_closure_runner.c", HERE / "closure-load.c"):
         shutil.copy2(path, run / path.name)
-    for name in ("layout.h", "migration.bc", "driver.bc", "final.bc", "closure.o", "oracle", "runner", "loader", "new.btf"):
+    artifacts = ["layout.h", "migration.bc", "driver.bc", "final.bc", "closure.o", "oracle", "runner", "loader", "new.btf"]
+    if args.round_trip: artifacts.append("reverse.bc")
+    for name in artifacts:
         shutil.copy2(build / name, run / name)
     (run / "layout-plan.json").write_text((run / "generate-migration.log").read_text())
 
@@ -204,12 +223,13 @@ while true; do /bin/busybox sleep 60; done
     native, native_ok = guest("native")
     canonical_output, canonical_ok = guest("canonical")
     bpf, bpf_ok = guest("bpf")
-    summary = {"kind": "private-allocation BTF migration prerequisite, not a component switch",
+    summary = {"kind": "private-allocation BTF " + ("forward/current-state/reverse projection" if args.round_trip else "migration")
+        + " prerequisite, not a component switch",
         "canonical_admission": canonical_ok and "LOAD_COMPLETE" in canonical_output,
         "testbed_admission_and_execution": bpf_ok and "CLOSURE_EXECUTED" in bpf,
         "kernel_headline_gain": 0, "switching_proofs": 0}
     if native_ok and canonical_ok and bpf_ok:
-        summary.update(compare(native, bpf))
+        summary.update(compare(native, bpf, args.round_trip))
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)
     if not native_ok or not summary["canonical_admission"] or not summary["testbed_admission_and_execution"]:
