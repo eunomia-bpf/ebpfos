@@ -1873,3 +1873,17 @@ original bodies and 1,024 identical paired four-vCPU KVM cases:
 43/21,462 (+0 cleanup); complete-subsystem/switching admissions stay zero,
 and all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup
 regions remain pending and untouched; their removal is not claimed.
+
+## Remaining assembly-to-native-effect fallback — 2026-10-07
+
+Inventory before removal:
+
+- `tools/componentizer/plan/x86_ir_pass.cpp`, `rule.starts_with("import:")` branch — Turns an assembly rule into a call to a named native effect service; historical tables use retired `bpf_ebpfos_effect_*` providers. Delete this fallback rather than retaining an unsupported native callee.
+
+Keep the LLVM MC instruction lifter, explicit single-instruction KOperation
+emission, section/idiom passes, ordinary compiled component imports and
+linking, runtime reference algorithms, epochs/migration/rollback, and separate
+native oracle. Historical trial TSVs remain recorded measurements, not native
+service producer inputs. Unmapped assembly stays visible as assembly rather
+than acquiring a native implementation. The fourteen foreign dirty cleanup
+regions remain untouched.
