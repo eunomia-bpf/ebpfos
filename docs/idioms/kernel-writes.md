@@ -1,6 +1,6 @@
 # Kernel field and global writes
 
-Status: twenty-nine complete private write/descriptor/consumer source bodies pass; general shared-object
+Status: thirty-one complete private write/descriptor/consumer source bodies pass; general shared-object
 write authority remains unproven. [Architecture](../design.md).
 
 ## Verifier-native form
@@ -43,6 +43,45 @@ shared authority or valid arbitrary stream-file states.
 [Result](../../experiments/u-imports/FILE-MODE-CLOSURES.md).
 
 ## Compiler and compiled runtime
+
+### Defined source globals: pilot design
+
+A source global with a unique matching-image BTF `VAR` and an actual IR
+initializer may retain its original writes. Require structural agreement
+between its LLVM storage and the BTF layout, then enumerate complete scalar
+leaves at each statically established offset. Record the global's identity
+separately from argument fields. Preserve stores, atomics, volatility and
+ordering. External, thread-local, externally initialized, ambiguous or
+incompatible storage receives no contract. This describes the source write
+set; it grants no shared-field authority, exclusion or lifetime.
+
+The load-accounting pilot will link the original `do_timer` and
+`calc_global_load` bodies with their original data definitions. Their private
+test instance must retain one storage location for linker-declared data
+aliases: an unresolved data declaration may use an initialized IR definition
+only when the matching linker map places both at exactly the same address,
+there is exactly one compatible definition, and their LLVM storage types and
+address spaces agree. No function import, native address or runtime lookup is
+introduced. Different addresses, ambiguous storage and size-only matches
+remain unresolved. The compiled driver owns this isolated data instance;
+stock admission still checks each actual access. Separate native/BPF guests
+will compare update/no-update paths and the complete small global post-state.
+No shared scheduler state, timer interrupt, locking or concurrent publication
+is established by this private-instance experiment.
+
+Both original bodies now compile, pass fresh canonical stock admission and
+run in separate four-vCPU native/BPF guests: 1,024 paired cases, zero
+differences. Each call order covers zero/one/two update paths; 256 cases
+wrap the clock and 224 have negative active counts. All 48 bytes of the four
+source globals are compared after both calls, plus intermediate observations.
+The exact original `jiffies_64` definition supplies both clock names; the
+object has no undefined symbol. L1 provides no new operation for this private
+subset. Five original global stores are recorded in
+`ebpfos.source.write.globals` with the actual global value and exact leaf
+offset/width. The report uses `type=global` and `argument=-1`; argument-field
+and private-stack records retain their existing formats. Global writes that
+need pointer publication, union interpretation or dynamic extents remain
+unsupported. [Result and reproducer](../../experiments/u-imports/GLOBAL-LOAD-CLOSURES.md).
 
 The C++ [write analysis](../../tools/componentizer/idioms/write_contract.cpp)
 derives each function's scalar write set from LLVM stores and matching source

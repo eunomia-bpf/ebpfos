@@ -10,6 +10,11 @@ For IR assembly use `--units functions.tsv --members MEMBERS --out OUTPUT.bc
 --graph CALLS.tsv`, or `--input INPUT.bc` with the same member selection.
 `--static-members` keeps selected helpers in caller context. `--entry` names
 component boundaries for placement; it creates no native caller adapter.
+`--data-symbols SYMBOLS.tsv` optionally resolves linker-declared data aliases:
+one initialized IR definition must have the exact same nonzero linker address
+and LLVM storage type/address space as the required declaration. Ambiguous or
+incompatible storage fails. The address is used only to establish equality;
+the output refers to the compiled data definition, never native storage.
 
 For contracts use `--manifest MANIFEST.json[.gz] --plan-out PLAN.json`.
 `--component ID` selects that component's members. `--image-btf` optionally

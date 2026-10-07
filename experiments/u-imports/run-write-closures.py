@@ -28,7 +28,7 @@ def main():
     parser.add_argument('--guest-memory', default='2048')
     parser.add_argument('--source-linker', type=Path,
                         help='current C++ component linker; retain source data initializers for the extracted closure')
-    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot'), default='fields')
+    parser.add_argument('--pilot', choices=('fields','buffers','hchacha','counters','refcount32','minmax','nullwrites','borrows','clone','inodecounts','filemodes','timewrites','rtc','rtcreturn','vmaprot','globalload'), default='fields')
     args = parser.parse_args()
     source, image, run, build = [p.resolve() for p in
         (args.canonical, args.image, args.results, args.build)]
@@ -49,6 +49,7 @@ def main():
     rtc = args.pilot == 'rtc'
     rtcreturn = args.pilot == 'rtcreturn'
     vmaprot = args.pilot == 'vmaprot'
+    globalload = args.pilot == 'globalload'
     lifted = counters or timewrites or rtc or rtcreturn or vmaprot
     functions = ('chacha_permute','chacha_block_generic') if buffers else ('bprm_stack_limits','vm_stat_account')
     types = ('chacha_state',) if buffers else ('linux_binprm','mm_struct')
@@ -104,6 +105,12 @@ def main():
         functions=('vma_set_page_prot','vma_wants_writenotify','vma_fs_can_writeback')
         types=('vm_area_struct','vm_operations_struct')
         driver=HERE/'vma_protection_closure_driver.c'
+    if globalload:
+        functions=('do_timer','calc_global_load')
+        types=('atomic_long_t',)
+        driver=HERE/'global_load_closure_driver.c'
+        if not args.source_linker:
+            parser.error('globalload needs the C++ source linker for original storage and aliases')
 
     def command(label, argv, **kwargs):
         argv = list(map(str, argv))
@@ -140,6 +147,7 @@ def main():
         command('source-data', [args.source_linker.resolve(), '--input',source/'linked-ir.bc',
             '--members',build/'members.txt', '--out',build/'source-data.bc',
             '--graph',run/'source-data-calls.tsv',
+            *(['--data-symbols',source/'native-symbols.tsv'] if globalload else []),
             *[item for name in functions for item in ('--entry',name)]])
         command('source-data-symbols', [build/'body-report','--data',build/'source-data.bc'])
         with (run/'source-data-symbols.log').open() as stream:
@@ -238,6 +246,12 @@ def main():
             ('time64_to_tm',field,'8' if field=='tm_year' else '4')
             for field in ('tm_sec','tm_min','tm_hour','tm_mday','tm_mon','tm_year','tm_wday','tm_yday')}
         assert all(r['atomic']=='0' and r['volatile']=='0' for r in writes)
+    elif globalload:
+        assert {(r['function'],r['type'],r['field'],r['offset'],r['bytes'],r['volatile']) for r in writes}=={
+            ('calc_global_load','global','avenrun['+str(i)+']',str(8*i),'8','0') for i in range(3)} | {
+            ('calc_global_load','global','calc_load_update','0','8','1'),
+            ('do_timer','global','jiffies_64','0','8','0')}
+        assert len(writes)==5 and all(r['argument']=='-1' and r['atomic']=='0' for r in writes)
     elif vmaprot:
         fields=[r for r in writes if r['type']!='stack']
         assert len(fields)==1 and all(fields[0][key]==value for key,value in {
@@ -270,7 +284,7 @@ def main():
         ROOT / 'tools/componentizer/component_link/subprograms.cpp',
         *flags('--ldflags', '--system-libs', '--libs', 'core', 'passes'),
         '-Wl,-z,defs', '-o', build / 'subprograms.so'])
-    driver_flags=['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn else []
+    driver_flags=['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_HCHACHA_DRIVER'] if hchacha else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []
     command('driver', ['clang-18', '-target', 'bpf', '-O2', '-g', '-fshort-wchar', *driver_flags,
         '-emit-llvm', '-I', build, '-c', driver,
         '-o', build / 'driver.bc'])
@@ -297,7 +311,7 @@ def main():
     command('native-link', ['clang-18', '-static', build / 'oracle-driver.o',
         build / 'oracle-closure.o', '-o', build / 'oracle'])
     command('loader', ['cc', '-O2', '-static',
-        *(['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn else []),
+        *(['-DWRITE_VMA_DRIVER'] if vmaprot else ['-DWRITE_BUFFER_DRIVER'] if buffers else ['-DWRITE_MINMAX_DRIVER'] if minmax else ['-DWRITE_TIME_DRIVER'] if timewrites or rtc or rtcreturn or globalload else []),
         *includes, HERE / 'write_closure_runner.c',
         library, '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     command('compiler', ['clang-18', '--version'])
@@ -321,6 +335,11 @@ def main():
     if args.source_linker:
         path=args.source_linker.resolve()
         identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+        if globalload:
+            path=source/'native-symbols.tsv'
+            identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+            path=ROOT/'tools/componentizer/component_link/link.cpp'
+            identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
         for relative in ('component_link/link.cpp','component_link/unit_types.h'):
             path=ROOT/'tools/componentizer'/relative
             identities[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()

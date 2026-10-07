@@ -38,7 +38,8 @@ static cl::opt<std::string> Input("input"), Units("units"), Members("members"),
     Output("out"), Graph("graph"), Manifest("manifest"), Component("component"),
     PlanOutput("plan-out"),
     ProviderComponents("provider-components"), ImageBtf("image-btf"),
-    StaticMembers("static-members"), UnitPasses("unit-passes");
+    StaticMembers("static-members"), UnitPasses("unit-passes"),
+    DataSymbols("data-symbols",cl::desc("Matching linker symbol/address TSV for exact data aliases"));
 static cl::list<std::string> Entries("entry", cl::ZeroOrMore);
 static cl::list<std::string> UnitPlugins("unit-pass-plugin", cl::ZeroOrMore);
 static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
@@ -86,6 +87,62 @@ static bool sameUnitType(Type *left, Type *right,
   if (left->getNumContainedTypes() != right->getNumContainedTypes()) return false;
   for (unsigned i = 0; i < left->getNumContainedTypes(); ++i)
     if (!sameUnitType(left->getContainedType(i), right->getContainedType(i), seen)) return false;
+  return true;
+}
+
+// Linker-defined storage aliases may have no LLVM definition. Resolve only
+// data to one same-address, identical-type IR definition. The address is a
+// build-time equality witness, never a native address emitted into the object.
+static bool resolveDataAliases(Module &module,const std::set<std::string> &members) {
+  if (DataSymbols.empty()) return true;
+  std::ifstream input(DataSymbols);
+  std::map<std::string,uint64_t> addresses;
+  std::string line;
+  if (!input) return false;
+  while (std::getline(input,line)) {
+    auto row=StringRef(line).trim().split('\t');
+    uint64_t address;
+    if (row.first.empty() || row.second.empty() || row.second.getAsInteger(16,address) ||
+        !address || !addresses.emplace(row.first.str(),address).second) {
+      errs()<<"invalid or duplicate linker data symbol\n"; return false;
+    }
+  }
+  std::map<uint64_t,SmallVector<GlobalVariable *,2>> definitions;
+  for (GlobalVariable &global:module.globals())
+    if (global.hasInitializer() && !global.isThreadLocal() && !global.isExternallyInitialized())
+      if (auto entry=addresses.find(global.getName().str());entry!=addresses.end())
+        definitions[entry->second].push_back(&global);
+  SmallPtrSet<const Constant *,32> required;
+  auto collect=[&](auto &&self,const Value *value)->void {
+    auto *constant=dyn_cast<Constant>(value);
+    if (!constant || isa<Function>(constant) || !required.insert(constant).second) return;
+    for (const Value *operand:constant->operands()) self(self,operand);
+  };
+  for (const auto &name:members)
+    if (auto *function=module.getFunction(name))
+      for (Instruction &instruction:instructions(function))
+        for (const Value *operand:instruction.operands()) collect(collect,operand);
+  SmallVector<GlobalVariable *> erased;
+  for (GlobalVariable &global:module.globals()) {
+    if (!global.isDeclaration() || !required.contains(&global) || global.isThreadLocal()) continue;
+    auto entry=addresses.find(global.getName().str());
+    if (entry==addresses.end()) continue;
+    auto found=definitions.find(entry->second);
+    if (found==definitions.end()) continue;
+    if (found->second.size()!=1) {
+      errs()<<"ambiguous linker data alias: "<<global.getName()<<'\n'; return false;
+    }
+    GlobalVariable *target=found->second.front();
+    std::set<std::pair<Type *,Type *>> seen;
+    if (global.getAddressSpace()!=target->getAddressSpace() ||
+        global.isConstant()!=target->isConstant() ||
+        !sameUnitType(global.getValueType(),target->getValueType(),seen)) {
+      errs()<<"incompatible linker data alias: "<<global.getName()<<'\n'; return false;
+    }
+    errs()<<"component_data_alias "<<global.getName()<<" -> "<<target->getName()<<'\n';
+    global.replaceAllUsesWith(target); erased.push_back(&global);
+  }
+  for (auto *global:erased) global->eraseFromParent();
   return true;
 }
 
@@ -657,6 +714,7 @@ int main(int argc, char **argv) {
   SMDiagnostic diagnostic;
   auto source = Units.empty() ? parseIRFile(Input, diagnostic, context) : readUnits(context, names);
   if (!source) { if (Units.empty()) diagnostic.print(argv[0], errs()); return 1; }
+  if (!resolveDataAliases(*source,names)) return 1;
   if (!StaticMembers.empty()) {
     std::ifstream input(StaticMembers); std::string name;
     if (!input) return 1;

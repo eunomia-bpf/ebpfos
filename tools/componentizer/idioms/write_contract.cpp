@@ -250,7 +250,7 @@ int main(int argc,char **argv) {
   if (image && !libbpf_get_error(image))
     for (unsigned id=1;id<btf__type_cnt(image);++id) {
       auto *type=btf__type_by_id(image,id);
-      if (btf_is_func(type) || btf_is_struct(type) || btf_is_typedef(type) ||
+      if (btf_is_func(type) || btf_is_var(type) || btf_is_struct(type) || btf_is_typedef(type) ||
           btf_is_enum(type) || btf_is_enum64(type))
         ids[{btf_kind(type),btf__name_by_offset(image,type->name_off)}].push_back(id);
     }
@@ -284,6 +284,7 @@ int main(int argc,char **argv) {
     }
     SmallVector<Metadata *,8> authority;
     SmallVector<Metadata *,8> ranges;
+    SmallVector<Metadata *,8> globals;
     int id=AuditOnly || OracleABI?-1:unique(BTF_KIND_FUNC,function.getName().str());
     auto *signature=id>0?btf__type_by_id(image,btf__type_by_id(image,id)->type):nullptr;
     unsigned resultArgument=function.arg_size() && function.getArg(0)->hasStructRetAttr()?1:0;
@@ -414,6 +415,30 @@ int main(int argc,char **argv) {
         recordRange("stack","allocation",UINT64_MAX);
         continue;
       }
+      if (auto *global=dyn_cast<GlobalVariable>(base)) {
+        int variable=unique(BTF_KIND_VAR,global->getName().str());
+        if (variable<=0 || !global->hasInitializer() || global->isConstant() ||
+            global->isThreadLocal() || global->isExternallyInitialized() ||
+            global->getAddressSpace()!=0 || !extent || extent->count!=1 ||
+            pointerArgument || !aggregateLayout(image,btf__type_by_id(image,variable)->type,
+                global->getValueType(),module->getDataLayout()))
+          report_fatal_error("global write has no exact source storage contract");
+        auto selected=fields(image,btf__type_by_id(image,variable)->type,
+            extent->start,bytes);
+        if (!selected || (atomic && selected->size()!=1))
+          report_fatal_error("global write is not an exact scalar BTF field");
+        for (auto leaf:*selected) {
+          std::string name=global->getName().str()+
+              (leaf.name.empty() || leaf.name.front()=='['?"":".")+leaf.name;
+          report<<function.getName().str()<<"\t-1\tglobal\t"<<name<<'\t'
+                <<leaf.offset<<'\t'<<leaf.bytes<<'\t'<<isVolatile<<'\t'<<atomic
+                <<"\t0\t1\t0\t-1\n";
+          globals.push_back(MDNode::get(context,{ValueAsMetadata::get(global),
+              MDString::get(context,leaf.name),number(leaf.offset),number(leaf.bytes)}));
+          ++writes;
+        }
+        continue;
+      }
       if (!argument || argument->getParent()!=&function ||
           (!exact && !(resultId && argument->getArgNo()==0)) ||
           !extent)
@@ -474,6 +499,7 @@ int main(int argc,char **argv) {
     if (!AuditOnly && !OracleABI) {
       function.setMetadata("ebpfos.source.write.fields",MDNode::get(context,authority));
       function.setMetadata("ebpfos.source.write.ranges",MDNode::get(context,ranges));
+      function.setMetadata("ebpfos.source.write.globals",MDNode::get(context,globals));
     }
     if (!AuditOnly) explicitAggregateReturn(function);
   }
