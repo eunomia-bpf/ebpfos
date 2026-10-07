@@ -170,7 +170,7 @@ verifier cannot see from a single function:
 `page_address` is what concretely depends on this. With HIGHMEM off there is no
 `WANT_PAGE_VIRTUAL` and no `HASHED_PAGE_VIRTUAL`, so `page_address(page)` is
 `lowmem_page_address(page)` = `page_to_virt(page)` =
-`__va(PFN_PHYS(page_to_pfn(page)))` (`include/linux/mm.h:2985-3018`,
+`__va(PFN_PHYS(page_to_pfn(page)))` (`include/linux/mm.h:3010-3016`,
 `include/linux/mm.h:120`, `include/linux/pfn.h:12`). The reverse of the
 conversion is also used to obtain a page from a scattered virtual address:
 `vmalloc_to_page` walks the kernel page tables and `VIRTUAL_BUG_ON`s
@@ -236,7 +236,7 @@ with no load-time evidence.
   `__vmalloc_node_range_noprof`. `include/linux/page_ref.h:0`: 35 roots (the
   `page_ref_inc`/`atomic` inc/dec family).
 * Inlined compound recovery, `include/linux/page-flags.h:231`
-  (`_compound_head`): 23 roots (`__get_user_pages`, `__do_fault`,
+  (inside `_compound_head`, `:224-252`): 23 roots (`__get_user_pages`, `__do_fault`,
   `change_protection`, `__zap_vma_range`, `copy_page_range`,
   `folio_add_file_rmap_ptes`, `folio_add_new_anon_rmap`,
   `folio_remove_rmap_ptes`); `:718` (tagged folio test): 10 roots.
