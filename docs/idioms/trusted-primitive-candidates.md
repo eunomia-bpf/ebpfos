@@ -929,6 +929,13 @@ they need a distinct primitive.
 | Allocation escape | fresh allocation stored only into an unresolved field | typed allocation entry travels with the stored field | 102 sites in 28 roots |
 | Interior pointer traversal | projections through `list_head`, `vm_area_struct`, folio/zone encodings | `container_of`/linkage recovery; read-side window if RCU-published | 1,168 sites in 176 roots |
 
+The contracts above are design; the last three sections state their measured
+state: `## Admitted closure pilots as evidence` (which classes an admitted
+closure actually exercises), `## Near-admission roots and their blocking
+primitive` (which root each contract would unblock next), and the recorded
+first-failure table at the end of that section (the raw stage each contract
+must clear).
+
 ### Census class to entry map
 
 Every census class of the cohort appears exactly once; the "Section" column
