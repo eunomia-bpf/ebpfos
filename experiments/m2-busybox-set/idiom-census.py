@@ -57,7 +57,7 @@ def crosscheck(record, outcome):
             'reason': 'structural family association, not a causal proof'}
 
 
-def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None, controls=(), diagnostics=()):
+def report(census, manifest, names, outcomes, prior, raw, closure_results=(), access=None, controls=(), diagnostics=(), compilation_attempts=()):
     from closure_analysis import analyze, conditional_greedy
     by_name = {r['function']: r for r in census['functions']}
     old = {r['function']: r for r in outcomes}
@@ -87,6 +87,8 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
                'configured_first_structural_barrier': measured['configured_first_structural_barrier'],
                'rejected_fixture_contexts': len(controls),
                'fixture_first_stages': dict(Counter(r['first_failure_stage'] for r in controls)),
+               'closure_compilation_attempts': len(compilation_attempts),
+               'compiler_substages': dict(Counter(r['compiler_substage'] for r in compilation_attempts)),
                'uncredited_diagnostic_closures':len(diagnostics),
                'traced_conditional_coverage': traced_coverage,
                'conditional_coverage': coverage}
@@ -132,6 +134,12 @@ def report(census, manifest, names, outcomes, prior, raw, closure_results=(), ac
            '| --- | ---: | --- | --- |',
            *[f"| `{r['function']}` | {r['paired_cases']} / {r['differences']} | {r['reason']} | `{r['source_evidence']}` |" for r in diagnostics], '',
            *(['Diagnostic rows with the same shared_case_group use the same paired inputs and must not be summed as separate cases. The two wait/swait constructor rows share one 1,024-case fixture selection. Previous tree diagnostics remain in the ledger history.', ''] if any(r.get('shared_case_group') for r in diagnostics) else [])] if diagnostics else []),
+        *(['## Source-selection compiler failures', '',
+           'These composed attempts stop before BPF code generation, stock admission and KVM execution. Count selections, not each selected root or unsupported instruction as an independent failure. They supply no admissions or paired cases and do not enter the fixture load-control count. [Records](closure-compilation-attempts.json) retain source projection checks, command return codes and diagnostic clusters.', '',
+           '| Selected source group | First stage / diagnosis | Remaining compiler obligations | Evidence |',
+           '| --- | --- | --- | --- |',
+           *[f"| {', '.join('`'+n+'`' for n in r['functions'])} | {r['first_failure_stage']}/{r['compiler_substage']}/{r['diagnosis']} | {', '.join(k+': '+str(v) for k,v in r['unsupported_site_clusters'].items())}; machine dependencies: {', '.join(r['native_machine_dependencies'])}; complete machine closure unresolved | `{r['source_evidence']}` |" for r in compilation_attempts], '',
+           'A selected C-level IR graph is not a complete closure when calls remain inside assembly. The RCU attempt exposes two scheduler-thunk relocations; resolving that thunk and its scheduler callees remains required. No unsupported instruction is discarded based on an expected fixture counter, and no native RCU wrapper supplies closure credit.', ''] if compilation_attempts else []),
         '## Rejected fixture contexts', '',
         'These are current-pin source tests on the separately identified stock-verifier execution image. Count contexts, not additional rejected kernel functions: a different context of the same root may pass. These records neither reduce a confirmed private-context admission nor establish a generally handled idiom. Exact diagnoses and image identities are in [closure-controls.json](closure-controls.json).', '',
         '| Root | First stage / diagnosis | Checked context / raw failure | Evidence |',
@@ -302,7 +310,15 @@ def main():
             raise SystemExit('diagnostic source uses another cohort')
         diagnostics=supplied['results']
         (raw/'closure-diagnostics.json').write_text(json.dumps(supplied,indent=2)+'\n')
-    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access, controls, diagnostics)
+    compilation_attempts=[]
+    compilation_file=Path(__file__).with_name('closure-compilation-attempts.json')
+    if compilation_file.exists():
+        supplied=json.loads(compilation_file.read_text())
+        if supplied['canonical_cohort']!=manifest['cohort']:
+            raise SystemExit('compiler attempt source uses another cohort')
+        compilation_attempts=supplied['results']
+        (raw/'closure-compilation-attempts.json').write_text(json.dumps(supplied,indent=2)+'\n')
+    summary, markdown = report(census, manifest, names, outcomes, prior, raw, closure_results, access, controls, diagnostics, compilation_attempts)
     (raw / 'IDIOMS.md').write_text(markdown)
     if args.publish:
         Path(__file__).with_name('IDIOMS.md').write_text(markdown)

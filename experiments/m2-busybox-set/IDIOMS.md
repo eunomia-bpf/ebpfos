@@ -4,7 +4,7 @@
 
 Configuration and original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`, [persistent inputs](canonical.json). The image has 21,462 unique function names, 20,965 linked-IR definitions, and 497 image function names with no IR body. Defined ELF STT_FUNC symbols are the headline denominator; labels/data are excluded, duplicate local symbols remain separate. IR-only helper bodies are still closure dependencies. All 1012 BusyBox-traced roots have IR measurements.
 
-Raw: `results/m2-bitmap-arrays-round-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
+Raw: `results/m2-rcu-stage-review-20261007.tar.gz`: per-root closure members, external/indirect barriers, dependency layers, leaf ranking and recorded verifier diagnostics. Original idioms/graph/ELF census input: `results/m2-closure-census-20261006.tar.gz`. [Retired results](../../docs/history/m2-busybox-native-route-measurements.md) contain the previous running and D_L-era measurements.
 
 The [subsystem milestone census](MILESTONE.md) measures entry closures and callback envelopes; the [partition diagnostic](PARTITION.md) measures source grouping and observed call locality. The supplementary [known-target census](CALL-TARGETS.md) expands candidate dependencies through complete PHI/select alternatives and immutable initializer loads. The [MC assembly census](ASSEMBLY-CALLS.md) records named calls/branches hidden from the IR graph, without removing any assembly obligation. These supplements do not change this report's original conservative graph or infer admission from known symbols. None supplies new admission evidence. The [switching protocol](../../docs/idioms/component-switching.md) is a design with open proof/runtime obligations, not a generally handled idiom.
 
@@ -128,6 +128,16 @@ These results remain visible without entering the admitted-function set or condi
 | `kset_init` | 1024 / 0 | measured source root absent from verified program | `results/v-kset-init-2d3e88d-20261007.tar.gz` |
 
 Diagnostic rows with the same shared_case_group use the same paired inputs and must not be summed as separate cases. The two wait/swait constructor rows share one 1,024-case fixture selection. Previous tree diagnostics remain in the ledger history.
+
+## Source-selection compiler failures
+
+These composed attempts stop before BPF code generation, stock admission and KVM execution. Count selections, not each selected root or unsupported instruction as an independent failure. They supply no admissions or paired cases and do not enter the fixture load-control count. [Records](closure-compilation-attempts.json) retain source projection checks, command return codes and diagnostic clusters.
+
+| Selected source group | First stage / diagnosis | Remaining compiler obligations | Evidence |
+| --- | --- | --- | --- |
+| `bpf_rcu_read_lock`, `get_task_cred`, `bpf_rcu_read_unlock` | compile/mc_lowering/unsupported_inline_assembly | current_cpu_storage: 4, trap: 1, atomic_cmpxchg: 1, scheduler_assembly_call: 2; machine dependencies: preempt_schedule_thunk; complete machine closure unresolved | `results/v-rcu-read-side-closure-20261007.tar.gz` |
+
+A selected C-level IR graph is not a complete closure when calls remain inside assembly. The RCU attempt exposes two scheduler-thunk relocations; resolving that thunk and its scheduler callees remains required. No unsupported instruction is discarded based on an expected fixture counter, and no native RCU wrapper supplies closure credit.
 
 ## Rejected fixture contexts
 
