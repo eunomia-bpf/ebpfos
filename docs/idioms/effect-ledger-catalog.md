@@ -413,10 +413,34 @@ call site. All four families are *within-call* effects: a component switch can
 omit them only if it can prove the owning VMA/inode is not observed between the
 erase and the re-insert.
 
+## 12. Registration without an inverse call site
+
+Five families whose register half is visible to the census but whose inverse is
+either inlined into the teardown path or only reachable from a root outside the
+cohort. They are the cases where the ledger cannot be keyed on an inverse call
+site at all and must name the object field.
+
+| register | cohort roots / sites | closure roots / sites | inverse | inverse cohort roots / sites | inverse closure roots / sites | storage (BTF offset) | inverse in closure | pairable from cohort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `exclusive_event_init` (reserves a pmu slot) | 0 / 0 | 1 / 1 (`perf_event_alloc`) | `exclusive_event_destroy` | 0 / 0 | 0 / 0 — **inlined** into `__free_event` (`kernel/events/core.c:5756`) and `__pmu_detach_event` (`:12933`) | `perf_event.attach_state` (172, bits `PERF_ATTACH_TASK` 0x4 / `PERF_ATTACH_EXCLUSIVE` 0x80) guarding `pmu.exclusive_cnt` (112) | in closure (body exists, no call site) | no — `perf_event_release_kernel` (2 / 2 cohort: `do_exit`, `flush_thread`) is the release path, but it calls no destroy symbol |
+| `bpf_ksym_add` (via `bpf_prog_kallsyms_add`) | 0 / 0 | 0 / 0 | `bpf_ksym_del` | 0 / 0 | 1 / 2 | `bpf_prog_aux.ksym` (368), `bpf_ksym.lnode` (528) / `.tnode` (544) | in closure | no cohort roots either way; the only closure register root is `__bpf_prog_put_noref` via `bpf_prog_kallsyms_del_all` (`kernel/bpf/core.c:544/547`) |
+| `ns_tree_node_add` (via `__ns_tree_add_raw`) | 0 / 0 | 1 / 3 (`copy_mnt_ns`) | `__ns_tree_remove` | 0 / 0 | 1 / 1 (`free_mnt_ns`) | `ns_common.ns_tree_node` / `.ns_unified_node` / `.ns_owner_node` (`include/linux/nstree.h`; `ns_common` union at 96) | in closure | no cohort roots; register and erase are a copy/teardown pair, not a same-caller pair |
+| `plist_add` | 0 / 0 | 1 / 1 (`__futex_pivot_hash`) | `plist_del` | 0 / 0 | 1 / 1 (`__futex_pivot_hash`, `kernel/futex/core.c:215/227`) | `futex_q.list` plist_node (0) on `futex_hash_bucket.chain` (8) | in closure | **yes within `__futex_pivot_hash`** (closure only), which rehashes every waiter: delete from the old bucket, insert into the new |
+| `delayed_uprobe_add` | 0 / 0 | 0 / 0 — **inlined** into `update_ref_ctr` (`kernel/events/uprobes.c:375`) | `delayed_uprobe_remove` -> `delayed_uprobe_delete` | 1 / 1 (`uprobe_clear_state`) | 2 / 2 (`update_ref_ctr`, `uprobe_clear_state`) | global `delayed_uprobe_list` (`kernel/events/uprobes.c:98`), node `delayed_uprobe.list` (0) | in closure | no — `uprobe_mmap` (2 / 4 cohort: `__mmap_complete`, `vma_complete`) only maps; the remove calls are the in-closure `update_ref_ctr` and the cohort `uprobe_clear_state` |
+
+`exclusive_event_destroy` is the sharpest case: it has a real body in the closure
+and is called twice, but because it is `static` and inlined there is no call
+symbol, so a ledger keyed on callees sees `exclusive_event_init` 1 / 1 closure
+with *no* inverse and the accounting pair `pmu.exclusive_cnt` / `attach_state`
+looks one-sided. The same shape recurs throughout the cohort: the register half
+of an inline-heavy pair can outlive its inverse in the symbol table even when the
+source pairs them exactly one-to-one (`kernel/events/core.c:13487` init,
+`:5756`/`:12933` destroy).
+
 ## Not yet catalogued
 
 All families the census exposes as paired registrations in the BusyBox closure
-are covered above (sections 1-11). Not yet written into a table: the
+are covered above (sections 1-12). Not yet written into a table: the
 `simple_xattr` cache and `notifier_block` users that appear only as zero-site
 rows in section 9, and per-subsystem `*_register`/`*_unregister` pairs whose
 bodies are in the module IR but which no cohort root calls.
