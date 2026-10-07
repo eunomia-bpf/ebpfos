@@ -143,7 +143,7 @@ inline StoreInst *reachingTagStore(CallInst *call, unsigned parameter,
   return walkTagStore(call->getParent(), call->getIterator(), object, target, layout, path);
 }
 
-inline void appendTagDebugType(Function &function) {
+inline void appendTagDebugType(Function &function, bool withBase = false) {
   auto *old = function.getSubprogram();
   if (!old || !old->getType()) return;
   DIBuilder debug(*function.getParent());
@@ -151,6 +151,12 @@ inline void appendTagDebugType(Function &function) {
   for (Metadata *type : old->getType()->getTypeArray()) types.push_back(type);
   auto *tagType = debug.createBasicType("tag_bits", 64, dwarf::DW_ATE_unsigned);
   types.push_back(tagType);
+  DIType *baseType = nullptr;
+  if (withBase) {
+    auto *byte = debug.createBasicType("unsigned char", 8, dwarf::DW_ATE_unsigned_char);
+    baseType = debug.createPointerType(byte, 64);
+    types.push_back(baseType);
+  }
   auto *scope = MDNode::replaceWithDistinct(old->clone());
   scope->replaceType(debug.createSubroutineType(debug.getOrCreateTypeArray(types)));
   DebugLinkageScopes remap(old, scope);
@@ -173,8 +179,8 @@ inline void appendTagDebugType(Function &function) {
     }
   }
   function.setSubprogram(scope);
-  auto *argument = function.getArg(function.arg_size() - 1);
-  auto *variable = debug.createParameterVariable(scope, "tag_bits", function.arg_size(),
+  auto *argument = function.getArg(function.arg_size() - 1 - unsigned(withBase));
+  auto *variable = debug.createParameterVariable(scope, "tag_bits", argument->getArgNo() + 1,
       scope->getFile(), scope->getLine(), tagType, true);
   // Finalized subprograms do not acquire DIBuilder's new retained variable
   // automatically. BTF needs its parameter name as well as the real type.
@@ -183,6 +189,16 @@ inline void appendTagDebugType(Function &function) {
   debug.insertDbgValueIntrinsic(argument, variable, debug.createExpression(),
       DILocation::get(function.getContext(), scope->getLine(), 0, scope),
       &*function.getEntryBlock().getFirstInsertionPt());
+  if (withBase) {
+    auto *base = function.getArg(function.arg_size() - 1);
+    auto *description = debug.createParameterVariable(scope, "byte_base", base->getArgNo() + 1,
+        scope->getFile(), scope->getLine(), baseType, true);
+    retained.push_back(description);
+    scope->replaceRetainedNodes(debug.getOrCreateArray(retained));
+    debug.insertDbgValueIntrinsic(base, description, debug.createExpression(),
+        DILocation::get(function.getContext(), scope->getLine(), 0, scope),
+        &*function.getEntryBlock().getFirstInsertionPt());
+  }
   debug.finalize();
 }
 
@@ -217,18 +233,52 @@ inline unsigned transferPrivateTagFacts(Module &module) {
       if (slot->isVolatile() || slot->isAtomic() ||
           layout.isNonIntegralPointerType(slot->getType()) ||
           layout.getPointerTypeSizeInBits(slot->getType()) != 64 ||
-          (load && (load != slot || mask != bits->getValue()))) {
+          (load && load != slot)) {
         unsupported = true; break;
       }
-      load = slot; mask = bits->getValue(); tests.push_back(op);
+      // Proper low-bit masks are nested. Carry the largest projection, then
+      // retain each source discriminator's exact mask in the callee.
+      load = slot; mask |= bits->getValue(); tests.push_back(op);
     }
     if (unsupported || !load) continue;
+    SmallVector<SelectInst *, 4> decoders;
+    for (Instruction &instruction : instructions(function)) {
+      auto *choice = dyn_cast<SelectInst>(&instruction);
+      auto *condition = choice ? dyn_cast<ICmpInst>(choice->getCondition()) : nullptr;
+      auto *decoded = choice ? dyn_cast<IntToPtrInst>(choice->getTrueValue()) : nullptr;
+      if (!condition || condition->getPredicate() != ICmpInst::ICMP_EQ || !decoded ||
+          !isa<ConstantPointerNull>(choice->getFalseValue()) ||
+          decoded->getAddressSpace() != 0) continue;
+      auto *projection = dyn_cast<BinaryOperator>(condition->getOperand(0));
+      auto *tag = dyn_cast<ConstantInt>(condition->getOperand(1));
+      if (!projection || !tag) {
+        projection = dyn_cast<BinaryOperator>(condition->getOperand(1));
+        tag = dyn_cast<ConstantInt>(condition->getOperand(0));
+      }
+      if (!projection || !llvm::is_contained(tests, projection) ||
+          !tag || tag->getBitWidth() != 64 || tag->getValue().ugt(mask)) continue;
+      auto *projectionMask = dyn_cast<ConstantInt>(projection->getOperand(1));
+      if (!projectionMask) projectionMask = dyn_cast<ConstantInt>(projection->getOperand(0));
+      if (!projectionMask || projectionMask->getValue() != mask) continue;
+      auto *sum = dyn_cast<BinaryOperator>(decoded->getOperand(0));
+      if (!sum || sum->getOpcode() != Instruction::Add) continue;
+      auto *word = dyn_cast<PtrToIntInst>(sum->getOperand(0));
+      auto *delta = dyn_cast<ConstantInt>(sum->getOperand(1));
+      if (!word || !delta) {
+        word = dyn_cast<PtrToIntInst>(sum->getOperand(1));
+        delta = dyn_cast<ConstantInt>(sum->getOperand(0));
+      }
+      if (!word || word->getPointerOperand() != load || !delta ||
+          delta->getBitWidth() != 64 || delta->getValue() != -tag->getValue()) continue;
+      decoders.push_back(choice);
+    }
     int64_t fieldOffset = 0;
     auto *parameter = dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
         load->getPointerOperand(), fieldOffset, layout));
     if (!parameter || parameter->getParent() != function) continue;
     SmallVector<CallInst *, 8> calls;
     SmallVector<std::shared_ptr<TagExpression>, 8> facts;
+    SmallVector<Value *, 8> bases;
     for (User *user : function->users()) {
       auto *call = dyn_cast<CallInst>(user);
       if (!call || call->getCalledFunction() != function || call->isMustTailCall() ||
@@ -240,10 +290,34 @@ inline unsigned transferPrivateTagFacts(Module &module) {
       auto fact = tagExpression(store->getValueOperand(), mask, layout, path);
       if (!fact) { unsupported = true; break; }
       calls.push_back(call); facts.push_back(fact);
+      // A low-bit projection alone cannot recover an arbitrary pointee.
+      // Only p+t with an actual aligned global/stack base and a complete
+      // offset confined to this mask can select p when the source tag == t.
+      Value *base = nullptr;
+      if (!decoders.empty())
+        if (auto *gep = dyn_cast<GEPOperator>(store->getValueOperand())) {
+          Value *candidate = gep->getPointerOperand();
+          MapVector<Value *, APInt> offsets;
+          APInt constant(64, 0);
+          if ((isa<GlobalVariable>(candidate) || isa<AllocaInst>(candidate)) &&
+              gep->getPointerAddressSpace() == 0 &&
+              layout.getIndexTypeSizeInBits(gep->getType()) == 64 &&
+              mask.ult(APInt(64, getKnownAlignment(candidate, layout, call).value())) &&
+              gep->collectOffset(layout, 64, offsets, constant) && constant.isZero() &&
+              offsets.size() == 1 && offsets.front().second.isOne() &&
+              offsets.front().first->getType()->isIntegerTy(64)) {
+            KnownBits known = computeKnownBits(offsets.front().first, layout, 0, nullptr, call);
+            if ((known.Zero | mask).isAllOnes()) base = candidate;
+          }
+        }
+      bases.push_back(base);
     }
     if (unsupported || calls.empty()) continue;
+    bool withBase = !decoders.empty() && function->arg_size() <= 3 &&
+        llvm::all_of(bases, [](Value *base) { return base != nullptr; });
     SmallVector<Type *, 8> arguments(function->getFunctionType()->params());
     arguments.push_back(Type::getInt64Ty(module.getContext()));
+    if (withBase) arguments.push_back(PointerType::getUnqual(module.getContext()));
     auto *replacement = Function::Create(FunctionType::get(function->getReturnType(), arguments, false),
         function->getLinkage(), "", module);
     replacement->copyAttributesFrom(function);
@@ -253,18 +327,32 @@ inline unsigned transferPrivateTagFacts(Module &module) {
       copy->setName(argument.getName()); mapping[&argument] = copy;
     }
     replacement->getArg(function->arg_size())->setName("tag_bits");
+    if (withBase) replacement->getArg(function->arg_size() + 1)->setName("byte_base");
     SmallVector<ReturnInst *, 8> returns;
     CloneFunctionInto(replacement, function, mapping, CloneFunctionChangeType::LocalChangesOnly, returns);
-    appendTagDebugType(*replacement);
+    appendTagDebugType(*replacement, withBase);
+    if (withBase) {
+      for (SelectInst *decoder : decoders)
+        cast<SelectInst>(mapping[decoder])->setTrueValue(replacement->getArg(function->arg_size() + 1));
+      errs() << "private_tag_base " << function->getName() << " decoders=" << decoders.size()
+             << " callers=" << calls.size() << '\n';
+    }
     for (BinaryOperator *test : tests) {
       auto *copy = cast<Instruction>(mapping[test]);
-      copy->replaceAllUsesWith(replacement->getArg(function->arg_size()));
+      auto *bits = dyn_cast<ConstantInt>(test->getOperand(1));
+      if (!bits) bits = cast<ConstantInt>(test->getOperand(0));
+      IRBuilder<> builder(copy);
+      builder.SetCurrentDebugLocation(copy->getDebugLoc());
+      Value *projection = replacement->getArg(function->arg_size());
+      if (bits->getValue() != mask) projection = builder.CreateAnd(projection, bits);
+      copy->replaceAllUsesWith(projection);
       copy->eraseFromParent();
     }
     for (unsigned index = 0; index < calls.size(); ++index) {
       CallInst *call = calls[index];
       Value *tag = emitTagExpression(facts[index], call);
       SmallVector<Value *, 8> values(call->args()); values.push_back(tag);
+      if (withBase) values.push_back(bases[index]);
       IRBuilder<> builder(call); builder.SetCurrentDebugLocation(call->getDebugLoc());
       auto *updated = builder.CreateCall(replacement, values);
       updated->setCallingConv(call->getCallingConv());

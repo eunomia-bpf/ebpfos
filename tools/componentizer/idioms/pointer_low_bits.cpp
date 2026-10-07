@@ -11,6 +11,7 @@
 #include "llvm/Transforms/Utils/Local.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "private_tag_facts.h"
+#include "private_argument_equalities.h"
 using namespace llvm;
 
 struct PointerLowBits : PassInfoMixin<PointerLowBits> {
@@ -217,6 +218,12 @@ struct PrivateTagFacts : PassInfoMixin<PrivateTagFacts> {
                                                 : PreservedAnalyses::all();
   }
 };
+struct PrivateArgumentEqualities : PassInfoMixin<PrivateArgumentEqualities> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    return ebpfos::recoverPrivateArgumentEqualities(module) ? PreservedAnalyses::none()
+                                                          : PreservedAnalyses::all();
+  }
+};
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "pointer-low-bits", LLVM_VERSION_STRING,
     [](PassBuilder &builder) {
@@ -224,6 +231,9 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
           ModulePassManager &manager, ArrayRef<PassBuilder::PipelineElement>) {
         if (name == "ebpfos-private-tag-facts") {
           manager.addPass(PrivateTagFacts()); return true;
+        }
+        if (name == "ebpfos-private-argument-equalities") {
+          manager.addPass(PrivateArgumentEqualities()); return true;
         }
         if (name != "ebpfos-pointer-low-bits") return false;
         manager.addPass(PointerLowBits()); return true;

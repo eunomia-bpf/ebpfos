@@ -129,8 +129,8 @@ post-states, zero differences**. This uses a real 96-byte private source tail
 and 64-byte persistent output; the 64-byte source control rejects. The
 validator `rb_validate_buffer` remains rejected at cursor alignment. This
 proves neither general record validation nor Linux linked-list traversal.
-Across V's type pilots there are **15 distinct configured-image source functions,
-eight BusyBox-traced functions and 27,456 paired cases**. M2 joined the tagged pair
+Across V's type pilots there are **16 distinct configured-image source functions,
+eight BusyBox-traced functions and 29,504 paired cases**. M2 joined the tagged pair
 after replaying the archived C++ extractor against pinned IR and raw BTF; the
 new record closure uses pinned raw BTF directly and its source/body/execution
 join succeeds. The changed ELF is not re-pinned. These scoped closures do not
@@ -158,6 +158,18 @@ canonical admission retains all six bodies, and the source/body/execution
 join succeeds. This proves whole private VMA/ops inputs, source flag-union
 views and actual compiled callback-presence tests. Files have NULL mappings;
 inode writeback, indirect fault invocation, concurrency and public contracts
-remain open. V now has **15 distinct configured-image source functions,
+remain open. At that step V had **15 distinct configured-image source functions,
 eight BusyBox-traced functions and 27,456 paired cases**. Per-CPU, RCU and
 user copies still have no completed closure pilots; the tree failures persist.
+
+The [head-page mapping closure](../../experiments/v-verifier/TYPE-CLOSURE-PAGE-ADDRESS.md)
+adds the complete `page_address_in_vma` source body: **one new admitted/running
+function, 2,048 paired returns and forty-word states, zero differences**,
+including 36 successful address results. Actual private callers establish
+the head-page equality and a complete bounded tagged producer; the compiler
+retains its real decoded base under the source tag condition. Exact-object
+canonical admission and source/BTF/body/execution joining succeed. Files are
+absent; tail pages, independent public decoding, RCU/refcount protocols and
+concurrent MM lifetime remain open. V totals **16 configured-image source
+functions, eight BusyBox-traced functions and 29,504 paired cases**. This adds
+zero traced coverage and does not resolve the earlier tree failures.

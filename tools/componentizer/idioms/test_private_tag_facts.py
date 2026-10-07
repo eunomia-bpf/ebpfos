@@ -37,7 +37,11 @@ def main():
         "-passes=ebpfos-private-tag-facts,verify", fixture, "-o", output])
     assert (run / "private-unit-transfer.log").read_text().splitlines() == [
         "private_tag_facts read_tag field_offset=8 mask=3 callers=3",
-        "PRIVATE_TAG_FACTS functions=1"]
+        "private_tag_facts read_many field_offset=8 mask=7 callers=1",
+        "private_tag_base decode_low decoders=1 callers=1",
+        "private_tag_facts decode_low field_offset=8 mask=3 callers=1",
+        "private_tag_facts decode_high field_offset=8 mask=3 callers=1",
+        "PRIVATE_TAG_FACTS functions=4"]
     command("private-unit-idempotence", ["opt-18", "-load-pass-plugin", build / "pointer_low_bits.so",
         "-passes=ebpfos-private-tag-facts,verify", output, "-o", build / "private-tag-again.bc"])
     assert (run / "private-unit-idempotence.log").read_text().strip() == "PRIVATE_TAG_FACTS functions=0"
@@ -49,9 +53,10 @@ def main():
     original = (run / "private-unit-run-original.log").read_text().splitlines()
     candidate = (run / "private-unit-run-candidate.log").read_text().splitlines()
     assert original == candidate and len(original) == 254
-    summary = {"private_readers_transformed": 1, "supported_callers": 3,
-        "cases": 254, "scalar_results": 762, "differences": 0,
-        "unsupported_reader_controls": 12, "idempotent": True,
+    summary = {"private_readers_transformed": 4, "supported_callers": 6,
+        "cases": 254, "scalar_results": 1524, "differences": 0,
+        "unsupported_reader_controls": 13, "idempotent": True,
+        "decoded_base_readers": 1, "high_offset_base_recovery_excluded": True,
         "execution_claim": "Host compiler diagnostics; not a KVM closure proof."}
     (run / "private-unit-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary))

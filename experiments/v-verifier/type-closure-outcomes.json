@@ -425,6 +425,69 @@
       "source_callbacks_invoked": false,
       "callback_identity_export": "fixture_fault",
       "positive_cases_per_tested_root": 256
+    },
+    {
+      "compiled_source_functions": [
+        "page_address_in_vma"
+      ],
+      "admitted_source_functions": [
+        "page_address_in_vma"
+      ],
+      "external_native_dependencies": [],
+      "unresolved_indirect_calls": 0,
+      "entry": "page_address_driver",
+      "verified_program_functions": [
+        "__ebpfos_pointer_offset_index",
+        "page_address_driver",
+        "page_address_in_vma",
+        "page_fixture"
+      ],
+      "inlined_source_functions": [],
+      "scope": "Closed private head-page caller; full source folio/VMA layouts, actual test-owned anonymous root identities, all four tags, source address errors/ranges. File-backed success, tail-page arguments, concurrency, RCU/refcount protocols and independent public decoding remain unproved.",
+      "paired_cases": 2048,
+      "tested_source_functions": [
+        "page_address_in_vma"
+      ],
+      "differences": 0,
+      "paired_cases_per_function_index": {
+        "0": 2048
+      },
+      "state_rows": 2048,
+      "state_words_per_row": 40,
+      "state_differences": 0,
+      "source_evidence": "results/v-page-address-base-2d3e88d-20261007.tar.gz",
+      "canonical_admission_evidence": "results/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz",
+      "execution_verifier": {
+        "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
+        "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
+        "note": "Release identifies the retained image; its config and compiler header are archived. This is not the current checkout verifier source."
+      },
+      "running_source_functions": [
+        "page_address_in_vma"
+      ],
+      "report": "experiments/v-verifier/TYPE-CLOSURE-PAGE-ADDRESS.md",
+      "native_oracle": "Original Linux x86 source closure with the same logical fixtures, run in a separate four-vCPU KVM guest.",
+      "vcpus": 4,
+      "configured_image_members": true,
+      "busybox_traced_members": false,
+      "busybox_traced_functions": [],
+      "busybox_traced_admission_gain": 0,
+      "classes_a_b_c": [
+        0,
+        0,
+        0
+      ],
+      "caller_context_restrictions": "Closed private head-page caller; full source folio/VMA layouts, actual test-owned anonymous root identities, all four tags, source address errors/ranges. File-backed success, tail-page arguments, concurrency, RCU/refcount protocols and independent public decoding remain unproved.",
+      "positive_address_results": 36,
+      "error_address_results": 2012,
+      "source_original_parameters": 3,
+      "physical_private_parameters": 4,
+      "private_parameter_names": [
+        "folio",
+        "vma",
+        "tag_bits",
+        "byte_base"
+      ]
     }
   ],
   "pending_identity_joins": [],

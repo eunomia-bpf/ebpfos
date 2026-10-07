@@ -68,7 +68,7 @@ def main():
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--build", type=Path, default=ROOT / ".build/v-type-closures")
     parser.add_argument("--guest-memory", default="3072")
-    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify"), default="lists")
+    parser.add_argument("--fixture", choices=("lists", "flags", "containers", "bitfields", "events", "tagged", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address"), default="lists")
     parser.add_argument("--source-global", action="append", default=[],
                         help="Retain a source storage definition in LLVM extraction")
     parser.add_argument("--btf", type=Path,
@@ -79,6 +79,8 @@ def main():
                         help="Pilot the C++ alignment/offset tag recovery pass")
     parser.add_argument("--private-tag-facts", action="store_true",
                         help="Pilot scalar tag facts across proven private read-only calls")
+    parser.add_argument("--private-argument-equalities", action="store_true",
+                        help="Retain exact SSA pointer equality established by every private caller")
     parser.add_argument("--memory-loops", action="store_true",
                         help="Expand dynamic nonvolatile memcpy with LLVM's scalar loop utility")
     parser.add_argument("--image", type=Path,
@@ -118,6 +120,9 @@ def main():
     elif args.fixture == "vma-notify":
         roots = ["vma_wants_writenotify", "vma_needs_dirty_tracking"]
         driver, entry, cases = "vma_notify_driver.c", "vma_notify_driver", [2048, 2048]
+    elif args.fixture == "page-address":
+        roots = ["page_address_in_vma"]
+        driver, entry, cases = "page_address_driver.c", "page_address_driver", [2048, 0]
     else:
         roots = ["folio_anon_vma", "folio_mapping"]
         driver, entry, cases = "tagged_closure_driver.c", "tagged_closure_driver", [32, 32]
@@ -129,6 +134,8 @@ def main():
         types = ["ring_buffer_event"]
     elif args.fixture == "tagged":
         types = ["folio", "anon_vma", "address_space"]
+    elif args.fixture == "page-address":
+        types = ["folio", "anon_vma", "vm_area_struct"]
     elif args.fixture == "record-validation":
         types = ["buffer_data_page", "ring_buffer_event"]
     elif args.fixture == "record-iterator":
@@ -191,28 +198,35 @@ def main():
         HERE / driver, "-o", build / "driver.bc"])
     command("link-driver", ["llvm-link-18", build / "closure-bpf.bc",
         build / "driver.bc", "-o", build / "linked.bc"])
+    if args.pointer_low_bits or args.private_tag_facts or args.private_argument_equalities:
+        command("build-pointer-low-bits", ["clang++-18", "-O2", "-shared", "-fPIC",
+            *llvm_flags("--cxxflags"), "-std=c++17",
+            ROOT / "tools/componentizer/idioms/pointer_low_bits.cpp",
+            *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "analysis", "transformutils"),
+            "-Wl,-z,defs", "-o", build / "pointer_low_bits.so"])
+    if args.private_argument_equalities:
+        command("recover-private-argument-equalities", ["opt-18", "-load-pass-plugin",
+            build / "pointer_low_bits.so",
+            "-passes=internalize,ebpfos-private-argument-equalities,verify",
+            "-internalize-public-api-list=" + entry + ",closure_license",
+            build / "linked.bc", "-o", build / "equal-arguments.bc"])
+        shutil.copy2(build / "equal-arguments.bc", build / "linked.bc")
     command("optimize", ["opt-18", "-passes=internalize,globaldce,default<O2>,verify",
         "-internalize-public-api-list=" + entry + ",closure_license",
         build / "linked.bc", "-o", build / "optimized.bc"])
     command("describe-final-abi", ["opt-18", "-load-pass-plugin", build / "abi_debug.so",
         "-passes=ebpfos-abi-debug,verify", build / "optimized.bc",
         "-o", build / "final.bc"])
-    if args.pointer_low_bits or args.private_tag_facts:
-        command("build-pointer-low-bits", ["clang++-18", "-O2", "-shared", "-fPIC",
-            *llvm_flags("--cxxflags"), "-std=c++17",
-            ROOT / "tools/componentizer/idioms/pointer_low_bits.cpp",
-            *llvm_flags("--ldflags", "--system-libs", "--libs", "core", "passes", "analysis", "transformutils"),
-            "-Wl,-z,defs", "-o", build / "pointer_low_bits.so"])
-    if args.pointer_low_bits:
-        shutil.copy2(build / "final.bc", build / "before-pointer-low-bits.bc")
-        command("recover-pointer-low-bits", ["opt-18", "-load-pass-plugin",
-            build / "pointer_low_bits.so", "-passes=ebpfos-pointer-low-bits,dce,verify",
-            build / "before-pointer-low-bits.bc", "-o", build / "final.bc"])
     if args.private_tag_facts:
         shutil.copy2(build / "final.bc", build / "before-private-tag-facts.bc")
         command("transfer-private-tag-facts", ["opt-18", "-load-pass-plugin",
             build / "pointer_low_bits.so", "-passes=ebpfos-private-tag-facts,dce,verify",
             build / "before-private-tag-facts.bc", "-o", build / "final.bc"])
+    if args.pointer_low_bits:
+        shutil.copy2(build / "final.bc", build / "before-pointer-low-bits.bc")
+        command("recover-pointer-low-bits", ["opt-18", "-load-pass-plugin",
+            build / "pointer_low_bits.so", "-passes=ebpfos-pointer-low-bits,dce,verify",
+            build / "before-pointer-low-bits.bc", "-o", build / "final.bc"])
     if args.memory_loops:
         command("build-memory-loops", ["clang++-18", "-O2", "-shared", "-fPIC",
             *llvm_flags("--cxxflags"), "-std=c++17",
@@ -251,15 +265,17 @@ def main():
     shutil.copy2(ROOT / "tools/componentizer/plan/mc_bit_update.h", run / "mc_bit_update.h")
     for name in ("abi_debug_pass.cpp", "debug_linkage.h"):
         shutil.copy2(ROOT / "tools/componentizer" / name, run / name)
-    if args.pointer_low_bits or args.private_tag_facts:
+    if args.pointer_low_bits or args.private_tag_facts or args.private_argument_equalities:
         for name in ("pointer_low_bits.so",):
             shutil.copy2(build / name, run / name)
-        for name in ("pointer_low_bits.cpp", "private_tag_facts.h"):
+        for name in ("pointer_low_bits.cpp", "private_tag_facts.h", "private_argument_equalities.h"):
             shutil.copy2(ROOT / "tools/componentizer/idioms" / name, run / name)
     if args.pointer_low_bits:
         shutil.copy2(build / "before-pointer-low-bits.bc", run / "before-pointer-low-bits.bc")
     if args.private_tag_facts:
         shutil.copy2(build / "before-private-tag-facts.bc", run / "before-private-tag-facts.bc")
+    if args.private_argument_equalities:
+        shutil.copy2(build / "equal-arguments.bc", run / "equal-arguments.bc")
     if args.memory_loops:
         for name in ("before-memory-loops.bc", "memory_loops.so"):
             shutil.copy2(build / name, run / name)
@@ -287,7 +303,7 @@ def main():
             shutil.copy2(build / "closure.o", fs / "closure.o")
         init = fs / "init"
         invocation = "/run" if mode == "native" else "/run " + entry + " " + " ".join(map(str, cases))
-        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify"):
+        if mode == "bpf" and args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address"):
             invocation += " --state"
         init.write_text("""#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
@@ -358,7 +374,7 @@ while true; do /bin/busybox sleep 60; done
     native = guest("native")
     bpf = guest("bpf")
     per_function, summary = compare_runs(native, bpf, roots, cases,
-                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify"),
+                                        args.fixture in ("containers", "record-validation", "record-iterator", "tree-first", "tree-next", "vma-notify", "page-address"),
                                         "unsigned32" if args.fixture in ("events", "tagged") else "boolean")
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

@@ -91,8 +91,9 @@ The compiler-native form for a locally established aligned producer is:
 read-only leaves when all of these obligations hold:
 
 - The exact loaded pointer field is a constant offset from a source argument;
-  all masks use the same proper low-bit mask and ordinary nonvolatile,
-  nonatomic load.
+  every projection uses a proper low-bit mask on the same ordinary
+  nonvolatile, nonatomic load. Nested masks share the largest projection,
+  with each smaller source mask applied to that scalar in the callee.
 - Every direct caller supplies an uncaptured stack object. Every predecessor
   path reaches the same definite pointer store without a possible intervening
   overlapping write. Alias uncertainty, divergent stores and cycles reject
@@ -127,7 +128,7 @@ configured-image leaves are outside the BusyBox trace. Compiler diagnostics
 add 254 host cases / 762 scalar results and twelve unsupported controls;
 they are separate from the real KVM proof.
 
-Both passes remain opt-in pilots. An alignment annotation on the containing
+These passes remain opt-in pilots. An alignment annotation on the containing
 folio cannot prove the pointee's alignment or lifetime. This proof covers
 private nonescaping storage and complete known callers. It does not cover
 shared tagged words, concurrent or atomic publication, reference acquisition,
@@ -158,3 +159,72 @@ open obligation. These are two failed closure pilots, not a tagged-pointer
 rollout or a universal decoder. The host encoding regression compares
 63 inputs / 882 scalar observations, with zero differences and eight
 unsupported controls; host equality is not a closure proof.
+
+## Multiple discriminators and known private argument equality
+
+If one source word is tested with masks `M1` and `M2`, both proper low-bit
+masks, their union `M` is the larger mask. Carry `(word & M)` only after
+the existing reaching-store and private-owner obligations succeed. Then
+`(word & M) & Mi == word & Mi` for every supported source test. Preserve
+the actual encoded field, all original branches, and the pointee capability.
+Different loaded words, volatile/atomic observations, alias uncertainty
+and differing source stores remain excluded. A largest scalar projection
+does not decode an arbitrary pointer or establish ownership.
+
+The opt-in `ebpfos-private-argument-equalities` pass preserves a second
+ordinary fact: all direct callers of a private function pass the exact same
+SSA pointer value in two parameter positions. Its reduced private ABI sends
+that value once, maps both logical source parameters to it, and preserves
+the source body. Source pointer differences can then simplify through normal
+LLVM optimization; no pointer arithmetic is masked or hidden from admission.
+Public/address-taken entries, conflicting callers, self-recursive calls, musttail,
+operand bundles, copied/special ABI slots, differing parameter attributes,
+noalias parameters and inconsistent debug prototypes are excluded. It requires
+no runtime check or L1 service. Copying attributes cannot turn distinct by-value
+objects into aliases; merging differing read/write promises would change what
+the optimizer may assume. Both remain separate formals.
+
+The LLVM parameter list, caller attributes and debug/BTF prototype are
+changed together. A surviving formal keeps its actual source type and new
+slot number; the removed source formal becomes a local debug alias. This
+prevents its stale argument number from colliding with a later tag parameter.
+The original named source function remains a direct BPF body. The relation
+holds only for those closed callers; it says nothing about another caller
+passing a different pointer or an interior page.
+
+## A decoded view from a complete bounded private producer
+
+For the narrower producer `word = address(p) + t`, with actual global or
+stack base `p`, proven alignment greater than `M`, and complete byte offset
+`0 <= t <= M`, the low-bit projection is exactly `t`. A source decoder
+`select(word & M == c, inttoptr(word - c), NULL)` therefore selects exactly
+`p` on its true alternative. The compiler can pass the actual base capability
+beside the scalar tag and use it in that alternative. It retains the source
+condition, NULL alternative, other field-word uses and all stored bytes.
+This is a proved pointer relation, not a cast from an unknown integer.
+
+The C++ pilot requires every closed caller to prove that complete bounded
+GEP producer, and uses the same largest source mask in the equality test.
+The private byte-base parameter has its real pointer prototype in BTF;
+it preserves the caller's stock capability and creates no new pointer kind.
+The source decoder has no new validation, offset clamp, lookup or trusted
+implementation. Apply this recovery before outlining tag offsets so that
+the actual complete producer expression is still available.
+
+Higher offsets are deliberately excluded: `(p + 16 + t) & M == t` does not
+make `(p + 16 + t) - t` equal `p`. The host control reads a different byte
+at that higher offset and compares the complete source result. Select/PHI
+producers, unknown bases, nonintegral pointers, unbounded offsets, missing
+alignment, and source conditions testing only a smaller mask cannot obtain
+the extra base parameter. Scalar-only tag recovery may still be valid there.
+This local representation supplies no shared publication, RCU/reference
+protection, reclamation or independent public decoding contract.
+
+The [head-page closure](../../experiments/v-verifier/TYPE-CLOSURE-PAGE-ADDRESS.md)
+retains the complete original `page_address_in_vma` body and admits/runs
+it in this producer context: **2,048 paired returns and forty-word states,
+zero differences**, including 36 successful address calculations. The exact
+object passes canonical stock admission and source/BTF/body/execution joining.
+Earlier mask and negative-offset rejection controls are retained. This adds
+one configured-image function outside the BusyBox trace. File-backed success,
+tail pages, independent public decoding and concurrent MM lifetime remain open.

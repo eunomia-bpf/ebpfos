@@ -80,3 +80,27 @@ and two GS-relative assembly sites respectively. Retaining those definitions
 makes IR dependency selection succeed; MC lowering still rejects. The initial
 function-only extraction discarded the definitions and is superseded.
 [Status](../../experiments/v-verifier/STATUS.md).
+
+## Explicit CPU indices retain the same producer obligation
+
+The source census also has assembly-free leaves `arch_irq_stat_cpu`,
+`arch_scale_cpu_capacity`, `nr_context_switches_cpu` and `nr_iowait_cpu`.
+Their original IR selects `__per_cpu_offset[cpu]` and adds that byte offset
+to a storage base. Eliminating a GS operand therefore does not eliminate
+the CPU-instance proof. The eight-entry table needs the source valid-index
+precondition; a loaded offset needs its relation to the owner's actual live
+instance region, not an arbitrary scalar-to-pointer conversion.
+
+Pinned raw BTF places `irq_stat` and `runqueues` in `.data..percpu`.
+`arch_cpu_scale` is an ordinary `.bss` pointer-valued variable, not itself
+a per-CPU DATASEC object. Selecting its slot and establishing its loaded
+allocation's provenance remain distinct. The native offset table and live
+Linux objects cannot supply either contract to an eBPF closure.
+
+The read-only combined source/storage audit is retained in the
+[page-address pilot's controls archive](../../experiments/v-verifier/TYPE-CLOSURE-PAGE-ADDRESS.md).
+Its initialized tables expand to
+address-referenced functions; those conservative dependency totals are
+not four small completed callee closures. This is source evidence only:
+no CPU-selection export, `MEM_PERCPU` producer, KVM admission or new per-CPU
+pilot is established.

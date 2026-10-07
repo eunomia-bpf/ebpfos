@@ -1,5 +1,44 @@
 # Verifier rejection lane, 2026-10-06
 
+## End state: head-page decoded mapping (2026-10-07)
+
+The complete original `page_address_in_vma` body now passes in a private
+head-page caller context: **one new admitted/running configured-image source
+function, 2,048 paired returns and forty-word states, zero differences**,
+including 36 successful address results. Both execution guests use four
+vCPUs; exact-object canonical stock admission retains all four bodies and
+M2's source/BTF/body/execution join succeeds.
+[Report and raw failures](TYPE-CLOSURE-PAGE-ADDRESS.md).
+
+C++ rules recover nested scalar masks from one private reaching store,
+preserve identical pointer arguments with a real reduced debug/BTF ABI,
+and retain the actual aligned base under the source's exact tag selection.
+The encoded field, source condition, NULL alternative and complete address
+result remain. A higher-offset control cannot receive the base capability.
+Final host regressions compare 1,524 tag/base and 3,072 ABI observations;
+they are compiler diagnostics, not additional KVM pilots.
+
+The source is outside the BusyBox trace. Its fixture covers ordinary owned
+anonymous root identities and the head page; file-backed success, tail-page
+arguments, independent public decoding, reference/RCU protocols and concurrent
+MM lifetime remain open. The source audit also finds assembly-free explicit
+CPU-index leaves, but their instance producer contract is still unproved.
+
+| Type idiom | Design written | Admitted source functions | Running |
+| --- | --- | ---: | ---: |
+| Lists/container/record | Yes | 5 | 5 |
+| Per-CPU | Yes | 0 | 0 |
+| RCU | Yes | 0 | 0 |
+| User copies | Yes | 0 | 0 |
+| Tagged pointers | Yes | 3 | 3 |
+| Unions/bitfields; flag/callable predicates | Yes | 8 | 8 |
+
+**End counts: 16 distinct V configured-image accepted/running functions,
+eight BusyBox-traced functions, 29,504 paired cases. Final selected closure
+classes (a)/(b)/(c): 0/0/0; two executed rejection contexts: 0/2/0.**
+Pre-KVM compiler failures have no load class. Previous tree failures remain;
+no full cohort recount or all-eBPF boot is claimed.
+
 ## End state: VMA flag unions and callable identities (2026-10-07)
 
 The complete `vma_wants_writenotify` / `vma_needs_dirty_tracking` closure,
