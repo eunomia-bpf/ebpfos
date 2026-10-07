@@ -499,6 +499,12 @@ SafeDrive also tracked resource/registration updates in compensation stacks,
 released local locks in the failure context, and deferred other cleanup to a
 kernel thread; its API wrappers required manual changes
 ([OSDI 2006, §§4–5](https://www.usenix.org/event/osdi06/tech/full_papers/zhou/zhou.pdf)).
+Rex records helper-acquired resources in a per-CPU buffer and releases them on
+extension panic, using cleanup supplied by its Rust kernel crate
+([USENIX ATC 2025, §5.5](https://www.usenix.org/system/files/atc25-jia.pdf)).
+Automatic exception cleanup is therefore also a recent precedent; it differs
+from extracting persistent version-owned effects from unchanged Linux source
+and rebinding them during stateful replacement.
 Linux livepatch already provides state compatibility/restoration APIs, with
 callbacks responsible for cleanup ([kernel documentation, accessed 2026](https://docs.kernel.org/livepatch/system-state.html)).
 Linux devres already associates resources with a device and release function;
@@ -544,6 +550,13 @@ machines and 24 bytes on 64-bit**, with debugging disabled
 These are resource-record costs, not ledger-size estimates or speedups. Measure
 ledger bytes per retained effect and peak overlap during switching; the cited
 sources supply no transferable eBPFOS speedup.
+Rex measured **42.6 ns versus 42.1 ns** for empty Rex/eBPF programs, but
+**183.1 ns versus 130.4 ns** for acquiring/releasing a spinlock, including its
+cleanup recording and helper-state tracking. These are reported means on an
+EPYC 7551P with Linux 6.11
+([USENIX ATC 2025, §§7.2–7.3, Table 2](https://www.usenix.org/system/files/atc25-jia.pdf)).
+They distinguish entry cost from resource-use cost; they are not measurements
+of persistent effect rebinding or an estimate of eBPFOS ledger overhead.
 
 **Demonstration.** The [candidate inventory](../../experiments/m2-busybox-set/MILESTONE.md)
 includes `pipe_fasync` in both pipe ops tables. Use it as a concrete registration
@@ -1158,6 +1171,12 @@ RedLeaf recovered failed safe-language driver domains through shadow drivers
 ([OSDI 2020](https://users.cs.utah.edu/~aburtsev/doc/redleaf-osdi20.pdf)); Otherworld
 resurrected applications after rebooting a crashed Linux kernel, rather than
 restarting one subsystem ([EuroSys 2010](https://www.eecg.toronto.edu/~stumm/Papers/Depoutovitch-EuroSys10.pdf)).
+Rex combines safe Rust with runtime stack, exception and timeout handling.
+On panic it removes the extension, its maps and other extensions sharing those
+maps; this is crash-stop containment, not state-preserving service restart.
+Its watchdog defers termination inside helpers and cannot interrupt extensions
+already running in hard-interrupt/NMI contexts
+([USENIX ATC 2025, §§5.5–5.7](https://www.usenix.org/system/files/atc25-jia.pdf)).
 KFlex separates verified kernel-resource safety from runtime-isolated extension
 heaps ([SOSP 2024, §3](https://rs3lab.github.io/assets/papers/2024/dwivedi:kflex.pdf));
 heap isolation is not static verification of heap accesses. The proposed delta
@@ -1227,6 +1246,9 @@ detection, and restoration of the stated service invariant. Label the test
 injection separately; keep stock admission and fixed write authority. Measure
 lost/duplicated bytes, failed client operations, and recovery time while the
 unaffected pipe continues serving requests.
+Include a second consumer of the affected shared state and report the full
+dependent recovery set. Removing dependents or discarding buffered data must
+count as interrupted service/lost state, even if the kernel continues running.
 For any admitted closure using resumable loops, also run a long legitimate
 operation across many steps while another pipe makes progress and an update is
 requested. Report re-entry count, competing-operation latency and time to
