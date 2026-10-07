@@ -29,7 +29,16 @@ off (1858), `CONFIG_DEBUG_LIST` off (1882).
 
 Evidence: the closure-complete census of the same cohort
 (`experiments/m2-busybox-set/canonical-executed.tsv`, 1,012 roots; raw census in
-`results/m2-closure-census-20261006.tar.gz`). Two shapes are distinguished:
+`results/m2-closure-census-20261006.tar.gz`). Method and family definitions are
+the closure-complete idiom census
+[experiments/m2-busybox-set/IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md)
+(same configuration and LLVM 18.1.3 linked IR); the first structural barriers
+it records (487 `no_root_ir_body`, 13,716 `closure_reaches_unavailable_body`,
+1,316 `closure_reaches_unresolved_indirect_call`) are call-graph obligations,
+which is the reason every section below separates a primitive's direct
+contract from its global residue.
+
+Two evidence shapes are distinguished:
 
 * **Inlined primitives** have no call edge. The census records them as `sites`
   with `evidence:"inlined debug scope"` and the *header* `file:line` of the
