@@ -109,7 +109,7 @@ every function or diagnostic.
 | 10 | Architecture-portable kernel components | 2 | 2 | 4 | LLVA/CO-RE precedents; target ABI, ordering and KOperations |
 | 11 | Function-granular containment and component micro-reboot | 3 | 1 | 3 | SafeDrive/Akeso/Membrane precedents; recovery beyond admission/retirement |
 | 12 | Replace switching/admission machinery while applications run (added) | 3 | 1 | 3 | Independent handoff; correctness of the safety machinery |
-| 13 | Live kernel data-layout diversification (added) | 1 | 2 | 2 | SALADS precedent; generic relayout, fixed ABIs and a residual threat model |
+| 13 | Live kernel data-layout diversification (added) | 1 | 2 | 2 | MINIX/SALADS precedents; complete aliases and marginal security benefit |
 
 **Paper recommendation:** state-preserving replacement of a complete Linux
 subsystem with a supported layout change, and live application specialization
@@ -797,30 +797,59 @@ a faster steady-state variant or branch-weight annotation alone is insufficient.
 
 ## 10. Live kernel data-layout diversification (added)
 
-**Prior work and delta.** MINIX variants migrated permuted OS-process layouts
-([USENIX Security 2012](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final181.pdf));
-SALADS randomized selected Linux object layouts with instrumented accesses
-([ESORICS 2015](https://www.cs.purdue.edu/homes/dxu/pubs/ESORICS15.pdf));
-SALADSPlus changed protected-type selection at runtime
-([Cybersecurity 2018](https://link.springer.com/article/10.1186/s42400-018-0003-x)).
-The proposed delta is **stock-admitted regenerated accessors and coordinated epochs**.
-A shared-layout prototype offers less instance diversity than SALADS; private views
-diversify families only after proving their access boundaries.
+**Prior work and delta.** MINIX variants migrated permuted OS-process layouts,
+including interior pointers; ambiguous unions/hidden pointers required annotations
+([USENIX Security 2012, §6](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final181.pdf)).
+Linux RANDSTRUCT already randomizes selected types at compile time
+([Linux 6.12 Kconfig, 2024](https://github.com/torvalds/linux/blob/v6.12/security/Kconfig.hardening)).
+SALADS repeatedly shuffled selected Linux object instances through instrumented
+accesses; casts, escaped field pointers and external APIs could force fields/objects
+back to their original layout and prevent further randomization
+([ESORICS 2015, §§3.2–3.4](https://www.cs.purdue.edu/homes/dxu/pubs/ESORICS15.pdf)).
+SALADSPlus changed protected-type selection at runtime, using access counters and
+a write-preferring lock to drain instrumented accesses before relayout
+([Cybersecurity 2018, Design and implementation](https://link.springer.com/article/10.1186/s42400-018-0003-x)).
+The proposed delta is **stock-admitted regenerated Linux accessors and coordinated
+epochs**, not live state-preserving randomization itself. Shared-layout epochs offer
+less instance diversity than SALADS; private views diversify families only after
+proving access boundaries.
 
 **Needs.** Generic relayout, complete aliases/accessors and preserved field meaning/
-authority; exclude fixed ABIs/raw-offset dependencies. Shared types change globally.
-State the residual threat model: authorized logical corruption remains possible.
+authority, including interior pointers and containing/allocation/copy layouts;
+exclude fixed ABIs/raw-offset dependencies. Shared types change globally. A field
+pointer cannot retain its old offset after migration; preserve its logical target or
+reject the change. State what layout information the attacker can obtain, when it
+becomes stale, and which operations remain possible with enforced function rights.
+Out-of-authority stores are already inadmissible under the proposed safety contract;
+diversification needs a marginal benefit against a specified residual attack.
+Authorized logical corruption remains possible.
 
-**Benefit.** Refresh representation without losing state. SALADS's 23 selected structures,
-access threshold 5, cost **6.7–28.8% lmbench overhead (16.7% average)** and **8.6%
-average extra boot memory over three boots**
-([ESORICS 2015, §4](https://www.cs.purdue.edu/homes/dxu/pubs/ESORICS15.pdf)).
-Fixed offsets within epochs might reduce access cost; no eBPFOS prevention rate is known.
+**Benefit.** Refresh representation without losing state. SALADS's 23 selected Linux
+2.6.23.1 structures, access threshold 5, cost **6.7–28.8% lmbench overhead
+(16.7% average)** and **8.6% extra boot memory averaged over three boots**, on
+Core i5/4 GB. Its rootkit evaluation included both blocked attacks with a healthy
+kernel and kernel panics; these outcomes do not establish containment
+([ESORICS 2015, §§4.2–4.4](https://www.cs.purdue.edu/homes/dxu/pubs/ESORICS15.pdf)).
+MINIX rerandomization averaged **272 ms without/297 ms with full internal-layout
+coverage** over its OS processes. Round-robin replacement of one process every
+second cost **42.7% SPEC CPU 2006/51.9% devtools runtime overhead**, on a
+12-core 1.9 GHz Opteron/4 GB system with OS and benchmarks instrumented
+([USENIX Security 2012, §§7–7.1](https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final181.pdf)).
+These are different mechanisms/workloads, not eBPFOS pause estimates. Fixed epoch
+offsets might reduce access instrumentation, but unchanged/native RANDSTRUCT controls
+are necessary; no eBPFOS prevention rate is known.
 
 **Demonstration.** Reorder admitted internal pipe fields under data/poll/waits; compare
-unchanged, one-time and repeated relayout. Check native abstract state and unsupported
-access rejection; measure access cost, preparation, pause and peak memory. This tests
-migration, not universal security effectiveness.
+unchanged, one-time and repeated relayout with otherwise identical source/algorithms.
+Retain interior wait/list pointers, aliased descriptors and callback payloads across
+switches and failed preparation; check native abstract state and eventual release.
+Report moved/excluded fields and the complete rebuilt accessor closure, not nominal
+type size or factorial field-count entropy. Sweep renewal interval and live-object
+population; measure total work, preparation, pause, retirement and peak memory.
+Later security tests need the same admitted baseline with diversity disabled, and
+stale-information versus fresh-layout and permitted-field-corruption controls.
+Distinguish admission rejection, exploit failure, corruption and service loss.
+The first milestone establishes migration mechanics, not security effectiveness.
 
 ## 11. Function-granular fault containment and micro-reboot
 
