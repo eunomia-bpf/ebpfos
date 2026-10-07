@@ -4,11 +4,21 @@ import argparse
 import csv
 import json
 import sys
+import tarfile
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'m2-busybox-set'))
 from closure_analysis import admitted_closures, configured_coverage, configured_barriers
+
+
+def read_run_json(directory, name):
+    if directory.is_dir():
+        return json.loads((directory/name).read_text())
+    archive=directory if directory.name.endswith('.tar.gz') else Path(str(directory)+'.tar.gz')
+    root=archive.name[:-len('.tar.gz')]
+    with tarfile.open(archive,'r:gz') as raw:
+        return json.load(raw.extractfile(root+'/'+name))
 
 
 def main():
@@ -17,7 +27,7 @@ def main():
     parser.add_argument('--emitted-graph',type=Path,required=True)
     parser.add_argument('--outcomes',type=Path,required=True)
     parser.add_argument('--weights-run',type=Path)
-    parser.add_argument('--run',type=Path,action='append',default=[],help='completed assembly admission/differential run (repeatable)')
+    parser.add_argument('--run',type=Path,action='append',default=[],help='completed assembly run directory or .tar.gz archive (repeatable)')
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     census=json.loads(args.census.read_text())
@@ -48,16 +58,16 @@ def main():
     runs=args.run+([args.weights_run] if args.weights_run else [])
     if not runs: parser.error('at least one --run is required')
     for directory in runs:
-        run=json.loads((directory/'summary.json').read_text())
+        run=read_run_json(directory,'summary.json')
         functions=run['functions']
-        bodies=set(json.loads((directory/'admission-bodies.json').read_text()))
+        bodies=set(read_run_json(directory,'admission-bodies.json'))
         assert run['canonical_admission'] and run['differences']==0
         assert set(functions)<=bodies
         own.append({'compiled_source_functions':functions,'admitted_source_functions':functions,
             'external_native_dependencies':[],'unresolved_indirect_calls':0,
             'entry':'write_closure_driver','verified_program_functions':sorted(bodies),
             'context':run.get('context','private fixture; no original kernel caller context credited'),
-            'raw':str(directory)})
+            'raw':str(directory if directory.exists() else Path(str(directory)+'.tar.gz'))})
     records={r['function']:r for r in census['functions']}
     image=Counter(census['image_functions'])
     old_qualified=admitted_closures(original,supplied)
