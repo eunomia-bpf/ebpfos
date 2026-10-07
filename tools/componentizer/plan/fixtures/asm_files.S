@@ -217,3 +217,55 @@ tail_leaf:
  addq %rsi,%rax
  ret
 .size tail_leaf,.-tail_leaf
+
+.section .rodata.fixture,"a"
+.p2align 3
+.Lconstant_words:
+.quad 0x0102030405060708,0xfedcba9876543210,0x1122334455667788,0xaabbccddeeff0011
+.text
+.globl constant_word
+.type constant_word,@function
+constant_word:
+ lea .Lconstant_words(%rip),%rax
+ and $3,%edi
+ movq (%rax,%rdi,8),%rax
+ ret
+.size constant_word,.-constant_word
+.globl constant_address_a
+.type constant_address_a,@function
+constant_address_a:
+ lea .Lconstant_words(%rip),%rax
+ ret
+.size constant_address_a,.-constant_address_a
+.globl constant_address_b
+.type constant_address_b,@function
+constant_address_b:
+ lea .Lconstant_words(%rip),%rax
+ ret
+.size constant_address_b,.-constant_address_b
+
+.data
+.Lmutable_word: .quad 7
+.text
+.globl mutable_address
+.type mutable_address,@function
+mutable_address:
+ lea .Lmutable_word(%rip),%rax
+ ret
+.size mutable_address,.-mutable_address
+.globl code_address
+.hidden code_address
+.type code_address,@function
+code_address:
+ lea code_address(%rip),%rax
+ ret
+.size code_address,.-code_address
+.section .rodata.relocated,"a"
+.Lrelocated_word: .quad external_symbol
+.text
+.globl relocated_constant
+.type relocated_constant,@function
+relocated_constant:
+ lea .Lrelocated_word(%rip),%rax
+ ret
+.size relocated_constant,.-relocated_constant

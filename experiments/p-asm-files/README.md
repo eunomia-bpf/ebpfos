@@ -69,6 +69,12 @@ Incompatible declarations, undefined targets, interior labels, conditional
 external branches and transfers with saved registers still on the stack are
 errors. Ordinary assembly CALLs and raw-register tail ABIs remain open.
 
+Local PC-relative references to allocated, read-only ELF sections become
+private LLVM constant byte arrays with the section's alignment. References in
+different lifted functions share the same array and retain their offsets.
+Mutable, external and executable symbols require typed data/code bindings;
+constant sections containing relocations also remain binding obligations.
+
 Unsupported instructions, live unbound state, unresolved external/indirect
 branches and architectural stack accesses remain compile errors. Exception
 records report their instruction, recovery target and type/data; jump-label

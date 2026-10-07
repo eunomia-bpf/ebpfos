@@ -15,6 +15,7 @@ struct FunctionInstruction {
   std::optional<uint64_t> branch;
   std::string relocationTarget,externalFunction;
   bool hasRelocation=false;
+  std::optional<SectionLocation> data;
 };
 
 inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
@@ -75,6 +76,17 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
             uint64_t address=cantFail(target->getAddress())-(*targetSection)->getAddress()+*addend+bias;
             item.branch=targetOffset(**targetSection,address);
             if (!item.branch) item.externalFunction=namedFunction(**targetSection,address);
+          }
+        } else if (relocation.getType()==2) {
+          auto targetSection=target->getSection();if (!targetSection) return targetSection.takeError();
+          auto addend=object::ELFRelocationRef(relocation).getAddend();if (!addend) return addend.takeError();
+          if (*targetSection!=object.section_end() && object::ELFSymbolRef(*target).getBinding()==ELF::STB_LOCAL) {
+            object::ELFSectionRef elf(**targetSection);
+            uint64_t flags=elf.getFlags();
+            int64_t bias=physical.offset+offset+item.size-relocation.getOffset();
+            uint64_t address=cantFail(target->getAddress())-(*targetSection)->getAddress()+*addend+bias;
+            if ((flags&ELF::SHF_ALLOC) && !(flags&(ELF::SHF_WRITE|ELF::SHF_EXECINSTR)) && address<=(*targetSection)->getSize())
+              item.data=SectionLocation{**targetSection,address};
           }
         }
       }
@@ -166,6 +178,8 @@ class FunctionEmitter {
   std::map<uint64_t,BasicBlock *> blocks;
   std::map<uint64_t,int> depths;
   std::string error;
+  const object::ObjectFile &object;
+  const FunctionInstruction *current=nullptr;
   Value *read(unsigned number) {
     auto r=machineRegister(decoder.registers->getName(number));
     if (!r) {error="unsupported register";return nullptr;}
@@ -261,6 +275,37 @@ class FunctionEmitter {
       if (name==decoder.registers->getName(i)) return i;
     return 0;
   }
+  Value *readOnlyAddress(SectionLocation location) {
+    // Local ELF constants are one typed immutable object per input section.
+    // Preserve sharing across lifted functions: address comparisons must not
+    // see a new copy of the same section at each reference.
+    auto *module=function.getParent();GlobalVariable *global=nullptr;
+    for (auto &candidate:module->globals()) {
+      auto *identity=candidate.getMetadata("ebpfos.asm.section");
+      if (!identity || identity->getNumOperands()!=2) continue;
+      auto *file=dyn_cast<MDString>(identity->getOperand(0));
+      auto *index=mdconst::dyn_extract<ConstantInt>(identity->getOperand(1));
+      if (file && index && file->getString()==object.getFileName() && index->getZExtValue()==location.section.getIndex()) {global=&candidate;break;}
+    }
+    if (!global) {
+      for (auto section:object.sections()) {
+        auto relocated=section.getRelocatedSection();
+        if (!relocated) {error=toString(relocated.takeError());return nullptr;}
+        if (*relocated!=object.section_end() && **relocated==location.section && !section.relocations().empty()) {
+          error="ELF constant section contains relocations requiring typed data bindings";return nullptr;
+        }
+      }
+      auto bytes=location.section.getContents();if (!bytes) {error=toString(bytes.takeError());return nullptr;}
+      auto *value=ConstantDataArray::getString(function.getContext(),*bytes,false);
+      global=new GlobalVariable(*module,value->getType(),true,GlobalValue::PrivateLinkage,value,"__ebpfos_asm_rodata");
+      global->setAlignment(location.section.getAlignment());
+      global->setMetadata("ebpfos.asm.section",MDNode::get(function.getContext(),{
+          MDString::get(function.getContext(),object.getFileName()),
+          ConstantAsMetadata::get(builder.getInt64(location.section.getIndex()))}));
+    }
+    Value *pointer=builder.CreateGEP(builder.getInt8Ty(),global,builder.getInt64(location.offset));
+    return builder.CreatePtrToInt(pointer,builder.getInt64Ty());
+  }
   Value *memoryAddress(const MCInst &inst,unsigned first) {
     if (inst.getNumOperands()<first+5 || !inst.getOperand(first).isReg() ||
         !inst.getOperand(first+1).isImm() || !inst.getOperand(first+2).isReg() ||
@@ -271,6 +316,8 @@ class FunctionEmitter {
     unsigned base=inst.getOperand(first).getReg(),index=inst.getOperand(first+2).getReg();
     int64_t scale=inst.getOperand(first+1).getImm();
     if (scale!=1 && scale!=2 && scale!=4 && scale!=8) {error="invalid memory scale";return nullptr;}
+    if (base && StringRef(decoder.registers->getName(base))=="RIP" && !index && current && current->data)
+      return readOnlyAddress(*current->data);
     auto baseInfo=base?machineRegister(decoder.registers->getName(base)):std::optional<MachineRegister>();
     auto indexInfo=index?machineRegister(decoder.registers->getName(index)):std::optional<MachineRegister>();
     if ((base && !baseInfo) || (index && !indexInfo)) {
@@ -289,8 +336,8 @@ class FunctionEmitter {
     return value;
   }
 public:
-  FunctionEmitter(Function &function,ObjectDecoder &decoder):
-    function(function),decoder(decoder),builder(function.getContext()) {}
+  FunctionEmitter(Function &function,ObjectDecoder &decoder,const object::ObjectFile &object):
+    function(function),decoder(decoder),builder(function.getContext()),object(object) {}
   bool emit(ArrayRef<FunctionInstruction> instructions,const FunctionRegisterABI &abi,
             std::string &failure) {
     auto fail=[&](Twine why) {failure=why.str(); function.deleteBody();return false;};
@@ -308,7 +355,7 @@ public:
       if (desc.isBranch() && !item.branch &&
           (desc.isConditionalBranch() || item.externalFunction.empty() || !abi.directionFlagClear))
         return fail(Twine("unresolved external/indirect branch: ")+item.relocationTarget);
-      if (item.hasRelocation && !desc.isBranch())
+      if (item.hasRelocation && !desc.isBranch() && !item.data)
         return fail("symbolic data relocation requires typed data binding");
     }
     for (auto offset:boundaries) if (!indices.count(offset))
@@ -388,6 +435,7 @@ public:
       for (unsigned i=indices[offset];i<instructions.size();++i) {
         const auto &item=instructions[i]; const MCInst &inst=item.inst;
         if (item.offset!=offset && boundaries.count(item.offset)) {builder.CreateBr(blocks[item.offset]);break;}
+        current=&item;
         StringRef opcode=decoder.opcodes->getName(inst.getOpcode());
         const auto &desc=decoder.opcodes->get(inst.getOpcode());
         bool stringMove=opcode=="MOVSB" || opcode=="MOVSW" || opcode=="MOVSL" || opcode=="MOVSQ";
@@ -662,7 +710,7 @@ inline bool liftObjectFunction(Function &function,const object::ObjectFile &obje
   if (!instructions) {failure=toString(instructions.takeError());return false;}
   auto *declarationDebug=function.getSubprogram();
   function.setSubprogram(nullptr); // a declaration's non-distinct node is not a definition
-  FunctionEmitter emitter(function,decoder);
+  FunctionEmitter emitter(function,decoder,object);
   if (emitter.emit(*instructions,abi,failure)) return true;
   function.setSubprogram(declarationDebug);
   return false;

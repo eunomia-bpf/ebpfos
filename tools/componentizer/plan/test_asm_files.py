@@ -130,6 +130,23 @@ class AssemblyFiles(unittest.TestCase):
         for a,b in ((0,0),(17,42),((1<<64)-1,7)):
             self.assertEqual(library.tail_forward(a,b),(a+b+3)&((1<<64)-1))
 
+    def test_elf_constants_have_typed_shared_storage(self):
+        self.lift('declare i64 @constant_word(i64)\ndeclare ptr @constant_address_a()\n'
+                  'declare ptr @constant_address_b()\n',['constant_word','constant_address_a','constant_address_b'])
+        subprocess.run(['clang-18','-shared','-fPIC','-O2',self.work/'lifted.bc','-o',self.work/'constants.so'],check=True,capture_output=True)
+        library=ctypes.CDLL(str(self.work/'constants.so'))
+        library.constant_word.argtypes=[ctypes.c_uint64];library.constant_word.restype=ctypes.c_uint64
+        library.constant_address_a.restype=ctypes.c_void_p;library.constant_address_b.restype=ctypes.c_void_p
+        values=[0x0102030405060708,0xfedcba9876543210,0x1122334455667788,0xaabbccddeeff0011]
+        for i in range(32):self.assertEqual(library.constant_word(i),values[i&3])
+        self.assertEqual(library.constant_address_a(),library.constant_address_b())
+        records=self.lift('declare ptr @mutable_address()\ndeclare ptr @code_address()\n'
+                          'declare ptr @relocated_constant()\n',
+                          ['mutable_address','code_address','relocated_constant'],False)
+        for record in records:
+            self.assertFalse(record['lifted'])
+            self.assertIn('typed data binding',record['failure'])
+
     def test_fixed_register_call_constraints_bind_directly(self):
         records=self.lift('''define {i64,i64} @caller(i64 %value,i64 %sp) {
  %result = call {i64,i64} asm sideeffect "call fixed", "={ax},={rsp},{di},{rsp},~{flags}"(i64 %value,i64 %sp)
