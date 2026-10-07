@@ -1609,3 +1609,26 @@ then V's prior VMA closures: the committed headline is now 40/21,462. That +8
 over the previous 32 is prior closure work, not this removal. Complete-subsystem
 and switching admissions stay zero; all-eBPF boot is untested. The twelve
 foreign dirty performance recipes remain the external cleanup constraint.
+
+
+## Retired kfifo lifecycle code-generation route — 2026-10-07
+
+Inventory before removal:
+
+- `experiments/kfifo-lifecycle/generate-layout-migration.py` — Parses textual `pahole` output with regular expressions and emits C migration tables; code production belongs in the retained C++ BTF migration pass.
+- `experiments/kfifo-lifecycle/run-kvm.sh` — Replays deleted textual IR producers, restores a frozen loader and removes BPF ELF sections after codegen; delete the retired pipeline launcher.
+- `experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh` — Runs the Python migration producer and restores the frozen loader to replay old generated artifacts; delete this launcher.
+- `experiments/kfifo-ir-capacity/dynamic_migrate_runner.c` — Depends unconditionally on the Python-produced `migration_plan.h`; delete the obsolete generator-only consumer.
+- `experiments/kfifo-lifecycle/persistent_reload_runner.c`: `AUTO_LAYOUT_MIGRATION` and `RENAME_REPLACEMENT` regions — Consume the removed Python-produced copy/initialization tables; remove these branches while retaining the independent manual object-migration reference fixture.
+- `experiments/kfifo-lifecycle/README.md` — Advertises the retired producer/ELF-rewrite launcher; archive unchanged and leave a historical pointer with the scope of retained fixtures.
+- `experiments/kfifo-ir-capacity/README.md` — Advertises the retired generated migration route and its old measurements; archive unchanged and leave a historical pointer without replay instructions.
+
+Keep the current C++ `tools/componentizer/migrate/version_pass.cpp`, its
+libbpf BTF model and host regressions, and the runtime migration/epoch/rollback
+reference algorithms. Object migration between versions remains part of the
+end state; the deleted route's Python code producer and post-codegen rewriting
+do not. The retained manual kfifo fixture is a reference model, not an admitted
+migration component or an end-state switching proof. Keep the lifter, idiom
+passes, compiled component linking, eBPF-to-eBPF runtime algorithms and
+KOperations. No native adapter or replacement generator is introduced.
+The twelve foreign dirty performance recipes remain untouched.
