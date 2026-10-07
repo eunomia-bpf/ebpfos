@@ -30,12 +30,13 @@ the property, the hard part, and the decision that answers it.
 | P7 | **Correct execution contexts** | SMP, preemption, interrupts, softirq, NMI, sleeping rules | Each entry is typed with its context; the verifier's existing context rules (sleepable versus not, IRQ and RCU state, lock state) apply; a component's allowed operations follow from its context type |
 | P8 | **Hardware and bootstrap** | Boot, exception/interrupt/syscall entry, page tables, MMIO, DMA; verifying the verifier | Boot hands off to the eBPF kernel once; entries are KOperations plus compiled code; page-table and device accesses are typed fields and KOperations; the verifier and JIT are themselves compiled components after handoff |
 | P9 | **Whole-kernel scale** | Thousands of functions, tens of thousands of types, build and verification cost | One whole-program LTO build; per-function compilation units, per-component verification, content-addressed caching; failures clustered and fixed once in the compiler |
+| P10 | **Per-process kernels** | Objects shared between processes, interrupts and kernel threads, layouts of shared types, two implementations running interleaved on the same objects | Kernel views bound at task entries and at object operations; three levels of difference, each with its correctness condition (see "Per-process kernels") |
 
 ## Architecture
 
 ```
 hardware entry (boot, syscall, exception, interrupt)  ── KOperations
-        │
+        │   task entries dispatch through the current task's kernel view
         ▼
 eBPF components  ── compiled from Linux C, verified, JIT-compiled
    │   calls inside a component: direct BPF calls
@@ -79,9 +80,10 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
 - **Data stays where it is, in one memory, typed by BTF.** Code accesses
   objects through typed pointers; nothing is copied per call.
 - **Versions.** A type's version is the hash of its BTF layout. At any epoch,
-  each type has exactly one live version, and every component that reads or
-  writes that type's layout was compiled against it; linking refuses a
-  mismatch. Changing a layout is one epoch: quiesce the functions that touch
+  each shared type has exactly one live version (a type whose objects are
+  reachable only within one kernel view has one per view, see "Per-process
+  kernels"), and every component that reads or writes that type's layout was
+  compiled against it; linking refuses a mismatch. Changing a layout is one epoch: quiesce the functions that touch
   the layout, migrate every live object of the type with the BTF-generated
   migration, publish every function compiled against the new layout
   together, and roll back on any failure. For types with very large live
@@ -150,7 +152,8 @@ runs. Four properties, all established before a component runs:
      point: waits are entry-level restart points, so a long wait does not pin
      the old version indefinitely;
    - type layouts change only together with every component compiled against
-     them (one version per type per epoch);
+     them (one version per shared type per epoch, one per view for
+     view-private types);
    - any failure before the epoch commits restores `M` unchanged.
 
    Components the switch itself relies on (the runtime, the scheduler, the
@@ -173,6 +176,7 @@ lowering (P4) and on differential tests against native Linux run separately.
 | KOperations | Per-operation proof that the emitted instruction implements the semantics its proof sequence states |
 | Compiled code behaves like its source | Faithful lowering, translation validation where the same source is recompiled, and differential tests against native Linux run separately |
 | A different implementation is equivalent to the old one | Not claimed in general: interface contracts and differential tests, or a per-component refinement proof where needed |
+| Per-process variants are correct together | Level 1: semantics-preserving compilation of the same source plus recorded specialization assumptions; level 2: ownership and reachability analysis showing the objects stay within the view; level 3: a proof in the same formal model that both implementations keep layout, lock protocol and invariants under interleaving |
 
 ## Performance
 
@@ -200,18 +204,77 @@ and their answers are:
 Measured on the same workloads as the native kernel: per-function cycles,
 syscall latency and throughput, and BusyBox and benchmark run time.
 
-## Use: application-specific kernels at run time
+## Per-process kernels
 
-Because any function can be switched safely while the system runs, and
-objects already carry per-object operations (a file's or socket's ops table
-points at entries), a kernel path can be specialized for one application and
-reverted when it exits: a variant of a subsystem compiled for the
-application (for example with its constants and sizes fixed, unused features
-removed, a different policy) is published for the objects that application
-creates, or for the whole system, and the effect ledger removes it cleanly
-afterwards. This gives part of the benefit of a library OS or unikernel
-inside one shared, Linux-compatible kernel, with each variant verified before
-it runs.
+Different processes can run different kernels inside one running system. A
+**kernel view** is a set of component versions. Every task carries the view
+it runs in (a field owned by the runtime component); `fork` inherits it,
+`exec` may select one for the program being executed, and the runtime can
+change one task's view at a quiescent point of that task while every other
+task keeps its own.
+
+Binding happens at two places, both already present in Linux:
+
+- **Task entries.** System call, page fault and other entries from user mode
+  dispatch through the current task's view: each view has its own entry
+  table, as Linux already dispatches system calls through a table. Inside
+  the kernel, calls between components are the direct calls bound when that
+  view was published. Components that do not differ between views are the
+  same programs in every view.
+- **Objects.** Linux objects already carry their operations (`file->f_op`,
+  `inode->i_op`, `sock->ops`, `vm_area_struct->vm_ops`). An object created
+  in a view carries that view's operations, and every task that later
+  reaches the object, through an inherited or passed descriptor, runs the
+  object's own implementation.
+
+Contexts without a task view (hard and soft interrupts, kernel threads) run
+the default view, except that a registered callback (timer, work item, wait
+entry, notifier) runs the version that registered it, as recorded in the
+effect ledger.
+
+Views may differ at three levels, each with the condition that makes it
+correct:
+
+1. **Same source, different specialization.** A variant compiled from the
+   same Linux source for one program: constants and sysctl values fixed, hot
+   paths inlined, unreachable features removed. The compiler's
+   transformations preserve semantics, so the variant runs concurrently with
+   other views on shared objects. A specialization records the assumptions
+   it depends on (for example a sysctl value); when one changes, the variant
+   is retired or recompiled through the switching protocol.
+2. **A different implementation for objects private to a view.** Pipes,
+   event objects, descriptor tables or address-space policies of one program
+   can use a different algorithm, a different Linux version or a different
+   layout. The condition is that those objects are reachable only from tasks
+   of that view and through the objects' own operations, which the ownership
+   and reachability analysis of the type establishes. A task of another view
+   that is handed such an object reaches it only through the object's
+   operations, so its layout stays private.
+3. **Shared global state.** Run queues, the page allocator, the page cache
+   and other state every task uses. Two implementations here would run
+   interleaved on the same objects, which is stronger than switching (where
+   the old and new versions never run at the same time). Such components
+   have one implementation for the whole system by default and are switched
+   for everyone; a per-view difference is admitted only with a proof that
+   both implementations keep the same layout, lock protocol and invariants
+   under interleaving.
+
+Write authority is unchanged: every function writes exactly the fields its
+source writes, in every view.
+
+**Cost.** Switching tasks changes one view pointer, with no page-table switch
+and no TLB flush; an entry costs one table lookup, as in Linux; memory grows
+by the code of the components that differ.
+
+**Use: application-specific kernels.** A program runs with kernel paths
+specialized or replaced for it while other processes keep the standard ones
+in the same kernel, and its view can be changed or removed while it runs;
+the effect ledger removes a retired variant's registrations cleanly. Prior
+systems switch per-application views of one native kernel's code
+(FACE-CHANGE), run a separate library OS per process (Graphene), or build
+one specialized image per application (Unikraft); eBPFOS runs different
+verified implementations over shared objects in one Linux-compatible kernel
+and changes them per process at run time.
 
 ## Measurement and testing
 
@@ -220,7 +283,10 @@ it runs.
   candidate with the smallest complete closure, for example pipes), with its
   whole call closure compiled and admitted, exercised by closure tests, and
   switched at run time between two compiled variants (the Linux code and a
-  specialized variant) under load, with migration and rollback.
+  specialized variant) under load, with migration and rollback; and the two
+  variants running at the same time in two kernel views, one process using
+  the specialized variant for the objects it creates while other processes
+  use the Linux code, with that one process's view changed at run time.
 - **Headline:** for the target configuration, the share of kernel functions
   whose entire call closure is compiled and admitted with no external native
   dependency, then whether that kernel boots and runs BusyBox as eBPF.
