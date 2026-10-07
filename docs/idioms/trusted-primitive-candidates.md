@@ -995,7 +995,13 @@ Not yet measured to closure-completeness:
 results, 92 admitted source functions at the time of writing; the census below
 is over the admitted bodies in `census.json`) discharges the contract of a
 section only where an admitted closure actually contains the operations of
-that section. Grouping the 92 admitted bodies by census class gives:
+that section. The two sizes differ on purpose: [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md)
+reports 91 confirmed closure-complete *ELF function symbols* of the 21,462
+denominator, while `closure-outcomes.json` names 92 admitted source functions
+across its 50 results; the extra bodies are the IR-only helpers
+(`__sw_hweight32`, `__sw_hweight64`, `memset_orig`, `copy_page`, …) that are
+closure dependencies but not symbols in the denominator. Grouping the 92
+admitted bodies by census class gives:
 
 | Census class | Sites / roots in cohort | Admitted pilots carrying it |
 | --- | --- | ---: |
