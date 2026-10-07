@@ -48,6 +48,24 @@ IR. The pinned boot image can supply a stripped machine ELF when the original
 unstripped `vmlinux` is unavailable. The symbol extents still come from the
 saved map. Its output retains uncertain source attribution and caller ABIs.
 
+Module-level assembly labels and weak aliases are read through LLVM MC.
+Assignments to a single symbol are recorded as possible aliases; the census
+also checks whether alias and target have the same saved image extent and
+whether the target has a C IR body. This is attribution, not admission.
+`module-object` assembles the unchanged module assembly into an ordinary ELF
+object with symbols and relocations; the census can compare its bodies with
+the original image, then the same whole-function lifter consumes it.
+
+```sh
+.build/p-asm-files/module-object input.bc module.o module-report.json
+python3 tools/componentizer/plan/test_asm_module_object.py
+```
+
+The module-assembly report does not guess a prototype or the compilation unit
+of assembly in the merged LTO module. A per-unit bitcode input supplies its
+own source filename. Weak aliases can be overridden by linking and require
+the configured image match before being attributed to their target.
+
 ```sh
 .build/p-asm-files/census M2.json image.elf linker.map assembly-calls.json \
   objects.tsv original.bc census.json

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Read-only join of the saved M2 graph and the configured machine image.
 #include "asm_object.h"
+#include "asm_module_symbols.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -77,6 +78,7 @@ int main(int argc,char **argv) {
   LLVMContext irContext; SMDiagnostic diagnostic;
   auto module=parseIRFile(argv[6],diagnostic,irContext);
   if (!module) {diagnostic.print(argv[0],errs());return 1;}
+  auto moduleSymbols=readModuleSymbols(module->getModuleInlineAsm());
   std::map<std::string,std::vector<Candidate>> sources;
   std::ifstream objects(argv[5]); std::string line;
   while (std::getline(objects,line)) {
@@ -149,6 +151,21 @@ int main(int argc,char **argv) {
           row["ir_alias_source"]=debug->getFile()->getFilename().str();
       }
     }
+    if (auto found=moduleSymbols.aliases.find(name);found!=moduleSymbols.aliases.end()) {
+      row["module_asm_alias_target"]=found->second;
+      row["module_asm_alias_weak"]=moduleSymbols.weak.count(name)!=0;
+      auto aliasExtent=symbols.find(name),targetExtent=symbols.find(found->second);
+      bool same=aliasExtent!=symbols.end() && targetExtent!=symbols.end() &&
+        aliasExtent->second.address==targetExtent->second.address &&
+        aliasExtent->second.size==targetExtent->second.size;
+      row["module_asm_alias_matches_image_extent"]=same;
+      if (auto *target=module->getFunction(found->second)) {
+        row["module_asm_alias_target_has_body"]=!target->isDeclaration();
+        if (same) if (auto *debug=target->getSubprogram())
+          row["module_asm_alias_target_source"]=debug->getFile()->getFilename().str();
+      }
+    }
+    row["module_asm_label"]=moduleSymbols.labels.count(name)!=0;
     json::Array attribution;
     bool matched=false;
     for (auto &candidate:sources[name]) {
@@ -194,6 +211,8 @@ int main(int argc,char **argv) {
   json::Object result{{"schema",1},{"read_only",true},{"image_functions",int64_t(image.size())},
     {"missing_ir_bodies",int64_t(missing.size())},{"missing_map_extents",absent},
     {"decode_failures",decodeFailed},{"functions_with_source_candidates",withSources},
+    {"module_asm_parse_failed",moduleSymbols.parseFailed},
+    {"module_asm_diagnostics",moduleSymbols.diagnostics},
     {"ranking_graph","original M2 direct graph; MC inline observations are separate"},
     {"functions",std::move(functions)}};
   std::error_code error;raw_fd_ostream output(argv[7],error);
