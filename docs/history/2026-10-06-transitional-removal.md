@@ -1311,3 +1311,34 @@ separate canonical stock admission and 1,024 paired KVM cases recorded in
 `results/u-null-writes-closures-20261007.tar.gz`. M2's independently published
 headline at this cleanup is 24/21,462, pending the pointer-clear pair's join.
 Complete-subsystem/switching admissions remain zero; all-eBPF boot is untested.
+
+## Remaining component-arena fixtures and native-global test regions — 2026-10-07
+
+Inventory before removal. These paths are clean in the shared checkout;
+the twelve foreign dirty performance recipes above remain untouched.
+
+- `experiments/arena-atomic-rmw/provider.bpf.c` — Compatibility component allocates native arena pages and casts their pointers to execute synthetic methods.
+- `experiments/arena-atomic-rmw/load_probe.bpf.c` — Atomic-load input for that removed arena component route, not an original Linux source closure.
+- `experiments/arena-atomic-rmw/runner.c` — Uses the retired ELF/kfunc relocation loader and component-arena flags to run the native allocation compatibility fixture.
+- `experiments/arena-atomic-rmw/run-kvm.sh` — Builds and launches that compatibility fixture with removed loader/SHA transport sources.
+- `experiments/arena-cross-program/provider.bpf.c` — Shares a native-allocated arena between synthetic component methods through address-space casts.
+- `experiments/arena-cross-program/runner.c` — Uses retired component-arena loading, native allocation and map-lease handoff as a compatibility route.
+- `experiments/arena-cross-program/run-kvm.sh` — Builds and runs that retired arena loading/handoff route.
+- `experiments/arena-fault-semantics/provider.bpf.c` — Executes synthetic component methods using native arena allocation/free and compatibility pointer representations.
+- `experiments/arena-fault-semantics/runner.c` — Resolves native arena kfunc IDs for the retired component loader.
+- `experiments/arena-fault-semantics/run-kvm.sh` — Launches the retired compatibility allocation/free fixture.
+- `experiments/arena-reserved-page/provider.bpf.c` — Uses native arena allocation/reservation as the storage and guard model of a compatibility component.
+- `experiments/arena-reserved-page/runner.c` — Binds native arena kfuncs through the retired component loader.
+- `experiments/arena-reserved-page/run-kvm.sh` — Builds and launches that compatibility component fixture.
+- The four arena experiment `README.md` files — Archive unchanged as retired compatibility reports; replace current locations with historical pointers and remove runnable reproduction instructions.
+- `experiments/i-indirect/test_array_var_btf.py::test_typed_import_keeps_source_array_element` and its `globals-plugin` option — Invokes the deleted native-global import pass and native runtime BTF/address binding; remove this test region, retaining genuine array BTF/extent diagnostics.
+- `experiments/i-indirect/test_narrow_var_btf.py::test_matching_runtime_storage_import_keeps_llvm_reconstruction` and its `globals-plugin` option — Converts source globals to native `.ksyms` imports using runtime addresses; remove this region, retaining original source debug/layout and separate native semantics checks.
+- `experiments/i-indirect/test_flexible_var_btf.py::test_import_uses_exact_flexible_allocation_and_preserves_type` and its `globals-plugin` option — Emits native flexible-array imports and tests native storage fallback matching; remove this region, retaining the independent real allocation/type diagnostic.
+- `experiments/i-indirect/native-var-array-fixture.c::read_word` section attribute — Names a retired `fentry/fixture` substitution entry; remove the section attribute, retaining the ordinary host source body and genuine C type declaration.
+
+Keep LLVM MC lifting, section/idiom passes, compiled component linking,
+source/BTF debug and extent analysis, and compiled-to-compiled runtime
+reference algorithms, epochs, migration and KOperations. Stock arena
+instruction/type diagnostics are distinct from these component compatibility
+routes and supply no source-function admission. The independently run native
+oracle stays; no native import replacement is introduced.
