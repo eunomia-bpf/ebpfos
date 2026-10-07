@@ -318,11 +318,15 @@ and synthesized state updates
 ([OSDI 2026, §§3–5](https://tianyin.github.io/pub/xkernel.pdf)).
 Thus online verified specialization and live constant tuning are already possible.
 
-Data reorganization also has precedents: runtime object placement in IBM J9
-([ECOOP 2008, §§5–7](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)),
-heap structure splitting with page-protection checks, evaluated on single-threaded
-programs ([TACO 8(4), 2012](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)),
-and build-time profile-guided kernel field reordering in L4Ka::Pistachio
+Data reorganization also has precedents: IBM J9's layout auditing chose between
+object-placement orders online, used copying garbage collection to apply them,
+and decayed past measurements to adapt to workload phases. It changed object
+placement, not C field layouts; collection was parallel internally but stopped
+application execution
+([ECOOP 2008, §§2, 5–7](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
+Heap structure splitting with page-protection checks was evaluated on single-threaded
+programs ([TACO 8(4), 2012](https://experts.umn.edu/en/publications/on-the-fly-structure-splitting-for-heap-objects/)).
+L4Ka::Pistachio used build-time profile-guided kernel field reordering
 ([MIKES 2007, §§III–V](https://publikationen.bibliothek.kit.edu/1000027241/2058972)).
 The proposed delta is **automatic unchanged-Linux implementation specialization
 with static admission, coordinated live data-layout/accessor migration and
@@ -365,6 +369,7 @@ limits; none predicts BusyBox/eBPFOS benefit.
 | Wayfinder: Nginx **1.24×**, Redis **1.14×**, SQLite **1.00×**, NPB **1.02×** | Linux 4.19 runtime-parameter search, 250 iterations over **3.5–5.2 hours**, relative to Lupine's common configuration. A separate three-hour compile-time search reduced QEMU-emulated RISC-V Linux memory **210 → 192 MB (8.5%, smoothed)**; these are configuration results ([EuroSys 2026, §§4.1, 4.4, Table 2](https://arxiv.org/pdf/2603.23425)). |
 | AnyCall: **24%** faster shebang search; XRP: **up to 1.25×** WiredTiger throughput | Aggregation/storage offload, respectively; XRP's YCSB D/E showed little benefit ([PLOS 2021, §5](https://arxiv.org/pdf/2201.13160); [OSDI 2022, §6.4](https://www.cs.columbia.edu/~junfeng/papers/xrp-osdi22.pdf)). |
 | Xkernel: **1.2×** RocksDB throughput | Changed native block-request batching from 32 to 1 on a 32 GB multiread-random workload; tuning benefit rather than partial evaluation ([OSDI 2026, §§2.1, 6.3](https://tianyin.github.io/pub/xkernel.pdf)). |
+| J9 layout auditing: **0.0–0.5%** per-platform average slowdown versus the best tested execution mode; **4.3%** maximum reported slowdown | Twenty Java benchmarks, four platforms, heaps 4× each minimum, nine runs; statistically indistinguishable differences reported as zero. A separate `db/mtrt/db` experiment settled in **15–125 s**. These are placement/selection results, not field-migration costs ([ECOOP 2008, §§6–7.3, Table 3](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)). |
 | Pistachio: **21–25 fewer IPC cycles**; touched TCB footprint **three → two cache lines** | 450 MHz Pentium III/32-byte lines; data caches deliberately flushed at entry, not a general application-speedup result ([MIKES 2007, §V](https://publikationen.bibliothek.kit.edu/1000027241/2058972)). |
 
 **Demonstration.** Begin with a guarded 4 KiB request-size specialization in the
@@ -390,6 +395,12 @@ For relayout compare fixed generic, fixed optimized and live-switched execution,
 updating every accessor; report object bytes, touched cache lines, pause/peak
 memory and workload time. Run producer/consumer tests on one and separate vCPUs
 to expose locality/coherence tradeoffs. A smaller object is not a speedup result.
+Alternate small-message/bulk phases only if admitted code/layout variants favor
+different phases. Compare online selection with fixed variants and a schedule
+given phase boundaries. Report settling, wrong selections and total workload time,
+including exploration and compilation/migration. Adaptive selection is prior work;
+live Linux type/accessor evolution remains the proposed delta
+([ECOOP 2008, §7.3](https://hirzels.com/martin/papers/ecoop08-layout-auditing.pdf)).
 
 Use both generic eBPFOS and separately run same-source native Linux baselines.
 Also include one minimal Kconfig union for the whole BusyBox applet set, rather
