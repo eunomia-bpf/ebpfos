@@ -2,9 +2,9 @@
 
 **WK's current preparation graph has a minimal lock-dependent set of 2,255
 nodes: 2,133 image functions and 122 other nodes. Every member is reached by
-14,327/21,462 image roots (66.76%).** This is a dependency priority, not admission.
+14,343/21,462 image roots (66.83%).** This is a dependency priority, not admission.
 
-Input: `results/wk-20261008T042115Z/functions.tsv.gz` (21,278 prepared bodies).
+Input: `results/wk-20261008T060838Z/functions.tsv.gz` (21,283 prepared bodies).
 Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
 Saved image membership supplies 21,462 roots, including bodies absent from WK.
 Each root counts once, including itself, through cycles and repeated paths.
@@ -12,18 +12,18 @@ No new census or IR/BTF/image copy. Admission is reported separately in STATUS.
 
 | Function / group | Known image closures reaching it |
 | --- | ---: |
-| `native_sched_clock` | 14,330 (66.77%) |
-| `sched_clock` | 14,327 |
-| `strcmp` / `strlen` | 14,443 / 14,425 |
-| `xas_start` / `xas_load` | 14,340 / 14,338 |
-| `bpf_trace_run2` / `bpf_trace_run1` | 14,327 / 14,327 |
-| `_raw_spin_unlock` / `_raw_spin_unlock_irqrestore` | 14,327 / 14,327 |
-| `_raw_spin_lock` / `_raw_spin_lock_irqsave` | 14,327 each |
-| `schedule` / `__schedule` | 14,327 each |
-| `_printk` / `vprintk_emit` | 14,327 each |
-| `__kmalloc_noprof` / `kmem_cache_alloc_noprof` | 14,327 each |
+| `native_sched_clock` | 14,346 (66.84%) |
+| `sched_clock` | 14,343 |
+| `strcmp` / `strlen` | 14,459 / 14,441 |
+| `xas_start` / `xas_load` | 14,355 / 14,353 |
+| `bpf_trace_run2` / `bpf_trace_run1` | 14,343 / 14,343 |
+| `_raw_spin_unlock` / `_raw_spin_unlock_irqrestore` | 14,343 / 14,343 |
+| `_raw_spin_lock` / `_raw_spin_lock_irqsave` | 14,343 each |
+| `schedule` / `__schedule` | 14,343 each |
+| `_printk` / `vprintk_emit` | 14,343 each |
+| `__kmalloc_noprof` / `kmem_cache_alloc_noprof` | 14,343 each |
 
-The last four families share a 1,490-function dependency cycle. Closing its
+The last four families share a 1,492-function dependency cycle. Closing its
 recorded dependencies requires the whole 2,255-node set. Its 2,133 image members
 are exactly the image functions with majority (>50%) reach. A highly reached
 leaf alone is insufficient to admit callers with other rejected dependencies.
@@ -35,10 +35,10 @@ in WK's graph, including binding entries and `copy_mc_enhanced_fast_string` /
 presence is not a lowering failure. Missing targets can enlarge the closure.
 These counts are neither BusyBox call frequency nor predicted admission gains.
 
-Raw: `results/m2-core-wk-042115-20261008.tar.gz`: full `ranked-functions.tsv` (22,092
+Raw: `results/m2-core-wk-060838-20261008.tar.gz`: full `ranked-functions.tsv` (22,097
 names), `majority-core.tsv`, `common-core.tsv`, summary and report script.
 SCC bitsets agree with independent traversal of 31 actual image roots.
-The previous WK ranking remains in `results/m2-core-wk-030431-20261008.tar.gz`;
+The previous WK ranking remains in `results/m2-core-wk-042115-20261008.tar.gz`;
 graph changes do not establish compiler progress.
 
 | Rule | Functions newly admitted | Differential test |
