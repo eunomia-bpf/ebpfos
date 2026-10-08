@@ -25,12 +25,15 @@ can still overcount individual sites.
 | `fwnode_full_name_string:35` | 1,174 | 13,678 | 1 |
 | `fwnode_full_name_string:50` | 1,174 | 13,678 | 1 |
 | `fwnode_full_name_string:76` | 1,174 | 13,678 | 1 |
+| `struct smp_ops.send_call_func_single_ipi` | 1,172 | 13,676 | 2 |
+| `struct smp_ops.send_call_func_ipi` | 1,172 | 13,676 | 1 |
 
 The largest sets remain open: dynamic program values in `bpf_prog.bpf_func`,
 APIC updates with unresolved destinations, and unattributed write effects for
 clocksource and core ops tables. Known functions are not a closed target set.
-Immutable-record and conditional-callback specialization produced no core
-gain in canonical compiler checks; these do not displace the ranked queue.
+The remaining two indirect sites in each specialized CPU callback variant are
+these `smp_ops` IPI methods, not tracepoint calls as the previous SC status
+stated. Known singleton targets do not close unattributed write effects.
 
 Raw: `results/sc-call-priority-wk-014152-20261008.tar.gz`: `summary.json`,
 `ranked-bindings.json`, `ranked-bindings.tsv`, `indirect-sites.json`,

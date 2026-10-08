@@ -257,17 +257,24 @@ struct CallbackSpecialize {
               }
               auto &values=source.flow(call->getArgOperand(argument.getArgNo()));
               if(!values.unknown.empty() || values.targets.empty())continue;
-              bool supported=true;
-              for(auto *member:values.targets) {
-                std::set<std::pair<unsigned,unsigned>> seen;
-                supported &= sameType(source.btf,pointer->type,source.prototype(member),seen) &&
-                  callableArgument(argument,member,source);
+              if(!values.null && values.targets.size()==1) {
+                // A closed singleton flow denotes that exact source pointer,
+                // even when a return/descriptor load supplies its operand.
+                // It uses ordinary constant substitution, not scalar IDs.
+                target=*values.targets.begin();
+              } else {
+                bool supported=true;
+                for(auto *member:values.targets) {
+                  std::set<std::pair<unsigned,unsigned>> seen;
+                  supported &= sameType(source.btf,pointer->type,source.prototype(member),seen) &&
+                    callableArgument(argument,member,source);
+                }
+                if(!supported || (source.closedInputs(callee) && source.flow(&argument).unknown.empty()))continue;
+                // Retain this argument: the caller still chooses its value.
+                // A private copy has only these closed actual inputs and is
+                // lowered to ordinary dispatch by IndirectLower.
+                finite.emplace(argument.getArgNo(),values.targets);continue;
               }
-              if(!supported || (source.closedInputs(callee) && source.flow(&argument).unknown.empty()))continue;
-              // Retain this argument: the caller still chooses its value.
-              // A private copy has only these closed actual inputs and is
-              // lowered to ordinary dispatch by IndirectLower.
-              finite.emplace(argument.getArgNo(),values.targets);continue;
             }
             if(index<0) {refusals.emplace(callee,argument.getArgNo(),target,"missing_source_parameter");continue;}
             auto *pointer=source.btf.type(source.btf.strip(btf_params(prototype)[index].type));
@@ -280,10 +287,11 @@ struct CallbackSpecialize {
             if(!constantCallableArgument(argument,target,source)) {
               refusals.emplace(callee,argument.getArgNo(),target,"unsupported_callback_uses");continue;
             }
-            // A private entry can still receive an open value from an outer
-            // wrapper. Keep ordinary closed private dispatches shared, but
-            // specialize this actual constant when its other inputs are open.
-            if(source.closedInputs(callee) && source.flow(&argument).unknown.empty())continue;
+            // Share a closed private dispatch only when all source pointer
+            // uses support its representation. Stores/address observations
+            // still need exact constant substitution, even with closed inputs.
+            if(source.closedInputs(callee) && source.flow(&argument).unknown.empty() &&
+               callableArgument(argument,target,source))continue;
             arguments.emplace(argument.getArgNo(),target);
           }
           // Specialize an optional NULL callback together with a resolved

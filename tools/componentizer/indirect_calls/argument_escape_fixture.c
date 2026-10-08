@@ -12,7 +12,7 @@ long forwarded_caller(long x) { return observe_relay(target,x); }
  * open registration entry and its field must not become a closed dispatch. */
 struct saved_callback { callback fn; };
 struct saved_callback saved;
-__attribute__((noinline)) long store_and_invoke(callback fn,long x) {
+static __attribute__((noinline)) long store_and_invoke(callback fn,long x) {
     saved.fn=fn;
     return fn(x);
 }
@@ -24,3 +24,12 @@ __attribute__((noinline)) long optional_invoke(callback fn,callback condition,lo
 }
 long null_condition(long x) { return optional_invoke(target,0,x); }
 long dynamic_condition(callback condition,long x) { return optional_invoke(target,condition,x); }
+static callback const singleton_callbacks[]={target,target,target};
+/* Keep a real loaded operand for the value-flow compiler control. */
+__attribute__((optnone)) long singleton_flow(unsigned index,long x) {
+    return store_and_invoke(singleton_callbacks[index%3],x);
+}
+static callback const nullable_callbacks[]={target,0,target};
+__attribute__((optnone)) long nullable_flow(unsigned index,long x) {
+    return store_and_invoke(nullable_callbacks[index%3],x);
+}
