@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 
+#include "../idioms/x86_locked_effects.h"
+
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -1157,9 +1159,10 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   if (gs && StringRef(registerInfo->getName(
           instruction.getOperand(4).getReg())) != "GS")
     return false;
-  // This rule consumes the source's full memory clobber and unused flags.
+  // This rule consumes the source's full memory clobber; returned flags
+  // describe this same atomic effect.
   // A LOCK operation is one atomic effect, never a volatile load/store pair.
-  if (locked && (gs || !memoryClobber || signFlag || zeroFlag ||
+  if (locked && (gs || !memoryClobber ||
       memory->getType()->getPointerAddressSpace() != 0 ||
       getKnownAlignment(memory, call->getModule()->getDataLayout(), call).value() < bits / 8))
     return false;
@@ -1204,7 +1207,11 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       amount = builder.CreateZExtOrTrunc(source, integer);
   }
   Value *updated;
-  if (gs || locked) {
+  if (locked) {
+    updated = x86_effects::emitLockedArithmetic(builder,
+        (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
+            AtomicRMWInst::Add, memory, amount, Align(bits / 8)).newValue;
+  } else if (gs) {
     Value *old = builder.CreateAtomicRMW(
         (decrement || sub) ? AtomicRMWInst::Sub : bitOr ? AtomicRMWInst::Or :
             AtomicRMWInst::Add, memory, amount,
@@ -1226,9 +1233,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
     builder.CreateCall(InlineAsm::get(barrierType, "", "~{memory}", true));
   }
   if (signFlag || zeroFlag) {
-    Value *flag = signFlag ?
-        builder.CreateICmpSLT(updated, builder.getIntN(bits, 0)) :
-        builder.CreateICmpEQ(updated, builder.getIntN(bits, 0));
+    Value *flag = x86_effects::arithmeticFlag(builder, updated, signFlag);
     call->replaceAllUsesWith(builder.CreateZExt(flag, builder.getInt8Ty()));
   }
   call->eraseFromParent();
