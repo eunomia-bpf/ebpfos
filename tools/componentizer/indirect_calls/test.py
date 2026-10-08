@@ -12,6 +12,7 @@ def main():
     p.add_argument('--plugin', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--census', type=Path)
+    p.add_argument('--subprograms', type=Path)
     p.add_argument('--splitter', type=Path)
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -199,6 +200,20 @@ def main():
     assert sites['public_caller']['specialization']==sites['public_again']['specialization']==public['target']
     assert 'incompatible_caller' not in sites
     assert not json.loads((out/'argument_escape_fixture-bindings.json').read_text())['specializations']
+    if args.subprograms:
+        # Exercise the actual final BPF compiler path on both resolved
+        # dispatches and an open source field; native diagnostics still work.
+        final=['opt','-load-pass-plugin='+str(args.subprograms.resolve()),
+               '-passes=ebpfos-component-subprograms,verify','-disable-output']
+        for stem in ('fixture','indexed_fixture'):
+            run([*final,'-mtriple=bpf',out/(stem+'-lowered.bc')])
+        run([*final,out/'open_fixture-lowered.bc'])
+        rejected=subprocess.run([*final,'-mtriple=bpf',out/'open_fixture-lowered.bc'],
+                                stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        assert rejected.returncode and 'unresolved indirect call target set before BPF code generation' in rejected.stderr
+        assert 'unattributed_memory_writes' in rejected.stderr
+        assert json.loads((out/'open_fixture-bindings.json').read_text())['unresolved_calls']
+        (out/'open-final-diagnostic.log').write_text(rejected.stderr)
     # Reduced signatures retain the real debug ABI and the original BTF
     # positions. Rediscovery must still identify the typed record argument.
     env={**os.environ,'EBPFOS_STATIC_CALL_BTF':str(out/'argument_taken_fixture.o'),

@@ -85,6 +85,13 @@ admission. Their generated selector argument currently limits multi-target
 calls to four source arguments. Varargs, musttail/invoke, operand bundles and aggregate ABIs
 remain unsupported.
 
+Unlowered calls retain `ebpfos.unresolved.call` metadata describing their
+source field and unresolved effects. Final BPF subprogram preparation reports
+any remaining register-indirect call instead of emitting `callx`, which the
+stock verifier rejects. Direct calls and LLVM's immediate helper-number
+representation remain available; the stock verifier checks their contracts.
+The lowering report lists `unresolved_calls` with known targets and reasons.
+
 Function values used by a lowered field become scalar entry identities in
 the same pointer-sized storage. Initializer leaves and closed stores are
 rewritten; full-width pointer-to-integer stores are recognized as exact

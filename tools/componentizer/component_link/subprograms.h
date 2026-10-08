@@ -7,6 +7,7 @@
 #include "llvm/IR/Module.h"
 #include "parameter_debug.h"
 #include "../debug_linkage.h"
+#include "../indirect_calls/ready.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
@@ -15,6 +16,7 @@ namespace component_link {
 // making the helper an independently verified global or changing its body.
 inline bool finalizeSubprograms(llvm::Module &module) {
   using namespace llvm;
+  ebpfos::requireResolvedCalls(module);
   bool changed = false;
   for (Function &function : module) {
     if (function.isDeclaration()) continue;

@@ -396,11 +396,26 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
           if(auto *compare=dyn_cast<ICmpInst>(user))for(unsigned index=0;index<2;++index)
             if(function(compare->getOperand(index)))compare->setOperand(index,encoded(cast<Constant>(compare->getOperand(index))));
     }
-    unsigned lowered=0,blocked=0,ordinal=0;
+    unsigned lowered=0,blocked=0,ordinal=0;json::Array unresolved;
     for(auto &s:analysis.sites) {
       auto *old=dyn_cast<CallInst>(s.call);bool field=s.fields.size()==1 && selected.count(*s.fields.begin());
       if(!s.closed || !old || old->hasOperandBundles() || old->isMustTailCall() || s.call->getFunctionType()->isVarArg() || !scalarABI(*s.call) ||
          (s.values.targets.size()>1 && ((!field && !scalarFlow(s.call->getCalledOperand())) || s.call->arg_size()>=5))) {
+        // Keep the source reason on the call through extraction and ABI
+        // lowering, so final code generation diagnoses the unresolved set
+        // rather than emitting callx for the stock verifier to reject.
+        std::set<std::string> reasons=s.unknown;
+        if(s.closed)reasons.insert("unsupported_dispatch_abi_or_representation");
+        SmallVector<Metadata *> description;
+        for(auto field:s.fields)description.push_back(MDString::get(m.getContext(),analysis.name(field)));
+        for(auto &reason:reasons)description.push_back(MDString::get(m.getContext(),reason));
+        s.call->setMetadata("ebpfos.unresolved.call",MDNode::get(m.getContext(),description));
+        auto row=a.site(s.call);row["unknown"]=strings(reasons);
+        std::set<std::string> fields,targets;
+        for(auto field:s.fields)fields.insert(analysis.name(field));
+        for(auto *target:s.values.targets)targets.insert(target->getName().str());
+        row["fields"]=strings(fields);row["targets"]=strings(targets);
+        unresolved.push_back(std::move(row));
         ++blocked;continue;
       }
       auto *md=description(a,s.prototype,field ? analysis.name(*s.fields.begin()) : "value-flow",s.values.targets,true);
@@ -547,7 +562,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       if(error)report_fatal_error("cannot write field publication report");
       out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"specializations",std::move(specialization.records)},
         {"specialized_calls",specialization.rewritten},{"specialized_call_sites",std::move(specialization.sites)},
-        {"callback_refusals",specialization.refusalReport()},
+        {"callback_refusals",specialization.refusalReport()},{"unresolved_calls",std::move(unresolved)},
         {"fields",std::move(publication)},
         {"parameters",std::move(parameters)},{"globals",std::move(globalPublication)}}));
     }
