@@ -20,6 +20,14 @@ int main(int argc, char **argv) {
   LLVMContext c; SMDiagnostic diagnostic;
   auto m = parseIRFile(Input, diagnostic, c);
   if (!m) { diagnostic.print(argv[0], errs()); return 1; }
+  // A closure excludes other source functions using the same mutable state.
+  // Those users must remain possible while optimizing a measurement program.
+  // Driver storage is created later and retains its genuinely private scope.
+  for (GlobalVariable &global : m->globals())
+    if (!global.isConstant() && !global.isDeclaration()) {
+      global.setLinkage(GlobalValue::ExternalLinkage);
+      global.setComdat(nullptr);
+    }
   // The component linker clones the image's compile-unit debug inventories.
   // Retain the loaded members' reachable types, variables and source locations
   // without making every following pass parse unrelated image debug metadata.

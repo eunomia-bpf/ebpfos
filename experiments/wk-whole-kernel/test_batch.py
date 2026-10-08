@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Observed batch hazards: closure propagation, diagnostic attribution, extraction."""
 import argparse
+import base64
 import csv
 import gzip
 import json
@@ -11,11 +12,17 @@ import tarfile
 import tempfile
 import unittest
 from report import complete_functions, recover_auxiliary, refresh_failure_diagnostics, cause, owner
-from run import verifier_failure, classify, global_root_verified, apply_verdict
+from run import verifier_failure, classify, global_root_verified, apply_verdict, decode_results
 import run
 
 
 class Results(unittest.TestCase):
+    def test_poweroff_console_interleaving_is_transport_only(self):
+        data = gzip.compress(b'actual recorded loader output')
+        encoded = base64.b64encode(data).decode()
+        text = 'WK_RESULTS_BEGIN\n'+encoded[:19]+'reboot: Power off not available: System halted instead'+encoded[19:]+'\nWK_RESULTS_END\nWK_COMPLETE\n'
+        self.assertEqual(decode_results(text),data)
+
     def test_compiler_families_do_not_split_on_function_names(self):
         row = dict(compiled=False, compiler_stage='codegen',
             compiler_message="error: couldn't allocate output register for constraint '{@cce}' at line 2149787862")
@@ -90,6 +97,8 @@ __attribute__((noinline)) long leaf(struct item *p, long n) { return p->value + 
 extern long alias(struct item *, long) __attribute__((alias("leaf")));
 long caller(struct item *p) { return alias(p, 7); }
 long unrelated(long x) { return x * 2; }
+long read_shared(void) { return shared; }
+void write_shared(long n) { shared = n; }
 ''')
         subprocess.run(['clang-18','-g','-O1','-emit-llvm','-c',source,'-o',tmp/'source.bc'],check=True)
         subprocess.run([tool,'--input',tmp/'source.bc','--out',tmp/'units'],check=True,stdout=subprocess.DEVNULL)
@@ -111,7 +120,16 @@ long unrelated(long x) { return x * 2; }
                 data = subprocess.check_output([tool,'--input',tmp/'source.bc','--out',tmp/f'range-{start}-{shard}',
                     '--start',str(start),'--count','2','--shard',str(shard),'--shards','2'],text=True)
                 extracted.extend(map(int,data.split()))
-        assert sorted(extracted) == [0,1,2], extracted
+        # Also cover the final short range.
+        for shard in (0,1):
+            data = subprocess.check_output([tool,'--input',tmp/'source.bc','--out',tmp/f'range-4-{shard}',
+                '--start','4','--count','2','--shard',str(shard),'--shards','2'],text=True)
+            extracted.extend(map(int,data.split()))
+        assert sorted(extracted) == [0,1,2,3,4], extracted
+        for index, opcode in [(3,'load i64'),(4,'store i64')]:
+            subprocess.run(['opt-18','-passes=default<O2>',tmp/'units'/f'{index}.bc','-o',tmp/f'optimized-{index}.bc'],check=True)
+            text = subprocess.check_output(['llvm-dis-18',tmp/f'optimized-{index}.bc','-o','-'],text=True)
+            assert opcode in text and '@shared' in text, text
 
 
 def guest_controls(build, out):

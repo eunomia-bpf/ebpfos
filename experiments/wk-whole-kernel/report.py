@@ -123,6 +123,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         admitted=sum(r['admitted'] for r in rows), closure_complete=len(complete),
         statuses=dict(Counter(r['verification'] for r in rows)), clusters=clusters,
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
+    summary['shared_state_external'] = all(r.get('shared_state_external',False) for r in rows)
     summary['auxiliary'] = dict(measured=len(auxiliary), compiled=sum(r['compiled'] for r in auxiliary),
                                admitted=sum(r['admitted'] for r in auxiliary))
     with gzip.open(run/'auxiliary-functions.jsonl.gz', 'wt') as stream:
@@ -145,6 +146,11 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         f'closure-complete **{summary["closure_complete"]}/20,965**. '
         'All-eBPF boot/BusyBox untested.\n\n')
     if 'delta' in summary: header += 'Delta from previous full run: '+', '.join(f'{k} {v:+d}' for k,v in summary['delta'].items())+'.\n\n'
+    if not summary['shared_state_external']:
+        header += ('Baseline limitation: isolated mutable state was private during O2, which can fold reads and remove writes. '
+                   'These counts describe that compiler output; the next full run preserves shared-state visibility.\n\n')
+    elif previous and not previous[-1].get('shared_state_external',False) and not limit:
+        header += 'The delta also includes the batch repair preserving shared-state visibility; it cannot be attributed to one owner rule.\n\n'
     header += ('Canonical LLVM 18.1.3 IR and saved BTF; stock canonical Linux `2d3e88d9f` KVM image, verifier limits unchanged. '
         'Every source body receives independent code generation; admission requires the stock success message for its named global root. Loads include actual compiled callees; '
         'uncompiled/unavailable callees and open bindings are link failures, not verifier rejections. '

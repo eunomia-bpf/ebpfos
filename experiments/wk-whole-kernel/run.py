@@ -178,7 +178,8 @@ def compile_all(build, run, prepared, inventory, jobs, limit):
         try:
             stage, text, obj = lower(build, work/f'{index}.bc', folder, logdir)
             row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
-                       compiler_message=message(text), instructions=None, admitted=False, verification='pending')
+                       compiler_message=message(text), instructions=None, admitted=False, verification='pending',
+                       shared_state_external=True)
             if obj:
                 row['instructions'] = instruction_count(obj, names[index])
                 packed(run/'objects'/f'{index}.o.gz', obj.read_bytes())
@@ -310,7 +311,9 @@ echo WK_RESULTS_BEGIN
 /bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64
 echo WK_RESULTS_END
 echo WK_COMPLETE
-/bin/busybox poweroff -f
+# Let the host stop QEMU after receiving the full stream. Canonical poweroff
+# halts with queued tty bytes and can interleave printk into the archive.
+while :; do /bin/busybox sleep 1; done
 '''); (fs/'init').chmod(0o755)
     listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
     cpio = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'], cwd=fs,
@@ -336,8 +339,7 @@ echo WK_COMPLETE
     packed(run/'kvm'/f'{number}.serial.gz', (json.dumps({'argv':list(map(str,argv)), 'rc':rc})+'\n').encode()+text.encode())
     if 'WK_COMPLETE' not in text:
         shutil.rmtree(folder); raise RuntimeError(f'KVM batch {number} incomplete, rc={rc}')
-    encoded = text.split('WK_RESULTS_BEGIN', 1)[1].split('WK_RESULTS_END', 1)[0]
-    data = base64.b64decode(encoded)
+    data = decode_results(text)
     (run/'kvm'/f'{number}.tar.gz').write_bytes(data)
     results = {}
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
@@ -350,6 +352,14 @@ echo WK_COMPLETE
             results[index] = row
     shutil.rmtree(folder)
     return results
+
+
+def decode_results(text):
+    encoded = text.split('WK_RESULTS_BEGIN', 1)[1].split('WK_RESULTS_END', 1)[0]
+    # Recover the complete streams from the observed old-init poweroff race.
+    # Preserve the original serial output separately; never edit load logs.
+    encoded = encoded.replace('reboot: Power off not available: System halted instead', '')
+    return base64.b64decode(''.join(encoded.split()), validate=True)
 
 
 def verify_all(build, run, indices, rows, jobs, batch_size):
@@ -551,6 +561,69 @@ def resume_loads(args):
     return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
 
 
+def resume_verification(args):
+    """Recover complete KVM records and retry only transport-lost loads."""
+    run = args.resume_verification.resolve()
+    build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
+    with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
+    with gzip.open(run/'functions.tsv.gz', 'rt') as stream: inventory = list(csv.DictReader(stream, delimiter='\t'))
+    original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
+    rows = {}
+    for record in inventory[:args.limit or None]:
+        index = int(record['id'])
+        with gzip.open(run/'rows'/f'{index}.json.gz', 'rt') as stream: row = json.load(stream)
+        row['verification'] = 'not_compiled' if not row['compiled'] else 'ready'
+        if row['compiled'] and not (run/'load-objects'/f'{index}.o.gz').exists():
+            # The interrupted run completed preparation. Retain its real first
+            # source/driver/lowering failure rather than inventing a load.
+            for stage in ['source','driver','idioms','assembly','optimize','types','codegen']:
+                log = run/'link'/str(index)/(stage+'.gz')
+                if not log.exists(): continue
+                with gzip.open(log,'rt') as stream: command = json.loads(stream.readline()); text = stream.read()
+                if command['rc']:
+                    row.update(verification='link_failure',verifier_class='component_link' if stage in {'source','driver'} else 'linked_'+stage,
+                               verifier_message=message(text)); break
+            if row['verification'] == 'ready': raise RuntimeError(f'no load object or recorded preparation failure for {index}')
+        rows[index] = row
+    partial = run/('interrupted-kvm-'+datetime.now(timezone.utc).strftime('%H%M%S'))
+    (run/'kvm').rename(partial); (run/'kvm').mkdir()
+    # A terminated guest can leave a partial stream in its temporary folder.
+    for folder in build.glob('guest-*'):
+        if (folder/'serial.log').exists(): packed(partial/(folder.name+'.serial.gz'),(folder/'serial.log').read_bytes())
+        shutil.rmtree(folder)
+    recovered = set()
+    for serial in partial.glob('*.serial.gz'):
+        archive = partial/serial.name.replace('.serial.gz','.tar.gz')
+        if not archive.exists():
+            with gzip.open(serial,'rt') as stream: text = stream.read()
+            if 'WK_COMPLETE' not in text or 'WK_RESULTS_END' not in text: continue
+            try:
+                data = decode_results(text)
+                with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as check: list(check)
+            except (ValueError,tarfile.TarError,EOFError,OSError): continue
+            archive.write_bytes(data)
+        destination = run/'kvm'/('recovered-'+archive.name); archive.rename(destination)
+        with tarfile.open(destination) as saved:
+            contents = {m.name.removeprefix('./'):saved.extractfile(m).read() for m in saved if m.isfile()}
+        for name, content in contents.items():
+            if not name.endswith('.json'): continue
+            index = int(name.removesuffix('.json')); measured = json.loads(content)
+            apply_verdict(rows[index],measured,contents[f'{index}.verifier'].decode(errors='replace'),
+                          contents[f'{index}.libbpf'].decode(errors='replace'))
+            recovered.add(index)
+    remaining = [i for i,r in rows.items() if r['verification']=='ready' and i not in recovered]
+    print(f'recovered {len(recovered)} real KVM records; retry {len(remaining)} transport-lost loads',flush=True)
+    verify_all(build,run,remaining,rows,args.jobs,args.batch_size)
+    original_names = {o['function'] for o in original}
+    final = [r for r in rows.values() if r['function'] in original_names]
+    auxiliary = [r for r in rows.values() if r['function'] not in original_names]
+    from report import publish
+    publish(run,final,inventory,args.limit,auxiliary)
+    if not args.limit and (args.watch or args.publish): publish_status(run)
+    print(f'complete {run}',flush=True); shutil.rmtree(build)
+    return identity['source_key']
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--jobs', type=int, default=os.cpu_count())
@@ -559,12 +632,14 @@ def main():
     p.add_argument('--watch', action='store_true', help='rerun after tools/componentizer compiler changes')
     p.add_argument('--publish', action='store_true', help='commit and push the completed one-page report; --watch does this automatically')
     p.add_argument('--resume', type=Path, help='recover load preparation from a completed compilation checkpoint after a batch-driver repair')
+    p.add_argument('--resume-verification', type=Path, help='recover completed KVM loads and retry results lost by interrupted serial transport')
     args = p.parse_args()
     if args.jobs < 1 or args.batch_size < 1: p.error('positive jobs and batch size required')
     os.chdir(ROOT)
     while True:
-        key = resume_loads(args) if args.resume else run_once(args)
+        key = resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
         args.resume = None
+        args.resume_verification = None
         if not args.watch: break
         print('watching for compiler changes', flush=True)
         while source_key() == key: time.sleep(30)

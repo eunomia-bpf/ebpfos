@@ -40,10 +40,13 @@ public:
     }
     if (auto *g = dyn_cast<GlobalVariable>(value)) {
       auto *copy = new GlobalVariable(unit, g->getValueType(), g->isConstant(),
-          g->isDeclaration() ? GlobalValue::ExternalLinkage : GlobalValue::InternalLinkage,
+          GlobalValue::ExternalLinkage,
           nullptr, g->getName(), nullptr, g->getThreadLocalMode(), g->getAddressSpace());
       copy->copyAttributesFrom(g); copy->setComdat(nullptr);
-      copy->setLinkage(g->isDeclaration() ? GlobalValue::ExternalLinkage : GlobalValue::InternalLinkage);
+      // Mutable Linux state has users in other compilation units. Privatizing
+      // it makes O2 fold reads to initial values and remove writes entirely.
+      // This is an isolated measurement unit, not the whole kernel's users.
+      copy->setLinkage(GlobalValue::ExternalLinkage);
       if (g->hasInitializer()) globals.emplace_back(g, copy);
       return copy;
     }

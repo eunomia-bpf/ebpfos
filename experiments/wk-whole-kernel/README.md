@@ -74,6 +74,17 @@ compiler pipeline (`results/wk-standalone-controls-20261007/`).
 that run's completed compilation outputs and plugins, rebuilding only the
 measurement driver. It preserves the interrupted outputs compressed. Subsequent
 watcher iterations rerun the complete image with current compiler sources.
+Mutable source state stays externally observable across units: an O2 regression
+checks that a shared read and write survive extraction. The first baseline used
+private state and is marked with that limitation; its delta includes this batch
+repair as well as owner compiler changes.
+
+The guest leaves shutdown to the host after sending `WK_COMPLETE`. Canonical
+poweroff could interleave printk into the archive or halt before queued serial
+bytes drained. `--resume-verification results/wk-<UTC>` preserves interrupted
+streams, recovers complete archives and repeats only transport-lost loads.
+The five KVM controls also pass with this transport and state repair
+(`results/wk-transport-state-controls-20261008/`).
 
 `--watch` commits and pushes each completed one-page report with its explicit
 pathspec, then reruns if compiler sources or
