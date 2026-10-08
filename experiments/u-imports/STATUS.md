@@ -11,7 +11,7 @@
 | MC-decoded LOCK arithmetic with zero/sign output, separate effect lowering | Whole IR: 3 newly lifted flag sites in `prepare_kernel_cred`, `rcu_barrier`, `rcu_barrier_tasks`; 186 volatile atomic sites across 129 functions | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: 1,024 pairs × 40 values and 40,000 concurrent calls, zero mismatches; same object admitted on canonical image |
 | Matching-image KOperation IDs from libbpf BTF, before MC effect lowering | 24 existing descriptors; 619 KOperation sites / 422 affected functions, including `_raw_spin_lock_irqsave`, `__schedule`, and core TLB paths; unmapped sites 17,555 → 16,931 | Pending next full WK run; candidate | Separate four-vCPU native/BPF KVM: CPUID and PUSHF64 IF/fixed-bit reads, 1,024 pairs × 5 values, zero mismatches; canonical stock admission |
 | Whole-image GS storage identity, CPU selection and scalar effects called by P's MC lifter | 35 newly lifted accesses / 29 functions, including printk, IRQ and scheduler accounting; unmapped sites 17,151 → 17,116 | WK `030431`: these 29 candidates move 0 → 3 compiled, 0 → 1 admitted; `ktimerd_should_run` closure-complete. Concurrent rules also contribute | Separate four-vCPU native/BPF KVM: 4,096 pairs × 16 values, zero mismatches; 8/16/32/64-bit reads/writes and LOCK XADD/CMPXCHG32/64; padded CPU instances; canonical stock admission |
-| Shared GS / explicit CPU-offset storage, with instance capabilities at direct callee boundaries | Whole image: 67 explicit selections / 37 functions; two CPU-argument ABIs lowered; one additional GS read (`perf_sample_event_took`) | Full WK delta pending; two original scheduler accessors admitted as global BPF functions in the differential | Separate four-vCPU native/BPF KVM: 4,096 pairs × 8 values, zero mismatches; unchanged canonical native bodies; canonical stock admission; unbounded caller index rejected |
+| Shared GS / explicit CPU-offset storage, with instance capabilities at direct callee boundaries | Whole image: 67 explicit selections / 37 functions; two CPU-argument ABIs lowered; one additional GS read (`perf_sample_event_took`) | WK `042115`: **2 newly admitted and closure-complete** (`arch_asym_cpu_priority`, `sched_set_itmt_core_prio`); both were rejected for unbounded CPU offsets in `030431` | Separate four-vCPU native/BPF KVM: 4,096 pairs × 8 values, zero mismatches; unchanged canonical native bodies; canonical stock admission; unbounded caller index rejected |
 | Unlocked GS INC/DEC/ADD/SUB, same-operation ZF/SF, coherent storage through linker metadata | Whole IR: 3,461 arithmetic sites / 1,439 functions, including `__schedule`, `vprintk_emit`, `_raw_spin_lock_irqsave`; 57 coherent objects and 83 explicit CPU selections | Pending full WK on updated L1 pin; candidate, no admission-gain claim | Separate four-vCPU native/BPF KVM: 4,096 pairs × 24 values, zero mismatches; stock matching-image admission; ordinary load/store proof, one unlocked native XADD |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
@@ -92,11 +92,19 @@
   This minimal image admits the family; NET=n's upstream syscall test-run returns
   `-524`, so execution uses the NET=y image with its own descriptor bindings.
   The original image has only 24 descriptors and lowers zero local operations.
-- Latest completed WK result, results/wk-20261008T030431Z: 12,957 compiled,
-  1,444 own-body admitted and 1,394 closure-complete / 20,965; delta +55/−1/+17
-  includes concurrent rules and repaired BTF measurement names. The explicit
-  CPU-selection rule is in active WK `042115`; its full admission result remains
-  pending. The new arithmetic descriptors require the updated L1 image; the
-  differential's first image was NET=y and is not a canonical whole-image result.
+- Latest completed WK result, results/wk-20261008T042115Z: **13,268 compiled,
+  1,475 own-body admitted and 1,417 closure-complete / 20,965**; delta
+  +311/+31/+23 includes concurrent rules and measurement repairs. The paired
+  scheduler rows show U's two new admissions; no claim that U explains the full
+  delta. The arithmetic descriptors remain unmeasured in a full round: active
+  `054654` retains the original canonical image.
+- WK matching-image selection landed with `af87884d`: an explicit
+  `--kernel-build .build/u-minimal-local-kernel` selects both descriptor BTF and
+  image, records their hashes and restores them on replay. Default rounds keep
+  the canonical pin. [Six host controls](../wk-whole-kernel/test_image.py), 19
+  existing batch controls and a real four-vCPU WK stock load pass (`rc=0`) on
+  the updated minimal image. This is admission plumbing, not another compiler
+  gain or execution claim. Raw: results/u-wk-image-20261008.tar.gz, including
+  paired scheduler rows, exact image identities and KVM diagnostics.
 - Native coexistence removal is complete; [inventory](../../docs/history/2026-10-06-transitional-removal.md).
   Earlier scoped closure results remain historical, outside the WK gradient.
