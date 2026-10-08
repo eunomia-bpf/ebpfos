@@ -16,6 +16,19 @@ def node(name, callees='', indirect=0):
 
 
 class JoinTests(unittest.TestCase):
+    def test_new_l1_guest_does_not_claim_canonical_image_or_prior_gain(self):
+        result=measure([dict(row('leaf'),own_body_verdict='admitted')],[node('leaf')],
+                       dict(denominator=1,measured=1,diagnostic=False,closure_complete=1,
+                            measurement='per-subprogram'),set())
+        result['guest']=dict(image_sha256='61da9cee9f084d2e',
+                             btf_sha256='9431341359ad2d76',kernel_build='/actual-l1-build')
+        report=status(result,Path('/recorded'))
+        self.assertIn('61da9cee9f08',report)
+        self.assertIn('9431341359ad',report)
+        self.assertIn('/actual-l1-build',report)
+        self.assertNotIn('Linux `2d3e88d9f`',report)
+        self.assertIn('needs two comparable full batches',report)
+
     def test_discarding_stock_logs_preserves_unmeasured_limit(self):
         for level in (1,2):
             result=measure([dict(row('leaf'),own_body_verdict='admitted')],[node('leaf')],

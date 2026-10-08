@@ -11,7 +11,7 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CORE_ARCHIVE = ROOT/'results/m2-core-wk-042115-20261008.tar.gz'
+CORE_ARCHIVE = ROOT/'results/m2-core-wk-060838-20261008.tar.gz'
 
 
 def admitted_functions(rows):
@@ -176,6 +176,12 @@ def status(result, run):
         change_row = (f"| Saved-log attribution correction | {correction['admitted']:+d} recorded bodies; "
                       f"{correction['closure_complete']:+d} closures. No compiler gain. "
                       "| Saved stock checks; ambiguous BTF names excluded; no new execution |")
+    guest = result.get('guest')
+    guest_description = (f"Stock verifier on guest image SHA256 `{guest['image_sha256'][:12]}`, "
+                         f"BTF `{guest['btf_sha256'][:12]}`; unchanged limits.\n"
+                         f"Guest build: `{guest['kernel_build']}`."
+                         if guest else
+                         'Stock verifier with unchanged limits; guest identity in raw WK records.')
     return f'''# BusyBox kernel: whole-image measurement
 
 **{admission_label} {result['admitted']:,}/{n:,} ({100*result['admitted']/n:.2f}%);
@@ -190,9 +196,9 @@ over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 | Auxiliary measured / compiled / admitted | {a['measured']} / {a['compiled']} / {a['admitted']} |
 | Common-core measured / compiled / admitted / closure-complete (of {c['total']}) | {c['measured']} / {c['compiled']} / {c['admitted']} / {c['closure_complete']} |
 
-Canonical: `{result.get('llvm_identity', 'see raw identity')}`, Linux `2d3e88d9f`,
-stock KVM verifier with unchanged limits. IR/BTF/image remain at
-`/workspaces/canonical/20261006-2d3e88d9f/`; [WK report](../wk-whole-kernel/STATUS.md).
+Compiler: `{result.get('llvm_identity', 'see raw identity')}`. {guest_description}
+Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
+[WK report](../wk-whole-kernel/STATUS.md).
 Frozen configured image: 21,462 ELF functions (497 lack original IR);
 closure-complete {image['closure_complete']:,}/{image['total']:,} ({100*image['closure_complete']/image['total']:.2f}%),
 including auxiliaries. {image['measured']:,} image names measured; other bodies
@@ -251,6 +257,9 @@ def main():
     result = measure(rows, inventory, summary, image_names(archive), auxiliary,
                      image_names(archive, 'ranked-functions.tsv'))
     result['llvm_identity'] = next(line.strip() for line in identity['llvm'].splitlines() if line.strip())
+    result['guest'] = {'image_sha256': identity['input']['image.bzImage'],
+                       'btf_sha256': identity['input']['vmlinux.btf'],
+                       'kernel_build': identity.get('kernel_build') or str(Path(canonical['image']).parent)}
     result['wk_run'] = str(run)
     result['core_archive'] = str(archive.relative_to(ROOT))
     result['join_archive'] = str(args.out.with_suffix('.tar.gz'))
