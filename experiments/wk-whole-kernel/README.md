@@ -20,6 +20,10 @@ Resumes keep the original lowering pass list, recovered from saved compiler
 commands for older runs. Preparations made with later pass wiring are archived
 and retried with the original binaries and recipe; new rules enter the next
 full compilation.
+Whole-image parsers also share eight host slots across batches, including
+extraction and preparation passes. Slots are released when the holding process
+exits; waiting for memory capacity does not consume a compiler timeout or
+change stock verifier limits.
 
 Inputs stay at `/workspaces/canonical/20261006-2d3e88d9f/`; the runner does not
 use the changed persistent `vmlinux`. It records the actual LLVM version,
