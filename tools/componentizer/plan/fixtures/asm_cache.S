@@ -20,6 +20,26 @@ cache_state:
  prefetchw 4(%rdi)
  decl %ecx
  jnz .Lcache_repeat
+ /* Snapshot a complete unaligned register block before overlapping writes.
+  * The hint between reads and writes exercises word liveness at an effect. */
+ movq 0(%rdi),%rax
+ movq 8(%rdi),%rcx
+ movq 16(%rdi),%rdx
+ movq 24(%rdi),%r8
+ movq 32(%rdi),%r9
+ movq 40(%rdi),%r10
+ movq 48(%rdi),%r11
+ movq 56(%rdi),%r12
+ prefetcht0 3(%rdi)
+ prefetchw 4(%rdi)
+ movq %rax,16(%rdi)
+ movq %rcx,24(%rdi)
+ movq %rdx,32(%rdi)
+ movq %r8,40(%rdi)
+ movq %r9,48(%rdi)
+ movq %r10,56(%rdi)
+ movq %r11,64(%rdi)
+ movq %r12,72(%rdi)
  movzbl 3(%rdi),%eax
  adcq %rsi,%rax
  movq (%rsp),%rbx

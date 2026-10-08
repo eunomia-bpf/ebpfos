@@ -378,6 +378,10 @@ class FunctionEmitter {
       if (!reg) continue;
       Value *part=read(reg);if (!part) return nullptr;
       part=builder.CreateZExtOrTrunc(part,builder.getInt64Ty());
+      // Scalar memory operands retain the base pointer through their scaled
+      // index/displacement calculation. Integer ADD can otherwise become OR
+      // at known-zero address bits, which loses BPF pointer provenance.
+      // LEA without a memory effect keeps ordinary integer arithmetic.
       if (typedPointerArithmetic && reg==base && !pointer)
         pointer=builder.CreateIntToPtr(part,builder.getPtrTy());
       else value=builder.CreateAdd(value,builder.CreateMul(part,builder.getInt64(multiplier)));
@@ -394,6 +398,17 @@ public:
     constantOwner(separateConstants?MDNode::getDistinct(function.getContext(),{}):nullptr) {}
   bool emit(ArrayRef<FunctionInstruction> instructions,const FunctionRegisterABI &abi,
             std::string &failure) {
+    SmallVector<WeakVH> memoryWords;
+    auto loadWord=[&](unsigned bits,Value *pointer)->Value * {
+      auto *load=builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1),volatileMemoryAccesses);
+      // A decoded memory read supplies one stable machine word. LLVM undef
+      // bytes must not become independently chosen values at its later uses.
+      // This also keeps unaligned load/store legalization from carrying every
+      // constituent byte across later instructions instead of the word.
+      auto *word=cast<FreezeInst>(builder.CreateFreeze(load,"machine.word"));
+      memoryWords.emplace_back(word);
+      return word;
+    };
     auto fail=[&](Twine why) {failure=why.str(); function.deleteBody();return false;};
     if (abi.inputs.size()!=function.arg_size() || function.isVarArg())
       return fail("ABI does not match function type");
@@ -598,7 +613,7 @@ public:
           Value *source=nullptr,*value=nullptr;
           if (stringMove) {
             source=read(registerNumber("RSI"));if (!source) return fail(error);
-            value=builder.CreateAlignedLoad(builder.getIntNTy(bytes*8),builder.CreateIntToPtr(source,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
+            value=loadWord(bytes*8,builder.CreateIntToPtr(source,builder.getPtrTy()));
           } else value=read(registerNumber(bytes==1?"AL":bytes==2?"AX":bytes==4?"EAX":"RAX"));
           if (!value) return fail(error);
           builder.CreateAlignedStore(value,builder.CreateIntToPtr(dest,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
@@ -847,14 +862,14 @@ public:
           if (opcode=="MOV"+width+"rm" || opcode=="MOV"+width+"mr" || immediateStore ||
               opcode=="LEA"+width+"r") {
             bool store=opcode.ends_with("mr") || immediateStore,lea=opcode.starts_with("LEA");
-            Value *address=memoryAddress(inst,store?0:1,lea?0:bits/8);if (!address) return fail(error);
+            Value *address=memoryAddress(inst,store?0:1,lea?0:bits/8,!lea);if (!address) return fail(error);
             Value *pointer=builder.CreateIntToPtr(address,builder.getPtrTy());
             if (store) {
               Value *value=operand(inst.getOperand(5),bits);if (!value) return fail(error);
               builder.CreateAlignedStore(value,pointer,Align(1),volatileMemoryAccesses);
             } else {
               Value *value=lea?builder.CreateZExtOrTrunc(address,builder.getIntNTy(bits)):
-                  builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1),volatileMemoryAccesses);
+                  loadWord(bits,pointer);
               if (!write(inst.getOperand(0).getReg(),value)) return fail(error);
             }
             done=true;break;
@@ -866,8 +881,8 @@ public:
             if (!memory && !registerMove) continue;
             Value *value=nullptr;
             if (memory) {
-              Value *address=memoryAddress(inst,1,sourceBits/8);if (!address) return fail(error);
-              value=builder.CreateAlignedLoad(builder.getIntNTy(sourceBits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
+              Value *address=memoryAddress(inst,1,sourceBits/8,true);if (!address) return fail(error);
+              value=loadWord(sourceBits,builder.CreateIntToPtr(address,builder.getPtrTy()));
             } else value=read(inst.getOperand(1).getReg());
             if (!value || !write(inst.getOperand(0).getReg(),builder.CreateZExt(value,builder.getIntNTy(bits)))) return fail(error);
             done=true;break;
@@ -885,8 +900,8 @@ public:
             Value *left=accumulator?read(destination):operand(inst.getOperand(1),bits);
             Value *right=nullptr;
             if (memoryRight) {
-              Value *address=memoryAddress(inst,2,bits/8);if (!address) return fail(error);
-              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
+              Value *address=memoryAddress(inst,2,bits/8,true);if (!address) return fail(error);
+              right=loadWord(bits,builder.CreateIntToPtr(address,builder.getPtrTy()));
             } else right=operand(inst.getOperand(accumulator?0:2),bits);
             if (!left || !right) return fail(error);
             Value *carry=builder.CreateZExt(flag(0),builder.getIntNTy(bits));
@@ -987,13 +1002,13 @@ public:
             unsigned destination=memoryLeft?0:accumulator?registerNumber(bits==64?"RAX":bits==32?"EAX":bits==16?"AX":"AL"):inst.getOperand(0).getReg();
             Value *left=nullptr;
             if (memoryLeft) {
-              Value *address=memoryAddress(inst,0,bits/8);if (!address) return fail(error);
-              left=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
+              Value *address=memoryAddress(inst,0,bits/8,true);if (!address) return fail(error);
+              left=loadWord(bits,builder.CreateIntToPtr(address,builder.getPtrTy()));
             } else left=accumulator?read(destination):operand(inst.getOperand(leftIndex),bits);
             Value *right=nullptr;
             if (memoryRight) {
-              Value *address=memoryAddress(inst,leftIndex+1,bits/8);if (!address) return fail(error);
-              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
+              Value *address=memoryAddress(inst,leftIndex+1,bits/8,true);if (!address) return fail(error);
+              right=loadWord(bits,builder.CreateIntToPtr(address,builder.getPtrTy()));
             } else right=memoryLeft?operand(inst.getOperand(5),bits):accumulator?operand(inst.getOperand(0),bits):
                 shift && opcode.ends_with("r1")?builder.getIntN(bits,1):operand(inst.getOperand(leftIndex+1),bits);
             if (!accumulator && !memoryRight && !memoryLeft && !(shift && opcode.ends_with("r1")) &&
@@ -1109,8 +1124,13 @@ public:
       // those uses before checking for live incoming register values.
       pruneDeadComputation();
     }
+    // WeakVH keeps the identity of each read freeze, clearing on deletion
+    // rather than following replacements to an unbound-state freeze. Its
+    // operands still participate in the full incoming-state check below.
+    SmallPtrSet<Value *,32> loadedWords;
+    for (auto &word:memoryWords) if (word) loadedWords.insert(word);
     for (auto &block:function) for (auto &inst:block)
-      if (isa<FreezeInst>(inst) && !inst.use_empty())
+      if (isa<FreezeInst>(inst) && !inst.use_empty() && !loadedWords.count(&inst))
         return fail(inst.getName().starts_with("undefined.flag")?
             "function uses architecturally undefined flags":
             Twine("function reads incoming state not bound by its caller ABI: ")+inst.getName());

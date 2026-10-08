@@ -115,9 +115,9 @@ try:
     source_input=build/('functions.bc' if native_objects else 'driver.bc')
     binding_plugins=['-load-pass-plugin='+str(args.kop_bindings_plugin.resolve())] if args.kop_bindings_plugin else []
     binding_pass='ebpfos-koperation-bindings,' if args.kop_bindings_plugin else ''
-    # The vector family is a closed test program. Its computational helpers
+    # These families are closed test programs. Their computational helpers
     # are checked in the driver's context, retaining all real call bodies.
-    fixture_pass='internalize,' if args.family=='avx2' else ''
+    fixture_pass='internalize,' if args.family in ('avx2','cache') else ''
     fixture_options=['-internalize-public-api-list=write_closure_driver,closure_answer,closure_license'] if fixture_pass else []
     command('lift',['opt-18',*fixture_options,*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),'-passes='+binding_pass+'p-x86-lower,'+fixture_pass+'default<O2>,verify',
         source_input,'-o',build/'lifted.bc'],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),
@@ -173,7 +173,7 @@ try:
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],
             'machine-queries':['CPUID','RDTSC','RDTSCP'],
             'fences':['LFENCE','RDTSC'],
-            'cache':['CLFLUSH','CLFLUSHOPT','CLWB','PREFETCHT0','PREFETCHW'],
+            'cache':['CLFLUSH','CLFLUSHOPT','CLWB','PREFETCHT0','PREFETCHW','MOV64rm','MOV64mr'],
             'population':['POPCNT32rr','POPCNT64rr'],
             'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4','MOVSB'],
             'memory-writes':['MOV'+str(width)+form for width in (8,16,32,64) for form in (('mr',) if width==64 else ('mr','mi'))]+['MOV64mi32'],
@@ -192,7 +192,7 @@ try:
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='cache':
         summary=json.loads((out/'summary.json').read_text())
-        summary['observables']='registers, arithmetic flags and memory bytes; no cache-latency or persistence-ordering proof'
+        summary['observables']='registers, arithmetic flags, full buffer bytes and overlapping unaligned eight-word snapshots through inline constraints and file assembly; no cache-latency or persistence-ordering proof'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='avx2':
         summary=json.loads((out/'summary.json').read_text())

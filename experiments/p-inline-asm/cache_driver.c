@@ -28,6 +28,14 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  closure_answer.result=carry|(zero<<1)|(sign<<2)|(overflow<<3);
  closure_answer.untouched=p!=cache_buffer+offset;
  closure_answer.values[0]=a;
+ // Exercise the same register-word snapshot through inline constraints.
+ asm volatile(
+  "movq 0(%%rdi),%%rax; movq 8(%%rdi),%%rcx; movq 16(%%rdi),%%rdx; movq 24(%%rdi),%%r8; "
+  "movq 32(%%rdi),%%r9; movq 40(%%rdi),%%r10; movq 48(%%rdi),%%r11; movq 56(%%rdi),%%r12; "
+  "prefetcht0 3(%%rdi); prefetchw 4(%%rdi); "
+  "movq %%rax,16(%%rdi); movq %%rcx,24(%%rdi); movq %%rdx,32(%%rdi); movq %%r8,40(%%rdi); "
+  "movq %%r9,48(%%rdi); movq %%r10,56(%%rdi); movq %%r11,64(%%rdi); movq %%r12,72(%%rdi)"
+  : : "D"(p) : "rax","rcx","rdx","r8","r9","r10","r11","r12","memory");
  closure_answer.values[1]=cache_state(p,a);
  closure_answer.values[2]=cache_buffer[offset+3]+a+1;
  unsigned long hash=0;

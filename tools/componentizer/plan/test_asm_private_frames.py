@@ -153,6 +153,14 @@ class PrivateFrames(unittest.TestCase):
         _,report=self.lift('movw %di,(%rsp)\nmovq (%rsp),%rax', expected=False)
         self.assertIn('incoming state',report['failure'])
 
+    def test_memory_words_do_not_bind_missing_addresses_or_undefined_flags(self):
+        for body,reason in (
+            ('movq (%rbx),%rax\nretq','incoming state'),
+            ('movq (%rdi),%rax\nimulq $2,%rax\njp .Lparity\nretq\n.Lparity: retq','undefined flags')):
+            with self.subTest(body=body):
+                _,report=self.lift(body,'i64 (ptr)',expected=False,prologue='',tail='')
+                self.assertIn(reason,report['failure'])
+
     def test_bounded_index_preserves_overlapping_byte_accesses(self):
         body='movq %rdi,0(%rsp)\nmovq %rdi,8(%rsp)\nmovq %rdi,16(%rsp)\nmovq %rdi,24(%rsp)\n'
         body+='andq $15,%rsi\nmovq %rdi,4(%rsp,%rsi)\nmovq (%rsp,%rsi),%rax'
