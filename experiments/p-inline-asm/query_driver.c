@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #ifdef NATIVE_ORACLE
+#define _GNU_SOURCE
 #include <stdio.h>
+#include <sched.h>
 #endif
 #define SEC(name) __attribute__((section(name),used))
 struct request {unsigned function,seed;};
@@ -12,12 +14,20 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  unsigned long a,b,c,d;
  unsigned char carry,zero,overflow,parity;
  if(!request->function) {
-  unsigned leaves[4]={0,7,0x80000000U,0x80000001U};
+  unsigned leaves[4]={0,1,7,0x80000001U};
   unsigned leaf=leaves[seed&3],subleaf=0;
+  if((seed&3)<2) {
+   unsigned aa,bb,cc,dd;
+   // Non-volatile queries have no ECX input for these unindexed leaves.
+   if(seed&1) asm("cpuid" : "=a"(aa),"=b"(bb),"=c"(cc),"=d"(dd) : "a"(1));
+   else asm("cpuid" : "=a"(aa),"=b"(bb),"=c"(cc),"=d"(dd) : "a"(0));
+   a=aa;b=bb;c=cc;d=dd;carry=zero=overflow=parity=0;
+  } else {
   /* CPUID writes EAX/EBX/ECX/EDX, clearing every upper half. Flags survive. */
   asm volatile("testl %k8,%k8; cpuid"
    : "=a"(a),"=b"(b),"=c"(c),"=d"(d),"=@ccc"(carry),"=@cce"(zero),"=@cco"(overflow),"=@ccp"(parity)
    : "r"(seed),"0"((unsigned long)leaf),"2"((unsigned long)subleaf) : "memory");
+  }
   closure_answer.values[0]=a;closure_answer.values[1]=b;
   closure_answer.values[2]=c;closure_answer.values[3]=d;
   closure_answer.untouched=query_cpuid_pair(leaf,subleaf)!=(a|(b<<32));
@@ -45,6 +55,8 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
 char closure_license[] SEC("license")="GPL";
 #else
 int main(void) {
+ cpu_set_t affinity;CPU_ZERO(&affinity);CPU_SET(0,&affinity);
+ if(sched_setaffinity(0,sizeof(affinity),&affinity))return 1;
  for(unsigned function=0;function<2;++function) for(unsigned seed=0;seed<512;++seed) {
   struct request request={function,seed};write_closure_driver(&request);
   printf("CASE %u %u %d %u %lu %lu %lu %lu\n",function,seed,

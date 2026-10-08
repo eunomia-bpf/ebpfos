@@ -189,7 +189,7 @@ try:
         admission_btf=str(admission_btf),admission_image=str(admission_image)),indent=2)+'\n')
     if args.family=='machine-queries':
         summary=json.loads((out/'summary.json').read_text())
-        summary['observables']='CPUID register words and preserved flags; timestamp upper halves and flags, not time values (independent clocks)'
+        summary['observables']='CPUID register words, non-volatile leaves 0/1 without ECX inputs, indexed leaves and preserved flags; timestamp upper halves and flags, not time values (independent clocks)'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='fences':
         summary=json.loads((out/'summary.json').read_text())

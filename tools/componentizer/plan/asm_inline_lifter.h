@@ -91,7 +91,8 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID" || opcode=="LFENCE" ||
         opcode=="CLFLUSH" || opcode=="CLFLUSHOPT" || opcode=="CLWB" ||
         opcode=="PREFETCHT0" || opcode=="PREFETCHW") {
-      if (!assembly->hasSideEffects()) return fail("machine instruction requires a side-effecting source");
+      if (opcode!="CPUID" && !assembly->hasSideEffects())
+        return fail("machine instruction requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.
     }
     if (desc.isCall()) {

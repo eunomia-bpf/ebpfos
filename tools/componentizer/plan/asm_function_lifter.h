@@ -506,6 +506,10 @@ public:
           !arg.getType()->isPointerTy()) return fail("unsupported input ABI type");
       unsigned number=registerNumber(abi.inputs[arg.getArgNo()]);
       Value *value=arg.getType()->isPointerTy()?builder.CreatePtrToInt(&arg,builder.getInt64Ty()):&arg;
+      if (auto known=abi.constantInputs.find(arg.getArgNo());known!=abi.constantInputs.end()) {
+        if (known->second->getType()!=arg.getType()) return fail("constant input ABI type mismatch");
+        value=known->second;
+      }
       auto reg=machineRegister(abi.inputs[arg.getArgNo()]);
       unsigned bits=value->getType()->getIntegerBitWidth();
       if (!number || !reg || bits>reg->bits) return fail("invalid input ABI register");
@@ -795,6 +799,12 @@ public:
           if (opcode=="CPUID") {
             Value *leaf=read(registerNumber("EAX")),*subleaf=read(registerNumber("ECX"));
             if (!leaf || !subleaf) return fail(error);
+            // Intel SDM, CPUID leaves 00H/01H: ECX is output only.
+            // Other leaves retain their actual input, including an unbound
+            // input that must still reject after SSA simplification.
+            Value *unindexed=builder.CreateOr(builder.CreateICmpEQ(leaf,builder.getInt32(0)),
+                builder.CreateICmpEQ(leaf,builder.getInt32(1)));
+            subleaf=builder.CreateSelect(unindexed,builder.getInt32(0),subleaf);
             arguments.append({leaf,subleaf});
           }
           if (opcode!="RDTSC") {

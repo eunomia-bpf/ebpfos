@@ -130,6 +130,8 @@ struct InlineBindings {
         if (auto previous=incoming.find(bound.reg);previous!=incoming.end() && previous->second!=value)
           return fail("overlapping inputs require equal register values");
         incoming[bound.reg]=value;
+        if (auto *constant=dyn_cast<ConstantInt>(value))
+          abi.constantInputs[arguments.size()]=constant;
         arguments.push_back(value);
         // A memory operand binds its address, not the loaded value.
         abi.inputs.push_back(constraint.isIndirect?StringRef(bound.address).drop_front().upper():StringRef(bound.text).drop_front().upper());

@@ -709,6 +709,37 @@ ret {{i{bits},i8}} %v
             self.assertNotIn('movq',lifted)
             self.assertIn('load '+('volatile ' if effect else '')+'i64',lifted)
             self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+    def test_cpuid_preserves_constant_inputs_and_rejects_missing_indexed_inputs(self):
+        bindings='!ebpfos.koperation.bindings = !{!0}\n!0 = !{!"cpuid",i32 103}\n'
+        for leaf in (0,1,7):
+            body=f'''define {{i32,i32,i32,i32}} @query() {{
+ %v = call {{i32,i32,i32,i32}} asm "cpuid", "={{ax}},={{bx}},={{cx}},={{dx}},0"(i32 {leaf})
+ ret {{i32,i32,i32,i32}} %v
+ }}'''
+            lifted,_=self.lower(body+bindings)
+            if leaf in (0,1):
+                self.assertNotIn('asm "cpuid"',lifted)
+                self.assertIn('!ebpfos.koperation.func',lifted)
+                self.assertNotIn('freeze',lifted)
+            else:
+                self.assertIn('asm "cpuid"',lifted)
+        unknown='''define i32 @query(i32 %leaf) {
+ %v = call i32 asm "cpuid", "={ax},0,~{bx},~{cx},~{dx}"(i32 %leaf)
+ ret i32 %v
+ }'''
+        retained,_=self.lower(unknown+bindings)
+        self.assertIn('asm "cpuid"',retained)
+        indexed='''define {i32,i32} @indexed(i32 %leaf,i32 %subleaf) {
+ %v = call {i32,i32} asm "cpuid", "={ax},={cx},0,1,~{bx},~{dx}"(i32 %leaf,i32 %subleaf)
+ ret {i32,i32} %v
+ }'''
+        lifted,_=self.lower(indexed+bindings)
+        self.assertNotIn('asm "cpuid"',lifted)
+        for leaf in (0,1):
+            body=f'define i32 @unbound() {{\n%v = call i32 asm "cpuid", "={{ax}},0,~{{bx}},~{{cx}},~{{dx}}"(i32 {leaf})\nret i32 %v\n}}'
+            retained,_=self.lower(body)
+            self.assertIn('asm "cpuid"',retained)
+
     def test_mc_implicit_register_queries_and_configured_timestamp_alternatives(self):
         bindings='''!ebpfos.koperation.bindings = !{!0,!1,!2,!3}
 !0 = !{!"rdtsc",i32 101}
