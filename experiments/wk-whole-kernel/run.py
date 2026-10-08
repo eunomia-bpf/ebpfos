@@ -123,6 +123,7 @@ def build_all(build, run, jobs):
 def environment():
     return dict(os.environ, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
                 EBPFOS_TYPE_BTF=str(CANONICAL/'vmlinux.btf'),
+                EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
                 P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
 
 

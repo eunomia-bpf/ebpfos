@@ -61,3 +61,5 @@ Latest caller-state evidence: `results/p-asm-caller-final-20261008.tar.gz`
 Inline assembly failures in WK now take priority over remaining file bodies.
 Current complete WK verification: `results/p-asm-wk-current-20261008.tar.gz`
 (`summary.json`, `per-function.jsonl.gz`, raw compiler and KVM verifier logs).
+Fresh all-120 CLI/pass run: `results/p-asm-bits-all-20261008.tar.gz`;
+its assembly IR is byte-identical to the caller-state batch verified above.

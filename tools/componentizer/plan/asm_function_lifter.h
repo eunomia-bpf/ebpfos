@@ -677,6 +677,35 @@ public:
             done=true;break;
           }
           if (done) break;
+          if (bits!=8 && opcode=="POPCNT"+width+"rr") {
+            Value *value=read(inst.getOperand(1).getReg());if (!value) return fail(error);
+            auto *count=Intrinsic::getDeclaration(function.getParent(),Intrinsic::ctpop,{value->getType()});
+            Value *result=builder.CreateCall(count,{value});
+            flag(1,builder.CreateICmpEQ(value,builder.getIntN(bits,0)));
+            for (unsigned n:{0U,2U,3U,4U}) flag(n,builder.getFalse());
+            if (!write(inst.getOperand(0).getReg(),result)) return fail(error);
+            done=true;break;
+          }
+          if (bits!=8) for (StringRef operation:{"BT","BTS","BTR","BTC"}) {
+            if (opcode!=operation.str()+width+"rr" && opcode!=operation.str()+width+"ri8") continue;
+            bool test=operation=="BT";
+            unsigned source=test?0:1;
+            Value *value=read(inst.getOperand(source).getReg());
+            Value *index=operand(inst.getOperand(source+1),bits);
+            if (!value || !index) return fail(error);
+            index=builder.CreateAnd(index,builder.getIntN(bits,bits-1));
+            Value *mask=builder.CreateShl(builder.getIntN(bits,1),index);
+            flag(0,builder.CreateICmpNE(builder.CreateAnd(value,mask),builder.getIntN(bits,0)));
+            // BT preserves ZF; OF/SF/PF are architecturally undefined.
+            for (unsigned n:{2U,3U,4U}) flag(n,undefinedFlag());
+            if (!test) {
+              Value *result=operation=="BTS"?builder.CreateOr(value,mask):
+                  operation=="BTR"?builder.CreateAnd(value,builder.CreateNot(mask)):builder.CreateXor(value,mask);
+              if (!write(inst.getOperand(0).getReg(),result)) return fail(error);
+            }
+            done=true;break;
+          }
+          if (done) break;
           if (opcode=="INC"+width+"r" || opcode=="DEC"+width+"r") {
             Value *left=read(inst.getOperand(1).getReg());if (!left) return fail(error);
             Value *one=builder.getIntN(bits,1),*carry=flag(0);

@@ -3,6 +3,18 @@
 #include "asm_function_lifter.h"
 
 namespace asm_lifter {
+// These are the x86 constraint classes, not assembler operand spellings.
+// If a constant does not fit, LLVM chooses another allowed class (e.g. DX
+// for an out-of-range port). Do the same before assembling with MC.
+inline bool acceptsImmediate(StringRef code,const APInt &value) {
+  if (code=="i" || code=="n") return true;
+  if (code=="e") return value.isSignedIntN(32);
+  if (code=="I") return value.isIntN(5);
+  if (code=="J") return value.isIntN(6);
+  if (code=="K") return value.isSignedIntN(8);
+  if (code=="N") return value.isIntN(8);
+  return false;
+}
 inline std::optional<unsigned> conditionCode(StringRef code) {
   if (!code.starts_with("{@cc") || !code.ends_with("}")) return {};
   StringRef name=code.drop_front(4).drop_back();
@@ -77,7 +89,10 @@ struct InlineBindings {
         for (StringRef code:constraint.Codes)
           if (code=="i" || code=="n" || code=="e" || code=="I" || code=="J" || code=="K" || code=="N") {
             if (auto *integer=dyn_cast<ConstantInt>(value)) {
-              bound.text="$"+std::to_string(integer->getSExtValue());selected=true;break;
+              if (!acceptsImmediate(code,integer->getValue())) continue;
+              bool unsignedClass=code=="I" || code=="J" || code=="N";
+              bound.text="$"+(unsignedClass?std::to_string(integer->getZExtValue()):
+                  std::to_string(integer->getSExtValue()));selected=true;break;
             } else if (code=="i" && isa<Constant>(value)) {
               // Retain a symbolic MC operand for inventory. Translation still
               // requires the usual typed relocation binding and rejects it.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Host diagnostics for MC constraint binding; execution evidence is in KVM."""
 import os
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -10,14 +11,77 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
-    def lower(self,body):
+    def lower(self,body,features=None):
         with tempfile.TemporaryDirectory() as temporary:
             out=Path(temporary);source=out/'input.ll';result=out/'output.ll'
             source.write_text('target triple = "x86_64-pc-linux-gnu"\n'+body)
             table=out/'table.tsv';table.write_text('')
+            env=dict(os.environ,P_X86_TABLE=str(table))
+            if features is not None:
+                feature_file=out/'features.tsv'
+                feature_file.write_text(''.join(f'{bit}\t{value}\n' for bit,value in features.items()))
+                env['EBPFOS_ASM_FILES_FEATURES']=str(feature_file)
             subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),'-passes=p-x86-lower,default<O2>,verify',
-                '-S',source,'-o',result],env=dict(os.environ,P_X86_TABLE=str(table)),check=True,capture_output=True)
+                '-S',source,'-o',result],env=env,check=True,capture_output=True)
             return result.read_text(),out
+    def test_configured_alternative_selects_population_count(self):
+        text='''771: call __sw_hweight64
+772:
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions,"aM",@progbits,14
+.long 771b-.
+.long 774f-.
+.4byte 151
+.byte 773b-771b
+.byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement,"ax"
+774: popcntq $1,$0
+775:
+.popsection'''.replace('"','\\22').replace('\n','\\0A')
+        body=f'define i64 @population(i64 %x) {{\n%v = call i64 asm "{text}", "={{ax}},{{di}},~{{flags}}"(i64 %x)\nret i64 %v\n}}'
+        lifted,_=self.lower(body,{151:1})
+        self.assertNotIn(' asm ',lifted)
+        self.assertIn('llvm.ctpop.i64',lifted)
+        for features in (None,{151:0},{}):
+            with self.subTest(features=features):
+                control,_=self.lower(body,features)
+                self.assertIn(' asm ',control)
+    def test_bit_test_defined_and_undefined_flag_outputs(self):
+        for bits,suffix in ((16,'w'),(32,'l'),(64,'q')):
+            for condition in ('c','nc','e','o','p','s'):
+                body=f'''define i8 @bit(i{bits} %x,i{bits} %index) {{
+%v = call i8 asm "test{suffix} $1,$1; bt{suffix} $2,$1", "={{@cc{condition}}},r,r"(i{bits} %x,i{bits} %index)
+ret i8 %v
+}}'''
+                lifted,_=self.lower(body)
+                if condition in ('c','nc','e'):self.assertNotIn(' asm ',lifted)
+                else:self.assertIn(' asm ',lifted)
+        # I accepts 0..31. Constant 63 must use the alternative register class.
+        lifted,_=self.lower('''define i8 @constant(i64 %x) {
+%v = call i8 asm "btq $2,$1", "={@ccc},r,Ir"(i64 %x,i64 63)
+ret i8 %v
+}''')
+        self.assertNotIn(' asm ',lifted)
+        self.assertIn('63',lifted)
+    def test_port_immediate_ranges_match_native_mc_operand_selection(self):
+        body=''.join(f'''define void @port{width}_{name}() {{
+call void asm sideeffect "outb $0,${{1:w}}", "{{ax}},N{{dx}}"(i8 1,i{width} {value})
+ret void
+}}
+''' for width,name,value in [(8,'minus1',-1),(8,'max',127),(16,'max',255),(16,'large',65535)])
+        with tempfile.TemporaryDirectory() as temporary:
+            out=Path(temporary);source=out/'ports.ll';report=out/'inventory.json'
+            source.write_text('target triple = "x86_64-pc-linux-gnu"\n'+body)
+            subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),'-passes=p-x86-inline-mc-inventory',
+                '-disable-output',source],env=dict(os.environ,P_X86_INLINE_MC_REPORT=str(report)),
+                check=True,capture_output=True)
+            inventory=json.loads(report.read_text())
+            self.assertEqual(inventory['decoded_sites'],4)
+            self.assertEqual(inventory['failures'],{})
+            self.assertEqual({row['opcode']:row['sites'] for row in inventory['opcodes']},
+                {'OUT8ir':3,'OUT8rr':1})
     def test_widths_fixed_registers_multiple_outputs_and_all_conditions(self):
         bodies=[]
         for bits,suffix in [(8,'b'),(16,'w'),(32,'l'),(64,'q')]:

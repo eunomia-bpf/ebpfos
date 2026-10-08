@@ -8,7 +8,8 @@ namespace asm_lifter {
 // register/flags translator as file assembly. Effect instructions are left
 // for the effect lowerings; this path admits pure computation only.
 inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
-                                  std::string *diagnostic=nullptr) {
+                                  std::string *diagnostic=nullptr,
+                                  const MachineFeatures *features=nullptr) {
   auto fail=[&](Twine why) {if (diagnostic) *diagnostic=why.str();return false;};
   if (!isa<CallInst>(call) || assembly->getDialect()!=InlineAsm::AD_ATT)
     return fail("control-flow/dialect binding required");
@@ -25,7 +26,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   std::optional<object::SymbolRef> symbol;
   for (auto candidate:object.symbols()) if (cantFail(candidate.getName())=="__inline_mc_body") symbol=candidate;
   if (!symbol) return fail("MC function extent missing");
-  auto decoded=decodeObjectFunction(object,*symbol,decoder);
+  auto decoded=decodeObjectFunction(object,*symbol,decoder,features);
   if (!decoded) return fail(toString(decoded.takeError()));
   for (const auto &item:*decoded) {
     const auto &desc=decoder.opcodes->get(item.inst.getOpcode());

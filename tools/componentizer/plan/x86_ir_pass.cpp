@@ -1179,6 +1179,12 @@ static bool liftTimestampKoperation(CallBase *call, InlineAsm *assembly,
 
 struct Lower : PassInfoMixin<Lower> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &MAM) {
+    std::optional<asm_lifter::MachineFeatures> machineFeatures;
+    if (const char *featuresPath=std::getenv("EBPFOS_ASM_FILES_FEATURES")) {
+      auto parsed=asm_lifter::readMachineFeatures(featuresPath);
+      if (!parsed) report_fatal_error(Twine(toString(parsed.takeError())));
+      machineFeatures=std::move(*parsed);
+    }
     const char *path = std::getenv("P_X86_TABLE");
     if (!path) report_fatal_error("P_X86_TABLE is required");
     auto buffer = MemoryBuffer::getFile(path);
@@ -1364,7 +1370,8 @@ struct Lower : PassInfoMixin<Lower> {
           }
           if (asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
               asm_lifter::lift(call, assembly) ||
-              asm_lifter::liftInlineComputation(call, assembly)) { ++changed; continue; }
+              asm_lifter::liftInlineComputation(call, assembly, nullptr,
+                  machineFeatures?&*machineFeatures:nullptr)) { ++changed; continue; }
           std::string signature;
           raw_string_ostream sig(signature);
           call->getFunctionType()->print(sig);
