@@ -576,6 +576,52 @@ int main(int argc,char **argv) {
   if(cpuEffect.writes || cpuEffect.reads || !cpuRegister.writes || !cpuOverrun.writes ||
      !spans.nonCodeSpan(scalar,8) || spans.nonCodeSpan(scalar,8,1) ||
      spans.nonCodeSpan(scalar,1,-1))return 1;
+  // Dynamic per-CPU pointers retain their native pointee's type tag.
+  // Qualification alone cannot make callback bytes or an overrun data.
+  int cpuTag=btf__add_type_tag(types.data,"percpu",data);
+  int rcuTag=btf__add_type_tag(types.data,"rcu",data);
+  int cpuPointer=btf__add_ptr(types.data,cpuTag);
+  int plainPointer=btf__add_ptr(types.data,data);
+  int rcuPointer=btf__add_ptr(types.data,rcuTag);
+  int cpuContainerTag=btf__add_type_tag(types.data,"percpu",container);
+  int cpuContainerPointer=btf__add_ptr(types.data,cpuContainerTag);
+  int cpuHolder=btf__add_struct(types.data,"cpu_pointer_storage",32);
+  if(cpuTag<0 || rcuTag<0 || cpuPointer<0 || plainPointer<0 || rcuPointer<0 ||
+     cpuContainerTag<0 || cpuContainerPointer<0 || cpuHolder<0 ||
+     btf__add_field(types.data,"cpu",cpuPointer,0,0)<0 ||
+     btf__add_field(types.data,"plain",plainPointer,64,0)<0 ||
+     btf__add_field(types.data,"rcu",rcuPointer,128,0)<0 ||
+     btf__add_field(types.data,"callbacks",cpuContainerPointer,192,0)<0)return 2;
+  auto *holderType=StructType::get(add->getType(),add->getType(),add->getType(),add->getType());
+  auto *holder=new GlobalVariable(*module,holderType,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(holderType),"cpu_pointer_storage");
+  recovered.sourceStorage[holder]={unsigned(cpuHolder),0};
+  auto cpuLoad=[&](unsigned field) {
+    return builder.CreateLoad(add->getType(),builder.CreateStructGEP(holderType,holder,field));
+  };
+  auto *cpuData=cpuLoad(0),*plainData=cpuLoad(1),*rcuData=cpuLoad(2),*cpuCallbacks=cpuLoad(3);
+  auto *cpuSame=builder.CreateSelect(condition,cpuData,cpuLoad(0));
+  auto *cpuMixed=builder.CreateSelect(condition,cpuData,plainData);
+  auto *cpuMissing=builder.CreateSelect(condition,cpuData,UndefValue::get(add->getType()));
+  auto *cpuNullable=builder.CreateSelect(condition,cpuData,ConstantPointerNull::get(cast<PointerType>(add->getType())));
+  auto *cpuChanged=builder.CreateIntToPtr(builder.CreateAdd(builder.CreatePtrToInt(cpuData,
+    builder.getInt64Ty()),builder.getInt64(1)),add->getType());
+  auto *foreignCpu=new GlobalVariable(*module,builder.getInt64Ty(),false,GlobalValue::InternalLinkage,
+    builder.getInt64(0),"foreign_cpu_domain",nullptr,GlobalVariable::NotThreadLocal,1);
+  foreignCpu->setSection(".data..percpu");recovered.sourceStorage[foreignCpu]={unsigned(word),0};
+  auto *foreignCast=builder.CreateAddrSpaceCast(foreignCpu,add->getType());
+  auto *cpuInterior=builder.CreateGEP(builder.getInt8Ty(),cpuData,builder.getInt64(32));
+  auto cpuWrite=[&](Value *address) {return assemblyEffect("incq %gs:$0","=*m,~{memory},~{cc}",address);};
+  auto cpuDataEffect=cpuWrite(cpuData),cpuInteriorEffect=cpuWrite(cpuInterior);
+  auto cpuCallbackEffect=cpuWrite(builder.CreateGEP(builder.getInt8Ty(),cpuCallbacks,builder.getInt64(40)));
+  auto cpuCrossingEffect=cpuWrite(builder.CreateGEP(builder.getInt8Ty(),cpuCallbacks,builder.getInt64(36)));
+  auto cpuOverrunEffect=cpuWrite(builder.CreateGEP(builder.getInt8Ty(),cpuData,builder.getInt64(40)));
+  if(cpuDataEffect.reads || cpuDataEffect.writes || cpuInteriorEffect.reads || cpuInteriorEffect.writes ||
+     cpuWrite(cpuSame).writes || cpuWrite(builder.CreateFreeze(cpuSame)).writes ||
+     !cpuCallbackEffect.writes || !cpuCrossingEffect.writes || !cpuOverrunEffect.writes ||
+     !cpuWrite(plainData).writes || !cpuWrite(rcuData).writes || !cpuWrite(cpuMixed).writes ||
+     !cpuWrite(cpuMissing).writes || !cpuWrite(cpuNullable).writes || !cpuWrite(cpuChanged).writes ||
+     !cpuWrite(foreignCast).writes || recovered.perCpuAddress(foreignCast))return 1;
   auto *clearRecords=cast<MemSetInst>(builder.CreateMemSet(recordArray,builder.getInt8(0),168,MaybeAlign()));
   auto *clearSlot=cast<MemSetInst>(builder.CreateMemSet(codeAddress,builder.getInt8(0),8,MaybeAlign()));
   auto *clearPartial=cast<MemSetInst>(builder.CreateMemSet(codeAddress,builder.getInt8(0),4,MaybeAlign()));

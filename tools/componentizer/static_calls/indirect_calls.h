@@ -222,15 +222,9 @@ struct IndirectAnalysis {
             }
           bool data=!ambiguous && address && address->getType()->isPointerTy() &&
             !address->getType()->getPointerAddressSpace();
-          if(data && access.perCpu) {
-            int64_t offset=0;
-            auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
-            auto *global=dyn_cast<GlobalVariable>(base);
-            // GS applies the current CPU's displacement to a Linux per-CPU
-            // source template. This is only a storage effect, not CPU pinning
-            // or allocation authority for the generated program.
-            data=global && global->getSection().starts_with(".data..percpu");
-          }
+          // Native per-CPU source qualification selects the GS domain.
+          // The complete access must still exclude callback storage below.
+          if(data && access.perCpu)data=a.perCpuAddress(address);
           data=data && nonCodeSpan(address,access.bytes,access.offset,call);
           if(!data){relevant.reads|=access.reads;relevant.writes|=access.writes;}
         }

@@ -659,6 +659,66 @@ struct Analysis {
     }
     sourceViews=std::move(pending);
   }
+  bool perCpuPointerType(unsigned id) {
+    auto *pointer=btf.type(btf.strip(id));
+    if(!pointer || !btf_is_ptr(pointer))return false;
+    id=pointer->type;std::set<unsigned> seen;bool qualified=false;
+    while(id && seen.insert(id).second) {
+      auto *type=btf.type(id);if(!type)return false;
+      if(btf_is_type_tag(type)) {
+        qualified |= btf.name(id)=="percpu";id=type->type;
+      } else if(btf_is_typedef(type) || btf_is_const(type) ||
+                btf_is_volatile(type) || btf_is_restrict(type))id=type->type;
+      else return qualified;
+    }
+    return false;
+  }
+  bool perCpuAddress(Value *address,unsigned depth=0) {
+    if(depth>24)return false;
+    // GS selects a CPU instance only for a native per-CPU source address.
+    // Pointer arithmetic retains that domain, but does not prove a valid
+    // access span. Merges require every independent source to be qualified;
+    // a seedless cycle, integer reconstruction or unknown input proves none.
+    std::set<Value *> pending{address},seen;bool seed=false;
+    while(!pending.empty()) {
+      auto *value=*pending.begin();pending.erase(pending.begin());
+      if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace())return false;
+      value=value->stripPointerCasts();
+      if(value->getType()->getPointerAddressSpace())return false;
+      if(!seen.insert(value).second)continue;
+      if(auto *gep=dyn_cast<GEPOperator>(value))pending.insert(gep->getPointerOperand());
+      else if(auto *phi=dyn_cast<PHINode>(value)) {
+        for(auto &input:phi->incoming_values())pending.insert(input);
+      } else if(auto *select=dyn_cast<SelectInst>(value)) {
+        pending.insert(select->getTrueValue());pending.insert(select->getFalseValue());
+      } else if(auto *freeze=dyn_cast<FreezeInst>(value))pending.insert(freeze->getOperand(0));
+      else {
+        bool qualified=false;
+        if(auto *global=dyn_cast<GlobalVariable>(value))
+          qualified=global->getSection().starts_with(".data..percpu");
+        else if(auto *load=dyn_cast<LoadInst>(value))
+          qualified=perCpuPointerType(addressType(load->getPointerOperand(),depth+1,load));
+        else if(auto *arg=dyn_cast<Argument>(value)) {
+          auto *proto=btf.type(prototype(arg->getParent()));int parameter=sourceParameter(arg);
+          qualified=parameter>=0 && perCpuPointerType(btf_params(proto)[parameter].type);
+          if(!qualified && closedInputs(arg->getParent())) {
+            qualified=!effectCallers[arg->getParent()].empty();
+            for(auto *call:effectCallers[arg->getParent()]) {
+              auto *actual=actualArgument(call,arg);
+              qualified &= actual && perCpuAddress(actual,depth+1);
+            }
+          }
+        } else if(auto *call=dyn_cast<CallBase>(value)) {
+          auto *callee=function(call->getCalledOperand());
+          auto *proto=callee ? btf.type(prototype(callee)) : nullptr;
+          qualified=proto && btf_is_func_proto(proto) && perCpuPointerType(proto->type);
+        }
+        if(!qualified)return false;
+        seed=true;
+      }
+    }
+    return seed;
+  }
   unsigned addressType(Value *address,unsigned depth=0,Instruction *use=nullptr) {
     auto field=addressField(address,depth,use);return field.first ? atOffset(field.first,field.second) : 0;
   }
