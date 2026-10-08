@@ -134,7 +134,10 @@ def status(result, run):
     stage_rows = []
     for stage, classes in sorted(grouped.items(), key=lambda pair: -sum(pair[1].values())):
         leading, count = classes.most_common(1)[0]
-        stage_rows.append(f'| {stage} | {sum(classes.values()):,} | {leading or "—"}: {count:,} |')
+        detail = f'{leading or "—"}: {count:,}'
+        if stage == 'libbpf_failure' and leading != 'elf_section' and classes['elf_section']:
+            detail += f"; elf_section: {classes['elf_section']:,}"
+        stage_rows.append(f'| {stage} | {sum(classes.values()):,} | {detail} |')
     stages = '\n'.join(stage_rows)
     comparison = result.get('batch_comparison')
     delta = (f"{comparison['admissions_added']} gained, {comparison['admissions_removed']} lost; "
@@ -193,7 +196,7 @@ remain unmeasured. The changed persistent ELF is not recounted.
 
 ## Main failure stages
 
-| Failure stage | Functions | Leading class |
+| Failure stage | Functions | Leading classes |
 | --- | ---: | --- |
 {stages}
 
