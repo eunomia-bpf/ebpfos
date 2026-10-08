@@ -142,8 +142,33 @@ __attribute__((noinline)) word v_record_nested_read(struct linked_writer *p,word
     return p->value^flag;
 }
 
+// Enclosing scalar fields use the suffix beginning at the source member.
+struct member_node { word tag; struct member_node *next; };
+struct enclosing_writer { word prefix[2]; struct member_node node; word value,guard; };
+static struct member_node enclosing_child;
+static struct enclosing_writer enclosing_writer;
+__attribute__((noinline)) word v_enclosing_record_update(struct member_node *node,word n)
+{
+    struct enclosing_writer *p=(void *)((char *)node-__builtin_offsetof(struct enclosing_writer,node));
+    word child=node->next ? node->next->tag : 0;
+    if(n&1)
+        p->value+=child+node->tag;
+    return p->value^child^node->tag;
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&32768) {
+        word n=input[0],old=input[1];
+        enclosing_writer.prefix[0]=input[3];enclosing_writer.prefix[1]=input[4];
+        enclosing_writer.node.tag=input[2];enclosing_child.tag=input[4];
+        enclosing_child.next=0;enclosing_writer.node.next=(n&2) ? &enclosing_child : 0;
+        enclosing_writer.value=old;enclosing_writer.guard=input[2]^input[4];
+        word result=v_enclosing_record_update(&enclosing_writer.node,n);
+        input[0]=result;input[1]=enclosing_writer.value;input[2]=old;
+        input[3]=enclosing_writer.prefix[0];input[4]=enclosing_writer.prefix[1];input[5]=enclosing_writer.guard;
+        return 0;
+    }
     if (input[0]&16384) {
         word old=input[1],guard=input[2];
         union_record.data.page.flags=old;

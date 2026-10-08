@@ -3,6 +3,8 @@
 // The verifier checks its body independently using the emitted BTF prototype.
 #include "../btf_image.h"
 #include "btf_function_names.h"
+#include "../idioms/writable_byte_arguments.h"
+#include "../idioms/writable_source_record_arguments.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -92,22 +94,37 @@ int main(int argc, char **argv) {
         auto *p = btf.type(btf.strip(btf_params(prototype)[arg.getArgNo()].type));
         if (p && btf_is_ptr(p)) size = btf__resolve_size(btf.data, p->type);
       }
-      // Retained source debug types cover LTO-local signatures that have no
-      // image FUNC record. This supplies storage size, never a pointer tag.
-      if (size <= 0 && root->getSubprogram() && root->getSubprogram()->getType()) {
+      // The compiled reference may describe a larger buffer than the native
+      // C pointee (for example, an output array or a container member view).
+      // Supply that actual incoming extent even when an image FUNC matches.
+      // This creates initialized test storage, never a callee pointer tag.
+      if (root->getSubprogram() && root->getSubprogram()->getType()) {
         auto types = root->getSubprogram()->getType()->getTypeArray();
         if (types.size() == root->arg_size() + 1) {
           auto *d = dyn_cast_or_null<DIType>(types[arg.getArgNo() + 1]);
           while (auto *derived = dyn_cast_or_null<DIDerivedType>(d)) {
             if (derived->getTag() == dwarf::DW_TAG_pointer_type) {
               auto *base = derived->getBaseType();
-              if (base && base->getSizeInBits()) size = (base->getSizeInBits() + 7) / 8;
+              while(auto *qualified=dyn_cast_or_null<DIDerivedType>(base)) {
+                unsigned tag=qualified->getTag();
+                if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+                    tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+                base=qualified->getBaseType();
+              }
+              if (base && base->getSizeInBits())
+                size=std::max(size,int64_t((base->getSizeInBits()+7)/8));
               break;
             }
             d = derived->getBaseType();
           }
         }
       }
+      // Closed multi-member graphs are lowered after this diagnostic entry
+      // is added. Use the same required-byte rules as the compiler there too;
+      // optional/unknown views retain their ordinary stock diagnostics.
+      auto *source=ebpfos::scalarArgumentSource(arg);
+      size=std::max(size,int64_t(ebpfos::writableByteExtent(arg,source)));
+      size=std::max(size,int64_t(ebpfos::writableEnclosingRecordExtent(arg,source)));
       // A void/incomplete pointee still reaches the stock prototype diagnostic.
       if (size <= 0) size = 1;
       auto *storage = ArrayType::get(Type::getInt8Ty(c), size);

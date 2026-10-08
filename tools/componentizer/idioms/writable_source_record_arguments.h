@@ -5,6 +5,8 @@
 #include "source_pointer_storage.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/DebugProgramInstruction.h"
+#include <optional>
 
 namespace ebpfos {
 // Source layouts provide byte extents, not native BTF identity. Retain const
@@ -227,19 +229,106 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
             writableScalarArgument(*formal,source) ? formal : nullptr;
       });
 }
+// A source container_of view may extend beyond its declared member pointee.
+// Retained value descriptions identify the enclosing record and displacement;
+// its actual mutable member must have the original source type. This describes
+// a required suffix of that allocation, without inventing native identity or
+// access before the incoming member address.
+struct EnclosingWriterView {
+  llvm::DICompositeType *record=nullptr;
+  uint64_t memberOffset=0;
+  uint64_t extent() const {return record->getSizeInBits()/8-memberOffset;}
+};
+inline std::optional<int64_t> sourceViewDisplacement(llvm::DIExpression *expression) {
+  using namespace llvm;
+  if(!expression)return std::nullopt;
+  auto ops=expression->getElements();int64_t offset=0;
+  for(unsigned i=0;i<ops.size();) {
+    if(ops[i]==dwarf::DW_OP_stack_value)return i+1==ops.size() ? std::optional<int64_t>(offset) : std::nullopt;
+    if(ops[i]==dwarf::DW_OP_plus_uconst && i+1<ops.size() && ops[i+1]<=INT64_MAX) {
+      if(__builtin_add_overflow(offset,int64_t(ops[i+1]),&offset))return std::nullopt;
+      i+=2;continue;
+    }
+    if(ops[i]==dwarf::DW_OP_constu && i+2<ops.size() && ops[i+1]<=INT64_MAX) {
+      bool overflow;
+      if(ops[i+2]==dwarf::DW_OP_minus)overflow=__builtin_sub_overflow(offset,int64_t(ops[i+1]),&offset);
+      else if(ops[i+2]==dwarf::DW_OP_plus)overflow=__builtin_add_overflow(offset,int64_t(ops[i+1]),&offset);
+      else return std::nullopt;
+      if(overflow)return std::nullopt;
+      i+=3;continue;
+    }
+    return std::nullopt; // Fragments, dereferences, conversions and unknown ops.
+  }
+  return offset;
+}
+inline std::optional<EnclosingWriterView> sourceEnclosingWriterView(
+    llvm::Argument &argument,llvm::DIType *source) {
+  using namespace llvm;
+  auto *member=writableSourceRecordType(argument,source);if(!member)return std::nullopt;
+  auto *scope=argument.getParent()->getSubprogram();
+  const auto &layout=argument.getParent()->getParent()->getDataLayout();
+  std::optional<EnclosingWriterView> found;bool conflict=false;
+  auto observe=[&](DILocalVariable *variable,DIExpression *expression,Value *value) {
+    if(variable->getArg() || !variable->getAnnotations().empty() ||
+        variable->getScope()->getSubprogram()!=scope)return;
+    auto *record=writableSourceRecordType(argument,variable->getType());
+    if(!record || record==member || record->getSizeInBits()/8>UINT32_MAX)return;
+    auto displacement=sourceViewDisplacement(expression);if(!displacement)return;
+    int64_t offset=0;
+    if(!value || !value->getType()->isPointerTy() ||
+        GetPointerBaseWithConstantOffset(value,offset,layout)!=&argument ||
+        __builtin_add_overflow(offset,*displacement,&offset) || offset>0 || offset==INT64_MIN)return;
+    uint64_t start=uint64_t(-offset);
+    if(!mutableRecordSubobject(record,start,member) ||
+        record->getSizeInBits()/8-start<=member->getSizeInBits()/8)return;
+    if(found && (found->record!=record || found->memberOffset!=start))conflict=true;
+    else found=EnclosingWriterView{record,start};
+  };
+  for(Instruction &instruction:instructions(argument.getParent())) {
+    if(auto *value=dyn_cast<DbgValueInst>(&instruction);value && value->getNumVariableLocationOps()==1)
+      observe(value->getVariable(),value->getExpression(),value->getValue());
+    for(DPValue &value:instruction.getDbgValueRange())
+      if(value.isDbgValue() && value.getNumVariableLocationOps()==1)
+        observe(value.getVariable(),value.getExpression(),value.getVariableLocationOp(0));
+  }
+  return conflict ? std::nullopt : found;
+}
+inline uint64_t writableEnclosingRecordExtent(llvm::Argument &argument,llvm::DIType *source) {
+  auto view=sourceEnclosingWriterView(argument,source);if(!view)return 0;
+  auto contract=argument.getParent()->getAttributes().getParamAttr(
+      argument.getArgNo(),"ebpfos.enclosing.writer.extent");
+  if(contract.isStringAttribute() && contract.getValueAsString()==std::to_string(view->extent()))return view->extent();
+  bool written=boundedRecordWriterView(argument,
+      [&](uint64_t offset,uint64_t bytes) {
+        return offset<view->extent() && bytes<=view->extent()-offset &&
+            (scalarSourceSpan(view->record,offset+view->memberOffset,bytes) ||
+             scalarBitfieldStorageSpan(view->record,offset+view->memberOffset,bytes));
+      },
+      [&](uint64_t offset,uint64_t bytes) {
+        return offset<view->extent() && bytes<=view->extent()-offset &&
+            pointerSourceSpan(view->record,offset+view->memberOffset,bytes,
+                argument.getParent()->getParent()->getDataLayout().getPointerSize(0));
+      });
+  return written ? view->extent() : 0;
+}
 inline unsigned markRecordWriterContracts(llvm::Module &module) {
-  llvm::SmallVector<std::pair<llvm::Argument *,uint64_t>,16> writers;
+  llvm::SmallVector<std::pair<llvm::Argument *,uint64_t>,16> writers,enclosing;
   for(llvm::Function &function:module) {
     if(function.isDeclaration())continue;
     for(llvm::Argument &argument:function.args()) {
       auto *source=scalarArgumentSource(argument);
       if(writableSourceRecordArgument(argument,source))
         writers.push_back({&argument,writableSourceRecordType(argument,source)->getSizeInBits()/8});
+      else if(uint64_t extent=writableEnclosingRecordExtent(argument,source))
+        enclosing.push_back({&argument,extent});
     }
   }
   for(auto [argument,bytes]:writers)
     argument->addAttr(llvm::Attribute::get(module.getContext(),
         "ebpfos.record.writer.extent",std::to_string(bytes)));
-  return writers.size();
+  for(auto [argument,bytes]:enclosing)
+    argument->addAttr(llvm::Attribute::get(module.getContext(),
+        "ebpfos.enclosing.writer.extent",std::to_string(bytes)));
+  return writers.size()+enclosing.size();
 }
 } // namespace ebpfos

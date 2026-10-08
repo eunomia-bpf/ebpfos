@@ -1124,9 +1124,12 @@ static unsigned byteWriterParameters(Function &function) {
     auto signature=scope->getType()->getTypeArray();
     if(signature.size()!=function.arg_size()+1)return 0;
     SmallVector<std::pair<unsigned,uint64_t>,4> writers;
-    for(Argument &argument:function.args())
-      if(uint64_t extent=ebpfos::writableByteExtent(argument,ebpfos::scalarArgumentSource(argument)))
-        writers.push_back({argument.getArgNo()+1,extent});
+    for(Argument &argument:function.args()) {
+      auto *source=ebpfos::scalarArgumentSource(argument);
+      uint64_t extent=ebpfos::writableEnclosingRecordExtent(argument,source);
+      if(!extent)extent=ebpfos::writableByteExtent(argument,source);
+      if(extent)writers.push_back({argument.getArgNo()+1,extent});
+    }
     if(writers.empty())return 0;
     auto &context=function.getContext();
     if(!function.getMetadata("ebpfos.source.value-abi"))
@@ -1440,9 +1443,20 @@ static unsigned readonlyChains(Module &module) {
           argument->getArgNo(),"ebpfos.record.writer.extent");
       auto *record=ebpfos::writableSourceRecordType(*argument,
           ebpfos::scalarArgumentSource(*argument));
-      if(!record || !contract.isStringAttribute() ||
-          contract.getValueAsString()!=std::to_string(record->getSizeInBits()/8) ||
-          !ebpfos::pointerSourceSpan(record,offset,8,8))continue;
+      bool slot=record && contract.isStringAttribute() &&
+          contract.getValueAsString()==std::to_string(record->getSizeInBits()/8) &&
+          ebpfos::pointerSourceSpan(record,offset,8,8);
+      if(!slot) {
+        auto source=ebpfos::scalarArgumentSource(*argument);
+        auto view=ebpfos::sourceEnclosingWriterView(*argument,source);
+        auto contract=function.getAttributes().getParamAttr(
+            argument->getArgNo(),"ebpfos.enclosing.writer.extent");
+        slot=view && contract.isStringAttribute() &&
+            contract.getValueAsString()==std::to_string(view->extent()) &&
+            uint64_t(offset)<view->extent() && 8<=view->extent()-uint64_t(offset) &&
+            ebpfos::pointerSourceSpan(view->record,offset+view->memberOffset,8,8);
+      }
+      if(!slot)continue;
       SmallVector<LoadInst *,8> reads;
       if(ebpfos::chainReads(*load,function,reads)) {
         selected.insert(load);selected.insert(reads.begin(),reads.end());
