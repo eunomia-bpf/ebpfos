@@ -12,12 +12,14 @@ struct RegisterResultProjection {
   std::vector<unsigned> retained;
   std::vector<unsigned> arguments;
   bool aggregate=false;
-  Value *reconstruct(IRBuilder<> &builder,CallBase &source,Value *result) const {
+  Value *reconstruct(IRBuilder<> &builder,CallBase &source,Value *result,
+                     ArrayRef<Value *> arguments={}) const {
     if (inputs.empty()) return result;
-    if (!aggregate) return constants[0]?constants[0]:source.getArgOperand(inputs[0]);
+    auto input=[&](unsigned index) {return arguments.empty()?source.getArgOperand(index):arguments[index];};
+    if (!aggregate) return constants[0]?constants[0]:input(inputs[0]);
     Value *aggregate=PoisonValue::get(source.getType());unsigned next=0;
     for (unsigned i=0;i<inputs.size();++i) {
-      Value *value=constants[i]?constants[i]:inputs[i]>=0?source.getArgOperand(inputs[i]):
+      Value *value=constants[i]?constants[i]:inputs[i]>=0?input(inputs[i]):
           retained.size()==1?result:builder.CreateExtractValue(result,next++);
       aggregate=builder.CreateInsertValue(aggregate,value,i);
     }
@@ -127,14 +129,11 @@ inline RegisterResultProjection projectRegisterResults(Function *&function,
   return projection;
 }
 
-// A proved scalar stack identity can close Clang's ASM_CALL_CONSTRAINT pair.
+// A proved stack identity can close Clang's ASM_CALL_CONSTRAINT pair.
 // Require that both machine-register intrinsics exist solely for this site;
 // no observed stack address or other register write is removed.
 inline std::pair<CallInst *,CallInst *> projectedStackIdentity(CallInst &source,
-    const RegisterResultProjection &projection) {
-  if (projection.aggregate || projection.inputs.size()!=1 || projection.inputs[0]<0 || projection.constants[0]) return {};
-  auto *read=dyn_cast<CallInst>(source.getArgOperand(projection.inputs[0]));
-  auto *write=dyn_cast_or_null<CallInst>(source.getNextNonDebugInstruction());
+    const RegisterResultProjection &projection,ArrayRef<Value *> inputs={}) {
   auto stack=[](CallInst *call,Intrinsic::ID kind) {
     if (!call || call->getIntrinsicID()!=kind || call->arg_empty()) return false;
     auto *value=dyn_cast<MetadataAsValue>(call->getArgOperand(0));
@@ -142,9 +141,38 @@ inline std::pair<CallInst *,CallInst *> projectedStackIdentity(CallInst &source,
     auto *name=node && node->getNumOperands()==1?dyn_cast<MDString>(node->getOperand(0)):nullptr;
     return name && name->getString()=="rsp";
   };
-  if (!stack(read,Intrinsic::read_register) || !read->hasOneUse() ||
-      read->getNextNonDebugInstruction()!=&source || !source.hasOneUse() ||
-      !stack(write,Intrinsic::write_register) || write->arg_size()!=2 || write->getArgOperand(1)!=&source) return {};
-  return {read,write};
+  for (unsigned i=0;i<projection.inputs.size();++i) {
+    if (projection.inputs[i]<0 || projection.constants[i]) continue;
+    auto *read=dyn_cast<CallInst>(inputs.empty()?source.getArgOperand(projection.inputs[i]):inputs[projection.inputs[i]]);
+    if (!stack(read,Intrinsic::read_register) || !read->hasOneUse() ||
+        read->getNextNonDebugInstruction()!=&source) continue;
+    Value *result=&source;
+    if (projection.aggregate) {
+      result=nullptr;bool valid=true;
+      for (User *user:source.users()) {
+        auto *extract=dyn_cast<ExtractValueInst>(user);
+        if (!extract || extract->getNumIndices()!=1) {valid=false;break;}
+        if (extract->getIndices()[0]!=i) continue;
+        if (result) {valid=false;break;}
+        result=extract;
+      }
+      if (!valid || !result) continue;
+    }
+    if (!result->hasOneUse()) continue;
+    auto *write=dyn_cast<CallInst>(*result->user_begin());
+    if (!stack(write,Intrinsic::write_register) || write->arg_size()!=2 ||
+        write->getArgOperand(1)!=result || write->getParent()!=source.getParent()) continue;
+    bool closed=true;
+    for (Instruction *next=source.getNextNonDebugInstruction();next!=write;
+         next=next->getNextNonDebugInstruction()) {
+      // Clang inserts range assumptions for scalar flag outputs before
+      // writing its fixed stack variable. These comparisons and assumptions
+      // do not change the stack; the stack result still has just one use.
+      if (!next || (!isa<ExtractValueInst>(next) && !isa<ICmpInst>(next) &&
+                    !isa<AssumeInst>(next))) {closed=false;break;}
+    }
+    if (closed) return {read,write};
+  }
+  return {};
 }
 } // namespace asm_lifter

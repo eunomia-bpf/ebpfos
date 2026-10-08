@@ -2,6 +2,7 @@
 #pragma once
 #include "asm_inline_constraints.h"
 #include "asm_object_assembler.h"
+#include "asm_register_results.h"
 
 namespace asm_lifter {
 // Bind the source's LLVM constraints, assemble with MC, and reuse the same
@@ -10,7 +11,8 @@ namespace asm_lifter {
 // effect lowerings. No instruction with an unsupported effect is dropped.
 inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
                                   std::string *diagnostic=nullptr,
-                                  const MachineFeatures *features=nullptr) {
+                                  const MachineFeatures *features=nullptr,
+                                  SmallVectorImpl<Instruction *> *deadRegisters=nullptr) {
   auto fail=[&](Twine why) {if (diagnostic) *diagnostic=why.str();return false;};
   if (!isa<CallInst>(call) || assembly->getDialect()!=InlineAsm::AD_ATT)
     return fail("control-flow/dialect binding required");
@@ -64,6 +66,17 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   auto *helper=Function::Create(signature,GlobalValue::PrivateLinkage,"p.inline.mc",call->getModule());
   FunctionEmitter emitter(*helper,decoder,object,assembly->hasSideEffects(),true);std::string failure;
   if (!emitter.emit(*decoded,binding.abi,failure)) {helper->eraseFromParent();return fail(failure);}
+  helper->addFnAttr("ebpfos.asm.register-abi");
+  auto projection=projectRegisterResults(helper,binding.abi);
+  auto stack=projectedStackIdentity(*cast<CallInst>(call),projection,binding.arguments);
+  if (stack.second && deadRegisters) {
+    auto *extract=dyn_cast<ExtractValueInst>(stack.second->getArgOperand(1));
+    // The caller may be traversing the source block. Defer deletion of
+    // adjacent instructions until that traversal completes.
+    deadRegisters->push_back(stack.second);
+    if (extract) deadRegisters->push_back(extract);
+    deadRegisters->push_back(stack.first);
+  }
   helper->addFnAttr(Attribute::AlwaysInline);
   if (binding.memoryClobber) {
     // A register calculation can have a compiler memory clobber. Retain the
@@ -72,9 +85,17 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true));
   }
   IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
-  auto *replacement=builder.CreateCall(helper,binding.arguments);
+  SmallVector<Value *> arguments;
+  if (projection.inputs.empty()) arguments=binding.arguments;
+  else for (unsigned original:projection.arguments) arguments.push_back(binding.arguments[original]);
+  auto *replacement=builder.CreateCall(helper,arguments);
   if (binding.memoryClobber)
     builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true));
-  call->replaceAllUsesWith(replacement);call->eraseFromParent();return true;
+  // Projection indices name helper arguments, whereas source constraints can
+  // include immediates that never became arguments. Reconstruct with the
+  // original bound values rather than source operand positions.
+  Value *result=projection.reconstruct(builder,*call,replacement,binding.arguments);
+  call->replaceAllUsesWith(result);call->eraseFromParent();
+  return true;
 }
 } // namespace asm_lifter

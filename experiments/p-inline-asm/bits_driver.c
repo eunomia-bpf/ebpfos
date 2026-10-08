@@ -7,9 +7,10 @@ struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
 #ifdef POPULATION_DRIVER
+register unsigned long population_stack __asm__("rsp");
 #define CALCULATE(type,suffix) do { \
  type input=(type)left,output; unsigned char cf,zf,sf,of,pf; \
- asm("popcnt" suffix " %6,%5" : "=@ccc"(cf),"=@ccz"(zf),"=@ccs"(sf),"=@cco"(of),"=@ccp"(pf),"=r"(output) : "r"(input)); \
+ asm("popcnt" suffix " %7,%5" : "=@ccc"(cf),"=@ccz"(zf),"=@ccs"(sf),"=@cco"(of),"=@ccp"(pf),"=r"(output),"+r"(population_stack) : "r"(input)); \
  result=output; flags=cf|zf<<1|sf<<2|of<<3|pf<<4; \
 } while (0)
 #else

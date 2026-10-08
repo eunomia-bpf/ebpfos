@@ -1289,7 +1289,8 @@ struct Lower : PassInfoMixin<Lower> {
               asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
               asm_lifter::lift(call, assembly) ||
               asm_lifter::liftInlineComputation(call, assembly, nullptr,
-                  machineFeatures?&*machineFeatures:nullptr)) { ++changed; continue; }
+                  machineFeatures?&*machineFeatures:nullptr,
+                  &deadRegisterOps)) { ++changed; continue; }
           std::string signature;
           raw_string_ostream sig(signature);
           call->getFunctionType()->print(sig);

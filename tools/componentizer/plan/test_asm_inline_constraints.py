@@ -11,6 +11,44 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_proved_stack_results_remove_only_closed_register_pairs(self):
+        declarations='''declare i64 @llvm.read_register.i64(metadata)
+declare void @llvm.write_register.i64(metadata,i64)
+!0 = !{!"rsp"}
+'''
+        body='''define i64 @count(i64 %value) {
+%stack = call i64 @llvm.read_register.i64(metadata !0)
+%v = call {i64,i64} asm "popcntq $2,$0", "={ax},={rsp},{di},{rsp},~{flags}"(i64 %value,i64 %stack)
+%sp = extractvalue {i64,i64} %v,1
+call void @llvm.write_register.i64(metadata !0,i64 %sp)
+%answer = extractvalue {i64,i64} %v,0
+ret i64 %answer
+}
+'''
+        lifted,_=self.lower(body+declarations)
+        self.assertNotIn('call i64 @llvm.read_register',lifted)
+        self.assertNotIn('call void @llvm.write_register',lifted)
+        self.assertIn('llvm.ctpop.i64',lifted)
+        # The immediate constraint is absent from helper parameters. Project
+        # identities against the bound arguments, not source operand indices.
+        immediate=body.replace('"popcntq $2,$0"','"movq $2,$0"').replace(
+            '"={ax},={rsp},{di},{rsp},~{flags}"(i64 %value,i64 %stack)',
+            '"={ax},={rsp},i,{rsp},~{flags}"(i64 17,i64 %stack)')
+        lifted,_=self.lower(immediate+declarations)
+        self.assertNotIn('call i64 @llvm.read_register',lifted)
+        self.assertNotIn('call void @llvm.write_register',lifted)
+        self.assertIn('ret i64 17',lifted)
+        # Numeric stack observations and instructions interposed before the
+        # restore keep their real register intrinsics; no invented SP value.
+        live=body.replace('ret i64 %answer','%observed = xor i64 %answer,%stack\nret i64 %observed')
+        intervening=body.replace('call void @llvm.write_register',
+            'call void @effect()\ncall void @llvm.write_register')+'declare void @effect()\n'
+        changed=body.replace('popcntq $2,$0','popcntq $2,$0; addq $$8,%rsp')
+        for control in (live,intervening,changed):
+            retained,_=self.lower(control+declarations)
+            self.assertIn('call i64 @llvm.read_register',retained)
+            self.assertIn('call void @llvm.write_register',retained)
+
     def lower(self,body,features=None):
         with tempfile.TemporaryDirectory() as temporary:
             out=Path(temporary);source=out/'input.ll';result=out/'output.ll'
