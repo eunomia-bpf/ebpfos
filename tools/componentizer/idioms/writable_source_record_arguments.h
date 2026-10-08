@@ -68,6 +68,53 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
   }
   return false; // Padding, crossed fields and pointer representations grant none.
 }
+// C bitfield reads and masked writes address their integer storage unit. The
+// source metadata records that unit separately from the field's bit width.
+// Keep the access and mask intact; unused bits in the unit carry no pointer
+// authority. Any overlapping pointer, const or annotated member excludes it.
+inline bool scalarBitfieldStorageSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) {
+  using namespace llvm;
+  type=mutableStorageType(type);
+  uint64_t bits=type ? type->getSizeInBits() : 0;
+  if(!bytes || !bits || bits%8 || offset>=bits/8 || bytes>bits/8-offset)return false;
+  auto *record=dyn_cast<DICompositeType>(type);
+  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(record->getTag()==dwarf::DW_TAG_array_type) {
+    auto *element=mutableStorageType(record->getBaseType());uint64_t width=element ? element->getSizeInBits() : 0;
+    return width && !(width%8) && scalarBitfieldStorageSpan(element,offset%(width/8),bytes);
+  }
+  if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
+  uint64_t begin=offset*8,end=(offset+bytes)*8;bool covered=false;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember())continue;
+    auto *base=mutableStorageType(member->getBaseType());
+    uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+    if(!size && base)size=base->getSizeInBits();
+    if(member->isBitField()) {
+      auto *storage=dyn_cast_or_null<ConstantInt>(member->getStorageOffsetInBits());
+      uint64_t width=base ? base->getSizeInBits() : 0;
+      bool numeric=member->getAnnotations().empty() && scalarSourceStorage(base) &&
+          (width==8 || width==16 || width==32 || width==64);
+      if(start<end && size && begin<start+size && !numeric)return false;
+      if(!numeric || !storage || storage->getValue().getActiveBits()>64)continue;
+      uint64_t unit=storage->getZExtValue();
+      if(unit>bits || width>bits-unit)width=bits>unit ? bits-unit : 0;
+      if(size && start>=unit && start-unit<width && size<=width-(start-unit) &&
+          begin>=unit && end-unit<=width)covered=true;
+    } else {
+      if(start%8 || size%8)return false;
+      if(start>=end || !size || begin>=start+size)continue;
+      if(!member->getAnnotations().empty())return false;
+      uint64_t first=std::max(begin,start),last=std::min(end,start+size);
+      if(!scalarSourceSpan(base,(first-start)/8,(last-first)/8) &&
+          !scalarBitfieldStorageSpan(base,(first-start)/8,(last-first)/8))return false;
+      if(begin>=start && end-start<=size &&
+          scalarBitfieldStorageSpan(base,(begin-start)/8,bytes))covered=true;
+    }
+  }
+  return covered;
+}
 inline llvm::DICompositeType *writableSourceRecordType(llvm::Argument &argument,llvm::DIType *source) {
   using namespace llvm;
   if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
@@ -91,7 +138,9 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
       argument.getArgNo(),"ebpfos.record.writer.extent");
   if(contract.isStringAttribute() && contract.getValueAsString()==std::to_string(bytes))return true;
   return boundedRecordWriterView(argument,
-      [&](uint64_t offset,uint64_t bytes) {return scalarSourceSpan(record,offset,bytes);},
+      [&](uint64_t offset,uint64_t bytes) {
+        return scalarSourceSpan(record,offset,bytes) || scalarBitfieldStorageSpan(record,offset,bytes);
+      },
       [](uint64_t,uint64_t) {return false;},
       [&](CallBase &call,Use &use,int64_t offset)->Argument * {
         auto *callee=call.getCalledFunction();

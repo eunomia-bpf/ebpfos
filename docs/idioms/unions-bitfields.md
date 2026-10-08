@@ -23,6 +23,14 @@ successive updates across an input reload without proving it cannot alias
 the updated bytes. Source volatile pointer/scalar stores retain their widths
 and order; their presence does not establish synchronization for shared data.
 
+For closed scalar writers, the source bitfield storage offset and integer
+width also describe the required incoming writable bytes. Clip that unit to
+the complete source object; exclude overlapping pointer, const or annotated
+members. Keep every original load, mask and store, including volatile and
+atomic ordering. This changes the stock memory argument contract, not field
+ownership or the source synchronization protocol. Verified callers supply the
+complete writable object; source layouts remain part of the linking ABI.
+
 ## Compiler and runtime responsibilities
 
 C++ passes preserve alternative selection and distinguish raw bits from

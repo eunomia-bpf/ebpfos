@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Describe integer bitfield storage units as required writable bytes; retain masks, access widths and source layouts | Pending next WK full run; twelve source parameters satisfy the writer profile. Core `ptrace_fill_bp_fields` changes from nullable untrusted memory to a non-null writable object with identical code | Generic bitfield-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 conditional writes and 2,048 unchanged high-field paths. Previous compiler rejects nullable storage |
 | Describe fixed scalar/void output buffers by their required writable byte extent; retain source pointer types and instructions | Pending next WK full run; +10 parameter descriptions, not admissions. Core `get_avenrun` keeps identical code with a 24-byte output contract | Generic array-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 conditional writes and 2,048 unchanged paths. Previous compiler rejects nullable output memory |
 | Preserve scalar-record write contracts through closed calls and whole-image extraction; keep source record identity, offsets and calls | Pending next WK full run; +8 parameter descriptions, not admissions. WK currently rejects `radix_tree_iter_tag_clear` for nullable memory; core accounting/signal targets remain compilation-blocked | Generic record-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 write and 2,048 unchanged paths, including 320 wrapping additions. Both record globals independently accepted; previous compiler refuses the wrapper’s missing non-null contract |
 | Describe writable scalar fields from complete source record layouts; retain instructions and require non-null incoming objects | Pending next WK full run; +53 parameter descriptions, not admissions | Original core `__setparam_fair`: 4,096 paired KVM cases, zero differences across five fields and the return; both clamp limits, 960 interior values and 32 default-runtime cases. Previous compiler rejects nullable output memory with identical executable instructions |
@@ -40,6 +41,14 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+Bitfield-storage raw: `results/v-type-writer-spans-20261008.tar.gz`
+(`host-*`, `record-regression-current/`, `differential*/`, `baseline/`, `core-*`, `whole-*.log`,
+`rule-checks.json`, `differential-coverage.json`, `wk-observation.json`,
+compiler snapshots/patch, `diagnostics/`). Whole-image LLVM verification passed;
+the isolated parameter-tag count remains 8,265 and does not measure contract strength.
+Original `ptrace_fill_bp_fields` retains its source ABI and executable bytes;
+its admission and execution remain unmeasured. Stock rules and limits remain.
 
 Fixed-output raw: `results/v-fixed-array-outputs-20261008.tar.gz`
 (`host/`, `readonly-regression/`, `record-regression/`, `differential/`,

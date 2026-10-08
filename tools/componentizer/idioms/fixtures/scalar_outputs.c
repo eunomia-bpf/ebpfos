@@ -5,6 +5,8 @@ static word wide, update, conditional;
 struct scalar_record { unsigned int count; word value; };
 static struct scalar_record record;
 static unsigned int array[5];
+struct bitfields { unsigned low:3, high:5, middle:8, tail:16; };
+static struct bitfields flags;
 
 __attribute__((noinline)) void v_scalar_outputs(unsigned int *small, word *large, word a, word b)
 {
@@ -63,8 +65,26 @@ __attribute__((noinline)) word v_array_outputs(unsigned int *p,word n,word value
     return (word)p[0]+p[2]+p[4];
 }
 
+__attribute__((noinline)) word v_bitfield_outputs(struct bitfields *p,word n,word value)
+{
+    p->low=n;
+    if(n&1)p->high=value>>3;
+    p->middle+=value;
+    p->tail^=value>>8;
+    return p->low|((word)p->high<<3)|((word)p->middle<<8)|((word)p->tail<<16);
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&512) {
+        word n=input[0],old=input[1],value=input[2];
+        flags.low=old;flags.high=old>>3;
+        flags.middle=old>>8;flags.tail=old>>16;
+        word result=v_bitfield_outputs(&flags,n,value);
+        input[0]=result;input[1]=flags.low;input[2]=flags.high;
+        input[3]=flags.middle;input[4]=flags.tail;input[5]=n&1;
+        return 0;
+    }
     if (input[0]&256) {
         word n=input[0],value=input[2];
         array[4]=(unsigned int)input[1];
