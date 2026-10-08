@@ -721,7 +721,14 @@ def main():
     if args.jobs < 1 or args.batch_size < 1: p.error('positive jobs and batch size required')
     os.chdir(ROOT)
     while True:
-        key = resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
+        # A whole-image preparation crash must not kill the compiler-change
+        # watcher. Keep its diagnostics and retry when the owner changes code.
+        key = source_key()
+        try:
+            key = resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
+        except Exception as error:
+            if not args.watch: raise
+            print(f'batch failed; diagnostics retained: {error}', flush=True)
         args.resume = None
         args.resume_verification = None
         if not args.watch: break

@@ -38,3 +38,5 @@ Blocking callees ranked by compiled functions blocked (overlapping sets): `sized
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261008T042115Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed compiler/KVM logs. Completed runs discard load objects/units; only two full raw directories remain.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
+
+Newer run `wk-20261008T054654Z` aborted before function compilation: P's assembly-file lifter queried a missing value in `projectedStackIdentity`. Failure: `results/wk-history/wk-preparation-20261008T054654Z.tar.gz`. The watcher has restarted and retries compiler changes; completed counts above are unchanged.

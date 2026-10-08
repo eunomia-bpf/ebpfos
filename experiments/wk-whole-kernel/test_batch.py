@@ -11,6 +11,8 @@ import io
 import tarfile
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 from report import complete_functions, recover_auxiliary, refresh_failure_diagnostics, cause, owner
 from run import verifier_failure, classify, global_root_verified, apply_verdict, decode_results
 import run
@@ -20,6 +22,21 @@ from report import compiler_cause, dependency_rank, previous_reports
 
 
 class Results(unittest.TestCase):
+    def test_watch_survives_preparation_failure_and_reloads_changed_compiler(self):
+        class Reload(Exception): pass
+        with patch('sys.argv',['run.py','--watch','--jobs','1']), \
+             patch.object(run.os,'chdir'), \
+             patch.object(run,'source_key',side_effect=['bad','bad','fixed']), \
+             patch.object(run,'run_once',side_effect=RuntimeError('whole-image assembly crash')) as attempt, \
+             patch.object(run.time,'sleep') as sleep, \
+             patch.object(run.os,'execv',side_effect=Reload) as reload, \
+             redirect_stdout(io.StringIO()) as output:
+            with self.assertRaises(Reload): run.main()
+        self.assertEqual(attempt.call_count,1)
+        sleep.assert_called_once_with(30)
+        self.assertIn('whole-image assembly crash',output.getvalue())
+        self.assertIn('--watch',reload.call_args.args[1])
+
     def test_default_measurement_uses_canonical_guest(self):
         selected = run.KERNEL_BUILD
         try:

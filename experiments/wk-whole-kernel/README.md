@@ -107,6 +107,8 @@ batch orchestration changed. Reports include the admission delta from the
 preceding full run. Compiler pass wiring is in `PLUGINS` and `stages()` in
 `run.py`; owner lanes can add their established generic pass there. New idiom
 fixes and their differential evidence belong to those lanes.
+Preparation failures keep their compressed diagnostics and leave the watcher
+alive; a compiler change reloads the runner and retries the full image.
 
 Batch regression checks:
 
