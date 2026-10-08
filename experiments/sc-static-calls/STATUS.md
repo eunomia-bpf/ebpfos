@@ -13,8 +13,8 @@ Every field/static target set and unresolved call site is unchanged:
 **36 indirect calls lowered / 3,514 unresolved**. No additional set closes.
 
 The [ranked queue](PRIORITY.md) is unchanged: clocksource reads block
-**1,483 CORE roots / 14,387 image roots**, followed by fwnode and PMU calls.
-WK 152148 reference: **2,016 admitted / 1,857 closure-complete**;
+**1,491 CORE roots / 14,389 image roots**, followed by fwnode and PMU calls.
+WK 151701 reference: **2,255 admitted / 2,095 closure-complete**;
 no gain is attributed to this rule.
 
 Raw: `results/sc-constant-ops-20261008.tar.gz`: `summary.json`, `checks.json`,
