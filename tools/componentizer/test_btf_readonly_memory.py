@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only primitive contracts retain addresses and grant no pointer trust."""
+"""Primitive memory contracts retain source operations and caller obligations."""
 import argparse
 import json
 import os
@@ -29,24 +29,44 @@ word explicit_contract(const void *p __attribute__((btf_decl_tag("arg:ctx")))) {
 word other_contract(const void *p __attribute__((btf_decl_tag("guarded")))) { return p != 0; }
 __attribute__((noinline)) word called_read(const void *p) { return *(const word *)p; }
 word caller(const void *p) { return called_read(p); }
+void write_word(word *p, word n) { *p=n; }
+void write_half(unsigned short *p, word n) { *p=n; }
+void write_enum(enum choice *p, enum choice n) { *p=n; }
+void write_volatile(volatile word *p, word n) { *p=n; }
+word read_write_word(word *p, word n) { word old=*p; *p=old+n; return old; }
+void write_byte_view(unsigned int *p, word n) { ((unsigned char *)p)[1]=n; }
+void write_bool(_Bool *p, word n) { *p=n; }
+void null_sensitive(word *p, word n) { if(p)*p=n; }
+void conditional_output(word *p, word n) { if(n)*p=n; }
+void oversized(unsigned int *p, word n) { *(word *)p=n; }
+void const_write(const word *p, word n) { *(word *)p=n; }
+void atomic_write(word *p, word n) { __atomic_fetch_add(p,n,__ATOMIC_RELAXED); }
+void tagged_write(word __attribute__((btf_type_tag("user"))) *p, word n) { *p=n; }
+void declared_write(word *p __attribute__((btf_decl_tag("arg:ctx"))), word n) { *p=n; }
+extern void unknown_write(word *);
+void forwarded_write(word *p, word n) { *p=n; unknown_write(p); }
 '''
 
 
 def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument('--plugin', type=Path, required=True)
+    p.add_argument('--component-plugin', type=Path)
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def run(name, argv, env=None):
+    def run(name, argv, env=None, rejection=None):
         argv = list(map(str, argv))
         r = subprocess.run(argv, capture_output=True, text=True, env=env)
         (a.out / (name + '.log')).write_text(r.stdout + r.stderr)
         commands.append(dict(argv=argv, returncode=r.returncode))
         (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-        r.check_returncode()
+        if rejection is None:
+            r.check_returncode()
+        else:
+            assert r.returncode != 0 and rejection in r.stderr, r.stderr
         return r.stdout
 
     (a.out / 'source.c').write_text(SOURCE)
@@ -59,7 +79,7 @@ def main():
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 7, first  # Six primitive inputs + native record.
+    assert first['call_parameters'] == 14, first  # Six primitive inputs, native record, seven scalar outputs.
     assert first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
@@ -74,13 +94,53 @@ def main():
         assert (functions[name][0], 'arg:untrusted', 0) in tags, name
     for name in ('write_void', 'escape_void', 'returned_void', 'unknown_capture', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
-    assert not any(t['name'] in ('arg:trusted', 'arg:nonnull') for t in types.values() if t['kind'] == 17)
+    outputs=('write_word','write_half','write_enum','write_volatile','read_write_word',
+             'write_byte_view','write_bool')
+    for name in outputs:
+        assert (functions[name][0], 'arg:nonnull', 0) in tags, name
+        assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
+        pointer = types[struct.unpack_from('<II', functions[name][1]['payload'])[1]]
+        assert pointer['kind'] == 2, name
+        pointee = types[pointer['target']]
+        while pointee['kind'] in (8, 9, 10, 11):
+            pointee = types[pointee['target']]
+        assert pointee['target'] == dict(write_half=2, write_enum=4,
+            write_byte_view=4, write_bool=1).get(name, 8), name
+    for name in ('null_sensitive','conditional_output','oversized','const_write',
+                 'atomic_write','tagged_write','declared_write','forwarded_write'):
+        assert (functions[name][0], 'arg:nonnull', 0) not in tags, name
+    assert not any(t['name']=='arg:trusted' for t in types.values() if t['kind'] == 17)
+    ir=run('typed-ir', ['llvm-dis-18',a.out/'typed.bc','-o','-'])
+    assert 'ptr nonnull' not in ir
     before = sections((a.out / 'before.o').read_bytes())[1]
     after = sections((a.out / 'after.o').read_bytes())[1]
     assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4)
+    if a.component_plugin:
+        # Separate source units keep the actual NULL call instead of LLVM's
+        # optional function specialization moving its store into another body.
+        for name, source in dict(
+                writer='__attribute__((noinline)) void writer(unsigned long *p,unsigned long n){*p=n;}\n',
+                caller='extern void writer(unsigned long *,unsigned long); void caller(unsigned long n){writer((void*)0,n);}\n').items():
+            (a.out / (name + '.c')).write_text(source)
+            run(name, ['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks',
+                '-target', 'bpf', '-emit-llvm', '-c', a.out / (name + '.c'),
+                '-o', a.out / (name + '.bc')])
+        run('null-link', ['llvm-link-18', a.out / 'writer.bc', a.out / 'caller.bc',
+            '-o', a.out / 'null.bc'])
+        run('null-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
+            a.out / 'null.bc', '-o', a.out / 'null.o'])
+        null_env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'null.o').resolve())}
+        run('null-types', [*lower, a.out / 'null.bc', '-o', a.out / 'null-typed.bc'], null_env)
+        run('null-call-refused', ['opt-18',
+            '-load-pass-plugin=' + str(a.component_plugin.resolve()),
+            '-passes=ebpfos-component-subprograms,verify', '-disable-output',
+            a.out / 'null-typed.bc'], rejection='caller must statically prove a non-null object')
     summary = dict(readonly_primitive_inputs=6, executable_bytes_unchanged=True,
         addresses_and_null_calls_preserved=True, writes_escapes_and_tags_excluded=True,
-        no_trust_or_nonnull_granted=True, idempotent=True, stock_admission_claim=False)
+        writable_scalar_outputs=7, always_written_before_return=True,
+        null_sensitive_and_optional_outputs_excluded=True, no_IR_nonnull_inference=True,
+        source_pointees_and_widths_retained=True, idempotent=True, stock_admission_claim=False)
+    summary['literal_null_call_refused'] = bool(a.component_plugin)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
 

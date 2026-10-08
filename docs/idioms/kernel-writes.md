@@ -1,5 +1,16 @@
 # Kernel field and global writes
 
+Complete integer and enum output pointees can retain their source BTF type
+with a stock writable-memory `arg:nonnull` contract. The compiler requires
+only constant-offset ordinary integer accesses within that pointee, and a
+store dominating every normal return. NULL tests, optional writes, escapes,
+atomic accesses, const pointees and source tags prevent this rule. This is a
+caller requirement, not an LLVM nonnull inference: every incoming compiled
+call must statically supply a non-null object; the stock verifier checks its
+actual extent, writability and initialization. Instructions, access widths,
+volatile ordering and source linking types stay unchanged. Unsupported callers
+remain rejected rather than receiving a runtime guard or invented storage.
+
 ## Linear FIFO tail outputs: pilot design
 
 Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports

@@ -7,6 +7,7 @@
 #include "idioms/readonly_record_views.h"
 #include "idioms/numeric_address_uses.h"
 #include "idioms/writable_record_arguments.h"
+#include "idioms/writable_scalar_arguments.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -1167,6 +1168,9 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
              addressEquality(*function.getArg(index-1)));
         bool nativeRecord=variable->getType()==source &&
             nativeRecordParameter(index-1,source);
+        bool writableScalar=variable->getType()==source && variable->getAnnotations().empty() &&
+            primitiveMemoryPointer(function,index-1,source) &&
+            ebpfos::alwaysWrittenScalarArgument(*function.getArg(index-1),source);
         // A closed scalar writer requires a writable complete object. Express
         // that ABI with the stock bounded-memory contract, not kernel pointer
         // identity. Every compiled caller must prove its extent, writability
@@ -1209,7 +1213,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             variable->getAnnotations().empty();
         if (auto *description=dyn_cast_or_null<DICompositeType>(extent))
           nonnull &= !description->isForwardDecl();
-        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull) {retained.push_back(node);continue;}
+        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull && !writableScalar) {retained.push_back(node);continue;}
         SmallVector<Metadata *,4> annotations;
         bool existing=false;
         if (auto *array=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
@@ -1245,7 +1249,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         }
         annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),
-          MDString::get(context,writableRecord ||
+          MDString::get(context,writableRecord || writableScalar ||
               (!unobserved && !readonlyMemory && !nativeRecord && nonnull) ?
               "arg:nonnull" : "arg:untrusted")}));
         auto *replacement=DILocalVariable::get(context,scope,variable->getName(),

@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Describe always-written integer/enum output pointees as complete writable memory; check non-null objects at incoming calls | Pending WK's next full run; whole-image LLVM verification adds 91 argument descriptions, not admissions | Generic 32/64-bit output and volatile update control: 4,096 paired cases in separate native/eBPF KVM boots, zero stored-result differences; both globals independently accepted. Previous compiler rejects nullable output memory |
 | Full x86 barriers to system SC fences; late BPF exchange uses initialized stack storage | Not isolated in the mixed WK delta | Original `rcu_segcblist_init` / `rcu_segcblist_add_len`: 2,048 paired KVM cases, zero return or state differences |
 | Default ELF visibility for global BPF exports preserves independent prototype checking | Not isolated in the mixed WK delta; `siginfo_layout` and `__printk_cpu_sync_put` independently admitted | Original core `siginfo_layout`: 4,096 paired cases, zero differences, eleven results |
 | Carry extra integer arguments in a caller-owned array; retain logical scalar types for linking | Not isolated in the mixed WK delta | Generic seven-argument ABI control: 4,096 paired cases, zero differences; independently accepted global |
@@ -249,6 +250,17 @@ Private argument rule raw: `results/v-lto-argument-types-20261008.tar.gz`
 `ZSTD_decompressSequencesLong_bmi2` now receive the physical ABI; direct
 codegen of the raw perf extraction still fails on an unsupported instruction.
 The differential is a compiler control, not Linux-source coverage.
+
+Scalar output rule raw: `results/v-scalar-outputs-20261008.tar.gz`
+(`host-final/`, `differential/`, `baseline/`, `diagnostics/`,
+`whole-image*.log`, `rule-checks.json`, `wk-observation.json`, `clock-*.log`,
+`clock-*.ll.gz`, `clock.o`, compiler snapshots/patch and extraction logs).
+Original core `clocks_calc_mult_shift` keeps its five-argument signature and
+instructions, with two four-byte output contracts; LLVM verification and BPF
+codegen pass. Original execution remains untested. Host controls retain source
+pointee widths and exclude optional/NULL-sensitive writers; a literal NULL
+incoming call is rejected statically. The differential is a compiler control,
+not Linux-source execution coverage. WK remains the whole-image load owner.
 
 Earlier raw: `results/v-whole-fences-20261007.tar.gz`,
 `results/v-wk-type-diagnosis-20261007.tar.gz`,
