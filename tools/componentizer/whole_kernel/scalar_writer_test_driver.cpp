@@ -9,6 +9,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/SourceMgr.h"
@@ -28,6 +29,24 @@ class WriterReferences : public ValueMaterializer {
 public:
   bool hasStorage=false;
   explicit WriterReferences(Module &m,Function &f):module(m),original(f) {}
+  static bool scalarStorage(Type *type) {
+    if(type->isIntegerTy())return type->getIntegerBitWidth()<=64;
+    if(auto *array=dyn_cast<ArrayType>(type))return scalarStorage(array->getElementType());
+    if(auto *record=dyn_cast<StructType>(type)) {
+      if(record->isOpaque())return false;
+      for(Type *field:record->elements())if(!scalarStorage(field))return false;
+      return true;
+    }
+    return false;
+  }
+  static bool scalarInitializer(Constant *value) {
+    if(isa<ConstantInt>(value) || isa<ConstantAggregateZero>(value) ||
+        isa<ConstantDataSequential>(value))return scalarStorage(value->getType());
+    if(!isa<ConstantArray>(value) && !isa<ConstantStruct>(value))return false;
+    for(Value *operand:value->operands())
+      if(!scalarInitializer(cast<Constant>(operand)))return false;
+    return true;
+  }
   Value *materialize(Value *value) override {
     if(auto *function=dyn_cast<Function>(value)) {
       auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
@@ -52,16 +71,21 @@ public:
       };
       for(Instruction &instruction:instructions(original))
         for(Value *operand:instruction.operands())if(refersToGlobal(operand)) {
+          if(!scalarStorage(global->getValueType())) {closed=false;read=true;continue;}
           auto *load=dyn_cast<LoadInst>(&instruction);
-          closed &= load && load->getPointerOperand()==global &&
-              load->getType()==global->getValueType();
+          int64_t offset=0;
+          const auto &layout=original.getParent()->getDataLayout();
+          uint64_t extent=layout.getTypeAllocSize(global->getValueType()).getFixedValue();
+          closed &= load && load->getType()->isIntegerTy() &&
+              load->getType()->getIntegerBitWidth()<=64 &&
+              GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,layout)==global &&
+              offset>=0 && uint64_t(offset)<extent &&
+              layout.getTypeStoreSize(load->getType()).getFixedValue()<=extent-uint64_t(offset);
           read=true;
         }
       if(read && closed && global->hasInitializer() &&
           !global->getAddressSpace() && !global->isThreadLocal() &&
-          global->getValueType()->isIntegerTy() &&
-          global->getValueType()->getIntegerBitWidth()<=64 &&
-          isa<ConstantInt>(global->getInitializer())) {
+          scalarStorage(global->getValueType()) && scalarInitializer(global->getInitializer())) {
         auto *copy=new GlobalVariable(module,global->getValueType(),global->isConstant(),
             GlobalValue::InternalLinkage,global->getInitializer(),global->getName());
         copy->copyAttributesFrom(global);copy->setLinkage(GlobalValue::InternalLinkage);
@@ -116,6 +140,21 @@ static std::optional<WriterView> writerView(Argument &argument) {
         pending.push_back({gep,next.getSExtValue()});continue;
       }
       if(auto *cast=dyn_cast<BitCastInst>(user)) {pending.push_back({cast,offset});continue;}
+      if(auto *fill=dyn_cast<MemSetInst>(user)) {
+        auto *length=dyn_cast<ConstantInt>(fill->getLength());
+        if(fill->getDest()!=value || offset<0 || !length ||
+            length->getValue().getActiveBits()>64)return std::nullopt;
+        uint64_t count=length->getZExtValue();
+        if(!count || uint64_t(offset)>=view.bytes || count>view.bytes-uint64_t(offset))return std::nullopt;
+        // Observe the original fixed byte range in ordinary scalar chunks;
+        // do not change the source memset on either side of the comparison.
+        for(uint64_t at=0;at<count;) {
+          uint64_t width=count-at>=8 ? 8 : count-at>=4 ? 4 : count-at>=2 ? 2 : 1;
+          WriterField field{offset+int64_t(at),IntegerType::get(argument.getContext(),width*8)};
+          append(view.fields,field);append(view.writes,field);at+=width;
+        }
+        continue;
+      }
       Value *address=nullptr;IntegerType *integer=nullptr;bool write=false;
       if(auto *load=dyn_cast<LoadInst>(user)) {
         if(load->isAtomic())return std::nullopt;

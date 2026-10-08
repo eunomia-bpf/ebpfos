@@ -115,6 +115,18 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         if (!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace()) return false;
         pending.push_back({cast, offset}); continue;
       }
+      if(auto *fill=dyn_cast<MemSetInst>(user)) {
+        auto *length=dyn_cast<ConstantInt>(fill->getLength());
+        if(fill->getDest()!=value || offset<0 || !length ||
+            length->getValue().getActiveBits()>64)return false;
+        uint64_t bytes=length->getZExtValue();
+        if(!bytes)return false;
+        if(!scalarSpan(offset,bytes))
+          for(uint64_t byte=0;byte<bytes;++byte) {
+            if(byte>UINT64_MAX-uint64_t(offset) || !scalarSpan(uint64_t(offset)+byte,1))return false;
+          }
+        writes=true;continue;
+      }
       if(auto *call=dyn_cast<CallBase>(user)) {
         auto *formal=forwardView(*call,use,offset);
         if(!formal)return false;

@@ -26,6 +26,17 @@
 | Exact full-slot zero/NULL stores within bounded record writers | **15 additional whole-image interfaces**, including `mutex_init_generic` and `__init_rwsem`; eight were in the 361-store cluster | Same core representative: **1 → 1 compiled, 0 → 1 admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `mutex_init_generic`, **1,024 pairs × four initialized fields, zero mismatches**; named global stock admission |
 | Split ordinary coalesced integer accesses across adjacent scalar fields before deriving the writer ABI | **128 whole-image accesses**; no layout change, pointer/padding access, atomic or volatile decomposition | Core `cpu_detect`: latest WK rejected its store; changed body stock-admitted. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs in two windows covering all nine original scalar views, zero mismatches**; fixed CPU/CPUID configuration |
 | Prove adjacent scalar byte spans in writer ABI analysis; replace the byte-splitting rule | **41 accesses in 14 whole-image writer interfaces**, including CPU detection and printk; source instructions remain intact, including volatile/atomic width and ordering | `cpu_detect` remains stock-admitted with its original coalesced accesses. **Full WK admission delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all nine original views, zero mismatches**; source-sized objects and fixed CPU 0 |
+| Fixed scalar `memset` ranges contribute to bounded record-writer contracts | **14 fill sites in 11 whole-image interfaces**, including memory reporting; source clear and layout stay intact; dynamic lengths, pointer storage and padding excluded | Core `si_meminfo`: **1 → 1 compiled / 0 → 1 stock-admitted**, same compilers except this rule. **Full WK admission delta pending; candidate** | Separate four-vCPU native/BPF KVM: **4,096 pairs covering all seven original written views, zero mismatches** |
+
+- Fixed-fill raw: `results/u-fixed-record-fills-20261008.tar.gz`; summary:
+  `results/u-fixed-record-fills-20261008/summary.json`. Four accepted/eight refused
+  controls retain instructions and executable bytes; record, adjacent-field and
+  seven caller controls pass. The diagnostic owns source-initialized read-only
+  scalar counter aggregates in each guest; no live-counter or concurrency claim.
+  The baseline's raw store rejection and a test against concurrent bitfield edits
+  remain in the archive; final controls use committed headers plus U's change.
+  Latest completed WK remains **13,756 compiled / 2,009 admitted / 1,845
+  closure-complete**; the active rounds predate this rule.
 
 - Adjacent-field raw: `results/u-coalesced-contracts-20261008.tar.gz`; summary:
   `results/u-coalesced-contracts-20261008/summary.json`. Four contracts, eight
