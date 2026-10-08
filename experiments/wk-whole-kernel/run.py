@@ -26,6 +26,7 @@ TOOLS = ROOT / 'tools/componentizer'
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
 DEFAULT_KERNEL_BUILD = None  # Whole-image measurements default to canonical KVM.
 KERNEL_BUILD = None
+FROZEN_STAGES = None
 TOTAL = 20965
 PLUGINS = [
     ('bindings', 'static_calls/pass.cpp', 'core analysis passes transformutils'),
@@ -156,6 +157,7 @@ def environment():
 
 
 def stages(build, source, work):
+    if FROZEN_STAGES is not None: return FROZEN_STAGES
     early = ['sections', 'clamp', 'fences']
     return [
         ('idioms', early, 'u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
@@ -524,6 +526,8 @@ def publish_status(run):
 
 
 def run_once(args):
+    global FROZEN_STAGES
+    FROZEN_STAGES = None
     configure_image(args)
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
@@ -542,7 +546,8 @@ def run_once(args):
     packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities, compiler=compiler,
         kernel_build=str(KERNEL_BUILD) if KERNEL_BUILD else None,
         llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
-        measurement_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections'))).encode())
+        measurement_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections'),
+        lowering_stages=stages(build,None,None))).encode())
     # Inventory before compiler-generated binding/dispatch helpers: denominator.
     rc, text = invoke([build/'units', '--input', CANONICAL/'linked-ir.bc', '--out', build/'original', '--inventory'], run/'inventory.gz')
     if rc: raise RuntimeError(text)
@@ -640,10 +645,19 @@ def recover_preparation(run, row):
 
 def resume_loads(args):
     """Recover a completed compilation phase after a batch-driver repair."""
+    global FROZEN_STAGES
     run = args.resume.resolve()
     build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
     configure_image(args, identity)
+    from pipeline import recorded_stages, discard_changed_preparations
+    FROZEN_STAGES = recorded_stages(run,identity)
+    changed = discard_changed_preparations(run,FROZEN_STAGES)
+    identity['lowering_stages'] = FROZEN_STAGES
+    if changed:
+        identity.setdefault('batch_repairs',[]).append(dict(stage='load preparation',
+            reason='retry preparations whose pass list differed from the saved compiler units',retry_ids=changed))
+    packed(run/'identity.json.gz',json.dumps(identity).encode())
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
         inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))

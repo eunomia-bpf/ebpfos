@@ -1,0 +1,57 @@
+"""Resume the actual saved compiler recipe, rather than today's pass wiring."""
+import gzip
+import json
+from pathlib import Path
+import shutil
+from datetime import datetime, timezone
+
+
+def command_recipe(argv):
+    plugins = [Path(arg.split('=',1)[1]).stem for arg in argv
+               if arg.startswith('-load-pass-plugin=')]
+    passes = [arg.split('=',1)[1] for arg in argv if arg.startswith('-passes=')]
+    return plugins, passes[0] if len(passes) == 1 else None
+
+
+def recorded_stages(run, identity):
+    if 'lowering_stages' in identity:
+        return identity['lowering_stages']
+    # Older runs kept every real compiler command with its stage diagnostic.
+    for path in sorted((run/'rows').glob('*.json.gz')):
+        with gzip.open(path,'rt') as stream: row = json.load(stream)
+        if not row['compiled']: continue
+        result = []
+        for stage in ['idioms','assembly','optimize','types']:
+            with gzip.open(run/'compile'/str(row['id'])/(stage+'.gz'),'rt') as stream:
+                command = json.loads(stream.readline())
+            plugins, passes = command_recipe(command['argv'])
+            if command['rc'] or passes is None:
+                raise ValueError(f'{run}: cannot recover completed compiler stage {stage}')
+            result.append([stage,plugins,passes])
+        return result
+    raise ValueError(f'{run}: no completed unit from which to recover compiler stages')
+
+
+def discard_changed_preparations(run, stages):
+    """Keep raw evidence and retry loads prepared with a different pass list."""
+    expected = {stage:(plugins,passes) for stage,plugins,passes in stages}
+    affected = set()
+    for stage, recipe in expected.items():
+        for path in (run/'link').glob('*/'+stage+'.gz'):
+            try:
+                with gzip.open(path,'rt') as stream: command = json.loads(stream.readline())
+            except (OSError,EOFError,ValueError): continue
+            if command_recipe(command['argv']) != recipe:
+                affected.add(path.parent.name)
+    if not affected: return []
+    partial = run/('interrupted-load-preparation-'+datetime.now(timezone.utc).strftime('%H%M%S%f'))
+    (partial/'link').mkdir(parents=True)
+    (partial/'load-objects').mkdir()
+    for index in sorted(affected):
+        shutil.move(str(run/'link'/index),str(partial/'link'/index))
+        obj = run/'load-objects'/(index+'.o.gz')
+        if obj.exists(): shutil.move(str(obj),str(partial/'load-objects'/obj.name))
+    with gzip.open(partial/'recipe-recovery.json.gz','wt') as stream:
+        json.dump(dict(reason='preparation used a different pass list from the saved compiler units',
+                       retry_ids=sorted(affected),lowering_stages=stages),stream,indent=2)
+    return sorted(affected)

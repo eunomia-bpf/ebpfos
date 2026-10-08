@@ -1,0 +1,60 @@
+"""Recovery regression: changed pass wiring with unchanged saved binaries."""
+import gzip
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from pipeline import recorded_stages, discard_changed_preparations
+import run
+
+
+class PipelineRecovery(unittest.TestCase):
+    def test_legacy_recipe_comes_from_real_saved_commands(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); (root/'rows').mkdir(); (root/'compile/7').mkdir(parents=True)
+            with gzip.open(root/'rows/7.json.gz','wt') as stream: json.dump(dict(id=7,compiled=True),stream)
+            expected=[]
+            for stage in ['idioms','assembly','optimize','types']:
+                recipe=[stage,[stage],stage+'-original,verify']; expected.append(recipe)
+                with gzip.open(root/'compile/7'/f'{stage}.gz','wt') as stream:
+                    json.dump(dict(rc=0,argv=['opt-18',f'-load-pass-plugin=/old/{stage}.so',
+                        f'-passes={recipe[2]}','source.bc','-o','result.bc']),stream)
+                    stream.write('\n')
+            self.assertEqual(recorded_stages(root,{}),expected)
+            current=run.FROZEN_STAGES
+            try:
+                run.FROZEN_STAGES=recorded_stages(root,{})
+                actual=run.stages(Path('/new-build'),None,None)
+                self.assertEqual(actual,expected)
+                self.assertNotIn('wide-integers',str(actual))
+            finally: run.FROZEN_STAGES=current
+            # New metadata preserves this recipe without reopening old logs.
+            self.assertEqual(recorded_stages(Path('/not-a-run'),dict(lowering_stages=expected)),expected)
+
+    def test_changed_preparations_are_archived_and_retried(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); (root/'load-objects').mkdir()
+            recipe=[['types',['types'],'original-types,verify']]
+            for index in ['7','8']:
+                logs=root/'link'/index; logs.mkdir(parents=True)
+                argv=['opt-18','-load-pass-plugin=/old/types.so','-passes=original-types,verify']
+                if index=='8':
+                    argv[1:1]=['-load-pass-plugin=/old/wide-integers.so']
+                    argv[-1]='-passes=wide-integers,original-types,verify'
+                with gzip.open(logs/'types.gz','wt') as stream:
+                    json.dump(dict(rc=1 if index=='8' else 0,argv=argv),stream)
+                    stream.write('\nmissing plugin\n' if index=='8' else '\n')
+                with gzip.open(root/'load-objects'/f'{index}.o.gz','wb') as stream: stream.write(b'recorded object')
+            self.assertEqual(discard_changed_preparations(root,recipe),['8'])
+            self.assertTrue((root/'load-objects/7.o.gz').exists())
+            self.assertTrue((root/'link/7/types.gz').exists())
+            self.assertFalse((root/'load-objects/8.o.gz').exists())
+            self.assertFalse((root/'link/8').exists())
+            partial=next(root.glob('interrupted-load-preparation-*'))
+            with gzip.open(partial/'link/8/types.gz','rt') as stream: self.assertIn('missing plugin',stream.read())
+            self.assertTrue((partial/'load-objects/8.o.gz').exists())
+            with gzip.open(partial/'recipe-recovery.json.gz','rt') as stream: self.assertEqual(json.load(stream)['retry_ids'],['8'])
+            self.assertEqual(discard_changed_preparations(root,recipe),[])
+
+
+if __name__=='__main__': unittest.main()

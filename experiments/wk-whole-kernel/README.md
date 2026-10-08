@@ -16,6 +16,10 @@ Load preparation limits whole-image linkers to eight: a linker reaches about
 memory; compilation and KVM retain `--jobs` parallelism. Resuming with an
 unchanged measurement driver reuses completed compressed load objects and
 recorded preparation failures. A changed driver rebuilds those objects.
+Resumes keep the original lowering pass list, recovered from saved compiler
+commands for older runs. Preparations made with later pass wiring are archived
+and retried with the original binaries and recipe; new rules enter the next
+full compilation.
 
 Inputs stay at `/workspaces/canonical/20261006-2d3e88d9f/`; the runner does not
 use the changed persistent `vmlinux`. It records the actual LLVM version,
