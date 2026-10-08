@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 TOOLS = ROOT / 'tools/componentizer'
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
-DEFAULT_KERNEL_BUILD = ROOT/'.build/u-minimal-local-kernel'
+DEFAULT_KERNEL_BUILD = None  # Whole-image measurements default to canonical KVM.
 KERNEL_BUILD = None
 TOTAL = 20965
 PLUGINS = [
@@ -709,7 +709,7 @@ def resume_verification(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--kernel-build', type=Path, help='matching L1 build for descriptor BTF and stock KVM; fresh runs default to .build/u-minimal-local-kernel, resumes retain their recorded image')
+    p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--limit', type=int, default=0, help='diagnostic prefix, never a whole-image result')

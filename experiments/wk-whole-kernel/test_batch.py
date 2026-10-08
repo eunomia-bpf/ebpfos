@@ -20,6 +20,14 @@ from report import compiler_cause, dependency_rank, previous_reports
 
 
 class Results(unittest.TestCase):
+    def test_default_measurement_uses_canonical_guest(self):
+        selected = run.KERNEL_BUILD
+        try:
+            run.configure_image(argparse.Namespace(kernel_build=None))
+            self.assertEqual(run.image_btf(),run.CANONICAL/'vmlinux.btf')
+            self.assertEqual(run.image_binary(),run.CANONICAL/'image.bzImage')
+        finally: run.KERNEL_BUILD = selected
+
     def test_btf_source_name_collision_does_not_admit_another_body(self):
         configure_names([('set_is_seen','set_is_seen'),('set_is_seen.4661','set_is_seen')])
         try:
