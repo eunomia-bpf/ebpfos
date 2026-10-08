@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* Expand LLVM cttz to ordinary integer operations for the BPF v3 backend. */
+/* Expand LLVM zero counts to integer operations for the BPF v3 backend. */
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -17,11 +17,13 @@ struct LowerCttz : PassInfoMixin<LowerCttz> {
       for (BasicBlock &block : function)
         for (Instruction &instruction : block)
           if (auto *intrinsic = dyn_cast<IntrinsicInst>(&instruction))
-            if (intrinsic->getIntrinsicID() == Intrinsic::cttz &&
+            if ((intrinsic->getIntrinsicID() == Intrinsic::cttz ||
+                 intrinsic->getIntrinsicID() == Intrinsic::ctlz) &&
                 (intrinsic->getType()->isIntegerTy(32) ||
                  intrinsic->getType()->isIntegerTy(64)))
               calls.push_back(intrinsic);
 
+    unsigned leading = 0;
     for (IntrinsicInst *call : calls) {
       IRBuilder<> builder(call);
       builder.SetCurrentDebugLocation(call->getDebugLoc());
@@ -30,23 +32,28 @@ struct LowerCttz : PassInfoMixin<LowerCttz> {
       Value *input = call->getArgOperand(0);
       Value *word = input;
       Value *count = ConstantInt::get(type, 0);
+      bool high = call->getIntrinsicID() == Intrinsic::ctlz;
+      leading += high;
       for (unsigned step = width / 2; step; step /= 2) {
-        Value *low = builder.CreateAnd(
-            word, ConstantInt::get(type, APInt::getLowBitsSet(width, step)));
-        Value *empty = builder.CreateICmpEQ(low, ConstantInt::get(type, 0));
+        Value *part = high ? builder.CreateLShr(word, width - step) :
+            builder.CreateAnd(word,
+                ConstantInt::get(type, APInt::getLowBitsSet(width, step)));
+        Value *empty = builder.CreateICmpEQ(part, ConstantInt::get(type, 0));
         word = builder.CreateSelect(
-            empty, builder.CreateLShr(word, step), word);
+            empty, high ? builder.CreateShl(word, step) :
+                          builder.CreateLShr(word, step), word);
         count = builder.CreateSelect(
             empty, builder.CreateAdd(count, ConstantInt::get(type, step)), count);
       }
-      // Returning the width on zero also refines cttz's zero-undef form.
+      // Returning the width on zero also refines either zero-undef form.
       count = builder.CreateSelect(
           builder.CreateICmpEQ(input, ConstantInt::get(type, 0)),
           ConstantInt::get(type, width), count);
       call->replaceAllUsesWith(count);
       call->eraseFromParent();
     }
-    errs() << "CTTZ_LOWERING lowered=" << calls.size() << '\n';
+    errs() << "CTTZ_LOWERING lowered=" << calls.size() - leading
+           << " ctlz=" << leading << '\n';
     return calls.empty() ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
 };
@@ -55,7 +62,7 @@ struct LowerCttz : PassInfoMixin<LowerCttz> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "ebpfos-lower-cttz", LLVM_VERSION_STRING,
           [](PassBuilder &builder) {
-            // O2's loop-idiom recognition can introduce cttz from a bitmap
+            // O2's loop-idiom recognition can introduce zero counts from a bitmap
             // scan after the explicit early lowering. BPF v3 cannot select
             // that node. Lower again at the end of the optimizer pipeline;
             // no bound, memory access, ordering or pointer contract changes.
