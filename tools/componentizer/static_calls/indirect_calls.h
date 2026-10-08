@@ -360,10 +360,12 @@ struct IndirectAnalysis {
         int64_t embedding,delta;
         if(!a.viewApplies(candidate,use ? use : dyn_cast<Instruction>(address)) ||
            __builtin_sub_overflow(int64_t(0),candidate.offset,&embedding) ||
-           !a.embeddedRecord(candidate.record,root,embedding) ||
-           __builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0)continue;
+           !a.embeddedRecord(candidate.record,root,embedding))continue;
+        if(__builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0)return false;
         auto size=btf__resolve_size(a.btf.data,candidate.record);
-        if(size<0 || uint64_t(delta)>uint64_t(size) || bytes>uint64_t(size)-uint64_t(delta))continue;
+        // Do not discard an applicable smaller parent and choose a larger
+        // one: that would hide this view's overrun as a data-only access.
+        if(size<0 || uint64_t(delta)>uint64_t(size) || bytes>uint64_t(size)-uint64_t(delta))return false;
         std::pair<unsigned,int64_t> span{candidate.record,delta};
         if(enclosing && *enclosing!=span)return false;
         enclosing=span;

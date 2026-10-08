@@ -6,11 +6,12 @@
 | Retain integer/scalar code-storage effects | 0 credited; WK acceptance pending | Canonical LLVM verification and compiler controls pass; KVM pending |
 | Attribute data effects through exact enclosing records and bounded memory prefixes | 0 credited; next WK full run pending | Canonical LLVM verification, both compiler suites and merged product build pass; KVM pending |
 
-Unclassified writes: **40,535 → 40,098**. Dominating native enclosing views
+Unclassified writes: **40,535 → 40,099**. Dominating native enclosing views
 recover data spans after `container_of`; callback overlap, conflicting views,
-wrong embeddings and overruns remain unresolved. Variable memory lengths use
+wrong embeddings and overruns remain unresolved. Every applicable parent must
+contain the span; a larger view cannot hide an overrun in a smaller parent. Variable memory lengths use
 their unsigned maximum. `clocksource_watchdog`: seven stores and eleven reads
-newly attributed to data. The enclosing-record control fails without the fix.
+newly attributed to data. The enclosing-record and differing-extent controls fail without their fixes.
 Every target set and unresolved site is unchanged:
 **36 indirect calls lowered / 3,514 unresolved**. No additional set closes.
 
@@ -24,3 +25,8 @@ Raw: `results/sc-writer-effects-20261008.tar.gz`: `summary.json`, `checks.json`,
 compiler controls and baseline failure, `source.diff`, frozen variant sources
 and identities. The prefix-only intermediate is retained. Canonical inputs
 are referenced without copies.
+
+Bounds correction: `results/sc-enclosing-view-bounds-20261008.tar.gz` contains
+`summary.json`, `checks.json`, `effect-owner-deltas.json`, compiler controls and
+baseline failure, before/after reports, `source.diff` and frozen compiler
+inputs. It retains one additional unknown write; all targets stay unchanged.

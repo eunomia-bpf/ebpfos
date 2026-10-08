@@ -349,8 +349,15 @@ int main(int argc,char **argv) {
   if(alternate<0 || btf__add_field(types.data,"run",code,0,0)<0 ||
      btf__add_field(types.data,"data",word,64,0)<0 ||
      btf__add_field(types.data,"interior",interior,128,0)<0)return 2;
+  int smallParent=btf__add_struct(types.data,"effect_small_parent",16);
+  if(smallParent<0 || btf__add_field(types.data,"data",word,0,0)<0 ||
+     btf__add_field(types.data,"interior",interior,64,0)<0)return 2;
+  int largeParent=btf__add_struct(types.data,"effect_large_parent",24);
+  if(largeParent<0 || btf__add_field(types.data,"data",word,0,0)<0 ||
+     btf__add_field(types.data,"interior",interior,64,0)<0 ||
+     btf__add_field(types.data,"tail",word,128,0)<0)return 2;
   auto *viewControl=Function::Create(FunctionType::get(builder.getVoidTy(),
-    {add->getType(),add->getType(),add->getType(),add->getType()},false),
+    {add->getType(),add->getType(),add->getType(),add->getType(),add->getType()},false),
     GlobalValue::InternalLinkage,"native_enclosing_effect_controls",*module);
   IRBuilder<> views(BasicBlock::Create(context,"entry",viewControl));
   auto address=[&](unsigned argument,int64_t offset) {
@@ -358,15 +365,18 @@ int main(int argc,char **argv) {
   };
   auto *outerData=address(0,-16),*outerCode=address(0,-8),*outerOverrun=address(0,8);
   auto *ambiguousData=address(1,-16),*nativeCode=address(2,0),*wrongEmbedding=address(3,-8);
+  auto *differentExtents=address(4,8);
   auto *dataUse=views.CreateStore(views.getInt64(0),outerData);
   auto *returnView=views.CreateRetVoid();
-  for(unsigned i:{0U,1U,3U})recovered.objectAssumptions[viewControl->getArg(i)]=interior;
+  for(unsigned i:{0U,1U,3U,4U})recovered.objectAssumptions[viewControl->getArg(i)]=interior;
   recovered.objectAssumptions[viewControl->getArg(2)]=expected;
   recovered.sourceViews[viewControl->getArg(0)].push_back({viewControl->getArg(0),-16,unsigned(outer),{outerData}});
   recovered.sourceViews[viewControl->getArg(1)].push_back({viewControl->getArg(1),-16,unsigned(outer),{ambiguousData}});
   recovered.sourceViews[viewControl->getArg(1)].push_back({viewControl->getArg(1),-16,unsigned(alternate),{ambiguousData}});
   recovered.sourceViews[viewControl->getArg(2)].push_back({viewControl->getArg(2),0,unsigned(data),{nativeCode}});
   recovered.sourceViews[viewControl->getArg(3)].push_back({viewControl->getArg(3),-8,unsigned(outer),{wrongEmbedding}});
+  recovered.sourceViews[viewControl->getArg(4)].push_back({viewControl->getArg(4),-8,unsigned(smallParent),{differentExtents}});
+  recovered.sourceViews[viewControl->getArg(4)].push_back({viewControl->getArg(4),-8,unsigned(largeParent),{differentExtents}});
   IndirectAnalysis enclosingEffects(recovered);
   if(!enclosingEffects.nonCodeSpan(outerData,8,0,dataUse) ||
      enclosingEffects.nonCodeSpan(outerData,9,0,dataUse) ||
@@ -374,7 +384,8 @@ int main(int argc,char **argv) {
      enclosingEffects.nonCodeSpan(outerOverrun,1,0,returnView) ||
      enclosingEffects.nonCodeSpan(ambiguousData,8,0,returnView) ||
      enclosingEffects.nonCodeSpan(nativeCode,8,0,returnView) ||
-     enclosingEffects.nonCodeSpan(wrongEmbedding,8,0,returnView))return 1;
+     enclosingEffects.nonCodeSpan(wrongEmbedding,8,0,returnView) ||
+     enclosingEffects.nonCodeSpan(differentExtents,8,0,returnView))return 1;
   if(!spans.dataSpan(container,0,40) || !spans.dataSpan(container,3,34) ||
      !spans.dataSpan(container,48,8) || spans.dataSpan(container,32,16) ||
      spans.dataSpan(container,39,2) || spans.dataSpan(container,48,9) ||
