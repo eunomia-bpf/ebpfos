@@ -1,7 +1,7 @@
 # SC call barriers, ranked against CORE.md
 
 Counts are distinct roots reaching recorded unresolved call owners in WK's
-20261008T002802Z graph: **2,126 core image members / 21,462 image roots**.
+20261008T014152Z preparation graph: **2,127 core image members / 21,462 image roots**.
 Counts overlap; they are priorities, not admission gains. Recorded locations
 precede recent lowering. Owners without open calls are excluded; mixed owners
 can still overcount individual sites.
@@ -32,9 +32,9 @@ clocksource and core ops tables. Known functions are not a closed target set.
 Immutable-record and conditional-callback specialization produced no core
 gain in canonical compiler checks; these do not displace the ranked queue.
 
-Raw: `results/sc-call-priority-current-20261008.tar.gz`: `summary.json`,
+Raw: `results/sc-call-priority-wk-014152-20261008.tar.gz`: `summary.json`,
 `ranked-bindings.json`, `ranked-bindings.tsv`, `indirect-sites.json`,
 `static-sites.json`, `report.log`. `rank-calls.py` reuses M2's SCC code and
 existing C++ discovery outputs; 70,590 independent membership checks pass.
-The graph matches `results/m2-core-current-wk-20261008.tar.gz`. No new census
+The graph matches `results/m2-core-wk-014152-20261008.tar.gz`. No new census
 or canonical IR/BTF/image copy. Admission awaits WK's next full run.

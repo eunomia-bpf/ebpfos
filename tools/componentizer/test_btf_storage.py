@@ -69,5 +69,10 @@ def main():
    assert before['.BTF'][1]==after['.BTF'][1]==twice['.BTF'][1],case
    assert all(data==after[n][1]==twice[n][1] for n,(header,data) in before.items() if header[2]&4),case
    assert (w/'image.o').read_bytes()==source_bytes
+   fallback=json.loads(run(w/'inspect','--debug-roots',w/'source.bc',w/btf,'report').stdout)
+   if case in ('precise','forward','integer_expression'):
+    assert fallback=={'strict':2,'debug':3,'linked_record':True},(case,fallback)
+   if case in ('missing','extern','expression','wrong_source','wrong_ir'):
+    assert not fallback['linked_record'],(case,fallback)
    print(case,'PASS',report,flush=True)
 if __name__=='__main__':main()

@@ -2,6 +2,15 @@
 // Internal helpers for the LLVM matching-image BTF analysis.
 #ifndef EBPFOS_BTF_STORAGE_TYPES_H
 #define EBPFOS_BTF_STORAGE_TYPES_H
+static bool matches(ImageTypes &types, Type *value, unsigned id) {
+  if (!id) return value->isVoidTy();
+  auto *type=types.image.type(types.image.strip(id));
+  if (!type) return false;
+  if (btf_is_ptr(type)) return value->isPointerTy() && value->getPointerAddressSpace()==0;
+  if (!btf_is_int(type) && !btf_is_enum(type) && !btf_is_enum64(type)) return false;
+  return value->isIntegerTy(type->size*8) ||
+      (btf_is_int(type) && btf_int_encoding(type)&BTF_INT_BOOL && value->isIntegerTy(1));
+}
 // Source VARs describe allocated storage, not a function's register ABI.
 // Check every physical field and array bound; LLVM may include explicit byte
 // padding and merge identified records with identical physical layouts.
@@ -61,13 +70,29 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
   return true;
 }
 static unsigned sourceStorageRoots(Module &module,ImageTypes &types,
-                                   DenseMap<GlobalVariable *,Address> &facts) {
+                                   DenseMap<GlobalVariable *,Address> &facts,bool debugRecords=false) {
   unsigned count=0;
   for (GlobalVariable &global:module.globals()) {
     if (global.isDeclaration() || global.getSection()==".ksyms" ||
         global.getAddressSpace()!=0)continue;
     auto ids=types.image.find(BTF_KIND_VAR,global.getName());
-    if (ids.size()!=1 || types.declarationTags.count(ids[0]))continue;
+    if (ids.size()!=1) {
+      if(!debugRecords)continue;
+      SmallVector<DIGlobalVariableExpression *,2> descriptions;global.getDebugInfo(descriptions);
+      unsigned id=0;bool matched=!descriptions.empty();
+      for(auto *expression:descriptions) {
+        unsigned candidate=types.debugStorageRecord(expression->getVariable()->getType());
+        matched &= expression->getExpression()->getNumElements()==0 && candidate;
+        if(id && candidate) {std::set<std::pair<unsigned,unsigned>> seen;
+          matched &= types.sameStorage(id,candidate,seen);}
+        id=candidate;
+      }
+      if(matched && matchesStorage(types,global.getValueType(),id)) {
+        facts[&global]={id,0};++count;
+      }
+      continue;
+    }
+    if (types.declarationTags.count(ids[0]))continue;
     unsigned id=types.image.type(ids[0])->type;
     auto *native=types.image.type(types.image.strip(id));
     if (!native || !(btf_is_array(native) || btf_is_struct(native) || btf_is_union(native)) ||
@@ -85,7 +110,7 @@ static unsigned sourceStorageRoots(Module &module,ImageTypes &types,
 // Constant-expression GEPs are ordinary LLVM address operations too. They
 // occur directly in global-field load/store operands and have no instruction
 // on which to attach a fact. Resolve them with the same offset/width rules.
-static std::optional<Address> constantAddress(ImageTypes &types,Value *value,
+static inline std::optional<Address> constantAddress(ImageTypes &types,Value *value,
                                              const DenseMap<Value *,Address> &facts) {
   auto found=facts.find(value);if (found!=facts.end())return found->second;
   auto *expression=dyn_cast_or_null<ConstantExpr>(value);

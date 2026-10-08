@@ -13,6 +13,19 @@ int main(int argc,char **argv){
     __u32 bytes;auto*raw=btf__raw_data(image.data,&bytes);std::error_code e;raw_fd_ostream out(argv[3],e);if(e||!raw)return 1;out.write(static_cast<const char*>(raw),bytes);return 0;
   }
   LLVMContext c;SMDiagnostic e;auto m=parseIRFile(argv[2],e,c);if(!m)return 2;
+  if(argc==5 && StringRef(argv[1])=="--debug-roots") {
+    // Linking can rename storage independently of its source declaration.
+    // Omit this VAR match while retaining the real debug record and layout.
+    auto *global=m->getGlobalVariable("source_single");if(!global)return 1;
+    global->setName("linked_single");
+    ImageTypes types(argv[3],m->getDataLayout());
+    DenseMap<GlobalVariable *,Address> strict,debug;
+    unsigned before=sourceStorageRoots(*m,types,strict);
+    unsigned after=sourceStorageRoots(*m,types,debug,true);
+    outs()<<json::Value(json::Object{{"strict",before},{"debug",after},
+      {"linked_record",debug.count(global)!=0}})<<'\n';
+    return 0;
+  }
   if(argc==5 && StringRef(argv[1])=="--prepare"){
     StringRef mode=argv[4];
     for(GlobalVariable&g:m->globals())if(g.getName().starts_with("source_")){

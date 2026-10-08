@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Linux static-call definitions and updates are compiler/runtime bindings.
 #include "../btf_image.h"
+#include "../btf_image_types.h"
 #include "binding.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "../component_link/parameter_debug.h"
@@ -29,6 +30,9 @@
 #include <set>
 using namespace llvm;
 namespace {
+using ebpfos::ImageTypes;
+using ebpfos::Address;
+#include "../btf_storage_types.h"
 std::string operand(Value *v) {
   if(auto *g=dyn_cast<GlobalValue>(v))return "@"+g->getName().str();
   if(auto *a=dyn_cast<Argument>(v))return a->getParent()->getName().str()+":argument:"+std::to_string(a->getArgNo());
@@ -71,6 +75,7 @@ struct Analysis {
   std::map<Function *,std::vector<CallBase *>> callers;
   std::map<Function *,unsigned> prototypes;
   std::map<Value *,Flow> flows;
+  DenseMap<GlobalVariable *,Address> sourceStorage;
   DenseMap<const Instruction *,unsigned> positions;
   using Field = std::pair<unsigned,int64_t>;
   struct FieldStore { StoreInst *instruction; GlobalVariable *object; };
@@ -89,6 +94,8 @@ struct Analysis {
   json::Array unassociated,registrationEffects;
   explicit Analysis(Module &mod,const char *path,bool records=true):m(mod),btf(path),recordFlows(records) {
     if(!btf.data)report_fatal_error(Twine(btf.error));
+    ImageTypes storage(path,mod.getDataLayout());
+    sourceStorageRoots(mod,storage,sourceStorage,true);
     SmallVector<StringRef> metadataKinds;mod.getContext().getMDKindNames(metadataKinds);
     for(unsigned i=0;i<metadataKinds.size();++i)
       if(metadataKinds[i]=="ebpfos.source.parameters")sourceParameterKind=i;
@@ -286,7 +293,10 @@ struct Analysis {
   unsigned objectType(Value *v,unsigned depth=0) {
     if(depth>24)return 0;
     v=v->stripPointerCasts();
-    if(auto *g=dyn_cast<GlobalVariable>(v)){auto id=variable(g);return id ? btf.strip(btf.type(id)->type) : 0;}
+    if(auto *g=dyn_cast<GlobalVariable>(v)) {
+      auto id=variable(g);if(id)return btf.strip(btf.type(id)->type);
+      auto source=sourceStorage.find(g);return source!=sourceStorage.end() ? btf.strip(source->second.object) : 0;
+    }
     if(auto *local=dyn_cast<AllocaInst>(v))return storageType(local->getAllocatedType());
     if(auto *a=dyn_cast<Argument>(v)) {auto id=prototype(a->getParent());auto *p=btf.type(id);
       int parameter=sourceParameter(a);
@@ -785,7 +795,7 @@ struct Lower:PassInfoMixin<Lower> {
     auto *ptr=PointerType::getUnqual(c);
     auto *record=StructType::create(c,{ptr,ptr,ptr,ptr,Type::getInt32Ty(c),Type::getInt32Ty(c),ptr,Type::getInt32Ty(c)},"ebpfos.binding.entry");
     SmallVector<Constant *> table;
-    unsigned lowered=0,blocked=0;
+    unsigned lowered=0,blocked=0;json::Array bindingRows;
     for(auto &[key,b]:a.bindings) {
       if(b.tramp)excluded->addOperand(MDNode::get(c,MDString::get(c,b.tramp->getName())));
       if(!abiPrototype(a,b)){blocked+=b.calls.size();continue;}
@@ -798,6 +808,10 @@ struct Lower:PassInfoMixin<Lower> {
       // NULL has source-specific void/no-op/RET0 rules. Leave it open until
       // these rules are represented by typed compiled targets, never bytes.
       complete &= !b.null && !targets.empty();
+      std::set<std::string> targetNames;for(auto *target:b.targets)targetNames.insert(target->getName().str());
+      bindingRows.push_back(json::Object{{"key",key->getName()},{"entry",entry->getName()},
+        {"prototype",b.proto},{"complete",complete},{"targets",strings(targetNames)},
+        {"unknown",strings(b.unknown)},{"nullable",b.null},{"call_sites",b.calls.size()}});
       auto *description=MDNode::get(c,{mdInt(complete),mdInt(b.proto),MDString::get(c,key->getName()),MDNode::get(c,targets)});
       entry->setMetadata("ebpfos.binding",description);
       entries->addOperand(MDNode::get(c,{ValueAsMetadata::get(entry),description}));
@@ -814,6 +828,18 @@ struct Lower:PassInfoMixin<Lower> {
     }
     auto *type=ArrayType::get(record,table.size());auto *global=new GlobalVariable(m,type,true,GlobalValue::ExternalLinkage,
       ConstantArray::get(type,table),"__ebpfos_binding_table");global->setSection(".ebpfos.bindings");appendToCompilerUsed(m,{global});
+    if(const char *report=std::getenv("EBPFOS_STATIC_BINDINGS_OUT")) {
+      json::Array storage;
+      for(auto &g:m.globals())if(!a.variable(&g)) {
+        auto found=a.sourceStorage.find(&g);if(found==a.sourceStorage.end())continue;
+        storage.push_back(json::Object{{"object",g.getName()},{"record",found->second.object},
+          {"type",a.btf.name(a.btf.strip(found->second.object))}});
+      }
+      std::error_code error;raw_fd_ostream out(report,error);
+      if(error)report_fatal_error("cannot write static binding report");
+      out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"bindings",std::move(bindingRows)},
+        {"debug_storage_objects",std::move(storage)},{"unassociated_updates",std::move(a.unassociated)}}));
+    }
     errs()<<"static_calls_lowered="<<lowered<<" blocked_prototypes="<<blocked<<" binding_entries="<<table.size()<<"\n";
     return PreservedAnalyses::none();
   }
