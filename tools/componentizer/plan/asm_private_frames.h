@@ -272,6 +272,40 @@ public:
     for (auto &[id,region]:regions) if (region.indexed) {
       empty.emplace(id,BitVector(region.size));full.emplace(id,BitVector(region.size,true));
     }
+    // A counted loop can initialize an array even though each individual
+    // variable store has an empty intersection of possible locations. Carry
+    // its guaranteed writes only across the actual exit edge. A bypass edge
+    // contributes no such facts. Both dominance checks are needed: the store
+    // must execute on every backedge and on the exiting iteration.
+    std::map<std::pair<BasicBlock *,BasicBlock *>,Facts> exitWrites;
+    for (const auto &access:accesses) if (access.store) {
+      auto *recurrence=dyn_cast<SCEVAddRecExpr>(access.offset);
+      if (!recurrence || !recurrence->isAffine()) continue;
+      const Loop *loop=recurrence->getLoop();
+      BasicBlock *exiting=loop->getExitingBlock(),*exit=loop->getExitBlock(),*latch=loop->getLoopLatch();
+      if (!exiting || !exit || !latch ||
+          !dominators.dominates(access.instruction->getParent(),exiting) ||
+          !dominators.dominates(access.instruction->getParent(),latch)) continue;
+      unsigned count=evolution.getSmallConstantTripCount(loop,exiting);
+      // A following fill can start at the exact exit value of an earlier
+      // counted loop. Evaluate that recurrence outside the current loop.
+      auto *start=dyn_cast<SCEVConstant>(evolution.getSCEVAtScope(recurrence->getStart(),loop->getParentLoop()));
+      auto *stride=dyn_cast<SCEVConstant>(recurrence->getStepRecurrence(evolution));
+      if (!count || !start || !stride) continue;
+      // Evaluate in a wider integer, without assuming native no-wrap flags.
+      APInt first=start->getAPInt().zext(128),step=stride->getAPInt().sext(128);
+      APInt last=first+step*APInt(128,count-1);
+      uint64_t size=regions.at(access.object).size;
+      if (first.getActiveBits()>63 || last.isNegative() || last.getActiveBits()>63 ||
+          first.getZExtValue()>size || last.getZExtValue()>size ||
+          access.bytes>size-std::max(first.getZExtValue(),last.getZExtValue())) continue;
+      auto [found,added]=exitWrites.emplace(std::make_pair(exiting,exit),empty);
+      APInt position=first;
+      for (unsigned iteration=0;iteration<(step.isZero()?1:count);++iteration,position+=step) {
+        uint64_t offset=position.getZExtValue();
+        found->second.at(access.object).set(offset,offset+access.bytes);
+      }
+    }
     std::map<BasicBlock *,Facts> incoming,outgoing;
     for (auto &block:function) {incoming[&block]=full;outgoing[&block]=full;}
     auto stores=[&](BasicBlock *block,Facts &facts) {
@@ -285,8 +319,12 @@ public:
       changed=false;
       for (auto &block:function) {
         Facts facts=(&block==&function.getEntryBlock() || pred_empty(&block))?empty:full;
-        for (auto *predecessor:predecessors(&block))
-          for (auto &[id,bits]:facts) bits&=outgoing.at(predecessor).at(id);
+        for (auto *predecessor:predecessors(&block)) {
+          Facts edge=outgoing.at(predecessor);
+          if (auto found=exitWrites.find({predecessor,&block});found!=exitWrites.end())
+            for (auto &[id,bits]:edge) bits|=found->second.at(id);
+          for (auto &[id,bits]:facts) bits&=edge.at(id);
+        }
         incoming[&block]=facts;stores(&block,facts);
         if (outgoing.at(&block)!=facts) {outgoing[&block]=std::move(facts);changed=true;}
       }

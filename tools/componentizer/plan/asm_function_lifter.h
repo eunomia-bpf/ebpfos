@@ -815,6 +815,15 @@ public:
               return fail(error);
             done=true;break;
           }
+          if ((bits==32 || bits==64) && opcode=="RORX"+width+"ri") {
+            if (inst.getNumOperands()!=3 || !inst.getOperand(0).isReg() ||
+                !inst.getOperand(1).isReg() || !inst.getOperand(2).isImm()) return fail("invalid flag-preserving rotate operand");
+            Value *value=read(inst.getOperand(1).getReg());if (!value) return fail(error);
+            auto *rotate=Intrinsic::getDeclaration(function.getParent(),Intrinsic::fshr,{value->getType()});
+            if (!write(inst.getOperand(0).getReg(),builder.CreateCall(rotate,{value,value,
+                builder.getIntN(bits,unsigned(inst.getOperand(2).getImm())&(bits-1))}))) return fail(error);
+            done=true;break;
+          }
           bool immediateStore=opcode=="MOV"+width+"mi" || (bits==64 && opcode=="MOV64mi32");
           if (opcode=="MOV"+width+"rm" || opcode=="MOV"+width+"mr" || immediateStore ||
               opcode=="LEA"+width+"r") {

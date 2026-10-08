@@ -188,6 +188,36 @@ class PrivateFrames(unittest.TestCase):
         _,report=self.lift('andq $7,%rsi\nmovq %rdi,(%rsp,%rsi)\nmovq (%rsp),%rax',expected=False)
         self.assertIn('not definitely initialized',report['failure'])
 
+    def test_counted_loop_initializes_its_actual_written_spans(self):
+        for reverse in (False,True):
+            body=('movq $24,%rcx' if reverse else 'movq $0,%rcx')+'\n.Lfill:\nmovq %rdi,(%rsp,%rcx)\n'
+            body+=('subq $8,%rcx\ncmpq $-8,%rcx' if reverse else 'addq $8,%rcx\ncmpq $32,%rcx')+'\njne .Lfill\nandq $15,%rsi\nmovq (%rsp,%rsi),%rax'
+            work,_=self.lift(body)
+            for library in self.libraries(work):
+                library.probe.argtypes=[ctypes.c_uint64]*2;library.probe.restype=ctypes.c_uint64
+                value=0x123456789abcdef0;frame=value.to_bytes(8,'little')*4
+                for index in range(32):self.assertEqual(library.probe(value,index),int.from_bytes(frame[index&15:(index&15)+8],'little'))
+
+    def test_counted_fill_does_not_cover_holes_bypasses_or_skipped_stores(self):
+        cases=(
+            'movq $0,%rcx\n.Lfill:\nmovq %rdi,(%rsp,%rcx)\naddq $16,%rcx\ncmpq $32,%rcx\njne .Lfill\nmovq 8(%rsp),%rax',
+            'testq %rdi,%rdi\njz .Lread\nmovq $0,%rcx\n.Lfill:\nmovq %rdi,(%rsp,%rcx)\naddq $8,%rcx\ncmpq $32,%rcx\njne .Lfill\n.Lread:\nmovq (%rsp),%rax',
+            'movq $0,%rcx\n.Lfill:\ntestq %rdi,%rdi\njz .Lskip\nmovq %rdi,(%rsp,%rcx)\n.Lskip:\naddq $8,%rcx\ncmpq $32,%rcx\njne .Lfill\nmovq (%rsp),%rax',
+            'movq $0,%rcx\n.Lfill:\nmovq %rdi,(%rsp,%rcx)\ntestq %rdi,%rdi\njz .Lread\naddq $8,%rcx\ncmpq $32,%rcx\njne .Lfill\n.Lread:\nmovq 16(%rsp),%rax')
+        for body in cases:
+            with self.subTest(body=body):
+                _,report=self.lift(body,expected=False)
+                self.assertIn('not definitely initialized',report['failure'])
+
+    def test_second_fill_starts_at_the_proved_exit_value_of_the_first(self):
+        body='movq $0,%rcx\n.Lfirst:\nmovq %rdi,(%rsp,%rcx)\naddq $8,%rcx\ncmpq $16,%rcx\njb .Lfirst\n'
+        body+='.Lsecond:\nmovq %rdi,(%rsp,%rcx)\naddq $8,%rcx\ncmpq $32,%rcx\njb .Lsecond\nandq $15,%rsi\nmovq 8(%rsp,%rsi),%rax'
+        work,_=self.lift(body)
+        for library in self.libraries(work):
+            library.probe.argtypes=[ctypes.c_uint64]*2;library.probe.restype=ctypes.c_uint64
+            value=0x0123456789abcdef;frame=value.to_bytes(8,'little')*4
+            for index in range(16):self.assertEqual(library.probe(value,index),int.from_bytes(frame[index+8:index+16],'little'))
+
     def test_dominating_store_proves_reload_at_the_same_dynamic_index(self):
         work,_=self.lift('andq $7,%rsi\nmovq %rdi,(%rsp,%rsi)\nmovq (%rsp,%rsi),%rax')
         for library in self.libraries(work):

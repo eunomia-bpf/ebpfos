@@ -114,7 +114,7 @@ public:
   int emit(const MCInst &inst,StringRef opcode,
       const std::function<Value *(unsigned)> &scalar,
       const std::function<Value *(unsigned,unsigned)> &address,std::string &error) {
-    bool vexAlias=false;
+    bool vexAlias=false;unsigned arithmeticLanes=4;
     auto fail=[&]() {if (error.empty()) error="invalid vector operand";return -1;};
     auto finish=[&](ArrayRef<Value *> words,bool vex=false) {
       return write(inst.getOperand(0).getReg(),words,vex || vexAlias)?1:fail();
@@ -171,6 +171,19 @@ public:
       auto words=read(inst.getOperand(1).getReg());if (words.size()!=8) return fail();
       unsigned first=(inst.getOperand(2).getImm()&1)*4;
       return finish(ArrayRef<Value *>(words).slice(first,4),true);
+    }
+    if (opcode=="VPERM2I128rr") {
+      if (inst.getNumOperands()!=4 || !inst.getOperand(3).isImm()) return fail();
+      auto left=read(inst.getOperand(1).getReg()),right=read(inst.getOperand(2).getReg());
+      if (left.size()!=8 || right.size()!=8) return fail();
+      unsigned control=inst.getOperand(3).getImm()&255;SmallVector<Value *,16> result;
+      for (unsigned half=0;half<2;++half) {
+        unsigned select=(control>>(half*4))&3;
+        for (unsigned word=0;word<4;++word)
+          result.push_back(control&(8U<<(half*4))?builder.getInt32(0):
+              select<2?left[select*4+word]:right[(select-2)*4+word]);
+      }
+      return finish(result,true);
     }
     if (opcode=="VPERMI2DZ256rr") {
       if (inst.getNumOperands()!=4) return fail();
@@ -229,12 +242,22 @@ public:
       }
       return finish(result,true);
     }
+    // YMM arithmetic uses the same scalar dwords as SSE. Shuffles below
+    // retain their separate 128-bit lanes; only VPERM2I128 crosses halves.
+    for (auto [wide,narrow]:{std::pair<StringRef,StringRef>{"VPSHUFBYrr","PSHUFBrr"},
+        {"VPADDDYrr","PADDDrr"},{"VPADDDYrm","PADDDrm"},{"VPORYrr","PORrr"},
+        {"VPXORYrr","PXORrr"},{"VPSHUFDYri","PSHUFDri"},{"VPALIGNRYrri","PALIGNRrri"},
+        {"VPSLLDYri","PSLLDri"},{"VPSRLDYri","PSRLDri"},
+        {"VPSRLQYri","PSRLQri"},{"VPSLLQYri","PSLLQri"}})
+      if (opcode==wide) {opcode=narrow;vexAlias=true;arithmeticLanes=8;break;}
     // These VEX XMM forms have the same explicit MC operand positions as
     // their SSE counterparts, but zero the upper register lanes.
-    vexAlias=opcode=="VPSHUFBrr" || opcode=="VPORrr" || opcode=="VPXORrr" ||
-        opcode=="VPADDDrm" || opcode=="VPALIGNRrri" || opcode=="VPSLLDri" ||
-        opcode=="VPSRLDri" || opcode=="VPSRLQri" || opcode=="VPSLLQri";
-    if (vexAlias) opcode=opcode.drop_front();
+    if (!vexAlias) {
+      vexAlias=opcode=="VPSHUFBrr" || opcode=="VPORrr" || opcode=="VPXORrr" ||
+          opcode=="VPADDDrm" || opcode=="VPALIGNRrri" || opcode=="VPSLLDri" ||
+          opcode=="VPSRLDri" || opcode=="VPSRLQri" || opcode=="VPSLLQri";
+      if (vexAlias) opcode=opcode.drop_front();
+    }
     if (opcode=="MOVDQArr") {
       if (inst.getNumOperands()!=2) return fail();
       auto words=read(inst.getOperand(1).getReg());return finish(words);
@@ -329,9 +352,9 @@ public:
     }
     if (opcode=="PSRLQri" || opcode=="PSLLQri") {
       if (inst.getNumOperands()!=3 || !inst.getOperand(2).isImm()) return fail();
-      auto words=read(inst.getOperand(1).getReg());if (words.size()!=4) return fail();
+      auto words=read(inst.getOperand(1).getReg());if (words.size()!=arithmeticLanes) return fail();
       unsigned count=inst.getOperand(2).getImm()&255;SmallVector<Value *,16> result;
-      for (unsigned i=0;i<4;i+=2) {
+      for (unsigned i=0;i<arithmeticLanes;i+=2) {
         Value *value=count>=64?builder.getInt64(0):opcode=="PSRLQri"?
             builder.CreateLShr(pair(words,i),count):builder.CreateShl(pair(words,i),count);
         result.push_back(builder.CreateTrunc(value,builder.getInt32Ty()));
@@ -342,15 +365,16 @@ public:
     if (opcode=="PALIGNRrri") {
       if (inst.getNumOperands()!=4 || !inst.getOperand(3).isImm()) return fail();
       auto left=read(inst.getOperand(1).getReg()),right=read(inst.getOperand(2).getReg());
-      if (left.size()!=4 || right.size()!=4) return fail();
+      if (left.size()!=arithmeticLanes || right.size()!=arithmeticLanes) return fail();
       unsigned shift=inst.getOperand(3).getImm()&255;
       SmallVector<Value *,16> result;
-      for (unsigned lane=0;lane<4;++lane) {
+      for (unsigned lane=0;lane<arithmeticLanes;++lane) {
         Value *word=builder.getInt32(0);
         for (unsigned byte=0;byte<4;++byte) {
-          unsigned index=shift+lane*4+byte;
+          unsigned index=shift+(lane%4)*4+byte;
           if (index>=32) continue;
-          Value *source=index<16?right[index/4]:left[(index-16)/4];
+          unsigned half=(lane/4)*4;
+          Value *source=index<16?right[half+index/4]:left[half+(index-16)/4];
           Value *part=builder.CreateAnd(builder.CreateLShr(source,(index%4)*8),builder.getInt32(255));
           word=builder.CreateOr(word,builder.CreateShl(part,byte*8));
         }
@@ -366,19 +390,19 @@ public:
     bool immediate=opcode=="PSHUFDri" || opcode=="PSLLDri" || opcode=="PSRLDri";
     if (!binary && !immediate) return 0;
     if (inst.getNumOperands()!=(memoryBinary?7U:3U)) return fail();
-    auto left=read(inst.getOperand(1).getReg());if (left.size()!=4) return fail();
+    auto left=read(inst.getOperand(1).getReg());if (left.size()!=arithmeticLanes) return fail();
     SmallVector<Value *,16> right,result;
     if (binary) {
       if (memoryBinary) {
-        Value *base=address(2,16);if (!base) return fail();
+        Value *base=address(2,arithmeticLanes*4);if (!base) return fail();
         Align alignment(1);
         if (opcode=="PADDDrm" && !vexAlias) {
           alignment=Align(16);
         }
-        right=load(base,4,alignment);
+        right=load(base,arithmeticLanes,alignment);
       }
       else right=read(inst.getOperand(2).getReg());
-      if (right.size()!=4) return fail();
+      if (right.size()!=arithmeticLanes) return fail();
     } else if (!inst.getOperand(2).isImm()) return fail();
     if (opcode=="PADDQrr") {
       for (unsigned i=0;i<4;i+=2) {
@@ -390,30 +414,68 @@ public:
     else if (opcode=="PUNPCKLQDQrr") result={left[0],left[1],right[0],right[1]};
     else if (opcode=="PUNPCKHQDQrr") result={left[2],left[3],right[2],right[3]};
     else if (opcode=="PSHUFBrr") {
-      // Each mask byte independently selects within its 128-bit lane. Bit 7
-      // zeros the result; bits 4..6 are ignored. All reads precede writes.
-      for (unsigned i=0;i<4;++i) {
-        Value *word=builder.getInt32(0);
-        for (unsigned byte=0;byte<4;++byte) {
-          Value *mask=builder.CreateAnd(builder.CreateLShr(right[i],byte*8),builder.getInt32(255));
-          Value *index=builder.CreateAnd(mask,builder.getInt32(15));
-          Value *chosen=builder.getInt32(0);
-          for (unsigned n=0;n<16;++n) {
-            Value *source=builder.CreateAnd(builder.CreateLShr(left[n/4],(n%4)*8),builder.getInt32(255));
-            chosen=builder.CreateSelect(builder.CreateICmpEQ(index,builder.getInt32(n)),source,chosen);
-          }
-          chosen=builder.CreateSelect(builder.CreateICmpNE(builder.CreateAnd(mask,builder.getInt32(128)),builder.getInt32(0)),builder.getInt32(0),chosen);
-          word=builder.CreateOr(word,builder.CreateShl(chosen,byte*8));
+      // Scalarize YMM byte selection through a bounded loop. Expanding all
+      // 32 dynamic selections together creates excessive BPF spill pressure.
+      // Each byte still selects only within its own 128-bit lane.
+      if (arithmeticLanes==8) {
+        unsigned bytes=arithmeticLanes*4;
+        IRBuilder<> entry(&function.getEntryBlock(),function.getEntryBlock().begin());
+        auto *array=ArrayType::get(builder.getInt8Ty(),bytes);
+        auto *data=entry.CreateAlloca(array,nullptr,"pshufb.data");
+        auto *mask=entry.CreateAlloca(array,nullptr,"pshufb.mask");
+        auto *output=entry.CreateAlloca(array,nullptr,"pshufb.output");
+        data->setAlignment(Align(4));mask->setAlignment(Align(4));output->setAlignment(Align(4));
+        for (unsigned i=0;i<arithmeticLanes;++i) {
+          builder.CreateAlignedStore(left[i],builder.CreateGEP(builder.getInt8Ty(),data,builder.getInt64(i*4)),Align(4));
+          builder.CreateAlignedStore(right[i],builder.CreateGEP(builder.getInt8Ty(),mask,builder.getInt64(i*4)),Align(4));
         }
-        result.push_back(word);
+        auto *start=builder.GetInsertBlock();
+        auto *loop=BasicBlock::Create(function.getContext(),"pshufb.bytes",&function);
+        auto *exit=BasicBlock::Create(function.getContext(),"pshufb.done",&function);
+        builder.CreateBr(loop);builder.SetInsertPoint(loop);
+        auto *index=builder.CreatePHI(builder.getInt64Ty(),2,"pshufb.index");index->addIncoming(builder.getInt64(0),start);
+        Value *control=builder.CreateZExt(builder.CreateLoad(builder.getInt8Ty(),
+            builder.CreateGEP(builder.getInt8Ty(),mask,index)),builder.getInt64Ty());
+        Value *selected=builder.CreateOr(builder.CreateAnd(index,builder.getInt64(~15ULL)),
+            builder.CreateAnd(control,builder.getInt64(15)));
+        Value *byte=builder.CreateLoad(builder.getInt8Ty(),builder.CreateGEP(builder.getInt8Ty(),data,selected));
+        byte=builder.CreateSelect(builder.CreateICmpEQ(builder.CreateAnd(control,builder.getInt64(128)),builder.getInt64(0)),byte,builder.getInt8(0));
+        builder.CreateStore(byte,builder.CreateGEP(builder.getInt8Ty(),output,index));
+        Value *next=builder.CreateAdd(index,builder.getInt64(1));index->addIncoming(next,loop);
+        auto *branch=builder.CreateCondBr(builder.CreateICmpULT(next,builder.getInt64(bytes)),loop,exit);
+        auto &context=function.getContext();
+        auto *unroll=MDNode::get(context,{MDString::get(context,"llvm.loop.unroll.disable")});
+        auto *vectorize=MDNode::get(context,{MDString::get(context,"llvm.loop.vectorize.enable"),ConstantAsMetadata::get(builder.getFalse())});
+        auto *metadata=MDNode::getDistinct(context,{nullptr,unroll,vectorize});metadata->replaceOperandWith(0,metadata);
+        branch->setMetadata(LLVMContext::MD_loop,metadata);
+        builder.SetInsertPoint(exit);
+        for (unsigned i=0;i<arithmeticLanes;++i)
+          result.push_back(builder.CreateAlignedLoad(builder.getInt32Ty(),builder.CreateGEP(builder.getInt8Ty(),output,builder.getInt64(i*4)),Align(4)));
+      } else {
+        // Legacy/XMM masks select from the same 16-byte lane.
+        for (unsigned i=0;i<arithmeticLanes;++i) {
+          Value *word=builder.getInt32(0);
+          for (unsigned byte=0;byte<4;++byte) {
+            Value *mask=builder.CreateAnd(builder.CreateLShr(right[i],byte*8),builder.getInt32(255));
+            Value *index=builder.CreateAnd(mask,builder.getInt32(15));
+            Value *chosen=builder.getInt32(0);
+            for (unsigned n=0;n<16;++n) {
+              Value *candidate=builder.CreateAnd(builder.CreateLShr(left[n/4],(n%4)*8),builder.getInt32(255));
+              chosen=builder.CreateSelect(builder.CreateICmpEQ(index,builder.getInt32(n)),candidate,chosen);
+            }
+            chosen=builder.CreateSelect(builder.CreateICmpNE(builder.CreateAnd(mask,builder.getInt32(128)),builder.getInt32(0)),builder.getInt32(0),chosen);
+            word=builder.CreateOr(word,builder.CreateShl(chosen,byte*8));
+          }
+          result.push_back(word);
+        }
       }
-    } else for (unsigned i=0;i<4;++i) {
+    } else for (unsigned i=0;i<arithmeticLanes;++i) {
       if (opcode=="PADDDrr" || opcode=="PADDDrm") result.push_back(builder.CreateAdd(left[i],right[i]));
       else if (opcode=="PORrr") result.push_back(builder.CreateOr(left[i],right[i]));
       else if (opcode=="PXORrr" || memoryXor) result.push_back(builder.CreateXor(left[i],right[i]));
       else {
         unsigned imm=inst.getOperand(2).getImm()&255;
-        if (opcode=="PSHUFDri") result.push_back(left[(imm>>(i*2))&3]);
+        if (opcode=="PSHUFDri") result.push_back(left[(i/4)*4+((imm>>((i%4)*2))&3)]);
         else if (imm>=32) result.push_back(builder.getInt32(0));
         else result.push_back(opcode=="PSLLDri"?builder.CreateShl(left[i],imm):builder.CreateLShr(left[i],imm));
       }
