@@ -8,6 +8,8 @@ static unsigned int array[5];
 struct bitfields { unsigned low:3, high:5, middle:8, tail:16; };
 static struct bitfields flags;
 static word memory[4];
+struct indexed_record { unsigned int values[4]; };
+static struct indexed_record indexed;
 
 __attribute__((noinline)) void v_scalar_outputs(unsigned int *small, word *large, word a, word b)
 {
@@ -98,8 +100,37 @@ __attribute__((noinline)) word v_fixed_memory_outputs(unsigned char *p,word n,wo
     return *(word *)(p+8)^*(word *)(p+24);
 }
 
+__attribute__((noinline)) word v_bounded_record_outputs(struct indexed_record *p,word n,word value)
+{
+    p->values[n&3]+=(unsigned int)value;
+    return p->values[(n+1)&3]^p->values[(n+2)&3];
+}
+
+__attribute__((noinline)) word v_bounded_byte_outputs(unsigned int *p,word n,word value)
+{
+    p[(n+1)&3]=(unsigned int)(value>>32);
+    return p[(n+2)&3];
+}
+
+__attribute__((noinline)) word v_bounded_record_atomic(struct indexed_record *p,word n)
+{
+    return __atomic_fetch_add(&p->values[(n+2)&3],(unsigned int)n,__ATOMIC_SEQ_CST);
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&4096) {
+        word n=input[0],value=input[4];
+        indexed.values[0]=input[1];indexed.values[1]=input[2];
+        indexed.values[2]=input[3];indexed.values[3]=value;
+        word first=v_bounded_record_outputs(&indexed,n,value);
+        word second=v_bounded_byte_outputs(indexed.values,n,value);
+        word old=v_bounded_record_atomic(&indexed,n);
+        input[0]=first^second^old;input[1]=indexed.values[0];
+        input[2]=indexed.values[1];input[3]=indexed.values[2];
+        input[4]=indexed.values[3];input[5]=n&3;
+        return 0;
+    }
     if (input[0]&2048) {
         word n=input[0],value=input[4];
         memory[0]=input[1];memory[1]=input[2];

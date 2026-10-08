@@ -2,6 +2,7 @@
 #pragma once
 #include "../btf_image_types.h"
 #include "numeric_pointer_reads.h"
+#include "bounded_writer_offsets.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Analysis/ValueTracking.h"
@@ -108,27 +109,42 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
   using namespace llvm;
   if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) return false;
   const auto &layout = argument.getParent()->getParent()->getDataLayout();
-  SmallVector<std::pair<Value *, int64_t>, 16> pending{{&argument, 0}};
-  DenseMap<Value *, int64_t> seen;
+  SmallVector<std::pair<Value *, WriterOffsets>, 16> pending{{&argument, {}}};
+  DenseMap<Value *, WriterOffsets> seen;
   bool writes = false;
+  auto scalarInterval=[&](WriterOffsets range,uint64_t bytes) {
+    if(range.low<0 || range.high<range.low || !bytes ||
+        uint64_t(range.high)>UINT64_MAX-bytes)return false;
+    uint64_t span=uint64_t(range.high-range.low)+bytes;
+    if(scalarSpan(range.low,span))return true;
+    if(range.low==range.high)return false; // Keep the fixed-span rules below.
+    // Every intervening byte must be mutable scalar storage. This deliberately
+    // excludes strides across padding, pointer slots or annotated fields.
+    // A bounded compiler scan is conservative; it changes no verifier limit.
+    if(span>65536 || !scalarSpan(range.low,1) ||
+        !scalarSpan(uint64_t(range.high)+bytes-1,1))return false;
+    for(uint64_t byte=0;byte<span;++byte)
+      if(!scalarSpan(uint64_t(range.low)+byte,1))return false;
+    return true;
+  };
   while (!pending.empty()) {
-    auto [value, offset] = pending.pop_back_val();
-    auto [found, inserted] = seen.try_emplace(value, offset);
-    if (!inserted) { if (found->second != offset) return false; continue; }
+    auto [value, range] = pending.pop_back_val();
+    int64_t offset=range.low;
+    auto [found, inserted] = seen.try_emplace(value, range);
+    if (!inserted) { if (!(found->second==range)) return false; continue; }
     for (Use &use : value->uses()) {
       User *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user)) continue;
       // Keep NULL-sensitive interfaces and address comparisons unchanged.
       if (isa<ICmpInst>(user)) return false;
       if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
-        if (gep->getPointerOperand() != value || gep->getPointerAddressSpace()) return false;
-        APInt next(layout.getIndexSizeInBits(0), offset, true);
-        if (!gep->accumulateConstantOffset(layout, next) || !next.isSignedIntN(64)) return false;
-        pending.push_back({gep, next.getSExtValue()}); continue;
+        auto next=range;
+        if (gep->getPointerOperand()!=value || !advanceWriterOffsets(*gep,layout,next))return false;
+        pending.push_back({gep,next});continue;
       }
       if (auto *cast = dyn_cast<BitCastInst>(user)) {
         if (!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace()) return false;
-        pending.push_back({cast, offset}); continue;
+        pending.push_back({cast,range});continue;
       }
       if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
         auto *length=dyn_cast<ConstantInt>(memory->getLength());
@@ -138,7 +154,8 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
             length->getValue().getActiveBits()>64)return false;
         uint64_t bytes=length->getZExtValue();
         if(!bytes)return false;
-        if(!scalarSpan(offset,bytes)) {
+        if(!scalarInterval(range,bytes)) {
+          if(range.low!=range.high)return false;
           auto *fill=dyn_cast<MemSetInst>(memory);
           auto *constant=fill ? dyn_cast<ConstantInt>(fill->getValue()) : nullptr;
           bool zero=constant && constant->isZero();
@@ -163,9 +180,10 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         writes|=write;continue;
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
+        if(range.low!=range.high)return false;
         auto *formal=forwardView(*call,use,offset);
         if(!formal)return false;
-        pending.push_back({formal,offset});continue;
+        pending.push_back({formal,range});continue;
       }
       if(auto *store=dyn_cast<StoreInst>(user)) {
         // Store a link only inside the same source-sized record. Preserve the
@@ -180,10 +198,11 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           auto *dest=GetPointerBaseWithConstantOffset(store->getPointerOperand(),to,layout);
           auto root=seen.find(source);
           if(source==dest && isa<Argument>(source) && root!=seen.end() &&
-              from>=0 && to>=0 && root->second>=0 &&
-              uint64_t(from)<=UINT64_MAX-uint64_t(root->second) &&
-              uint64_t(to)<=UINT64_MAX-uint64_t(root->second)) {
-            uint64_t src=uint64_t(root->second)+from,dst=uint64_t(root->second)+to;
+              root->second.low==root->second.high &&
+              from>=0 && to>=0 && root->second.low>=0 &&
+              uint64_t(from)<=UINT64_MAX-uint64_t(root->second.low) &&
+              uint64_t(to)<=UINT64_MAX-uint64_t(root->second.low)) {
+            uint64_t src=uint64_t(root->second.low)+from,dst=uint64_t(root->second.low)+to;
             uint64_t width=layout.getPointerSize(0);
             if(pointerSpan(dst,width) && (scalarSpan(src,1) || pointerSpan(src,width))) {
               writes=true;continue;
@@ -211,13 +230,14 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       // Preserve the source write; no live reference is acquired, released or
       // transferred by this ABI. Caller reference obligations remain live,
       // independently of erasing an address representation from this storage.
-      bool nullSlot = store && !store->isAtomic() && constant && constant->isNullValue() &&
+      bool nullSlot = range.low==range.high && store && !store->isAtomic() && constant && constant->isNullValue() &&
           pointerSpan(offset, bytes.getFixedValue());
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
-        if (!nullSlot && (!load || load->isAtomic() || !numericPointerRead(*load) ||
-            !pointerSpan(offset, bytes.getFixedValue()))) return false;
-      } else if (!nullSlot && !scalarSpan(offset, bytes.getFixedValue())) {
+        if (range.low!=range.high || (!nullSlot && (!load || load->isAtomic() || !numericPointerRead(*load) ||
+            !pointerSpan(offset, bytes.getFixedValue())))) return false;
+      } else if (!nullSlot && !scalarInterval(range, bytes.getFixedValue())) {
+        if(range.low!=range.high)return false;
         // LLVM combines adjacent scalar fields into integer accesses. Prove
         // the original byte span without splitting the operation: each byte
         // must be declared scalar storage. Padding, pointer representations,

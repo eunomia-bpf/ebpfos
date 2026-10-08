@@ -35,6 +35,11 @@ void const_fill(const u32 *p) { __builtin_memset((void *)p,0,32); }
 void pointer_slots(void **p) { __builtin_memset(p,0,32); }
 void source_only(const u32 *p,u32 *out) { __builtin_memcpy(out,p,32); }
 void zero_only(u32 *p) { __builtin_memset(p,0,0); }
+u32 bounded_index(u32 *p,word n) { p[n&3]=n; return p[(n+1)&3]; }
+void bounded_fill(unsigned char *p,word n) { __builtin_memset(p+8+(n&3),n,32); }
+void negative_index(u32 *p,word n) { p[(n&3)-1]=n; }
+u32 guarded_index(u32 *p,word n) { if(n>=4)return 0; p[n]+=n; return p[n]; }
+void unguarded_join(u32 *p,word n) { if(n<4)p[0]=0; p[n]=1; }
 '''
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--component-plugin',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -56,7 +61,8 @@ def main():
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
  extents=[('array_outputs',20),('byte_outputs',16),('void_outputs',7),
-          ('fill',40),('move',40),('copy',96),('void_fill',43)]
+          ('fill',40),('move',40),('copy',96),('void_fill',43),
+          ('bounded_index',16),('bounded_fill',43),('joined',12),('guarded_index',16)]
  for name,extent in extents:
   assert (functions[name],'arg:nonnull',0) in tags,name
   proto=types[types[functions[name]]['target']]
@@ -65,8 +71,8 @@ def main():
   array=types[pointer['target']];assert array['kind']==3
   element,index,count=struct.unpack('<III',array['payload']);assert count==extent,(name,count,extent)
   assert types[element]['kind']==1 and types[element]['target']==1
- for name in ('optional','negative','dynamic','escape','call','pointer_store','const_output','tagged','identity','joined',
-              'optional_move','negative_move','const_fill','pointer_slots','source_only','zero_only'):
+ for name in ('optional','negative','dynamic','escape','call','pointer_store','const_output','tagged','identity',
+              'optional_move','negative_move','const_fill','pointer_slots','source_only','zero_only','negative_index','unguarded_join'):
   assert (functions[name],'arg:nonnull',0) not in tags,name
  # Complete source records retain their existing record contract.
  proto=types[types[functions['record_output']]['target']]
@@ -118,7 +124,7 @@ int main(int argc,char **argv) {
  LLVMContext context;SMDiagnostic error;
  auto source=parseIRFile(argv[1],error,context),typed=parseIRFile(argv[2],error,context),wrong=parseIRFile(argv[3],error,context);
  if(!source || !typed || !wrong)return 1;
- for(auto name:{"array_outputs","byte_outputs","void_outputs","fill","move","copy","void_fill"})
+ for(auto name:{"array_outputs","byte_outputs","void_outputs","fill","move","copy","void_fill","bounded_index","bounded_fill","joined","guarded_index"})
   if(!component_link::sameUnitSourceTypes(*source->getFunction(name),*typed->getFunction(name)))return 2;
  return component_link::sameUnitSourceTypes(*wrong->getFunction("array_outputs"),*typed->getFunction("array_outputs")) ? 3 : 0;
 }
@@ -128,6 +134,6 @@ int main(int argc,char **argv) {
  run('dynamic-check',[a.out.resolve()/'dynamic-check',a.out/'dynamic-typed.bc'])
  run('build-check',['clang++-18',*flags,'-std=c++17','-I'+str(Path(__file__).resolve().parents[1]),a.out/'check.cpp','-o',a.out/'check'])
  run('source-types',[a.out.resolve()/'check',a.out/'source.bc',a.out/'typed.bc',a.out/'wrong.bc'])
- summary=dict(fixed_byte_extents=[n for _,n in extents],exclusions=17,source_types_and_instructions_retained=True,executable_bytes_unchanged=True,incompatible_source_type_rejected=True,literal_null_rejected=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False)
+ summary=dict(fixed_byte_extents=[n for _,n in extents],exclusions=18,source_types_and_instructions_retained=True,executable_bytes_unchanged=True,incompatible_source_type_rejected=True,literal_null_rejected=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

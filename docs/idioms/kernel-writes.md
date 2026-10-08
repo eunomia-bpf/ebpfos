@@ -41,6 +41,15 @@ such contract. Callers must supply the actual non-null writable range; stock
 verification still checks source initialization and every access. No LLVM
 nonnull fact, runtime guard or storage is introduced.
 
+Bounded GEP indices also contribute their complete offset interval. LLVM
+constant ranges, known bits and existing control-flow guards enclose every
+possible signed offset; overflow and unknown ranges grant no contract. Record
+views require declared mutable scalar coverage throughout the interval;
+mixed pointer storage and its padding remain excluded. Source indices, guards,
+loads, stores and atomic ordering remain. Callers still supply the complete
+non-null writable range, including on paths without a write; this adds no LLVM
+nonnull inference or verifier bound.
+
 ## Linear FIFO tail outputs: pilot design
 
 Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports

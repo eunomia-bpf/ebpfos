@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Include bounded masked/guarded GEP intervals in scalar-buffer and record writer contracts; preserve accesses and atomic ordering | Pending next WK full run; six canonical parameters gain descriptions, including `find_get_entries`, `find_lock_entries` and `__e820__range_add`. WK `151701` still stops these core bodies at assembly or printk dependencies | Generic indexed-writer control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words; 1,024 per index, 644 ordinary and 416 atomic wrapping updates. All three writers independently accepted; previous compiler rejects nullable arithmetic |
 | Include fixed memcpy/memmove/memset intervals in scalar/void output-buffer contracts; retain overlap and source types | Pending next WK full run; original `hchacha_block_generic` gains a 32-byte output contract with identical executable sections | Generic fixed-buffer control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words; 1,024 cases each unchanged, overlapping move, fill and move-then-fill. Independently accepted; previous compiler rejects nullable memory |
 | Describe complete source pointer slots for NULL writes, zero fills and numeric observations; retain qualifiers and source types | Pending next WK full run; corrects the recorded nullable output contract for `arch_uprobe_init_state` | Original `arch_uprobe_init_state` and `mutex_init_generic`: 8,192 paired KVM cases, zero differences; both independently accepted. Previous compiler reproduces the arch routine's nullable-store rejection with identical executable bytes |
 | Carry complete writable record contracts through closed scalar-member calls; preserve non-null member addresses at calls | Pending next WK full run; seven source parameters gain the writer profile. Core `event_trigger_parse_num` has identical code with a writable output-record contract; its previous WK check stops at a callee prototype | Generic record/scalar-call control: 4,096 paired KVM cases, zero differences across six words; 2,048 writing and 2,048 unchanged paths, 320 wrapping updates. Wrapper independently accepted; previous compiler refuses its missing non-null contract |
@@ -44,6 +45,14 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+Bounded-index raw: `results/v-bounded-writer-indices-20261008.tar.gz`
+(`bytes-final/`, `record-final/`, `self-links-regression/`, `differential/`,
+`baseline/`, `differential-coverage.json`, `coverage-audit.py`,
+`whole-image-final-verify.log`, `*-analysis.log`, `wk-canonical-observation.json`,
+`rule-checks.json`, compiler snapshots/patch, `initial-*`). Whole-image LLVM
+verification passed. Parameter descriptions are not admissions; original
+core execution remains untested. Stock verifier rules and limits unchanged.
 
 Fixed-intrinsic raw: `results/v-fixed-memory-intrinsics-20261008.tar.gz`
 (`host-final/`, `differential/`, `baseline/`, `differential-coverage.json`,

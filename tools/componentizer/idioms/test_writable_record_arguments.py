@@ -55,6 +55,15 @@ void forward_tagged(struct record *p) { tagged(p); }
 struct incompatible { unsigned other[4]; void *opaque; };
 __attribute__((noinline)) void other_layout(struct incompatible *p) { p->other[0]=1; }
 void forward_incompatible(struct record *p) { other_layout((struct incompatible *)p); }
+unsigned bounded_record(struct record *p,word n) { p->values[n&3]+=n; return p->values[(n+1)&3]^p->values[(n+2)&3]; }
+unsigned bounded_atomic(struct record *p,word n) { return __atomic_fetch_add(&p->values[n&3],n,__ATOMIC_SEQ_CST); }
+void bounded_pointer_overlap(struct record *p,word n) { p->values[n&7]=n; }
+void unbounded_record(struct record *p,word n) { p->values[n]=n; }
+void negative_record(struct record *p,word n) { p->values[(n&3)-1]=n; }
+struct gapped { unsigned value; void *opaque; };
+struct gapped_array { struct gapped values[4]; };
+void bounded_gapped(struct gapped_array *p,word n) { p->values[n&3].value=n; }
+unsigned guarded_record(struct record *p,word n) { if(n>=4)return 0; p->values[n]+=n; return p->values[n]; }
 '''
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--units',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -74,10 +83,10 @@ def main():
   run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test','pointer_clear','pointer_word_clear','forwarded','bitfield_writer')
+ accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test','pointer_clear','pointer_word_clear','forwarded','bitfield_writer','bounded_record','bounded_atomic','guarded_record')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
  assert (functions['crossed_fields'],'arg:nonnull',0) in tags
- excluded=('nullable','escape','pointer_write','union_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference','pointer_roundtrip','pointer_escape','pointer_comparison','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear','forward_nullable','forward_escape','forward_offset','forward_tagged','forward_incompatible')
+ excluded=('nullable','escape','pointer_write','union_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference','pointer_roundtrip','pointer_escape','pointer_comparison','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear','forward_nullable','forward_escape','forward_offset','forward_tagged','forward_incompatible','bounded_pointer_overlap','unbounded_record','negative_record','bounded_gapped')
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  assert (functions['tagged'],'arg:untrusted',0) in tags
  before=sections((a.out/'source.o').read_bytes())[1]
@@ -96,7 +105,7 @@ def main():
  run('source-layout-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'source-layout.bc','-o',a.out/'source-layout.o'])
  source_types=btf_types(a.out/'source-layout.o');source_functions={t['name']:i for i,t in source_types.items() if t['kind']==12}
  source_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in source_types.values() if t['kind']==17}
- source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','forwarded','other_layout','bitfield_writer','pointer_read','pointer_null_test','pointer_clear','pointer_word_clear')
+ source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','forwarded','other_layout','bitfield_writer','pointer_read','pointer_null_test','pointer_clear','pointer_word_clear','bounded_record','bounded_atomic','guarded_record')
  for name in source_accepted:assert (source_functions[name],'arg:nonnull',0) in source_tags,name
  assert (source_functions['crossed_fields'],'arg:nonnull',0) in source_tags
  for name in (*excluded,'const_record','owned_writer','annotated_member'):
