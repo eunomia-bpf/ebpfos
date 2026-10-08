@@ -30,6 +30,8 @@ class Results(unittest.TestCase):
         self.assertEqual(owner(cause(row),['loop']),'P')
         row['compiler_message'] = 'error: in function verbose void (ptr, ptr, ...): variadic functions are not supported'
         self.assertEqual(cause(row),'codegen: unsupported variadic function ABI')
+        self.assertEqual(owner("pointer_provenance: # invalid mem access '<symbol>'",[]),'V')
+        self.assertEqual(owner("btf_prototype: arg## reference type('<symbol>') size cannot be determined",[]),'V')
 
     def test_auxiliary_callee_is_in_the_conjunction(self):
         graph = {'source':dict(id='0', function='source',callees='generated',indirect='0'),
@@ -76,6 +78,8 @@ class Results(unittest.TestCase):
         failure, _ = verifier_failure(raw)
         self.assertIn("undefined symbol 'callee'", failure)
         self.assertEqual(classify(failure),'unresolved_symbol')
+        self.assertEqual(classify("libbpf: failed to find BTF for extern 'trace_func': -2"),'unresolved_symbol')
+        self.assertEqual(classify('unknown opcode 8d'),'unresolved_indirect_call')
 
     def test_named_global_root_is_required(self):
         raw = "Func#1 ('other') is safe for any args that match its prototype\n"

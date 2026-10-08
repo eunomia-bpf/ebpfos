@@ -89,14 +89,19 @@ def cause(row):
     elif 'Cannot select' in text: text = 'Cannot select '+text.split(' = ', 1)[-1].split(' ', 1)[0]
     elif 'inline asm' in text.lower() or 'inline assembly' in text.lower(): text = 'unsupported inline assembly'
     elif stage in {'uncompiled_callee', 'unavailable_body', 'unresolved_indirect_call'}: text = ''
+    elif stage == 'unresolved_symbol' and 'failed to find BTF for extern' in text: text = 'missing BTF binding for external symbol'
     else:
         text = re.sub(r'0x[0-9a-fA-F]+|\b\d+\b|R\d+|r\d+', '#', text)
-        text = re.sub(r"'[^']+'", "'<symbol>'", text)
+        semantic_types = {'scalar','mem_or_null','map_value_or_null','map_value','fp','ctx','UNKNOWN'}
+        text = re.sub(r"'([^']+)'",lambda match:match[0] if match[1] in semantic_types else "'<symbol>'",text)
         text = text[:90]
     return stage + (': '+text if text else '')
 
 
 def owner(cause, candidates):
+    category = cause.split(':',1)[0]
+    if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure'}: return 'V'
+    if category in {'unresolved_symbol','unresolved_indirect_call','uncompiled_callee','unavailable_body','call_structure'}: return 'SC'
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
     if 'abi' in cause.lower(): return 'V'
     if any(s in cause for s in ['assembly', 'inline asm', 'inline assembly', 'Cannot select', 'instruction']): return 'P'

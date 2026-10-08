@@ -360,7 +360,12 @@ def decode_results(text):
     # Recover the complete streams from the observed old-init poweroff race.
     # Preserve the original serial output separately; never edit load logs.
     encoded = encoded.replace('reboot: Power off not available: System halted instead', '')
-    return base64.b64decode(''.join(encoded.split()), validate=True)
+    data = base64.b64decode(''.join(encoded.split()), validate=True)
+    # Tar iteration can stop at a corrupt apparent end marker without reaching
+    # gzip's checksum. The old console race produced such truncated archives.
+    with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+        while stream.read(1 << 20): pass
+    return data
 
 
 def verify_all(build, run, indices, rows, jobs, batch_size):
@@ -401,6 +406,9 @@ def apply_verdict(row, measured, raw, libbpf):
 
 
 def classify(text):
+    if re.search(r'^libbpf:.*(?:find BTF for extern|bad .*relo|undefined symbol|failed to resolve)',text,re.I):
+        return 'unresolved_symbol'
+    if re.search(r'unknown opcode (?:0x)?8d\b',text,re.I): return 'unresolved_indirect_call'
     for pattern, category in [
         ('invalid mem access', 'pointer_provenance'), ('invalid access to', 'memory_bounds'),
         ('unbounded|min value is negative|max value is outside', 'offset_bounds'),
@@ -604,22 +612,21 @@ def resume_verification(args):
         if (folder/'serial.log').exists(): packed(partial/(folder.name+'.serial.gz'),(folder/'serial.log').read_bytes())
         shutil.rmtree(folder)
     recovered = set()
-    for serial in partial.glob('*.serial.gz'):
-        archive = partial/serial.name.replace('.serial.gz','.tar.gz')
-        if not archive.exists():
-            with gzip.open(serial,'rt') as stream: text = stream.read()
-            if 'WK_COMPLETE' not in text or 'WK_RESULTS_END' not in text: continue
-            try:
-                data = decode_results(text)
-                with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as check: list(check)
-            except (ValueError,tarfile.TarError,EOFError,OSError): continue
-            archive.write_bytes(data)
-        destination = run/'kvm'/('recovered-'+archive.name); archive.rename(destination)
-        with tarfile.open(destination) as saved:
-            contents = {m.name.removeprefix('./'):saved.extractfile(m).read() for m in saved if m.isfile()}
-        for name, content in contents.items():
-            if not name.endswith('.json'): continue
-            index = int(name.removesuffix('.json')); measured = json.loads(content)
+    serials = sorted(p for folder in run.glob('interrupted-kvm-*') for p in folder.glob('*.serial.gz'))
+    for number, serial in enumerate(serials):
+        with gzip.open(serial,'rt') as stream: text = stream.read()
+        if 'WK_COMPLETE' not in text or 'WK_RESULTS_END' not in text: continue
+        try:
+            data = decode_results(text)
+            with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as saved:
+                contents = {m.name.removeprefix('./'):saved.extractfile(m).read() for m in saved if m.isfile()}
+        except (ValueError,tarfile.TarError,EOFError,OSError): continue
+        identifiers = {int(name.removesuffix('.json')) for name in contents if name.endswith('.json')}
+        if not identifiers-recovered: continue
+        if any(f'{i}.{kind}' not in contents for i in identifiers for kind in ['verifier','libbpf']): continue
+        destination = run/'kvm'/f'recovered-{number}.tar.gz'; destination.write_bytes(data)
+        for index in identifiers-recovered:
+            measured = json.loads(contents[f'{index}.json'])
             apply_verdict(rows[index],measured,contents[f'{index}.verifier'].decode(errors='replace'),
                           contents[f'{index}.libbpf'].decode(errors='replace'))
             recovered.add(index)
