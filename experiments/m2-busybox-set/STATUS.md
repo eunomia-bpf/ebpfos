@@ -1,9 +1,9 @@
 # BusyBox kernel: whole-image measurement
 
 **Current headline: WK individual admission pending; closure-complete pending.**
-WK's compiler stage covers all 20,965 source functions. KVM stock loads are
-running; output collection requires recovery of interleaved shutdown messages.
-The full compilation/admission batch remains unfinished.
+WK's compiler stage covers all 20,965 source functions. Saved KVM output yields
+4,096/13,627 prepared outcomes; 9,531 remain pending. Collection stopped on
+`KeyError: '4672.libbpf'`; the full batch remains unfinished.
 All-eBPF kernel boot/BusyBox remains untested.
 
 | Metric | Current result | Denominator / evidence |
@@ -35,7 +35,7 @@ rejections or predicted admission gains.
 recomputes closure conjunction from source and auxiliary verdicts; only source
 bodies enter the IR denominator. Missing/unadmitted helpers and open edges
 block callers. It refuses diagnostic/incomplete headlines and a different
-source image. Eighteen report controls pass; named global-root verification
+source image. Nineteen report controls pass; named global-root verification
 is required. Historical fixtures are excluded.
 Keep dependency/link barriers separate
 from actual stock-verifier rejections.
@@ -45,14 +45,16 @@ one compiler outcome for each original source function. The snapshot separates
 source and auxiliary compiler outcomes using saved names.
 Admission and closure-complete are unknown until KVM loading
 finishes. Raw: `results/m2-wk-compiler-join-20261007.tar.gz`.
-`--recover-saved` recovers completed guest frames with whole-gzip checksum
-validation. Pending candidates prevent publication. Raw recovery/readback:
-`results/m2-wk-collection-checks-20261008.tar.gz`.
+`--recover-saved` reads current and interrupted guest frames, validates whole
+gzip checksums and requires duplicate outcomes to agree. Pending candidates
+prevent publication. Raw recovery/readback:
+`results/m2-wk-collection-checks-20261008.tar.gz`; current joined snapshot:
+`results/m2-wk-join-20261008.tar.gz`.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| M2 source/auxiliary/serial recovery; no compiler change | 0 | Eighteen report controls and saved KVM readback; no new execution claimed |
-| WK compiler batch | Full-rerun admission delta pending | Candidate KVM batches running; collection incomplete; no differential execution claimed |
+| M2 source/auxiliary/serial recovery; no compiler change | 0 | Nineteen report controls and saved KVM readback; no new execution claimed |
+| WK compiler batch | Full-rerun admission delta pending | Collection interrupted; no differential execution claimed |
 
 ## History and deferred work
 

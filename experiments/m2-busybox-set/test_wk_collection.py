@@ -6,7 +6,7 @@ import io
 import json
 import tarfile
 import unittest
-from wk_collection import decode_serial, read_results, SHUTDOWN
+from wk_collection import decode_serial, read_results, merge_result, SHUTDOWN
 
 
 def payload():
@@ -20,6 +20,13 @@ def payload():
 
 
 class CollectionTests(unittest.TestCase):
+    def test_saved_original_and_recovery_copy_must_agree(self):
+        rows={}; original=read_results(payload())[7]
+        merge_result(rows,7,original)
+        merge_result(rows,7,read_results(payload())[7])
+        self.assertEqual(len(rows),1)
+        with self.assertRaises(ValueError):merge_result(rows,7,dict(original,rc=1))
+
     def test_shutdown_printk_interleaving_preserves_original_payload(self):
         data=payload(); encoded=base64.b64encode(data).decode()
         text='WK_RESULTS_BEGIN\n'+encoded[:17]+SHUTDOWN+'\n'+encoded[17:]+'\nWK_RESULTS_END\nWK_COMPLETE\n'

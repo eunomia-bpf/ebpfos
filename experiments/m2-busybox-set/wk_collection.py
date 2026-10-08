@@ -44,6 +44,12 @@ def read_results(data):
     return results
 
 
+def merge_result(collected, index, measured):
+    if index in collected and collected[index] != measured:
+        raise ValueError('conflicting collected stock result: '+str(index))
+    collected[index] = measured
+
+
 def recover_run(run):
     """Conjoin all compiler rows with collected stock verdicts, never a prefix."""
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
@@ -69,30 +75,32 @@ def recover_run(run):
     spec = importlib.util.spec_from_file_location('wk_saved_verdicts', ROOT/'experiments/wk-whole-kernel/run.py')
     wk = importlib.util.module_from_spec(spec); spec.loader.exec_module(wk)
     collected = {}; repairs = []; errors = []
-    for path in sorted((run/'kvm').glob('*.serial.gz')):
-        with gzip.open(path, 'rt', errors='replace') as stream: text = stream.read()
+    folders = [run/'kvm', *run.glob('interrupted-kvm-*')]
+    serials = sorted(path for folder in folders for path in folder.glob('*.serial.gz'))
+    for path in serials:
         try:
+            with gzip.open(path, 'rt', errors='replace') as stream: text = stream.read()
             data, removed = decode_serial(text)
             results = read_results(data)
-        except (ValueError, OSError, EOFError, tarfile.TarError) as error:
+        except (ValueError, IndexError, OSError, EOFError, tarfile.TarError) as error:
             errors.append(dict(serial=str(path), error=str(error))); continue
         if removed: repairs.append(dict(serial=str(path), shutdown_messages_removed=removed))
         for index, measured in results.items():
-            if index in collected: raise ValueError('duplicate collected stock result: '+str(index))
             if index not in candidates: raise ValueError('stock result absent from prepared candidates: '+str(index))
-            raw = measured.pop('verifier_log'); libbpf = measured.pop('libbpf_log')
-            wk.apply_verdict(rows[index], measured, raw, libbpf)
-            row = rows[index]
-            if row['diagnostic_gaps'] and not row['admitted']:
-                # Missing stdout does not turn a visible stock instruction
-                # failure into a BTF failure, or invent an extern diagnostic.
-                stock = bool(re.search(r'^Validating .* func#|^processed \d+ insns|^\d+: \([0-9a-f]+\)', raw, re.M))
-                if stock:
-                    row.update(verification='verifier_failure', stock_verifier_attempted=True)
-                else:
-                    row.update(verification='diagnostic_gap', verifier_class='missing_diagnostic',
-                               verifier_message='missing '+','.join(row['diagnostic_gaps'])+' log')
-            collected[index] = row
+            merge_result(collected, index, measured)
+    for index, measured in collected.items():
+        raw = measured.pop('verifier_log'); libbpf = measured.pop('libbpf_log')
+        wk.apply_verdict(rows[index], measured, raw, libbpf)
+        row = rows[index]
+        if row['diagnostic_gaps'] and not row['admitted']:
+            # Missing stdout does not turn a visible stock instruction
+            # failure into a BTF failure, or invent an extern diagnostic.
+            stock = bool(re.search(r'^Validating .* func#|^processed \d+ insns|^\d+: \([0-9a-f]+\)', raw, re.M))
+            if stock:
+                row.update(verification='verifier_failure', stock_verifier_attempted=True)
+            else:
+                row.update(verification='diagnostic_gap', verifier_class='missing_diagnostic',
+                           verifier_message='missing '+','.join(row['diagnostic_gaps'])+' log')
     for index, row in rows.items():
         if row['compiled'] and index not in candidates:
             row.update(verification='load_preparation_failure', verifier_class='no_prepared_object',
@@ -104,7 +112,7 @@ def recover_run(run):
     collection = dict(candidates=len(candidates), collected=len(collected),
                       pending=sorted(candidates-set(collected)), repairs=repairs, errors=errors,
                       diagnostic_gaps=[dict(id=i,function=r['function'],missing=r['diagnostic_gaps'])
-                                       for i,r in collected.items() if r['diagnostic_gaps']])
+                                       for i in collected if (r := rows[i])['diagnostic_gaps']])
     summary = dict(denominator=20965, measured=len(source), diagnostic=False,
                    collection_complete=set(collected)==candidates,
                    closure_complete=None, recovered_collection=collection)

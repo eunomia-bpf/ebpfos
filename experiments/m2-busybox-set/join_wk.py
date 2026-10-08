@@ -222,7 +222,12 @@ def main():
                 for row in records: stream.write(json.dumps(row, sort_keys=True)+'\n')
     if args.publish:
         (HERE/'STATUS.md').write_text(status(result, run))
-    print(json.dumps({k:v for k,v in result.items() if k not in ['complete_functions','core','failures']}))
+    printable = {k:v for k,v in result.items() if k not in ['complete_functions','core','failures','recovered_collection']}
+    if result.get('recovered_collection'):
+        collection = result['recovered_collection']
+        printable['collection'] = {key:len(value) if isinstance(value,list) else value
+                                   for key,value in collection.items()}
+    print(json.dumps(printable))
 
 
 if __name__ == '__main__': main()
