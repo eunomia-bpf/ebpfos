@@ -20,8 +20,20 @@
 | Describe read-only, non-escaping primitive/void inputs with stock untrusted memory; retain observed addresses and NULL checks | Pending WK's next full run; original `printk_parse_prefix` input contract corrected without instruction changes | Generic byte-window/void-read control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-value differences; both globals independently accepted |
 | Describe read-only scalar field accesses through records/unions as generic fault-safe memory when no native contract matches; retain source types for linking | Pending WK's next full run; original core `task_prio` contract corrected without instruction changes | Generic record/union/bitfield control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-value differences; both globals independently accepted. Previous compiler rejects nullable pointer arithmetic |
 | Prove read-only scalar memory from derived-address uses when volatile loads prevent LLVM attribute inference; preserve the loads | Pending WK's next full run | Original core `sched_task_on_rq`: 4,096 paired cases in separate native/eBPF KVM boots, zero differences, both results exercised; independently accepted global. Previous compiler rejects nullable memory |
-| Outline read-only pointer-chain loads into ordinary global BPF functions with stock untrusted-memory arguments; return loaded bits as integers | Pending WK's next full run | Original core `srcu_batches_completed`: 4,096 paired cases in separate native/eBPF KVM boots, zero differences; root and both generated readers independently accepted. Previous compiler rejects nullable memory |
+| Outline read-only pointer-chain loads into ordinary global BPF functions with stock untrusted-memory arguments; return loaded bits as integers | `srcu_batches_completed` admitted in WK `060838`; comparable total unavailable (different L1 guest image) | Original core `srcu_batches_completed`: 4,096 paired cases in separate native/eBPF KVM boots, zero differences; root and both generated readers independently accepted. Previous compiler rejects nullable memory |
 | Establish read-only pointer-chain contracts from address uses when volatile loads prevent LLVM attributes; preserve barriers | Pending WK's next full run | Generic volatile-link/full-barrier control: 4,096 paired cases in separate native/eBPF KVM boots, zero stored-result differences; both readers independently accepted. Previous compiler rejects nullable memory |
+| Give equality-only incomplete-record and callback arguments zero-extent stock BTF; preserve address values and source types | Pending WK's next full run | Generic address-identity control: 4,096 cases in separate native/eBPF KVM boots, zero differences; both comparison globals independently accepted. Previous compiler rejects the unknown pointee size |
+
+Address-equality raw: `results/v-address-equality-20261008.tar.gz`
+(`host/`, `memory/`, `records/`, `differential-called/`, `baseline-called/`,
+`diagnostics/`, `whole-image.log`, `wk-observation.json`, `rule-checks.json`,
+`program.o`, `build-*.log`, `image-control.cpp`). Host checks retain executable
+bytes and linking signatures and exclude ordering, address encodings and
+explicit contracts. Whole-image LLVM verification passed; 82 additional
+argument contracts are not admissions. The control compares NULL, shared and
+distinct data addresses and real callback addresses; callbacks are static and
+their real bodies execute. Earlier callback input-builder failures remain in
+`diagnostics/`. Verifier rules and limits are unchanged.
 
 Read-effect raw: `results/v-read-effects-20261008.tar.gz`
 (`host-barriers/`, `differential-owned/`, `baseline-owned/`, `core/`,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unused pointee descriptions must not erase source contracts at linking."""
+"""Zero-extent pointer descriptions retain values and source contracts."""
 import argparse
 import json
 import os
@@ -21,9 +21,13 @@ word ignored_record(struct record *p, word n) { return n + 11; }
 word ignored_union(union overlay *p, word n) { return n - 13; }
 word called_callback(callback p, word n) { return p(n); }
 word compared_callback(callback p) { return p == 0; }
+word equal_callbacks(callback p, callback q) { return p != q; }
+word encoded_callback(callback p, word n) { return (word)p ^ n; }
 callback saved;
 word captured_callback(callback p) { saved = p; return 9; }
 word compared_incomplete(struct incomplete *p) { return p == 0; }
+word equal_incomplete(struct incomplete *p, struct incomplete *q) { return p == q; }
+word ordered_incomplete(struct incomplete *p, struct incomplete *q) { return p < q; }
 word read_record(struct record *p) { return p->value; }
 __attribute__((nonnull(1))) word required(struct incomplete *p, word n) { return n; }
 word tagged(struct record __attribute__((btf_type_tag("user"))) *p, word n) { return n; }
@@ -59,7 +63,7 @@ def main():
         '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 5, first  # Four erased pointers, plus read_record.
+    assert first['call_parameters'] == 11, first  # Ten erased pointers, plus read_record.
     assert second['call_parameters'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
     run('after', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
@@ -68,14 +72,17 @@ def main():
     functions = {t['name']: (i, types[t['target']]) for i, t in types.items() if t['kind'] == 12}
     tags = {(t['target'], t['name'], struct.unpack('<i', t['payload'])[0])
         for t in types.values() if t['kind'] == 17}
-    positives = ('ignored_callback', 'ignored_incomplete', 'ignored_record', 'ignored_union')
+    positives = ('ignored_callback', 'ignored_incomplete', 'ignored_record', 'ignored_union',
+                 'compared_callback', 'compared_incomplete', 'equal_callbacks', 'equal_incomplete')
     for name in positives:
         fid, proto = functions[name]
-        parameter = struct.unpack_from('<II', proto['payload'])[1]
-        assert types[parameter]['kind'] == 2 and types[parameter]['target'] == 0, (name, types[parameter])
-        assert (fid, 'arg:untrusted', 0) in tags
-    for name in ('called_callback', 'compared_callback', 'captured_callback',
-                 'compared_incomplete', 'required', 'tagged', 'explicit_contract', 'other_contract'):
+        count = 2 if name.startswith('equal_') else 1
+        for index in range(count):
+            parameter = struct.unpack_from('<II', proto['payload'], index * 8)[1]
+            assert types[parameter]['kind'] == 2 and types[parameter]['target'] == 0, (name, types[parameter])
+            assert (fid, 'arg:untrusted', index) in tags
+    for name in ('called_callback', 'captured_callback', 'encoded_callback', 'ordered_incomplete',
+                 'required', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     assert not any(t['name'] in ('arg:trusted', 'arg:nonnull') for t in types.values() if t['kind'] == 17)
     before = sections((a.out / 'before.o').read_bytes())[1]
@@ -96,7 +103,8 @@ int main(int argc, char **argv) {
   LLVMContext context; SMDiagnostic error;
   auto before=parseIRFile(argv[1],error,context), after=parseIRFile(argv[2],error,context), wrong=parseIRFile(argv[3],error,context);
   if (!before || !after || !wrong)return 1;
-  for (auto name:{"ignored_callback","ignored_incomplete","ignored_record","ignored_union"})
+  for (auto name:{"ignored_callback","ignored_incomplete","ignored_record","ignored_union",
+                  "compared_callback","compared_incomplete","equal_callbacks","equal_incomplete"})
     if (!component_link::sameUnitSourceTypes(*before->getFunction(name),*after->getFunction(name)))return 2;
   if (component_link::sameUnitSourceTypes(*wrong->getFunction("ignored_record"),*after->getFunction("ignored_record")))return 3;
   return 0;
@@ -106,8 +114,9 @@ int main(int argc, char **argv) {
         '--libs', 'core', 'irreader'], text=True).split()
     run('build-check', ['clang++-18', *flags, '-std=c++17', a.out / 'check.cpp', '-o', a.out / 'check'])
     run('source-contracts', [a.out.resolve() / 'check', a.out / 'source.bc', a.out / 'typed.bc', a.out / 'wrong.bc'])
-    summary = dict(zero_extent_pointees=len(positives), executable_bytes_unchanged=True,
-        observed_pointers_and_contracts_excluded=True, source_signatures_preserved=True,
+    summary = dict(zero_extent_pointees=10, executable_bytes_unchanged=True,
+        equality_values_preserved=True, other_observed_pointers_and_contracts_excluded=True,
+        source_signatures_preserved=True,
         incompatible_source_layout_rejected=True, idempotent=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

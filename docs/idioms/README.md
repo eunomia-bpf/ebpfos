@@ -10,6 +10,11 @@ Read-only pointer chains now use independently checked BPF word readers;
 the original SRCU counter reader matches native in 4,096 separate KVM pairs.
 Address-use analysis also handles volatile links without LLVM read-only
 attributes; a generic link/barrier control matches in another 4,096 pairs.
+Equality-only incomplete-record and callback inputs use stock zero-extent
+untrusted pointers, preserving their actual addresses and logical source types.
+Comparisons grant no dereference authority; explicit contracts, encodings,
+ordering, calls and escapes are excluded. A generic address-identity control
+matches in 4,096 separate native/eBPF KVM pairs.
 The whole-image admission delta is pending WK's next full run.
 
 M2's [source census](../../experiments/m2-busybox-set/IDIOMS.md) ranks direct

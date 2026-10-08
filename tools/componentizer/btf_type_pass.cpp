@@ -922,6 +922,21 @@ static bool unobservedPrimitivePointer(Function &function, unsigned index,
     return primitiveMemoryPointer(function,index,source) &&
         !observesArgument(*function.getArg(index));
 }
+// Equality observes an address but needs no pointee size or memory authority.
+// Do not extend this profile to encodings, ordering, escapes or dereferences.
+static bool addressEquality(Argument &argument) {
+    if (argument.hasNonNullAttr() || argument.getDereferenceableBytes() ||
+        argument.getDereferenceableOrNullBytes() || argument.hasByValAttr() ||
+        argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return false;
+    bool compared=false;
+    for (User *user:argument.users()) {
+      if (isa<DbgVariableIntrinsic>(user))continue;
+      auto *compare=dyn_cast<ICmpInst>(user);
+      if (!compare || !compare->isEquality())return false;
+      compared=true;
+    }
+    return compared;
+}
 // LLVM 18 conservatively treats pointer comparisons as capture, including a
 // NULL guard. Such comparisons preserve the address without exporting it.
 // Follow derived pointers and closed forwarding calls; stores, returns of the
@@ -974,8 +989,8 @@ static bool scalarMemoryReads(Argument &argument) {
     return noPointerEscape(argument,true,&read) && read;
 }
 
-// Unobserved pointees and read-only scalar field accesses need no native
-// record identity. Describe the physical register as generic untrusted memory,
+// Unobserved pointees, address equality and read-only scalar field accesses
+// need no native record identity. Describe the register as untrusted memory,
 // retaining the logical source signature for component linking. Keep usable
 // native record contracts; pointer-valued loads, writes and escapes are excluded
 // from the observed profile. No source instructions or addresses change.
@@ -1023,7 +1038,9 @@ static unsigned memoryPointeeABI(Function &function,
       bool unobserved=!observesArgument(argument);
       bool scalarMemory=record && record->getAnnotations().empty() &&
           scalarMemoryReads(argument) && !nativeRecord(index-1,source);
-      if (described && !conflict && (unobserved || scalarMemory))changed.push_back(index);
+      bool addressOnly=(!record || record->getAnnotations().empty()) &&
+          addressEquality(argument) && !nativeRecord(index-1,source);
+      if (described && !conflict && (unobserved || scalarMemory || addressOnly))changed.push_back(index);
     }
     if (changed.empty())return 0;
     auto &context=function.getContext();
@@ -1126,15 +1143,16 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             unobservedPrimitivePointer(function,index-1,source);
         // Stock primitive/void untrusted arguments are fault-safe read-only
         // memory, with no native identity or trusted extent. Formal LLVM
-        // attributes or closed integer-read use graphs establish this profile;
-        // const spelling alone does not. Keep the actual observed address.
+        // attributes, closed integer-read graphs or address equality establish
+        // this profile; const spelling alone does not. Keep observed addresses.
         bool readonlyMemory=variable->getType()==source &&
             variable->getAnnotations().empty() &&
             primitiveMemoryPointer(function,index-1,source) &&
             ((function.getArg(index-1)->onlyReadsMemory() &&
               (function.getArg(index-1)->hasNoCaptureAttr() ||
                noPointerEscape(*function.getArg(index-1)))) ||
-             scalarMemoryReads(*function.getArg(index-1)));
+             scalarMemoryReads(*function.getArg(index-1)) ||
+             addressEquality(*function.getArg(index-1)));
         bool nativeRecord=variable->getType()==source &&
             nativeRecordParameter(index-1,source);
         // LLVM nonnull is a producer contract, including the whole-image
