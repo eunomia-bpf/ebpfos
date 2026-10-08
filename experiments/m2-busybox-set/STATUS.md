@@ -4,6 +4,7 @@
 closure-complete 1,394/20,965 (6.65%)
 over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 WK measurement repair: Distinct BTF function names resolve the observed source-name collision; function bodies and prototypes are unchanged. This delta includes the repair.
+Stock log level 1 discards earlier successes; missing named checks remain unmeasured.
 
 
 | Metric | Current full batch |
@@ -50,8 +51,8 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
 | Whole-batch change | 17 gained, 18 lost; net -1. No per-rule attribution. | Owner's representative native/BPF KVM test required |
 
-Raw WK rows/graph/KVM logs:`results/wk-20261008T030431Z`; M2 join:`results/m2-wk-sections-20261008.tar.gz`.
-Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261008T030431Z --out results/m2-wk-sections-20261008 --publish`.
+Raw WK rows/graph/KVM logs:`results/wk-20261008T030431Z`; M2 join:`results/m2-wk-log-scope-20261008.tar.gz`.
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261008T030431Z --out results/m2-wk-log-scope-20261008 --publish`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the

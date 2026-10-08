@@ -16,6 +16,16 @@ def node(name, callees='', indirect=0):
 
 
 class JoinTests(unittest.TestCase):
+    def test_discarding_stock_logs_preserves_unmeasured_limit(self):
+        for level in (1,2):
+            result=measure([dict(row('leaf'),own_body_verdict='admitted')],[node('leaf')],
+                           dict(denominator=1,measured=1,diagnostic=False,closure_complete=1,
+                                measurement='per-subprogram',
+                                measurement_protocol=dict(verifier_log_level=level)),set())
+            report=status(result,Path('/recorded'))
+            self.assertEqual('missing named checks remain unmeasured' in report,level==1)
+            self.assertEqual(result['admitted'],1)
+
     def test_measurement_repair_names_the_current_batch_change(self):
         repair='Distinct BTF function names resolve the observed source-name collision'
         result=measure([dict(row('leaf'),own_body_verdict='admitted')],[node('leaf')],

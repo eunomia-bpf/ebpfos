@@ -95,6 +95,7 @@ def measure(rows, inventory, summary, core_names, auxiliary=(), image_names=None
             'unmeasured_graph_nodes': len(set(graph)-set(all_names)),
             'wk_delta': summary.get('delta'), 'previous': summary.get('previous'),
             'measurement': summary.get('measurement', 'whole-load'),
+            'measurement_protocol': summary.get('measurement_protocol', {}),
             'measurement_repair': summary.get('measurement_repair'),
             'attribution_delta': summary.get('attribution_delta')}
 
@@ -164,6 +165,9 @@ def status(result, run):
     if result.get('measurement_repair'):
         state_limitation += ('WK measurement repair: '+result['measurement_repair']+'. '
                              'This delta includes the repair.\n')
+    if result.get('measurement_protocol', {}).get('verifier_log_level') == 1:
+        state_limitation += ('Stock log level 1 discards earlier successes; '
+                             'missing named checks remain unmeasured.\n')
     admission_label = 'Stock own-body admitted' if result['measurement'] == 'per-subprogram' else 'WK stock-admitted'
     metric_label = 'Own-body admitted' if result['measurement'] == 'per-subprogram' else 'Stock-admitted'
     change_row = f'| Whole-batch change | {delta} | Owner\'s representative native/BPF KVM test required |'
