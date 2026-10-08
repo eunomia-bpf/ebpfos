@@ -14,12 +14,29 @@ import unittest
 from report import complete_functions, recover_auxiliary, refresh_failure_diagnostics, cause, owner
 from run import verifier_failure, classify, global_root_verified, apply_verdict, decode_results
 import run
-from subprograms import verdicts, collect_evidence
+from subprograms import verdicts, collect_evidence, configure_names, source_name
 from retention import prune
 from report import compiler_cause, dependency_rank
 
 
 class Results(unittest.TestCase):
+    def test_btf_source_name_collision_does_not_admit_another_body(self):
+        configure_names([('set_is_seen','set_is_seen'),('set_is_seen.4661','set_is_seen')])
+        try:
+            raw="Func#1 ('set_is_seen') is safe for any args that match its prototype\n"
+            row=dict(id=0,function='set_is_seen',compiled=True)
+            apply_verdict(row,dict(rc=0),raw,'')
+            self.assertFalse(row['admitted'])
+            self.assertEqual(row['verifier_class'],'btf_name_ambiguous')
+            first='__wk_btf_'+b'set_is_seen'.hex()
+            second='__wk_btf_'+b'set_is_seen.4661'.hex()
+            raw=f"Func#1 ('{first}') is safe for any args that match its prototype\nValidating {second}() func#2...\n25: (79) r0 = *(u64 *)(r1 +8)\nR1 invalid mem access 'scalar'\n"
+            apply_verdict(row,dict(rc=-13),raw,'libbpf: prog: BPF program load failed')
+            self.assertTrue(row['admitted'])
+            self.assertEqual(row['failed_subprogram'],'set_is_seen.4661')
+            self.assertEqual(len(row['subprogram_verdicts']),2)
+        finally: configure_names([])
+
     def test_silent_store_rejection_is_not_verifier_limit_or_prior_warning(self):
         # Recorded amd_put_event_constraints_f17h, 248.verifier.
         raw = """Validating source() func#1...
@@ -84,6 +101,7 @@ processed 12 insns (limit 1000000)
         normalized, _ = compiler_cause(row,'LLVM ERROR: unimplemented opcode')
         self.assertEqual(normalized,'codegen: unimplemented opcode')
         self.assertEqual(owner(normalized,[]),'U')
+        self.assertEqual(owner('codegen: LLVM ERROR: Named registers not implemented for this target',[]),'P')
         self.assertEqual(owner('unresolved_indirect_call: unknown opcode 8d',[]),'SC')
         row=dict(compiled=True,verification='not_checked',verifier_class='load_entry',
                  load_verifier_class='unresolved_indirect_call',load_verifier_message='unknown opcode 8d')
@@ -366,7 +384,25 @@ __attribute__((noinline)) long wk_passing_caller(long n) { return wk_failing_cal
     stage, text, obj = run.lower(build,pair/'driver.bc',pair,out/'compile/5')
     assert obj, (stage,text)
     run.packed(out/'load-objects/5.o.gz',obj.read_bytes())
-    measured = run.guest(build,out,[0,1,2,3,4,5],999,4)
+    # LTO gives distinct IR names to identical C static function names. Keep
+    # duplicate debug names while constructing this observed naming hazard.
+    text = subprocess.check_output(['llvm-dis-18',pair/'source.bc','-o','-'],text=True)
+    text = text.replace('@wk_failing_callee','@"wk_duplicate.1"').replace('@wk_passing_caller','@wk_duplicate')
+    text = text.replace('name: "wk_failing_callee"','name: "wk_duplicate"').replace('name: "wk_passing_caller"','name: "wk_duplicate"')
+    duplicate=work/'duplicate';duplicate.mkdir(exist_ok=True)
+    (duplicate/'source.ll').write_text(text)
+    subprocess.run(['llvm-as-18',duplicate/'source.ll','-o',duplicate/'source.bc'],check=True)
+    subprocess.run([build/'driver','--input',duplicate/'source.bc','--entry','wk_duplicate',
+        '--btf',run.CANONICAL/'vmlinux.btf','--out',duplicate/'driver.bc'],check=True)
+    stage,text,obj=run.lower(build,duplicate/'driver.bc',duplicate,out/'compile/6')
+    assert obj,(stage,text)
+    run.packed(out/'load-objects/6.o.gz',obj.read_bytes())
+    measured = run.guest(build,out,[0,1,2,3,4,5,6],999,4)
+    collision=dict(id=7,function='wk_duplicate',compiled=True)
+    apply_verdict(collision,{k:v for k,v in measured[6].items() if not k.endswith('_log')},measured[6]['verifier_log'],measured[6]['libbpf_log'])
+    assert collision['admitted'] and collision['failed_subprogram']=='wk_duplicate.1',collision
+    assert all(c['raw_function'].startswith('__wk_btf_') for c in collision['subprogram_verdicts']),collision
+    run.packed(out/'duplicate-verdicts.json.gz',json.dumps(collision).encode())
     assert measured[0]['rc'] == 0 and measured[0]['global_functions'] > 1, measured[0]
     assert measured[1]['rc'] != 0 and 'invalid' in measured[1]['verifier_log'], measured[1]
     assert measured[2]['rc'] != 0 and 'wk_missing_source' in measured[2]['libbpf_log'], measured[2]

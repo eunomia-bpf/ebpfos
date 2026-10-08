@@ -2,6 +2,7 @@
 // Never executed: a stock-load test entry that makes a compiled global reachable.
 // The verifier checks its body independently using the emitted BTF prototype.
 #include "../btf_image.h"
+#include "btf_function_names.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -13,13 +14,20 @@
 #include "llvm/Transforms/IPO/StripSymbols.h"
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
-static cl::opt<std::string> Entry("entry", cl::Required), Btf("btf", cl::Required);
+static cl::opt<std::string> Entry("entry"), Btf("btf");
 static cl::opt<bool> Inspect("inspect", cl::init(false));
+static cl::opt<bool> Names("source-names", cl::init(false));
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   LLVMContext c; SMDiagnostic diagnostic;
   auto m = parseIRFile(Input, diagnostic, c);
   if (!m) { diagnostic.print(argv[0], errs()); return 1; }
+  if (Names) {
+    for (Function &f : *m) if (!f.isDeclaration() && !f.isIntrinsic())
+      outs() << f.getName() << '\t' << (f.getSubprogram() ? f.getSubprogram()->getName() : f.getName()) << '\n';
+    return 0;
+  }
+  if (!Inspect && (Entry.empty() || Btf.empty())) { errs() << "entry and btf required\n"; return 1; }
   // A closure excludes other source functions using the same mutable state.
   // Those users must remain possible while optimizing a measurement program.
   // Driver storage is created later and retains its genuinely private scope.
@@ -122,6 +130,7 @@ int main(int argc, char **argv) {
   ModuleAnalysisManager analyses;
   GlobalDCEPass().run(*m, analyses);
   StripDeadDebugInfoPass().run(*m, analyses);
+  wk::nameBtfFunctions(*m);
   if (verifyModule(*m, &errs())) return 1;
   std::error_code ec; raw_fd_ostream out(Out, ec);
   if (ec) return 1;

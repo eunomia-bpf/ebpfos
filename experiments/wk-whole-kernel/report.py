@@ -14,6 +14,20 @@ HERE = Path(__file__).resolve().parent
 def refresh_failure_diagnostics(run, rows):
     """Reparse saved load logs so a report never keeps an older parser's error."""
     from run import apply_verdict
+    from subprograms import configure_names
+    path = run/'function-debug-names.tsv.gz'
+    if path.exists():
+        with gzip.open(path,'rt') as stream: configure_names(line.rstrip('\n').split('\t') for line in stream)
+    else: configure_names([])
+    for row in rows:
+        row['admitted'] = False
+        row['own_body_verdict'] = 'not_checked' if row.get('compiled',True) else 'not_compiled'
+        if row.get('verification') == 'admitted':
+            row.update(verification=row.get('load_verification','not_checked'),
+                       verifier_class=row.get('load_verifier_class') or 'btf_name_ambiguous',
+                       verifier_message=row.get('load_verifier_message','prior global proof does not identify this LLVM body'))
+        row.pop('own_body_evidence',None)
+        row.pop('subprogram_verdicts',None)
     by_id = {int(row['id']): row for row in rows}
     for path in sorted((run/'kvm').glob('*.tar.gz')):
         with tarfile.open(path) as archive:
@@ -116,6 +130,7 @@ def owner(cause, candidates):
     if cause.startswith('blocked_subprogram: '): return owner(cause.split(': ',1)[1],candidates)
     category = cause.split(':',1)[0]
     if category == 'no_diagnostic_store': return 'U'
+    if 'Named registers not implemented for this target' in cause: return 'P'
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
     if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure'}: return 'V'
     if category in {'unresolved_symbol','unresolved_indirect_call','uncompiled_callee','unavailable_body','call_structure'}: return 'SC'
@@ -254,6 +269,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         raw=str(run.relative_to(ROOT)), diagnostic=bool(limit))
     summary['own_body_admitted'] = summary['admitted']
     summary['measurement'] = 'per-subprogram'
+    summary['name_attribution'] = 'encoded LLVM names; ambiguous legacy source names withheld'
     summary['own_body_statuses'] = dict(Counter(r['own_body_verdict'] for r in rows))
     repair = run/'measurement-driver-repair.json.gz'
     if repair.exists():
@@ -278,6 +294,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     elif prior_report and 'attribution_delta' in prior_report:
         summary['attribution_delta'] = {key:summary[key]-prior_report[key]+value
                                        for key,value in prior_report['attribution_delta'].items()}
+    elif prior_report and prior_report.get('name_attribution') != summary['name_attribution']:
+        summary['attribution_delta'] = {key:summary[key]-prior_report[key] for key in ['admitted','closure_complete']}
     with gzip.open(run/'summary.json.gz', 'wt') as stream: json.dump(summary, stream, indent=2)
     with gzip.open(run/'per-function.jsonl.gz', 'wt') as stream:
         for row in sorted(rows, key=lambda r:r['id']): stream.write(json.dumps(row, sort_keys=True)+'\n')
@@ -303,6 +321,8 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         'Real callee bodies remain global, except compiler-kept static helpers checked in caller context. '
         'Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. '
         'Test entries are never executed.\n\n')
+    if summary['statuses'].get('not_checked') and any(c['cause'].startswith('btf_name_ambiguous') for c in clusters):
+        header += 'Legacy BTF source names can collide between distinct IR bodies; ambiguous saved verdicts are withheld. The active run uses distinct measurement names.\n\n'
     header += '| Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |\n|---|---:|---|---|---|\n'
     for c in clusters[:20]:
         label = c['cause'].replace('|','/').replace('\n',' ')

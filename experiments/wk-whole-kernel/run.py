@@ -38,7 +38,7 @@ PLUGINS = [
     ('types', 'btf_type_pass.cpp', 'core analysis passes'),
     ('abi', 'abi_debug_pass.cpp', 'core passes'),
     ('arg-packets', 'idioms/scalar_arg_packets.cpp', 'core analysis passes transformutils'),
-    ('subprograms', 'component_link/subprograms.cpp', 'core analysis passes transformutils ipo'),
+    ('subprograms', 'whole_kernel/subprograms.cpp', 'core analysis passes transformutils ipo'),
     ('returns', 'source_return_types.cpp', 'core passes'),
     ('induction', 'idioms/pointer_induction.cpp', 'core analysis passes'),
     ('loop-counts', 'idioms/constant_loop_counts.cpp', 'core analysis passes transformutils'),
@@ -388,7 +388,8 @@ def global_root_verified(raw, name):
     # The canonical stock verifier prints this only for a global subprogram
     # checked with its BTF prototype. ELF-hidden roots instead become static
     # and can load using the measurement caller's specialized arguments.
-    return bool(re.search(r"Func#\d+ \('"+re.escape(name)+r"'\) is safe for any args that match its prototype", raw))
+    from subprograms import SUCCESS, source_name
+    return any(source_name(match[2]) == name for match in SUCCESS.finditer(raw))
 
 
 def apply_verdict(row, measured, raw, libbpf):
@@ -495,6 +496,9 @@ def run_once(args):
     build = ROOT/'.build/wk-whole-kernel'/stamp; build.mkdir(parents=True)
     print(f'run {run}; compiler source {key[:12]}', flush=True)
     build_all(build, run, args.jobs)
+    rc, names = invoke([build/'driver', '--input', CANONICAL/'linked-ir.bc', '--out', '/dev/null', '--source-names'], run/'source-names.gz')
+    if rc: raise RuntimeError('source debug names: '+names[-2000:])
+    packed(run/'function-debug-names.tsv.gz', names.encode())
     identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage', 'p-source-table.tsv']}
     compiler = {p.name: digest(p) for p in build.iterdir() if p.is_file()}
     for p in build.iterdir():

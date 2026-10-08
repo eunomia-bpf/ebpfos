@@ -3,17 +3,33 @@ import re
 
 SUCCESS = re.compile(r"^Func#(\d+) \('([^']+)'\) is safe for any args that match its prototype", re.M)
 START = re.compile(r'^Validating (.*?)\(\) func#(\d+)\.\.\.$', re.M)
+LEGACY_NAMES = {}
+
+
+def source_name(name):
+    if name.startswith('__wk_btf_'):
+        try: return bytes.fromhex(name.removeprefix('__wk_btf_')).decode()
+        except (ValueError, UnicodeError): return None
+    candidates = LEGACY_NAMES.get(name)
+    return next(iter(candidates)) if candidates and len(candidates) == 1 else None if candidates else name
+
+
+def configure_names(records):
+    global LEGACY_NAMES
+    names = {}
+    for function, debug_name in records: names.setdefault(debug_name, set()).add(function)
+    LEGACY_NAMES = names
 
 
 def verdicts(raw, failed, failure_parser):
-    results = {m[2]: dict(function=m[2], subprogram=int(m[1]), verdict='admitted')
+    results = {int(m[1]): dict(function=source_name(m[2]), raw_function=m[2], subprogram=int(m[1]), verdict='admitted')
                for m in SUCCESS.finditer(raw)}
     starts = list(START.finditer(raw))
     for number, start in enumerate(starts):
-        name = start[1]
-        if name in results: continue
+        name = source_name(start[1]); index = int(start[2])
+        if index in results: continue
         end = starts[number + 1].start() if number + 1 < len(starts) else len(raw)
-        record = dict(function=name, subprogram=int(start[2]), verdict='not_checked')
+        record = dict(function=name, raw_function=start[1], subprogram=index, verdict='not_checked')
         # Stock stops at the first failing subprogram. Earlier checks with a
         # success marker remain valid even though BPF_PROG_LOAD returns failure.
         if failed and number == len(starts) - 1:
@@ -21,7 +37,7 @@ def verdicts(raw, failed, failure_parser):
             record.update(verdict='rejected', message=message, instruction=instruction)
             if message.startswith('no terminating verifier diagnostic'):
                 record.update(message='', diagnostic_note=message)
-        results[name] = record
+        results[index] = record
     return list(results.values())
 
 
@@ -36,7 +52,7 @@ def own_verdict(row, raw, failure_parser, classifier):
     checks = verdicts(raw, row['rc'] != 0, failure_parser)
     row['subprogram_verdicts'] = checks
     rejected = next((c for c in checks if c['verdict'] == 'rejected'), None)
-    row['failed_subprogram'] = rejected['function'] if rejected else None
+    row['failed_subprogram'] = (rejected['function'] or rejected['raw_function']) if rejected else None
     own = next((c for c in checks if c['function'] == row['function']), None)
     row['own_body_verdict'] = own['verdict'] if own else 'not_checked'
     row['admitted'] = bool(own and own['verdict'] == 'admitted')
@@ -46,11 +62,15 @@ def own_verdict(row, raw, failure_parser, classifier):
         row.update(verification='verifier_failure', verifier_class=classifier(own.get('diagnostic_note') or own['message']),
                    verifier_message=own['message'], verifier_instruction=own['instruction'])
         if own.get('diagnostic_note'): row['verifier_note'] = own['diagnostic_note']
+    elif any(c['function'] is None for c in checks):
+        row.update(verification='not_checked', verifier_class='btf_name_ambiguous',
+                   verifier_message='', verifier_instruction=None,
+                   verifier_note='source debug name does not distinguish the LLVM bodies')
     elif row['stock_verifier_attempted'] and row['rc'] != 0:
         # A callee or the measurement entry can fail before this global body
         # starts. This is an unmeasured body, never the caller's rejection.
         row.update(verification='not_checked', verifier_class='blocked_subprogram' if rejected else 'load_entry',
-                   verifier_message=('not checked after '+rejected['function']+' rejected') if rejected
+                   verifier_message=('not checked after '+row['failed_subprogram']+' rejected') if rejected
                    else row['load_verifier_message'], verifier_instruction=None)
 
 
