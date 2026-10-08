@@ -14,27 +14,43 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
                                   const MachineFeatures *features=nullptr,
                                   SmallVectorImpl<Instruction *> *deadRegisters=nullptr) {
   auto fail=[&](Twine why) {if (diagnostic) *diagnostic=why.str();return false;};
-  if (!isa<CallInst>(call) || assembly->getDialect()!=InlineAsm::AD_ATT)
+  auto *branch=dyn_cast<CallBrInst>(call);
+  if ((!isa<CallInst>(call) && !branch) || assembly->getDialect()!=InlineAsm::AD_ATT || assembly->canThrow() ||
+      call->getNumOperandBundles() || (branch && !call->getType()->isVoidTy()))
     return fail("control-flow/dialect binding required");
   InlineBindings binding;
   if (!binding.bind(*call,*assembly)) return fail(binding.failure);
   std::string expanded;
   if (!expand(assembly->getAsmString(),binding.operands,expanded,true)) return fail("template expansion required");
   // This helper exists only as IR and is inlined by the ordinary O2 pipeline.
-  std::string text=".text\n.type __inline_mc_body,@function\n__inline_mc_body:\n"+expanded+
-      "\nretq\n.size __inline_mc_body,.-__inline_mc_body\n";
+  std::string text=".text\n.type __inline_mc_body,@function\n__inline_mc_body:\n"+expanded;
+  if (branch) {
+    // Each LLVM successor becomes an ordinary MC return block. EAX carries
+    // only the successor number; the source has no register outputs.
+    text+="\n.text\n";
+    for (unsigned i=0;i<=binding.labels;++i)
+      text+="__inline_mc_exit_"+std::to_string(i)+":\nmovl $"+
+          std::to_string(i)+",%eax\nretq\n";
+  } else text+="\nretq\n";
+  text+=".size __inline_mc_body,.-__inline_mc_body\n";
   InitializeAllTargetInfos();InitializeAllTargetMCs();InitializeAllAsmParsers();
   auto assembled=assembleTemplate(text);if (!assembled) return fail(toString(assembled.takeError()));
   auto &object=*assembled->getBinary();ObjectDecoder decoder;
-  std::optional<object::SymbolRef> symbol;
-  for (auto candidate:object.symbols()) if (cantFail(candidate.getName())=="__inline_mc_body") symbol=candidate;
+  std::optional<object::SymbolRef> symbol;std::optional<uint64_t> exitsBegin;
+  for (auto candidate:object.symbols()) {
+    auto name=cantFail(candidate.getName());
+    if (name=="__inline_mc_body") symbol=candidate;
+    if (name=="__inline_mc_exit_0") exitsBegin=cantFail(candidate.getAddress());
+  }
   if (!symbol) return fail("MC function extent missing");
+  if (branch && !exitsBegin) return fail("MC successor extent missing");
+  if (exitsBegin) *exitsBegin-=cantFail(symbol->getAddress());
   auto decoded=decodeObjectFunction(object,*symbol,decoder,features);
   if (!decoded) return fail(toString(decoded.takeError()));
   for (const auto &item:*decoded) {
     const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
     StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
-    if (opcode=="RET64" && &item==&decoded->back()) continue;
+    if (opcode=="RET64" && (branch?item.offset>=*exitsBegin:&item==&decoded->back())) continue;
     if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID") {
       if (!assembly->hasSideEffects()) return fail("machine query requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.
@@ -62,13 +78,16 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   }
   SmallVector<Type *> types;
   for (auto *argument:binding.arguments) types.push_back(argument->getType());
-  auto *signature=FunctionType::get(call->getType(),types,false);
+  if (branch) binding.abi.outputs.push_back("EAX");
+  auto *resultType=branch?Type::getInt32Ty(call->getContext()):call->getType();
+  auto *signature=FunctionType::get(resultType,types,false);
   auto *helper=Function::Create(signature,GlobalValue::PrivateLinkage,"p.inline.mc",call->getModule());
   FunctionEmitter emitter(*helper,decoder,object,assembly->hasSideEffects(),true);std::string failure;
   if (!emitter.emit(*decoded,binding.abi,failure)) {helper->eraseFromParent();return fail(failure);}
   helper->addFnAttr("ebpfos.asm.register-abi");
-  auto projection=projectRegisterResults(helper,binding.abi);
-  auto stack=projectedStackIdentity(*cast<CallInst>(call),projection,binding.arguments);
+  auto projection=branch?RegisterResultProjection{}:projectRegisterResults(helper,binding.abi);
+  auto stack=branch?std::pair<CallInst *,CallInst *>{}:
+      projectedStackIdentity(*cast<CallInst>(call),projection,binding.arguments);
   if (stack.second && deadRegisters) {
     auto *extract=dyn_cast<ExtractValueInst>(stack.second->getArgOperand(1));
     // The caller may be traversing the source block. Defer deletion of
@@ -91,6 +110,15 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   auto *replacement=builder.CreateCall(helper,arguments);
   if (binding.memoryClobber)
     builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true));
+  if (branch) {
+    // Keep exactly the original edge multiplicities, including duplicate
+    // successors. Normal LLVM simplification removes unselected edges and
+    // updates PHIs once configured alternatives make this result constant.
+    auto *choice=builder.CreateSwitch(replacement,branch->getDefaultDest(),binding.labels);
+    for (unsigned i=0;i<binding.labels;++i)
+      choice->addCase(builder.getInt32(i+1),branch->getIndirectDest(i));
+    branch->eraseFromParent();return true;
+  }
   // Projection indices name helper arguments, whereas source constraints can
   // include immediates that never became arguments. Reconstruct with the
   // original bound values rather than source operand positions.

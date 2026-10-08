@@ -86,6 +86,7 @@ struct BoundOperand {
   std::string reg;
   Value *value = nullptr;
   std::string address;
+  bool label = false;
 };
 
 // LLVM accepts synonymous x86 condition names in flag-output constraints.
@@ -224,6 +225,10 @@ static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
       if (end >= body.size() || body[end++] != '}') return false;
     }
     const BoundOperand &operand = operands[index];
+    if (operand.label) {
+      if (modifier && modifier!='l') return false;
+      expanded+=operand.text;i=end;continue;
+    }
     if (modifier) {
       if (modifier == 'a' && !operand.address.empty()) {
         expanded += operand.address;

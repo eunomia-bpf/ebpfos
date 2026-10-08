@@ -32,6 +32,7 @@ struct InlineBindings {
   SmallVector<Value *> arguments;
   FunctionRegisterABI abi;
   bool memoryClobber=false;
+  unsigned labels=0;
   std::string failure;
   bool bind(CallBase &call,const InlineAsm &assembly) {
     auto fail=[&](Twine why) {failure=why.str();return false;};
@@ -58,6 +59,16 @@ struct InlineBindings {
     };
     for (const auto &constraint:constraints) {
       if (constraint.isMultipleAlternative) return fail("multiple constraint alternatives");
+      if (constraint.Type==InlineAsm::isLabel) {
+        auto *branch=dyn_cast<CallBrInst>(&call);
+        if (!branch || constraint.isIndirect || constraint.Codes.size()!=1 ||
+            constraint.Codes.front()!="i" || labels>=branch->getNumIndirectDests())
+          return fail("invalid control-flow label constraint");
+        BoundOperand bound;bound.label=true;
+        bound.text="__inline_mc_exit_"+std::to_string(++labels);
+        bound.value=branch->getIndirectDestLabel(labels-1);
+        operands.push_back(std::move(bound));continue;
+      }
       if (constraint.Type==InlineAsm::isClobber) {
         for (StringRef code:constraint.Codes) {
           if (code=="{memory}") memoryClobber=true;
@@ -138,7 +149,9 @@ struct InlineBindings {
       operands.push_back(std::move(bound));
     }
     unsigned expected=call.getType()->isVoidTy()?0:call.getType()->isStructTy()?call.getType()->getStructNumElements():1;
-    return argument==call.arg_size() && output==expected?true:fail("constraint arity mismatch");
+    unsigned expectedLabels=isa<CallBrInst>(call)?cast<CallBrInst>(call).getNumIndirectDests():0;
+    return argument==call.arg_size() && output==expected && labels==expectedLabels?
+        true:fail("constraint arity mismatch");
   }
 };
 } // namespace asm_lifter

@@ -21,7 +21,7 @@ parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
-parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','population','calls'),default='arithmetic')
+parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','population','calls','branches'),default='arithmetic')
 args=parser.parse_args()
 out=args.out.resolve();build=args.build.resolve()
 out.mkdir(parents=True,exist_ok=True);build.mkdir(parents=True,exist_ok=True)
@@ -84,7 +84,7 @@ while true; do /bin/busybox sleep 60; done
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
-    source=HERE/('query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else []
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
@@ -149,6 +149,7 @@ try:
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],
             'machine-queries':['CPUID','RDTSC','RDTSCP'],
             'population':['POPCNT32rr','POPCNT64rr'],
+            'branches':['TEST32rr','TEST64rr','BT32rr','BT64rr','JCC_1','JCC_4'],
             'calls':['CALL64pcrel32','PUSH64r','POP64r']}[args.family],
         canonical_stock_load=True),indent=2)+'\n')
     if args.family=='machine-queries':

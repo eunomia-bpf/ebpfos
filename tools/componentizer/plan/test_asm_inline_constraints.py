@@ -11,6 +11,88 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_asm_goto_binds_cfg_and_preserves_duplicate_successor_edges(self):
+        body='''define i32 @choose(i64 %value,i64 %index) {
+callbr void asm sideeffect "testq $0,$0; je ${2:l}; btq $1,$0; jc ${3:l}", "r,r,!i,!i,~{memory},~{flags}"(i64 %value,i64 %index)
+to label %fallthrough [label %zero,label %set]
+fallthrough: ret i32 11
+zero: ret i32 22
+set: ret i32 33
+}
+define i32 @duplicate(i64 %value) {
+callbr void asm sideeffect "testq $0,$0; je ${1:l}; js ${2:l}", "r,!i,!i,~{flags}"(i64 %value)
+to label %fallthrough [label %yes,label %yes]
+fallthrough: ret i32 11
+yes:
+%result = phi i32 [22,%0],[22,%0]
+ret i32 %result
+}
+'''
+        lifted,_=self.lower(body)
+        self.assertNotIn('callbr',lifted)
+        self.assertNotIn('testq',lifted)
+        self.assertIn('~{memory}',lifted)
+        with tempfile.TemporaryDirectory() as temporary:
+            out=Path(temporary);(out/'lifted.ll').write_text(lifted)
+            subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'lifted.ll','-o',out/'code.o'],check=True,capture_output=True)
+        for text in ('je ${0:l}','retq; jmp ${0:l}',
+                     '1: jmp ${0:l}; .pushsection __ex_table,"aM",@progbits,12\n.long 1b-.,${0:l}-.,3\n.popsection'):
+            escaped=text.replace('"','\\22').replace('\n','\\0A')
+            retained,_=self.lower('define i32 @control() {\n'
+                f'callbr void asm sideeffect "{escaped}", "!i,~{{flags}}"() to label %no [label %yes]\n'
+                'no: ret i32 0\nyes: ret i32 1\n}')
+            self.assertIn('callbr',retained)
+
+    def test_configured_feature_alternatives_select_asm_goto_successors(self):
+        text='''771: jmp 6f
+772:
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions,"aM",@progbits,14
+.long 771b-.
+.long 774f-.
+.4byte 117
+.byte 773b-771b
+.byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement,"ax"
+774: jmp ${4:l}
+775:
+.popsection
+772:
+773:
+.pushsection .altinstructions,"aM",@progbits,14
+.long 771b-.
+.long 774f-.
+.4byte ${0:c}
+.byte 773b-771b
+.byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement,"ax"
+774:
+775:
+.popsection
+.pushsection .altinstr_aux,"ax"
+6: testb $1,${2:a}
+jnz ${3:l}
+jmp ${4:l}
+.popsection'''.replace('"','\\22').replace('\n','\\0A')
+        body='@capability = global i8 0\ndefine i32 @configured() {\n'+f'''
+callbr void asm sideeffect "{text}", "i,i,i,!i,!i,~{{flags}}"(i32 44,i8 8,ptr @capability)
+to label %default [label %yes,label %no]
+default: ret i32 11
+yes: ret i32 22
+no: ret i32 33
+}}
+'''
+        for features,result in (({117:1,44:1},11),({117:1,44:0},33)):
+            lifted,_=self.lower(body,features)
+            self.assertNotIn('callbr',lifted)
+            self.assertIn(f'ret i32 {result}',lifted)
+        for features in (None,{}, {117:1}, {117:0,44:0}):
+            retained,_=self.lower(body,features)
+            self.assertIn('callbr',retained)
+
     def test_proved_stack_results_remove_only_closed_register_pairs(self):
         declarations='''declare i64 @llvm.read_register.i64(metadata)
 declare void @llvm.write_register.i64(metadata,i64)
