@@ -31,6 +31,19 @@
 | Fixed zero fills may erase complete pointer slots; BTF storage proofs retain const and declaration tags | **12 fills in ten additional whole-image writer interfaces**, including scheduler and lock initialization; six previously stopped at stores; padding, partial slots, nonzero fills and pointer transfers remain excluded | `rt_mutex_base_init`: **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs × four original initialized views, zero mismatches** |
 | Within-record pointer links in bounded writer contracts; no loaded-pointer or reference authority | **41 self stores in 14 additional whole-image interfaces**; 12 were WK store failures, including worker, wait-queue and RCU initialization | `rcu_cblist_init`: **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs × three original views including tail-to-own-head identity, zero mismatches** |
 | Complete mutable scalar-only storage includes numeric padding in bounded writer proofs; original instructions stay intact | **Six additional whole-image interfaces**; three still stop at stores in WK `151701`, including scheduler `init_entity_runnable_average` | Representative **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs across all nine original views, zero mismatches** |
+| Forwarded writes to exact declared mutable record subobjects, including nested arrays; original caller and helper bodies stay intact | **Six additional whole-image interfaces**; four currently stop at nonnull call linking, two at unresolved dependencies | `acpi_decode_space` plus its real helper: baseline stops before verification → both global bodies admitted. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs covering all four written resource fields and return value, zero mismatches** |
+
+- Nested-writer raw: `results/u-nested-writers-20261008.tar.gz`; retained
+  summary: `results/u-nested-writers-20261008/summary.json`. Exact source record
+  identity, qualifiers and member extents are checked; all real callee accesses
+  remain bounded by the original caller object. Four contracts/11 exclusions,
+  unchanged-body/debug-identity checks and seven caller controls pass; existing
+  record and self-link controls pass. No pointer ownership is acquired.
+  `tty_encode_baud_rate` still exceeds the stock instruction budget; its failure
+  is retained. The optional-NULL probe was dropped: only one old store row moved.
+  Latest completed WK remains **13,750 compiled / 2,255 admitted / 2,095
+  closure-complete**. Active `191144` reports **13,758 compiled (+8)** with
+  admission/closure pending and predates this rule; no full admission gain yet.
 
 - Scalar-storage raw: `results/u-scalar-storage-20261008.tar.gz`; retained
   summary: `results/u-scalar-storage-20261008/summary.json`. Bounds and caller

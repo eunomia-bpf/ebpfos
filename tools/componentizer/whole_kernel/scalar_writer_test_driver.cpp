@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Diagnostic writer driver: clone one real leaf unchanged, supply private
+// Diagnostic writer driver: clone one real direct-call unit unchanged, supply private
 // source-sized records, and observe scalar fields / within-record link identity.
 // Absolute addresses from independently owned guests are never compared.
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -28,9 +28,13 @@ struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> self
 class WriterReferences : public ValueMaterializer {
   Module &module;
   Function &original;
+  ArrayRef<Function *> bodies;
+  DenseMap<Function *,Function *> functions;
+  DenseMap<GlobalVariable *,GlobalVariable *> globals;
+  ValueToValueMapTy mapping;
 public:
   bool hasStorage=false;
-  explicit WriterReferences(Module &m,Function &f):module(m),original(f) {}
+  explicit WriterReferences(Module &m,Function &f,ArrayRef<Function *> b):module(m),original(f),bodies(b) {}
   static bool scalarStorage(Type *type) {
     if(type->isIntegerTy())return type->getIntegerBitWidth()<=64;
     if(auto *array=dyn_cast<ArrayType>(type))return scalarStorage(array->getElementType());
@@ -51,15 +55,27 @@ public:
   }
   Value *materialize(Value *value) override {
     if(auto *function=dyn_cast<Function>(value)) {
+      if(auto *copy=functions.lookup(function))return copy;
       auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
           function->getAddressSpace(),function->getName(),&module);
+      functions[function]=copy;
       copy->copyAttributesFrom(function);copy->setLinkage(GlobalValue::ExternalLinkage);
-      copy->setComdat(nullptr);copy->setSection("");return copy;
+      copy->setComdat(nullptr);copy->setSection("");
+      if(!function->isDeclaration()) {
+        mapping[function]=copy;
+        auto dest=copy->arg_begin();for(Argument &argument:function->args())mapping[&argument]=&*dest++;
+        SmallVector<ReturnInst *,8> returns;
+        CloneFunctionInto(copy,function,mapping,CloneFunctionChangeType::DifferentModule,returns,"",nullptr,nullptr,this);
+        copy->removeFnAttr(Attribute::AlwaysInline);copy->addFnAttr(Attribute::NoInline);
+        for(StringRef name:{"fentry-call","fentry-record","patchable-function-entry","patchable-function-prefix"})copy->removeFnAttr(name);
+      }
+      return copy;
     }
     // Read-only scalar configuration is an input to the differential. Own a
     // private copy at its source initializer on each side; never borrow native
     // objects or supply storage for source writes or pointer representations.
     if(auto *global=dyn_cast<GlobalVariable>(value)) {
+      if(auto *copy=globals.lookup(global))return copy;
       bool read=false,closed=true;
       auto refersToGlobal=[&](Value *value) {
         SmallVector<Value *,8> pending{value};SmallPtrSet<Value *,8> seen;
@@ -71,7 +87,7 @@ public:
         }
         return false;
       };
-      for(Instruction &instruction:instructions(original))
+      for(Function *body:bodies)for(Instruction &instruction:instructions(body))
         for(Value *operand:instruction.operands())if(refersToGlobal(operand)) {
           if(!scalarStorage(global->getValueType())) {closed=false;read=true;continue;}
           auto *load=dyn_cast<LoadInst>(&instruction);
@@ -93,11 +109,12 @@ public:
           closed &= scalarLoad || scalarCopy;
           read=true;
         }
-      if(read && closed && global->hasInitializer() &&
+      if((global->isConstant() || (read && closed)) && global->hasInitializer() &&
           !global->getAddressSpace() && !global->isThreadLocal() &&
           scalarStorage(global->getValueType()) && scalarInitializer(global->getInitializer())) {
         auto *copy=new GlobalVariable(module,global->getValueType(),global->isConstant(),
             GlobalValue::InternalLinkage,global->getInitializer(),global->getName());
+        globals[global]=copy;
         copy->copyAttributesFrom(global);copy->setLinkage(GlobalValue::InternalLinkage);
         copy->setVisibility(GlobalValue::DefaultVisibility);
         copy->setComdat(nullptr);copy->setSection("");
@@ -185,6 +202,17 @@ static std::optional<WriterView> writerView(Argument &argument) {
         }
         continue;
       }
+      if(auto *call=dyn_cast<CallBase>(user)) {
+        auto *callee=call->getCalledFunction();
+        if(!callee || callee->isDeclaration() || callee->isVarArg() || call->hasOperandBundles())return std::nullopt;
+        bool forwarded=false;
+        for(unsigned index=0;index<call->arg_size();++index)if(call->getArgOperand(index)==value) {
+          if(index>=callee->arg_size() || !callee->getArg(index)->getType()->isPointerTy())return std::nullopt;
+          pending.push_back({callee->getArg(index),offset});forwarded=true;
+        }
+        if(!forwarded)return std::nullopt;
+        continue;
+      }
       Value *address=nullptr;IntegerType *integer=nullptr;bool write=false;
       if(auto *load=dyn_cast<LoadInst>(user)) {
         if(load->isAtomic())return std::nullopt;
@@ -238,10 +266,16 @@ int main(int argc,char **argv) {
   if(!writes || !outputs || (!window && outputs>5) || ObservationStart>=outputs) {
     errs()<<"writer test requires a write and a valid scalar observation window\n";return 2;
   }
-  for(Instruction &i:instructions(original))if(auto *call=dyn_cast<CallBase>(&i))
-    if(!(InstructionEffects && call->isInlineAsm()) &&
-        (!call->getCalledFunction() || !call->getCalledFunction()->isIntrinsic())) {
-      errs()<<"writer diagnostic requires a real leaf: "<<i<<'\n';return 2;
+  SmallVector<Function *,8> closure{original};SmallPtrSet<Function *,16> seenFunctions{original};
+  for(unsigned index=0;index<closure.size();++index)
+    for(Instruction &i:instructions(closure[index]))if(auto *call=dyn_cast<CallBase>(&i)) {
+      if(InstructionEffects && call->isInlineAsm())continue;
+      auto *callee=call->getCalledFunction();
+      if(callee && callee->isIntrinsic())continue;
+      if(!callee || callee->isDeclaration() || callee->isVarArg() || call->hasOperandBundles()) {
+        errs()<<"writer diagnostic requires available direct callees: "<<i<<'\n';return 2;
+      }
+      if(seenFunctions.insert(callee).second)closure.push_back(callee);
     }
   if(auto *units=source->getNamedMetadata("llvm.dbg.cu"))
     for(MDNode *node:units->operands())if(auto *cu=dyn_cast<DICompileUnit>(node)) {
@@ -252,11 +286,8 @@ int main(int argc,char **argv) {
   unit->setDataLayout(source->getDataLayout());unit->setTargetTriple(source->getTargetTriple());
   if(auto *flags=source->getModuleFlagsMetadata())
     for(MDNode *node:flags->operands())unit->getOrInsertNamedMetadata("llvm.module.flags")->addOperand(node);
-  WriterReferences references(*unit,*original);ValueToValueMapTy mapping;
-  auto *root=cast<Function>(references.materialize(original));mapping[original]=root;
-  auto dest=root->arg_begin();for(Argument &arg:original->args())mapping[&arg]=&*dest++;
-  SmallVector<ReturnInst *,8> returns;
-  CloneFunctionInto(root,original,mapping,CloneFunctionChangeType::DifferentModule,returns,"",nullptr,nullptr,&references);
+  WriterReferences references(*unit,*original,closure);
+  auto *root=cast<Function>(references.materialize(original));
   if(references.hasStorage)return 2; // No borrowed mutable kernel state.
   root->setLinkage(GlobalValue::ExternalLinkage);root->removeFnAttr(Attribute::AlwaysInline);
   root->addFnAttr(Attribute::NoInline);

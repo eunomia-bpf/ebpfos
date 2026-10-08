@@ -161,6 +161,37 @@ inline llvm::DICompositeType *writableSourceRecordType(llvm::Argument &argument,
       !record->getAnnotations().empty() || !record->getSizeInBits() || record->getSizeInBits()%8)return nullptr;
   return record;
 }
+// Exact mutable source subobjects retain their declared layout and extent.
+// No cast to a different layout, union alternative, pointer indirection or
+// access into padding may establish a forwarded writer view.
+inline bool mutableRecordSubobject(llvm::DIType *type,uint64_t offset,
+                                   llvm::DICompositeType *wanted) {
+  using namespace llvm;
+  type=mutableStorageType(type);
+  auto *record=dyn_cast_or_null<DICompositeType>(type);
+  if(!record || record->isForwardDecl() || !record->getAnnotations().empty() ||
+      !record->getSizeInBits() || record->getSizeInBits()%8 ||
+      offset>=record->getSizeInBits()/8 ||
+      wanted->getSizeInBits()/8>record->getSizeInBits()/8-offset)return false;
+  if(!offset && record==wanted)return true;
+  if(record->getTag()==dwarf::DW_TAG_array_type) {
+    auto *element=mutableStorageType(record->getBaseType());
+    uint64_t bits=element ? element->getSizeInBits() : 0;
+    return bits && !(bits%8) && mutableRecordSubobject(element,offset%(bits/8),wanted);
+  }
+  if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember() ||
+        member->isBitField() || !member->getAnnotations().empty() ||
+        member->getOffsetInBits()%8 || !member->getSizeInBits() || member->getSizeInBits()%8)continue;
+    uint64_t start=member->getOffsetInBits()/8,size=member->getSizeInBits()/8;
+    if(offset>=start && offset-start<size &&
+        wanted->getSizeInBits()/8<=size-(offset-start) &&
+        mutableRecordSubobject(member->getBaseType(),offset-start,wanted))return true;
+  }
+  return false;
+}
 inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *source) {
   using namespace llvm;
   auto *record=writableSourceRecordType(argument,source);if(!record)return false;
@@ -185,11 +216,12 @@ inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *
             callee->isDeclaration() || callee->isInterposable() || callee->isVarArg())return nullptr;
         unsigned index=call.getArgOperandNo(&use);if(index>=callee->arg_size())return nullptr;
         auto *formal=callee->getArg(index);
-        // Exact source record identity and zero offset retain the same fields,
-        // qualifiers and extent. Analyze every callee use in the same graph;
+        // Exact declared subobjects retain their source fields, qualifiers and
+        // extent. Analyze every callee use against the original caller object;
         // NULL guards, unknown calls, escapes and pointer fields still fail.
         auto *source=scalarArgumentSource(*formal);
-        if(!offset && writableSourceRecordType(*formal,source)==record)return formal;
+        if(auto *child=writableSourceRecordType(*formal,source); child &&
+            mutableRecordSubobject(record,uint64_t(offset),child))return formal;
         // A scalar member remains part of the caller's complete record. The
         // real callee must independently have a closed one-scalar writer
         // graph; its exact extent must fit mutable scalar storage here. Do
