@@ -1,68 +1,61 @@
 # BusyBox kernel: whole-image measurement
 
-**Current headline: WK individual admission pending; closure-complete pending.**
-WK's compiler stage covers all 20,965 source functions. Saved KVM output yields
-4,096/13,627 prepared outcomes; 9,531 remain pending. Collection stopped on
-`KeyError: '4672.libbpf'`; the full batch remains unfinished.
-All-eBPF kernel boot/BusyBox remains untested.
-Baseline limitation: isolated mutable globals could be folded during O2.
-Source-equivalent admission is not established for this compiler output.
+**WK stock-admitted 391/20,965 (1.87%);
+closure-complete 294/20,965 (1.40%)
+over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
+Baseline limitation: isolated mutable globals could be folded during O2. Counts describe this compiler output; source-equivalent admission is not established.
 
-| Metric | Current result | Denominator / evidence |
-| --- | --- | --- |
-| Source IR functions emitted | 13,623/20,965 (64.98%) | Complete compiler stage; 7,342 codegen failures |
-| Auxiliary bodies emitted | 40/42 | Separate from the source denominator |
-| Common core measured / emitted | 1,819 / 728 | Of 1,821 image functions; 1,091 compiler failures, two unmeasured |
-| Stock-admitted | Pending WK full batch | [WK running baseline](../wk-whole-kernel/STATUS.md) |
-| Closure-complete | Pending join of that batch | Every reachable body admitted; no external native implementation or open target set |
-| All-eBPF boot and BusyBox | Untested | Requires the whole kernel and compiled runtime |
 
-Canonical: Linux`2d3e88d9f`, LLVM18.1.3,
-`/workspaces/canonical/20261006-2d3e88d9f/` ([inputs](canonical.json)).
-The image denominator is 21,462 ELF functions, including 497 without
-original IR bodies. Separate this from the IR share; use saved
-membership rather than recounting the changed persistent ELF.
+| Metric | Current full batch |
+| --- | ---: |
+| Original IR functions measured / compiled | 20,965 / 13,623 |
+| Stock-admitted / closure-complete | 391 / 294 |
+| Auxiliary measured / compiled / admitted | 42 / 40 / 2 |
+| Common-core measured / compiled / admitted / closure-complete (of 2118) | 2116 / 973 / 13 / 7 |
 
-## Core first
+Canonical: `Ubuntu LLVM version 18.1.3`, Linux `2d3e88d9f`,
+stock KVM verifier with unchanged limits. IR/BTF/image remain at
+`/workspaces/canonical/20261006-2d3e88d9f/`; [WK report](../wk-whole-kernel/STATUS.md).
+The saved configured-image denominator is 21,462 ELF functions (497 lack original
+IR bodies). Its measured closure-complete share, including auxiliary image bodies,
+is 296/21,462 (1.38%);
+20,979 image names measured. Other bodies remain unmeasured.
+The changed persistent ELF is not recounted.
 
-[CORE.md](CORE.md): the known common dependency closure contains1,821 image
-functions plus104 binding/helper nodes, reached by13,672/21,462 roots (63.70%).
-Locking/scheduling/printk/allocation share a1,275-node cycle. Raw ranked lists:
-`results/m2-core-20261007.tar.gz`. These are dependency priorities, not measured
-rejections or predicted admission gains.
+## Main failure stages
 
-## WK results join
+| Failure stage | Functions | Leading class |
+| --- | ---: | --- |
+| libbpf_failure | 9,372 | unresolved_symbol: 8,107 |
+| codegen | 7,342 | —: 7,342 |
+| verifier_failure | 2,013 | btf_prototype: 924 |
+| not_global | 1,811 | global_linkage: 1,811 |
+| link_failure | 36 | linked_codegen: 24 |
 
-`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-<UTC> --out results/m2-wk-join-20261007 --publish`
-recomputes closure conjunction from source and auxiliary verdicts; only source
-bodies enter the IR denominator. Missing/unadmitted helpers and open edges
-block callers. It refuses diagnostic/incomplete headlines and a different
-image. Twenty report controls pass; named global-root verification
-is required. Historical fixtures are excluded.
-Keep dependency/link barriers separate
-from actual stock-verifier rejections.
+Stock loads need compiled callee bodies. Link/libbpf failures are separate from
+stock rejections; class names are diagnostic clusters, not idiom proofs.
+Admission requires successful named global-root prototype verification.
+No load-test entry is executed; source execution equivalence remains untested.
 
-**Compiler-stage join:** `results/wk-20261007T223250Z/rows/*.json.gz` contains
-one compiler outcome per original source function. Source/auxiliary outcomes
-stay separate. Raw: `results/m2-wk-compiler-join-20261007.tar.gz`.
-`--recover-saved` reads current and interrupted guest frames, validates whole
-gzip checksums and requires duplicate outcomes to agree. Pending candidates
-prevent publication. Raw recovery/readback:
-`results/m2-wk-collection-checks-20261008.tar.gz`; current joined snapshot:
-`results/m2-wk-join-20261008.tar.gz`.
-Shared-state reporting check: `results/m2-wk-state-join-20261008.tar.gz`.
+## Core and closure join
+
+[CORE.md](CORE.md) ranks the current WK graph. Its 2,118 image functions
+form the common dependency priority set; reach does not predict admission gains.
+Closure coverage conjoins current verdicts over every reachable batch member;
+auxiliary verdicts count in dependencies, never in the source denominator;
+external or unresolved indirect edges and unmeasured helpers block callers,
+including cycles. WK/M2 closure count agreement: True.
+Recorded target alternatives remain; historical fixtures add no coverage.
+Unmeasured graph nodes: 0.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| M2 source/auxiliary/serial/state reporting; no compiler change | 0 | Twenty report controls and saved KVM readback; no new execution claimed |
-| WK compiler batch | Full-rerun admission delta pending | Collection interrupted; no differential execution claimed |
+| M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
+| Compiler-rule delta | Not established: needs two comparable full batches. | Owner's representative native/BPF KVM test required |
 
-## History and deferred work
-
-Private-context results (101/21,462) and
-[running/D_L](../../docs/history/m2-busybox-native-route-measurements.md) stay in
-[history](../../docs/history/m2-closure-measurement-rounds.md).
-[IDIOMS.md](IDIOMS.md) stays frozen.
-[Switching](../../docs/idioms/component-switching.md) remains obligations only;
-P10/VIEWS/model extensions are deferred under the
+Raw WK rows/graph/KVM logs:`results/wk-20261007T223250Z`; M2 join:`results/m2-wk-full-join-20261008.tar.gz`.
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261007T223250Z --out results/m2-wk-full-join-20261008 --publish`.
+[Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
+are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
+remains obligations only; P10/VIEWS/model extensions are deferred under the
 [current phase](../../docs/implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).

@@ -11,6 +11,7 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+CORE_ARCHIVE = ROOT/'results/m2-core-wk-20261008.tar.gz'
 
 
 def admitted_functions(rows):
@@ -118,8 +119,14 @@ def status(result, run):
     if not result['full_batch']: raise ValueError('diagnostic/incomplete batch cannot replace whole-image headline')
     n = result['denominator']; c = result['core']; a = result['auxiliary']; image = result['configured_image']
     raw = str(run.relative_to(ROOT)) if run.is_relative_to(ROOT) else str(run)
-    stages = '\n'.join(f'| {r["stage"]} / {r["class"] or "—"} | {r["functions"]} |'
-                       for r in result['failures'][:5])
+    grouped = defaultdict(Counter)
+    for failure in result['failures']:
+        grouped[failure['stage']][failure['class']] += failure['functions']
+    stage_rows = []
+    for stage, classes in sorted(grouped.items(), key=lambda pair: -sum(pair[1].values())):
+        leading, count = classes.most_common(1)[0]
+        stage_rows.append(f'| {stage} | {sum(classes.values()):,} | {leading or "—"}: {count:,} |')
+    stages = '\n'.join(stage_rows)
     delta = ('WK-reported net admission change: '+str(result['wk_delta']['admitted'])
              if result.get('wk_delta') and 'admitted' in result['wk_delta'] else
              'Not established: needs two comparable full batches.')
@@ -137,54 +144,52 @@ def status(result, run):
                         'Counts describe this compiler output; source-equivalent admission is not established.\n')
     return f'''# BusyBox kernel: whole-image measurement
 
-**WK stock-admitted {result['admitted']}/{n} ({100*result['admitted']/n:.2f}%);
-closure-complete {result['closure_complete']}/{n} ({100*result['closure_complete']/n:.2f}%)
+**WK stock-admitted {result['admitted']:,}/{n:,} ({100*result['admitted']/n:.2f}%);
+closure-complete {result['closure_complete']:,}/{n:,} ({100*result['closure_complete']/n:.2f}%)
 over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 {state_limitation}
 
 | Metric | Current full batch |
 | --- | ---: |
-| Original IR functions measured / compiled | {result['measured']} / {result['compiled']} |
+| Original IR functions measured / compiled | {result['measured']:,} / {result['compiled']:,} |
 | Stock-admitted / closure-complete | {result['admitted']} / {result['closure_complete']} |
 | Auxiliary measured / compiled / admitted | {a['measured']} / {a['compiled']} / {a['admitted']} |
 | Common-core measured / compiled / admitted / closure-complete (of {c['total']}) | {c['measured']} / {c['compiled']} / {c['admitted']} / {c['closure_complete']} |
 
-Canonical IR/saved BTF; WK compiler:`{result.get('llvm_identity', 'see raw identity')}`;
-Linux`2d3e88d9f` stock KVM input image,
-unchanged verifier limits; inputs stay at`/workspaces/canonical/20261006-2d3e88d9f/`.
-[WK report](../wk-whole-kernel/STATUS.md). The IR denominator is{n}; the saved
-configured image has21,462 ELF functions (497 lack original IR bodies).
-The confirmed configured-image share, including measured auxiliary image bodies, is
-{image['closure_complete']}/{image['total']} ({100*image['closure_complete']/image['total']:.2f}%);
-{image['measured']} image names measured. Bodies outside this batch remain unmeasured. The changed persistent
-`vmlinux` is not recounted.
+Canonical: `{result.get('llvm_identity', 'see raw identity')}`, Linux `2d3e88d9f`,
+stock KVM verifier with unchanged limits. IR/BTF/image remain at
+`/workspaces/canonical/20261006-2d3e88d9f/`; [WK report](../wk-whole-kernel/STATUS.md).
+The saved configured-image denominator is 21,462 ELF functions (497 lack original
+IR bodies). Its measured closure-complete share, including auxiliary image bodies,
+is {image['closure_complete']:,}/{image['total']:,} ({100*image['closure_complete']/image['total']:.2f}%);
+{image['measured']:,} image names measured. Other bodies remain unmeasured.
+The changed persistent ELF is not recounted.
 
 ## Main failure stages
 
-| Stage / class | Functions |
-| --- | ---: |
+| Failure stage | Functions | Leading class |
+| --- | ---: | --- |
 {stages}
 
-Counts come from this batch's function rows. Compiler failures, dependency/link
-barriers and actual stock-verifier rejections remain separate. Stock loads need
-callee bodies; this is not prototype-only admission for open callers. Individual
-admission requires successful named global-root prototype verification;
-source execution equivalence remains untested.
+Stock loads need compiled callee bodies. Link/libbpf failures are separate from
+stock rejections; class names are diagnostic clusters, not idiom proofs.
+Admission requires successful named global-root prototype verification.
+No load-test entry is executed; source execution equivalence remains untested.
 
 ## Core and closure join
 
-[CORE.md](CORE.md):1,821 image functions plus104 binding/helper nodes form the
-known common dependency closure, reached by63.70% of recorded image roots.
+[CORE.md](CORE.md) ranks the current WK graph. Its {c['total']:,} image functions
+form the common dependency priority set; reach does not predict admission gains.
 Closure coverage conjoins current verdicts over every reachable batch member;
 auxiliary verdicts count in dependencies, never in the source denominator;
 external or unresolved indirect edges and unmeasured helpers block callers,
 including cycles. WK/M2 closure count agreement: {agreement}.
-The graph records source binding alternatives; no target is removed using
-historical fixtures. Current unmeasured graph nodes:{result['unmeasured_graph_nodes']}.
+Recorded target alternatives remain; historical fixtures add no coverage.
+Unmeasured graph nodes: {result['unmeasured_graph_nodes']}.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| M2 results join; no compiler change | 0 | Report arithmetic only; no execution claimed |
+| M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
 | Compiler-rule delta | {delta} | Owner's representative native/BPF KVM test required |
 
 {recovery}Raw WK rows/graph/KVM logs:`{raw}`; M2 join:`{result.get('join_archive', 'results/m2-wk-join-20261007.tar.gz')}`.
@@ -213,11 +218,12 @@ def main():
     # the frozen core or its configured-function denominator.
     if identity['input']['linked-ir.bc'] != canonical['ir_sha256']:
         raise ValueError('WK source IR differs from the recorded core image')
-    archive = ROOT/'results/m2-core-20261007.tar.gz'
+    archive = CORE_ARCHIVE
     result = measure(rows, inventory, summary, image_names(archive), auxiliary,
                      image_names(archive, 'ranked-functions.tsv'))
     result['llvm_identity'] = next(line.strip() for line in identity['llvm'].splitlines() if line.strip())
     result['wk_run'] = str(run)
+    result['core_archive'] = str(archive.relative_to(ROOT))
     result['join_archive'] = str(args.out.with_suffix('.tar.gz'))
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out/'joined-summary.json').write_text(json.dumps(result, indent=2)+'\n')
