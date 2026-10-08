@@ -16,6 +16,20 @@ def node(name, callees='', indirect=0):
 
 
 class JoinTests(unittest.TestCase):
+    def test_pending_stock_collection_cannot_be_published(self):
+        result=measure([row('leaf')],[node('leaf')],
+                       dict(denominator=1,measured=1,diagnostic=False,closure_complete=None,collection_complete=False),set())
+        self.assertFalse(result['full_batch'])
+        self.assertIsNone(result['wk_closure_count_agrees'])
+        with self.assertRaises(ValueError):status(result,Path('/pending'))
+
+    def test_recovered_table_does_not_invent_wk_agreement(self):
+        result=measure([row('leaf')],[node('leaf')],
+                       dict(denominator=1,measured=1,diagnostic=False,closure_complete=None,collection_complete=True),set())
+        self.assertTrue(result['full_batch'])
+        self.assertEqual(result['closure_complete'],1)
+        self.assertIsNone(result['wk_closure_count_agrees'])
+
     def test_program_load_without_named_root_verification_is_not_admission(self):
         hidden=row('hidden',False)
         hidden.update(rc=0,global_functions=2,verification='not_global')

@@ -1,8 +1,9 @@
 # BusyBox kernel: whole-image measurement
 
 **Current headline: WK individual admission pending; closure-complete pending.**
-WK's compiler stage covers all 20,965 source functions; stock-load preparation
-is ongoing. The full compilation/admission batch remains unfinished.
+WK's compiler stage covers all 20,965 source functions. KVM stock loads are
+running; output collection requires recovery of interleaved shutdown messages.
+The full compilation/admission batch remains unfinished.
 All-eBPF kernel boot/BusyBox remains untested.
 
 | Metric | Current result | Denominator / evidence |
@@ -16,11 +17,9 @@ All-eBPF kernel boot/BusyBox remains untested.
 
 Canonical: Linux`2d3e88d9f`, LLVM18.1.3,
 `/workspaces/canonical/20261006-2d3e88d9f/` ([inputs](canonical.json)).
-The recorded image has21,462 ELF function names, including497 without original
-IR bodies. Report the WK IR share and configured-image share separately;
-missing assembly bodies are not completed work. Persistent`vmlinux` differs
-from its published hash; retain the recorded denominator and matching saved
-IR/BTF/image/config rather than silently recensus that changed ELF.
+The saved image denominator is 21,462 ELF functions, including 497 without
+original IR bodies. Keep this separate from the IR share; use the saved
+membership rather than recounting the changed persistent ELF.
 
 ## Core first
 
@@ -36,8 +35,8 @@ rejections or predicted admission gains.
 recomputes closure conjunction from source and auxiliary verdicts; only source
 bodies enter the IR denominator. Missing/unadmitted helpers and open edges
 block callers. It refuses diagnostic/incomplete headlines and a different
-source image. Twelve report controls pass, including WK's observed hidden-root
-hazard: only named global-root verification counts as admission. Historical fixtures are excluded.
+source image. Eighteen report controls pass; named global-root verification
+is required. Historical fixtures are excluded.
 Keep dependency/link barriers separate
 from actual stock-verifier rejections.
 
@@ -46,13 +45,14 @@ one compiler outcome for each original source function. The snapshot separates
 source and auxiliary compiler outcomes using saved names.
 Admission and closure-complete are unknown until KVM loading
 finishes. Raw: `results/m2-wk-compiler-join-20261007.tar.gz`.
-The earlier failed runner diagnostic is retained in
-`results/m2-wk-join-checks-20261007.tar.gz`.
+`--recover-saved` recovers completed guest frames with whole-gzip checksum
+validation. Pending candidates prevent publication. Raw recovery/readback:
+`results/m2-wk-collection-checks-20261008.tar.gz`.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| M2 source/auxiliary verdict join; no compiler change | 0 | Twelve accounting controls and WK saved hidden-root verdicts; raw `results/m2-wk-root-join-20261007.tar.gz`; no execution claimed |
-| WK compiler batch | Full-rerun admission delta pending | Stock-load preparation ongoing; no differential execution claimed |
+| M2 source/auxiliary/serial recovery; no compiler change | 0 | Eighteen report controls and saved KVM readback; no new execution claimed |
+| WK compiler batch | Full-rerun admission delta pending | Candidate KVM batches running; collection incomplete; no differential execution claimed |
 
 ## History and deferred work
 

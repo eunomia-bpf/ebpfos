@@ -52,7 +52,7 @@ def measure(rows, inventory, summary, core_names, auxiliary=(), image_names=None
     if len(graph) != len(inventory): raise ValueError('duplicate graph function')
     if not set(all_names) <= set(graph): raise ValueError('result function absent from batch graph')
     full = (not summary['diagnostic'] and len(rows) == summary['denominator']
-            and summary['measured'] == len(rows))
+            and summary['measured'] == len(rows) and summary.get('collection_complete', True))
     compiled = {r['function'] for r in all_rows if r['compiled']}
     admitted = admitted_functions(all_rows)
     if not admitted <= compiled: raise ValueError('admitted function has no compiled body')
@@ -66,7 +66,9 @@ def measure(rows, inventory, summary, core_names, auxiliary=(), image_names=None
             'compiled': len(compiled & set(names)), 'admitted': len(admitted & set(names)),
             'closure_complete': len(complete),
             'wk_reported_closure_complete': summary['closure_complete'],
-            'wk_closure_count_agrees': summary['closure_complete'] == len(complete),
+            'wk_closure_count_agrees': (summary['closure_complete'] == len(complete)
+                                       if summary['closure_complete'] is not None else None),
+            'recovered_collection': summary.get('recovered_collection'),
             'complete_functions': sorted(complete),
             'auxiliary': {'measured': len(auxiliary),
                           'compiled': sum(r['compiled'] for r in auxiliary),
@@ -120,6 +122,15 @@ def status(result, run):
     delta = ('WK-reported net admission change: '+str(result['wk_delta']['admitted'])
              if result.get('wk_delta') and 'admitted' in result['wk_delta'] else
              'Not established: needs two comparable full batches.')
+    agreement = result['wk_closure_count_agrees']
+    agreement = 'WK summary not yet published' if agreement is None else str(agreement)
+    collection = result.get('recovered_collection')
+    recovery = (f"Recovered {collection['collected']}/{collection['candidates']} prepared stock outcomes; "
+                f"{len(collection['repairs'])} serial frames repaired, "
+                f"{len(collection['diagnostic_gaps'])} outcomes with recorded diagnostic gaps. "
+                if collection else '')
+    recovery_option = ' --recover-saved' if collection else ''
+    output = result.get('join_archive', 'results/m2-wk-join-20261007.tar.gz').removesuffix('.tar.gz')
     return f'''# BusyBox kernel: whole-image measurement
 
 **WK stock-admitted {result['admitted']}/{n} ({100*result['admitted']/n:.2f}%);
@@ -162,7 +173,7 @@ known common dependency closure, reached by63.70% of recorded image roots.
 Closure coverage conjoins current verdicts over every reachable batch member;
 auxiliary verdicts count in dependencies, never in the source denominator;
 external or unresolved indirect edges and unmeasured helpers block callers,
-including cycles. WK/M2 closure count agreement:{result['wk_closure_count_agrees']}.
+including cycles. WK/M2 closure count agreement: {agreement}.
 The graph records source binding alternatives; no target is removed using
 historical fixtures. Current unmeasured graph nodes:{result['unmeasured_graph_nodes']}.
 
@@ -171,8 +182,8 @@ historical fixtures. Current unmeasured graph nodes:{result['unmeasured_graph_no
 | M2 results join; no compiler change | 0 | Report arithmetic only; no execution claimed |
 | Compiler-rule delta | {delta} | Owner's representative native/BPF KVM test required |
 
-Raw WK rows/graph/KVM logs:`{raw}`; M2 join:`results/m2-wk-join-20261007.tar.gz`.
-Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run {raw} --out results/m2-wk-join-20261007 --publish`.
+{recovery}Raw WK rows/graph/KVM logs:`{raw}`; M2 join:`{result.get('join_archive', 'results/m2-wk-join-20261007.tar.gz')}`.
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run {raw} --out {output}{recovery_option} --publish`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
@@ -184,8 +195,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--run', type=Path, required=True); p.add_argument('--out', type=Path, required=True)
     p.add_argument('--publish', action='store_true')
+    p.add_argument('--recover-saved', action='store_true', help='recover completed guest frames after WK collection errors')
     args = p.parse_args(); run = args.run.resolve()
-    rows, inventory, summary, auxiliary = read_run(run)
+    if args.recover_saved:
+        from wk_collection import recover_run
+        rows, inventory, summary, auxiliary = recover_run(run)
+    else:
+        rows, inventory, summary, auxiliary = read_run(run)
     identity = json_gz(run/'identity.json.gz')
     canonical = json.loads((HERE/'canonical.json').read_text())
     # The persistent ELF already drifted; never join another source image to
@@ -197,8 +213,13 @@ def main():
                      image_names(archive, 'ranked-functions.tsv'))
     result['llvm_identity'] = next(line.strip() for line in identity['llvm'].splitlines() if line.strip())
     result['wk_run'] = str(run)
+    result['join_archive'] = str(args.out.with_suffix('.tar.gz'))
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out/'joined-summary.json').write_text(json.dumps(result, indent=2)+'\n')
+    if args.recover_saved:
+        for filename, records in [('recovered-per-function.jsonl.gz', rows), ('recovered-auxiliary.jsonl.gz', auxiliary)]:
+            with gzip.open(args.out/filename, 'wt') as stream:
+                for row in records: stream.write(json.dumps(row, sort_keys=True)+'\n')
     if args.publish:
         (HERE/'STATUS.md').write_text(status(result, run))
     print(json.dumps({k:v for k,v in result.items() if k not in ['complete_functions','core','failures']}))
