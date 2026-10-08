@@ -357,7 +357,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         for row in sorted(rows, key=lambda r:r['id']): stream.write(json.dumps(row, sort_keys=True)+'\n')
     header = '# Whole-image batch\n\n'
     if limit: header += f'**Diagnostic prefix only: {len(rows)} functions; full image unmeasured.**\n\n'
-    header += (f'Compiled **{summary["compiled"]}/20,965**; own-body admitted **{summary["admitted"]}/20,965**; '
+    header += (f'Last completed run: compiled **{summary["compiled"]}/20,965**; own-body admitted **{summary["admitted"]}/20,965**; '
         f'closure-complete **{summary["closure_complete"]}/20,965**. '
         'All-eBPF boot/BusyBox untested.\n\n')
     if 'delta' in summary:

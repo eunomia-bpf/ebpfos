@@ -1,6 +1,6 @@
 # Whole-image batch
 
-Compiled **13268/20,965**; own-body admitted **1475/20,965**; closure-complete **1417/20,965**. All-eBPF boot/BusyBox untested.
+Last completed run: compiled **13268/20,965**; own-body admitted **1475/20,965**; closure-complete **1417/20,965**. All-eBPF boot/BusyBox untested.
 
 Delta from previous full run on the same IR/BTF/guest image: compiled +311, admitted +31, closure_complete +23.
 
@@ -39,4 +39,4 @@ U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
-Active canonical rerun `wk-20261008T055751Z`: assembly preparation passed; compiling all 20,965 original bodies and 318 auxiliaries. Uses stock log level 2 and ordinary BPF sections. New admission/closure delta pending; alternate guest images use separate delta baselines.
+Active canonical rerun `wk-20261008T055751Z`: all bodies attempted; **13,736/20,965 originals compiled (+468)** and **202/318 auxiliaries compiled**. Preparing loads with real bodies; own-body/closure delta pending stock KVM (log level 2, ordinary BPF sections). New compiler changes are queued for the next rerun.
