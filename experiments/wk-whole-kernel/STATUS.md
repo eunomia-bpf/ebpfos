@@ -34,3 +34,7 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261008T091942Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two full raw directories remain.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
+
+Independent saved-log audit: 14,513 distinct KVM loads in 114 archives; named admissions and 1,492 first-body failures match the tables. Closure reproduced in three graph passes; cause and blocking-callee rankings match. 154 failed whole loads retained successful global checks. Evidence: `whole-run-audit.json.gz` alongside the table.
+
+Canonical `b068d04e3e74` rerun `wk-20261008T093152Z` remains active: **13,756/20,965 compiled (+20; 29 gained, 9 lost)** versus its last full **13,736 / 1,759 / 1,648**. Load preparation continues; own-body and closure deltas pending. New compiler changes are queued for the next automatic snapshot. No delta crosses verifier images.
