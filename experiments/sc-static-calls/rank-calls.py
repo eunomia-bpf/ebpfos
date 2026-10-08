@@ -21,8 +21,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--wk-run', type=Path)
+    parser.add_argument('--bindings-archive', type=Path,
+                        help='C++ lowering report containing key-to-entry identities')
     parser.add_argument('--core-archive', type=Path, default=Path('results/m2-core-20261007.tar.gz'))
     args = parser.parse_args()
+    if args.wk_run and not args.bindings_archive:
+        parser.error('--wk-run requires --bindings-archive')
     args.out.mkdir(parents=True, exist_ok=True)
     if not (args.out/'indirect-sites.json').exists():
         discovery = member('results/sc-indirect-20261007.tar.gz',
@@ -69,6 +73,13 @@ def main():
     # census, IR copies, or independent closure measurement implementation.
     indirect = json.loads((args.out/'indirect-sites.json').read_text())
     static = json.loads((args.out/'static-sites.json').read_text())
+    lowered = {}
+    if args.bindings_archive:
+        with tarfile.open(args.bindings_archive) as stream:
+            reports = [r for r in stream.getnames()
+                       if r.endswith('/static-bindings.json')]
+            assert len(reports) == 1, reports
+            lowered = {r['key']: r for r in json.load(stream.extractfile(reports[0]))['bindings']}
     fields = {(r['record'], r['member']): r for r in indirect['fields']}
     groups = {}
 
@@ -106,12 +117,28 @@ def main():
             add('indirect-value', identity, identity, call,
                 [t['function'] for t in call['targets']], call['unknown'], call['closed'])
     for binding in static['bindings']:
+        if args.wk_run:
+            entry = lowered[binding['key']]
+            if entry['complete']:
+                continue
+            # Static calls are direct edges to bound declarations. An owner's
+            # indirect count says nothing about whether that binding is open.
+            owners = {name for name, record in graph.items()
+                      if entry['entry'] in record['callees']}
+        else:
+            owners = {site['function'] for site in binding['call_sites']}
         for site in binding['call_sites']:
-            if args.wk_run and not graph.get(site['function'], {}).get('indirect_sites', 0):
+            if site['function'] not in owners:
                 continue
             add('static', binding['key'], binding['key'], site,
                 [t['function'] for t in binding['known_targets']], binding['unknown'],
                 not binding['unknown'])
+        # Include generated owners present only in WK's prepared graph. The
+        # graph records distinct edges, so it supplies no instruction count.
+        recorded = {site['function'] for site in binding['call_sites']}
+        for owner in owners-recorded:
+            add('static', binding['key'], binding['key'], {'function': owner},
+                entry['targets'], binding['unknown'], False)
 
     rows = []
     for row in groups.values():
@@ -123,12 +150,14 @@ def main():
         row['image_roots'] = bits.bit_count()
         row['core_callers'] = len(set(functions) & core_roots)
         row['caller_functions'] = functions
-        row['site_count'] = len(row.pop('sites'))
+        row['site_count'] = None if args.wk_run and row['kind'] == 'static' else len(row['sites'])
+        row.pop('sites')
+        row['caller_count'] = len(functions)
         row['target_count'] = len(row['targets'])
         row['targets'] = sorted(row['targets'])
         row['unknown'] = sorted(row['unknown'])
         rows.append(row)
-    rows.sort(key=lambda r: (-r['core_roots'], -r['image_roots'], -r['site_count'],
+    rows.sort(key=lambda r: (-r['core_roots'], -r['image_roots'], -(r['site_count'] or 0),
                              r['kind'], r['binding']))
 
     # Check membership independently on real roots, including shared cycles.
@@ -144,7 +173,7 @@ def main():
             assert expected == actual, (root, row['binding'])
             checked += 1
     (args.out/'ranked-bindings.json').write_text(json.dumps(rows, indent=2)+'\n')
-    columns = ['kind', 'binding', 'core_roots', 'image_roots', 'core_callers',
+    columns = ['kind', 'binding', 'core_roots', 'image_roots', 'core_callers', 'caller_count',
                'site_count', 'target_count', 'closed', 'unknown', 'caller_functions']
     with (args.out/'ranked-bindings.tsv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=columns, delimiter='\t', lineterminator='\n')
@@ -159,10 +188,13 @@ def main():
                'core_archive':str(core_archive),
                'indirect_archive': 'results/sc-indirect-20261007.tar.gz',
                'static_archive': 'results/sc-registration-effects-20261007.tar.gz',
+               'bindings_archive': str(args.bindings_archive) if args.bindings_archive else None,
                'scope': 'Known paths to recorded unresolved sites, counting each root once; '
                         'not newly admitted functions. Frozen graph matches CORE.md. '
                         'Recorded locations precede recent lowering; owners without open calls '
-                        'are excluded. Mixed open/closed owners may still overcount sites.',
+                        'are excluded. Mixed open/closed indirect owners may still overcount sites. '
+                        'Static owners come from actual edges to open bound entries; '
+                        'their instruction counts are unavailable in the graph.',
                'top': rows[:20]}
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     for row in rows[:20]:
