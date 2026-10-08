@@ -33,8 +33,9 @@ Expected<AssemblyBatchResult> run(Module &module,StringRef catalogPath,StringRef
   return liftAssemblyBatch(module,*rows,*features,image.get(),symbols.empty()?nullptr:&symbols);
 }
 Error writeReport(AssemblyBatchResult &result,StringRef path) {
-  json::Array definitions,callers;json::Object failures;
+  json::Array definitions,auxiliaries,callers;json::Object failures;
   for (auto *function:result.definitions) definitions.push_back(function->getName());
+  for (auto *function:result.auxiliaries) auxiliaries.push_back(function->getName());
   for (auto &name:result.reboundCallers) callers.push_back(name);
   unsigned aliases=0,unavailable=0,existing=0;
   for (auto &value:result.functions) {
@@ -52,6 +53,7 @@ Error writeReport(AssemblyBatchResult &result,StringRef path) {
       {"assembly_aliases",aliases},{"unavailable",unavailable},
       {"existing_ir_bodies",existing},
       {"admission_measured",false},{"definitions",std::move(definitions)},
+      {"auxiliary_definitions",std::move(auxiliaries)},
       {"rebound_callers",std::move(callers)},{"failure_clusters",std::move(failures)},
       {"functions",std::move(result.functions)}}));
   return Error::success();

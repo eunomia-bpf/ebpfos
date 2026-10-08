@@ -48,16 +48,22 @@ try:
                          '--out', args.build/'inventory', '--inventory'], args.out/'inventory.gz')
     if rc: raise RuntimeError(text)
     inventory = list(csv.DictReader((args.build/'inventory/functions-0.tsv').open(), delimiter='\t'))
-    assert {r['function'] for r in inventory} == set(report['definitions'])
+    source_names=set(report['definitions'])
+    auxiliary_names=set(report.get('auxiliary_definitions',[]))
+    assert {r['function'] for r in inventory} == source_names | auxiliary_names
     wk.packed(args.out/'functions.tsv.gz', (args.build/'inventory/functions-0.tsv').read_bytes())
     rows = wk.compile_all(args.build, args.out, args.build/'assembly.bc', inventory, args.jobs, 0)
     indices = wk.assemble_all(args.build, args.out, args.build/'assembly.bc', inventory, rows, args.jobs)
     wk.verify_all(args.build, args.out, indices, rows, args.jobs, 128)
     ordered = [rows[int(r['id'])] for r in inventory]
+    originals=[row for row in ordered if row['function'] in source_names]
+    auxiliaries=[row for row in ordered if row['function'] in auxiliary_names]
     wk.packed(args.out/'per-function.jsonl.gz', ''.join(json.dumps(row)+'\n' for row in ordered).encode())
     summary = dict(scope='all emitted assembly definitions; not a whole-image headline',
-                   lifted=len(ordered), compiled=sum(r['compiled'] for r in ordered),
-                   admitted=sum(r['admitted'] for r in ordered),
+                   lifted=len(originals), compiled=sum(r['compiled'] for r in originals),
+                   admitted=sum(r['admitted'] for r in originals),
+                   auxiliaries=len(auxiliaries),auxiliary_compiled=sum(r['compiled'] for r in auxiliaries),
+                   auxiliary_admitted=sum(r['admitted'] for r in auxiliaries),
                    functions=ordered, wk_build=str(args.wk_build or args.build),
                    tools_rebuilt=args.rebuild, assembly_archive=str(args.archive))
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')

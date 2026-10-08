@@ -12,6 +12,30 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_computational_opcode_helper_is_defined_in_overlay(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                HERE/'fixtures/asm_sha256_state.S','-o',work/'fixture.o'],check=True,capture_output=True)
+            (work/'input.ll').write_text('target triple = "x86_64-pc-linux-gnu"\n'
+                'declare i32 @sha256_state(ptr,ptr,ptr,ptr,i32,i32)\n')
+            (work/'features.tsv').write_text('7 0\n')
+            (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(function='sha256_state',
+                size=1,source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])])))
+            subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv',
+                'none',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+            report=json.loads((work/'report.json').read_text())
+            self.assertEqual(report['lifted'],1,report)
+            self.assertEqual(len(report['auxiliary_definitions']),1,report)
+            # Verify the serialized overlay, not just the in-memory module:
+            # calls must retain the compiled opcode body and private linkage.
+            subprocess.run(['opt-18','-passes=verify','-S',work/'overlay.bc','-o',work/'overlay.ll'],
+                check=True,capture_output=True)
+            ir=(work/'overlay.ll').read_text();helper=report['auxiliary_definitions'][0]
+            self.assertIn('define private void @'+helper+'(ptr',ir)
+            self.assertIn('call void @'+helper+'(ptr',ir)
+            self.assertNotIn('declare void @'+helper,ir)
+
     def test_original_entry_tail_jump_binds_abi_after_alternative_selection(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

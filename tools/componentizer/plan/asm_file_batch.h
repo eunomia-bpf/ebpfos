@@ -15,6 +15,7 @@ namespace asm_lifter {
 struct AssemblyBatchResult {
   json::Array functions;
   SmallVector<Function *,16> definitions;
+  SmallVector<Function *,8> auxiliaries;
   SmallVector<std::string,16> reboundCallers;
 };
 
@@ -504,6 +505,14 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   for (auto &name:reboundOwners) result.reboundCallers.push_back(name);
   if (!result.definitions.empty() && !module.getModuleFlag("Debug Info Version"))
     module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+  SmallPtrSet<Function *,16> seen;
+  SmallVector<Function *,16> pending(result.definitions.begin(),result.definitions.end());
+  for (auto *function:result.definitions) seen.insert(function);
+  for (unsigned i=0;i<pending.size();++i) for (auto &instruction:instructions(*pending[i]))
+    if (auto *call=dyn_cast<CallBase>(&instruction))
+      if (auto *callee=call->getCalledFunction();callee && !callee->isDeclaration() && callee->hasLocalLinkage() && seen.insert(callee).second) {
+        result.auxiliaries.push_back(callee);pending.push_back(callee);
+      }
   return result;
 }
 
@@ -516,14 +525,23 @@ inline std::unique_ptr<Module> assemblyOverlay(Module &source,ArrayRef<Function 
   overlay->addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
   class References : public ValueMaterializer {
     Module &output;
+    SmallPtrSet<Function *,16> selected;
   public:
-    explicit References(Module &module):output(module) {}
+    SmallVector<std::pair<Function *,Function *>,8> localBodies;
+    References(Module &module,ArrayRef<Function *> definitions):output(module) {
+      for (auto *function:definitions) selected.insert(function);
+    }
     Value *materialize(Value *value) override {
       if (auto *function=dyn_cast<Function>(value)) {
         auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
             function->getAddressSpace(),function->getName(),&output);
         copy->copyAttributesFrom(function);copy->setLinkage(GlobalValue::ExternalLinkage);
-        copy->setComdat(nullptr);copy->setSection("");return copy;
+        copy->setComdat(nullptr);copy->setSection("");
+        if (function->hasLocalLinkage() && !function->isDeclaration()) {
+          copy->setLinkage(function->getLinkage());
+          if (!selected.count(function)) localBodies.push_back({function,copy});
+        }
+        return copy;
       }
       if (auto *global=dyn_cast<GlobalVariable>(value)) {
         auto *copy=new GlobalVariable(output,global->getValueType(),global->isConstant(),
@@ -537,11 +555,18 @@ inline std::unique_ptr<Module> assemblyOverlay(Module &source,ArrayRef<Function 
       }
       return nullptr;
     }
-  } references(*overlay);
+  } references(*overlay,definitions);
   ValueToValueMapTy mapping;
   for (auto *function:definitions) mapping[function]=references.materialize(function);
   for (auto *function:definitions) {
     auto *copy=cast<Function>(mapping[function]);auto dest=copy->arg_begin();
+    for (auto &argument:function->args()) {dest->setName(argument.getName());mapping[&argument]=&*dest++;}
+    SmallVector<ReturnInst *,8> returns;
+    CloneFunctionInto(copy,function,mapping,CloneFunctionChangeType::DifferentModule,returns,
+        "",nullptr,nullptr,&references);
+  }
+  for (unsigned i=0;i<references.localBodies.size();++i) {
+    auto [function,copy]=references.localBodies[i];auto dest=copy->arg_begin();
     for (auto &argument:function->args()) {dest->setName(argument.getName());mapping[&argument]=&*dest++;}
     SmallVector<ReturnInst *,8> returns;
     CloneFunctionInto(copy,function,mapping,CloneFunctionChangeType::DifferentModule,returns,

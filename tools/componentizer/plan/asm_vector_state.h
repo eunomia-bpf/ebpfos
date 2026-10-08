@@ -3,6 +3,8 @@
 #include <functional>
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/IR/ValueHandle.h"
+#include "llvm/IR/DIBuilder.h"
+#include "llvm/BinaryFormat/Dwarf.h"
 
 namespace asm_lifter {
 // Scalar dword storage models overlapping XMM/YMM/ZMM registers. Legacy SSE
@@ -14,6 +16,7 @@ class VectorState {
   Function &function;
   ObjectDecoder &decoder;
   std::array<std::array<AllocaInst *,16>,32> slots{};
+  AllocaInst *sha256Packet=nullptr;
   struct AlignmentRequest { WeakTrackingVH access,address; Align required; };
   SmallVector<AlignmentRequest> alignmentRequests;
   struct Register {unsigned index,lanes;};
@@ -61,6 +64,72 @@ class VectorState {
   Value *pair(ArrayRef<Value *> words,unsigned i) {
     return builder.CreateOr(builder.CreateZExt(words[i],builder.getInt64Ty()),
         builder.CreateShl(builder.CreateZExt(words[i+1],builder.getInt64Ty()),32));
+  }
+  SmallVector<Value *,16> rounds2(ArrayRef<Value *> left,ArrayRef<Value *> right,
+                                 ArrayRef<Value *> message) {
+    auto *module=function.getParent();Function *helper=nullptr;
+    for (auto &candidate:*module)
+      if (candidate.hasLocalLinkage() && candidate.getFnAttribute("ebpfos.asm.opcode").getValueAsString()=="SHA256RNDS2rr") {
+        helper=&candidate;break;
+      }
+    if (!helper) {
+      auto *signature=FunctionType::get(builder.getVoidTy(),{builder.getPtrTy()},false);
+      helper=Function::Create(signature,GlobalValue::PrivateLinkage,"__ebpfos_mc_sha256rnds2",module);
+      helper->addFnAttr("ebpfos.asm.opcode","SHA256RNDS2rr");helper->addFnAttr(Attribute::NoInline);
+      // This is the compiler's fixed private packet, not a recovered native
+      // pointee. Keep its actual layout available to normal BTF lowering.
+      DIBuilder debug(*module);auto *file=debug.createFile("LLVM MC computational opcodes","");
+      auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C_plus_plus,file,"eBPFOS LLVM MC",false,"",0);
+      auto *word=debug.createBasicType("unsigned int",32,dwarf::DW_ATE_unsigned);
+      auto *array=debug.createArrayType(320,32,word,debug.getOrCreateArray({debug.getOrCreateSubrange(0,10)}));
+      auto *packetType=debug.createPointerType(array,64);
+      auto *prototype=debug.createSubroutineType(debug.getOrCreateTypeArray({nullptr,packetType}));
+      auto *scope=debug.createFunction(unit,helper->getName(),helper->getName(),file,0,prototype,0,
+          DINode::FlagPrototyped,DISubprogram::SPFlagDefinition|DISubprogram::SPFlagLocalToUnit);
+      helper->setSubprogram(scope);
+      IRBuilder<> body(BasicBlock::Create(function.getContext(),"entry",helper));
+      Value *packet=helper->getArg(0);packet->setName("words");
+      SmallVector<Value *,10> input;
+      for (unsigned i=0;i<10;++i)
+        input.push_back(body.CreateAlignedLoad(body.getInt32Ty(),body.CreateGEP(body.getInt32Ty(),packet,body.getInt64(i)),Align(4)));
+      auto rotate=[&](Value *word,unsigned count) {
+        return body.CreateOr(body.CreateLShr(word,count),body.CreateShl(word,32-count));
+      };
+      auto sigma=[&](Value *word,unsigned a,unsigned b,unsigned c) {
+        return body.CreateXor(body.CreateXor(rotate(word,a),rotate(word,b)),rotate(word,c));
+      };
+      Value *a=input[7],*b=input[6],*c=input[3],*d=input[2];
+      Value *e=input[5],*f=input[4],*g=input[1],*h=input[0];
+      for (unsigned round=0;round<2;++round) {
+        Value *choice=body.CreateXor(body.CreateAnd(e,f),body.CreateAnd(body.CreateNot(e),g));
+        Value *majority=body.CreateXor(body.CreateXor(body.CreateAnd(a,b),body.CreateAnd(a,c)),body.CreateAnd(b,c));
+        Value *first=body.CreateAdd(body.CreateAdd(h,sigma(e,6,11,25)),body.CreateAdd(choice,input[8+round]));
+        Value *second=body.CreateAdd(sigma(a,2,13,22),majority);
+        h=g;g=f;f=e;e=body.CreateAdd(d,first);d=c;c=b;b=a;a=body.CreateAdd(first,second);
+      }
+      unsigned i=0;
+      for (Value *word:{f,e,b,a})
+        body.CreateAlignedStore(word,body.CreateGEP(body.getInt32Ty(),packet,body.getInt64(i++)),Align(4));
+      body.CreateRetVoid();
+      auto *parameter=debug.createParameterVariable(scope,"words",1,file,0,packetType,true);
+      auto *location=DILocation::get(function.getContext(),0,0,scope);
+      debug.insertDbgValueIntrinsic(packet,parameter,debug.createExpression(),location,&*helper->getEntryBlock().getFirstInsertionPt());
+      for (auto &block:*helper) for (auto &instruction:block) instruction.setDebugLoc(location);
+      debug.finalize();
+    }
+    if (!sha256Packet) {
+      IRBuilder<> entry(&function.getEntryBlock(),function.getEntryBlock().begin());
+      sha256Packet=entry.CreateAlloca(ArrayType::get(builder.getInt32Ty(),10),nullptr,"sha256.words");
+      sha256Packet->setAlignment(Align(4));
+    }
+    SmallVector<Value *,10> input(left.begin(),left.end());input.append(right.begin(),right.end());
+    input.push_back(message[0]);input.push_back(message[1]);
+    for (unsigned i=0;i<input.size();++i)
+      builder.CreateAlignedStore(input[i],builder.CreateGEP(builder.getInt32Ty(),sha256Packet,builder.getInt64(i)),Align(4));
+    builder.CreateCall(helper,{sha256Packet});SmallVector<Value *,16> result;
+    for (unsigned i=0;i<4;++i)
+      result.push_back(builder.CreateAlignedLoad(builder.getInt32Ty(),builder.CreateGEP(builder.getInt32Ty(),sha256Packet,builder.getInt64(i)),Align(4)));
+    return result;
   }
   void store(Value *base,ArrayRef<Value *> words,Align alignment=Align(1)) {
     for (unsigned i=0;i<words.size();++i) {
@@ -319,18 +388,7 @@ public:
         for (unsigned r=1;r<decoder.registers->getNumRegs();++r)
           if (StringRef(decoder.registers->getName(r))=="XMM0") {xmm0=r;break;}
         auto message=read(xmm0);if (message.size()!=4) return fail();
-        Value *a=right[3],*b=right[2],*c=left[3],*d=left[2];
-        Value *e=right[1],*f=right[0],*g=left[1],*h=left[0];
-        for (unsigned round=0;round<2;++round) {
-          Value *choice=builder.CreateXor(builder.CreateAnd(e,f),builder.CreateAnd(builder.CreateNot(e),g));
-          Value *majority=builder.CreateXor(builder.CreateXor(builder.CreateAnd(a,b),builder.CreateAnd(a,c)),builder.CreateAnd(b,c));
-          Value *first=builder.CreateAdd(builder.CreateAdd(h,sigma(e,6,11,25,false)),
-              builder.CreateAdd(choice,message[round]));
-          Value *second=builder.CreateAdd(sigma(a,2,13,22,false),majority);
-          h=g;g=f;f=e;e=builder.CreateAdd(d,first);
-          d=c;c=b;b=a;a=builder.CreateAdd(first,second);
-        }
-        result={f,e,b,a};
+        result=rounds2(left,right,message);
       }
       return finish(result);
     }
