@@ -203,8 +203,7 @@ def dependency_rank(rows, graph):
             members, external, _ = reachable(row['function'], graph)
             blockers = sorted(n for n in members if n in by_name and not by_name[n]['compiled']) + sorted(external)
             row['blocking_callees'] = blockers
-        missing = sorted(n for n in blockers if n in by_name and not by_name[n]['compiled'])
-        row['uncompiled_callees'] = missing
+        missing = any(n in by_name and not by_name[n]['compiled'] for n in blockers)
         # Keep the real load error and the absence of an own-body verdict. A
         # missing graph member is not itself a rejection of the caller body.
         stage = row.get('load_verifier_class') or row.get('verifier_class')
@@ -257,7 +256,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         diagnostics = Counter(r.get('compiler_diagnostic',r.get('verifier_message','')) for r in members)
         lane = owner(normalized,[])
         if normalized == 'dependency not compiled':
-            lanes = {callee_lanes[n] for r in members for n in r['uncompiled_callees']}
+            lanes = {callee_lanes[n] for r in members for n in r['blocking_callees'] if n in callee_lanes}
             lane = '/'.join(n for n in ['P','U','V','SC'] if n in lanes)+' (callees)'
         clusters.append(dict(cause=normalized, functions=len(members), owner=lane,
             examples=sorted(r['function'] for r in members)[:3],

@@ -127,7 +127,7 @@ processed 12 insns (limit 1000000)
         self.assertEqual(ranked[0]['functions'],2)
         self.assertEqual(ranked[0]['owner'],'U')
         self.assertEqual(rows[0]['unresolved_load_symbols'],['bad'])
-        self.assertEqual(rows[0]['uncompiled_callees'],['bad'])
+        self.assertEqual(rows[0]['blocking_callees'],['bad'])
         self.assertEqual(cause(rows[0]),'dependency not compiled')
         # The missing ELF symbol can be a compiled function omitted because its
         # real closure cannot be loaded. Name the uncompiled graph member.
@@ -151,9 +151,13 @@ processed 12 insns (limit 1000000)
                 if stamp=='000004':continue
                 with gzip.open(folder/'summary.json.gz','wt') as f:json.dump(dict(diagnostic=False),f)
                 with gzip.open(folder/'per-function.jsonl.gz','wt') as f:f.write('{}\n')
+                with gzip.open(folder/'function-debug-names.tsv.gz','wt') as f:f.write('source.1\tsource\n')
             prune(root)
             self.assertFalse((root/'wk-20261008T000001Z').exists())
             self.assertTrue((root/'wk-history/wk-20261008T000001Z.tar.gz').exists())
+            with tarfile.open(root/'wk-history/wk-20261008T000001Z.tar.gz') as archive:
+                with gzip.GzipFile(fileobj=archive.extractfile('function-debug-names.tsv.gz')) as census:
+                    self.assertEqual(census.read(), b'source.1\tsource\n')
             for stamp in ['000002','000003']:
                 self.assertTrue((root/('wk-20261008T'+stamp+'Z')/'per-function.jsonl.gz').exists())
                 self.assertFalse((root/('wk-20261008T'+stamp+'Z')/'units').exists())
