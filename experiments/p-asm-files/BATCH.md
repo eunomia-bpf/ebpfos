@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Recover runtime C prototypes from LLVM memory intrinsics and target library metadata; propagate through identical ELF extents and decoded tail jumps | +0 admitted; all 120 rows: **28 lifted / 47 aliases / 45 unavailable**. Six definitions newly compiled (`memmove`, `__memmove`, `memset`, `__memset`, `__pi_memset`, `memset_orig`); matched WK replay **19→25 compiled, seven admissions unchanged**. Next barrier: stock global-function pointer-return ABI; whole-image delta pending | Extended memory family: **1,024** separate native/eBPF KVM pairs, **zero differences**, canonical stock load; exact buffers and returns, lengths 0–768, overlap, byte offsets and backward REP MOVSQ at 704 bytes. Six batch and 26 constraint controls pass |
 | Preserve existing DF facts across LLVM prefetch, vararg intrinsics and alias annotations | No new admission claim. Three CALL sites lower; matched configured-WK replay compiles `__dentry_path` and `prepend_path` (0→2). Canonical BTF leaves other assembly in both. All 120 file rows: 22 lifted / 47 aliases / 51 unavailable; WK 19 compiled / seven admitted, unchanged. Whole-image delta pending | Extended CALL family: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock load. 26 constraint controls and five batch controls pass |
 | Resolve exact external JMP relocations against declared scalar C ABIs; retain caller-derived ABI propagation only for defined assembly entries | All 120 attempted: 22 lifted / 47 aliases / 51 unavailable; emitted IR unchanged. WK: 19 compiled / seven named admissions, zero gain; whole-image delta pending. Core task switch now reaches its incoming RSP/context requirement | Extended CALL family: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission. 13 file controls, 25 constraint controls and 200,000 host tail cases |
 | Decode YMM shuffles, lane arithmetic and flag-preserving RORX; prove counted frame fills across exact loop exits, including nested loops | All 120 attempted: 22 lifted, 47 aliases, 51 unavailable. `sha256_transform_rorx` gains IR and next hits the BPF stack limit. WK replay: 19 compiled / seven named admissions, zero gain; whole-image delta pending | One AVX2 family: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock admission. Lane boundaries, mask zeroing, saturated shifts, unaligned sources, flags and counted fills; 35 host controls plus 25 constraint controls |
@@ -30,21 +31,17 @@
 | Preserve caller DF across MC-decoded branches and asm-goto successors | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; emitted IR byte-identical to the stock-checked 19 compiled / seven admitted artifact | TEST/BT/JCC followed by REP MOVSB: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 | Share LFENCE KOperation emission with inline MC translation | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; emitted IR unchanged | Inline and decoded-file LFENCE: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock load succeeds; registers/flags and timestamp widths, no timing proof |
 
-Current complete assembly batch: **22 lifted, 47 weak C-body alias obligations,
-51 unavailable**. The current emitted-body replay uses WK’s saved compiler and
-real-callee loader: **19/22 compiled**, **7/22 named admissions**. Five pointer-return
-bodies and two incomplete BTF prototypes are not checked; three bodies fail
-nullable-pointer access; three exceed the
-BPF stack limit; two thunks need their real C callees. This scope does not measure
-whole-image admission or closure-complete; those await WK’s full run.
+Current complete assembly batch: **28 lifted, 47 weak C-body alias obligations,
+45 unavailable**. Matched WK compiler/stock-loader replay: **25/28 compiled**,
+**7/28 named admissions**. Eleven pointer-return bodies and two incomplete BTF
+prototypes stop before their own-body checks; three bodies fail nullable-pointer
+access, three exceed the BPF stack limit, and two need compiled C callees.
+Whole-image admission and closure-complete deltas await WK's full run.
 `__SCT__*` remains SC's lane.
 
-Remaining lift failures: exception recovery 24; caller state/ABI 16; indexed
-computational body 1 (SHA-NI frame bound); bootstrap stack context 1; typed data relocation
-5; call ABI 2; external branches 1; opcode 1.
-Latest codegen/load failures: pointer return ABI 5; incomplete pointer BTF
-types 2; nullable-pointer access 3; BPF stack limit 3; missing compiled C
-callees 2 (stock check not reached). Every failure is retained raw.
+Remaining lift failures: exception recovery 24; caller state/ABI 10; indexed
+computational body 1; bootstrap stack context 1; typed data relocation 5;
+call ABI 2; external branch 1; opcode 1.
 Core: `copy_mc_enhanced_fast_string` requires machine-check recovery (type 14);
 `__switch_to_asm` requires P7/P8 task-context bindings. SHA-NI still needs a proved index bound; AVX2 now emits IR and reaches the BPF stack limit.
 
@@ -131,3 +128,14 @@ AVX2 raw: `results/p-avx2-mc-20261008.tar.gz` (all-120 CLI/pass agreement, host 
 Tail-transfer raw: `results/p-tail-mc-20261008.tar.gz` (all-120 CLI/pass agreement, unchanged emitted IR, controls and failed earlier attempts), `results/p-tail-wk-20261008.tar.gz` (all emitted bodies through WK’s saved compiler/stock loader), `results/p-tail-calls-kvm-20261008.tar.gz` (CALL-family differential). No task-stack binding is invented; that remains P7/P8.
 
 Intrinsic DF evidence: `results/p-df-memory-20261008.tar.gz` (matched canonical and configured-image inventories, both affected callers through WK’s saved compiler, controls and discarded zero-gain experiments), `results/p-df-memory-calls-kvm-20261008.tar.gz` (family differential), `results/p-df-memory-all-20261008.tar.gz` (all 120 rows), `results/p-df-memory-file-wk-20261008.tar.gz` (all emitted bodies with stock logs). Fault recovery and typed per-CPU state remain the core prerequisites.
+
+Memory-prototype evidence: `results/p-memory-prototypes-all-20261008.tar.gz`
+(all 120 rows, CLI/pass agreement), `results/p-asm-next-all-20261008.tar.gz`
+(matched baseline), `results/p-memory-prototypes-wk-20261008.tar.gz` and
+`results/p-memory-prototypes-wk-baseline-20261008.tar.gz` (paired WK compiler
+and canonical stock-loader results), `results/p-memory-prototypes-kvm-20261008.tar.gz`
+(memory-family differential), `results/p-memory-prototypes-work-20261008.tar.gz`
+(controls, comparison, source snapshots and failed earlier test attempts).
+Variable-length backward REP still rejects on pointer/count correlation; the
+704-byte case passes. Private-buffer tests establish neither global pointer-return
+admission nor the original callers' memory contexts.

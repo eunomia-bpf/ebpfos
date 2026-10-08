@@ -25,8 +25,9 @@ def main():
     parser.add_argument('--memory-set-only',action='store_true',help='test the original fill body on both input request series')
     parser.add_argument('--memory-copy-only',action='store_true',help='one copy-family differential test on 1,024 distinct input requests')
     parser.add_argument('--assembly-overlay',type=Path,help='consume the complete assembly batch instead of lifting selected objects')
-    parser.add_argument('--memory-copy-symbol',choices=('memcpy_orig','__memcpy'),default='memcpy_orig',
+    parser.add_argument('--memory-copy-symbol',choices=('memcpy_orig','__memcpy','memmove'),default='memcpy_orig',
                         help='original copy entry; __memcpy also links its configured assembly callee')
+    parser.add_argument('--memory-overlap',action='store_true',help='extend the memory family with overlapping moves and both original fill entries')
     parser.add_argument('--memory-alignment',type=int,choices=(8,256),default=8,
                         help='actual private-buffer alignment in native and BPF fixtures')
     parser.add_argument('--pointer-state',action='store_true',help='recover typed pointers and exact private-call address projections')
@@ -41,6 +42,7 @@ def main():
     args = parser.parse_args()
     if args.memory_set_only and args.pilot!='memory': parser.error('--memory-set-only requires --pilot memory')
     if args.memory_copy_only and (args.pilot!='memory' or args.memory_set_only): parser.error('--memory-copy-only requires --pilot memory without --memory-set-only')
+    if args.memory_overlap and (args.pilot!='memory' or args.memory_copy_symbol!='memmove' or args.memory_copy_only or args.memory_set_only): parser.error('--memory-overlap requires the combined memmove memory family')
     build, run = args.build.resolve(), args.results.resolve()
     build.mkdir(parents=True, exist_ok=True)
     run.mkdir(parents=True, exist_ok=True)
@@ -59,7 +61,7 @@ def main():
     page=args.pilot=='page'
     module=args.pilot=='module'
     strings=args.pilot in ('strings','page')
-    alternatives=strings or (memory and not args.memory_set_only and args.memory_copy_symbol=='__memcpy')
+    alternatives=strings or args.memory_overlap or (memory and not args.memory_set_only and args.memory_copy_symbol=='__memcpy')
     feature_options=['--features',args.canonical/'feature-bits.tsv'] if alternatives else []
     functions={args.sha256_symbol} if sha256 else {'int3_selftest_callee'} if module else {args.blake_symbol} if blake else {'copy_page'} if page else {'__memcpy','memcpy_orig','copy_page'} if strings else {'memset_orig'} if args.memory_set_only else {'memcpy_orig','memset_orig'} if memory else {'__sw_hweight32','__sw_hweight64'}
     if page and args.page_clear: functions={'__clear_pages_unrolled'}
@@ -70,10 +72,15 @@ def main():
         functions.add('__memcpy')
         (build/'selection.txt').write_text('__memcpy\nmemcpy_orig\n')
     if args.memory_copy_only: functions.discard('memset_orig')
+    if memory and args.memory_copy_symbol=='memmove':
+        functions.discard('memcpy_orig');functions.add('memmove')
+        (build/'selection.txt').write_text('memmove\n')
+    if args.memory_overlap: functions.add('memset')
     driver_options=['-DBLAKE_SYMBOL='+args.blake_symbol] if blake else ['-DMEMORY_SET_ONLY'] if args.memory_set_only else []
     if sha256: driver_options+=['-DSHA256_SYMBOL='+args.sha256_symbol]
     if page and args.page_clear: driver_options+=['-DPAGE_CLEAR','-mno-red-zone']
     if args.memory_copy_only: driver_options+=['-DMEMORY_COPY_ONLY']
+    if args.memory_overlap: driver_options+=['-DMEMORY_OVERLAP','-fno-builtin-memset','-fno-builtin-memmove']
     if memory: driver_options+=['-DMEMORY_ALIGNMENT='+str(args.memory_alignment),'-DMEMORY_COPY_SYMBOL='+args.memory_copy_symbol]
     if args.assembly_overlay and args.pilot=='weights': driver_options+=['-DREGISTER_ARGUMENTS']
     command('driver', ['clang-18','-target','bpf','-O2','-g',*driver_options,'-emit-llvm','-c',driver,'-o',build/'driver.bc'])
@@ -84,7 +91,8 @@ def main():
     else:
         command('lift', [args.lifter,build/'driver.bc',args.object,build/'selection.txt',build/'lifted.bc',run/'lift.json','--no-inline',*feature_options])
     second_object=(memory and not args.memory_set_only and not args.memory_copy_only) or (strings and not page)
-    if second_object:
+    lift_second=second_object and not args.assembly_overlay
+    if lift_second:
         if not args.set_object: raise ValueError('--set-object required for memory pilot')
         (build/'set-selection.txt').write_text('copy_page\n' if strings else 'memset_orig\n')
         command('lift-set', [args.lifter,build/'lifted.bc',args.set_object,build/'set-selection.txt',build/'memory.bc',run/'lift-set.json','--no-inline',*feature_options])
@@ -92,7 +100,7 @@ def main():
         # Retain fixture-buffer BTF linkage: libbpf uses a page-aligned mmapable
         # data map for externally visible globals, satisfying their alignment.
         '-internalize-public-api-list=write_closure_driver,closure_license,closure_answer'+(',destination,source' if memory else ''),
-        build/('memory.bc' if second_object else 'lifted.bc'),'-o',build/'final.bc'])
+        build/('memory.bc' if lift_second else 'lifted.bc'),'-o',build/'final.bc'])
     loop_flags=subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','passes','analysis','--system-libs'],text=True).split()
     command('constant-loop-plugin',['clang++-18','-shared','-fPIC',ROOT/'tools/componentizer/idioms/constant_loop_counts.cpp',*loop_flags,'-std=c++17','-O2','-o',build/'constant-loop-counts.so'])
     command('constant-loops',['opt-18','-load-pass-plugin='+str(build/'constant-loop-counts.so'),
@@ -155,7 +163,7 @@ def main():
     if memory:
         # Expose local ELF symbols for the oracle; instruction bytes unchanged.
         native_objects=[build/'set-native.o'] if args.memory_set_only else [build/'copy-native.o'] if args.memory_copy_only else [build/'copy-native.o',build/'set-native.o']
-        for source,dest,function in zip((args.object,) if args.memory_set_only or args.memory_copy_only else (args.object,args.set_object),native_objects,('memset_orig',) if args.memory_set_only else ('memcpy_orig',) if args.memory_copy_only else ('memcpy_orig','memset_orig')):
+        for source,dest,function in zip((args.object,) if args.memory_set_only or args.memory_copy_only else (args.object,args.set_object),native_objects,('memset_orig',) if args.memory_set_only else (args.memory_copy_symbol,) if args.memory_copy_only else (args.memory_copy_symbol,'memset_orig')):
             command('oracle-symbol-'+function,['llvm-objcopy-18','--globalize-symbol='+function,source,dest])
     oracle_options=[]
     if alternatives:
@@ -168,7 +176,7 @@ def main():
         oracle_options=['-Wl,-T,'+str(build/'alternatives.ld')]
     command('native-link', ['clang-18','-static',build/'native-driver.o',*native_objects,*oracle_options,'-o',build/'oracle'])
     if args.diagnose_native_lift:
-        source_functions=build/('memory.bc' if second_object else 'lifted.bc')
+        source_functions=build/('memory.bc' if lift_second else 'lifted.bc')
         command('extract-native-lift',['llvm-extract-18','--keep-const-init',*['--func='+f for f in sorted(functions)],source_functions,'-o',build/'native-functions.bc'])
         command('native-lift-codegen',['clang-18','-O2','-target','x86_64-linux-gnu','-c',build/'native-functions.bc','-o',build/'lifted-native.o'])
         command('native-lift-link',['clang-18','-static',build/'native-driver.o',build/'lifted-native.o','-o',build/'lifted-oracle'])
@@ -176,7 +184,7 @@ def main():
     if memory:
         command('memory-map-observer',['clang++-18','-O2','-DMEMORY_REQUIRED_ALIGNMENT='+str(args.memory_alignment),
             '-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include','-c',HERE/'memory_map_observer.cpp','-o',build/'memory-map-observer.o'])
-        memory_runner_options=[build/'memory-map-observer.o','-Wl,--wrap=bpf_object__load','-lstdc++']
+        memory_runner_options=(*(['-DWRITE_VALUE_WORDS=256'] if args.memory_overlap else []),build/'memory-map-observer.o','-Wl,--wrap=bpf_object__load','-lstdc++')
     command('runner', ['clang++-18' if strings or blake else 'clang-18','-O2','-static',*(['-DASM_ANSWER_WORDS=48'] if blake else []),*(['-DWRITE_BITMAP_DRIVER'] if memory or sha256 else []),'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',HERE/'string_runner.cpp' if strings or blake else ROOT/'experiments/u-imports/write_closure_runner.c',
         *memory_runner_options,args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     for name in ('lifted.bc','final.bc','selection.txt',*(['closure.o'] if codegen_error is None else [])):
@@ -304,6 +312,24 @@ while true; do /bin/busybox sleep 60; done
             assert observed==expected+source and int(result)==0 and int(untouched)==0
         elif memory:
             seed=int(seed);function=int(function)
+            if args.memory_overlap:
+                expected=bytearray(((i*3+seed*7)^0xa5)&255 for i in range(1024))
+                source=bytes(((i*17+seed*11)^0x5a)&255 for i in range(1024))
+                length=seed if seed<8 else (seed*97)%769
+                dst=128+((seed>>4)&15);src=128+(seed&15);overlap=(seed>>6)&3
+                if overlap==1:dst=src
+                if overlap==2:dst=src+16
+                if overlap==3:src=dst+16
+                if overlap in (2,3) and seed&32:
+                    length=704
+                    if overlap==2:src=seed&15;dst=src+256
+                    else:dst=seed&15;src=dst+256
+                original=bytes(expected) if overlap else source
+                expected[dst:dst+length]=bytes([seed&255])*length if function else original[src:src+length]
+                observed=b''.join(int(v).to_bytes(8,'little') for v in values)
+                assert observed==expected+source
+                assert int(result)==int(untouched)==0
+                continue
             if args.memory_copy_only: seed+=function*512
             expected=bytearray(((i*3+seed*7)^0xa5)&255 for i in range(128))
             source=bytes(((i*17+seed*11)^0x5a)&255 for i in range(128))
@@ -328,7 +354,8 @@ while true; do /bin/busybox sleep 60; done
     summary={'selections':len(functions),'paired_cases':1024,'differences':0,'numeric_review_cases':1024,
              'source_objects':list(map(str,(args.object,args.set_object) if second_object else (args.object,))),
              'functions':sorted(functions),'canonical_admission':True,
-             **({'memory_alignment':args.memory_alignment,'memory_lengths':[0,96],
+             **({'memory_alignment':args.memory_alignment,'memory_lengths':[0,768] if args.memory_overlap else [0,96],
+                 'memory_overlap':args.memory_overlap,
                  'memory_copy_symbol':args.memory_copy_symbol} if memory else {}),
              **({'assembly_overlay':str(args.assembly_overlay)} if args.assembly_overlay else {}),
              'context':'private 128-byte state/guard and 128-byte source buffers; one/two full blocks; original caller contexts unmeasured' if sha256 else 'private 32-byte stack buffer for the plain module-assembly helper; INT3 exception caller unmeasured' if module else 'private 128-byte Blake2s state and 256-byte source; caller contexts unmeasured' if blake else 'private 4096-byte source/destination map buffers; caller contexts unmeasured' if strings else 'private memory buffers' if memory else 'private scalar fixture'}

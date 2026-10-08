@@ -12,6 +12,70 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_memory_intrinsics_recover_runtime_prototypes_without_replacing_bodies(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            (work/'fixture.S').write_text('''.text
+.globl memset
+.type memset,@function
+memset: movq %rdi,%rax
+jmp fill_alternative
+.size memset,.-memset
+.globl fill_alternative
+.type fill_alternative,@function
+fill_alternative: movb %sil,(%rdi)
+movq %rdi,%rax
+retq
+.size fill_alternative,.-fill_alternative
+.globl memmove
+.type memmove,@function
+memmove: movb (%rsi),%cl
+movb %cl,(%rdi)
+movq %rdi,%rax
+retq
+.size memmove,.-memmove
+''')
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+            rows=[dict(function=name,size=1,source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])
+                  for name in ('memset','memmove','fill_alternative')]
+            (work/'catalog.json').write_text(json.dumps(dict(functions=rows)))
+            (work/'features.tsv').write_text('7 0\n')
+            source='''target triple = "x86_64-pc-linux-gnu"
+target datalayout = "e-p:64:64-i64:64-n8:16:32:64-S128"
+declare void @llvm.memmove.p0.p0.i64(ptr,ptr,i64,i1 immarg)
+declare void @llvm.memset.p0.i64(ptr,i8,i64,i1 immarg)
+define void @source(ptr %d,ptr %s,i64 %n) {
+call void @llvm.memmove.p0.p0.i64(ptr %d,ptr %s,i64 %n,i1 false)
+call void @llvm.memset.p0.i64(ptr %d,i8 7,i64 %n,i1 false)
+ret void
+}
+'''
+            def run(text):
+                (work/'input.ll').write_text(text)
+                subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv','none',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+                return {r['function']:r for r in json.loads((work/'report.json').read_text())['functions']}
+            report=run(source)
+            self.assertTrue(all(r['lifted'] for r in report.values()),report)
+            self.assertIn('memory intrinsic',report['memset']['abi_source'])
+            subprocess.run(['llvm-dis-18',work/'overlay.bc','-o',work/'output.ll'],check=True,capture_output=True)
+            ir=(work/'output.ll').read_text()
+            self.assertIn('define ptr @memset(ptr',ir)
+            self.assertIn('i32 %arg1, i64 %arg2)',ir)
+            self.assertIn('load i8',ir);self.assertIn('store i8',ir)
+            # No intrinsic, foreign target ABI, and occupied non-function
+            # names cannot supply an absent source convention.
+            for control in (source.split('define void @source',1)[0],
+                            source.replace('x86_64-pc-linux-gnu','x86_64-pc-windows-msvc'),
+                            source+'@memset = global i8 0\n@memmove = global i8 0\n'):
+                report=run(control)
+                self.assertFalse(report['memset']['lifted'],report)
+                self.assertFalse(report['memmove']['lifted'],report)
+            # An existing incompatible declaration remains the source ABI;
+            # the rule does not silently replace it with a library prototype.
+            report=run(source+'declare fastcc ptr @memset(ptr,i32,i64)\n')
+            self.assertFalse(report['memset']['lifted'],report)
+            self.assertIn('unsupported declared ABI',report['memset']['failure'])
+
     def test_call_contexts_are_bound_individually_and_balanced_stack_is_projected(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

@@ -5,6 +5,8 @@
 #include "asm_register_results.h"
 #include "asm_caller_registers.h"
 #include "llvm/ADT/StringMap.h"
+#include "llvm/Analysis/TargetLibraryInfo.h"
+#include "llvm/IR/InstIterator.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
@@ -15,6 +17,47 @@ struct AssemblyBatchResult {
   SmallVector<Function *,16> definitions;
   SmallVector<std::string,16> reboundCallers;
 };
+
+// Memory intrinsics retain the runtime C ABI even when LTO has removed the
+// original library declaration. Recover that prototype, not an implementation:
+// the selected ELF body still goes through the ordinary MC translator. TLI
+// supplies the target's library names; arbitrary assembly entries acquire no
+// convention from this rule, and existing source declarations take precedence.
+inline std::set<std::string> memoryLibcallPrototypes(Module &module,
+    const std::set<std::string> &selection) {
+  std::set<LibFunc> operations;
+  Triple target(module.getTargetTriple());
+  if (target.getArch()!=Triple::x86_64 || !target.isOSLinux() ||
+      module.getDataLayout().getPointerSizeInBits()!=64) return {};
+  for (auto &function:module) for (auto &instruction:instructions(function)) {
+    auto *memory=dyn_cast<MemIntrinsic>(&instruction);
+    if (!memory || memory->getDestAddressSpace()) continue;
+    if (isa<MemSetInst>(memory)) operations.insert(LibFunc_memset);
+    else if (auto *transfer=dyn_cast<MemTransferInst>(memory)) {
+      if (transfer->getSourceAddressSpace()) continue;
+      operations.insert(isa<MemMoveInst>(memory)?LibFunc_memmove:LibFunc_memcpy);
+    }
+  }
+  TargetLibraryInfoImpl implementation(Triple(module.getTargetTriple()));
+  TargetLibraryInfo library(implementation);
+  auto &context=module.getContext();auto *pointer=PointerType::getUnqual(context);
+  auto *size=module.getDataLayout().getIntPtrType(context);
+  std::set<std::string> recovered;
+  for (auto operation:operations) {
+    StringRef name=library.getName(operation);
+    if (!library.has(operation) || !selection.count(name.str()) || module.getNamedValue(name)) continue;
+    Type *second=pointer;
+    if (operation==LibFunc_memset) second=Type::getInt32Ty(context);
+    auto *type=FunctionType::get(pointer,{pointer,second,size},false);
+    auto *prototype=Function::Create(type,GlobalValue::ExternalLinkage,name,module);
+    LibFunc validated;
+    if (!library.getLibFunc(*prototype,validated) || validated!=operation) {
+      prototype->eraseFromParent();continue;
+    }
+    recovered.insert(name.str());
+  }
+  return recovered;
+}
 
 // Parse each distinct template once. Symbolic operands are inspected while
 // the MCContext still owns them; no assembly spelling selects a translation.
@@ -111,6 +154,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   std::stable_sort(rows.begin(),rows.end(),[](auto *a,auto *b) {
     return a->getInteger("closures_blocked").value_or(0)>b->getInteger("closures_blocked").value_or(0);
   });
+  auto memoryPrototypes=memoryLibcallPrototypes(module,selection);
   AssemblyCallIndex index(module,selection);
   SourceDirectionFlags directions(image && nativeSymbols?
       nativeDirectionSummaries(module,selection,*image,*nativeSymbols,features):std::set<std::string>{},&features);
@@ -319,6 +363,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     outcome["decoded_instructions"]=int64_t(instructions.size());
     outcome["decode_failure"]=decodeFailure;
     outcome["abi_failure"]=binding.failure;
+    if (memoryPrototypes.count(name)) outcome["abi_source"]="LLVM memory intrinsic runtime C ABI";
     std::string failure=decodeFailure.empty()?binding.failure:decodeFailure;
     bool success=false;
     if (failure.empty()) {
