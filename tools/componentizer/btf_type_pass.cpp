@@ -1113,6 +1113,16 @@ static unsigned memoryPointeeABI(Function &function,
 
 static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unused) {
     auto &context=module.getContext();unsigned tagged=0;
+    // Analyze the original source descriptions before annotating any callee.
+    // Otherwise module order could turn a newly emitted callee contract into
+    // an apparent source annotation and suppress its caller's closed graph.
+    SmallPtrSet<Argument *,32> scalarWriters;
+    for(Function &function:module) {
+      if(function.isDeclaration() || function.hasLocalLinkage())continue;
+      for(Argument &argument:function.args())
+        if(ebpfos::writableScalarArgument(argument,ebpfos::scalarArgumentSource(argument)))
+          scalarWriters.insert(&argument);
+    }
     auto uniqueRecord=[&](unsigned id) {
       std::string name=types.image.name(id);
       auto essential=[](StringRef name) {return name.split("___").first;};
@@ -1188,7 +1198,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             nativeRecordParameter(index-1,source);
         bool writableScalar=variable->getType()==source && variable->getAnnotations().empty() &&
             primitiveMemoryPointer(function,index-1,source) &&
-            ebpfos::writableScalarArgument(*function.getArg(index-1),source);
+            scalarWriters.contains(function.getArg(index-1));
         // A closed scalar writer requires a writable complete object. Express
         // that ABI with the stock bounded-memory contract, not kernel pointer
         // identity. Every compiled caller must prove its extent, writability

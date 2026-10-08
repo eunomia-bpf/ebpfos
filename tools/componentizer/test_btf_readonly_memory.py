@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import struct
 import subprocess
 from test_abi_frame_types import btf_types
@@ -53,6 +54,17 @@ void tagged_write(word __attribute__((btf_type_tag("user"))) *p, word n) { *p=n;
 void declared_write(word *p __attribute__((btf_decl_tag("arg:ctx"))), word n) { *p=n; }
 extern void unknown_write(word *);
 void forwarded_write(word *p, word n) { *p=n; unknown_write(p); }
+__attribute__((noinline)) void output_leaf(word *p, word n) { if(n&1)*p=n; }
+__attribute__((noinline)) void output_forward(word *p, word n) { output_leaf(p,n); }
+void output_nested(word *p, word n) { output_forward(p,n); }
+__attribute__((noinline)) void guarded_leaf(word *p, word n) { if(p)*p=n; }
+void guarded_forward(word *p, word n) { guarded_leaf(p,n); }
+void const_forward(const word *p, word n) { output_leaf((word *)p,n); }
+void oversized_forward(unsigned int *p, word n) { output_leaf((word *)p,n); }
+void offset_forward(word *p, word n) { output_leaf(p+1,n); }
+void tagged_forward(word __attribute__((btf_type_tag("user"))) *p, word n) { output_leaf(p,n); }
+__attribute__((noinline)) void encoded_leaf(word *p, word n) { *(word *)((word)p&~7UL)=n; }
+void encoded_forward(word *p, word n) { encoded_leaf(p,n); }
 '''
 
 
@@ -60,6 +72,7 @@ def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument('--plugin', type=Path, required=True)
     p.add_argument('--component-plugin', type=Path)
+    p.add_argument('--unit-extractor', type=Path)
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -87,7 +100,7 @@ def main():
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 17, first  # Six primitive inputs, native record, ten scalar outputs.
+    assert first['call_parameters'] == 20, first  # Six primitive inputs, native record, thirteen scalar outputs.
     assert first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
@@ -103,7 +116,8 @@ def main():
     for name in ('write_void', 'escape_void', 'returned_void', 'unknown_capture', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     outputs=('write_word','write_half','write_enum','write_volatile','read_write_word',
-             'write_byte_view','write_bool','conditional_output','atomic_write','atomic_compare')
+             'write_byte_view','write_bool','conditional_output','atomic_write','atomic_compare',
+             'output_leaf','output_forward','output_nested')
     for name in outputs:
         assert (functions[name][0], 'arg:nonnull', 0) in tags, name
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
@@ -114,11 +128,49 @@ def main():
             pointee = types[pointee['target']]
         assert pointee['target'] == dict(write_half=2, write_enum=4,
             write_byte_view=4, write_bool=1, atomic_compare=4).get(name, 8), name
+    source_ir=run('source-ir', ['llvm-dis-18',a.out/'source.bc','-o','-'])
+    definitions=re.findall(r'^define[^\n]*\{\n.*?^}',source_ir,re.M|re.S)
+    reversed_definitions=iter(reversed(definitions))
+    (a.out/'reversed.ll').write_text(re.sub(r'^define[^\n]*\{\n.*?^}',
+        lambda _:next(reversed_definitions),source_ir,flags=re.M|re.S))
+    reordered=json.loads(run('reversed-types', [*lower,a.out/'reversed.ll','-o',a.out/'reversed.bc'],env))
+    assert reordered==first, reordered
+    run('reversed-object', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+        a.out/'reversed.bc','-o',a.out/'reversed.o'])
+    reversed_types=btf_types(a.out/'reversed.o')
+    reversed_functions={t['name']:i for i,t in reversed_types.items() if t['kind']==12}
+    reversed_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0])
+        for t in reversed_types.values() if t['kind']==17}
+    assert all((reversed_functions[name],'arg:nonnull',0) in reversed_tags for name in outputs)
     for name in ('null_sensitive','oversized','const_write',
                  'atomic_null_sensitive','atomic_oversized','atomic_const','atomic_tagged',
-                 'tagged_write','declared_write','forwarded_write'):
+                 'tagged_write','declared_write','forwarded_write','guarded_leaf','guarded_forward',
+                 'const_forward','oversized_forward','offset_forward','tagged_forward',
+                 'encoded_leaf','encoded_forward'):
         assert (functions[name][0], 'arg:nonnull', 0) not in tags, name
     assert not any(t['name']=='arg:trusted' for t in types.values() if t['kind'] == 17)
+    if a.unit_extractor:
+        run('prepare', [a.unit_extractor.resolve(),'--input',a.out/'source.bc',
+            '--out',a.out/'prepared','--prepare'])
+        run('extract', [a.unit_extractor.resolve(),'--input',a.out/'prepared/linked.bc',
+            '--out',a.out/'units'])
+        import csv
+        units={row['function']:row['id'] for row in csv.DictReader(
+            (a.out/'units/functions-0.tsv').open(),delimiter='\t')}
+        for name in ('output_leaf','output_forward','output_nested'):
+            unit=a.out/'units'/(units[name]+'.bc')
+            text=run(name+'-unit-ir',['llvm-dis-18',unit,'-o','-'])
+            assert len(re.findall(r'^define ',text,re.M))==1, name
+            assert '"ebpfos.scalar.writer.extent"="8"' in text, name
+            optimized=a.out/(name+'-optimized.bc')
+            run(name+'-unit-optimize', ['opt-18','-passes=default<O2>,verify',unit,'-o',optimized])
+            run(name+'-unit-types', [*lower,optimized,'-o',a.out/(name+'-unit.bc')],env)
+            run(name+'-unit-object', ['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',
+                a.out/(name+'-unit.bc'),'-o',a.out/(name+'-unit.o')])
+            unit_types=btf_types(a.out/(name+'-unit.o'))
+            root=next(i for i,t in unit_types.items() if t['kind']==12 and t['name']==name)
+            assert any(t['kind']==17 and t['target']==root and t['name']=='arg:nonnull'
+                and struct.unpack('<i',t['payload'])[0]==0 for t in unit_types.values()),name
     ir=run('typed-ir', ['llvm-dis-18',a.out/'typed.bc','-o','-'])
     assert 'ptr nonnull' not in ir
     before = sections((a.out / 'before.o').read_bytes())[1]
@@ -131,11 +183,14 @@ def main():
         for variant, body, value in (
                 ('always', '*p=n;', 'n'),
                 ('atomic', '__atomic_fetch_add(p,n,__ATOMIC_RELAXED);', 'n'),
-                ('inactive', 'if(n)*p=n;', '0')):
+                ('inactive', 'if(n)*p=n;', '0'),
+                ('forward-inactive', 'writer_inner(p,n);', '0')):
             control=a.out / variant
             control.mkdir(exist_ok=True)
             for name, source in dict(
-                    writer='__attribute__((noinline)) void writer(unsigned long *p,unsigned long n){'+body+'}\n',
+                    writer=('__attribute__((noinline)) void writer_inner(unsigned long *p,unsigned long n){if(n)*p=n;}\n'
+                            if variant=='forward-inactive' else '')+
+                           '__attribute__((noinline)) void writer(unsigned long *p,unsigned long n){'+body+'}\n',
                     caller='extern void writer(unsigned long *,unsigned long); void caller(unsigned long n){writer((void*)0,'+value+');}\n').items():
                 (control / (name + '.c')).write_text(source)
                 run(variant+'-'+name, ['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks',
@@ -153,11 +208,14 @@ def main():
                 control / 'null-typed.bc'], rejection='caller must statically prove a non-null object')
     summary = dict(readonly_primitive_inputs=6, executable_bytes_unchanged=True,
         addresses_and_null_calls_preserved=True, writes_escapes_and_tags_excluded=True,
-        writable_scalar_outputs=10, conditional_stores_preserved=True,
+        writable_scalar_outputs=13, conditional_stores_preserved=True,
+        closed_writer_calls_preserved=True, mismatched_and_offset_callees_excluded=True,
+        module_order_independent=True,
         atomic_operations_and_ordering_preserved=True,
         null_sensitive_outputs_excluded=True, no_IR_nonnull_inference=True,
         source_pointees_and_widths_retained=True, idempotent=True, stock_admission_claim=False)
     summary['active_and_inactive_null_calls_refused'] = bool(a.component_plugin)
+    summary['required_ABI_survives_one_body_extraction'] = bool(a.unit_extractor)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
 

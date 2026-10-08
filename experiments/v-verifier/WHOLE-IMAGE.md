@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Preserve complete scalar-output contracts through closed writer calls and whole-image extraction; keep the calls and require non-null incoming objects | Pending WK's next full run; canonical LLVM analysis adds 110 parameter descriptions, not admissions | Generic scalar-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 writes and 2,048 unchanged-output paths. Previous compiler refuses the wrapper's missing non-null contract |
 | Retain numeric address observations and existing read-only/no-capture call contracts when describing read-only arguments | Pending WK's next full run; canonical LLVM verification adds 189 parameter descriptions, not admissions | Generic incomplete-record/field control: 4,096 paired KVM cases, zero differences across six words; live, NULL and encoded error pointers covered. Previous compiler rejects the incomplete pointee size |
 | Describe bounded integer atomic writers as complete writable objects; keep atomic operations and ordering | Pending WK's next full run; both original global-lock routines emit BPF with four-byte contracts and unchanged code | Generic scalar-output control: 8,192 paired KVM cases, zero differences across six words; 4,096 atomic cases include 2,048 successful and 2,048 failed compare-exchanges and 1,065 wrapping additions. Previous compiler rejects nullable atomic memory |
 | Describe conditional integer/enum outputs as complete writable objects; require non-null incoming objects even on nonwriting paths | Pending WK's next full run; canonical LLVM verification adds 207 parameter descriptions, not admissions | Generic scalar-output control: 4,096 paired KVM cases, zero differences across six result/state words; 2,048 writes and 2,048 unchanged-output returns. Three globals independently accepted; previous compiler rejects nullable output memory |
@@ -34,6 +35,14 @@
 | Check read-only enclosing-record views beyond the declared member through ordinary global readers; retain source address choices and linking types | Pending WK's next full run | Original core `ns_cmp`: 4,096 cases in separate native/eBPF KVM boots, zero differences; all three results exercised; root and reader independently accepted. Previous compiler rejects the negative member access |
 | Read pointer fields used only as boxed integers through checked integer readers; retain source casts, masks and volatility | Pending WK's next full run | Original core `mp_irqdomain_ioapic_idx`: 4,096 cases in separate native/eBPF KVM boots, zero differences, 60 results; root and reader independently accepted. Previous compiler reproduces WK's non-scalar return rejection |
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
+
+Forward-output raw: `results/v-forward-outputs-20261008.tar.gz`
+(`host-final/`, `readonly-regression/`, `differential-final/`, `baseline/`,
+`differential-coverage.json`, `whole-image*.log`, `whole-image-summary.json`,
+compiler snapshots/patch and `program.o`). One-body extraction followed by O2
+retains the required ABI; NULL-sensitive, offset and mismatched callees remain
+excluded. Canonical preparation marks 843 arguments with unchanged instructions
+and zero LLVM non-null attributes. WK's admitted delta remains pending.
 
 Read-address-test raw: `results/v-read-address-tests-20261008.tar.gz`
 (`host/`, `memory-host/`, `differential/`, `baseline/`, `diagnostics/`,

@@ -32,6 +32,11 @@ __attribute__((noinline)) word v_scalar_atomic(unsigned int *p, unsigned int add
     return ((word)old<<32) | expected;
 }
 
+__attribute__((noinline)) word v_scalar_forward(volatile word *p, word n, word value)
+{
+    return v_scalar_conditional(p,n,value);
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
     if (input[0]&64) {
@@ -46,7 +51,7 @@ __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word 
     narrow=input[3];wide=input[4];update=input[1];conditional=input[2];
     v_scalar_outputs(&narrow,&wide,input[1],input[2]);
     word old=v_scalar_update(&update,input[0]);
-    word written=v_scalar_conditional(&conditional,input[0],input[1]);
+    word written=v_scalar_forward(&conditional,input[0],input[1]);
     input[0]=written;input[1]=update;input[2]=old;
     input[3]=narrow;input[4]=wide;input[5]=conditional;
     return 0;

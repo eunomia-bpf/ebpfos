@@ -4,6 +4,7 @@
 #include "../component_link/callsite_contracts.h"
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
+#include "../idioms/writable_scalar_arguments.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -83,6 +84,12 @@ int main(int argc, char **argv) {
   if (Prepare)
     errs() << "CALLSITE_CONTRACTS nonnull_arguments="
            << component_link::inferCallsiteContracts(*source) << '\n';
+  // Callee bodies are available here and become declarations in each unit.
+  // Retain the compiler's required scalar-object ABI across that boundary.
+  // This adds no LLVM nonnull fact and does not replace callee verification.
+  if (Prepare)
+    errs() << "SCALAR_WRITER_CONTRACTS arguments="
+           << ebpfos::markScalarWriterContracts(*source) << '\n';
   SmallVector<GlobalAlias *, 16> aliases;
   for (GlobalAlias &a : source->aliases()) if (isa<Function>(a.getAliaseeObject())) aliases.push_back(&a);
   for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }
