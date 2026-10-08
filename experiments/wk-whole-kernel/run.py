@@ -592,8 +592,12 @@ def resume_loads(args):
     rc, text = invoke(argv, run/'build/driver-resume.gz', timeout=600)
     if rc: raise RuntimeError('measurement driver rebuild: '+text)
     packed(run/'compiler/driver.gz', (build/'driver').read_bytes())
+    repair_reason = 'rebuild measurement driver from current sources'
+    repair = run/'measurement-driver-repair.json.gz'
+    if repair.exists():
+        with gzip.open(repair, 'rt') as stream: repair_reason = json.load(stream)['reason']
     identity.setdefault('batch_repairs', []).append(dict(
-        stage='load preparation', reason='discard unrelated debug inventories and declarations',
+        stage='load preparation', reason=repair_reason,
         old_driver=identity['compiler']['driver'], new_driver=digest(build/'driver'),
         git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(), raw=str(partial.relative_to(ROOT))))
     identity['compiler']['driver'] = digest(build/'driver')

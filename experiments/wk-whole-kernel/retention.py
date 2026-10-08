@@ -24,6 +24,8 @@ def prune(results):
         for name in ('load-objects', 'units', 'objects'):
             path = directory / name
             if path.exists(): shutil.rmtree(path); removed.append(str(path))
+        for path in directory.glob('interrupted-load-preparation-*/load-objects'):
+            shutil.rmtree(path); removed.append(str(path))
     for directory in completed[:-2]:
         history = results / 'wk-history'; history.mkdir(exist_ok=True)
         target = history / (directory.name + '.tar.gz')

@@ -171,6 +171,9 @@ processed 12 insns (limit 1000000)
             for stamp in ['000001','000002','000003','000004']:
                 folder=root/('wk-20261008T'+stamp+'Z');folder.mkdir()
                 for artifact in ['units','objects','load-objects']:(folder/artifact).mkdir()
+                partial=folder/'interrupted-load-preparation-123456';partial.mkdir()
+                (partial/'load-objects').mkdir()
+                with gzip.open(partial/'driver.gz','wb') as f:f.write(b'saved old driver')
                 if stamp=='000004':continue
                 with gzip.open(folder/'summary.json.gz','wt') as f:json.dump(dict(diagnostic=False),f)
                 with gzip.open(folder/'per-function.jsonl.gz','wt') as f:f.write('{}\n')
@@ -184,7 +187,10 @@ processed 12 insns (limit 1000000)
             for stamp in ['000002','000003']:
                 self.assertTrue((root/('wk-20261008T'+stamp+'Z')/'per-function.jsonl.gz').exists())
                 self.assertFalse((root/('wk-20261008T'+stamp+'Z')/'units').exists())
+                self.assertFalse((root/('wk-20261008T'+stamp+'Z')/'interrupted-load-preparation-123456/load-objects').exists())
+                self.assertTrue((root/('wk-20261008T'+stamp+'Z')/'interrupted-load-preparation-123456/driver.gz').exists())
             self.assertTrue((root/'wk-20261008T000004Z/units').exists())
+            self.assertTrue((root/'wk-20261008T000004Z/interrupted-load-preparation-123456/load-objects').exists())
 
     def test_poweroff_console_interleaving_is_transport_only(self):
         data = gzip.compress(b'actual recorded loader output')
