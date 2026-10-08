@@ -55,8 +55,8 @@ def main():
         run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('literal','selected','joined','volatile_marker','integer_marker','flag_from_slot')
-    excluded=('incoming','arbitrary_integer','selected_live','global_address','partial','misaligned',
+    accepted=('literal','selected','joined','volatile_marker','integer_marker','flag_from_slot','incoming')
+    excluded=('arbitrary_integer','selected_live','global_address','partial','misaligned',
               'qualified','tagged','overlapping','optional')
     for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name

@@ -38,6 +38,19 @@
 | Closed numeric address observations written to declared scalar bytes of the same record | **One additional whole-image interface**, core `ns_tree_node_init`; zero losses; targets the **203 silent store** rows | Representative **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: original initializer, **1,024 pairs × three written views, zero mismatches**; encoded parent and both self-link identities |
 | Complete mutable pointer slots accept literal marker bits and constant-only PHI/select choices | **Two whole-image interfaces**, including locking-core `rt_mutex_proxy_unlock`; no losses; arbitrary addresses, live pointers, tags, partial slots and atomics remain excluded | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: original function, **1,024 pairs × two views, zero mismatches**; both NULL and marker-one outcomes |
 
+| Closed pointer arguments supply opaque address bits to complete mutable unowned output slots | **19 additional whole-image writer interfaces**, including printk buffer, device, allocator, trace and scheduling initialization; zero losses | `cdev_set_parent`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs, zero mismatches**, including NULL and source-object identity; executable bytes unchanged |
+
+- Argument-bits raw: `results/u-storage-shapes-20261008.tar.gz`; summary:
+  `results/u-storage-shapes-20261008/summary.json`. Four contracts/seventeen
+  exclusions and two atomic exclusions pass; ownership declaration/type tags,
+  dereferences, returns and unknown escapes stay excluded. Seven caller controls
+  pass. Original two-instruction body is unchanged; final object `18856326c6ed…`
+  passes canonical stock admission (93 processed instructions, limit 1,000,000).
+  NET=n test-run returns `-524`; the identical object executes on the existing
+  unchanged-checker NET=y image: 64 NULL and 960 identity observations. This
+  tests private borrowed address bits, not ownership transfer or publication.
+  Latest full WK **13,758 / 2,347 / 2,194** predates this rule.
+
 - Literal-marker raw: `results/u-writer-footprints-20261008.tar.gz`; summary:
   `results/u-writer-footprints-20261008/summary.json`. Six contracts/ten exclusions
   pass with source and matching-image layouts; atomic markers stay excluded.

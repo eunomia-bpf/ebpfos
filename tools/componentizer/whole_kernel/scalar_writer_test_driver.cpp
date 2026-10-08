@@ -26,7 +26,8 @@ static cl::opt<std::string> Control("writer-control",cl::init("valid"));
 static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
 static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
-struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;bool zeroWrite=false;};
+struct WriterField {int64_t offset;IntegerType *type;std::optional<int64_t> selfTarget=std::nullopt;bool zeroWrite=false;
+  std::optional<unsigned> targetArgument=std::nullopt;};
 class WriterReferences : public ValueMaterializer {
   Module &module;
   Function &original;
@@ -159,13 +160,13 @@ static std::optional<WriterView> writerView(Argument &argument) {
   DenseMap<Value *,SmallVector<int64_t,4>> seen;
   auto append=[](auto &fields,WriterField field,bool writing=false) {
     for(auto &old:fields)if(old.offset==field.offset && old.type==field.type) {
-      if(old.selfTarget==field.selfTarget) {old.zeroWrite&=field.zeroWrite;return true;}
+      if(old.selfTarget==field.selfTarget && old.targetArgument==field.targetArgument) {old.zeroWrite&=field.zeroWrite;return true;}
       // A pointer observation has two possible source values: NULL or the
       // same fixed within-record target. Reject arbitrary integer stores and
       // different targets; a boolean identity comparison would hide those.
       if(old.selfTarget && !field.selfTarget && (!writing || field.zeroWrite))return true;
       if(field.selfTarget && !old.selfTarget && (!writing || old.zeroWrite)) {
-        old.selfTarget=field.selfTarget;old.zeroWrite=false;return true;
+        old.selfTarget=field.selfTarget;old.targetArgument=field.targetArgument;old.zeroWrite=false;return true;
       }
       return false;
     }
@@ -226,14 +227,32 @@ static std::optional<WriterView> writerView(Argument &argument) {
           int64_t from=0;
           auto *source=GetPointerBaseWithConstantOffset(sourceValue,from,layout);
           auto dest=writer_diagnostic::fixedAddresses(store->getPointerOperand());
-          if(source!=&argument || !dest || dest->root!=&argument || from<0 ||
-              uint64_t(from)>=view.bytes)return std::nullopt;
+          auto *sourceArgument=dyn_cast<Argument>(source);
+          if(!dest || !sourceArgument || sourceArgument->getParent()!=argument.getParent() || from<0)return std::nullopt;
+          if(sourceArgument==&argument && dest->root!=&argument) {
+            // The other object's view observes this complete-slot copy. This
+            // input supplies only its address, never borrowed native storage.
+            if(!ebpfos::argumentPointerRepresentation(*sourceValue))return std::nullopt;
+            continue;
+          }
+          if(dest->root!=&argument)return std::nullopt;
+          uint64_t sourceBytes=view.bytes;
+          if(sourceArgument!=&argument) {
+            auto *pointer=dyn_cast_or_null<DIDerivedType>(ebpfos::mutableStorageType(
+                ebpfos::scalarArgumentSource(*sourceArgument)));
+            auto *pointee=pointer ? pointer->getBaseType() : nullptr;
+            if(!ebpfos::argumentPointerRepresentation(*sourceValue) || !pointee ||
+                !pointee->getSizeInBits() || pointee->getSizeInBits()%8)return std::nullopt;
+            sourceBytes=pointee->getSizeInBits()/8;
+          }
+          if(uint64_t(from)>=sourceBytes)return std::nullopt;
           // Observe topology, not relocated address bits. The original root
           // and its pointer stores remain unchanged on both sides.
           for(int64_t to:dest->offsets) {
             if(to<0 || uint64_t(to)>=view.bytes ||
                 layout.getPointerSize(0)>view.bytes-uint64_t(to))return std::nullopt;
             WriterField field{to,IntegerType::get(argument.getContext(),layout.getPointerSizeInBits(0)),from};
+            if(sourceArgument!=&argument)field.targetArgument=sourceArgument->getArgNo();
             if(!append(view.fields,field) || !append(view.writes,field,true))return std::nullopt;
           }
           continue;
@@ -365,7 +384,8 @@ int main(int argc,char **argv) {
   entry->addFnAttr(Attribute::OptimizeNone);entry->addFnAttr(Attribute::NoInline);
   b.SetInsertPoint(BasicBlock::Create(context,"entry",entry));
   auto *request=ArrayType::get(b.getInt64Ty(),6);
-  struct Observation {Value *address;IntegerType *type;Value *selfTarget;};
+  struct Observation {Value *address;IntegerType *type;Value *selfTarget;
+    std::optional<unsigned> targetArgument;int64_t targetOffset;};
   SmallVector<Value *,5> args;SmallVector<Observation,5> observations;
   for(Argument &arg:root->args()) {
     auto found=views.find(arg.getArgNo());
@@ -395,14 +415,38 @@ int main(int argc,char **argv) {
     }
     for(auto field:view.fields)observations.push_back({
         b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(field.offset)}),field.type,
-        field.selfTarget ? b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(*field.selfTarget)}) : nullptr});
-    args.push_back(data);
+        field.selfTarget && !field.targetArgument ? b.CreateInBoundsGEP(bytes,data,{b.getInt64(0),b.getInt64(*field.selfTarget)}) : nullptr,
+        field.targetArgument,field.selfTarget.value_or(0)});
+    // For a direct, address-only input, exercise NULL and the independently
+    // owned source-sized object. Never null a source nonnull/dereferenceable
+    // promise or a derived address (inbounds arithmetic has a separate domain).
+    bool nullableBits=view.fields.empty() && !arg.hasNonNullAttr() &&
+        !arg.getDereferenceableBytes() && ebpfos::argumentPointerRepresentation(arg) &&
+        llvm::all_of(arg.users(),[&](User *user) {
+          if(isa<DbgVariableIntrinsic>(user))return true;
+          auto *store=dyn_cast<StoreInst>(user);
+          return store && store->getValueOperand()==&arg;
+        });
+    if(nullableBits) {
+      auto *slot=b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()%5);
+      auto *word=b.CreateAlignedLoad(b.getInt64Ty(),slot,Align(8));
+      args.push_back(b.CreateSelect(b.CreateICmpEQ(word,b.getInt64(0)),
+          ConstantPointerNull::get(cast<PointerType>(arg.getType())),data));
+    } else args.push_back(data);
   }
   auto *call=b.CreateCall(root,args);call->setCallingConv(root->getCallingConv());
   for(unsigned i=0;i<5 && ObservationStart+i<observations.size();++i) {
-    auto [address,type,selfTarget]=observations[ObservationStart+i];
+    auto [address,type,selfTarget,targetArgument,targetOffset]=observations[ObservationStart+i];
+    if(targetArgument)selfTarget=b.CreateInBoundsGEP(b.getInt8Ty(),args[*targetArgument],b.getInt64(targetOffset));
     Value *word=selfTarget ? b.CreateICmpEQ(b.CreateAlignedLoad(PointerType::get(context,0),address,Align(1)),selfTarget) :
         b.CreateAlignedLoad(type,address,Align(1));
+    if(targetArgument) {
+      auto *bits=b.CreateAlignedLoad(PointerType::get(context,0),address,Align(1));
+      // NULL and identity must be distinct when the supplied input is NULL.
+      // Unexpected non-NULL bits also stay visible instead of collapsing to 0.
+      word=b.CreateSelect(b.CreateIsNull(bits),b.getInt64(0),
+          b.CreateSelect(b.CreateICmpEQ(bits,selfTarget),b.getInt64(1),b.getInt64(2)));
+    }
     b.CreateAlignedStore(b.CreateZExtOrTrunc(word,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));
   }
   auto *result=resultType->isVoidTy() ? b.getInt64(0) : b.CreateZExtOrTrunc(call,b.getInt64Ty());

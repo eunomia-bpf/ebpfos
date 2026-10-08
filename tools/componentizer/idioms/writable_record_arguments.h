@@ -276,9 +276,13 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       bool literalSlot = store && !store->isAtomic() &&
           literalPointerStorage(*store->getValueOperand()) &&
           writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan);
+      // Loaded bits and closed argument observations retain their original
+      // stores. The writable slot does not consume an incoming reference or
+      // establish a type/lifetime for any subsequent pointer interpretation.
       bool copiedSlot = range.low==range.high && store && !store->isAtomic() &&
           scalar->isPointerTy() && pointerSpan(offset,bytes.getFixedValue()) &&
-          loadedPointerRepresentation(*store->getValueOperand());
+          (loadedPointerRepresentation(*store->getValueOperand()) ||
+           argumentPointerRepresentation(*store->getValueOperand()));
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
         if ((!literalSlot && range.low!=range.high) || (!literalSlot && !copiedSlot && (!load || load->isAtomic() || (!numericPointerRead(*load) && !checkedPointerRead(*load)) ||

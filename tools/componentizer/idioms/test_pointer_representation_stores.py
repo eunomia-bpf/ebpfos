@@ -9,6 +9,7 @@ typedef unsigned long word;
 struct source { char *begin; };
 struct report { word type; char *begin, *end, *next; };
 struct owned { char *begin __attribute__((btf_decl_tag("owner"))); };
+struct type_owned { char __attribute__((btf_type_tag("owner"))) *begin; };
 struct frozen { char *const begin; };
 union overlap { char *begin; word integer; };
 char *saved;
@@ -24,6 +25,13 @@ word compared_bits(const struct source *s,struct report *d,char *candidate) {
 }
 void volatile_bits(const volatile struct source *s,volatile struct report *d) { d->begin=s->begin; }
 void incoming(char *p,struct report *d) { d->begin=p; }
+void incoming_owned(char *p __attribute__((btf_decl_tag("owner"))),struct report *d) { d->begin=p; }
+void incoming_type_owned(char __attribute__((btf_type_tag("owner"))) *p,struct report *d) { d->begin=p; }
+void type_owned_bits(char *p,struct type_owned *d) { d->begin=p; }
+word incoming_followed(char *p,struct report *d) { d->begin=p;return *p; }
+char *incoming_returned(char *p,struct report *d) { d->begin=p;return p; }
+void incoming_escaped(char *p,struct report *d) { d->begin=p;saved=p; }
+void incoming_unknown(char *p,struct report *d) { d->begin=p;consume(p); }
 void owned_bits(const struct source *s,struct owned *d) { d->begin=s->begin; }
 void frozen_bits(const struct source *s,struct frozen *d) { *(char **)d=s->begin; }
 void const_record(const struct source *s,const struct report *d) { ((struct report *)d)->begin=s->begin; }
@@ -56,8 +64,8 @@ def main():
         run(after+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(after+'.bc'),'-o',a.out/(after+'.o')])
     types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
     tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
-    accepted=('copy_bits','compared_bits','volatile_bits')
-    excluded=('incoming','owned_bits','frozen_bits','const_record','union_bits','partial_bits',
+    accepted=('copy_bits','compared_bits','volatile_bits','incoming')
+    excluded=('incoming_owned','incoming_type_owned','type_owned_bits','incoming_followed','incoming_returned','incoming_escaped','incoming_unknown','owned_bits','frozen_bits','const_record','union_bits','partial_bits',
               'optional_bits','followed_bits','escaped_bits','unknown_bits','returned_bits')
     for name in accepted:assert (functions[name],'arg:nonnull',1) in tags,name
     for name in excluded:assert (functions[name],'arg:nonnull',1) not in tags,name

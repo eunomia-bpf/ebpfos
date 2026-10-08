@@ -69,4 +69,28 @@ inline bool loadedPointerRepresentation(llvm::Value &root) {
   }
   return loaded;
 }
+// A source pointer argument used solely for comparisons and full-slot address
+// observations supplies representation bits, not a consumed reference. Every
+// use, including siblings of this derived view, must be closed; source argument
+// annotations remain excluded. The caller keeps its lifetime obligations and
+// the destination acquires neither ownership nor a dereference capability.
+inline bool argumentPointerRepresentation(llvm::Value &root) {
+  using namespace llvm;
+  Value *value=&root;
+  SmallPtrSet<Value *,16> seen;
+  while(seen.insert(value).second) {
+    if(auto *argument=dyn_cast<Argument>(value)) {
+      if(argument->hasByValAttr() || argument->hasInAllocaAttr() ||
+          argument->hasPreallocatedAttr())return false;
+      auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(scalarArgumentSource(*argument)));
+      return pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+          pointer->getAnnotations().empty() && !pointer->getDWARFAddressSpace() &&
+          pointer->getSizeInBits()==64 && numericPointerRead(*argument);
+    }
+    if(auto *gep=dyn_cast<GetElementPtrInst>(value))value=gep->getPointerOperand();
+    else if(auto *cast=dyn_cast<BitCastInst>(value))value=cast->getOperand(0);
+    else return false;
+  }
+  return false;
+}
 } // namespace ebpfos
