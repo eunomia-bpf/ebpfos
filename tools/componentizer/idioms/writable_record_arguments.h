@@ -6,6 +6,7 @@
 #include "bounded_writer_offsets.h"
 #include "joined_writer_offsets.h"
 #include "writer_pointer_slots.h"
+#include "literal_pointer_storage.h"
 #include "required_writer_declarations.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
@@ -268,21 +269,21 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       TypeSize bytes = layout.getTypeStoreSize(scalar);
       if (bytes.isScalable()) return false;
       auto *store = dyn_cast<StoreInst>(user);
-      auto *constant = store ? dyn_cast<Constant>(store->getValueOperand()) : nullptr;
-      // Exact full-slot NULL stores supply no pointer capability.
+      // Exact full-slot literal stores supply no pointer capability.
       // Preserve the source write; no live reference is acquired, released or
       // transferred by this ABI. Caller reference obligations remain live,
       // independently of erasing an address representation from this storage.
-      bool nullSlot = store && !store->isAtomic() && constant && constant->isNullValue() &&
+      bool literalSlot = store && !store->isAtomic() &&
+          literalPointerStorage(*store->getValueOperand()) &&
           writerPointerSlots(range,value,bytes.getFixedValue(),layout,pointerSpan);
       bool copiedSlot = range.low==range.high && store && !store->isAtomic() &&
           scalar->isPointerTy() && pointerSpan(offset,bytes.getFixedValue()) &&
           loadedPointerRepresentation(*store->getValueOperand());
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
-        if ((!nullSlot && range.low!=range.high) || (!nullSlot && !copiedSlot && (!load || load->isAtomic() || (!numericPointerRead(*load) && !checkedPointerRead(*load)) ||
+        if ((!literalSlot && range.low!=range.high) || (!literalSlot && !copiedSlot && (!load || load->isAtomic() || (!numericPointerRead(*load) && !checkedPointerRead(*load)) ||
             !pointerSpan(offset, bytes.getFixedValue())))) return false;
-      } else if (!nullSlot && !scalarInterval(range, bytes.getFixedValue())) {
+      } else if (!literalSlot && !scalarInterval(range, bytes.getFixedValue())) {
         if(range.low!=range.high)return false;
         // LLVM combines adjacent scalar fields into integer accesses. Prove
         // the original byte span without splitting the operation: each byte

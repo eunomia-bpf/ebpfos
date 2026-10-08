@@ -16,6 +16,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "../idioms/numeric_pointer_reads.h"
+#include "../idioms/literal_pointer_storage.h"
 #include "fixed_writer_addresses.h"
 #include <optional>
 using namespace llvm;
@@ -67,6 +68,10 @@ public:
         auto dest=copy->arg_begin();for(Argument &argument:function->args())mapping[&argument]=&*dest++;
         SmallVector<ReturnInst *,8> returns;
         CloneFunctionInto(copy,function,mapping,CloneFunctionChangeType::DifferentModule,returns,"",nullptr,nullptr,this);
+        // Cloning restores source text sections from the definition. Match
+        // whole-image units: native text sections are BPF subprograms, not
+        // entry sections. Leave the native oracle's source section intact.
+        if(!Native)copy->setSection("");
         copy->removeFnAttr(Attribute::AlwaysInline);copy->addFnAttr(Attribute::NoInline);
         for(StringRef name:{"fentry-call","fentry-record","patchable-function-entry","patchable-function-prefix"})copy->removeFnAttr(name);
       }
@@ -217,7 +222,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
           sourceValue=integer->getPointerOperand();
         }
         if(!store->isAtomic() && sourceValue->getType()->isPointerTy() &&
-            !isa<ConstantPointerNull>(sourceValue)) {
+            !ebpfos::literalPointerStorage(*sourceValue)) {
           int64_t from=0;
           auto *source=GetPointerBaseWithConstantOffset(sourceValue,from,layout);
           auto dest=writer_diagnostic::fixedAddresses(store->getPointerOperand());
@@ -275,7 +280,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
       if(auto *store=dyn_cast<StoreInst>(user)) {
         if(store->isAtomic())return std::nullopt;
         address=store->getPointerOperand();integer=dyn_cast<IntegerType>(store->getValueOperand()->getType());write=true;
-        if(!integer && isa<ConstantPointerNull>(store->getValueOperand()))
+        if(!integer && ebpfos::literalPointerStorage(*store->getValueOperand()))
           integer=IntegerType::get(store->getContext(),layout.getPointerSizeInBits(0));
       }
       if(address!=value || !integer || integer->getBitWidth()>64 || offset<0 ||

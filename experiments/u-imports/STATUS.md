@@ -36,6 +36,19 @@
 | Bounded PHI/select writer addresses retain one source record and every alternative's scalar span | **Seven additional whole-image interfaces**, including scheduler `place_entity` and core allocator `pcpu_chunk_refresh_hint`; no profile losses | Representative `gotoxy`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all ten accessed fields, zero mismatches**; original bytecode unchanged |
 | Original loop induction ranges and complete pointer-slot destinations contribute to writer contracts | **Six additional whole-image interfaces**, including core `rcu_segcblist_init` and `drain_zonestat`; no profile losses | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Next full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **3,072 pairs covering all eleven original views, zero mismatches**; executable bytes unchanged |
 | Closed numeric address observations written to declared scalar bytes of the same record | **One additional whole-image interface**, core `ns_tree_node_init`; zero losses; targets the **203 silent store** rows | Representative **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: original initializer, **1,024 pairs × three written views, zero mismatches**; encoded parent and both self-link identities |
+| Complete mutable pointer slots accept literal marker bits and constant-only PHI/select choices | **Two whole-image interfaces**, including locking-core `rt_mutex_proxy_unlock`; no losses; arbitrary addresses, live pointers, tags, partial slots and atomics remain excluded | Core representative **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: original function, **1,024 pairs × two views, zero mismatches**; both NULL and marker-one outcomes |
+
+- Literal-marker raw: `results/u-writer-footprints-20261008.tar.gz`; summary:
+  `results/u-writer-footprints-20261008/summary.json`. Six contracts/ten exclusions
+  pass with source and matching-image layouts; atomic markers stay excluded.
+  Original stores remain intact; no pointer or ownership authority is created.
+  Final object `e2f2b4a38317…` passes canonical stock admission (106 instructions,
+  unchanged limit); NET=n test-run returns `-524`. The identical object runs
+  on the existing NET=y image. This tests private lock-state writes, not paired
+  locking or concurrency. The first diagnostic section-relocation failure and
+  discarded non-core/zero-gain probes remain recorded. Latest full WK
+  **13,758 / 2,347 / 2,194** predates this rule; its full-run gain is pending.
+
 
 - Induction-slot raw: `results/u-slot-inductions-20261008.tar.gz`; retained
   `results/u-slot-inductions-20261008/summary.json`. Six contracts/fourteen
