@@ -22,7 +22,7 @@ parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/
 parser.add_argument('--test-image',type=Path,required=True)
 parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
 parser.add_argument('--admission-kernel-build',type=Path,help='alternate L1 build: use its vmlinux BTF and bzImage together for stock admission')
-parser.add_argument('--family',choices=('local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','strings'),default='arithmetic')
+parser.add_argument('--family',choices=('indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','strings'),default='arithmetic')
 args=parser.parse_args()
 admission_btf=args.admission_kernel_build.resolve()/'vmlinux' if args.admission_kernel_build else args.canonical/'vmlinux.btf'
 admission_image=args.admission_kernel_build.resolve()/'arch/x86/boot/bzImage' if args.admission_kernel_build else args.canonical/'image.bzImage'
@@ -87,16 +87,16 @@ while true; do /bin/busybox sleep 60; done
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
-    source=HERE/('cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
-    if args.family in ('calls','machine-queries','fences','cache'):
+    if args.family in ('indexed-frames','calls','machine-queries','fences','cache'):
         if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
         if not args.kop_bindings_plugin:
             raise ValueError('--kop-bindings-plugin is required for '+args.family)
-        fixture='asm_cache.S' if args.family=='cache' else 'asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
-        names=('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
+        fixture='asm_indexed_frames.S' if args.family=='indexed-frames' else 'asm_cache.S' if args.family=='cache' else 'asm_calls.S' if args.family=='calls' else 'asm_fences.S' if args.family=='fences' else 'asm_queries.S'
+        names=('indexed_frame_state',) if args.family=='indexed-frames' else ('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         (build/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,
@@ -138,7 +138,8 @@ try:
                 EBPFOS_TYPE_BTF=str(args.test_btf.resolve()),EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv')))
         command('codegen-execution',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'execution.bc','-o',build/'execution.o'])
     command('native',['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',*defines,source,*native_objects,'-o',build/'oracle'])
-    command('runner',['clang-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
+    runner_defines=['-DWRITE_VALUE_WORDS=16'] if args.family=='indexed-frames' else []
+    command('runner',['clang-18','-O2','-static',*runner_defines,'-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
         ROOT/'experiments/u-imports/write_closure_runner.c',args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     native=guest('native',args.canonical/'image.bzImage')
     bpf=guest('bpf',args.test_image)
@@ -146,7 +147,7 @@ try:
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024,differences=0,
         family=args.family,
-        instructions={'local-exchanges':['XADD32rm','XADD64rm','CMPXCHG32rm','CMPXCHG64rm'],'local-arithmetic':[op+str(width)+form for op,form in [('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr'),('ADD','mi8'),('SUB','mi8')] for width in (32,64)],'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
+        instructions={'indexed-frames':['MOV32mr','MOV64rm','MOV64mr','MOV64toPQIrr','PSLLDQri','MOVDQAmr','BSWAP32r','BSWAP64r'],'local-exchanges':['XADD32rm','XADD64rm','CMPXCHG32rm','CMPXCHG64rm'],'local-arithmetic':[op+str(width)+form for op,form in [('INC','m'),('DEC','m'),('ADD','mr'),('SUB','mr'),('ADD','mi8'),('SUB','mi8')] for width in (32,64)],'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
             'bit-tests':['BT32rr','BT64rr','BTS32rr','BTS64rr','BTR32rr','BTR64rr','BTC32rr','BTC64rr'],
             'locked-bits':['BTS32mr','BTS64mr','BTR32mr','BTR64mr','BTC32mr','BTC64mr','BTS32mi8','BTS64mi8'],
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],
@@ -171,6 +172,10 @@ try:
     if args.family=='cache':
         summary=json.loads((out/'summary.json').read_text())
         summary['observables']='registers, arithmetic flags and memory bytes; no cache-latency or persistence-ordering proof'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.family=='indexed-frames':
+        summary=json.loads((out/'summary.json').read_text())
+        summary['observables']='bounded indexed private-frame bytes, overlapping writes, scalar byte swaps, qword-to-XMM transfer, SIMD byte shift, preserved carry/zero flags and signed 32/64-bit comparison conditions including overflow'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='local-arithmetic':
         summary=json.loads((out/'summary.json').read_text())

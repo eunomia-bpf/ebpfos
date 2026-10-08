@@ -256,6 +256,12 @@ public:
       Value *value=scalar(inst.getOperand(1).getReg());if (!value || !value->getType()->isIntegerTy(32)) return fail();
       return finish({value,builder.getInt32(0),builder.getInt32(0),builder.getInt32(0)});
     }
+    if (opcode=="MOV64toPQIrr") {
+      if (inst.getNumOperands()!=2) return fail();
+      Value *value=scalar(inst.getOperand(1).getReg());if (!value || !value->getType()->isIntegerTy(64)) return fail();
+      return finish({builder.CreateTrunc(value,builder.getInt32Ty()),
+          builder.CreateTrunc(builder.CreateLShr(value,32),builder.getInt32Ty()),builder.getInt32(0),builder.getInt32(0)});
+    }
     if (opcode=="MOVDQUmr" || opcode=="MOVDQAmr" || opcode=="MOVPQI2QImr") {
       if (inst.getNumOperands()!=6) return fail();
       auto words=read(inst.getOperand(5).getReg());if (words.size()!=4) return fail();
@@ -302,6 +308,22 @@ public:
           d=c;c=b;b=a;a=builder.CreateAdd(first,second);
         }
         result={f,e,b,a};
+      }
+      return finish(result);
+    }
+    if (opcode=="PSLLDQri" || opcode=="PSRLDQri") {
+      if (inst.getNumOperands()!=3 || !inst.getOperand(2).isImm()) return fail();
+      auto words=read(inst.getOperand(1).getReg());if (words.size()!=4) return fail();
+      unsigned count=inst.getOperand(2).getImm()&255;SmallVector<Value *,16> result;
+      for (unsigned lane=0;lane<4;++lane) {
+        Value *word=builder.getInt32(0);
+        for (unsigned byte=0;byte<4;++byte) {
+          int source=int(lane*4+byte)+(opcode=="PSRLDQri"?int(count):-int(count));
+          if (source<0 || source>=16) continue;
+          Value *part=builder.CreateAnd(builder.CreateLShr(words[source/4],(source%4)*8),builder.getInt32(255));
+          word=builder.CreateOr(word,builder.CreateShl(part,byte*8));
+        }
+        result.push_back(word);
       }
       return finish(result);
     }

@@ -194,7 +194,7 @@ class FunctionEmitter {
   IRBuilder<> builder;
   std::array<AllocaInst *,16> registers;
   std::array<std::array<AllocaInst *,4>,16> aliases; // low8, high8, low16, low32
-  std::array<AllocaInst *,6> flags; // CF,ZF,SF,OF,PF,DF
+  std::array<AllocaInst *,8> flags; // CF,ZF,SF,OF,PF,DF, SF^OF, ZF|(SF^OF)
   std::vector<AllocaInst *> stack;
   std::map<uint64_t,BasicBlock *> blocks;
   std::map<uint64_t,int> depths;
@@ -252,7 +252,11 @@ class FunctionEmitter {
     error="symbolic scalar operand";return nullptr;
   }
   Value *flag(unsigned n) {return builder.CreateLoad(builder.getInt1Ty(),flags[n]);}
-  void flag(unsigned n,Value *value) {builder.CreateStore(value,flags[n]);}
+  void flag(unsigned n,Value *value) {
+    builder.CreateStore(value,flags[n]);
+    if (n==2 || n==3) builder.CreateStore(builder.CreateXor(flag(2),flag(3)),flags[6]);
+    if (n==1 || n==2 || n==3) builder.CreateStore(builder.CreateOr(flag(1),flag(6)),flags[7]);
+  }
   Value *undefinedFlag() {
     return builder.CreateFreeze(PoisonValue::get(builder.getInt1Ty()),"undefined.flag");
   }
@@ -265,13 +269,20 @@ class FunctionEmitter {
     flag(4,builder.CreateICmpEQ(builder.CreateAnd(count,builder.getInt8(1)),builder.getInt8(0)));
     (void)bits;
   }
-  void arithmeticFlags(Value *left,Value *right,Value *result,bool subtract) {
+  void arithmeticFlags(Value *left,Value *right,Value *result,bool subtract,bool withCarry=false) {
     resultFlags(result);
     flag(0,subtract?builder.CreateICmpULT(left,right):builder.CreateICmpULT(result,left));
     Value *same=builder.CreateXor(left,right);
     if (!subtract) same=builder.CreateNot(same);
     Value *overflow=builder.CreateAnd(same,builder.CreateXor(left,result));
     flag(3,builder.CreateICmpSLT(overflow,ConstantInt::get(left->getType(),0)));
+    if (subtract && !withCarry) {
+      // SUB/CMP's signed conditions are the comparison of the operands,
+      // including overflow. Preserve that predicate through SSA so range
+      // analysis can read the source guards without reconstructing flag bits.
+      builder.CreateStore(builder.CreateICmpSLT(left,right),flags[6]);
+      builder.CreateStore(builder.CreateICmpSLE(left,right),flags[7]);
+    }
   }
   Value *condition(unsigned code) {
     switch (code) {
@@ -282,10 +293,10 @@ class FunctionEmitter {
     case 7:return builder.CreateNot(builder.CreateOr(flag(0),flag(1)));
     case 8:return flag(2); case 9:return builder.CreateNot(flag(2));
     case 10:return flag(4); case 11:return builder.CreateNot(flag(4));
-    case 12:return builder.CreateXor(flag(2),flag(3));
-    case 13:return builder.CreateNot(builder.CreateXor(flag(2),flag(3)));
-    case 14:return builder.CreateOr(flag(1),builder.CreateXor(flag(2),flag(3)));
-    case 15:return builder.CreateNot(builder.CreateOr(flag(1),builder.CreateXor(flag(2),flag(3))));
+    case 12:return flag(6);
+    case 13:return builder.CreateNot(flag(6));
+    case 14:return flag(7);
+    case 15:return builder.CreateNot(flag(7));
     default:error="unsupported condition code";return nullptr;
     }
   }
@@ -348,7 +359,8 @@ class FunctionEmitter {
       error="non-general-purpose memory base requires typed data binding";return nullptr;
     }
     if (current) {
-      if (Value *frame=frames.address(builder,decoder,current->offset,inst,first,bytes,error)) return frame;
+      if (Value *frame=frames.address(builder,decoder,current->offset,inst,first,bytes,
+                                     [&](unsigned reg) {return read(reg);},error)) return frame;
       if (!error.empty()) return nullptr;
     }
     if ((baseInfo && baseInfo->index==4) || (indexInfo && indexInfo->index==4)) {
@@ -444,6 +456,7 @@ public:
       slot=builder.CreateAlloca(builder.getInt1Ty());
       builder.CreateStore(builder.CreateFreeze(PoisonValue::get(builder.getInt1Ty()),"unbound.flag"),slot);
     }
+    flag(2,flag(2)); // bind the derived conditions to the initial flag state
     if (abi.directionFlagClear) flag(5,builder.getFalse());
     std::vector<WeakTrackingVH> returnDirections;
     for (unsigned i=0;i<64;++i) stack.push_back(builder.CreateAlloca(builder.getInt64Ty()));
@@ -794,6 +807,14 @@ public:
         bool done=false;
         for (unsigned bits:{8U,16U,32U,64U}) {
           std::string width=std::to_string(bits);
+          if ((bits==32 || bits==64) && opcode=="BSWAP"+width+"r") {
+            if (inst.getNumOperands()!=2 || !inst.getOperand(0).isReg() || !inst.getOperand(1).isReg())
+              return fail("invalid byte-swap operand");
+            Value *value=read(inst.getOperand(1).getReg());
+            if (!value || !write(inst.getOperand(0).getReg(),builder.CreateUnaryIntrinsic(Intrinsic::bswap,value)))
+              return fail(error);
+            done=true;break;
+          }
           bool immediateStore=opcode=="MOV"+width+"mi" || (bits==64 && opcode=="MOV64mi32");
           if (opcode=="MOV"+width+"rm" || opcode=="MOV"+width+"mr" || immediateStore ||
               opcode=="LEA"+width+"r") {
@@ -843,7 +864,7 @@ public:
             Value *carry=builder.CreateZExt(flag(0),builder.getIntNTy(bits));
             Value *first=subtract?builder.CreateSub(left,right):builder.CreateAdd(left,right);
             Value *result=subtract?builder.CreateSub(first,carry):builder.CreateAdd(first,carry);
-            arithmeticFlags(left,right,result,subtract);
+            arithmeticFlags(left,right,result,subtract,true);
             flag(0,builder.CreateOr(subtract?builder.CreateICmpULT(left,right):builder.CreateICmpULT(first,left),
                 subtract?builder.CreateICmpULT(first,carry):builder.CreateICmpULT(result,first)));
             if (!write(destination,result)) return fail(error);
@@ -1039,6 +1060,8 @@ public:
     FunctionAnalysisManager analyses;PassBuilder passes;
     passes.registerFunctionAnalyses(analyses);
     if (!vectors.validateAlignments(error,analyses.getResult<ScalarEvolutionAnalysis>(function))) return fail(error);
+    if (!frames.validateIndexed(function,analyses.getResult<ScalarEvolutionAnalysis>(function),
+          analyses.getResult<LazyValueAnalysis>(function),tree,error)) return fail(error);
     // Check native vector alignment before scalar replacement can remove a
     // local access. All bytes start as frozen unknowns, so an uninitialized
     // read remains an explicit incoming-state failure after promotion.

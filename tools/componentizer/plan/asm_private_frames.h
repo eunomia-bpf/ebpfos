@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "llvm/ADT/BitVector.h"
+#include "llvm/Analysis/LazyValueInfo.h"
+#include "llvm/IR/CFG.h"
 
 namespace asm_lifter {
 // A private frame is a constant allocation below the caller's stack. Entry
@@ -20,7 +23,10 @@ class PrivateFramePlan {
           touched==other.touched && aligned==other.aligned;
     }
   };
-  struct Region {uint64_t size;Align alignment;Point parent;AllocaInst *storage=nullptr;unsigned accessAlignment=0;};
+  struct Region {uint64_t size;Align alignment;Point parent;AllocaInst *storage=nullptr;unsigned accessAlignment=0;bool indexed=false;};
+  struct Address {uint64_t object;WeakTrackingVH pointer,integer,offset;};
+  SmallVector<Address> addresses;
+  SmallVector<StoreInst *> initializers;
   std::map<uint64_t,State> states;
   std::map<uint64_t,Region> regions;
   bool enabled=false;
@@ -110,8 +116,8 @@ public:
         if (!base) continue;
         if (!base->object) return fail("incoming or saved stack memory requires an execution-context type");
         if (desc.isCall() || opcode.starts_with("LEA")) return fail("native frame address escapes its private stack object");
-        if (inst.getOperand(first+2).getReg()) return fail("indexed local stack memory needs a bounded frame index");
         auto &region=regions.at(base->object);
+        region.indexed|=bool(inst.getOperand(first+2).getReg());
         if (!region.accessAlignment || base->alignment<region.accessAlignment) region.accessAlignment=base->alignment;
         state.touched=true;
       }
@@ -146,7 +152,16 @@ public:
       for (uint64_t next:successors) {
         auto [found,added]=states.emplace(next,state);
         if (added) work.push_back(next);
-        else if (!(found->second==state)) return fail("inconsistent private-frame state at CFG join");
+        else {
+          auto merged=found->second;
+          // Access and alignment history constrain later adjustments; they
+          // are may-facts. An untouched predecessor cannot erase a touch on
+          // another edge. Stack objects, offsets and aliases must still agree.
+          merged.touched|=state.touched;merged.aligned|=state.aligned;
+          State comparable=state;comparable.touched=merged.touched;comparable.aligned=merged.aligned;
+          if (!(merged==comparable)) return fail("inconsistent private-frame state at CFG join");
+          if (!(merged==found->second)) {found->second=merged;work.push_back(next);}
+        }
       }
     }
     for (auto &[id,region]:regions)
@@ -159,21 +174,153 @@ public:
       region.storage->setAlignment(region.alignment);
       for (uint64_t i=0;i<region.size;++i) {
         Value *unknown=builder.CreateFreeze(PoisonValue::get(builder.getInt8Ty()),"unbound.frame.byte");
-        builder.CreateStore(unknown,builder.CreateGEP(builder.getInt8Ty(),region.storage,builder.getInt64(i)));
+        initializers.push_back(builder.CreateStore(unknown,builder.CreateGEP(builder.getInt8Ty(),region.storage,builder.getInt64(i))));
       }
     }
   }
   Value *address(IRBuilder<> &builder,ObjectDecoder &decoder,uint64_t pc,const MCInst &inst,
-      unsigned first,unsigned bytes,std::string &error) {
+      unsigned first,unsigned bytes,const std::function<Value *(unsigned)> &read,std::string &error) {
     if (!enabled || !states.count(pc)) return nullptr;
     auto base=bank(inst.getOperand(first).getReg(),decoder);auto &state=states.at(pc);
     auto point=base && *base==4?std::optional<Point>(state.rsp):base && *base==5?state.rbp:std::nullopt;
     if (!point || !point->object) return nullptr;
     auto &region=regions.at(point->object);int64_t offset=point->offset+inst.getOperand(first+3).getImm();
-    if (offset<0 || uint64_t(offset)>region.size || bytes>region.size-uint64_t(offset) ||
-        inst.getOperand(first+2).getReg()) {error="local memory access exceeds its allocated frame";return nullptr;}
-    auto *pointer=builder.CreateGEP(builder.getInt8Ty(),region.storage,builder.getInt64(offset));
-    return builder.CreatePtrToInt(pointer,builder.getInt64Ty());
+    unsigned index=inst.getOperand(first+2).getReg();
+    if (!index && (offset<0 || uint64_t(offset)>region.size || bytes>region.size-uint64_t(offset)))
+      {error="local memory access exceeds its allocated frame";return nullptr;}
+    Value *relative=builder.getInt64(offset);
+    if (index) {
+      Value *value=read(index);if (!value) return nullptr;
+      relative=builder.CreateAdd(relative,builder.CreateMul(builder.CreateZExtOrTrunc(value,builder.getInt64Ty()),
+          builder.getInt64(inst.getOperand(first+1).getImm())));
+    }
+    auto *pointer=builder.CreateGEP(builder.getInt8Ty(),region.storage,relative);
+    auto *integer=builder.CreatePtrToInt(pointer,builder.getInt64Ty());
+    addresses.push_back({point->object,pointer,integer,relative});
+    return integer;
+  }
+  // Dynamic GEPs prevent scalar replacement from proving that the frozen
+  // initial bytes are dead. Prove bounds and definite initialization before
+  // removing those stores. No value, bound, alignment or source CFG is changed.
+  bool validateIndexed(Function &function,ScalarEvolution &evolution,LazyValueInfo &ranges,
+                       DominatorTree &dominators,std::string &error) {
+    if (llvm::none_of(regions,[](const auto &entry) {return entry.second.indexed;})) return true;
+    struct Reference {uint64_t object;Value *offset;int64_t bias;};
+    std::function<std::optional<Reference>(Value *)> resolve=[&](Value *pointer)->std::optional<Reference> {
+      for (const auto &[id,region]:regions) if (region.storage==pointer)
+        return Reference{id,ConstantInt::get(Type::getInt64Ty(function.getContext()),0),0};
+      for (const auto &address:addresses)
+        if (address.pointer==pointer || address.integer==pointer)
+          return Reference{address.object,address.offset,0};
+      if (auto *gep=dyn_cast<GetElementPtrInst>(pointer)) {
+        APInt offset(64,0);
+        if (gep->accumulateConstantOffset(function.getParent()->getDataLayout(),offset))
+          if (auto base=resolve(gep->getPointerOperand())) {base->bias+=offset.getSExtValue();return base;}
+      }
+      if (auto *cast=dyn_cast<CastInst>(pointer))
+        if (isa<IntToPtrInst>(cast) || isa<PtrToIntInst>(cast) || isa<BitCastInst>(cast))
+          return resolve(cast->getOperand(0));
+      return std::nullopt;
+    };
+    struct Access {Instruction *instruction;uint64_t object,lo,hi,bytes;const SCEV *offset;bool store;};
+    SmallVector<Access> accesses;
+    SmallPtrSet<Instruction *,32> initialization;
+    for (auto *store:initializers) initialization.insert(store);
+    for (auto &block:function) for (auto &instruction:block) {
+      if (initialization.count(&instruction)) continue;
+      auto *load=dyn_cast<LoadInst>(&instruction);auto *store=dyn_cast<StoreInst>(&instruction);
+      if (!load && !store) continue;
+      Value *pointer=load?load->getPointerOperand():store->getPointerOperand();
+      auto reference=resolve(pointer);
+      if (!reference) {
+        // Reject an unrecognized address derived from a private allocation.
+        // A value loaded from a frame is data, not an alias of the frame.
+        SmallPtrSet<Value *,32> visited;SmallVector<Value *> work{pointer};
+        while (!work.empty()) {
+          Value *value=work.pop_back_val();if (!visited.insert(value).second) continue;
+          for (const auto &[id,region]:regions) if (region.indexed && value==region.storage) {
+            error="indexed local memory address could not be reconstructed";return false;
+          }
+          if (auto *instruction=dyn_cast<Instruction>(value))
+            if (!isa<LoadInst>(instruction) && !instruction->mayHaveSideEffects())
+              for (Value *operand:instruction->operands()) work.push_back(operand);
+        }
+        continue;
+      }
+      if (!regions.at(reference->object).indexed) continue;
+      auto &region=regions.at(reference->object);
+      Type *type=load?load->getType():store->getValueOperand()->getType();
+      uint64_t bytes=function.getParent()->getDataLayout().getTypeStoreSize(type);
+      const SCEV *offset=evolution.getAddExpr(evolution.getSCEV(reference->offset),
+          evolution.getConstant(APInt(64,reference->bias)));
+      auto range=evolution.getUnsignedRange(offset);
+      // LVI contributes facts from the original branch edges. Querying at
+      // the memory instruction avoids assuming a guard on a different path.
+      auto context=ranges.getConstantRange(reference->offset,&instruction,false);
+      context=context.add(ConstantRange(APInt(64,reference->bias)));
+      range=range.intersectWith(context);
+      if (range.isEmptySet() || range.getUnsignedMax().getActiveBits()>63 ||
+          range.getUnsignedMax().getZExtValue()>region.size ||
+          bytes>region.size-range.getUnsignedMax().getZExtValue()) {
+        error=(Twine("indexed local memory access lacks a proved frame bound at ")+block.getName()).str();return false;
+      }
+      accesses.push_back({&instruction,reference->object,range.getUnsignedMin().getZExtValue(),
+          range.getUnsignedMax().getZExtValue(),bytes,offset,bool(store)});
+    }
+    using Facts=std::map<uint64_t,BitVector>;
+    Facts empty,full;
+    for (auto &[id,region]:regions) if (region.indexed) {
+      empty.emplace(id,BitVector(region.size));full.emplace(id,BitVector(region.size,true));
+    }
+    std::map<BasicBlock *,Facts> incoming,outgoing;
+    for (auto &block:function) {incoming[&block]=full;outgoing[&block]=full;}
+    auto stores=[&](BasicBlock *block,Facts &facts) {
+      for (const auto &access:accesses) if (access.store && access.instruction->getParent()==block)
+        // A variable store definitely writes only the intersection of its
+        // possible spans, never the union of locations it might write.
+        if (access.hi<access.lo+access.bytes) facts.at(access.object).set(access.hi,access.lo+access.bytes);
+    };
+    bool changed;
+    do {
+      changed=false;
+      for (auto &block:function) {
+        Facts facts=(&block==&function.getEntryBlock() || pred_empty(&block))?empty:full;
+        for (auto *predecessor:predecessors(&block))
+          for (auto &[id,bits]:facts) bits&=outgoing.at(predecessor).at(id);
+        incoming[&block]=facts;stores(&block,facts);
+        if (outgoing.at(&block)!=facts) {outgoing[&block]=std::move(facts);changed=true;}
+      }
+    } while (changed);
+    for (auto &block:function) {
+      Facts facts=incoming.at(&block);
+      for (const auto &access:accesses) if (access.instruction->getParent()==&block) {
+        if (!access.store) {
+          bool initialized=true;
+          for (uint64_t byte=access.lo;byte<access.hi+access.bytes;++byte)
+            if (!facts.at(access.object).test(byte)) {initialized=false;break;}
+          // A dominating store at the same dynamic offset also proves the
+          // read. This covers computed spill/reload pairs inside a loop.
+          if (!initialized) for (const auto &writer:accesses) {
+            if (!writer.store || writer.object!=access.object ||
+                !dominators.dominates(writer.instruction,access.instruction)) continue;
+            const SCEV *delta=evolution.getMinusSCEV(access.offset,writer.offset);
+            auto *constant=dyn_cast<SCEVConstant>(delta);
+            if (constant && !constant->getAPInt().isNegative() &&
+                constant->getAPInt().getLimitedValue()<=writer.bytes &&
+                access.bytes<=writer.bytes-constant->getAPInt().getLimitedValue()) {initialized=true;break;}
+          }
+          if (!initialized) {error=(Twine("indexed local memory reads bytes not definitely initialized at ")+block.getName()).str();return false;}
+        } else if (access.hi<access.lo+access.bytes)
+          facts.at(access.object).set(access.hi,access.lo+access.bytes);
+      }
+    }
+    for (auto *store:initializers)
+      if (auto reference=resolve(store->getPointerOperand()))
+        if (regions.at(reference->object).indexed) {
+          auto *unknown=cast<FreezeInst>(store->getValueOperand());store->eraseFromParent();
+          if (unknown->use_empty()) unknown->eraseFromParent();
+        }
+    return true;
   }
   bool hasStorage() const {return !regions.empty();}
 };

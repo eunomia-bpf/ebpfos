@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Prove indexed private-frame bounds and initialized bytes; retain SUB/CMP signed predicates; decode scalar byte swaps and SIMD byte shifts | All 120 attempted: 21 lifted, 47 aliases, 52 unavailable; current WK emitted-body replay: 19 compiled, seven named admissions. No additional body emitted; whole-image delta pending. SHA-NI next fails a frame bound; AVX2 next fails VPSHUFBYrr | One frame family: 1,024 separate native/eBPF KVM pairs, zero differences; indexed bytes, overlapping stores, swaps, SIMD transfer/shift and signed conditions; canonical stock load succeeds; 24 frame and 25 constraint controls |
 | Bind unlocked XADD/CMPXCHG addresses through existing per-opcode effects without an alignment promise | All 120 rows unchanged: 21 lifted / 47 C-alias obligations / 52 unavailable. WK inline-family replay: 12 more emitted, zero admitted; full-image delta pending | One local-exchange family: 1,024 separate native/eBPF KVM pairs, zero differences; packed words, old results and zero flags; matching stock admission succeeds |
 | Use existing local XADD effects for unlocked memory arithmetic in the MC inline lifter | 0 measured admission gain; all 120 rows unchanged: 21 lifted / 47 C-alias obligations / 52 unavailable; file IR unchanged | One local-arithmetic family: 1,024 separate native/eBPF KVM pairs, zero differences; packed global words and sign/zero outputs; matching stock admission succeeds |
 | Retain x86 DF through existing local KOperation lowering before file/inline CALL binding | Pending next WK full run; all 120 rows remain 21 lifted / 47 C-alias obligations / 52 unavailable; file IR unchanged | Extended CALL family: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock admission succeeds |
@@ -27,20 +28,22 @@
 | Share LFENCE KOperation emission with inline MC translation | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; emitted IR unchanged | Inline and decoded-file LFENCE: 1,024 separate native/eBPF KVM pairs, zero differences; matching L1 stock load succeeds; registers/flags and timestamp widths, no timing proof |
 
 Current complete assembly batch: **21 lifted, 47 weak C-body alias obligations,
-52 unavailable**. Earlier isolated diagnostics recorded **19/21 compiled** and
-**7/21 admitted**; these predate WK’s current admission method with real callees.
-Current whole-image admission and closure-complete await WK's full run.
+52 unavailable**. The current emitted-body replay uses WK’s saved compiler and
+real-callee loader: **19/21 compiled**, **7/21 named admissions**. Five pointer-return
+bodies and two incomplete BTF prototypes are not checked; three bodies fail
+nullable-pointer access; two exceed the
+BPF stack limit; two thunks need their real C callees. This scope does not measure
+whole-image admission or closure-complete; those await WK’s full run.
 `__SCT__*` remains SC's lane.
 
 Remaining lift failures: exception recovery 24; caller state/ABI 16; indexed
-frames 2; bootstrap stack context 1; typed data relocation
+computational bodies 2 (AVX2 shuffle opcode / SHA-NI frame bound); bootstrap stack context 1; typed data relocation
 4; call ABI 2; external branches 2; opcode 1.
 Latest codegen/load failures: pointer return ABI 5; incomplete pointer BTF
 types 2; nullable-pointer access 3; BPF stack limit 2; missing compiled C
 callees 2 (stock check not reached). Every failure is retained raw.
 Core: `copy_mc_enhanced_fast_string` requires machine-check recovery (type 14);
-`__switch_to_asm` requires P7/P8 task-context bindings. Indexed frames need
-bounds and initialized-byte proofs.
+`__switch_to_asm` requires P7/P8 task-context bindings. SHA-NI still needs a proved index bound; AVX2 needs decoded shuffle rules.
 
 Native oracle and stock admission: canonical Linux 7.1.8 `#10`. Differential
 eBPF execution: Linux 7.1.8-00269-gb809cfaaf37b-dirty `#63`; differential guests
@@ -117,3 +120,5 @@ DF-transfer raw: `results/p-proof-df-20261008.tar.gz` (all rows, CLI/pass agreem
 Local-arithmetic raw: `results/p-local-arithmetic-20261008.tar.gz` (all rows and CLI/pass agreement), `results/p-local-arithmetic-global-kvm-20261008.tar.gz` (family differential). Whole-image acceptance awaits WK’s next completed run.
 
 Local-exchange raw: `results/p-local-exchanges-20261008.tar.gz` (all rows and CLI/pass agreement, affected-family WK compilation and leaf loads), `results/p-local-exchanges-kvm-20261008.tar.gz` (family differential). File IR is unchanged.
+
+Frame-rule raw: `results/p-indexed-frames-20261008.tar.gz` (all-120 CLI/pass agreement and host controls), `results/p-indexed-frames-wk-20261008.tar.gz` (all 21 WK compiler/load results), `results/p-indexed-frames-comparison-final-kvm-20261008.tar.gz` (differential). The main archive retains earlier family attempts: runner layout mismatch, canonical test-run unavailable (-524), and unsupported OR64mr in the initial fixture. No assumed frame bounds or initialized bytes are added.

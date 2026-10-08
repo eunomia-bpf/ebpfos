@@ -123,6 +123,109 @@ class PrivateFrames(unittest.TestCase):
         _,report=self.lift('movw %di,(%rsp)\nmovq (%rsp),%rax', expected=False)
         self.assertIn('incoming state',report['failure'])
 
+    def test_bounded_index_preserves_overlapping_byte_accesses(self):
+        body='movq %rdi,0(%rsp)\nmovq %rdi,8(%rsp)\nmovq %rdi,16(%rsp)\nmovq %rdi,24(%rsp)\n'
+        body+='andq $15,%rsi\nmovq %rdi,4(%rsp,%rsi)\nmovq (%rsp,%rsi),%rax'
+        work,_=self.lift(body)
+        libraries=self.libraries(work);rng=random.Random(190243)
+        for library in libraries:
+            library.probe.argtypes=[ctypes.c_uint64]*2;library.probe.restype=ctypes.c_uint64
+        for index in range(64):
+            value=rng.getrandbits(64);frame=bytearray(value.to_bytes(8,'little')*4)
+            offset=index&15;frame[offset+4:offset+12]=value.to_bytes(8,'little')
+            expected=int.from_bytes(frame[offset:offset+8],'little')
+            self.assertEqual([library.probe(value,index) for library in libraries],[expected]*2)
+
+    def test_index_bounds_include_scale_displacement_and_access_width(self):
+        for body in ('movq (%rsp,%rsi),%rax',
+                     'andq $31,%rsi\nmovq (%rsp,%rsi),%rax',
+                     'andq $7,%rsi\nmovq 1(%rsp,%rsi,4),%rax',
+                     'andq $15,%rsi\nmovq -1(%rsp,%rsi),%rax'):
+            with self.subTest(body=body):
+                _,report=self.lift(body,expected=False)
+                self.assertIn('proved frame bound',report['failure'])
+
+    def test_source_signed_guards_prove_an_index_without_clamping(self):
+        body='movq %rdi,0(%rsp)\nmovq %rdi,8(%rsp)\nmovq %rdi,16(%rsp)\nmovq %rdi,24(%rsp)\n'
+        body+='cmpq $0,%rsi\njl .Loutside\ncmpq $24,%rsi\njge .Loutside\nmovq (%rsp,%rsi),%rax\njmp .Ldone\n.Loutside:\nmovq $0,%rax\n.Ldone:\n'
+        work,_=self.lift(body)
+        for library in self.libraries(work):
+            library.probe.argtypes=[ctypes.c_uint64]*2;library.probe.restype=ctypes.c_uint64
+            value=0x0807060504030201;frame=value.to_bytes(8,'little')*4
+            for index in (0,1,7,8,15,23,24,31,(1<<63)-1,1<<63,(1<<64)-1):
+                expected=int.from_bytes(frame[index:index+8],'little') if index<24 else 0
+                self.assertEqual(library.probe(value,index),expected)
+
+    def test_byte_swap_zero_extension_and_preserved_signed_flags(self):
+        for width in (32,64):
+            suffix='l' if width==32 else 'q';destination='%eax' if width==32 else '%rax'
+            left='%edi' if width==32 else '%rdi';right='%esi' if width==32 else '%rsi'
+            work,_=self.lift(f'movq %rdi,%rax\ncmp{suffix} {right},{left}\nbswap{suffix} {destination}\njge .Lge\nmovq %rax,(%rdx)\nmovq $1,%rax\nretq\n.Lge:\nmovq %rax,(%rdx)\nmovq $0,%rax',
+                'i64 (i64, i64, ptr)',prologue='',tail='retq\n')
+            mask=(1<<width)-1;rng=random.Random(3829)
+            for library in self.libraries(work):
+                library.probe.argtypes=[ctypes.c_uint64]*2+[ctypes.c_void_p];library.probe.restype=ctypes.c_uint64
+                for _ in range(64):
+                    a,b=rng.getrandbits(64),rng.getrandbits(64);output=ctypes.c_uint64()
+                    signed=lambda v:((v&mask)^(1<<(width-1)))-(1<<(width-1))
+                    self.assertEqual(library.probe(a,b,ctypes.byref(output)),int(signed(a)<signed(b)))
+                    self.assertEqual(output.value,int.from_bytes((a&mask).to_bytes(width//8,'little'),'big'))
+
+    def test_simd_byte_shifts_and_scalar_qword_transfer(self):
+        for opcode in ('pslldq','psrldq'):
+            for count in (0,1,7,8,15,16,255):
+                with self.subTest(opcode=opcode,count=count):
+                    work,_=self.lift(f'movq %rdi,%xmm0\n{opcode} ${count},%xmm0\nmovdqu %xmm0,(%rsi)',
+                        'void (i64, ptr)',prologue='',tail='retq\n')
+                    for library in self.libraries(work):
+                        library.probe.argtypes=[ctypes.c_uint64,ctypes.c_void_p];library.probe.restype=None
+                        value=0x123456789abcdef0;output=(ctypes.c_ubyte*16)()
+                        library.probe(value,output)
+                        expected=0 if count>=16 else (value<<(8*count))&((1<<128)-1) if opcode=='pslldq' else value>>(8*count)
+                        self.assertEqual(bytes(output),expected.to_bytes(16,'little'))
+
+    def test_possible_store_locations_do_not_prove_initialization(self):
+        _,report=self.lift('andq $7,%rsi\nmovq %rdi,(%rsp,%rsi)\nmovq (%rsp),%rax',expected=False)
+        self.assertIn('not definitely initialized',report['failure'])
+
+    def test_dominating_store_proves_reload_at_the_same_dynamic_index(self):
+        work,_=self.lift('andq $7,%rsi\nmovq %rdi,(%rsp,%rsi)\nmovq (%rsp,%rsi),%rax')
+        for library in self.libraries(work):
+            library.probe.argtypes=[ctypes.c_uint64]*2;library.probe.restype=ctypes.c_uint64
+            for index in range(16):self.assertEqual(library.probe(0x123456789abcdef0,index),0x123456789abcdef0)
+
+    def test_indexed_initialization_intersects_cfg_predecessors(self):
+        _,report=self.lift('movb $0,31(%rsp)\nandq $7,%rsi\ntestq %rdi,%rdi\njz .Lread\nmovq %rdi,(%rsp,%rsi)\n.Lread:\nmovq (%rsp,%rsi),%rax',expected=False)
+        self.assertIn('not definitely initialized',report['failure'])
+
+    def test_store_in_a_skippable_loop_does_not_initialize_the_exit(self):
+        _,report=self.lift('movb $0,31(%rsp)\nandq $7,%rsi\nmovq %rdi,%rcx\ntestq %rcx,%rcx\njz .Lread\n.Lloop:\nmovq %rdi,(%rsp,%rsi)\nsubq $1,%rcx\njnz .Lloop\n.Lread:\nmovq (%rsp,%rsi),%rax',expected=False)
+        self.assertIn('not definitely initialized',report['failure'])
+
+    def test_indexed_store_does_not_bind_an_unknown_register(self):
+        _,report=self.lift('andq $7,%rsi\nmovq %r10,(%rsp,%rsi)\nmovq (%rsp,%rsi),%rax',expected=False)
+        self.assertIn('incoming state',report['failure'])
+
+    def test_alignment_after_a_touch_on_either_predecessor_is_rejected(self):
+        _,report=self.lift('testq %rdi,%rdi\njz .Ljoin\nmovq %rdi,(%rsp)\n.Ljoin:\nandq $-16,%rsp\nmovq $0,%rax',
+            expected=False,prologue='pushq %rbp\nmovq %rsp,%rbp\nsubq $32,%rsp\n')
+        self.assertIn('alignment requires an unused allocation',report['failure'])
+
+    def test_borrow_updates_the_signed_conditions_from_actual_flags(self):
+        for width in (8,16,32,64):
+            suffix={8:'b',16:'w',32:'l',64:'q'}[width]
+            left={8:'%dil',16:'%di',32:'%edi',64:'%rdi'}[width]
+            right={8:'%sil',16:'%si',32:'%esi',64:'%rsi'}[width]
+            work,_=self.lift(f'stc\nsbb{suffix} {right},{left}\njge .Lge\nmovq $1,%rax\nretq\n.Lge:\nmovq $0,%rax',
+                prologue='',tail='retq\n')
+            mask=(1<<width)-1;rng=random.Random(739);
+            cases=[0,1,mask,1<<(width-1),(1<<(width-1))-1]
+            pairs=[(a,b) for a in cases for b in cases]+[(rng.getrandbits(width),rng.getrandbits(width)) for _ in range(64)]
+            for library in self.libraries(work):
+                library.probe.argtypes=[ctypes.c_uint64]*2;library.probe.restype=ctypes.c_uint64
+                signed=lambda v:(v^(1<<(width-1)))-(1<<(width-1))
+                for a,b in pairs:self.assertEqual(library.probe(a,b),int(signed(a)<signed(b)+1))
+
     def test_access_width_must_fit_the_frame(self):
         _,report=self.lift('movl $0,29(%rsp)\nmovl $0,%eax', expected=False)
         self.assertIn('exceeds its allocated frame',report['failure'])
