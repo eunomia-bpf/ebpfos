@@ -826,13 +826,13 @@ public:
       if (!live.count(&instruction)) dead.push_back(&instruction);
     for (auto *instruction:dead) instruction->dropAllReferences();
     for (auto *instruction:dead) instruction->eraseFromParent();
-    if (!vectors.validateAlignments(error)) return fail(error);
+    FunctionAnalysisManager analyses;PassBuilder passes;
+    passes.registerFunctionAnalyses(analyses);
+    if (!vectors.validateAlignments(error,analyses.getResult<ScalarEvolutionAnalysis>(function))) return fail(error);
     // Check native vector alignment before scalar replacement can remove a
     // local access. All bytes start as frozen unknowns, so an uninitialized
     // read remains an explicit incoming-state failure after promotion.
     if (frames.hasStorage()) {
-      FunctionAnalysisManager analyses;PassBuilder passes;
-      passes.registerFunctionAnalyses(analyses);
       SROAPass(SROAOptions::PreserveCFG).run(function,analyses);
     }
     for (auto &block:function) for (auto &inst:block)

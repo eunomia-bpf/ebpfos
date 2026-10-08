@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include <functional>
+#include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/IR/ValueHandle.h"
 
 namespace asm_lifter {
@@ -13,7 +14,7 @@ class VectorState {
   Function &function;
   ObjectDecoder &decoder;
   std::array<std::array<AllocaInst *,16>,32> slots{};
-  struct AlignmentRequest { WeakTrackingVH access; Align required; };
+  struct AlignmentRequest { WeakTrackingVH access,address; Align required; };
   SmallVector<AlignmentRequest> alignmentRequests;
   struct Register {unsigned index,lanes;};
   std::optional<Register> reg(unsigned number) {
@@ -52,7 +53,7 @@ class VectorState {
     for (unsigned i=0;i<count;++i) {
       auto *pointer=builder.CreateGEP(builder.getInt8Ty(),builder.CreateIntToPtr(address,builder.getPtrTy()),builder.getInt64(i*4));
       auto *value=builder.CreateAlignedLoad(builder.getInt32Ty(),pointer,Align(1));
-      if (alignment>Align(1)) alignmentRequests.push_back({value,commonAlignment(alignment,i*4)});
+      if (alignment>Align(1)) alignmentRequests.push_back({value,address,commonAlignment(alignment,i*4)});
       result.push_back(value);
     }
     return result;
@@ -65,7 +66,7 @@ class VectorState {
     for (unsigned i=0;i<words.size();++i) {
       auto *pointer=builder.CreateGEP(builder.getInt8Ty(),builder.CreateIntToPtr(base,builder.getPtrTy()),builder.getInt64(i*4));
       auto *value=builder.CreateAlignedStore(words[i],pointer,Align(1));
-      if (alignment>Align(1)) alignmentRequests.push_back({value,commonAlignment(alignment,i*4)});
+      if (alignment>Align(1)) alignmentRequests.push_back({value,base,commonAlignment(alignment,i*4)});
     }
   }
 public:
@@ -74,14 +75,23 @@ public:
   void allocas(SmallVectorImpl<AllocaInst *> &out) {
     for (auto &parts:slots) for (auto *part:parts) if (part) out.push_back(part);
   }
-  bool validateAlignments(std::string &error) {
+  bool validateAlignments(std::string &error,ScalarEvolution &evolution) {
     // Register spills hide pointer facts until promotion. Every load starts
     // with alignment one; prove all requirements before attaching alignment.
     for (const auto &request:alignmentRequests) {
       auto *access=dyn_cast_or_null<Instruction>(static_cast<Value *>(request.access));
       if (!access) continue; // LLVM removed a dead access.
       Value *pointer=isa<LoadInst>(access)?cast<LoadInst>(access)->getPointerOperand():cast<StoreInst>(access)->getPointerOperand();
-      if (getKnownAlignment(pointer,function.getParent()->getDataLayout())<request.required) {
+      // ScalarEvolution carries divisibility through induction PHIs (for
+      // example an aligned table address advanced by whole SIMD blocks).
+      // ValueTracking alone cannot generally prove these cyclic addresses.
+      // Query the original integer address, before IntToPtr hides its SCEV.
+      // Each word offset is divisible by the request's common alignment.
+      bool aligned=getKnownAlignment(pointer,function.getParent()->getDataLayout())>=request.required;
+      if (!aligned)
+        if (Value *address=request.address)
+          aligned=evolution.getMinTrailingZeros(evolution.getSCEV(address))>=Log2_64(request.required.value());
+      if (!aligned) {
         error=isa<LoadInst>(access)?"aligned vector load requires a typed alignment fact":
             "aligned vector store requires a typed alignment fact";return false;
       }

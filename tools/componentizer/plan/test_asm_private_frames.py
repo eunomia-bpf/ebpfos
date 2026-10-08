@@ -103,6 +103,22 @@ class PrivateFrames(unittest.TestCase):
                         expected=[0 if count>=64 else w>>count if opcode=='psrlq' else (w<<count)&mask for w in words]
                         self.assertEqual(list(output),expected)
 
+    def test_vector_table_induction_requires_aligned_start_and_stride(self):
+        for aligned,stride in ((True,16),(True,4),(False,16)):
+            with self.subTest(aligned=aligned,stride=stride):
+                body=f'testq %rdx,%rdx\njz .Ldone\n.Lloop:\nmovdqa (%rdi),%xmm0\nmovdqu %xmm0,(%rsi)\naddq ${stride},%rdi\nsubq $1,%rdx\njnz .Lloop\n.Ldone:\n'
+                success=aligned and stride==16
+                work,report=self.lift(body,'void (ptr'+(' align 16' if aligned else '')+', ptr, i64)',
+                    expected=success,prologue='',tail='retq\n')
+                if not success:
+                    self.assertIn('alignment fact',report['failure']);continue
+                for library in self.libraries(work):
+                    library.probe.argtypes=[ctypes.c_void_p,ctypes.c_void_p,ctypes.c_uint64];library.probe.restype=None
+                    source=(ctypes.c_uint32*16)(*range(16));self.assertEqual(ctypes.addressof(source)%16,0)
+                    for count in range(5):
+                        output=(ctypes.c_uint32*4)(*[0xffffffff]*4);library.probe(source,output,count)
+                        self.assertEqual(list(output),list(range((count-1)*4,count*4)) if count else [0xffffffff]*4)
+
     def test_uninitialized_bytes_are_not_chosen_by_scalar_replacement(self):
         _,report=self.lift('movw %di,(%rsp)\nmovq (%rsp),%rax', expected=False)
         self.assertIn('incoming state',report['failure'])

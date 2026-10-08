@@ -6,31 +6,38 @@
 | Retain declared C types and emit debug records for decoded extents | +1: `__static_call_return`; SSSE3 Blake progresses from missing BTF type to nullable-pointer rejection | Instruction IR unchanged; existing copy-family differential retained |
 | Decode original caller bytes around alternatives; project register results proven identical to inputs at every return | +2: `__sw_hweight32`, `__sw_hweight64`; 14→16 IR bodies | Register/arithmetic family: 1,024 separate native/eBPF KVM pairs, zero differences; source alternatives remain in callers |
 | Recover bounded private frames; scalar memory arithmetic, rotates/double shifts, aligned vector stores and SSE/VEX qword shifts | +0 admitted; `sha256_transform_avx` gains an IR body and BPF code (16→17 lifted); next failure is nullable-pointer access | Existing SHA family: 1,024 separate native/eBPF KVM pairs and independent SHA calculations, zero differences; original lifted AVX body retained |
+| Prove SIMD table-induction alignment with LLVM ScalarEvolution | +0 admitted; `sha256_transform_ssse3` gains an IR body and BPF code (17→18 lifted); next failure is nullable-pointer access | Existing SHA family with SSSE3: 1,024 separate native/eBPF KVM pairs and independent SHA calculations, zero differences |
 
-Current complete assembly batch: **17 lifted, 47 weak C-body alias obligations,
-56 unavailable**. WK compiled **15/17** and the canonical stock verifier admitted
-**5/17** individually. These are assembly counts; whole-image admission and
+Current complete assembly batch: **18 lifted, 47 weak C-body alias obligations,
+55 unavailable**. Rebuilt current WK lowering tools compiled **16/18** and the
+canonical stock verifier admitted **5/18** individually. These are assembly counts; whole-image admission and
 closure-complete await WK's full run. `__SCT__*` remains SC's lane.
 
 Remaining lift failures: exception recovery 24; caller state/ABI 17; indexed
-frames 2; bootstrap stack context 1; vector alignment 1; typed data relocation
+frames 2; bootstrap stack context 1; typed data relocation
 4; call ABI 2; direction flag 2; external branches 2; opcode 1.
 Latest codegen/load failures: incomplete pointer BTF types 8; nullable-pointer
-access 2; BPF stack limit 2. Every failure is retained raw.
+access 3; BPF stack limit 2. Every failure is retained raw.
 Core: `copy_mc_enhanced_fast_string` requires machine-check recovery (type 14);
-`__switch_to_asm` requires P7/P8 task-context bindings. Frame indices need bounds
-proofs; SSSE3 SHA needs a static alignment proof for its table induction.
+`__switch_to_asm` requires P7/P8 task-context bindings. Indexed frames need
+bounds and initialized-byte proofs.
 
 Native oracle and stock admission: canonical Linux 7.1.8 `#10`. Differential
 eBPF execution: Linux 7.1.8-00269-gb809cfaaf37b-dirty `#63`; differential guests
-have four CPUs. SHA-family admission processed 11,570 instructions at the
+have four CPUs. SSSE3 SHA-family admission processed 11,529 instructions at the
 unchanged 1M limit, states 4/9/9. Host diagnostics: three batch tests, twelve MC
-tests and eleven frame/opcode tests; unknown frame bytes and escaping addresses
-are rejected. The tested and final batch overlays are byte-identical.
+tests, twelve frame/opcode controls and two SHA tests; unknown frame bytes,
+escaping addresses and unaligned induction starts/strides are rejected.
 
-Raw latest: `results/p-asm-private-frames-20261007.tar.gz` (17-body IR,
-CLI/pass agreement, host diagnostics), `results/p-asm-private-frames-admission-20261007.tar.gz`
-(all 17 WK results), `results/p-asm-private-frame-kvm-20261007.tar.gz` (SHA differential).
+Raw latest: `results/p-asm-induction-alignment-20261007.tar.gz` (18-body IR,
+CLI/pass agreement, host diagnostics), `results/p-asm-induction-admission-20261008.tar.gz`
+(all 18 WK results), `results/p-asm-induction-kvm-20261008.tar.gz` (SHA differential).
+Tool failures retained in `results/p-asm-induction-stale-tools-20261008.tar.gz`
+(cached build lacks arg-packet pass) and `results/p-asm-induction-preparation-build-20261008.tar.gz`
+(concurrent SC preparation build errors); the overlay uses rebuilt WK lowering stages.
+Frame evidence: `results/p-asm-private-frames-20261007.tar.gz`,
+`results/p-asm-private-frames-admission-20261007.tar.gz`,
+`results/p-asm-private-frame-kvm-20261007.tar.gz`.
 Previous: `results/p-asm-projection-batch-20261007.tar.gz`,
 `results/p-asm-projection-admission-20261007.tar.gz`,
 `results/p-asm-register-family-20261007.tar.gz`.
