@@ -168,7 +168,7 @@ def status(result, run):
         correction = result['attribution_delta']
         change_row = (f"| Saved-log attribution correction | {correction['admitted']:+d} recorded bodies; "
                       f"{correction['closure_complete']:+d} closures. No compiler gain. "
-                      "| Saved stock named-body checks; no new execution |")
+                      "| Saved stock checks; ambiguous BTF names excluded; no new execution |")
     return f'''# BusyBox kernel: whole-image measurement
 
 **{admission_label} {result['admitted']:,}/{n:,} ({100*result['admitted']/n:.2f}%);
