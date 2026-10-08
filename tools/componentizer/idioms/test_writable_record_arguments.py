@@ -21,6 +21,11 @@ word atomic_writer(struct record *p) { return __atomic_fetch_add(&p->values[0],1
 unsigned nullable(struct record *p) { if(!p)return 9; p->values[0]=7; return 7; }
 void escape(struct record *p) { saved=p; p->values[0]=1; }
 void pointer_write(struct record *p,void *q) { p->opaque=q; }
+void pointer_clear(struct record *p) { p->opaque=0; }
+void pointer_word_clear(struct record *p) { *(word *)&p->opaque=0; }
+void pointer_partial_clear(struct record *p) { *(unsigned *)&p->opaque=0; }
+void pointer_word_nonzero(struct record *p) { *(word *)&p->opaque=1; }
+void pointer_union_clear(struct pointer_union *p) { p->value.pointer=0; }
 word pointer_read(struct record *p) { p->values[0]=1; return (word)p->opaque; }
 unsigned pointer_null_test(struct record *p) { p->values[0]=p->opaque!=0; return p->values[0]; }
 unsigned pointer_dereference(struct record *p) { p->values[0]=1; return *(unsigned *)p->opaque; }
@@ -55,9 +60,9 @@ def main():
   run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test')
+ accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test','pointer_clear','pointer_word_clear')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
- excluded=('nullable','escape','pointer_write','union_writer','bitfield_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference','pointer_roundtrip','pointer_escape','pointer_comparison')
+ excluded=('nullable','escape','pointer_write','union_writer','bitfield_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference','pointer_roundtrip','pointer_escape','pointer_comparison','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear')
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  assert (functions['tagged'],'arg:untrusted',0) in tags
  before=sections((a.out/'source.o').read_bytes())[1]

@@ -124,6 +124,8 @@ static std::optional<WriterView> writerView(Argument &argument) {
       if(auto *store=dyn_cast<StoreInst>(user)) {
         if(store->isAtomic())return std::nullopt;
         address=store->getPointerOperand();integer=dyn_cast<IntegerType>(store->getValueOperand()->getType());write=true;
+        if(!integer && isa<ConstantPointerNull>(store->getValueOperand()))
+          integer=IntegerType::get(store->getContext(),layout.getPointerSizeInBits(0));
       }
       if(address!=value || !integer || integer->getBitWidth()>64 || offset<0 ||
           uint64_t(offset)>=view.bytes ||

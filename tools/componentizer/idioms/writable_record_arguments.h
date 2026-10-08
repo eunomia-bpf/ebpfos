@@ -25,7 +25,7 @@ inline bool scalarOnlyUnionStorage(const BTF &image, unsigned id,
 }
 // A byte-memory argument contract is sufficient only for closed scalar views.
 // The caller must supply the entire original BTF extent. The contract grants
-// no kernel identity, reference, pointer-field access or additional lifetime.
+// no kernel identity, reference, pointee access or additional lifetime.
 inline bool scalarRecordSpan(const BTF &image, unsigned id, uint64_t offset,
                              uint64_t bytes, std::set<unsigned> active = {}) {
   id = image.strip(id);
@@ -127,11 +127,19 @@ inline bool boundedRecordWriter(llvm::Argument &argument, const BTF &image,
           (!scalar->isIntegerTy() && !scalar->isPointerTy()) || offset < 0) return false;
       TypeSize bytes = layout.getTypeStoreSize(scalar);
       if (bytes.isScalable()) return false;
+      auto *store = dyn_cast<StoreInst>(user);
+      auto *constant = store ? dyn_cast<Constant>(store->getValueOperand()) : nullptr;
+      // Exact full-slot NULL stores supply no pointer capability.
+      // Preserve the source write; no live reference is acquired, released or
+      // transferred by this ABI. Caller reference obligations remain live,
+      // independently of erasing an address representation from this storage.
+      bool nullSlot = store && !store->isAtomic() && constant && constant->isNullValue() &&
+          pointerRecordSpan(image, record, offset, bytes.getFixedValue());
       if (scalar->isPointerTy()) {
         auto *load = dyn_cast<LoadInst>(user);
-        if (!load || load->isAtomic() || !numericPointerRead(*load) ||
-            !pointerRecordSpan(image, record, offset, bytes.getFixedValue())) return false;
-      } else if (!scalarRecordSpan(image, record, offset, bytes.getFixedValue())) return false;
+        if (!nullSlot && (!load || load->isAtomic() || !numericPointerRead(*load) ||
+            !pointerRecordSpan(image, record, offset, bytes.getFixedValue()))) return false;
+      } else if (!nullSlot && !scalarRecordSpan(image, record, offset, bytes.getFixedValue())) return false;
       writes |= write;
     }
   }

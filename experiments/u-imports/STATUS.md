@@ -23,6 +23,18 @@
 | Closed scalar record writers use the stock bounded writable-memory ABI; compiled callers establish non-nullness statically | Largest U load cluster: **361 silent store rejections**; generic BTF/IR rule, unchanged source layout and instructions; scheduler, RCU, timer and trace writers included | Frozen diagnostic replay of all **58** matching store failures: **0 → 50 admitted**. **Full WK delta pending; candidate**, not accepted from this replay | Separate four-vCPU native/BPF KVM: unchanged `prandom_u32_state`, **4,096 pairs × four updated fields plus return, zero mismatches**; stock global-function admission |
 | Scalar-only union views within closed record writers | **29 additional whole-image interfaces**, including spin-unlock helpers; pointer, bitfield and opaque alternatives excluded | Frozen replay of all 29: **16 → 16 compiled, 0 → 5 admitted**, including scheduler `init_dl_bw` and `perf_ibs_set_period`. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `init_dl_bw`, **256 pairs × three written fields, zero mismatches**; fixed canonical scalar configuration; stock global-function admission |
 | Numeric-only pointer-field reads in closed scalar writers | Largest U load cluster: **361 silent stores**; whole-IR profile adds core `rcu_segcblist_disable`; exact pointer slots supply opaque bits, never pointee access | Same representative: **1 → 1 compiled, 0 → 1 admitted**. **Full WK delta pending; candidate**, not a whole-image gain | Separate four-vCPU native/BPF KVM: **4,096 pairs × three observed fields, zero mismatches**; original volatile reads and scalar flag store; named global stock admission |
+| Exact full-slot zero/NULL stores within bounded record writers | **15 additional whole-image interfaces**, including `mutex_init_generic` and `__init_rwsem`; eight were in the 361-store cluster | Same core representative: **1 → 1 compiled, 0 → 1 admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `mutex_init_generic`, **1,024 pairs × four initialized fields, zero mismatches**; named global stock admission |
+
+- NULL-store raw: `results/u-null-record-writes-20261008.tar.gz`; summary:
+  `results/u-null-record-writes-20261008/summary.json`. Twenty-six ABI controls
+  and seven static caller controls pass; instructions and executable bytes
+  stay identical. Partial/nonzero stores, atomic pointer stores and pointer
+  unions remain excluded. Erasing address bits discharges no caller reference
+  obligation. The constructor's four outputs are zero; this does not test
+  contention. Its byte-memory ABI uses canonical source BTF and owned
+  source-layout storage, without kernel pointer identity. The initial attempt
+  mixed in the differential image's different waiter pointee graph and failed;
+  those logs stay in the archive. No type-matching rule was relaxed.
 
 - Numeric writer-read raw: `results/u-numeric-writer-reads-20261008.tar.gz`;
   retained summary: `results/u-numeric-writer-reads-20261008/summary.json`.
