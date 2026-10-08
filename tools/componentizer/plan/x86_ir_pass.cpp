@@ -28,6 +28,7 @@
 #include "asm_lifter.h"
 #include "asm_inline_lifter.h"
 #include "asm_inline_inventory.h"
+#include "asm_direction_flag.h"
 #include "mc_bit_update.h"
 #include "mc_locked_bit_update.h"
 #include "asm_string_store.h"
@@ -1162,6 +1163,20 @@ struct Lower : PassInfoMixin<Lower> {
         }
     }
     const bool x86Source = Triple(M.getTargetTriple()).getArch() == Triple::x86_64;
+    // Record source DF facts before replacing any calls or changing the CFG.
+    // C entries establish DF=0; set/unknown paths cannot authorize MOVS/STOS.
+    SmallPtrSet<const CallInst *,32> clearDirectionSites;
+    if (x86Source) {
+      std::set<std::string> summaries;
+      for (Function &function:M)
+        if (function.hasFnAttribute("ebpfos.asm.requires-clear-df"))
+          summaries.insert(function.getName().str());
+      asm_lifter::SourceDirectionFlags directions(std::move(summaries),
+          machineFeatures?&*machineFeatures:nullptr);
+      for (Function &function:M) for (Instruction &instruction:instructions(function))
+        if (auto *call=dyn_cast<CallInst>(&instruction))
+          if (call->isInlineAsm() && directions.clearBefore(*call)) clearDirectionSites.insert(call);
+    }
     M.setDataLayout(bpf);
     M.setTargetTriple("bpf");
     for (Function &F : M) {
@@ -1290,7 +1305,7 @@ struct Lower : PassInfoMixin<Lower> {
               asm_lifter::lift(call, assembly) ||
               asm_lifter::liftInlineComputation(call, assembly, nullptr,
                   machineFeatures?&*machineFeatures:nullptr,
-                  &deadRegisterOps)) { ++changed; continue; }
+                  &deadRegisterOps,clearDirectionSites.count(dyn_cast<CallInst>(call)))) { ++changed; continue; }
           std::string signature;
           raw_string_ostream sig(signature);
           call->getFunctionType()->print(sig);

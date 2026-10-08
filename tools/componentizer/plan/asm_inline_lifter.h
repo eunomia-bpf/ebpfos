@@ -13,7 +13,8 @@ namespace asm_lifter {
 inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
                                   std::string *diagnostic=nullptr,
                                   const MachineFeatures *features=nullptr,
-                                  SmallVectorImpl<Instruction *> *deadRegisters=nullptr) {
+                                  SmallVectorImpl<Instruction *> *deadRegisters=nullptr,
+                                  bool directionFlagClear=false) {
   auto fail=[&](Twine why) {if (diagnostic) *diagnostic=why.str();return false;};
   auto *branch=dyn_cast<CallBrInst>(call);
   if ((!isa<CallInst>(call) && !branch) || assembly->getDialect()!=InlineAsm::AD_ATT || assembly->canThrow() ||
@@ -21,6 +22,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     return fail("control-flow/dialect binding required");
   InlineBindings binding;
   if (!binding.bind(*call,*assembly)) return fail(binding.failure);
+  binding.abi.directionFlagClear=directionFlagClear;
   for (unsigned i=0;i<binding.abi.inputs.size();++i) {
     auto reg=machineRegister(binding.abi.inputs[i]);
     if (reg && reg->index==4 &&
@@ -66,6 +68,12 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
       }
     }
     if (opcode=="RET64" && (branch?item.offset>=*exitsBegin:&item==&decoded->back())) continue;
+    if (opcode=="MOVSB" || opcode=="MOVSW" || opcode=="MOVSL" || opcode=="MOVSQ" ||
+        opcode=="STOSB" || opcode=="STOSW" || opcode=="STOSL" || opcode=="STOSQ") {
+      if (!assembly->hasSideEffects() || !directionFlagClear)
+        return fail("string memory instruction requires side effects and a proved clear direction flag");
+      continue; // Shared emitter validates the address/REP operands and state.
+    }
     if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID") {
       if (!assembly->hasSideEffects()) return fail("machine query requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.

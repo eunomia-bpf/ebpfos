@@ -7,7 +7,7 @@
 
 namespace asm_lifter {
 inline bool isStackRegisterIntrinsic(Value *value,Intrinsic::ID kind) {
-  auto *call=dyn_cast<CallInst>(value);
+  auto *call=dyn_cast_or_null<CallInst>(value);
   if (!call || call->getIntrinsicID()!=kind || call->arg_empty()) return false;
   auto *metadata=dyn_cast<MetadataAsValue>(call->getArgOperand(0));
   auto *node=metadata?dyn_cast<MDNode>(metadata->getMetadata()):nullptr;

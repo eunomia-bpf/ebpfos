@@ -11,6 +11,53 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_string_memory_uses_source_direction_and_volatile_accesses(self):
+        for width,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            source=f'''define {{ptr,ptr,i64}} @transfer(ptr %d,ptr %s,i64 %count) {{
+%result = call {{ptr,ptr,i64}} asm sideeffect "rep movs{suffix}", "={{di}},={{si}},={{cx}},0,1,2,~{{memory}}"(ptr %d,ptr %s,i64 %count)
+ret {{ptr,ptr,i64}} %result
+}}
+'''
+            lifted,_=self.lower(source)
+            self.assertNotIn('rep movs',lifted)
+            self.assertIn(f'load volatile i{width}',lifted)
+            self.assertIn(f'store volatile i{width}',lifted)
+            for prefix in ('call void asm sideeffect "std", "~{dirflag},~{flags}"()\n',
+                           'call void asm sideeffect "popfq", "~{dirflag},~{flags}"()\n'):
+                retained,_=self.lower(source.replace('%result =',prefix+'%result ='))
+                self.assertIn('rep movs'+suffix,retained)
+            retained,_=self.lower(source.replace('asm sideeffect "rep','asm "rep'))
+            self.assertIn('rep movs'+suffix,retained)
+            empty,_=self.lower(source.replace('i64 %count)\nret','i64 0)\nret'))
+            self.assertNotIn('rep movs'+suffix,empty)
+            stores,_=self.lower(f'''define {{ptr,i64}} @fill(ptr %d,i64 %count,i{width} %value) {{
+%result = call {{ptr,i64}} asm sideeffect "rep stos{suffix}", "={{di}},={{cx}},0,1,{{ax}},~{{memory}}"(ptr %d,i64 %count,i{width} %value)
+ret {{ptr,i64}} %result
+}}''')
+            self.assertNotIn('rep stos'+suffix,stores)
+            self.assertIn(f'store volatile i{width}',stores)
+        source='''define {ptr,ptr} @one(ptr %d,ptr %s) {
+%result = call {ptr,ptr} asm sideeffect "movsb", "={di},={si},0,1,~{memory}"(ptr %d,ptr %s)
+ret {ptr,ptr} %result
+}'''
+        lifted,_=self.lower(source)
+        self.assertNotIn('"movsb"',lifted)
+        self.assertIn('load volatile i8',lifted)
+        source='''define {ptr,ptr,i64} @join(ptr %d,ptr %s,i64 %n,i1 %set) {
+entry: br i1 %set,label %a,label %b
+a: call void asm sideeffect "std", "~{dirflag},~{flags}"()
+br label %join
+b: br label %join
+join:
+%result = call {ptr,ptr,i64} asm sideeffect "rep movsb", "={di},={si},={cx},0,1,2,~{memory}"(ptr %d,ptr %s,i64 %n)
+ret {ptr,ptr,i64} %result
+}'''
+        retained,_=self.lower(source)
+        self.assertIn('rep movsb',retained)
+        text='1: rep movsb; 2: .pushsection __ex_table,"aM",@progbits,12\n.long 1b-.,2b-.,3\n.popsection'.replace('"','\\22').replace('\n','\\0A')
+        retained,_=self.lower(source.replace('rep movsb',text).replace('"std"','"cld"'))
+        self.assertIn('__ex_table',retained)
+
     def test_stack_identities_follow_aggregate_phi_and_select(self):
         declarations='''declare i64 @llvm.read_register.i64(metadata)
 declare void @llvm.write_register.i64(metadata,i64)

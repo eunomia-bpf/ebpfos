@@ -539,13 +539,19 @@ public:
           Value *source=nullptr,*value=nullptr;
           if (stringMove) {
             source=read(registerNumber("RSI"));if (!source) return fail(error);
-            value=builder.CreateAlignedLoad(builder.getIntNTy(bytes*8),builder.CreateIntToPtr(source,builder.getPtrTy()),Align(1));
+            value=builder.CreateAlignedLoad(builder.getIntNTy(bytes*8),builder.CreateIntToPtr(source,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
           } else value=read(registerNumber(bytes==1?"AL":bytes==2?"AX":bytes==4?"EAX":"RAX"));
           if (!value) return fail(error);
-          builder.CreateAlignedStore(value,builder.CreateIntToPtr(dest,builder.getPtrTy()),Align(1));
+          builder.CreateAlignedStore(value,builder.CreateIntToPtr(dest,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
           Value *step=builder.CreateSelect(flag(5),builder.getInt64(-int64_t(bytes)),builder.getInt64(bytes));
-          if (!write(registerNumber("RDI"),builder.CreateAdd(dest,step))) return fail(error);
-          if (source && !write(registerNumber("RSI"),builder.CreateAdd(source,step))) return fail(error);
+          // Keep address arithmetic as typed GEPs. Integer ADD on a known
+          // aligned pointer can become OR during O2, losing BPF provenance.
+          auto advance=[&](Value *address) {
+            return builder.CreatePtrToInt(builder.CreateGEP(builder.getInt8Ty(),
+                builder.CreateIntToPtr(address,builder.getPtrTy()),step),builder.getInt64Ty());
+          };
+          if (!write(registerNumber("RDI"),advance(dest))) return fail(error);
+          if (source && !write(registerNumber("RSI"),advance(source))) return fail(error);
           if (repeat) {
             Value *count=read(registerNumber("RCX"));if (!count) return fail(error);
             if (!write(registerNumber("RCX"),builder.CreateSub(count,builder.getInt64(1)))) return fail(error);
