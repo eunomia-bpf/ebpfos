@@ -242,26 +242,43 @@ def idiom_label(name):
     return labels.get(short, short.replace('_',' '))
 
 
-def previous_reports(results, before):
+def comparison_inputs(identity):
+    """Compare compiler gradients only for the same IR and verifier image/BTF."""
+    return {name: identity['input'][name]
+            for name in ('linked-ir.bc', 'vmlinux.btf', 'image.bzImage')}
+
+
+def previous_reports(results, before, inputs=None):
     """Retained summary metadata survives the two-raw-run retention policy."""
     results = Path(results); reports = {}
     for path in sorted((results/'wk-history').glob('wk-*.tar.gz')):
         name = path.name.removesuffix('.tar.gz')
         if not re.fullmatch(r'wk-\d{8}T\d{6}Z', name) or name >= before: continue
+        data = None
         with tarfile.open(path, 'r|gz') as archive:
             for member in archive:
-                if member.name != 'summary.json.gz': continue
-                with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
-                    data = json.load(stream)
-                break
-            else: raise ValueError(f'{path}: retained summary missing')
+                if member.name == 'summary.json.gz':
+                    with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
+                        data = json.load(stream)
+                    if inputs is None or 'comparison_inputs' in data: break
+                elif member.name == 'identity.json.gz' and data is not None:
+                    with gzip.GzipFile(fileobj=archive.extractfile(member)) as stream:
+                        data['comparison_inputs'] = comparison_inputs(json.load(stream))
+                    break
+            if data is None: raise ValueError(f'{path}: retained summary missing')
         if not data['diagnostic']: reports[name] = data
     # Prefer the current saved summary if it also has an older archive.
     for path in sorted(results.glob('wk-*/summary.json.gz')):
         if path.parent.name >= before: continue
         with gzip.open(path, 'rt') as stream: data = json.load(stream)
+        if inputs is not None and 'comparison_inputs' not in data:
+            identity = path.parent/'identity.json.gz'
+            if identity.exists():
+                with gzip.open(identity, 'rt') as stream:
+                    data['comparison_inputs'] = comparison_inputs(json.load(stream))
         if not data['diagnostic']: reports[path.parent.name] = data
-    return [reports[name] for name in sorted(reports)]
+    return [reports[name] for name in sorted(reports)
+            if inputs is None or reports[name].get('comparison_inputs') == inputs]
 
 
 def publish(run, rows, inventory, limit, auxiliary=()):
@@ -304,6 +321,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     summary['name_attribution'] = 'encoded LLVM names; ambiguous legacy source names withheld'
     summary['own_body_statuses'] = dict(Counter(r['own_body_verdict'] for r in rows))
     with gzip.open(run/'identity.json.gz','rt') as stream: identity = json.load(stream)
+    summary['comparison_inputs'] = comparison_inputs(identity)
     summary['measurement_protocol'] = identity.get('measurement_protocol',dict(verifier_log_level=1,section_layout='native labels retained'))
     repair = run/'measurement-driver-repair.json.gz'
     if repair.exists():
@@ -313,7 +331,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
                                admitted=sum(r['admitted'] for r in auxiliary))
     with gzip.open(run/'auxiliary-functions.jsonl.gz', 'wt') as stream:
         for row in sorted(auxiliary, key=lambda r:r['id']): stream.write(json.dumps(row, sort_keys=True)+'\n')
-    previous = previous_reports(ROOT/'results', run.name)
+    previous = previous_reports(ROOT/'results', run.name, summary['comparison_inputs'])
     if previous and not limit:
         old = previous[-1]
         summary['delta'] = {key:summary[key]-old[key] for key in ['compiled', 'admitted', 'closure_complete']}
@@ -342,7 +360,10 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     header += (f'Compiled **{summary["compiled"]}/20,965**; own-body admitted **{summary["admitted"]}/20,965**; '
         f'closure-complete **{summary["closure_complete"]}/20,965**. '
         'All-eBPF boot/BusyBox untested.\n\n')
-    if 'delta' in summary: header += 'Delta from previous full run: '+', '.join(f'{k} {v:+d}' for k,v in summary['delta'].items())+'.\n\n'
+    if 'delta' in summary:
+        header += 'Delta from previous full run on the same IR/BTF/guest image: '+', '.join(f'{k} {v:+d}' for k,v in summary['delta'].items())+'.\n\n'
+    elif not limit:
+        header += 'First full run on this IR/BTF/guest image; no comparable prior delta.\n\n'
     if 'measurement_repair' in summary:
         header += 'This run also repairs measurement: '+summary['measurement_repair']+'. Admission changes include this repair, not just compiler rules.\n\n'
     if 'attribution_delta' in summary:

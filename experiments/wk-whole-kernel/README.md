@@ -133,3 +133,8 @@ objects and intermediate units are deleted. Only the latest two completed full
 raw directories remain; older compressed tables, graph and summary move to
 `results/wk-history/<run>.tar.gz`. Active runs and diagnostic controls are
 excluded from retention.
+
+Admission deltas compare full runs with the same canonical IR, descriptor BTF
+and guest image. An explicit alternate `--kernel-build` starts a separate
+baseline; its first report has no compiler delta against the canonical guest.
+Historical identities remain available after raw-log retention.

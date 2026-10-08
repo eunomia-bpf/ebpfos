@@ -18,7 +18,7 @@ from run import verifier_failure, classify, global_root_verified, apply_verdict,
 import run
 from subprograms import verdicts, collect_evidence, configure_names, source_name
 from retention import prune
-from report import compiler_cause, dependency_rank, previous_reports
+from report import compiler_cause, dependency_rank, previous_reports, comparison_inputs
 
 
 class Results(unittest.TestCase):
@@ -218,6 +218,30 @@ processed 12 insns (limit 1000000)
             self.assertTrue((root/'wk-20261008T000004Z/interrupted-load-preparation-123456/load-objects').exists())
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000002Z')],[1])
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000004Z')],[1,2,3])
+
+    def test_delta_does_not_mix_guest_images_in_live_or_retired_runs(self):
+        canonical = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'btf', 'image.bzImage':'stock'})
+        alternate = dict(input={'linked-ir.bc':'ir', 'vmlinux.btf':'l1-btf', 'image.bzImage':'l1'})
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for stamp, identity in [('000001',canonical), ('000002',alternate),
+                                    ('000003',canonical), ('000004',alternate)]:
+                folder = root/('wk-20261008T'+stamp+'Z'); folder.mkdir()
+                summary = dict(diagnostic=False,compiled=int(stamp))
+                # Older reports have identity only; new reports carry inputs
+                # in the first archive member, without scanning the table.
+                if stamp == '000004': summary['comparison_inputs'] = comparison_inputs(identity)
+                with gzip.open(folder/'summary.json.gz','wt') as stream: json.dump(summary,stream)
+                with gzip.open(folder/'identity.json.gz','wt') as stream: json.dump(identity,stream)
+                with gzip.open(folder/'per-function.jsonl.gz','wt') as stream: stream.write('{}\n')
+            prune(root)
+            before = 'wk-20261008T000005Z'
+            self.assertEqual([r['compiled'] for r in previous_reports(root,before,comparison_inputs(canonical))],[1,3])
+            self.assertEqual([r['compiled'] for r in previous_reports(root,before,comparison_inputs(alternate))],[2,4])
+            changed_ir = dict(input=dict(canonical['input'], **{'linked-ir.bc':'new-ir'}))
+            self.assertEqual(previous_reports(root,before,comparison_inputs(changed_ir)),[])
+            changed_btf = dict(input=dict(canonical['input'], **{'vmlinux.btf':'new-btf'}))
+            self.assertEqual(previous_reports(root,before,comparison_inputs(changed_btf)),[])
 
     def test_poweroff_console_interleaving_is_transport_only(self):
         data = gzip.compress(b'actual recorded loader output')
