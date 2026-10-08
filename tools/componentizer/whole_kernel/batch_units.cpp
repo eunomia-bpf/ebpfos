@@ -5,6 +5,7 @@
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
 #include "../idioms/writable_scalar_arguments.h"
+#include "../idioms/writable_source_record_arguments.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -90,6 +91,9 @@ int main(int argc, char **argv) {
   if (Prepare)
     errs() << "SCALAR_WRITER_CONTRACTS arguments="
            << ebpfos::markScalarWriterContracts(*source) << '\n';
+  if (Prepare)
+    errs() << "RECORD_WRITER_CONTRACTS arguments="
+           << ebpfos::markRecordWriterContracts(*source) << '\n';
   SmallVector<GlobalAlias *, 16> aliases;
   for (GlobalAlias &a : source->aliases()) if (isa<Function>(a.getAliaseeObject())) aliases.push_back(&a);
   for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }

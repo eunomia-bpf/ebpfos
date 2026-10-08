@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writer contracts retain source layout/code and exclude pointer authority."""
-import argparse,json,os,struct,subprocess,sys
+import argparse,json,os,re,struct,subprocess,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from test_abi_frame_types import btf_types
@@ -18,7 +18,7 @@ struct member_tag { unsigned value __attribute__((btf_decl_tag("owner"))); };
 struct record *saved;
 extern void other(struct record *);
 unsigned writer(struct record *p, unsigned n) { p->values[1]+=n; return p->values[1]; }
-unsigned conditional_writer(struct record *p, unsigned n) { if(n)p->values[2]=n; return n; }
+__attribute__((noinline)) unsigned conditional_writer(struct record *p, unsigned n) { if(n)p->values[2]=n; return n; }
 word atomic_writer(struct record *p) { return __atomic_fetch_add(&p->values[0],1,__ATOMIC_SEQ_CST); }
 unsigned nullable(struct record *p) { if(!p)return 9; p->values[0]=7; return 7; }
 void escape(struct record *p) { saved=p; p->values[0]=1; }
@@ -38,7 +38,7 @@ void union_writer(union overlap *p) { p->word=1; }
 void bitfield_writer(struct flags *p) { p->value=1; }
 void outside(struct record *p) { *((volatile unsigned *)((char *)p+32))=1; }
 void unknown_call(struct record *p) { other(p); p->values[0]=1; }
-void tagged(struct record *p __attribute__((btf_decl_tag("arg:untrusted")))) { p->values[0]=1; }
+__attribute__((noinline)) void tagged(struct record *p __attribute__((btf_decl_tag("arg:untrusted")))) { p->values[0]=1; }
 word union_word(struct scalar_union *p, word value) { p->value.word=value; return p->value.word; }
 unsigned union_byte(struct scalar_union *p, unsigned value) { p->value.bytes[1]=value; return p->value.bytes[1]; }
 void hidden_pointer(struct pointer_union *p) { p->value.word=1; }
@@ -47,9 +47,17 @@ void const_record(const struct record *p) { ((struct record *)p)->values[0]=1; }
 void owned_writer(struct owned_record *p) { p->value=1; }
 void annotated_member(struct member_tag *p) { p->value=1; }
 void crossed_fields(struct record *p) { *(word *)&p->values[0]=1; }
+unsigned forwarded(struct record *p,unsigned n) { conditional_writer(p,n); return p->values[2]; }
+unsigned forward_nullable(struct record *p) { return nullable(p); }
+void forward_escape(struct record *p) { escape(p); }
+void forward_offset(struct record *p) { conditional_writer((struct record *)((char *)p+4),1); }
+void forward_tagged(struct record *p) { tagged(p); }
+struct incompatible { unsigned other[4]; void *opaque; };
+__attribute__((noinline)) void other_layout(struct incompatible *p) { p->other[0]=1; }
+void forward_incompatible(struct record *p) { other_layout((struct incompatible *)p); }
 '''
 def main():
- p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--units',type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  commands=[]
  def run(label,argv,env=None):
   argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True,env=env)
@@ -66,9 +74,9 @@ def main():
   run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test','pointer_clear','pointer_word_clear')
+ accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','pointer_read','pointer_null_test','pointer_clear','pointer_word_clear','forwarded')
  for name in accepted:assert (functions[name],'arg:nonnull',0) in tags,name
- excluded=('nullable','escape','pointer_write','union_writer','bitfield_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference','pointer_roundtrip','pointer_escape','pointer_comparison','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear')
+ excluded=('nullable','escape','pointer_write','union_writer','bitfield_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float','pointer_dereference','pointer_roundtrip','pointer_escape','pointer_comparison','pointer_partial_clear','pointer_word_nonzero','pointer_union_clear','forward_nullable','forward_escape','forward_offset','forward_tagged','forward_incompatible')
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  assert (functions['tagged'],'arg:untrusted',0) in tags
  before=sections((a.out/'source.o').read_bytes())[1]
@@ -87,7 +95,7 @@ def main():
  run('source-layout-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'source-layout.bc','-o',a.out/'source-layout.o'])
  source_types=btf_types(a.out/'source-layout.o');source_functions={t['name']:i for i,t in source_types.items() if t['kind']==12}
  source_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in source_types.values() if t['kind']==17}
- source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte')
+ source_accepted=('writer','conditional_writer','atomic_writer','union_word','union_byte','forwarded','other_layout')
  for name in source_accepted:assert (source_functions[name],'arg:nonnull',0) in source_tags,name
  for name in (*excluded,'pointer_read','pointer_null_test','pointer_clear','pointer_word_clear',
               'const_record','owned_writer','annotated_member','crossed_fields'):
@@ -100,11 +108,53 @@ def main():
  run('source-layout-instructions',['llvm-diff-18',a.out/'source.bc',a.out/'source-layout.bc'])
  source_sections=sections((a.out/'source-layout.o').read_bytes())[1]
  assert all(data==source_sections[section][1] for section,(header,data) in before.items() if header[2]&4)
+ # Annotation order cannot change a caller's result. Reverse definition order
+ # while retaining the exact original source graph and all metadata.
+ source_ir=run('source-ir',['llvm-dis-18',a.out/'source.bc','-o','-'])
+ pattern=re.compile(r'^define [^\n]+\{\n.*?^}\n',re.M|re.S)
+ definitions=list(reversed(pattern.findall(source_ir)))
+ assert definitions
+ reversed_ir=pattern.sub(lambda _:definitions.pop(0),source_ir)
+ (a.out/'reverse.ll').write_text(reversed_ir)
+ run('reverse-source',['llvm-as-18',a.out/'reverse.ll','-o',a.out/'reverse.bc'])
+ run('reverse-lower',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+     '-passes=ebpfos-btf-types,verify',a.out/'reverse.bc','-o',a.out/'reverse-typed.bc'],source_env)
+ run('reverse-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'reverse-typed.bc','-o',a.out/'reverse.o'])
+ reversed_types=btf_types(a.out/'reverse.o')
+ reversed_functions={t['name']:i for i,t in reversed_types.items() if t['kind']==12}
+ reversed_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in reversed_types.values() if t['kind']==17}
+ assert (reversed_functions['forwarded'],'arg:nonnull',0) in reversed_tags
+ if a.units:
+  prepare=a.out/'prepared';inventory=a.out/'inventory'
+  run('prepare',[a.units.resolve(),'--prepare','--input',a.out/'source.bc','--out',prepare])
+  run('inventory',[a.units.resolve(),'--inventory','--input',prepare/'linked.bc','--out',inventory])
+  manifest=(inventory/'functions-0.tsv').read_text().splitlines()[1:]
+  idx=next(row.split('\t')[0] for row in manifest if row.split('\t')[1]=='forwarded')
+  extraction=a.out/'extracted'
+  run('extract',[a.units.resolve(),'--input',prepare/'linked.bc','--out',extraction,'--start',idx,'--count','1'])
+  run('extracted-lower',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+      '-passes=default<O2>,ebpfos-btf-types,verify',extraction/(idx+'.bc'),'-o',a.out/'extracted-typed.bc'],source_env)
+  run('extracted-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'extracted-typed.bc','-o',a.out/'extracted.o'])
+  extracted_types=btf_types(a.out/'extracted.o')
+  root=next(i for i,t in extracted_types.items() if t['kind']==12 and t['name']=='forwarded')
+  assert any(t['kind']==17 and t['target']==root and t['name']=='arg:nonnull' and struct.unpack('<i',t['payload'])[0]==0 for t in extracted_types.values())
+  # A stale extent cannot grant a stronger ABI after extraction has removed
+  # the callee body. The source object and actual call still determine it.
+  extracted_ir=run('extracted-ir',['llvm-dis-18',extraction/(idx+'.bc'),'-o','-'])
+  assert '"ebpfos.record.writer.extent"="24"' in extracted_ir
+  (a.out/'wrong-extent.ll').write_text(extracted_ir.replace('"ebpfos.record.writer.extent"="24"','"ebpfos.record.writer.extent"="23"'))
+  run('wrong-extent-source',['llvm-as-18',a.out/'wrong-extent.ll','-o',a.out/'wrong-extent.bc'])
+  run('wrong-extent-lower',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),
+      '-passes=ebpfos-btf-types,verify',a.out/'wrong-extent.bc','-o',a.out/'wrong-extent-typed.bc'],source_env)
+  run('wrong-extent-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/'wrong-extent-typed.bc','-o',a.out/'wrong-extent.o'])
+  wrong_types=btf_types(a.out/'wrong-extent.o')
+  root=next(i for i,t in wrong_types.items() if t['kind']==12 and t['name']=='forwarded')
+  assert not any(t['kind']==17 and t['target']==root and t['name']=='arg:nonnull' for t in wrong_types.values())
  # LLVM attributes/IR behavior remain exactly those of the Linux producer.
  ir=run('ir',['llvm-dis-18',a.out/'typed.bc','-o','-'])
  assert 'null_pointer_is_valid' in ir
  for line in ir.splitlines():
   if line.startswith('define ') and '@writer(' in line:assert 'nonnull' not in line,line
- summary=dict(writer_contracts=len(accepted),source_layout_contracts=len(source_accepted),exclusions=len(excluded),source_instructions_and_executable_bytes_unchanged=True,source_null_pointer_semantics_unchanged=True,idempotent=True,stock_admission_claim=False)
+ summary=dict(writer_contracts=len(accepted),source_layout_contracts=len(source_accepted),exclusions=len(excluded),source_instructions_and_executable_bytes_unchanged=True,source_null_pointer_semantics_unchanged=True,idempotent=True,definition_order_independent=True,one_body_extraction_tested=bool(a.units),stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

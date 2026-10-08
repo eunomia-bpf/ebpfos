@@ -1117,12 +1117,14 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
     // Analyze the original source descriptions before annotating any callee.
     // Otherwise module order could turn a newly emitted callee contract into
     // an apparent source annotation and suppress its caller's closed graph.
-    SmallPtrSet<Argument *,32> scalarWriters;
+    SmallPtrSet<Argument *,32> scalarWriters,sourceRecordWriters;
     for(Function &function:module) {
       if(function.isDeclaration() || function.hasLocalLinkage())continue;
-      for(Argument &argument:function.args())
-        if(ebpfos::writableScalarArgument(argument,ebpfos::scalarArgumentSource(argument)))
-          scalarWriters.insert(&argument);
+      for(Argument &argument:function.args()) {
+        auto *source=ebpfos::scalarArgumentSource(argument);
+        if(ebpfos::writableScalarArgument(argument,source))scalarWriters.insert(&argument);
+        if(ebpfos::writableSourceRecordArgument(argument,source))sourceRecordWriters.insert(&argument);
+      }
     }
     auto uniqueRecord=[&](unsigned id) {
       std::string name=types.image.name(id);
@@ -1220,7 +1222,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         // native kernel type identity. Preserve the original source record
         // and instructions when the native graph is unavailable or differs.
         if(!writableRecord && variable->getType()==source && variable->getAnnotations().empty())
-          writableRecord=ebpfos::writableSourceRecordArgument(*function.getArg(index-1),source);
+          writableRecord=sourceRecordWriters.contains(function.getArg(index-1));
         // LLVM nonnull is a producer contract, including the whole-image
         // all-callsite inference for private interfaces. Carry it to stock
         // generic memory arguments only when their source extent is complete.

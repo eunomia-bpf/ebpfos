@@ -2,6 +2,8 @@
 typedef unsigned long word;
 static unsigned int narrow;
 static word wide, update, conditional;
+struct scalar_record { unsigned int count; word value; };
+static struct scalar_record record;
 
 __attribute__((noinline)) void v_scalar_outputs(unsigned int *small, word *large, word a, word b)
 {
@@ -37,8 +39,31 @@ __attribute__((noinline)) word v_scalar_forward(volatile word *p, word n, word v
     return v_scalar_conditional(p,n,value);
 }
 
+__attribute__((noinline)) word v_record_update(struct scalar_record *p, word n, word value)
+{
+    if (n & 1) {
+        p->count += (unsigned int)n;
+        p->value = value;
+    }
+    return p->count ^ p->value;
+}
+
+__attribute__((noinline)) word v_record_forward(struct scalar_record *p, word n, word value)
+{
+    return v_record_update(p,n,value);
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&128) {
+        unsigned int old_count=(unsigned int)input[1];
+        word old_value=input[2], n=input[0];
+        record.count=old_count;record.value=old_value;
+        word result=v_record_forward(&record,n,input[4]);
+        input[0]=result;input[1]=record.count;input[2]=record.value;
+        input[3]=old_count;input[4]=n&1;input[5]=old_value;
+        return 0;
+    }
     if (input[0]&64) {
         narrow=(unsigned int)input[1];
         unsigned int sum=narrow+(unsigned int)input[2];

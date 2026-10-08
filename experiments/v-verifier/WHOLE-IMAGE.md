@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Preserve scalar-record write contracts through closed calls and whole-image extraction; keep source record identity, offsets and calls | Pending next WK full run; +8 parameter descriptions, not admissions. WK currently rejects `radix_tree_iter_tag_clear` for nullable memory; core accounting/signal targets remain compilation-blocked | Generic record-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 write and 2,048 unchanged paths, including 320 wrapping additions. Both record globals independently accepted; previous compiler refuses the wrapper’s missing non-null contract |
 | Describe writable scalar fields from complete source record layouts; retain instructions and require non-null incoming objects | Pending next WK full run; +53 parameter descriptions, not admissions | Original core `__setparam_fair`: 4,096 paired KVM cases, zero differences across five fields and the return; both clamp limits, 960 interior values and 32 default-runtime cases. Previous compiler rejects nullable output memory with identical executable instructions |
 | Preserve complete scalar-output contracts through closed writer calls and whole-image extraction; keep the calls and require non-null incoming objects | Pending WK's next full run; canonical LLVM analysis adds 110 parameter descriptions, not admissions | Generic scalar-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 writes and 2,048 unchanged-output paths. Previous compiler refuses the wrapper's missing non-null contract |
 | Retain numeric address observations and existing read-only/no-capture call contracts when describing read-only arguments | Pending WK's next full run; canonical LLVM verification adds 189 parameter descriptions, not admissions | Generic incomplete-record/field control: 4,096 paired KVM cases, zero differences across six words; live, NULL and encoded error pointers covered. Previous compiler rejects the incomplete pointee size |
@@ -37,6 +38,17 @@
 | Read pointer fields used only as boxed integers through checked integer readers; retain source casts, masks and volatility | Pending WK's next full run | Original core `mp_irqdomain_ioapic_idx`: 4,096 cases in separate native/eBPF KVM boots, zero differences, 60 results; root and reader independently accepted. Previous compiler reproduces WK's non-scalar return rejection |
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
+
+
+Forward-record raw: `results/v-forward-records-20261008.tar.gz`
+(`host-final/`, `readonly-regression/`, `differential-final/`, `baseline/`,
+`differential-coverage.json`, `whole-image*.log`, `rule-checks.json`,
+`source-abi*`, `wk-observation.json`, `changed-contracts*`,
+`prepare-diagnostic*`, `diagnostics/`, compiler snapshots/patch and `program.o`).
+Preparation marks 393 required extents with unchanged
+instructions and zero LLVM non-null attributes. The first KVM object loaded
+but its encoded measurement names failed the harness match; the final run
+uses ordinary component names. The differential is a compiler control.
 
 Source-record raw: `results/v-source-records-20261008.tar.gz`
 (`host-final/`, `readonly-regression/`, `differential-final/`, `baseline/`,

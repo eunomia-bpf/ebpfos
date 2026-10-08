@@ -87,9 +87,9 @@ inline bool pointerRecordSpan(const BTF &image, unsigned id, uint64_t offset,
   return false;
 }
 
-template<class ScalarSpan,class PointerSpan>
+template<class ScalarSpan,class PointerSpan,class ForwardView>
 inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarSpan,
-                                    PointerSpan pointerSpan) {
+                                    PointerSpan pointerSpan,ForwardView forwardView) {
   using namespace llvm;
   if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) return false;
   const auto &layout = argument.getParent()->getParent()->getDataLayout();
@@ -100,7 +100,8 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
     auto [value, offset] = pending.pop_back_val();
     auto [found, inserted] = seen.try_emplace(value, offset);
     if (!inserted) { if (found->second != offset) return false; continue; }
-    for (User *user : value->users()) {
+    for (Use &use : value->uses()) {
+      User *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user)) continue;
       // Keep NULL-sensitive interfaces and address comparisons unchanged.
       if (isa<ICmpInst>(user)) return false;
@@ -113,6 +114,11 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       if (auto *cast = dyn_cast<BitCastInst>(user)) {
         if (!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace()) return false;
         pending.push_back({cast, offset}); continue;
+      }
+      if(auto *call=dyn_cast<CallBase>(user)) {
+        auto *formal=forwardView(*call,use,offset);
+        if(!formal)return false;
+        pending.push_back({formal,offset});continue;
       }
       Value *pointer = nullptr; Type *scalar = nullptr; bool write = false;
       if (auto *load = dyn_cast<LoadInst>(user)) {
@@ -145,6 +151,12 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
     }
   }
   return writes;
+}
+template<class ScalarSpan,class PointerSpan>
+inline bool boundedRecordWriterView(llvm::Argument &argument,ScalarSpan scalarSpan,
+                                    PointerSpan pointerSpan) {
+  return boundedRecordWriterView(argument,scalarSpan,pointerSpan,
+      [](llvm::CallBase &,llvm::Use &,int64_t)->llvm::Argument * {return nullptr;});
 }
 inline bool boundedRecordWriter(llvm::Argument &argument, const BTF &image,
                                 unsigned record) {

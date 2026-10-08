@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "writable_record_arguments.h"
+#include "writable_scalar_arguments.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 
@@ -67,18 +68,56 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
   }
   return false; // Padding, crossed fields and pointer representations grant none.
 }
-inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *source) {
+inline llvm::DICompositeType *writableSourceRecordType(llvm::Argument &argument,llvm::DIType *source) {
   using namespace llvm;
   if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
-      argument.hasByValAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return false;
+      argument.hasByValAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return nullptr;
   auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || !pointer->getAnnotations().empty() ||
-      pointer->getSizeInBits()!=argument.getParent()->getParent()->getDataLayout().getPointerSizeInBits(0))return false;
+      pointer->getSizeInBits()!=argument.getParent()->getParent()->getDataLayout().getPointerSizeInBits(0))return nullptr;
   auto *record=dyn_cast_or_null<DICompositeType>(mutableStorageType(pointer->getBaseType()));
   if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
-      !record->getAnnotations().empty() || !record->getSizeInBits() || record->getSizeInBits()%8)return false;
+      !record->getAnnotations().empty() || !record->getSizeInBits() || record->getSizeInBits()%8)return nullptr;
+  return record;
+}
+inline bool writableSourceRecordArgument(llvm::Argument &argument,llvm::DIType *source) {
+  using namespace llvm;
+  auto *record=writableSourceRecordType(argument,source);if(!record)return false;
+  uint64_t bytes=record->getSizeInBits()/8;
+  // Required ABI survives one-body extraction; stock verification checks each
+  // original body and requires the actual complete writable object at calls.
+  // This is not an optimizer fact or a substitute for callee verification.
+  auto contract=argument.getParent()->getAttributes().getParamAttr(
+      argument.getArgNo(),"ebpfos.record.writer.extent");
+  if(contract.isStringAttribute() && contract.getValueAsString()==std::to_string(bytes))return true;
   return boundedRecordWriterView(argument,
       [&](uint64_t offset,uint64_t bytes) {return scalarSourceSpan(record,offset,bytes);},
-      [](uint64_t,uint64_t) {return false;});
+      [](uint64_t,uint64_t) {return false;},
+      [&](CallBase &call,Use &use,int64_t offset)->Argument * {
+        auto *callee=call.getCalledFunction();
+        if(offset || !call.isArgOperand(&use) || call.hasOperandBundles() || !callee ||
+            callee->isDeclaration() || callee->isInterposable() || callee->isVarArg())return nullptr;
+        unsigned index=call.getArgOperandNo(&use);if(index>=callee->arg_size())return nullptr;
+        auto *formal=callee->getArg(index);
+        // Exact source record identity and zero offset retain the same fields,
+        // qualifiers and extent. Analyze every callee use in the same graph;
+        // NULL guards, unknown calls, escapes and pointer fields still fail.
+        return writableSourceRecordType(*formal,scalarArgumentSource(*formal))==record ? formal : nullptr;
+      });
+}
+inline unsigned markRecordWriterContracts(llvm::Module &module) {
+  llvm::SmallVector<std::pair<llvm::Argument *,uint64_t>,16> writers;
+  for(llvm::Function &function:module) {
+    if(function.isDeclaration())continue;
+    for(llvm::Argument &argument:function.args()) {
+      auto *source=scalarArgumentSource(argument);
+      if(writableSourceRecordArgument(argument,source))
+        writers.push_back({&argument,writableSourceRecordType(argument,source)->getSizeInBits()/8});
+    }
+  }
+  for(auto [argument,bytes]:writers)
+    argument->addAttr(llvm::Attribute::get(module.getContext(),
+        "ebpfos.record.writer.extent",std::to_string(bytes)));
+  return writers.size();
 }
 } // namespace ebpfos
