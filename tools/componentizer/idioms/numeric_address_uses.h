@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/ADT/SmallVector.h"
+#include "llvm/IR/IntrinsicInst.h"
+
+namespace ebpfos {
+// A loaded pointer may be a boxed integer, as in irq_domain.host_data.
+// Follow every use of the explicit integer conversion. The representation
+// can be read as integer bits when those bits never acquire pointer authority
+// or escape to a use whose meaning this analysis cannot establish.
+inline bool numericAddressUses(llvm::Value &root) {
+  using namespace llvm;
+  if (!root.getType()->isIntegerTy())return false;
+  SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
+  while (!pending.empty()) {
+    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for (User *user:value->users()) {
+      if (isa<DbgVariableIntrinsic>(user))continue;
+      if (auto *ret=dyn_cast<ReturnInst>(user)) {
+        if (ret->getReturnValue()!=value || !ret->getFunction()->getReturnType()->isIntegerTy())return false;
+        continue;
+      }
+      if (auto *branch=dyn_cast<BranchInst>(user)) {
+        if (!branch->isConditional() || branch->getCondition()!=value)return false;
+        continue;
+      }
+      if (auto *choice=dyn_cast<SwitchInst>(user)) {
+        if (choice->getCondition()!=value)return false;
+        continue;
+      }
+      auto *instruction=dyn_cast<Instruction>(user);
+      if (!instruction || !instruction->getType()->isIntegerTy())return false;
+      if (isa<BinaryOperator>(instruction) || isa<ICmpInst>(instruction) ||
+          isa<PHINode>(instruction) || isa<SelectInst>(instruction) ||
+          isa<FreezeInst>(instruction) ||
+          ((isa<TruncInst>(instruction) || isa<ZExtInst>(instruction) ||
+            isa<SExtInst>(instruction) || isa<BitCastInst>(instruction)) &&
+           instruction->getOperand(0)->getType()->isIntegerTy())) {
+        pending.push_back(instruction);continue;
+      }
+      auto *intrinsic=dyn_cast<IntrinsicInst>(instruction);
+      if (!intrinsic || intrinsic->hasOperandBundles())return false;
+      switch (intrinsic->getIntrinsicID()) {
+      case Intrinsic::bswap:case Intrinsic::bitreverse:case Intrinsic::ctpop:
+      case Intrinsic::ctlz:case Intrinsic::cttz:case Intrinsic::fshl:
+      case Intrinsic::fshr:case Intrinsic::smax:case Intrinsic::smin:
+      case Intrinsic::umax:case Intrinsic::umin:case Intrinsic::expect:
+        pending.push_back(intrinsic);break;
+      default:return false;
+      }
+    }
+  }
+  return true;
+}
+}

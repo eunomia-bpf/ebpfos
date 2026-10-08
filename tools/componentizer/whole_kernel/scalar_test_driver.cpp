@@ -16,6 +16,7 @@
 #include "llvm/Support/MathExtras.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/ValueMapper.h"
+#include "../idioms/numeric_address_uses.h"
 #include <optional>
 #include <tuple>
 using namespace llvm;
@@ -89,6 +90,21 @@ static std::optional<MemoryDescription> memoryDescription(Argument &argument) {
         if (load->getType()->isPointerTy()) {
           if(offset<0 || uint64_t(offset)>storage.bytes ||
              layout.getTypeStoreSize(load->getType()).getFixedValue()>storage.bytes-uint64_t(offset))return std::nullopt;
+          // A source pointer field used only as a boxed number needs its
+          // representation initialized, not a fabricated pointee. Both the
+          // native and BPF drivers store the same input word in this field.
+          bool numeric=!load->use_empty();
+          for(User *use:load->users()) {
+            if(isa<DbgVariableIntrinsic>(use))continue;
+            auto *cast=dyn_cast<PtrToIntInst>(use);
+            numeric &= cast && ebpfos::numericAddressUses(*cast);
+          }
+          if(numeric && load->getType()->getPointerAddressSpace()==0 &&
+              layout.getPointerSizeInBits(0)==64) {
+            storage.alignment=std::max(storage.alignment,load->getAlign());
+            storage.reads.push_back({offset,Type::getInt64Ty(argument.getContext()),load->getAlign()});
+            integerRead=true;continue;
+          }
           auto *record=dyn_cast<DICompositeType>(storage.type);DIType *target=nullptr;
           if(!record || load->getType()->getPointerAddressSpace()!=0)return std::nullopt;
           for(DINode *element:record->getElements()) {

@@ -5,6 +5,7 @@
 #include "debug_linkage.h"
 #include "idioms/readonly_source_types.h"
 #include "idioms/readonly_record_views.h"
+#include "idioms/numeric_address_uses.h"
 #include "plan/koperation_result.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/MapVector.h"
@@ -1256,8 +1257,9 @@ struct CallTypes : PassInfoMixin<CallTypes> {
 };
 
 // Follow the complete read-only address graph, including loaded pointers.
-// Returns of addresses, writes, atomics, unknown calls and pointer encodings
-// exclude the graph. Integer results do not supply pointer authority.
+// Returns of addresses, writes, atomics and unknown calls exclude the graph.
+// Explicit numeric conversions are leaves only when their entire use graph
+// stays numeric. Integer results do not supply pointer authority.
 static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &reads,
                        bool scalarView=false) {
   SmallVector<Value *,16> pending{&root};SmallPtrSet<Value *,32> seen;
@@ -1267,6 +1269,10 @@ static bool chainReads(Value &root,Function &owner,SmallVectorImpl<LoadInst *> &
     for (Use &use:value->uses()) {
       auto *user=use.getUser();
       if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
+      if (auto *integer=dyn_cast<PtrToIntInst>(user)) {
+        if (integer->getPointerOperand()!=value || !ebpfos::numericAddressUses(*integer))return false;
+        continue;
+      }
       if (auto *load=dyn_cast<LoadInst>(user)) {
         if (load->getPointerOperand()!=value || load->isAtomic())return false;
         auto *type=load->getType();

@@ -27,6 +27,18 @@
 | Carry dominating NULL guards at every direct call into private input contracts; preserve the caller branches | Pending WK's next full run | Generic guarded read/write control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-field differences; update and caller independently accepted. Previous rule rejects nullable memory |
 | Outline closed read graphs from void, indirect and array inputs; describe read-only indirect/array arguments as zero-extent memory | Pending WK's next full run | Generic volatile/indirect/indexed-array control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all three readers independently accepted. Previous compiler rejects the unknown BTF pointee size |
 | Check read-only enclosing-record views beyond the declared member through ordinary global readers; retain source address choices and linking types | Pending WK's next full run | Original core `ns_cmp`: 4,096 cases in separate native/eBPF KVM boots, zero differences; all three results exercised; root and reader independently accepted. Previous compiler rejects the negative member access |
+| Read pointer fields used only as boxed integers through checked integer readers; retain source casts, masks and volatility | Pending WK's next full run | Original core `mp_irqdomain_ioapic_idx`: 4,096 cases in separate native/eBPF KVM boots, zero differences, 60 results; root and reader independently accepted. Previous compiler reproduces WK's non-scalar return rejection |
+
+Numeric-field raw: `results/v-numeric-fields-20261008.tar.gz`
+(`host/`, `differential/`, `baseline/`, `whole-image*.log`,
+`wk-observation.json`, `rule-checks.json`, `program.o`, `mp-source.bc.gz`,
+`compiler-rule.patch`, `*-types.cpp`, `product-subprograms.cpp`,
+`build-*.log`, `extract*.log`, `extract-commands.json`, `*.log`).
+Whole-image LLVM verification outlines 3,964 reads versus 3,739, not
+admissions. The reusable driver initializes the original 168-byte IRQ-domain
+object's numeric pointer field with the same word in each VM; NULL, high bits
+and signed 32-bit boundaries are exercised. Pointer reconstruction, stores,
+unknown calls and assembly remain excluded. Stock rules and limits unchanged.
 
 Read-view raw: `results/v-readonly-views-20261008.tar.gz`
 (`host-product/`, `differential-final/`, `baseline/`, `diagnostics/`,

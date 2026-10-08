@@ -43,6 +43,17 @@ word indirect_write(struct node **p, word n) { (*p)->value=n; return n; }
 const struct node *indirect_escape(const struct node *const *p) { return *p; }
 const struct node *address_result(const struct node *p) { return p->next; }
 word encoded(const struct node *p) { return (word)p->next; }
+word boxed_mask(const struct node *p) { return ((word)p->next >> 5) & 0x1ffff; }
+int boxed_trunc(const struct node *p) { return (int)(long)p->next; }
+word volatile_box(const struct node *p) { return (word)*(const struct node * const volatile *)&p->next; }
+word boxed_count(const struct node *p) { return __builtin_popcountl((word)p->next); }
+word numeric_choice(const struct node *p) { return ((word)p->next & 1) ? p->value : 37; }
+word reinterpreted(const struct node *p) { return ((const struct node *)((word)p->next & ~7UL))->value; }
+word saved_bits;
+word store_bits(const struct node *p) { return saved_bits=(word)p->next; }
+extern word unknown_bits(word);
+word unknown_bits_call(const struct node *p) { return unknown_bits((word)p->next); }
+word assembly_bits(const struct node *p) { word v=(word)p->next; __asm__("" : "+r"(v)); return v; }
 word atomic_read(const struct node *p) { return __atomic_load_n(&p->next->value, __ATOMIC_RELAXED); }
 void write_chain(const struct node *p, word v) { ((struct node *)p->next)->value=v; }
 const struct node *saved;
@@ -103,18 +114,21 @@ def main():
              '-passes=ebpfos-btf-read-chains,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'chains.bc']))
     repeat = json.loads(run('repeat', [*lower, a.out / 'chains.bc', '-o', a.out / 'repeat.bc']))
-    assert first['read_chain_loads'] == 29, first
+    assert first['read_chain_loads'] == 36, first
     assert repeat['read_chain_loads'] == 0, repeat
     assert (a.out / 'chains.bc').read_bytes() == (a.out / 'repeat.bc').read_bytes()
     ir = run('chains-ir', ['llvm-dis-18', a.out / 'chains.bc', '-o', '-'])
     bodies = {m[0]: m[1] for m in re.findall(r'^define[^\n]*@([^ (]+)[^\n]*\{\n(.*?)^}', ir, re.M | re.S)}
     lowered = ('chain', 'guarded', 'volatile_chain', 'volatile_pointer_chain',
                'barrier_chain', 'widths', 'unaligned', 'void_chain',
-               'volatile_void_chain', 'indirect_chain', 'array_chain')
+               'volatile_void_chain', 'indirect_chain', 'array_chain',
+               'encoded', 'boxed_mask', 'boxed_trunc', 'volatile_box',
+               'boxed_count', 'numeric_choice')
     for name in lowered:
         assert '@__ebpfos_read_' in bodies[name], name
         assert not re.search(r'\bload\b', bodies[name]), name
-    for name in ('address_result', 'encoded', 'atomic_read', 'write_chain', 'escape',
+    for name in ('address_result', 'reinterpreted', 'store_bits', 'unknown_bits_call',
+                 'assembly_bits', 'atomic_read', 'write_chain', 'escape',
                  'tagged', 'declared', 'record_tag', 'unknown_call',
                  'global_write', 'global_escape', 'global_unknown', 'global_atomic',
                  'global_tagged', 'global_annotated', 'indirect_tagged',
@@ -152,7 +166,7 @@ def main():
         for line in source_ir.splitlines()) + '\n')
     untyped = json.loads(run('missing-global-descriptions', [*lower,
         a.out / 'no-global-descriptions.ll', '-o', a.out / 'untyped.bc']))
-    assert untyped['read_chain_loads'] == 24, untyped
+    assert untyped['read_chain_loads'] == 31, untyped
 
     env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'image.o').resolve())}
     run('contracts', ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
@@ -216,7 +230,9 @@ def main():
         no_readonly_attribute_required=True, global_untrusted_void_contracts=True,
         source_global_cell_loads_retained=True, global_descendant_reads_outlined=True,
         void_indirect_and_array_source_inputs=True, inner_type_tags_retained=True,
-        writes_atomic_reads_escapes_encodings_and_annotations_excluded=True,
+        numeric_pointer_field_conversions=True, integer_casts_masks_and_intrinsics=True,
+        numeric_pointer_reinterpretation_stores_and_unknown_calls_excluded=True,
+        writes_atomic_reads_escapes_and_annotations_excluded=True,
         source_signatures_retained=True, odr_reads_merged=True, idempotent=True, native_unchanged=True,
         stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')

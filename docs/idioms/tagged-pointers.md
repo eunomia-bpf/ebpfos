@@ -15,6 +15,16 @@ Raw encoded storage needs an equivalent verifier-native representation
 throughout its owner/callers, preserving observable bytes and atomicity;
 changing its debug type is insufficient.
 
+A read-only pointer field used only as a boxed integer can use the ordinary
+checked integer reader in `btf_type_pass.cpp`. `numeric_address_uses.h` follows
+every use after the source's explicit integer cast; pointer reconstruction,
+stores, unknown calls and assembly exclude this case. On the supported 64-bit
+BPF target, the reader loads exactly the same word with the source alignment
+and volatility, so the original casts and arithmetic retain their results.
+Its stock untrusted-memory argument grants no pointee authority; source types
+remain available for linking. This handles numeric payloads, not decoding a
+tagged word for later dereference.
+
 `ptrtoint` does not permit arbitrary bitwise operations on a verifier
 pointer. A later cast cannot repair an illegal mask. KOperations prove
 individual machine bit instructions, not arbitrary scalar-to-object
