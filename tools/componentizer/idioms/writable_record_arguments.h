@@ -4,6 +4,7 @@
 #include "numeric_pointer_reads.h"
 #include "checked_pointer_reads.h"
 #include "bounded_writer_offsets.h"
+#include "joined_writer_offsets.h"
 #include "required_writer_declarations.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
@@ -139,6 +140,16 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
       if (isa<DbgVariableIntrinsic>(user)) continue;
       // Keep NULL-sensitive interfaces and address comparisons unchanged.
       if (isa<ICmpInst>(user)) return false;
+      if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        auto join=joinedWriterOffsets(cast<Value>(user));
+        if(!join)return false;
+        auto root=seen.find(join->root);
+        if(root==seen.end() || root->second.low!=root->second.high)return false;
+        auto next=join->offsets;
+        if(__builtin_add_overflow(next.low,root->second.low,&next.low) ||
+            __builtin_add_overflow(next.high,root->second.low,&next.high))return false;
+        pending.push_back({cast<Value>(user),next});continue;
+      }
       if (auto *gep = dyn_cast<GetElementPtrInst>(user)) {
         auto next=range;
         if (gep->getPointerOperand()!=value || !advanceWriterOffsets(*gep,layout,next))return false;

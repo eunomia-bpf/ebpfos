@@ -33,6 +33,19 @@
 | Complete mutable scalar-only storage includes numeric padding in bounded writer proofs; original instructions stay intact | **Six additional whole-image interfaces**; three still stop at stores in WK `151701`, including scheduler `init_entity_runnable_average` | Representative **1 → 1 compiled / 0 → 1 stock-admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs across all nine original views, zero mismatches** |
 | Forwarded writes to exact declared mutable record subobjects, including nested arrays; original caller and helper bodies stay intact | **Six additional whole-image interfaces**; four currently stop at nonnull call linking, two at unresolved dependencies | `acpi_decode_space` plus its real helper: baseline stops before verification → both global bodies admitted. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **1,024 pairs covering all four written resource fields and return value, zero mismatches** |
 | Exact numeric byte spans include padding between known mutable source members; pointer slots remain separate | **Three additional whole-image interfaces**, all WK store failures: core `rcu_sync_init` and two trace-event initializers | Core representative **1 → 1 compiled / 0 → 1 stock-admitted** on the canonical image. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all six initialized chunks and both list-link identities, zero mismatches** |
+| Bounded PHI/select writer addresses retain one source record and every alternative's scalar span | **Seven additional whole-image interfaces**, including scheduler `place_entity` and core allocator `pcpu_chunk_refresh_hint`; no profile losses | Representative `gotoxy`: **1 → 1 compiled / 0 → 1 canonical stock-admitted**. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs covering all ten accessed fields, zero mismatches**; original bytecode unchanged |
+
+- Joined-writer raw: `results/u-writer-joins-20261008.tar.gz`; retained summary:
+  `results/u-writer-joins-20261008/summary.json`. Frozen before/after sources
+  isolate the rule; 7 contracts/12 exclusions, 42 direct join checks and existing
+  writer/caller controls pass. The diagnostic observes every fixed alternative.
+  No pointer or reference ownership is inferred. Canonical baseline stops at
+  the first store; final consumes 250 instructions against the unchanged
+  1,000,000 limit. Its exact object executes on the existing NET=y image;
+  canonical test-run remains unsupported (`-524`). Latest full WK remains
+  **13,750 compiled / 2,255 admitted / 2,095 closure-complete**; active `191144`
+  predates this rule. The per-CPU accessed-span probe had zero gains and was
+  dropped; its raw profile is archived with this step.
 
 - Mixed-padding raw: `results/u-mixed-padding-20261008.tar.gz`; retained
   summary: `results/u-mixed-padding-20261008/summary.json`. Original accesses,

@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/IR/Instructions.h"
+#include <optional>
+
+namespace writer_diagnostic {
+// Enumerate the actual constant-offset alternatives for observations. This
+// describes the diagnostic's private input domain, not a production contract.
+// Cyclic, NULL, integer, loaded and mixed-object addresses remain unsupported.
+struct Addresses {llvm::Argument *root;llvm::SmallVector<int64_t,4> offsets;};
+inline std::optional<Addresses> fixedAddresses(llvm::Value *value) {
+  using namespace llvm;
+  SmallPtrSet<Value *,32> active;unsigned remaining=256;
+  auto visit=[&](auto &&self,Value *value)->std::optional<Addresses> {
+    if(!remaining || !value->getType()->isPointerTy() ||
+        value->getType()->getPointerAddressSpace() || !active.insert(value).second)return {};
+    --remaining;
+    struct Pop {SmallPtrSet<Value *,32> &active;Value *value;
+      ~Pop(){active.erase(value);} } pop{active,value};
+    if(auto *argument=dyn_cast<Argument>(value))return Addresses{argument,{0}};
+    if(auto *cast=dyn_cast<BitCastInst>(value))return self(self,cast->getOperand(0));
+    if(auto *gep=dyn_cast<GetElementPtrInst>(value)) {
+      auto base=self(self,gep->getPointerOperand());
+      const auto &layout=gep->getModule()->getDataLayout();
+      APInt displacement(layout.getIndexSizeInBits(0),0);
+      if(!base || !gep->accumulateConstantOffset(layout,displacement) ||
+          !displacement.isSignedIntN(64))return {};
+      for(auto &offset:base->offsets)
+        if(__builtin_add_overflow(offset,displacement.getSExtValue(),&offset))return {};
+      return base;
+    }
+    SmallVector<Value *,4> alternatives;
+    if(auto *select=dyn_cast<SelectInst>(value))
+      alternatives={select->getTrueValue(),select->getFalseValue()};
+    else if(auto *phi=dyn_cast<PHINode>(value))append_range(alternatives,phi->incoming_values());
+    else return {};
+    std::optional<Addresses> result;
+    for(auto *alternative:alternatives) {
+      auto next=self(self,alternative);
+      if(!next || (result && result->root!=next->root))return {};
+      if(!result)result=next;
+      else for(auto offset:next->offsets) {
+        if(!is_contained(result->offsets,offset))result->offsets.push_back(offset);
+        if(result->offsets.size()>64)return {};
+      }
+    }
+    return result;
+  };
+  return visit(visit,value);
+}
+} // namespace writer_diagnostic

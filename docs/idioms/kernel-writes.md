@@ -80,6 +80,13 @@ loads, stores and atomic ordering remain. Callers still supply the complete
 non-null writable range, including on paths without a write; this adds no LLVM
 nonnull inference or verifier bound.
 
+Acyclic PHI/select addresses may join bounded views of the same incoming
+record. Enclose every alternative's byte offset and require mutable scalar
+coverage of the complete accessed interval. NULL arms, distinct objects,
+loaded/integer addresses, overflow and cyclic joins grant no contract.
+Branches and accesses remain unchanged; the caller supplies the same complete
+writable extent, without gaining pointee or reference authority.
+
 ## Linear FIFO tail outputs: pilot design
 
 Link the original `__kfifo_out_linear` and `__kfifo_out_linear_r` exports

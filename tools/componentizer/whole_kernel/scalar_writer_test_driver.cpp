@@ -16,6 +16,7 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "../idioms/numeric_pointer_reads.h"
+#include "fixed_writer_addresses.h"
 #include <optional>
 using namespace llvm;
 static cl::opt<std::string> Input("input",cl::Required),Out("out",cl::Required),Entry("entry",cl::Required);
@@ -150,7 +151,7 @@ static std::optional<WriterView> writerView(Argument &argument) {
   WriterView view{type->getSizeInBits()/8,std::max(uint64_t(8),uint64_t(type->getAlignInBits()/8)),{}, {}};
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   SmallVector<std::pair<Value *,int64_t>,16> pending{{&argument,0}};
-  DenseMap<Value *,int64_t> seen;
+  DenseMap<Value *,SmallVector<int64_t,4>> seen;
   auto append=[](auto &fields,WriterField field,bool writing=false) {
     for(auto &old:fields)if(old.offset==field.offset && old.type==field.type) {
       if(old.selfTarget==field.selfTarget) {old.zeroWrite&=field.zeroWrite;return true;}
@@ -167,10 +168,24 @@ static std::optional<WriterView> writerView(Argument &argument) {
   };
   while(!pending.empty()) {
     auto [value,offset]=pending.pop_back_val();
-    auto [old,inserted]=seen.try_emplace(value,offset);
-    if(!inserted) {if(old->second!=offset)return std::nullopt;continue;}
+    auto &visited=seen[value];
+    if(is_contained(visited,offset))continue;
+    if((isa<Argument>(value) && !visited.empty()) || visited.size()>=64)return std::nullopt;
+    visited.push_back(offset);
     for(User *user:value->users()) {
       if(isa<DbgVariableIntrinsic>(user))continue;
+      if(isa<PHINode>(user) || isa<SelectInst>(user)) {
+        auto join=writer_diagnostic::fixedAddresses(cast<Value>(user));
+        if(!join)return std::nullopt;
+        auto root=seen.find(join->root);
+        if(root==seen.end() || root->second.size()!=1)return std::nullopt;
+        for(int64_t alternative:join->offsets) {
+          int64_t next;
+          if(__builtin_add_overflow(root->second.front(),alternative,&next))return std::nullopt;
+          pending.push_back({cast<Value>(user),next});
+        }
+        continue;
+      }
       if(auto *gep=dyn_cast<GetElementPtrInst>(user)) {
         APInt next(layout.getIndexSizeInBits(0),offset,true);
         if(gep->getPointerOperand()!=value || !gep->accumulateConstantOffset(layout,next) ||
