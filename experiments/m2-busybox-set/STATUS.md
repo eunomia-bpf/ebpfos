@@ -26,7 +26,7 @@ remain unmeasured. The changed persistent ELF is not recounted.
 
 | Failure stage | Functions | Leading classes |
 | --- | ---: | --- |
-| libbpf_failure | 9,213 | unresolved_symbol: 8,900; elf_section: 313 |
+| libbpf_failure | 9,213 | unresolved_symbol: 8,882; elf_section: 331 |
 | codegen | 5,528 | x86 inline assembly reached BPF backend: 4,386 |
 | types | 2,169 | LLVM ERROR: unresolved indirect call target set before BPF code generation: 2,167 |
 | verifier_failure | 1,587 | pointer_provenance: 936 |
@@ -51,8 +51,8 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
 | Whole-batch change | 31 gained, 0 lost; net +31. No per-rule attribution. | Owner's representative native/BPF KVM test required |
 
-Raw WK rows/graph/KVM logs:`results/wk-20261008T042115Z`; M2 join:`results/m2-wk-full-042115-20261008.tar.gz`.
-Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261008T042115Z --out results/m2-wk-full-042115-20261008 --publish`.
+Raw WK rows/graph/KVM logs:`results/wk-20261008T042115Z`; M2 join:`results/m2-wk-extern-sections-20261008.tar.gz`.
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261008T042115Z --out results/m2-wk-extern-sections-20261008 --publish`.
 [Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
