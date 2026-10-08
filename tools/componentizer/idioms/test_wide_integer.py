@@ -79,9 +79,9 @@ def main():
     opt = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()),
            '-passes=ebpfos-wide-integers,verify']
     first = json.loads(run('lower', [*opt, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
-    assert first == dict(wide_products=3, wide_shifts=3, functions=6), first
+    assert first == dict(wide_products=3, wide_shifts=3, functions=6, coalesced_scalar_accesses=0), first
     second = json.loads(run('repeat', [*opt, a.out / 'fixed.bc', '-o', a.out / 'twice.bc']))
-    assert second == dict(wide_products=0, wide_shifts=0, functions=0), second
+    assert second == dict(wide_products=0, wide_shifts=0, functions=0, coalesced_scalar_accesses=0), second
     text = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     twice = run('twice-ir', ['llvm-dis-18', a.out / 'twice.bc', '-o', '-'])
     assert text.splitlines()[1:] == twice.splitlines()[1:]

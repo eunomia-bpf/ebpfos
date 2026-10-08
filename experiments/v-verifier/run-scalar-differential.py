@@ -44,6 +44,12 @@ def main():
                         help='run full matching-image BTF recovery with --type-plugin')
     parser.add_argument('--table-plugin', type=Path)
     parser.add_argument('--wide-integer-plugin', type=Path)
+    parser.add_argument('--instruction-plugin', type=Path)
+    parser.add_argument('--operation-plugin', type=Path)
+    parser.add_argument('--observation-start', type=int)
+    parser.add_argument('--instruction-effects', action='store_true')
+    parser.add_argument('--pin-cpu', type=int,
+                        help='same guest CPU for CPU-dependent instruction effects')
     parser.add_argument('--fence-plugin', type=Path,
                         help='lower system SC fences before recovering BPF argument types')
     parser.add_argument('--entry', required=True)
@@ -52,7 +58,7 @@ def main():
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin', 'wide_integer_plugin'):
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin', 'wide_integer_plugin', 'instruction_plugin', 'operation_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
@@ -102,11 +108,21 @@ def main():
         source = a.build / 'bpf-source.bc'
         source.write_bytes(gzip.decompress(a.bpf_unit.read_bytes()))
         memory_options = ['--memory-input'] if a.memory_input else []
+        if a.observation_start is not None:
+            memory_options += ['--observation-start',str(a.observation_start)]
+        if a.instruction_effects:
+            memory_options += ['--instruction-effects']
         command('native-source', [a.build / 'driver', '--native', *memory_options, '--input',
             a.canonical / 'linked-ir.bc', '--entry', a.entry, '--out', a.build / 'native.bc'])
         command('bpf-source', [a.build / 'driver', *memory_options, '--input', source, '--entry', a.entry,
             '--out', a.build / 'bpf.bc'])
     current = a.build / 'bpf.bc'
+    if a.instruction_plugin:
+        plugins=['-load-pass-plugin',a.instruction_plugin]
+        if a.operation_plugin:plugins += ['-load-pass-plugin',a.operation_plugin]
+        command('bpf-instructions',['opt-18',*plugins,
+            '-passes=ebpfos-koperation-bindings,p-x86-lower,verify',current,'-o',a.build/'instructions.bc'])
+        current=a.build/'instructions.bc'
     if a.callsite_plugin:
         command('bpf-callsite-contracts', ['opt-18', '-load-pass-plugin', a.callsite_plugin,
             '-passes=ebpfos-callsite-contracts,verify', current, '-o', a.build / 'contracts.bc'])
@@ -194,7 +210,8 @@ def main():
 /bin/busybox mount -t proc proc /proc
 /bin/busybox uname -a
 echo V_CPUS=$(/bin/busybox nproc)
-''' + shlex.join(['/run', str(a.cases), str(a.first_min), str(a.first_max),
+''' + shlex.join(([] if a.pin_cpu is None else ['/bin/busybox','taskset','-c',str(a.pin_cpu)]) +
+                ['/run', str(a.cases), str(a.first_min), str(a.first_max),
                  (a.verifier_entry or a.entry) if mode == 'bpf' else a.entry]) + '\n' + '''status=$?
 if [ -f /verifier.log ]; then
   echo VERIFIER_GZIP_BASE64_BEGIN
@@ -252,6 +269,7 @@ while true; do /bin/busybox sleep 60; done
     native, bpf = guest('native'), guest('bpf')
     differences = sum(left != right for left, right in zip(native, bpf))
     result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
+        'observation_start': a.observation_start, 'pinned_guest_cpu': a.pin_cpu,
         'verifier_entry': a.verifier_entry or a.entry,
         'distinct_results': sorted({line.split()[-1] for line in native}),
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,

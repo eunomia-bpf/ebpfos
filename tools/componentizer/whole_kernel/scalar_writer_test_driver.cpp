@@ -19,6 +19,8 @@ using namespace llvm;
 static cl::opt<std::string> Input("input",cl::Required),Out("out",cl::Required),Entry("entry",cl::Required);
 static cl::opt<bool> Native("native",cl::init(false)),MemoryInput("memory-input",cl::init(false));
 static cl::opt<std::string> Control("writer-control",cl::init("valid"));
+static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
+static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
 struct WriterField {int64_t offset;IntegerType *type;};
 class WriterReferences : public ValueMaterializer {
   Module &module;
@@ -163,9 +165,13 @@ int main(int argc,char **argv) {
     auto view=writerView(arg);if(!view) {errs()<<"unsupported writer view: "<<arg<<'\n';return 2;}
     outputs+=view->fields.size();writes+=view->writes.size();views.try_emplace(arg.getArgNo(),std::move(*view));
   }
-  if(!writes || !outputs || outputs>5) {errs()<<"writer test requires one to five exact scalar fields and a write\n";return 2;}
+  bool window=ObservationStart.getNumOccurrences()!=0;
+  if(!writes || !outputs || (!window && outputs>5) || ObservationStart>=outputs) {
+    errs()<<"writer test requires a write and a valid scalar observation window\n";return 2;
+  }
   for(Instruction &i:instructions(original))if(auto *call=dyn_cast<CallBase>(&i))
-    if(!call->getCalledFunction() || !call->getCalledFunction()->isIntrinsic()) {
+    if(!(InstructionEffects && call->isInlineAsm()) &&
+        (!call->getCalledFunction() || !call->getCalledFunction()->isIntrinsic())) {
       errs()<<"writer diagnostic requires a real leaf: "<<i<<'\n';return 2;
     }
   if(auto *units=source->getNamedMetadata("llvm.dbg.cu"))
@@ -217,8 +223,8 @@ int main(int argc,char **argv) {
     args.push_back(data);
   }
   auto *call=b.CreateCall(root,args);call->setCallingConv(root->getCallingConv());
-  for(unsigned i=0;i<observations.size();++i) {
-    auto [address,type]=observations[i];auto *word=b.CreateAlignedLoad(type,address,Align(1));
+  for(unsigned i=0;i<5 && ObservationStart+i<observations.size();++i) {
+    auto [address,type]=observations[ObservationStart+i];auto *word=b.CreateAlignedLoad(type,address,Align(1));
     b.CreateAlignedStore(b.CreateZExtOrTrunc(word,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));
   }
   auto *result=resultType->isVoidTy() ? b.getInt64(0) : b.CreateZExtOrTrunc(call,b.getInt64Ty());
@@ -237,5 +243,7 @@ int main(int argc,char **argv) {
   if(verifyModule(*unit,&errs()))return 1;
   std::error_code ec;raw_fd_ostream out(Out,ec);if(ec)return 1;
   WriteBitcodeToFile(*unit,out);
-  errs()<<"WRITER_OBSERVATIONS fields="<<outputs<<" return_bits="<<(resultType->isVoidTy() ? 0 : resultType->getIntegerBitWidth())<<'\n';
+  errs()<<"WRITER_OBSERVATIONS fields="<<outputs<<" start="<<ObservationStart
+        <<" observed="<<std::min(5u,outputs-ObservationStart)
+        <<" return_bits="<<(resultType->isVoidTy() ? 0 : resultType->getIntegerBitWidth())<<'\n';
 }

@@ -24,6 +24,17 @@
 | Scalar-only union views within closed record writers | **29 additional whole-image interfaces**, including spin-unlock helpers; pointer, bitfield and opaque alternatives excluded | Frozen replay of all 29: **16 → 16 compiled, 0 → 5 admitted**, including scheduler `init_dl_bw` and `perf_ibs_set_period`. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `init_dl_bw`, **256 pairs × three written fields, zero mismatches**; fixed canonical scalar configuration; stock global-function admission |
 | Numeric-only pointer-field reads in closed scalar writers | Largest U load cluster: **361 silent stores**; whole-IR profile adds core `rcu_segcblist_disable`; exact pointer slots supply opaque bits, never pointee access | Same representative: **1 → 1 compiled, 0 → 1 admitted**. **Full WK delta pending; candidate**, not a whole-image gain | Separate four-vCPU native/BPF KVM: **4,096 pairs × three observed fields, zero mismatches**; original volatile reads and scalar flag store; named global stock admission |
 | Exact full-slot zero/NULL stores within bounded record writers | **15 additional whole-image interfaces**, including `mutex_init_generic` and `__init_rwsem`; eight were in the 361-store cluster | Same core representative: **1 → 1 compiled, 0 → 1 admitted**. **Full WK delta pending; candidate** | Separate four-vCPU native/BPF KVM: unchanged `mutex_init_generic`, **1,024 pairs × four initialized fields, zero mismatches**; named global stock admission |
+| Split ordinary coalesced integer accesses across adjacent scalar fields before deriving the writer ABI | **128 whole-image accesses**; no layout change, pointer/padding access, atomic or volatile decomposition | Core `cpu_detect`: latest WK rejected its store; changed body stock-admitted. **Full WK gain pending; candidate** | Separate four-vCPU native/BPF KVM: **2,048 pairs in two windows covering all nine original scalar views, zero mismatches**; fixed CPU/CPUID configuration |
+
+- Coalesced-access raw: `results/u-coalesced-writes-20261008.tar.gz`; summary:
+  `results/u-coalesced-writes-20261008/summary.json`. Twelve thousand two hundred
+  eighty-eight host comparisons, six unchanged exclusions and existing wide-integer
+  controls pass. Native `cpu_detect` comes from canonical IR; both guests own
+  source-sized records, use CPU 0 and execute CPUID leaves 0/1. Outputs are constant
+  on this CPU. No concurrency or boot claim. Failed table/name lookups remain in
+  the archive. Latest canonical WK: **13,756 compiled / 2,009 admitted / 1,845
+  closure-complete**; the active full rounds predate this rule. The isolated
+  frame-address full comparison has finished compilation and is preparing loads.
 
 - NULL-store raw: `results/u-null-record-writes-20261008.tar.gz`; summary:
   `results/u-null-record-writes-20261008/summary.json`. Twenty-six ABI controls
