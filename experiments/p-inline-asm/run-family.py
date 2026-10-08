@@ -146,7 +146,7 @@ try:
     if len(native)!=1024 or native!=bpf:raise RuntimeError('instruction-family mismatch; raw cases retained')
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024,differences=0,
         family=args.family,
-        instructions={'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':['ADD64rr','SUB64rr'],
+        instructions={'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':[op+str(width)+'rr' for op in ('ADD','SUB') for width in (8,16,32,64)]+['MOV64rr'],
             'bit-tests':['BT32rr','BT64rr','BTS32rr','BTS64rr','BTR32rr','BTR64rr','BTC32rr','BTC64rr'],
             'locked-bits':['BTS32mr','BTS64mr','BTR32mr','BTR64mr','BTC32mr','BTC64mr','BTS32mi8','BTS64mi8'],
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],

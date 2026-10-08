@@ -11,6 +11,51 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_indirect_register_outputs_use_element_types_and_original_destinations(self):
+        for ty,instruction in (('i8','addb'),('i16','addw'),('i32','addl'),('i64','addq')):
+            body=f'''define void @store_result(ptr %out,{ty} %x,{ty} %y) {{
+call void asm sideeffect "{instruction} $2,$0", "=*rm,0,r,~{{flags}}"(ptr elementtype({ty}) %out,{ty} %x,{ty} %y)
+ret void
+}}'''
+            lifted,_=self.lower(body)
+            self.assertNotIn('=*rm',lifted)
+            self.assertIn(f'store volatile {ty}',lifted)
+            self.assertIn('ptr %out, align 1',lifted)
+            self.assertTrue(f'add {ty} %x, %y' in lifted or f'add {ty} %y, %x' in lifted)
+            for control in (body.replace(instruction+' $2,$0','ud2'),):
+                retained,_=self.lower(control)
+                self.assertIn('=*rm',retained)
+                self.assertNotIn('store ',retained)
+        # Constraint operand order differs from the original aggregate's
+        # direct-result order; preserve both and store the indirect result.
+        body='''define {i64,i8} @mixed(ptr %out,i64 %x) {
+%v = call {i64,i8} asm sideeffect "movq $3,$0; addq $$1,$1", "=r,=*rm,={@ccc},0,1,~{flags}"(ptr elementtype(i64) %out,i64 %x,i64 %x)
+ret {i64,i8} %v
+}'''
+        lifted,_=self.lower(body)
+        self.assertNotIn('=*rm',lifted)
+        self.assertIn('store volatile i64',lifted)
+        self.assertIn('insertvalue { i64, i8 }',lifted)
+        # Empty tied outputs still copy the incoming register into its LLVM
+        # destination; untied, uninitialized outputs cannot be invented.
+        body='''define void @identity(ptr %out,i64 %x) {
+call void asm "", "=*rm,0"(ptr elementtype(i64) %out,i64 %x)
+ret void
+}'''
+        lifted,_=self.lower(body)
+        self.assertIn('store i64 %x, ptr %out',lifted)
+        pointer,_=self.lower(body.replace('i64','ptr'))
+        self.assertIn('store ptr %x, ptr %out, align 1',pointer)
+        early,_=self.lower(body.replace('=*rm','=*&rm'))
+        self.assertIn('store i64 %x, ptr %out, align 1',early)
+        retained,_=self.lower(body.replace(',0"(ptr elementtype(i64) %out,i64 %x)',
+                                             '"(ptr elementtype(i64) %out)'))
+        self.assertIn('=*rm',retained)
+        self.assertNotIn('store ',retained)
+        retained,_=self.lower(body.replace('i64','i128'))
+        self.assertIn('=*rm',retained)
+        self.assertNotIn('store ',retained)
+
     def test_cache_addresses_bind_descriptors_and_preserve_registers_and_flags(self):
         bindings='''!ebpfos.koperation.bindings = !{!0,!1,!2}
 !0 = !{!"clflush",i32 101}

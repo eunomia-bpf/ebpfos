@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_inline_constraints.h"
+#include "asm_indirect_outputs.h"
 #include "asm_object_assembler.h"
 #include "asm_register_results.h"
 
@@ -20,6 +21,19 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   if ((!isa<CallInst>(call) && !branch) || assembly->getDialect()!=InlineAsm::AD_ATT || assembly->canThrow() ||
       call->getNumOperandBundles() || (branch && !call->getType()->isVoidTy()))
     return fail("control-flow/dialect binding required");
+  if (auto *source=dyn_cast<CallInst>(call))
+    if (auto indirect=bindIndirectRegisterOutputs(*source,*assembly)) {
+      if (!liftInlineComputation(indirect->call,
+          cast<InlineAsm>(indirect->call->getCalledOperand()),diagnostic,features,
+          deadRegisters,directionFlagClear)) {
+        // A rejected instruction leaves the original source site intact.
+        // Only this temporary allocation and its result stores are removed.
+        while (source->getPrevNode()!=indirect->call) source->getPrevNode()->eraseFromParent();
+        indirect->call->eraseFromParent();return false;
+      }
+      if (indirect->sourceResult) source->replaceAllUsesWith(indirect->sourceResult);
+      source->eraseFromParent();return true;
+    }
   InlineBindings binding;
   if (!binding.bind(*call,*assembly)) return fail(binding.failure);
   binding.abi.directionFlagClear=directionFlagClear;

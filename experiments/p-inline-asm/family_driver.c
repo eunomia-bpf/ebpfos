@@ -6,6 +6,28 @@
 struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
+static unsigned long register_outputs(unsigned long left,unsigned long right,int subtract) {
+ volatile unsigned char b;volatile unsigned short w;
+ volatile unsigned int l;volatile unsigned long q,identity;
+#define OUTPUT(value,type,suffix) do { \
+ if(subtract) asm volatile("sub" suffix " %2,%0" : "=rm"(value) : "0"((type)left),"r"((type)right) : "cc"); \
+ else asm volatile("add" suffix " %2,%0" : "=rm"(value) : "0"((type)left),"r"((type)right) : "cc"); \
+} while(0)
+ OUTPUT(b,unsigned char,"b");OUTPUT(w,unsigned short,"w");
+ OUTPUT(l,unsigned int,"l");OUTPUT(q,unsigned long,"q");
+#undef OUTPUT
+ unsigned long direct;unsigned char carry;
+ asm volatile("addq %4,%0; movq %0,%1"
+  : "=rm"(q),"=r"(direct),"=@ccc"(carry) : "0"(left),"r"(right) : "cc");
+ unsigned long sum=left+right;
+ asm("" : "=rm"(identity) : "0"(sum));
+ volatile struct __attribute__((packed)) {unsigned char guard;unsigned long value;} packed;
+ packed.guard=0xa5;
+ asm volatile("" : "=rm"(packed.value) : "0"(sum));
+ closure_answer.untouched=direct!=sum || q!=sum || identity!=sum || carry!=(sum<left) ||
+     packed.guard!=0xa5 || packed.value!=sum;
+ return (unsigned long)b ^ ((unsigned long)w<<8) ^ ((unsigned long)l<<24) ^ q ^ identity ^ packed.value;
+}
 static unsigned long flags(unsigned long left,unsigned long right,int subtract,unsigned long *result) {
  unsigned char f0,f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13,f14,f15;
  unsigned long value=left;
@@ -39,9 +61,9 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  unsigned long right=seed%4==0?left:seed%4==1?~left:seed%4==2?1UL:(1UL<<63);
  unsigned long result=0;
  closure_answer.result=flags(left,right,request->function!=0,&result);
- closure_answer.untouched=0;
+ unsigned long outputs=register_outputs(left,right,request->function!=0);
  closure_answer.values[0]=left;closure_answer.values[1]=right;
- closure_answer.values[2]=result;closure_answer.values[3]=0;
+ closure_answer.values[2]=result;closure_answer.values[3]=outputs;
  return 0;
 }
 #ifndef NATIVE_ORACLE
