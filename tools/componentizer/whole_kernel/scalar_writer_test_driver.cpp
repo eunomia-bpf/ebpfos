@@ -21,6 +21,7 @@ static cl::opt<std::string> Input("input",cl::Required),Out("out",cl::Required),
 static cl::opt<bool> Native("native",cl::init(false)),MemoryInput("memory-input",cl::init(false));
 static cl::opt<std::string> Control("writer-control",cl::init("valid"));
 static cl::opt<unsigned> ObservationStart("observation-start",cl::init(0));
+static cl::opt<uint64_t> ScalarInputLimit("scalar-input-limit",cl::init(0));
 static cl::opt<bool> InstructionEffects("instruction-effects",cl::init(false));
 struct WriterField {int64_t offset;IntegerType *type;};
 class WriterReferences : public ValueMaterializer {
@@ -73,14 +74,22 @@ public:
         for(Value *operand:instruction.operands())if(refersToGlobal(operand)) {
           if(!scalarStorage(global->getValueType())) {closed=false;read=true;continue;}
           auto *load=dyn_cast<LoadInst>(&instruction);
+          auto *transfer=dyn_cast<MemTransferInst>(&instruction);
           int64_t offset=0;
           const auto &layout=original.getParent()->getDataLayout();
           uint64_t extent=layout.getTypeAllocSize(global->getValueType()).getFixedValue();
-          closed &= load && load->getType()->isIntegerTy() &&
+          bool scalarLoad=load && load->getType()->isIntegerTy() &&
               load->getType()->getIntegerBitWidth()<=64 &&
               GetPointerBaseWithConstantOffset(load->getPointerOperand(),offset,layout)==global &&
               offset>=0 && uint64_t(offset)<extent &&
               layout.getTypeStoreSize(load->getType()).getFixedValue()<=extent-uint64_t(offset);
+          auto *length=transfer ? dyn_cast<ConstantInt>(transfer->getLength()) : nullptr;
+          bool scalarCopy=transfer && global->isConstant() && length &&
+              length->getValue().getActiveBits()<=64 && length->getZExtValue() &&
+              GetPointerBaseWithConstantOffset(transfer->getSource(),offset,layout)==global &&
+              getUnderlyingObject(transfer->getDest())!=global && offset>=0 &&
+              uint64_t(offset)<extent && length->getZExtValue()<=extent-uint64_t(offset);
+          closed &= scalarLoad || scalarCopy;
           read=true;
         }
       if(read && closed && global->hasInitializer() &&
@@ -140,18 +149,20 @@ static std::optional<WriterView> writerView(Argument &argument) {
         pending.push_back({gep,next.getSExtValue()});continue;
       }
       if(auto *cast=dyn_cast<BitCastInst>(user)) {pending.push_back({cast,offset});continue;}
-      if(auto *fill=dyn_cast<MemSetInst>(user)) {
-        auto *length=dyn_cast<ConstantInt>(fill->getLength());
-        if(fill->getDest()!=value || offset<0 || !length ||
+      if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
+        auto *length=dyn_cast<ConstantInt>(memory->getLength());
+        bool write=memory->getDest()==value;
+        auto *transfer=dyn_cast<MemTransferInst>(memory);
+        if((!write && (!transfer || transfer->getSource()!=value)) || offset<0 || !length ||
             length->getValue().getActiveBits()>64)return std::nullopt;
         uint64_t count=length->getZExtValue();
         if(!count || uint64_t(offset)>=view.bytes || count>view.bytes-uint64_t(offset))return std::nullopt;
         // Observe the original fixed byte range in ordinary scalar chunks;
-        // do not change the source memset on either side of the comparison.
+        // do not change the source transfer on either side of the comparison.
         for(uint64_t at=0;at<count;) {
           uint64_t width=count-at>=8 ? 8 : count-at>=4 ? 4 : count-at>=2 ? 2 : 1;
           WriterField field{offset+int64_t(at),IntegerType::get(argument.getContext(),width*8)};
-          append(view.fields,field);append(view.writes,field);at+=width;
+          append(view.fields,field);if(write)append(view.writes,field);at+=width;
         }
         continue;
       }
@@ -242,7 +253,10 @@ int main(int argc,char **argv) {
   for(Argument &arg:root->args()) {
     auto found=views.find(arg.getArgNo());
     if(found==views.end()) {
-      auto *word=b.CreateAlignedLoad(b.getInt64Ty(),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()),Align(8));
+      Value *word=b.CreateAlignedLoad(b.getInt64Ty(),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,arg.getArgNo()),Align(8));
+      // Test-domain selection, equally on the two independently owned drivers.
+      // The real body/prototype remains unconstrained for stock verification.
+      if(ScalarInputLimit)word=b.CreateAdd(b.CreateURem(word,b.getInt64(ScalarInputLimit)),b.getInt64(1));
       args.push_back(b.CreateZExtOrTrunc(word,arg.getType()));continue;
     }
     auto &view=found->second;

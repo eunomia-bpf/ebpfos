@@ -115,9 +115,11 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
         if (!cast->getType()->isPointerTy() || cast->getType()->getPointerAddressSpace()) return false;
         pending.push_back({cast, offset}); continue;
       }
-      if(auto *fill=dyn_cast<MemSetInst>(user)) {
-        auto *length=dyn_cast<ConstantInt>(fill->getLength());
-        if(fill->getDest()!=value || offset<0 || !length ||
+      if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
+        auto *length=dyn_cast<ConstantInt>(memory->getLength());
+        bool write=memory->getDest()==value;
+        auto *transfer=dyn_cast<MemTransferInst>(memory);
+        if((!write && (!transfer || transfer->getSource()!=value)) || offset<0 || !length ||
             length->getValue().getActiveBits()>64)return false;
         uint64_t bytes=length->getZExtValue();
         if(!bytes)return false;
@@ -125,7 +127,12 @@ inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan scalarS
           for(uint64_t byte=0;byte<bytes;++byte) {
             if(byte>UINT64_MAX-uint64_t(offset) || !scalarSpan(uint64_t(offset)+byte,1))return false;
           }
-        writes=true;continue;
+        // Only the destination contributes a write. Each use of this record
+        // still needs declared scalar coverage; source bounds/initialization
+        // are checked independently by the verifier. Preserve the transfer,
+        // including overlap semantics and volatility; infer no pointer or
+        // reference ownership from copied representations.
+        writes|=write;continue;
       }
       if(auto *call=dyn_cast<CallBase>(user)) {
         auto *formal=forwardView(*call,use,offset);

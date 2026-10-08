@@ -47,6 +47,8 @@ def main():
     parser.add_argument('--instruction-plugin', type=Path)
     parser.add_argument('--operation-plugin', type=Path)
     parser.add_argument('--observation-start', type=int)
+    parser.add_argument('--scalar-input-limit', type=int,
+                        help='writer diagnostic: select scalar inputs in 1..N on both sides')
     parser.add_argument('--instruction-effects', action='store_true')
     parser.add_argument('--pin-cpu', type=int,
                         help='same guest CPU for CPU-dependent instruction effects')
@@ -65,6 +67,9 @@ def main():
         parser.error('provide either a WK unit or a generic C ABI control')
     if a.memory_input and not a.bpf_unit:
         parser.error('--memory-input requires an original source unit')
+    if a.scalar_input_limit is not None and (not a.memory_input or
+            not 0 < a.scalar_input_limit < 1 << 64):
+        parser.error('--scalar-input-limit requires --memory-input and 0 < N < 2**64')
     if a.recover_source_types and not a.type_plugin:
         parser.error('--recover-source-types requires --type-plugin')
     if a.varargs_plugin and not a.control_source:
@@ -110,6 +115,8 @@ def main():
         memory_options = ['--memory-input'] if a.memory_input else []
         if a.observation_start is not None:
             memory_options += ['--observation-start',str(a.observation_start)]
+        if a.scalar_input_limit is not None:
+            memory_options += ['--scalar-input-limit',str(a.scalar_input_limit)]
         if a.instruction_effects:
             memory_options += ['--instruction-effects']
         command('native-source', [a.build / 'driver', '--native', *memory_options, '--input',
@@ -269,6 +276,7 @@ while true; do /bin/busybox sleep 60; done
     native, bpf = guest('native'), guest('bpf')
     differences = sum(left != right for left, right in zip(native, bpf))
     result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
+        'scalar_input_limit': a.scalar_input_limit,
         'observation_start': a.observation_start, 'pinned_guest_cpu': a.pin_cpu,
         'verifier_entry': a.verifier_entry or a.entry,
         'distinct_results': sorted({line.split()[-1] for line in native}),
