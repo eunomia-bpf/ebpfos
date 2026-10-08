@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import tarfile
+from retention import RawDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -62,13 +63,14 @@ def recover_auxiliary(run, rows, inventory):
     """Read auxiliary verdicts from raw outputs of the original runner format."""
     original = {r['function'] for r in rows}
     auxiliary = {}
-    for record in inventory:
-        if record['function'] in original: continue
-        index = int(record['id']); path = run/'rows'/f'{index}.json.gz'
-        if not path.exists(): continue
-        with gzip.open(path, 'rt') as stream: row = json.load(stream)
-        row.update(admitted=False, verification='not_loaded' if row['compiled'] else 'not_compiled')
-        auxiliary[index] = row
+    with RawDirectory(run/'rows') as raw:
+        for record in inventory:
+            if record['function'] in original: continue
+            index = int(record['id']); data = raw.read(f'{index}.json.gz')
+            if data is None: continue
+            row = json.loads(gzip.decompress(data))
+            row.update(admitted=False, verification='not_loaded' if row['compiled'] else 'not_compiled')
+            auxiliary[index] = row
     for path in sorted((run/'kvm').glob('*.tar.gz')):
         with tarfile.open(path) as archive:
             for member in archive:
@@ -188,14 +190,14 @@ def compiler_cause(row, text):
 
 
 def enrich_compiler_failures(run, rows):
-    for row in rows:
-        if row['compiled']: continue
-        path = run/'compile'/str(row['id'])/(row['compiler_stage']+'.gz')
-        text = row.get('compiler_message', '')
-        if path.exists():
-            with gzip.open(path, 'rt') as stream: text = stream.read().split('\n', 1)[-1]
-        row.pop('compiler_cause', None)
-        row['compiler_cause'], row['compiler_diagnostic'] = compiler_cause(row, text)
+    with RawDirectory(run/'compile') as raw:
+        for row in rows:
+            if row['compiled']: continue
+            data = raw.read(f'{row["id"]}/{row["compiler_stage"]}.gz')
+            text = row.get('compiler_message', '')
+            if data is not None: text = gzip.decompress(data).decode().split('\n', 1)[-1]
+            row.pop('compiler_cause', None)
+            row['compiler_cause'], row['compiler_diagnostic'] = compiler_cause(row, text)
 
 
 def dependency_rank(rows, graph):
@@ -421,8 +423,9 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     header += (f'U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. '
         f'Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. '
         f'Full cause, diagnostic, idiom and named-callee rankings: `{summary["raw"]}/summary.json.gz`; '
-        f'per-function table and subprogram verdicts alongside compressed compiler/KVM logs. '
-        'Completed runs discard load objects/units; only two full raw directories remain.\n\n'
+        f'per-function table and subprogram verdicts alongside compressed KVM logs. '
+        'Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members '
+        'and discard load objects/units; only two full raw directories remain.\n\n'
         'Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).\n')
     destination = run/'STATUS.md.gz' if limit else HERE/'STATUS.md'
     if limit:

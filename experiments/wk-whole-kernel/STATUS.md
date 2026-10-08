@@ -33,10 +33,10 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 
 Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `sized_strscpy` 8804 (not compiled, P); `delta_to_ns_safe` 8796 (not compiled, V); `__ebpfos_bound_apic_call_read` 8789 (unavailable body or binding, SC); `copy_from_kernel_nofault` 8788 (not compiled, P); `_prb_read_valid` 8786 (not compiled, P). Unresolved extern bindings to compiled functions (SC): `acpi_fwnode_device_is_available` 13; `ftrace_stub` 11; `rcu_sr_normal_gp_cleanup_work` 11.
 
-Assembly effect semantics also involve U; CALLX belongs to SC. Closure-complete conjoins admissions over the graph, including auxiliaries; open edges block it. Full rankings: `results/wk-20261008T055751Z/summary.json.gz`; per-function tables/verdicts and compiler/KVM logs alongside it, compressed. Only two completed raw runs remain; objects/units deleted.
+Assembly effect semantics also involve U; CALLX belongs to SC. Closure-complete conjoins admissions over the graph, including auxiliaries; open edges block it. Full rankings: `results/wk-20261008T055751Z/summary.json.gz`; tables/verdicts/KVM logs compressed alongside. Compiler logs, rows and link records are ZIP bundles of unchanged gzip members. Only two completed raw runs remain; objects/units deleted.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
-Last full audit: 13,908 distinct KVM loads; named admissions, first failures, closure and blocker rankings match (`whole-run-audit.json.gz`). No lost functions in its three deltas.
+Last full audit: 13,908 distinct KVM loads; named admissions, first failures, closure and blocker rankings match (`whole-run-audit.json.gz`). No lost functions in its three deltas. Storage audit preserved all gzip bytes and 14,107 compiler failures; reclaimed 1.10 GiB.
 
 Active canonical `wk-20261008T093152Z`: all originals attempted; **13,756/20,965 compiled (+20 vs last full; 29 gained, 9 lost)**; **202/318 auxiliaries compiled**. Compiler-only causes: inline assembly 4,330 (P, −10), indirect calls 2,167 (SC, unchanged), unimplemented opcode 348 (U, unchanged). Compressed coverage/causes/regressions saved. Load workers 6; KVM workers 16. Own-body/closure delta pending; watcher active.

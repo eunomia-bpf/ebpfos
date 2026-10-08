@@ -17,11 +17,56 @@ from report import complete_functions, recover_auxiliary, refresh_failure_diagno
 from run import verifier_failure, classify, global_root_verified, apply_verdict, decode_results
 import run
 from subprograms import verdicts, collect_evidence, configure_names, source_name
-from retention import prune
-from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs
+from retention import RawDirectory, bundle_raw, prune
+from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures
 
 
 class Results(unittest.TestCase):
+    def test_completed_bundles_preserve_raw_compiler_diagnostic_and_auxiliary_row(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            diagnostic = gzip.compress(b'{"rc": 1}\nerror: invalid register/token name\n')
+            path = folder/'compile/1/codegen.gz'; path.parent.mkdir(parents=True)
+            path.write_bytes(diagnostic)
+            aux = dict(id=1,function='lifted',compiled=False,compiler_stage='codegen',
+                       compiler_message='short summary')
+            row = gzip.compress(json.dumps(aux).encode())
+            (folder/'rows').mkdir(); (folder/'rows/1.json.gz').write_bytes(row)
+            before = [dict(aux)]; enrich_compiler_failures(folder,before)
+            bundle_raw(folder/'compile'); bundle_raw(folder/'rows')
+            self.assertFalse((folder/'compile').exists())
+            with RawDirectory(folder/'compile') as raw:
+                self.assertEqual(raw.read('1/codegen.gz'),diagnostic)
+            with RawDirectory(folder/'rows') as raw:
+                self.assertEqual(raw.read('1.json.gz'),row)
+            recovered = recover_auxiliary(folder,[],[dict(id=1,function='lifted')])
+            enrich_compiler_failures(folder,recovered)
+            for field in ['compiler_cause','compiler_diagnostic']:
+                self.assertEqual(recovered[0][field],before[0][field])
+            self.assertEqual(owner(cause(recovered[0]),[]),'P')
+
+    def test_failed_bundle_validation_retains_source_logs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'compile'; path.mkdir()
+            (path/'raw.gz').write_bytes(gzip.compress(b'actual compiler failure'))
+            with patch('retention.ZipFile.testzip',return_value='raw.gz'):
+                with self.assertRaisesRegex(RuntimeError,'CRC failure'): bundle_raw(path)
+            self.assertTrue((path/'raw.gz').exists())
+            self.assertFalse(path.with_name('compile.zip').exists())
+            self.assertFalse(path.with_name('compile.zip.tmp').exists())
+
+    def test_interrupted_directory_removal_does_not_replace_complete_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'compile'; path.mkdir()
+            first, second = gzip.compress(b'first failure'), gzip.compress(b'second failure')
+            (path/'first.gz').write_bytes(first); (path/'second.gz').write_bytes(second)
+            bundle_raw(path)
+            path.mkdir(); (path/'second.gz').write_bytes(second)
+            bundle_raw(path)
+            with RawDirectory(path) as raw:
+                self.assertEqual(raw.read('first.gz'),first)
+                self.assertEqual(raw.read('second.gz'),second)
+
     def test_resume_reuses_prepared_objects_and_real_failure_diagnostics(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder=Path(tmp); (folder/'load-objects').mkdir()
