@@ -9,18 +9,21 @@
 | Recover embedded-list callback fields from seeded pointer-load loops and matching source/BTF record views | 0 credited; next WK full run pending | Changed-type, unknown-input and conflicting-view controls pass; KVM pending |
 | Follow static-call destination stores; retain unknown branches and replaceable initializers; close nonescaping private key slots | 0 credited; next WK full run pending | Four before/after compiler controls pass; KVM pending |
 | Recover retained definitions' missing native FUNC contracts from complete source/BTF graphs and check their IR ABI | 0 credited; next WK full run pending | Contract recovery and changed-ABI refusal controls pass; KVM pending |
+| Recover unambiguous source record casts of erased callback pointers | 0 credited; next WK full run pending | Dispatch, conflicting-view and duplicate-record compiler controls pass; KVM pending |
 
-Latest rule enables **five additional callback specializations/call sites**:
-four in the core CPU-call path, using the two retained `ignore_task_cpu`
-definitions; one sort callback. Their definitions lack native BTF FUNC records,
-but their complete source signatures match existing BTF prototypes. Targets
-still come from source values. The four new unresolved sites are the two
-`smp_ops` IPI methods in each new CPU callback variant.
+Latest rule recovers record casts of erased pointers from complete source/BTF
+views at the same SSA address. Conflicting views and duplicate nominal records
+without an object anchor remain unresolved; fields do not gain pointer bounds
+or write authority. Scheduling's `update_util_data.func` now has its five
+observed stored callbacks; `notifier_block.notifier_call` has 21.
 
-Canonical LLVM verification passes: **36 indirect calls lowered / 3,514
-unresolved sites** (four added), **1,570 field entries**, 363 specialized calls /
-261 variants. Field target sets and all 374 open static entries are unchanged.
-APIC remains the largest ranked call barrier. [Ranked queue](PRIORITY.md).
+Canonical LLVM verification passes: **62 previously unattributed calls gain
+fields**, **84 sites change source/target information**, including **12 sites
+in 10 core functions**. There are **1,581 field entries** (11 added), still
+**36 indirect calls lowered / 3,514 unresolved**; 363 specialized calls / 261
+variants and all 374 open static entries are unchanged. No additional target
+set is closed: unknown write effects and registration inputs remain barriers.
+[Ranked queue](PRIORITY.md) uses the current CORE graph.
 
 Acceptance awaits WK's next full barrier table and closure count. Completed
 reference: **1,475 admitted / 1,417 closure-complete** (WK 042115), with
@@ -28,9 +31,9 @@ reference: **1,475 admitted / 1,417 closure-complete** (WK 042115), with
 measurement changes; it predates this rule.
 No admission gain, new closure fixture or KVM execution is claimed.
 
-Raw: `results/sc-core-parameter-contracts-20261008.tar.gz`: `summary.json`,
-`compare.py`, binding reports/baselines, source/BTF diagnostics, compiler controls
-(including the repaired control's initial metadata failure), plugins and build/
-verification logs. Previous evidence remains in
-`results/sc-core-call-flows-20261008.tar.gz` and
+Raw: `results/sc-core-record-casts-20261008.tar.gz`: `summary.json`, `compare.py`,
+binding reports/baselines, compiler controls and build/verification logs. The
+unanchored trial, duplicate-record correction and initial control failures are
+retained. Prior evidence: `results/sc-core-parameter-contracts-20261008.tar.gz`,
+`results/sc-core-call-flows-20261008.tar.gz`,
 `results/sc-key-destinations-20261008.tar.gz`. Canonical inputs are referenced.

@@ -44,6 +44,9 @@ def main():
     assert field['closed'] and field['fields'][0]['name'] == 'struct operations.run'
     assert {t['function'] for t in field['targets']} == {'target_add', 'target_xor'}
     assert field['nullable'] and all(t['btf_compatible'] and t['ir_compatible'] for t in field['targets'])
+    erased=calls['erased_ops_caller']
+    assert erased['closed'] and erased['fields']==field['fields']
+    assert erased['targets']==field['targets'] and erased['nullable']
     record = next(r for r in data['fields'] if r['name']=='struct operations.run')
     assert set(record['writers']) == {'store_callback', 'stack_ops_caller'}
     constructor=next(r for r in data['callback_arguments'] if r['interface']=='store_callback')
@@ -185,7 +188,8 @@ def main():
     assert set(entry['targets'])=={'target_add','target_xor'}
     assert set(entry['writers'])=={'store_callback','stack_ops_caller'}
     assert set(entry['initializer_objects'])=={'add_operations','xor_operations','null_operations','mutable_operations'}
-    assert entry['readers']==['ops_caller'] and entry['dispatchers']==['__ebpfos_dispatch_0']
+    assert entry['readers']==['erased_ops_caller','ops_caller']
+    assert entry['dispatchers']==['__ebpfos_dispatch_0','__ebpfos_dispatch_1']
     copy_entries={r['field']:r for r in entries if r['field'] in copies}
     assert all(r['encoded'] and r['source_fields'] for r in copy_entries.values())
     assert set(copy_entries['struct relay_operations.invoke']['readers'])=={'copy_back'}

@@ -20,6 +20,12 @@ __attribute__((noinline)) long ops_caller(const struct operations *ops,long x) {
     if (!ops->run) return -99;
     return ops->run(x) * 3;
 }
+/* Source casts at the same address survive only in debug values with opaque IR pointers. */
+__attribute__((noinline)) long erased_ops_caller(void *data,long x) {
+    const struct operations *ops=data;
+    if (!ops->run) return -99;
+    return ops->run(x) * 3;
+}
 __attribute__((noinline)) long stack_ops_caller(long x) {
     struct operations ops = {target_xor};
     return ops_caller(&ops,x);

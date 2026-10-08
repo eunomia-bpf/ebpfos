@@ -85,6 +85,7 @@ struct Analysis {
   struct SourceView { Value *root; int64_t offset; unsigned record; };
   std::map<Value *,std::vector<SourceView>> sourceViews;
   DenseMap<const Instruction *,unsigned> positions;
+  std::map<unsigned,bool> uniqueRecordViews;
   using Field = std::pair<unsigned,int64_t>;
   struct FieldStore { StoreInst *instruction; GlobalVariable *object; };
   struct FieldObject { GlobalVariable *object; int64_t offset; };
@@ -429,7 +430,7 @@ struct Analysis {
       }
     }
     if(id && atOffset(id,offset))return leafField(id,offset);
-    // A source container conversion can remain only as a debug value after
+    // A source record conversion can remain only as a debug value after
     // optimization. The view is tied to this exact SSA address and to a
     // complete BTF enclosing record; it does not grant allocation authority.
     std::optional<Field> selected;
@@ -459,6 +460,10 @@ struct Analysis {
     return false;
   }
   void indexSourceViews(ImageTypes &types) {
+    // Validate against native source anchors before installing any views.
+    // A preceding debug cast must not suppress a later conflicting cast by
+    // supplying the nominal type used to validate that later description.
+    decltype(sourceViews) pending;
     for(auto &f:m)for(auto &instruction:instructions(f)) {
       auto *description=dyn_cast<DbgValueInst>(&instruction);
       if(!description || description->getNumVariableLocationOps()!=1)continue;
@@ -474,13 +479,37 @@ struct Analysis {
       unsigned parent=types.enclosingRecord(description->getVariable()->getType());
       int64_t offset=0;auto *root=GetPointerBaseWithConstantOffset(value,offset,m.getDataLayout());
       if(!parent || isa<Constant>(root) || __builtin_add_overflow(offset,adjustment,&offset) ||
-         offset>=0 || offset==INT64_MIN)continue;
+         offset>0 || offset==INT64_MIN)continue;
       unsigned child=objectType(root);
-      if(!child || !embeddedRecord(parent,child,-offset))continue;
-      auto &views=sourceViews[root];
+      if(offset<0) {
+        if(!child || !embeddedRecord(parent,child,-offset))continue;
+      } else {
+        // An erased C pointer cast can retain its complete source record only
+        // as a debug value at the same SSA address. This describes field
+        // accesses; it grants no bounds, non-NULL or allocation authority.
+        // A known different nominal object cannot acquire this record view.
+        if(child && child!=parent)continue;
+        if(!child) {
+          auto found=uniqueRecordViews.find(parent);
+          if(found==uniqueRecordViews.end()) {
+            bool unique=true;
+            for(unsigned candidate:types.image.find(BTF_KIND_STRUCT,types.image.name(parent))) {
+              if(candidate==parent)continue;
+              std::set<std::pair<unsigned,unsigned>> seen;
+              if(types.sameStorage(parent,candidate,seen)){unique=false;break;}
+            }
+            found=uniqueRecordViews.emplace(parent,unique).first;
+          }
+          // Equal storage graphs alone cannot pick which nominal field's
+          // producers feed an erased pointer. Keep that call unresolved.
+          if(!found->second)continue;
+        }
+      }
+      auto &views=pending[root];
       if(!llvm::any_of(views,[&](auto view){return view.offset==offset && view.record==parent;}))
         views.push_back({root,offset,parent});
     }
+    sourceViews=std::move(pending);
   }
   unsigned addressType(Value *address,unsigned depth=0) {
     auto field=addressField(address,depth);return field.first ? atOffset(field.first,field.second) : 0;
