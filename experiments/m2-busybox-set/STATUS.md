@@ -40,7 +40,7 @@ No load-test entry is executed; source execution equivalence remains untested.
 
 ## Core and closure join
 
-[CORE.md](CORE.md) ranks 2,126 common dependency image functions.
+[CORE.md](CORE.md) tracks current dependencies; this batch uses 2,126 core functions.
 Coverage conjoins current admissions over every reachable member, including
 auxiliaries and cycles; missing bodies and open targets block callers.
 WK/M2 closure count agreement: True. Historical fixtures add no coverage.
