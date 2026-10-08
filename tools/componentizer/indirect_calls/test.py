@@ -192,13 +192,23 @@ def main():
     assert {r['function'] for r in parameters}=={'invoke','relay'}
     assert all(set(r['targets'])=={'target_add','target_xor'} for r in parameters)
     specialized=json.loads((out/'argument_taken_fixture-bindings.json').read_text())
-    assert specialized['specialized_calls']==9 and len(specialized['specializations'])==7
+    assert specialized['specialized_calls']==17 and len(specialized['specializations'])==13
+    assert specialized['constant_record_calls']==3 and specialized['constant_record_specializations']==2
+    assert specialized['finite_callback_calls']==4 and specialized['finite_callback_specializations']==3
     public={r['bound_arguments'][0]['target']:r['function'] for r in specialized['specializations']
-            if r['source']=='public_invoke'}
+            if r['source']=='public_invoke' and r['bound_arguments']}
     assert set(public)=={'target','other'}
     sites={r['caller']:r for r in specialized['specialized_call_sites']}
     assert sites['public_caller']['specialization']==sites['public_again']['specialization']==public['target']
     assert 'incompatible_caller' not in sites
+    assert sites['record_caller']['specialization']==sites['record_again']['specialization']
+    assert 'record_wrong' not in sites and 'record_mutable' not in sites
+    assert sites['selected_caller']['specialization']==sites['selected_again']['specialization']
+    assert 'selected_wrong' not in sites and 'selected_open' not in sites
+    fallback=next(r for r in specialized['specializations'] if r['source']=='public_unused_record')
+    assert fallback['bound_arguments']==[{'argument':1,'kind':'function','target':'target'}]
+    record=next(r for r in specialized['fields'] if r['field']=='struct immutable_operations.run')
+    assert {sites['record_caller']['specialization'],sites['record_other']['specialization']}<=set(record['readers'])
     assert not json.loads((out/'argument_escape_fixture-bindings.json').read_text())['specializations']
     if args.subprograms:
         # Exercise the actual final BPF compiler path on both resolved
@@ -317,6 +327,21 @@ def main():
         assert specialized_graph[other_leaf]['callees']==['other']
         boolean=sites['bool_caller']['specialization']
         assert specialized_graph[boolean]['callees']==[leaf]
+        for caller,target in (('record_caller','target'),('record_other','other')):
+            entry=sites[caller]['specialization']
+            assert specialized_graph[entry]['callees']==[target]
+            assert not specialized_graph[entry]['indirect_sites']
+        assert specialized_graph['public_record']['indirect_sites']==1
+        assert specialized_graph['record_wrong']['callees']==['public_record']
+        assert specialized_graph['record_mutable']['callees']==['public_record']
+        selection=sites['selected_caller']['specialization']
+        assert not specialized_graph[selection]['indirect_sites']
+        dispatcher=specialized_graph[selection]['callees'][0]
+        assert set(specialized_graph[dispatcher]['callees'])=={'target','other'}
+        assert not specialized_graph[dispatcher]['indirect_sites']
+        assert specialized_graph['selected_wrong']['callees']==['public_invoke']
+        assert specialized_graph['selected_open']['callees']==['public_invoke']
+        assert not specialized_graph[sites['fallback_caller']['specialization']]['indirect_sites']
         assert graph(out/'argument_escape_fixture-lowered.bc')['invoke']['indirect_sites']==1
     print('Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass')
 

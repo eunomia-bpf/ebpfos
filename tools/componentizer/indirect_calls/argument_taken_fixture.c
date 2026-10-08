@@ -27,3 +27,25 @@ __attribute__((noinline)) long public_bool(callback fn,struct data *p,long x,_Bo
     return private_leaf(fn,p,x+flag);
 }
 long bool_caller(struct data *p,long x,_Bool flag) { return public_bool(target,p,x,flag); }
+struct immutable_operations { callback run; long adjustment; };
+const struct immutable_operations operations_target={target,7},operations_other={other,11};
+const struct immutable_operations operations_wrong={(callback)wrong,19};
+struct immutable_operations operations_mutable={target,23};
+__attribute__((noinline)) long public_record(const struct immutable_operations *ops,struct data *p,long x) {
+    p->state=x;
+    return ops->run(p->value+x+ops->adjustment);
+}
+long record_caller(struct data *p,long x) { return public_record(&operations_target,p,x); }
+long record_again(struct data *p,long x) { return public_record(&operations_target,p,x); }
+long record_other(struct data *p,long x) { return public_record(&operations_other,p,x); }
+long record_wrong(struct data *p,long x) { return public_record(&operations_wrong,p,x); }
+long record_mutable(struct data *p,long x) { return public_record(&operations_mutable,p,x); }
+long selected_caller(struct data *p,long x,_Bool choose) { return public_invoke(choose ? target : other,p,x); }
+long selected_again(struct data *p,long x,_Bool choose) { return public_invoke(choose ? other : target,p,x); }
+long selected_relay(struct data *p,long x,_Bool choose) { return public_relay(choose ? target : other,p,x); }
+long selected_wrong(struct data *p,long x,_Bool choose) { return public_invoke(choose ? (callback)wrong : target,p,x); }
+long selected_open(callback fn,struct data *p,long x,_Bool choose) { return public_invoke(choose ? fn : target,p,x); }
+__attribute__((noinline)) long public_unused_record(const struct immutable_operations *ops,callback fn,struct data *p,long x) {
+    return fn(p->value+x+ops->adjustment);
+}
+long fallback_caller(struct data *p,long x) { return public_unused_record(&operations_target,target,p,x); }

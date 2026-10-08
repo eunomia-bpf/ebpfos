@@ -1,12 +1,93 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// An open entry parameter does not make a constant actual callback unknown.
+// Keep closed actual callback inputs separate from an open entry interface.
 struct CallbackSpecialize {
-  using Arguments=std::map<unsigned,Function *>;
-  using Key=std::pair<Function *,Arguments>;
+  using Arguments=std::map<unsigned,Constant *>;
+  using Finite=std::map<unsigned,std::set<Function *>>;
+  using Key=std::tuple<Function *,Arguments,Finite>;
   std::map<Key,Function *> clones;
   json::Array records, sites;
   std::set<std::tuple<Function *,unsigned,Function *,std::string>> refusals;
   unsigned rewritten=0;
+  unsigned recordRewritten=0,recordClones=0;
+  unsigned finiteRewritten=0,finiteClones=0;
+  bool callbackRecord(Analysis &source,unsigned id,std::set<unsigned> &seen) {
+    id=source.btf.strip(id);if(!seen.insert(id).second)return false;
+    auto *type=source.btf.type(id);if(!type)return false;
+    if(btf_is_ptr(type)) {
+      auto *pointee=source.btf.type(source.btf.strip(type->type));
+      return pointee && btf_is_func_proto(pointee);
+    }
+    if(btf_is_array(type))return callbackRecord(source,btf_array(type)->type,seen);
+    if(btf_is_struct(type) || btf_is_union(type))
+      for(unsigned index=0;index<btf_vlen(type);++index)
+        if(callbackRecord(source,btf_members(type)[index].type,seen))return true;
+    return false;
+  }
+  GlobalVariable *constantRecord(Argument &argument,Value *actual,Analysis &source) {
+    auto *global=dyn_cast<GlobalVariable>(actual->stripPointerCastsAndAliases());
+    if(!global || !global->isConstant() || !global->hasDefinitiveInitializer() ||
+       global->isExternallyInitialized() || global->isThreadLocal() ||
+       !argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()!=0 ||
+       global->getAddressSpace()!=0)return nullptr;
+    auto attributes=argument.getParent()->getAttributes().getParamAttrs(argument.getArgNo());
+    for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,Attribute::StructRet})
+      if(attributes.hasAttribute(kind))return nullptr;
+    auto *prototype=source.btf.type(source.prototype(argument.getParent()));
+    int index=source.sourceParameter(&argument);
+    if(!prototype || !btf_is_func_proto(prototype) || index<0)return nullptr;
+    auto *pointer=source.btf.type(source.btf.strip(btf_params(prototype)[index].type));
+    if(!pointer || !btf_is_ptr(pointer))return nullptr;
+    unsigned record=source.btf.strip(pointer->type),storage=source.objectType(global);
+    auto *layout=source.btf.type(record);
+    if(!layout || (!btf_is_struct(layout) && !btf_is_union(layout) && !btf_is_array(layout)))return nullptr;
+    std::set<unsigned> visited;std::set<std::pair<unsigned,unsigned>> checked;
+    if(!storage || !callbackRecord(source,record,visited) ||
+       !sameType(source.btf,record,storage,checked) || !global->getValueType()->isSized())return nullptr;
+    auto bytes=source.m.getDataLayout().getTypeAllocSize(global->getValueType());
+    auto native=btf__resolve_size(source.btf.data,storage);
+    return !bytes.isScalable() && native>=0 && bytes.getFixedValue()==uint64_t(native) ? global : nullptr;
+  }
+  bool foldRecordCalls(Function &original,Function &clone,ValueToValueMapTy &mapping,ebpfos::BTF &btf,
+                       const std::map<CallBase *,unsigned> &contracts,const std::map<Function *,unsigned> &prototypes) {
+    // Substitute the immutable object, not all functions of a matching type.
+    // Ordinary constant folding keeps other object readers/observers intact.
+    bool changed=true;
+    while(changed) {
+      changed=false;
+      for(auto &block:clone)for(auto it=block.begin();it!=block.end();) {
+        auto *instruction=&*it++;
+        if(!isa<GetElementPtrInst>(instruction) && !isa<LoadInst>(instruction) &&
+           !isa<CastInst>(instruction) && !isa<SelectInst>(instruction))continue;
+        if(auto *load=dyn_cast<LoadInst>(instruction);load && (load->isAtomic() || load->isVolatile()))continue;
+        if(auto *value=ConstantFoldInstruction(instruction,clone.getParent()->getDataLayout())) {
+          instruction->replaceAllUsesWith(value);instruction->eraseFromParent();changed=true;
+        }
+      }
+    }
+    bool resolved=false;
+    for(auto &instruction:instructions(original))if(auto *old=dyn_cast<CallBase>(&instruction)) {
+      if(old->isInlineAsm() || function(old->getCalledOperand()))continue;
+      auto *call=dyn_cast_or_null<CallBase>(mapping.lookup(old));
+      auto *target=call ? function(call->getCalledOperand()) : nullptr;
+      if(!target)continue;
+      if(target->getFunctionType()!=call->getFunctionType() || target->getCallingConv()!=call->getCallingConv())return false;
+      auto *load=dyn_cast<LoadInst>(old->getCalledOperand()->stripPointerCastsAndAliases());
+      if(!load) {
+        // The original callback-argument case has its own source contract.
+        // Other folded value flows still need a source prototype analysis.
+        auto *argument=dyn_cast<Argument>(old->getCalledOperand());
+        if(argument && function(mapping.lookup(argument))==target)continue;
+        return false;
+      }
+      auto contract=contracts.find(old);
+      auto native=prototypes.find(target);
+      std::set<std::pair<unsigned,unsigned>> checked;
+      if(contract==contracts.end() || !contract->second || native==prototypes.end() ||
+         !sameType(btf,contract->second,native->second,checked))return false;
+      resolved=true;
+    }
+    return resolved;
+  }
   bool callableUses(Argument &argument,Function *target,Analysis &source,
                     std::set<Argument *> &seen,bool &called) {
     if(!seen.insert(&argument).second)return true;
@@ -52,13 +133,16 @@ struct CallbackSpecialize {
     return callableUses(argument,target,source,seen,called) && called;
   }
   void run(Module &module,const char *btf) {
+    ebpfos::BTF recordBtf(btf);
     bool changed=true;
     while(changed) {
       changed=false;
       // Plan before changing calls: Analysis's caller/value maps describe one
       // module state and must not retain pointers to erased instructions.
-      struct Plan { CallInst *call; Function *source; Arguments arguments; std::vector<int> parameters; };
+      struct Plan { CallInst *call; Function *source; Arguments arguments; Finite finite; std::vector<int> parameters;
+                    std::map<CallBase *,unsigned> contracts; };
       std::vector<Plan> plans;
+      std::map<Function *,unsigned> prototypes;
       {
         Analysis source(module,btf,false);
         for(auto &caller:module)for(auto &instruction:instructions(caller)) {
@@ -88,11 +172,36 @@ struct CallbackSpecialize {
               refusals.emplace(callee,argument.getArgNo(),target,"missing_source_prototype");
             continue;
           }
-          Arguments arguments;
+          Arguments arguments;Finite finite;
           for(auto &argument:callee->args()) {
+            bool copied=false;
+            for(auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::InAlloca,Attribute::Preallocated,Attribute::StructRet})
+              copied |= call->getAttributes().getParamAttrs(argument.getArgNo()).hasAttribute(kind);
+            if(auto *global=copied ? nullptr : constantRecord(argument,call->getArgOperand(argument.getArgNo()),source)) {
+              arguments.emplace(argument.getArgNo(),global);continue;
+            }
             auto *target=function(call->getArgOperand(argument.getArgNo()));
             int index=source.sourceParameter(&argument);
-            if(!target || !argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()!=0)continue;
+            if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()!=0)continue;
+            if(!target) {
+              if(index<0)continue;
+              auto *pointer=source.btf.type(source.btf.strip(btf_params(prototype)[index].type));
+              auto *callback=pointer && btf_is_ptr(pointer) ? source.btf.type(source.btf.strip(pointer->type)) : nullptr;
+              if(!callback || !btf_is_func_proto(callback))continue;
+              auto &values=source.flow(call->getArgOperand(argument.getArgNo()));
+              if(!values.unknown.empty() || values.targets.empty())continue;
+              bool supported=true;
+              for(auto *member:values.targets) {
+                std::set<std::pair<unsigned,unsigned>> seen;
+                supported &= sameType(source.btf,pointer->type,source.prototype(member),seen) &&
+                  callableArgument(argument,member,source);
+              }
+              if(!supported || (source.closedInputs(callee) && source.flow(&argument).unknown.empty()))continue;
+              // Retain this argument: the caller still chooses its value.
+              // A private copy has only these closed actual inputs and is
+              // lowered to ordinary dispatch by IndirectLower.
+              finite.emplace(argument.getArgNo(),values.targets);continue;
+            }
             if(index<0) {refusals.emplace(callee,argument.getArgNo(),target,"missing_source_parameter");continue;}
             auto *pointer=source.btf.type(source.btf.strip(btf_params(prototype)[index].type));
             auto *callback=pointer && btf_is_ptr(pointer) ? source.btf.type(source.btf.strip(pointer->type)) : nullptr;
@@ -110,46 +219,84 @@ struct CallbackSpecialize {
             if(source.closedInputs(callee) && source.flow(&argument).unknown.empty())continue;
             arguments.emplace(argument.getArgNo(),target);
           }
-          if(!arguments.empty()) {
+          if(!arguments.empty() || !finite.empty()) {
             std::vector<int> parameters;
             for(auto &argument:callee->args())parameters.push_back(source.sourceParameter(&argument));
-            plans.push_back({call,callee,std::move(arguments),std::move(parameters)});
+            std::map<CallBase *,unsigned> contracts;
+            if(llvm::any_of(arguments,[](auto &argument){return isa<GlobalVariable>(argument.second);}))
+              for(auto &i:instructions(callee))if(auto *cb=dyn_cast<CallBase>(&i))
+                if(auto *load=dyn_cast<LoadInst>(cb->getCalledOperand()->stripPointerCastsAndAliases())) {
+                  auto *pointer=source.btf.type(source.btf.strip(source.addressType(load->getPointerOperand())));
+                  auto *prototype=pointer && btf_is_ptr(pointer) ? source.btf.type(source.btf.strip(pointer->type)) : nullptr;
+                  if(prototype && btf_is_func_proto(prototype))contracts[cb]=pointer->type;
+                }
+            plans.push_back({call,callee,std::move(arguments),std::move(finite),std::move(parameters),std::move(contracts)});
           }
         }
+        if(llvm::any_of(plans,[](auto &plan){return !plan.contracts.empty();}))
+          for(auto &f:module)prototypes[&f]=source.prototype(&f);
       }
       for(auto &plan:plans) {
-        Key key{plan.source,plan.arguments};Function *clone=nullptr;
-        auto previous=clones.find(key);
-        if(previous!=clones.end())clone=previous->second;
-        else {
-          ValueToValueMapTy mapping;
-          for(auto &[index,target]:plan.arguments)mapping[plan.source->getArg(index)]=target;
-          clone=CloneFunction(plan.source,mapping);
-          clone->setName("__ebpfos_callback_"+std::to_string(clones.size()));
-          clone->setLinkage(GlobalValue::InternalLinkage);
-          clone->setComdat(nullptr);
-          clone->addFnAttr("ebpfos.generated","callback-specialization");
-          clone->addFnAttr("ebpfos.specialization.source",plan.source->getName());
-          clone->setMetadata(LLVMContext::MD_callback,nullptr);
-          // Keep the source BTF parameter positions separately from the real,
-          // reduced debug ABI. Neither is guessed from an optimized index.
-          SmallVector<Metadata *> parameters;json::Array bound;
-          for(auto &argument:plan.source->args())if(!plan.arguments.count(argument.getArgNo()))
-            parameters.push_back(ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),
-              plan.parameters[argument.getArgNo()])));
-          clone->setMetadata("ebpfos.source.parameters",MDNode::get(module.getContext(),parameters));
-          component_link::normalizePrivateParameters(*clone);
-          if(!clone->getSubprogram()->getType() ||
-             clone->getSubprogram()->getType()->getTypeArray().size()!=clone->arg_size()+1) {
-            for(auto &[index,target]:plan.arguments)refusals.emplace(plan.source,index,target,"incomplete_reduced_debug_signature");
-            clone->dropAllReferences();clone->eraseFromParent();continue;
+        Function *clone=nullptr;
+        while((!plan.arguments.empty() || !plan.finite.empty()) && !clone) {
+          Key key{plan.source,plan.arguments,plan.finite};
+          auto previous=clones.find(key);
+          if(previous!=clones.end())clone=previous->second;
+          else {
+            ValueToValueMapTy mapping;
+            for(auto &[index,target]:plan.arguments)mapping[plan.source->getArg(index)]=target;
+            clone=CloneFunction(plan.source,mapping);
+            clone->setName("__ebpfos_callback_"+std::to_string(clones.size()));
+            clone->setLinkage(GlobalValue::InternalLinkage);
+            clone->setComdat(nullptr);
+            clone->addFnAttr("ebpfos.generated","callback-specialization");
+            clone->addFnAttr("ebpfos.specialization.source",plan.source->getName());
+            clone->setMetadata(LLVMContext::MD_callback,nullptr);
+            // Keep the source BTF parameter positions separately from the real,
+            // reduced debug ABI. Neither is guessed from an optimized index.
+            SmallVector<Metadata *> parameters;json::Array bound;
+            for(auto &argument:plan.source->args())if(!plan.arguments.count(argument.getArgNo()))
+              parameters.push_back(ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),
+                plan.parameters[argument.getArgNo()])));
+            clone->setMetadata("ebpfos.source.parameters",MDNode::get(module.getContext(),parameters));
+            bool record=false;for(auto &[index,value]:plan.arguments)record |= isa<GlobalVariable>(value);
+            if(record) {
+              if(!foldRecordCalls(*plan.source,*clone,mapping,recordBtf,plan.contracts,prototypes)) {
+                clone->dropAllReferences();clone->eraseFromParent();clone=nullptr;
+                // A record without a foldable method must not suppress an
+                // independently supported constant callback specialization.
+                for(auto it=plan.arguments.begin();it!=plan.arguments.end();)
+                  if(isa<GlobalVariable>(it->second))it=plan.arguments.erase(it);else ++it;
+                continue;
+              }
+            }
+            component_link::normalizePrivateParameters(*clone);
+            if(!clone->getSubprogram()->getType() ||
+               clone->getSubprogram()->getType()->getTypeArray().size()!=clone->arg_size()+1) {
+              for(auto &[index,value]:plan.arguments)if(auto *target=dyn_cast<Function>(value))
+                refusals.emplace(plan.source,index,target,"incomplete_reduced_debug_signature");
+              clone->dropAllReferences();clone->eraseFromParent();clone=nullptr;break;
+            }
+            ebpfos::normalizeDebugLinkage(*clone);
+            SmallVector<Metadata *> objects;
+            for(auto &[index,value]:plan.arguments)if(auto *global=dyn_cast<GlobalVariable>(value))
+              objects.push_back(ValueAsMetadata::get(global));
+            if(!objects.empty())clone->setMetadata("ebpfos.specialization.objects",MDNode::get(module.getContext(),objects));
+            for(auto &[index,value]:plan.arguments)bound.push_back(json::Object{{"argument",index},{"target",value->getName()},
+              {"kind",isa<GlobalVariable>(value) ? "constant-record" : "function"}});
+            json::Array dispatch;
+            for(auto &[index,targets]:plan.finite) {
+              std::set<std::string> names;for(auto *target:targets)names.insert(target->getName().str());
+              dispatch.push_back(json::Object{{"argument",index},{"targets",strings(names)}});
+            }
+            records.push_back(json::Object{{"function",clone->getName()},{"source",plan.source->getName()},
+              {"bound_arguments",std::move(bound)},{"dispatch_arguments",std::move(dispatch)}});
+            clones.emplace(std::move(key),clone);
+            recordClones+=record;
+            finiteClones+=!plan.finite.empty();
           }
-          ebpfos::normalizeDebugLinkage(*clone);
-          for(auto &[index,target]:plan.arguments)bound.push_back(json::Object{{"argument",index},{"target",target->getName()}});
-          records.push_back(json::Object{{"function",clone->getName()},{"source",plan.source->getName()},
-            {"bound_arguments",std::move(bound)}});
-          clones.emplace(std::move(key),clone);
         }
+        if(!clone)continue;
         SmallVector<Value *> actuals;SmallVector<AttributeSet> attributes;
         for(unsigned index=0;index<plan.call->arg_size();++index)if(!plan.arguments.count(index)) {
           actuals.push_back(plan.call->getArgOperand(index));
@@ -164,6 +311,8 @@ struct CallbackSpecialize {
           {"source",plan.source->getName()},{"specialization",clone->getName()}});
         call->takeName(plan.call);plan.call->replaceAllUsesWith(call);plan.call->eraseFromParent();
         ++rewritten;changed=true;
+        recordRewritten+=llvm::any_of(plan.arguments,[](auto &argument){return isa<GlobalVariable>(argument.second);});
+        finiteRewritten+=!plan.finite.empty();
       }
     }
   }

@@ -232,6 +232,13 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       auto field=analysis.residence(load->getPointerOperand());
       if(field.first)readers[field].insert(&f);
     }
+    // A folded immutable field still owns a code dependency. Publishing its
+    // initializer owner must republish the specialized reader with it.
+    for(auto &f:m)if(auto *objects=f.getMetadata("ebpfos.specialization.objects"))
+      for(auto &object:objects->operands())if(auto *value=dyn_cast<ValueAsMetadata>(object))
+        if(auto *global=dyn_cast<GlobalVariable>(value->getValue()))
+          for(auto &[field,info]:analysis.fields)for(auto &source:info.sources)
+            if(source.global==global)readers[field].insert(&f);
     std::map<CallBase *,IndirectAnalysis::Site *> calls;
     for(auto &s:analysis.sites)calls[s.call]=&s;
     std::set<Field> selected;
@@ -562,6 +569,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       if(error)report_fatal_error("cannot write field publication report");
       out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"specializations",std::move(specialization.records)},
         {"specialized_calls",specialization.rewritten},{"specialized_call_sites",std::move(specialization.sites)},
+        {"constant_record_calls",specialization.recordRewritten},{"constant_record_specializations",specialization.recordClones},
+        {"finite_callback_calls",specialization.finiteRewritten},{"finite_callback_specializations",specialization.finiteClones},
         {"callback_refusals",specialization.refusalReport()},{"unresolved_calls",std::move(unresolved)},
         {"fields",std::move(publication)},
         {"parameters",std::move(parameters)},{"globals",std::move(globalPublication)}}));
