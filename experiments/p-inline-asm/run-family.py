@@ -19,7 +19,7 @@ parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
-parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','population','calls'),default='arithmetic')
+parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','locked-bits','population','calls'),default='arithmetic')
 args=parser.parse_args()
 out=args.out.resolve();build=args.build.resolve()
 out.mkdir(parents=True,exist_ok=True);build.mkdir(parents=True,exist_ok=True)
@@ -82,7 +82,7 @@ while true; do /bin/busybox sleep 60; done
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
-    source=HERE/('call_driver.c' if args.family=='calls' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('call_driver.c' if args.family=='calls' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else []
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
@@ -116,6 +116,7 @@ try:
         family=args.family,
         instructions={'atomics':['CMPXCHG64rm','XADD64rm'],'arithmetic':['ADD64rr','SUB64rr'],
             'bit-tests':['BT32rr','BT64rr','BTS32rr','BTS64rr','BTR32rr','BTR64rr','BTC32rr','BTC64rr'],
+            'locked-bits':['BTS32mr','BTS64mr','BTR32mr','BTR64mr','BTC32mr','BTC64mr','BTS32mi8','BTS64mi8'],
             'population':['POPCNT32rr','POPCNT64rr'],
             'calls':['CALL64pcrel32','PUSH64r','POP64r']}[args.family],
         canonical_stock_load=True),indent=2)+'\n')

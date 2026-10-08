@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#pragma once
+#include "asm_inline_constraints.h"
+#include "../idioms/x86_locked_effects.h"
+
+namespace asm_lifter {
+// LOCK BTS/BTR/BTC change one naturally aligned word. CF is that same
+// atomic operation's old bit, not a reload that can race another CPU.
+inline bool liftLockedMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
+      assembly->getDialect()!=InlineAsm::AD_ATT) return false;
+  InlineBindings binding;
+  if (!binding.bind(*call,*assembly) || !binding.memoryClobber) return false;
+  for (unsigned i=0;i<binding.abi.outputs.size();++i) {
+    auto flag=binding.abi.conditionOutputs.find(i);
+    if (flag==binding.abi.conditionOutputs.end() ||
+        (flag->second!=2 && flag->second!=3)) return false;
+  }
+  std::string text;
+  if (!expand(assembly->getAsmString(),binding.operands,text,true)) return false;
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!parse(text,instructions,registers,opcodes,{},false,true)) return false;
+  // MC represents a separately written LOCK prefix as its own MCInst.
+  // It is still part of the following machine instruction, not another
+  // memory effect. Bind that opcode identity without rewriting source text.
+  if (instructions.size()==2 &&
+      opcodes->getName(instructions.front().getOpcode())=="LOCK_PREFIX" &&
+      !instructions.front().getFlags() && !instructions.front().getNumOperands() &&
+      !instructions.back().getFlags()) {
+    instructions.back().setFlags(0x10);
+    instructions.erase(instructions.begin());
+  }
+  if (instructions.size()!=1) return false;
+  const auto &instruction=instructions.front();
+  StringRef opcode=opcodes->getName(instruction.getOpcode());
+  unsigned bits=0;AtomicRMWInst::BinOp operation=AtomicRMWInst::BAD_BINOP;
+  for (unsigned width:{32U,64U}) {
+    std::string suffix=std::to_string(width);
+    for (std::string form:{"mr","mi8"}) {
+      if (opcode=="BTS"+suffix+form) {bits=width;operation=AtomicRMWInst::Or;}
+      if (opcode=="BTR"+suffix+form) {bits=width;operation=AtomicRMWInst::And;}
+      if (opcode=="BTC"+suffix+form) {bits=width;operation=AtomicRMWInst::Xor;}
+    }
+  }
+  if (!bits || instruction.getFlags()!=0x10 || instruction.getNumOperands()!=6 ||
+      !instruction.getOperand(0).isReg() || !instruction.getOperand(1).isImm() ||
+      instruction.getOperand(1).getImm()!=1 || !instruction.getOperand(2).isReg() ||
+      instruction.getOperand(2).getReg() || !instruction.getOperand(3).isImm() ||
+      instruction.getOperand(3).getImm() || !instruction.getOperand(4).isReg() ||
+      instruction.getOperand(4).getReg()) return false;
+  auto boundRegister=[&](unsigned number)->Value * {
+    auto wanted=machineRegister(registers->getName(number));
+    if (!wanted) return nullptr;
+    for (unsigned i=0;i<binding.abi.inputs.size();++i) {
+      auto actual=machineRegister(binding.abi.inputs[i]);
+      if (actual && wanted->index==actual->index && wanted->bits==actual->bits)
+        return binding.arguments[i];
+    }
+    return nullptr;
+  };
+  Value *memory=boundRegister(instruction.getOperand(0).getReg());
+  if (!memory || !memory->getType()->isPointerTy() ||
+      memory->getType()->getPointerAddressSpace() ||
+      getKnownAlignment(memory,call->getModule()->getDataLayout(),call).value()<bits/8)
+    return false;
+  Value *index=nullptr;
+  const auto &encoded=instruction.getOperand(5);
+  if (encoded.isReg()) {
+    index=boundRegister(encoded.getReg());
+    if (!index || !index->getType()->isIntegerTy(bits)) return false;
+  } else if (!encoded.isImm()) return false;
+  IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
+  Type *word=builder.getIntNTy(bits);
+  Value *bit=nullptr;
+  if (encoded.isImm()) bit=builder.getIntN(bits,encoded.getImm()&(bits-1));
+  else {
+    // Register indices are signed bit-string offsets; immediate indices
+    // wrap within the selected word. A GEP retains the input pointer.
+    Value *offset=builder.CreateAShr(index,bits==64?6:5);
+    memory=builder.CreateGEP(word,memory,builder.CreateSExtOrTrunc(offset,builder.getInt64Ty()));
+    bit=builder.CreateAnd(index,builder.getIntN(bits,bits-1));
+  }
+  Value *mask=builder.CreateShl(builder.getIntN(bits,1),bit);
+  Value *operand=operation==AtomicRMWInst::And?builder.CreateNot(mask):mask;
+  auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
+  builder.CreateCall(barrier);
+  Value *old=x86_effects::emitLockedArithmetic(builder,operation,memory,operand,Align(bits/8)).oldValue;
+  Value *carry=builder.CreateICmpNE(builder.CreateAnd(old,mask),builder.getIntN(bits,0));
+  Value *result=call->getType()->isStructTy()?PoisonValue::get(call->getType()):nullptr;
+  for (unsigned i=0;i<binding.abi.outputs.size();++i) {
+    Value *flag=binding.abi.conditionOutputs.at(i)==2?carry:builder.CreateNot(carry);
+    Type *type=call->getType()->isStructTy()?call->getType()->getStructElementType(i):call->getType();
+    flag=builder.CreateZExtOrTrunc(flag,type);
+    result=call->getType()->isStructTy()?builder.CreateInsertValue(result,flag,i):flag;
+  }
+  builder.CreateCall(barrier);
+  if (result) call->replaceAllUsesWith(result);
+  call->eraseFromParent();return true;
+}
+} // namespace asm_lifter

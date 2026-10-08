@@ -29,6 +29,7 @@
 #include "asm_inline_lifter.h"
 #include "asm_inline_inventory.h"
 #include "mc_bit_update.h"
+#include "mc_locked_bit_update.h"
 #include "asm_string_store.h"
 #include "asm_stack_call.h"
 #include "koperation_data.h"
@@ -1330,7 +1331,8 @@ struct Lower : PassInfoMixin<Lower> {
           if (x86Source && liftTimestampKoperation(call, assembly, timestampBtfIds)) {
             ++changed; continue;
           }
-          if (asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
+          if (asm_lifter::liftLockedMemoryBitUpdate(call, assembly) ||
+              asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
               asm_lifter::lift(call, assembly) ||
               asm_lifter::liftInlineComputation(call, assembly, nullptr,
                   machineFeatures?&*machineFeatures:nullptr)) { ++changed; continue; }

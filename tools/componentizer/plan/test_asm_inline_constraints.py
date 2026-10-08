@@ -24,6 +24,33 @@ class InlineConstraints(unittest.TestCase):
             subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),'-passes=p-x86-lower,default<O2>,verify',
                 '-S',source,'-o',result],env=env,check=True,capture_output=True)
             return result.read_text(),out
+    def test_locked_bit_updates_use_the_atomic_old_word(self):
+        for bits,suffix in ((32,'l'),(64,'q')):
+            for opcode,operation in (('bts','or'),('btr','and'),('btc','xor')):
+                for condition in ('c','nc'):
+                    body=f'''define i8 @bit(ptr align {bits//8} %memory,i{bits} %index) {{
+%v = call i8 asm sideeffect "lock; {opcode}{suffix} $2,$0", "=*m,={{@cc{condition}}},r,*m,~{{memory}},~{{flags}}"(ptr elementtype(i{bits}) %memory,i{bits} %index,ptr elementtype(i{bits}) %memory)
+ret i8 %v
+}}'''
+                    lifted,_=self.lower(body)
+                    self.assertNotIn(' asm sideeffect "lock',lifted)
+                    self.assertIn(f'atomicrmw volatile {operation}',lifted)
+                    self.assertIn(f'ashr i{bits}',lifted)
+                    self.assertIn('seq_cst',lifted)
+                    self.assertNotIn('load volatile',lifted)
+                    for control in (body.replace('lock; ',''),body.replace('~{memory},',''),
+                                    body.replace(f'align {bits//8}','align 1'),
+                                    body.replace(f'{{@cc{condition}}}','{@ccz}'),
+                                    body.replace('$2,$0',' $2,%gs:$0')):
+                        retained,_=self.lower(control)
+                        self.assertIn(' asm ',retained)
+        lifted,_=self.lower('''define i8 @immediate(ptr align 8 %memory) {
+%v = call i8 asm sideeffect "lock; btsq $$255,$0", "=*m,={@ccc},*m,~{memory}"(ptr elementtype(i64) %memory,ptr elementtype(i64) %memory)
+ret i8 %v
+}''')
+        self.assertNotIn(' asm sideeffect "lock',lifted)
+        self.assertIn('-9223372036854775808',lifted)
+        self.assertNotIn('getelementptr',lifted)
     def test_configured_alternative_selects_population_count(self):
         text='''771: call __sw_hweight64
 772:

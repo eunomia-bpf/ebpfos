@@ -6,6 +6,7 @@
 | Parse Linux SMP lock-site records in MC; expand immediate/address modifiers and assembler macro escapes | Pending next WK full run; current shared compiler unhandled sites 21,041→17,775, functions containing nonempty asm 6,234→5,848 (includes U lock-effect code) | CMPXCHG/XADD: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 | Select configured Linux alternatives through ELF records; translate POPCNT and register BT/BTS/BTR/BTC with defined flags; honor immediate constraint ranges | Pending next WK full run; unhandled sites 17,775→17,555, functions containing nonempty asm 5,848→5,790; all 138 remaining POPCNT sites lowered | Each family: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock loads succeed |
 | Bind decoded register-saving CALL bodies using per-site DF proofs; remove proved stack-register identities | Pending next WK full run; 1,604 sites bound, unhandled sites 17,555→15,951; functions containing nonempty asm remain 5,790 | CALL/save/restore and fixed-stack constraints: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
+| Decode aligned LOCK BTS/BTR/BTC and carry outputs through MC; use U's single atomic old/new-word effect | 0 measured admission; matched full-module unhandled sites remain 15,327 (older table rules already cover the image's supported bit updates) | 1,024 separate native/eBPF KVM pairs, zero differences; 32/64-bit signed word extents, immediate wrapping, CF/NC; canonical stock load succeeds |
 
 MC inventory: 32,837 source sites, 32,095 decoded, including empty barriers.
 Largest families by sites: MOV 6,040; INC 2,853; CMPXCHG 2,836;
@@ -43,3 +44,5 @@ inventory, 43 DF controls and five batch tests),
 The all-120 assembly batch now emits 21 bodies; WK compiles 19 and admits
 seven in its assembly-only run. The two new thunks need their compiled C
 callees for stock checking; 132 unproved caller sites remain unavailable.
+
+LOCK-bit raw: `results/p-inline-locked-bits-20261008.tar.gz` (matched whole-module runs and seven host tests), `results/p-inline-locked-bits-kvm-20261008.tar.gz` (differential). Earlier test failures are retained in `results/p-inline-locked-bits-kvm-first-20261008.tar.gz` (standalone MC LOCK prefix), `results/p-inline-locked-bits-kvm-index-20261008.tar.gz` (unsigned test index), and `results/p-inline-locked-bits-kvm-offset-20261008.tar.gz` (stock signed variable-offset rejection). The final family test selects each signed word extent explicitly; it does not prove arbitrary variable-offset admission.
