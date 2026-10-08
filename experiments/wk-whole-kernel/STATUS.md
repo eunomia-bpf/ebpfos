@@ -37,4 +37,4 @@ Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
 Audit: 13,863 KVM loads; named verdicts, compiler failures, closure and blocker rankings match (`whole-run-audit.json.gz`). Function delta (`function-delta.json.gz`): compiled 1 gained/7 lost; own-body 254 gained/8 lost; closure 250 gained/0 lost. Six admission losses are unchecked after nonnull link-type errors (V); `tracing_on`/`tracing_off` reject at instruction 7: scalar where frame pointer required. No per-rule attribution; owner differential tests required.
 
-Watcher active: `wk-20261008T190326Z`, compiling newer compiler changes.
+Rerun `wk-20261008T190326Z` stopped before per-function compilation: preparation segfault during `markRecordWriterContracts` (V; `prepare.gz`, rc −11). No new verdicts. Watcher active: `wk-20261008T191144Z`, compiling newer changes.
