@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -16,9 +17,12 @@ parser.add_argument('--build', type=Path, default=ROOT/'.build/p-asm-batch')
 parser.add_argument('--image-archive', type=Path, default=ROOT/'results/p-asm-files-20261007.tar.gz')
 parser.add_argument('--image-member', default='p-asm-files-20261007/image.elf')
 parser.add_argument('--check-pass', action='store_true', help='also verify the in-memory WK pass over the whole original module')
+parser.add_argument('--kop-bindings-plugin', type=Path, help='reuse WK\'s image descriptor-binding plugin; otherwise build it')
 args = parser.parse_args()
 args.out = args.out.resolve(); args.build = args.build.resolve()
 args.out.mkdir(parents=True, exist_ok=True); args.build.mkdir(parents=True, exist_ok=True)
+bindings = args.kop_bindings_plugin.resolve() if args.kop_bindings_plugin else args.build/'kop-bindings.so'
+env = dict(os.environ, EBPFOS_TYPE_BTF=str(CANONICAL/'vmlinux.btf'))
 commands = []
 
 
@@ -35,6 +39,11 @@ source = ROOT/'tools/componentizer/plan/asm_file_batch.cpp'
 compile_jobs = [(['clang++-18', '-O2', source, *flags, '-o', args.build/'batch'], args.out/'build.log'),
                 (['clang++-18', '-O2', '-shared', '-fPIC', '-DEBPFOS_ASM_BATCH_PLUGIN', source,
                   *flags, '-o', args.build/'batch.so'], args.out/'plugin-build.log')]
+if not args.kop_bindings_plugin:
+    compile_jobs.append((['clang++-18', '-O2', '-shared', '-fPIC', '-Wl,-z,defs',
+        '-I', ROOT/'kernel/tools/lib', '-I', ROOT/'kernel/tools/include',
+        ROOT/'tools/componentizer/idioms/koperation_bindings.cpp', *flags,
+        '-l:libbpf.so.1', '-lelf', '-lz', '-lzstd', '-o', bindings], args.out/'bindings-build.log'))
 try:
     with ThreadPoolExecutor(max_workers=2) as pool:
         for future in [pool.submit(invoke, command, log) for command, log in compile_jobs]: future.result()
@@ -43,19 +52,22 @@ try:
     with tarfile.open(args.image_archive) as archive:
         image = archive.extractfile(args.image_member).read()
     command = [args.build/'batch', CANONICAL/'linked-ir.bc', args.out/'catalog.json',
-               CANONICAL/'feature-bits.tsv', '-', args.out/'assembly.bc', args.out/'report.json']
-    invoke(command, args.out/'batch.log', input=image)
+               CANONICAL/'feature-bits.tsv', '-', args.out/'assembly.bc', args.out/'report.json',
+               '--kop-bindings-plugin', bindings]
+    invoke(command, args.out/'batch.log', input=image, env=env)
     if args.check_pass:
-        import os
-        env = dict(os.environ, EBPFOS_ASM_FILES_CATALOG=str(args.out/'catalog.json'),
+        env = dict(env, EBPFOS_ASM_FILES_CATALOG=str(args.out/'catalog.json'),
                    EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
-                   EBPFOS_ASM_FILES_IMAGE='-', EBPFOS_ASM_FILES_REPORT=str(args.out/'pass-report.json'))
-        invoke(['opt-18', '-load-pass-plugin', args.build/'batch.so',
-                '-passes=ebpfos-asm-file-batch,verify', '-disable-output', CANONICAL/'linked-ir.bc'],
+                   EBPFOS_ASM_FILES_IMAGE='-', EBPFOS_ASM_FILES_REPORT=str(args.out/'pass-report.json'),
+                   EBPFOS_ASM_FILES_OVERLAY=str(args.out/'pass-assembly.bc'))
+        invoke(['opt-18', '-load-pass-plugin', bindings, '-load-pass-plugin', args.build/'batch.so',
+                '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', '-disable-output', CANONICAL/'linked-ir.bc'],
                args.out/'pass.log', input=image, env=env)
         cli = json.loads((args.out/'report.json').read_text())
         plugin = json.loads((args.out/'pass-report.json').read_text())
         assert cli == plugin, 'standalone batch and WK module pass disagree'
+        assert (args.out/'assembly.bc').read_bytes() == (args.out/'pass-assembly.bc').read_bytes(), \
+            'standalone batch and WK module pass emit different bodies'
     report = json.loads((args.out/'report.json').read_text())
     print(f"{report['selected']} rows: {report['lifted']} lifted, "
           f"{report['assembly_aliases']} aliases, {report['unavailable']} unavailable")

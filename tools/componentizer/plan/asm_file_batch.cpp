@@ -93,13 +93,35 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   }};
 }
 #else
+Error bindImageOperations(Module &module,StringRef pluginPath) {
+  // Use the same image-BTF binding pass as WK, including its authoritative
+  // missing-descriptor entries. The standalone entry must not guess IDs.
+  auto plugin=PassPlugin::Load(pluginPath.str());
+  if (!plugin) return plugin.takeError();
+  PassBuilder builder;
+  plugin->registerPassBuilderCallbacks(builder);
+  LoopAnalysisManager loops;FunctionAnalysisManager functions;
+  CGSCCAnalysisManager callGraph;ModuleAnalysisManager modules;
+  builder.registerLoopAnalyses(loops);builder.registerFunctionAnalyses(functions);
+  builder.registerCGSCCAnalyses(callGraph);builder.registerModuleAnalyses(modules);
+  builder.crossRegisterProxies(loops,functions,callGraph,modules);
+  ModulePassManager passes;
+  if (auto error=builder.parsePassPipeline(passes,"ebpfos-koperation-bindings,verify"))
+    return error;
+  passes.run(module,modules);
+  return Error::success();
+}
 int main(int argc,char **argv) {
-  if (argc!=7) {
-    errs()<<"usage: asm-file-batch INPUT.bc CATALOG.json FEATURES.tsv IMAGE.elf|-|none ASSEMBLY.bc REPORT.json\n";
+  if (argc!=7 && (argc!=9 || StringRef(argv[7])!="--kop-bindings-plugin")) {
+    errs()<<"usage: asm-file-batch INPUT.bc CATALOG.json FEATURES.tsv IMAGE.elf|-|none ASSEMBLY.bc REPORT.json [--kop-bindings-plugin PLUGIN.so]\n";
     return 2;
   }
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
   if (!module) {diagnostic.print(argv[0],errs());return 1;}
+  if (argc==9)
+    if (auto error=bindImageOperations(*module,argv[8])) {
+      errs()<<toString(std::move(error))<<'\n';return 1;
+    }
   auto result=run(*module,argv[2],argv[3],argv[4]);
   if (!result) {errs()<<toString(result.takeError())<<'\n';return 1;}
   if (verifyModule(*module,&errs())) return 1;
