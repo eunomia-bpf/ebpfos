@@ -67,7 +67,7 @@ int main(int argc,char **argv) {
   for(auto &instruction:instructions(reader))if(auto *call=dyn_cast<CallBase>(&instruction))
     if(!call->isInlineAsm() && !::function(call->getCalledOperand()))
       method=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts());
-  if(!method || !source.addressField(method->getPointerOperand()).first){errs()<<"missing original container view\n";return 1;}
+  if(!method || !source.addressField(method->getPointerOperand(),0,method).first){errs()<<"missing original container view\n";return 1;}
   SmallVector<DIGlobalVariableExpression *,2> descriptions;otherView->getDebugInfo(descriptions);
   if(descriptions.size()!=1)return 2;
   auto *scope=reader->getSubprogram();DIBuilder debug(*module);
@@ -78,7 +78,7 @@ int main(int argc,char **argv) {
     dwarf::DW_OP_minus,dwarf::DW_OP_stack_value}),DILocation::get(context,0,0,scope),method);
   debug.finalize();
   Analysis conflicting(*module,argv[2],false);
-  if(conflicting.addressField(method->getPointerOperand()).first){errs()<<"conflicting container view accepted\n";return 1;}
+  if(conflicting.addressField(method->getPointerOperand(),0,method).first){errs()<<"conflicting container view accepted\n";return 1;}
   // A retained cast of an erased pointer describes the source callback field.
   // Inconsistent views of that same SSA address still supply no field.
   auto *erasedReader=module->getFunction("erased_ops_caller");if(!erasedReader)return 2;
@@ -87,7 +87,23 @@ int main(int argc,char **argv) {
     if(!call->isInlineAsm() && !::function(call->getCalledOperand()))
       erasedMethod=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts());
   if(!erasedMethod || source.objectType(erasedReader->getArg(0)) ||
-     source.addressField(erasedMethod->getPointerOperand()).first!=expected){errs()<<"missing erased record view\n";return 1;}
+     source.addressField(erasedMethod->getPointerOperand(),0,erasedMethod).first!=expected){errs()<<"missing erased record view\n";return 1;}
+  // LTO can give a source callback access another record's LLVM spelling.
+  // Its retained native view must win over that layout-only fallback.
+  IRBuilder<> mergedView(erasedMethod);
+  auto *mergedAddress=mergedView.CreateStructGEP(unrelated->getValueType(),erasedReader->getArg(0),0);
+  if(source.addressField(mergedAddress).first!=expected)return 1;
+  // A cast declaration on another branch cannot change this field access.
+  auto *otherBranch=BasicBlock::Create(context,"other_source_view",erasedReader);
+  IRBuilder<> otherBuilder(otherBranch);otherBuilder.CreateRet(otherBuilder.getInt64(0));
+  DIBuilder branchDebug(*module);
+  auto *branchVariable=branchDebug.createAutoVariable(erasedReader->getSubprogram(),"branch_record",
+    erasedReader->getSubprogram()->getFile(),0,descriptions[0]->getVariable()->getType());
+  branchDebug.insertDbgValueIntrinsic(erasedReader->getArg(0),branchVariable,branchDebug.createExpression(),
+    DILocation::get(context,0,0,erasedReader->getSubprogram()),otherBranch->getTerminator());
+  branchDebug.finalize();
+  Analysis isolatedBranch(*module,argv[2],false);
+  if(isolatedBranch.addressField(mergedAddress).first!=expected)return 1;
   // BTF can retain equal storage graphs under different nominal IDs. A cast
   // with no native object anchor must not select only one producer set.
   auto *record=source.btf.type(expected);unsigned bytes=record->size;
@@ -104,16 +120,17 @@ int main(int argc,char **argv) {
   raw_fd_ostream duplicateOutput(duplicatePath,error);if(error)return 2;
   duplicateOutput.write(static_cast<const char *>(raw),rawSize);duplicateOutput.close();
   Analysis ambiguous(*module,duplicatePath.c_str(),false);
-  if(ambiguous.addressField(erasedMethod->getPointerOperand()).first ||
+  if(ambiguous.addressField(erasedMethod->getPointerOperand(),0,erasedMethod).first ||
      ambiguous.objectType(module->getFunction("ops_caller")->getArg(0))!=expected)return 1;
   auto *erasedScope=erasedReader->getSubprogram();DIBuilder erasedDebug(*module);
   auto *conflictingVariable=erasedDebug.createAutoVariable(erasedScope,"conflicting_record",erasedScope->getFile(),0,
     descriptions[0]->getVariable()->getType());
   erasedDebug.insertDbgValueIntrinsic(erasedReader->getArg(0),conflictingVariable,erasedDebug.createExpression(),
-    DILocation::get(context,0,0,erasedScope),erasedMethod);
+    DILocation::get(context,0,0,erasedScope),cast<Instruction>(mergedAddress));
   erasedDebug.finalize();
   Analysis conflictingCast(*module,argv[2],false);
-  if(conflictingCast.addressField(erasedMethod->getPointerOperand()).first){errs()<<"conflicting erased record view accepted\n";return 1;}
+  if(conflictingCast.addressField(erasedMethod->getPointerOperand(),0,erasedMethod).first){errs()<<"conflicting erased record view accepted\n";return 1;}
+  if(conflictingCast.addressField(mergedAddress).first)return 1;
   // Equal LLVM storage is insufficient to merge nominal source records.
   if(add->getValueType()!=unrelated->getValueType()) {
     const auto &layout=module->getDataLayout();

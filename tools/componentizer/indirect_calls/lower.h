@@ -54,7 +54,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     if(function(bare) || isa<ConstantPointerNull>(bare))okay=true;
     else if(auto *arg=dyn_cast<Argument>(bare))okay=encodedArguments.count(arg);
     else if(auto *load=dyn_cast<LoadInst>(bare))okay=sourceAnalysis &&
-      (encodedFields.count(sourceAnalysis->residence(load->getPointerOperand())) ||
+      (encodedFields.count(sourceAnalysis->residence(load->getPointerOperand(),load)) ||
        encodedTables.count(sourceAnalysis->a.callbackTable(load->getPointerOperand()))) &&
       (load->getType()->isPointerTy() || load->getType()->isIntegerTy(64));
     else if(auto *zero=dyn_cast<ConstantInt>(bare))okay=zero->isZero() && zero->getBitWidth()==64;
@@ -102,7 +102,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         if(!isa<Constant>(other) && !storageValueUsers(other,a,calls,seen))return false;
       } else if(auto *store=dyn_cast<StoreInst>(user)) {
         if(store->getValueOperand()!=value ||
-           (!encodedFields.count(sourceAnalysis->residence(store->getPointerOperand())) &&
+           (!encodedFields.count(sourceAnalysis->residence(store->getPointerOperand(),store)) &&
             !encodedTables.count(a.callbackTable(store->getPointerOperand()))))return false;
       } else return false;
     }
@@ -121,7 +121,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     if(auto *f=function(bare))return ConstantInt::get(type,identity(f));
     if(auto *arg=dyn_cast<Argument>(bare);arg && encodedArguments.count(arg))return builder.CreatePtrToInt(arg,type,"entry.identity");
     if(auto *load=dyn_cast<LoadInst>(bare);load && sourceAnalysis &&
-       (encodedFields.count(sourceAnalysis->residence(load->getPointerOperand())) ||
+       (encodedFields.count(sourceAnalysis->residence(load->getPointerOperand(),load)) ||
         encodedTables.count(sourceAnalysis->a.callbackTable(load->getPointerOperand()))))
       return load->getType()->isIntegerTy(64) ? static_cast<Value *>(load) : builder.CreatePtrToInt(load,type,"entry.identity");
     if(isa<ConstantPointerNull>(bare))return ConstantInt::get(type,0);
@@ -231,7 +231,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     for(auto &[copy,pairs]:analysis.transfers)for(auto [output,input]:pairs)
       readers[input].insert(copy->getFunction());
     for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
-      auto field=analysis.residence(load->getPointerOperand());
+      auto field=analysis.residence(load->getPointerOperand(),load);
       if(field.first)readers[field].insert(&f);
     }
     // A folded immutable field still owns a code dependency. Publishing its
@@ -276,12 +276,12 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
            !analysis.clears.count(dyn_cast<MemSetInst>(call)) &&
            (memory.reads || memory.writes))selected.clear();
       }
-      if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand()).first) {
+      if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand(),load).first) {
         if(a.callbackTable(load->getPointerOperand()))continue;
         if(analysis.privateDataAccess(load->getPointerOperand(),load->getType())) {
           ++analysis.privateDataReads;continue;
         }
-        if(analysis.nonCodeAccess(load->getPointerOperand(),load->getType())) {
+        if(analysis.nonCodeAccess(load->getPointerOperand(),load->getType(),load)) {
           ++analysis.nonCodeReads;++analysis.dataEffectOwners[&f][1];
         }
         else selected.clear();
@@ -331,11 +331,11 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
           (function(source.value) || isa<ConstantPointerNull>(source.value));
       }
       for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
-        if(analysis.residence(load->getPointerOperand())==field)for(auto *user:load->users()) {
+        if(analysis.residence(load->getPointerOperand(),load)==field)for(auto *user:load->users()) {
           if(auto *call=dyn_cast<CallBase>(user))okay &= calls.count(call) && calls[call]->closed &&
             calls[call]->fields.size()==1 && call->getCalledOperand()==load;
           else if(auto *store=dyn_cast<StoreInst>(user))okay &= store->getValueOperand()==load &&
-            selected.count(analysis.residence(store->getPointerOperand())) &&
+            selected.count(analysis.residence(store->getPointerOperand(),store)) &&
             m.getDataLayout().getTypeStoreSize(store->getValueOperand()->getType())==8;
           else if(auto *compare=dyn_cast<ICmpInst>(user)) {
             auto *other=compare->getOperand(compare->getOperand(0)==load ? 1 : 0);
@@ -369,7 +369,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
           okay &= compare->isEquality() && (isa<ConstantPointerNull>(other) || function(other));
         } else if(auto *store=dyn_cast<StoreInst>(user))
           okay &= store->getValueOperand()==arg &&
-            (selected.count(analysis.residence(store->getPointerOperand())) ||
+            (selected.count(analysis.residence(store->getPointerOperand(),store)) ||
              encodedTables.count(a.callbackTable(store->getPointerOperand())));
         else okay=false;
       }
@@ -417,7 +417,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         }
       }
       for(auto &f:m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i))
-        if(analysis.residence(load->getPointerOperand())==field)for(auto *user:load->users())
+        if(analysis.residence(load->getPointerOperand(),load)==field)for(auto *user:load->users())
           if(auto *compare=dyn_cast<ICmpInst>(user))for(unsigned index=0;index<2;++index)
             if(function(compare->getOperand(index)))compare->setOperand(index,encoded(cast<Constant>(compare->getOperand(index))));
     }

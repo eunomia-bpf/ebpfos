@@ -22,6 +22,7 @@
 #include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/DIBuilder.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -93,8 +94,12 @@ struct Analysis {
   std::set<AllocaInst *> localConflicts;
   std::map<Value *,unsigned> objectAssumptions;
   std::set<Value *> objectTypePath;
-  struct SourceView { Value *root; int64_t offset; unsigned record; };
+  struct SourceView {
+    Value *root; int64_t offset; unsigned record;
+    SmallVector<Instruction *,2> definitions;
+  };
   std::map<Value *,std::vector<SourceView>> sourceViews;
+  std::map<Function *,std::unique_ptr<DominatorTree>> sourceDominators;
   DenseMap<const Instruction *,unsigned> positions;
   std::map<unsigned,bool> uniqueRecordViews;
   using Field = std::pair<unsigned,int64_t>;
@@ -139,7 +144,7 @@ struct Analysis {
     }
     for(auto &f:m)for(auto &i:instructions(f))if(auto *s=dyn_cast<StoreInst>(&i))
       if(s->getValueOperand()->getType()->isPointerTy()) {
-        auto field=addressField(s->getPointerOperand());
+        auto field=addressField(s->getPointerOperand(),0,s);
         if(field.first) {
           int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(s->getPointerOperand(),offset,m.getDataLayout());
           fieldStores[field].push_back({s,dyn_cast<GlobalVariable>(base)});
@@ -461,7 +466,7 @@ struct Analysis {
       }
       return result;
     }
-    if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1)));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}
+    if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1,l)));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}
     if(auto *call=dyn_cast<CallBase>(v))if(auto *callee=function(call->getCalledOperand())) {
       auto *p=btf.type(prototype(callee));auto *t=p && btf_is_func_proto(p) ? btf.type(btf.strip(p->type)) : nullptr;
       return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;
@@ -486,11 +491,26 @@ struct Analysis {
     }
     return {type,offset};
   }
-  Field addressField(Value *address,unsigned depth=0) {
+  Field addressField(Value *address,unsigned depth=0,Instruction *use=nullptr) {
     if(depth>24)return {0,0};
     if(conflictingLocal(address))return {0,0};
     int64_t offset=0;Value *base=GetPointerBaseWithConstantOffset(address,offset,m.getDataLayout());
     unsigned id=objectType(base,depth+1);
+    if(id && atOffset(id,offset))return leafField(id,offset);
+    // A retained native source view describes this SSA address. Consult it
+    // before an LLVM record spelling: LTO merges records with equal layouts,
+    // so that spelling can name an unrelated native field.
+    std::optional<Field> selected;
+    auto found=sourceViews.find(base);
+    if(found!=sourceViews.end())for(auto &view:found->second) {
+      if(!viewApplies(view,use ? use : dyn_cast<Instruction>(address)))continue;
+      int64_t delta;
+      if(__builtin_sub_overflow(offset,view.offset,&delta) || !atOffset(view.record,delta))continue;
+      auto field=leafField(view.record,delta);
+      if(selected && *selected!=field)return {0,0};
+      selected=field;
+    }
+    if(selected)return *selected;
     if(!id)if(auto *gep=dyn_cast<GEPOperator>(address)) {
       APInt localOffset(m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
       if(gep->accumulateConstantOffset(m.getDataLayout(),localOffset)) {
@@ -524,19 +544,21 @@ struct Analysis {
       }
     }
     if(id && atOffset(id,offset))return leafField(id,offset);
-    // A source record conversion can remain only as a debug value after
-    // optimization. The view is tied to this exact SSA address and to a
-    // complete BTF enclosing record; it does not grant allocation authority.
-    std::optional<Field> selected;
-    auto found=sourceViews.find(base);
-    if(found!=sourceViews.end())for(auto view:found->second) {
-      int64_t delta;
-      if(__builtin_sub_overflow(offset,view.offset,&delta) || !atOffset(view.record,delta))continue;
-      auto field=leafField(view.record,delta);
-      if(selected && *selected!=field)return {0,0};
-      selected=field;
-    }
-    return selected.value_or(Field{0,0});
+    return {0,0};
+  }
+  bool viewApplies(const SourceView &view,Instruction *use) {
+    // The same SSA allocation can be cast differently on separate branches.
+    // A known use can rely only on source declarations that dominate it.
+    // Without a use location, only entry-block declarations can supply a
+    // function-wide view. A branch-local declaration proves no such fact.
+    if(!use)return llvm::any_of(view.definitions,[&](auto *definition) {
+      return definition->getParent()==&definition->getFunction()->getEntryBlock();
+    });
+    auto &dominators=sourceDominators[use->getFunction()];
+    if(!dominators)dominators=std::make_unique<DominatorTree>(*use->getFunction());
+    return llvm::any_of(view.definitions,[&](auto *definition) {
+      return definition->getFunction()==use->getFunction() && dominators->dominates(definition,use);
+    });
   }
   bool embeddedRecord(unsigned parent,unsigned child,int64_t offset,std::set<unsigned> seen={}) {
     parent=btf.strip(parent);child=btf.strip(child);auto *record=btf.type(parent);
@@ -600,13 +622,14 @@ struct Analysis {
         }
       }
       auto &views=pending[root];
-      if(!llvm::any_of(views,[&](auto view){return view.offset==offset && view.record==parent;}))
-        views.push_back({root,offset,parent});
+      auto view=llvm::find_if(views,[&](auto &view){return view.offset==offset && view.record==parent;});
+      if(view==views.end())views.push_back({root,offset,parent,{description}});
+      else view->definitions.push_back(description);
     }
     sourceViews=std::move(pending);
   }
-  unsigned addressType(Value *address,unsigned depth=0) {
-    auto field=addressField(address,depth);return field.first ? atOffset(field.first,field.second) : 0;
+  unsigned addressType(Value *address,unsigned depth=0,Instruction *use=nullptr) {
+    auto field=addressField(address,depth,use);return field.first ? atOffset(field.first,field.second) : 0;
   }
   void indexObject(GlobalVariable *g,unsigned type,int64_t offset,unsigned depth=0) {
     if(depth>24)return;
@@ -792,13 +815,13 @@ struct Analysis {
         if(!returned)r.unknown.insert("no_return_effect");
       }
     } else if(auto *l=dyn_cast<LoadInst>(bare)) {
-      if(auto type=addressType(l->getPointerOperand()))r.storageTypes.insert(type);
+      if(auto type=addressType(l->getPointerOperand(),0,l))r.storageTypes.insert(type);
       if(loads && (*loads)(l,r,context)){active.erase(v);return;}
       if(callbackTableFlow(l,r)){active.erase(v);return;}
       int64_t off=0;auto *base=GetPointerBaseWithConstantOffset(l->getPointerOperand(),off,m.getDataLayout());
       auto exact=constantAddress(l->getPointerOperand(),context);
       if(exact.first) {base=exact.first;off=exact.second;}
-      unsigned type=addressType(l->getPointerOperand());
+      unsigned type=addressType(l->getPointerOperand(),0,l);
       auto source=site(l);source["kind"]="load";source["address"]=operand(l->getPointerOperand());source["base"]=operand(base);source["byte_offset"]=off;source["btf_type"]=type;
       if(recordFlows)r.origins.push_back(std::move(source));
       if(exact.first && constantStorage(exact.first) && !l->isAtomic() && !l->isVolatile())
@@ -809,7 +832,7 @@ struct Analysis {
         if(auto *value=initialAt(g,off))flow(value,r,active,depth+1,context,loads);
         if(!constantStorage(g))r.unknown.insert("mutable_memory");
       } else r.unknown.insert("memory_flow");
-      auto field=addressField(l->getPointerOperand());
+      auto field=addressField(l->getPointerOperand(),0,l);
       auto *object=dyn_cast<GlobalVariable>(base);
       if(field.first) {
         if(!object)for(auto [g,offset]:initializerObjects(l->getPointerOperand(),field))if(auto *value=initialAt(g,offset)) {
@@ -937,7 +960,7 @@ struct Analysis {
         }
         else if(!readonly) {
           out.unknown.insert(object ? "mutable_key_memory" : "key_memory_flow");
-          auto field=addressField(load->getPointerOperand());
+          auto field=addressField(load->getPointerOperand(),0,load);
           if(field.first) {
             if(!object)for(auto [global,at]:initializerObjects(load->getPointerOperand(),field))
               if(auto *initial=initialAt(global,at);initial && initial->getType()==load->getType())follow(initial,context);

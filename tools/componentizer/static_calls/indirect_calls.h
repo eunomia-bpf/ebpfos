@@ -58,7 +58,7 @@ struct IndirectAnalysis {
     // spelling cannot establish a data-only effect once IR calls through
     // that slot. This records storage effects, not a guessed prototype.
     Analysis::LoadEffect loads=[&](LoadInst *load,Flow &,const Analysis::CallContext *) {
-      markErasedCode(load->getPointerOperand());return false;
+      markErasedCode(load->getPointerOperand(),load);return false;
     };
     for(auto &g:a.m.globals())if(g.hasInitializer())
       erasedInitializer(&g,g.getInitializer(),g.getValueType(),0);
@@ -68,7 +68,7 @@ struct IndirectAnalysis {
           a.effectFlow(call->getCalledOperand(),nullptr,&loads);
       if(auto *store=dyn_cast<StoreInst>(&i)) {
         auto *value=store->getValueOperand()->stripPointerCastsAndAliases();
-        if(function(value))markErasedCode(store->getPointerOperand());
+        if(function(value))markErasedCode(store->getPointerOperand(),store);
       }
     }
   }
@@ -90,8 +90,8 @@ struct IndirectAnalysis {
         erasedInitializer(object,element,array->getElementType(),offset+i*bytes.getFixedValue());
     }
   }
-  void markErasedCode(Value *address) {
-    markErasedCode(a.addressField(address));
+  void markErasedCode(Value *address,Instruction *use=nullptr) {
+    markErasedCode(a.addressField(address,0,use));
   }
   void markErasedCode(Analysis::Field field) {
     auto *record=a.btf.type(field.first);
@@ -126,8 +126,8 @@ struct IndirectAnalysis {
         uint64_t bytes=length->getZExtValue();
         if(!bytes)return {false,false,{}};
         auto *transfer=dyn_cast<MemTransferInst>(copy);
-        return {transfer && !nonCodeSpan(transfer->getRawSource(),bytes),
-                !nonCodeSpan(copy->getRawDest(),bytes),{}};
+        return {transfer && !nonCodeSpan(transfer->getRawSource(),bytes,0,copy),
+                !nonCodeSpan(copy->getRawDest(),bytes,0,copy),{}};
       }
     }
     if(call->isInlineAsm())if(ebpfos::assemblyMemoryEffectsEligible(*call)) {
@@ -167,7 +167,7 @@ struct IndirectAnalysis {
             // or allocation authority for the generated program.
             data=global && global->getSection().starts_with(".data..percpu");
           }
-          data=data && nonCodeSpan(address,access.bytes,access.offset);
+          data=data && nonCodeSpan(address,access.bytes,access.offset,call);
           if(!data){relevant.reads|=access.reads;relevant.writes|=access.writes;}
         }
         return relevant;
@@ -284,7 +284,7 @@ struct IndirectAnalysis {
     }
     return record && dataSpan(root,uint64_t(low),uint64_t(high-low)+bytes);
   }
-  bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0) {
+  bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
     if(a.conflictingLocal(address))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
@@ -329,12 +329,26 @@ struct IndirectAnalysis {
         bool data=true;
         for(auto *call:a.effectCallers[argument->getParent()]) {
           auto *actual=a.actualArgument(call,argument);
-          if(!actual || !nonCodeSpan(actual,bytes,offset)){data=false;break;}
+          if(!actual || !nonCodeSpan(actual,bytes,offset,call)){data=false;break;}
         }
         spanArguments.erase(argument);
         if(data)return true;
       }
     }
+    std::optional<std::pair<unsigned,int64_t>> view;
+    auto found=a.sourceViews.find(base);
+    if(found!=a.sourceViews.end())for(auto &candidate:found->second) {
+      if(!a.viewApplies(candidate,use ? use : dyn_cast<Instruction>(address)))continue;
+      int64_t delta;
+      if(__builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0 || !record(candidate.record))continue;
+      std::pair<unsigned,int64_t> span{candidate.record,delta};
+      if(view && *view!=span)return false;
+      view=span;
+    }
+    // A native view also takes precedence for memory effects. Falling back
+    // after its code-slot/extent refusal could treat a callback as data under
+    // an unrelated LLVM record with the same physical layout.
+    if(view)return dataSpan(view->first,view->second,bytes);
     if(auto *gep=dyn_cast<GEPOperator>(address)) {
       APInt delta(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
       root=a.storageType(gep->getSourceElementType());
@@ -342,20 +356,11 @@ struct IndirectAnalysis {
         {bool overflow=false;delta=delta.sadd_ov(APInt(delta.getBitWidth(),displacement),overflow);
           return !overflow && delta.isNonNegative() && dataSpan(root,delta.getZExtValue(),bytes);}
     }
-    std::optional<std::pair<unsigned,int64_t>> view;
-    auto found=a.sourceViews.find(base);
-    if(found!=a.sourceViews.end())for(auto candidate:found->second) {
-      int64_t delta;
-      if(__builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0 || !record(candidate.record))continue;
-      std::pair<unsigned,int64_t> span{candidate.record,delta};
-      if(view && *view!=span)return false;
-      view=span;
-    }
-    return (view && dataSpan(view->first,view->second,bytes)) || boundedDataSpan(address,bytes,displacement);
+    return boundedDataSpan(address,bytes,displacement);
   }
-  bool nonCodeAccess(Value *address,Type *valueType) {
+  bool nonCodeAccess(Value *address,Type *valueType,Instruction *use=nullptr) {
     auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);
-    return !bytes.isScalable() && nonCodeSpan(address,bytes.getFixedValue());
+    return !bytes.isScalable() && nonCodeSpan(address,bytes.getFixedValue(),0,use);
   }
   bool privateDataAccess(Value *address,Type *valueType) {
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
@@ -409,8 +414,8 @@ struct IndirectAnalysis {
     }
     return {0,0};
   }
-  Field residence(Value *address) {
-    auto raw=a.addressField(address);return member(raw.first,raw.second);
+  Field residence(Value *address,Instruction *use=nullptr) {
+    auto raw=a.addressField(address,0,use);return member(raw.first,raw.second);
   }
   FieldInfo &info(Field field) {
     auto &r=fields[field];
@@ -534,7 +539,7 @@ struct IndirectAnalysis {
   void locate(Value *v,std::set<Field> &out,std::set<Value *> &active,unsigned depth=0) {
     if(depth>24 || !active.insert(v).second)return;
     v=v->stripPointerCastsAndAliases();
-    if(auto *load=dyn_cast<LoadInst>(v)) {auto field=residence(load->getPointerOperand());if(field.first)out.insert(field);}
+    if(auto *load=dyn_cast<LoadInst>(v)) {auto field=residence(load->getPointerOperand(),load);if(field.first)out.insert(field);}
     else if(auto *select=dyn_cast<SelectInst>(v)) {
       locate(select->getTrueValue(),out,active,depth+1);locate(select->getFalseValue(),out,active,depth+1);
     } else if(auto *phi=dyn_cast<PHINode>(v))for(auto &input:phi->incoming_values())locate(input,out,active,depth+1);
@@ -562,7 +567,7 @@ struct IndirectAnalysis {
   }
   bool loadFlow(LoadInst *load,Flow &flow,const Analysis::CallContext *frame,
                 std::set<Residence> *dependencies,bool scoped) {
-    auto field=residence(load->getPointerOperand());if(!field.first)return false;
+    auto field=residence(load->getPointerOperand(),load);if(!field.first)return false;
     auto *object=scoped ? sourceObject(load->getPointerOperand(),frame) : nullptr;
     Residence input{field,object};
     auto source=a.site(load);source["kind"]="field_effect";
@@ -633,7 +638,7 @@ struct IndirectAnalysis {
     }
     // Call value flows and report rows can also read a concrete object.
     for(auto &f:a.m)for(auto &i:instructions(f))if(auto *load=dyn_cast<LoadInst>(&i)) {
-      auto field=residence(load->getPointerOperand());
+      auto field=residence(load->getPointerOperand(),load);
       if(field.first)pending.insert({field,sourceObject(load->getPointerOperand(),nullptr)});
     }
     while(!pending.empty()) {
@@ -697,13 +702,13 @@ struct IndirectAnalysis {
       if(root)initializer(g,g.getInitializer(),g.getValueType(),0,root);
     }
     for(auto &f:a.m)for(auto &i:instructions(f)) {
-      if(auto *load=dyn_cast<LoadInst>(&i)) {auto field=residence(load->getPointerOperand());if(field.first)info(field);}
+      if(auto *load=dyn_cast<LoadInst>(&i)) {auto field=residence(load->getPointerOperand(),load);if(field.first)info(field);}
       Value *value=nullptr,*address=nullptr;
       if(auto *store=dyn_cast<StoreInst>(&i)){value=store->getValueOperand();address=store->getPointerOperand();}
       if(auto *store=dyn_cast<AtomicRMWInst>(&i)){value=store->getValOperand();address=store->getPointerOperand();}
       if(auto *store=dyn_cast<AtomicCmpXchgInst>(&i)){value=store->getNewValOperand();address=store->getPointerOperand();}
       if(address) {
-        auto field=residence(address);
+        auto field=residence(address,&i);
         if(field.first){auto &r=info(field);r.sources.push_back({value,&i,nullptr,0});r.writers.insert(&f);
           if(a.m.getDataLayout().getTypeStoreSize(value->getType())!=8)r.unknown.insert("partial_callback_store");}
         else if(a.callbackTable(address)) {
@@ -712,7 +717,7 @@ struct IndirectAnalysis {
         } else if(privateDataAccess(address,value->getType())) {
           ++privateDataWrites;
         } else {
-          if(nonCodeAccess(address,value->getType())){++nonCodeWrites;++dataEffectOwners[&f][0];}
+          if(nonCodeAccess(address,value->getType(),&i)){++nonCodeWrites;++dataEffectOwners[&f][0];}
           else {
             int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
             unsigned root=a.objectType(base);auto *t=a.btf.type(a.btf.strip(root));
