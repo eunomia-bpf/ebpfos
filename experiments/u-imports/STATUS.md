@@ -17,6 +17,7 @@
 | MC-decoded unlocked XADD32/64 using existing local-add KOperations | Whole IR: **13 new sites in 12 core functions** (NMI, trace and perf); LOCK stays distinct; ordinary unlocked XADD no longer gains LOCK semantics | Pending next matching-image full WK run; current `060838` predates this rule | Separate four-vCPU native/BPF KVM: **4,096 pairs × 32 values, zero mismatches**; old/new GS and ordinary values; stock matching-image admission |
 | GP-only SysV varargs save area: 48 bytes instead of 176 | Frozen WK replay: **3 more emitted** (`kmem_dump_obj`, `dump_page`, `acpi_ns_lookup`); whole-IR diagnostic: 20 functions / 371 call profiles | Pending next full WK; emitted is not admitted | Separate four-vCPU native/BPF KVM: **4,096 four-call pairs, zero mismatches**; same object admitted on original canonical stock image |
 | Unlocked CMPXCHG32/64 through one local memory instruction; MC output binding follows constraint order | Whole IR: **14 newly lowered sites / 7 core functions**, including `__schedule`, `finish_task_switch`, `handle_softirqs`; pointer slots remain unresolved | Pending next matching-image full WK; lowering is not admission | Separate four-vCPU native/BPF KVM: **4,096 pairs × 56 values, zero mismatches**; matching-image stock load passes; read-only memory rejects even on a failed comparison |
+| Closed `arch_raw_cpu_ptr` views capture the CPU at the exact MC-decoded `this_cpu_off` read | Whole IR: **9 more coherent scalar objects, 42 more explicit selections, 27 captures / 20 core functions**; same lifter/image: unmapped assembly **13,400 → 13,359** | Pending next full WK; no new compiled/admitted-count claim | Separate four-vCPU native/BPF KVM: **4,096 pairs × 8 values, zero mismatches**; identical object admitted on original canonical stock image |
 
 - Memory rule: [compiler](../../tools/componentizer/idioms/memory_loops.cpp),
   [host controls](../../tools/componentizer/idioms/test_memory_loops.py).
@@ -158,3 +159,11 @@
   test uses fixed affinity and does not execute scheduling or prove kernel boot.
   The successor to matching round `060838` rebuilds its same NET=n variant
   before measuring the new descriptors; active image pins stay unchanged.
+
+- Current-offset raw: results/u-cpu-offset-20261008.tar.gz; 84 LLVM/MC controls
+  and 59 existing CPU-selection controls. RCU/context tracking, scheduler
+  balancing and SMP call paths are among the 20 functions. Only bounded scalar
+  template views share the existing GS/explicit storage; pointer slots, escaped
+  addresses and unknown offset producers stay unresolved. CPU pinning remains
+  required; the differential uses fixed affinity and does not run those core
+  bodies. The next matching WK round consumes this rule with the queued rules.

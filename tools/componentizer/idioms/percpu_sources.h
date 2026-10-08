@@ -2,6 +2,7 @@
 #pragma once
 #include "../plan/asm_lifter.h"
 #include "percpu_arguments.h"
+#include "percpu_current_offset.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/MC/MCParser/AsmLexer.h"
 
@@ -122,7 +123,7 @@ inline bool onlyGsMemory(CallBase &call, Value &global, StringMap<bool> &cache, 
   cache[cacheKey] = result; return result;
 }
 
-struct CpuSelection { IntToPtrInst *pointer; Value *cpu; int64_t offset; };
+struct CpuSelection { IntToPtrInst *pointer; Value *cpu; int64_t offset; bool current = false; };
 
 // The kernel's static per-CPU convention: ptrtoint(template + field) plus
 // __per_cpu_offset[cpu]. Only dereferenced instance views are supported;
@@ -212,11 +213,13 @@ inline bool discoverCpuSelections(GlobalVariable &global,
       auto *add = dyn_cast<BinaryOperator>(use);
       if (!add || add->getOpcode() != Instruction::Add) return false;
       auto *cpu = explicitCpuIndex(add->getOperand(add->getOperand(0) == integer ? 1 : 0), *global.getParent());
-      if (!cpu) return false;
+      auto *current = cpu ? nullptr : currentCpuOffset(
+          add->getOperand(add->getOperand(0) == integer ? 1 : 0), *global.getParent(), cache);
+      if (!cpu && !current) return false;
       for (auto *conversion : add->users()) {
         auto *pointer = dyn_cast<IntToPtrInst>(conversion);
         if (!pointer || pointer->getAddressSpace() || !closedInstanceView(*pointer, layout.getTypeAllocSize(global.getValueType()) - uint64_t(offset), cache)) return false;
-        selections.push_back({pointer, cpu, offset});
+        selections.push_back({pointer, cpu ? cpu : current, offset, bool(current)});
       }
     }
   }
@@ -311,6 +314,7 @@ inline void analyzeCpuStorage(Module &module) {
       if (auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand())) scan(assembly->getAsmString());
   unsigned eligible = 0, unresolved = 0, selected = 0;
   StringMap<bool> cache;
+  DenseMap<CallInst *, Value *> currentCpus;
   SmallVector<GlobalVariable *, 32> globals;
   for (auto &global : module.globals())
     if (global.getSection().starts_with(".data..percpu")) globals.push_back(&global);
@@ -331,20 +335,47 @@ inline void analyzeCpuStorage(Module &module) {
     if (valid) {
       global.setMetadata("ebpfos.percpu.gs-only", MDNode::get(module.getContext(), {}));
       for (auto selection : selections) {
+        Value *cpu = selection.cpu;
+        if (selection.current) {
+          auto *read = cast<CallInst>(cpu);
+          auto &selectedCpu = currentCpus[read];
+          if (!selectedCpu) {
+            // Select at the source offset read, not at its later dereference.
+            // The entry must keep its CPU pinned across this selection, as
+            // for every other GS access. The stock helper supplies the range.
+            IRBuilder<> atRead(read); atRead.SetCurrentDebugLocation(read->getDebugLoc());
+            selectedCpu = atRead.CreateCall(FunctionType::get(atRead.getInt32Ty(), false),
+                ConstantExpr::getIntToPtr(atRead.getInt64(8), atRead.getPtrTy()), {}, "cpu.offset.instance");
+          }
+          cpu = selectedCpu;
+        }
         IRBuilder<> builder(selection.pointer);
-        auto *address = cpuInstanceAddress(builder, global, selection.offset, selection.cpu);
+        auto *address = cpuInstanceAddress(builder, global, selection.offset, cpu);
         if (!address) report_fatal_error("proved CPU selection could not be lowered");
         selection.pointer->replaceAllUsesWith(address);
         auto *sum = dyn_cast<Instruction>(selection.pointer->getOperand(0));
         selection.pointer->eraseFromParent();
-        if (sum && sum->use_empty()) RecursivelyDeleteTriviallyDeadInstructions(sum);
+        if (sum && sum->use_empty()) {
+          // Keep a shared offset read alive until all source objects have
+          // been visited, including a nonvolatile read that ordinary DCE
+          // would otherwise erase while currentCpus still names it.
+          if (selection.current) sum->eraseFromParent();
+          else RecursivelyDeleteTriviallyDeadInstructions(sum);
+        }
         ++selected;
       }
       ++eligible;
     } else ++unresolved;
   }
+  unsigned current = 0;
+  for (auto &[read, cpu] : currentCpus) {
+    ++current;
+    // Volatile asm is removed only when every result use has been translated.
+    // Remaining integer observations/unknown objects retain the source read.
+    if (read->use_empty()) read->eraseFromParent();
+  }
   unsigned arguments = lowerCpuArguments(module, literalFunctions);
   errs() << "U_PERCPU_ARGUMENTS changed=" << arguments << '\n';
-  errs() << "U_PERCPU_STORAGE gs_only=" << eligible << " unresolved=" << unresolved << " explicit=" << selected << '\n';
+  errs() << "U_PERCPU_STORAGE gs_only=" << eligible << " unresolved=" << unresolved << " explicit=" << selected << " current_offsets=" << current << '\n';
 }
 }
