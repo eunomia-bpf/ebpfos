@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Describe generated ABI parameters so LLVM emits valid defined-function BTF.
 #include "debug_linkage.h"
+#include "component_link/value_debug.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallBitVector.h"
 #include "llvm/IR/DIBuilder.h"
@@ -20,6 +21,7 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
     DIBuilder debug(module, true);
     bool changed = false;
     for (Function &function : module) {
+      changed |= component_link::normalizeIntegerWrapperABI(function);
       DISubprogram *scope = function.getSubprogram();
       if (function.isDeclaration() || !scope || !scope->getType()) continue;
       // Internalization changes the callable interface. BTF must describe

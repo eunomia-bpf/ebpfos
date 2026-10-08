@@ -79,10 +79,17 @@ inline bool sameSourceType(llvm::DIType *left, llvm::DIType *right,
 
 inline bool sameUnitSourceTypes(const llvm::Function &left, const llvm::Function &right) {
   auto *a = left.getSubprogram(), *b = right.getSubprogram();
+  auto sourcePrototype = [](const llvm::Function &function) {
+    auto *original = function.getMetadata("ebpfos.source.value-abi");
+    return original && original->getNumOperands() == 1 ?
+        llvm::dyn_cast_or_null<llvm::DISubroutineType>(original->getOperand(0)) : nullptr;
+  };
+  auto *originalA = sourcePrototype(left), *originalB = sourcePrototype(right);
   // Imports without source type records still face actual BTF/stock checks;
   // do not invent a pointee description from their opaque LLVM pointer.
-  if (!a || !b || !a->getType() || !b->getType()) return true;
+  if (!a || !b || !a->getType() || !b->getType()) return !originalA && !originalB;
   std::set<std::pair<llvm::DIType *, llvm::DIType *>> seen;
-  return sameSourceType(a->getType(), b->getType(), seen);
+  return sameSourceType(originalA ? originalA : a->getType(),
+                        originalB ? originalB : b->getType(), seen);
 }
 } // namespace component_link

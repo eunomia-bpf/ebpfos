@@ -252,6 +252,8 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
       auto *next = Function::Create(packedType(old->getFunctionType()), old->getLinkage(),
           old->getAddressSpace(), "", &module);
       next->copyAttributesFrom(old);
+      if (auto *source = old->getMetadata("ebpfos.source.value-abi"))
+        next->setMetadata("ebpfos.source.value-abi", source);
       next->setAttributes(packedAttributes(module.getContext(), old->getAttributes(), original));
       next->addFnAttr(Attribute::get(module.getContext(), "ebpfos.scalar-tail",
           tailABI(old->getFunctionType(), old->getAttributes())));

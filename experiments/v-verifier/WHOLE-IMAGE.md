@@ -12,15 +12,26 @@
 | Project private prototypes after LLVM argument promotion/deletion before lowering wide signatures; retain fixed allocas in the new entry block | Pending next WK full comparison; whole-image LLVM verification passed (15 prototypes projected, not an admission count) | Generic promoted/deleted-argument control: 4,096 paired KVM cases, zero differences, 3,460 results; independently accepted global |
 | Lower native SysV integer/pointer varargs to caller-owned GP/overflow storage; keep copied list offsets as separate scalar fields | Pending WK's next full run; whole-image LLVM verification passed (20 functions, 371 calls, 25 late list copies; not admission counts) | Generic native-ABI control: 4,096 paired KVM cases, zero differences, 3,968 results; independently accepted global. Covers signed integers, pointer dereference/equality, GP-to-overflow transition, observed GP offset, repeated start and copy |
 | Pack valid direct-only targets independently of unrelated unrecoverable prototypes with the same LLVM shape; keep indirect groups consistent | Pending WK's next full run; whole-image LLVM verification packs 571 functions versus 568, not admission counts | C-derived ABI collision control: 4,096 paired KVM cases, zero differences, 4,086 results; independently accepted global. The old compiler leaves the unchanged C body unable to codegen when the unrelated declaration is present |
+| Describe one-field integer records with their actual integer register BTF; retain original record layout for linking | Pending WK's next full run; whole-image LLVM verification corrected 128 descriptions in 101 functions, not admission counts | Original `pgprot2cachemode`: 4,096 paired KVM cases, zero differences, three results; independently accepted global |
 
-WK's corrected `20261008T014152Z` table records 1,445/20,965 independently
-admitted bodies and 1,377 closure-complete functions: +390 and +389.
-It includes compiler changes, root-order measurement repair and saved-log
-attribution corrections; no isolated per-rule delta is available. Of the
-previous run's prototype failures, 361 now have independent admission.
-The largest remaining type cluster is unsupported argument ABI (708),
-including core printk/trace callers. Whole-image admission comes only from
-WK, with stock verifier semantics and limits unchanged.
+WK's completed `20261008T030431Z` table records 12,957/20,965 compiled,
+1,444 independently admitted bodies and 1,394 closure-complete functions:
++55 compiled, -1 admitted and +17 closure-complete from the previous full run.
+It mixes compiler rules with a BTF function-name measurement repair; no
+isolated per-rule delta is available. Its compiler snapshot is `8a0f3cb8`,
+before the private-prototype, varargs, prototype-isolation and integer-wrapper
+rules above. The largest remaining type cluster is invalid access through
+nullable memory (737), followed by unsupported argument ABI (727).
+Whole-image admission comes only from WK, with stock rules and limits unchanged.
+
+Integer-wrapper raw: `results/v-scalar-value-abi-20261008.tar.gz`
+(`host/`, `whole-image.log`, `differential-with-data/`, `differential/`,
+`wk-observation.json`, `program.o`, `final-object.sha256`, `rule-checks.json`,
+`build-*.log`, `extract*.log`). Host controls preserve instructions and reject
+incompatible source records after register coercion. The original Linux body
+and its actual table ran in separate native/BPF four-vCPU KVM boots.
+The first extraction omitted the table definition and failed to link; the
+completed test includes it. No whole-image load loop was run by this lane.
 
 Prototype isolation raw: `results/v-abi-isolation-20261008.tar.gz`
 (`host/`, `existing/`, `collision-differential/`, `whole-image-*.log`,

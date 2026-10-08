@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--bpf-unit', type=Path)
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--packet-plugin', type=Path)
+    parser.add_argument('--abi-plugin', type=Path)
     parser.add_argument('--varargs-plugin', type=Path,
                         help='compile a C control with its native ABI, then lower SysV varargs')
     parser.add_argument('--promote-private-arguments', action='store_true',
@@ -36,7 +37,7 @@ def main():
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin'):
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
@@ -115,6 +116,10 @@ def main():
             '-passes=' + type_pass + ',verify', current, '-o', a.build / 'argument-types.bc'],
             env={**os.environ, 'EBPFOS_TYPE_BTF': str(a.canonical / 'vmlinux.btf')})
         current = a.build / 'argument-types.bc'
+    if a.abi_plugin:
+        command('bpf-register-abi', ['opt-18', '-mtriple=bpf', '-load-pass-plugin', a.abi_plugin,
+            '-passes=ebpfos-abi-debug,verify', current, '-o', a.build / 'register-abi.bc'])
+        current = a.build / 'register-abi.bc'
     if a.packet_plugin:
         command('bpf-scalar-packets', ['opt-18', '-load-pass-plugin', a.packet_plugin,
             '-passes=ebpfos-scalar-arg-packets,verify', current, '-o', a.build / 'packets.bc'])
