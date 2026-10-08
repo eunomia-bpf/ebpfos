@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Describe private LTO argument promotion/removal before whole-image extraction exports each body; retain source-sized scalar types and existing pointer identities | Pending next WK full run; core `__perf_tp_event_target_task` now emits BPF with four pointer registers and two scalar slots. Preparation leaves its executable instructions and physical source signature unchanged | Existing promoted-argument control: 4,096 paired native/eBPF KVM cases, zero differences; promoted global independently accepted. Unprepared control reproduces the stack-argument codegen failure |
 | Describe source enclosing-record suffixes as required writable bytes; retain scalar accesses and check nested reads through word readers. Size WK test inputs from the compiled contract | Pending next WK full run; core `min_vruntime_cb_rotate` gains two 240-byte suffixes, preserves all ten store operations and its source signature. WK `191144` still rejects its old 24-byte member view | Existing enclosing-record control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 each writing/inactive and NULL/live child paths. Global independently accepted; previous compiler reproduces nullable-memory rejection |
 | Infer generic memory contracts from source arguments and access graphs when LLVM symbols differ from debug names; keep native BTF matching on the actual symbol | Pending next WK full run; core `btf_id_cmp_func.10397` gains two read-only untrusted arguments with identical executable bytes and source signature. WK `151701` stops at its unknown pointee size | Existing read-only control with a renamed LLVM symbol: 4,096 paired native/eBPF KVM cases, zero differences across six words; 2,048 each NULL/live paths, all eight byte-window offsets. Global independently accepted; previous compiler reproduces the unknown-size rejection |
 | Describe union intervals that are mutable scalar storage in every alternative; preserve all accesses and ordering | Pending next WK full run; core `noop_dirty_folio` gains its writable record contract with identical executable bytes and source signature. WK `151701` rejects its nullable access at instruction 7 | Existing union/atomic control: 4,096 paired native/eBPF KVM cases, zero differences across six words; 1,920 atomic sets, 2,176 already-dirty paths, guard and pointer words unchanged. Global independently accepted; previous compiler reproduces nullable-memory rejection |
@@ -453,6 +454,13 @@ codegen pass. Original execution remains untested. Host controls retain source
 pointee widths and exclude optional/NULL-sensitive writers; a literal NULL
 incoming call is rejected statically. The differential is a compiler control,
 not Linux-source execution coverage. WK remains the whole-image load owner.
+
+Private-preparation raw: `results/v-packet-bools-20261008.tar.gz`
+(`host-final/`, `differential-final/`, `baseline/`, `core/`, `snapshots/`,
+`program.o`, build/whole-image logs, patch, observation and notes JSON).
+Whole-image preparation projects 396 debug signatures and passes LLVM verification;
+this is not admission. Public mismatches and unidentified pointers remain excluded.
+Core execution/admission is unmeasured; initial diagnostics are retained.
 
 Earlier raw: `results/v-whole-fences-20261007.tar.gz`,
 `results/v-wk-type-diagnosis-20261007.tar.gz`,

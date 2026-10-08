@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Private IPA signatures and fixed stack storage; WK owns admission counts."""
 import argparse
+import csv
 import json
 from pathlib import Path
 import re
@@ -13,6 +14,8 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--units', type=Path,
+                        help='whole-image preparer/extractor for private debug projection controls')
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -35,6 +38,42 @@ def main():
         '-o', a.out / 'ipa.bc'])
     before = run('ipa-ir', ['llvm-dis-18', a.out / 'ipa.bc', '-o', '-'])
     assert 'define internal fastcc i64 @promoted(i16 %.0.val' in before
+    if a.units:
+        # Extraction exports the root and clears its private debug flag. The
+        # whole-image preparation must describe IPA's actual value arguments
+        # before that information disappears; the public-source exclusions
+        # below must still hold.
+        prepared = a.out / 'prepared'
+        run('prepare', [a.units.resolve(), '--input', a.out / 'ipa.bc',
+                        '--out', prepared, '--prepare'])
+        run('prepared-ir', ['llvm-dis-18', prepared / 'linked.bc', '-o', '-'])
+        assert 'PRIVATE_PARAMETER_PROJECTIONS functions=2' in (a.out / 'prepare.log').read_text()
+        for name, source in [('unprepared', a.out / 'ipa.bc'),
+                             ('prepared', prepared / 'linked.bc')]:
+            units = a.out / (name + '-units')
+            run(name + '-extract', [a.units.resolve(), '--input', source, '--out', units])
+            rows = list(csv.DictReader((units / 'functions-0.tsv').open(), delimiter='\t'))
+            index = next(row['id'] for row in rows if row['function'] == 'promoted')
+            fixed = a.out / (name + '-root.bc')
+            run(name + '-root', [*lower, units / (index + '.bc'), '-o', fixed])
+            text = run(name + '-root-ir', ['llvm-dis-18', fixed, '-o', '-'])
+            assert 'DISPFlagLocalToUnit' not in text
+            assert ('%scalar_tail' in text) == (name == 'prepared')
+            if name == 'prepared':
+                run(name + '-root-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3',
+                    '-filetype=obj', fixed, '-o', a.out / (name + '-root.o')])
+        # Preparation also retains its existing driver writer description.
+        # Compare real native executable sections, rather than metadata bytes.
+        for name, source in [('ipa', a.out / 'ipa.bc'), ('prepared', prepared / 'linked.bc')]:
+            run(name + '-no-debug', ['opt-18', '-strip-debug', '-passes=verify', source,
+                '-o', a.out / (name + '-no-debug.bc')])
+            run(name + '-native-object', ['llc-18', '-mtriple=x86_64-unknown-linux-gnu',
+                '-filetype=obj', a.out / (name + '-no-debug.bc'),
+                '-o', a.out / (name + '-native.o')])
+            run(name + '-native-code', ['llvm-objcopy-18', '--only-section=.text',
+                '--only-section=syscall', '--output-target=binary',
+                a.out / (name + '-native.o'), a.out / (name + '-native-code.bin')])
+        assert (a.out / 'ipa-native-code.bin').read_bytes() == (a.out / 'prepared-native-code.bin').read_bytes()
     run('lower', [*lower, a.out / 'ipa.bc', '-o', a.out / 'fixed.bc'])
     after = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     assert '__ebpfos_bits16' in after
@@ -190,6 +229,7 @@ declare !dbg !SCOPE i64 @unused_contract(i64, i32, i64, i32, i8, i16, i64)
         'shared_source_signature_preserved': True,
         'unrelated_declaration_does_not_block_direct_target': True,
         'escaped_and_indirect_collision_group_unchanged': True,
+        'whole_image_projection_before_root_export': bool(a.units),
         'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

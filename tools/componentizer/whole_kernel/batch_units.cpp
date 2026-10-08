@@ -2,6 +2,7 @@
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
 #include "../component_link/callsite_contracts.h"
+#include "../component_link/parameter_debug.h"
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
 #include "../idioms/writable_scalar_arguments.h"
@@ -80,6 +81,17 @@ int main(int argc, char **argv) {
       cu->replaceGlobalVariables(nullptr); cu->replaceImportedEntities(nullptr);
       cu->replaceMacros(nullptr);
     }
+  // LTO can promote or remove private inputs. Describe that actual value ABI
+  // while private linkage and complete parameter identities still exist:
+  // per-function extraction exports roots and removes the private debug flag.
+  // This changes debug descriptions only, not executable values or contracts.
+  if (Prepare) {
+    unsigned projections = 0;
+    for (Function &function : *source)
+      if (!function.isIntrinsic())
+        projections += component_link::normalizePrivateParameters(function);
+    errs() << "PRIVATE_PARAMETER_PROJECTIONS functions=" << projections << '\n';
+  }
   // Aliases are escaping interfaces for this analysis; retain that evidence
   // until after contracts have been inferred on the original private symbols.
   if (Prepare)
