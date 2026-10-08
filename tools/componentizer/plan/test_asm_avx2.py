@@ -27,10 +27,14 @@ class AVX2(unittest.TestCase):
         self.assertEqual(self.vector('vpshufb %ymm1,%ymm0,%ymm2',left,right),[expected]*2)
 
     def test_dynamic_shuffle_codegen_stays_within_the_bpf_stack_limit(self):
-        work,_=self.lift('vmovdqu (%rdi),%ymm0\nvmovdqu (%rsi),%ymm1\nvpshufb %ymm1,%ymm0,%ymm2\nvmovdqu %ymm2,(%rdx)',
+        # Kernel transforms contain many static shuffle sites. Their scratch
+        # must be reused even when each result feeds the next instruction.
+        work,_=self.lift('vmovdqu (%rdi),%ymm0\nvmovdqu (%rsi),%ymm1\n'+
+                         'vpshufb %ymm1,%ymm0,%ymm0\n'*12+'vmovdqu %ymm0,(%rdx)',
                          'void (ptr, ptr, ptr)',prologue='',tail='vzeroupper\nretq\n')
         subprocess.run(['opt-18','-passes=default<O2>',work/'lifted.bc','-o',work/'optimized.bc'],check=True,capture_output=True)
-        subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',work/'optimized.bc','-o',work/'bpf.o'],check=True,capture_output=True)
+        emitted=subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',work/'optimized.bc','-o',work/'bpf.o'],capture_output=True)
+        self.assertEqual(emitted.returncode,0,emitted.stderr.decode())
 
     def test_counted_frame_fill_with_nested_shuffle_loop(self):
         body='vmovdqu (%rdi),%ymm0\nvmovdqu (%rdi),%ymm1\nmovq $0,%rcx\n.Lfill:\n'

@@ -113,6 +113,21 @@ avx2_shuffle:
  vmovdqu (%rsi),%ymm1
  vpshufb %ymm1,%ymm0,%ymm2
  vmovdqu %ymm2,(%rdx)
+ /* Consecutive shuffles share private scratch while retaining their
+  * earlier results. Exercise destination/mask and destination/data aliases. */
+ vpshufb %ymm2,%ymm0,%ymm2
+ vmovdqu %ymm2,448(%rdx)
+ vpshufb %ymm1,%ymm2,%ymm2
+ vpshufb %ymm1,%ymm2,%ymm2
+ vpshufb %ymm1,%ymm2,%ymm2
+ vpshufb %ymm1,%ymm2,%ymm2
+ vpshufb %ymm1,%ymm2,%ymm2
+ vpshufb %ymm1,%ymm2,%ymm2
+ vpshufb %ymm1,%ymm2,%ymm2
+ vpshufb %ymm1,%ymm2,%ymm2
+ vpshufb %ymm1,%ymm2,%ymm2
+ vpshufb %ymm1,%ymm2,%ymm2
+ vmovdqu %ymm2,480(%rdx)
  vzeroupper
  retq
 .size avx2_shuffle,.-avx2_shuffle

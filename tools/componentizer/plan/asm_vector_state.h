@@ -17,6 +17,7 @@ class VectorState {
   ObjectDecoder &decoder;
   std::array<std::array<AllocaInst *,16>,32> slots{};
   AllocaInst *sha256Packet=nullptr;
+  AllocaInst *shuffleData=nullptr,*shuffleMask=nullptr,*shuffleOutput=nullptr;
   struct AlignmentRequest { WeakTrackingVH access,address; Align required; };
   SmallVector<AlignmentRequest> alignmentRequests;
   struct Register {unsigned index,lanes;};
@@ -477,12 +478,18 @@ public:
       // Each byte still selects only within its own 128-bit lane.
       if (arithmeticLanes==8) {
         unsigned bytes=arithmeticLanes*4;
-        IRBuilder<> entry(&function.getEntryBlock(),function.getEntryBlock().begin());
-        auto *array=ArrayType::get(builder.getInt8Ty(),bytes);
-        auto *data=entry.CreateAlloca(array,nullptr,"pshufb.data");
-        auto *mask=entry.CreateAlloca(array,nullptr,"pshufb.mask");
-        auto *output=entry.CreateAlloca(array,nullptr,"pshufb.output");
-        data->setAlignment(Align(4));mask->setAlignment(Align(4));output->setAlignment(Align(4));
+        // Decoded instructions run in order. Each shuffle consumes all
+        // inputs and reads its entire result before another instruction
+        // reuses this private storage; no pointer to it escapes.
+        if (!shuffleData) {
+          IRBuilder<> entry(&function.getEntryBlock(),function.getEntryBlock().begin());
+          auto *array=ArrayType::get(builder.getInt8Ty(),bytes);
+          shuffleData=entry.CreateAlloca(array,nullptr,"pshufb.data");
+          shuffleMask=entry.CreateAlloca(array,nullptr,"pshufb.mask");
+          shuffleOutput=entry.CreateAlloca(array,nullptr,"pshufb.output");
+          shuffleData->setAlignment(Align(4));shuffleMask->setAlignment(Align(4));shuffleOutput->setAlignment(Align(4));
+        }
+        auto *data=shuffleData,*mask=shuffleMask,*output=shuffleOutput;
         for (unsigned i=0;i<arithmeticLanes;++i) {
           builder.CreateAlignedStore(left[i],builder.CreateGEP(builder.getInt8Ty(),data,builder.getInt64(i*4)),Align(4));
           builder.CreateAlignedStore(right[i],builder.CreateGEP(builder.getInt8Ty(),mask,builder.getInt64(i*4)),Align(4));

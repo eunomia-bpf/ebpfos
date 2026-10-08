@@ -6,8 +6,8 @@
 struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[64];};
 struct answer closure_answer SEC(".bss.answer");
-static unsigned char source_a[64],source_b[64],expected[448];
-static unsigned long output[64];
+static unsigned char source_a[64],source_b[64],expected[512],next_shuffle[32];
+static unsigned long output[68];
 extern void avx2_shuffle(const void *,const void *,void *);
 extern void avx2_state(const void *,const void *,void *,unsigned long,unsigned long);
 static unsigned long word(const unsigned char *p,unsigned bytes) {
@@ -23,6 +23,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
   source_a[i]=(unsigned char)((seed*13+i*29)^(i*7));
   source_b[i]=(unsigned char)((seed*23+i*17)^(seed>>2));output[i]=0xa5a5a5a5a5a5a5a5UL;
  }
+ for(unsigned i=64;i<68;++i)output[i]=0xa5a5a5a5a5a5a5a5UL;
  const unsigned char *a=source_a+offset,*b=source_b+offset;
  for(unsigned i=0;i<32;++i) {
   expected[i]=b[i]&128?0:a[(i/16)*16+(b[i]&15)];
@@ -32,6 +33,15 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
   expected[96+i]=a[shuffle];
   expected[320+i]=a[i]|b[i];expected[352+i]=a[i]^b[i];
   expected[384+i]=i<16?a[(((0xb1>>((i/4)*2))&3)*4)+i%4]:0;
+ }
+ for(unsigned i=0;i<32;++i) {
+  unsigned mask=expected[i];
+  expected[448+i]=mask&128?0:a[(i/16)*16+(mask&15)];
+ }
+ for(unsigned round=0;round<10;++round) {
+  for(unsigned i=0;i<32;++i)
+   next_shuffle[i]=b[i]&128?0:expected[(round?480:448)+(i/16)*16+(b[i]&15)];
+  for(unsigned i=0;i<32;++i)expected[480+i]=next_shuffle[i];
  }
  for(unsigned i=0;i<8;++i) {
   unsigned x=(unsigned)word(a+i*4,4),y=(unsigned)word(b+i*4,4);
@@ -49,10 +59,10 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  avx2_state(a,b,output,value,mode);
  avx2_shuffle(a,b,output);
  closure_answer.result=0;closure_answer.untouched=0;
- for(unsigned i=0;i<56;++i)closure_answer.result|=output[i]!=word(expected+i*8,8);
+ for(unsigned i=0;i<64;++i)closure_answer.result|=output[i]!=word(expected+i*8,8);
+ for(unsigned i=64;i<68;++i)closure_answer.untouched|=output[i]!=0xa5a5a5a5a5a5a5a5UL;
  for(unsigned i=0;i<64;++i) {
   closure_answer.values[i]=output[i];
-  if(i>=56)closure_answer.untouched|=output[i]!=0xa5a5a5a5a5a5a5a5UL;
   closure_answer.untouched|=source_a[i]!=(unsigned char)((seed*13+i*29)^(i*7));
   closure_answer.untouched|=source_b[i]!=(unsigned char)((seed*23+i*17)^(seed>>2));
  }
