@@ -13,6 +13,7 @@
 | Lower native SysV integer/pointer varargs to caller-owned GP/overflow storage; keep copied list offsets as separate scalar fields | Pending WK's next full run; whole-image LLVM verification passed (20 functions, 371 calls, 25 late list copies; not admission counts) | Generic native-ABI control: 4,096 paired KVM cases, zero differences, 3,968 results; independently accepted global. Covers signed integers, pointer dereference/equality, GP-to-overflow transition, observed GP offset, repeated start and copy |
 | Pack valid direct-only targets independently of unrelated unrecoverable prototypes with the same LLVM shape; keep indirect groups consistent | Pending WK's next full run; whole-image LLVM verification packs 571 functions versus 568, not admission counts | C-derived ABI collision control: 4,096 paired KVM cases, zero differences, 4,086 results; independently accepted global. The old compiler leaves the unchanged C body unable to codegen when the unrelated declaration is present |
 | Describe one-field integer records with their actual integer register BTF; retain original record layout for linking | Pending WK's next full run; whole-image LLVM verification corrected 128 descriptions in 101 functions, not admission counts | Original `pgprot2cachemode`: 4,096 paired KVM cases, zero differences, three results; independently accepted global |
+| Resolve native types and stock argument contracts by executable symbol after debug-name changes; retain layout checks | Pending WK's next full run; full-image LLVM recovery retains 6,080 parameter contracts, not admissions | Original `__bpf_prog_ret1` with a renamed debug scope: 4,096 paired KVM cases, zero differences; independently accepted global |
 
 WK's completed `20261008T030431Z` table records 12,957/20,965 compiled,
 1,444 independently admitted bodies and 1,394 closure-complete functions:
@@ -23,6 +24,14 @@ before the private-prototype, varargs, prototype-isolation and integer-wrapper
 rules above. The largest remaining type cluster is invalid access through
 nullable memory (737), followed by unsupported argument ABI (727).
 Whole-image admission comes only from WK, with stock rules and limits unchanged.
+
+Debug-name rule raw: `results/v-debug-name-contracts-20261008.tar.gz`
+(`host/`, `existing/`, `differential/`, `whole-image-*.log`,
+`wk-observation.json`, `wk-printk-*`, `rule-checks.json`, `program.o`,
+`final-object.sha256`, `*.cpp`, `build-*.log`, `core-parameters.log`,
+`cluster-contracts.log`, `printk-*.log`). WK's linked printk bodies lost
+contracts after debug renaming; executable symbols identify the prototypes.
+Duplicate native record names remain excluded under the stock matching rule.
 
 Integer-wrapper raw: `results/v-scalar-value-abi-20261008.tar.gz`
 (`host/`, `whole-image.log`, `differential-with-data/`, `differential/`,

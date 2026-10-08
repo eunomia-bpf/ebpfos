@@ -206,10 +206,12 @@ public:
 
 static const btf_type *prototype(ImageTypes &types, Function &function) {
   auto *scope=function.getSubprogram();
-  // Imports resolve by their actual ELF symbol, including compiler-generated
-  // adapters whose debug scope can still name the original source function.
-  StringRef name=scope && !function.isDeclaration() ? scope->getName() : function.getName();
-  auto ids=types.image.find(BTF_KIND_FUNC,name);
+  // The executable symbol identifies an existing image FUNC even when a
+  // producer has renamed its debug scope. Source names remain useful for
+  // specialized clones whose executable symbol has no image FUNC at all.
+  auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
+  if (ids.empty() && scope && !function.isDeclaration())
+    ids=types.image.find(BTF_KIND_FUNC,scope->getName());
   if (ids.size()!=1) return nullptr;
   auto *result=types.image.type(types.image.type(ids[0])->type);
   return result && btf_is_func_proto(result) ? result : nullptr;
@@ -932,12 +934,15 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
       // Exact source signatures describe ordinary compiled BPF calls.
       // The annotation below grants neither trust nor ownership; stock call
       // checking must still establish the caller's pointer type and lifetime.
-      if (scope->getName()!=name)continue;
       auto ids=types.image.find(BTF_KIND_FUNC,name);
       if (ids.size()==1 && types.functionSignatureTags.count(ids.front()))continue;
       auto *proto=ids.size()==1 ?
           types.image.type(types.image.type(ids.front())->type) : nullptr;
       if (proto && (!btf_is_func_proto(proto) || !matches(types,function,proto)))proto=nullptr;
+      // A different debug spelling is not a different callable interface.
+      // Accept it only with the actual symbol's matching native prototype;
+      // each record parameter still needs the source layout checks below.
+      if (scope->getName()!=name && !proto)continue;
       auto signature=scope->getType()->getTypeArray();
       if (signature.size()!=function.arg_size()+1)continue;
       SmallVector<Metadata *,8> retained;

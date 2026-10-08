@@ -33,6 +33,7 @@ def main():
                         help='run full matching-image BTF recovery with --type-plugin')
     parser.add_argument('--table-plugin', type=Path)
     parser.add_argument('--entry', required=True)
+    parser.add_argument('--verifier-entry', help='emitted BTF name when source debug names were renamed')
     parser.add_argument('--cases', type=int, default=4096)
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
@@ -150,7 +151,8 @@ def main():
 /bin/busybox mount -t proc proc /proc
 /bin/busybox uname -a
 echo V_CPUS=$(/bin/busybox nproc)
-''' + shlex.join(['/run', str(a.cases), str(a.first_min), str(a.first_max), a.entry]) + '\n' + '''status=$?
+''' + shlex.join(['/run', str(a.cases), str(a.first_min), str(a.first_max),
+                 (a.verifier_entry or a.entry) if mode == 'bpf' else a.entry]) + '\n' + '''status=$?
 if [ -f /verifier.log ]; then
   echo VERIFIER_GZIP_BASE64_BEGIN
   /bin/busybox gzip -c /verifier.log | /bin/busybox base64
@@ -206,6 +208,7 @@ while true; do /bin/busybox sleep 60; done
     native, bpf = guest('native'), guest('bpf')
     differences = sum(left != right for left, right in zip(native, bpf))
     result = {'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
+        'verifier_entry': a.verifier_entry or a.entry,
         'distinct_results': sorted({line.split()[-1] for line in native}),
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,
         'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),

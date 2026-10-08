@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Debug names must not erase actual-symbol pointer contracts."""
+import argparse
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+from test_abi_frame_types import btf_types
+from test_elf_types import sections
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument('--plugin', type=Path, required=True)
+    parser.add_argument('--baseline-plugin', type=Path)
+    parser.add_argument('--out', type=Path, required=True)
+    a = parser.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    commands = []
+
+    def run(label, argv, env=None):
+        argv = list(map(str, argv))
+        r = subprocess.run(argv, capture_output=True, text=True, env=env)
+        (a.out / (label + '.log')).write_text(r.stdout + r.stderr)
+        commands.append({'argv': argv, 'returncode': r.returncode})
+        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
+        r.check_returncode()
+        return r.stdout
+
+    native = a.out / 'native.c'
+    native.write_text('struct record { unsigned long value; }; unsigned long read_record(const struct record *p) { return p->value; }\n')
+    run('native', ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', native, '-o', a.out / 'native.o'])
+    env = {**os.environ, 'EBPFOS_TYPE_BTF': str((a.out / 'native.o').resolve())}
+    reports = []
+    for label, text, renamed, expected in [
+        ('plain', native.read_text(), False, 1),
+        ('renamed', native.read_text(), True, 1),
+        ('wrong-field', native.read_text().replace('value', 'other'), True, 0),
+        ('forward', 'struct record; unsigned long read_record(const struct record *p) { return p != 0; }\n', True, 1),
+        ('no-native-symbol', native.read_text().replace('read_record', 'unrelated'), True, 0),
+    ]:
+        source = a.out / (label + '.c')
+        source.write_text(text)
+        run(label + '-source', ['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-S', source, '-o', a.out / (label + '.ll')])
+        ir = (a.out / (label + '.ll')).read_text()
+        if renamed:
+            # Test input only: retain the real LLVM symbol and type graph,
+            # as a debug-name producer does, while changing its display name.
+            name = 'unrelated' if label == 'no-native-symbol' else 'read_record'
+            ir = ir.replace('!DISubprogram(name: "' + name + '"', '!DISubprogram(name: "renamed_' + name + '"')
+            (a.out / (label + '.ll')).write_text(ir)
+        lower = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-btf-types,verify']
+        result = json.loads(run(label + '-lower', [*lower, a.out / (label + '.ll'), '-o', a.out / (label + '.bc')], env))
+        assert result['call_parameters'] == expected, (label, result)
+        repeat = json.loads(run(label + '-repeat', [*lower, a.out / (label + '.bc'), '-o', a.out / (label + '-twice.bc')], env))
+        assert repeat['call_parameters'] == 0, (label, repeat)
+        run(label + '-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', a.out / (label + '.bc'), '-o', a.out / (label + '.o')])
+        types = btf_types(a.out / (label + '.o'))
+        tags = [entry for entry in types.values() if entry['kind'] == 17 and entry['name'] == 'arg:untrusted']
+        assert len(tags) == expected and all(struct.unpack('<i', t['payload'])[0] == 0 for t in tags)
+        assert not any(t['name'] in ('arg:trusted', 'arg:nonnull') for t in types.values() if t['kind'] == 17)
+        run(label + '-before-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', a.out / (label + '.ll'), '-o', a.out / (label + '-before.o')])
+        before = sections((a.out / (label + '-before.o')).read_bytes())[1]
+        after = sections((a.out / (label + '.o')).read_bytes())[1]
+        assert all(data == after[name][1] for name, (header, data) in before.items() if header[2] & 4), label
+        if a.baseline_plugin and label in ('renamed', 'forward'):
+            previous = json.loads(run(label + '-baseline', ['opt-18', '-load-pass-plugin=' + str(a.baseline_plugin.resolve()),
+                '-passes=ebpfos-btf-types,verify', a.out / (label + '.ll'), '-disable-output'], env))
+            assert previous['call_parameters'] == 0, previous
+        reports.append({'case': label, 'call_parameters': result['call_parameters'], 'prototypes_recovered': result['prototypes']})
+    summary = {'cases': reports, 'executable_bytes_unchanged': True, 'no_trust_or_nonnull_added': True,
+        'wrong_layout_and_missing_symbol_excluded': True, 'forward_record_completed': True, 'idempotent_contracts': True,
+        'stock_admission_claim': False}
+    (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    print(json.dumps(summary))
+
+
+if __name__ == '__main__':
+    main()
