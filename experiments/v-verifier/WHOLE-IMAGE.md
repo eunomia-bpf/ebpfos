@@ -6,6 +6,7 @@
 | Give global BPF exports default ELF visibility so libbpf retains independent argument checking | Pending WK full-run comparison | Original core `siginfo_layout`: **4,096** paired cases in separate four-vCPU KVM boots, **zero differences**, eleven layout results |
 | Carry extra integer arguments in a caller-owned array after four register arguments; retain logical scalar types for linking | Pending WK full-run comparison | Generic seven-argument ABI control, mixed scalar widths: **4,096** paired cases in separate four-vCPU KVM boots, **zero differences**; named global independently accepted |
 | Give unobserved void/primitive pointer parameters a stock zero-extent, read-only argument contract; replace unobserved direct-call operands with NULL | Pending WK full-run comparison | Original `__bpf_prog_ret1`: **4,096** paired cases in separate four-vCPU KVM boots, **zero differences**; named global independently accepted; constant result |
+| Keep up to four pointer arguments in registers when lowering wide signatures; carry only integers in the caller-owned array | Pending WK full-run comparison | Previously verified nine-argument ABI control: **4,096** paired KVM cases, **zero differences**, 3,076 distinct results; named global independently accepted |
 
 Hidden exports became static in libbpf; the compiler preserves their global
 BPF argument contract. Native visibility and local helper linkage stay intact.
@@ -33,7 +34,10 @@ WK's `20261007T223250Z` compiler rows report 709 stack-argument failures,
 with the argument rule; its admission is left to WK. The rule supports
 integer tails and void/integer returns, checks the nullable ABI array, and
 preserves source scalar types and width/extension mismatch refusals.
-Pointer tails and unsupported call shapes retain their existing lowering.
+The register permutation lets `string_escape_mem` emit 302 instructions;
+admission is left to WK. Five-pointer signatures remain unsupported.
+Raw: `results/v-scalar-pointer-registers-20261008.tar.gz`
+(`host/summary.json`, `core/comparison.json`, `differential/comparison.json`).
 
 Raw: `results/v-whole-fences-20261007.tar.gz` and
 `results/v-wk-type-diagnosis-20261007.tar.gz` (visibility comparison:

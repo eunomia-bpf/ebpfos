@@ -49,12 +49,13 @@ def main():
     run('bpf-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', fixed,
         '-o', a.out / 'fixed.o'])
 
-    # Pointer tails, varargs and musttail cannot use this scalar ABI rule.
+    # Five pointers cannot fit alongside the scalar array. Varargs and
+    # musttail cannot use this scalar ABI rule either.
     arguments = ', '.join('i64 %a' + str(i) for i in range(7))
     values = arguments
     unsupported = a.out / 'unsupported.ll'
     unsupported.write_text('target triple = "bpf"\n' +
-        'define i64 @pointer_tail(i64 %a, i64 %b, i64 %c, i64 %d, i64 %e, ptr %p) { ret i64 %a }\n' +
+        'define i64 @five_pointers(i64 %a, ptr %b, ptr %c, ptr %d, ptr %e, ptr %p) { ret i64 %a }\n' +
         'declare i64 @varargs(i64, ...)\n' +
         'declare i64 @cast_target(i64, i64, i64, i64, i64, ptr)\n' +
         'define i64 @cast_caller(i64 %a) {\n' +
@@ -65,6 +66,24 @@ def main():
     run('unsupported-before', ['opt-18', '-passes=verify', unsupported, '-o', a.out / 'unsupported-before.bc'])
     run('unsupported-after', [*opt, unsupported, '-o', a.out / 'unsupported-after.bc'])
     assert (a.out / 'unsupported-before.bc').read_bytes() == (a.out / 'unsupported-after.bc').read_bytes()
+
+    pointer_source, pointer_fixed = a.out / 'pointers.bc', a.out / 'pointers-fixed.bc'
+    run('pointer-source', ['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
+        HERE / 'fixtures/scalar_arg_pointer_tail.c', '-o', pointer_source])
+    run('pointer-baseline', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', pointer_source,
+        '-o', a.out / 'pointers-baseline.o'], failure=True)
+    run('pointer-lower', [*opt, pointer_source, '-o', pointer_fixed])
+    text = run('pointer-ir', ['llvm-dis-18', pointer_fixed, '-o', '-'])
+    prototype = next(line for line in text.splitlines() if line.startswith('define') and '@nine(' in line)
+    assert prototype.startswith('define dso_local i64 @nine(ptr noundef readonly %0, ptr noundef readonly %1, i64')
+    for name, argument in [('p', 1), ('q', 2), ('x', 3), ('y', 4)]:
+        assert f'!DILocalVariable(name: "{name}", arg: {argument},' in text
+    assert 'r4,7,0,1,;' in text
+    assert 'store ptr' not in text and 'ptrtoint' not in text
+    run('pointer-repeat', [*opt, pointer_fixed, '-o', a.out / 'pointers-twice.bc'])
+    assert pointer_fixed.read_bytes() == (a.out / 'pointers-twice.bc').read_bytes()
+    run('pointer-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', pointer_fixed,
+        '-o', a.out / 'pointers.o'])
 
     # Native compilation and its seven-register/stack ABI are unchanged.
     native = a.out / 'native.bc'
@@ -120,6 +139,7 @@ define i64 @root(i64 %x) {
         else:
             assert r.returncode and 'component unit ABI mismatch: shared' in r.stderr
     summary = {'mixed_width_tail': True, 'nullable_packet_guard': True,
+        'late_pointers_retained_in_registers': True,
         'idempotent': True, 'unsupported_shapes_unchanged': True,
         'native_unchanged': True, 'declaration_debug_scope': True,
         'typed_linker_refuses_tail_width_and_extension_mismatches': True,

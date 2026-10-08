@@ -11,6 +11,27 @@
 #include "llvm/TargetParser/Triple.h"
 using namespace llvm;
 namespace {
+struct Shape {
+  SmallVector<unsigned, 4> registers;
+  SmallVector<unsigned, 8> tail;
+};
+Shape shape(FunctionType *type) {
+  Shape result;
+  // Keep the original register order when it already fits. Otherwise move
+  // every pointer into a register; no pointer is ever stored in the array.
+  bool latePointer = false;
+  for (unsigned i = 4; i < type->getNumParams(); ++i)
+    latePointer |= type->getParamType(i)->isPointerTy();
+  if (latePointer)
+    for (unsigned i = 0; i < type->getNumParams(); ++i)
+      if (type->getParamType(i)->isPointerTy()) result.registers.push_back(i);
+  for (unsigned i = 0; i < type->getNumParams(); ++i)
+    if (result.registers.size() < 4 && !is_contained(result.registers, i))
+      result.registers.push_back(i);
+  for (unsigned i = 0; i < type->getNumParams(); ++i)
+    if (!is_contained(result.registers, i)) result.tail.push_back(i);
+  return result;
+}
 bool eligible(FunctionType *type) {
   if (type->isVarArg() || type->getNumParams() <= 5) return false;
   auto word = [](Type *t) {
@@ -21,20 +42,29 @@ bool eligible(FunctionType *type) {
   if (!result->isVoidTy() && (!result->isIntegerTy() || result->getIntegerBitWidth() > 64)) return false;
   for (unsigned i = 0; i < type->getNumParams(); ++i) {
     auto *t = type->getParamType(i);
-    if (!word(t) || (i >= 4 && !t->isIntegerTy())) return false;
+    if (!word(t)) return false;
   }
+  auto plan = shape(type);
+  if (plan.registers.size() != 4) return false;
+  for (unsigned index : plan.tail)
+    if (!type->getParamType(index)->isIntegerTy()) return false;
   return true;
 }
 FunctionType *packedType(FunctionType *old) {
   SmallVector<Type *, 5> parameters;
-  for (unsigned i = 0; i < 4; ++i) parameters.push_back(old->getParamType(i));
+  for (unsigned i : shape(old).registers) parameters.push_back(old->getParamType(i));
   parameters.push_back(PointerType::get(old->getContext(), 0));
   return FunctionType::get(old->getReturnType(), parameters, false);
 }
 std::string tailABI(FunctionType *type, AttributeList attributes) {
   std::string result;
   raw_string_ostream stream(result);
-  for (unsigned i = 4; i < type->getNumParams(); ++i) {
+  auto plan = shape(type);
+  stream << 'r';
+  for (unsigned i : plan.registers) stream << i << ',';
+  stream << ';';
+  for (unsigned i : plan.tail) {
+    stream << i << ':';
     stream << 'i' << type->getParamType(i)->getIntegerBitWidth();
     if (attributes.hasParamAttr(i, Attribute::SExt)) stream << 's';
     if (attributes.hasParamAttr(i, Attribute::ZExt)) stream << 'z';
@@ -56,23 +86,25 @@ uint64_t sourceWidth(DIType *type) {
     if (record->getTag() == dwarf::DW_TAG_enumeration_type) return record->getSizeInBits();
   return 0;
 }
-AttributeList packedAttributes(LLVMContext &context, AttributeList old) {
+AttributeList packedAttributes(LLVMContext &context, AttributeList old, FunctionType *type) {
   SmallVector<AttributeSet, 5> parameters;
-  for (unsigned i = 0; i < 4; ++i) parameters.push_back(old.getParamAttrs(i));
+  for (unsigned i : shape(type).registers) parameters.push_back(old.getParamAttrs(i));
   AttrBuilder packet(context);
   packet.addAttribute(Attribute::ReadOnly).addAttribute(Attribute::NoCapture);
   parameters.push_back(AttributeSet::get(context, packet));
   return AttributeList::get(context, old.getFnAttrs(), old.getRetAttrs(), parameters);
 }
-void describePacket(Function &function, unsigned count) {
+void describePacket(Function &function, FunctionType *original) {
   auto *scope = function.getSubprogram();
   if (!scope || !scope->getType()) return;
   auto signature = scope->getType()->getTypeArray();
+  auto plan = shape(original);
+  unsigned count = plan.tail.size();
   if (signature.size() != count + 5) return;
   DIBuilder debug(*function.getParent(), true);
   SmallVector<Metadata *, 8> members;
   for (unsigned i = 0; i < count; ++i) {
-    auto *source = cast<DIType>(signature[i + 5]);
+    auto *source = cast<DIType>(signature[plan.tail[i] + 1]);
     auto width = sourceWidth(source);
     auto offset = 64 * i + (function.getParent()->getDataLayout().isLittleEndian() ? 0 : 64 - width);
     // The full word is initialized, with the source value in its low bytes.
@@ -86,7 +118,8 @@ void describePacket(Function &function, unsigned count) {
       count * 64, 64, DINode::FlagZero, nullptr, debug.getOrCreateArray(members));
   auto *pointer = debug.createPointerType(packet, 64);
   SmallVector<Metadata *, 6> types;
-  for (unsigned i = 0; i < 5; ++i) types.push_back(signature[i]);
+  types.push_back(signature[0]);
+  for (unsigned i : plan.registers) types.push_back(signature[i + 1]);
   types.push_back(pointer);
   auto *type = DISubroutineType::get(function.getContext(), scope->getType()->getFlags(),
       scope->getType()->getCC(), debug.getOrCreateTypeArray(types).get());
@@ -110,14 +143,17 @@ void describePacket(Function &function, unsigned count) {
   scope = revised;
   DenseMap<DILocalVariable *, DILocalVariable *> variables;
   auto remap = [&](DILocalVariable *variable) {
-    if (variable->getScope() != scope || variable->getArg() <= 4) return variable;
+    if (variable->getScope() != scope || !variable->getArg()) return variable;
+    auto position = llvm::find(plan.registers, variable->getArg() - 1);
+    unsigned argument = position == plan.registers.end() ? 0 : position - plan.registers.begin() + 1;
+    if (argument == variable->getArg()) return variable;
     auto found = variables.find(variable);
     if (found != variables.end()) return found->second;
     // Tail formals are now source locals loaded from the ABI packet, not
     // parameters of the emitted five-register function prototype.
     auto *local = DILocalVariable::get(function.getContext(), scope,
         variable->getName(), variable->getFile(), variable->getLine(), variable->getType(),
-        0, variable->getFlags(), variable->getAlignInBits(), variable->getAnnotations());
+        argument, variable->getFlags(), variable->getAlignInBits(), variable->getAnnotations());
     variables[variable] = local;
     return local;
   };
@@ -148,7 +184,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         excluded.insert(f.getFunctionType());
       if (eligible(f.getFunctionType()) && scope && scope->getType() &&
           scope->getType()->getTypeArray().size() == f.arg_size() + 1)
-        for (unsigned i = 4; i < f.arg_size(); ++i)
+        for (unsigned i : shape(f.getFunctionType()).tail)
           if (sourceWidth(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[i + 1])) !=
               ((f.getArg(i)->getType()->getIntegerBitWidth() + 7) / 8) * 8)
             excluded.insert(f.getFunctionType());
@@ -171,11 +207,13 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         if (!call->isInlineAsm() && !isa<IntrinsicInst>(call) && eligible(call->getFunctionType()) &&
             !excluded.contains(call->getFunctionType())) calls.push_back(call);
     for (Function *old : functions) {
+      auto *original = old->getFunctionType();
+      auto plan = shape(original);
       unsigned count = old->arg_size() - 4;
       auto *next = Function::Create(packedType(old->getFunctionType()), old->getLinkage(),
           old->getAddressSpace(), "", &module);
       next->copyAttributesFrom(old);
-      next->setAttributes(packedAttributes(module.getContext(), old->getAttributes()));
+      next->setAttributes(packedAttributes(module.getContext(), old->getAttributes(), original));
       next->addFnAttr(Attribute::get(module.getContext(), "ebpfos.scalar-tail",
           tailABI(old->getFunctionType(), old->getAttributes())));
       next->removeFnAttr(Attribute::Speculatable);
@@ -201,11 +239,14 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         auto *storage = ArrayType::get(b.getInt64Ty(), count);
         for (Argument &arg : old->args()) {
           Value *replacement;
-          if (arg.getArgNo() < 4) {
-            replacement = next->getArg(arg.getArgNo());
-            next->getArg(arg.getArgNo())->takeName(&arg);
+          auto position = llvm::find(plan.registers, arg.getArgNo());
+          if (position != plan.registers.end()) {
+            unsigned index = position - plan.registers.begin();
+            replacement = next->getArg(index);
+            next->getArg(index)->takeName(&arg);
           } else {
-            auto *slot = b.CreateConstInBoundsGEP2_32(storage, packet, 0, arg.getArgNo() - 4);
+            unsigned index = llvm::find(plan.tail, arg.getArgNo()) - plan.tail.begin();
+            auto *slot = b.CreateConstInBoundsGEP2_32(storage, packet, 0, index);
             replacement = b.CreateTruncOrBitCast(b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8)), arg.getType());
           }
           arg.replaceAllUsesWith(replacement);
@@ -213,25 +254,26 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
         b.CreateBr(read->getNextNode());
       }
       next->setSubprogram(old->getSubprogram()); old->setSubprogram(nullptr);
-      describePacket(*next, count);
+      describePacket(*next, original);
       old->replaceAllUsesWith(next);
       old->eraseFromParent();
     }
     for (CallInst *old : calls) {
+      auto plan = shape(old->getFunctionType());
       IRBuilder<> entry(&*old->getFunction()->getEntryBlock().getFirstInsertionPt());
       unsigned count = old->arg_size() - 4;
       auto *storage = ArrayType::get(entry.getInt64Ty(), count);
       auto *packet = entry.CreateAlloca(storage, nullptr, "scalar.tail"); packet->setAlignment(Align(8));
       IRBuilder<> b(old); b.SetCurrentDebugLocation(old->getDebugLoc());
       SmallVector<Value *, 5> args;
-      for (unsigned i = 0; i < 4; ++i) args.push_back(old->getArgOperand(i));
+      for (unsigned i : plan.registers) args.push_back(old->getArgOperand(i));
       for (unsigned i = 0; i < count; ++i)
-        b.CreateAlignedStore(b.CreateZExtOrTrunc(old->getArgOperand(i + 4), b.getInt64Ty()),
+        b.CreateAlignedStore(b.CreateZExtOrTrunc(old->getArgOperand(plan.tail[i]), b.getInt64Ty()),
             b.CreateConstInBoundsGEP2_32(storage, packet, 0, i), Align(8));
       args.push_back(packet);
       auto *next = b.CreateCall(packedType(old->getFunctionType()), old->getCalledOperand(), args);
       next->setCallingConv(old->getCallingConv());
-      next->setAttributes(packedAttributes(module.getContext(), old->getAttributes()));
+      next->setAttributes(packedAttributes(module.getContext(), old->getAttributes(), old->getFunctionType()));
       next->addFnAttr(Attribute::get(module.getContext(), "ebpfos.scalar-tail",
           tailABI(old->getFunctionType(), old->getAttributes())));
       next->removeFnAttr(Attribute::Speculatable);
