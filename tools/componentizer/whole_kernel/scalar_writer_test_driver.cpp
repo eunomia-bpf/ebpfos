@@ -3,6 +3,7 @@
 // source-sized records, and return every written scalar plus its return value.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
@@ -20,15 +21,52 @@ static cl::opt<std::string> Control("writer-control",cl::init("valid"));
 struct WriterField {int64_t offset;IntegerType *type;};
 class WriterReferences : public ValueMaterializer {
   Module &module;
+  Function &original;
 public:
   bool hasStorage=false;
-  explicit WriterReferences(Module &m):module(m) {}
+  explicit WriterReferences(Module &m,Function &f):module(m),original(f) {}
   Value *materialize(Value *value) override {
     if(auto *function=dyn_cast<Function>(value)) {
       auto *copy=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
           function->getAddressSpace(),function->getName(),&module);
       copy->copyAttributesFrom(function);copy->setLinkage(GlobalValue::ExternalLinkage);
       copy->setComdat(nullptr);copy->setSection("");return copy;
+    }
+    // Read-only scalar configuration is an input to the differential. Own a
+    // private copy at its source initializer on each side; never borrow native
+    // objects or supply storage for source writes or pointer representations.
+    if(auto *global=dyn_cast<GlobalVariable>(value)) {
+      bool read=false,closed=true;
+      auto refersToGlobal=[&](Value *value) {
+        SmallVector<Value *,8> pending{value};SmallPtrSet<Value *,8> seen;
+        while(!pending.empty()) {
+          auto *next=pending.pop_back_val();if(next==global)return true;
+          if(!seen.insert(next).second)continue;
+          if(auto *expression=dyn_cast<ConstantExpr>(next))
+            for(Value *operand:expression->operands())pending.push_back(operand);
+        }
+        return false;
+      };
+      for(Instruction &instruction:instructions(original))
+        for(Value *operand:instruction.operands())if(refersToGlobal(operand)) {
+          auto *load=dyn_cast<LoadInst>(&instruction);
+          closed &= load && load->getPointerOperand()==global &&
+              load->getType()==global->getValueType();
+          read=true;
+        }
+      if(read && closed && global->hasInitializer() &&
+          !global->getAddressSpace() && !global->isThreadLocal() &&
+          global->getValueType()->isIntegerTy() &&
+          global->getValueType()->getIntegerBitWidth()<=64 &&
+          isa<ConstantInt>(global->getInitializer())) {
+        auto *copy=new GlobalVariable(module,global->getValueType(),global->isConstant(),
+            GlobalValue::InternalLinkage,global->getInitializer(),global->getName());
+        copy->copyAttributesFrom(global);copy->setLinkage(GlobalValue::InternalLinkage);
+        copy->setVisibility(GlobalValue::DefaultVisibility);
+        copy->setComdat(nullptr);copy->setSection("");
+        errs()<<"WRITER_SCALAR_CONFIG "<<global->getName()<<" = "<<*global->getInitializer()<<'\n';
+        return copy;
+      }
     }
     if(isa<GlobalValue>(value)) {
       errs()<<"writer diagnostic requires no external storage: "<<*value<<'\n';
@@ -109,8 +147,10 @@ int main(int argc,char **argv) {
   LLVMContext context;SMDiagnostic error;auto source=parseIRFile(Input,error,context);
   if(!source) {error.print(argv[0],errs());return 1;}
   auto *original=source->getFunction(Entry);
-  if(!original || original->isDeclaration() || original->isVarArg() || original->arg_size()>5 ||
-      !original->getReturnType()->isIntegerTy() || original->getReturnType()->getIntegerBitWidth()>64)return 2;
+  if(!original || original->isDeclaration() || original->isVarArg() || original->arg_size()>5)return 2;
+  auto *resultType=original->getReturnType();
+  if(!resultType->isVoidTy() &&
+      (!resultType->isIntegerTy() || resultType->getIntegerBitWidth()>64))return 2;
   DenseMap<unsigned,WriterView> views;
   unsigned outputs=0;
   for(Argument &arg:original->args()) {
@@ -133,7 +173,7 @@ int main(int argc,char **argv) {
   unit->setDataLayout(source->getDataLayout());unit->setTargetTriple(source->getTargetTriple());
   if(auto *flags=source->getModuleFlagsMetadata())
     for(MDNode *node:flags->operands())unit->getOrInsertNamedMetadata("llvm.module.flags")->addOperand(node);
-  WriterReferences references(*unit);ValueToValueMapTy mapping;
+  WriterReferences references(*unit,*original);ValueToValueMapTy mapping;
   auto *root=cast<Function>(references.materialize(original));mapping[original]=root;
   auto dest=root->arg_begin();for(Argument &arg:original->args())mapping[&arg]=&*dest++;
   SmallVector<ReturnInst *,8> returns;
@@ -177,7 +217,8 @@ int main(int argc,char **argv) {
     auto [address,type]=observations[i];auto *word=b.CreateAlignedLoad(type,address,Align(1));
     b.CreateAlignedStore(b.CreateZExtOrTrunc(word,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,i),Align(8));
   }
-  b.CreateAlignedStore(b.CreateZExtOrTrunc(call,b.getInt64Ty()),b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,5),Align(8));
+  auto *result=resultType->isVoidTy() ? b.getInt64(0) : b.CreateZExtOrTrunc(call,b.getInt64Ty());
+  b.CreateAlignedStore(result,b.CreateConstInBoundsGEP2_32(request,entry->getArg(0),0,5),Align(8));
   b.CreateRet(b.getInt32(0));
   DIBuilder debug(*unit,true);auto *file=debug.createFile("scalar-writer-differential-driver",".");
   auto *cu=debug.createCompileUnit(dwarf::DW_LANG_C,file,"LLVM writer differential test",true,"",0);
@@ -192,5 +233,5 @@ int main(int argc,char **argv) {
   if(verifyModule(*unit,&errs()))return 1;
   std::error_code ec;raw_fd_ostream out(Out,ec);if(ec)return 1;
   WriteBitcodeToFile(*unit,out);
-  errs()<<"WRITER_OBSERVATIONS fields="<<outputs<<" return_bits="<<root->getReturnType()->getIntegerBitWidth()<<'\n';
+  errs()<<"WRITER_OBSERVATIONS fields="<<outputs<<" return_bits="<<(resultType->isVoidTy() ? 0 : resultType->getIntegerBitWidth())<<'\n';
 }

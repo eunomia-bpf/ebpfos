@@ -10,6 +10,9 @@ typedef unsigned long word;
 struct record { unsigned values[4]; void *opaque; };
 union overlap { word word; unsigned words[2]; };
 struct flags { unsigned value:3; };
+struct scalar_union { union { word word; unsigned char bytes[8]; } value; };
+struct pointer_union { union { word word; void *pointer; } value; };
+struct float_union { union { unsigned word; float fraction; } value; };
 struct record *saved;
 extern void other(struct record *);
 unsigned writer(struct record *p, unsigned n) { p->values[1]+=n; return p->values[1]; }
@@ -24,6 +27,10 @@ void bitfield_writer(struct flags *p) { p->value=1; }
 void outside(struct record *p) { *((volatile unsigned *)((char *)p+32))=1; }
 void unknown_call(struct record *p) { other(p); p->values[0]=1; }
 void tagged(struct record *p __attribute__((btf_decl_tag("arg:untrusted")))) { p->values[0]=1; }
+word union_word(struct scalar_union *p, word value) { p->value.word=value; return p->value.word; }
+unsigned union_byte(struct scalar_union *p, unsigned value) { p->value.bytes[1]=value; return p->value.bytes[1]; }
+void hidden_pointer(struct pointer_union *p) { p->value.word=1; }
+void hidden_float(struct float_union *p) { p->value.word=1; }
 '''
 def main():
  p=argparse.ArgumentParser(__doc__);p.add_argument('--plugin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -43,8 +50,8 @@ def main():
   run(name+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',a.out/(name+'.bc'),'-o',a.out/(name+'.o')])
  types=btf_types(a.out/'typed.o');functions={t['name']:i for i,t in types.items() if t['kind']==12}
  tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0]) for t in types.values() if t['kind']==17}
- for name in ('writer','conditional_writer','atomic_writer'):assert (functions[name],'arg:nonnull',0) in tags,name
- excluded=('nullable','escape','pointer_write','pointer_read','union_writer','bitfield_writer','outside','unknown_call','tagged')
+ for name in ('writer','conditional_writer','atomic_writer','union_word','union_byte'):assert (functions[name],'arg:nonnull',0) in tags,name
+ excluded=('nullable','escape','pointer_write','pointer_read','union_writer','bitfield_writer','outside','unknown_call','tagged','hidden_pointer','hidden_float')
  for name in excluded:assert (functions[name],'arg:nonnull',0) not in tags,name
  assert (functions['tagged'],'arg:untrusted',0) in tags
  before=sections((a.out/'source.o').read_bytes())[1]
@@ -58,6 +65,6 @@ def main():
  assert 'null_pointer_is_valid' in ir
  for line in ir.splitlines():
   if line.startswith('define ') and '@writer(' in line:assert 'nonnull' not in line,line
- summary=dict(writer_contracts=3,exclusions=len(excluded),source_instructions_and_executable_bytes_unchanged=True,source_null_pointer_semantics_unchanged=True,idempotent=True,stock_admission_claim=False)
+ summary=dict(writer_contracts=5,exclusions=len(excluded),source_instructions_and_executable_bytes_unchanged=True,source_null_pointer_semantics_unchanged=True,idempotent=True,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))
 if __name__=='__main__':main()

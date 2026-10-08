@@ -5,6 +5,23 @@
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos {
+// Numeric union alternatives share storage, not pointer authority. Reject the
+// entire union if any alternative can carry an address, bitfield or opaque
+// representation. No active-member assumption is needed for scalar bytes.
+inline bool scalarOnlyUnionStorage(const BTF &image, unsigned id,
+                                   std::set<unsigned> active = {}) {
+  id = image.strip(id);
+  auto *type = image.type(id);
+  if (!type || !active.insert(id).second) return false;
+  if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type)) return true;
+  if (btf_is_array(type))
+    return scalarOnlyUnionStorage(image, btf_array(type)->type, active);
+  if (!btf_is_struct(type) && !btf_is_union(type)) return false;
+  for (unsigned i = 0; i < btf_vlen(type); ++i)
+    if (btf_member_bitfield_size(type, i) ||
+        !scalarOnlyUnionStorage(image, btf_members(type)[i].type, active)) return false;
+  return true;
+}
 // A byte-memory argument contract is sufficient only for closed scalar views.
 // The caller must supply the entire original BTF extent. The contract grants
 // no kernel identity, reference, pointer-field access or additional lifetime.
@@ -16,13 +33,21 @@ inline bool scalarRecordSpan(const BTF &image, unsigned id, uint64_t offset,
   if (!bytes || size <= 0 || offset >= uint64_t(size) ||
       bytes > uint64_t(size) - offset || !active.insert(id).second) return false;
   if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type)) return true;
+  if (btf_is_union(type)) {
+    if (!scalarOnlyUnionStorage(image, id)) return false;
+    // At least one declared scalar view must cover the exact access, including
+    // its width. Tail padding or an access crossing scalar members grants none.
+    for (unsigned i = 0; i < btf_vlen(type); ++i)
+      if (scalarRecordSpan(image, btf_members(type)[i].type, offset, bytes, active)) return true;
+    return false;
+  }
   if (btf_is_array(type)) {
     auto *array = btf_array(type);
     int64_t width = btf__resolve_size(image.data, array->type);
     return width > 0 && offset / width < array->nelems &&
         scalarRecordSpan(image, array->type, offset % width, bytes, active);
   }
-  if (!btf_is_struct(type)) return false; // No union or pointer representation.
+  if (!btf_is_struct(type)) return false; // No pointer representation.
   for (unsigned i = 0; i < btf_vlen(type); ++i) {
     unsigned bits = btf_member_bit_offset(type, i);
     if (bits % 8 || btf_member_bitfield_size(type, i)) continue;
