@@ -71,6 +71,15 @@ adds 2,048 paired KVM states and exact-object canonical admission with both
 original exports named. The smaller SRCU enter/exit group still requires
 current-CPU storage; this is not a completed read-side protection pilot.
 
+## Read-only primitive inputs
+
+`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+arguments proved read-only and non-escaping by LLVM. The contract supplies
+fault-safe reads without pointer trust, native identity or known memory extent.
+Observed addresses and NULL checks remain. Const spelling alone is insufficient;
+writes, address escapes and explicit type contracts keep their existing rules.
+`test_btf_readonly_memory.py` checks contracts and unchanged executable bytes.
+
 ## Wide integer arithmetic
 
 `wide_integer.cpp` supplies `ebpfos-wide-integers`, run after optimization.

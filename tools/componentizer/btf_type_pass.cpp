@@ -881,13 +881,10 @@ static bool observesArgument(Argument &argument) {
     return false;
 }
 
-// A void or primitive pointer whose value is never observed needs no readable
-// extent. Stock arg:untrusted describes that zero-extent, read-only argument,
-// accepts the original caller's value (including NULL), and grants no trust.
-// Do not use readnone alone: pointer comparisons, casts and escapes also
-// observe the value even when they access no memory.
-static bool unobservedPrimitivePointer(Function &function, unsigned index,
-                                      DIType *source) {
+// Source primitive/void pointers use stock untrusted memory rather than a
+// native record identity. Recognizing this shape establishes no memory extent.
+static bool primitiveMemoryPointer(Function &function, unsigned index,
+                                   DIType *source) {
     auto *argument=function.getArg(index);
     if (!argument->getType()->isPointerTy() ||
         argument->getType()->getPointerAddressSpace()!=0)return false;
@@ -912,7 +909,53 @@ static bool unobservedPrimitivePointer(Function &function, unsigned index,
                 basic->getEncoding()!=dwarf::DW_ATE_complex_float;
     if (auto *record=dyn_cast_or_null<DICompositeType>(base))
       primitive=record->getTag()==dwarf::DW_TAG_enumeration_type;
-    return primitive && !observesArgument(*argument);
+    return primitive;
+}
+static bool unobservedPrimitivePointer(Function &function, unsigned index,
+                                      DIType *source) {
+    // readnone alone does not establish this stronger unused-value property:
+    // comparisons, address casts and escapes may still observe the pointer.
+    return primitiveMemoryPointer(function,index,source) &&
+        !observesArgument(*function.getArg(index));
+}
+// LLVM 18 conservatively treats pointer comparisons as capture, including a
+// NULL guard. Such comparisons preserve the address without exporting it.
+// Follow derived pointers and closed forwarding calls; stores, returns of the
+// address, integer encodings and unknown callees keep their normal contracts.
+static bool noPointerEscape(Argument &argument) {
+    SmallVector<Value *,16> pending{&argument};
+    SmallPtrSet<Value *,32> seen;
+    while (!pending.empty()) {
+      Value *value=pending.pop_back_val();
+      if (!seen.insert(value).second)continue;
+      for (Use &use:value->uses()) {
+        auto *user=use.getUser();
+        if (isa<DbgVariableIntrinsic>(user) || isa<ICmpInst>(user))continue;
+        if (auto *load=dyn_cast<LoadInst>(user)) {
+          if (load->getPointerOperand()!=value)return false;
+          continue;
+        }
+        if (auto *gep=dyn_cast<GetElementPtrInst>(user)) {
+          if (gep->getPointerOperand()!=value)return false;
+          pending.push_back(gep);continue;
+        }
+        if (auto *cast=dyn_cast<BitCastInst>(user)) {
+          if (!cast->getType()->isPointerTy())return false;
+          pending.push_back(cast);continue;
+        }
+        if (isa<PHINode>(user) || isa<SelectInst>(user)) {
+          pending.push_back(cast<Instruction>(user));continue;
+        }
+        auto *call=dyn_cast<CallBase>(user);
+        if (!call || !call->isArgOperand(&use) || call->hasOperandBundles())return false;
+        unsigned index=call->getArgOperandNo(&use);
+        if (call->paramHasAttr(index,Attribute::NoCapture))continue;
+        auto *callee=call->getCalledFunction();
+        if (!callee || callee->isDeclaration() || index>=callee->arg_size())return false;
+        pending.push_back(callee->getArg(index));
+      }
+    }
+    return true;
 }
 
 // An unused record or function pointer has no pointee operations to describe.
@@ -1044,6 +1087,16 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         auto *source=dyn_cast_or_null<DIType>(signature[index]);
         bool unobserved=variable->getType()==source &&
             unobservedPrimitivePointer(function,index-1,source);
+        // Stock primitive/void untrusted arguments are fault-safe read-only
+        // memory, with no native identity or trusted extent. LLVM's formal
+        // readonly/readnone and non-escape facts establish this input profile;
+        // const spelling alone does not. Keep the actual observed address.
+        bool readonlyMemory=variable->getType()==source &&
+            variable->getAnnotations().empty() &&
+            primitiveMemoryPointer(function,index-1,source) &&
+            function.getArg(index-1)->onlyReadsMemory() &&
+            (function.getArg(index-1)->hasNoCaptureAttr() ||
+             noPointerEscape(*function.getArg(index-1)));
         unsigned id=proto ? btf_params(proto)[index-1].type : 0;
         auto *pointer=types.image.type(types.image.strip(id));
         auto *record=pointer && btf_is_ptr(pointer) ?
@@ -1091,7 +1144,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
             variable->getAnnotations().empty();
         if (auto *description=dyn_cast_or_null<DICompositeType>(extent))
           nonnull &= !description->isForwardDecl();
-        if (!unobserved && !nativeRecord && !nonnull) {retained.push_back(node);continue;}
+        if (!unobserved && !readonlyMemory && !nativeRecord && !nonnull) {retained.push_back(node);continue;}
         SmallVector<Metadata *,4> annotations;
         bool existing=false;
         if (auto *array=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
@@ -1127,7 +1180,7 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         }
         annotations.push_back(MDTuple::get(context,{
           MDString::get(context,"btf_decl_tag"),
-          MDString::get(context,!unobserved && !nativeRecord && nonnull ? "arg:nonnull" : "arg:untrusted")}));
+          MDString::get(context,!unobserved && !readonlyMemory && !nativeRecord && nonnull ? "arg:nonnull" : "arg:untrusted")}));
         auto *replacement=DILocalVariable::get(context,scope,variable->getName(),
             variable->getFile(),variable->getLine(),source,index,variable->getFlags(),
             variable->getAlignInBits(),MDTuple::get(context,annotations));

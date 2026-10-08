@@ -30,7 +30,9 @@ int main(int argc, char **argv) {
   if (!count || first_min > first_max || first_max - first_min == UINT64_MAX) return 2;
 #ifndef NATIVE_ORACLE
   static char log_buffer[4 * 1024 * 1024];
-  LIBBPF_OPTS(bpf_object_open_opts, options, .kernel_log_level = 1);
+  // Level 1 discards earlier successful subprogram checks. Retain each named
+  // global verdict when a representative object contains several exports.
+  LIBBPF_OPTS(bpf_object_open_opts, options, .kernel_log_level = 2);
   struct bpf_object *object = bpf_object__open_file("/program.o", &options);
   if (!object || libbpf_get_error(object)) return 1;
   struct bpf_program *program = bpf_object__find_program_by_name(object, "__v_scalar_driver");
