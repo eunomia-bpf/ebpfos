@@ -307,6 +307,7 @@ int main(int argc,char **argv) {
     localDebug.insertDeclare(storage,variable,expression,DILocation::get(context,0,0,localScope),exit->getTerminator());
   };
   auto *stackNumber=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_number");
+  auto *stackNumberOther=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_number_other");
   auto *stackFragment=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_fragment");
   auto *stackWrong=builder.CreateAlloca(builder.getInt64Ty(),nullptr,"stack_wrong");
   auto *stackMany=builder.CreateAlloca(builder.getInt64Ty(),builder.getInt64(2),"stack_many");
@@ -319,6 +320,7 @@ int main(int argc,char **argv) {
   auto *stackNamedConflict=builder.CreateAlloca(nativeRecord,nullptr,"stack_named_conflict");
   auto *stackNamedFragment=builder.CreateAlloca(nativeRecord,nullptr,"stack_named_fragment");
   declare(stackNumber,numberType,localDebug.createExpression());
+  declare(stackNumberOther,numberType,localDebug.createExpression());
   declare(stackFragment,numberType,localDebug.createExpression({dwarf::DW_OP_LLVM_fragment,0,32}));
   declare(stackWrong,linkedType,localDebug.createExpression());
   declare(stackMany,numberType,localDebug.createExpression());
@@ -351,6 +353,51 @@ int main(int argc,char **argv) {
   auto *conflictIndex=builder.CreateGEP(nativeRecord,stackNamedConflict,unknownIndex);
   auto *conflictCode=builder.CreateStructGEP(nativeRecord,conflictIndex,1);
   if(stackEffects.residence(conflictCode).first || stackEffects.nonCodeSpan(conflictCode,8))return 1;
+  // Private pointer parameters retain all their actual storage, even when
+  // the helper has no native FUNC or its declaration erases the pointee.
+  auto helper=[&](StringRef name,bool exported=false) {
+    auto *f=Function::Create(FunctionType::get(builder.getVoidTy(),{linked->getType()},false),
+      exported ? GlobalValue::ExternalLinkage : GlobalValue::InternalLinkage,name,*module);
+    IRBuilder<> body(BasicBlock::Create(context,"entry",f));body.CreateRetVoid();return f;
+  };
+  auto *recordHelper=helper("private_record_address");
+  auto *mixedHelper=helper("private_mixed_address");
+  auto *scalarHelper=helper("private_scalar_address");
+  auto *crossingHelper=helper("private_crossing_address");
+  auto *unknownHelper=helper("private_unknown_address");
+  auto *publicHelper=helper("public_record_address",true);
+  auto *takenHelper=helper("taken_record_address");
+  auto *recursiveHelper=helper("recursive_record_address");
+  builder.CreateCall(recordHelper,{linked});builder.CreateCall(recordHelper,{stackRecord});
+  builder.CreateCall(mixedHelper,{linked});builder.CreateCall(mixedHelper,{unrelated});
+  builder.CreateCall(scalarHelper,{stackNumber});builder.CreateCall(scalarHelper,{stackNumberOther});
+  builder.CreateCall(crossingHelper,{stackNumber});
+  builder.CreateCall(crossingHelper,{builder.CreateConstGEP1_64(builder.getInt8Ty(),stackNumber,1)});
+  builder.CreateCall(unknownHelper,{linked});
+  builder.CreateCall(unknownHelper,{UndefValue::get(linked->getType())});
+  builder.CreateCall(publicHelper,{linked});builder.CreateCall(takenHelper,{linked});
+  auto *escaped=new GlobalVariable(*module,takenHelper->getType(),true,
+    GlobalValue::ExternalLinkage,takenHelper,"taken_address_seed");(void)escaped;
+  builder.CreateCall(recursiveHelper,{linked});
+  IRBuilder<> recursive(recursiveHelper->getEntryBlock().getTerminator());
+  recursive.CreateCall(recursiveHelper,{recursiveHelper->getArg(0)});
+  Analysis privateSource(*module,argv[2],false);IndirectAnalysis privateEffects(privateSource);
+  auto *recordArgument=recordHelper->getArg(0);
+  if(privateSource.objectType(recordArgument)!=privateSource.objectType(linked) ||
+     privateSource.objectType(mixedHelper->getArg(0)) || privateSource.objectType(unknownHelper->getArg(0)) ||
+     privateSource.objectType(publicHelper->getArg(0)) || privateSource.objectType(takenHelper->getArg(0)) ||
+     privateSource.objectType(recursiveHelper->getArg(0)))return 1;
+  IRBuilder<> privateBody(recordHelper->getEntryBlock().getTerminator());
+  auto *privateCode=privateBody.CreateConstGEP1_64(builder.getInt8Ty(),recordArgument,8);
+  if(!privateEffects.nonCodeSpan(recordArgument,8) ||
+     !privateEffects.residence(privateCode).first || privateEffects.nonCodeSpan(privateCode,8) ||
+     !privateEffects.nonCodeSpan(scalarHelper->getArg(0),8) ||
+     privateEffects.nonCodeSpan(scalarHelper->getArg(0),9) ||
+     privateEffects.nonCodeSpan(crossingHelper->getArg(0),8) ||
+     privateEffects.nonCodeSpan(unknownHelper->getArg(0),8) ||
+     privateEffects.nonCodeSpan(publicHelper->getArg(0),8) ||
+     privateEffects.nonCodeSpan(takenHelper->getArg(0),8) ||
+     privateEffects.nonCodeSpan(recursiveHelper->getArg(0),8))return 1;
   if(verifyModule(*module,&errs()))return 1;
   outs()<<"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass\n";
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";
@@ -362,4 +409,5 @@ int main(int argc,char **argv) {
   outs()<<"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass\n";
   outs()<<"Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass\n";
   outs()<<"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass\n";
+  outs()<<"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass\n";
 }

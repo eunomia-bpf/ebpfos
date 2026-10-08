@@ -51,6 +51,7 @@ struct IndirectAnalysis {
   std::map<Function *,std::array<unsigned,3>> assemblyEffectOwners;
   std::map<Function *,std::array<unsigned,2>> assemblyDataOwners;
   std::map<Function *,std::array<unsigned,3>> registerEffectOwners;
+  std::set<Argument *> spanArguments;
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
   static int registerEffect(CallBase *call) {
     auto *callee=function(call->getCalledOperand());
@@ -265,6 +266,21 @@ struct IndirectAnalysis {
         auto size=btf__resolve_size(a.btf.data,root);
         if(!native.isScalable() && size>0 && uint64_t(size)==native.getFixedValue())
           return offset>=0 && dataSpan(root,offset,bytes);
+      }
+    }
+    if(auto *argument=dyn_cast<Argument>(base)) {
+      // A source scalar pointer alone says nothing about code storage.
+      // Instead prove this exact byte span in every actual argument of a
+      // closed private caller set, including retained specialization inputs.
+      // Recursive flows without a complete proof stay unknown.
+      if(a.closedInputs(argument->getParent()) && spanArguments.insert(argument).second) {
+        bool data=true;
+        for(auto *call:a.effectCallers[argument->getParent()]) {
+          auto *actual=a.actualArgument(call,argument);
+          if(!actual || !nonCodeSpan(actual,bytes,offset)){data=false;break;}
+        }
+        spanArguments.erase(argument);
+        if(data)return true;
       }
     }
     if(auto *gep=dyn_cast<GEPOperator>(address)) {

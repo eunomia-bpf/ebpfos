@@ -426,7 +426,22 @@ struct Analysis {
     if(auto *a=dyn_cast<Argument>(v)) {auto id=prototype(a->getParent());auto *p=btf.type(id);
       int parameter=sourceParameter(a);
       if(parameter>=0) {
-        auto *t=btf.type(btf.strip(btf_params(p)[parameter].type));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}}
+        auto *t=btf.type(btf.strip(btf_params(p)[parameter].type));
+        if(t && btf_is_ptr(t) && btf.strip(t->type))return btf.strip(t->type);
+      }
+      // An erased private parameter may still receive one nominal object
+      // type at every retained source call. Public/address-taken entries,
+      // missing actuals and disagreeing objects supply no such fact.
+      if(!closedInputs(a->getParent()))return 0;
+      unsigned result=0;
+      for(auto *call:effectCallers[a->getParent()]) {
+        auto *actual=actualArgument(call,a);
+        unsigned type=actual ? objectType(actual,depth+1) : 0;
+        if(!type || (result && result!=type))return 0;
+        result=type;
+      }
+      return result;
+    }
     if(auto *l=dyn_cast<LoadInst>(v)){auto *t=btf.type(btf.strip(addressType(l->getPointerOperand(),depth+1)));return t && btf_is_ptr(t) ? btf.strip(t->type) : 0;}
     if(auto *call=dyn_cast<CallBase>(v))if(auto *callee=function(call->getCalledOperand())) {
       auto *p=btf.type(prototype(callee));auto *t=p && btf_is_func_proto(p) ? btf.type(btf.strip(p->type)) : nullptr;
