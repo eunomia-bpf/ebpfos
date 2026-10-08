@@ -26,6 +26,8 @@
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 #include "asm_lifter.h"
+#include "asm_inline_lifter.h"
+#include "asm_inline_inventory.h"
 #include "mc_bit_update.h"
 #include "asm_string_store.h"
 #include "asm_stack_call.h"
@@ -1361,7 +1363,8 @@ struct Lower : PassInfoMixin<Lower> {
             ++changed; continue;
           }
           if (asm_lifter::liftMemoryBitUpdate(call, assembly, &privateBitAccesses) ||
-              asm_lifter::lift(call, assembly)) { ++changed; continue; }
+              asm_lifter::lift(call, assembly) ||
+              asm_lifter::liftInlineComputation(call, assembly)) { ++changed; continue; }
           std::string signature;
           raw_string_ostream sig(signature);
           call->getFunctionType()->print(sig);
@@ -2047,6 +2050,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                   MPM.addPass(EmitKoperationData()); return true;
                 }
                 if (name == "p-x86-inventory") { MPM.addPass(Inventory()); return true; }
+                if (name == "p-x86-inline-mc-inventory") { MPM.addPass(asm_lifter::InlineMCInventory()); return true; }
                 if (name == "p-x86-bug-flags") { MPM.addPass(BugFlags()); return true; }
                 if (name == "p-x86-closure") { MPM.addPass(Closure()); return true; }
                 if (name == "p-x86-lower") { MPM.addPass(Lower()); return true; }

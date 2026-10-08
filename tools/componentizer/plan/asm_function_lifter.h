@@ -544,18 +544,22 @@ public:
           continue;
         }
         if (opcode=="RET64") {
+          auto outputValue=[&](unsigned index)->Value * {
+            if (auto found=abi.conditionOutputs.find(index);found!=abi.conditionOutputs.end()) return condition(found->second);
+            return read(registerNumber(abi.outputs[index]));
+          };
           if (abi.directionFlagClear) returnDirections.emplace_back(flag(5));
           Type *ret=function.getReturnType();
           if (ret->isVoidTy()) builder.CreateRetVoid();
           else if ((ret->isIntegerTy() || ret->isPointerTy()) && abi.outputs.size()==1) {
-            Value *value=read(registerNumber(abi.outputs[0]));
+            Value *value=outputValue(0);
             if (!value) return fail(error);
             builder.CreateRet(ret->isPointerTy()?builder.CreateIntToPtr(value,ret):builder.CreateZExtOrTrunc(value,ret));
           } else if (auto *structure=dyn_cast<StructType>(ret)) {
             if (abi.outputs.size()!=structure->getNumElements()) return fail("result ABI mismatch");
             Value *result=PoisonValue::get(ret);
             for (unsigned j=0;j<abi.outputs.size();++j) {
-              Value *value=read(registerNumber(abi.outputs[j]));
+              Value *value=outputValue(j);
               Type *element=structure->getElementType(j);
               if (!value || (!element->isIntegerTy() && !element->isPointerTy())) return fail("unsupported result ABI type");
               result=builder.CreateInsertValue(result,element->isPointerTy()?builder.CreateIntToPtr(value,element):builder.CreateZExtOrTrunc(value,element),j);

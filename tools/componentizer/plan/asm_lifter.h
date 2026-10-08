@@ -43,6 +43,7 @@ struct FunctionRegisterABI {
   std::vector<std::string> inputs;
   std::vector<std::string> outputs;
   std::set<unsigned> zeroHighInputs; // proven from original MC caller instructions
+  std::map<unsigned,unsigned> conditionOutputs; // LLVM flag-output constraint -> x86 condition code
   bool directionFlagClear=false; // System V C ABI; raw register callers must bind it.
 };
 
@@ -76,6 +77,16 @@ struct BoundOperand {
   Value *value = nullptr;
   std::string address;
 };
+
+// LLVM accepts synonymous x86 condition names in flag-output constraints.
+// Normalize the constraint, never the assembly text or decoded instruction.
+static StringRef canonicalFlagConstraint(StringRef code) {
+  if (code=="{@cce}") return "{@ccz}";
+  if (code=="{@ccne}") return "{@ccnz}";
+  if (code=="{@ccb}" || code=="{@ccnae}") return "{@ccc}";
+  if (code=="{@ccae}" || code=="{@ccnb}") return "{@ccnc}";
+  return code;
+}
 
 
 static std::string registerText(unsigned number, unsigned bits) {
@@ -125,7 +136,7 @@ static bool bindOperands(const InlineAsm &assembly, CallBase &call,
     if (constraint.isIndirect || constraint.isMultipleAlternative ||
         constraint.Codes.size() != 1)
       return false;
-    StringRef code = constraint.Codes.front();
+    StringRef code = canonicalFlagConstraint(constraint.Codes.front());
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
       if (++outputs != 1 || (code != "r" && code != "q" && code != "er"))
@@ -174,6 +185,10 @@ static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
     if (i + 1 < body.size() && body[i + 1] == '$') {
       expanded += '$'; i += 2; continue;
     }
+    if (body.substr(i).starts_with("${:uid}")) {
+      // Each template is assembled in a separate MCContext.
+      expanded += '0'; i += 7; continue;
+    }
     size_t start = i + 1;
     bool braced = start < body.size() && body[start] == '{';
     if (braced) ++start;
@@ -208,10 +223,11 @@ static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
         i = end;
         continue;
       }
-      if (operand.reg.empty() || (modifier != 'q' && modifier != 'k'))
+      if (operand.reg.empty() || (modifier != 'q' && modifier != 'k' &&
+          modifier != 'w' && modifier != 'b'))
         return false;
       unsigned number = std::stoul(operand.reg.substr(1));
-      expanded += registerText(number, modifier == 'q' ? 64 : 32);
+      expanded += registerText(number, modifier == 'q' ? 64 : modifier == 'k' ? 32 : modifier == 'w' ? 16 : 8);
     } else {
       expanded += operand.text;
     }
@@ -663,7 +679,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
     }
     if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
       return false;
-    StringRef code = constraint.Codes.front();
+    StringRef code = canonicalFlagConstraint(constraint.Codes.front());
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
       if (!constraint.isIndirect && code == "{@ccz}" && output == 0) {
@@ -801,7 +817,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
     }
     if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
       return false;
-    StringRef code = constraint.Codes.front();
+    StringRef code = canonicalFlagConstraint(constraint.Codes.front());
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
       if (outputs == 0 && !constraint.isIndirect && code == "r") {
@@ -917,7 +933,7 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
     }
     if (constraint.isMultipleAlternative || constraint.Codes.size() != 1)
       return false;
-    StringRef code = constraint.Codes.front();
+    StringRef code = canonicalFlagConstraint(constraint.Codes.front());
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput) {
       if (outputs == 0 && !constraint.isIndirect && code == "r") {
@@ -1517,7 +1533,7 @@ static bool liftMemoryBitTest(CallBase *call, InlineAsm *assembly,
     BoundOperand bound;
     if (constraint.Type == InlineAsm::isOutput && !constraint.isIndirect &&
         !output && constraint.Codes.size() == 1 &&
-        constraint.Codes.front() == "{@ccc}") {
+        canonicalFlagConstraint(constraint.Codes.front()) == "{@ccc}") {
       output = true;
     } else if (constraint.Type == InlineAsm::isInput && constraint.isIndirect &&
                !memory && constraint.Codes.size() == 1 &&
@@ -1609,7 +1625,7 @@ static bool liftPause(CallBase *call, InlineAsm *assembly) {
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type != InlineAsm::isClobber || constraint.Codes.size() != 1)
       return false;
-    StringRef code = constraint.Codes.front();
+    StringRef code = canonicalFlagConstraint(constraint.Codes.front());
     if (code != "{memory}" && code != "{dirflag}" && code != "{fpsr}" &&
         code != "{flags}" && code != "{cc}") return false;
   }
@@ -1641,7 +1657,7 @@ static bool liftEmptyBarrier(CallBase *call, InlineAsm *assembly) {
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type != InlineAsm::isClobber || constraint.Codes.size() != 1)
       return false;
-    StringRef code = constraint.Codes.front();
+    StringRef code = canonicalFlagConstraint(constraint.Codes.front());
     if (code == "{memory}") memory = true;
     else if (code != "{dirflag}" && code != "{fpsr}" && code != "{flags}" &&
              code != "{cc}") return false;
