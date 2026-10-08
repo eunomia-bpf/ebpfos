@@ -7,7 +7,8 @@
 namespace asm_lifter {
 // Bind the source's LLVM constraints, assemble with MC, and reuse the same
 // register/flags translator as file assembly. Ordinary memory reads can
-// feed that computation; stores, atomics and machine contexts need their
+// feed that computation; ordinary scalar MOV stores are IR assignments.
+// Atomics and machine contexts need their
 // effect lowerings. No instruction with an unsupported effect is dropped.
 inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
                                   std::string *diagnostic=nullptr,
@@ -55,7 +56,13 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
       if (!assembly->hasSideEffects()) return fail("machine query requires a side-effecting source");
       continue; // FunctionEmitter binds each opcode to its own descriptor.
     }
-    if (desc.mayLoad()) {
+    bool scalarStore=false;
+    for (unsigned bits:{8U,16U,32U,64U}) {
+      std::string width=std::to_string(bits);
+      scalarStore|=opcode=="MOV"+width+"mr" || opcode=="MOV"+width+"mi" ||
+          (bits==64 && opcode=="MOV64mi32");
+    }
+    if (desc.mayLoad() || scalarStore) {
       bool scalar=false;
       for (unsigned bits:{8U,16U,32U,64U}) {
         std::string width=std::to_string(bits);
@@ -64,14 +71,14 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         for (unsigned source:{8U,16U,32U})
           scalar|=source<bits && opcode=="MOVZX"+width+"rm"+std::to_string(source);
       }
-      if (!scalar) return fail(Twine("memory instruction requires its lowering: ")+opcode);
+      if (!scalar && !scalarStore) return fail(Twine("memory instruction requires its lowering: ")+opcode);
       for (const auto &operand:item.inst) if (operand.isReg() && operand.getReg()) {
         StringRef reg=decoder.registers->getName(operand.getReg());
         if (reg=="GS" || reg=="FS") return fail("segmented memory needs a typed machine context");
       }
     }
     bool carryOnly=opcode=="CLC" || opcode=="STC" || opcode=="CMC";
-    if (desc.mayStore() || desc.isCall() ||
+    if ((desc.mayStore() && !scalarStore) || desc.isCall() ||
         (desc.hasUnmodeledSideEffects() && opcode!="RET64" && !carryOnly) ||
         opcode=="RET64")
       return fail(Twine("effect instruction requires its lowering: ")+opcode);

@@ -11,6 +11,31 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_scalar_memory_stores_preserve_flags_and_volatility(self):
+        bodies=[]
+        for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
+            bodies.append(f'''define {{i{bits},i8}} @store{bits}(ptr %p,i{bits} %x,i{bits} %y) {{
+%result = call {{i{bits},i8}} asm sideeffect "add{suffix} $3,$0; mov{suffix} $0,$2; mov{suffix} $$-1,1(${{2:a}})", "=r,={{@ccc}},=*m,r,0,~{{memory}}"(ptr elementtype(i{bits}) %p,i{bits} %y,i{bits} %x)
+ret {{i{bits},i8}} %result
+}}''')
+        lifted,_=self.lower('\n'.join(bodies))
+        self.assertNotIn('addb',lifted)
+        for bits in (8,16,32,64):
+            self.assertIn(f'store volatile i{bits}',lifted)
+        self.assertIn('~{memory}',lifted)
+        ordinary,_=self.lower('''define void @plain(ptr %p,i64 %x) {
+call void asm "testq $1,$1; movq $1,$0", "=*m,r"(ptr elementtype(i64) %p,i64 %x)
+ret void
+}''')
+        self.assertIn('store i64',ordinary)
+        self.assertNotIn('store volatile',ordinary)
+        for text in ('movq $1,%gs:$0','lock addq $1,$0','xchgq $1,$0'):
+            retained,_=self.lower(f'''define void @control(ptr %p,i64 %x) {{
+call void asm sideeffect "{text}", "=*m,r,~{{memory}}"(ptr elementtype(i64) %p,i64 %x)
+ret void
+}}''')
+            self.assertIn('asm sideeffect "'+text,retained)
+
     def test_asm_goto_binds_cfg_and_preserves_duplicate_successor_edges(self):
         body='''define i32 @choose(i64 %value,i64 %index) {
 callbr void asm sideeffect "testq $0,$0; je ${2:l}; btq $1,$0; jc ${3:l}", "r,r,!i,!i,~{memory},~{flags}"(i64 %value,i64 %index)
@@ -210,10 +235,10 @@ ret {{i{bits},i8}} %v
         for source in (
             '"adcq $2,$0", "=r,={@ccc},r,0"(i64 %y,i64 %x)',
             '"stc; adcq %gs:($2),$0", "=r,={@ccc},r,0"(ptr %memory,i64 %x)',
-            '"stc; adcq ($2),$0; movq $0,($2)", "=r,={@ccc},r,0,~{memory}"(ptr %memory,i64 %x)',
+            '"stc; adcq ($2),$0; lock xaddq $0,($2)", "=r,={@ccc},r,0,~{memory}"(ptr %memory,i64 %x)',
         ):
             control,_=self.lower('define {i64,i8} @control(i64 %x,i64 %y,ptr %memory) {\n%v = call {i64,i8} asm sideeffect '+source+'\nret {i64,i8} %v\n}')
-            self.assertIn(' asm ',control)
+            self.assertIn('asm sideeffect '+source.split(', "=')[0],control)
     def test_distinct_inline_objects_keep_their_own_readonly_constants(self):
         bodies=[]
         for value in (17,29):

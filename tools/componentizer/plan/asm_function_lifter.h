@@ -202,7 +202,7 @@ class FunctionEmitter {
   const object::ObjectFile &object;
   const FunctionInstruction *current=nullptr;
   PrivateFramePlan frames;
-  bool volatileMemoryReads;
+  bool volatileMemoryAccesses;
   MDNode *constantOwner;
   Value *read(unsigned number) {
     auto r=machineRegister(decoder.registers->getName(number));
@@ -364,9 +364,9 @@ class FunctionEmitter {
   }
 public:
   FunctionEmitter(Function &function,ObjectDecoder &decoder,const object::ObjectFile &object,
-      bool volatileMemoryReads=false,bool separateConstants=false):
+      bool volatileMemoryAccesses=false,bool separateConstants=false):
     function(function),decoder(decoder),builder(function.getContext()),object(object),
-    volatileMemoryReads(volatileMemoryReads),
+    volatileMemoryAccesses(volatileMemoryAccesses),
     constantOwner(separateConstants?MDNode::getDistinct(function.getContext(),{}):nullptr) {}
   bool emit(ArrayRef<FunctionInstruction> instructions,const FunctionRegisterABI &abi,
             std::string &failure) {
@@ -704,10 +704,10 @@ public:
             Value *pointer=builder.CreateIntToPtr(address,builder.getPtrTy());
             if (store) {
               Value *value=operand(inst.getOperand(5),bits);if (!value) return fail(error);
-              builder.CreateAlignedStore(value,pointer,Align(1));
+              builder.CreateAlignedStore(value,pointer,Align(1),volatileMemoryAccesses);
             } else {
               Value *value=lea?builder.CreateZExtOrTrunc(address,builder.getIntNTy(bits)):
-                  builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1),volatileMemoryReads);
+                  builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1),volatileMemoryAccesses);
               if (!write(inst.getOperand(0).getReg(),value)) return fail(error);
             }
             done=true;break;
@@ -720,7 +720,7 @@ public:
             Value *value=nullptr;
             if (memory) {
               Value *address=memoryAddress(inst,1,sourceBits/8);if (!address) return fail(error);
-              value=builder.CreateAlignedLoad(builder.getIntNTy(sourceBits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryReads);
+              value=builder.CreateAlignedLoad(builder.getIntNTy(sourceBits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
             } else value=read(inst.getOperand(1).getReg());
             if (!value || !write(inst.getOperand(0).getReg(),builder.CreateZExt(value,builder.getIntNTy(bits)))) return fail(error);
             done=true;break;
@@ -739,7 +739,7 @@ public:
             Value *right=nullptr;
             if (memoryRight) {
               Value *address=memoryAddress(inst,2,bits/8);if (!address) return fail(error);
-              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryReads);
+              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
             } else right=operand(inst.getOperand(accumulator?0:2),bits);
             if (!left || !right) return fail(error);
             Value *carry=builder.CreateZExt(flag(0),builder.getIntNTy(bits));
@@ -839,7 +839,7 @@ public:
             Value *right=nullptr;
             if (memoryRight) {
               Value *address=memoryAddress(inst,leftIndex+1,bits/8);if (!address) return fail(error);
-              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryReads);
+              right=builder.CreateAlignedLoad(builder.getIntNTy(bits),builder.CreateIntToPtr(address,builder.getPtrTy()),Align(1),volatileMemoryAccesses);
             } else right=accumulator?operand(inst.getOperand(0),bits):
                 shift && opcode.ends_with("r1")?builder.getIntN(bits,1):operand(inst.getOperand(leftIndex+1),bits);
             if (!accumulator && !memoryRight && !(shift && opcode.ends_with("r1")) &&
