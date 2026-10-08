@@ -17,6 +17,7 @@
 #include "llvm/MC/MCObjectFileInfo.h"
 #include "llvm/MC/MCRegisterInfo.h"
 #include "llvm/MC/MCStreamer.h"
+#include "llvm/MC/MCSection.h"
 #include "llvm/MC/MCSubtargetInfo.h"
 #include "llvm/MC/MCSymbol.h"
 #include "llvm/MC/TargetRegistry.h"
@@ -31,6 +32,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>
@@ -53,22 +55,27 @@ struct RecordingStreamer final : MCStreamer {
   SmallVector<MCInst> instructions;
   unsigned sectionSwitches = 0;
   bool emittedData = false;
+  bool instructionMetadataValid = true;
   std::function<void(const MCInst &, const MCSubtargetInfo &)> inspect;
   explicit RecordingStreamer(MCContext &context) : MCStreamer(context) {}
   bool emitSymbolAttribute(MCSymbol *, MCSymbolAttr) override { return true; }
-  void emitCommonSymbol(MCSymbol *, uint64_t, Align) override {}
-  void emitZerofill(MCSection *, MCSymbol *, uint64_t, Align, SMLoc) override {}
-  void emitBytes(StringRef) override { emittedData = true; }
-  void emitValueImpl(const MCExpr *, unsigned, SMLoc = SMLoc()) override {
+  void emitCommonSymbol(MCSymbol *, uint64_t, Align) override {instructionMetadataValid=false;}
+  void emitZerofill(MCSection *, MCSymbol *, uint64_t, Align, SMLoc) override {instructionMetadataValid=false;}
+  void emitBytes(StringRef) override { emittedData = true; instructionMetadataValid=false; }
+  void emitValueImpl(const MCExpr *, unsigned size, SMLoc = SMLoc()) override {
     emittedData = true;
+    instructionMetadataValid &= getCurrentSectionOnly() &&
+        getCurrentSectionOnly()->getName()==".smp_locks" && size==4;
   }
   void switchSection(MCSection *section, const MCExpr *subsection = nullptr) override {
     ++sectionSwitches;
+    instructionMetadataValid &= section->getName()==".text" || section->getName()==".smp_locks";
     MCStreamer::switchSection(section, subsection);
   }
   void emitInstruction(const MCInst &instruction,
                        const MCSubtargetInfo &subtarget) override {
     instructions.push_back(instruction);
+    instructionMetadataValid &= getCurrentSectionOnly() && getCurrentSectionOnly()->getName()==".text";
     if (inspect) inspect(instruction, subtarget);
   }
 };
@@ -179,13 +186,16 @@ static bool bindOperands(const InlineAsm &assembly, CallBase &call,
 
 static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
                    std::string &expanded, bool allowDirectives = false) {
-  if ((!allowDirectives && body.contains('.')) || body.contains('\\') ||
+  if ((!allowDirectives && (body.contains('.') || body.contains('\\'))) ||
       (body.contains('%') && body.contains("$${")))
     return false; // Metadata sections, labels and macro escapes belong upstream.
   for (size_t i = 0; i < body.size();) {
     if (body[i] != '$') { expanded += body[i++]; continue; }
     if (i + 1 < body.size() && body[i + 1] == '$') {
       expanded += '$'; i += 2; continue;
+    }
+    if (i + 1 < body.size() && body[i+1]=='|') {
+      expanded += body[i+1];i+=2;continue;
     }
     if (body.substr(i).starts_with("${:uid}")) {
       // Each template is assembled in a separate MCContext.
@@ -225,11 +235,19 @@ static bool expand(StringRef body, const std::vector<BoundOperand> &operands,
         i = end;
         continue;
       }
+      if (operand.reg.empty() && !operand.text.empty() && operand.text[0]=='$' &&
+          (modifier=='b' || modifier=='w' || modifier=='k' || modifier=='q' || modifier=='a')) {
+        expanded += modifier=='a'?operand.text.substr(1):operand.text;
+        i=end;continue;
+      }
       if (operand.reg.empty() || (modifier != 'q' && modifier != 'k' &&
           modifier != 'w' && modifier != 'b'))
         return false;
-      unsigned number = std::stoul(operand.reg.substr(1));
-      expanded += registerText(number, modifier == 'q' ? 64 : modifier == 'k' ? 32 : modifier == 'w' ? 16 : 8);
+      std::optional<unsigned> number;
+      for (unsigned bank=0;bank<16;++bank) for (unsigned width:{8U,16U,32U,64U})
+        if (operand.text==registerText(bank,width)) number=bank;
+      if (!number) return false;
+      expanded += registerText(*number, modifier == 'q' ? 64 : modifier == 'k' ? 32 : modifier == 'w' ? 16 : 8);
     } else {
       expanded += operand.text;
     }
@@ -246,7 +264,8 @@ using ParsedInstructionObserver = std::function<void(
 static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
                   std::unique_ptr<MCRegisterInfo> &registerInfo,
                   std::unique_ptr<MCInstrInfo> &instructionInfo,
-                  ParsedInstructionObserver inspect = {}, bool instructionsOnly = false) {
+                  ParsedInstructionObserver inspect = {}, bool instructionsOnly = false,
+                  bool lockMetadataOnly = false) {
   // Symbolic MC operands belong to the local MCContext. Inspect/copy their
   // meaning in the observer; returned instructions are safe only for numeric
   // operands, register IDs and opcode inspection.
@@ -291,6 +310,7 @@ static bool parse(StringRef text, SmallVectorImpl<MCInst> &instructions,
   if (!targetParser) return false;
   parser->setTargetParser(*targetParser);
   if (parser->Run(false) || streamer.instructions.empty() ||
+      (lockMetadataOnly && !streamer.instructionMetadataValid) ||
       (instructionsOnly &&
        (streamer.sectionSwitches > 1 || streamer.emittedData))) return false;
   instructions.append(streamer.instructions.begin(), streamer.instructions.end());
@@ -744,11 +764,11 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
     if (operand.reg == "NEW") operand.text = bits == 32 ? "%r12d" : "%r12";
   }
   std::string expanded;
-  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  if (!expand(assembly->getAsmString(), operands, expanded, true)) return false;
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registerInfo;
   std::unique_ptr<MCInstrInfo> instructionInfo;
-  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+  if (!parse(expanded, instructions, registerInfo, instructionInfo, {}, false, true) ||
       instructions.size() != 1)
     return false;
   const MCInst &instruction = instructions.front();
@@ -857,11 +877,11 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
       delta->getType() != call->getType())
     return false;
   std::string expanded;
-  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  if (!expand(assembly->getAsmString(), operands, expanded, true)) return false;
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registerInfo;
   std::unique_ptr<MCInstrInfo> instructionInfo;
-  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+  if (!parse(expanded, instructions, registerInfo, instructionInfo, {}, false, true) ||
       instructions.size() != 1)
     return false;
   const MCInst &instruction = instructions.front();
@@ -979,11 +999,11 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
       call->getParamElementType(duplicateArgument) != type)
     return false;
   std::string expanded;
-  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  if (!expand(assembly->getAsmString(), operands, expanded, true)) return false;
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registerInfo;
   std::unique_ptr<MCInstrInfo> instructionInfo;
-  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+  if (!parse(expanded, instructions, registerInfo, instructionInfo, {}, false, true) ||
       instructions.size() != 1)
     return false;
   const MCInst &instruction = instructions.front();
@@ -1114,11 +1134,11 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       memory->stripPointerCasts() != duplicate->stripPointerCasts())
     return false;
   std::string expanded;
-  if (!expand(assembly->getAsmString(), operands, expanded)) return false;
+  if (!expand(assembly->getAsmString(), operands, expanded, true)) return false;
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registerInfo;
   std::unique_ptr<MCInstrInfo> instructionInfo;
-  if (!parse(expanded, instructions, registerInfo, instructionInfo) ||
+  if (!parse(expanded, instructions, registerInfo, instructionInfo, {}, false, true) ||
       instructions.size() != 1)
     return false;
   const MCInst &instruction = instructions.front();

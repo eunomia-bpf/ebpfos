@@ -53,5 +53,26 @@ class InlineConstraints(unittest.TestCase):
                 lifted,_=self.lower(f'define {result} @control({argument} %x) {{\n'
                     f'{assign}call {result} asm sideeffect {assembly}\n{ret}\n}}')
                 self.assertIn(' asm ',lifted)
+    def test_lock_annotations_do_not_discard_exception_or_alternative_semantics(self):
+        annotations={
+            'smp':'.pushsection .smp_locks,"a"\n.balign 4\n.long 671f-.\n.popsection\n',
+            'exception':'.pushsection __ex_table,"a"\n.long 671f-.,671f-.,3\n.popsection\n',
+            'alternative':'.pushsection .altinstructions,"a"\n.long 671f-.,671f-.\n.long 1\n.byte 4,4\n.popsection\n',
+            'wrong_record_size':'.pushsection .smp_locks,"a"\n.quad 671f-.\n.popsection\n',
+            'executable_data':'.byte 0x90\n',
+        }
+        for name,annotation in annotations.items():
+            with self.subTest(annotation=name):
+                text=(annotation+'671: lock cmpxchgq $2,$1').replace('"','\\22').replace('\n','\\0A')
+                body=f'''define i64 @locked(ptr align 8 %p,i64 %expected,i64 %desired) {{
+%v = call i64 asm sideeffect "{text}", "={{ax}},=*m,r,0,*m,~{{memory}},~{{dirflag}},~{{fpsr}},~{{flags}}"(ptr elementtype(i64) %p,i64 %desired,i64 %expected,ptr elementtype(i64) %p)
+ret i64 %v
+}}
+'''
+                lifted,_=self.lower(body)
+                if name=='smp':
+                    self.assertIn('cmpxchg ',lifted)
+                    self.assertNotIn('asm sideeffect',lifted)
+                else:self.assertIn('asm sideeffect',lifted)
 
 if __name__=='__main__':unittest.main()

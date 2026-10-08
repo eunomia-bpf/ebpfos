@@ -18,6 +18,7 @@ parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
+parser.add_argument('--family',choices=('arithmetic','atomics'),default='arithmetic')
 args=parser.parse_args()
 out=args.out.resolve();build=args.build.resolve()
 out.mkdir(parents=True,exist_ok=True);build.mkdir(parents=True,exist_ok=True)
@@ -80,11 +81,12 @@ while true; do /bin/busybox sleep 60; done
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
-    command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g','-emit-llvm','-c',HERE/'family_driver.c','-o',build/'driver.bc'])
+    source=HERE/('atomic_driver.c' if args.family=='atomics' else 'family_driver.c')
+    command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g','-emit-llvm','-c',source,'-o',build/'driver.bc'])
     command('lift',['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=p-x86-lower,default<O2>,verify',
         build/'driver.bc','-o',build/'lifted.bc'],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv')))
     command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'lifted.bc','-o',build/'closure.o'])
-    command('native',['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',HERE/'family_driver.c','-o',build/'oracle'])
+    command('native',['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',source,'-o',build/'oracle'])
     command('runner',['clang-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
         ROOT/'experiments/u-imports/write_closure_runner.c',args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
     native=guest('native',args.canonical/'image.bzImage')
@@ -92,7 +94,9 @@ try:
     guest('admission',args.canonical/'image.bzImage')
     if len(native)!=1024 or native!=bpf:raise RuntimeError('arithmetic/flags mismatch; raw cases retained')
     (out/'summary.json').write_text(json.dumps(dict(paired_cases=1024,differences=0,
-        conditions=16,instructions=['ADD64rr','SUB64rr'],canonical_stock_load=True),indent=2)+'\n')
+        conditions=1 if args.family=='atomics' else 16,
+        instructions=['CMPXCHG64rm','XADD64rm'] if args.family=='atomics' else ['ADD64rr','SUB64rr'],
+        canonical_stock_load=True),indent=2)+'\n')
     for name in ('driver.bc','lifted.bc','closure.o'):shutil.copy2(build/name,out/name)
 finally:
     with tarfile.open(str(out)+'.tar.gz','w:gz') as archive:archive.add(out,arcname=out.name)
