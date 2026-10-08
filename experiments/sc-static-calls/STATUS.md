@@ -12,13 +12,16 @@
 | Recover unambiguous source record casts of erased callback pointers | 0 credited; next WK full run pending | Dispatch, conflicting-view and duplicate-record compiler controls pass; KVM pending |
 | Retain original actual arguments after callback specialization | 0 credited; next WK full run pending | Private/public input and reduced-argument controls pass; KVM pending |
 | Check complete memory spans; separate private data and LLVM inaccessible memory from callback storage | 0 credited; next WK full run pending | Crossing-store/read and escaping-address controls pass; KVM pending |
+| Derive operand-free assembly memory effects from LLVM MC, retaining ordering clobbers in IR | 0 credited; next WK full run pending | Barrier, reader, writer, hidden-byte and patch-section compiler controls pass; KVM pending |
 
-Latest rule distinguishes **1,408 private data stores / 2,663 private data
-loads** from callback storage. Wide accesses that cross into a callback field
-stay unresolved and prevent pointer encoding. Compiler controls and canonical
-LLVM verification pass. **36 lowered / 3,514 unresolved**, all 1,581 field
-entries and all static entries remain unchanged: 72,137 unclassified memory
-effects still leave core target sets open.
+Latest rule removes **6,345** false possible writes, including **1,839
+sites in 817 core functions**. It retains assembly and its ordering effects;
+actual stores and unbound instructions remain conservative. Compiler controls,
+shared MC encoder controls and whole-image LLVM verification pass.
+**36 lowered / 3,514 unresolved**; binding entries and target sets are unchanged.
+**65,792** unclassified memory effects still leave core sets open (33,845
+unmapped stores, 24,503 opaque direct calls, 5,591 memory intrinsics and 1,853
+opaque indirect calls). No admission or differential execution is claimed.
 
 The [ranked core queue](PRIORITY.md) remains clocksource reads (1,481 core /
 14,371 image roots), then the other core callback fields; APIC read blocks
@@ -26,8 +29,8 @@ The [ranked core queue](PRIORITY.md) remains clocksource reads (1,481 core /
 WK reference: 1,475 admitted / 1,417 closure-complete (042115); next full
 acceptance and separate-native KVM differential remain pending.
 
-Raw: `results/sc-write-spans-20261008.tar.gz`: `summary.json`, `compare.py`,
-binding reports, before/after store/read/private-data controls and verification
-logs. Source input correction: `results/sc-source-inputs-20261008.tar.gz`
-(88 sites regain known targets, none in the current core; no lowering gain).
-Canonical inputs are referenced.
+Raw: `results/sc-mc-memory-20261008.tar.gz`: `summary.json`, `compare.py`,
+`core-effects.json`, binding reports, before/after barrier controls, reader/store
+refusals, shared MC encoder controls and compiler/LLVM verification logs.
+Earlier rules: `results/sc-write-spans-20261008.tar.gz` and
+`results/sc-source-inputs-20261008.tar.gz`. Canonical inputs are referenced.

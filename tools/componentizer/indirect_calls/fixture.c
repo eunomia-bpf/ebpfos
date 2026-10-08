@@ -9,6 +9,7 @@ const struct operations null_operations = {0};
 static long private_counter;
 void private_count(long x) { __builtin_assume(x>=0); private_counter+=x; }
 long private_count_read(void) { return private_counter; }
+void compiler_barrier(void) { __asm__ volatile("" ::: "memory"); }
 struct operations mutable_operations = {target_add};
 static __attribute__((noinline)) void store_callback(struct operations *ops,long (*fn)(long)) {
     ops->run=fn;

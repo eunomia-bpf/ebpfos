@@ -36,7 +36,18 @@ struct IndirectAnalysis {
   bool opaqueWrites=false,opaqueReads=false;
   std::map<GlobalVariable *,bool> privateData;
   unsigned privateDataWrites=0,privateDataReads=0;
+  std::map<InlineAsm *,std::optional<ebpfos::AssemblyMemoryEffects>> assemblyEffects;
+  unsigned assemblyNoMemory=0,assemblyReadOnly=0,assemblyWrites=0;
+  std::map<Function *,std::array<unsigned,3>> assemblyEffectOwners;
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
+  ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
+    if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))if(ebpfos::assemblyMemoryEffectsEligible(*call)) {
+      auto found=assemblyEffects.find(assembly);
+      if(found==assemblyEffects.end())found=assemblyEffects.emplace(assembly,ebpfos::assemblyMemoryEffects(*call)).first;
+      if(found->second)return *found->second;
+    }
+    return {call->mayReadFromMemory(),call->mayWriteToMemory()};
+  }
   static bool opaqueCall(CallBase *call) {
     // LLVM's inaccessible memory is disjoint from addressable source storage
     // (for example llvm.assume's compiler state), including callback fields.
@@ -327,8 +338,15 @@ struct IndirectAnalysis {
         // Unavailable code and assembly can write callback storage too. A
         // lifetime/debug intrinsic does not change the stored source value.
         bool opaque=opaqueCall(c);
-        if(opaque && c->mayReadFromMemory())opaqueReads=true;
-        if(opaque && c->mayWriteToMemory() && !isa<MemIntrinsic>(c)) {
+        auto memory=callEffects(c);
+        if(c->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*c))
+          if(auto &summary=assemblyEffects.at(cast<InlineAsm>(c->getCalledOperand()));summary) {
+            if(summary->writes){++assemblyWrites;++assemblyEffectOwners[&f][2];}
+            else if(summary->reads){++assemblyReadOnly;++assemblyEffectOwners[&f][1];}
+            else {++assemblyNoMemory;++assemblyEffectOwners[&f][0];}
+          }
+        if(opaque && memory.reads)opaqueReads=true;
+        if(opaque && memory.writes && !isa<MemIntrinsic>(c)) {
           auto r=a.site(c);r["reason"]="opaque_call_memory_effect";
           r["callee"]=a.operand(c->getCalledOperand());
           unattributedWrites.push_back(std::move(r));opaqueWrites=true;

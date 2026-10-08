@@ -267,7 +267,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
     // other reads and memory-effecting assembly keep field encoding open.
     for(auto &f:m)for(auto &i:instructions(f)) {
       if(auto *call=dyn_cast<CallBase>(&i)) {
-        if(IndirectAnalysis::opaqueCall(call) && call->mayReadOrWriteMemory())selected.clear();
+        auto memory=analysis.callEffects(call);
+        if(IndirectAnalysis::opaqueCall(call) && (memory.reads || memory.writes))selected.clear();
       }
       if(auto *load=dyn_cast<LoadInst>(&i))if(!analysis.residence(load->getPointerOperand()).first) {
         if(a.callbackTable(load->getPointerOperand()))continue;
@@ -575,8 +576,16 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       for(auto &row:analysis.unattributedWrites)
         if(auto reason=row.getAsObject()->getString("reason"))++reasons[reason->str()];
       json::Object counts;for(auto &[reason,count]:reasons)counts[reason]=count;
+      json::Array assemblyOwners;
+      for(auto &[function,count]:analysis.assemblyEffectOwners)
+        assemblyOwners.push_back(json::Object{{"function",function->getName()},
+          {"no_memory",count[0]},{"read_only",count[1]},{"writes",count[2]}});
       json::Object writeEffects{{"private_data_writes",analysis.privateDataWrites},
         {"private_data_reads",analysis.privateDataReads},
+        {"mc_assembly_no_memory",analysis.assemblyNoMemory},
+        {"mc_assembly_read_only",analysis.assemblyReadOnly},
+        {"mc_assembly_writes",analysis.assemblyWrites},
+        {"mc_assembly_owners",std::move(assemblyOwners)},
         {"unattributed_writes",analysis.unattributedWrites.size()},
         {"unattributed_by_reason",std::move(counts)}};
       std::error_code error;raw_fd_ostream out(report,error);

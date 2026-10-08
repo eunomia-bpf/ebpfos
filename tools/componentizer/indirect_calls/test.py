@@ -34,7 +34,34 @@ def main():
         return json.loads((out/(stem+'.json')).read_text())
     data = discover('fixture')
     flags = subprocess.check_output(['llvm-config', '--cxxflags', '--ldflags', '--libs',
-        'core', 'analysis', 'passes', 'transformutils', 'irreader'], text=True).split()
+        'core', 'analysis', 'passes', 'transformutils', 'irreader', 'mc', 'mcparser', 'x86'], text=True).split()
+    run(['clang++', '-O1', here/'test_asm_memory_effects.cpp', '-o', out/'asm-memory-effects', *flags])
+    run([out/'asm-memory-effects'])
+    # Use the same source tables to check an assembly observer, writer and
+    # undecoded bytes. No assembly is removed or translated by this pass.
+    for kind,assembly in [('read','movq (%rax), %rbx'),
+                          ('write','movq %rax, (%rbx)'),('bytes','.byte 0x90')]:
+        (out/(kind+'-effect.ll')).write_text(
+            'target triple = "x86_64-pc-linux-gnu"\n'
+            'define void @assembly_effect() {\n'
+            '  call void asm sideeffect "'+assembly+'", "~{rbx},~{memory}"()\n'
+            '  ret void\n}\n')
+        run(['llvm-as',out/(kind+'-effect.ll'),'-o',out/(kind+'-effect.bc')])
+        run(['llvm-link',out/'fixture.bc',out/(kind+'-effect.bc'),'-o',out/(kind+'-tables.bc')])
+        env={**os.environ,'EBPFOS_STATIC_CALL_BTF':str(out/'fixture.o'),
+             'EBPFOS_FIELD_BINDINGS_OUT':str(out/(kind+'-tables.json'))}
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-lower,verify',out/(kind+'-tables.bc'),'-disable-output'],env=env)
+        effects=json.loads((out/(kind+'-tables.json')).read_text())
+        entry=next(r for r in effects['fields'] if r['field']=='struct operations.run')
+        assert entry['closed']==(kind=='read') and not entry['encoded']
+        counts=effects['write_effects']
+        if kind=='read':
+            assert counts['mc_assembly_read_only']==1
+        elif kind=='write':
+            assert counts['mc_assembly_writes']==1 and counts['unattributed_writes']
+        else:
+            assert not counts['mc_assembly_writes'] and counts['unattributed_writes']
     run(['clang++', '-O1', here.parent/'static_calls/test_object_types.cpp',
          '-I', here.parents[2]/'kernel/tools/lib', '-o', out/'object-types', *flags,
          '-l:libbpf.so.1', '-lelf', '-lz'])
@@ -49,6 +76,7 @@ def main():
     assert erased['targets']==field['targets'] and erased['nullable']
     record = next(r for r in data['fields'] if r['name']=='struct operations.run')
     assert not any(r['function']=='private_count' for r in data['unattributed_writes'])
+    assert not any(r['function']=='compiler_barrier' for r in data['unattributed_writes'])
     assert set(record['writers']) == {'store_callback', 'stack_ops_caller'}
     constructor=next(r for r in data['callback_arguments'] if r['interface']=='store_callback')
     assert constructor['argument']==0 and constructor['source_argument']==1

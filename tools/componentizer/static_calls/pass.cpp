@@ -3,6 +3,7 @@
 #include "../btf_image.h"
 #include "../btf_image_types.h"
 #include "binding.h"
+#include "../indirect_calls/asm_memory_effects.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "../component_link/parameter_debug.h"
 #include "../debug_linkage.h"
@@ -26,6 +27,7 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/raw_ostream.h"
 #include <cstdlib>
+#include <array>
 #include <functional>
 #include <map>
 #include <set>
