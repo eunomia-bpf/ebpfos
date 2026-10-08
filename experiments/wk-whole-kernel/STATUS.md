@@ -4,9 +4,9 @@ Last completed run: compiled **13736/20,965**; own-body admitted **1759/20,965**
 
 Delta from previous full run on the same IR/BTF/guest image: compiled +468, admitted +284, closure_complete +231.
 
-This run also repairs measurement: Stock log level 2 retains earlier successful global checks; ordinary BPF sections let libbpf link native init/function/data sections. Source bodies and prototypes are unchanged. Admission changes include this repair, not just compiler rules.
+Delta includes measurement repairs: log level 2 retains earlier global successes; ordinary BPF sections permit libbpf linking. Source bodies/prototypes unchanged; no per-rule attribution.
 
-Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
+Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission requires named global success, retained when a later callee fails. Real callees remain global; compiler-kept statics are checked in caller context. Missing dependencies and stopped checks leave bodies unmeasured. No placeholders; entries never executed.
 
 | Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |
 |---|---:|---|---|---|
@@ -33,10 +33,10 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 
 Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `sized_strscpy` 8804 (not compiled, P); `delta_to_ns_safe` 8796 (not compiled, V); `__ebpfos_bound_apic_call_read` 8789 (unavailable body or binding, SC); `copy_from_kernel_nofault` 8788 (not compiled, P); `_prb_read_valid` 8786 (not compiled, P). Unresolved extern bindings to compiled functions (SC): `acpi_fwnode_device_is_available` 13; `ftrace_stub` 11; `rcu_sr_normal_gp_cleanup_work` 11.
 
-U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261008T055751Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed compiler/KVM logs. Completed runs discard load objects/units; only two full raw directories remain.
+Assembly effect semantics also involve U; CALLX belongs to SC. Closure-complete conjoins admissions over the graph, including auxiliaries; open edges block it. Full rankings: `results/wk-20261008T055751Z/summary.json.gz`; per-function tables/verdicts and compiler/KVM logs alongside it, compressed. Only two completed raw runs remain; objects/units deleted.
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).
 
-Raw-log audit: 13,908 distinct KVM loads; named admissions, first failures, closure and blocker rankings agree with the compressed evidence (`whole-run-audit.json.gz`). All three deltas are gains with no lost functions.
+Last full audit: 13,908 distinct KVM loads; named admissions, first failures, closure and blocker rankings match (`whole-run-audit.json.gz`). No lost functions in its three deltas.
 
-Fresh canonical `wk-20261008T093152Z` is running with newer compiler sources; the watcher remains active.
+Active canonical `wk-20261008T093152Z`: all originals attempted; **13,756/20,965 compiled (+20 vs last full; 29 gained, 9 lost)**; **202/318 auxiliaries compiled**. Compiler-only causes: inline assembly 4,330 (P, −10), indirect calls 2,167 (SC, unchanged), unimplemented opcode 348 (U, unchanged). Compressed coverage/causes/regressions saved. Load workers 6; KVM workers 16. Own-body/closure delta pending; watcher active.
