@@ -24,6 +24,11 @@ def main():
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--packet-plugin', type=Path)
     parser.add_argument('--abi-plugin', type=Path)
+    parser.add_argument('--callsite-plugin', type=Path)
+    parser.add_argument('--export-test-helper', action='store_true',
+                        help='export the selected private C control body for independent verification')
+    parser.add_argument('--null-pointer-is-valid', action='store_true',
+                        help='compile C controls with Linux null-pointer semantics')
     parser.add_argument('--varargs-plugin', type=Path,
                         help='compile a C control with its native ABI, then lower SysV varargs')
     parser.add_argument('--promote-private-arguments', action='store_true',
@@ -38,7 +43,7 @@ def main():
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
     a = parser.parse_args()
-    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin'):
+    for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
@@ -47,6 +52,8 @@ def main():
         parser.error('--recover-source-types requires --type-plugin')
     if a.varargs_plugin and not a.control_source:
         parser.error('--varargs-plugin requires a native-ABI C control')
+    if (a.export_test_helper or a.null_pointer_is_valid) and not a.control_source:
+        parser.error('control export/null-pointer options require --control-source')
     a.build.mkdir(parents=True, exist_ok=True)
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -66,10 +73,11 @@ def main():
         return subprocess.check_output(['llvm-config-18', *parts], text=True).split()
 
     if a.control_source:
-        command('native-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c',
+        semantics = ['-fno-delete-null-pointer-checks'] if a.null_pointer_is_valid else []
+        command('native-source', ['clang-18', *semantics, '-O2', '-g', '-emit-llvm', '-c',
             a.control_source, '-o', a.build / 'native.bc'])
         target = [] if a.varargs_plugin else ['-target', 'bpf']
-        command('bpf-source', ['clang-18', *target, '-O2', '-g', '-emit-llvm',
+        command('bpf-source', ['clang-18', *target, *semantics, '-O2', '-g', '-emit-llvm',
             '-c', a.control_source, '-o', a.build / 'bpf.bc'])
     else:
         command('build-driver', ['clang++-18', *flags('--cxxflags'), '-O2',
@@ -84,6 +92,18 @@ def main():
         command('bpf-source', [a.build / 'driver', '--input', source, '--entry', a.entry,
             '--out', a.build / 'bpf.bc'])
     current = a.build / 'bpf.bc'
+    if a.callsite_plugin:
+        command('bpf-callsite-contracts', ['opt-18', '-load-pass-plugin', a.callsite_plugin,
+            '-passes=ebpfos-callsite-contracts,verify', current, '-o', a.build / 'contracts.bc'])
+        current = a.build / 'contracts.bc'
+    if a.export_test_helper:
+        command('build-export-driver', ['clang++-18', *flags('--cxxflags'), '-O2',
+            ROOT / 'tools/componentizer/whole_kernel/scalar_test_driver.cpp',
+            *flags('--ldflags', '--system-libs', '--libs', 'core', 'irreader',
+                   'bitwriter', 'transformutils'), '-o', a.build / 'driver'])
+        command('bpf-export-test-helper', [a.build / 'driver', '--export-only', '--input',
+            current, '--entry', a.entry, '--out', a.build / 'export.bc'])
+        current = a.build / 'export.bc'
     if a.varargs_plugin:
         command('bpf-native-varargs', ['opt-18', '-load-pass-plugin', a.varargs_plugin,
             '-passes=ebpfos-native-varargs,verify', current, '-o', a.build / 'varargs.bc'])

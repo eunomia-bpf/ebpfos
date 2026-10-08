@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
+#include "../component_link/callsite_contracts.h"
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -77,6 +78,11 @@ int main(int argc, char **argv) {
       cu->replaceGlobalVariables(nullptr); cu->replaceImportedEntities(nullptr);
       cu->replaceMacros(nullptr);
     }
+  // Aliases are escaping interfaces for this analysis; retain that evidence
+  // until after contracts have been inferred on the original private symbols.
+  if (Prepare)
+    errs() << "CALLSITE_CONTRACTS nonnull_arguments="
+           << component_link::inferCallsiteContracts(*source) << '\n';
   SmallVector<GlobalAlias *, 16> aliases;
   for (GlobalAlias &a : source->aliases()) if (isa<Function>(a.getAliaseeObject())) aliases.push_back(&a);
   for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }

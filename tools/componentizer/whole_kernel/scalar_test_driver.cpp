@@ -17,6 +17,7 @@ using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> Entry("entry", cl::Required);
 static cl::opt<bool> Native("native", cl::init(false));
+static cl::opt<bool> ExportOnly("export-only", cl::init(false));
 
 class References : public ValueMaterializer {
   Module &unit;
@@ -49,6 +50,16 @@ int main(int argc, char **argv) {
   auto source = parseIRFile(Input, diagnostic, c);
   if (!source) { diagnostic.print(argv[0], errs()); return 1; }
   auto *original = source->getFunction(Entry);
+  if (ExportOnly) {
+    // Compiler controls already contain their C test driver. Export the
+    // selected real body as WK does, retaining every body and call unchanged.
+    if (!original || original->isDeclaration())return 2;
+    original->setLinkage(GlobalValue::ExternalLinkage);
+    original->setVisibility(GlobalValue::DefaultVisibility);original->setComdat(nullptr);
+    if (verifyModule(*source,&errs()))return 1;
+    std::error_code ec;raw_fd_ostream output(Out,ec);if(ec)return 1;
+    WriteBitcodeToFile(*source,output);return 0;
+  }
   if (!original || original->isDeclaration() || original->isVarArg() ||
       original->arg_size() > 5 || !original->getReturnType()->isIntegerTy() ||
       original->getReturnType()->getIntegerBitWidth() > 64) return 2;

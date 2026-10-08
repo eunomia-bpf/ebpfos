@@ -1048,13 +1048,11 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
         auto *pointer=types.image.type(types.image.strip(id));
         auto *record=pointer && btf_is_ptr(pointer) ?
             types.image.type(types.image.strip(pointer->type)) : nullptr;
-        if (!unobserved && (!record || !btf_is_struct(record) || !record->size ||
-            types.image.name(types.image.strip(pointer->type)).empty() ||
-            variable->getType()!=source ||
-            (!contract && !uniqueRecord(types.image.strip(pointer->type))))) {
-          retained.push_back(node);continue;
-        }
-        if (!unobserved && !types.describes(id,source)) {
+        bool nativeRecord=record && btf_is_struct(record) && record->size &&
+            !types.image.name(types.image.strip(pointer->type)).empty() &&
+            variable->getType()==source &&
+            (contract || uniqueRecord(types.image.strip(pointer->type)));
+        if (nativeRecord && !types.describes(id,source)) {
           auto *outer=source;
           while (auto *derived=dyn_cast_or_null<DIDerivedType>(outer))
             outer=derived->getBaseType();
@@ -1064,9 +1062,36 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           if (!description || description->isForwardDecl() ||
               !uniqueRecord(types.image.strip(pointer->type)) ||
               !types.describesParameter(id,source)) {
-            retained.push_back(node);continue;
+            nativeRecord=false;
           }
         }
+        // LLVM nonnull is a producer contract, including the whole-image
+        // all-callsite inference for private interfaces. Carry it to stock
+        // generic memory arguments only when their source extent is complete.
+        // This grants no native BTF identity, trust or extra accessible bytes.
+        auto unqualified=[](DIType *type) {
+          while (auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+            unsigned tag=derived->getTag();
+            if (!ImageTypes::pointerTags(derived).empty())return static_cast<DIType *>(nullptr);
+            if (tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+                tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+            type=derived->getBaseType();
+          }
+          return type;
+        };
+        auto *sourcePointer=dyn_cast_or_null<DIDerivedType>(unqualified(source));
+        auto *extent=sourcePointer && sourcePointer->getTag()==dwarf::DW_TAG_pointer_type ?
+            unqualified(sourcePointer->getBaseType()) : nullptr;
+        bool nonnull=function.getArg(index-1)->hasNonNullAttr() &&
+            function.getArg(index-1)->getType()->isPointerTy() &&
+            function.getArg(index-1)->getType()->getPointerAddressSpace()==0 &&
+            variable->getType()==source && sourcePointer &&
+            sourcePointer->getSizeInBits()==module.getDataLayout().getPointerSizeInBits(0) &&
+            extent && extent->getSizeInBits() && !(extent->getSizeInBits()%8) &&
+            variable->getAnnotations().empty();
+        if (auto *description=dyn_cast_or_null<DICompositeType>(extent))
+          nonnull &= !description->isForwardDecl();
+        if (!unobserved && !nativeRecord && !nonnull) {retained.push_back(node);continue;}
         SmallVector<Metadata *,4> annotations;
         bool existing=false;
         if (auto *array=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
@@ -1101,7 +1126,8 @@ static unsigned callParameters(Module &module, ImageTypes &types, unsigned &unus
           if (!unobserved) {retained.push_back(node);continue;}
         }
         annotations.push_back(MDTuple::get(context,{
-          MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:untrusted")}));
+          MDString::get(context,"btf_decl_tag"),
+          MDString::get(context,!unobserved && !nativeRecord && nonnull ? "arg:nonnull" : "arg:untrusted")}));
         auto *replacement=DILocalVariable::get(context,scope,variable->getName(),
             variable->getFile(),variable->getLine(),source,index,variable->getFlags(),
             variable->getAlignInBits(),MDTuple::get(context,annotations));

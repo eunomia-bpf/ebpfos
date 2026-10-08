@@ -10,11 +10,21 @@
 | Select small immutable data-table contents directly; preserve actual pointer roots, modular GEP indices and dominating source index tests | Pending next WK full comparison; LLVM verification across the image passed (348 functions transformed, not an admission count) | Original `intel_pmu_event_map`: 4,096 paired cases, zero differences, nine results. Generic pointer-table control: 4,096 paired cases, zero differences, three results. Both independently accepted globals |
 | Complete empty forward enum descriptions from one unannotated matching-image definition, including enum64 | Pending next WK full comparison; whole-image LLVM verification passed (four descriptions completed, not an admission count) | Generic nested-enum control: 4,096 paired KVM cases, zero differences, 1,236 results; independently accepted global |
 | Project private prototypes after LLVM argument promotion/deletion before lowering wide signatures; retain fixed allocas in the new entry block | Pending next WK full comparison; whole-image LLVM verification passed (15 prototypes projected, not an admission count) | Generic promoted/deleted-argument control: 4,096 paired KVM cases, zero differences, 3,460 results; independently accepted global |
-| Lower native SysV integer/pointer varargs to caller-owned GP/overflow storage; keep copied list offsets as separate scalar fields | Pending WK's next full run; whole-image LLVM verification passed (20 functions, 371 calls, 25 late list copies; not admission counts) | Generic native-ABI control: 4,096 paired KVM cases, zero differences, 3,968 results; independently accepted global. Covers signed integers, pointer dereference/equality, GP-to-overflow transition, observed GP offset, repeated start and copy |
+| Lower native SysV integer/pointer varargs to caller-owned GP/overflow storage; keep copied list offsets as separate scalar fields | `sscanf` newly independently admitted in WK `042115`; isolated total unavailable, its closure rejects at `vsscanf` | Generic native-ABI control: 4,096 paired KVM cases, zero differences, 3,968 results; independently accepted global. Covers signed integers, pointer dereference/equality, GP-to-overflow transition, observed GP offset, repeated start and copy |
 | Pack valid direct-only targets independently of unrelated unrecoverable prototypes with the same LLVM shape; keep indirect groups consistent | Pending WK's next full run; whole-image LLVM verification packs 571 functions versus 568, not admission counts | C-derived ABI collision control: 4,096 paired KVM cases, zero differences, 4,086 results; independently accepted global. The old compiler leaves the unchanged C body unable to codegen when the unrelated declaration is present |
 | Describe one-field integer records with their actual integer register BTF; retain original record layout for linking | Pending WK's next full run; whole-image LLVM verification corrected 128 descriptions in 101 functions, not admission counts | Original `pgprot2cachemode`: 4,096 paired KVM cases, zero differences, three results; independently accepted global |
 | Resolve native types and stock argument contracts by executable symbol after debug-name changes; retain layout checks | Pending WK's next full run; full-image LLVM recovery retains 6,080 parameter contracts, not admissions | Original `__bpf_prog_ret1` with a renamed debug scope: 4,096 paired KVM cases, zero differences; independently accepted global |
 | Emit zero-extent BTF for unobserved record/function pointers; preserve source types for linking | Pending WK's next full run; whole-image LLVM verification changes 2,418 argument descriptions in 1,978 exported bodies, not admissions | Original core `alloc_rt_sched_group`: 4,096 paired KVM cases, zero differences; independently accepted global. This configuration returns one |
+| Infer non-null inputs from every direct caller of original private functions; carry complete generic memory contracts into stock BTF | Pending next WK full run; whole-image LLVM inference establishes 746 formal contracts, not admissions | Generic caller-owned record read/write control with Linux null-pointer semantics: 4,096 separate native/eBPF KVM cases, zero return or stored-field differences; independently accepted global |
+
+Caller-contract raw: `results/v-callsite-contracts-20261008.tar.gz`
+(`host-metadata/`, `differential-current/`, `baseline-kvm/`, `unused-current/`,
+`renamed-current/`, `diagnostics/`, `whole-image-*.log`, `image-control.cpp`,
+`build-*.log`, `wk-observation.json`, `inspect.cpp`, `inspect.log`,
+`cluster-functions.txt`, `program.o`, `final-object.sha256`).
+The previous compiler rejects the control through nullable memory. Public,
+unknown, weak, aliased and escaped inputs remain excluded; source dereferences
+do not establish non-nullness. This is a compiler control, not Linux-source coverage.
 
 Unused-pointee raw: `results/v-unused-pointee-20261008.tar.gz`
 (`host-final/`, `existing/`, `renamed/`, `differential-bpf/`, `baseline-kvm/`,
@@ -24,14 +34,13 @@ The previous compiler rejects the same scheduler body because its argument
 reference size is unknown. Source-layout mismatches remain rejected at linking;
 observed pointers, type tags and explicit argument contracts remain excluded.
 
-WK's completed `20261008T030431Z` table records 12,957/20,965 compiled,
-1,444 independently admitted bodies and 1,394 closure-complete functions:
-+55 compiled, -1 admitted and +17 closure-complete from the previous full run.
-It mixes compiler rules with a BTF function-name measurement repair; no
-isolated per-rule delta is available. Its compiler snapshot is `8a0f3cb8`,
-before the private-prototype, varargs, prototype-isolation and integer-wrapper
-rules above. The largest remaining type cluster is invalid access through
-nullable memory (737), followed by unsupported argument ABI (727).
+WK's completed `20261008T042115Z` table records 13,268/20,965 compiled,
+1,475 independently admitted bodies and 1,417 closure-complete functions:
++311 compiled, +31 admitted and +23 closure-complete from the previous full run.
+It mixes compiler rules with a measurement-call repair; no isolated per-rule
+total is available. Its compiler snapshot is `074d5f47`, before the integer-wrapper,
+debug-name, unused-pointee and caller-contract rules above. The largest remaining
+type cluster is invalid access through nullable memory (748).
 Whole-image admission comes only from WK, with stock rules and limits unchanged.
 
 Debug-name rule raw: `results/v-debug-name-contracts-20261008.tar.gz`

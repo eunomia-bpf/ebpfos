@@ -2,10 +2,18 @@
 #include "subprograms.h"
 #include "stack_borrows.h"
 #include "register_results.h"
+#include "callsite_contracts.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 
 namespace {
+struct CallsiteContracts : llvm::PassInfoMixin<CallsiteContracts> {
+  llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
+    unsigned arguments = component_link::inferCallsiteContracts(module);
+    llvm::errs() << "CALLSITE_CONTRACTS nonnull_arguments=" << arguments << '\n';
+    return arguments ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
+  }
+};
 struct Subprograms : llvm::PassInfoMixin<Subprograms> {
   llvm::PreservedAnalyses run(llvm::Module &module, llvm::ModuleAnalysisManager &) {
     return component_link::finalizeSubprograms(module)
@@ -30,7 +38,8 @@ extern "C" LLVM_ATTRIBUTE_WEAK llvm::PassPluginLibraryInfo llvmGetPassPluginInfo
     [](llvm::PassBuilder &builder) {
       builder.registerPipelineParsingCallback([](llvm::StringRef name, llvm::ModulePassManager &passes,
           llvm::ArrayRef<llvm::PassBuilder::PipelineElement>) {
-        if (name == "ebpfos-component-subprograms")passes.addPass(Subprograms());
+        if (name == "ebpfos-callsite-contracts")passes.addPass(CallsiteContracts());
+        else if (name == "ebpfos-component-subprograms")passes.addPass(Subprograms());
         else if (name == "ebpfos-inline-register-results")passes.addPass(RegisterResults());
         else if (name == "ebpfos-inline-stack-borrows")passes.addPass(StackBorrows());
         else return false;
