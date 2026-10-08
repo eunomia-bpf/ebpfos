@@ -87,6 +87,48 @@ class Results(unittest.TestCase):
         apply_verdict(row,dict(rc=0,global_functions=2),raw,'')
         self.assertTrue(row['admitted'])
 
+    def test_optional_btf_diagnostic_does_not_hide_terminal_failure(self):
+        # Recorded rcu_segcblist_advance failure, WK run 20261007T223250Z,
+        # kvm/2.tar.gz, 5955.verifier. Both earlier diagnostics were nonfatal.
+        raw = """arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: (18) r1 = 0xffff888005ebc350
+3: (85) call pc+2
+arg#0 type tag is not supported in static functions
+6: (71) r3 = *(u8 *)(r1 +112)
+7: (79) r3 = *(u64 *)(r1 +8)
+8: (79) r3 = *(u64 *)(r3 +0)
+R3 invalid mem access 'scalar'
+processed 6 insns (limit 1000000)
+"""
+        failure, pc = verifier_failure(raw)
+        self.assertEqual(failure, "R3 invalid mem access 'scalar'")
+        self.assertEqual(pc, 8)
+        self.assertEqual(classify(failure), 'pointer_provenance')
+        # Recorded get_work_pool failure, same run, recovered-7.tar.gz.
+        raw = """arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+0: (18) r1 = 0xffff88800255c550
+2: (85) call pc+1
+Global function get_work_pool() return value not void or scalar. Only those are supported.
+Caller passes invalid args into func#1 ('get_work_pool')
+processed 2 insns (limit 1000000)
+"""
+        failure, pc = verifier_failure(raw)
+        self.assertIn('return value not void or scalar', failure)
+        self.assertEqual(pc, 2)
+        self.assertEqual(classify(failure), 'return_abi')
+        self.assertEqual(verifier_failure("arg#0 reference type('UNKNOWN ') size cannot be determined: -22\n")[1], None)
+
+    def test_quoted_pointer_type_does_not_assign_symbol_owner(self):
+        for category, message in [
+            ('btf_prototype', "arg#0 reference type('UNKNOWN ') size cannot be determined: -22"),
+            ('pointer_provenance', "R1 invalid mem access 'mem_or_null'"),
+            ('return_abi', 'Global function get_work_pool() return value not void or scalar. Only those are supported.'),
+        ]:
+            row = dict(compiled=True, verification='verifier_failure',
+                       verifier_class=category, verifier_message=message)
+            self.assertEqual(owner(cause(row), []), 'V')
+        self.assertEqual(owner("unresolved_symbol: failed to find BTF for extern '<symbol>'", []), 'SC')
+
 
 def extraction(tool):
     with tempfile.TemporaryDirectory(prefix='wk-extract-') as tmp:

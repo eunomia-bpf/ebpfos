@@ -406,6 +406,7 @@ def classify(text):
         ('unbounded|min value is negative|max value is outside', 'offset_bounds'),
         ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
         ('too large|too many|complexity|processed.*limit', 'verifier_limit'),
+        ('return value not void or scalar', 'return_abi'),
         ('arg#|argument|prototype|return type|btf.*func', 'btf_prototype'),
         ('unreleased|reference|ref_obj', 'ownership'), ('lock', 'lock_state'),
         ('subprog|call stack|call depth|recursive', 'call_structure'),
@@ -419,18 +420,28 @@ def classify(text):
 def verifier_failure(text):
     """Find the terminating diagnostic, before verifier statistics."""
     lines = text.splitlines()
+    instruction_lines = [(n, int(match[1])) for n, line in enumerate(lines)
+                         if (match := re.match(r'^\s*(\d+): \([0-9a-f]+\)', line))]
+    # BTF setup can print a failed optional argument description and still
+    # continue verification. Static-call argument tags do this too. A later
+    # instruction proves that such a diagnostic did not terminate the load.
+    last_instruction_line = instruction_lines[-1][0] if instruction_lines else -1
     pattern = re.compile(r"invalid mem access|invalid access to|type=.*expected=|invalid bpf_context|"
         r"not allowed|unsupported|unreleased reference|infinite loop|back-edge|"
         r"too (?:many|large)|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
-        r"invalid|cannot", re.I)
+        r"return value not void or scalar|invalid|cannot", re.I)
+    candidates = []
     for n, line in enumerate(lines):
         if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue
         if pattern.search(line) and not re.match(r'^\s*\d+:', line):
-            preceding = '\n'.join(lines[:n])
-            insns = re.findall(r'^\s*(\d+): \([0-9a-f]+\)', preceding, re.M)
-            return line.strip(), int(insns[-1]) if insns else None
+            candidates.append((n, line.strip()))
+    terminating = [(n, line) for n, line in candidates if n > last_instruction_line]
+    if terminating or candidates:
+        n, failure = (terminating or candidates)[0]
+        preceding = [pc for line, pc in instruction_lines if line < n]
+        return failure, preceding[-1] if preceding else None
     return message(text), None
 
 

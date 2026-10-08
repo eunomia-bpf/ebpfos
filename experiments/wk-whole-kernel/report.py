@@ -98,9 +98,11 @@ def cause(row):
 
 def owner(cause, candidates):
     if re.search(r'CTTZ|CTLZ|CTPOP', cause, re.I): return 'U'
-    if 'ABI' in cause: return 'V'
+    if 'abi' in cause.lower(): return 'V'
     if any(s in cause for s in ['assembly', 'inline asm', 'inline assembly', 'Cannot select', 'instruction']): return 'P'
-    if any(s in cause for s in ['callee', 'body', 'indirect', 'symbol', 'call_structure', 'component_link']): return 'SC'
+    # Quoted type/register names also normalize to '<symbol>'. That report
+    # placeholder does not identify an unresolved ELF symbol or a call edge.
+    if any(s in cause for s in ['callee', 'body', 'indirect', 'unresolved_symbol', 'call_structure', 'component_link']): return 'SC'
     if any(s in cause for s in ['ownership', 'lock_state', 'loop_bound', 'stack', 'verifier_limit']): return 'U'
     if any(s in cause for s in ['types', 'btf_', 'pointer', 'bounds', 'global_linkage']): return 'V'
     if any(re.search(r'write|lock|alloc|refcount|per.cpu|loop', c) for c in candidates): return 'U'
