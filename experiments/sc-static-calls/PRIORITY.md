@@ -1,6 +1,6 @@
 # SC call barriers, ranked against CORE.md
 
-WK 093152 graph: **2,133 core image members / 21,462 image roots**.
+WK 152148 graph: **2,133 core image members / 21,462 image roots**.
 Each count is distinct roots reaching an unresolved owner. Sets overlap;
 these are priorities, not admissions. Indirect sites use the final C++ lowering
 report. Printed fields ambiguous between native IDs stay as separate value
@@ -23,14 +23,14 @@ are actual graph edges to open bound entries.
 | `__SCK__apic_call_read` | 1,477 | 14,366 |
 
 Clocksource has five observed targets; its writer effects remain open.
-APIC read also blocks **8,801 compiled functions** in WK, a separate measure;
+APIC read also blocks **9,475 compiled functions** in WK, a separate measure;
 its unknown update destinations remain open. Core callback sets include five
 scheduling targets in `balance_callback.func` and 69 targets in
 `callback_head.func`; neither set closes yet.
 
-Raw: `results/sc-call-storage-20261008.tar.gz`, under `priority/`:
-`summary.json`, `ranked-bindings.json`, `ranked-bindings.tsv`, C++ report
-projections, `project.py`, `rank-calls.py`, `checks.json`, `report.log`.
+Raw: `results/sc-priority-wk-152148-20261008.tar.gz`: `summary.json`,
+`ranked-bindings.json`, `ranked-bindings.tsv`, current C++ report projections,
+`projection-inputs.json`, `project.py`, `rank-calls.py`, `checks.json`, `report.log`.
 M2's SCC tool passes **73,740** independent root membership checks;
 **337** static owner sets match the graph. The graph matches
-`results/m2-core-wk-093152-20261008.tar.gz`. No new census or canonical copy.
+`results/m2-core-wk-152148-20261008.tar.gz`. No new census or canonical copy.

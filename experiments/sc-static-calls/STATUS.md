@@ -14,7 +14,7 @@ and static target set is unchanged; no additional set closes:
 
 The [ranked queue](PRIORITY.md) remains unchanged: clocksource reads block
 **1,483 CORE roots / 14,387 image roots**, followed by fwnode and PMU calls.
-WK reference: **2,009 admitted / 1,845 closure-complete**; no gain is attributed
+WK 152148 reference: **2,016 admitted / 1,857 closure-complete**; no gain is attributed
 to this correction.
 
 Raw: `results/sc-integer-code-effects-20261008.tar.gz`: `summary.json`,
