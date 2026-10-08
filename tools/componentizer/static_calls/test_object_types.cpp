@@ -138,8 +138,52 @@ int main(int argc,char **argv) {
   variant->addFnAttr("ebpfos.specialization.source",defined->getName());
   component_link::normalizePrivateParameters(*variant);
   if(variant->arg_size() || recovered.prototype(variant)!=recovered.prototype(defined))return 1;
+  // Complete source spans distinguish data arrays and nested records from
+  // overlapping callback storage, regardless of the first field touched.
+  auto &types=recovered.btf;
+  int word=btf__add_int(types.data,"span_word",8,BTF_INT_SIGNED);
+  int array=btf__add_array(types.data,word,word,4);
+  int data=btf__add_struct(types.data,"span_data",40);
+  if(word<0 || array<0 || data<0 || btf__add_field(types.data,"words",array,0,0)<0 ||
+     btf__add_field(types.data,"tail",word,256,0)<0)return 2;
+  int container=btf__add_struct(types.data,"span_container",56);
+  unsigned code=members[0].type;
+  if(container<0 || btf__add_field(types.data,"data",data,0,0)<0 ||
+     btf__add_field(types.data,"run",code,320,0)<0 ||
+     btf__add_field(types.data,"tail",word,384,0)<0)return 2;
+  int records=btf__add_array(types.data,word,container,3);
+  int overlap=btf__add_union(types.data,"span_overlap",8);
+  if(records<0 || overlap<0 || btf__add_field(types.data,"bits",word,0,0)<0 ||
+     btf__add_field(types.data,"run",code,0,0)<0)return 2;
+  IndirectAnalysis spans(recovered);
+  if(!spans.dataSpan(container,0,40) || !spans.dataSpan(container,3,34) ||
+     !spans.dataSpan(container,48,8) || spans.dataSpan(container,32,16) ||
+     spans.dataSpan(container,39,2) || spans.dataSpan(container,48,9) ||
+     spans.dataSpan(container,0,57) || !spans.dataSpan(records,56,40) ||
+     spans.dataSpan(records,48,64) || spans.dataSpan(overlap,0,1))return 1;
+  auto *recordArray=new GlobalVariable(*module,ArrayType::get(builder.getInt8Ty(),168),false,
+    GlobalValue::ExternalLinkage,ConstantAggregateZero::get(ArrayType::get(builder.getInt8Ty(),168)),
+    "span_record_array");
+  recovered.sourceStorage[recordArray]={unsigned(records),0};
+  auto *recordData=ConstantExpr::getGetElementPtr(builder.getInt8Ty(),recordArray,builder.getInt64(56));
+  if(!spans.nonCodeSpan(recordData,40) || spans.nonCodeSpan(recordData,48))return 1;
+  // Use existing typed storage for memory intrinsics. A data destination
+  // alone is insufficient to erase a read from an unknown source.
+  auto *linked=module->getNamedGlobal("linked_object");if(!linked)return 2;
+  builder.SetInsertPoint(exit->getTerminator());
+  auto *linksAddress=builder.CreateConstGEP1_64(Type::getInt8Ty(context),linked,16);
+  auto *eraseData=builder.CreateMemSet(linksAddress,builder.getInt8(0),16,MaybeAlign());
+  auto *eraseCode=builder.CreateMemSet(linked,builder.getInt8(0),16,MaybeAlign());
+  auto *copyData=builder.CreateMemCpy(linksAddress,MaybeAlign(),linksAddress,MaybeAlign(),16);
+  auto *copyUnknown=builder.CreateMemCpy(linksAddress,MaybeAlign(),UndefValue::get(linked->getType()),MaybeAlign(),16);
+  auto dataEffects=spans.callEffects(eraseData),codeEffects=spans.callEffects(eraseCode);
+  auto copyEffects=spans.callEffects(copyData),unknownEffects=spans.callEffects(copyUnknown);
+  if(dataEffects.reads || dataEffects.writes || codeEffects.reads || !codeEffects.writes ||
+     copyEffects.reads || copyEffects.writes || !unknownEffects.reads || unknownEffects.writes ||
+     spans.nonCodeSpan(UndefValue::get(linked->getType()),8))return 1;
   if(verifyModule(*module,&errs()))return 1;
   outs()<<"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass\n";
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";
   outs()<<"Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass\n";
+  outs()<<"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass\n";
 }

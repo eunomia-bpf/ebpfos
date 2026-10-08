@@ -11,3 +11,27 @@ define i128 @cross_field_read() {
   %bits = load i128, ptr @linked_object
   ret i128 %bits
 }
+; A complete span over two ordinary pointer fields remains data storage.
+define void @data_record_write(i128 %bits) {
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  store i128 %bits, ptr %data
+  ret void
+}
+define i128 @data_record_read() {
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  %bits = load i128, ptr %data
+  ret i128 %bits
+}
+declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1)
+declare void @llvm.memset.p0.i64(ptr, i8, i64, i1)
+define void @data_record_copy() {
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  call void @llvm.memcpy.p0.p0.i64(ptr %data, ptr %data, i64 16, i1 false)
+  call void @llvm.memset.p0.i64(ptr %data, i8 0, i64 16, i1 false)
+  ret void
+}
+define void @data_record_unknown_read(ptr %source) {
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  call void @llvm.memcpy.p0.p0.i64(ptr %data, ptr %source, i64 16, i1 false)
+  ret void
+}

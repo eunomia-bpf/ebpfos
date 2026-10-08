@@ -14,22 +14,22 @@
 | Check complete memory spans; separate private data and LLVM inaccessible memory from callback storage | 0 credited; next WK full run pending | Crossing-store/read and escaping-address controls pass; KVM pending |
 | Derive operand-free assembly memory effects from LLVM MC, retaining ordering clobbers in IR | 0 credited; next WK full run pending | Barrier, reader, writer, hidden-byte and patch-section compiler controls pass; KVM pending |
 | Analyze call bindings after whole-image source assembly lifting | 0 credited; next WK full run pending | Both pass orders verify; binding sets unchanged; KVM pending |
+| Check complete data spans through native arrays, nested records and unions, including memory intrinsics | 0 credited; next WK full run pending | Before/after data-copy controls pass; crossing callbacks and unknown reads retained; KVM pending |
 
-Latest rule removes **6,345** false possible writes, including **1,839
-sites in 817 core functions**. It retains assembly and its ordering effects;
-actual stores and unbound instructions remain conservative. Compiler controls,
-shared MC encoder controls and whole-image LLVM verification pass.
+Latest rule separates **14,481 stores and 2,724 memory intrinsics** from callback
+storage, including **384 intrinsic writes in 335 core functions**. Complete
+spans that overlap callback fields remain open, including union views; an
+unknown copy source retains its pointer observations. Compiler controls and
+whole-image LLVM verification pass.
 **36 lowered / 3,514 unresolved**; binding entries and target sets are unchanged.
-Moving binding analysis after assembly lifting exposes the bodies of **3,189**
-previously opaque calls and **57** additional stores. **62,660** unclassified
-memory effects still leave core sets open (33,902 unmapped stores, 21,314
-opaque direct calls, 5,591 memory intrinsics and 1,853
+**45,455** unclassified memory effects still leave core sets open (19,421
+unmapped stores, 21,314 opaque direct calls, 2,867 memory intrinsics and 1,853
 opaque indirect calls). No admission or differential execution is claimed.
 
 The [ranked core queue](PRIORITY.md) remains clocksource reads (1,481 core /
 14,371 image roots), then the other core callback fields; APIC read blocks
-8,333 compiled functions. Unknown write effects still prevent closure.
-WK reference: 1,475 admitted / 1,417 closure-complete (042115); next full
+8,789 compiled functions. Unknown write effects still prevent closure.
+WK reference: 1,759 admitted / 1,648 closure-complete (055751); next full
 acceptance and separate-native KVM differential remain pending.
 
 Raw: `results/sc-mc-memory-20261008.tar.gz`: `summary.json`, `compare.py`,
@@ -40,3 +40,5 @@ Earlier rules: `results/sc-write-spans-20261008.tar.gz` and
 Pass order: `results/sc-pass-order-20261008.tar.gz`: `summary.json`, `compare.py`,
 binding reports and LLVM verification logs; assembly compilers are the frozen
 WK 055751 snapshots. The next new WK batch uses the corrected order.
+Data spans: `results/sc-data-spans-20261008.tar.gz`: `summary.json`, `compare.py`,
+`core-effects.json`, binding reports, before/after controls and verification logs.

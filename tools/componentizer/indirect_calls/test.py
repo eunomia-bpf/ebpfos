@@ -176,6 +176,19 @@ def main():
     observed=json.loads((out/'cross_field_read-bindings.json').read_text())
     entry=next(r for r in observed['fields'] if r['field']=='struct linked_methods.run')
     assert entry['closed'] and not entry['encoded']
+    for stem,functions,encoded in [
+        ('data-spans',['data_record_write','data_record_read','data_record_copy'],True),
+        ('data-unknown-read',['data_record_unknown_read'],False)]:
+        run(['llvm-extract',*['--func='+f for f in functions],out/'cross_field_store.bc','-o',out/(stem+'.bc')])
+        run(['llvm-link',out/'fixture.bc',out/(stem+'.bc'),'-o',out/(stem+'-fixture.bc')])
+        env['EBPFOS_FIELD_BINDINGS_OUT']=str(out/(stem+'-bindings.json'))
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-lower,verify',out/(stem+'-fixture.bc'),'-disable-output'],env=env)
+        spans=json.loads((out/(stem+'-bindings.json')).read_text())
+        entry=next(r for r in spans['fields'] if r['field']=='struct linked_methods.run')
+        assert entry['closed'] and entry['encoded']==encoded
+        assert not spans['write_effects']['unattributed_writes']
+        assert spans['write_effects']['data_intrinsic_writes']==(2 if encoded else 1)
     env['EBPFOS_INDIRECT_OUT']=str(out/'masked_fixture.json')
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-indirect-lower,verify', out/'masked_fixture.bc', '-o',

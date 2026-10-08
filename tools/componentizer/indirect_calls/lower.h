@@ -275,14 +275,10 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         if(analysis.privateDataAccess(load->getPointerOperand(),load->getType())) {
           ++analysis.privateDataReads;continue;
         }
-        auto raw=a.addressField(load->getPointerOperand());auto *root=a.btf.type(raw.first);
-        unsigned leaf=a.addressType(load->getPointerOperand());auto *t=a.btf.type(a.btf.strip(leaf));
-        auto bytes=m.getDataLayout().getTypeStoreSize(load->getType());
-        auto leafBytes=leaf ? btf__resolve_size(a.btf.data,leaf) : -1;
-        bool known=root && btf_is_struct(root) && t && !btf_is_struct(t) && !btf_is_union(t) &&
-          !btf_is_array(t) && !analysis.codePrototype(leaf) && !bytes.isScalable() &&
-          leafBytes>0 && bytes.getFixedValue()<=uint64_t(leafBytes);
-        if(!known)selected.clear();
+        if(analysis.nonCodeAccess(load->getPointerOperand(),load->getType())) {
+          ++analysis.nonCodeReads;++analysis.dataEffectOwners[&f][1];
+        }
+        else selected.clear();
       }
     }
     // Rewrite a field representation only when every source reader is handled.
@@ -580,8 +576,15 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       for(auto &[function,count]:analysis.assemblyEffectOwners)
         assemblyOwners.push_back(json::Object{{"function",function->getName()},
           {"no_memory",count[0]},{"read_only",count[1]},{"writes",count[2]}});
+      json::Array dataOwners;
+      for(auto &[function,count]:analysis.dataEffectOwners)
+        dataOwners.push_back(json::Object{{"function",function->getName()},
+          {"stores",count[0]},{"reads",count[1]},{"intrinsic_writes",count[2]}});
       json::Object writeEffects{{"private_data_writes",analysis.privateDataWrites},
         {"private_data_reads",analysis.privateDataReads},
+        {"non_code_writes",analysis.nonCodeWrites},{"non_code_reads",analysis.nonCodeReads},
+        {"data_intrinsic_writes",analysis.dataIntrinsicWrites},
+        {"source_data_owners",std::move(dataOwners)},
         {"mc_assembly_no_memory",analysis.assemblyNoMemory},
         {"mc_assembly_read_only",analysis.assemblyReadOnly},
         {"mc_assembly_writes",analysis.assemblyWrites},

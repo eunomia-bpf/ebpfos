@@ -36,11 +36,23 @@ struct IndirectAnalysis {
   bool opaqueWrites=false,opaqueReads=false;
   std::map<GlobalVariable *,bool> privateData;
   unsigned privateDataWrites=0,privateDataReads=0;
+  unsigned nonCodeWrites=0,nonCodeReads=0,dataIntrinsicWrites=0;
+  std::map<Function *,std::array<unsigned,3>> dataEffectOwners;
   std::map<InlineAsm *,std::optional<ebpfos::AssemblyMemoryEffects>> assemblyEffects;
   unsigned assemblyNoMemory=0,assemblyReadOnly=0,assemblyWrites=0;
   std::map<Function *,std::array<unsigned,3>> assemblyEffectOwners;
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
+    if(auto *copy=dyn_cast<MemIntrinsic>(call)) {
+      auto *length=dyn_cast<ConstantInt>(copy->getLength());
+      if(length && length->getValue().getActiveBits()<=64) {
+        uint64_t bytes=length->getZExtValue();
+        if(!bytes)return {false,false};
+        auto *transfer=dyn_cast<MemTransferInst>(copy);
+        return {transfer && !nonCodeSpan(transfer->getRawSource(),bytes),
+                !nonCodeSpan(copy->getRawDest(),bytes)};
+      }
+    }
     if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))if(ebpfos::assemblyMemoryEffectsEligible(*call)) {
       auto found=assemblyEffects.find(assembly);
       if(found==assemblyEffects.end())found=assemblyEffects.emplace(assembly,ebpfos::assemblyMemoryEffects(*call)).first;
@@ -75,6 +87,82 @@ struct IndirectAnalysis {
       return false;
     }
     return !btf_is_int(t) && !btf_is_enum(t) && !btf_is_enum64(t) && !btf_is_float(t);
+  }
+  bool dataSpan(unsigned type,uint64_t offset,uint64_t bytes,unsigned depth=0) {
+    if(depth>24)return false;
+    type=a.btf.strip(type);auto *t=a.btf.type(type);
+    auto size=t ? btf__resolve_size(a.btf.data,type) : -1;
+    if(size<=0 || offset>uint64_t(size) || bytes>uint64_t(size)-offset)return false;
+    if(!bytes)return true;
+    if(btf_is_ptr(t))return !codePrototype(type);
+    if(btf_is_array(t)) {
+      auto *array=btf_array(t);auto element=btf__resolve_size(a.btf.data,array->type);
+      if(element<=0 || !array->nelems)return false;
+      uint64_t first=offset/element,last=(offset+bytes-1)/element;
+      if(first==last)return dataSpan(array->type,offset%element,bytes,depth+1);
+      return dataSpan(array->type,offset%element,element-offset%element,depth+1) &&
+        dataSpan(array->type,0,(offset+bytes-1)%element+1,depth+1) &&
+        (last==first+1 || dataSpan(array->type,0,element,depth+1));
+    }
+    if(btf_is_struct(t) || btf_is_union(t)) {
+      // Check all overlapping members, including every view of a union.
+      // Padding has no source code value; unknown member extents do.
+      for(unsigned i=0;i<btf_vlen(t);++i) {
+        auto &member=btf_members(t)[i];uint64_t bit=btf_member_bit_offset(t,i);
+        uint64_t width=btf_member_bitfield_size(t,i),start=bit/8,end;
+        auto memberSize=btf__resolve_size(a.btf.data,member.type);
+        if(width) {
+          auto *leaf=a.btf.type(a.btf.strip(member.type));
+          if(!leaf || (!btf_is_int(leaf) && !btf_is_enum(leaf) && !btf_is_enum64(leaf)))return false;
+          end=(bit+width+7)/8;
+        } else {
+          if(bit%8 || memberSize<0)return false;
+          end=start+uint64_t(memberSize);
+        }
+        if(end>uint64_t(size))return false;
+        if(offset>=end || offset+bytes<=start)continue;
+        if(!width && !dataSpan(member.type,std::max(offset,start)-start,
+            std::min(offset+bytes,end)-std::max(offset,start),depth+1))return false;
+      }
+      return true;
+    }
+    return btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t) || btf_is_float(t);
+  }
+  bool nonCodeSpan(Value *address,uint64_t bytes) {
+    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    unsigned root=a.objectType(base);
+    auto record=[&](unsigned type) {
+      for(unsigned depth=0;depth<=24;++depth) {
+        auto *t=a.btf.type(a.btf.strip(type));if(!t)return false;
+        if(btf_is_struct(t) || btf_is_union(t))return true;
+        if(!btf_is_array(t))return false;
+        type=btf_array(t)->type;
+      }
+      return false;
+    };
+    // A primitive/erased pointer alone cannot exclude callback storage.
+    // Keep the complete enclosing record instead of its starting leaf.
+    if(record(root))return offset>=0 && dataSpan(root,offset,bytes);
+    if(auto *gep=dyn_cast<GEPOperator>(address)) {
+      APInt delta(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
+      root=a.storageType(gep->getSourceElementType());
+      if(record(root) && gep->accumulateConstantOffset(a.m.getDataLayout(),delta))
+        return delta.isNonNegative() && dataSpan(root,delta.getZExtValue(),bytes);
+    }
+    std::optional<std::pair<unsigned,int64_t>> view;
+    auto found=a.sourceViews.find(base);
+    if(found!=a.sourceViews.end())for(auto candidate:found->second) {
+      int64_t delta;
+      if(__builtin_sub_overflow(offset,candidate.offset,&delta) || delta<0 || !record(candidate.record))continue;
+      std::pair<unsigned,int64_t> span{candidate.record,delta};
+      if(view && *view!=span)return false;
+      view=span;
+    }
+    return view && dataSpan(view->first,view->second,bytes);
+  }
+  bool nonCodeAccess(Value *address,Type *valueType) {
+    auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);
+    return !bytes.isScalable() && nonCodeSpan(address,bytes.getFixedValue());
   }
   bool privateDataAccess(Value *address,Type *valueType) {
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
@@ -310,18 +398,10 @@ struct IndirectAnalysis {
         } else if(privateDataAccess(address,value->getType())) {
           ++privateDataWrites;
         } else {
-          // Erased destinations may alias a callback residence. Do not
-          // manufacture a closed field set by ignoring these assignments.
-          int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
-          unsigned root=a.objectType(base);auto *t=a.btf.type(a.btf.strip(root));
-          // An exact declared non-code leaf is a different source field.
-          unsigned leaf=a.addressType(address);auto *l=a.btf.type(a.btf.strip(leaf));
-          auto bytes=a.m.getDataLayout().getTypeStoreSize(value->getType());
-          auto leafBytes=leaf ? btf__resolve_size(a.btf.data,leaf) : -1;
-          bool nonCode=t && btf_is_struct(t) && leaf && l && !btf_is_struct(l) &&
-            !btf_is_union(l) && !btf_is_array(l) && !codePrototype(leaf) &&
-            !bytes.isScalable() && leafBytes>0 && bytes.getFixedValue()<=uint64_t(leafBytes);
-          if(!nonCode) {
+          if(nonCodeAccess(address,value->getType())){++nonCodeWrites;++dataEffectOwners[&f][0];}
+          else {
+            int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+            unsigned root=a.objectType(base);auto *t=a.btf.type(a.btf.strip(root));
             auto r=a.site(&i);r["address"]=a.operand(address);r["value"]=a.operand(value);
             r["btf_object"]=root;r["reason"]=t ? "unmapped_code_residence" : "erased_pointer_store";
             unattributedWrites.push_back(std::move(r));opaqueWrites=true;
@@ -329,10 +409,11 @@ struct IndirectAnalysis {
         }
       }
       if(auto *copy=dyn_cast<MemIntrinsic>(&i)) {
-        // Aggregate and partial copies need a span/value-flow proof, even
-        // when the source operand is a global initializer.
-        auto r=a.site(copy);r["address"]=a.operand(copy->getRawDest());r["reason"]="memory_intrinsic";
-        unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+        if(!callEffects(copy).writes){++dataIntrinsicWrites;++dataEffectOwners[&f][2];}
+        else {
+          auto r=a.site(copy);r["address"]=a.operand(copy->getRawDest());r["reason"]="memory_intrinsic";
+          unattributedWrites.push_back(std::move(r));opaqueWrites=true;
+        }
       }
       if(auto *c=dyn_cast<CallBase>(&i)) {
         // Unavailable code and assembly can write callback storage too. A
