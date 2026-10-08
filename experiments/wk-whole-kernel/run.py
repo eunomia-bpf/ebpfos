@@ -557,11 +557,6 @@ def run_once(args):
     if rc: raise RuntimeError(text)
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     if len(original) != TOTAL: raise RuntimeError(f'canonical body count {len(original)}, expected {TOTAL}')
-    prepared = build/'bindings.bc'
-    rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
-        '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify', CANONICAL/'linked-ir.bc', '-o', prepared],
-        run/'bindings.gz', environment(), timeout=1800, image_parse=True)
-    if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
     rc, text = invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py',
         '--out', build/'assembly-catalog.json'], run/'assembly-catalog.gz')
     if rc: raise RuntimeError(text)
@@ -574,7 +569,7 @@ def run_once(args):
         EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
     rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
         '-load-pass-plugin='+str(build/'asm-files.so'),
-        '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', prepared, '-o', build/'assembly.bc'],
+        '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
         run/'assembly-files.gz', assembly_env, timeout=1800, input_bytes=original_image, image_parse=True)
     packed(run/'assembly-inputs.json.gz', json.dumps(dict(
         original_elf_archive='results/p-asm-files-20261007.tar.gz',
@@ -582,7 +577,15 @@ def run_once(args):
     del original_image
     if rc: raise RuntimeError('whole-image file assembly: '+text[-2000:])
     packed(run/'assembly-report.json.gz', (build/'assembly-report.json').read_bytes())
-    prepared.unlink(); prepared = build/'assembly.bc'
+    # Call target sets include the calls and stores emitted by source assembly
+    # lifting. The assembly batch excludes static-call trampoline definitions;
+    # they acquire only their typed runtime bindings here.
+    prepared = build/'bindings.bc'
+    rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),
+        '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify', build/'assembly.bc', '-o', prepared],
+        run/'bindings.gz', environment(), timeout=1800, image_parse=True)
+    if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
+    (build/'assembly.bc').unlink()
     rc, text = invoke([build/'units', '--input', prepared, '--out', build/'prepared', '--prepare'], run/'prepare.gz', image_parse=True)
     if rc: raise RuntimeError(text)
     prepared.unlink(); prepared = build/'prepared/linked.bc'
