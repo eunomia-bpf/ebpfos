@@ -145,11 +145,24 @@ only to `tree_closure_driver.c`, `rcu_callback_list_driver.c` and
   dispatcher-name assertions from `ops_runner.cpp`, keeping only the source
   bodies that are the closure contract).
 
+### Whole-image batch
+
+`experiments/wk-whole-kernel` has now completed a whole-image run
+(`results/wk-20261008T002802Z`): compiled 13,778/20,965, own-body admitted
+1,056, closure-complete 989. The differential fixtures cross-check against it:
+all 30 fixture functions appear in that denominator, but only
+`is_mergeable_anon_vma` (lists) and `rb_event_length` (events) are
+closure-complete there. The other 28 fixture closures are blocked by named
+callees that the whole-image pipeline does not yet compile
+(`blocking_callees`), not by a mismatch. A representative whole-image
+differential therefore cannot yet be constructed from that closure-complete
+set; the fixture sweeps above remain the execution evidence.
+
 ## Scope
 
 Each pilot proves only its documented subset (private borrowed storage,
 private counter protocol, scalar ranges, …); this sweep establishes that the
 current compiler passes did not regress those subsets, not new coverage.
-The whole-image batch (`experiments/wk-whole-kernel`) had not yet produced a
-completed run with per-function admissions, so no whole-image differential is
-claimed here.
+The whole-image batch now has per-function admissions but few of its
+closure-complete functions are executable fixtures, so no whole-image
+differential is claimed here.
