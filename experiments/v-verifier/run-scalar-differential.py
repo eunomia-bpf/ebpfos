@@ -24,6 +24,8 @@ def main():
     parser.add_argument('--control-source', type=Path)
     parser.add_argument('--packet-plugin', type=Path)
     parser.add_argument('--type-plugin', type=Path)
+    parser.add_argument('--recover-source-types', action='store_true',
+                        help='run full matching-image BTF recovery with --type-plugin')
     parser.add_argument('--table-plugin', type=Path)
     parser.add_argument('--entry', required=True)
     parser.add_argument('--cases', type=int, default=4096)
@@ -35,6 +37,8 @@ def main():
             setattr(a, name, getattr(a, name).resolve())
     if bool(a.bpf_unit) == bool(a.control_source):
         parser.error('provide either a WK unit or a generic C ABI control')
+    if a.recover_source_types and not a.type_plugin:
+        parser.error('--recover-source-types requires --type-plugin')
     a.build.mkdir(parents=True, exist_ok=True)
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
@@ -76,8 +80,9 @@ def main():
             '-passes=ebpfos-constant-table-loads,verify', current, '-o', a.build / 'tables.bc'])
         current = a.build / 'tables.bc'
     if a.type_plugin:
+        type_pass = 'ebpfos-btf-types' if a.recover_source_types else 'ebpfos-btf-call-types'
         command('bpf-argument-types', ['opt-18', '-load-pass-plugin', a.type_plugin,
-            '-passes=ebpfos-btf-call-types,verify', current, '-o', a.build / 'argument-types.bc'],
+            '-passes=' + type_pass + ',verify', current, '-o', a.build / 'argument-types.bc'],
             env={**os.environ, 'EBPFOS_TYPE_BTF': str(a.canonical / 'vmlinux.btf')})
         current = a.build / 'argument-types.bc'
     if a.packet_plugin:

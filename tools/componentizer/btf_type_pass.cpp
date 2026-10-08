@@ -15,6 +15,7 @@
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/ErrorHandling.h"
 #include <cstdlib>
+#include <functional>
 #include <optional>
 #include <tuple>
 using namespace llvm;
@@ -959,6 +960,70 @@ static std::optional<Address> inductivePhi(ImageTypes &types,PHINode &phi,
   return anchor;
 }
 
+// BTF has record forward declarations, but no forward-enum encoding. LLVM
+// otherwise emits these source nodes as zero-sized enums, causing the kernel
+// to reject the entire BTF graph (and libbpf to drop global-call checking).
+// Complete only an empty source forward enum with one matching-image enum.
+// Ambiguous names and annotated types retain their original description.
+static unsigned completeForwardEnums(Module &module, ImageTypes &types,
+                                     DebugTypes &imported) {
+  SmallPtrSet<MDNode *,32> seen;
+  SmallVector<TrackingMDRef,64> nodes;
+  std::function<void(Metadata *)> collect = [&](Metadata *metadata) {
+    auto *node=dyn_cast_or_null<MDNode>(metadata);
+    if (!node || !seen.insert(node).second)return;
+    nodes.emplace_back(node);
+    for (const MDOperand &operand:node->operands())collect(operand.get());
+  };
+  for (NamedMDNode &named:module.named_metadata())
+    for (MDNode *node:named.operands())collect(node);
+  for (GlobalObject &global:module.global_objects()) {
+    SmallVector<std::pair<unsigned,MDNode *>,8> attachments;
+    global.getAllMetadata(attachments);
+    for (auto [kind,node]:attachments)collect(node);
+  }
+  for (Function &function:module)
+    for (Instruction &instruction:instructions(function)) {
+      SmallVector<std::pair<unsigned,MDNode *>,8> attachments;
+      instruction.getAllMetadata(attachments);
+      for (auto [kind,node]:attachments)collect(node);
+      for (Value *operand:instruction.operands())
+        if (auto *metadata=dyn_cast<MetadataAsValue>(operand))collect(metadata->getMetadata());
+      for (DPValue &value:instruction.getDbgValueRange())collect(value.getVariable());
+    }
+  DenseMap<Metadata *,Metadata *> replacements;
+  for (const TrackingMDRef &reference:nodes) {
+    auto *source=dyn_cast_or_null<DICompositeType>(reference.get());
+    if (!source || source->getTag()!=dwarf::DW_TAG_enumeration_type ||
+        !source->isForwardDecl() || source->getSizeInBits() ||
+        !source->getElements().empty() || source->getName().empty() ||
+        source->getBaseType() || !source->getAnnotations().empty())continue;
+    auto ids=types.image.find(BTF_KIND_ENUM,source->getName());
+    auto wide=types.image.find(BTF_KIND_ENUM64,source->getName());
+    ids.insert(ids.end(),wide.begin(),wide.end());
+    if (ids.size()!=1)continue;
+    auto *native=types.image.type(ids.front());
+    if (!native->size || native->size>8 || !isPowerOf2_64(native->size))continue;
+    imported.supported=true;
+    auto *complete=imported.get(ids.front());
+    if (imported.supported && complete)replacements[source]=complete;
+  }
+  if (replacements.empty())return 0;
+  // Updating direct metadata references preserves source scopes, qualifiers
+  // and all enclosing fields. Tracking references survive uniquing collisions
+  // when a modified parent merges with an existing metadata node.
+  for (TrackingMDRef &reference:nodes) {
+    auto *node=cast<MDNode>(reference.get());
+    for (unsigned i=0;i<node->getNumOperands();++i) {
+      auto found=replacements.find(node->getOperand(i).get());
+      if (found==replacements.end())continue;
+      node->replaceOperandWith(i,found->second);
+      node=cast<MDNode>(reference.get());
+    }
+  }
+  return replacements.size();
+}
+
 struct TypeRecovery : PassInfoMixin<TypeRecovery> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
@@ -968,7 +1033,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     auto *file=debug.createFile("matching-image-btf",".");
     DebugTypes imported(types,debug,file), declarations(types,debug,file,true);
     DICompileUnit *unit=nullptr;unsigned recovered=0,imports=0,values=0,fields=0,containers=0,integerPointers=0,koperationReturns=0;
-    bool changed=false;unsigned loopPointers=0;
+    unsigned enums=completeForwardEnums(module,types,imported);
+    bool changed=enums!=0;unsigned loopPointers=0;
     auto number=[&](int64_t value) {return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
     DenseMap<GlobalVariable *,Address> globalFacts;
     unsigned storageRoots=sourceStorageRoots(module,types,globalFacts);
@@ -1226,7 +1292,8 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_storage_roots",storageRoots},{"pointer_values",values},
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
-        {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns}})<<'\n';
+        {"call_parameters",callTypes},{"unused_pointer_operands",unused},{"koperation_pointer_results",koperationReturns},
+        {"forward_enums",enums}})<<'\n';
     return changed ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
