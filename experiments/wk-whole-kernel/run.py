@@ -413,6 +413,10 @@ def apply_verdict(row, measured, raw, libbpf):
 
 
 def classify(text):
+    # Measurement names identify bodies, not the kind of verifier error.
+    # Their __wk_btf_ prefix previously turned unrelated call errors into
+    # BTF-metadata failures solely because a function name was printed.
+    text = re.sub(r'__wk_btf_[0-9a-f]+', '<function>', text)
     if text.startswith('no terminating verifier diagnostic'):
         return 'no_diagnostic_store' if 'memory store' in text else 'no_diagnostic'
     if re.search(r'^libbpf:.*(?:find BTF for extern|bad .*relo|undefined symbol|failed to resolve)',text,re.I):
@@ -424,10 +428,10 @@ def classify(text):
         ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
         ('too large|too many|too complex|complexity|processed.*limit', 'verifier_limit'),
         ('return value not void or scalar|At subprogram exit.*not a scalar', 'return_abi'),
-        ('arg#|argument|prototype|return type|btf.*func', 'btf_prototype'),
+        ('arg#|argument|Caller passes invalid args|prototype|return type|btf.*func', 'btf_prototype'),
         ('unreleased|reference|ref_obj', 'ownership'), ('lock', 'lock_state'),
         ('subprog|call stack|call depth|recursive', 'call_structure'),
-        ('extern|relo|resolve|undefined symbol', 'unresolved_symbol'), ('BTF', 'btf_metadata'),
+        ('extern|relo|resolve|undefined symbol', 'unresolved_symbol'), (r'\bBTF\b', 'btf_metadata'),
         ('stack', 'stack'), ('invalid.*insn|unknown opcode', 'instruction'),
     ]:
         if re.search(pattern, text, re.I): return category

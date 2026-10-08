@@ -25,7 +25,7 @@ Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own
 | codegen: LLVM ERROR: Named registers not implemented for this target | 66 | P | none: 10 | `__bitmap_weight`, `__bitmap_weight_and`, `__bitmap_weight_andnot` |
 | memory_bounds: access beyond BTF type bounds | 63 | V | none: 26 | `__anon_vma_interval_tree_augment_rotate`, `__range_it_augment_rotate`, `__thermal_thresholds_cmp` |
 | memory_bounds: invalid access to map value, value_size=# off=# size=# | 61 | V | none: 26 | `__probestub_cap_capable`, `__probestub_xdp_devmap_xmit`, `__probestub_xdp_redirect` |
-| btf_metadata: Caller passes invalid args into func## ('<symbol>') | 60 | V | global write, read only: 20 | `HUF_decompress4X1_usingDTable_internal_fast`, `__control_devkmsg`, `acpi_enforce_resources_setup` |
+| btf_prototype: Caller passes invalid args into func## ('<symbol>') | 60 | V | global write, read only: 20 | `HUF_decompress4X1_usingDTable_internal_fast`, `__control_devkmsg`, `acpi_enforce_resources_setup` |
 | offset_bounds: # unbounded memory access, make sure to bounds check any such access | 42 | V | none: 16 | `HUF_selectDecoder`, `acpi_get_cpu_uid`, `acpi_get_psd_map` |
 | offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 40 | V | per CPU: 19 | `acpi_cpc_valid`, `acpi_map_cpuid`, `acpi_processor_get_bios_limit` |
 | codegen: aggregate returns are not supported | 35 | V | none: 26 | `ZSTD_dParam_getBounds`, `arg_merge_offsets`, `build_open_how` |

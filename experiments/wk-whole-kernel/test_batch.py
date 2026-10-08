@@ -307,6 +307,12 @@ processed 2 insns (limit 1000000)
                        verifier_class=category, verifier_message=message)
             self.assertEqual(owner(cause(row), []), 'V')
 
+    def test_measurement_names_do_not_choose_the_verifier_error_class(self):
+        for name in ['source', '__wk_btf_'+b'source'.hex()]:
+            self.assertEqual(classify("Caller passes invalid args into func#2 ('"+name+"')"), 'btf_prototype')
+            self.assertEqual(classify("unexpected failure in '"+name+"'"), 'other')
+        self.assertEqual(classify('invalid BTF metadata'), 'btf_metadata')
+
     def test_prohibited_pointer_operation_is_the_terminal_failure(self):
         # Recorded is_free_buddy_page, WK 20261007T223250Z, 12445.verifier.
         raw = """arg#0 reference type('UNKNOWN ') size cannot be determined: -22
