@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Keep dynamic memory transfers as visible loops, without a native libcall.
+// Keep unsupported memory transfers as visible loops, without a native libcall.
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -8,6 +8,13 @@
 #include "llvm/Transforms/Utils/LowerMemIntrinsics.h"
 using namespace llvm;
 struct MemoryLoops : PassInfoMixin<MemoryLoops> {
+  static bool needsLoop(Value *length) {
+    auto *constant = dyn_cast<ConstantInt>(length);
+    // LLVM 18 BPFSelectionDAGInfo allows 128 inline stores, each at most
+    // eight bytes. Larger constant transfers cannot use that code path.
+    // Leave small constants (including zero) to the target's inline lowering.
+    return !constant || constant->getValue().ugt(128 * 8);
+  }
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     SmallVector<MemCpyInst *, 8> copies;
     SmallVector<MemMoveInst *, 8> moves;
@@ -15,10 +22,10 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     for (Function &function : module)
       for (Instruction &instruction : instructions(function)) {
         if (auto *copy = dyn_cast<MemCpyInst>(&instruction))
-          if (!copy->isVolatile() && !isa<ConstantInt>(copy->getLength()))
+          if (!copy->isVolatile() && needsLoop(copy->getLength()))
             copies.push_back(copy);
         if (auto *set = dyn_cast<MemSetInst>(&instruction))
-          if (!set->isVolatile() && !isa<ConstantInt>(set->getLength()))
+          if (!set->isVolatile() && needsLoop(set->getLength()))
             sets.push_back(set);
         if (auto *move = dyn_cast<MemMoveInst>(&instruction))
           if (!move->isVolatile() && !isa<ConstantInt>(move->getLength()) &&
@@ -29,11 +36,14 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     // The baseline TTI chooses scalar byte transfers. Do not use the source
     // x86 TTI, which could introduce vectors unsupported by the BPF target.
     TargetTransformInfo tti(module.getDataLayout());
+    unsigned constantCopies = 0, constantSets = 0;
     for (MemCpyInst *copy : copies) {
+      constantCopies += isa<ConstantInt>(copy->getLength());
       expandMemCpyAsLoop(copy, tti);
       copy->eraseFromParent();
     }
     for (MemSetInst *set : sets) {
+      constantSets += isa<ConstantInt>(set->getLength());
       expandMemSetAsLoop(set);
       set->eraseFromParent();
     }
@@ -45,9 +55,11 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
       move->eraseFromParent();
       ++expandedMoves;
     }
-    errs() << "MEMORY_LOOPS dynamic_memcpy=" << copies.size()
-           << " dynamic_memset=" << sets.size()
-           << " dynamic_memmove=" << expandedMoves << '\n';
+    errs() << "MEMORY_LOOPS dynamic_memcpy=" << copies.size() - constantCopies
+           << " dynamic_memset=" << sets.size() - constantSets
+           << " dynamic_memmove=" << expandedMoves
+           << " constant_memcpy=" << constantCopies
+           << " constant_memset=" << constantSets << '\n';
     return copies.empty() && sets.empty() && !expandedMoves
         ? PreservedAnalyses::all() : PreservedAnalyses::none();
   }
@@ -55,7 +67,7 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "memory-loops", LLVM_VERSION_STRING,
     [](PassBuilder &builder) {
-      // Loop-idiom recognition in O2 can recreate dynamic memory intrinsics
+      // Loop-idiom recognition in O2 can recreate memory intrinsics
       // after the explicit early expansion. Keep the final BPF input as
       // source-equivalent loops, rather than unsupported native libcalls.
       builder.registerOptimizerLastEPCallback(

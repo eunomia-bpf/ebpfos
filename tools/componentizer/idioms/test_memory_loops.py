@@ -13,17 +13,24 @@ def main():
     plugin = args.plugin.resolve()
     with tempfile.TemporaryDirectory(prefix='memory-loops-') as directory:
         build = Path(directory)
-        # Nonconstant ordinary transfers are the supported subset. Constants,
-        # volatile operations must remain unchanged.
+        # Dynamic and large constant copies/clears become loops. Small
+        # constants, volatile operations and constant moves stay unchanged.
         cases = (
             ('set64', 'memset', 'i64', '%n', '%byte', False, 1, True),
             ('set32', 'memset', 'i32', '%n', '%byte', False, 1, True),
             ('set_aligned', 'memset', 'i64', '%n', '0', False, 8, True),
             ('set_zero_length', 'memset', 'i64', '0', '%byte', False, 1, False),
             ('set_constant', 'memset', 'i64', '17', '%byte', False, 1, False),
+            ('set_inline_ceiling', 'memset', 'i64', '1024', '%byte', False, 8, False),
+            ('set_large', 'memset', 'i64', '1025', '%byte', False, 1, True),
+            ('set_large32', 'memset', 'i32', '4096', '0', False, 8, True),
+            ('set_large_volatile', 'memset', 'i64', '4096', '%byte', True, 1, False),
             ('set_volatile', 'memset', 'i64', '%n', '%byte', True, 1, False),
             ('copy64', 'memcpy', 'i64', '%n', None, False, 1, True),
             ('copy_constant', 'memcpy', 'i64', '17', None, False, 1, False),
+            ('copy_inline_ceiling', 'memcpy', 'i64', '1024', None, False, 8, False),
+            ('copy_large', 'memcpy', 'i64', '1025', None, False, 1, True),
+            ('copy_large_volatile', 'memcpy', 'i64', '4096', None, True, 1, False),
             ('copy_volatile', 'memcpy', 'i64', '%n', None, True, 1, False),
             ('move64', 'memmove', 'i64', '%n', None, False, 1, True),
             ('move32', 'memmove', 'i32', '%n', None, False, 1, True),
@@ -54,7 +61,8 @@ def main():
                 assert 'phi ' + width in ir and 'store i8 ' in ir, (name, ir)
                 if fill is not None:
                     assert 'store i8 ' + fill + ',' in ir, (name, ir)
-                assert 'dynamic_' + kind + '=1' in result.stderr
+                counter = 'dynamic_' if length == '%n' else 'constant_'
+                assert counter + kind + '=1' in result.stderr
             print(name + ' PASS', flush=True)
 
         # Check all byte fills, zero-to-64 lengths and unaligned destinations.
@@ -76,6 +84,14 @@ define void @move_bytes(ptr %p,ptr %q,i64 %n) {
   call void @llvm.memmove.p0.p0.i64(ptr align 1 %p,ptr align 1 %q,i64 %n,i1 false)
   ret void
 }
+define void @set_large(ptr %p,i8 %byte) {
+  call void @llvm.memset.p0.i64(ptr align 1 %p,i8 %byte,i64 1025,i1 false)
+  ret void
+}
+define void @copy_large(ptr %p,ptr %q) {
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %p,ptr align 1 %q,i64 1025,i1 false)
+  ret void
+}
 ''')
         driver = build / 'driver.c'
         driver.write_text('''
@@ -83,6 +99,8 @@ define void @move_bytes(ptr %p,ptr %q,i64 %n) {
 extern void set_bytes(unsigned char *,unsigned char,unsigned long);
 extern void copy_bytes(unsigned char *,unsigned char *,unsigned long);
 extern void move_bytes(unsigned char *,unsigned char *,unsigned long);
+extern void set_large(unsigned char *,unsigned char);
+extern void copy_large(unsigned char *,unsigned char *);
 int main(void) {
   unsigned char dst[80],src[80];
   for(unsigned int n=0;n<=64;++n) {
@@ -107,7 +125,20 @@ int main(void) {
         if(dst[i]!=(i>=d && i<d+n ? before[s+i-d] : before[i]))return 1;
     }
   }
-  puts("HOST_MEMORY cases=33410 PASS");return 0;
+  unsigned char large_dst[1100],large_src[1100];
+  for(unsigned int byte=0;byte<256;++byte) {
+    for(unsigned int i=0;i<1100;++i) {
+      large_dst[i]=(i*37+byte)&255;large_src[i]=(i*53+byte)&255;
+    }
+    set_large(large_dst+3,byte);
+    for(unsigned int i=0;i<1100;++i)
+      if(large_dst[i]!=(i>=3 && i<1028 ? byte : (i*37+byte)&255))return 1;
+    copy_large(large_dst+3,large_src+5);
+    for(unsigned int i=0;i<1100;++i)
+      if(large_dst[i]!=(i>=3 && i<1028 ? large_src[i+2] : (i*37+byte)&255) ||
+         large_src[i]!=((i*53+byte)&255))return 1;
+  }
+  puts("HOST_MEMORY cases=33922 PASS");return 0;
 }
 ''')
         baseline = build / 'baseline.bc'
@@ -130,7 +161,7 @@ int main(void) {
             executable = build / label
             subprocess.run(['clang-18', '-O2', driver, bitcode, '-o', executable], check=True)
             outputs.append(subprocess.check_output([executable], text=True))
-        assert outputs == ['HOST_MEMORY cases=33410 PASS\n'] * 3, outputs
+        assert outputs == ['HOST_MEMORY cases=33922 PASS\n'] * 3, outputs
         print('host_byte_semantics PASS', flush=True)
         print('late_O2_memory_loops BPF_CODEGEN_PASS', flush=True)
 
