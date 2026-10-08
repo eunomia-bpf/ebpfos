@@ -34,6 +34,7 @@
 #include "asm_stack_call.h"
 #include "koperation_data.h"
 #include "koperation_result.h"
+#include "koperation_emitter.h"
 #include <cstdlib>
 #include <cstdio>
 #include <fstream>
@@ -289,57 +290,7 @@ static Value *lowerCurrentTaskAddressUses(CallBase *source, IRBuilder<> &builder
   return address;
 }
 
-static Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payload,
-                             ArrayRef<Value *> arguments, unsigned bits) {
-  unsigned char bytes[] = {
-      0xb7, static_cast<unsigned char>(0x30 | (payload & 15)),
-      static_cast<unsigned char>((payload >> 4) & 255),
-      static_cast<unsigned char>((payload >> 12) & 255),
-      static_cast<unsigned char>((payload >> 20) & 255),
-      static_cast<unsigned char>((payload >> 28) & 255),
-      static_cast<unsigned char>((payload >> 36) & 255),
-      static_cast<unsigned char>((payload >> 44) & 255),
-      0x85, 0x40, 0, 0,
-      static_cast<unsigned char>(btfId & 255),
-      static_cast<unsigned char>((btfId >> 8) & 255),
-      static_cast<unsigned char>((btfId >> 16) & 255),
-      static_cast<unsigned char>((btfId >> 24) & 255),
-  };
-  std::string body;
-  char byte[16];
-  for (unsigned i = 0; i < sizeof(bytes); ++i) {
-    std::snprintf(byte, sizeof(byte), "%s0x%02x", i % 8 ? "," : ".byte ", bytes[i]);
-    body += byte;
-    if (i == 7) body += "\n";
-  }
-  if (!arguments.empty()) {
-    body += "\n# $1";
-    if (arguments.size() >= 2) body += " $2";
-    if (arguments.size() == 3) body += " $3";
-  }
-  SmallVector<Type *> types;
-  for (Value *argument : arguments) types.push_back(argument->getType());
-  Type *result = builder.getIntNTy(bits);
-  SmallVector<Type *> outputs{result};
-  outputs.append(types.begin(), types.end());
-  Type *returnType = arguments.empty() ? result :
-      StructType::get(builder.getContext(), outputs);
-  FunctionType *type = FunctionType::get(returnType, types, false);
-  // A BPF call overwrites r1-r5, including its input registers. Tied outputs
-  // make LLVM spill values live across the call; plain input constraints do not.
-  std::string constraints = "={r0}";
-  for (unsigned i = 1; i <= arguments.size(); ++i)
-    constraints += ",={r" + std::to_string(i) + "}";
-  for (unsigned i = 1; i <= arguments.size(); ++i)
-    constraints += "," + std::to_string(i);
-  for (unsigned i = arguments.size() + 1; i <= 5; ++i)
-    constraints += ",~{r" + std::to_string(i) + "}";
-  constraints += ",~{memory}";
-  InlineAsm *operation = InlineAsm::get(type, body, constraints, true);
-  CallInst *call = builder.CreateCall(operation, arguments);
-  ebpfos::describeKoperation(*call, btfId);
-  return arguments.empty() ? call : builder.CreateExtractValue(call, 0);
-}
+using koperation_data::emitKoperation;
 
 static bool lowerKoperationIntrinsic(CallBase *call) {
   auto binding = koperation_data::bindIntrinsic(*call);
@@ -1309,6 +1260,9 @@ struct Lower : PassInfoMixin<Lower> {
             }
           auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
           if (!assembly) continue;
+          // Compiler-emitted BPF proof calls already have an instruction ABI.
+          // Do not feed the new helper's calls back to the x86 source lifter.
+          if (ebpfos::koperationFunction(*call)) continue;
           if (x86Source && liftPushfPopKoperation(call, assembly, pushf64BtfId)) {
             ++changed; continue;
           }

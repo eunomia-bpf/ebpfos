@@ -15,11 +15,13 @@ HERE=Path(__file__).resolve().parent
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--plugin',type=Path,required=True)
 parser.add_argument('--asm-file-plugin',type=Path)
+parser.add_argument('--kop-bindings-plugin',type=Path)
 parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--canonical',type=Path,default=Path('/workspaces/canonical/20261006-2d3e88d9f'))
 parser.add_argument('--test-image',type=Path,required=True)
-parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','locked-bits','carry','population','calls'),default='arithmetic')
+parser.add_argument('--test-btf',type=Path,help='BTF of the execution guest when instruction descriptors differ')
+parser.add_argument('--family',choices=('arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','population','calls'),default='arithmetic')
 args=parser.parse_args()
 out=args.out.resolve();build=args.build.resolve()
 out.mkdir(parents=True,exist_ok=True);build.mkdir(parents=True,exist_ok=True)
@@ -35,7 +37,7 @@ def guest(mode,image):
     for directory in ('bin','dev','proc','sys'): (fs/directory).mkdir(parents=True,exist_ok=True)
     shutil.copy2('/bin/busybox',fs/'bin/busybox')
     shutil.copy2(build/('oracle' if native else 'runner'),fs/'run')
-    if not native:shutil.copy2(build/'closure.o',fs/'closure.o')
+    if not native:shutil.copy2(build/('execution.o' if mode=='bpf' and args.test_btf else 'closure.o'),fs/'closure.o')
     (fs/'init').write_text('''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
@@ -82,29 +84,56 @@ while true; do /bin/busybox sleep 60; done
     return [line for line in (out/(mode+'-execution.log')).read_text().splitlines() if line.startswith('CASE ')]
 
 try:
-    source=HERE/('call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
+    source=HERE/('query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family=='atomics' else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else []
     command('driver',['clang-18','-target','x86_64-linux-gnu','-O2','-g',*defines,'-emit-llvm','-c',source,'-o',build/'driver.bc'])
     native_objects=[]
-    if args.family=='calls':
-        if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for calls')
+    if args.family in ('calls','machine-queries'):
+        if not args.asm_file_plugin:raise ValueError('--asm-file-plugin is required for '+args.family)
+        if args.family=='machine-queries' and not args.kop_bindings_plugin:
+            raise ValueError('--kop-bindings-plugin is required for machine queries')
+        fixture='asm_calls.S' if args.family=='calls' else 'asm_queries.S'
+        names=('saved_call','saved_stack_call') if args.family=='calls' else ('query_cpuid_pair',)
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
-            ROOT/'tools/componentizer/plan/fixtures/asm_calls.S','-o',build/'calls.o'])
+            ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         (build/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,
             source_candidates=[dict(object=str(build/'calls.o'),nonrelocated_bytes_match=True)])
-            for name in ('saved_call','saved_stack_call')])))
-        command('lift-functions',['opt-18','-load-pass-plugin='+str(args.asm_file_plugin.resolve()),
-            '-passes=ebpfos-asm-file-batch,verify',build/'driver.bc','-o',build/'functions.bc'],
+            for name in names])))
+        file_bindings=['-load-pass-plugin='+str(args.kop_bindings_plugin.resolve())] if args.kop_bindings_plugin else []
+        file_pass='ebpfos-koperation-bindings,' if args.kop_bindings_plugin else ''
+        command('lift-functions',['opt-18',*file_bindings,'-load-pass-plugin='+str(args.asm_file_plugin.resolve()),
+            '-passes='+file_pass+'ebpfos-asm-file-batch,verify',build/'driver.bc','-o',build/'functions.bc'],
             env=dict(__import__('os').environ,EBPFOS_ASM_FILES_CATALOG=str(build/'catalog.json'),
+                EBPFOS_TYPE_BTF=str(args.canonical/'vmlinux.btf'),
                 EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv'),EBPFOS_ASM_FILES_IMAGE='none',
                 EBPFOS_ASM_FILES_REPORT=str(out/'assembly-report.json')))
         shutil.copy2(build/'functions.bc',out/'functions.bc')
-        shutil.copy2(build/'functions.bc',build/'driver.bc')
         native_objects=[build/'calls.o']
-    command('lift',['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=p-x86-lower,default<O2>,verify',
-        build/'driver.bc','-o',build/'lifted.bc'],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),
+    source_input=build/('functions.bc' if native_objects else 'driver.bc')
+    binding_plugins=['-load-pass-plugin='+str(args.kop_bindings_plugin.resolve())] if args.kop_bindings_plugin else []
+    binding_pass='ebpfos-koperation-bindings,' if args.kop_bindings_plugin else ''
+    command('lift',['opt-18',*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),'-passes='+binding_pass+'p-x86-lower,default<O2>,verify',
+        source_input,'-o',build/'lifted.bc'],env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),
+            EBPFOS_TYPE_BTF=str(args.canonical/'vmlinux.btf'),
             EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv')))
     command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'lifted.bc','-o',build/'closure.o'])
+    if args.test_btf:
+        if not args.kop_bindings_plugin:raise ValueError('--test-btf requires --kop-bindings-plugin')
+        # Compile the source IR again against the actual execution image's
+        # instruction descriptors. The canonical admission object is retained.
+        if native_objects:
+            command('lift-execution-functions',['opt-18',*file_bindings,'-load-pass-plugin='+str(args.asm_file_plugin.resolve()),
+                '-passes='+file_pass+'ebpfos-asm-file-batch,verify',build/'driver.bc','-o',build/'execution-functions.bc'],
+                env=dict(__import__('os').environ,EBPFOS_ASM_FILES_CATALOG=str(build/'catalog.json'),
+                    EBPFOS_TYPE_BTF=str(args.test_btf.resolve()),EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv'),
+                    EBPFOS_ASM_FILES_IMAGE='none',EBPFOS_ASM_FILES_REPORT=str(out/'execution-assembly-report.json')))
+            shutil.copy2(build/'execution-functions.bc',out/'execution-functions.bc')
+            source_input=build/'execution-functions.bc'
+        command('lift-execution',['opt-18',*binding_plugins,'-load-pass-plugin='+str(args.plugin.resolve()),
+            '-passes='+binding_pass+'p-x86-lower,default<O2>,verify',source_input,'-o',build/'execution.bc'],
+            env=dict(__import__('os').environ,P_X86_TABLE=str(args.canonical/'p-source-table.tsv'),
+                EBPFOS_TYPE_BTF=str(args.test_btf.resolve()),EBPFOS_ASM_FILES_FEATURES=str(args.canonical/'feature-bits.tsv')))
+        command('codegen-execution',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'execution.bc','-o',build/'execution.o'])
     command('native',['clang-18','-O2','-g','-static','-DNATIVE_ORACLE',*defines,source,*native_objects,'-o',build/'oracle'])
     command('runner',['clang-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',
         ROOT/'experiments/u-imports/write_closure_runner.c',args.canonical/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',build/'runner'])
@@ -118,10 +147,17 @@ try:
             'bit-tests':['BT32rr','BT64rr','BTS32rr','BTS64rr','BTR32rr','BTR64rr','BTC32rr','BTC64rr'],
             'locked-bits':['BTS32mr','BTS64mr','BTR32mr','BTR64mr','BTC32mr','BTC64mr','BTS32mi8','BTS64mi8'],
             'carry':[operation+str(width)+form for operation in ('ADD','SUB','ADC','SBB') for width in (8,16,32,64) for form in ('rm',)] + ['CLC','STC','CMC','ADC8ri','SBB8ri'] + [operation+str(width)+'ri8' for operation in ('ADC','SBB') for width in (16,32,64)],
+            'machine-queries':['CPUID','RDTSC','RDTSCP'],
             'population':['POPCNT32rr','POPCNT64rr'],
             'calls':['CALL64pcrel32','PUSH64r','POP64r']}[args.family],
         canonical_stock_load=True),indent=2)+'\n')
+    if args.family=='machine-queries':
+        summary=json.loads((out/'summary.json').read_text())
+        summary['observables']='CPUID register words and preserved flags; timestamp upper halves and flags, not time values (independent clocks)'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     for name in ('driver.bc','lifted.bc','closure.o'):shutil.copy2(build/name,out/name)
+    if args.test_btf:
+        for name in ('execution.bc','execution.o'):shutil.copy2(build/name,out/name)
 finally:
     with tarfile.open(str(out)+'.tar.gz','w:gz') as archive:archive.add(out,arcname=out.name)
     shutil.rmtree(build)

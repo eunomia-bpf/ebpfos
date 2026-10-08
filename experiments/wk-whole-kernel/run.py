@@ -525,8 +525,9 @@ def run_once(args):
     assembly_env = dict(environment(), EBPFOS_ASM_FILES_CATALOG=str(build/'assembly-catalog.json'),
         EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'), EBPFOS_ASM_FILES_IMAGE='-',
         EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
-    rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'asm-files.so'),
-        '-passes=ebpfos-asm-file-batch,verify', prepared, '-o', build/'assembly.bc'],
+    rc, text = invoke(['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
+        '-load-pass-plugin='+str(build/'asm-files.so'),
+        '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', prepared, '-o', build/'assembly.bc'],
         run/'assembly-files.gz', assembly_env, timeout=1800, input_bytes=original_image)
     packed(run/'assembly-inputs.json.gz', json.dumps(dict(
         original_elf_archive='results/p-asm-files-20261007.tar.gz',

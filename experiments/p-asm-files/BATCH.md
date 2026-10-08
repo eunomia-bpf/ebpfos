@@ -11,6 +11,7 @@
 | Rerun every emitted body with current WK lowering and its KVM stock loader | 17/19 compiled, 7/19 admitted individually; shared compiler changes included, whole-image delta pending | Existing family differentials retained; stock admission only in this run |
 | Prove caller DF state through decoded instructions and source C calls; bind only proved sites; project balanced stack-register results and unused arguments | +0 measured admission; 19→21 lifted, 17→19 compiled; 1,604 inline CALL sites bound. The two new bodies need compiled C callees in WK's next full run | CALL/save/restore and fixed-stack constraints: 1,024 separate native/eBPF KVM pairs, zero differences; canonical stock load succeeds |
 | Add ADC/SBB and carry-flag instructions to the shared MC translator; rerun all 120 extents and every emitted body through rebuilt WK tools | +0 file-body admissions: 21 lifted, 47 aliases, 52 unavailable; 19/21 compiled, 7/21 admitted | Carry family: 1,024 separate native/eBPF KVM pairs, zero differences; 8/16/32/64-bit results and flags; canonical stock load succeeds |
+| Share implicit-register KOperation emission between file and inline MC translation; resolve image descriptors before WK's file pass | +0 file-body admissions: all 120 extents attempted; 21 lifted, 47 aliases, 52 unavailable; rebuilt WK compiles 19/21 and admits 7/21 | Query family: 1,024 separate native/eBPF KVM pairs, zero differences; decoded CPUID body and inline queries; timestamp ABI checks exclude time values |
 
 Current complete assembly batch: **21 lifted, 47 weak C-body alias obligations,
 52 unavailable**. Current WK lowering tools compile **19/21** and the
@@ -76,3 +77,5 @@ Current CALL-family evidence: `results/p-asm-calls-projection-20261008.tar.gz`
 original C callees; 132 sites without proved DF remain unavailable.
 
 Current carry rerun: `results/p-asm-carry-all-20261008.tar.gz` (all 120 rows and CLI/pass agreement), `results/p-asm-carry-wk-20261008.tar.gz` (raw compiler/KVM logs), `results/p-asm-carry-wk-names-20261008.tar.gz` (WK's encoded-BTF-name attribution replay), `results/p-inline-carry-widths-kvm-20261008.tar.gz` (differential).
+
+Current query rerun: `results/p-asm-queries-final-20261008.tar.gz` (all 120 rows and CLI/pass agreement), `results/p-asm-queries-wk-20261008.tar.gz` (rebuilt compiler and stock KVM logs), `results/p-inline-queries-final-kvm-20261008.tar.gz` (representative family). The execution object is compiled from the same fixture against the execution guest's BTF; the canonical object remains the stock admission artifact.

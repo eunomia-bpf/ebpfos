@@ -111,6 +111,72 @@ ret {{i{bits},i8}} %v
             self.assertNotIn('movq',lifted)
             self.assertIn('load '+('volatile ' if effect else '')+'i64',lifted)
             self.assertEqual(lifted.count('asm sideeffect "", "~{memory}"'),2)
+    def test_mc_implicit_register_queries_and_configured_timestamp_alternatives(self):
+        bindings='''!ebpfos.koperation.bindings = !{!0,!1,!2}
+!0 = !{!"rdtsc",i32 101}
+!1 = !{!"rdtscp",i32 102}
+!2 = !{!"cpuid",i32 103}
+'''
+        direct='''define {i64,i64,i64,i8} @serial(i32 %x) {
+%v = call {i64,i64,i64,i8} asm sideeffect "testl $4,$4; rdtscp", "={ax},={dx},={cx},={@cce},r,~{memory}"(i32 %x)
+ret {i64,i64,i64,i8} %v
+}
+define {i64,i64,i64,i64} @identity(i32 %leaf,i32 %subleaf) {
+%v = call {i64,i64,i64,i64} asm sideeffect "cpuid; movl %eax,%eax", "={ax},={bx},={cx},={dx},0,2,~{memory}"(i32 %leaf,i32 %subleaf)
+ret {i64,i64,i64,i64} %v
+}'''
+        lifted,_=self.lower(direct+bindings)
+        self.assertNotIn('testl',lifted)
+        self.assertNotIn('cpuid;',lifted)
+        self.assertIn('!ebpfos.koperation.func',lifted)
+        self.assertIn('i32 102',lifted)
+        self.assertIn('i32 103',lifted)
+        with tempfile.TemporaryDirectory() as temporary:
+            out=Path(temporary);source=out/'lifted.ll';report=out/'remaining.json';table=out/'empty.tsv'
+            source.write_text(lifted);table.write_text('')
+            completed=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
+                '-passes=p-x86-lower,p-x86-inline-mc-inventory,verify','-disable-output',source],
+                env=dict(os.environ,P_X86_TABLE=str(table),P_X86_INLINE_MC_REPORT=str(report)),
+                check=True,capture_output=True,text=True)
+            self.assertIn('unmapped=0',completed.stderr)
+            inventory=json.loads(report.read_text())
+            self.assertEqual(inventory['bound_koperations'],2)
+            self.assertEqual(inventory['functions_with_nonempty_inline_asm'],0)
+        # The Linux alternative entries are ordered. The last enabled entry
+        # wins; LFENCE remains unsupported, rather than losing its ordering.
+        text='''771: rdtsc
+772:
+.skip -(((781f-780f)-(772b-771b)) > 0) * ((781f-780f)-(772b-771b)),0x90
+773:
+.skip -(((783f-782f)-(773b-771b)) > 0) * ((783f-782f)-(773b-771b)),0x90
+774:
+.pushsection .altinstructions,"aM",@progbits,14
+.long 771b-.
+.long 780f-.
+.4byte 642
+.byte 774b-771b
+.byte 781f-780f
+.long 771b-.
+.long 782f-.
+.4byte 59
+.byte 774b-771b
+.byte 783f-782f
+.popsection
+.pushsection .altinstr_replacement,"ax"
+780: lfence; rdtsc
+781:
+782: rdtscp
+783:
+.popsection'''.replace('"','\\22').replace('\n','\\0A')
+        body=f'define {{i64,i64}} @ordered() {{\n%v = call {{i64,i64}} asm sideeffect "{text}", "={{ax}},={{dx}},~{{ecx}}"()\nret {{i64,i64}} %v\n}}'
+        for features in ({59:1,642:0},{59:1,642:1},{59:0,642:0}):
+            lowered,_=self.lower(body+bindings,features)
+            self.assertNotIn('.altinstructions',lowered)
+            self.assertIn('!ebpfos.koperation.func',lowered)
+        for source,features in ((body,{59:0,642:1}),(body,None),(direct,None),
+                                (direct.replace('sideeffect ',''),None)):
+            control,_=self.lower(source+('' if source==direct else bindings),features)
+            self.assertIn(' asm ',control)
     def test_bit_test_defined_and_undefined_flag_outputs(self):
         for bits,suffix in ((16,'w'),(32,'l'),(64,'q')):
             for condition in ('c','nc','e','o','p','s'):

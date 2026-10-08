@@ -33,6 +33,10 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
     StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
     if (opcode=="RET64" && &item==&decoded->back()) continue;
+    if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID") {
+      if (!assembly->hasSideEffects()) return fail("machine query requires a side-effecting source");
+      continue; // FunctionEmitter binds each opcode to its own descriptor.
+    }
     if (desc.mayLoad()) {
       bool scalar=false;
       for (unsigned bits:{8U,16U,32U,64U}) {

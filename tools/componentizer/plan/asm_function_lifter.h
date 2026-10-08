@@ -10,6 +10,8 @@
 #include "llvm/Transforms/Scalar/SROA.h"
 #include <optional>
 #include "asm_vector_state.h"
+#include "koperation_binding.h"
+#include "koperation_emitter.h"
 
 namespace asm_lifter {
 struct FunctionInstruction {
@@ -638,6 +640,40 @@ public:
           break;
         }
         if (opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW" || opcode=="ENDBR64") continue;
+        if (opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="CPUID") {
+          if (inst.getNumOperands() || inst.getFlags()) return fail("invalid implicit-register instruction");
+          StringRef operation=opcode=="RDTSC"?"rdtsc":opcode=="RDTSCP"?"rdtscp":"cpuid";
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
+          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
+          SmallVector<Value *> arguments;
+          AllocaInst *output=nullptr;
+          if (opcode=="CPUID") {
+            Value *leaf=read(registerNumber("EAX")),*subleaf=read(registerNumber("ECX"));
+            if (!leaf || !subleaf) return fail(error);
+            arguments.append({leaf,subleaf});
+          }
+          if (opcode!="RDTSC") {
+            IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
+            output=entry.CreateAlloca(opcode=="CPUID"?builder.getInt64Ty():builder.getInt32Ty(),nullptr,"kop.registers");
+            builder.CreateStore(ConstantInt::get(cast<IntegerType>(output->getAllocatedType()),0),output);
+            arguments.push_back(output);
+          }
+          Value *result=koperation_data::emitKoperation(builder,descriptor,descriptor,arguments,64);
+          if (!write(registerNumber("EAX"),builder.CreateTrunc(result,builder.getInt32Ty()))) return fail(error);
+          Value *high=builder.CreateTrunc(builder.CreateLShr(result,32),builder.getInt32Ty());
+          if (opcode=="CPUID") {
+            Value *cd=builder.CreateLoad(builder.getInt64Ty(),output);
+            if (!write(registerNumber("EBX"),high) ||
+                !write(registerNumber("ECX"),builder.CreateTrunc(cd,builder.getInt32Ty())) ||
+                !write(registerNumber("EDX"),builder.CreateTrunc(builder.CreateLShr(cd,32),builder.getInt32Ty()))) return fail(error);
+          } else {
+            if (!write(registerNumber("EDX"),high)) return fail(error);
+            if (opcode=="RDTSCP" && !write(registerNumber("ECX"),builder.CreateLoad(builder.getInt32Ty(),output))) return fail(error);
+          }
+          // These instructions preserve RFLAGS; 32-bit writes clear the
+          // upper halves through the ordinary register-state operations.
+          continue;
+        }
         if (opcode=="CLC" || opcode=="STC" || opcode=="CMC") {
           flag(0,opcode=="CLC"?builder.getFalse():opcode=="STC"?builder.getTrue():builder.CreateNot(flag(0)));
           continue;
