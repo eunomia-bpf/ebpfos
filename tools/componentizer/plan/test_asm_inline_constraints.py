@@ -11,6 +11,39 @@ ROOT=Path(__file__).resolve().parents[3]
 PLUGIN=Path(os.environ.get('ASM_INLINE_PLUGIN','.build/p-inline-batch/assembly-final.so')).resolve()
 
 class InlineConstraints(unittest.TestCase):
+    def test_gs_stores_select_signed_immediates_or_full_width_registers(self):
+        prefix='''@__per_cpu_offset = constant [4 x i64] zeroinitializer
+@word = global i64 0, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0
+!0 = !{}
+'''
+        for constraint,value in (('re','%x'),('er','%x'),('e','0'),
+                ('re','2147483647'),('re','2147483648'),('re','4294967295'),
+                ('re','-1'),('re','-2147483648'),('er','-2147483649')):
+            with self.subTest(constraint=constraint,value=value):
+                body=f'''define void @write(i64 %x) {{
+call void asm sideeffect "movq $1,%gs:$0", "=*m,{constraint},~{{memory}},~{{flags}}"(ptr elementtype(i64) @word,i64 {value})
+ret void
+}}'''
+                lifted,_=self.lower(prefix+body)
+                self.assertNotIn('movq $1',lifted)
+                self.assertIn('store volatile i64 '+value+',',lifted)
+                self.assertIn('@__ebpfos_percpu_word',lifted)
+                self.assertIn('inttoptr (i64 8 to ptr)',lifted)
+        for constraint,value in (('e','%x'),('e','2147483648'),('e','4294967295')):
+            body=f'''define void @control(i64 %x) {{
+call void asm sideeffect "movq $1,%gs:$0", "=*m,{constraint},~{{flags}}"(ptr elementtype(i64) @word,i64 {value})
+ret void
+}}'''
+            retained,_=self.lower(prefix+body)
+            self.assertIn('movq $1',retained)
+        # A valid scalar encoding cannot turn a pointer slot or an ordinary
+        # global into compiler-owned CPU storage.
+        for declaration in ('@word = global ptr null, section ".data..percpu", align 8, !ebpfos.percpu.gs-only !0',
+                            '@word = global i64 0, align 8, !ebpfos.percpu.gs-only !0'):
+            control=prefix.replace(prefix.splitlines()[1],declaration)
+            retained,_=self.lower(control+body.replace('=*m,e,','=*m,re,'))
+            self.assertIn('movq $1',retained)
+
     def test_memory_comparisons_bind_immediates_registers_and_flags(self):
         for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
             for operation in ('cmp','test'):

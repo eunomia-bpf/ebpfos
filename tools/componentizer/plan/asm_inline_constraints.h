@@ -3,18 +3,6 @@
 #include "asm_function_lifter.h"
 
 namespace asm_lifter {
-// These are the x86 constraint classes, not assembler operand spellings.
-// If a constant does not fit, LLVM chooses another allowed class (e.g. DX
-// for an out-of-range port). Do the same before assembling with MC.
-inline bool acceptsImmediate(StringRef code,const APInt &value) {
-  if (code=="i" || code=="n") return true;
-  if (code=="e") return value.isSignedIntN(32);
-  if (code=="I") return value.isIntN(5);
-  if (code=="J") return value.isIntN(6);
-  if (code=="K") return value.isSignedIntN(8);
-  if (code=="N") return value.isIntN(8);
-  return false;
-}
 inline std::optional<unsigned> conditionCode(StringRef code) {
   if (!code.starts_with("{@cc") || !code.ends_with("}")) return {};
   StringRef name=code.drop_front(4).drop_back();

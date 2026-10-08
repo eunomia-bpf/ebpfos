@@ -4,6 +4,7 @@
 #include "../idioms/x86_locked_effects.h"
 #include "../idioms/x86_local_effects.h"
 #include "../idioms/percpu_effects.h"
+#include "asm_immediate_constraints.h"
 
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/DIBuilder.h"
@@ -1374,23 +1375,21 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
                 value->getType()->getIntegerBitWidth() == 16 ||
                 value->getType()->getIntegerBitWidth() == 32 ||
                 value->getType()->getIntegerBitWidth() == 64) &&
-               ((constraint.Codes.size() == 1 &&
-                 (constraint.Codes.front() == "r" ||
-                  constraint.Codes.front() == "q" ||
-                  constraint.Codes.front() == "i")) ||
-                (constraint.Codes.size() == 2 &&
-                 (constraint.Codes[0] == "r" || constraint.Codes[0] == "q") &&
-                 constraint.Codes[1] == "i") ||
-                (constraint.Codes.size() == 2 &&
-                 constraint.Codes[0] == "i" &&
-                 (constraint.Codes[1] == "r" || constraint.Codes[1] == "q")))) {
+               !constraint.Codes.empty() && constraint.Codes.size() <= 2 &&
+               llvm::all_of(constraint.Codes, [](StringRef code) {
+                 return code == "r" || code == "q" || code == "i" || code == "e";
+               })) {
       source = value;
-      immediate = isa<ConstantInt>(value) &&
-          (constraint.Codes.front() == "i" || constraint.Codes.size() == 2);
+      if (auto *constant = dyn_cast<ConstantInt>(value))
+        immediate = llvm::any_of(constraint.Codes, [&](StringRef code) {
+          return acceptsImmediate(code, constant->getValue());
+        });
       if (immediate)
         bound.text = "$" + std::to_string(cast<ConstantInt>(value)->getSExtValue());
       else {
-        if (constraint.Codes.size() == 1 && constraint.Codes.front() == "i")
+        if (!llvm::any_of(constraint.Codes, [](StringRef code) {
+              return code == "r" || code == "q";
+            }))
           return false;
         bound.text = registerText(12, value->getType()->getIntegerBitWidth());
       }
