@@ -486,6 +486,15 @@ int main(int argc,char **argv) {
   if(assemblyData.reads || assemblyData.writes || !assemblyCode.writes ||
      !assemblyWide.writes || assemblyNarrow.writes || assemblyRead.reads ||
      !assemblyCodeRead.reads || !assemblyChanged.writes || !assemblyErased.writes)return 1;
+  // A lock record changes no callback residence. Cache only the instruction
+  // footprint: the same template's actual data/code addresses differ.
+  const std::string lockRecord=".pushsection .smp_locks,\"a\"\n.balign 4\n.long 671f - .\n.popsection\n671: lock; ";
+  auto lockedData=assemblyEffect(lockRecord+"incq $0","=*m,~{memory},~{cc}",recordArray);
+  auto lockedCode=assemblyEffect(lockRecord+"incq $0","=*m,~{memory},~{cc}",codeAddress);
+  auto lockedCrossing=assemblyEffect(lockRecord+"incq 36($0)","r,~{memory},~{cc}",recordArray);
+  auto lockedOverrun=assemblyEffect(lockRecord+"incq 164($0)","r,~{memory},~{cc}",recordArray);
+  if(lockedData.reads || lockedData.writes || !lockedCode.reads || !lockedCode.writes ||
+     !lockedCrossing.reads || !lockedCrossing.writes || !lockedOverrun.reads || !lockedOverrun.writes)return 1;
   auto *scalar=new GlobalVariable(*module,builder.getInt64Ty(),false,GlobalValue::ExternalLinkage,
     builder.getInt64(0),"span_scalar");
   recovered.sourceStorage[scalar]={unsigned(word),0};

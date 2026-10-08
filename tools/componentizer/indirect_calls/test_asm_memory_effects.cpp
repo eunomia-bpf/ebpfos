@@ -74,6 +74,28 @@ int main() {
   auto displaced=inputEffects("movw %ax, 37($0)","r,~{memory}");
   assert(displaced && displaced->writes && displaced->accesses.size()==1 &&
          displaced->accesses[0].offset==37 && displaced->accesses[0].bytes==2);
+  const std::string lockRecord=".pushsection .smp_locks,\"a\"\n.balign 4\n.long 671f - .\n.popsection\n671: lock; ";
+  auto locked=inputEffects(lockRecord+"incq $0","=*m,~{memory},~{cc}");
+  assert(locked && locked->reads && locked->writes && !locked->unknownReads && !locked->unknownWrites &&
+         locked->accesses.size()==1 && locked->accesses[0].bytes==8);
+  auto twice=inputEffects(lockRecord+"incq $0\n"+lockRecord+"decq $0","=*m,~{memory},~{cc}");
+  assert(twice && twice->accesses.size()==2 && !twice->unknownWrites);
+  auto lockedChanged=inputEffects("xorq $0, $0\n"+lockRecord+"incq ($0)","r,~{memory},~{cc}");
+  assert(lockedChanged && lockedChanged->unknownWrites && lockedChanged->accesses.empty());
+  for(StringRef invalid:{
+      ".pushsection .smp_locks,\"a\"\n.long 671f - .\n.popsection\n671: nop",
+      ".pushsection .smp_locks,\"a\"\n.short 671f - .\n.popsection\n671: lock; incq $0",
+      ".pushsection .smp_locks,\"a\"\n.long external - .\n.popsection\nlock; incq $0",
+      ".pushsection .smp_locks,\"a\"\n.long 671f - . + 1\n.popsection\n671: lock; incq $0",
+      ".pushsection .smp_locks,\"aw\"\n.long 671f - .\n.popsection\n671: lock; incq $0",
+      ".pushsection .smp_locks,\"ax\"\n.long 671f - .\n.popsection\n671: lock; incq $0",
+      ".pushsection .smp_locks,\"a\"\n.long 671f - .\n.popsection\n671: lock; nop",
+      ".pushsection .smp_locks,\"a\"\n.long 671f - . + 1\n.popsection\n671: movb $$240, %al",
+      ".pushsection .smp_locks,\"a\"\n.long 671f - .\n.popsection\n671: lock",
+      ".pushsection .smp_locks,\"a\"\n.long 671f - .\n.popsection\n671: .byte 0xf0\nincq $0",
+      ".pushsection .smp_locks,\"a\"\n.long 671f - .\n.popsection\n671: lock; incq $0\ncallq external",
+      ".pushsection .smp_locks,\"a\"\n.long 671f - .\n.popsection\n671: lock; incq $0\n.pushsection .other,\"a\"\n.long 0\n.popsection"})
+    assert(!inputEffects(invalid,"=*m,~{memory},~{cc}"));
   auto indexed=inputEffects("movq (%rax,$0,8), %rbx","r,~{rbx},~{memory}");
   assert(indexed && indexed->reads && indexed->unknownReads && indexed->accesses.empty());
   assert(!inputEffects("movq $0, %rax","rm,~{rax},~{memory}"));

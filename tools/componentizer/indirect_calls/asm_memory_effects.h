@@ -2,6 +2,8 @@
 #pragma once
 #include "../plan/mc_instruction_stream.h"
 #include "../plan/asm_inline_constraints.h"
+#include "../plan/asm_object_assembler.h"
+#include "../plan/asm_sections.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
@@ -89,6 +91,52 @@ inline unsigned assemblyMemoryWidth(llvm::StringRef opcode) {
         return source/8;
   return 0;
 }
+// Linux's lock table names a single prefix byte with a signed relative
+// 32-bit field. Patching LOCK to DS (or back) changes atomicity, not the
+// accessed storage. Resolve the records with the shared section reader;
+// never strip assembler lines or accept a section name as an effect proof.
+inline std::optional<llvm::SmallVector<uint8_t>> assemblyLockMetadataBytes(
+    llvm::StringRef expanded, llvm::ArrayRef<uint8_t> encoded,
+    std::set<uint64_t> &lockOffsets) {
+  using namespace llvm;
+  auto assembled=asm_lifter::assembleTemplate((Twine(".text\n")+expanded+"\n").str());
+  if(!assembled){consumeError(assembled.takeError());return {};}
+  auto &object=*assembled->getBinary();
+  std::optional<object::SectionRef> text,locks;
+  for(auto section:object.sections()) {
+    auto name=section.getName();if(!name){consumeError(name.takeError());return {};}
+    if(*name==".text")text=section;
+    if(*name==".smp_locks")locks=section;
+  }
+  if(!text || !locks || !locks->getSize() || locks->getSize()%4 ||
+     (object::ELFSectionRef(*locks).getFlags() & (ELF::SHF_WRITE|ELF::SHF_EXECINSTR)))return {};
+  auto contents=text->getContents();if(!contents){consumeError(contents.takeError());return {};}
+  auto bytes=arrayRefFromStringRef(*contents);
+  // The parser must have emitted every executable byte as an instruction.
+  // This also refuses alignment/fill bytes and instruction relocations.
+  if(bytes!=encoded)return {};
+  std::set<uint64_t> fields;
+  for(auto section:object.sections()) {
+    auto relocated=section.getRelocatedSection();
+    if(!relocated){consumeError(relocated.takeError());return {};}
+    if(*relocated==object.section_end())continue;
+    if(**relocated!=*locks && !section.relocations().empty())return {};
+    if(**relocated==*locks)for(auto relocation:section.relocations()) {
+      auto offset=relocation.getOffset();
+      if(offset%4 || offset>=locks->getSize() || relocation.getType()!=ELF::R_X86_64_PC32 ||
+         !fields.insert(offset).second)return {};
+    }
+  }
+  // A table field must resolve to a text prefix, including fields whose
+  // offsets happen to be constant rather than relocated in the ELF object.
+  for(uint64_t offset=0;offset<locks->getSize();offset+=4) {
+    auto target=asm_lifter::relativeSectionField(object,*locks,offset,4);
+    if(!target){consumeError(target.takeError());return {};}
+    if(target->section!=*text || target->offset>=bytes.size() || bytes[target->offset]!=0xf0)return {};
+    lockOffsets.insert(target->offset);
+  }
+  return SmallVector<uint8_t>(bytes);
+}
 inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm::StringRef expanded) {
   using namespace llvm;
   static const bool initialized=[] {
@@ -111,26 +159,59 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
   std::unique_ptr<MCAsmParser> parser(createMCAsmParser(source,context,streamer,*assemblyInfo));
   std::unique_ptr<MCTargetAsmParser> targetParser(target->createMCAsmParser(*subtarget,*parser,*instructions,options));
   parser->setTargetParser(*targetParser);
-  if(parser->Run(false) || streamer.unresolved || !streamer.literalBytes.empty())return {};
+  if(parser->Run(false) || !streamer.literalBytes.empty())return {};
   // Decode the complete byte stream: prefixes can change the following
   // instruction, so an assembler pseudo-instruction is not an effect proof.
   SmallVector<uint8_t> bytes;
   for(auto &instruction:streamer.instructions)bytes.append(instruction.bytes);
+  std::set<uint64_t> lockOffsets;
+  if(streamer.unresolved) {
+    // The instruction recorder allows only text instructions and 32-bit
+    // lock records. The object reader then checks their actual extents and
+    // relocations. Other sections, data bytes and unresolved code stay open.
+    SourceMgr metadataSource;metadataSource.setDiagHandler([](const SMDiagnostic &,void *) {});
+    metadataSource.AddNewSourceBuffer(MemoryBuffer::getMemBufferCopy((Twine(".text\n")+expanded+"\n").str()),SMLoc());
+    MCContext metadataContext(triple,assemblyInfo.get(),registers.get(),subtarget.get(),&metadataSource,&options);
+    auto metadataInfo=std::unique_ptr<MCObjectFileInfo>(target->createMCObjectFileInfo(metadataContext,false));
+    metadataContext.setObjectFileInfo(metadataInfo.get());
+    asm_lifter::RecordingStreamer recorded(metadataContext);
+    std::unique_ptr<MCAsmParser> metadataParser(createMCAsmParser(metadataSource,metadataContext,recorded,*assemblyInfo));
+    std::unique_ptr<MCTargetAsmParser> metadataTarget(target->createMCAsmParser(*subtarget,*metadataParser,*instructions,options));
+    metadataParser->setTargetParser(*metadataTarget);
+    if(metadataParser->Run(false) || !recorded.instructionMetadataValid)return {};
+    auto resolved=assemblyLockMetadataBytes(expanded,bytes,lockOffsets);
+    if(!resolved)return {};
+    bytes=std::move(*resolved);
+  }
   std::unique_ptr<MCDisassembler> decoder(target->createMCDisassembler(*subtarget,context));
   if(!decoder)return {};
   AssemblyMemoryEffects effects{false,false,{}};
   std::set<unsigned> changed;
+  bool locked=false;
   for(uint64_t offset=0;offset<bytes.size();) {
     MCInst instruction;uint64_t size=0;
     if(decoder->getInstruction(instruction,size,ArrayRef<uint8_t>(bytes).drop_front(offset),offset,nulls())
          !=MCDisassembler::Success || !size || size>bytes.size()-offset)return {};
+    lockOffsets.erase(offset);
     const auto &description=instructions->get(instruction.getOpcode());
+    auto opcode=instructions->getName(instruction.getOpcode());
+    // MC decodes LOCK as a separate prefix. Its following scalar memory
+    // read-modify-write has the same footprint with LOCK or Linux's DS
+    // replacement. This is not an atomicity or instruction-lowering rule.
+    if(opcode=="LOCK_PREFIX") {
+      if(locked)return {};
+      locked=true;offset+=size;continue;
+    }
+    if(locked) {
+      if(!assemblyMemoryWidth(opcode) || !description.mayLoad() || !description.mayStore())return {};
+      locked=false;
+    }
     if(description.hasUnmodeledSideEffects() || description.isBranch() || description.isCall() ||
        description.isReturn() || description.isTrap())return {};
     bool reads=description.mayLoad(),writes=description.mayStore();
     effects.reads|=reads;effects.writes|=writes;
     bool attributed=false;
-    unsigned width=assemblyMemoryWidth(instructions->getName(instruction.getOpcode()));
+    unsigned width=assemblyMemoryWidth(opcode);
     if((reads || writes) && width) {
       std::optional<AssemblyMemoryAccess> access;bool ambiguous=false;
       for(unsigned first=0;first+5<=instruction.getNumOperands();++first) {
@@ -159,6 +240,9 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
     for(auto number:description.implicit_defs())changedRegister(number);
     offset+=size;
   }
+  // A prefix in the middle of another decoded instruction is not a valid
+  // patch site, even when its byte happens to equal LOCK.
+  if(locked || !lockOffsets.empty())return {};
   return effects;
 }
 inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffects(llvm::CallBase &call) {
