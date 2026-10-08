@@ -4,6 +4,7 @@ static unsigned int narrow;
 static word wide, update, conditional;
 struct scalar_record { unsigned int count; word value; };
 static struct scalar_record record;
+static unsigned int array[5];
 
 __attribute__((noinline)) void v_scalar_outputs(unsigned int *small, word *large, word a, word b)
 {
@@ -53,8 +54,25 @@ __attribute__((noinline)) word v_record_forward(struct scalar_record *p, word n,
     return v_record_update(p,n,value);
 }
 
+__attribute__((noinline)) word v_array_outputs(unsigned int *p,word n,word value)
+{
+    p[0]=(unsigned int)n;
+    p[2]=(unsigned int)(value>>32);
+    if (n & 1)
+        p[4]=(unsigned int)value;
+    return (word)p[0]+p[2]+p[4];
+}
+
 __attribute__((noinline,optnone,section("syscall"))) int __v_scalar_driver(word *input)
 {
+    if (input[0]&256) {
+        word n=input[0],value=input[2];
+        array[4]=(unsigned int)input[1];
+        word result=v_array_outputs(array,n,value);
+        input[0]=result;input[1]=array[0];input[2]=array[2];
+        input[3]=array[4];input[4]=n&1;input[5]=value;
+        return 0;
+    }
     if (input[0]&128) {
         unsigned int old_count=(unsigned int)input[1];
         word old_value=input[2], n=input[0];

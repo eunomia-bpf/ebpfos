@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Describe fixed scalar/void output buffers by their required writable byte extent; retain source pointer types and instructions | Pending next WK full run; +10 parameter descriptions, not admissions. Core `get_avenrun` keeps identical code with a 24-byte output contract | Generic array-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 conditional writes and 2,048 unchanged paths. Previous compiler rejects nullable output memory |
 | Preserve scalar-record write contracts through closed calls and whole-image extraction; keep source record identity, offsets and calls | Pending next WK full run; +8 parameter descriptions, not admissions. WK currently rejects `radix_tree_iter_tag_clear` for nullable memory; core accounting/signal targets remain compilation-blocked | Generic record-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 write and 2,048 unchanged paths, including 320 wrapping additions. Both record globals independently accepted; previous compiler refuses the wrapper’s missing non-null contract |
 | Describe writable scalar fields from complete source record layouts; retain instructions and require non-null incoming objects | Pending next WK full run; +53 parameter descriptions, not admissions | Original core `__setparam_fair`: 4,096 paired KVM cases, zero differences across five fields and the return; both clamp limits, 960 interior values and 32 default-runtime cases. Previous compiler rejects nullable output memory with identical executable instructions |
 | Preserve complete scalar-output contracts through closed writer calls and whole-image extraction; keep the calls and require non-null incoming objects | Pending WK's next full run; canonical LLVM analysis adds 110 parameter descriptions, not admissions | Generic scalar-output control: 4,096 paired KVM cases, zero differences across six words; 2,048 writes and 2,048 unchanged-output paths. Previous compiler refuses the wrapper's missing non-null contract |
@@ -39,6 +40,14 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+Fixed-output raw: `results/v-fixed-array-outputs-20261008.tar.gz`
+(`host/`, `readonly-regression/`, `record-regression/`, `differential/`,
+`baseline/`, `core-*`, `whole-image-*.log`, `rule-checks.json`,
+`differential-coverage.json`, `wk-observation.json`, compiler snapshots/patch).
+Whole-image LLVM verification passed. Original `get_avenrun` source ABI,
+instructions and executable bytes are unchanged; its execution and admission
+remain unmeasured. WK owns whole-image admission; stock rules and limits remain.
 
 Forward-record raw: `results/v-forward-records-20261008.tar.gz`
 (`host-final/`, `readonly-regression/`, `differential-final/`, `baseline/`,
