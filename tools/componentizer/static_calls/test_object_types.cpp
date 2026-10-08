@@ -226,6 +226,40 @@ int main(int argc,char **argv) {
   if(dataEffects.reads || dataEffects.writes || codeEffects.reads || !codeEffects.writes ||
      copyEffects.reads || copyEffects.writes || !unknownEffects.reads || unknownEffects.writes ||
      spans.nonCodeSpan(UndefValue::get(linked->getType()),8))return 1;
+  auto assemblyEffect=[&](StringRef text,StringRef constraints,Value *address) {
+    auto *signature=FunctionType::get(builder.getVoidTy(),{address->getType()},false);
+    auto *call=builder.CreateCall(InlineAsm::get(signature,text,constraints,true),{address});
+    if(cast<InlineAsm>(call->getCalledOperand())->ParseConstraints().front().isIndirect)
+      call->addParamAttr(0,Attribute::get(context,Attribute::ElementType,builder.getInt8Ty()));
+    return spans.callEffects(call);
+  };
+  // The same cached expansion with different source operands must retain a
+  // callback write while excluding a data write. Decode the actual width;
+  // a starting data byte does not justify a wider overlapping access.
+  auto assemblyData=assemblyEffect("movq %rax, $0","=*m,~{memory}",recordArray);
+  auto assemblyCode=assemblyEffect("movq %rax, $0","=*m,~{memory}",codeAddress);
+  auto assemblyWide=assemblyEffect("movq %rax, 36($0)","r,~{memory}",recordArray);
+  auto assemblyNarrow=assemblyEffect("movw %ax, 36($0)","r,~{memory}",recordArray);
+  auto assemblyRead=assemblyEffect("movq $0, %rax","*m,~{rax},~{memory}",recordArray);
+  auto assemblyCodeRead=assemblyEffect("movq $0, %rax","*m,~{rax},~{memory}",codeAddress);
+  auto assemblyChanged=assemblyEffect("xorq $0, $0; movq %rax, ($0)","r,~{memory},~{cc}",recordArray);
+  auto assemblyErased=assemblyEffect("movq %rax, $0","=*m,~{memory}",UndefValue::get(recordArray->getType()));
+  if(assemblyData.reads || assemblyData.writes || !assemblyCode.writes ||
+     !assemblyWide.writes || assemblyNarrow.writes || assemblyRead.reads ||
+     !assemblyCodeRead.reads || !assemblyChanged.writes || !assemblyErased.writes)return 1;
+  auto *scalar=new GlobalVariable(*module,builder.getInt64Ty(),false,GlobalValue::ExternalLinkage,
+    builder.getInt64(0),"span_scalar");
+  recovered.sourceStorage[scalar]={unsigned(word),0};
+  auto scalarEffect=assemblyEffect("incl %gs:$0","=*m,~{memory},~{cc}",scalar);
+  if(!scalarEffect.writes || !scalarEffect.reads)return 1;
+  scalar->setSection(".data..percpu");
+  // Per-call memory-effect caches contain register banks, not source values.
+  auto cpuEffect=assemblyEffect("incl %gs:$0","=*m,~{memory},~{cc}",scalar);
+  auto cpuRegister=assemblyEffect("incl %gs:($0)","r,~{memory},~{cc}",scalar);
+  auto cpuOverrun=assemblyEffect("incq %gs:4$0","=*m,~{memory},~{cc}",scalar);
+  if(cpuEffect.writes || cpuEffect.reads || !cpuRegister.writes || !cpuOverrun.writes ||
+     !spans.nonCodeSpan(scalar,8) || spans.nonCodeSpan(scalar,8,1) ||
+     spans.nonCodeSpan(scalar,1,-1))return 1;
   if(verifyModule(*module,&errs()))return 1;
   outs()<<"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass\n";
   outs()<<"Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass\n";
@@ -233,4 +267,5 @@ int main(int argc,char **argv) {
   outs()<<"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass\n";
   outs()<<"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass\n";
   outs()<<"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass\n";
+  outs()<<"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass\n";
 }

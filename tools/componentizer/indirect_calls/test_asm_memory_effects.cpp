@@ -58,7 +58,24 @@ int main() {
   auto zero=ebpfos::assemblyMemoryEffects(*builder.CreateCall(immediateAssembly,{builder.getInt64(0)}));
   auto one=ebpfos::assemblyMemoryEffects(*builder.CreateCall(immediateAssembly,{builder.getInt64(1)}));
   assert(zero && !zero->reads && !zero->writes && one && one->writes);
-  assert(!inputEffects("movq $0, %rax","*m,~{rax},~{memory}"));
+  auto memoryRead=inputEffects("movq $0, %rax","*m,~{rax},~{memory}");
+  assert(memoryRead && memoryRead->reads && !memoryRead->unknownReads &&
+         memoryRead->accesses.size()==1 && memoryRead->accesses[0].bytes==8);
+  auto memoryWrite=inputEffects("movq %rax, $0","=*m,~{memory}");
+  assert(memoryWrite && memoryWrite->writes && !memoryWrite->unknownWrites &&
+         memoryWrite->accesses.size()==1 && memoryWrite->accesses[0].bank==8);
+  auto perCpu=inputEffects("incl %gs:$0","=*m,~{memory},~{cc}");
+  assert(perCpu && perCpu->reads && perCpu->writes && !perCpu->unknownWrites &&
+         perCpu->accesses.size()==1 && perCpu->accesses[0].bytes==4 && perCpu->accesses[0].perCpu);
+  auto changed=inputEffects("xorq $0, $0; movq ($0), %rax","r,~{rax},~{memory},~{cc}");
+  assert(changed && changed->reads && changed->unknownReads && changed->accesses.empty());
+  auto bitString=inputEffects("btq %rax, ($0)","r,~{memory},~{cc}");
+  assert(bitString && bitString->reads && bitString->unknownReads && bitString->accesses.empty());
+  auto displaced=inputEffects("movw %ax, 37($0)","r,~{memory}");
+  assert(displaced && displaced->writes && displaced->accesses.size()==1 &&
+         displaced->accesses[0].offset==37 && displaced->accesses[0].bytes==2);
+  auto indexed=inputEffects("movq (%rax,$0,8), %rbx","r,~{rbx},~{memory}");
+  assert(indexed && indexed->reads && indexed->unknownReads && indexed->accesses.empty());
   assert(!inputEffects("movq $0, %rax","rm,~{rax},~{memory}"));
   assert(!inputEffects("callq *$0","r,~{memory}"));
   assert(!inputEffects("jmp *$0","r,~{memory}"));
@@ -69,5 +86,5 @@ int main() {
   assert(!ebpfos::assemblyMemoryEffects(*builder.CreateCall(aligned)));
   auto *barrier=builder.CreateCall(InlineAsm::get(signature,"","~{memory}",true));
   module.setTargetTriple("bpf");assert(!ebpfos::assemblyMemoryEffects(*barrier));
-  outs()<<"MC callback memory effects: register constraints, ties, immediates, loads, stores and conservative refusals pass\n";
+  outs()<<"MC callback memory effects: bound memory widths/displacements, per-CPU operands, changed registers, indexed/bit-string refusals and existing controls pass\n";
 }

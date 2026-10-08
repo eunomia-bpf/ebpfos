@@ -591,6 +591,10 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
       for(auto &[function,count]:analysis.dataEffectOwners)
         dataOwners.push_back(json::Object{{"function",function->getName()},
           {"stores",count[0]},{"reads",count[1]},{"intrinsic_writes",count[2]}});
+      json::Array assemblyDataOwners;
+      for(auto &[function,count]:analysis.assemblyDataOwners)
+        assemblyDataOwners.push_back(json::Object{{"function",function->getName()},
+          {"reads",count[0]},{"writes",count[1]}});
       json::Object writeEffects{{"private_data_writes",analysis.privateDataWrites},
         {"private_data_reads",analysis.privateDataReads},
         {"non_code_writes",analysis.nonCodeWrites},{"non_code_reads",analysis.nonCodeReads},
@@ -601,6 +605,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"mc_assembly_read_only",analysis.assemblyReadOnly},
         {"mc_assembly_writes",analysis.assemblyWrites},
         {"mc_assembly_owners",std::move(assemblyOwners)},
+        {"mc_assembly_data_owners",std::move(assemblyDataOwners)},
         {"unattributed_writes",analysis.unattributedWrites.size()},
         {"unattributed_by_reason",std::move(counts)}};
       std::error_code error;raw_fd_ostream out(report,error);

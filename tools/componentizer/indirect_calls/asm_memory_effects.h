@@ -18,7 +18,19 @@
 #include <optional>
 
 namespace ebpfos {
-struct AssemblyMemoryEffects { bool reads, writes; };
+// Accesses name architectural register banks, never another call's IR values.
+// The expanded instruction stream can therefore be cached independently of
+// the source operands which gave those registers their values.
+struct AssemblyMemoryAccess {
+  unsigned bank,bytes;
+  int64_t offset;
+  bool reads,writes,perCpu;
+};
+struct AssemblyMemoryEffects {
+  bool reads, writes;
+  std::vector<AssemblyMemoryAccess> accesses;
+  bool unknownReads=false,unknownWrites=false;
+};
 
 // A constraint-only memory clobber orders accesses; it does not assign a
 // callback. Establish actual accesses from the complete MC instruction stream.
@@ -29,14 +41,18 @@ inline bool assemblyMemoryEffectsEligible(llvm::CallBase &call) {
      call.getNumOperandBundles() || assembly->canThrow() || assembly->isAlignStack() ||
      assembly->getDialect()!=InlineAsm::AD_ATT ||
      Triple(call.getModule()->getTargetTriple()).getArch()!=Triple::x86_64)return false;
-  // A register allocation cannot introduce a memory operand. Do not choose
-  // the register alternative of a constraint which also permits memory.
+  // Bind explicit memory addresses too. Do not choose the register alternative
+  // of a constraint which also permits memory.
   for(auto &constraint:assembly->ParseConstraints()) {
-    if(constraint.isIndirect || constraint.isMultipleAlternative ||
+    if(constraint.isMultipleAlternative ||
        constraint.Type==InlineAsm::isLabel)return false;
     if(constraint.Type==InlineAsm::isClobber)continue;
     for(StringRef code:constraint.Codes) {
       unsigned tied;
+      if(constraint.isIndirect) {
+        if(code!="m" && code!="o" && code!="V")return false;
+        continue;
+      }
       if(code.getAsInteger(10,tied) && code!="r" && code!="q" && code!="R" && code!="l" &&
          code!="i" && code!="n" && code!="e" && code!="I" && code!="J" && code!="K" && code!="N" &&
          !(code.starts_with("{") && code.ends_with("}")))return false;
@@ -53,6 +69,25 @@ inline std::optional<std::string> assemblyMemoryEffectsSource(llvm::CallBase &ca
   if(!bindings.bind(call,*assembly) ||
      !asm_lifter::expand(assembly->getAsmString(),bindings.operands,expanded,true))return {};
   return expanded;
+}
+inline unsigned assemblyMemoryWidth(llvm::StringRef opcode) {
+  // These MC opcode families access exactly one scalar word. Bit-string,
+  // vector, string and implicit-stack accesses require their own footprints.
+  for(unsigned bits:{8U,16U,32U,64U}) {
+    auto width=std::to_string(bits);
+    for(llvm::StringRef operation:{"MOV","ADD","SUB","ADC","SBB","AND","OR","XOR","CMP","TEST"})
+      for(llvm::StringRef form:{"rm","mr","mi","mi8","mi32"})
+        if(opcode==(operation+width+form).str())return bits/8;
+    for(llvm::StringRef operation:{"INC","DEC","NEG","NOT"})
+      if(opcode==(operation+width+"m").str())return bits/8;
+    for(llvm::StringRef operation:{"XADD","CMPXCHG","XCHG"})
+      if(opcode==(operation+width+"rm").str() || opcode==(operation+width+"mr").str())return bits/8;
+  }
+  for(unsigned destination:{16U,32U,64U})for(unsigned source:{8U,16U,32U})
+    for(llvm::StringRef operation:{"MOVZX","MOVSX"})
+      if(source<destination && opcode==(operation+std::to_string(destination)+"rm"+std::to_string(source)).str())
+        return source/8;
+  return 0;
 }
 inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm::StringRef expanded) {
   using namespace llvm;
@@ -83,7 +118,8 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
   for(auto &instruction:streamer.instructions)bytes.append(instruction.bytes);
   std::unique_ptr<MCDisassembler> decoder(target->createMCDisassembler(*subtarget,context));
   if(!decoder)return {};
-  AssemblyMemoryEffects effects{false,false};
+  AssemblyMemoryEffects effects{false,false,{}};
+  std::set<unsigned> changed;
   for(uint64_t offset=0;offset<bytes.size();) {
     MCInst instruction;uint64_t size=0;
     if(decoder->getInstruction(instruction,size,ArrayRef<uint8_t>(bytes).drop_front(offset),offset,nulls())
@@ -91,7 +127,37 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
     const auto &description=instructions->get(instruction.getOpcode());
     if(description.hasUnmodeledSideEffects() || description.isBranch() || description.isCall() ||
        description.isReturn() || description.isTrap())return {};
-    effects.reads|=description.mayLoad();effects.writes|=description.mayStore();offset+=size;
+    bool reads=description.mayLoad(),writes=description.mayStore();
+    effects.reads|=reads;effects.writes|=writes;
+    bool attributed=false;
+    unsigned width=assemblyMemoryWidth(instructions->getName(instruction.getOpcode()));
+    if((reads || writes) && width) {
+      std::optional<AssemblyMemoryAccess> access;bool ambiguous=false;
+      for(unsigned first=0;first+5<=instruction.getNumOperands();++first) {
+        auto &base=instruction.getOperand(first);auto &scale=instruction.getOperand(first+1);
+        auto &index=instruction.getOperand(first+2);auto &displacement=instruction.getOperand(first+3);
+        auto &segment=instruction.getOperand(first+4);
+        if(!base.isReg() || !scale.isImm() || !index.isReg() || !displacement.isImm() || !segment.isReg())continue;
+        auto reg=asm_lifter::machineRegister(registers->getName(base.getReg()));
+        if(!reg || reg->bits!=64 || reg->index==4 || changed.count(reg->index) ||
+           index.getReg() || scale.getImm()!=1)continue;
+        bool perCpu=segment.getReg() && llvm::StringRef(registers->getName(segment.getReg()))=="GS";
+        if(segment.getReg() && !perCpu)continue;
+        if(access){ambiguous=true;break;}
+        access=AssemblyMemoryAccess{reg->index,width,displacement.getImm(),reads,writes,perCpu};
+      }
+      if(access && !ambiguous){effects.accesses.push_back(*access);attributed=true;}
+    }
+    if(!attributed){effects.unknownReads|=reads;effects.unknownWrites|=writes;}
+    // Any definition, including a subregister or implicit definition, loses
+    // the input address. Do not attribute a later access to its old value.
+    auto changedRegister=[&](unsigned number) {
+      if(auto reg=asm_lifter::machineRegister(registers->getName(number)))changed.insert(reg->index);
+    };
+    for(unsigned i=0;i<description.getNumDefs() && i<instruction.getNumOperands();++i)
+      if(instruction.getOperand(i).isReg())changedRegister(instruction.getOperand(i).getReg());
+    for(auto number:description.implicit_defs())changedRegister(number);
+    offset+=size;
   }
   return effects;
 }

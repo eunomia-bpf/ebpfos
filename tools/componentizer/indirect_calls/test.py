@@ -202,7 +202,10 @@ def main():
     assert not erased['calls'][0]['closed']
     assert 'unattributed_memory_writes' in erased['calls'][0]['unknown']
     assert erased['unattributed_writes']
-    assert any(r['function']=='escaped_data_store' for r in erased['unattributed_writes'])
+    # Its address escapes, but this store still names the complete native
+    # scalar global. Stores through erased parameters stay unknown.
+    assert not any(r['function']=='escaped_data_store' for r in erased['unattributed_writes'])
+    assert any(r['function']=='erased_store' for r in erased['unattributed_writes'])
     bits = discover('integer_fixture')
     assert not bits['calls'][0]['closed']
     assert 'unattributed_memory_writes' in bits['calls'][0]['unknown']
@@ -270,6 +273,26 @@ def main():
             assert 'store i64 %bits, ptr %slot' in text and 'load i64, ptr %slot' in text
             assert '@llvm.memcpy.p0.p0.i64(ptr %data, ptr %slot, i64 8, i1 false)' in text
             assert spans['write_effects']['data_intrinsic_writes']==1
+    for stem,functions,closed in [
+        ('assembly-data',['assembly_data_write','assembly_data_read'],True),
+        ('assembly-code',['assembly_cross_field_write'],False),
+        ('assembly-overrun',['assembly_overrun_write'],False),
+        ('assembly-changed',['assembly_changed_address'],False)]:
+        run(['llvm-extract',*['--func='+f for f in functions],out/'cross_field_store.bc','-o',out/(stem+'.bc')])
+        run(['llvm-link',out/'fixture.bc',out/(stem+'.bc'),'-o',out/(stem+'-fixture.bc')])
+        env['EBPFOS_FIELD_BINDINGS_OUT']=str(out/(stem+'-bindings.json'))
+        run(['opt','-load-pass-plugin='+str(args.plugin.resolve()),
+             '-passes=ebpfos-indirect-lower,verify',out/(stem+'-fixture.bc'),'-S','-o',out/(stem+'-lowered.ll')],env=env)
+        spans=json.loads((out/(stem+'-bindings.json')).read_text())
+        entry=next(r for r in spans['fields'] if r['field']=='struct linked_methods.run')
+        assert entry['closed']==closed and entry['encoded']==closed
+        assert bool(spans['write_effects']['unattributed_writes']) != closed
+        if closed:
+            text=(out/(stem+'-lowered.ll')).read_text()
+            assert 'asm sideeffect "movq %rax, $0", "=*m,~{memory}"(ptr elementtype(i64) %data)' in text
+            assert 'asm sideeffect "movq $0, %rax", "*m,~{rax},~{memory}"(ptr elementtype(i64) %data)' in text
+            assert sum(r['writes'] for r in spans['write_effects']['mc_assembly_data_owners'])==1
+            assert sum(r['reads'] for r in spans['write_effects']['mc_assembly_data_owners'])==1
     env['EBPFOS_INDIRECT_OUT']=str(out/'masked_fixture.json')
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-indirect-lower,verify', out/'masked_fixture.bc', '-o',

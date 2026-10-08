@@ -71,3 +71,28 @@ define void @bounded_overrun_write(i64 %index, i64 %bits) {
   store i64 %bits, ptr %slot
   ret void
 }
+
+; MC operand widths and offsets distinguish data from callback storage.
+define void @assembly_data_write() {
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  call void asm sideeffect "movq %rax, $0", "=*m,~{memory}"(ptr elementtype(i64) %data)
+  ret void
+}
+define void @assembly_data_read() {
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  call void asm sideeffect "movq $0, %rax", "*m,~{rax},~{memory}"(ptr elementtype(i64) %data)
+  ret void
+}
+define void @assembly_cross_field_write() {
+  call void asm sideeffect "movq %rax, 4($0)", "r,~{memory}"(ptr @linked_object)
+  ret void
+}
+define void @assembly_overrun_write() {
+  call void asm sideeffect "movq %rax, 28($0)", "r,~{memory}"(ptr @linked_object)
+  ret void
+}
+define void @assembly_changed_address() {
+  %data = getelementptr i8, ptr @linked_object, i64 16
+  call void asm sideeffect "xorq $0, $0; movq %rax, ($0)", "r,~{memory},~{cc}"(ptr %data)
+  ret void
+}

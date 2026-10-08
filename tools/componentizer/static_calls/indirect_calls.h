@@ -48,6 +48,7 @@ struct IndirectAnalysis {
   std::map<std::string,std::optional<ebpfos::AssemblyMemoryEffects>> assemblySources;
   unsigned assemblyNoMemory=0,assemblyReadOnly=0,assemblyWrites=0;
   std::map<Function *,std::array<unsigned,3>> assemblyEffectOwners;
+  std::map<Function *,std::array<unsigned,2>> assemblyDataOwners;
   explicit IndirectAnalysis(Analysis &analysis):a(analysis) {}
   ebpfos::AssemblyMemoryEffects callEffects(CallBase *call) {
     if(auto *copy=dyn_cast<MemIntrinsic>(call)) {
@@ -57,7 +58,7 @@ struct IndirectAnalysis {
         if(!bytes)return {false,false};
         auto *transfer=dyn_cast<MemTransferInst>(copy);
         return {transfer && !nonCodeSpan(transfer->getRawSource(),bytes),
-                !nonCodeSpan(copy->getRawDest(),bytes)};
+                !nonCodeSpan(copy->getRawDest(),bytes),{}};
       }
     }
     if(call->isInlineAsm())if(ebpfos::assemblyMemoryEffectsEligible(*call)) {
@@ -72,9 +73,38 @@ struct IndirectAnalysis {
         }
         found=assemblyEffects.emplace(call,summary).first;
       }
-      if(found->second)return *found->second;
+      if(found->second) {
+        auto &summary=*found->second;
+        ebpfos::AssemblyMemoryEffects relevant{summary.unknownReads,summary.unknownWrites,{}};
+        asm_lifter::InlineBindings bindings;
+        if(!bindings.bind(*call,*cast<InlineAsm>(call->getCalledOperand())))
+          return {summary.reads,summary.writes,{}};
+        for(auto &access:summary.accesses) {
+          Value *address=nullptr;bool ambiguous=false;
+          for(auto &operand:bindings.operands)
+            if(operand.reg=="R"+std::to_string(access.bank) && operand.value) {
+              if(access.perCpu && operand.address.empty())continue;
+              if(address && address!=operand.value){ambiguous=true;break;}
+              address=operand.value;
+            }
+          bool data=!ambiguous && address && address->getType()->isPointerTy() &&
+            !address->getType()->getPointerAddressSpace();
+          if(data && access.perCpu) {
+            int64_t offset=0;
+            auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+            auto *global=dyn_cast<GlobalVariable>(base);
+            // GS applies the current CPU's displacement to a Linux per-CPU
+            // source template. This is only a storage effect, not CPU pinning
+            // or allocation authority for the generated program.
+            data=global && global->getSection().starts_with(".data..percpu");
+          }
+          data=data && nonCodeSpan(address,access.bytes,access.offset);
+          if(!data){relevant.reads|=access.reads;relevant.writes|=access.writes;}
+        }
+        return relevant;
+      }
     }
-    return {call->mayReadFromMemory(),call->mayWriteToMemory()};
+    return {call->mayReadFromMemory(),call->mayWriteToMemory(),{}};
   }
   static bool opaqueCall(CallBase *call) {
     // LLVM's inaccessible memory is disjoint from addressable source storage
@@ -144,7 +174,7 @@ struct IndirectAnalysis {
     }
     return btf_is_int(t) || btf_is_enum(t) || btf_is_enum64(t) || btf_is_float(t);
   }
-  bool boundedDataSpan(Value *address,uint64_t bytes) {
+  bool boundedDataSpan(Value *address,uint64_t bytes,int64_t displacement=0) {
     // Enclose every possible byte offset of the GEP chain. A bounded index
     // is not enough: the whole access interval must avoid all code slots and
     // fit the complete native object. This proves an effect, not allocation
@@ -172,7 +202,9 @@ struct IndirectAnalysis {
       }
       base=gep->getPointerOperand();
     }
-    if(!variable || low<0 || high<low || bytes>UINT64_MAX-uint64_t(high-low))return false;
+    if(__builtin_add_overflow(low,displacement,&low) ||
+       __builtin_add_overflow(high,displacement,&high) ||
+       !variable || low<0 || high<low || bytes>UINT64_MAX-uint64_t(high-low))return false;
     unsigned root=a.objectType(base),type=root;bool record=false;
     for(unsigned depth=0;depth<=24;++depth) {
       auto *t=a.btf.type(a.btf.strip(type));if(!t)return false;
@@ -182,8 +214,9 @@ struct IndirectAnalysis {
     }
     return record && dataSpan(root,uint64_t(low),uint64_t(high-low)+bytes);
   }
-  bool nonCodeSpan(Value *address,uint64_t bytes) {
+  bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0) {
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
+    if(__builtin_add_overflow(offset,displacement,&offset))return false;
     unsigned root=a.objectType(base);
     auto record=[&](unsigned type) {
       for(unsigned depth=0;depth<=24;++depth) {
@@ -197,11 +230,22 @@ struct IndirectAnalysis {
     // A primitive/erased pointer alone cannot exclude callback storage.
     // Keep the complete enclosing record instead of its starting leaf.
     if(record(root))return offset>=0 && dataSpan(root,offset,bytes);
+    // An actual global definition supplies a complete native object even
+    // when its source type is scalar. An arbitrary scalar pointer does not.
+    if(auto *global=dyn_cast<GlobalVariable>(base))
+      if(global->hasDefinitiveInitializer() && !global->isExternallyInitialized() &&
+         !global->getAddressSpace() && global->getValueType()->isSized()) {
+        auto native=a.m.getDataLayout().getTypeAllocSize(global->getValueType());
+        auto size=root ? btf__resolve_size(a.btf.data,root) : -1;
+        if(!native.isScalable() && size>0 && uint64_t(size)==native.getFixedValue())
+          return offset>=0 && dataSpan(root,offset,bytes);
+      }
     if(auto *gep=dyn_cast<GEPOperator>(address)) {
       APInt delta(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);
       root=a.storageType(gep->getSourceElementType());
       if(record(root) && gep->accumulateConstantOffset(a.m.getDataLayout(),delta))
-        return delta.isNonNegative() && dataSpan(root,delta.getZExtValue(),bytes);
+        {bool overflow=false;delta=delta.sadd_ov(APInt(delta.getBitWidth(),displacement),overflow);
+          return !overflow && delta.isNonNegative() && dataSpan(root,delta.getZExtValue(),bytes);}
     }
     std::optional<std::pair<unsigned,int64_t>> view;
     auto found=a.sourceViews.find(base);
@@ -212,7 +256,7 @@ struct IndirectAnalysis {
       if(view && *view!=span)return false;
       view=span;
     }
-    return (view && dataSpan(view->first,view->second,bytes)) || boundedDataSpan(address,bytes);
+    return (view && dataSpan(view->first,view->second,bytes)) || boundedDataSpan(address,bytes,displacement);
   }
   bool nonCodeAccess(Value *address,Type *valueType) {
     auto bytes=a.m.getDataLayout().getTypeStoreSize(valueType);
@@ -574,6 +618,8 @@ struct IndirectAnalysis {
         auto memory=callEffects(c);
         if(c->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*c))
           if(auto &summary=assemblyEffects.at(c);summary) {
+            if(summary->reads && !memory.reads)++assemblyDataOwners[&f][0];
+            if(summary->writes && !memory.writes)++assemblyDataOwners[&f][1];
             if(summary->writes){++assemblyWrites;++assemblyEffectOwners[&f][2];}
             else if(summary->reads){++assemblyReadOnly;++assemblyEffectOwners[&f][1];}
             else {++assemblyNoMemory;++assemblyEffectOwners[&f][0];}
