@@ -100,7 +100,7 @@ def main():
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 20, first  # Six primitive inputs, native record, thirteen scalar outputs.
+    assert first['call_parameters'] == 22, first  # Six primitive inputs, native record, fifteen scalar outputs.
     assert first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
@@ -111,13 +111,13 @@ def main():
     functions = {t['name']: (i, types[t['target']]) for i, t in types.items() if t['kind'] == 12}
     tags = {(t['target'], t['name'], struct.unpack('<i', t['payload'])[0])
             for t in types.values() if t['kind'] == 17}
-    for name in ('read_void', 'read_char', 'read_enum', 'compare_void', 'called_read', 'caller'):
+    for name in ('read_void', 'read_char', 'read_enum', 'compare_void', 'called_read', 'caller', 'read_record'):
         assert (functions[name][0], 'arg:untrusted', 0) in tags, name
     for name in ('write_void', 'escape_void', 'returned_void', 'unknown_capture', 'tagged', 'explicit_contract', 'other_contract'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     outputs=('write_word','write_half','write_enum','write_volatile','read_write_word',
              'write_byte_view','write_bool','conditional_output','atomic_write','atomic_compare',
-             'output_leaf','output_forward','output_nested')
+             'output_leaf','output_forward','output_nested','oversized','atomic_oversized')
     for name in outputs:
         assert (functions[name][0], 'arg:nonnull', 0) in tags, name
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
@@ -126,6 +126,10 @@ def main():
         pointee = types[pointer['target']]
         while pointee['kind'] in (8, 9, 10, 11):
             pointee = types[pointee['target']]
+        if name in ('oversized','atomic_oversized'):
+            # The existing scalar-buffer rule requires eight actual bytes.
+            assert pointee['kind']==3 and struct.unpack('<III',pointee['payload'])[2]==8, name
+            continue
         assert pointee['target'] == dict(write_half=2, write_enum=4,
             write_byte_view=4, write_bool=1, atomic_compare=4).get(name, 8), name
     source_ir=run('source-ir', ['llvm-dis-18',a.out/'source.bc','-o','-'])
@@ -142,8 +146,8 @@ def main():
     reversed_tags={(t['target'],t['name'],struct.unpack('<i',t['payload'])[0])
         for t in reversed_types.values() if t['kind']==17}
     assert all((reversed_functions[name],'arg:nonnull',0) in reversed_tags for name in outputs)
-    for name in ('null_sensitive','oversized','const_write',
-                 'atomic_null_sensitive','atomic_oversized','atomic_const','atomic_tagged',
+    for name in ('null_sensitive','const_write',
+                 'atomic_null_sensitive','atomic_const','atomic_tagged',
                  'tagged_write','declared_write','forwarded_write','guarded_leaf','guarded_forward',
                  'const_forward','oversized_forward','offset_forward','tagged_forward',
                  'encoded_leaf','encoded_forward'):
@@ -208,7 +212,7 @@ def main():
                 control / 'null-typed.bc'], rejection='caller must statically prove a non-null object')
     summary = dict(readonly_primitive_inputs=6, executable_bytes_unchanged=True,
         addresses_and_null_calls_preserved=True, writes_escapes_and_tags_excluded=True,
-        writable_scalar_outputs=13, conditional_stores_preserved=True,
+        writable_scalar_outputs=15, conditional_stores_preserved=True,
         closed_writer_calls_preserved=True, mismatched_and_offset_callees_excluded=True,
         module_order_independent=True,
         atomic_operations_and_ordering_preserved=True,

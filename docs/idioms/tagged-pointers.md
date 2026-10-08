@@ -25,6 +25,11 @@ Its stock untrusted-memory argument grants no pointee authority; source types
 remain available for linking. This handles numeric payloads, not decoding a
 tagged word for later dereference.
 
+The numeric-use analysis also recognizes `llvm.bpf.compare`, which BPF
+optimization uses for integer comparisons. Preserve the predicate, operands
+and branch; its Boolean result follows the same complete use check as an
+ordinary integer comparison. It adds no pointer, write or non-null authority.
+
 Closed read graphs also follow full-width integer storage, source offsets,
 low-bit clearing masks and address selections. Keep the encoded bytes, masks,
 NULL/sentinel discriminators and casts; outline each reached load through the

@@ -50,6 +50,18 @@ word explicit_contract(const struct record *p __attribute__((btf_decl_tag("arg:c
 word record_contract(const struct declared_record *p) { return p->value; }
 extern word unknown(const struct record *) __attribute__((pure));
 word unknown_forward(const struct record *p) { return unknown(p); }
+extern _Bool backend_compare(unsigned,word,word)
+    __asm__("llvm.bpf.compare.i64.i64");
+word backend_numeric_read(const struct record *p,word limit) {
+    word count=((word)p&7)+limit;
+    if(backend_compare(34,count,1))return *(const volatile word *)&p->value;
+    return p->value+1;
+}
+word backend_numeric_escape(const struct record *p,word limit) {
+    saved=p;
+    if(backend_compare(34,((word)p&7)+limit,1))return p->value;
+    return 9;
+}
 '''
 
 
@@ -91,12 +103,12 @@ word declared_view(const struct member *p) { return p->value; }
              '-passes=ebpfos-btf-call-types,verify']
     first = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'typed.bc'], env))
     second = json.loads(run('repeat', [*lower, a.out / 'typed.bc', '-o', a.out / 'twice.bc'], env))
-    assert first['call_parameters'] == 18 and first['unused_pointer_operands'] == 0, first
+    assert first['call_parameters'] == 19 and first['unused_pointer_operands'] == 0, first
     assert second['call_parameters'] == 0 and second['unused_pointer_operands'] == 0, second
     assert (a.out / 'typed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
     run('unchanged-bodies', ['llvm-diff-18', a.out / 'source.bc', a.out / 'typed.bc'])
     ir = run('typed-ir', ['llvm-dis-18', a.out / 'typed.bc', '-o', '-'])
-    assert ir.count('!ebpfos.source.value-abi') == 11
+    assert ir.count('!ebpfos.source.value-abi') == 12
     assert 'ptrtoint' in ir and 'and i64' in ir
     run('after', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
         a.out / 'typed.bc', '-o', a.out / 'after.o'])
@@ -106,7 +118,7 @@ word declared_view(const struct member *p) { return p->value; }
             for t in types.values() if t['kind'] == 17}
     for name in ('read_record', 'read_union', 'read_leaf', 'read_forward',
                  'read_volatile_record', 'volatile_leaf', 'volatile_forward',
-                 'view_before', 'view_after', 'address_guard', 'described_forward'):
+                 'view_before', 'view_after', 'address_guard', 'described_forward', 'backend_numeric_read'):
         assert (functions[name][0], 'arg:untrusted', 0) in tags, name
         proto = functions[name][1]
         _, parameter = struct.unpack('<II', proto['payload'][:8])
@@ -131,7 +143,7 @@ word declared_view(const struct member *p) { return p->value; }
         assert types[target]['kind'] == 4 and types[target]['name'] == 'member', name
     for name in ('read_nested', 'read_volatile_nested', 'write_record', 'volatile_rmw',
                  'atomic_rmw', 'escape_record', 'encode_record',
-                 'tagged', 'explicit_contract', 'record_contract', 'unknown_forward'):
+                 'tagged', 'explicit_contract', 'record_contract', 'unknown_forward', 'backend_numeric_escape'):
         assert (functions[name][0], 'arg:untrusted', 0) not in tags, name
     assert (functions['volatile_rmw'][0], 'arg:nonnull', 0) in tags  # Existing writable-scalar rule.
     assert (functions['atomic_rmw'][0], 'arg:nonnull', 0) in tags  # Complete source scalar field, without native identity.
@@ -178,7 +190,7 @@ int main(int argc, char **argv) {
         '--libs', 'core', 'irreader'], text=True).split()
     run('build-check', ['clang++-18', *flags, '-std=c++17', a.out / 'check.cpp', '-o', a.out / 'check'])
     run('source-contracts', [a.out.resolve() / 'check', a.out / 'source.bc', a.out / 'typed.bc', a.out / 'wrong.bc'])
-    summary = dict(numeric_address_guards_preserved=True, readonly_nocapture_callee_contracts=True, readonly_scalar_record_inputs=10, readonly_volatile_primitive_inputs=1,
+    summary = dict(numeric_address_guards_preserved=True, backend_integer_comparisons_preserved=True, readonly_nocapture_callee_contracts=True, readonly_scalar_record_inputs=11, readonly_volatile_primitive_inputs=1,
         executable_bytes_unchanged=True, volatile_instructions_preserved=True,
         source_signatures_retained=True, pointer_loads_writes_escapes_and_tags_excluded=True,
         incompatible_source_layout_rejected=True,

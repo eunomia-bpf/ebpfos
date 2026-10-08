@@ -3,6 +3,7 @@
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/IntrinsicsBPF.h"
 
 namespace ebpfos {
 inline bool numericAddressOperation(llvm::Instruction &instruction) {
@@ -20,7 +21,10 @@ inline bool numericAddressOperation(llvm::Instruction &instruction) {
   case Intrinsic::bswap:case Intrinsic::bitreverse:case Intrinsic::ctpop:
   case Intrinsic::ctlz:case Intrinsic::cttz:case Intrinsic::fshl:
   case Intrinsic::fshr:case Intrinsic::smax:case Intrinsic::smin:
-  case Intrinsic::umax:case Intrinsic::umin:case Intrinsic::expect:return true;
+  case Intrinsic::umax:case Intrinsic::umin:case Intrinsic::expect:
+  // BPF optimization preserves integer comparisons with this intrinsic.
+  // Its predicate result carries no address authority, like an ICmpInst.
+  case Intrinsic::bpf_compare:return true;
   default:return false;
   }
 }

@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted in WK | Representative differential test |
 |---|---|---|
+| Recognize BPF comparison intrinsics in closed numeric-use graphs; retain predicates, operands and branches | Pending next WK full run; prepared core `folio_pte_batch` gains its read-only folio contract with identical executable bytes and source signature | Generic comparison/read control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words; 3,968 greater and 128 less-or-equal cases. Independent global accepted; previous compiler rejects nullable arithmetic |
 | Include bounded masked/guarded GEP intervals in scalar-buffer and record writer contracts; preserve accesses and atomic ordering | Pending next WK full run; six canonical parameters gain descriptions, including `find_get_entries`, `find_lock_entries` and `__e820__range_add`. WK `151701` still stops these core bodies at assembly or printk dependencies | Generic indexed-writer control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words; 1,024 per index, 644 ordinary and 416 atomic wrapping updates. All three writers independently accepted; previous compiler rejects nullable arithmetic |
 | Include fixed memcpy/memmove/memset intervals in scalar/void output-buffer contracts; retain overlap and source types | Pending next WK full run; original `hchacha_block_generic` gains a 32-byte output contract with identical executable sections | Generic fixed-buffer control: 4,096 paired cases in separate native/eBPF KVM boots, zero differences across six words; 1,024 cases each unchanged, overlapping move, fill and move-then-fill. Independently accepted; previous compiler rejects nullable memory |
 | Describe complete source pointer slots for NULL writes, zero fills and numeric observations; retain qualifiers and source types | Pending next WK full run; corrects the recorded nullable output contract for `arch_uprobe_init_state` | Original `arch_uprobe_init_state` and `mutex_init_generic`: 8,192 paired KVM cases, zero differences; both independently accepted. Previous compiler reproduces the arch routine's nullable-store rejection with identical executable bytes |
@@ -45,6 +46,15 @@
 | Follow closed 64-bit integer address round trips, offsets and joins to checked reads | Pending WK's next full run | Generic offset/volatile-loop control: 4,096 cases in separate native/eBPF KVM boots, zero return or stored-result differences; all four readers independently accepted. Previous compiler rejects nullable memory |
 
 
+
+BPF-comparison raw: `results/v-writer-observations-20261008.tar.gz`
+(`record-host/`, `memory-host/`, `chains-host/`, `differential/`, `baseline/`,
+`differential-coverage.json`, `coverage-audit.py`, `core-*`, `prepared-core-*`,
+`whole-image-final-*`, `*-whole-image-final.log`, `wk-core-observation.json`,
+`rule-checks.json`, compiler snapshots/patch, `initial-*`). Whole-image BPF
+optimization and LLVM type verification passed: one additional parameter
+description, not an admission. Original core execution and WK admission delta
+remain unmeasured; stock rules/limits unchanged.
 
 Bounded-index raw: `results/v-bounded-writer-indices-20261008.tar.gz`
 (`bytes-final/`, `record-final/`, `self-links-regression/`, `differential/`,
