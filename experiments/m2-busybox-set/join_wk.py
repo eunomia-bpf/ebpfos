@@ -11,7 +11,7 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CORE_ARCHIVE = ROOT/'results/m2-core-wk-060838-20261008.tar.gz'
+CORE_ARCHIVE = ROOT/'results/m2-core-wk-055751-20261008.tar.gz'
 
 
 def admitted_functions(rows):
@@ -104,18 +104,41 @@ def json_gz(path):
     with gzip.open(path, 'rt') as stream: return json.load(stream)
 
 
-def read_run(run):
-    summary = json_gz(run/'summary.json.gz')
-    with gzip.open(run/'per-function.jsonl.gz', 'rt') as stream:
-        rows = [json.loads(line) for line in stream if line.strip()]
-    with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
-        inventory = list(csv.DictReader(stream, delimiter='\t'))
-    auxiliary = []
-    path = run/'auxiliary-functions.jsonl.gz'
-    if path.exists():
-        with gzip.open(path, 'rt') as stream:
-            auxiliary = [json.loads(line) for line in stream if line.strip()]
-    return rows, inventory, summary, auxiliary
+def read_run(run, comparison_only=False):
+    """Read retained WK metadata without expanding archives onto shared disk."""
+    filenames = ('summary.json.gz', 'per-function.jsonl.gz', 'functions.tsv.gz',
+                 'auxiliary-functions.jsonl.gz')
+    records = {}
+    comparison_fields = ('function', 'admitted', 'own_body_verdict',
+                         'global_root_verified', 'rc', 'closure_complete')
+    def read_member(name, compressed):
+        with gzip.GzipFile(fileobj=compressed) as data, io.TextIOWrapper(data) as stream:
+            if name == 'summary.json.gz':
+                records[name] = json.load(stream)
+            elif name == 'functions.tsv.gz':
+                records[name] = list(csv.DictReader(stream, delimiter='\t'))
+            else:
+                rows = []
+                for line in stream:
+                    if not line.strip(): continue
+                    row = json.loads(line)
+                    if comparison_only:
+                        row = {key: row[key] for key in comparison_fields if key in row}
+                    rows.append(row)
+                records[name] = rows
+    if run.is_dir():
+        for name in filenames:
+            path = run/name
+            if path.exists():
+                with path.open('rb') as stream: read_member(name, stream)
+    else:
+        history = ROOT/'results/wk-history'/(run.name+'.tar.gz')
+        with tarfile.open(history, 'r|gz') as archive:
+            for member in archive:
+                if member.isfile() and member.name in filenames:
+                    read_member(member.name, archive.extractfile(member))
+    return (records['per-function.jsonl.gz'], records['functions.tsv.gz'],
+            records['summary.json.gz'], records.get('auxiliary-functions.jsonl.gz', []))
 
 
 def image_names(archive, filename='common-core.tsv'):
@@ -267,7 +290,7 @@ def main():
     if result['full_batch'] and summary.get('previous'):
         previous_run = Path(summary['previous'])
         if not previous_run.is_absolute(): previous_run = ROOT/previous_run
-        previous_rows, _, previous_summary, _ = read_run(previous_run)
+        previous_rows, _, previous_summary, _ = read_run(previous_run, comparison_only=True)
         if (previous_summary['diagnostic'] or len(previous_rows) != len(rows)
                 or {r['function'] for r in previous_rows} != {r['function'] for r in rows}):
             raise ValueError('previous batch is not a complete matching source cohort')

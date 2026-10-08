@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Report-accounting controls, not kernel fixtures or execution evidence."""
 import unittest
+import gzip
+import io
+import json
+import tarfile
+import tempfile
 from pathlib import Path
-from join_wk import closure_complete, measure, status
+from unittest.mock import patch
+from join_wk import admitted_functions, closure_complete, measure, read_run, status
 
 
 def row(name, admitted=True):
@@ -16,6 +22,27 @@ def node(name, callees='', indirect=0):
 
 
 class JoinTests(unittest.TestCase):
+    def test_archived_baseline_preserves_named_success_after_failed_load(self):
+        caller=dict(row('caller'),rc=-13,own_body_verdict='admitted',closure_complete=False)
+        hidden=dict(row('hidden',False),rc=0,own_body_verdict='not_checked',closure_complete=False)
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); history=root/'results/wk-history'; history.mkdir(parents=True)
+            members={'summary.json.gz':json.dumps(dict(denominator=2,measured=2,diagnostic=False)),
+                     'per-function.jsonl.gz':'\n'.join(map(json.dumps,[caller,hidden]))+'\n',
+                     'functions.tsv.gz':'function\tcallees\tindirect\ncaller\thidden\t0\nhidden\t\t0\n'}
+            with tarfile.open(history/'wk-retained.tar.gz','w:gz') as archive:
+                for name, text in members.items():
+                    compressed=gzip.compress(text.encode()); info=tarfile.TarInfo(name)
+                    info.size=len(compressed); archive.addfile(info,io.BytesIO(compressed))
+            with patch('join_wk.ROOT',root):
+                rows,graph,summary,aux=read_run(root/'results/wk-retained',comparison_only=True)
+            self.assertEqual(admitted_functions(rows),{'caller'})
+            self.assertEqual({r['function'] for r in graph},{'caller','hidden'})
+            self.assertEqual(summary['measured'],2)
+            self.assertEqual(aux,[])
+            self.assertFalse(any(r['closure_complete'] for r in rows))
+            self.assertFalse((root/'results/wk-retained').exists())
+
     def test_new_l1_guest_does_not_claim_canonical_image_or_prior_gain(self):
         result=measure([dict(row('leaf'),own_body_verdict='admitted')],[node('leaf')],
                        dict(denominator=1,measured=1,diagnostic=False,closure_complete=1,
